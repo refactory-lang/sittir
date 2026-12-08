@@ -42288,14 +42288,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'expression.unit': TSKindId.UnitExpression;
 			readonly 'expression.yield': TSKindId.YieldExpression;
 			readonly file: TSKindId.SourceFile;
-			readonly identifier:
-				| TSKindId.Crate
-				| TSKindId.FieldIdentifier
-				| TSKindId.Identifier
-				| TSKindId.SelfModule
-				| TSKindId.ShorthandFieldIdentifier
-				| TSKindId.Super
-				| TSKindId.TypeIdentifier;
+			readonly identifier: TSKindId.Crate | TSKindId.Identifier | TSKindId.SelfModule | TSKindId.Super;
 			readonly 'identifier.label': TSKindId.Label;
 			readonly 'identifier.lifetime': TSKindId.Lifetime;
 			readonly 'identifier.metavariable': TSKindId.Metavariable;

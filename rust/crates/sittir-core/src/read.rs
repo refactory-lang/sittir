@@ -27,22 +27,6 @@ pub use regex::Captures;
 /// Opt-in parser/model drift diagnostics after typed slot routing.
 pub const DEBUG_READ_CHECKS: bool = cfg!(feature = "read-debug-checks");
 
-/// The kind a node with these grammar and display ids stamps: the display id
-/// where the grammar claims the node by it (`shows`) or where the node is a
-/// relaxed keyword read as its word rule (`relaxes`), the grammar id
-/// everywhere else. `ReadCtx::stamped_kind` and every choice's variant
-/// dispatch call it, so a node's `$type` and the variant it reads as agree.
-#[must_use]
-pub fn stamp(grammar: KindId, display: KindId, shows: fn(KindId) -> bool, relaxes: fn(KindId, KindId) -> bool) -> KindId {
-    if display != grammar && (shows(display) || relaxes(grammar, display)) { display } else { grammar }
-}
-
-/// A grammar with no relaxed keywords (`stamp`).
-#[must_use]
-pub const fn relaxes_nothing(_grammar: KindId, _display: KindId) -> bool {
-    false
-}
-
 /// The kind `node` has in the grammar, the key of every flag, edge and seat
 /// table. The one call of `Node::grammar_id`.
 #[allow(clippy::disallowed_methods, reason = "wraps `Node::grammar_id`, which clippy.toml disallows outside this module")]
@@ -154,15 +138,13 @@ impl Depth {
 
 /// What every read of one tree shares: the source its spans index into, the
 /// id its coordinates carry, and the display ids the grammar claims a node by
-/// (`ReadNode::shows` of its nodes).
+/// (`ReadNode::decided_kind` of its nodes).
 pub struct ReadCtx<'s> {
     pub source: &'s str,
     pub tree_id: Option<crate::types::TreeId>,
-    pub shows: fn(KindId) -> bool,
-    /// Whether a node with these grammar and display ids is a relaxed keyword:
-    /// the grammar aliases the keyword token to its word rule, so the node
-    /// reads as the word rule (`EngineGrammar::relaxes`).
-    pub relaxes: fn(KindId, KindId) -> bool,
+    /// The kind a node with these grammar and display ids stamps
+    /// (`EngineGrammar::decided_kind`).
+    pub decided_kind: fn(KindId, KindId) -> KindId,
     /// Set on a snapshot read (`ReadCtx::snapshot`): each node it reads gets a
     /// span in place of a coordinate, and each trivia entry its text.
     pub snapshot: Option<SnapshotCtx<'s>>,
@@ -355,8 +337,8 @@ pub enum Origin {
 }
 
 impl<'s> ReadCtx<'s> {
-    pub fn new(source: &'s str, tree_id: impl Into<Option<crate::types::TreeId>>, shows: fn(KindId) -> bool) -> Self {
-        Self { source, tree_id: tree_id.into(), shows, relaxes: relaxes_nothing, snapshot: None, sides: None, changed: None, inline_units: false, inline_items: false, units_only: false, start: true, at: None, names: None, root_is_source: true, read_options: None }
+    pub fn new(source: &'s str, tree_id: impl Into<Option<crate::types::TreeId>>, decided_kind: fn(KindId, KindId) -> KindId) -> Self {
+        Self { source, tree_id: tree_id.into(), decided_kind, snapshot: None, sides: None, changed: None, inline_units: false, inline_items: false, units_only: false, start: true, at: None, names: None, root_is_source: true, read_options: None }
     }
 
     /// This read's context, reading with `options`.
@@ -384,12 +366,6 @@ impl<'s> ReadCtx<'s> {
     #[must_use]
     pub fn over_records(self, over: bool) -> Self {
         Self { root_is_source: !over, ..self }
-    }
-
-    /// This context, reading a relaxed keyword as the word rule it displays.
-    #[must_use]
-    pub fn with_relaxes(self, relaxes: fn(KindId, KindId) -> bool) -> Self {
-        Self { relaxes, ..self }
     }
 
     /// This context, reading a snapshot measured as `snapshot` measures.
@@ -643,7 +619,7 @@ impl<'s> ReadCtx<'s> {
     /// the grammar id everywhere else.
     #[must_use]
     pub fn stamped_kind(&self, grammar: KindId, display: KindId) -> KindId {
-        stamp(grammar, display, self.shows, self.relaxes)
+        (self.decided_kind)(grammar, display)
     }
 
     /// [`Self::stamped_kind`] of a parsed node.
@@ -1063,12 +1039,12 @@ pub trait ReadNode: Sized {
         let _ = (grammar, display);
         false
     }
-    /// Whether this native node claims a node by its display id: an alias
-    /// envelope, or another alias kind the grammar models.
+    /// The kind a node with these ids stamps: the display id where this
+    /// native node claims the node by it, the grammar id everywhere else.
     #[must_use]
-    fn shows(display: KindId) -> bool {
+    fn decided_kind(grammar: KindId, display: KindId) -> KindId {
         let _ = display;
-        false
+        grammar
     }
     /// What an optional slot of this type holds when no child came: the
     /// blank arm of a choice that has one, as a parsed node keeps its blank.
@@ -1144,11 +1120,11 @@ pub enum Router {
     /// The node is one token, and each slot is a named group of its text,
     /// the names in slot order.
     Interior(&'static Interior, &'static [&'static str]),
-    /// The one slot is the node itself, or its one child that is not trivia
-    /// when the envelope wraps a hidden node; `unit` gives the id its content
-    /// stores when it stores that node as a unit, and `inner` how its
-    /// content's own kind finds its slots.
-    Envelope { wraps_hidden: bool, unit: UnitId, inner: fn(KindId, KindId) -> Option<Router> },
+    /// The one slot is the node's one child that is not trivia, the hidden
+    /// rule the envelope wraps; `unit` gives the id its content stores when
+    /// it stores that node as a unit, and `inner` how its content's own kind
+    /// finds its slots.
+    Envelope { unit: UnitId, inner: fn(KindId, KindId) -> Option<Router> },
 }
 
 /// A node's children as its read routes them: each child (`survey`), the
@@ -1313,15 +1289,6 @@ impl<T: ReadNode> ReadNode for Box<T> {
     }
 }
 
-/// A node an envelope takes the layout of: the layout its content was
-/// read with, all but the coordinate, which names the content's own node and
-/// stays on it. A struct holds it in its layout field, a choice takes it from
-/// the variant it holds, and a node with no layout (a unit variant, an
-/// enum kind's member) gives the default.
-pub trait HasLayout<L> {
-    fn take_layout(&mut self) -> L;
-}
-
 /// A layout holding only where its node came from: `at` for a node read
 /// from a live tree, `span` for a snapshot node.
 #[must_use]
@@ -1333,57 +1300,19 @@ pub fn placed_at<T>(at: Origin) -> NodeLayout<T> {
     }
 }
 
-/// Where the layout's node came from, when the layout records it.
-fn origin_of<T>(layout: &NodeLayout<T>) -> Option<Origin> {
-    layout.at.clone().map(Origin::Tree).or(layout.span.map(Origin::Snapshot))
-}
-
-/// A struct's layout taken for its envelope: the whole layout, with where
-/// the struct came from left behind on it when the layout records that, and
-/// the facts of the struct's own fields its record writer reads (its unit
-/// children's rows and its captures' spans).
-pub fn take_layout_keeping_at<T>(layout: &mut Option<Box<NodeLayout<T>>>) -> Option<Box<NodeLayout<T>>> {
-    let mut taken = layout.take()?;
-    let origin = origin_of(&taken);
-    let (captures, unit_rows) = (std::mem::take(&mut taken.captures), std::mem::take(&mut taken.unit_rows));
-    if origin.is_some() || !unit_rows.is_empty() || !captures.is_empty() {
-        *layout = Some(Box::new(NodeLayout { captures, unit_rows, ..origin.map_or_else(NodeLayout::default, placed_at) }));
-    }
-    Some(taken)
-}
-
-impl<L, T: HasLayout<L>> HasLayout<L> for Box<T> {
-    fn take_layout(&mut self) -> L {
-        (**self).take_layout()
-    }
-}
-
-/// An envelope's layout: the trivia its content was read with, which is the
-/// envelope's when the content names the envelope's own node, else the sides
-/// of the envelope's own node (at `index`), naming the envelope's node either
-/// way (`at`, or `span` in a snapshot, taken where the envelope stands, since
-/// a content read through a hidden child names that child). An envelope reads
-/// its content under the context it was read under, so its content's trivia
-/// is measured from the envelope's holder. A unit content, `unit`, has no
+/// An envelope's layout: the sides of the envelope's own node (at `index`),
+/// naming that node (`at`, or `span` in a snapshot). Its content is a child
+/// of that node and keeps its own layout. A unit content, `unit`, has no
 /// layout to name its row, so the envelope's names it, as a holder names
 /// each unit child's (`NodeLayout::unit_rows`).
 #[must_use]
 pub fn envelope_layout<T: crate::trivia::FromTriviaText + 'static>(
-    taken: Option<Box<NodeLayout<T>>>,
     index: NodeIndex,
     at: Origin,
     unit: Option<crate::layout::UnitRow>,
     ctx: &mut ReadCtx<'_>,
 ) -> Box<NodeLayout<T>> {
-    let mut layout = match taken {
-        Some(mut layout) if layout.trivia.is_some() => {
-            let placed = placed_at::<T>(at);
-            layout.at = placed.at;
-            layout.span = placed.span;
-            layout
-        }
-        _ => ctx.layout(index, at, false),
-    };
+    let mut layout = ctx.layout(index, at, false);
     layout.unit_rows.extend(unit);
     layout
 }
@@ -1954,7 +1883,7 @@ mod tests {
     fn a_relaxed_keyword_stamps_its_display_and_a_plain_token_stamps_its_grammar_id() {
         const WORD: KindId = KindId(1);
         const RELAXED: KindId = KindId(40);
-        let ctx = ReadCtx::new("", crate::types::TreeId(1), |_| false).with_relaxes(|grammar, display| display == WORD && grammar == RELAXED);
+        let ctx = ReadCtx::new("", crate::types::TreeId(1), |grammar, display| if display == WORD && grammar == RELAXED { display } else { grammar });
         assert_eq!(ctx.stamped_kind(RELAXED, WORD), WORD, "the relaxed keyword reads as the word rule");
         assert_eq!(ctx.stamped_kind(RELAXED, RELAXED), RELAXED, "the same token undisplayed reads as itself");
         assert_eq!(ctx.stamped_kind(KindId(41), WORD), KindId(41), "another token displayed as the word rule is not relaxed");
@@ -1969,7 +1898,7 @@ mod tests {
         let tree = parser.parse(source, None).unwrap();
         let lines = LineTable::new(source);
         let measure = SnapshotCtx::new(&lines, None, NodeIndex::ROOT);
-        let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |_| false).snapshot(measure);
+        let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar).snapshot(measure);
         let root = tree.walk();
         let item_span = Origin::Snapshot(PointSpan { start: Point { row: 2, column: 0 }, end: Point { row: 4, column: 1 } });
         assert_eq!(ctx.at_of(&root), Origin::Snapshot(PointSpan { start: Point::ZERO, end: lines.point(Span::whole(source).end).unwrap() }));
@@ -2031,7 +1960,7 @@ mod tests {
         let at = Origin::Snapshot(PointSpan { start: Point::ZERO, end: Point::ZERO });
         let leading = |root: NodeIndex| {
             let measure = SnapshotCtx::new(&lines, None, root);
-            let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |_| false).snapshot(measure).with_sides(&EdgeRun);
+            let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar).snapshot(measure).with_sides(&EdgeRun);
             let side = ctx.layout::<crate::trivia::TriviaText>(NodeIndex(3), at.clone(), false).trivia.and_then(|trivia| trivia.leading).expect("a seated leading side");
             side.into_iter().map(|entry| entry.value().and_then(SlotValue::node).map(|text| text.text.clone()).expect("a snapshot entry is text")).collect::<Vec<_>>()
         };
@@ -2045,7 +1974,7 @@ mod tests {
         let source = "a\n  // x\nb";
         let lines = LineTable::new(source);
         let measure = SnapshotCtx::new(&lines, Some(2), NodeIndex::ROOT);
-        let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |_| false).snapshot(measure).with_sides(&OneOfEach);
+        let mut ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar).snapshot(measure).with_sides(&OneOfEach);
         let at = Origin::Snapshot(PointSpan { start: Point::ZERO, end: Point::ZERO });
         let leading = ctx.layout::<crate::trivia::TriviaText>(NodeIndex(3), at, false).trivia.and_then(|trivia| trivia.leading).expect("a seated leading side");
         let texts: Vec<_> = leading.into_iter().map(|entry| entry.value().and_then(SlotValue::node).cloned().expect("a snapshot entry is text")).collect();
@@ -2058,13 +1987,13 @@ mod tests {
 
     #[test]
     fn a_live_read_seats_a_side_as_the_lookup_gives_it_and_drops_a_changed_edges_runs_through_it() {
-        let mut ctx = ReadCtx::new("", crate::types::TreeId(1), |_| false).with_sides(&OneOfEach);
+        let mut ctx = ReadCtx::new("", crate::types::TreeId(1), |grammar, _| grammar).with_sides(&OneOfEach);
         let at = || Origin::Tree(NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex(3), crate::types::NodeIndex(4), Span { start: 0, end: 0 }));
         let leading = ctx.layout::<crate::trivia::TriviaText>(NodeIndex(3), at(), false).trivia.and_then(|trivia| trivia.leading);
         assert_eq!(leading.map(|entries| entries.len()), Some(3));
         let mut changed = ctx.with_changed(NodeIndex(3), ChangedEdges { leading: true, trailing: false });
         assert!(changed.layout::<crate::trivia::TriviaText>(NodeIndex(3), at(), false).trivia.is_none(), "the lookup is asked for the changed edge");
-        assert!(ReadCtx::new("", crate::types::TreeId(1), |_| false).layout::<crate::trivia::TriviaText>(NodeIndex(3), at(), false).trivia.is_none(), "a read with no lookup seats nothing");
+        assert!(ReadCtx::new("", crate::types::TreeId(1), |grammar, _| grammar).layout::<crate::trivia::TriviaText>(NodeIndex(3), at(), false).trivia.is_none(), "a read with no lookup seats nothing");
     }
 
     #[test]
@@ -2073,7 +2002,7 @@ mod tests {
         let mut parser = tree_sitter::Parser::new();
         parser.set_language(&tree_sitter_rust::LANGUAGE.into()).unwrap();
         let tree = parser.parse(source, None).unwrap();
-        let ctx = ReadCtx::new(source, crate::types::TreeId(1), |_| false);
+        let ctx = ReadCtx::new(source, crate::types::TreeId(1), |grammar, _| grammar);
         let mut cursor = tree.walk();
         for index in (0..crate::read::descendant_count(&tree.root_node())).map(NodeIndex::new) {
             goto(&mut cursor, index);
@@ -2108,7 +2037,7 @@ mod tests {
 
     #[test]
     fn a_read_starts_once_until_an_entry_begins_another() {
-        let mut ctx = ReadCtx::new("", crate::types::TreeId(1), |_| false);
+        let mut ctx = ReadCtx::new("", crate::types::TreeId(1), |grammar, _| grammar);
         assert!(ctx.starts(), "a new context starts armed");
         assert!(!ctx.starts(), "a node below the start does not start");
         ctx.begin_read();
@@ -2119,10 +2048,10 @@ mod tests {
     #[test]
     fn a_read_that_reads_items_inline_hands_a_list_s_item_slot_one_level_more_and_a_wrapper_list_s_two() {
         let levels = |n| Depth::Levels(NonZeroU32::new(n).unwrap());
-        let plain = ReadCtx::new("", crate::types::TreeId(1), |_| false);
+        let plain = ReadCtx::new("", crate::types::TreeId(1), |grammar, _| grammar);
         assert_eq!(plain.item_depth(Depth::ONE, false), Depth::ONE);
         assert_eq!(plain.item_depth(Depth::ONE, true), Depth::ONE);
-        let inline = ReadCtx::new("", crate::types::TreeId(1), |_| false).inline_items();
+        let inline = ReadCtx::new("", crate::types::TreeId(1), |grammar, _| grammar).inline_items();
         assert_eq!(inline.item_depth(Depth::ONE, false), levels(2));
         assert_eq!(inline.item_depth(Depth::ONE, true), levels(3));
         assert_eq!(inline.item_depth(Depth::All, true), Depth::All);

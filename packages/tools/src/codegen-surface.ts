@@ -45,8 +45,10 @@ const MODULES = {
 	stage: '../../codegen/src/compiler/stage.ts',
 	ruleCatalog: '../../codegen/src/compiler/rule-catalog.ts',
 	compile: '../../codegen/src/compiler/compile.ts',
+	surfaceDiagnostics: '../../codegen/src/emitters/surface/diagnostics.ts',
 	patchSites: '../../codegen/src/compiler/diagnostics/patch-sites.ts',
 	opaqueFacts: '../../codegen/src/compiler/opaque-facts.ts',
+	surface: '../../codegen/src/emitters/surface/surface.ts',
 	nodeTypesLoader: '../../codegen/src/validate/node-types-loader.ts',
 	nativeBinaryFreshness: '../../codegen/src/scripts/native-binary-freshness.ts',
 	renderModulePaths: '../../codegen/src/emitters/render-module-paths.ts',
@@ -60,7 +62,7 @@ const MODULES = {
 	treeSitterCli: '../../codegen/src/transpile/tree-sitter-cli.ts',
 	indexSnapshot: '../../codegen/src/scripts/index-snapshot.ts',
 	variantStructural: '../../codegen/src/compiler/variant-structural.ts',
-	generate: '../../codegen/src/compiler/generate.ts',
+	generate: '../../codegen/src/generate.ts',
 	generatedMetadata: '../../codegen/src/compiler/generated-metadata.ts',
 	symbolTable: '../../codegen/src/dsl/symbol-table.ts',
 	spacing: '../../codegen/src/dsl/primitives/spacing.ts',
@@ -79,13 +81,13 @@ const MODULES = {
 	sourceParser: '../../codegen/src/transpile/source-parser.ts',
 	evaluateForDerivation: '../../codegen/src/transpile/evaluate-for-derivation.ts',
 	nodeModelRead: '../../codegen/src/emitters/node-model-read.ts',
-	recordLines: '../../codegen/src/emitters/record-lines.ts',
+	recordLines: '../../codegen/src/util/record-lines.ts',
 	wrap: '../../codegen/src/emitters/wrap.ts',
 	contentHash: '../../codegen/src/util/content-hash.ts',
 	writeFileAtomic: '../../codegen/src/util/write-file-atomic.ts',
 	vocabularyPaths: '../../codegen/src/bindings/vocabulary-paths.ts',
 	runtimeShapes: '../../codegen/src/types/runtime-shapes.ts',
-	wrapperChain: '../../codegen/src/compiler/model/wrapper-chain.ts'
+	wrapperChain: '../../codegen/src/emitters/surface/wrapper-chain.ts'
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -104,8 +106,10 @@ export interface CodegenSurface {
 	stage: typeof import('../../codegen/src/compiler/stage.ts');
 	ruleCatalog: typeof import('../../codegen/src/compiler/rule-catalog.ts');
 	compile: typeof import('../../codegen/src/compiler/compile.ts');
+	surfaceDiagnostics: typeof import('../../codegen/src/emitters/surface/diagnostics.ts');
 	patchSites: typeof import('../../codegen/src/compiler/diagnostics/patch-sites.ts');
 	opaqueFacts: typeof import('../../codegen/src/compiler/opaque-facts.ts');
+	surface: typeof import('../../codegen/src/emitters/surface/surface.ts');
 	nodeTypesLoader: typeof import('../../codegen/src/validate/node-types-loader.ts');
 	nativeBinaryFreshness: typeof import('../../codegen/src/scripts/native-binary-freshness.ts');
 	renderModulePaths: typeof import('../../codegen/src/emitters/render-module-paths.ts');
@@ -119,7 +123,7 @@ export interface CodegenSurface {
 	treeSitterCli: typeof import('../../codegen/src/transpile/tree-sitter-cli.ts');
 	indexSnapshot: typeof import('../../codegen/src/scripts/index-snapshot.ts');
 	variantStructural: typeof import('../../codegen/src/compiler/variant-structural.ts');
-	generate: typeof import('../../codegen/src/compiler/generate.ts');
+	generate: typeof import('../../codegen/src/generate.ts');
 	generatedMetadata: typeof import('../../codegen/src/compiler/generated-metadata.ts');
 	symbolTable: typeof import('../../codegen/src/dsl/symbol-table.ts');
 	spacing: typeof import('../../codegen/src/dsl/primitives/spacing.ts');
@@ -135,12 +139,12 @@ export interface CodegenSurface {
 	sitePreferences: typeof import('../../codegen/src/compiler/model/site-preferences.ts');
 	bind: typeof import('../../codegen/src/dsl/bind.ts');
 	runtimeShapes: typeof import('../../codegen/src/types/runtime-shapes.ts');
-	wrapperChain: typeof import('../../codegen/src/compiler/model/wrapper-chain.ts');
+	wrapperChain: typeof import('../../codegen/src/emitters/surface/wrapper-chain.ts');
 	nodeModel: typeof import('../../codegen/src/emitters/node-model.ts');
 	sourceParser: typeof import('../../codegen/src/transpile/source-parser.ts');
 	evaluateForDerivation: typeof import('../../codegen/src/transpile/evaluate-for-derivation.ts');
 	nodeModelRead: typeof import('../../codegen/src/emitters/node-model-read.ts');
-	recordLines: typeof import('../../codegen/src/emitters/record-lines.ts');
+	recordLines: typeof import('../../codegen/src/util/record-lines.ts');
 	wrap: typeof import('../../codegen/src/emitters/wrap.ts');
 	contentHash: typeof import('../../codegen/src/util/content-hash.ts');
 	writeFileAtomic: typeof import('../../codegen/src/util/write-file-atomic.ts');
@@ -226,8 +230,8 @@ export type DelimiterFacetRole = import('../../codegen/src/compiler/model/node-m
 export type SerializedNodeModel = import('../../codegen/src/emitters/node-model.ts').SerializedNodeModel;
 export type RawNodeEntry = import('../../codegen/src/validate/node-types-loader.ts').RawNodeEntry;
 export type OpaqueFacts = import('../../codegen/src/compiler/opaque-facts.ts').OpaqueFacts;
-export type SpelledTriviaForm = import('../../codegen/src/compiler/model/trivia.ts').SpelledTriviaForm;
-export type SpelledTriviaTable = import('../../codegen/src/compiler/model/trivia.ts').SpelledTriviaTable;
+export type SpelledTriviaForm = import('../../codegen/src/emitters/surface/trivia.ts').SpelledTriviaForm;
+export type SpelledTriviaTable = import('../../codegen/src/emitters/surface/trivia.ts').SpelledTriviaTable;
 export type LlvmTool = import('../../codegen/src/scripts/native-binary-freshness.ts').LlvmTool;
 
 // ---------------------------------------------------------------------------
@@ -256,10 +260,14 @@ export async function compileNodeMap(grammar: string, options: { readonly unboun
 	return (await compileGrammarOf(grammar, options)).nodeMap;
 }
 
-/** Compile one grammar, unbound when asked, with the id tables its evaluation reads. */
+/** Compile one grammar, unbound when asked, with the id tables its evaluation reads, and derive its surface. */
 export async function compileGrammarOf(grammar: string, options: { readonly unbound?: boolean } = {}): Promise<Compilation> {
-	return invoke('compile', 'compileGrammar', {
+	const compilation = await invoke('compile', 'compileGrammar', {
 		package: await invoke('grammars', 'grammarPackage', grammar),
 		evaluation: { unbound: options.unbound }
 	});
+	await invoke('surface', 'deriveSurface', compilation);
+	return compilation;
 }
+
+export const { storageNodeOf } = await load('modelNodeMap');

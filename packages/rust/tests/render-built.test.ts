@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { addressOf, cellFormatOf, nativeEngineOf } from '@sittir/common/engine';
 import { snapshotOf, treeOf, writeTrivia } from '@sittir/common/utils';
 import { sideEntryOf } from '../../common/src/built-arena.ts';
-import { arenaRefOf, leafSitesOf } from '../../common/src/built-ref.ts';
-import { coordinateIndex, coordinateOf, keyName } from '../../common/src/node-data.ts';
+import { arenaRefOf, siteOf } from '../../common/src/built-ref.ts';
+import { coordinateIndex, coordinateOf, keyName, sitedLeaf } from '../../common/src/node-data.ts';
 import { getActiveBackend } from '../src/backend.js';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';
@@ -126,19 +126,17 @@ describe('a built arena rendered natively', () => {
 		expect(renderer.render(renderer.build.expressionStatement(renderer.build.identifier('y'))).toString()).toBe('y;');
 	});
 
-	it('writes a side of a built leaf at each site it names, refusing holder 0 and anything but triples before writing any', async () => {
+	it('writes a side of a built leaf at the site it names, refusing holder 0', async () => {
 		const rs = await recordEngine();
 		const b = rs.build;
-		const x = b.identifier('x');
-		const statement = b.expressionStatement(x);
-		const [holder, word, item] = leafSitesOf(x)!;
-		const arena = arenaRefOf(x)!.arena;
+		const statement = b.functionItem({ name: b.identifier('x'), parameters: b.parameters(), body: b.block() });
+		const [holder, word, item] = siteOf(sitedLeaf(statement.name())!.$site);
+		const arena = arenaRefOf(statement)!.arena;
 		const entry = writtenEntry(b.blockComment(b.blockCommentRegular(' c ')));
-		expect(() => arena.writeLeafSide([holder!, word!, item!, 0, word!, item!], 'leading', [entry])).toThrow(/record address 0/);
-		expect(() => arena.writeLeafSide([holder!, word!], 'leading', [entry])).toThrow(/triples/);
-		expect(rs.render(statement).toString()).toBe('x;');
-		arena.writeLeafSide([holder!, word!, item!], 'leading', [entry]);
-		expect(rs.render(statement).toString()).toBe('/* c */ x;');
+		expect(() => arena.writeLeafSide(0, word!, item!, 'leading', [entry])).toThrow(/record address 0/);
+		expect(rs.render(statement).toString()).toBe('fn x() {}');
+		arena.writeLeafSide(holder!, word!, item!, 'leading', [entry]);
+		expect(rs.render(statement).toString()).toBe('fn /* c */ x() {}');
 	});
 
 	it.each([
@@ -158,7 +156,7 @@ describe('a built arena rendered natively', () => {
 	it('refuses a built leaf holding a node of a kind no side holds, naming the kind', async () => {
 		const engine = await recordEngine();
 		const b = engine.build;
-		const x = b.identifier('x');
+		const x = b.functionItem({ name: b.identifier('x'), parameters: b.parameters(), body: b.block() }).name();
 		const z = b.expressionStatement(b.identifier('z'));
 		writeTrivia(x, { leading: [z as never] });
 		expect(() => engine.render(x).toString()).toThrow(new RegExp(`unknown kind id ${z.$type} \\(expression_statement\\) in TriviaNode`));

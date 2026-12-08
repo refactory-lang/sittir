@@ -479,12 +479,9 @@ export enum TSKindId {
 	_DeclarationListImplItemBodyRepeat1 = 474,
 	ClosureParameter = 475,
 	CrateVisibilityModifier = 476,
-	FieldIdentifier = 477,
-	MethodDeclaration = 479,
-	SelfModule = 480,
-	ShorthandFieldIdentifier = 481,
-	SignatureMethodDeclaration = 482,
-	TypeIdentifier = 483,
+	MethodDeclaration = 478,
+	SelfModule = 479,
+	SignatureMethodDeclaration = 480,
 	Error = 65535
 }
 Object.freeze(TSKindId);

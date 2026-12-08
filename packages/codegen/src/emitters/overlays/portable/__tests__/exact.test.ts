@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { generate } from '../../../../compiler/generate.ts';
+import { generate } from '../../../../generate.ts';
 import { exactSlotsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableTypedInput } from '../typed.ts';
 import { tmpdir } from 'node:os';

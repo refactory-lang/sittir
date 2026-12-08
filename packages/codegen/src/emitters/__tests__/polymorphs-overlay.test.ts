@@ -1,6 +1,5 @@
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { execFileSync } from 'node:child_process';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -20,6 +19,7 @@ import { collectPolymorphWires, seatedRowsOf } from '../overlays/polymorphs.ts';
 import { emitTables } from '../../__tests__/helpers/emit-tables.ts';
 import { listRestParamType } from '../shared.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
+import { storageNodeOf } from '../../compiler/model/node-map.ts';
 
 // ---------------------------------------------------------------------------
 // Synthetic grammar covering the sub-factory shapes exercised here:
@@ -257,7 +257,7 @@ describe('a single hoisted group flattens onto its parent', () => {
 				annotations: { hoisted: true }
 			}
 		});
-		const seatKey = nodeMap.nodes.get('clause')!.slots.find((s) => s.values.length === 1)!.propertyName;
+		const seatKey = storageNodeOf(nodeMap.nodes.get('clause')!).slots.find((s) => s.values.length === 1)!.propertyName;
 		const { wiring, combinators, strict } = emitTables(nodeMap);
 		expect(combinators).toContain(`export const clause$flatten$${seatKey} =`);
 		expect(strict).toContain(
@@ -415,8 +415,7 @@ describe('a visible wrapper declared flattened seats on its parent', () => {
 
 	it('builds the group from its own keys and passes the seat key, a hand-spelled wrapper, through to the parent', () => {
 		const { nodeMap } = wrapperGrammar();
-		const generatedIdTables: GeneratedIdTables = { kindIds: { root: 1, arm: 2, wrapper: 3 }, fieldIds: new Map(), folds: new Map(), sourceArtifact: 'test', parser: null };
-		stampIrSurface(nodeMap, generatedIdTables);
+
 		const { combinators, strict } = emitTables(nodeMap);
 		expect(combinators).toMatch(/export const arm\$flatten\$match = <[^\n]*>\(parent: PF, child: CF\) =>\n/);
 		expect(combinators).toContain('if (key === "pattern" || key === "condition") {');
@@ -515,7 +514,7 @@ describe('a list takes its rest parameter by cardinality and options', () => {
 
 describe('a keyword literal arm named by its text', () => {
 	it('mounts each keyword literal of an unfielded choice under its source text', () => {
-		const { nodeMap, generatedIdTables } = assembledNodeMap(
+		const { nodeMap } = assembledNodeMap(
 			{
 				junction: {
 					type: SEQ,
@@ -528,14 +527,13 @@ describe('a keyword literal arm named by its text', () => {
 				word: { type: PATTERN, value: '[a-z]+' }
 			}
 		);
-		stampIrSurface(nodeMap, generatedIdTables);
 		const { wiring } = emitTables(nodeMap);
 		expect(wiring).toContain("const junction$and: Routes<Table>['junction$and'] = K.junction$and($at('buildJunction'), TSKindId.AndKeyword);");
 		expect(wiring).toContain("const junction$or: Routes<Table>['junction$or'] = K.junction$or($at('buildJunction'), TSKindId.OrKeyword);");
 	});
 
 	it('reports a keyword arm whose text names a node arm of the same owner as ambiguous', () => {
-		const { nodeMap, generatedIdTables } = assembledNodeMap(
+		const { nodeMap } = assembledNodeMap(
 			{
 				junction: {
 					type: SEQ,
@@ -549,7 +547,6 @@ describe('a keyword literal arm named by its text', () => {
 				word: { type: PATTERN, value: '[a-z]+' }
 			}
 		);
-		stampIrSurface(nodeMap, generatedIdTables);
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 		const { wiring, combinators } = emitTables(nodeMap);
 		expect(warn).toHaveBeenCalledWith(expect.stringMatching(/^\[codegen\] junction: sub-factory and skipped \(ambiguous\)/));
@@ -574,7 +571,6 @@ function positionalOptionNodeMap(withKind: boolean): NodeMapWithIdTables {
 		},
 		word: { type: PATTERN, value: '[a-z]+' }
 	});
-	stampIrSurface(tables.nodeMap, tables.generatedIdTables);
 	for (const slot of (tables.nodeMap.nodes.get('decl') as AbstractAssembledCompound).slots) {
 		if (slot.name === 'word') continue;
 		slot.registeredOption = 'choice';

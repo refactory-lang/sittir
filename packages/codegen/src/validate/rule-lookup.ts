@@ -1,7 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
-import { isBuilderTextLeaf } from '../compiler/model/node-map.ts';
-import type { AssembledNode } from '../compiler/model/node-map.ts';
-import { isNodeRef, storageKindOfRef } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledNode, ModelType } from '../compiler/model/node-map.ts';
+import { isFixedTextLeaf, isNodeRef, storageKindOfRef, storageNodeOf } from '../compiler/model/node-map.ts';
 
 export type RenderKindPath = 'template' | 'text' | 'dispatch' | 'none';
 
@@ -38,7 +37,7 @@ export function buildRuleLookup(nodeMap: NodeMap): RuleLookup {
 		if (p === 'template') templated.add(label);
 	};
 	for (const node of nodeMap.nodes.values()) {
-		for (const slot of node.slots) {
+		for (const slot of storageNodeOf(node).slots) {
 			for (const value of slot.values) {
 				if (!isNodeRef(value) || value.parseKind?.name === undefined) continue;
 				addLabel(value.parseKind.name, storageKindOfRef(value.node));
@@ -53,15 +52,15 @@ export function buildRuleLookup(nodeMap: NodeMap): RuleLookup {
 	return { kinds, renderable, templated, path };
 }
 
-function classify(node: AssembledNode): RenderKindPath {
-	switch (node.modelType) {
+function classify(node: AssembledNode, modelType: ModelType = node.modelType): RenderKindPath {
+	switch (modelType) {
 		case 'branch':
 		case 'lexedPattern':
 		case 'envelope':
 		case 'list':
 			return 'template';
 		case 'polymorph':
-		case 'alias':
+		case 'supertypeEnvelope':
 			return 'template';
 		case 'supertype':
 			return 'dispatch';
@@ -70,8 +69,12 @@ function classify(node: AssembledNode): RenderKindPath {
 			return 'text';
 		case 'keyword':
 		case 'punctuation':
-			return isBuilderTextLeaf(node) ? 'text' : 'none';
-		default:
-			return 'none';
+			return isFixedTextLeaf(storageNodeOf(node)) && node.factoryName !== undefined ? 'text' : 'none';
+		case 'alias':
+			return classify(node, (node as AssembledAlias).storageNode.modelType);
+		default: {
+			const unreachable: never = modelType;
+			throw new Error(`${String(unreachable)}: no case`);
+		}
 	}
 }

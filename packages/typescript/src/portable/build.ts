@@ -2,9 +2,6 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { TypeScriptMap } from './map.js';
-import type { SupertypeSurface } from '@sittir/types';
-import type { BoundByKindId } from '../types.js';
-import type { NestedIdentifier, NestedTypeIdentifier } from '../types-internal.js';
 import { decimalSpelling } from '@sittir/common/portable/utils';
 import type { TypescriptNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -806,7 +803,7 @@ type attribute_call$287_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['attribute.call']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -883,7 +880,7 @@ const attribute_call$287_typeArguments$item = (value: attribute_call$287_typeArg
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -908,8 +905,8 @@ const attribute_call$287_typeArguments$item = (value: attribute_call$287_typeArg
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -918,7 +915,7 @@ const attribute_call$287_typeArguments$item = (value: attribute_call$287_typeArg
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('attribute.call.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -1113,12 +1110,12 @@ const attribute_member$286_property = (value: attribute_member$286_property$Item
 		return unnumbered('attribute.member.property', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [505])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('attribute.member.property', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('attribute.member.property', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('attribute.member.property', value);
 	}
@@ -3683,7 +3680,7 @@ type clause_default$374_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['clause.default']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -3760,7 +3757,7 @@ const clause_default$374_type = (value: clause_default$374_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -3785,8 +3782,8 @@ const clause_default$374_type = (value: clause_default$374_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -3795,7 +3792,7 @@ const clause_default$374_type = (value: clause_default$374_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.default.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -5045,7 +5042,7 @@ type clause_extends_type$321_types$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['clause.extends.type']['types']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.generic'>
 	| TailInput<TypeScriptMap, 'type.generic', 'generic'>
 	| TypeScriptMap['nodes']['type.generic'];
@@ -5063,12 +5060,12 @@ const clause_extends_type$321_types = (value: clause_extends_type$321_types$Item
 		return unnumbered('clause.extends.type.types', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [319, 351, 510])) return value;
+		if (seated(value, [1, 319, 351])) return value;
 		return unseated('clause.extends.type.types', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.extends.type.types', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$319(value);
@@ -6029,7 +6026,7 @@ type clause_implements$312_types$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['clause.implements']['types']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -6106,7 +6103,7 @@ const clause_implements$312_types = (value: clause_implements$312_types$Item) =>
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -6131,8 +6128,8 @@ const clause_implements$312_types = (value: clause_implements$312_types$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -6141,7 +6138,7 @@ const clause_implements$312_types = (value: clause_implements$312_types$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.implements.types', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -6523,7 +6520,7 @@ type clause_mapped_type$361_alias$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['clause.mapped_type']['alias']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -6600,7 +6597,7 @@ const clause_mapped_type$361_alias = (value: clause_mapped_type$361_alias$Item) 
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -6625,8 +6622,8 @@ const clause_mapped_type$361_alias = (value: clause_mapped_type$361_alias$Item) 
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -6635,7 +6632,7 @@ const clause_mapped_type$361_alias = (value: clause_mapped_type$361_alias$Item) 
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.mapped_type.alias', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -6788,12 +6785,12 @@ const clause_mapped_type$361_name = (value: clause_mapped_type$361_name$Item) =>
 		return unnumbered('clause.mapped_type.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [510])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('clause.mapped_type.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.mapped_type.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('clause.mapped_type.name', value);
 	}
@@ -6827,7 +6824,7 @@ type clause_mapped_type$361_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['clause.mapped_type']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -6904,7 +6901,7 @@ const clause_mapped_type$361_type = (value: clause_mapped_type$361_type$Item) =>
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -6929,8 +6926,8 @@ const clause_mapped_type$361_type = (value: clause_mapped_type$361_type$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -6939,7 +6936,7 @@ const clause_mapped_type$361_type = (value: clause_mapped_type$361_type$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('clause.mapped_type.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -11447,15 +11444,15 @@ const declaration_member_enum_member$324_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_boolean_false$282({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [109, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 273, 277, 404, 426, 427, 505]))
+		if (seated(value, [1, 109, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 273, 277, 404, 426, 427]))
 			return value;
 		if (
 			seated(
 				value,
 				[
-					1, 110, 234, 235, 236, 237, 238, 242, 245, 248, 250, 252, 256, 257, 258, 259, 260, 262, 264, 268, 269, 270,
-					271, 274, 276, 278, 279, 280, 281, 282, 283, 300, 305, 306, 307, 308, 405, 406, 418, 419, 423, 424, 425, 428,
-					429, 442, 443
+					110, 234, 235, 236, 237, 238, 242, 245, 248, 250, 252, 256, 257, 258, 259, 260, 262, 264, 268, 269, 270, 271,
+					274, 276, 278, 279, 280, 281, 282, 283, 300, 305, 306, 307, 308, 405, 406, 418, 419, 423, 424, 425, 428, 429,
+					442, 443
 				]
 			)
 		)
@@ -11696,7 +11693,7 @@ const declaration_member_enum_member$324_name = (value: declaration_member_enum_
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.enum_member.name', value);
 		case 'identifier':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.computedPropertyName(literal_boolean_false$282(value));
@@ -12743,15 +12740,15 @@ const declaration_member_enum_member$388_name = (value: declaration_member_enum_
 			return b.computedPropertyName(literal_boolean_false$282({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [109, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 273, 277, 404, 426, 427, 505]))
+		if (seated(value, [1, 109, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 273, 277, 404, 426, 427]))
 			return value;
 		if (
 			seated(
 				value,
 				[
-					1, 110, 234, 235, 236, 237, 238, 242, 245, 248, 250, 252, 256, 257, 258, 259, 260, 262, 264, 268, 269, 270,
-					271, 274, 276, 278, 279, 280, 281, 282, 283, 300, 305, 306, 307, 308, 405, 406, 418, 419, 423, 424, 425, 428,
-					429, 442, 443
+					110, 234, 235, 236, 237, 238, 242, 245, 248, 250, 252, 256, 257, 258, 259, 260, 262, 264, 268, 269, 270, 271,
+					274, 276, 278, 279, 280, 281, 282, 283, 300, 305, 306, 307, 308, 405, 406, 418, 419, 423, 424, 425, 428, 429,
+					442, 443
 				]
 			)
 		)
@@ -12992,7 +12989,7 @@ const declaration_member_enum_member$388_name = (value: declaration_member_enum_
 		case 'expression.yield.delegate':
 			return unbuilt('declaration.member.enum_member.name', value);
 		case 'identifier':
-			return unbuilt('declaration.member.enum_member.name', value);
+			return identifier$1(value);
 		case 'false':
 		case 'literal.boolean.false':
 			return b.computedPropertyName(literal_boolean_false$282(value));
@@ -13153,7 +13150,7 @@ type declaration_member_signature_construct$376_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.member.signature.construct']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -13232,7 +13229,7 @@ const declaration_member_signature_construct$376_type = (
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -13257,8 +13254,8 @@ const declaration_member_signature_construct$376_type = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -13267,7 +13264,7 @@ const declaration_member_signature_construct$376_type = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.construct.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -13452,7 +13449,7 @@ type declaration_member_signature_index$411_indexType$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.member.signature.index']['indexType']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -13531,7 +13528,7 @@ const declaration_member_signature_index$411_indexType = (
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -13559,8 +13556,8 @@ const declaration_member_signature_index$411_indexType = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -13569,7 +13566,7 @@ const declaration_member_signature_index$411_indexType = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.index.indexType', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -13782,7 +13779,7 @@ type declaration_member_signature_index$411_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.member.signature.index']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -13859,7 +13856,7 @@ const declaration_member_signature_index$411_type = (value: declaration_member_s
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -13902,8 +13899,8 @@ const declaration_member_signature_index$411_type = (value: declaration_member_s
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -13912,7 +13909,7 @@ const declaration_member_signature_index$411_type = (value: declaration_member_s
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.index.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -14123,7 +14120,7 @@ type declaration_member_signature_index_mapped$412_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.member.signature.index.mapped']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -14202,7 +14199,7 @@ const declaration_member_signature_index_mapped$412_type = (
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -14248,8 +14245,8 @@ const declaration_member_signature_index_mapped$412_type = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -14258,7 +14255,7 @@ const declaration_member_signature_index_mapped$412_type = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.member.signature.index.mapped.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -15322,7 +15319,7 @@ type declaration_module$316_name$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.module']['name']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string'];
@@ -16285,7 +16282,7 @@ type declaration_module_external$315_name$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.module.external']['name']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'literal.string'>
 	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string'];
@@ -17262,12 +17259,12 @@ const declaration_module_property$401_name = (value: declaration_module_property
 		return unnumbered('declaration.module_property.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [505])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('declaration.module_property.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.module_property.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('declaration.module_property.name', value);
 	}
@@ -17301,7 +17298,7 @@ type declaration_module_property$401_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.module_property']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -17378,7 +17375,7 @@ const declaration_module_property$401_type = (value: declaration_module_property
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -17403,8 +17400,8 @@ const declaration_module_property$401_type = (value: declaration_module_property
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -17413,7 +17410,7 @@ const declaration_module_property$401_type = (value: declaration_module_property
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.module_property.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -18339,7 +18336,7 @@ type declaration_parameter$328_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -18416,7 +18413,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -18441,8 +18438,8 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -18451,7 +18448,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -19382,7 +19379,7 @@ type declaration_parameter$329_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -19459,7 +19456,7 @@ const declaration_parameter$329_type = (value: declaration_parameter$329_type$It
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -19484,8 +19481,8 @@ const declaration_parameter$329_type = (value: declaration_parameter$329_type$It
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -19494,7 +19491,7 @@ const declaration_parameter$329_type = (value: declaration_parameter$329_type$It
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -20420,7 +20417,7 @@ type declaration_parameter_private$328_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter.private']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -20497,7 +20494,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -20522,8 +20519,8 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -20532,7 +20529,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -21463,7 +21460,7 @@ type declaration_parameter_private$329_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter.private']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -21540,7 +21537,7 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -21565,8 +21562,8 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -21575,7 +21572,7 @@ const declaration_parameter_private$329_type = (value: declaration_parameter_pri
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.private.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -22501,7 +22498,7 @@ type declaration_parameter_protected$328_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter.protected']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -22578,7 +22575,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -22603,8 +22600,8 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -22613,7 +22610,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -23544,7 +23541,7 @@ type declaration_parameter_protected$329_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter.protected']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -23621,7 +23618,7 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -23646,8 +23643,8 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -23656,7 +23653,7 @@ const declaration_parameter_protected$329_type = (value: declaration_parameter_p
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.protected.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -24582,7 +24579,7 @@ type declaration_parameter_public$328_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter.public']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -24659,7 +24656,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -24684,8 +24681,8 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -24694,7 +24691,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -25625,7 +25622,7 @@ type declaration_parameter_public$329_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter.public']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -25702,7 +25699,7 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -25727,8 +25724,8 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -25737,7 +25734,7 @@ const declaration_parameter_public$329_type = (value: declaration_parameter_publ
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.public.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -26590,7 +26587,7 @@ type declaration_parameter_receiver$473_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.parameter.receiver']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -26667,7 +26664,7 @@ const declaration_parameter_receiver$473_type = (value: declaration_parameter_re
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -26692,8 +26689,8 @@ const declaration_parameter_receiver$473_type = (value: declaration_parameter_re
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -26702,7 +26699,7 @@ const declaration_parameter_receiver$473_type = (value: declaration_parameter_re
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.parameter.receiver.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -26900,12 +26897,12 @@ const declaration_type_type_alias$325_name = (value: declaration_type_type_alias
 		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [510])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('declaration.type.type_alias.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.type.type_alias.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('declaration.type.type_alias.name', value);
 	}
@@ -26957,7 +26954,7 @@ type declaration_type_type_alias$325_value$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.type.type_alias']['value']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -27034,7 +27031,7 @@ const declaration_type_type_alias$325_value = (value: declaration_type_type_alia
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -27059,8 +27056,8 @@ const declaration_type_type_alias$325_value = (value: declaration_type_type_alia
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -27069,7 +27066,7 @@ const declaration_type_type_alias$325_value = (value: declaration_type_type_alia
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.type.type_alias.value', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -27273,7 +27270,7 @@ type declaration_variable$440_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.variable']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -27350,7 +27347,7 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -27375,8 +27372,8 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -27385,7 +27382,7 @@ const declaration_variable$440_type = (value: declaration_variable$440_type$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -28232,7 +28229,7 @@ type declaration_variable$441_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.variable']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -28309,7 +28306,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -28334,8 +28331,8 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -28344,7 +28341,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -28609,7 +28606,7 @@ type declaration_variable_pattern$440_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['declaration.variable.pattern']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -28686,7 +28683,7 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -28711,8 +28708,8 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -28721,7 +28718,7 @@ const declaration_variable_pattern$440_type = (value: declaration_variable_patte
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('declaration.variable.pattern.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -30335,7 +30332,7 @@ type element_template_substitution$347_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['element.template.substitution']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -30400,7 +30397,7 @@ const element_template_substitution$347_type = (value: element_template_substitu
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -30425,8 +30422,8 @@ const element_template_substitution$347_type = (value: element_template_substitu
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 349, 350, 351, 358, 359, 360, 362, 364, 365, 366,
-					367, 369, 378, 379, 381, 382, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 349, 350, 351, 358, 359, 360, 362, 364, 365, 366,
+					367, 369, 378, 379, 381, 382, 505
 				]
 			)
 		)
@@ -30435,7 +30432,7 @@ const element_template_substitution$347_type = (value: element_template_substitu
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.template.substitution.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$319(value);
@@ -30551,7 +30548,7 @@ type element_tuple_member$340_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['element.tuple.member']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -30628,7 +30625,7 @@ const element_tuple_member$340_type = (value: element_tuple_member$340_type$Item
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -30653,8 +30650,8 @@ const element_tuple_member$340_type = (value: element_tuple_member$340_type$Item
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -30663,7 +30660,7 @@ const element_tuple_member$340_type = (value: element_tuple_member$340_type$Item
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.tuple.member.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -30855,7 +30852,7 @@ type element_tuple_member_optional$341_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['element.tuple.member.optional']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -30932,7 +30929,7 @@ const element_tuple_member_optional$341_type = (value: element_tuple_member_opti
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -30957,8 +30954,8 @@ const element_tuple_member_optional$341_type = (value: element_tuple_member_opti
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -30967,7 +30964,7 @@ const element_tuple_member_optional$341_type = (value: element_tuple_member_opti
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('element.tuple.member.optional.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -77230,7 +77227,7 @@ type expression_call$423_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.call']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -77307,7 +77304,7 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -77332,8 +77329,8 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -77342,7 +77339,7 @@ const expression_call$423_typeArguments$item = (value: expression_call$423_typeA
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -79447,7 +79444,7 @@ type expression_call$425_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.call']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -79524,7 +79521,7 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -79549,8 +79546,8 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -79559,7 +79556,7 @@ const expression_call$425_typeArguments$item = (value: expression_call$425_typeA
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -80652,7 +80649,7 @@ type expression_call_construct$257_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.call.construct']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -80731,7 +80728,7 @@ const expression_call_construct$257_typeArguments$item = (
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -80756,8 +80753,8 @@ const expression_call_construct$257_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -80766,7 +80763,7 @@ const expression_call_construct$257_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.construct.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -81209,7 +81206,7 @@ type expression_call_construct_bare$257_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.call.construct.bare']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -81288,7 +81285,7 @@ const expression_call_construct_bare$257_typeArguments$item = (
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -81316,8 +81313,8 @@ const expression_call_construct_bare$257_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -81326,7 +81323,7 @@ const expression_call_construct_bare$257_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.call.construct.bare.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -82441,7 +82438,7 @@ type expression_cast_assertion$306_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.cast.assertion']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -82520,7 +82517,7 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$306
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -82545,8 +82542,8 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$306
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 68, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359,
-					360, 362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 68, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359,
+					360, 362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -82555,7 +82552,7 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$306
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.assertion.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -83364,7 +83361,7 @@ type expression_cast_assertion_angle_bracket$305_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.cast.assertion.angle_bracket']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -83443,7 +83440,7 @@ const expression_cast_assertion_angle_bracket$305_type = (
 			case 'symbol':
 				return b.typeArguments(b.types(44));
 			case 'this':
-				return b.typeArguments(b.types(509));
+				return b.typeArguments(b.types(505));
 			case 'unique symbol':
 				return b.typeArguments(b.types(125));
 			case 'unknown':
@@ -83471,8 +83468,8 @@ const expression_cast_assertion_angle_bracket$305_type = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -83481,7 +83478,7 @@ const expression_cast_assertion_angle_bracket$305_type = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return b.typeArguments(b.types(identifier$1(value)));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -83645,7 +83642,7 @@ type expression_cast_assertion_angle_bracket$305_type$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.cast.assertion.angle_bracket']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -83724,7 +83721,7 @@ const expression_cast_assertion_angle_bracket$305_type$item = (
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -83752,8 +83749,8 @@ const expression_cast_assertion_angle_bracket$305_type$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -83762,7 +83759,7 @@ const expression_cast_assertion_angle_bracket$305_type$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.assertion.angle_bracket.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -85212,7 +85209,7 @@ type expression_cast_satisfies$307_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.cast.satisfies']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -85289,7 +85286,7 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$307
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -85314,8 +85311,8 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$307
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -85324,7 +85321,7 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$307
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.cast.satisfies.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -86170,7 +86167,7 @@ const expression_collection_object$238_properties = (value: expression_collectio
 		return unnumbered('expression.collection.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [267, 293, 294, 458, 459, 460, 506])) return value;
+		if (seated(value, [1, 267, 293, 294, 458, 459, 460])) return value;
 		return unseated('expression.collection.object.properties', value);
 	}
 	switch (value.$path) {
@@ -86217,7 +86214,7 @@ const expression_collection_object$238_properties = (value: expression_collectio
 		case 'element.spread':
 			return element_spread$267(value);
 		case 'identifier':
-			return unbuilt('expression.collection.object.properties', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('expression.collection.object.properties', value);
 	}
@@ -88830,7 +88827,7 @@ type expression_instantiation$308_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.instantiation']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -88909,7 +88906,7 @@ const expression_instantiation$308_typeArguments$item = (
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -88934,8 +88931,8 @@ const expression_instantiation$308_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -88944,7 +88941,7 @@ const expression_instantiation$308_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -89703,7 +89700,7 @@ type expression_instantiation$357_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.instantiation']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -89782,7 +89779,7 @@ const expression_instantiation$357_typeArguments$item = (
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -89807,8 +89804,8 @@ const expression_instantiation$357_typeArguments$item = (
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -89817,7 +89814,7 @@ const expression_instantiation$357_typeArguments$item = (
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.instantiation.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -91279,7 +91276,7 @@ type expression_parenthesized$418_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['expression.parenthesized']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -91356,7 +91353,7 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 			case 'symbol':
 				return b.typeAnnotation(44);
 			case 'this':
-				return b.typeAnnotation(509);
+				return b.typeAnnotation(505);
 			case 'unique symbol':
 				return b.typeAnnotation(125);
 			case 'unknown':
@@ -91381,8 +91378,8 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -91391,7 +91388,7 @@ const expression_parenthesized$418_type = (value: expression_parenthesized$418_t
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('expression.parenthesized.type', value);
+			return b.typeAnnotation(identifier$1(value));
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -102099,12 +102096,12 @@ const identifier_qualified$244_name = (value: identifier_qualified$244_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [505])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -102119,7 +102116,7 @@ type identifier_qualified$244_qualifier$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TypeScriptMap['nodes']['type.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
@@ -102170,12 +102167,12 @@ const identifier_qualified$319_name = (value: identifier_qualified$319_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [510])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -102190,7 +102187,7 @@ type identifier_qualified$319_qualifier$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TypeScriptMap['nodes']['type.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
@@ -102241,12 +102238,12 @@ const identifier_qualified$335_name = (value: identifier_qualified$335_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [109, 505])) return value;
+		if (seated(value, [1, 109])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -102261,7 +102258,7 @@ type identifier_qualified$335_qualifier$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TypeScriptMap['nodes']['type.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
@@ -102303,7 +102300,7 @@ type identifier_qualified$335_qualifier$kind$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TypeScriptMap['nodes']['type.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
@@ -102350,12 +102347,12 @@ const identifier_qualified$354_name = (value: identifier_qualified$354_name$Item
 		return unnumbered('identifier.qualified.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [109, 505])) return value;
+		if (seated(value, [1, 109])) return value;
 		return unseated('identifier.qualified.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('identifier.qualified.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('identifier.qualified.name', value);
 	}
@@ -102370,7 +102367,7 @@ type identifier_qualified$354_qualifier$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['identifier.qualified']['qualifier']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.import'>
 	| TypeScriptMap['nodes']['type.import']
 	| Unmapped<'typescript:type_query_subscript_expression'>;
@@ -103482,12 +103479,12 @@ const pattern_object$239_properties = (value: pattern_object$239_properties$Item
 		return unnumbered('pattern.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [241, 292, 295, 507])) return value;
+		if (seated(value, [1, 241, 292, 295])) return value;
 		return unseated('pattern.object.properties', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.object.properties', value);
+			return identifier$1(value);
 		case 'assignment':
 		case 'pattern.object.assignment':
 			return pattern_object_assignment$241(value);
@@ -103525,12 +103522,12 @@ const pattern_object_assignment$241_left = (value: pattern_object_assignment$241
 		return unnumbered('pattern.object.assignment.left', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [239, 243, 507])) return value;
+		if (seated(value, [1, 239, 243])) return value;
 		return unseated('pattern.object.assignment.left', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('pattern.object.assignment.left', value);
+			return identifier$1(value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$243(value);
@@ -104249,9 +104246,9 @@ const pattern_rest$292_pattern = (value: pattern_rest$292_pattern$Item) => {
 	}
 };
 type statement_block$211_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_block$211_label = (value: statement_block$211_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -104266,10 +104263,15 @@ const statement_block$211_label = (value: statement_block$211_label$Item) => {
 		return unnumbered('statement.block.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.block.label', value);
 	}
-	return unbuilt('statement.block.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.block.label', value);
+	}
 };
 type statement_block$211_statements$Item =
 	| ';'
@@ -105193,9 +105195,9 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 	}
 };
 type statement_break$222_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_break$222_label = (value: statement_break$222_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -105210,15 +105212,20 @@ const statement_break$222_label = (value: statement_break$222_label$Item) => {
 		return unnumbered('statement.break.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.break.label', value);
 	}
-	return unbuilt('statement.break.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.break.label', value);
+	}
 };
 type statement_continue$223_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_continue$223_label = (value: statement_continue$223_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -105233,10 +105240,15 @@ const statement_continue$223_label = (value: statement_continue$223_label$Item) 
 		return unnumbered('statement.continue.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.continue.label', value);
 	}
-	return unbuilt('statement.continue.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.continue.label', value);
+	}
 };
 type statement_export$421_value$Item =
 	| 'import.meta'
@@ -107045,7 +107057,7 @@ type statement_import_alias$318_value$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| PathInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['statement.import.alias']['value']['identifier.qualified'];
+	| TypeScriptMap['nodes']['identifier.qualified'];
 const statement_import_alias$318_value = (value: statement_import_alias$318_value$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -107996,9 +108008,9 @@ const statement_labeled$228_body = (value: statement_labeled$228_body$Item) => {
 	}
 };
 type statement_labeled$228_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_labeled$228_label = (value: statement_labeled$228_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -108013,10 +108025,15 @@ const statement_labeled$228_label = (value: statement_labeled$228_label$Item) =>
 		return unnumbered('statement.labeled.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.labeled.label', value);
 	}
-	return unbuilt('statement.labeled.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.labeled.label', value);
+	}
 };
 type statement_loop_counted$215_condition$Item =
 	| ';'
@@ -109994,9 +110011,9 @@ const statement_loop_counted$215_initializer = (value: statement_loop_counted$21
 	}
 };
 type statement_loop_counted$215_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_counted$215_label = (value: statement_loop_counted$215_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -110011,10 +110028,15 @@ const statement_loop_counted$215_label = (value: statement_loop_counted$215_labe
 		return unnumbered('statement.loop.counted.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.counted.label', value);
 	}
-	return unbuilt('statement.loop.counted.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.counted.label', value);
+	}
 };
 type statement_loop_counted$215_statements$item$Item =
 	| ';'
@@ -110961,9 +110983,9 @@ const statement_loop_do_while$219_condition = (value: statement_loop_do_while$21
 	return expression_parenthesized$418(value);
 };
 type statement_loop_do_while$219_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_do_while$219_label = (value: statement_loop_do_while$219_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -110978,10 +111000,15 @@ const statement_loop_do_while$219_label = (value: statement_loop_do_while$219_la
 		return unnumbered('statement.loop.do_while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.do_while.label', value);
 	}
-	return unbuilt('statement.loop.do_while.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.do_while.label', value);
+	}
 };
 type statement_loop_do_while$219_statements$item$Item =
 	| ';'
@@ -111923,9 +111950,9 @@ const statement_loop_for_each$216_header = (value: statement_loop_for_each$216_h
 	throw new Error('statement.loop.for_each.header takes no structure');
 };
 type statement_loop_for_each$216_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_for_each$216_label = (value: statement_loop_for_each$216_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -111940,10 +111967,15 @@ const statement_loop_for_each$216_label = (value: statement_loop_for_each$216_la
 		return unnumbered('statement.loop.for_each.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.for_each.label', value);
 	}
-	return unbuilt('statement.loop.for_each.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.for_each.label', value);
+	}
 };
 type statement_loop_for_each$216_statements$item$Item =
 	| ';'
@@ -112890,9 +112922,9 @@ const statement_loop_while$218_condition = (value: statement_loop_while$218_cond
 	return expression_parenthesized$418(value);
 };
 type statement_loop_while$218_label$Item =
-	| string
-	| PathInput<TypeScriptMap, 'identifier.label'>
-	| TypeScriptMap['nodes']['identifier.label'];
+	| Text<TypeScriptMap, 'identifier'>
+	| BuildInput<TypeScriptMap, 'identifier'>
+	| TypeScriptMap['nodes']['identifier'];
 const statement_loop_while$218_label = (value: statement_loop_while$218_label$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -112907,10 +112939,15 @@ const statement_loop_while$218_label = (value: statement_loop_while$218_label$It
 		return unnumbered('statement.loop.while.label', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [508])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('statement.loop.while.label', value);
 	}
-	return unbuilt('statement.loop.while.label', value);
+	switch (value.$path) {
+		case 'identifier':
+			return identifier$1(value);
+		default:
+			return unbuilt('statement.loop.while.label', value);
+	}
 };
 type statement_loop_while$218_statements$item$Item =
 	| ';'
@@ -116156,7 +116193,7 @@ type type_array$378_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.array']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -116218,7 +116255,7 @@ const type_array$378_type = (value: type_array$378_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -116243,8 +116280,8 @@ const type_array$378_type = (value: type_array$378_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
-					369, 378, 379, 381, 382, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					369, 378, 379, 381, 382, 505
 				]
 			)
 		)
@@ -116253,7 +116290,7 @@ const type_array$378_type = (value: type_array$378_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.array.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$319(value);
@@ -116331,7 +116368,7 @@ type type_conditional$350_alternative$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.conditional']['alternative']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -116408,7 +116445,7 @@ const type_conditional$350_alternative = (value: type_conditional$350_alternativ
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -116433,8 +116470,8 @@ const type_conditional$350_alternative = (value: type_conditional$350_alternativ
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -116443,7 +116480,7 @@ const type_conditional$350_alternative = (value: type_conditional$350_alternativ
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.alternative', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -116607,7 +116644,7 @@ type type_conditional$350_consequence$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.conditional']['consequence']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -116684,7 +116721,7 @@ const type_conditional$350_consequence = (value: type_conditional$350_consequenc
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -116709,8 +116746,8 @@ const type_conditional$350_consequence = (value: type_conditional$350_consequenc
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -116719,7 +116756,7 @@ const type_conditional$350_consequence = (value: type_conditional$350_consequenc
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.consequence', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -116883,7 +116920,7 @@ type type_conditional$350_left$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.conditional']['left']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -116960,7 +116997,7 @@ const type_conditional$350_left = (value: type_conditional$350_left$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -116985,8 +117022,8 @@ const type_conditional$350_left = (value: type_conditional$350_left$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -116995,7 +117032,7 @@ const type_conditional$350_left = (value: type_conditional$350_left$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.left', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -117159,7 +117196,7 @@ type type_conditional$350_right$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.conditional']['right']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -117236,7 +117273,7 @@ const type_conditional$350_right = (value: type_conditional$350_right$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -117261,8 +117298,8 @@ const type_conditional$350_right = (value: type_conditional$350_right$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -117271,7 +117308,7 @@ const type_conditional$350_right = (value: type_conditional$350_right$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.conditional.right', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -117412,7 +117449,7 @@ type type_generic$351_name$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| PathInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.generic']['name']['identifier.qualified'];
+	| TypeScriptMap['nodes']['identifier.qualified'];
 const type_generic$351_name = (value: type_generic$351_name$Item) => {
 	if (typeof value === 'string') {
 		if (
@@ -117427,12 +117464,12 @@ const type_generic$351_name = (value: type_generic$351_name$Item) => {
 		return unnumbered('type.generic.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [319, 510])) return value;
+		if (seated(value, [1, 319])) return value;
 		return unseated('type.generic.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.name', value);
+			return identifier$1(value);
 		case undefined:
 		case 'qualified':
 		case 'identifier.qualified':
@@ -117470,7 +117507,7 @@ type type_generic$351_typeArguments$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.generic']['typeArguments']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -117547,7 +117584,7 @@ const type_generic$351_typeArguments$item = (value: type_generic$351_typeArgumen
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -117572,8 +117609,8 @@ const type_generic$351_typeArguments$item = (value: type_generic$351_typeArgumen
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -117582,7 +117619,7 @@ const type_generic$351_typeArguments$item = (value: type_generic$351_typeArgumen
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.generic.typeArguments', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -117880,7 +117917,7 @@ type type_index_query$359_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.index_query']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -117942,7 +117979,7 @@ const type_index_query$359_type = (value: type_index_query$359_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -117967,8 +118004,8 @@ const type_index_query$359_type = (value: type_index_query$359_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
-					369, 378, 379, 381, 382, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					369, 378, 379, 381, 382, 505
 				]
 			)
 		)
@@ -117977,7 +118014,7 @@ const type_index_query$359_type = (value: type_index_query$359_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.index_query.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$319(value);
@@ -118044,12 +118081,12 @@ const type_infer$349_name = (value: type_infer$349_name$Item) => {
 		return unnumbered('type.infer.name', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [510])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('type.infer.name', value);
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.infer.name', value);
+			return identifier$1(value);
 		default:
 			return unbuilt('type.infer.name', value);
 	}
@@ -118083,7 +118120,7 @@ type type_infer$349_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.infer']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -118160,7 +118197,7 @@ const type_infer$349_type = (value: type_infer$349_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -118185,8 +118222,8 @@ const type_infer$349_type = (value: type_infer$349_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -118195,7 +118232,7 @@ const type_infer$349_type = (value: type_infer$349_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.infer.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -118359,7 +118396,7 @@ type type_intersection$382_left$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.intersection']['left']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -118436,7 +118473,7 @@ const type_intersection$382_left = (value: type_intersection$382_left$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -118461,8 +118498,8 @@ const type_intersection$382_left = (value: type_intersection$382_left$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -118471,7 +118508,7 @@ const type_intersection$382_left = (value: type_intersection$382_left$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.intersection.left', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -118635,7 +118672,7 @@ type type_intersection$382_right$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.intersection']['right']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -118712,7 +118749,7 @@ const type_intersection$382_right = (value: type_intersection$382_right$Item) =>
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -118737,8 +118774,8 @@ const type_intersection$382_right = (value: type_intersection$382_right$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -118747,7 +118784,7 @@ const type_intersection$382_right = (value: type_intersection$382_right$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.intersection.right', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -119068,7 +119105,7 @@ type type_lookup$360_indexType$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.lookup']['indexType']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -119145,7 +119182,7 @@ const type_lookup$360_indexType = (value: type_lookup$360_indexType$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -119170,8 +119207,8 @@ const type_lookup$360_indexType = (value: type_lookup$360_indexType$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -119180,7 +119217,7 @@ const type_lookup$360_indexType = (value: type_lookup$360_indexType$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.lookup.indexType', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -119344,7 +119381,7 @@ type type_lookup$360_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.lookup']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -119406,7 +119443,7 @@ const type_lookup$360_type = (value: type_lookup$360_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -119431,8 +119468,8 @@ const type_lookup$360_type = (value: type_lookup$360_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
-					369, 378, 379, 381, 382, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					369, 378, 379, 381, 382, 505
 				]
 			)
 		)
@@ -119441,7 +119478,7 @@ const type_lookup$360_type = (value: type_lookup$360_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.lookup.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$319(value);
@@ -119519,7 +119556,7 @@ type type_nullable$365_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.nullable']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -119581,7 +119618,7 @@ const type_nullable$365_type = (value: type_nullable$365_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -119606,8 +119643,8 @@ const type_nullable$365_type = (value: type_nullable$365_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
-					369, 378, 379, 381, 382, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 346, 348, 350, 351, 358, 359, 360, 362, 364, 365, 366, 367,
+					369, 378, 379, 381, 382, 505
 				]
 			)
 		)
@@ -119616,7 +119653,7 @@ const type_nullable$365_type = (value: type_nullable$365_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.nullable.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$319(value);
@@ -119917,7 +119954,7 @@ type type_optional$342_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.optional']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -119994,7 +120031,7 @@ const type_optional$342_type = (value: type_optional$342_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -120019,8 +120056,8 @@ const type_optional$342_type = (value: type_optional$342_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -120029,7 +120066,7 @@ const type_optional$342_type = (value: type_optional$342_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.optional.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -120193,7 +120230,7 @@ type type_parenthesized$366_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.parenthesized']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -120270,7 +120307,7 @@ const type_parenthesized$366_type = (value: type_parenthesized$366_type$Item) =>
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -120295,8 +120332,8 @@ const type_parenthesized$366_type = (value: type_parenthesized$366_type$Item) =>
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -120305,7 +120342,7 @@ const type_parenthesized$366_type = (value: type_parenthesized$366_type$Item) =>
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.parenthesized.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -120543,7 +120580,7 @@ type type_predicate$352_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.predicate']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -120620,7 +120657,7 @@ const type_predicate$352_type = (value: type_predicate$352_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -120645,8 +120682,8 @@ const type_predicate$352_type = (value: type_predicate$352_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -120655,7 +120692,7 @@ const type_predicate$352_type = (value: type_predicate$352_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.predicate.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -120915,7 +120952,7 @@ type type_readonly$380_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.readonly']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -120992,7 +121029,7 @@ const type_readonly$380_type = (value: type_readonly$380_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -121017,8 +121054,8 @@ const type_readonly$380_type = (value: type_readonly$380_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -121027,7 +121064,7 @@ const type_readonly$380_type = (value: type_readonly$380_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.readonly.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -121191,7 +121228,7 @@ type type_rest$343_type$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.rest']['type']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -121268,7 +121305,7 @@ const type_rest$343_type = (value: type_rest$343_type$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -121293,8 +121330,8 @@ const type_rest$343_type = (value: type_rest$343_type$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -121303,7 +121340,7 @@ const type_rest$343_type = (value: type_rest$343_type$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.rest.type', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -121505,7 +121542,7 @@ type type_tuple$379_tupleTypeMembers$item$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.tuple']['tupleTypeMembers']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -121587,7 +121624,7 @@ const type_tuple$379_tupleTypeMembers$item = (value: type_tuple$379_tupleTypeMem
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -121612,8 +121649,8 @@ const type_tuple$379_tupleTypeMembers$item = (value: type_tuple$379_tupleTypeMem
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 340, 341, 342, 343, 345, 346, 348, 349, 350,
-					351, 358, 359, 360, 362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 340, 341, 342, 343, 345, 346, 348, 349, 350,
+					351, 358, 359, 360, 362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -121628,7 +121665,7 @@ const type_tuple$379_tupleTypeMembers$item = (value: type_tuple$379_tupleTypeMem
 		case 'element.tuple.member.optional':
 			return element_tuple_member_optional$341(value);
 		case 'identifier':
-			return unbuilt('type.tuple.tupleTypeMembers', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -121797,7 +121834,7 @@ type type_union$381_left$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.union']['left']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -121874,7 +121911,7 @@ const type_union$381_left = (value: type_union$381_left$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -121899,8 +121936,8 @@ const type_union$381_left = (value: type_union$381_left$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -121909,7 +121946,7 @@ const type_union$381_left = (value: type_union$381_left$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.union.left', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -122073,7 +122110,7 @@ type type_union$381_right$Item =
 	| TypeScriptMap['nodes']['identifier']
 	| BuildInput<TypeScriptMap, 'identifier.qualified'>
 	| TailInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-	| TypeScriptMap['narrowings']['type.union']['right']['identifier.qualified']
+	| TypeScriptMap['nodes']['identifier.qualified']
 	| BuildInput<TypeScriptMap, 'type.array'>
 	| TailInput<TypeScriptMap, 'type.array', 'array'>
 	| TypeScriptMap['nodes']['type.array']
@@ -122150,7 +122187,7 @@ const type_union$381_right = (value: type_union$381_right$Item) => {
 			case 'symbol':
 				return 44;
 			case 'this':
-				return 509;
+				return 505;
 			case 'unique symbol':
 				return 125;
 			case 'unknown':
@@ -122175,8 +122212,8 @@ const type_union$381_right = (value: type_union$381_right$Item) => {
 			seated(
 				value,
 				[
-					40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
-					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 509, 510
+					1, 40, 41, 42, 43, 44, 46, 78, 125, 126, 127, 319, 335, 336, 339, 345, 346, 348, 349, 350, 351, 358, 359, 360,
+					362, 364, 365, 366, 367, 369, 378, 379, 380, 381, 382, 383, 505
 				]
 			)
 		)
@@ -122185,7 +122222,7 @@ const type_union$381_right = (value: type_union$381_right$Item) => {
 	}
 	switch (value.$path) {
 		case 'identifier':
-			return unbuilt('type.union.right', value);
+			return identifier$1(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			if (
@@ -124159,7 +124196,7 @@ const identifier$1 = (input: PathInput<TypeScriptMap, 'identifier'>): ReturnType
 };
 const identifier_qualified$244 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): SupertypeSurface<NestedIdentifier, BoundByKindId> => {
+): ReturnType<typeof b.qualifiedIdentifier> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
 	return b.qualifiedIdentifier({
@@ -124172,7 +124209,7 @@ const identifier_qualified$244 = (
 };
 const identifier_qualified$319 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): SupertypeSurface<NestedTypeIdentifier, BoundByKindId> => {
+): ReturnType<typeof b.qualifiedIdentifier> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
 	return b.qualifiedIdentifier({
@@ -125344,6 +125381,9 @@ const expression_update_increment = (input: PathInput<TypeScriptMap, 'expression
 const expression_yield = (input: PathInput<TypeScriptMap, 'expression.yield'>) => {
 	return expression_yield$237(input);
 };
+const identifier = (input: PathInput<TypeScriptMap, 'identifier'>) => {
+	return identifier$1(input);
+};
 const literal_boolean_false = (input: PathInput<TypeScriptMap, 'literal.boolean.false'>) => {
 	return literal_boolean_false$282(input);
 };
@@ -125681,6 +125721,7 @@ export const portableBuild = {
 		update: { decrement: expression_update_decrement, increment: expression_update_increment },
 		yield: expression_yield
 	},
+	identifier: identifier,
 	literal: {
 		boolean: { false: literal_boolean_false, true: literal_boolean_true },
 		null: Object.assign(literal_null, { undefined: literal_null_undefined }),

@@ -1,6 +1,5 @@
-# What the phase scripts (run-phase-profile.py, run-phase-time.py,
-# run-phase-flat.py) share: the trees named on their command line and the
-# unstripped copy of a tree's addon.
+# What the phase scripts (run-phase-profile.py, run-phase-flat.py) share: the
+# trees named on their command line and the unstripped copy of a tree's addon.
 import subprocess
 from pathlib import Path
 

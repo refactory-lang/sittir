@@ -346,11 +346,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expression",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"name": "expression"
 		},
 		{
 			"kind": "seam",
@@ -2281,6 +2277,10 @@
 	],
 	"format_expression": [
 		{
+			"kind": "seam",
+			"field": "interpolation_before"
+		},
+		{
 			"kind": "text",
 			"text": "{"
 		},
@@ -2353,6 +2353,10 @@
 		{
 			"kind": "text",
 			"text": "}"
+		},
+		{
+			"kind": "seam",
+			"field": "interpolation_after"
 		}
 	],
 	"format_specifier": [
@@ -3386,6 +3390,10 @@
 	],
 	"method_declaration": [
 		{
+			"kind": "seam",
+			"field": "function_definition_before"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
@@ -3488,6 +3496,10 @@
 		{
 			"kind": "slot",
 			"name": "body"
+		},
+		{
+			"kind": "seam",
+			"field": "function_definition_after"
 		}
 	],
 	"module": [

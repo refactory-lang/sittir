@@ -5,6 +5,7 @@
 import { createEngine } from '../../src/index.ts';
 import { getActiveBackend } from '../../../rust/src/backend.ts';
 import rust from '../../../rust/src/index.ts';
+import { functionItemOf, identifierOf } from './function-item.mts';
 
 const status = getActiveBackend();
 if (status.name !== 'native') throw new Error(`native backend unavailable: ${status.reason}`);
@@ -21,15 +22,14 @@ async function settle(target: number): Promise<void> {
 	}
 }
 
-type Named = { name(): unknown };
 const engine = await createEngine(rust, { nodeStorage: 'object' });
 const base = native.liveTreeCount();
 const report: Record<string, unknown> = {};
 
 // A built node around a parsed leaf: nothing else of the leaf's tree stays reachable.
 const held = (() => {
-	const leaf = (engine.parse('fn g() {}\n').statements()[0] as unknown as Named).name();
-	return engine.build.binaryExpression({ left: leaf as never, operator: '+', right: engine.build.identifier('y') });
+	const leaf = identifierOf(functionItemOf(engine.parse('fn g() {}\n')));
+	return engine.build.binaryExpression({ left: leaf, operator: '+', right: engine.build.identifier('y') });
 })();
 report.before = String(engine.render(held));
 await settle(base);
@@ -38,9 +38,8 @@ report.after = String(engine.render(held));
 
 // A spread copy of a parsed leaf holds the leaf's tree as the leaf did.
 const copied = (() => {
-	const leaf = (engine.parse('fn c() {}\n').statements()[0] as unknown as Named).name() as object;
-	const copy = { ...leaf };
-	return engine.build.binaryExpression({ left: copy as never, operator: '+', right: engine.build.identifier('y') });
+	const copy = { ...identifierOf(functionItemOf(engine.parse('fn c() {}\n'))) };
+	return engine.build.binaryExpression({ left: copy, operator: '+', right: engine.build.identifier('y') });
 })();
 await settle(base + 1);
 report.copyCount = native.liveTreeCount() - base;
@@ -50,7 +49,7 @@ report.afterCopy = String(engine.render(copied));
 // until it is turned into text.
 const handles: { pending?: { toString(): string } } = {};
 (() => {
-	handles.pending = engine.render(engine.parse('fn p() { a + b; }\n').statements()[0] as never);
+	handles.pending = engine.render(functionItemOf(engine.parse('fn p() { a + b; }\n')));
 })();
 await settle(base + 3);
 report.pendingCount = native.liveTreeCount() - base;

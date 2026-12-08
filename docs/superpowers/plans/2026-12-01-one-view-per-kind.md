@@ -2,15 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, object storage's members written once per kind, every parsed cell one word, as a built cell is, and a link record holding only what its node can't give back.
+**Goal:** A parsed node is the same view as a built one: no registry, equality by address through `$equals`, a built leaf that is plain data until it is placed, object storage's members written once per kind, every parsed cell one word, as a built cell is, and a link record holding only what its node can't give back, or gives back at more cost than the words that keep it.
 
-**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return its kind, text, `$render` and `$engine` only, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions. Task 5 makes every parsed cell one word: a child or a unit is the built cell's word, and a leaf names its row. Task 6 makes a link record name its node by its holder and packed site, and read its span from the holder.
+**Architecture:** Arena storage's record views are already a plain literal of the record's position and shared per-kind functions; what still sets a parsed view apart is the registry (`packages/common/src/identity.ts`), which Task 1 removes in both storages, with `$equals` in its place. Task 2 makes a leaf builder return its kind, text, `$render` and `$engine` only, with a view and its members made when the placed leaf is read; `$with` and `$trivia` stay objects. Task 3 moves object storage's wraps and builders from per-node closures to per-kind shared functions. Task 5 makes every parsed cell one word: a child or a unit is the built cell's word, and a leaf names its row. Task 6 makes a link record name its node by its holder and packed site, and keep its span, since recovering the span from the holder costs more than the two words that keep it.
 
 **Tech Stack:** TypeScript (ESM, `.ts` imports), Rust (`sittir-core`) and cargo for Task 5, the codegen emitters, vitest, `tsrs`, oxlint, the paired-refs CI run.
 
 **Spec:** `docs/superpowers/specs/2026-12-01-one-view-per-kind-design.md` (approved by the maintainer 2026-12-01). Task 5's spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell. Task 6 amends `docs/superpowers/specs/2026-11-06-arena-trees-from-records-design.md`, whose "The link record stays 8 words" the maintainer reopened on 2026-12-01.
 
-**Status:** Task 1 is #1342, open; Tasks 2–5 are not started. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), one branch per task cut from master after the previous task merges. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
+**Status:** Task 1 merged as #1342 (`512541614`), 2026-12-02. Tasks 2–4 merged as #1349 (`6712bf652`), 2026-12-06. Tasks 5 and 6 land together as #1351 on `perf/one-word-cell`: Task 5 is built and gated. Task 6 is built as the five-word link that keeps its span, which the user ruled 2026-12-06, and is gated, measured and reviewed. Executor: sittir-prototype, inline, in its one worktree (`scratchpad/wt-arena-crossing`), on one branch cut from master. The paused `perf/strong-wrapper-registry` branch (`76f45dea5`) is not merged; Task 1 takes from it the parts named below. Deleting that branch is the maintainer's call. Task 5 is the record dedup's first piece (the maintainer, 2026-12-01: fewer words per node first, then one source per fact). The rest of the dedup follows this plan, under its own spec written from what Task 5 measures.
 
 ## Global Constraints
 
@@ -20,17 +20,20 @@
 - Performance: no arena row of the paired-refs run slower than master's on any CI CPU; arena memory below object storage's on every row. Every review finding's fix names the path it touches and what it adds there; a success-path addition comes to brainstorm before it is taken.
 - Public API changes are API rows in the PR body, with before and after: `$equals`, `===` across routes no longer holding for parsed nodes, and an arena built child read through its root no longer `===` its builder's node (Task 1); a leaf builder's result having no `$trivia`, and trivia written only through a placed leaf (Task 2).
 - Hand-written source under `packages/common/src`, `packages/codegen/src`, `packages/tools/src` and `packages/types/src` carries no explanatory comments; each new or moved exported declaration gets its glossary entry in `docs/glossary/` in the same PR. A declaration reachable through the engine (`$equals`, a leaf builder's result) carries JSDoc with its usage contract.
-- No spec, plan, PR or task numbers in docs or comments; no new jargon. A `$`-prefixed key is public; a field the literal declares for a member's own use is a symbol key.
+- No spec, plan, PR or task numbers in docs or comments; no new jargon. A `$`-prefixed key is public, except a `$_`-prefixed one, which is the engine's: a caller reads it and never writes it (the user, 2026-12-06: "Declare it internal"). A field the literal declares for a member's own use is a symbol key.
 - Each PR: a Codex adversarial review under the end condition before it opens, opened unarmed with the Owner line, merged only on the maintainer's word.
 
 ## Tasks 2–6 land as one PR
 
 The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as one PR? This is taking too many iterations/review cycles".
-- **One branch, one PR.** sittir-prototype cuts it from master after #1342 merges and runs Tasks 2, 3, 4, 5 and 6 in that order. Each task is its own commits with its own targeted tests, red then green, each pushed so CI runs.
-- **The heavy gates run once, on the final head:** the three-way verification, the paired runs on the arm and x64 runners, the census and the ratchets. Codex then runs once, before the PR opens. A task's own "Codex, PR" step is that one run and that one PR. Brainstorm reviews the PR once, then puts the merge question.
-- **No step stops for a ruling before code.** Task 5's and Task 6's Step 1 findings and measurements go in the PR body, and the choices they leave open are made as each step says, then judged at the merge question. Public items are built without rows first and listed in the PR body, as #1227's were.
+
+**Split, 2026-12-02 (the maintainer: "PR Tasks 2–4 now").** Tasks 2–4 open as one PR now, with the rules below on its head, and Tasks 5–6 follow as a second PR under the same rules. Task 5 waited for the read's decided leaf kinds; they merged with alias identity (`87ef76c4d`, 2026-12-05), so Tasks 5–6 wait on no other plan. They still come after Task 4's commits, since Task 5 changes the `parsedLeaf` that Task 4 changes, and Task 6's core waits on Task 5. So their branch stacks on `perf/one-view-per-kind` once that branch has taken master (2026-12-05). Their PR's base is that branch, and the two merge top down. Task 6's read-only audit (items 1, 4, 5 and 6) is done and carries over.
+- **Two branches, two PRs.** Tasks 2–4 are on `perf/one-view-per-kind`, cut from master after Task 1 merged. Tasks 5–6 stack on it (the split above). sittir-prototype runs Tasks 2, 3, 4, 5 and 6 in that order. Each task is its own commits with its own targeted tests, red then green, each pushed so CI runs.
+- **The heavy gates run once on each PR's head:** the three-way verification, the paired runs on the arm and x64 runners, the census and the ratchets. Codex then runs once, before that PR opens. A task's own "Codex, PR" step is its PR's one run. Brainstorm reviews each PR once, then puts the merge question.
+- **No step stops for a ruling before code.** Task 5's and Task 6's Step 1 findings and measurements go in the PR body, and the choices they leave open are made as each step says, then judged at the merge question. Public items are built without rows first and listed in the PR body.
+- **First, the row Task 1 left open** (the maintainer, 2026-12-02: "Take it out of the merge question"). Regex's built non-ASCII first text read was slower than master on both runners at Task 1's final head: ×1.17 [1.12, 1.18] on arm and ×1.12 [1.01, 1.28] on x64, with A/A 0.97 and 0.99. Arena is still faster than object on that row (0.57 and 0.74), and object slowed ×1.18 on arm too. The row appeared when the harness began timing reads in functions of their own. A layout check ruled out a change of shape: the first read adds no property, and every leaf keeps its properties in-object. A repeat on the same head did not confirm it: ×1.21 [0.85, 1.31] on arm and ×1.10 [0.99, 1.54] on x64, with neither interval wholly above 1. The profile shows the same time under the timed read on arm in every version (320–324 µs a batch), and no collection in the timed window. Only the largest set, 8,580 leaves, leans. The unproven hypothesis is the Neoverse-N2's 1 MiB L2: at 128 B a view (136 B with the ruled `$equals` slot) that set straddles it. Task 2 turns half that set into plain frozen literals, so the row is measured again on Task 2's head and on each PR's head under the gate. If it is worse there, and the cause is the `$equals` slot's size, that is a question for the maintainer, since the slot is ruled.
 - **What still stops the work:** a stop condition a task names, a failed gate, or an arena row slower than master's on any CI CPU. Prototype reports it to brainstorm with its cases and numbers, and nothing is reverted to pass a gate.
-- **Two master gaps are measured on the final head, not fixed here:** arena's first leaf text read against object's, and python's pipeline after the GC against object's, each on the arm and x64 runners. The fix is the next PR (the arena plan's order).
+- **Three master gaps are measured on each PR's head, not fixed here:** arena's first leaf text read against object's, python's pipeline after the GC against object's, and arena's parsed acquire against object's, which Task 5's one-word cell widened (§ Task 5, its gate's ruling), each on the arm and x64 runners. The fix is the next PR from master (the arena plan's order); the acquire gap joins it by the maintainer's ruling at Task 5's gate, 2026-12-06 ("Planned trade; fix from master next").
 - **Prototype reports to brainstorm only at a stop or when the PR is ready.**
 
 ## Review Focus
@@ -46,7 +49,7 @@ The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as 
 9. A `MISSING` unit inside a list, for example rust `fn f( {`: its kind comes from its row. The parity fixtures' `with_errors` cover it.
 10. A leaf at row 1, sharing its holder's own node: its kind and span come from the holder's side record `AT`. Test: Task 5, Step 2 (the shared fixture `cell-forms.json` holds one).
 11. A linked leaf the parser shows as an alias, or whose kind was restamped: its `$type` and render are as today. Test: Task 6, Step 2 (`a_linked_alias_or_restamped_leaf_keeps_its_type`).
-12. A link to content with no record of its own, which shares its holder's own row: its span comes from the holder. Test: Task 6, Step 2 (`a_link_to_content_with_no_record_reads_its_holders_span`).
+12. A link to content with no record of its own, which shares its holder's own row: the span the link keeps is the one its holder gives for that content. Test: Task 6, Step 2 (`a_link_to_content_with_no_record_reads_its_holders_span`).
 13. One parsed leaf placed in two built holders, then one released: the other still renders, and every count balances. Test: Task 6, Step 2 (`placing_and_releasing_one_leaf_twice_keeps_its_counts`).
 14. A linked leaf kept after its original root is released: it renders from the holder its link holds. Test: Task 6, Step 2 (`a_linked_leaf_outlives_its_roots_release`).
 15. A comment written beside a linked leaf, or a replaced range over its source: both render as today. Test: Task 6, Step 2 (`trivia_and_a_replacement_range_render_at_a_linked_leaf`).
@@ -72,7 +75,7 @@ The maintainer, 2026-12-01: "Can prototype take up the next tasks altogether as 
 - Produces: `export function nodeEquals(this: object, other: unknown): boolean` in `packages/common/src/equals.ts`. True when `other` is a node of the same engine at the same address: in arena storage its `NodeId` (a record's address, or a leaf's holder, item and word); in object storage a parsed node's tree, row and `$type`, and a built node's own object (a `$with` draft is built). It reads no record and allocates nothing.
 - Produces: `readonly $equals: (other: unknown) => boolean` on every node surface type in `node-surface.ts`.
 
-- [ ] **Step 1: Write the tests, both storages (option values `'object'` and `'arena'`), in `packages/rust/tests/identity.test.ts`, and the alias case in `packages/typescript/tests/alias-envelope-identity.test.ts`**
+- [x] **Step 1: Write the tests, both storages (option values `'object'` and `'arena'`), in `packages/rust/tests/identity.test.ts`, and the alias case in `packages/typescript/tests/alias-envelope-identity.test.ts`**
 
 ```ts
 it('a query result and an accessor read of one node are $equals, not necessarily ===', () => {
@@ -95,24 +98,24 @@ it('QueryView.includes finds a node reached by another route', ...);            
 it('$query on a built node is undefined and engine.query refuses it as today', ...);
 ```
 
-- [ ] **Step 2: Run them to verify which fail**
+- [x] **Step 2: Run them to verify which fail**
 
 Run: `pnpm exec vitest run packages/rust/tests/identity.test.ts packages/typescript/tests/alias-envelope-identity.test.ts packages/common/tests/identity.test.ts`
 Expected: FAIL with `$equals is not a function` for every `$equals` test. The never-released, release-refusal, `$errors` and `$query` tests pass already: they are guards.
 
-- [ ] **Step 3: Census of the tests that assert `===` across routes**
+- [x] **Step 3: Census of the tests that assert `===` across routes**
 
 Search (Infigraph `search`, `regex=true`) the identity tests: `packages/{rust,python,typescript}/tests/*identity*.test.ts` (including `built-holder-identity`, `coordinate-engine-identity`, `tree-identity-and-verbatim`, each grammar's `leaf-alias-read-identity`, python's `accessor-identity`), `packages/tools/tests/cross-grammar-coordinate-identity.test.ts`, and `packages/common/tests/`. List each `toBe` that compares two routes to one node, or a built child against its builder's node in arena storage, and change it to `$equals`; a comparison within one route keeps `toBe`. Cite the spec's rulings in the commit message, since this reverses the typed-reader ruling that identity is `===`.
 
-- [ ] **Step 4: Find each arena leaf view's address fields**
+- [x] **Step 4: Find each arena leaf view's address fields**
 
 For `parsedLeaf` and `linkedLeaf` views, name the own fields that give the leaf's holder, item and word, so `nodeEquals` reads them without a record read. If a view lacks one, report it before adding a field: that is a per-leaf memory cost.
 
-- [ ] **Step 5: Implement and regenerate**
+- [x] **Step 5: Implement and regenerate**
 
 Remove every call to `wrapRegistered`, `registered` and `register`, and delete `identity.ts`. Nothing seeds a holder's cache at build. Carry `releaseHandle`'s `$cache` clear. Add `nodeEquals` and name it in every literal the emitters write. Run: `pnpm run regen:all`.
 
-- [ ] **Step 6: Run the tests and the gates**
+- [x] **Step 6: Run the tests and the gates**
 
 Expected: PASS; validation rows and rendered bytes unchanged.
 
@@ -120,7 +123,9 @@ Expected: PASS; validation rows and rendered bytes unchanged.
 
 Add two rows, reported and not gated: a tree parsed and held unread, and the never-released probe (every corpus file parsed and read, dropped without release, retained after a forced collection, both storages). Run the paired-refs run against master. Report every arena ÷ object ratio with its CPU, and object storage's query cost (a query result is now a native read the registry used to skip).
 
-- [ ] **Step 8: Commit, Codex, PR**
+The `$equals` slot's retained memory, 13.736 → 13.980 MiB for 32,000 built roots in arena storage on both runners (8 B on every view literal), is a ruled trade-off (the spec's Ruled trade-offs): the PR body reports it, and it is not gated. Object storage's query cost is reported and not gated. The run is repeated once the built-text phase runs in its own worker; the after-GC row and typescript's built-text read must then come back clean on both runners.
+
+- [x] **Step 8: Commit, Codex, PR**
 
 ```bash
 git commit -m "feat(identity): a parsed node is held by its holder like a built one; \$equals compares addresses"
@@ -140,7 +145,7 @@ The PR body carries the API rows, Step 3's census, Step 4's fields and the paire
 - Consumes: Task 1's `nodeEquals` (a leaf literal has no address and is never `$equals` a view).
 - Produces: a leaf builder's result with `$type`, `$text`, `$render` and `$engine` only, frozen; nothing reads a leaf's sites.
 
-- [ ] **Step 1: Write the failing tests, both storages**
+- [x] **Step 1: Write the failing tests, both storages**
 
 ```ts
 it('a leaf builder returns only $type, $text, $render and $engine, frozen', () => {
@@ -153,16 +158,16 @@ it('trivia written through a leaf read from one holder stays at that site', ...)
 it('a builder places a leaf literal as it places the text', ...);                    // awaitExpression(id) renders as awaitExpression('futures')
 ```
 
-- [ ] **Step 2: Run them to verify they fail**
+- [x] **Step 2: Run them to verify they fail**
 
 Run: `pnpm exec vitest run packages/rust/tests/plain-leaves.test.ts`
 Expected: FAIL: the builder's result has `$trivia` and a site list.
 
-- [ ] **Step 3: Census of the tests and call sites that write trivia on a built leaf before placement, or rely on a write reaching every placement**
+- [x] **Step 3: Census of the tests and call sites that write trivia on a built leaf before placement, or rely on a write reaching every placement**
 
 List each by file. Each is rewritten to write through the placed leaf, read from its holder. Cite the spec's rulings 4 and 5 in the commit message.
 
-- [ ] **Step 4: Implement and regenerate**
+- [x] **Step 4: Implement and regenerate**
 
 Run: `pnpm run regen:all`.
 
@@ -189,7 +194,7 @@ The PR body carries the API rows: a leaf builder's result has `$text`, `$render`
 - Consumes: Task 1's `nodeEquals`; Task 2's plain leaf literals.
 - Produces: for each kind, one set of member functions shared by its object wrap and its object builder.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 ```ts
 it('a parsed and a built node of one kind name the same member functions', () => {
@@ -203,12 +208,12 @@ it('a parsed and a built node of one kind name the same member functions', () =>
 
 `MEMBER_KEYS` is the kind's accessors, `$render`, `toString`, `$engine`, `$equals`, `$with` and `$trivia`. `$query` and `$snapshot` are left out, since they are `undefined` on a built node.
 
-- [ ] **Step 2: Run it to verify it fails**
+- [x] **Step 2: Run it to verify it fails**
 
 Run: `pnpm exec vitest run packages/rust/tests/one-member-set.test.ts`
 Expected: FAIL for `'object'`: each member is a different function object. `'arena'` passes already.
 
-- [ ] **Step 3: Implement and regenerate**
+- [x] **Step 3: Implement and regenerate**
 
 Run: `pnpm run regen:all`.
 
@@ -241,8 +246,8 @@ This task owns what an arena view does once what it names is gone (the maintaine
 **Interfaces:**
 - Produces: one bit of each record header, above the kind, flag and layout fields, meaning released. The kind readers never return it.
 
-- [ ] **Step 1: Find the bit, and check the `$words` premise.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Confirm that every arena view, parsed and built, carries its chunk's words object (`RecordHandle.$words` is typed `ChunkWords | undefined`), and that a reused chunk number gets a new one. Stop and report if any of these fails. If the `$words` premise fails, cost a generation per chunk for the maintainer before any code.
-- [ ] **Step 2: Write the failing tests, arena storage, with a second tree holding the chunk live**
+- [x] **Step 1: Find the bit, and check the `$words` premise.** Name the free bit in the built header (above kind, flag and layout codes) and in the parsed header (above `PARSED_KIND_BITS`), and what the parsed header's upper bits hold today. Confirm that nothing reuses a released record's words inside a live chunk. Confirm that every arena view, parsed and built, carries its chunk's words object (`RecordHandle.$words` is typed `ChunkWords | undefined`), and that a reused chunk number gets a new one. Stop and report if any of these fails. If the `$words` premise fails, cost a generation per chunk for the maintainer before any code.
+- [x] **Step 2: Write the failing tests, arena storage, with a second tree holding the chunk live**
 
 ```ts
 it('a child accessor of a released root refuses', ...);          // fn.body() after root[Symbol.dispose]()
@@ -253,16 +258,16 @@ it('a view kept past its chunk\'s free refuses', ...);              // the last 
 it('a stale view is not $equals the record at its reused address', ...); // how to force the reuse is the builder's call
 ```
 
-- [ ] **Step 3: Run them to verify they fail** (`fn.body()` and `$text()` answer today).
-- [ ] **Step 4: Implement and regenerate** (`pnpm run regen:all`).
+- [x] **Step 3: Run them to verify they fail** (`fn.body()` and `$text()` answer today).
+- [x] **Step 4: Implement and regenerate** (`pnpm run regen:all`).
 - [ ] **Step 5: Gates, `cargo test` for the release, and the paired-refs run.** The per-accessor cost (one header-word load, the flag load, a mask and a branch) is reported per arena row against master; any row slower on any CPU stops for brainstorm.
 - [ ] **Step 6: Commit, Codex, PR.**
 
 ### Task 5: A parsed cell is one word
 
-**Status:** planned 2026-12-01, not started. It lands in the one PR for Tasks 2–6, after Task 4's commits, since both change `record-view.ts`'s `parsedLeaf`.
+**Status:** built in #1351 (`f0c9efaf3`, and `72453628f` for the template decode ceiling of 39 the user granted), gated on ARM64 at `72453628f`, 2026-12-06. Its slower parsed acquire (×1.14–1.22) and Rust edit (×1.027) the user ruled a planned trade, 2026-12-06; the widened arena-over-object acquire gap continues as work from master.
 
-Its spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell, that spec's stage two ("Two stages, rows first", 2026-11-17); stage one is the token-rows plan (`docs/superpowers/plans/2026-11-17-read-without-fixed-token-rows.md`), merged as #1227. `PARITY` and `CENSUS` below are the commands that plan's File map defines. The maintainer, 2026-12-01, choosing it as the record dedup's first piece: fewer words per node first, then one source per fact. The rest of the dedup is specified after this lands and is measured.
+Its spec is `docs/superpowers/specs/2026-11-17-read-without-fixed-token-rows-design.md` § The one-word parsed cell, that spec's stage two ("Two stages, rows first", 2026-11-17); stage one is the token-rows plan (`docs/superpowers/plans/2026-11-17-read-without-fixed-token-rows.md`), merged at `d4d9caeae`. `PARITY` and `CENSUS` below are the commands that plan's File map defines. The maintainer, 2026-12-01, choosing it as the record dedup's first piece: fewer words per node first, then one source per fact. The rest of the dedup is specified after this lands and is measured.
 
 **The cell word.** The low two bits of every parsed cell name its form. A child or a unit is the built cell's word, bit for bit ("it would be whatever matches built nodes"), so `Cell::decode_built` and `decodeBuiltCell` read it. A parsed cell never marks changed edges, so the two bits a built cell keeps for them are free.
 
@@ -280,6 +285,11 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 - Captured text is `[len << 2 | 3, start]`: a start keeps all 32 bits, and the length takes 30.
 - A row and a record address each take 30 bits, as a built cell's address does (`CellWord::of`). A larger one is refused by name when the read writes it, as a row past its field is today (`CellShape::pack`).
 
+**Ruled by the maintainer at the gate, 2026-12-06 ("Planned trade; fix from master next"):**
+- Arena's parsed acquire, ×1.14–1.22 over master's arena on every grammar (paired run 47596845162, ARM64 Neoverse-N2), is a planned trade for what the one-word cell saves: deep-read words down 18 to 21%, and unread arena memory down 12 to 17%.
+- Rust's edit, ×1.027 [1.005, 1.042] on the same run, is ruled with it ("Rule it with acquire").
+- The arena-over-object acquire gap it widens is the next PR's work from master, with the other master gaps (§ Tasks 2–6 land as one PR).
+
 **Files:**
 - Modify `rust/crates/sittir-core/src/arena/cell.rs`: `Cell::encode_parsed`, `Cell::decode_parsed`, `CellShape::{pack, unpack, payload_start}`, `parsed_tag`, `PARSED_FORMS`, `parsed_record`, `parsed_cell_walk`; and the shared fixture `arena/cell-forms.json`.
 - Modify the callers of `Cell::decode_parsed` and `Cell::encode_parsed` (Infigraph, master `0874ccef3`): `arena/hydrate.rs` (`Hydration::cell`, `Hydration::list`), `arena/run_nodes.rs` (`Walk::holds_unit`, `Walk::listed_into`, `Walk::slot_edge`), `arena/view.rs` (`RecordCtx::slot_cell`, `RecordCtx::item_cell`), `arena/site.rs` (`parsed_cell`, `visit_row_sites`).
@@ -294,14 +304,14 @@ A slot that can hold captured text is two words. Every other slot, and every lis
 - `parsedWidth(forms)` is 2 for a slot whose forms hold text, else 1.
 - No public item changes. If `CellFormat` (`cellFormatOf`) changes shape, Step 1 names it; it is not reachable through `createEngine` (not checked).
 
-- [ ] **Step 1: Measure, and choose.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then put in the PR body:
+- [x] **Step 1: Measure, and choose.** The census (`read_census.rs` and `analyze.mjs`, kept) gains four columns per grammar and corpus: the largest row, the largest record address, the longest captured string, and the leaf and `MISSING` unit cells whose kind differs from their row's (name which kind the cell holds: `NodeFacts::kind` or `display()`). `CENSUS` on every census corpus, then put in the PR body:
   - each bound against its 30 bits, with the grammar's kind bits beside it;
   - the kind column, which must be 0 everywhere;
   - per call site above, whether it already holds the holder's run, and the work each read adds: a child's header word, a leaf's side-record `RUN` word and row words, and in JavaScript whether `parsedLeaf` reads its span eagerly (its coordinate's `$span`) or only for `$text`;
   - how a leaf cell names its row: by its arena address, as a built cell names its entry, so the row is read without the holder's side record and its `RUN` word; or by the word it starts at in the holder's run plus 2, as today. Keep the word in the holder's run, as the arena spec rules. Measure the arena address beside it, and name each reader that needs the holder-relative number (a link record's row, a `NodeId`, the census), for the maintainer to weigh at the merge question.
 
   A bound a corpus exceeds, or a kind that differs, stops the task. Otherwise the decoder's interface is prototype's choice, with each read it adds in the PR body, and the work goes on.
-- [ ] **Step 2: Write the failing tests.**
+- [x] **Step 2: Write the failing tests.**
   - `cell-forms.json`'s parsed section is rewritten in the new words. It gains the arena those words name: a record's header, and a holder whose side record's run holds a row. It holds one entry of each form: absent (`0`), child (`at << 2`), unit (`kind << 2`), blank arm (`BLANK_UNIT << 2`), leaf at row 1, leaf at row `r` (`r << 2 | 1`), `MISSING` unit (`r << 2 | 2`), and text (`[len << 2 | 3, start]`). Both `every_parsed_form_is_written_and_read_as_the_shared_fixture_holds_it` and `record-cell.test.ts` read it, and each asserts the decoded `Cell` and the re-encoded words.
   - `a_parsed_child_or_unit_cell_is_the_built_cell`: each child and unit entry's word equals `CellWord::of(at, ChangedEdges::default())` or `CellWord::unit(kind)`, and `Cell::decode_built` of it equals `Cell::decode_parsed` of it.
   - `a_parsed_child_naming_an_error_record_is_refused`: a child cell naming a record whose header kind is `ERROR` or blank decodes to `Err`, as `parsed_record` refuses it today.
@@ -309,10 +319,10 @@ A slot that can hold captured text is two words. Every other slot, and every lis
   - `captured_text_keeps_its_start_whole`: a span of length 3 starting at `u32::MAX - 4` round-trips.
   - `one_word_cell.rs`, `every_parsed_cell_is_one_word`: over `read_fixtures`, every record's slot widths are 1, or 2 for a slot whose forms hold text, and every list run's item width is 1.
   - Tests that pin three-word cells change by design: `a_value_its_slot_does_not_hold_is_refused` ("a node takes three words") and `a_list_reads_its_run_of_item_cells_back` (width 3). Each is shown to pin the old width before its expectation changes (working standard 4).
-- [ ] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::cell`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test one_word_cell`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL, since cells are three words and a tagged slot opens with a word of its own.
-- [ ] **Step 4: Implement** the ruled form: the encoder, both decoders, the callers, `parsedWidth`, then regenerate.
-- [ ] **Step 5: Run and commit.** Run Step 3's commands, then `PARITY`. Expected: PASS, with no stage-one parity expectation changed. Commit: `feat(core): a parsed cell is one word`.
-- [ ] **Step 6: Run the gates** once on the final head, as token-rows plan Task 10 Step 5 lists them, each result reported as numbers:
+- [x] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::cell`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test one_word_cell`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL, since cells are three words and a tagged slot opens with a word of its own.
+- [x] **Step 4: Implement** the ruled form: the encoder, both decoders, the callers, `parsedWidth`, then regenerate.
+- [x] **Step 5: Run and commit.** Run Step 3's commands, then `PARITY`. Expected: PASS, with no stage-one parity expectation changed. Commit: `feat(core): a parsed cell is one word`.
+- [x] **Step 6: Run the gates** once on its PR's head, as token-rows plan Task 10 Step 5 lists them, each result reported as numbers:
   - the three-way verification (working standard 5): every validation row unchanged;
   - read words, from `CENSUS` on every corpus as a share of today beside the spec's "stage two" column, each row's lowest in bold. Expected: at or under that column, plus each read's own side record as token-rows plan Task 10's Status measured it;
   - ratchets: the `deep_read_words` pins lowered to the new counts, and the lock-free census at or under its ceilings;
@@ -320,11 +330,11 @@ A slot that can hold captured text is two words. Every other slot, and every lis
   - for the record-dedup spec: per grammar, the number of kinds whose parsed slot offsets equal their built ones (`recordLayoutOf`'s `word` and `built`), in the PR body.
 
   A failed gate stops the task and is reported with its numbers. Nothing is reverted to pass a gate.
-- [ ] **Step 7: Mark the plan.** Tick this task and set its Status line and the plan's.
+- [x] **Step 7: Mark the plan.** Tick this task and set its Status line and the plan's.
 
 ### Task 6: A link record holds only what its node can't give back
 
-**Status:** planned 2026-12-01, not started. It lands in the one PR for Tasks 2–6, after Task 5's commits: a compact link recovers its span through the parsed-cell decode that Task 5 changes.
+**Status:** built in #1351 (`85e47d629`) as the five-word link the maintainer ruled, 2026-12-06. Codex's findings are fixed there (`85ae7259a`), with the site split by shift and mask, which brings linked acquire to master's or under. Its gates pass with every validation row unchanged, and paired runs 47653166604 and 47674655844 measured it. The user ruled, 2026-12-06, that the Rust long-list render (about +1%, the same reads per item as master, cause not found) and Rust parsed query (above master in two of four runs) are part of the one-word-cell trade, and continue as work from master.
 
 The maintainer, 2026-12-01, on a brief from Codex, reopens the arena spec's "The link record stays 8 words". The ownership and identity rulings around the link stay. The maintainer placed the task here, made sittir-prototype its executor, and named the `$set` spec (`docs/superpowers/specs/2026-11-26-set-in-place-design.md`, Proposed) as the text-reference work to reconcile with.
 
@@ -338,10 +348,21 @@ The maintainer, 2026-12-01, on a brief from Codex, reopens the arena spec's "The
 
 | link | words | what it stops storing |
 |---|---|---|
-| three words (preferred) | `[kind \| LINK, holder, packed site]` | the side word, the empty word, the slot word and item apart, and the span |
+| three words | `[kind \| LINK, holder, packed site]` | the side word, the empty word, the slot word and item apart, and the span |
 | four words | `[kind \| LINK, 0, holder, packed site]` | the same, but keeps the side word the record header has |
+| five words (ruled) | `[kind \| LINK, holder, packed site, start, end]` | the side word, the empty word, and the slot word and item apart |
 
 The four-word link is taken only for a correctness, speed or implementation advantage Step 1 shows. No field stays to keep an old offset.
+
+**Ruled by the maintainer, 2026-12-06 ("5 words, span kept").** The link is `[kind | LINK, holder, packed site, start, end]`, in place of the three words Step 1 set as its default. The rule that a link keeps a span only when the target can't give it back gains one stated exception: a link keeps a span the target gives back when recovering it costs more than the two words that keep it. Prototype measured where the span comes from, local macOS arm:
+
+| the span | what it costs |
+|---|---|
+| recovered at decode | render preparation 50 chunk lookups a built record, against its ceiling of 27 (`PREPARE_LOOKUPS_A_BUILT_RECORD`); linked acquire ×1.13–1.23 |
+| recovered at first text | first text ×2.36–2.67; reread ×1.22–1.29 |
+| kept in the link | **every row at head's speed** |
+
+Step 6's theory is then five words: 20 bytes, not 32, or 24, not 36, with its cell, before allocation overhead.
 
 **Rulings that stay:**
 - Parsed and built records share one arena and one address space.
@@ -367,11 +388,11 @@ The four-word link is taken only for a correctness, speed or implementation adva
 - Step 1 lists every other reader, writer, validator and release path it finds, generated code included.
 
 **Interfaces:**
-- Consumes: `NodeId::{packed_site, of_packed, site, address}` (`types.rs`), and Task 5's `Cell::decode_parsed`, through which a link recovers its span from its holder's cell at its site.
-- Produces: `LINK_WORDS` at the ruled width. `Cell::ReadLeaf` keeps its fields (`kind`, `at`, `name`, `span`, `changed`). Its `span` is read from the holder, and so is its `kind` where Step 1 shows the target gives it back.
+- Consumes: `NodeId::{packed_site, of_packed, site, address}` (`types.rs`), and Task 5's `Cell::decode_parsed` only where a link reads its kind from its holder's cell at its site. A link keeps its span, so it recovers none.
+- Produces: `LINK_WORDS` at the ruled five words, and the JavaScript constant with it. `Cell::ReadLeaf` keeps its fields (`kind`, `at`, `name`, `span`, `changed`). Its `span` is the link's own `start` and `end`; its `kind` is read from the holder where Step 1 shows the target gives it back.
 - Public items: Step 1 says whether the addon's `LINK_RECORD_WORDS` export counts as public. It is in the native typings, not reachable through `createEngine` (not checked).
 
-- [ ] **Step 1: Audit, and choose.** Put in the PR body:
+- [x] **Step 1: Audit, and choose.** Put in the PR body:
   1. every reader, writer, validator and release path of a link record, Rust and TypeScript, generated code included, each by file and symbol;
   2. whether a stored span ever differs from the one recovered through the link's `NodeId`. Check aliases, restamped kinds, envelope content that shares its holder's own row, zero-width nodes and captured text, on every parity fixture and census corpus;
   3. whether the header's kind is always the target's. Where it differs (an alias's display kind, a restamped kind), say what the link must keep so a node's `$type` stays as it is;
@@ -381,21 +402,21 @@ The four-word link is taken only for a correctness, speed or implementation adva
   7. the comparison of the three-word link, the four-word link and any text-reference alternative, measured where it can be, with a recommendation;
   8. the arena spec amendment, as text, replacing "The link record stays 8 words" and the engine-dylib spec's three mentions.
 
-  A span or kind the target can't give back stays in the link, and the PR body names each case. The link is three words unless the audit shows a correctness, speed or implementation reason for four. Brainstorm commits the spec amendment to master once the maintainer rules on it at the merge question.
-- [ ] **Step 2: Write the failing tests.**
+  A span or kind the target can't give back stays in the link, and the PR body names each case. The link is the five words ruled above, which keep the span the target gives back. Brainstorm commits the spec amendment to master once the maintainer rules on it at the merge question.
+- [x] **Step 2: Write the failing tests.**
   - Codec parity: `cell-forms.json`'s link entry in the ruled words, read by both `every_built_form_is_decoded_as_the_shared_fixture_holds_it` and `record-cell.test.ts`.
   - The width: `a_link_record_takes_eight_words` becomes `a_link_record_takes_<n>_words`, asserting `LINK_WORDS` and the JavaScript constant.
   - `a_linked_alias_or_restamped_leaf_keeps_its_type`: `$type` and the render as today.
-  - `a_link_to_content_with_no_record_reads_its_holders_span`.
-  - `a_link_recovers_the_span_it_stored`: on every fixture, the span recovered through each link equals the span today's link stores. Run it first against master's links, which still store it.
+  - `a_link_to_content_with_no_record_keeps_its_holders_span`, written only if a parsed node takes the JavaScript writer's link with no site: none of the paired corpora's 10,976 parsed records does (Step 1, item 3).
+  - `a_link_keeps_the_kind_and_span_its_holder_gives`: on every fixture, each link gives back the kind, span and name it was written with, and they are its holder's cell's.
   - `a_linked_leaf_outlives_its_roots_release`, and `placing_and_releasing_one_leaf_twice_keeps_its_counts`.
   - `trivia_and_a_replacement_range_render_at_a_linked_leaf`.
   - `a_wide_list_of_linked_leaves_renders_in_linear_run_decodes`: reversed, and interleaved from two sources, as token-rows plan Task 10's `a_rebuilt_list_renders_in_linear_run_decodes` counts.
   - `a_malformed_link_or_a_link_to_a_released_address_is_refused`, naming what it refuses.
-- [ ] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test arena_tree_lifetime`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL on the width and the decoders.
-- [ ] **Step 4: Implement** the ruled link in the writers, both decoders and release.
-- [ ] **Step 5: Run and commit.** Run Step 3's commands and the storage-parity and render-validation suites. Expected: PASS. Commit: `feat(core): a link record holds only what its node can't give back`.
-- [ ] **Step 6: Gates and measurements.** Run the Global Constraints' gates, then measure against master, each as numbers, keeping theoretical savings apart from measured ones. The theory: a three-word link takes 12 bytes, not 32, or 16, not 36, with its cell, before allocation overhead.
+- [x] **Step 3: Run them.** Run `cargo test -p sittir-core --no-default-features --features arena arena::`, then `cargo test -p sittir-parity-tests --no-default-features --features arena --test arena_tree_lifetime`, then `pnpm vitest run packages/rust/tests/record-cell.test.ts`. Expected: FAIL on the width and the decoders.
+- [x] **Step 4: Implement** the ruled link in the writers, both decoders and release.
+- [x] **Step 5: Run and commit.** Run Step 3's commands and the storage-parity and render-validation suites. Expected: PASS. Commit: `feat(core): a link record holds only what its node can't give back`.
+- [x] **Step 6: Gates and measurements.** Run the Global Constraints' gates, then measure against master, each as numbers, keeping theoretical savings apart from measured ones. The theory: a three-word link takes 12 bytes, not 32, or 16, not 36, with its cell, before allocation overhead.
   - link words, and allocation overhead per link;
   - total arena memory on the paired run's edit workloads;
   - construction, render and release time;
@@ -403,4 +424,4 @@ The four-word link is taken only for a correctness, speed or implementation adva
   - wide rebuilt lists.
 
   An arena row slower than master's on any CI CPU stops for brainstorm.
-- [ ] **Step 7: Commit, Codex, PR.** The PR body lists the limitations that remain.
+- [x] **Step 7: Commit, Codex, PR.** The PR body lists the limitations that remain.

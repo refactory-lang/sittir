@@ -1,50 +1,89 @@
 import { describe, expect, it } from 'vitest';
 import { grammarPackage } from '../../grammars.ts';
-import { compileGrammar } from '../compile.ts';
-import { linkAliasStorages } from '../alias-envelopes.ts';
-import type { AssembledNode } from '../model/node-map.ts';
-import type { LinkedRefineForm } from '../types.ts';
+import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
+import { loadPackageIdTables } from '../generated-metadata.ts';
+import { buildNodeModel } from '../../emitters/node-model.ts';
+import { resolvedModelNodes } from '../../bindings/input.ts';
+import { aliasEnvelopeStorages } from '../alias-envelopes.ts';
+import { CHOICE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { AssembledAlias, aliasesByStorage, storageNodeOf } from '../model/node-map.ts';
 
-const { nodeMap } = await compileGrammar({ package: grammarPackage('typescript') });
-const display = nodeMap.nodes.get('interface_body')!;
-const storage = nodeMap.nodes.get('object_type')!;
-const forms = nodeMap.refineForms!;
+const generatedIdTables = await loadPackageIdTables(grammarPackage('typescript'));
+const { nodeMap } = await compileSurfaced({ package: grammarPackage('typescript'), generatedIdTables });
 
-const copyOf = <T extends object>(node: T, patch: Partial<T> = {}): T =>
-	Object.defineProperties(
-		Object.assign(Object.create(Object.getPrototypeOf(node)) as T, node),
-		Object.fromEntries(Object.entries(patch).map(([key, value]) => [key, { value }]))
-	);
-const pair = (shown: AssembledNode): ReadonlyMap<string, AssembledNode> =>
-	new Map([
-		[shown.kind, shown],
-		[storage.kind, copyOf(storage)]
-	]);
-const formsWith = (own: readonly LinkedRefineForm[] | undefined): ReadonlyMap<string, readonly LinkedRefineForm[]> => {
-	const table = new Map(forms);
-	if (own === undefined) table.delete(display.kind);
-	else table.set(display.kind, own);
-	return table;
-};
+describe('an alias over a visible kind is an AssembledAlias', () => {
+	const alias = nodeMap.nodes.get('interface_body')!;
+	const storage = nodeMap.nodes.get('object_type')!;
 
-describe("a flat alias display is checked against its storage after the copy", () => {
-	it("links a display whose slots and forms are its storage's", () => {
-		expect(forms.get(display.kind)?.map((form) => form.name)).toEqual(['curly', 'flow']);
-		expect(() => linkAliasStorages(pair(copyOf(display)), forms)).not.toThrow();
+	it('has model type alias and finds its storage node by type id', () => {
+		expect(alias).toBeInstanceOf(AssembledAlias);
+		expect(alias.modelType).toBe('alias');
+		if (alias.modelType !== 'alias') return;
+		expect(alias.storageNode).toBe(storage);
+		expect(alias.storageTypeId).toBe(storage.kindId);
+		expect(storageNodeOf(alias)).toBe(storage);
+		expect(aliasesByStorage(nodeMap).get(storage.kindId!)).toContain(alias);
 	});
 
-	it('refuses a display whose slots differ from its storage', () => {
-		expect(() => linkAliasStorages(pair(copyOf(display, { slots: display.slots.slice(1) })), forms)).toThrow(
-			"alias envelope 'interface_body': its slots"
-		);
+	it('keeps its own kind, kind id, names and rule annotations, and no shape', () => {
+		expect(alias.kind).toBe('interface_body');
+		expect(alias.kindId).not.toBe(storage.kindId);
+		expect(alias.typeName).not.toBe(storage.typeName);
+		expect(alias.annotations).toBe(nodeMap.normalizedRules!['interface_body']!.annotations);
+		for (const storageFact of ['slots', 'ruleMetadata', 'foldsFixedWord', 'delimited']) expect(storageFact in alias).toBe(false);
+		expect(Object.getPrototypeOf(alias)).toBe(AssembledAlias.prototype);
 	});
 
-	it('refuses a display whose form selects other text than its storage', () => {
-		const broken = forms.get(display.kind)!.map((form) => (form.name === 'curly' ? { ...form, selections: { ...form.selections, 'opening:': '{|' } } : form));
-		expect(() => linkAliasStorages(pair(copyOf(display)), formsWith(broken))).toThrow("alias envelope 'interface_body': its forms");
+	it('has no node for a display of the word, and makes this_type an alias of this', () => {
+		const identifier = nodeMap.nodes.get('identifier')!;
+		for (const kind of ['type_identifier', 'property_identifier', 'statement_identifier', 'shorthand_property_identifier', 'shorthand_property_identifier_pattern'])
+			expect(nodeMap.nodes.has(kind)).toBe(false);
+		expect(identifier.modelType).toBe('pattern');
+		expect(storageNodeOf(nodeMap.nodes.get('this_type')!)).toBe(nodeMap.nodes.get('this'));
+	});
+});
+
+describe('the lazy storage node', () => {
+	const identity = nodeMap.nodes.get('interface_body')!;
+
+	it('looks its storage up on first read and keeps it', () => {
+		const table = new Map(nodeMap.nodeByKindId);
+		const alias = new AssembledAlias(identity as never, nodeMap.nodes.get('object_type')!.kindId!, table);
+		const first = alias.storageNode;
+		table.clear();
+		expect(alias.storageNode).toBe(first);
 	});
 
-	it("refuses a display without its storage's forms", () => {
-		expect(() => linkAliasStorages(pair(copyOf(display)), formsWith(undefined))).toThrow("alias envelope 'interface_body': its forms");
+	it('throws alias-storage-missing when no node has its storage kind id', () => {
+		const alias = new AssembledAlias(identity as never, -1, new Map());
+		expect(() => alias.storageNode).toThrow(/alias-storage-missing|no node has its storage kind id -1/);
+	});
+});
+
+describe('an alias in the node model', () => {
+	const model = buildNodeModel(nodeMap, generatedIdTables);
+
+	it('writes its own builder route, and resolves with it over its storage', () => {
+		const entry = model.nodes.find((node) => node.kind === 'interface_body')!;
+		expect(entry).toMatchObject({ modelType: 'alias', aliasStorage: 'object_type', builderPath: ['interfaceBody'] });
+		const resolved = resolvedModelNodes(model.nodes as never) as readonly { kind: string; builderPath?: readonly string[]; builderPathAlternates?: unknown }[];
+		const body = resolved.find((node) => node.kind === 'interface_body')!;
+		expect(body.builderPath).toEqual(['interfaceBody']);
+		expect(body.builderPathAlternates).toBeUndefined();
+		expect((body as { aliasStorage?: string }).aliasStorage).toBe('object_type');
+		expect(resolved.find((node) => node.kind === 'object_type')!.builderPathAlternates).toEqual([['primaryType', 'object']]);
+	});
+});
+
+describe('the storages of an alias envelope', () => {
+	const rules = { label: { type: CHOICE, members: [{ type: SYMBOL, name: 'word' }, { type: SYMBOL, name: 'keyword' }] } };
+	const kindEntries = [{ kind: '_label', id: 3, alias: true }, { kind: 'word', id: 1 }, { kind: 'keyword', id: 2 }];
+
+	it('reports none for a display of the word, which has no kind of its own to store', () => {
+		expect(aliasEnvelopeStorages(rules as never, kindEntries as never, 'word').size).toBe(0);
+	});
+
+	it('refuses several storages that do not include the word', () => {
+		expect(() => aliasEnvelopeStorages(rules as never, kindEntries as never, null)).toThrow(/alias envelope 'label' has 2 storages/);
 	});
 });

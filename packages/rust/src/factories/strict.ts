@@ -269,11 +269,8 @@ export {
 	buildParametersElementsReceiverGroup,
 	buildSelfModule,
 	buildQualifiedIdentifier,
-	buildTypeIdentifier,
-	buildFieldIdentifier,
 	buildCrateVisibilityModifier,
 	buildClosureParameter,
-	buildShorthandFieldIdentifier,
 	buildMethodDeclaration,
 	buildSignatureMethodDeclaration
 } from './raw.js';

@@ -1,21 +1,14 @@
 import { diagnosePredicted } from '../../../__tests__/helpers/linked.ts';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { compileGrammar } from '../../compile.ts';
+import { compileSurfaced } from '../../../__tests__/helpers/compile-surfaced.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { grammarPackage } from '../../../grammars.ts';
-import { AbstractAssembledCompound } from '../node-map.ts';
-import {
-	defaultTriviaForm,
-	lexicalExtrasRun,
-	lineBreakTerminated,
-	lineTerminated,
-	triviaKinds,
-	whitespaceTrivia,
-	whitespaceTriviaKinds
-} from '../trivia.ts';
+import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
+import { lexicalExtrasRun, lineBreakTerminated, lineTerminated, triviaKinds, whitespaceTrivia, whitespaceTriviaKinds } from '../trivia.ts';
 import { assertWhitespaceAdmitted } from '../../assemble.ts';
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import type { NodeMap } from '../../types.ts';
+import { defaultTriviaForm } from '../../../emitters/surface/trivia.ts';
 
 const nodeMaps = new Map<string, Promise<NodeMap>>();
 
@@ -23,7 +16,7 @@ function nodeMapOf(grammar: string): Promise<NodeMap> {
 	let nodeMap = nodeMaps.get(grammar);
 	if (nodeMap === undefined) {
 		nodeMap = loadGeneratedIdTables(grammar).then(
-			async (generatedIdTables) => (await compileGrammar({ package: grammarPackage(grammar), generatedIdTables })).nodeMap
+			async (generatedIdTables) => (await compileSurfaced({ package: grammarPackage(grammar), generatedIdTables })).nodeMap
 		);
 		nodeMaps.set(grammar, nodeMap);
 	}
@@ -34,7 +27,8 @@ beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm'].map(nodeMapO
 
 function innerGapsOf(nodeMap: NodeMap, kind: string): unknown {
 	const node = nodeMap.nodes.get(kind);
-	return node instanceof AbstractAssembledCompound ? node.innerGaps : undefined;
+	const storage = node === undefined ? undefined : storageNodeOf(node);
+	return storage instanceof AbstractAssembledCompound ? storage.innerGaps : undefined;
 }
 
 describe('trivia model facts', () => {
@@ -187,8 +181,12 @@ describe('trivia model facts', () => {
 
 	it('reads how a kind starts through the same edge walk as how it ends', async () => {
 		const rust = await nodeMapOf('rust');
-		expect(rust.nodes.get('line_comment_doc_inner')?.leadingTerminals).toEqual([{ symbol: 'inner_line_doc_comment_marker' }]);
-		expect(rust.nodes.get('line_comment_extra_slashes')?.leadingTerminals).toEqual([{ pattern: '\\/\\/' }]);
+		const leadingOf = (kind: string) => {
+			const node = rust.nodes.get(kind);
+			return node === undefined ? undefined : storageNodeOf(node).leadingTerminals;
+		};
+		expect(leadingOf('line_comment_doc_inner')).toEqual([{ symbol: 'inner_line_doc_comment_marker' }]);
+		expect(leadingOf('line_comment_extra_slashes')).toEqual([{ pattern: '\\/\\/' }]);
 	});
 
 	it('reads a symbol whitespace extra through the rule it names', async () => {

@@ -84,7 +84,6 @@ export const buildRegex = dispatched(() => backend().buildRegex);
 export const buildRegexPattern = dispatched(() => backend().buildRegexPattern);
 export const buildRegexFlags = dispatched(() => backend().buildRegexFlags);
 export const buildIdentifier = dispatched(() => backend().buildIdentifier);
-export const buildIdentifierUnreserved = dispatched(() => backend().buildIdentifierUnreserved);
 export const buildPrivatePropertyIdentifier = dispatched(() => backend().buildPrivatePropertyIdentifier);
 export const buildThis = O.buildThis;
 export const buildSuper = O.buildSuper;
@@ -308,15 +307,7 @@ export const buildFormalParametersElementsReceiverGroup = dispatched(
 );
 export const buildTernaryQmark = dispatched(() => backend().buildTernaryQmark);
 export const buildErrorRecovery = dispatched(() => backend().buildErrorRecovery);
-export const buildStatementIdentifier = dispatched(() => backend().buildStatementIdentifier);
-export const buildShorthandPropertyIdentifier = dispatched(() => backend().buildShorthandPropertyIdentifier);
-export const buildShorthandPropertyIdentifierPattern = dispatched(
-	() => backend().buildShorthandPropertyIdentifierPattern
-);
 export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
-export const buildPropertyIdentifierContent = dispatched(() => backend().buildPropertyIdentifierContent);
-export const buildPropertyIdentifier = dispatched(() => backend().buildPropertyIdentifier);
-export const buildTypeIdentifier = dispatched(() => backend().buildTypeIdentifier);
 export const buildInterfaceBody = dispatched(() => backend().buildInterfaceBody);
 export const buildInterfaceBodyCurly = dispatched(() => backend().buildInterfaceBodyCurly);
 export const buildInterfaceBodyFlow = dispatched(() => backend().buildInterfaceBodyFlow);
@@ -595,12 +586,7 @@ export const _factoryMap = {
 	formal_parameters_elements_receiver_group: buildFormalParametersElementsReceiverGroup,
 	_ternary_qmark: buildTernaryQmark,
 	__error_recovery: buildErrorRecovery,
-	statement_identifier: buildStatementIdentifier,
-	shorthand_property_identifier: buildShorthandPropertyIdentifier,
-	shorthand_property_identifier_pattern: buildShorthandPropertyIdentifierPattern,
 	qualified_identifier: buildQualifiedIdentifier,
-	property_identifier: buildPropertyIdentifier,
-	type_identifier: buildTypeIdentifier,
 	interface_body: buildInterfaceBody,
 	this_type: buildThisType
 } as const;

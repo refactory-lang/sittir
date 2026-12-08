@@ -5,6 +5,8 @@ import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts
 import type { SeamOrigin } from '../../types/rule.ts';
 import { DELIMITER_LABEL, SEPARATOR_LABEL, VARIANT_LABEL } from '../../dsl/primitives/spacing.ts';
 import {
+	storageNodeOf,
+	layoutNodeOf,
 	AbstractAssembledCompound,
 	AssembledList,
 	AssembledSupertype,
@@ -13,7 +15,6 @@ import {
 	isNodeRef,
 	isRequired,
 	isTerminalValue,
-	layoutNodeOf,
 	storageKindOfRef,
 	type AssembledNode,
 	type NodeOrTerminal
@@ -106,16 +107,18 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 	const out: SitePreference[] = [];
 	const candidates: SiteCandidate[] = [];
 	for (const [kind, node] of ownLayouts(config.nodeMap)) {
-		if (!(node instanceof AbstractAssembledCompound)) continue;
-		for (const slot of node.slots) {
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
+		for (const slot of nodeStorage.slots) {
 			if (slot.name === undefined) continue;
 			const candidate = choiceCandidate(kind, slot, config);
 			if (candidate) candidates.push(candidate);
 		}
 	}
 	for (const [kind, node] of ownLayouts(config.nodeMap)) {
-		if (!(node instanceof AssembledSupertype)) continue;
-		const candidate = variantChoiceCandidate(kind, node, config);
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledSupertype)) continue;
+		const candidate = variantChoiceCandidate(kind, nodeStorage, config);
 		if (candidate) candidates.push(candidate);
 	}
 	if (config.renderRules !== undefined) {
@@ -141,18 +144,20 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 		}
 	}
 	for (const [kind, node] of ownLayouts(config.nodeMap)) {
-		if (!(node instanceof AssembledList)) continue;
-		const slot = node.slots[0]?.name;
-		const members = delimiterMembersFor(node);
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledList)) continue;
+		const slot = nodeStorage.slots[0]?.name;
+		const members = delimiterMembersFor(nodeStorage);
 		if (slot === undefined || members.length === 0) continue;
 		const address = `${slot}_${DELIMITER_LABEL}`;
 		out.push({ kind, slot, address, label: DELIMITER_LABEL, arms: members.map((value) => ({ value })), defaultArm: 'Delimiter.None', source: 'delimiter' });
 	}
 	for (const [kind, node] of ownLayouts(config.nodeMap)) {
-		if (!(node instanceof AssembledList) || node.separatorRule === undefined) continue;
-		const slot = node.slots[0]?.name;
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledList) || nodeStorage.separatorRule === undefined) continue;
+		const slot = nodeStorage.slots[0]?.name;
 		if (slot === undefined) continue;
-		const arms = separatorArmKinds(node, config);
+		const arms = separatorArmKinds(nodeStorage, config);
 		const address = `${slot}_${SEPARATOR_LABEL}`;
 		out.push({
 			kind,
@@ -170,12 +175,13 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 function stampResolvedDefaults(sites: readonly SitePreference[], nodeMap: NodeMap): void {
 	for (const site of sites) {
 		const node = nodeMap.nodes.get(site.kind);
-		if (node instanceof AssembledList) {
-			if (site.source === 'delimiter') node.resolvedDelimiterArm = site.defaultArm;
-			else if (site.source === 'separator') node.resolvedSeparatorArm = site.defaultArm;
+		const nodeStorage = storageNodeOf(node);
+		if (nodeStorage instanceof AssembledList) {
+			if (site.source === 'delimiter') nodeStorage.resolvedDelimiterArm = site.defaultArm;
+			else if (site.source === 'separator') nodeStorage.resolvedSeparatorArm = site.defaultArm;
 		}
-		if (site.source !== 'choice' || !(node instanceof AbstractAssembledCompound)) continue;
-		const slot = node.slots.find((candidate) => candidate.name === site.slot);
+		if (site.source !== 'choice' || !(nodeStorage instanceof AbstractAssembledCompound)) continue;
+		const slot = nodeStorage.slots.find((candidate) => candidate.name === site.slot);
 		if (slot !== undefined) slot.optionDefaultArm = site.defaultArm;
 	}
 }
@@ -229,12 +235,12 @@ function withDeclaredArms(
 }
 
 function registerSlot(nodeMap: NodeMap, site: SiteCandidate, arm: string, mode: 'spelling' | 'choice'): void {
-	const node = nodeMap.nodes.get(site.kind);
-	if (node instanceof AssembledSupertype) {
-		node.optionDefaultArm = arm;
+	const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
+	if (nodeStorage instanceof AssembledSupertype) {
+		nodeStorage.optionDefaultArm = arm;
 		return;
 	}
-	const slot = node instanceof AbstractAssembledCompound ? node.slots.find((candidate) => candidate.name === site.slot) : undefined;
+	const slot = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.slots.find((candidate) => candidate.name === site.slot) : undefined;
 	if (slot === undefined) return;
 	slot.optionDefaultArm = arm;
 	slot.optionDefaultKind = site.arms.find((candidate) => candidate.value === arm)?.kind;

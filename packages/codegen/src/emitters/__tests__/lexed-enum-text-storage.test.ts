@@ -1,12 +1,13 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { CHOICE, FIELD, OPTIONAL, PATTERN, SEQ, STRING } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
-import { AssembledBranch, AssembledKeyword, AssembledLexedPattern } from '../../compiler/model/node-map.ts';
+import { AssembledBranch, AssembledKeyword, AssembledLexedPattern, storageNodeOf } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { computeFieldStorageInfo, isTextEnum, resolveFieldStorageInfo } from '../shared.ts';
+
 import { interiorEnumArms, interiorOf } from '../interior.ts';
+import { computeFieldStorageInfo, isTextEnum, resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 
 const suffixRule = {
 	type: OPTIONAL,
@@ -31,7 +32,7 @@ describe('an enum slot inside a lexed compound is text', () => {
 		const nodeMap = withGeneratedIdTables((kindEntries) => nodeMapWith(true, kindEntries)).nodeMap;
 		computeFieldStorageInfo(nodeMap);
 		const owner = nodeMap.nodes.get('integer_literal')!;
-		const suffix = owner.slots.find((s) => s.name === 'suffix')!;
+		const suffix = storageNodeOf(owner).slots.find((s) => s.name === 'suffix')!;
 		const info = resolveFieldStorageInfo(suffix, nodeMap);
 		expect(info.kind).toBe('verbatim');
 		expect(info.texts).toEqual(['u8', 'i8']);
@@ -42,7 +43,7 @@ describe('an enum slot inside a lexed compound is text', () => {
 	it('the same slot on a compound that is not lexed keeps its enum storage', () => {
 		const nodeMap = withGeneratedIdTables((kindEntries) => nodeMapWith(false, kindEntries)).nodeMap;
 		computeFieldStorageInfo(nodeMap);
-		const suffix = nodeMap.nodes.get('integer_literal')!.slots.find((s) => s.name === 'suffix')!;
+		const suffix = storageNodeOf(nodeMap.nodes.get('integer_literal')!).slots.find((s) => s.name === 'suffix')!;
 		expect(isTextEnum(resolveFieldStorageInfo(suffix, nodeMap))).toBe(false);
 	});
 

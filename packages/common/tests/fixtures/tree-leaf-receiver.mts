@@ -13,7 +13,8 @@ const treeId = Math.floor((leaf.$handle ?? leaf.$parentHandle ?? leaf.$treeHandl
 const own = Array.from({ length: treeId + 1 }, () => engine.parse('fn zzzzzz() {}\n'));
 try {
 	const built = engine.build.binaryExpression({
-		left: leaf as never,
+		// @ts-expect-error read data is no node: the builder must refuse it
+		left: leaf,
 		operator: '+',
 		right: engine.build.identifier('y')
 	});

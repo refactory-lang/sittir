@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { isCoordinate } from '@sittir/common/utils';
 import rust from '../src/index.ts';
-import { heldCoordinate } from './constructions.mts';
+import { asNode, heldCoordinate } from './constructions.mts';
 
 type Node = Record<string, unknown> & { readonly $type: number; $render(): string };
 
@@ -27,7 +27,7 @@ describe('a built list over the coordinates a lazy caller holds', () => {
 	it.each([
 		{ list: 'ParametersElements', build: 'parametersElements', source: 'fn f(#[a] x: u8, y: u16) {}\n' },
 		{ list: 'FieldInitializerListElements', build: 'fieldInitializerListElements', source: 'fn f() { S { a: 1, b }; }\n' }
-	])('$list holds the nodes its items() hydrates', async ({ list, build, source }) => {
+	])('$list reads by index the nodes its items() hydrate, $equals', async ({ list, build, source }) => {
 		const rs = await createEngine(rust, { nodeStorage: 'object' });
 		const kinds = rs.kinds as unknown as Record<string, number>;
 		const parsed = find(rs.parse(source, { depth: Infinity }), kinds[list]!);
@@ -38,7 +38,7 @@ describe('a built list over the coordinates a lazy caller holds', () => {
 		expect(indexed.some(isCoordinate)).toBe(false);
 		expect(indexed.map(fingerprint)).toEqual([...(parsed as unknown as Iterable<unknown>)].map(fingerprint));
 		const items = (built.items as () => readonly Node[])();
-		expect(indexed.every((item, at) => item === items[at] || item === (items[at]!.content as (() => unknown) | undefined)?.call(items[at]))).toBe(true);
+		expect(indexed.every((item, at) => asNode(item).$equals(items[at]) || asNode(item).$equals((items[at]!.content as (() => unknown) | undefined)?.call(items[at])))).toBe(true);
 	});
 });
 

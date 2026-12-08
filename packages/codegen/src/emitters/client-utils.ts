@@ -1,13 +1,15 @@
 import type { QuerySlotEntry, StructureRow } from '@sittir/types';
 import type { NodeMap } from '../compiler/types.ts';
 import { innerRegions, whitespaceTrivia, type WhitespaceTrivia } from '../compiler/model/trivia.ts';
-import { compareOrdinal, keywordPresenceStorage, wireRoutesOf, type WireRoutes } from './shared.ts';
-import { AssembledSupertype, spelledReadOf, storageKeyOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { wireRoutesOf, type WireRoutes } from './shared.ts';
+import { AssembledSupertype, spelledReadOf, storageKeyOf, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { grammarTypeMapName } from './engine.ts';
 import { nodeSlotNumbers } from './render-module.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { layoutTriviaKindIds, listKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
+import { keywordPresenceStorage } from '../compiler/model/field-storage.ts';
 
 export interface EmitClientUtilsConfig {
 	grammar: string;
@@ -83,11 +85,12 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 	const rows = new Map<number, readonly QuerySlotEntry[]>();
 	const collector = new EmitCollector('');
 	for (const node of nodeMap.nodes.values()) {
-		if (node.kindId === undefined || node.slots.length === 0) continue;
+		const nodeStorage = storageNodeOf(node);
+		if (node.kindId === undefined || nodeStorage.slots.length === 0) continue;
 		const kindId = node.kindId;
 		collector.guard(() => {
 			const numbers = nodeSlotNumbers(node, nodeMap);
-			const row = node.slots.map((slot): QuerySlotEntry => {
+			const row = nodeStorage.slots.map((slot): QuerySlotEntry => {
 				if (slot.propertyName === RECORDER_FLAG_KEY)
 					throw emitShapeFailure({
 						code: 'reserved-slot-name',
@@ -133,7 +136,8 @@ export function resolveTriviaTypeNames(triviaKinds: readonly string[], nodeMap: 
 	const covered = new Set(
 		triviaKinds.flatMap((kind) => {
 			const node = nodeMap.nodes.get(kind);
-			return node instanceof AssembledSupertype ? node.subtypeNames : [];
+			const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
+			return nodeStorage instanceof AssembledSupertype ? nodeStorage.subtypeNames : [];
 		})
 	);
 	const names = triviaKinds.flatMap((kind) => {

@@ -1,12 +1,13 @@
 import type { NodeMap } from './types.ts';
 import {
+	storageNodeOf,
 	kindsOf,
 	isMultiple,
 	AssembledSupertype,
 	type AssembledNode,
 	type AssembledNonterminal
 } from './model/node-map.ts';
-import { classifySlot, buildSupertypeNodeSet } from '../emitters/node-common.ts';
+import { classifySlot, buildSupertypeNodeSet } from './model/slot-kinds.ts';
 
 export interface SCCAnalysis {
 	readonly sccId: ReadonlyMap<string, number>;
@@ -56,13 +57,6 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 
 	const supertypeMap = buildSupertypeNodeSet(nodeMap);
 
-	const kindOfTypeName = new Map<string, string>();
-	for (const [kind, node] of nodeMap.nodes) {
-		if (node instanceof AssembledSupertype) {
-			kindOfTypeName.set(node.typeName, kind);
-		}
-	}
-
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!adjacency.has(kind)) adjacency.set(kind, new Set());
 
@@ -71,8 +65,9 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 			addEdge(node.foldedInto.kind, kind);
 		}
 
-		if (node instanceof AssembledSupertype) {
-			const supertype = node as AssembledSupertype;
+		const nodeStorage = storageNodeOf(node);
+		if (nodeStorage instanceof AssembledSupertype) {
+			const supertype = nodeStorage;
 			for (const subKind of supertype.subtypeNames) {
 				addEdge(kind, subKind);
 			}
@@ -88,12 +83,7 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 				continue;
 			}
 			if (cls.tag === 'supertype') {
-				const supertypeKind = kindOfTypeName.get(cls.supertypeName);
-				if (supertypeKind !== undefined) {
-					addEdge(kind, supertypeKind);
-				} else {
-					for (const k of slotKinds) addEdge(kind, k);
-				}
+				addEdge(kind, cls.supertypeKind);
 				continue;
 			}
 			for (const k of slotKinds) addEdge(kind, k);
@@ -104,7 +94,7 @@ function buildSingularAdjacency(nodeMap: NodeMap): Map<string, Set<string>> {
 }
 
 function structuralSingularSlots(node: AssembledNode): readonly AssembledNonterminal[] {
-	return node.slots.filter((slot) => !isMultiple(slot));
+	return storageNodeOf(node).slots.filter((slot) => !isMultiple(slot));
 }
 
 function tarjanSCC(adjacency: ReadonlyMap<string, ReadonlySet<string>>): {

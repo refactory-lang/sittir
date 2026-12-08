@@ -147,7 +147,7 @@ export type ReadIdentity = (node: TSNode) => number;
 const grammarIdentity: ReadIdentity = (node) => node.grammarId;
 
 export function readIdentityOf(model: Pick<LoadedNodeModel, 'relaxes' | 'folds'>): ReadIdentity {
-	return (node) => (model.relaxes(node.grammarId, node.typeId) || model.folds.has(node.type) ? node.typeId : node.grammarId);
+	return (node) => (model.relaxes(node) || model.folds.has(node.type) ? node.typeId : node.grammarId);
 }
 
 const isTarget = (node: TSNode, target: string | number, identity: ReadIdentity): boolean =>

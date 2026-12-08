@@ -7342,7 +7342,7 @@
                                     "_quote": "\""
                                   }
                                 },
-                                "_value": 71
+                                "_value": 69
                               }
                             ]
                           }
@@ -7520,7 +7520,7 @@
                                 "_quote": "\""
                               }
                             },
-                            "_value": 71
+                            "_value": 69
                           }
                         ]
                       }
@@ -7712,7 +7712,7 @@
                               "_quote": "\""
                             }
                           },
-                          "_value": 71
+                          "_value": 69
                         }
                       ]
                     }
@@ -7896,7 +7896,7 @@
                           "_quote": "\""
                         }
                       },
-                      "_value": 71
+                      "_value": 69
                     }
                   ]
                 }
@@ -8070,7 +8070,7 @@
                         "_quote": "\""
                       }
                     },
-                    "_value": 71
+                    "_value": 69
                   }
                 ]
               }
@@ -8238,7 +8238,7 @@
                       "_quote": "\""
                     }
                   },
-                  "_value": 71
+                  "_value": 69
                 }
               ]
             }
@@ -8392,7 +8392,7 @@
                     "_quote": "\""
                   }
                 },
-                "_value": 71
+                "_value": 69
               }
             ]
           }
@@ -8638,7 +8638,7 @@
                 "_quote": "\""
               }
             },
-            "_value": 71
+            "_value": 69
           }
         ]
       }
@@ -8690,7 +8690,7 @@
               "_quote": "\""
             }
           },
-          "_value": 71
+          "_value": 69
         }
       ]
     },
@@ -8737,7 +8737,7 @@
           "_quote": "\""
         }
       },
-      "_value": 71
+      "_value": 69
     },
     "kind": "render",
     "pattern": "pair",
@@ -8753,581 +8753,6 @@
     "sourceIn": "\"__builtins__\" : None",
     "wrappedOffset": 6,
     "wrappedText": "_ = ({\"__builtins__\": None for a, b in items})"
-  },
-  {
-    "expectedOutput": "\nasync = 4\nawait = 5\nprint async, await\n",
-    "grammar": "python",
-    "input": {
-      "$errors": [],
-      "$type": 133,
-      "_statements": [
-        {
-          "$type": 135,
-          "_statements": {
-            "$type": 265,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 147,
-                "_content": {
-                  "$type": 302,
-                  "_name": {
-                    "$text": "async",
-                    "$type": 1
-                  },
-                  "_value": {
-                    "$text": "4",
-                    "$type": 100
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "$type": 135,
-          "_statements": {
-            "$type": 265,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 147,
-                "_content": {
-                  "$type": 302,
-                  "_name": {
-                    "$text": "await",
-                    "$type": 1
-                  },
-                  "_value": {
-                    "$text": "5",
-                    "$type": 100
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "$type": 135,
-          "_statements": {
-            "$type": 265,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 144,
-                "_content": {
-                  "$type": 288,
-                  "_arguments": {
-                    "$type": 285,
-                    "_delimiter": 0,
-                    "_item": [
-                      {
-                        "$text": "async",
-                        "$type": 1
-                      },
-                      {
-                        "$text": "await",
-                        "$type": 1
-                      }
-                    ]
-                  }
-                }
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "module",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))) (newline)))",
-    "expectedSourceOut": "\nasync = 4\nawait = 5\nprint async, await\n",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "module",
-    "sourceIn": "\nasync = 4\nawait = 5\nprint async, await\n",
-    "wrappedOffset": 0,
-    "wrappedText": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "expectedOutput": "async = 4\n",
-    "grammar": "python",
-    "input": {
-      "$type": 135,
-      "_statements": {
-        "$type": 265,
-        "_delimiter": 0,
-        "_item": [
-          {
-            "$type": 147,
-            "_content": {
-              "$type": 302,
-              "_name": {
-                "$text": "async",
-                "$type": 1
-              },
-              "_value": {
-                "$text": "4",
-                "$type": 100
-              }
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "_simple_statements",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline))",
-    "expectedSourceOut": "async = 4\n",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "_simple_statements",
-    "sourceIn": "async = 4",
-    "wrappedOffset": 0,
-    "wrappedText": "async = 4\n\n"
-  },
-  {
-    "expectedOutput": "await = 5\n",
-    "grammar": "python",
-    "input": {
-      "$type": 135,
-      "_statements": {
-        "$type": 265,
-        "_delimiter": 0,
-        "_item": [
-          {
-            "$type": 147,
-            "_content": {
-              "$type": 302,
-              "_name": {
-                "$text": "await",
-                "$type": 1
-              },
-              "_value": {
-                "$text": "5",
-                "$type": 100
-              }
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "_simple_statements",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline))",
-    "expectedSourceOut": "await = 5\n",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "_simple_statements",
-    "sourceIn": "await = 5",
-    "wrappedOffset": 0,
-    "wrappedText": "await = 5\n\n"
-  },
-  {
-    "expectedOutput": "print async, await\n",
-    "grammar": "python",
-    "input": {
-      "$type": 135,
-      "_statements": {
-        "$type": 265,
-        "_delimiter": 0,
-        "_item": [
-          {
-            "$type": 144,
-            "_content": {
-              "$type": 288,
-              "_arguments": {
-                "$type": 285,
-                "_delimiter": 0,
-                "_item": [
-                  {
-                    "$text": "async",
-                    "$type": 1
-                  },
-                  {
-                    "$text": "await",
-                    "$type": 1
-                  }
-                ]
-              }
-            }
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "_simple_statements",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))) (newline))",
-    "expectedSourceOut": "print async, await\n",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "_simple_statements",
-    "sourceIn": "print async, await",
-    "wrappedOffset": 0,
-    "wrappedText": "print async, await\n\n"
-  },
-  {
-    "expectedOutput": "async = 4",
-    "grammar": "python",
-    "input": {
-      "$type": 265,
-      "_delimiter": 0,
-      "_item": [
-        {
-          "$type": 147,
-          "_content": {
-            "$type": 302,
-            "_name": {
-              "$text": "async",
-              "$type": 1
-            },
-            "_value": {
-              "$text": "4",
-              "$type": 100
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "simple_statements_elements",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain))))",
-    "expectedSourceOut": "async = 4",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "simple_statements_elements",
-    "sourceIn": "async = 4",
-    "wrappedOffset": 0,
-    "wrappedText": "async = 4\n"
-  },
-  {
-    "expectedOutput": "await = 5",
-    "grammar": "python",
-    "input": {
-      "$type": 265,
-      "_delimiter": 0,
-      "_item": [
-        {
-          "$type": 147,
-          "_content": {
-            "$type": 302,
-            "_name": {
-              "$text": "await",
-              "$type": 1
-            },
-            "_value": {
-              "$text": "5",
-              "$type": 100
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "simple_statements_elements",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain))))",
-    "expectedSourceOut": "await = 5",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "simple_statements_elements",
-    "sourceIn": "await = 5",
-    "wrappedOffset": 0,
-    "wrappedText": "await = 5\n"
-  },
-  {
-    "expectedOutput": "print async, await",
-    "grammar": "python",
-    "input": {
-      "$type": 265,
-      "_delimiter": 0,
-      "_item": [
-        {
-          "$type": 144,
-          "_content": {
-            "$type": 288,
-            "_arguments": {
-              "$type": 285,
-              "_delimiter": 0,
-              "_item": [
-                {
-                  "$text": "async",
-                  "$type": 1
-                },
-                {
-                  "$text": "await",
-                  "$type": 1
-                }
-              ]
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "simple_statements_elements",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier)))))",
-    "expectedSourceOut": "print async, await",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "simple_statements_elements",
-    "sourceIn": "print async, await",
-    "wrappedOffset": 0,
-    "wrappedText": "print async, await\n"
-  },
-  {
-    "expectedOutput": "async = 4",
-    "grammar": "python",
-    "input": {
-      "$type": 147,
-      "_content": {
-        "$type": 302,
-        "_name": {
-          "$text": "async",
-          "$type": 1
-        },
-        "_value": {
-          "$text": "4",
-          "$type": 100
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))",
-    "expectedSourceOut": "async = 4",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "async = 4",
-    "wrappedOffset": 0,
-    "wrappedText": "async = 4"
-  },
-  {
-    "expectedOutput": "await = 5",
-    "grammar": "python",
-    "input": {
-      "$type": 147,
-      "_content": {
-        "$type": 302,
-        "_name": {
-          "$text": "await",
-          "$type": 1
-        },
-        "_value": {
-          "$text": "5",
-          "$type": 100
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))",
-    "expectedSourceOut": "await = 5",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "await = 5",
-    "wrappedOffset": 0,
-    "wrappedText": "await = 5"
-  },
-  {
-    "expectedOutput": "async = 4",
-    "grammar": "python",
-    "input": {
-      "$type": 302,
-      "_name": {
-        "$text": "async",
-        "$type": 1
-      },
-      "_value": {
-        "$text": "4",
-        "$type": 100
-      }
-    },
-    "kind": "render",
-    "pattern": "assignment_eq",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (identifier) value: (integer_decimal_plain))",
-    "expectedSourceOut": "async = 4",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "assignment_eq",
-    "sourceIn": "async = 4",
-    "wrappedOffset": 0,
-    "wrappedText": "async = 4"
-  },
-  {
-    "expectedOutput": "await = 5",
-    "grammar": "python",
-    "input": {
-      "$type": 302,
-      "_name": {
-        "$text": "await",
-        "$type": 1
-      },
-      "_value": {
-        "$text": "5",
-        "$type": 100
-      }
-    },
-    "kind": "render",
-    "pattern": "assignment_eq",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(assignment_eq name: (identifier) value: (integer_decimal_plain))",
-    "expectedSourceOut": "await = 5",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "assignment_eq",
-    "sourceIn": "await = 5",
-    "wrappedOffset": 0,
-    "wrappedText": "await = 5"
-  },
-  {
-    "expectedOutput": "print async, await",
-    "grammar": "python",
-    "input": {
-      "$type": 144,
-      "_content": {
-        "$type": 288,
-        "_arguments": {
-          "$type": 285,
-          "_delimiter": 0,
-          "_item": [
-            {
-              "$text": "async",
-              "$type": 1
-            },
-            {
-              "$text": "await",
-              "$type": 1
-            }
-          ]
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "print_statement",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))",
-    "expectedSourceOut": "print async, await",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "print_statement",
-    "sourceIn": "print async, await",
-    "wrappedOffset": 0,
-    "wrappedText": "print async, await"
-  },
-  {
-    "expectedOutput": "print async, await",
-    "grammar": "python",
-    "input": {
-      "$type": 288,
-      "_arguments": {
-        "$type": 285,
-        "_delimiter": 0,
-        "_item": [
-          {
-            "$text": "async",
-            "$type": 1
-          },
-          {
-            "$text": "await",
-            "$type": 1
-          }
-        ]
-      }
-    },
-    "kind": "render",
-    "pattern": "print_statement_plain",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier)))",
-    "expectedSourceOut": "print async, await",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "print_statement_plain",
-    "sourceIn": "print async, await",
-    "wrappedOffset": 0,
-    "wrappedText": "print async, await"
-  },
-  {
-    "expectedOutput": "async, await",
-    "grammar": "python",
-    "input": {
-      "$type": 285,
-      "_delimiter": 0,
-      "_item": [
-        {
-          "$text": "async",
-          "$type": 1
-        },
-        {
-          "$text": "await",
-          "$type": 1
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "print_arguments",
-    "source": "\nasync = 4\nawait = 5\nprint async, await\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(print_arguments item: (identifier) item: (identifier))",
-    "expectedSourceOut": "async, await",
-    "grammar": "python",
-    "kind": "roundtrip",
-    "pattern": "print_arguments",
-    "sourceIn": "async, await",
-    "wrappedOffset": 6,
-    "wrappedText": "print async, await"
   },
   {
     "expectedOutput": "\na(*())\na(**{})\na(*b)\nc(d, *e, **g)\n",
@@ -28722,7 +28147,7 @@
                 "$type": 147,
                 "_content": {
                   "$type": 219,
-                  "_body": 69
+                  "_body": 67
                 }
               }
             ]
@@ -28970,7 +28395,7 @@
             "$type": 147,
             "_content": {
               "$type": 219,
-              "_body": 69
+              "_body": 67
             }
           }
         ]
@@ -29247,7 +28672,7 @@
           "$type": 147,
           "_content": {
             "$type": 219,
-            "_body": 69
+            "_body": 67
           }
         }
       ]
@@ -29507,7 +28932,7 @@
       "$type": 147,
       "_content": {
         "$type": 219,
-        "_body": 69
+        "_body": 67
       }
     },
     "kind": "render",
@@ -29748,7 +29173,7 @@
     "grammar": "python",
     "input": {
       "$type": 219,
-      "_body": 69
+      "_body": 67
     },
     "kind": "render",
     "pattern": "lambda_expression",
@@ -44976,7 +44401,7 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " no escape sequences in these"
                 }
               ]
@@ -45065,7 +44490,7 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " raw f-string"
                 }
               ],
@@ -47432,7 +46857,7 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " nested!"
                 }
               ]
@@ -48096,7 +47521,7 @@
                                     "_quote": "\""
                                   }
                                 },
-                                "_condition": 69,
+                                "_condition": 67,
                                 "_consequence": {
                                   "$type": 253,
                                   "_content": [
@@ -48193,7 +47618,7 @@
                                           "trivia": {
                                             "trailing": [
                                               {
-                                                "$type": 72,
+                                                "$type": 71,
                                                 "_content": " two"
                                               }
                                             ]
@@ -49133,7 +48558,7 @@
                         "_quote": "\""
                       }
                     },
-                    "_condition": 69,
+                    "_condition": 67,
                     "_consequence": {
                       "$type": 253,
                       "_content": [
@@ -49229,7 +48654,7 @@
                               "trivia": {
                                 "trailing": [
                                   {
-                                    "$type": 72,
+                                    "$type": 71,
                                     "_content": " two"
                                   }
                                 ]
@@ -50111,7 +49536,7 @@
                       "_quote": "\""
                     }
                   },
-                  "_condition": 69,
+                  "_condition": 67,
                   "_consequence": {
                     "$type": 253,
                     "_content": [
@@ -50204,7 +49629,7 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$type": 72,
+                                  "$type": 71,
                                   "_content": " two"
                                 }
                               ]
@@ -51003,7 +50428,7 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$type": 72,
+                              "$type": 71,
                               "_content": " two"
                             }
                           ]
@@ -51836,7 +51261,7 @@
                 "_quote": "\""
               }
             },
-            "_condition": 69,
+            "_condition": 67,
             "_consequence": {
               "$type": 253,
               "_content": [
@@ -51994,7 +51419,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " two"
                   }
                 ]
@@ -52434,7 +51859,7 @@
             "_quote": "\""
           }
         },
-        "_condition": 69,
+        "_condition": 67,
         "_consequence": {
           "$type": 253,
           "_content": [
@@ -52486,7 +51911,7 @@
           "trivia": {
             "trailing": [
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " two"
               }
             ]
@@ -52617,7 +52042,7 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$type": 72,
+                            "$type": 71,
                             "_content": " two"
                           }
                         ]
@@ -52789,7 +52214,7 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " two"
                         }
                       ]
@@ -52944,7 +52369,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " two"
                       }
                     ]
@@ -53174,7 +52599,7 @@
                                 "_quote": "\""
                               }
                             },
-                            "_condition": 69,
+                            "_condition": 67,
                             "_consequence": {
                               "$type": 253,
                               "_content": [
@@ -53289,7 +52714,7 @@
                                       "trivia": {
                                         "trailing": [
                                           {
-                                            "$type": 72,
+                                            "$type": 71,
                                             "_content": " two"
                                           }
                                         ]
@@ -53497,7 +52922,7 @@
                               "_quote": "\""
                             }
                           },
-                          "_condition": 69,
+                          "_condition": 67,
                           "_consequence": {
                             "$type": 253,
                             "_content": [
@@ -53601,7 +53026,7 @@
                                     "trivia": {
                                       "trailing": [
                                         {
-                                          "$type": 72,
+                                          "$type": 71,
                                           "_content": " two"
                                         }
                                       ]
@@ -53737,7 +53162,7 @@
                             "_quote": "\""
                           }
                         },
-                        "_condition": 69,
+                        "_condition": 67,
                         "_consequence": {
                           "$type": 253,
                           "_content": [
@@ -53838,7 +53263,7 @@
                                   "trivia": {
                                     "trailing": [
                                       {
-                                        "$type": 72,
+                                        "$type": 71,
                                         "_content": " two"
                                       }
                                     ]
@@ -53964,7 +53389,7 @@
                   "_quote": "\""
                 }
               },
-              "_condition": 69,
+              "_condition": 67,
               "_consequence": {
                 "$type": 253,
                 "_content": [
@@ -54046,7 +53471,7 @@
           "_quote": "\""
         }
       },
-      "_condition": 69,
+      "_condition": 67,
       "_consequence": {
         "$type": 253,
         "_content": [
@@ -59668,33 +59093,33 @@
             "_item": [
               {
                 "$type": 147,
+                "_content": 67
+              }
+            ]
+          }
+        },
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
+                "_content": 68
+              }
+            ]
+          }
+        },
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
                 "_content": 69
-              }
-            ]
-          }
-        },
-        {
-          "$type": 135,
-          "_statements": {
-            "$type": 265,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 147,
-                "_content": 70
-              }
-            ]
-          }
-        },
-        {
-          "$type": 135,
-          "_statements": {
-            "$type": 265,
-            "_delimiter": 0,
-            "_item": [
-              {
-                "$type": 147,
-                "_content": 71
               }
             ]
           }
@@ -59727,7 +59152,7 @@
         "_item": [
           {
             "$type": 147,
-            "_content": 69
+            "_content": 67
           }
         ]
       }
@@ -59758,7 +59183,7 @@
         "_item": [
           {
             "$type": 147,
-            "_content": 70
+            "_content": 68
           }
         ]
       }
@@ -59789,7 +59214,7 @@
         "_item": [
           {
             "$type": 147,
-            "_content": 71
+            "_content": 69
           }
         ]
       }
@@ -59818,7 +59243,7 @@
       "_item": [
         {
           "$type": 147,
-          "_content": 69
+          "_content": 67
         }
       ]
     },
@@ -59846,7 +59271,7 @@
       "_item": [
         {
           "$type": 147,
-          "_content": 70
+          "_content": 68
         }
       ]
     },
@@ -59874,7 +59299,7 @@
       "_item": [
         {
           "$type": 147,
-          "_content": 71
+          "_content": 69
         }
       ]
     },
@@ -59898,7 +59323,7 @@
     "grammar": "python",
     "input": {
       "$type": 147,
-      "_content": 69
+      "_content": 67
     },
     "kind": "render",
     "pattern": "expression_statement",
@@ -59920,7 +59345,7 @@
     "grammar": "python",
     "input": {
       "$type": 147,
-      "_content": 70
+      "_content": 68
     },
     "kind": "render",
     "pattern": "expression_statement",
@@ -59942,7 +59367,7 @@
     "grammar": "python",
     "input": {
       "$type": 147,
-      "_content": 71
+      "_content": 69
     },
     "kind": "render",
     "pattern": "expression_statement",
@@ -64992,7 +64417,7 @@
                       },
                       {
                         "$type": 250,
-                        "_condition": 69
+                        "_condition": 67
                       }
                     ]
                   }
@@ -65028,11 +64453,11 @@
                         "_right": [
                           {
                             "$type": 219,
-                            "_body": 69
+                            "_body": 67
                           },
                           {
                             "$type": 219,
-                            "_body": 70
+                            "_body": 68
                           }
                         ],
                         "_trailing_comma": 0
@@ -65323,7 +64748,7 @@
                   },
                   {
                     "$type": 250,
-                    "_condition": 69
+                    "_condition": 67
                   }
                 ]
               }
@@ -65377,11 +64802,11 @@
                     "_right": [
                       {
                         "$type": 219,
-                        "_body": 69
+                        "_body": 67
                       },
                       {
                         "$type": 219,
-                        "_body": 70
+                        "_body": 68
                       }
                     ],
                     "_trailing_comma": 0
@@ -65662,7 +65087,7 @@
                 },
                 {
                   "$type": 250,
-                  "_condition": 69
+                  "_condition": 67
                 }
               ]
             }
@@ -65713,11 +65138,11 @@
                   "_right": [
                     {
                       "$type": 219,
-                      "_body": 69
+                      "_body": 67
                     },
                     {
                       "$type": 219,
-                      "_body": 70
+                      "_body": 68
                     }
                   ],
                   "_trailing_comma": 0
@@ -65981,7 +65406,7 @@
             },
             {
               "$type": 250,
-              "_condition": 69
+              "_condition": 67
             }
           ]
         }
@@ -66026,11 +65451,11 @@
               "_right": [
                 {
                   "$type": 219,
-                  "_body": 69
+                  "_body": 67
                 },
                 {
                   "$type": 219,
-                  "_body": 70
+                  "_body": 68
                 }
               ],
               "_trailing_comma": 0
@@ -66284,7 +65709,7 @@
           },
           {
             "$type": 250,
-            "_condition": 69
+            "_condition": 67
           }
         ]
       }
@@ -66326,11 +65751,11 @@
             "_right": [
               {
                 "$type": 219,
-                "_body": 69
+                "_body": 67
               },
               {
                 "$type": 219,
-                "_body": 70
+                "_body": 68
               }
             ],
             "_trailing_comma": 0
@@ -66572,7 +65997,7 @@
         },
         {
           "$type": 250,
-          "_condition": 69
+          "_condition": 67
         }
       ]
     },
@@ -66607,11 +66032,11 @@
           "_right": [
             {
               "$type": 219,
-              "_body": 69
+              "_body": 67
             },
             {
               "$type": 219,
-              "_body": 70
+              "_body": 68
             }
           ],
           "_trailing_comma": 0
@@ -66871,11 +66296,11 @@
       "_right": [
         {
           "$type": 219,
-          "_body": 69
+          "_body": 67
         },
         {
           "$type": 219,
-          "_body": 70
+          "_body": 68
         }
       ],
       "_trailing_comma": 0
@@ -67184,7 +66609,7 @@
     "grammar": "python",
     "input": {
       "$type": 250,
-      "_condition": 69
+      "_condition": 67
     },
     "kind": "render",
     "pattern": "if_clause",
@@ -67237,7 +66662,7 @@
     "grammar": "python",
     "input": {
       "$type": 219,
-      "_body": 69
+      "_body": 67
     },
     "kind": "render",
     "pattern": "lambda_expression",
@@ -67259,7 +66684,7 @@
     "grammar": "python",
     "input": {
       "$type": 219,
-      "_body": 70
+      "_body": 68
     },
     "kind": "render",
     "pattern": "lambda_expression",
@@ -75776,7 +75201,7 @@
                     "trailing": [
                       121,
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " The rest of your commands go here"
                       }
                     ]
@@ -76271,7 +75696,7 @@
                 "trailing": [
                   121,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " The rest of your commands go here"
                   }
                 ]
@@ -77240,7 +76665,7 @@
               "trailing": [
                 121,
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " The rest of your commands go here"
                 }
               ]
@@ -83259,7 +82684,7 @@
                   "trivia": {
                     "leading": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " ^ conditional"
                       }
                     ]
@@ -83277,7 +82702,7 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$type": 72,
+                                "$type": 71,
                                 "_content": " Code omitted for brevity"
                               }
                             ]
@@ -83608,7 +83033,7 @@
               "trivia": {
                 "leading": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " ^ conditional"
                   }
                 ]
@@ -83626,7 +83051,7 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$type": 72,
+                            "$type": 71,
                             "_content": " Code omitted for brevity"
                           }
                         ]
@@ -84079,7 +83504,7 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " ^ conditional"
                 }
               ]
@@ -84097,7 +83522,7 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " Code omitted for brevity"
                         }
                       ]
@@ -84405,7 +83830,7 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " Code omitted for brevity"
                     }
                   ]
@@ -86172,7 +85597,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " Code omitted for brevity"
                   }
                 ]
@@ -86267,7 +85692,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " Code omitted for brevity"
                 }
               ]
@@ -101107,7 +100532,7 @@
                               "$text": "case",
                               "$type": 1
                             },
-                            "_value": 69
+                            "_value": 67
                           }
                         ]
                       }
@@ -101270,7 +100695,7 @@
                           "$text": "case",
                           "$type": 1
                         },
-                        "_value": 69
+                        "_value": 67
                       }
                     ]
                   }
@@ -101423,7 +100848,7 @@
                         "$text": "case",
                         "$type": 1
                       },
-                      "_value": 69
+                      "_value": 67
                     }
                   ]
                 }
@@ -101559,7 +100984,7 @@
                     "$text": "case",
                     "$type": 1
                   },
-                  "_value": 69
+                  "_value": 67
                 }
               ]
             }
@@ -101685,7 +101110,7 @@
                   "$text": "case",
                   "$type": 1
                 },
-                "_value": 69
+                "_value": 67
               }
             ]
           }
@@ -101846,7 +101271,7 @@
                 "$text": "case",
                 "$type": 1
               },
-              "_value": 69
+              "_value": 67
             }
           ]
         }
@@ -101886,7 +101311,7 @@
               "$text": "case",
               "$type": 1
             },
-            "_value": 69
+            "_value": 67
           }
         ]
       }
@@ -101919,7 +101344,7 @@
             "$text": "case",
             "$type": 1
           },
-          "_value": 69
+          "_value": 67
         }
       ]
     },
@@ -101947,7 +101372,7 @@
         "$text": "case",
         "$type": 1
       },
-      "_value": 69
+      "_value": 67
     },
     "kind": "render",
     "pattern": "keyword_argument",
@@ -101997,7 +101422,7 @@
                                   "$text": "x",
                                   "$type": 1
                                 },
-                                "_value": 70
+                                "_value": 68
                               }
                             }
                           ]
@@ -102008,7 +101433,7 @@
                 },
                 "_guard": {
                   "$type": 250,
-                  "_condition": 70
+                  "_condition": 68
                 },
                 "_pattern": {
                   "$type": 188,
@@ -102042,7 +101467,7 @@
                                   "$text": "x",
                                   "$type": 1
                                 },
-                                "_value": 69
+                                "_value": 67
                               }
                             }
                           ]
@@ -102053,7 +101478,7 @@
                 },
                 "_guard": {
                   "$type": 250,
-                  "_condition": 69
+                  "_condition": 67
                 },
                 "_pattern": {
                   "$type": 188,
@@ -102125,7 +101550,7 @@
                               "$text": "x",
                               "$type": 1
                             },
-                            "_value": 70
+                            "_value": 68
                           }
                         }
                       ]
@@ -102136,7 +101561,7 @@
             },
             "_guard": {
               "$type": 250,
-              "_condition": 70
+              "_condition": 68
             },
             "_pattern": {
               "$type": 188,
@@ -102170,7 +101595,7 @@
                               "$text": "x",
                               "$type": 1
                             },
-                            "_value": 69
+                            "_value": 67
                           }
                         }
                       ]
@@ -102181,7 +101606,7 @@
             },
             "_guard": {
               "$type": 250,
-              "_condition": 69
+              "_condition": 67
             },
             "_pattern": {
               "$type": 188,
@@ -102277,7 +101702,7 @@
                             "$text": "x",
                             "$type": 1
                           },
-                          "_value": 70
+                          "_value": 68
                         }
                       }
                     ]
@@ -102288,7 +101713,7 @@
           },
           "_guard": {
             "$type": 250,
-            "_condition": 70
+            "_condition": 68
           },
           "_pattern": {
             "$type": 188,
@@ -102322,7 +101747,7 @@
                             "$text": "x",
                             "$type": 1
                           },
-                          "_value": 69
+                          "_value": 67
                         }
                       }
                     ]
@@ -102333,7 +101758,7 @@
           },
           "_guard": {
             "$type": 250,
-            "_condition": 69
+            "_condition": 67
           },
           "_pattern": {
             "$type": 188,
@@ -102387,7 +101812,7 @@
                         "$text": "x",
                         "$type": 1
                       },
-                      "_value": 70
+                      "_value": 68
                     }
                   }
                 ]
@@ -102398,7 +101823,7 @@
       },
       "_guard": {
         "$type": 250,
-        "_condition": 70
+        "_condition": 68
       },
       "_pattern": {
         "$type": 188,
@@ -102450,7 +101875,7 @@
                         "$text": "x",
                         "$type": 1
                       },
-                      "_value": 69
+                      "_value": 67
                     }
                   }
                 ]
@@ -102461,7 +101886,7 @@
       },
       "_guard": {
         "$type": 250,
-        "_condition": 69
+        "_condition": 67
       },
       "_pattern": {
         "$type": 188,
@@ -102600,7 +102025,7 @@
     "grammar": "python",
     "input": {
       "$type": 250,
-      "_condition": 70
+      "_condition": 68
     },
     "kind": "render",
     "pattern": "if_clause",
@@ -102622,7 +102047,7 @@
     "grammar": "python",
     "input": {
       "$type": 250,
-      "_condition": 69
+      "_condition": 67
     },
     "kind": "render",
     "pattern": "if_clause",
@@ -102661,7 +102086,7 @@
                       "$text": "x",
                       "$type": 1
                     },
-                    "_value": 70
+                    "_value": 68
                   }
                 }
               ]
@@ -102707,7 +102132,7 @@
                       "$text": "x",
                       "$type": 1
                     },
-                    "_value": 69
+                    "_value": 67
                   }
                 }
               ]
@@ -102751,7 +102176,7 @@
                     "$text": "x",
                     "$type": 1
                   },
-                  "_value": 70
+                  "_value": 68
                 }
               }
             ]
@@ -102794,7 +102219,7 @@
                     "$text": "x",
                     "$type": 1
                   },
-                  "_value": 69
+                  "_value": 67
                 }
               }
             ]
@@ -102834,7 +102259,7 @@
                 "$text": "x",
                 "$type": 1
               },
-              "_value": 70
+              "_value": 68
             }
           }
         ]
@@ -102872,7 +102297,7 @@
                 "$text": "x",
                 "$type": 1
               },
-              "_value": 69
+              "_value": 67
             }
           }
         ]
@@ -102908,7 +102333,7 @@
               "$text": "x",
               "$type": 1
             },
-            "_value": 70
+            "_value": 68
           }
         }
       ]
@@ -102943,7 +102368,7 @@
               "$text": "x",
               "$type": 1
             },
-            "_value": 69
+            "_value": 67
           }
         }
       ]
@@ -102974,7 +102399,7 @@
           "$text": "x",
           "$type": 1
         },
-        "_value": 70
+        "_value": 68
       }
     },
     "kind": "render",
@@ -103003,7 +102428,7 @@
           "$text": "x",
           "$type": 1
         },
-        "_value": 69
+        "_value": 67
       }
     },
     "kind": "render",
@@ -103030,7 +102455,7 @@
         "$text": "x",
         "$type": 1
       },
-      "_value": 70
+      "_value": 68
     },
     "kind": "render",
     "pattern": "assignment_eq",
@@ -103056,7 +102481,7 @@
         "$text": "x",
         "$type": 1
       },
-      "_value": 69
+      "_value": 67
     },
     "kind": "render",
     "pattern": "assignment_eq",
@@ -103323,8 +102748,8 @@
                     "$type": 189,
                     "_content": {
                       "$type": 191,
-                      "_left": 69,
-                      "_right": 70
+                      "_left": 67,
+                      "_right": 68
                     }
                   }
                 }
@@ -103353,7 +102778,7 @@
                   "$type": 188,
                   "_content": {
                     "$type": 189,
-                    "_content": 71
+                    "_content": 69
                   }
                 }
               }
@@ -103633,8 +103058,8 @@
                 "$type": 189,
                 "_content": {
                   "$type": 191,
-                  "_left": 69,
-                  "_right": 70
+                  "_left": 67,
+                  "_right": 68
                 }
               }
             }
@@ -103663,7 +103088,7 @@
               "$type": 188,
               "_content": {
                 "$type": 189,
-                "_content": 71
+                "_content": 69
               }
             }
           }
@@ -103967,8 +103392,8 @@
               "$type": 189,
               "_content": {
                 "$type": 191,
-                "_left": 69,
-                "_right": 70
+                "_left": 67,
+                "_right": 68
               }
             }
           }
@@ -103997,7 +103422,7 @@
             "$type": 188,
             "_content": {
               "$type": 189,
-              "_content": 71
+              "_content": 69
             }
           }
         }
@@ -104331,8 +103756,8 @@
           "$type": 189,
           "_content": {
             "$type": 191,
-            "_left": 69,
-            "_right": 70
+            "_left": 67,
+            "_right": 68
           }
         }
       }
@@ -104379,7 +103804,7 @@
         "$type": 188,
         "_content": {
           "$type": 189,
-          "_content": 71
+          "_content": 69
         }
       }
     },
@@ -104607,8 +104032,8 @@
         "$type": 189,
         "_content": {
           "$type": 191,
-          "_left": 69,
-          "_right": 70
+          "_left": 67,
+          "_right": 68
         }
       }
     },
@@ -104634,7 +104059,7 @@
       "$type": 188,
       "_content": {
         "$type": 189,
-        "_content": 71
+        "_content": 69
       }
     },
     "kind": "render",
@@ -104847,8 +104272,8 @@
       "$type": 189,
       "_content": {
         "$type": 191,
-        "_left": 69,
-        "_right": 70
+        "_left": 67,
+        "_right": 68
       }
     },
     "kind": "render",
@@ -104871,7 +104296,7 @@
     "grammar": "python",
     "input": {
       "$type": 189,
-      "_content": 71
+      "_content": 69
     },
     "kind": "render",
     "pattern": "_simple_pattern",
@@ -104959,8 +104384,8 @@
     "grammar": "python",
     "input": {
       "$type": 191,
-      "_left": 69,
-      "_right": 70
+      "_left": 67,
+      "_right": 68
     },
     "kind": "render",
     "pattern": "union_pattern",
@@ -111287,7 +110712,7 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$type": 72,
+                                  "$type": 71,
                                   "_content": " Ignore other keystrokes"
                                 }
                               ]
@@ -111799,7 +111224,7 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$type": 72,
+                              "$type": 71,
                               "_content": " Ignore other keystrokes"
                             }
                           ]
@@ -112805,7 +112230,7 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$type": 72,
+                            "$type": 71,
                             "_content": " Ignore other keystrokes"
                           }
                         ]
@@ -113340,7 +112765,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " Ignore other keystrokes"
                       }
                     ]
@@ -115487,7 +114912,7 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " Ignore other keystrokes"
                     }
                   ]
@@ -115793,7 +115218,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " Ignore other keystrokes"
                   }
                 ]
@@ -116095,7 +115520,7 @@
           "trivia": {
             "trailing": [
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " Ignore other keystrokes"
               }
             ]
@@ -118827,7 +118252,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " This is a left click"
                         }
                       ]
@@ -118978,7 +118403,7 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$type": 72,
+                                  "$type": 71,
                                   "_content": " ignore other clicks"
                                 }
                               ]
@@ -119070,7 +118495,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " This is a left click"
                     }
                   ]
@@ -119221,7 +118646,7 @@
                         "trivia": {
                           "trailing": [
                             {
-                              "$type": 72,
+                              "$type": 71,
                               "_content": " ignore other clicks"
                             }
                           ]
@@ -119512,7 +118937,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " This is a left click"
                   }
                 ]
@@ -119663,7 +119088,7 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$type": 72,
+                            "$type": 71,
                             "_content": " ignore other clicks"
                           }
                         ]
@@ -119724,7 +119149,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " This is a left click"
               }
             ]
@@ -119893,7 +119318,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " ignore other clicks"
                       }
                     ]
@@ -121080,7 +120505,7 @@
                 "trivia": {
                   "trailing": [
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " ignore other clicks"
                     }
                   ]
@@ -121183,7 +120608,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " ignore other clicks"
                   }
                 ]
@@ -121277,7 +120702,7 @@
           "trivia": {
             "trailing": [
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " ignore other clicks"
               }
             ]
@@ -143543,7 +142968,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " no args"
                         }
                       ]
@@ -143603,7 +143028,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " more complex class name"
                         }
                       ]
@@ -143670,7 +143095,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " three args"
                         }
                       ]
@@ -143766,7 +143191,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " kw args"
                         }
                       ]
@@ -143874,7 +143299,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " positional + kw args"
                         }
                       ]
@@ -143992,7 +143417,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " three args + trail comma"
                         }
                       ]
@@ -144088,7 +143513,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " kw args + trail comma"
                         }
                       ]
@@ -144196,7 +143621,7 @@
                       "leading": [
                         129,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " positional + kw args + trail comma"
                         }
                       ]
@@ -144352,7 +143777,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " no args"
                     }
                   ]
@@ -144412,7 +143837,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " more complex class name"
                     }
                   ]
@@ -144479,7 +143904,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " three args"
                     }
                   ]
@@ -144575,7 +144000,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " kw args"
                     }
                   ]
@@ -144683,7 +144108,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " positional + kw args"
                     }
                   ]
@@ -144801,7 +144226,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " three args + trail comma"
                     }
                   ]
@@ -144897,7 +144322,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " kw args + trail comma"
                     }
                   ]
@@ -145005,7 +144430,7 @@
                   "leading": [
                     129,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " positional + kw args + trail comma"
                     }
                   ]
@@ -145185,7 +144610,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " no args"
                   }
                 ]
@@ -145245,7 +144670,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " more complex class name"
                   }
                 ]
@@ -145312,7 +144737,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " three args"
                   }
                 ]
@@ -145408,7 +144833,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " kw args"
                   }
                 ]
@@ -145516,7 +144941,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " positional + kw args"
                   }
                 ]
@@ -145634,7 +145059,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " three args + trail comma"
                   }
                 ]
@@ -145730,7 +145155,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " kw args + trail comma"
                   }
                 ]
@@ -145838,7 +145263,7 @@
                 "leading": [
                   129,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " positional + kw args + trail comma"
                   }
                 ]
@@ -145976,7 +145401,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " no args"
               }
             ]
@@ -146054,7 +145479,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " more complex class name"
               }
             ]
@@ -146139,7 +145564,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " three args"
               }
             ]
@@ -146253,7 +145678,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " kw args"
               }
             ]
@@ -146379,7 +145804,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " positional + kw args"
               }
             ]
@@ -146515,7 +145940,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " three args + trail comma"
               }
             ]
@@ -146629,7 +146054,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " kw args + trail comma"
               }
             ]
@@ -146755,7 +146180,7 @@
             "leading": [
               129,
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " positional + kw args + trail comma"
               }
             ]
@@ -160082,7 +159507,7 @@
                     "_item": [
                       {
                         "$type": 212,
-                        "_argument": 69
+                        "_argument": 67
                       }
                     ]
                   }
@@ -160331,7 +159756,7 @@
                 "_item": [
                   {
                     "$type": 212,
-                    "_argument": 69
+                    "_argument": 67
                   }
                 ]
               }
@@ -160564,7 +159989,7 @@
               "_item": [
                 {
                   "$type": 212,
-                  "_argument": 69
+                  "_argument": 67
                 }
               ]
             }
@@ -160768,7 +160193,7 @@
           "_item": [
             {
               "$type": 212,
-              "_argument": 69
+              "_argument": 67
             }
           ]
         }
@@ -160956,7 +160381,7 @@
         "_item": [
           {
             "$type": 212,
-            "_argument": 69
+            "_argument": 67
           }
         ]
       }
@@ -161129,7 +160554,7 @@
       "_item": [
         {
           "$type": 212,
-          "_argument": 69
+          "_argument": 67
         }
       ]
     },
@@ -161243,7 +160668,7 @@
     "grammar": "python",
     "input": {
       "$type": 212,
-      "_argument": 69
+      "_argument": 67
     },
     "kind": "render",
     "pattern": "not_operator",
@@ -178345,7 +177770,7 @@
                     "_item": [
                       {
                         "$type": 150,
-                        "_expressions": 71
+                        "_expressions": 69
                       }
                     ]
                   }
@@ -178382,7 +177807,7 @@
           },
           "_return_type": {
             "$type": 231,
-            "_content": 71
+            "_content": 69
           }
         },
         {
@@ -178401,7 +177826,7 @@
                     "_item": [
                       {
                         "$type": 150,
-                        "_expressions": 71
+                        "_expressions": 69
                       }
                     ]
                   }
@@ -178472,7 +177897,7 @@
           },
           "_return_type": {
             "$type": 231,
-            "_content": 71
+            "_content": 69
           }
         }
       ]
@@ -179034,7 +178459,7 @@
                 "_item": [
                   {
                     "$type": 150,
-                    "_expressions": 71
+                    "_expressions": 69
                   }
                 ]
               }
@@ -179071,7 +178496,7 @@
       },
       "_return_type": {
         "$type": 231,
-        "_content": 71
+        "_content": 69
       }
     },
     "kind": "render",
@@ -179108,7 +178533,7 @@
                 "_item": [
                   {
                     "$type": 150,
-                    "_expressions": 71
+                    "_expressions": 69
                   }
                 ]
               }
@@ -179179,7 +178604,7 @@
       },
       "_return_type": {
         "$type": 231,
-        "_content": 71
+        "_content": 69
       }
     },
     "kind": "render",
@@ -179915,7 +179340,7 @@
               "_item": [
                 {
                   "$type": 150,
-                  "_expressions": 71
+                  "_expressions": 69
                 }
               ]
             }
@@ -179954,7 +179379,7 @@
               "_item": [
                 {
                   "$type": 150,
-                  "_expressions": 71
+                  "_expressions": 69
                 }
               ]
             }
@@ -180264,7 +179689,7 @@
             "_item": [
               {
                 "$type": 150,
-                "_expressions": 71
+                "_expressions": 69
               }
             ]
           }
@@ -180300,7 +179725,7 @@
             "_item": [
               {
                 "$type": 150,
-                "_expressions": 71
+                "_expressions": 69
               }
             ]
           }
@@ -180571,7 +179996,7 @@
         "_item": [
           {
             "$type": 150,
-            "_expressions": 71
+            "_expressions": 69
           }
         ]
       }
@@ -180602,7 +180027,7 @@
         "_item": [
           {
             "$type": 150,
-            "_expressions": 71
+            "_expressions": 69
           }
         ]
       }
@@ -180848,7 +180273,7 @@
       "_item": [
         {
           "$type": 150,
-          "_expressions": 71
+          "_expressions": 69
         }
       ]
     },
@@ -180876,7 +180301,7 @@
       "_item": [
         {
           "$type": 150,
-          "_expressions": 71
+          "_expressions": 69
         }
       ]
     },
@@ -181768,7 +181193,7 @@
     "grammar": "python",
     "input": {
       "$type": 231,
-      "_content": 71
+      "_content": 69
     },
     "kind": "render",
     "pattern": "type",
@@ -181815,7 +181240,7 @@
     "grammar": "python",
     "input": {
       "$type": 231,
-      "_content": 71
+      "_content": 69
     },
     "kind": "render",
     "pattern": "type",
@@ -182080,7 +181505,7 @@
     "grammar": "python",
     "input": {
       "$type": 150,
-      "_expressions": 71
+      "_expressions": 69
     },
     "kind": "render",
     "pattern": "return_statement",
@@ -182102,7 +181527,7 @@
     "grammar": "python",
     "input": {
       "$type": 150,
-      "_expressions": 71
+      "_expressions": 69
     },
     "kind": "render",
     "pattern": "return_statement",
@@ -186205,19 +185630,19 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " These are not actually valid python; blocks"
                 },
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " must contain at least one statement. But we"
                 },
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " allow them because error recovery for empty"
                 },
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " blocks doesn't work very well otherwise."
                 }
               ],
@@ -193552,7 +192977,7 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " hi"
                 }
               ]
@@ -193568,7 +192993,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " bye"
                       }
                     ]
@@ -193691,7 +193116,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " bye"
                   }
                 ]
@@ -193825,7 +193250,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " bye"
                 }
               ]
@@ -194203,15 +193628,15 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " one"
                     },
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " two"
                     },
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " three"
                     }
                   ]
@@ -194240,7 +193665,7 @@
                     "trivia": {
                       "leading": [
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " four"
                         }
                       ]
@@ -194299,15 +193724,15 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " one"
                 },
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " two"
                 },
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " three"
                 }
               ]
@@ -194336,7 +193761,7 @@
                 "trivia": {
                   "leading": [
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " four"
                     }
                   ]
@@ -194386,15 +193811,15 @@
           "trivia": {
             "leading": [
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " one"
               },
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " two"
               },
               {
-                "$type": 72,
+                "$type": 71,
                 "_content": " three"
               }
             ]
@@ -194423,7 +193848,7 @@
               "trivia": {
                 "leading": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " four"
                   }
                 ]
@@ -194489,7 +193914,7 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " four"
                 }
               ]
@@ -194758,7 +194183,7 @@
             "trivia": {
               "leading": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " one"
                 }
               ]
@@ -195139,11 +194564,11 @@
                       "trailing": [
                         121,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " one"
                         },
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " two"
                         }
                       ]
@@ -195193,11 +194618,11 @@
                       "trailing": [
                         121,
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " three"
                         },
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " four"
                         }
                       ]
@@ -195228,7 +194653,7 @@
               "trailing": [
                 131,
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " five"
                 }
               ]
@@ -195264,7 +194689,7 @@
                                   "trivia": {
                                     "trailing": [
                                       {
-                                        "$type": 72,
+                                        "$type": 71,
                                         "_content": " comment"
                                       }
                                     ]
@@ -195294,7 +194719,7 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$type": 72,
+                                "$type": 71,
                                 "_content": " comment"
                               }
                             ]
@@ -195358,11 +194783,11 @@
                   "trailing": [
                     121,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " one"
                     },
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " two"
                     }
                   ]
@@ -195423,11 +194848,11 @@
                   "trailing": [
                     121,
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " three"
                     },
                     {
-                      "$type": 72,
+                      "$type": 71,
                       "_content": " four"
                     }
                   ]
@@ -195493,7 +194918,7 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$type": 72,
+                            "$type": 71,
                             "_content": " comment"
                           }
                         ]
@@ -195541,11 +194966,11 @@
                 "trailing": [
                   121,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " one"
                   },
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " two"
                   }
                 ]
@@ -195598,11 +195023,11 @@
                 "trailing": [
                   121,
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " three"
                   },
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " four"
                   }
                 ]
@@ -195672,7 +195097,7 @@
                             "trivia": {
                               "trailing": [
                                 {
-                                  "$type": 72,
+                                  "$type": 71,
                                   "_content": " comment"
                                 }
                               ]
@@ -195702,7 +195127,7 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " comment"
                         }
                       ]
@@ -195754,7 +195179,7 @@
                     "trivia": {
                       "trailing": [
                         {
-                          "$type": 72,
+                          "$type": 71,
                           "_content": " comment"
                         }
                       ]
@@ -195799,11 +195224,11 @@
               "trailing": [
                 121,
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " one"
                 },
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " two"
                 }
               ]
@@ -195853,11 +195278,11 @@
               "trailing": [
                 121,
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " three"
                 },
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " four"
                 }
               ]
@@ -195924,7 +195349,7 @@
                           "trivia": {
                             "trailing": [
                               {
-                                "$type": 72,
+                                "$type": 71,
                                 "_content": " comment"
                               }
                             ]
@@ -195954,7 +195379,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " comment"
                       }
                     ]
@@ -196003,7 +195428,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " comment"
                       }
                     ]
@@ -196117,7 +195542,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " comment"
                   }
                 ]
@@ -196161,7 +195586,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " comment"
                   }
                 ]
@@ -196265,7 +195690,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " comment"
                 }
               ]
@@ -196306,7 +195731,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " comment"
                 }
               ]
@@ -196469,7 +195894,7 @@
                               "trivia": {
                                 "trailing": [
                                   {
-                                    "$type": 72,
+                                    "$type": 71,
                                     "_content": " comment"
                                   }
                                 ]
@@ -196499,7 +195924,7 @@
                       "trivia": {
                         "trailing": [
                           {
-                            "$type": 72,
+                            "$type": 71,
                             "_content": " comment"
                           }
                         ]
@@ -196574,7 +195999,7 @@
               "trailing": [
                 121,
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " We need to recognize the newline *preceding* this comment, because there's no newline after it"
                 }
               ]
@@ -197295,7 +196720,7 @@
                   }
                 },
                 "_in_clause": [
-                  71
+                  69
                 ]
               }
             ]
@@ -197515,7 +196940,7 @@
               }
             },
             "_in_clause": [
-              71
+              69
             ]
           }
         ]
@@ -197782,7 +197207,7 @@
             }
           },
           "_in_clause": [
-            71
+            69
           ]
         }
       ]
@@ -198029,7 +197454,7 @@
         }
       },
       "_in_clause": [
-        71
+        69
       ]
     },
     "kind": "render",
@@ -201399,7 +200824,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " ParamSpec"
                       }
                     ]
@@ -201474,7 +200899,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " TypeVarTuple"
                       }
                     ]
@@ -201552,7 +200977,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " TypeVar with bound"
                       }
                     ]
@@ -201627,7 +201052,7 @@
                   "trivia": {
                     "trailing": [
                       {
-                        "$type": 72,
+                        "$type": 71,
                         "_content": " TypeVar with constraints"
                       }
                     ]
@@ -201885,7 +201310,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " ParamSpec"
                   }
                 ]
@@ -201978,7 +201403,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " TypeVarTuple"
                   }
                 ]
@@ -202074,7 +201499,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " TypeVar with bound"
                   }
                 ]
@@ -202167,7 +201592,7 @@
               "trivia": {
                 "trailing": [
                   {
-                    "$type": 72,
+                    "$type": 71,
                     "_content": " TypeVar with constraints"
                   }
                 ]
@@ -202415,7 +201840,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " ParamSpec"
                 }
               ]
@@ -202505,7 +201930,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " TypeVarTuple"
                 }
               ]
@@ -202598,7 +202023,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " TypeVar with bound"
                 }
               ]
@@ -202688,7 +202113,7 @@
             "trivia": {
               "trailing": [
                 {
-                  "$type": 72,
+                  "$type": 71,
                   "_content": " TypeVar with constraints"
                 }
               ]
@@ -211123,5 +210548,580 @@
     "sourceIn": ":.2f",
     "wrappedOffset": 9,
     "wrappedText": "_ = (f\"{b:.2f}\")"
+  },
+  {
+    "expectedOutput": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n",
+    "grammar": "python",
+    "input": {
+      "$errors": [],
+      "$type": 133,
+      "_statements": [
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
+                "_content": {
+                  "$type": 302,
+                  "_name": {
+                    "$text": "async_",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$text": "4",
+                    "$type": 100
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 147,
+                "_content": {
+                  "$type": 302,
+                  "_name": {
+                    "$text": "await_",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$text": "5",
+                    "$type": 100
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$type": 135,
+          "_statements": {
+            "$type": 265,
+            "_delimiter": 0,
+            "_item": [
+              {
+                "$type": 144,
+                "_content": {
+                  "$type": 288,
+                  "_arguments": {
+                    "$type": 285,
+                    "_delimiter": 0,
+                    "_item": [
+                      {
+                        "$text": "async_",
+                        "$type": 1
+                      },
+                      {
+                        "$text": "await_",
+                        "$type": 1
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "module",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(module statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline)) statements: (simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))) (newline)))",
+    "expectedSourceOut": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "module",
+    "sourceIn": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "expectedOutput": "async_ = 4\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 147,
+            "_content": {
+              "$type": 302,
+              "_name": {
+                "$text": "async_",
+                "$type": 1
+              },
+              "_value": {
+                "$text": "4",
+                "$type": 100
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline))",
+    "expectedSourceOut": "async_ = 4\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4\n\n"
+  },
+  {
+    "expectedOutput": "await_ = 5\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 147,
+            "_content": {
+              "$type": 302,
+              "_name": {
+                "$text": "await_",
+                "$type": 1
+              },
+              "_value": {
+                "$text": "5",
+                "$type": 100
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))) (newline))",
+    "expectedSourceOut": "await_ = 5\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5\n\n"
+  },
+  {
+    "expectedOutput": "print async_, await_\n",
+    "grammar": "python",
+    "input": {
+      "$type": 135,
+      "_statements": {
+        "$type": 265,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 144,
+            "_content": {
+              "$type": 288,
+              "_arguments": {
+                "$type": 285,
+                "_delimiter": 0,
+                "_item": [
+                  {
+                    "$text": "async_",
+                    "$type": 1
+                  },
+                  {
+                    "$text": "await_",
+                    "$type": 1
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "_simple_statements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements statements: (simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))) (newline))",
+    "expectedSourceOut": "print async_, await_\n",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "_simple_statements",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_\n\n"
+  },
+  {
+    "expectedOutput": "async_ = 4",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 147,
+          "_content": {
+            "$type": 302,
+            "_name": {
+              "$text": "async_",
+              "$type": 1
+            },
+            "_value": {
+              "$text": "4",
+              "$type": 100
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain))))",
+    "expectedSourceOut": "async_ = 4",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4\n"
+  },
+  {
+    "expectedOutput": "await_ = 5",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 147,
+          "_content": {
+            "$type": 302,
+            "_name": {
+              "$text": "await_",
+              "$type": 1
+            },
+            "_value": {
+              "$text": "5",
+              "$type": 100
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain))))",
+    "expectedSourceOut": "await_ = 5",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5\n"
+  },
+  {
+    "expectedOutput": "print async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 265,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 144,
+          "_content": {
+            "$type": 288,
+            "_arguments": {
+              "$type": 285,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$text": "async_",
+                  "$type": 1
+                },
+                {
+                  "$text": "await_",
+                  "$type": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "simple_statements_elements",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(simple_statements_elements item: (print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier)))))",
+    "expectedSourceOut": "print async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "simple_statements_elements",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_\n"
+  },
+  {
+    "expectedOutput": "async_ = 4",
+    "grammar": "python",
+    "input": {
+      "$type": 147,
+      "_content": {
+        "$type": 302,
+        "_name": {
+          "$text": "async_",
+          "$type": 1
+        },
+        "_value": {
+          "$text": "4",
+          "$type": 100
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))",
+    "expectedSourceOut": "async_ = 4",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4"
+  },
+  {
+    "expectedOutput": "await_ = 5",
+    "grammar": "python",
+    "input": {
+      "$type": 147,
+      "_content": {
+        "$type": 302,
+        "_name": {
+          "$text": "await_",
+          "$type": 1
+        },
+        "_value": {
+          "$text": "5",
+          "$type": 100
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement (assignment_eq name: (identifier) value: (integer_decimal_plain)))",
+    "expectedSourceOut": "await_ = 5",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5"
+  },
+  {
+    "expectedOutput": "async_ = 4",
+    "grammar": "python",
+    "input": {
+      "$type": 302,
+      "_name": {
+        "$text": "async_",
+        "$type": 1
+      },
+      "_value": {
+        "$text": "4",
+        "$type": 100
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_eq",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (integer_decimal_plain))",
+    "expectedSourceOut": "async_ = 4",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "assignment_eq",
+    "sourceIn": "async_ = 4",
+    "wrappedOffset": 0,
+    "wrappedText": "async_ = 4"
+  },
+  {
+    "expectedOutput": "await_ = 5",
+    "grammar": "python",
+    "input": {
+      "$type": 302,
+      "_name": {
+        "$text": "await_",
+        "$type": 1
+      },
+      "_value": {
+        "$text": "5",
+        "$type": 100
+      }
+    },
+    "kind": "render",
+    "pattern": "assignment_eq",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(assignment_eq name: (identifier) value: (integer_decimal_plain))",
+    "expectedSourceOut": "await_ = 5",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "assignment_eq",
+    "sourceIn": "await_ = 5",
+    "wrappedOffset": 0,
+    "wrappedText": "await_ = 5"
+  },
+  {
+    "expectedOutput": "print async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 144,
+      "_content": {
+        "$type": 288,
+        "_arguments": {
+          "$type": 285,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$text": "async_",
+              "$type": 1
+            },
+            {
+              "$text": "await_",
+              "$type": 1
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "print_statement",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(print_statement (print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier))))",
+    "expectedSourceOut": "print async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "print_statement",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_"
+  },
+  {
+    "expectedOutput": "print async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 288,
+      "_arguments": {
+        "$type": 285,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$text": "async_",
+            "$type": 1
+          },
+          {
+            "$text": "await_",
+            "$type": 1
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "print_statement_plain",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(print_statement_plain arguments: (print_arguments item: (identifier) item: (identifier)))",
+    "expectedSourceOut": "print async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "print_statement_plain",
+    "sourceIn": "print async_, await_",
+    "wrappedOffset": 0,
+    "wrappedText": "print async_, await_"
+  },
+  {
+    "expectedOutput": "async_, await_",
+    "grammar": "python",
+    "input": {
+      "$type": 285,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$text": "async_",
+          "$type": 1
+        },
+        {
+          "$text": "await_",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "print_arguments",
+    "source": "\nasync_ = 4\nawait_ = 5\nprint async_, await_\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(print_arguments item: (identifier) item: (identifier))",
+    "expectedSourceOut": "async_, await_",
+    "grammar": "python",
+    "kind": "roundtrip",
+    "pattern": "print_arguments",
+    "sourceIn": "async_, await_",
+    "wrappedOffset": 6,
+    "wrappedText": "print async_, await_"
   }
 ]

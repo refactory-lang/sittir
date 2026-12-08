@@ -18,7 +18,7 @@
  *   separated-lists [--grammar <g>] [--all-grammars] [--format table|json]
  */
 
-import { buildNodeMap } from '../codegen-surface.ts';
+import { buildNodeMap, storageNodeOf } from '../codegen-surface.ts';
 import type { AssembledNode, AssembledNodeMap as NodeMap } from '../codegen-surface.ts';
 import { stableGrammars } from '@sittir/codegen/grammars';
 
@@ -195,7 +195,7 @@ export function computeSeparatedListsCensus(grammar: string, nm: NodeMap): Separ
 	const inline: InlineSlotEntry[] = [];
 
 	for (const [kind, node] of nm.nodes) {
-		const rule = node.diagnosticRule as AnyRule;
+		const rule = storageNodeOf(node).diagnosticRule as AnyRule;
 		const modelType = String((node as { modelType?: string }).modelType ?? '?');
 
 		if (isListMultiplicity(rule) && rule?.separator) {

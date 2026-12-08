@@ -46,6 +46,20 @@ pub mod field {
     pub const NEXT: u32 = super::mask::NEXT;
     pub const REPLACED: u32 = super::mask::REPLACED;
     pub const REPLACED_WORDS: u32 = 4;
+    /// The fields after a list's settings, up to a parsed node's run, each
+    /// one's mask bit, the words a slot entry takes, and the bits a node's
+    /// packed word gives its grammar kind, its alias and a record entry
+    /// (`RunEntry`): JavaScript reads a parsed cell's row through them.
+    pub const FLANKS: u32 = super::mask::FLANKS;
+    pub const SLOTS: u32 = super::mask::SLOTS;
+    pub const SLOT_ENTRY_WORDS: u32 = super::SLOT_WORDS;
+    pub const PARENT: u32 = super::mask::PARENT;
+    pub const NODE: u32 = super::mask::NODE;
+    pub const DEPTH: u32 = super::mask::DEPTH;
+    pub const RUN: u32 = super::mask::RUN;
+    pub const NODE_KIND_MASK: u32 = super::packed::KIND_MASK;
+    pub const NODE_ALIASED: u32 = super::packed::ALIASED;
+    pub const NODE_RECORD: u32 = super::packed::RECORD;
 }
 
 pub(crate) mod mask {
@@ -66,7 +80,6 @@ pub(crate) mod mask {
     pub const RUN: u32 = 1 << 14;
     pub const SPANS: u32 = 1 << 15;
     pub const STARTS: u32 = 1 << 16;
-    pub const CONTENT: u32 = 1 << 17;
     pub const HELD_BY_ERROR: u32 = 1 << 18;
     pub const LEADING: u32 = 1 << 19;
     pub const TRAILING: u32 = 1 << 20;
@@ -417,7 +430,7 @@ pub const FIELD_BITS: u32 = 9;
 /// What a node's packed word holds: its grammar kind in its low 16 bits,
 /// its field id above it, then its flags; the kind it is shown as follows
 /// in a word of its own when it is an alias. A run entry with `RECORD` set
-/// names a child's record, and holds nothing else but `SHARED`.
+/// names a child's record, and holds nothing else.
 mod packed {
     pub const KIND_MASK: u32 = 0xffff;
     pub const FIELD_SHIFT: u32 = 16;
@@ -429,12 +442,11 @@ mod packed {
     pub const HOLDS_ERROR: u32 = 1 << 29;
     pub const ALIASED: u32 = 1 << 30;
     pub const RECORD: u32 = 1 << 31;
-    pub const SHARED: u32 = 1;
 }
 
 /// What navigation reads of a parsed node besides its bytes: its kind in
-/// the grammar, the field it fills in its parent, the kind the parser shows
-/// it as when that is an alias, and whether it is named, an extra,
+/// the grammar, the field it fills in its parent, the kind the read stamps
+/// it as when that is not its grammar kind, and whether it is named, an extra,
 /// `MISSING`, or holds an error in its subtree.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NodeFacts {
@@ -457,9 +469,9 @@ impl NodeFacts {
         Self { kind: kid.grammar, field: kid.field, alias: (kid.display != kid.grammar).then_some(kid.display), named: kid.named, extra: kid.extra, missing, holds_error, abuts_next: false }
     }
 
-    /// The kind the parser shows the node as.
+    /// The kind the read stamps the node as: the kind its row holds.
     #[must_use]
-    pub fn display(self) -> KindId {
+    pub fn stamped_kind(self) -> KindId {
         self.alias.unwrap_or(self.kind)
     }
 
@@ -500,10 +512,8 @@ impl NodeFacts {
 /// document order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RunEntry {
-    /// A child with a record of its own, which holds its facts. `shared`
-    /// for a content read from its envelope's own node: it is no child of
-    /// the node, and navigation passes over it.
-    Record { at: Address, shared: bool },
+    /// A child with a record of its own, which holds its facts.
+    Record { at: Address },
     /// A node with no record: its facts and its bytes, and how many words
     /// of the run after it hold the entries inside it.
     Row { facts: NodeFacts, span: Span, inner: u32 },
@@ -526,8 +536,8 @@ impl RunEntry {
 
     fn put(self, put: &mut dyn FnMut(u32)) -> Result<(), ArenaError> {
         match self {
-            RunEntry::Record { at, shared } => {
-                put(packed::RECORD | if shared { packed::SHARED } else { 0 });
+            RunEntry::Record { at } => {
+                put(packed::RECORD);
                 put(at.0);
             }
             RunEntry::Row { facts, span, inner } => {
@@ -549,10 +559,10 @@ impl RunEntry {
         let &first = words.first().ok_or(malformed("run entry", 0))?;
         if first & packed::RECORD != 0 {
             let &[_, at] = words.first_chunk::<2>().ok_or(malformed("run record entry", first))?;
-            if first & !(packed::RECORD | packed::SHARED) != 0 || at == Address::NONE.0 {
+            if first != packed::RECORD || at == Address::NONE.0 {
                 return Err(malformed("run record entry", first));
             }
-            return Ok((RunEntry::Record { at: Address(at), shared: first & packed::SHARED != 0 }, RUN_RECORD_WORDS as usize));
+            return Ok((RunEntry::Record { at: Address(at) }, RUN_RECORD_WORDS as usize));
         }
         let &[_, start, end, inner] = words.first_chunk::<4>().ok_or(malformed("run row", first))?;
         if start > end {
@@ -726,10 +736,6 @@ pub struct SideRecord {
     pub slots: Vec<SideSlot>,
     /// A parsed node's parent's record; none for a source's root.
     pub parent: Option<Address>,
-    /// Whether a parsed record is a content its parent's own node reads
-    /// (`RunEntry::Record { shared: true }` in the parent's run): its node is
-    /// its parent's. Navigation reads the parent only for such a record.
-    pub content: bool,
     /// Whether a parsed record lies under an `ERROR`, whose interior no
     /// view names: navigation rooted at it is refused.
     pub held_by_error: bool,
@@ -927,9 +933,6 @@ impl SideRecord {
         if self.changed.trailing {
             flags |= mask::CHANGED_TRAILING;
         }
-        if self.content {
-            flags |= mask::CONTENT;
-        }
         if self.held_by_error {
             flags |= mask::HELD_BY_ERROR;
         }
@@ -1070,7 +1073,6 @@ impl SideRecord {
         }
         let has = |bit: u32| flags & bit != 0;
         record.changed = ChangedEdges { leading: has(mask::CHANGED_LEADING), trailing: has(mask::CHANGED_TRAILING) };
-        record.content = has(mask::CONTENT);
         record.held_by_error = has(mask::HELD_BY_ERROR);
         let mut found = ListsAt::default();
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
@@ -1137,7 +1139,6 @@ pub(super) struct SideFacts {
     pub delimiter: Option<Delimiter>,
     pub parent: Option<Address>,
     pub node: Option<NodeFacts>,
-    pub content: bool,
     pub held_by_error: bool,
     pub depth: i32,
     pub run: Option<RunAt>,
@@ -1179,6 +1180,36 @@ impl SideFacts {
         Self::fixed_field(arena, at, mask::AT)?.map(read_row).transpose()
     }
 
+    /// The kind and byte span of the row `row` of this side record's
+    /// record names, as a parsed cell names it: row 1 is the record's own
+    /// node, its row (`at`); any other row the row entry starting two words
+    /// before it in its run, its stamped kind.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Malformed` for a row its record's run does not start,
+    /// and what reading the run refuses. Under `read-debug-checks`, a row
+    /// naming a word inside an entry is refused too, by walking the run from
+    /// its first entry.
+    pub(super) fn cell_row(&self, arena: &dyn ArenaRead, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
+        let outside = || malformed("a cell row its holder's run does not start", row.0);
+        match row.0 {
+            0 => Err(outside()),
+            1 => self.at.map(|at| (at.kind, at.span)).ok_or_else(outside),
+            word => {
+                let entries = self.run.ok_or_else(outside)?.in_place(arena)?;
+                if crate::read::DEBUG_READ_CHECKS && !starts_an_entry(entries.clone(), word - 2)? {
+                    return Err(outside());
+                }
+                match entries.at_word(word - 2).ok_or_else(outside)?.next() {
+                    Some(Ok(RunEntry::Row { facts, span, .. })) => Ok((facts.stamped_kind(), span)),
+                    Some(Err(refused)) => Err(refused),
+                    _ => Err(outside()),
+                }
+            }
+        }
+    }
+
     /// The words of the field `bit`, one of the fields before a side
     /// record's slots, of the side record at `at`: none when its mask does
     /// not hold it.
@@ -1214,7 +1245,7 @@ impl SideFacts {
     }
 
     fn read_fields(fields: &mut Fields<'_>, at: Address, flags: u32) -> Result<SideFacts, ArenaError> {
-        let mut facts = SideFacts { content: flags & mask::CONTENT != 0, held_by_error: flags & mask::HELD_BY_ERROR != 0, ..SideFacts::default() };
+        let mut facts = SideFacts { held_by_error: flags & mask::HELD_BY_ERROR != 0, ..SideFacts::default() };
         each_field(fields, at, flags, #[inline(always)] |field| {
             match field {
                 Field::At(words) => facts.at = Some(read_row(words)?),
@@ -1229,6 +1260,43 @@ impl SideFacts {
             Ok(())
         })?;
         Ok(facts)
+    }
+}
+
+/// The rows the cells of the parsed record at `holder` name
+/// (`SideFacts::cell_row`), its side record's facts read on the first.
+pub(super) struct HolderRows<'a> {
+    arena: &'a dyn ArenaRead,
+    holder: Address,
+    facts: Option<SideFacts>,
+}
+
+impl<'a> HolderRows<'a> {
+    pub(super) fn new(arena: &'a dyn ArenaRead, holder: Address) -> Self {
+        Self { arena, holder, facts: None }
+    }
+
+    /// The rows of a record whose side record's facts are `facts`.
+    pub(super) fn of_facts(arena: &'a dyn ArenaRead, holder: Address, facts: SideFacts) -> Self {
+        Self { arena, holder, facts: Some(facts) }
+    }
+
+    pub(super) fn arena(&self) -> &'a dyn ArenaRead {
+        self.arena
+    }
+
+    /// The kind and byte span of the row `row` names.
+    ///
+    /// # Errors
+    ///
+    /// What reading the holder's side record and `SideFacts::cell_row`
+    /// refuse.
+    pub(super) fn row(&mut self, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
+        let facts = match self.facts {
+            Some(facts) => facts,
+            None => *self.facts.insert(SideFacts::read(self.arena, super::side_of(self.arena, self.holder)?)?),
+        };
+        facts.cell_row(self.arena, row)
     }
 }
 
@@ -1485,17 +1553,21 @@ pub(super) struct RunAt {
 }
 
 impl RunAt {
-    /// Whether the run's first entry is a shared content, read from the
-    /// entry's flag word alone.
-    pub(super) fn starts_shared(self, arena: &dyn ArenaRead) -> Result<bool, ArenaError> {
-        let &first = arena.words(self.at, self.len)?.first().ok_or(malformed("run entry", 0))?;
-        Ok(first & packed::RECORD != 0 && first & packed::SHARED != 0)
-    }
-
     /// The run's entries, in document order, each decoded as it is reached.
     pub(super) fn in_place(self, arena: &dyn ArenaRead) -> Result<RunEntries<'_>, ArenaError> {
         Ok(RunEntries { words: arena.words(self.at, self.len)?, word: 0 })
     }
+}
+
+/// Whether an entry of `entries` starts at word `word`, walking them from
+/// the first.
+fn starts_an_entry(mut entries: RunEntries<'_>, word: u32) -> Result<bool, ArenaError> {
+    while entries.word() < word {
+        if entries.next().transpose()?.is_none() {
+            return Ok(false);
+        }
+    }
+    Ok(entries.word() == word)
 }
 
 /// A run's entries from one of them on, read in place.
@@ -1575,17 +1647,16 @@ mod tests {
                 SideSlot { word: 9, space_before: Some(KindId::BLANK), ..SideSlot::default() },
             ],
             parent: Some(Address(77)),
-            content: true,
             held_by_error: true,
             node: Some(NodeFacts { kind: KindId(39), field: Some(FieldId(9)), alias: Some(KindId(40)), named: true, extra: false, missing: false, holds_error: true, abuts_next: false }),
             source: Some(3),
             depth: -2,
             run: vec![
                 RunEntry::Row { facts: plain(5), span: Span { start: 3, end: 4 }, inner: 0 },
-                RunEntry::Record { at: Address(90), shared: false },
+                RunEntry::Record { at: Address(90) },
                 RunEntry::Row { facts: NodeFacts { kind: KindId(6), field: Some(FieldId(1)), alias: Some(KindId(8)), named: true, extra: true, missing: true, holds_error: true, abuts_next: false }, span: Span { start: 6, end: 6 }, inner: 1 },
                 RunEntry::Row { facts: NodeFacts { named: true, ..plain(7) }, span: Span { start: 6, end: 6 }, inner: 0 },
-                RunEntry::Record { at: Address(96), shared: true },
+                RunEntry::Record { at: Address(96) },
             ],
             spans: vec![Address(5)..Address(40), Address(3 << crate::arena::CHUNK_SHIFT)..Address(5 << crate::arena::CHUNK_SHIFT)],
             starts: Some(vec![0, 4, 11]),
@@ -1682,7 +1753,7 @@ mod tests {
     }
 
     fn facts_of(record: &SideRecord, run: Option<RunAt>) -> SideFacts {
-        SideFacts { at: record.at, source: record.source, delimiter: record.delimiter, parent: record.parent, node: record.node, content: record.content, held_by_error: record.held_by_error, depth: record.depth, run }
+        SideFacts { at: record.at, source: record.source, delimiter: record.delimiter, parent: record.parent, node: record.node, held_by_error: record.held_by_error, depth: record.depth, run }
     }
 
     #[test]
@@ -1760,7 +1831,6 @@ mod tests {
             SideRecord { flanks: whole.flanks, ..SideRecord::default() },
             SideRecord { slots: whole.slots, ..SideRecord::default() },
             SideRecord { parent: whole.parent, ..SideRecord::default() },
-            SideRecord { content: true, ..SideRecord::default() },
             SideRecord { held_by_error: true, ..SideRecord::default() },
             SideRecord { node: whole.node, ..SideRecord::default() },
             SideRecord { node: Some(plain(0)), ..SideRecord::default() },
@@ -1836,7 +1906,7 @@ mod tests {
     #[test]
     fn the_spans_after_a_run_wider_than_a_chunk_read_back() {
         let record = SideRecord {
-            run: (1..=crate::arena::CHUNK_WORDS).map(|word| RunEntry::Record { at: Address(word), shared: false }).collect(),
+            run: (1..=crate::arena::CHUNK_WORDS).map(|word| RunEntry::Record { at: Address(word) }).collect(),
             spans: vec![Address(5)..Address(40)],
             ..SideRecord::default()
         };

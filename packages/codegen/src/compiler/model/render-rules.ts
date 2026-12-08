@@ -7,8 +7,8 @@ import { aliasTargetOf, type RenderRule, type Rule, type RuleAnnotations, type R
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
-import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, layoutNodeOf, literalLeafText, startsImmediateWhenPresent, leftmostTerminalImmediate } from './node-map.ts';
-import { slotElementKinds } from '../../emitters/node-common.ts';
+import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, startsImmediateWhenPresent, layoutNodeOf, leftmostTerminalImmediate, storageNodeOf } from './node-map.ts';
+
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import { lineTerminatedKinds, triviaKinds } from './trivia.ts';
 import { addressSites, resolveLabels, type PreferenceOrigin } from './site-addresses.ts';
@@ -24,6 +24,7 @@ import {
 	type Layout
 } from '../../dsl/primitives/spacing.ts';
 import type { FlankSide, SeamAddress, SeparatorSide, SpacingAddress } from '../../types/spacing.ts';
+import { slotElementKinds } from './slot-kinds.ts';
 
 export interface SpacingPart {
 	readonly fieldName: string;
@@ -554,10 +555,12 @@ export function slotPunctuationTokenOfNode(
 	kindEntries: readonly KindEntryLike[],
 	wordMatcher: RegExp | undefined
 ): string | undefined {
-	return punctuationTokenOfNode(node, kindEntries) ?? (node !== undefined && isFixedTextLeaf(node) && !matchesWordShape(node.text, wordMatcher) ? tokenNameOfText(node.text, kindEntries) : undefined);
+	const nodeStorage = storageNodeOf(node);
+	return punctuationTokenOfNode(node, kindEntries) ?? (nodeStorage !== undefined && isFixedTextLeaf(nodeStorage) && !matchesWordShape(nodeStorage.text, wordMatcher) ? tokenNameOfText(nodeStorage.text, kindEntries) : undefined);
 }
 export function punctuationTokenOfNode(node: AssembledNode | undefined, kindEntries: readonly KindEntryLike[]): string | undefined {
-	return node !== undefined && isVisiblePunctuationLeaf(node) ? tokenNameOfText(node.text, kindEntries) : undefined;
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage !== undefined && isVisiblePunctuationLeaf(nodeStorage) ? tokenNameOfText(nodeStorage.text, kindEntries) : undefined;
 }
 
 function punctuationReferenceTokenOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
@@ -570,7 +573,7 @@ export function keywordKindOfLiteral(text: string, nodeMap: NodeMap, kindEntries
 	const entry = findEntryForLiteralText(kindEntries, text);
 	if (entry === undefined) return undefined;
 	const kind = modelKindOfEntry(entry, kindEntries);
-	return nodeMap.nodes.get(kind) instanceof AssembledKeyword ? kind : undefined;
+	return storageNodeOf(nodeMap.nodes.get(kind)) instanceof AssembledKeyword ? kind : undefined;
 }
 
 function isKeywordText(text: string, config: RenderRulesConfig): boolean {
@@ -582,8 +585,9 @@ function isKeywordSeam(rule: RenderRule, config: RenderRulesConfig): boolean {
 	if (text !== undefined) return isKeywordText(text, config);
 	const r = bag(rule);
 	const target = r.type === SYMBOL && r.name !== undefined ? config.nodeMap.nodes.get(r.name) : undefined;
-	if (target instanceof AssembledKeyword) return r.fieldName !== undefined;
-	if (target instanceof AssembledEnum) return target.values.length > 0 && target.values.every((value) => isKeywordText(value, config));
+	const targetStorage = storageNodeOf(target);
+	if (targetStorage instanceof AssembledKeyword) return r.fieldName !== undefined;
+	if (targetStorage instanceof AssembledEnum) return targetStorage.values.length > 0 && targetStorage.values.every((value) => isKeywordText(value, config));
 	const texts: string[] = [];
 	return literalLeaves(rule, new Set(), texts, undefined) && texts.every((leaf) => leaf.trim() === '' || isKeywordText(leaf, config));
 }
@@ -626,8 +630,9 @@ function enumSlotOf(rule: RenderRule, config: RenderRulesConfig): string | undef
 	const r = bag(rule);
 	if (r.type !== SYMBOL || r.fieldName === undefined || r.name === undefined) return undefined;
 	const target = config.nodeMap.nodes.get(r.name);
-	if (!(target instanceof AssembledEnum)) return undefined;
-	const values = target.values;
+	const targetStorage = storageNodeOf(target);
+	if (!(targetStorage instanceof AssembledEnum)) return undefined;
+	const values = targetStorage.values;
 	if (values.length === 0 || values.some((v) => !matchesWordShape(v, config.nodeMap.wordMatcher))) return undefined;
 	return r.fieldName;
 }
@@ -652,7 +657,7 @@ function keywordSlotOf(rule: RenderRule, config: RenderRulesConfig): string | un
 	const r = bag(rule);
 	if (r.type !== SYMBOL || r.fieldName === undefined || r.name === undefined || config.choiceArmNodes?.has(rule) === true) return undefined;
 	const target = config.nodeMap.nodes.get(r.name);
-	return target instanceof AssembledKeyword ? r.fieldName : undefined;
+	return storageNodeOf(target) instanceof AssembledKeyword ? r.fieldName : undefined;
 }
 
 function seamNameOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
@@ -850,12 +855,12 @@ function withArmSeams(rule: RenderRule, kind: string, config: RenderRulesConfig,
 }
 
 function isLexedKind(kind: string, nodeMap: NodeMap): boolean {
-	return nodeMap.nodes.get(kind) instanceof AssembledLexedPattern;
+	return storageNodeOf(nodeMap.nodes.get(kind)) instanceof AssembledLexedPattern;
 }
 
 function ownsKindEdges(kind: string, nodeMap: NodeMap): boolean {
 	const node = nodeMap.nodes.get(kind);
-	if (!(node instanceof AbstractAssembledCompound) || layoutNodeOf(node) !== node || isLexedKind(kind, nodeMap)) return false;
+	if (node === undefined || layoutNodeOf(node) !== node || !(node instanceof AbstractAssembledCompound) || isLexedKind(kind, nodeMap)) return false;
 	const display = displayNameOf(kind, nodeMap);
 	return kind === display || !nodeMap.nodes.has(display);
 }
@@ -942,7 +947,7 @@ export function seamRenderRules(
 				out[kind] = rule;
 				continue;
 			}
-			if (config.nodeMap.nodes.get(kind) instanceof AssembledEnum) {
+			if (storageNodeOf(config.nodeMap.nodes.get(kind)) instanceof AssembledEnum) {
 				out[kind] = withArmSeams(rule, kind, immediateConfig, resolver, seams);
 				continue;
 			}
@@ -1103,8 +1108,9 @@ function renderedElementKinds(kind: string, nodeMap: NodeMap, edged: (kind: stri
 	seen.add(kind);
 	if (edged(kind)) return [kind];
 	const node = nodeMap.nodes.get(kind);
-	if (node instanceof AssembledPolymorph) {
-		return node.slots.flatMap((slot) => slotElementKinds(slot, nodeMap)).flatMap((arm) => renderedElementKinds(arm, nodeMap, edged, seen));
+	const nodeStorage = storageNodeOf(node);
+	if (nodeStorage instanceof AssembledPolymorph) {
+		return nodeStorage.slots.flatMap((slot) => slotElementKinds(slot, nodeMap)).flatMap((arm) => renderedElementKinds(arm, nodeMap, edged, seen));
 	}
 	return concreteKindsOf(kind, nodeMap).flatMap((concrete) => (concrete === kind ? [kind] : renderedElementKinds(concrete, nodeMap, edged, seen)));
 }
@@ -1125,13 +1131,19 @@ function seatedElementKinds(seats: readonly Seat[], nodeMap: NodeMap, edged: (ki
 }
 
 function seatedUnitKinds(rules: Readonly<Record<string, RenderRule>>, nodeMap: NodeMap, ownEdges: (kind: string) => boolean): ReadonlySet<string> {
-	const unit = (kind: string): boolean => {
+	const unitKind = (kind: string): string | undefined => {
 		const node = nodeMap.nodes.get(kind);
-		return node !== undefined && isFixedTextLeaf(node) && node.aliasStorageNode === undefined;
+		if (node === undefined) return undefined;
+		const storage = node.modelType === 'alias' ? storageNodeOf(node) : node;
+		return isFixedTextLeaf(storage) ? storage.kind : undefined;
 	};
+	const unit = (kind: string): boolean => unitKind(kind) !== undefined;
 	const out = new Set<string>();
 	for (const seat of seatedElementKinds(seatsOf(rules, nodeMap), nodeMap, (kind) => ownEdges(kind) || unit(kind)).values()) {
-		for (const child of seat.children) if (unit(child)) out.add(child);
+		for (const child of seat.children) {
+			const kind = unitKind(child);
+			if (kind !== undefined) out.add(kind);
+		}
 	}
 	return out;
 }

@@ -57,13 +57,6 @@ export function storageShapeRefused(storage: T.StatementBlock): void {
 	fn.$with.body({ $type: ts.kinds.StatementBlock });
 }
 
-type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
-function expectTrue<_T extends true>(): void {}
-
-export function aliasContentNamesBuiltForms(): void {
-	expectTrue<Equals<T.TypeIdentifier.Types, T.Identifier.Bound>>();
-}
-
 export function optionsAndValueKeepTheirPlaces(): void {
 	const statement = tsStrict.build.expressionStatement(ts.build.identifier('x'));
 	// @ts-expect-error the static block takes its body first; a terminator object is not a StatementBlock

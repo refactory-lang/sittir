@@ -2,15 +2,18 @@ import { createRequire } from 'node:module';
 import { describe, expect, it, vi } from 'vitest';
 import { Arena, type NativeModuleLike } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
+import type { TriviaSetter } from '@sittir/types';
 import rust from '../src/index.ts';
-import { expectGiven } from './constructions.mts';
+import { TSKindId } from '../src/kinds.ts';
+import { builtLeafOf } from '../../common/src/built-ref.ts';
+import { asNode, expectGiven } from './constructions.mts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
 const records = await rust.createEngine();
 
 type Built = Record<string, unknown> & { readonly $type: number };
 
-function build(engine: typeof objects): Built {
+function build(engine: typeof objects) {
 	const b = engine.build;
 	return b.functionItem({
 		name: b.identifier('process'),
@@ -18,7 +21,7 @@ function build(engine: typeof objects): Built {
 		body: b.block({
 			statements: [b.expressionStatement(b.callExpression({ function: b.identifier('run'), arguments: b.arguments(b.identifier('input')) }))]
 		})
-	}) as unknown as Built;
+	});
 }
 
 const SKIP = new Set(['$with', '$trivia', '$render', 'toString', 'toJSON', '$engine', '$query', '$snapshot', '$text', ...Object.getOwnPropertyNames(Array.prototype)]);
@@ -39,6 +42,27 @@ function readBack(value: unknown, depth = 0): unknown {
 		...(text === undefined ? {} : { $text: text }),
 		...Object.fromEntries(accessorsOf(node).sort().map((key) => [key, readBack((node[key] as () => unknown)(), depth + 1)]))
 	};
+}
+
+function leafText(node: unknown): string {
+	if (typeof node !== 'object' || node === null || !('$text' in node) || typeof node.$text !== 'function') throw new Error('the node is a leaf that answers its text');
+	const text: unknown = node.$text();
+	if (typeof text !== 'string') throw new Error('a leaf answers its text as a string');
+	return text;
+}
+
+function functionItemOf(engine: typeof objects, source: string | ReturnType<typeof objects.parse>) {
+	const [statement] = (typeof source === 'string' ? engine.parse(source) : source).statements();
+	if (typeof statement !== 'object' || statement.$type !== TSKindId.FunctionItem) throw new Error('the source reads as a function item');
+	return statement;
+}
+
+function typeNameOf(engine: typeof objects, source: string) {
+	const [statement] = engine.parse(source).statements();
+	if (typeof statement !== 'object' || statement.$type !== TSKindId.TypeItem) throw new Error('the source reads as a type item');
+	const content = statement.value();
+	if (typeof content !== 'object' || content.$type !== TSKindId.Identifier) throw new Error('its type name reads as an identifier');
+	return content;
 }
 
 describe('record construction', () => {
@@ -83,10 +107,10 @@ describe('record construction', () => {
 			batches.length = 0;
 			for (const root of roots) engine.release(root);
 			expect(release).not.toHaveBeenCalled();
-			expect(() => b.expressionStatement(roots[0] as never)).toThrow('was released');
+			expect(() => b.block({ statements: [roots[0]!] })).toThrow('was released');
 			expect(release).toHaveBeenCalledTimes(1);
 			const released = new Set(batches[0]!.filter((_, n) => n % 2 === 0));
-			expect(roots.filter((root) => !released.has((root as unknown as { readonly $at: number }).$at))).toEqual([]);
+			expect(roots.filter((root) => !released.has(recordOf(root)!))).toEqual([]);
 			expect(engine.diagnostics.arenaMemory!()!.live).toBe(before);
 		} finally {
 			release.mockRestore();
@@ -109,10 +133,14 @@ describe('record construction', () => {
 		using engine = await rust.createEngine({ nodeStorage: 'arena' });
 		const b = engine.build;
 		const before = engine.diagnostics.arenaMemory!()!.live;
-		const chunkOf = (leaf: object): Uint8Array => (leaf as unknown as { readonly $entry: { readonly data: Uint8Array } }).$entry.data;
+		const chunkOf = (leaf: object): Uint8Array => {
+			const data = builtLeafOf(leaf)?.text.data;
+			if (data === undefined) throw new Error('a built leaf holds its text in a string chunk');
+			return data;
+		};
 		const statement = (name: string) => {
-			const leaf = b.identifier(name);
-			return { root: b.expressionStatement(leaf), chunk: chunkOf(leaf) };
+			const root = b.functionItem({ name: b.identifier(name), parameters: b.parameters(), body: b.block() });
+			return { root, chunk: chunkOf(root.name()) };
 		};
 		const first = statement('only');
 		const sealed = [first];
@@ -120,7 +148,7 @@ describe('record construction', () => {
 		const open = sealed.pop()!;
 		for (const { root } of sealed) engine.release(root);
 		const again = statement('only');
-		expect(String(again.root)).toBe('only;');
+		expect(String(again.root)).toBe('fn only() {}');
 		expect(again.chunk === first.chunk).toBe(false);
 		engine.release(again.root);
 		engine.release(open.root);
@@ -128,9 +156,11 @@ describe('record construction', () => {
 	});
 
 	it('takes how it stores built nodes from its storage alone, ignoring a construction key as it ignores any key it does not know', async () => {
-		using objectEngine = await rust.createEngine({ nodeStorage: 'object', nodeConstruction: 'record' } as never);
+		const objectOptions = { nodeStorage: 'object' as const, nodeConstruction: 'record' };
+		const defaultStorageOptions = { render: {}, nodeConstruction: 'object' };
+		using objectEngine = await rust.createEngine(objectOptions);
 		expect(recordOf(build(objectEngine))).toBeUndefined();
-		using arenaEngine = await rust.createEngine({ nodeConstruction: 'object' } as never);
+		using arenaEngine = await rust.createEngine(defaultStorageOptions);
 		expect(recordOf(build(arenaEngine))).toBeTypeOf('number');
 	});
 
@@ -146,9 +176,9 @@ describe('record construction', () => {
 		const b = records.build;
 		const name = b.identifier('f');
 		const body = b.block({ statements: [] });
-		const fn = b.functionItem({ name, parameters: b.parameters(), body }) as unknown as Built;
-		expectGiven((fn.name as () => unknown)(), name);
-		expectGiven((fn.body as () => unknown)(), body);
+		const fn = b.functionItem({ name, parameters: b.parameters(), body });
+		expectGiven(fn.name(), name);
+		expectGiven(fn.body(), body);
 	});
 
 	it.each([
@@ -157,17 +187,17 @@ describe('record construction', () => {
 	])('returns the node a bounded slot was given, under every parent that holds it: %s', (_, engine) => {
 		const b = engine.build;
 		const callee = b.identifier('run');
-		const run = b.callExpression({ function: callee, arguments: [b.identifier('input')] }) as unknown as Built;
-		const go = b.callExpression({ function: callee, arguments: [b.identifier('other')] }) as unknown as Built;
-		expectGiven((run.function as () => unknown)(), callee);
-		expectGiven((go.function as () => unknown)(), callee);
+		const run = b.callExpression({ function: callee, arguments: [b.identifier('input')] });
+		const go = b.callExpression({ function: callee, arguments: [b.identifier('other')] });
+		expectGiven(run.function(), callee);
+		expectGiven(go.function(), callee);
 	});
 
 	it('rebuilds a bounded child through $with as the object builders do', () => {
 		const rebuilt = (engine: typeof objects): unknown => {
 			const b = engine.build;
-			const call = b.callExpression({ function: b.identifier('run'), arguments: [b.identifier('input')] }) as unknown as Built;
-			return readBack((call.$with as { arguments(...items: unknown[]): unknown }).arguments(b.identifier('x'), b.identifier('y')));
+			const call = b.callExpression({ function: b.identifier('run'), arguments: [b.identifier('input')] });
+			return readBack(call.$with.arguments(b.identifier('x'), b.identifier('y')));
 		};
 		expect(rebuilt(records)).toEqual(rebuilt(objects));
 	});
@@ -175,20 +205,20 @@ describe('record construction', () => {
 	it('rebuilds through $with, sharing the unchanged children', () => {
 		const b = records.build;
 		const body = b.block({ statements: [] });
-		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body }) as unknown as Built;
-		const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
+		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body });
+		const renamed = fn.$with.name(b.identifier('g'));
 		expect(recordOf(renamed)).not.toBe(recordOf(fn));
-		expect(((renamed.name as () => Built)().$text as () => string)()).toBe('g');
-		expectGiven((renamed.body as () => unknown)(), body);
-		expect(((fn.name as () => Built)().$text as () => string)()).toBe('f');
+		expect(leafText(renamed.name())).toBe('g');
+		expectGiven(renamed.body(), body);
+		expect(leafText(fn.name())).toBe('f');
 	});
 
 	it("resolves the record of a rebuild's source once in the rebuild, beside the two the setter's copy resolves", () => {
 		const b = records.build;
-		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built;
+		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const live = vi.spyOn(Arena.prototype, 'liveAt');
 		try {
-			const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
+			const renamed = fn.$with.name(b.identifier('g'));
 			expect(live.mock.calls.filter(([node]) => node === fn)).toHaveLength(3);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
@@ -198,11 +228,11 @@ describe('record construction', () => {
 
 	it("asks whether a read made a rebuild's source 12 times, finding where the source sits once in the rebuild and once where it reads the source's sides", () => {
 		const b = records.build;
-		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built & { readonly $at: number };
+		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
 		const reads = vi.spyOn(Arena.prototype, 'parsed');
 		try {
-			const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
-			expect(reads.mock.calls.filter(([at]) => at === fn.$at)).toHaveLength(12);
+			const renamed = fn.$with.name(b.identifier('g'));
+			expect(reads.mock.calls.filter(([at]) => at === recordOf(fn))).toHaveLength(12);
 			expect(String(renamed)).toBe('fn g() {}');
 		} finally {
 			reads.mockRestore();
@@ -210,94 +240,116 @@ describe('record construction', () => {
 	});
 
 	it("builds a kind that seats a group: a key reads the group's field while the group is there, and $with seats it", () => {
+		const pathOf = (node: object): unknown => {
+			if (!('path' in node) || typeof node.path !== 'function') throw new Error('a wildcard given a path reads it');
+			return readBack(node.path());
+		};
 		const seated = (engine: typeof objects) => {
 			const b = engine.build;
-			const withGroup = b.useWildcard(b.identifier('a')) as unknown as Built;
-			const without = b.useWildcard() as unknown as Built;
-			const reseated = (withGroup.$with as { path(value: unknown): Built }).path(b.identifier('c'));
+			const withGroup = b.useWildcard(b.identifier('a'));
+			const setters = withGroup.$with;
+			if (!('path' in setters)) throw new Error('a wildcard given a path sets it');
+			const without = b.useWildcard();
+			const reseated = setters.path(b.identifier('c'));
 			return {
-				withGroup: [String(engine.render(withGroup as never)), readBack((withGroup.path as () => unknown)())],
-				without: [String(engine.render(without as never)), without.path],
-				reseated: [String(engine.render(reseated as never)), readBack((reseated.path as () => unknown)())]
+				withGroup: [String(engine.render(withGroup)), pathOf(withGroup)],
+				without: [String(engine.render(without)), 'path' in without ? without.path : undefined],
+				reseated: [String(engine.render(reseated)), pathOf(reseated)]
 			};
 		};
 		const record = seated(records);
 		expect(record.without[1]).toBeUndefined();
+		expect([record.withGroup[1], record.reseated[1]]).toMatchObject([{ $text: 'a' }, { $text: 'c' }]);
 		expect(record).toEqual(seated(objects));
 		expect(recordOf(records.build.useWildcard(records.build.identifier('a')))).toBeTypeOf('number');
 	});
 
-	it('holds untouched parsed children by link, returning the parsed nodes', () => {
-		const parsed = records.parse('fn f() { g(); }').statements()[0] as unknown as Built;
-		const name = (parsed.name as () => unknown)();
-		const body = (parsed.body as () => unknown)();
-		const fn = records.build.functionItem({ name: name as never, parameters: records.build.parameters(), body: body as never }) as unknown as Built;
+	it('holds untouched parsed children by link, returning nodes $equals the parsed ones', () => {
+		const parsed = functionItemOf(records, 'fn f() { g(); }');
+		const name = parsed.name();
+		const body = parsed.body();
+		const fn = records.build.functionItem({ name, parameters: records.build.parameters(), body });
 		expect(recordOf(fn)).toBeTypeOf('number');
-		expect((fn.name as () => unknown)()).toBe(name);
-		expect((fn.body as () => unknown)()).toBe(body);
+		expect(asNode(fn.name()).$equals(name)).toBe(true);
+		expect(asNode(fn.body()).$equals(body)).toBe(true);
+	});
+
+	it('keeps the $type of a type name it holds by link, as object storage does', () => {
+		const types = (engine: typeof objects): number[] => {
+			const content = typeNameOf(engine, 'type A = Foo;\n');
+			const call = engine.build.callExpression({ function: content, arguments: engine.build.arguments() });
+			const held = call.function();
+			if (typeof held !== 'object') throw new Error('the call holds its function as a node');
+			return [content.$type, held.$type];
+		};
+		const [parsed, linked] = types(records);
+		expect(linked).toBe(parsed);
+		expect(types(records)).toEqual(types(objects));
 	});
 
 	it('renders a built record natively, as the object builders render the same tree', () => {
-		expect(records.render(build(records) as never).toString()).toBe(objects.render(build(objects) as never).toString());
+		expect(records.render(build(records)).toString()).toBe(objects.render(build(objects)).toString());
 	});
 
 	it('renders a built record holding a parsed child by link, through the parsed tree', () => {
-		const withParsedBody = (engine: typeof objects): unknown => {
-			const parsed = engine.parse('fn f() {\n    g(); // kept\n}\n').statements()[0] as unknown as Built;
+		const withParsedBody = (engine: typeof objects) => {
+			const parsed = functionItemOf(engine, 'fn f() {\n    g(); // kept\n}\n');
 			const b = engine.build;
-			return b.functionItem({ name: b.identifier('h'), parameters: b.parameters(), body: (parsed.body as () => unknown)() as never });
+			return b.functionItem({ name: b.identifier('h'), parameters: b.parameters(), body: parsed.body() });
 		};
-		const rendered = records.render(withParsedBody(records) as never).toString();
-		expect(rendered).toBe(objects.render(withParsedBody(objects) as never).toString());
+		const rendered = records.render(withParsedBody(records)).toString();
+		expect(rendered).toBe(objects.render(withParsedBody(objects)).toString());
 		expect(rendered).toContain('g(); // kept');
 	});
 
 	it.each([
 		['its own comment', (engine: typeof objects) => {
 			const b = engine.build;
-			return b.callExpression({ function: (engine.parse('fn f /* kept */() {}\n').statements()[0] as unknown as Built & { name(): never }).name(), arguments: b.arguments() });
+			return b.callExpression({ function: functionItemOf(engine, 'fn f /* kept */() {}\n').name(), arguments: b.arguments() });
 		}, 'f /* kept */()'],
 		['as a list item', (engine: typeof objects) => {
 			const b = engine.build;
-			const name = (engine.parse('fn f() {}\n').statements()[0] as unknown as Built & { name(): never }).name();
+			const name = functionItemOf(engine, 'fn f() {}\n').name();
 			return b.callExpression({ function: b.identifier('g'), arguments: b.arguments(name, b.identifier('x')) });
 		}, 'g(f, x)'],
-		['as alias content, in two holders', (engine: typeof objects) => {
+		['as a type name, in two holders', (engine: typeof objects) => {
 			const b = engine.build;
-			const content = (engine.parse('type A = Foo;\n').statements()[0] as unknown as { value(): { content(): never } }).value().content();
+			const content = typeNameOf(engine, 'type A = Foo;\n');
 			return b.block({ statements: [b.expressionStatement(b.callExpression({ function: content, arguments: b.arguments() })), b.expressionStatement(b.callExpression({ function: content, arguments: b.arguments() }))] });
 		}, '{\n    Foo();\n    Foo();\n}']
 	])('renders a built record holding a parsed leaf with %s, through its tree', (_, holder, expected) => {
-		const rendered = records.render(holder(records) as never).toString();
-		expect(rendered).toBe(objects.render(holder(objects) as never).toString());
+		const rendered = records.render(holder(records)).toString();
+		expect(rendered).toBe(objects.render(holder(objects)).toString());
 		expect(rendered).toBe(expected);
 	});
 
 	it('renders a rebuild with its new child and its unchanged ones', () => {
 		const b = records.build;
-		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) }) as unknown as Built;
-		const renamed = (fn.$with as { name(value: unknown): Built }).name(b.identifier('g'));
+		const fn = b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: [] }) });
+		const renamed = fn.$with.name(b.identifier('g'));
 		const o = objects.build;
 		const expected = o.functionItem({ name: o.identifier('g'), parameters: o.parameters(), body: o.block({ statements: [] }) });
-		expect(records.render(renamed as never).toString()).toBe(objects.render(expected as never).toString());
-		expect(records.render(fn as never).toString()).toContain('fn f');
+		expect(records.render(renamed).toString()).toBe(objects.render(expected).toString());
+		expect(records.render(fn).toString()).toContain('fn f');
 	});
 
 	describe('sides written on a built record', () => {
-		type Sides = { leading(...items: unknown[]): unknown; trailing(...items: unknown[]): unknown };
-		const sides = (node: unknown): Sides => (node as { readonly $trivia: Sides }).$trivia;
-		const call = (engine: typeof objects, name: string): Built => {
-			const b = engine.build;
-			return b.expressionStatement(b.callExpression({ function: b.identifier(name), arguments: b.arguments() })) as unknown as Built;
+		const sides = (node: { readonly $trivia?: TriviaSetter }): TriviaSetter => {
+			if (node.$trivia === undefined) throw new Error('the node holds trivia positions');
+			return node.$trivia;
 		};
-		const fn = (engine: typeof objects, statements: readonly Built[]): unknown => {
+		const call = (engine: typeof objects, name: string) => {
 			const b = engine.build;
-			return b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements: statements as never }) });
+			return b.expressionStatement(b.callExpression({ function: b.identifier(name), arguments: b.arguments() }));
 		};
-		const text = (engine: typeof objects, node: unknown): string => engine.render(node as never).toString();
+		const fn = (engine: typeof objects, statements: readonly ReturnType<typeof call>[]) => {
+			const b = engine.build;
+			return b.functionItem({ name: b.identifier('f'), parameters: b.parameters(), body: b.block({ statements }) });
+		};
+		const text = (engine: typeof objects, node: Parameters<typeof objects.render>[0]): string => engine.render(node).toString();
 
 		it('render where the record is held, as the object builders render them', () => {
-			const written = (engine: typeof objects): unknown => {
+			const written = (engine: typeof objects) => {
 				const noted = call(engine, 'noted');
 				sides(noted).leading('// note');
 				return fn(engine, [call(engine, 'kept'), noted]);
@@ -315,7 +367,7 @@ describe('record construction', () => {
 		});
 
 		it('render in every parent that holds the record, written after the parents were built', () => {
-			const parents = (engine: typeof objects): unknown[] => {
+			const parents = (engine: typeof objects) => {
 				const shared = call(engine, 'shared');
 				const held = [fn(engine, [shared]), fn(engine, [call(engine, 'other'), shared])];
 				sides(shared).leading('// note');
@@ -340,14 +392,15 @@ describe('record construction', () => {
 			const rendered = text(records, built.fn);
 			expect(rendered).toBe(text(objects, written(objects).fn));
 			expect(rendered).toContain('/* note */ noted(); // doc');
-			expectGiven((sides(built.noted).leading() as unknown[])[0], built.note);
-			expectGiven((sides(built.noted).trailing() as unknown[])[0], built.doc);
+			expectGiven(sides(built.noted).leading()[0], built.note);
+			expectGiven(sides(built.noted).trailing()[0], built.doc);
 		});
 
 		it("render a built comment entry on a parsed node as the object builders render it, and read it back as the builder's node", () => {
 			const written = (engine: typeof objects) => {
 				const file = engine.parse('fn g() {\n    go();\n}\n');
-				const statement = (file.statements()[0] as unknown as { body(): { statements(): readonly unknown[] } }).body().statements()[0];
+				const [statement] = functionItemOf(engine, file).body().statements();
+				if (typeof statement !== 'object') throw new Error('the body holds a statement node');
 				const b = engine.build;
 				const note = b.blockComment(b.blockCommentRegular(' parsed '));
 				sides(statement).leading(note);
@@ -357,20 +410,23 @@ describe('record construction', () => {
 			const rendered = text(records, parsed.file);
 			expect(rendered).toBe(text(objects, written(objects).file));
 			expect(rendered).toContain('/* parsed */ go();');
-			expectGiven((sides(parsed.statement).leading() as unknown[])[0], parsed.note);
+			expectGiven(sides(parsed.statement).leading()[0], parsed.note);
 		});
 	});
 
-	it('refuses a child of an engine that stores its nodes differently', () => {
-		expect(() => records.build.expressionStatement(objects.build.identifier('x') as never)).toThrow(/storing nodes as object .* stores them as arena/);
-		expect(() => objects.build.expressionStatement(records.build.identifier('x') as never)).toThrow(/storing nodes as arena .* stores them as object/);
+	it('refuses a child of an engine that stores its nodes differently, and takes its leaf literal as it takes the text', () => {
+		expect(() => records.build.awaitExpression(objects.build.awaitExpression(objects.build.identifier('x')))).toThrow(/storing nodes as object .* stores them as arena/);
+		expect(() => objects.build.awaitExpression(records.build.awaitExpression(records.build.identifier('x')))).toThrow(/storing nodes as arena .* stores them as object/);
+		expect(String(records.build.expressionStatement(objects.build.identifier('x')))).toBe('x;');
+		expect(String(objects.build.expressionStatement(records.build.identifier('x')))).toBe('x;');
 	});
 
-	it('refuses a child another engine built', async () => {
+	it('refuses a child another engine built, and takes a leaf literal another engine built as it takes its text', async () => {
 		const other = await rust.createEngine({ nodeStorage: 'arena' });
 		try {
-			const foreign = other.build.identifier('x');
-			expect(() => records.build.expressionStatement(foreign as never)).toThrow(/its own engine built/);
+			const foreign = other.build.expressionStatement(other.build.identifier('x'));
+			expect(() => records.build.block({ statements: [foreign] })).toThrow(/its own engine built/);
+			expect(String(records.build.expressionStatement(other.build.identifier('x')))).toBe('x;');
 		} finally {
 			other.dispose();
 		}

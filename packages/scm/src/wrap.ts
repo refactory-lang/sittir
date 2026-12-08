@@ -9,30 +9,31 @@ import {
 	indexOf,
 	hydrateWith,
 	hydrateSlotWith,
-	hydrateSlotsWith,
 	inTreeEngine,
 	currentHandle,
 	hoistedWith,
 	elementsWith,
 	rebuilt,
-	renderText,
 	refuseJSON,
+	nodeEquals,
 	releaseNothing,
 	SOURCE,
 	Source,
 	TREE,
 	treeTokenOf,
-	queryOf,
-	snapshotOf,
 	HANDLE,
 	INPUT,
 	READ_TREE,
+	WITH,
 	receiverOf,
 	applySetter,
 	objectLeading,
 	objectTrailing,
 	objectInner,
-	textOf,
+	objectRender,
+	objectEngine,
+	objectQuery,
+	objectText,
 	isRecordPosition,
 	positionWords,
 	recordFlag,
@@ -50,13 +51,14 @@ import {
 	handleSnapshot,
 	hoistRead
 } from '@sittir/common/utils';
-import type { Held, Received, RecordHandle, RecordPosition, Role, TreeHandle } from '@sittir/common/utils';
+import type { Held, Received, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
 import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type { EmptyProgram } from './types.js';
 import type * as T from './types-internal.js';
 import * as RAW from './factories/raw.js';
+import * as O from './factories/objects.js';
 
 export type ParsedOfData<D> = D extends { readonly $type: infer Id }
 	? Id extends keyof T.ParsedByKindId
@@ -64,15 +66,12 @@ export type ParsedOfData<D> = D extends { readonly $type: infer Id }
 		: D
 	: D;
 const _wrap = (data: object, tree: TreeHandle): unknown => wrapNode(data as _UntypedNode, tree);
+function hydrateSlot<T>(node: object, key: string, tree: TreeHandle): ParsedOfData<T> {
+	return hydrateSlotWith(node, key, tree, _wrap) as ParsedOfData<T>;
+}
 /** A stored value as an accessor returns it: a coordinate read `depth` levels down and wrapped, a node wrapped, anything else as it is. */
 export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {
 	return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;
-}
-function hydrateSlot<T>(node: object, key: string, tree: TreeHandle, role?: Role): ParsedOfData<T> {
-	return hydrateSlotWith(node, key, tree, _wrap, role) as ParsedOfData<T>;
-}
-function hydrateSlots<T>(node: object, key: string, tree: TreeHandle): readonly ParsedOfData<T>[] {
-	return hydrateSlotsWith(node, key, tree, _wrap) as readonly ParsedOfData<T>[];
 }
 function viewSlot<T>(
 	view: RecordHandle,
@@ -80,10 +79,9 @@ function viewSlot<T>(
 	width: number,
 	forms: number,
 	built: number,
-	aliasContent = false,
 	spellings?: Readonly<Record<string, string>>
 ): ParsedOfData<T> {
-	return childSlot(view, word, width, forms, built, _wrap, aliasContent, spellings) as ParsedOfData<T>;
+	return childSlot(view, word, width, forms, built, _wrap, spellings) as ParsedOfData<T>;
 }
 function viewSlots<T>(
 	view: RecordHandle,
@@ -101,27 +99,27 @@ export function wrapProgram(data: T.Program, tree: TreeHandle): T.Program.Parsed
 	const node = {
 		...data,
 		$type: TSKindId.Program as const,
-		definitions() {
-			return hydrateSlots<T.Definition>(this, '_definitions', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		definitions: O.objectProgram$definitions,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		$save: handleSave,
 		$errors: (data as { readonly $errors?: unknown }).$errors,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapProgram$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { definitions: wrapProgram$with$definitions, [RECEIVER]: node };
+	node.$with = { definitions: O.objectProgram$with$definitions, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.Program.Parsed;
 }
@@ -145,34 +143,31 @@ function wrapProgram$with(node: Held, setter: string, args: readonly unknown[]):
 	}
 	throw new Error(`program has no $with.${setter}`);
 }
-function wrapProgram$with$definitions(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapProgram$with(receiverOf(this, '$with.definitions'), 'definitions', args);
-}
 
 export function wrapEscapeSequence(data: T.EscapeSequence, tree: TreeHandle): T.EscapeSequence.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.EscapeSequence as const,
-		content() {
-			return hydrateSlot<string>(this, '_content', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		content: O.objectEscapeSequence$content,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequence$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: wrapEscapeSequence$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectEscapeSequence$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.EscapeSequence.Parsed;
 }
@@ -190,34 +185,31 @@ function wrapEscapeSequence$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`escape_sequence has no $with.${setter}`);
 }
-function wrapEscapeSequence$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapEscapeSequence$with(receiverOf(this, '$with.content'), 'content', args);
-}
 
 export function wrapCapture(data: T.Capture, tree: TreeHandle): T.Capture.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.Capture as const,
-		name() {
-			return hydrateSlot<T.ImmediateIdentifier>(this, '_name', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		name: O.objectCapture$name,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapCapture$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: wrapCapture$with$name, [RECEIVER]: node };
+	node.$with = { name: O.objectCapture$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Capture.Parsed;
 }
@@ -235,42 +227,31 @@ function wrapCapture$with(node: Held, setter: string, args: readonly unknown[]):
 	}
 	throw new Error(`capture has no $with.${setter}`);
 }
-function wrapCapture$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapCapture$with(receiverOf(this, '$with.name'), 'name', args);
-}
 
 export function wrapString(data: T.String, tree: TreeHandle): T.String.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.String as const,
-		stringContent() {
-			return hoistRead(
-				hydrateSlot<T.StringContent | undefined>(this, '_string_content', tree),
-				[
-					function (this: object) {
-						return hydrateSlots<T.StringContentText | T.EscapeSequence>(this, '_content', tree);
-					}
-				],
-				true
-			);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		stringContent: O.objectString$stringContent,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapString$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { stringContent: wrapString$with$stringContent, [RECEIVER]: node };
+	node.$with = { stringContent: O.objectString$with$stringContent, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.String.Parsed;
 }
@@ -307,9 +288,6 @@ function wrapString$with(node: Held, setter: string, args: readonly unknown[]): 
 	}
 	throw new Error(`string has no $with.${setter}`);
 }
-function wrapString$with$stringContent(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapString$with(receiverOf(this, '$with.stringContent'), 'stringContent', args);
-}
 
 function wrapString$stringContent$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
@@ -321,33 +299,25 @@ export function wrapImmediateString(data: T.ImmediateString, tree: TreeHandle): 
 	const node = {
 		...data,
 		$type: TSKindId.ImmediateString as const,
-		stringContent() {
-			return hoistRead(
-				hydrateSlot<T.StringContent | undefined>(this, '_string_content', tree),
-				[
-					function (this: object) {
-						return hydrateSlots<T.StringContentText | T.EscapeSequence>(this, '_content', tree);
-					}
-				],
-				true
-			);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		stringContent: O.objectImmediateString$stringContent,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapImmediateString$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { stringContent: wrapImmediateString$with$stringContent, [RECEIVER]: node };
+	node.$with = { stringContent: O.objectImmediateString$with$stringContent, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ImmediateString.Parsed;
 }
@@ -387,9 +357,6 @@ function wrapImmediateString$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`immediate_string has no $with.${setter}`);
 }
-function wrapImmediateString$with$stringContent(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapImmediateString$with(receiverOf(this, '$with.stringContent'), 'stringContent', args);
-}
 
 function wrapImmediateString$stringContent$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
@@ -401,25 +368,25 @@ export function wrapStringContent(data: T.StringContent, tree: TreeHandle): T.St
 	const node = {
 		...data,
 		$type: TSKindId.StringContent as const,
-		contents() {
-			return hydrateSlots<T.StringContentText | T.EscapeSequence>(this, '_content', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		contents: O.objectStringContent$contents,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapStringContent$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { contents: wrapStringContent$with$contents, [RECEIVER]: node };
+	node.$with = { contents: O.objectStringContent$with$contents, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.StringContent.Parsed;
 }
@@ -440,34 +407,31 @@ function wrapStringContent$with(node: Held, setter: string, args: readonly unkno
 	}
 	throw new Error(`string_content has no $with.${setter}`);
 }
-function wrapStringContent$with$contents(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapStringContent$with(receiverOf(this, '$with.contents'), 'contents', args);
-}
 
 export function wrapParameters(data: T.Parameters, tree: TreeHandle): T.Parameters.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.Parameters as const,
-		elements() {
-			return hydrateSlots<T.Capture | T.String | T.Identifier>(this, '_elements', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		elements: O.objectParameters$elements,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapParameters$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: wrapParameters$with$elements, [RECEIVER]: node };
+	node.$with = { elements: O.objectParameters$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Parameters.Parsed;
 }
@@ -488,33 +452,30 @@ function wrapParameters$with(node: Held, setter: string, args: readonly unknown[
 	}
 	throw new Error(`parameters has no $with.${setter}`);
 }
-function wrapParameters$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapParameters$with(receiverOf(this, '$with.elements'), 'elements', args);
-}
 
 export function wrapComment(data: T.Comment, tree: TreeHandle): T.Comment.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.Comment as const,
-		content() {
-			return hydrateSlot<string>(this, '_content', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		content: O.objectComment$content,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$equals: nodeEquals,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapComment$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { content: wrapComment$with$content, [RECEIVER]: node };
+	node.$with = { content: O.objectComment$with$content, [RECEIVER]: node };
 	return node as unknown as T.Comment.Parsed;
 }
 function wrapComment$with(node: Held, setter: string, args: readonly unknown[]): unknown {
@@ -531,37 +492,32 @@ function wrapComment$with(node: Held, setter: string, args: readonly unknown[]):
 	}
 	throw new Error(`comment has no $with.${setter}`);
 }
-function wrapComment$with$content(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapComment$with(receiverOf(this, '$with.content'), 'content', args);
-}
 
 export function wrapList(data: T.List, tree: TreeHandle): T.List.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.List as const,
-		definitions() {
-			return hydrateSlots<T.Definition>(this, '_definitions', tree);
-		},
-		elements() {
-			return hydrateSlots<T.ListElement>(this, '_elements', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		definitions: O.objectList$definitions,
+		elements: O.objectList$elements,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapList$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { definitions: wrapList$with$definitions, elements: wrapList$with$elements, [RECEIVER]: node };
+	node.$with = { definitions: O.objectList$with$definitions, elements: O.objectList$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.List.Parsed;
 }
@@ -591,42 +547,34 @@ function wrapList$with(node: Held, setter: string, args: readonly unknown[]): un
 	}
 	throw new Error(`list has no $with.${setter}`);
 }
-function wrapList$with$definitions(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapList$with(receiverOf(this, '$with.definitions'), 'definitions', args);
-}
-function wrapList$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapList$with(receiverOf(this, '$with.elements'), 'elements', args);
-}
 
 export function wrapGrouping(data: T.Grouping, tree: TreeHandle): T.Grouping.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.Grouping as const,
-		groupingGroups() {
-			return hydrateSlots<T.GroupingGroup>(this, '_grouping_group', tree);
-		},
-		elements() {
-			return hydrateSlots<T.ListElement>(this, '_elements', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		groupingGroups: O.objectGrouping$groupingGroups,
+		elements: O.objectGrouping$elements,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapGrouping$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		groupingGroups: wrapGrouping$with$groupingGroups,
-		elements: wrapGrouping$with$elements,
+		groupingGroups: O.objectGrouping$with$groupingGroups,
+		elements: O.objectGrouping$with$elements,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -666,40 +614,32 @@ function wrapGrouping$with(node: Held, setter: string, args: readonly unknown[])
 	}
 	throw new Error(`grouping has no $with.${setter}`);
 }
-function wrapGrouping$with$groupingGroups(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapGrouping$with(receiverOf(this, '$with.groupingGroups'), 'groupingGroups', args);
-}
-function wrapGrouping$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapGrouping$with(receiverOf(this, '$with.elements'), 'elements', args);
-}
 
 export function wrapMissingNode(data: T.MissingNode, tree: TreeHandle): T.MissingNode.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.MissingNode as const,
-		name() {
-			return hydrateSlot<T.Identifier | T.String | undefined>(this, '_name', tree);
-		},
-		elements() {
-			return hydrateSlots<T.ListElement>(this, '_elements', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		name: O.objectMissingNode$name,
+		elements: O.objectMissingNode$elements,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapMissingNode$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: wrapMissingNode$with$name, elements: wrapMissingNode$with$elements, [RECEIVER]: node };
+	node.$with = { name: O.objectMissingNode$with$name, elements: O.objectMissingNode$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.MissingNode.Parsed;
 }
@@ -726,40 +666,36 @@ function wrapMissingNode$with(node: Held, setter: string, args: readonly unknown
 	}
 	throw new Error(`missing_node has no $with.${setter}`);
 }
-function wrapMissingNode$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapMissingNode$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function wrapMissingNode$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapMissingNode$with(receiverOf(this, '$with.elements'), 'elements', args);
-}
 
 export function wrapAnonymousNode(data: T.AnonymousNode, tree: TreeHandle): T.AnonymousNode.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.AnonymousNode as const,
-		name() {
-			return hydrateSlot<T.String | TSKindId.Underscore>(this, '_name', tree);
-		},
-		elements() {
-			return hydrateSlots<T.ListElement>(this, '_elements', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		name: O.objectAnonymousNode$name,
+		elements: O.objectAnonymousNode$elements,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapAnonymousNode$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: wrapAnonymousNode$with$name, elements: wrapAnonymousNode$with$elements, [RECEIVER]: node };
+	node.$with = {
+		name: O.objectAnonymousNode$with$name,
+		elements: O.objectAnonymousNode$with$elements,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.AnonymousNode.Parsed;
 }
@@ -786,42 +722,34 @@ function wrapAnonymousNode$with(node: Held, setter: string, args: readonly unkno
 	}
 	throw new Error(`anonymous_node has no $with.${setter}`);
 }
-function wrapAnonymousNode$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapAnonymousNode$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function wrapAnonymousNode$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapAnonymousNode$with(receiverOf(this, '$with.elements'), 'elements', args);
-}
 
 export function wrapFieldDefinition(data: T.FieldDefinition, tree: TreeHandle): T.FieldDefinition.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.FieldDefinition as const,
-		name() {
-			return hydrateSlot<T.Identifier>(this, '_name', tree);
-		},
-		definition() {
-			return hydrateSlot<T.Definition>(this, '_definition', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		name: O.objectFieldDefinition$name,
+		definition: O.objectFieldDefinition$definition,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapFieldDefinition$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: wrapFieldDefinition$with$name,
-		definition: wrapFieldDefinition$with$definition,
+		name: O.objectFieldDefinition$with$name,
+		definition: O.objectFieldDefinition$with$definition,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -850,37 +778,31 @@ function wrapFieldDefinition$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`field_definition has no $with.${setter}`);
 }
-function wrapFieldDefinition$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapFieldDefinition$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function wrapFieldDefinition$with$definition(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapFieldDefinition$with(receiverOf(this, '$with.definition'), 'definition', args);
-}
 
 export function wrapNegatedField(data: T.NegatedField, tree: TreeHandle): T.NegatedField.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.NegatedField as const,
-		identifier() {
-			return hydrateSlot<T.Identifier>(this, '_identifier', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		identifier: O.objectNegatedField$identifier,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapNegatedField$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { identifier: wrapNegatedField$with$identifier, [RECEIVER]: node };
+	node.$with = { identifier: O.objectNegatedField$with$identifier, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.NegatedField.Parsed;
 }
@@ -898,55 +820,38 @@ function wrapNegatedField$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`negated_field has no $with.${setter}`);
 }
-function wrapNegatedField$with$identifier(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNegatedField$with(receiverOf(this, '$with.identifier'), 'identifier', args);
-}
 
 export function wrapPredicate(data: T.Predicate, tree: TreeHandle): T.Predicate.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.Predicate as const,
-		prefix() {
-			return this._prefix;
-		},
-		name() {
-			return hydrateSlot<T.ImmediateIdentifier>(this, '_name', tree);
-		},
-		type() {
-			return this._type;
-		},
-		parameters() {
-			return hoistRead(
-				hydrateSlot<T.Parameters | undefined>(this, '_parameters', tree),
-				[
-					function (this: object) {
-						return hydrateSlots<T.Capture | T.String | T.Identifier>(this, '_elements', tree);
-					}
-				],
-				true
-			);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		prefix: O.objectPredicate$prefix,
+		name: O.objectPredicate$name,
+		type: O.objectPredicate$type,
+		parameters: O.objectPredicate$parameters,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapPredicate$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		prefix: wrapPredicate$with$prefix,
-		name: wrapPredicate$with$name,
-		type: wrapPredicate$with$type,
-		parameters: wrapPredicate$with$parameters,
+		prefix: O.objectPredicate$with$prefix,
+		name: O.objectPredicate$with$name,
+		type: O.objectPredicate$with$type,
+		parameters: O.objectPredicate$with$parameters,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1003,18 +908,6 @@ function wrapPredicate$with(node: Held, setter: string, args: readonly unknown[]
 	}
 	throw new Error(`predicate has no $with.${setter}`);
 }
-function wrapPredicate$with$prefix(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapPredicate$with(receiverOf(this, '$with.prefix'), 'prefix', args);
-}
-function wrapPredicate$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapPredicate$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function wrapPredicate$with$type(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapPredicate$with(receiverOf(this, '$with.type'), 'type', args);
-}
-function wrapPredicate$with$parameters(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapPredicate$with(receiverOf(this, '$with.parameters'), 'parameters', args);
-}
 
 function wrapPredicate$parameters$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
@@ -1029,25 +922,25 @@ export function wrapListElementQuantifier(
 	const node = {
 		...data,
 		$type: TSKindId.ListElementQuantifier as const,
-		quantifier() {
-			return this._quantifier;
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		quantifier: O.objectListElementQuantifier$quantifier,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapListElementQuantifier$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { quantifier: wrapListElementQuantifier$with$quantifier, [RECEIVER]: node };
+	node.$with = { quantifier: O.objectListElementQuantifier$with$quantifier, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ListElementQuantifier.Parsed;
 }
@@ -1068,37 +961,36 @@ function wrapListElementQuantifier$with(node: Held, setter: string, args: readon
 	}
 	throw new Error(`list_element_quantifier has no $with.${setter}`);
 }
-function wrapListElementQuantifier$with$quantifier(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapListElementQuantifier$with(receiverOf(this, '$with.quantifier'), 'quantifier', args);
-}
 
 export function wrapGroupExpressionArm(data: T.GroupExpressionArm, tree: TreeHandle): T.GroupExpressionArm.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.GroupExpressionArm as const,
-		left() {
-			return hydrateSlot<T.Definition | T.GroupExpressionArm>(this, '_left', tree);
-		},
-		right() {
-			return hydrateSlot<T.Definition | T.GroupExpressionArm>(this, '_right', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		left: O.objectGroupExpressionArm$left,
+		right: O.objectGroupExpressionArm$right,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapGroupExpressionArm$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { left: wrapGroupExpressionArm$with$left, right: wrapGroupExpressionArm$with$right, [RECEIVER]: node };
+	node.$with = {
+		left: O.objectGroupExpressionArm$with$left,
+		right: O.objectGroupExpressionArm$with$right,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.GroupExpressionArm.Parsed;
 }
@@ -1128,12 +1020,6 @@ function wrapGroupExpressionArm$with(node: Held, setter: string, args: readonly 
 	}
 	throw new Error(`group_expression_arm has no $with.${setter}`);
 }
-function wrapGroupExpressionArm$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapGroupExpressionArm$with(receiverOf(this, '$with.left'), 'left', args);
-}
-function wrapGroupExpressionArm$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapGroupExpressionArm$with(receiverOf(this, '$with.right'), 'right', args);
-}
 
 export function wrapNamedNodeExpressionArm(
 	data: T.NamedNodeExpressionArm,
@@ -1143,30 +1029,28 @@ export function wrapNamedNodeExpressionArm(
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeExpressionArm as const,
-		left() {
-			return hydrateSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, '_left', tree);
-		},
-		right() {
-			return hydrateSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, '_right', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		left: O.objectNamedNodeExpressionArm$left,
+		right: O.objectNamedNodeExpressionArm$right,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapNamedNodeExpressionArm$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		left: wrapNamedNodeExpressionArm$with$left,
-		right: wrapNamedNodeExpressionArm$with$right,
+		left: O.objectNamedNodeExpressionArm$with$left,
+		right: O.objectNamedNodeExpressionArm$with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1198,42 +1082,34 @@ function wrapNamedNodeExpressionArm$with(node: Held, setter: string, args: reado
 	}
 	throw new Error(`named_node_expression_arm has no $with.${setter}`);
 }
-function wrapNamedNodeExpressionArm$with$left(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeExpressionArm$with(receiverOf(this, '$with.left'), 'left', args);
-}
-function wrapNamedNodeExpressionArm$with$right(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeExpressionArm$with(receiverOf(this, '$with.right'), 'right', args);
-}
 
 export function wrapGroupingGroup(data: T.GroupingGroup, tree: TreeHandle): T.GroupingGroup.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.GroupingGroup as const,
-		groupExpression() {
-			return hydrateSlot<T.Definition | T.GroupExpressionArm>(this, '_group_expression', tree);
-		},
-		anchor() {
-			return this._anchor;
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		groupExpression: O.objectGroupingGroup$groupExpression,
+		anchor: O.objectGroupingGroup$anchor,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapGroupingGroup$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		groupExpression: wrapGroupingGroup$with$groupExpression,
-		anchor: wrapGroupingGroup$with$anchor,
+		groupExpression: O.objectGroupingGroup$with$groupExpression,
+		anchor: O.objectGroupingGroup$with$anchor,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1262,46 +1138,36 @@ function wrapGroupingGroup$with(node: Held, setter: string, args: readonly unkno
 	}
 	throw new Error(`grouping_group has no $with.${setter}`);
 }
-function wrapGroupingGroup$with$groupExpression(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapGroupingGroup$with(receiverOf(this, '$with.groupExpression'), 'groupExpression', args);
-}
-function wrapGroupingGroup$with$anchor(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapGroupingGroup$with(receiverOf(this, '$with.anchor'), 'anchor', args);
-}
 
 export function wrapNamedNodePlain(data: T.NamedNodePlain, tree: TreeHandle): T.NamedNodePlain.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodePlain as const,
-		name() {
-			return hydrateSlot<T.Identifier | TSKindId.Underscore>(this, '_name', tree);
-		},
-		namedNodeGroup() {
-			return hydrateSlot<T.NamedNodeGroup | undefined>(this, '_named_node_group', tree);
-		},
-		elements() {
-			return hydrateSlots<T.ListElement>(this, '_elements', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		name: O.objectNamedNodePlain$name,
+		namedNodeGroup: O.objectNamedNodePlain$namedNodeGroup,
+		elements: O.objectNamedNodePlain$elements,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapNamedNodePlain$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: wrapNamedNodePlain$with$name,
-		namedNodeGroup: wrapNamedNodePlain$with$namedNodeGroup,
-		elements: wrapNamedNodePlain$with$elements,
+		name: O.objectNamedNodePlain$with$name,
+		namedNodeGroup: O.objectNamedNodePlain$with$namedNodeGroup,
+		elements: O.objectNamedNodePlain$with$elements,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1342,53 +1208,38 @@ function wrapNamedNodePlain$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`named_node_plain has no $with.${setter}`);
 }
-function wrapNamedNodePlain$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodePlain$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function wrapNamedNodePlain$with$namedNodeGroup(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodePlain$with(receiverOf(this, '$with.namedNodeGroup'), 'namedNodeGroup', args);
-}
-function wrapNamedNodePlain$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodePlain$with(receiverOf(this, '$with.elements'), 'elements', args);
-}
 
 export function wrapNamedNodeSupertyped(data: T.NamedNodeSupertyped, tree: TreeHandle): T.NamedNodeSupertyped.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeSupertyped as const,
-		supertype() {
-			return hydrateSlot<T.Identifier>(this, '_supertype', tree);
-		},
-		name() {
-			return hydrateSlot<T.ImmediateIdentifier | T.ImmediateString>(this, '_name', tree);
-		},
-		namedNodeGroup() {
-			return hydrateSlot<T.NamedNodeGroup | undefined>(this, '_named_node_group', tree);
-		},
-		elements() {
-			return hydrateSlots<T.ListElement>(this, '_elements', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		supertype: O.objectNamedNodeSupertyped$supertype,
+		name: O.objectNamedNodeSupertyped$name,
+		namedNodeGroup: O.objectNamedNodeSupertyped$namedNodeGroup,
+		elements: O.objectNamedNodeSupertyped$elements,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapNamedNodeSupertyped$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		supertype: wrapNamedNodeSupertyped$with$supertype,
-		name: wrapNamedNodeSupertyped$with$name,
-		namedNodeGroup: wrapNamedNodeSupertyped$with$namedNodeGroup,
-		elements: wrapNamedNodeSupertyped$with$elements,
+		supertype: O.objectNamedNodeSupertyped$with$supertype,
+		name: O.objectNamedNodeSupertyped$with$name,
+		namedNodeGroup: O.objectNamedNodeSupertyped$with$namedNodeGroup,
+		elements: O.objectNamedNodeSupertyped$with$elements,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1441,18 +1292,6 @@ function wrapNamedNodeSupertyped$with(node: Held, setter: string, args: readonly
 	}
 	throw new Error(`named_node_supertyped has no $with.${setter}`);
 }
-function wrapNamedNodeSupertyped$with$supertype(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeSupertyped$with(receiverOf(this, '$with.supertype'), 'supertype', args);
-}
-function wrapNamedNodeSupertyped$with$name(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeSupertyped$with(receiverOf(this, '$with.name'), 'name', args);
-}
-function wrapNamedNodeSupertyped$with$namedNodeGroup(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeSupertyped$with(receiverOf(this, '$with.namedNodeGroup'), 'namedNodeGroup', args);
-}
-function wrapNamedNodeSupertyped$with$elements(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeSupertyped$with(receiverOf(this, '$with.elements'), 'elements', args);
-}
 
 export function wrapNamedNodeGroupChildren(
 	data: T.NamedNodeGroupChildren,
@@ -1462,34 +1301,28 @@ export function wrapNamedNodeGroupChildren(
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeGroupChildren as const,
-		anchor() {
-			return this._anchor;
-		},
-		namedNodeExpressions() {
-			return hydrateSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(
-				this,
-				'_named_node_expressions',
-				tree
-			);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		anchor: O.objectNamedNodeGroupChildren$anchor,
+		namedNodeExpressions: O.objectNamedNodeGroupChildren$namedNodeExpressions,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapNamedNodeGroupChildren$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		anchor: wrapNamedNodeGroupChildren$with$anchor,
-		namedNodeExpressions: wrapNamedNodeGroupChildren$with$namedNodeExpressions,
+		anchor: O.objectNamedNodeGroupChildren$with$anchor,
+		namedNodeExpressions: O.objectNamedNodeGroupChildren$with$namedNodeExpressions,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1534,12 +1367,6 @@ function wrapNamedNodeGroupChildren$with(node: Held, setter: string, args: reado
 	}
 	throw new Error(`named_node_group_children has no $with.${setter}`);
 }
-function wrapNamedNodeGroupChildren$with$anchor(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeGroupChildren$with(receiverOf(this, '$with.anchor'), 'anchor', args);
-}
-function wrapNamedNodeGroupChildren$with$namedNodeExpressions(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeGroupChildren$with(receiverOf(this, '$with.namedNodeExpressions'), 'namedNodeExpressions', args);
-}
 
 export function wrapNamedNodeGroupAnchoredLast(
 	data: T.NamedNodeGroupAnchoredLast,
@@ -1549,38 +1376,30 @@ export function wrapNamedNodeGroupAnchoredLast(
 	const node = {
 		...data,
 		$type: TSKindId.NamedNodeGroupAnchoredLast as const,
-		anchor() {
-			return this._anchor;
-		},
-		namedNodeExpressions() {
-			return hydrateSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(
-				this,
-				'_named_node_expressions',
-				tree
-			);
-		},
-		last() {
-			return hydrateSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, '_last', tree);
-		},
 		$with: undefined as unknown as object,
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		anchor: O.objectNamedNodeGroupAnchoredLast$anchor,
+		namedNodeExpressions: O.objectNamedNodeGroupAnchoredLast$namedNodeExpressions,
+		last: O.objectNamedNodeGroupAnchoredLast$last,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
-		[INPUT]: data,
 		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapNamedNodeGroupAnchoredLast$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		anchor: wrapNamedNodeGroupAnchoredLast$with$anchor,
-		namedNodeExpressions: wrapNamedNodeGroupAnchoredLast$with$namedNodeExpressions,
-		last: wrapNamedNodeGroupAnchoredLast$with$last,
+		anchor: O.objectNamedNodeGroupAnchoredLast$with$anchor,
+		namedNodeExpressions: O.objectNamedNodeGroupAnchoredLast$with$namedNodeExpressions,
+		last: O.objectNamedNodeGroupAnchoredLast$with$last,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1634,22 +1453,9 @@ function wrapNamedNodeGroupAnchoredLast$with(node: Held, setter: string, args: r
 	}
 	throw new Error(`named_node_group_anchored_last has no $with.${setter}`);
 }
-function wrapNamedNodeGroupAnchoredLast$with$anchor(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeGroupAnchoredLast$with(receiverOf(this, '$with.anchor'), 'anchor', args);
-}
-function wrapNamedNodeGroupAnchoredLast$with$namedNodeExpressions(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeGroupAnchoredLast$with(
-		receiverOf(this, '$with.namedNodeExpressions'),
-		'namedNodeExpressions',
-		args
-	);
-}
-function wrapNamedNodeGroupAnchoredLast$with$last(this: Received<Held>, ...args: unknown[]): unknown {
-	return wrapNamedNodeGroupAnchoredLast$with(receiverOf(this, '$with.last'), 'last', args);
-}
 
 function viewProgram$definitions(this: RecordHandle) {
-	return viewSlots<T.Definition>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Definition>(this, 2, 1, 1, 1, 2);
 }
 function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 	const node = {
@@ -1666,6 +1472,7 @@ function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1694,6 +1501,7 @@ function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSeq
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1707,7 +1515,7 @@ function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSeq
 }
 
 function viewCapture$name(this: RecordHandle) {
-	return viewSlot<T.ImmediateIdentifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.ImmediateIdentifier>(this, 2, 1, 1, 2);
 }
 function viewCapture(data: RecordPosition, tree: TreeHandle): T.Capture.Parsed {
 	const node = {
@@ -1722,6 +1530,7 @@ function viewCapture(data: RecordPosition, tree: TreeHandle): T.Capture.Parsed {
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1735,17 +1544,17 @@ function viewCapture(data: RecordPosition, tree: TreeHandle): T.Capture.Parsed {
 
 function viewString$stringContent(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2),
+		viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 3, 1, 2);
+				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 1, 1, 2);
 			}
 		],
 		true
 	);
 }
 function viewString$stringContent$native(this: RecordHandle) {
-	return viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2);
 }
 function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 	const node = {
@@ -1760,6 +1569,7 @@ function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1773,17 +1583,17 @@ function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 
 function viewImmediateString$stringContent(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2),
+		viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 3, 1, 2);
+				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 1, 1, 2);
 			}
 		],
 		true
 	);
 }
 function viewImmediateString$stringContent$native(this: RecordHandle) {
-	return viewSlot<T.StringContent | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.StringContent | undefined>(this, 2, 1, 1, 2);
 }
 function viewImmediateString(data: RecordPosition, tree: TreeHandle): T.ImmediateString.Parsed {
 	const node = {
@@ -1798,6 +1608,7 @@ function viewImmediateString(data: RecordPosition, tree: TreeHandle): T.Immediat
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1810,7 +1621,7 @@ function viewImmediateString(data: RecordPosition, tree: TreeHandle): T.Immediat
 }
 
 function viewStringContent$contents(this: RecordHandle) {
-	return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, 1, 1, 1, 2);
 }
 function viewStringContent(data: RecordPosition, tree: TreeHandle): T.StringContent.Parsed {
 	const node = {
@@ -1825,6 +1636,7 @@ function viewStringContent(data: RecordPosition, tree: TreeHandle): T.StringCont
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1837,7 +1649,7 @@ function viewStringContent(data: RecordPosition, tree: TreeHandle): T.StringCont
 }
 
 function viewParameters$elements(this: RecordHandle) {
-	return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 1, 1, 2);
 }
 function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Parsed {
 	const node = {
@@ -1852,6 +1664,7 @@ function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Pa
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1880,6 +1693,7 @@ function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
 		$engine: handleEngine,
@@ -1891,10 +1705,10 @@ function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 }
 
 function viewList$definitions(this: RecordHandle) {
-	return viewSlots<T.Definition>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.Definition>(this, 2, 1, 1, 1, 2);
 }
 function viewList$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewList(data: RecordPosition, tree: TreeHandle): T.List.Parsed {
 	const node = {
@@ -1910,6 +1724,7 @@ function viewList(data: RecordPosition, tree: TreeHandle): T.List.Parsed {
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1922,10 +1737,10 @@ function viewList(data: RecordPosition, tree: TreeHandle): T.List.Parsed {
 }
 
 function viewGrouping$groupingGroups(this: RecordHandle) {
-	return viewSlots<T.GroupingGroup>(this, 2, 1, 3, 1, 2);
+	return viewSlots<T.GroupingGroup>(this, 2, 1, 1, 1, 2);
 }
 function viewGrouping$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewGrouping(data: RecordPosition, tree: TreeHandle): T.Grouping.Parsed {
 	const node = {
@@ -1941,6 +1756,7 @@ function viewGrouping(data: RecordPosition, tree: TreeHandle): T.Grouping.Parsed
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1953,10 +1769,10 @@ function viewGrouping(data: RecordPosition, tree: TreeHandle): T.Grouping.Parsed
 }
 
 function viewMissingNode$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.String | undefined>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier | T.String | undefined>(this, 2, 1, 1, 2);
 }
 function viewMissingNode$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 5, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewMissingNode(data: RecordPosition, tree: TreeHandle): T.MissingNode.Parsed {
 	const node = {
@@ -1972,6 +1788,7 @@ function viewMissingNode(data: RecordPosition, tree: TreeHandle): T.MissingNode.
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -1984,10 +1801,10 @@ function viewMissingNode(data: RecordPosition, tree: TreeHandle): T.MissingNode.
 }
 
 function viewAnonymousNode$name(this: RecordHandle) {
-	return viewSlot<T.String | TSKindId.Underscore>(this, 2, 4, 3, 2);
+	return viewSlot<T.String | TSKindId.Underscore>(this, 2, 1, 3, 2);
 }
 function viewAnonymousNode$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 6, 1, 3, 1, 3);
+	return viewSlots<T.ListElement>(this, 3, 1, 1, 1, 3);
 }
 function viewAnonymousNode(data: RecordPosition, tree: TreeHandle): T.AnonymousNode.Parsed {
 	const node = {
@@ -2003,6 +1820,7 @@ function viewAnonymousNode(data: RecordPosition, tree: TreeHandle): T.AnonymousN
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2015,10 +1833,10 @@ function viewAnonymousNode(data: RecordPosition, tree: TreeHandle): T.AnonymousN
 }
 
 function viewFieldDefinition$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewFieldDefinition$definition(this: RecordHandle) {
-	return viewSlot<T.Definition>(this, 5, 3, 1, 3);
+	return viewSlot<T.Definition>(this, 3, 1, 1, 3);
 }
 function viewFieldDefinition(data: RecordPosition, tree: TreeHandle): T.FieldDefinition.Parsed {
 	const node = {
@@ -2034,6 +1852,7 @@ function viewFieldDefinition(data: RecordPosition, tree: TreeHandle): T.FieldDef
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2046,7 +1865,7 @@ function viewFieldDefinition(data: RecordPosition, tree: TreeHandle): T.FieldDef
 }
 
 function viewNegatedField$identifier(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewNegatedField(data: RecordPosition, tree: TreeHandle): T.NegatedField.Parsed {
 	const node = {
@@ -2061,6 +1880,7 @@ function viewNegatedField(data: RecordPosition, tree: TreeHandle): T.NegatedFiel
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2076,24 +1896,24 @@ function viewPredicate$prefix(this: RecordHandle) {
 	return childSlot(this, 2, 1, 2, 2);
 }
 function viewPredicate$name(this: RecordHandle) {
-	return viewSlot<T.ImmediateIdentifier>(this, 3, 3, 1, 3);
+	return viewSlot<T.ImmediateIdentifier>(this, 3, 1, 1, 3);
 }
 function viewPredicate$type(this: RecordHandle) {
-	return childSlot(this, 6, 1, 2, 4);
+	return childSlot(this, 4, 1, 2, 4);
 }
 function viewPredicate$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.Parameters | undefined>(this, 7, 3, 1, 5),
+		viewSlot<T.Parameters | undefined>(this, 5, 1, 1, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 3, 1, 2);
+				return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, 1, 1, 1, 2);
 			}
 		],
 		true
 	);
 }
 function viewPredicate$parameters$native(this: RecordHandle) {
-	return viewSlot<T.Parameters | undefined>(this, 7, 3, 1, 5);
+	return viewSlot<T.Parameters | undefined>(this, 5, 1, 1, 5);
 }
 function viewPredicate(data: RecordPosition, tree: TreeHandle): T.Predicate.Parsed {
 	const node = {
@@ -2111,6 +1931,7 @@ function viewPredicate(data: RecordPosition, tree: TreeHandle): T.Predicate.Pars
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2144,6 +1965,7 @@ function viewListElementQuantifier(data: RecordPosition, tree: TreeHandle): T.Li
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2156,10 +1978,10 @@ function viewListElementQuantifier(data: RecordPosition, tree: TreeHandle): T.Li
 }
 
 function viewGroupExpressionArm$left(this: RecordHandle) {
-	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 2, 3, 1, 2);
+	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 2, 1, 1, 2);
 }
 function viewGroupExpressionArm$right(this: RecordHandle) {
-	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 5, 3, 1, 3);
+	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 3, 1, 1, 3);
 }
 function viewGroupExpressionArm(data: RecordPosition, tree: TreeHandle): T.GroupExpressionArm.Parsed {
 	const node = {
@@ -2175,6 +1997,7 @@ function viewGroupExpressionArm(data: RecordPosition, tree: TreeHandle): T.Group
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2187,10 +2010,10 @@ function viewGroupExpressionArm(data: RecordPosition, tree: TreeHandle): T.Group
 }
 
 function viewNamedNodeExpressionArm$left(this: RecordHandle) {
-	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 2, 3, 1, 2);
+	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 2, 1, 1, 2);
 }
 function viewNamedNodeExpressionArm$right(this: RecordHandle) {
-	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 5, 3, 1, 3);
+	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 1, 3);
 }
 function viewNamedNodeExpressionArm(data: RecordPosition, tree: TreeHandle): T.NamedNodeExpressionArm.Parsed {
 	const node = {
@@ -2206,6 +2029,7 @@ function viewNamedNodeExpressionArm(data: RecordPosition, tree: TreeHandle): T.N
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2218,7 +2042,7 @@ function viewNamedNodeExpressionArm(data: RecordPosition, tree: TreeHandle): T.N
 }
 
 function viewGroupingGroup$groupExpression(this: RecordHandle) {
-	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 3, 3, 1, 3);
+	return viewSlot<T.Definition | T.GroupExpressionArm>(this, 3, 1, 1, 3);
 }
 function viewGroupingGroup$anchor(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
@@ -2237,6 +2061,7 @@ function viewGroupingGroup(data: RecordPosition, tree: TreeHandle): T.GroupingGr
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2249,13 +2074,13 @@ function viewGroupingGroup(data: RecordPosition, tree: TreeHandle): T.GroupingGr
 }
 
 function viewNamedNodePlain$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | TSKindId.Underscore>(this, 2, 4, 3, 2);
+	return viewSlot<T.Identifier | TSKindId.Underscore>(this, 2, 1, 3, 2);
 }
 function viewNamedNodePlain$namedNodeGroup(this: RecordHandle) {
-	return viewSlot<T.NamedNodeGroup | undefined>(this, 6, 3, 1, 3);
+	return viewSlot<T.NamedNodeGroup | undefined>(this, 3, 1, 1, 3);
 }
 function viewNamedNodePlain$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 9, 1, 3, 1, 4);
+	return viewSlots<T.ListElement>(this, 4, 1, 1, 1, 4);
 }
 function viewNamedNodePlain(data: RecordPosition, tree: TreeHandle): T.NamedNodePlain.Parsed {
 	const node = {
@@ -2272,6 +2097,7 @@ function viewNamedNodePlain(data: RecordPosition, tree: TreeHandle): T.NamedNode
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2284,16 +2110,16 @@ function viewNamedNodePlain(data: RecordPosition, tree: TreeHandle): T.NamedNode
 }
 
 function viewNamedNodeSupertyped$supertype(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 2, 3, 1, 2);
+	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
 function viewNamedNodeSupertyped$name(this: RecordHandle) {
-	return viewSlot<T.ImmediateIdentifier | T.ImmediateString>(this, 5, 3, 1, 3);
+	return viewSlot<T.ImmediateIdentifier | T.ImmediateString>(this, 3, 1, 1, 3);
 }
 function viewNamedNodeSupertyped$namedNodeGroup(this: RecordHandle) {
-	return viewSlot<T.NamedNodeGroup | undefined>(this, 8, 3, 1, 4);
+	return viewSlot<T.NamedNodeGroup | undefined>(this, 4, 1, 1, 4);
 }
 function viewNamedNodeSupertyped$elements(this: RecordHandle) {
-	return viewSlots<T.ListElement>(this, 11, 1, 3, 1, 5);
+	return viewSlots<T.ListElement>(this, 5, 1, 1, 1, 5);
 }
 function viewNamedNodeSupertyped(data: RecordPosition, tree: TreeHandle): T.NamedNodeSupertyped.Parsed {
 	const node = {
@@ -2311,6 +2137,7 @@ function viewNamedNodeSupertyped(data: RecordPosition, tree: TreeHandle): T.Name
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2332,7 +2159,7 @@ function viewNamedNodeGroupChildren$anchor(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewNamedNodeGroupChildren$namedNodeExpressions(this: RecordHandle) {
-	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 1, 1, 3);
 }
 function viewNamedNodeGroupChildren(data: RecordPosition, tree: TreeHandle): T.NamedNodeGroupChildren.Parsed {
 	const node = {
@@ -2348,6 +2175,7 @@ function viewNamedNodeGroupChildren(data: RecordPosition, tree: TreeHandle): T.N
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2363,10 +2191,10 @@ function viewNamedNodeGroupAnchoredLast$anchor(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewNamedNodeGroupAnchoredLast$namedNodeExpressions(this: RecordHandle) {
-	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 3, 1, 3);
+	return viewSlots<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 3, 1, 1, 1, 3);
 }
 function viewNamedNodeGroupAnchoredLast$last(this: RecordHandle) {
-	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 4, 3, 1, 4);
+	return viewSlot<T.Definition | T.NegatedField | T.NamedNodeExpressionArm>(this, 4, 1, 1, 4);
 }
 function viewNamedNodeGroupAnchoredLast(data: RecordPosition, tree: TreeHandle): T.NamedNodeGroupAnchoredLast.Parsed {
 	const node = {
@@ -2383,6 +2211,7 @@ function viewNamedNodeGroupAnchoredLast(data: RecordPosition, tree: TreeHandle):
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$query: data.$_layout === undefined ? undefined : handleQuery,
 		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
@@ -2476,17 +2305,19 @@ function wrapLeaf(data: _UntypedNode, _tree: TreeHandle): object {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$text: () => textOf(data),
-		$render: () => renderText(handle, node),
-		toString: () => node.$render(),
+		$text: objectText,
+		$render: objectRender,
+		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? () => queryOf(handle, node) : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? () => snapshotOf(node) : undefined,
-		$engine: handle && (() => handle.current),
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
 		[TREE]: treeTokenOf(data) ?? null,
 		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
 		[HANDLE]: handle,
+		[INPUT]: data,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };

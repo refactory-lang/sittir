@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../codegen/src/__tests__/helpers/timeouts.ts';
-import { generate } from '../../codegen/src/compiler/generate.ts';
+import { generate } from '../../codegen/src/generate.ts';
 import { validateReadRenderParse } from '../src/validate/read-render-parse.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
 import { stableGrammars } from '@sittir/codegen/grammars';

@@ -4,8 +4,8 @@ import { registerNamespace } from '../../framework/command-module.ts';
 
 import { astDiff } from './ast-diff.ts';
 import { assembleShapeCensus } from './assemble-shape-census.ts';
-import { bench } from './bench.ts';
-import { benchStorage } from './bench-storage.ts';
+import { pairedReference } from './paired-reference.ts';
+import { pairedRefs } from './paired-refs.ts';
 import { bootstrapGrammar } from './bootstrap-grammar.ts';
 import { fetchCorpus } from './fetch-corpus.ts';
 import { checkBaseline } from './check-baseline.ts';
@@ -66,8 +66,6 @@ import { walk } from './walk.ts';
 export const toolModules: readonly CommandModule[] = [
 	assembleShapeCensus,
 	astDiff,
-	bench,
-	benchStorage,
 	bootstrapGrammar,
 	fetchCorpus,
 	checkBaseline,
@@ -96,6 +94,8 @@ export const toolModules: readonly CommandModule[] = [
 	nativeImages,
 	outputGate,
 	overrideCensus,
+	pairedRefs,
+	pairedReference,
 	phantomKinds,
 	portableAdmission,
 	portableConformance,

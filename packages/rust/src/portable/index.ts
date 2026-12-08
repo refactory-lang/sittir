@@ -417,7 +417,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldExpression
-		| TSKindId.FieldIdentifier
 		| TSKindId.FloatLiteral
 		| TSKindId.ForExpression
 		| TSKindId.GenBlock
@@ -453,7 +452,6 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.StructExpression
@@ -463,7 +461,6 @@ export interface PortableIds {
 		| TSKindId.TryExpression
 		| TSKindId.TupleExpression
 		| TSKindId.TypeCastExpression
-		| TSKindId.TypeIdentifier
 		| TSKindId.UnaryExpression
 		| TSKindId.UnitExpression
 		| TSKindId.UnsafeBlock
@@ -532,7 +529,6 @@ export interface PortableIds {
 	'expression.continue': TSKindId.ContinueExpression;
 	'expression.identifier':
 		| TSKindId.Crate
-		| TSKindId.FieldIdentifier
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
@@ -542,9 +538,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
-		| TSKindId.Super
-		| TSKindId.TypeIdentifier;
+		| TSKindId.Super;
 	'expression.if': TSKindId.IfExpression;
 	'expression.instantiation': TSKindId.GenericFunction;
 	'expression.lambda': TSKindId.ClosureExpressionBlock | TSKindId.ClosureExpressionExpr;
@@ -604,7 +598,6 @@ export interface PortableIds {
 	file: TSKindId.SourceFile;
 	identifier:
 		| TSKindId.Crate
-		| TSKindId.FieldIdentifier
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
@@ -614,9 +607,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
-		| TSKindId.Super
-		| TSKindId.TypeIdentifier;
+		| TSKindId.Super;
 	'identifier.label': TSKindId.Label;
 	'identifier.lifetime': TSKindId.Lifetime;
 	'identifier.metavariable': TSKindId.Metavariable;
@@ -719,7 +710,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldExpression
-		| TSKindId.FieldIdentifier
 		| TSKindId.FieldPatternNamed
 		| TSKindId.FieldPatternShorthand
 		| TSKindId.FloatLiteral
@@ -751,7 +741,6 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
 		| TSKindId.SlicePattern
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
@@ -760,14 +749,12 @@ export interface PortableIds {
 		| TSKindId.TrueKeyword
 		| TSKindId.TuplePattern
 		| TSKindId.TupleStructPattern
-		| TSKindId.TypeIdentifier
 		| TSKindId.WildcardPattern;
 	'pattern.as': TSKindId.CapturedPattern;
 	'pattern.const': TSKindId.ConstBlock;
 	'pattern.generic': TSKindId.GenericPattern;
 	'pattern.identifier':
 		| TSKindId.Crate
-		| TSKindId.FieldIdentifier
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
@@ -777,9 +764,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
-		| TSKindId.Super
-		| TSKindId.TypeIdentifier;
+		| TSKindId.Super;
 	'pattern.list': TSKindId.SlicePattern;
 	'pattern.literal':
 		| TSKindId.CharLiteralEmpty
@@ -868,7 +853,6 @@ export interface PortableIds {
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldDeclaration
 		| TSKindId.FieldExpression
-		| TSKindId.FieldIdentifier
 		| TSKindId.FloatLiteral
 		| TSKindId.ForExpression
 		| TSKindId.ForeignModItemBody
@@ -921,7 +905,6 @@ export interface PortableIds {
 		| TSKindId.Self
 		| TSKindId.SelfModule
 		| TSKindId.SelfParameter
-		| TSKindId.ShorthandFieldIdentifier
 		| TSKindId.SignatureMethodDeclaration
 		| TSKindId.StaticItem
 		| TSKindId.StringContent
@@ -937,7 +920,6 @@ export interface PortableIds {
 		| TSKindId.TryExpression
 		| TSKindId.TupleExpression
 		| TSKindId.TypeCastExpression
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeItem
 		| TSKindId.TypeParameter
 		| TSKindId.UnaryExpression
@@ -1030,7 +1012,6 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceUnicodeFixed
 		| TSKindId.FalseKeyword
 		| TSKindId.FieldExpression
-		| TSKindId.FieldIdentifier
 		| TSKindId.FloatLiteral
 		| TSKindId.ForExpression
 		| TSKindId.GenBlock
@@ -1066,7 +1047,6 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
 		| TSKindId.StringContent
 		| TSKindId.StringLiteral
 		| TSKindId.StructExpression
@@ -1076,7 +1056,6 @@ export interface PortableIds {
 		| TSKindId.TryExpression
 		| TSKindId.TupleExpression
 		| TSKindId.TypeCastExpression
-		| TSKindId.TypeIdentifier
 		| TSKindId.UnaryExpression
 		| TSKindId.UnitExpression
 		| TSKindId.UnsafeBlock
@@ -1111,7 +1090,6 @@ export interface PortableIds {
 		| TSKindId.DynamicType
 		| TSKindId.F32Keyword
 		| TSKindId.F64Keyword
-		| TSKindId.FieldIdentifier
 		| TSKindId.FunctionTypeFnForm
 		| TSKindId.FunctionTypeTraitForm
 		| TSKindId.GenericType
@@ -1137,11 +1115,9 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
 		| TSKindId.StrKeyword
 		| TSKindId.Super
 		| TSKindId.TupleType
-		| TSKindId.TypeIdentifier
 		| TSKindId.U128Keyword
 		| TSKindId.U16Keyword
 		| TSKindId.U32Keyword
@@ -1159,7 +1135,6 @@ export interface PortableIds {
 	'type.generic.turbofish': TSKindId.GenericTypeWithTurbofish;
 	'type.identifier':
 		| TSKindId.Crate
-		| TSKindId.FieldIdentifier
 		| TSKindId.Identifier
 		| TSKindId.Label
 		| TSKindId.Lifetime
@@ -1169,9 +1144,7 @@ export interface PortableIds {
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
 		| TSKindId.SelfModule
-		| TSKindId.ShorthandFieldIdentifier
-		| TSKindId.Super
-		| TSKindId.TypeIdentifier;
+		| TSKindId.Super;
 	'type.macro': TSKindId.MacroInvocation;
 	'type.pointer': TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 	'type.primitive':
@@ -5747,7 +5720,6 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceUnicodeFixed,
 				TSKindId.FalseKeyword,
 				TSKindId.FieldExpression,
-				TSKindId.FieldIdentifier,
 				TSKindId.FloatLiteral,
 				TSKindId.ForExpression,
 				TSKindId.GenBlock,
@@ -5783,7 +5755,6 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
 				TSKindId.StringContent,
 				TSKindId.StringLiteral,
 				TSKindId.StructExpression,
@@ -5793,7 +5764,6 @@ const table: PortableTable = {
 				TSKindId.TryExpression,
 				TSKindId.TupleExpression,
 				TSKindId.TypeCastExpression,
-				TSKindId.TypeIdentifier,
 				TSKindId.UnaryExpression,
 				TSKindId.UnitExpression,
 				TSKindId.UnsafeBlock,
@@ -5886,7 +5856,6 @@ const table: PortableTable = {
 		'expression.identifier': {
 			ids: [
 				TSKindId.Crate,
-				TSKindId.FieldIdentifier,
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
@@ -5896,9 +5865,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
-				TSKindId.Super,
-				TSKindId.TypeIdentifier
+				TSKindId.Super
 			],
 			exact: true,
 			targets: ['identifier']
@@ -5984,7 +5951,6 @@ const table: PortableTable = {
 		identifier: {
 			ids: [
 				TSKindId.Crate,
-				TSKindId.FieldIdentifier,
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
@@ -5994,9 +5960,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
-				TSKindId.Super,
-				TSKindId.TypeIdentifier
+				TSKindId.Super
 			],
 			exact: true
 		},
@@ -6140,7 +6104,6 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceUnicodeFixed,
 				TSKindId.FalseKeyword,
 				TSKindId.FieldExpression,
-				TSKindId.FieldIdentifier,
 				TSKindId.FieldPatternNamed,
 				TSKindId.FieldPatternShorthand,
 				TSKindId.FloatLiteral,
@@ -6172,7 +6135,6 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
 				TSKindId.SlicePattern,
 				TSKindId.StringContent,
 				TSKindId.StringLiteral,
@@ -6181,7 +6143,6 @@ const table: PortableTable = {
 				TSKindId.TrueKeyword,
 				TSKindId.TuplePattern,
 				TSKindId.TupleStructPattern,
-				TSKindId.TypeIdentifier,
 				TSKindId.WildcardPattern
 			],
 			exact: true,
@@ -6200,7 +6161,6 @@ const table: PortableTable = {
 		'pattern.identifier': {
 			ids: [
 				TSKindId.Crate,
-				TSKindId.FieldIdentifier,
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
@@ -6210,9 +6170,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
-				TSKindId.Super,
-				TSKindId.TypeIdentifier
+				TSKindId.Super
 			],
 			exact: true,
 			targets: ['identifier']
@@ -6318,7 +6276,6 @@ const table: PortableTable = {
 				TSKindId.FalseKeyword,
 				TSKindId.FieldDeclaration,
 				TSKindId.FieldExpression,
-				TSKindId.FieldIdentifier,
 				TSKindId.FloatLiteral,
 				TSKindId.ForExpression,
 				TSKindId.ForeignModItemBody,
@@ -6371,7 +6328,6 @@ const table: PortableTable = {
 				TSKindId.Self,
 				TSKindId.SelfModule,
 				TSKindId.SelfParameter,
-				TSKindId.ShorthandFieldIdentifier,
 				TSKindId.SignatureMethodDeclaration,
 				TSKindId.StaticItem,
 				TSKindId.StringContent,
@@ -6387,7 +6343,6 @@ const table: PortableTable = {
 				TSKindId.TryExpression,
 				TSKindId.TupleExpression,
 				TSKindId.TypeCastExpression,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeItem,
 				TSKindId.TypeParameter,
 				TSKindId.UnaryExpression,
@@ -6516,7 +6471,6 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceUnicodeFixed,
 				TSKindId.FalseKeyword,
 				TSKindId.FieldExpression,
-				TSKindId.FieldIdentifier,
 				TSKindId.FloatLiteral,
 				TSKindId.ForExpression,
 				TSKindId.GenBlock,
@@ -6552,7 +6506,6 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
 				TSKindId.StringContent,
 				TSKindId.StringLiteral,
 				TSKindId.StructExpression,
@@ -6562,7 +6515,6 @@ const table: PortableTable = {
 				TSKindId.TryExpression,
 				TSKindId.TupleExpression,
 				TSKindId.TypeCastExpression,
-				TSKindId.TypeIdentifier,
 				TSKindId.UnaryExpression,
 				TSKindId.UnitExpression,
 				TSKindId.UnsafeBlock,
@@ -6619,7 +6571,6 @@ const table: PortableTable = {
 				TSKindId.DynamicType,
 				TSKindId.F32Keyword,
 				TSKindId.F64Keyword,
-				TSKindId.FieldIdentifier,
 				TSKindId.FunctionTypeFnForm,
 				TSKindId.FunctionTypeTraitForm,
 				TSKindId.GenericType,
@@ -6645,11 +6596,9 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
 				TSKindId.StrKeyword,
 				TSKindId.Super,
 				TSKindId.TupleType,
-				TSKindId.TypeIdentifier,
 				TSKindId.U128Keyword,
 				TSKindId.U16Keyword,
 				TSKindId.U32Keyword,
@@ -6672,7 +6621,6 @@ const table: PortableTable = {
 		'type.identifier': {
 			ids: [
 				TSKindId.Crate,
-				TSKindId.FieldIdentifier,
 				TSKindId.Identifier,
 				TSKindId.Label,
 				TSKindId.Lifetime,
@@ -6682,9 +6630,7 @@ const table: PortableTable = {
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
 				TSKindId.SelfModule,
-				TSKindId.ShorthandFieldIdentifier,
-				TSKindId.Super,
-				TSKindId.TypeIdentifier
+				TSKindId.Super
 			],
 			exact: true,
 			targets: ['identifier']
@@ -6786,7 +6732,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '431': 1 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -7092,7 +7038,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '205': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -7203,7 +7149,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '198': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -7294,7 +7240,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '200': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					},
 					{ up: 0, via: [], plan: { op: 'is', types: [203], slots: { '200': 2 } } }
 				]
@@ -7370,7 +7316,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '200': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					},
 					{ up: 0, via: [], plan: { op: 'is', types: [201], slots: { '200': 2 } } }
 				]
@@ -7446,7 +7392,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '200': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -7589,7 +7535,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '204': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -7694,7 +7640,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '202': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -7770,7 +7716,6 @@ const table: PortableTable = {
 			}
 		],
 		[TSKindId.FieldExpression]: [{ path: 'expression.member', within: [], test: [] }],
-		[TSKindId.FieldIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.FieldInitializer]: [{ path: 'element.struct.field', within: [], test: [] }],
 		[TSKindId.FieldPatternNamed]: [{ path: 'pattern.struct.field', within: [], test: [] }],
 		[TSKindId.FieldPatternShorthand]: [{ path: 'pattern.struct.field', within: [], test: [] }],
@@ -7793,7 +7738,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '208': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -7884,7 +7829,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '209': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8060,7 +8005,7 @@ const table: PortableTable = {
 				test: [
 					{
 						up: 0,
-						via: [{ slots: { '479': 4 } }],
+						via: [{ slots: { '478': 4 } }],
 						plan: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } }
 					}
 				]
@@ -8069,10 +8014,10 @@ const table: PortableTable = {
 				path: 'declaration.member.method',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '479': 4 } }], plan: { op: 'is', types: [440], slots: { '230': 0 } } },
+					{ up: 0, via: [{ slots: { '478': 4 } }], plan: { op: 'is', types: [440], slots: { '230': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '479': 4 } }, { slots: { '230': 0 } }, { slots: { '440': 0 } }],
+						via: [{ slots: { '478': 4 } }, { slots: { '230': 0 } }, { slots: { '440': 0 } }],
 						plan: { op: 'is', types: [231], slots: { '439': 1 } }
 					}
 				]
@@ -8082,17 +8027,17 @@ const table: PortableTable = {
 				path: 'declaration.member.method.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '479': 0 } } },
-					{ up: 0, via: [{ slots: { '479': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '478': 0 } } },
+					{ up: 0, via: [{ slots: { '478': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8100,16 +8045,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.public.internal',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '479': 0 } } },
-					{ up: 0, via: [{ slots: { '479': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '478': 0 } } },
+					{ up: 0, via: [{ slots: { '478': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
 						plan: { op: 'is', types: [126], slots: { '380': 0 } }
 					}
 				]
@@ -8118,16 +8063,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.public.parent',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '479': 0 } } },
-					{ up: 0, via: [{ slots: { '479': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '478': 0 } } },
+					{ up: 0, via: [{ slots: { '478': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
 						plan: { op: 'is', types: [125], slots: { '380': 0 } }
 					}
 				]
@@ -8136,16 +8081,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.public.restricted',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '479': 0 } } },
-					{ up: 0, via: [{ slots: { '479': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '478': 0 } } },
+					{ up: 0, via: [{ slots: { '478': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '479': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						via: [{ slots: { '478': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
 						plan: { op: 'is', types: [379], slots: { '380': 0 } }
 					}
 				]
@@ -8154,16 +8099,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '479': 0 } } },
-					{ up: 0, via: [{ slots: { '479': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '478': 0 } } },
+					{ up: 0, via: [{ slots: { '478': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } }
 				]
 			},
 			{
 				path: 'declaration.member.method.public.internal',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '479': 0 } } },
-					{ up: 0, via: [{ slots: { '479': 0 } }], plan: { op: 'is', types: [476], slots: { '235': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '478': 0 } } },
+					{ up: 0, via: [{ slots: { '478': 0 } }], plan: { op: 'is', types: [476], slots: { '235': 0 } } }
 				]
 			}
 		],
@@ -8182,7 +8127,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '384': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8273,7 +8218,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '385': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8469,7 +8414,6 @@ const table: PortableTable = {
 		[TSKindId.Self]: [{ path: 'identifier.receiver', within: [], test: [] }],
 		[TSKindId.SelfModule]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.SelfParameter]: [{ path: 'declaration.parameter.receiver', within: [], test: [] }],
-		[TSKindId.ShorthandFieldIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.ShorthandFieldInitializer]: [{ path: 'element.struct.field', within: [], test: [] }],
 		[TSKindId.SignatureMethodDeclaration]: [
 			{
@@ -8478,7 +8422,7 @@ const table: PortableTable = {
 				test: [
 					{
 						up: 0,
-						via: [{ slots: { '482': 4 } }],
+						via: [{ slots: { '480': 4 } }],
 						plan: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } }
 					}
 				]
@@ -8488,17 +8432,17 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.private',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '482': 0 } } },
-					{ up: 0, via: [{ slots: { '482': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '480': 0 } } },
+					{ up: 0, via: [{ slots: { '480': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8506,16 +8450,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.public.internal',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '482': 0 } } },
-					{ up: 0, via: [{ slots: { '482': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '480': 0 } } },
+					{ up: 0, via: [{ slots: { '480': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
 						plan: { op: 'is', types: [126], slots: { '380': 0 } }
 					}
 				]
@@ -8524,16 +8468,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.public.parent',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '482': 0 } } },
-					{ up: 0, via: [{ slots: { '482': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '480': 0 } } },
+					{ up: 0, via: [{ slots: { '480': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
 						plan: { op: 'is', types: [125], slots: { '380': 0 } }
 					}
 				]
@@ -8542,16 +8486,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.public.restricted',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '482': 0 } } },
-					{ up: 0, via: [{ slots: { '482': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '480': 0 } } },
+					{ up: 0, via: [{ slots: { '480': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } },
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }],
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }],
 						plan: { op: 'is', types: [380], slots: { '381': 0 } }
 					},
 					{
 						up: 0,
-						via: [{ slots: { '482': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
+						via: [{ slots: { '480': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
 						plan: { op: 'is', types: [379], slots: { '380': 0 } }
 					}
 				]
@@ -8560,16 +8504,16 @@ const table: PortableTable = {
 				path: 'declaration.member.method.signature.public',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '482': 0 } } },
-					{ up: 0, via: [{ slots: { '482': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '480': 0 } } },
+					{ up: 0, via: [{ slots: { '480': 0 } }], plan: { op: 'is', types: [381], slots: { '235': 0 } } }
 				]
 			},
 			{
 				path: 'declaration.member.method.signature.public.internal',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '482': 0 } } },
-					{ up: 0, via: [{ slots: { '482': 0 } }], plan: { op: 'is', types: [476], slots: { '235': 0 } } }
+					{ up: 0, via: [], plan: { op: 'is', types: [235], slots: { '480': 0 } } },
+					{ up: 0, via: [{ slots: { '480': 0 } }], plan: { op: 'is', types: [476], slots: { '235': 0 } } }
 				]
 			}
 		],
@@ -8590,7 +8534,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '206': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8706,7 +8650,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '422': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8797,7 +8741,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '423': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -8889,7 +8833,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '424': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -9010,7 +8954,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '214': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -9101,7 +9045,6 @@ const table: PortableTable = {
 		[TSKindId.TypeArgument]: [{ path: 'element.type_argument', within: [], test: [] }],
 		[TSKindId.TypeBinding]: [{ path: 'element.type_binding', within: [], test: [] }],
 		[TSKindId.TypeCastExpression]: [{ path: 'expression.cast.conversion', within: [], test: [] }],
-		[TSKindId.TypeIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.TypeItem]: [
 			{
 				path: 'declaration.type.type_alias.private',
@@ -9117,7 +9060,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '207': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -9247,7 +9190,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '197': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -9343,7 +9286,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '224': 0 } }, { slots: { '235': 0 } }, { slots: { '381': 0 } }],
-						plan: { op: 'is', types: [480], slots: { '380': 0 } }
+						plan: { op: 'is', types: [479], slots: { '380': 0 } }
 					}
 				]
 			},
@@ -9433,7 +9376,7 @@ const table: PortableTable = {
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [380], slots: { '381': 0 } } },
-					{ up: 0, via: [{ slots: { '381': 0 } }], plan: { op: 'is', types: [480], slots: { '380': 0 } } }
+					{ up: 0, via: [{ slots: { '381': 0 } }], plan: { op: 'is', types: [479], slots: { '380': 0 } } }
 				]
 			},
 			{
@@ -9671,11 +9614,11 @@ export const queryFlags: QueryFlags = Object.freeze({
 	[TSKindId.ImplItemSemi]: { unsafe: { op: 'present', slots: { '378': 0 } } },
 	[TSKindId.LetDeclaration]: { mutable: { op: 'present', slots: { '223': 0 } } },
 	[TSKindId.MethodDeclaration]: {
-		async: { op: 'child', slots: { '479': 1 }, of: { op: 'eq', text: 'async', slots: { '210': 0 } } },
-		const: { op: 'child', slots: { '479': 1 }, of: { op: 'eq', text: 'const', slots: { '210': 0 } } },
-		unsafe: { op: 'child', slots: { '479': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } },
-		default: { op: 'child', slots: { '479': 1 }, of: { op: 'eq', text: 'default', slots: { '210': 0 } } },
-		static: { op: 'child', slots: { '479': 4 }, of: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } } }
+		async: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'async', slots: { '210': 0 } } },
+		const: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'const', slots: { '210': 0 } } },
+		unsafe: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } },
+		default: { op: 'child', slots: { '478': 1 }, of: { op: 'eq', text: 'default', slots: { '210': 0 } } },
+		static: { op: 'child', slots: { '478': 4 }, of: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } } }
 	},
 	[TSKindId.Parameter]: { mutable: { op: 'is', types: [57], slots: { '233': 0 } } },
 	[TSKindId.PointerTypeMut]: { writable: { op: 'and', of: [] } },
@@ -9690,11 +9633,11 @@ export const queryFlags: QueryFlags = Object.freeze({
 		mutable: { op: 'is', types: [57], slots: { '231': 2 } }
 	},
 	[TSKindId.SignatureMethodDeclaration]: {
-		async: { op: 'child', slots: { '482': 1 }, of: { op: 'eq', text: 'async', slots: { '210': 0 } } },
-		const: { op: 'child', slots: { '482': 1 }, of: { op: 'eq', text: 'const', slots: { '210': 0 } } },
-		unsafe: { op: 'child', slots: { '482': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } },
-		default: { op: 'child', slots: { '482': 1 }, of: { op: 'eq', text: 'default', slots: { '210': 0 } } },
-		static: { op: 'child', slots: { '482': 4 }, of: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } } }
+		async: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'async', slots: { '210': 0 } } },
+		const: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'const', slots: { '210': 0 } } },
+		unsafe: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'unsafe', slots: { '210': 0 } } },
+		default: { op: 'child', slots: { '480': 1 }, of: { op: 'eq', text: 'default', slots: { '210': 0 } } },
+		static: { op: 'child', slots: { '480': 4 }, of: { op: 'not', of: { op: 'is', types: [440], slots: { '230': 0 } } } }
 	},
 	[TSKindId.StaticItem]: {
 		mutable: { op: 'present', slots: { '206': 2 } },
@@ -10620,24 +10563,24 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	436: {
 		declarations: {
-			async: { types: [], kinds: [479, 482] },
+			async: { types: [], kinds: [478, 480] },
 			byReference: { types: [], kinds: [206] },
-			const: { types: [], kinds: [479, 482] },
-			default: { types: [], kinds: [479, 482] },
+			const: { types: [], kinds: [478, 480] },
+			default: { types: [], kinds: [478, 480] },
 			mutable: { types: [], kinds: [206, 223] },
-			static: { types: [206], kinds: [479, 482] },
-			unsafe: { types: [], kinds: [214, 377, 378, 395, 396, 479, 482] }
+			static: { types: [206], kinds: [478, 480] },
+			unsafe: { types: [], kinds: [214, 377, 378, 395, 396, 478, 480] }
 		}
 	},
 	437: {
 		declarations: {
-			async: { types: [], kinds: [209, 479] },
+			async: { types: [], kinds: [209, 478] },
 			byReference: { types: [], kinds: [206] },
-			const: { types: [], kinds: [209, 479] },
-			default: { types: [], kinds: [209, 479] },
+			const: { types: [], kinds: [209, 478] },
+			default: { types: [], kinds: [209, 478] },
 			mutable: { types: [], kinds: [206, 223] },
-			static: { types: [206], kinds: [479] },
-			unsafe: { types: [], kinds: [209, 214, 377, 378, 395, 396, 479] }
+			static: { types: [206], kinds: [478] },
+			unsafe: { types: [], kinds: [209, 214, 377, 378, 395, 396, 478] }
 		}
 	},
 	438: {
@@ -10650,7 +10593,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	439: { content: { mutable: { types: [], kinds: [231, 438] }, reference: { types: [], kinds: [231] } } },
 	475: { content: { byte: { types: [], kinds: [145, 147, 148, 149, 150] }, exclusive: { types: [], kinds: [326] } } },
-	479: {
+	478: {
 		returnType: {
 			exclusive: { types: [], kinds: [252] },
 			unsafe: { types: [], kinds: [383] },
@@ -10658,7 +10601,7 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 			writable: { types: [389], kinds: [] }
 		}
 	},
-	482: {
+	480: {
 		returnType: {
 			exclusive: { types: [], kinds: [252] },
 			unsafe: { types: [], kinds: [383] },

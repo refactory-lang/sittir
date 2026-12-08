@@ -15,7 +15,7 @@ export const admittingSlots = async (
 	grammar: string,
 	includeLoose: boolean
 ): Promise<{ strict: string[]; loose: string[] }> => {
-	const { AbstractAssembledCompound, AssembledLexedPattern, isRequired, slotFilledWhenOmitted } = await load('modelNodeMap');
+	const { AbstractAssembledCompound, AssembledLexedPattern, isRequired, slotFilledWhenOmitted, storageNodeOf } = await load('modelNodeMap');
 	const { lexedContentSlot } = await load('emittersShared');
 	const { refineDefaultOf } = await load('emittersRefine');
 	const nodeMap = await compileNodeMap(grammar);
@@ -44,11 +44,12 @@ export const admittingSlots = async (
 			builders.set(statement.name.text, statement);
 	}
 	for (const node of nodeMap.nodes.values()) {
+		const nodeStorage = storageNodeOf(node);
 		const builder = node.rawFactoryName === undefined ? undefined : builders.get(node.rawFactoryName);
 		const param = builder?.parameters[0];
-		if (builder === undefined || param === undefined || !(node instanceof AbstractAssembledCompound)) continue;
+		if (builder === undefined || param === undefined || !(nodeStorage instanceof AbstractAssembledCompound)) continue;
 		const paramType = checker.getTypeAtLocation(param);
-		const callerSlots = node.configSlots;
+		const callerSlots = nodeStorage.configSlots;
 		const defaulted = new Set(refineDefaultOf(nodeMap, node.kind)?.pinnedProperties);
 		for (const slot of callerSlots) {
 			if (!isRequired(slot) || slotFilledWhenOmitted(slot, nodeMap) || defaulted.has(slot.propertyName)) continue;
@@ -64,7 +65,7 @@ export const admittingSlots = async (
 				hasUndefined(checker.getTypeOfSymbolAtLocation(property, param))
 			)
 				strict.push(label);
-			const affix = node instanceof AssembledLexedPattern && slot !== lexedContentSlot(node);
+			const affix = nodeStorage instanceof AssembledLexedPattern && slot !== lexedContentSlot(nodeStorage);
 			if (!affix) {
 				probeIds.push(label);
 				probeLines.push(

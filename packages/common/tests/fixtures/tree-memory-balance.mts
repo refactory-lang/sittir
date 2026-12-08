@@ -10,6 +10,7 @@ import { createEngine } from '../../src/index.ts';
 import { treeOf } from '../../src/tree-token.ts';
 import { getActiveBackend } from '../../../rust/src/backend.ts';
 import rust from '../../../rust/src/index.ts';
+import { functionItemOf } from './function-item.mts';
 
 const status = getActiveBackend();
 if (status.name !== 'native') throw new Error(`native backend unavailable: ${status.reason}`);
@@ -25,8 +26,6 @@ async function settle(target: number): Promise<void> {
 }
 
 const SOURCES = ['fn f(a: u8) -> u8 {\n    // keep\n    a + 1\n}\n', 'fn s() -> S {\n    S { x: 1, y: 2 }\n}\n', 'fn g() {\n    let v = vec![1, 2, 3];\n    v.len();\n}\n'];
-type Item = { readonly $with: { name(value: unknown): object } };
-type Root = { statements(): readonly unknown[] };
 type Memory = { trees: number; counted: number; reported: number };
 const agrees = (memory: Memory): boolean => memory.counted === memory.reported;
 const report: Record<string, unknown> = {};
@@ -34,10 +33,10 @@ const report: Record<string, unknown> = {};
 async function run(): Promise<{ during: Memory; disposed: Memory; engineGone: Memory }> {
 	const engine = await createEngine(rust, { nodeStorage: 'object' });
 	const held = SOURCES.map((source) => {
-		const root = engine.parse(source) as unknown as Root;
-		String(engine.render(root as never));
-		const edited = (root.statements()[0] as Item).$with.name(engine.build.identifier('z'));
-		String(engine.render(edited as never));
+		const root = engine.parse(source);
+		String(engine.render(root));
+		const edited = functionItemOf(root).$with.name(engine.build.identifier('z'));
+		String(engine.render(edited));
 		return [root, edited] as const;
 	});
 	const [first] = held;

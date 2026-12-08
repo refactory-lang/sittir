@@ -220,6 +220,36 @@ so `n.$with.arguments(x)` on rust's `#[a = 1]` gives `#[a(x)]`. A slot every arm
 keeps its value. Clearing a slot its arm requires is a type error unless the choice has
 an empty arm, as an empty config is.
 
+A node's type knows its arm (the user, 2026-12-02). A kind whose choice holds arms with
+different slots types its node per arm, as a node with an optional branch is typed
+branch-present or branch-absent, and `$has` narrows it to an arm. A setter whose
+crossing would leave a slot the new arm needs unset, or keep a value the new arm does
+not admit, is absent from the type of the arm it would cross from. On an arm where it
+crosses nothing, it is offered as it is. Moving a node to such an arm is a build. So
+go's `n.$with.names(['f'])` on the embedded field `*T` is a type error, and on a node
+that `n.$has('names')` narrows to the named arm it is offered. This lands in its own
+change after the grammar rule library, which adds the grammars that have such setters
+(go `field_declaration`, java `cast_expression`, csharp `interpolated_string_expression`).
+
+- **What `$has` narrows.** `$has` narrows to the arms that hold a slot when every arm
+  holding it requires it, and its false side gives the other arms. For any other slot
+  it answers a boolean, as for a branch. It stays one read of the node's own getter:
+  a node on an arm that holds such a slot has it, and every other arm's getter answers
+  `undefined`. An arm no single slot singles out is reached by successive guards, or
+  on a false side; two arms no guard tells apart narrow to their union.
+- **What counts as set.** A slot the new arm needs counts as set only when the old arm
+  requires it. A slot the old arm holds optionally may be unset on the node, so the
+  type can't prove the crossing complete. go's `$with.capacity(k)` is absent from
+  `a[i:j]`, and `a[i:j:k]` is a build, as `n.$with.exponentSign('+')` on a
+  branch-absent node is a type error.
+- **What a new arm admits.** A kept value is admitted by kind, as the new arm's own
+  content of the slot names it, so each arm's slot carries its own values in the
+  model. Spellings within one kind are outside the rule: a kept value whose kind the
+  new arm admits is kept whatever its text, and neither the types nor `'runtime'`
+  check its spelling.
+- **One source.** The builder's arm rows, the node's arm shapes and `$clears` read one
+  per-arm fact the compiler emits for the kind.
+
 A choice whose arms are told apart by kind makes its parent a supertype (the user,
 2026-11-23). One `variant()` can take several arms: the key `'*'` names every arm no
 other key of the edit names, and those arms become one rule, each keeping its own

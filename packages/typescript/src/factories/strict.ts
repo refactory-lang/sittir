@@ -274,12 +274,7 @@ export {
 	buildReceiverParameterDeclaration,
 	buildFormalParametersElementsReceiver,
 	buildFormalParametersElementsReceiverGroup,
-	buildStatementIdentifier,
-	buildShorthandPropertyIdentifier,
-	buildShorthandPropertyIdentifierPattern,
 	buildQualifiedIdentifier,
-	buildPropertyIdentifier,
-	buildTypeIdentifier,
 	buildInterfaceBody,
 	buildThisType
 } from './raw.js';

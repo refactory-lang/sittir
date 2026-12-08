@@ -94,6 +94,10 @@ Stamps each external's declared structural-whitespace role (`externalRoles`) on 
  * @param ctx - The Assemble phase context; `ctx.grammar` (`Grammar<'simplify'>`
  *   = {@link SimplifiedGrammar}) is the input container — folded in per §2
  *   (formerly a separate `normalized` positional param).
+ *
+ * Each alias over a visible kind is built in the main loop; the kind-id table
+ * is filled right after the anonymous nodes are collected, and every alias's
+ * storage node is read once, so a missing storage fails here.
  */
 ```
 
@@ -1624,6 +1628,8 @@ vocabularies stay separate: a grammar diagnostic blocks through `canProceed: fal
 
 `generatedIdTables` is the id tables link stamped (`LinkedGrammar.generatedIdTables`); generation reads them from the compilation instead of loading and stamping a second copy.
 
+`surfacedCompilerAt` is the index in `grammarDiagnostics` where the surfaced compiler diagnostics begin, so the records the surface side adds once the surface is derived (`emitters/surface/diagnostics.ts::surfaceCompilation`) join the list in the position the front half's own records would have held.
+
 `package` is the grammar package the compile resolved (`grammarPackage`): generation reads the package's grammar.json, node types and query roles through it, so every step after the compile reads the same package the compile evaluated.
 
 ### `packages/codegen/src/compiler/compile.ts::compileGrammar`
@@ -1682,10 +1688,6 @@ placeholder form. Read by the patch-site labelling and the override census.
 The base evaluated with no wire config, before and after enrich (`EvaluationStages`); absent when no layer departs
 from its base (`dsl/layer.ts::departsFromBase`). The first layer that departs records the stage bases, and evaluate
 evaluates them (`evaluate.ts::evaluatedStages`).
-
-### `packages/codegen/src/compiler/types.ts::NodeMap::irSurface`
-
-What the model decided about `ir` (`IrSurface`), stamped once by `stampIrSurface` after slot refs are hydrated and read by every emitter through `irSurfaceOf`.
 
 ### `packages/codegen/src/compiler/types.ts::EvaluationStages`
 
@@ -1770,286 +1772,6 @@ The grammar's `rules:` entries with a bare body, sorted.
  * predicate over a bare `Rule<'evaluate'>`, in rule-catalog.ts) call
  * {@link classifyByType} with their own computation of `anyChildNonterminal`,
  * so the per-rule-type table lives there in one place.
- */
-```
-
-### `packages/codegen/src/compiler/generate.ts::generate`
-
-```text
-/**
- * Generate typed factory code using the new five-phase pipeline.
- *
- * evaluate(grammar.js) → link → normalize → assemble → adapter → emitters
- */
-```
-
-The compile-and-emit body runs inside a `try`/`finally` around the
-`addUnnamedChoiceListener` registration: `removeUnnamedChoiceListener()` used
-to run only on the success path, so a thrown diagnostic (or any other
-mid-generate failure) left that closure registered in
-`collect-slots.ts`'s `_extraUnnamedChoiceListeners` forever — a leak that
-grows by one stale listener per failed `generate()` call in a long-lived
-process (a watch daemon, a test run that retries).
-
-The node model is serialized after the emitters' walk, not before it: the
-site-preference resolution that walk runs (`collectSitePreferences`) stamps
-each list's `resolvedDelimiterArm` on the model, and the serialized
-`defaultDelimiter` must be that stamped arm, the default the options table
-renders with, not the fallback an unstamped list reports.
-
-#### body
-
-```text
-// Diagnostics accumulator for the Assemble→Project gate, threaded into
-// phase contexts so pipeline diagnostics flow here.
-```
-
-#### body
-
-```text
-// forward unnamed-choice-slot events to the DiagnosticSink in addition to the
-// module-global accumulator (drainUnnamedChoiceSlots still works).
-// addUnnamedChoiceListener does NOT replace the primary warner, so tests that
-// install spies via setUnnamedChoiceWarner are unaffected.
-```
-
-#### body
-
-```text
-// Resolve grammar.js path
-```
-
-#### body
-
-```text
-// Use grammar.sittir.ts if it exists (grammar extension), else base grammar.js
-```
-
-#### body
-
-```text
-// Phase 1: Evaluate
-```
-
-#### body
-
-```text
-// Phase 2: Link — pass the include filter so derivation passes know
-// whether to mutate the rule tree or only log to the sidecar. Also
-// thread the pipeline's live `diagnostics` sink — without this,
-// Link-phase diagnostics (e.g. `non-literal-separator`) land in a
-// throwaway sink `link()` discards internally and never reach the
-// surfacing code below.
-```
-
-#### body
-
-```text
-// Authoritative inline list from the compiled grammar.json (if present).
-// `raw.inline` only contains what the overrides callback explicitly
-// returns — base-grammar string items in `previous` are silently dropped
-// by evaluate's normalize() pass (which only handles symbol-ref objects).
-// Reading grammar.json directly gives us the full merged inline list that
-// tree-sitter itself used when compiling the parser.
-// Loaded BEFORE normalize so inlineRefs in computeSimplifiedRules can inline
-// auto-synthesized helpers (e.g., _type_arguments_repeat1) that tree-sitter
-// expands at parse time.
-//TODO: Pull into evaluate() so the inline list is available to link() and normalize() without a separate read.
-// Fail loudly on dangling inline names — tree-sitter warns about only
-// the FIRST undefined inline rule per run and silently drops the rest.
-```
-
-#### body
-
-```text
-// Inline-DECISION set for the simplify pass: which grammar.inline kinds
-// inlineRefs should substitute. The gate is "in grammar.inline AND
-// modelType is NOT a supertype / keyword / token". Supertypes are typed
-// unions referenced by name (inlining them explodes a clean union into its
-// alternatives at a seq position → non-canonical choice-at-seq); keyword /
-// token helpers are leaf lexemes that must stay as scalar slot refs. The
-// remaining inline kinds — auto-synthesized group-lift helpers (`branch`)
-// and the hidden structural helpers tree-sitter expands at parse time — ARE
-// inlined so sittir's derivation matches the flat parser output.
-//
-// NOTE: this is a SEPARATE set from `inlineKinds` above, which the emitters
-// use as the "skip emitting this inlined kind" list (emitters/shared.ts).
-// Filtering that list would un-skip supertypes/keywords and emit phantom
-// concrete kinds — so the decision set is kept distinct.
-// TODO: Pull this into simplify() so that inlineKinds is available to the simplify pass without a separate read.
-```
-
-#### body
-
-```text
-// Phase 3: Normalize — build a NormalizeCtx carrying the inline-decision set
-// and polymorph skip-set; pass it to normalizeGrammar so the simplify phase
-// can read them off ctx (ctx threading).
-```
-
-#### body
-
-```text
-// tracePhaseRules('simplify', simplified.rules); — `simplified` doesn't exist yet;
-// simplify() is still called inside assemble() below. Re-enable once the TODO
-// below is implemented (simplify() hoisted out and called here directly).
-//TODO: call simplify here and pass the simplified grammar to assemble() so the pipeline is evaluate → link → normalize → simplify → assemble → emitters. Currently simplify() is called inside assemble(). The pipeline should be refactored to call simplify() here and pass the simplified grammar to assemble().
-```
-
-#### body
-
-```text
-// Phase 4: Assemble — caller-owned ctx: built from `normalized` via the
-// canonical factory, threading the pipeline's live DiagnosticSink.
-```
-
-#### body
-
-```text
-// Assemble→Project gate. Nothing emits `fail` yet, so the sink is empty
-// and this never throws.
-```
-
-#### body
-
-```text
-// Surface accumulated compiler-phase warnings — e.g. the link-phase
-// `non-literal-separator` warning — to the author. `fail` diagnostics
-// already halted the pipeline via assertCompilation above.
-//
-// Deliberately scoped to `severity === 'warning'` AND `scope ===
-// 'compiler'` — NOT "every non-`fail` diagnostic". Empirically (all 3
-// real grammars), the sink already carries a pre-existing `info`-severity
-// `unnamed-choice-slot` entry, forwarded into this SAME shared sink and
-// already drained by its own `console.warn` path (`addUnnamedChoiceListener`
-// below). Reprinting it here via a blanket `!== 'fail'` filter would
-// duplicate that output on every real-grammar run — not silent, contrary
-// to this diagnostic's design. (`content-collision` is a separate case:
-// `warning`-severity, but it never reaches this sink at all — it lives in
-// `simplify.ts`'s own `_slotGroupingDiagnostics` accumulator, drained
-// independently into `GeneratedFiles.slotGroupingDiagnostics` below, so it
-// isn't part of this filter's job to begin with.) `warning` + `scope:
-// 'compiler'` is the exact vocabulary this task introduces; nothing else
-// emits at that severity/scope pair today.
-```
-
-#### body
-
-```text
-// The root kind is the rule record's FIRST rule (tree-sitter convention,
-// preserved through every phase); it types the engine root.
-// Trivia kinds are used to type the `$trivia` positions in utils.ts.
-```
-
-#### body
-
-```text
-// Kinds evaluate synthesized on the sittir side only (provenance
-// 'evaluate-synthesized') have no parser symbol — tree-sitter's execution
-// never registers them. Warn-and-skip at emit time is correct.
-```
-
-#### body
-
-```text
-// Prune determined slots — a required singular slot with exactly one
-// possible value leaves the slot record (no storage, node, wrap,
-// accessor, or from() surface) and renders as template text. Runs
-// BEFORE node-model emission (so the serialized fields match the wire)
-// and before hydration — unresolved refs resolve by name here.
-```
-
-#### body
-
-```text
-// Phase 5a: Serialize the unhydrated NodeMap. `node-model.json5` is
-// JSON-stringified, so it MUST run BEFORE `hydrateSlotRefs` wires the
-// slot graph cyclically. Capture the result here; the rest of the emit
-// phase reads the hydrated form.
-```
-
-#### body
-
-```text
-// Phase 5b: Hydrate slot refs in place. After this, every
-// `slot.values[*].node` is a fully-resolved `AssembledNode` — emitters
-// read `.kind` / `.modelType` directly without the per-call-site
-// `isUnresolvedRef` fallback ternary. Throws on unresolvable refs.
-```
-
-#### body
-
-```text
-// Phase 5b½: Compute slot taxonomy (singleSlot vs multiSlot) on each
-// branch/group node. Runs after hydration so parameterless-kind refs
-// resolve through the hydrated slot graph.
-```
-
-#### body
-
-```text
-// Phase 5b¾: Compute SCC over the singular node-reference graph.
-// Render-module's per-slot and supertype enum emitters consult
-// `nodeMap.scc.sameSCC(variantKind, ownerKind)` to decide Box vs
-// inline for each variant — Box only when the variant can reach the
-// enum's owner kind through singular (non-Vec) references. Runs
-// after slot-class computation since the SCC walks slot graphs.
-```
-
-#### body
-
-```text
-// Phase 5c: Emit — every emitter consumes the hydrated NodeMap directly.
-// The ir-namespace keys are populated on each AssembledNode during
-// assemble() (see resolveIrKeys), so emitters read node.irKey
-// directly. No side-channel map plumbing, no NodeMap→Hydrated adapter.
-```
-
-#### body
-
-```text
-// Single-loop orchestrator: factory/from/wrap share ONE iteration
-// over nodeMap.nodes; other emitters run their own internal loops
-// via emitAll. See emitters/emit.ts for architecture.
-//TODO: Only input should be the NodeMap and normalized.rules (for render emission); all other inputsgeneratedIdTables, inlineKinds, etc.) should be read off the NodeMap
-```
-
-#### body
-
-```text
-// The stamped `root` role types the engine's raw root and its wrapped surface.
-```
-
-#### body
-
-```text
-// drain slot-grouping diagnostics accumulated during the normalize phase
-```
-
-#### body
-
-```text
-// Clean up the unnamed-choice listener to avoid double-forwarding on
-// subsequent generate() calls in long-lived processes.
-```
-
-### `packages/codegen/src/compiler/generate.ts::collectEvaluateSynthesizedKinds`
-
-```text
-/**
- * Collect kinds whose root rule body evaluate injected (render-only rules,
- * visible externals, the body-pattern-group fallback, synthetic rule
- * injection). Most have no parser symbol; a visible external does.
- *
- * @remarks
- * Each synthesized rule's name is in `raw.evaluateSynthesized`; the result is
- * that set limited to kinds with a catalog root. An emitter first looks the
- * kind up in the parser catalog and emits it when it is there; only a kind
- * missing from the parser catalog is classified by this set, the same
- * as inline-list kinds: warn and skip, never throw.
- *
- * @param raw - The evaluated grammar, which carries the rule catalog.
- * @returns A `ReadonlySet<string>` of synthesized kind names.
  */
 ```
 
@@ -3281,15 +3003,6 @@ The first normalization pass: every `EOF` becomes blank, and a `SEQ` drops every
 /** Construct opaque facts from a plain record — the single write seam. */
 ```
 
-### `packages/codegen/src/compiler/opaque-facts.ts::readFacts`
-
-```text
-/**
- * Read opaque facts back as a typed record. VALIDATOR / DIAGNOSTICS ONLY —
- * never call from compiler logic or an emitter's branching path.
- */
-```
-
 ### `packages/codegen/src/compiler/upstream-file-types.ts::NO_FILE_TYPES`
 
 The file types of a grammar built outside a grammar package (a test's synthetic grammar or fixture): none. A grammar package always declares its own, through `evaluatePackage`; an analysis of a real package that passed none would build a model that disagrees with the generator's about the language.
@@ -3847,29 +3560,6 @@ The shell declares no file types (`NO_FILE_TYPES`) and no name: it stands in for
 The fixed-literal join reads the word matcher off the context's grammar, so
 the text a SEQ collapses to is spaced by the grammar's word shape, not `\w`.
 
-### `packages/codegen/src/compiler/trace.ts::tracePhaseRules`
-
-```text
-/**
- * Emit the shape of each traced kind from a rules map after a pipeline
- * phase. Rules listed in `SITTIR_TRACE` that don't exist in the current
- * map are silently skipped — the same rule set won't necessarily exist
- * in every phase (Link may classify a kind into a synthetic type;
- * Normalize may inline single-use hidden rules, removing the entry).
- */
-```
-
-### `packages/codegen/src/compiler/trace.ts::traceAssembleNodes`
-
-```text
-/**
- * Emit NodeMap-level state (post-Assemble) for each traced kind. The
- * structure is different from raw rules — branches carry fields/children
- * derivations, polymorphs carry forms — so we format the essentials
- * rather than full JSON (which pulls in parent-map cycles).
- */
-```
-
 ### `packages/codegen/src/compiler/variant-structural.ts::isAliasMintedRef`
 
 ```text
@@ -4273,66 +3963,6 @@ The source kind a rule id was minted under, decoded; the other inverse of `creat
 
 ```text
 /** engine.ts — thin wrapper around createNativeEngine from @sittir/common/engine. Native-only; no JS-engine fallback (see emitters/engine.ts). */
-```
-
-### `packages/codegen/src/compiler/generate.ts::is`
-
-```text
-/** is.ts — per-grammar kind guards (`is`). */
-```
-
-### `packages/codegen/src/compiler/generate.ts::kindIds`
-
-```text
-/** kind_ids.rs — per-grammar numeric KindId constants for the Rust render crate */
-```
-
-### `packages/codegen/src/compiler/generate.ts::nodeMap`
-
-```text
-/** The intermediate NodeMap — available for inspection */
-```
-
-### `packages/codegen/src/compiler/generate.ts::generatedIdTables`
-
-```text
-/** Generated ID tables (from parser.c) — exposed for CLI callers that need
-	 *  to pass them to Rust-render emitters such as render-module emission. */
-```
-
-### `packages/codegen/src/compiler/generate.ts::renderModule`
-
-```text
-/** Grammar-owned Rust render-module outputs, when requested by the caller. */
-```
-
-### `packages/codegen/src/compiler/generate.ts::slotGroupingDiagnostics`
-
-```text
-/**
-	 * Slot-grouping diagnostics accumulated during the normalize phase.
-	 * Surfaced by runCodegen() via stderr so propose-promotion suggestions
-	 * print during `sittir gen --all` without requiring a separate preflight run.
-	 */
-```
-
-### `packages/codegen/src/compiler/generate.ts::strict`
-
-```text
-/**
-	 * Emit runtime validation in leaf factories (regex check against
-	 * the grammar's declared pattern). Default `false` — enum
-	 * factories always validate, keywords have nothing to check, but
-	 * leaf patterns can diverge from JS RegExp syntax (Unicode
-	 * property escapes without the `u` flag, PCRE-only features) so
-	 * opt-in avoids surprising the non-strict call sites.
-	 */
-```
-
-### `packages/codegen/src/compiler/generate.ts::emitRenderModule`
-
-```text
-/** Emit grammar-owned Rust render-module artifacts in emit.ts. */
 ```
 
 ### `packages/codegen/src/compiler/generated-metadata.ts::collectSymbolFlags`
@@ -5644,20 +5274,6 @@ carried through a side channel.
  */
 ```
 
-### `packages/codegen/src/compiler/generate.ts::module`
-
-```text
-/**
- * compiler/generate.ts — pipeline entry point.
- *
- * Pipeline: evaluate → link → normalize → assemble → emitters.
- */
-```
-
-```text
-// exposed via GeneratedFiles
-```
-
 ### `packages/codegen/src/compiler/collect-slots.ts::module`
 
 ```text
@@ -6709,6 +6325,8 @@ It applies only the lifts `validateGroupsConfig` keeps and returns the issues of
 
 Why one refine form cannot apply to a kind, or `undefined` when every path resolves to a choice and every selection names one of its branches (`resolveRefinePath`, `validateSelection`). The first failing path or selection (`ConfigError`) is the issue. Link records it as `refine-config-invalid` and keeps the kind's other forms, so an inconsistent declaration drops only itself.
 
+A form's field segments (`'<field>:'`) name the field as the declaring layer wrote it. A later layer's field rename doesn't follow into them: a bindings capture on a field renames that field, but the layer's records follow only kind renames (`RECORD_RENAMES`). So a form on a field a bindings capture renames is refused at one of two checks. Keyed by the old name, this check refuses it, because the composed grammar holds the field under its new name. Keyed by the new name, the declaring layer refuses it, because that layer has no field by that name. A form belongs on a field no bindings capture renames. Where a capture must rename the field, the form's distinction is read through the capture instead.
+
 ### `packages/codegen/src/compiler/link.ts::resolveRefinePath`
 
 ```text
@@ -6971,23 +6589,6 @@ CHOICE. First every directly nested non-blank choice member splices into the par
 ### `packages/codegen/src/compiler/simplify.ts::isSplicedChoice`
 
 A choice member that splices into its parent choice: a non-empty `CHOICE`. The empty choice is blank (`dsl/rule-patterns.ts::isBlank`); splicing its zero arms would lose the empty alternative it stands for, so it stays a member for the builder to fold (`dsl/builders.ts::attributeChoice`).
-
-### `packages/codegen/src/compiler/trace.ts::module`
-
-```text
-/**
- * Permanent diagnostic trace logging for the compiler pipeline.
- *
- * Enable by setting `SITTIR_TRACE=<kind1>,<kind2>,...` in the environment.
- * Each listed kind is emitted as structured JSON after every pipeline
- * phase (Evaluate, Link, Normalize, Assemble), letting authors see exactly
- * where a rule changes shape — or fails to.
- *
- *   SITTIR_TRACE=import_statement,_import_list npx tsx cli.ts --grammar python --all
- *
- * Noise-free when unset: the env-var lookup is O(1) and returns early.
- */
-```
 
 ### `packages/codegen/src/compiler/inline-sets.ts::module`
 
@@ -7739,7 +7340,7 @@ A rule whose body becomes all text (`isAllTextShape`) once each spliceable refer
 
 Stamps each rule's `hidden` (`isSurfaceHiddenKind`) and each reference's `inline` (`dsl/rule-patterns.ts::inlinesAtReference`) from the parser catalog, asked through `catalogSymbolSource`. The word matcher is an argument: `link` pins it once, compiled from the spliced rules, before this stamp runs. A named ALIAS keeps its wrapped SYMBOL un-inlined, since the alias confers a node that must materialize.
 
-A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). The displays that count as word displays come from `dsl/rule-transforms.ts::wordDisplaysOf`, the recognizer enrich also uses. Its reference becomes the word symbol itself (or, for a word display, the word under that display), and the literal joins the grammar's `relaxedLiterals`, which link, normalize and the node map carry through unchanged. A choice that held such sites keeps one arm per distinct display (the word symbol itself counts as its own display), the one carrying the word's own variant label when several repeat, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. The enriched grammar, `grammar.json` and the parser are untouched: the aliases stay in place upstream, and only link's model drops the keyword arms.
+A named alias whose display is the grammar's word rule and whose content is a literal the link-pinned `wordMatcher` accepts and the catalog has a keyword row for is a relaxation site (`alias('print', $.identifier)`). Its reference becomes the word symbol carrying the literal in `relaxedKeywords`; a literal the grammar fixes as a name joins `fixedNameLiterals` instead. A choice that held such sites keeps one word arm, the one carrying the word's own variant label when several repeat, with the union of their relaxed keywords, and a rule left as nothing but the word (python's `keyword_identifier`) is dissolved into it, so no slot lists a keyword kind the grammar relaxes. Every reference to the word then carries the reserved wordsets in effect where it stands (`reservedWordsets`): the enclosing rule's `reserved(...)` wrapper, else `global`. The enriched grammar, `grammar.json` and the parser are untouched.
 
 ### `packages/codegen/src/compiler/collect-slots.ts::SlotDeriveCtx`
 
@@ -7802,11 +7403,6 @@ list then stamps only the token arms (`AssembledList.separatorTokenArms`).
 How a `separator-pattern` record names a non-token arm: a pattern as
 `/source/`, any other rule by its type.
 
-### `packages/codegen/src/compiler/generate.ts::compileFromPackage`
-
-The gated compile `generate` runs when the caller passes no compilation:
-the package's own id tables, then `compileGrammar` on that package.
-
 ### `packages/codegen/src/compiler/flatten.ts::factorSharedLiterals`
 
 The choice counterpart of `factorChoiceArms` for arms of different lengths: when every arm is a seq and every arm opens (or closes) with the same render-only literal, the shared literals are hoisted out and the arms' remainders become one choice between them. `{ n }` and `{ , m }` read as `{`, a choice of `n` and `, m`, then `}`. Only literals stamped `nonterminal: false` are shared, and never the last member of an arm. A literal an arm keeps after the shared edges is dropped from that arm's remainder when the remainder has a slot, because a literal that belongs to one arm cannot be gated on the slot the arms share; the dropped-token census names it.
@@ -7829,7 +7425,7 @@ One node's canonical form at the compile boundary, applied bottom-up by `canonic
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::aliasEnvelopeStorages`
 
-The storage each alias envelope holds, keyed by the envelope.
+Maps each alias over a visible kind to its one storage. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`; an alias with several storages is the `alias-envelope-storage-count` diagnostic, unless a `merge` declares it as a fold: `isAliasEnvelopeKind` then answers no and `foldStorages` takes it.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::AliasStorage`
 
@@ -7847,21 +7443,13 @@ The literal the envelope stores, when its content is one.
 
 The name the envelope stores its content under.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::copyAliasEnvelopeBodies`
-
-Copies the bodies of alias envelopes into the grammar so each envelope has its own.
-
-### `packages/codegen/src/compiler/alias-envelopes.ts::linkAliasStorages`
-
-Links each alias envelope to its storage, so the envelope reads and writes through it.
-
 ### `packages/codegen/src/compiler/alias-envelopes.ts::withAliasEnvelopeEntries`
 
 Adds the envelope entries for a grammar's aliases.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
 
-Links one `merge(name, kinds)` fold to its display node. Every kind must be a node of the grammar (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind's slots must have the first's shape (`mergeDifference`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind's slots must have the first's shape (`mergeDifference`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
 
@@ -7870,6 +7458,18 @@ The identity of one value a slot holds, for de-duplication: a text by its text, 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::withHeldValues`
 
 A copy of a slot, on its own prototype, whose values are its own followed by the given held values, each once (`valueKey`). `linkFold` gives a fold's display slot the values its kinds hold in that slot.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::foldStorages`
+
+Maps each `merge`-declared fold to the kinds its display rule holds, in the rule's order: the display link mints over the merge's kinds (`link.ts::foldsOf`). A fold whose display has no rule of symbols is left out. Unlike an alias, a fold has several storages, so `aliasEnvelopeStorages` leaves its display out and this map takes it.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::copyFoldBodies`
+
+Gives each fold's display the body of the first kind under it, reowned to the display (`reownRuleIds`, `withKindFacts`), with `fold` in its rule metadata naming the kinds. A fold display is a node of its own, unlike an alias, which has no rule: its slots later hold what every kind under it holds (`linkFold`), so it can't read its shape from one storage. Normalize runs it on the simplified and the normalized rules alike.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::linkFolds`
+
+Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 
@@ -7937,6 +7537,10 @@ Stamps the grammar's render-as literals and blanks into the rule map. It takes t
 
 The grammar's folds from its layer effects: each `merge` effect's name with the kinds it folds. Link mints a fold's rule over its kinds, in the merge's order, where `mintDisplayUnionRules` would mint a display union over the kinds the parser shows by that name, and the linked grammar carries the folds and leaves them out of its display unions.
 
+### `packages/codegen/src/compiler/link.ts::isAliasRow`
+
+The one test between an alias row and a stamped union member: only an alias row carries a `parseName`. A stamped member has a `parseId` (the public symbol it is folded onto) and no `parseName`. A reader that treats `parseId` as a storage id asks this: a member's storage is its own `id`, an alias row's is `parseId ?? id`. The ALIAS-rule site of the literal canonicalization is not such a reader, since an alias node's `kindId` is the alias's own shown id and its storage is the content symbol's.
+
 ### `packages/codegen/src/compiler/rule-catalog.ts::reownedRuleId`
 
 The id of a rule after it is reowned by another kind.
@@ -8001,18 +7605,6 @@ One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) an
 
 One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
 
-### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::tableFiles`
+### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
-The generated builder table files, by path, for the grammar.
-
-### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::portableBuild`
-
-The generated portable build module source, when the grammar emits one.
-
-### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::emitDiagnostics`
-
-The warnings emit raised for the grammar: an accessor name that holds more than one value class, and the portable build's picks.
-
-### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::portableTyped`
-
-The typed portable module for the grammar, or undefined when the grammar has no routes input.
+The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`) and its reserved wordsets stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.

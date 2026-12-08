@@ -7,7 +7,10 @@ name: Benchmark builds
 # the merge base's builds instead of making them; those benchmarks also store
 # what they build. A commit that changes no build input restores and stores
 # nothing.
-# A pull request that changes the store's own scripts runs it too, as its test.
+# A pull request that changes the store's own scripts runs it too, as its test:
+# a job with no token that can write builds the pull request's head commit,
+# never the merge commit, and packs what it built, storing nothing. Only master
+# runs the job that stores, whose checkout keeps no token for the build to read.
 on:
   push:
     branches: [master]
@@ -19,7 +22,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: benchmark-builds
@@ -32,13 +35,16 @@ env:
 jobs:
   store:
     name: Store the compiled packages and release addons (ubuntu-24.04-arm)
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 120
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
@@ -67,11 +73,57 @@ jobs:
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_WRITE: 'true'
-          GH_TOKEN: ${{ github.token }}
+          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
         run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/addons" "$RUNNER_TEMP/trees" master
+      - name: Upload what the build packed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/paired-refs/build-store.mts upload "$RUNNER_TEMP/outbox" master
       - name: Drop bundles older than 14 days that this commit doesn't use
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci/paired-refs/build-store.mts prune 14 "$RUNNER_TEMP/addons/store/master"
+      - name: Keep the newest 10 bundles per kind, and master's current ones
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/paired-refs/build-store.mts cap 10 "$RUNNER_TEMP/addons/store/master"
+
+  test:
+    name: Restore or build and pack, storing nothing (ubuntu-24.04-arm)
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/master')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+          cache: pnpm
+      - uses: ./.github/actions/rust-toolchain
+        with:
+          components: llvm-tools
+      - name: Resolve the commit
+        shell: bash
+        env:
+          FEATURE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+          MASTER_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+          PROFILE: release
+          ARENA: 'false'
+          CANDIDATES: ''
+          BUILD_PATH: ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/trees"
+          scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/addons"
+      - name: Restore or build, then pack, every build
+        shell: bash
+        env:
+          BUILD_STORE: 'true'
+          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
+        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/addons" "$RUNNER_TEMP/trees" master

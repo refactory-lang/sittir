@@ -29,10 +29,10 @@ describe('a runtime engine holds a separated list\'s elements to what their stor
 describe('a runtime engine holds an alias envelope\'s content to what its storage takes', () => {
 	it('refuses a boolean, a function or a string where an alias holds a built node', async () => {
 		const ts = await createEngine(typescript, { verifyStructure: 'runtime' });
-		const { buildTypeIdentifier } = scopeBuilders(ts, raw);
-		const loose = buildTypeIdentifier as unknown as (...args: unknown[]) => unknown;
-		expect(() => loose(false)).toThrow('TypeIdentifier.content: a strict factory takes a built node, not a boolean');
-		expect(() => loose(() => 1)).toThrow('TypeIdentifier.content: a strict factory takes a built node, not a function');
-		expect(ts.render(buildTypeIdentifier(ts.build.identifier('T'))).toString()).toBe('T');
+		const { buildLhsExpression } = scopeBuilders(ts, raw);
+		const loose = buildLhsExpression as unknown as (...args: unknown[]) => unknown;
+		expect(() => loose(false)).toThrow('LhsExpression.content: a strict factory takes a built node, not a boolean');
+		expect(() => loose(() => 1)).toThrow('LhsExpression.content: a strict factory takes a built node, not a function');
+		expect(ts.render(buildLhsExpression(ts.build.identifier('T'))).toString()).toBe('T');
 	});
 });

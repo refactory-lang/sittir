@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { loadGeneratedIdTables } from '../../codegen/src/compiler/generated-metadata.ts';
+import { deriveSurface, irSurfaceOf } from '../../codegen/src/emitters/surface/surface.ts';
 import { grammarPackage, type GrammarName } from '../../codegen/src/grammars.ts';
 import { loadNodeModel, disposeNativeEngines } from '../src/validate/common.ts';
 import python from '../../python/src/index.ts';
@@ -31,10 +32,12 @@ const ENGINES = {
 type Compilation = Awaited<ReturnType<typeof compileGrammar>>;
 
 async function compileOf(grammar: keyof typeof ENGINES): Promise<Compilation> {
-	return compileGrammar({
+	const compilation = await compileGrammar({
 		package: grammarPackage(grammar as GrammarName),
 		generatedIdTables: await loadGeneratedIdTables(grammar)
 	});
+	deriveSurface(compilation);
+	return compilation;
 }
 
 const neverNodeOf = (compilation: Compilation) => (kind: string): boolean => {
@@ -56,8 +59,7 @@ async function neverNodeBuilders(grammar: keyof typeof ENGINES): Promise<string[
 
 // Every planned route the emitters build from must build a kind the parser shows as a node.
 function routeOffences(compilation: Compilation): string[] {
-	const surface = compilation.nodeMap.irSurface;
-	if (surface === undefined) throw new Error('the node map carries no IR surface');
+	const surface = irSurfaceOf(compilation.nodeMap);
 	const neverNode = neverNodeOf(compilation);
 	const offences: string[] = [];
 	const see = (route: string, node: { readonly kind: string } | undefined): void => {

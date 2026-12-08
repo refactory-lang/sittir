@@ -1,6 +1,6 @@
 import type { Snapshot } from '@sittir/types';
 import { isCoordinate, type TreeHandle } from './read.ts';
-import { coordinateIndex, coordinateOf, enterPath, envelopeKindOf, isDataKey, isStorageKey, mapSideEntries, mapUnitSides, nodeText, sidesOf, slotsOf, unitSidesOf } from './node-data.ts';
+import { coordinateIndex, coordinateOf, enterPath, isDataKey, isStorageKey, mapSideEntries, mapUnitSides, nodeText, sidesOf, slotsOf, unitSidesOf } from './node-data.ts';
 import { treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 import type { TriviaSides } from './trivia.ts';
 import { recordEntryNode, isRecordEntry, readCoordinate } from './built-arena.ts';
@@ -90,7 +90,7 @@ function snapshotStep({ value, measure }: SnapshotTask, walk: SnapshotWalk): unk
 	const node = isCoordinate(value) ? hydrateOn(tree, value) : value;
 	if (!isRecord(node)) return node;
 	if (isCoordinate(node)) throw new Error(`snapshot: no live engine reads the coordinate of row ${row}`);
-	return copyStep(node, walk, { measure: measured, layout: envelopeKindOf(node) === undefined ? detachedLayout(layout, measured) : { span: layout.span } });
+	return copyStep(node, walk, { measure: measured, layout: detachedLayout(layout, measured) });
 }
 
 function measureOf(tree: SnapshotTree, row: number, value: object): Measure {

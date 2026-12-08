@@ -7,20 +7,21 @@ import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 
 const unbuildable = async (grammar: string): Promise<{ covered: number; failures: string[] }> => {
-	const { AbstractAssembledCompound } = await load('modelNodeMap');
+	const { AbstractAssembledCompound, storageNodeOf } = await load('modelNodeMap');
 	const nodeMap = await compileNodeMap(grammar);
 	const raw = await requireGrammarModule(grammar, 'factories/raw.ts');
 	using engine = await createEngine(await languageByName(grammar));
 	let covered = 0;
 	const failures: string[] = [];
 	for (const node of nodeMap.nodes.values()) {
+		const nodeStorage = storageNodeOf(node);
 		if (
 			node.rawFactoryName === undefined ||
-			!(node instanceof AbstractAssembledCompound) ||
-			node.configSlots.length === 0
+			!(nodeStorage instanceof AbstractAssembledCompound) ||
+			nodeStorage.configSlots.length === 0
 		)
 			continue;
-		if (!node.argumentOptional(nodeMap)) continue;
+		if (!nodeStorage.argumentOptional(nodeMap)) continue;
 		const build = raw[node.rawFactoryName];
 		covered++;
 		if (typeof build !== 'function') {

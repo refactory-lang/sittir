@@ -329,11 +329,11 @@ describe('the view verbs', () => {
 		expect([...view]).toEqual([...view]);
 	});
 
-	it('includes is identity: a node a query reaches is the object its accessor returns, never a built node', () => {
+	it('includes compares by $equals: a node a query reaches is $equals the node its accessor returns, never a built node', () => {
 		const fn = root.statements()[0]!;
 		const walked = descendants().ofType(K.FunctionDefinition);
 		expect(walked.includes(fn as never)).toBe(true);
-		expect(walked.find() === fn).toBe(true);
+		expect(walked.find()?.$equals(fn)).toBe(true);
 		expect(walked.includes(py.build.parameters() as never)).toBe(false);
 	});
 });

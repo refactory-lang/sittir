@@ -1,8 +1,9 @@
-import type { AssembledEnum, AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
-import { spelledTriviaTable, type SpelledTriviaTable } from '../compiler/model/trivia.ts';
-import { seatOf, type Seat } from '../compiler/model/sub-factories.ts';
+import type { AssembledAlias, AssembledEnum, AuthoredCompound, FullForm, StorageNode } from '../compiler/model/node-map.ts';
+import { storageNodeOf } from '../compiler/model/node-map.ts';
+
+import { seatOf, type Seat } from './surface/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
-import { parsesUnderOwnName, type GeneratedIdTables, type KindEntryLike } from '../dsl/symbol-table.ts';
+import { parsesUnderOwnName, reservedWordset, type GeneratedIdTables, type KindEntryLike } from '../dsl/symbol-table.ts';
 import type { DisplayUnionMember, NodeMap } from '../compiler/types.ts';
 import type {
 	AssembledNode,
@@ -24,19 +25,23 @@ import {
 	AssembledPunctuation
 } from '../compiler/model/node-map.ts';
 import { buildFactoryMap } from './factory-map.ts';
-import { printRecordLines } from './record-lines.ts';
-import { resolveFieldStorageInfo, compareOrdinal } from './shared.ts';
+import { printRecordLines } from '../util/record-lines.ts';
+
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { collectKindEntries } from './kind-discriminant.ts';
-import { relaxationTable, type RelaxationTable } from './kind-id-rust.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { interiorOf } from './interior.ts';
 import { declaredDelimiterDefault } from './factories.ts';
 import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
-import { chainReadsAsList, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { chainReadsAsList, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import type { ModelSlot } from '../bindings/facts.ts';
 import type { FactoryShape, FactorySlotMeta } from './factory-map.ts';
 import type { PolymorphVariantMap } from '../polymorph-variant.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
+import { compareOrdinal } from '../util/ordinal.ts';
+import { spelledTriviaTable } from './surface/trivia.ts';
+import type { SpelledTriviaTable } from './surface/trivia.ts';
+import { exportedIrKeyOf, surfaceOf } from './surface/surface.ts';
 
 export interface EmitNodeModelConfig {
 	grammar: string;
@@ -55,6 +60,8 @@ interface SerializedValue {
 	readOnly?: true;
 	seat?: Seat;
 	default?: true;
+	relaxedKeywords?: readonly string[];
+	reservedWordsets?: readonly string[];
 }
 
 interface SerializedSlot {
@@ -87,7 +94,6 @@ interface SerializedNodeBase {
 	layout?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
-	aliasStorage?: string;
 	foldedKinds?: readonly string[];
 	kindId?: number;
 	variantOf?: string;
@@ -101,7 +107,7 @@ interface SerializedNodeBase {
 }
 
 interface SerializedCompoundNode extends SerializedNodeBase {
-	modelType: 'branch' | 'lexedPattern' | 'envelope' | 'polymorph' | 'alias';
+	modelType: 'branch' | 'lexedPattern' | 'envelope' | 'polymorph' | 'supertypeEnvelope';
 	slots: SerializedSlot[];
 	fullForm?: FullForm;
 	interiorPart?: string;
@@ -146,7 +152,22 @@ interface SerializedList extends SerializedNodeBase {
 	slots: SerializedSlot[];
 }
 
+interface SerializedAlias {
+	kind: string;
+	modelType: 'alias';
+	aliasStorage: string;
+	typeName: string;
+	irKey?: string;
+	builderPath?: readonly string[];
+	builderPathAlternates?: readonly (readonly string[])[];
+	seated?: true;
+	renamedFrom?: string;
+	splitFrom?: string;
+	variantOf?: string;
+}
+
 type SerializedNode =
+	| SerializedAlias
 	| SerializedCompoundNode
 	| SerializedLeaf
 	| SerializedFixedText
@@ -161,7 +182,8 @@ export interface SerializedNodeModel {
 	fieldAliasMap: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	displayUnions: Readonly<Record<string, readonly DisplayUnionMember[]>>;
 	spelledTrivia: SpelledTriviaTable | null;
-	relaxes: RelaxationTable | null;
+	fixedNameLiterals: Readonly<Record<string, readonly string[]>>;
+	reservedWordsets: Readonly<Record<string, readonly string[]>>;
 	nodes: SerializedNode[];
 }
 
@@ -195,6 +217,10 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 			throw new Error(`node model: '${kind}' has factory slots but no factory shape, so its readers cannot tell it has a factory`);
 		}
 		const serialized = serializeNode(node, nodeMap, wires, factorySlots, layoutKinds);
+		if (serialized.modelType === 'alias') {
+			nodes.push(serialized);
+			continue;
+		}
 		const factoryShape = factoryData.factoryShapes[kind];
 		if (factoryShape !== undefined) serialized.factoryShape = factoryShape;
 		const forwardsTo = factoryData.forwardsTo[kind];
@@ -218,7 +244,8 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		fieldAliasMap: factoryData.fieldAliasMap,
 		displayUnions,
 		spelledTrivia: spelledTriviaTable(nodeMap) ?? null,
-		relaxes: relaxationTable(nodeMap, kindEntries),
+		fixedNameLiterals: nodeMap.fixedNameLiterals ?? {},
+		reservedWordsets: Object.fromEntries(Object.keys(nodeMap.reserved ?? {}).map((set) => [set, reservedWordset(nodeMap.reserved, set, kindEntries).words])),
 		nodes
 	};
 }
@@ -250,21 +277,38 @@ function enumMembersOf(node: AssembledEnum): { kind: string; text: string }[] {
 
 type FactorySlots = Readonly<Record<string, FactorySlotMeta>> | undefined;
 
+function serializeAlias(node: AssembledAlias<StorageNode>, storage: StorageNode, nodeMap: NodeMap): SerializedAlias {
+	return {
+		kind: node.kind,
+		modelType: 'alias',
+		aliasStorage: storage.kind,
+		typeName: node.typeName,
+		irKey: exportedIrKeyOf(node, nodeMap),
+		...(surfaceOf(node).builderPath === undefined ? {} : { builderPath: surfaceOf(node).builderPath }),
+		...(surfaceOf(node).builderPathAlternates === undefined ? {} : { builderPathAlternates: surfaceOf(node).builderPathAlternates }),
+		...(node.seated ? { seated: true as const } : {}),
+		...(node.renamedFrom === undefined ? {} : { renamedFrom: node.renamedFrom }),
+		...(node.splitFrom === undefined ? {} : { splitFrom: node.splitFrom }),
+		...(node.variantOf === undefined ? {} : { variantOf: node.variantOf })
+	};
+}
+
 function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWires, factorySlots: FactorySlots, layoutKinds: ReadonlySet<string>): SerializedNode {
+	if (node.modelType === 'alias') return serializeAlias(node as AssembledAlias<StorageNode>, node.storageNode, nodeMap);
+	const nodeStorage = storageNodeOf(node);
 	const base: SerializedNodeBase = {
 		kind: node.kind,
 		modelType: node.modelType,
 		typeName: node.typeName,
-		irKey: node.irKey,
-		...(node.builderPath === undefined ? {} : { builderPath: node.builderPath }),
-		...(node.builderPathAlternates === undefined ? {} : { builderPathAlternates: node.builderPathAlternates }),
+		irKey: exportedIrKeyOf(node, nodeMap),
+		...(surfaceOf(node).builderPath === undefined ? {} : { builderPath: surfaceOf(node).builderPath }),
+		...(surfaceOf(node).builderPathAlternates === undefined ? {} : { builderPathAlternates: surfaceOf(node).builderPathAlternates }),
 		...(node.seated ? { seated: true } : {}),
-		...(node instanceof AssembledPunctuation && node.unbuildable ? { unbuildable: true } : {}),
-		...(node.unit ? { unit: true } : {}),
+		...(nodeStorage instanceof AssembledPunctuation && nodeStorage.unbuildable ? { unbuildable: true } : {}),
+		...(nodeStorage.unit ? { unit: true } : {}),
 		...(layoutKinds.has(node.kind) ? { layout: true } : {}),
 		...(node.renamedFrom !== undefined ? { renamedFrom: node.renamedFrom } : {}),
 		...(node.splitFrom !== undefined ? { splitFrom: node.splitFrom } : {}),
-		...(node.aliasStorage !== undefined ? { aliasStorage: node.aliasStorage } : {}),
 		...(node.foldedKinds !== undefined ? { foldedKinds: node.foldedKinds.map((folded) => folded.kind) } : {}),
 		...(node.foldedInto !== undefined && node.kindId !== undefined ? { kindId: node.kindId } : {}),
 		...(node.variantOf !== undefined ? { variantOf: node.variantOf } : {})
@@ -274,7 +318,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 		case 'lexedPattern':
 		case 'envelope':
 		case 'polymorph':
-		case 'alias':
+		case 'supertypeEnvelope':
 			return serializeCompoundNode(node, base, nodeMap, wires, factorySlots);
 		case 'supertype':
 			return {
@@ -403,6 +447,8 @@ function serializeValue(v: NodeOrTerminal, seat: Seat | undefined): SerializedVa
 		if (isUnresolvedRef(v.node)) out.unresolved = true;
 		if (seat !== undefined) out.seat = seat;
 		if (v.default === true) out.default = true;
+		if (v.relaxedKeywords !== undefined) out.relaxedKeywords = v.relaxedKeywords;
+		if (v.reservedWordsets !== undefined) out.reservedWordsets = v.reservedWordsets;
 		return out;
 	}
 	const out: SerializedValue = {

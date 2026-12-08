@@ -44,7 +44,6 @@ import type {
 	TryBlock,
 	Block,
 	Metavariable,
-	TypeIdentifier,
 	UnitExpression,
 	Identifier,
 	Self,
@@ -165,7 +164,6 @@ export type ScopedIdentifier = {
 		| BracketedType
 		| GenericTypeWithTurbofish
 		| undefined;
-	readonly name: () => Identifier | TSKindId.Super;
 };
 
 export type ScopedTypeIdentifierInExpressionPosition = {
@@ -179,7 +177,7 @@ export type ScopedTypeIdentifierInExpressionPosition = {
 		| ScopedIdentifier
 		| GenericTypeWithTurbofish
 		| undefined;
-	readonly name: () => TypeIdentifier;
+	readonly name: () => Identifier;
 };
 
 export type ScopedTypeIdentifier = {
@@ -195,7 +193,7 @@ export type ScopedTypeIdentifier = {
 		| BracketedType
 		| GenericType
 		| undefined;
-	readonly name: () => TypeIdentifier;
+	readonly name: () => Identifier;
 };
 
 export interface SubBuilderRowKind {

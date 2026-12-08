@@ -634,14 +634,46 @@ mod tests {
         let mut link = |coord: &NodeCoordinate| Ok(if coord.index == NodeIndex(5) { Linked::Record(of_tree) } else { Linked::Leaf("y".to_owned()) });
         let changed = ChangedEdges { leading: true, trailing: false };
         let moved = |index| at(index, index + 1).with_changed(changed);
-        let name = crate::types::NodeId::leaf(4_000, 3, 2);
+        let facts = crate::arena::side::NodeFacts { kind: NAME, field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        let side = SideRecord { at: Some(crate::arena::side::Row { kind: PAIR, span: Span { start: 0, end: 90 } }), run: vec![crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0 }], ..SideRecord::default() }
+            .write(&mut |words| crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), words))
+            .expect("a side record");
+        let holder = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[crate::arena::with_kind(PAIR, BITS).expect("a kind"), side.0, 0, 2 << 2 | crate::arena::parsed_tag::LEAF]).expect("a read's record");
+        let name = crate::types::NodeId::leaf(holder.0, 3, 0);
         let node = pair(None, SlotValue::Coord(moved(7).named(Some(name))), Vec::new());
         let cell = node.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut link)).expect("written");
         let (_, _, _, left, _) = pair_record(&chunks, cell);
-        assert!(matches!(left, Cell::ReadLeaf { kind: NAME, name: linked, changed: edges, .. } if linked == name && edges == changed), "{left:?}");
+        assert!(matches!(left, Cell::ReadLeaf { kind: NAME, name: linked, span, changed: edges, .. } if linked == name && span == moved(7).span && edges == changed), "{left:?}");
         for refused in [pair(None, SlotValue::Coord(moved(5)), Vec::new()), pair(None, SlotValue::Coord(moved(7).named(Some(name))), vec![SlotValue::Coord(moved(6))])] {
             assert!(matches!(refused.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut link)), Err(ArenaError::Unwritable(_))));
         }
+    }
+
+    #[test]
+    fn a_link_to_a_node_no_read_left_is_refused_and_takes_no_count() {
+        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let built = pair(None, name("x", None), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).expect("a built record");
+        let Cell::Child { at: holder, .. } = decode(&chunks, built) else { panic!("a record") };
+        let before = chunks.count_of(holder).expect("a count");
+        let node = pair(None, SlotValue::Coord(at(7, 8).named(Some(crate::types::NodeId::leaf(holder.0, 3, 0)))), Vec::new());
+        assert!(matches!(node.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)), Err(ArenaError::Unwritable(_))));
+        assert_eq!(chunks.count_of(holder), Ok(before));
+    }
+
+    #[test]
+    #[cfg(feature = "read-debug-checks")]
+    fn a_link_whose_span_is_not_its_holder_s_is_refused_under_read_debug_checks() {
+        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let facts = crate::arena::side::NodeFacts { kind: NAME, field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        let side = SideRecord { at: Some(crate::arena::side::Row { kind: PAIR, span: Span { start: 0, end: 90 } }), run: vec![crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0 }], ..SideRecord::default() }
+            .write(&mut |words| crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), words))
+            .expect("a side record");
+        let holder = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[crate::arena::with_kind(PAIR, BITS).expect("a kind"), side.0, 0, 2 << 2 | crate::arena::parsed_tag::LEAF]).expect("a read's record");
+        let name = crate::types::NodeId::leaf(holder.0, 3, 0);
+        let held = pair(None, SlotValue::Coord(at(7, 8).named(Some(name))), Vec::new());
+        assert!(held.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).is_ok());
+        let moved = pair(None, SlotValue::Coord(at(6, 8).named(Some(name))), Vec::new());
+        assert!(matches!(moved.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)), Err(ArenaError::Unwritable(_))));
     }
 
     #[test]

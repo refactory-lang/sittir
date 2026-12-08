@@ -2564,12 +2564,6 @@
 			"field": "field_expression_after"
 		}
 	],
-	"field_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"field_initializer": [
 		{
 			"kind": "seam",
@@ -5028,6 +5022,10 @@
 	],
 	"method_declaration": [
 		{
+			"kind": "seam",
+			"field": "function_item_before"
+		},
+		{
 			"kind": "if",
 			"arms": [
 				{
@@ -5142,6 +5140,10 @@
 		{
 			"kind": "slot",
 			"name": "body"
+		},
+		{
+			"kind": "seam",
+			"field": "function_item_after"
 		}
 	],
 	"mod_item_external": [
@@ -6522,12 +6524,6 @@
 			"lexeme": true
 		}
 	],
-	"shorthand_field_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"shorthand_field_initializer": [
 		{
 			"kind": "seam",
@@ -6547,6 +6543,10 @@
 		}
 	],
 	"signature_method_declaration": [
+		{
+			"kind": "seam",
+			"field": "function_signature_item_before"
+		},
 		{
 			"kind": "if",
 			"arms": [
@@ -6666,6 +6666,10 @@
 		{
 			"kind": "text",
 			"text": ";"
+		},
+		{
+			"kind": "seam",
+			"field": "function_signature_item_after"
 		}
 	],
 	"slice_pattern": [
@@ -8126,12 +8130,6 @@
 		{
 			"kind": "seam",
 			"field": "type_cast_expression_after"
-		}
-	],
-	"type_identifier": [
-		{
-			"kind": "slot",
-			"name": "content"
 		}
 	],
 	"type_item": [

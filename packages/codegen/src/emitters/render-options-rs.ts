@@ -6,7 +6,7 @@ import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
 import { findEntryForKindName } from '../dsl/symbol-table.ts';
 import { Delimiter } from '@sittir/common/delimiter';
-import { AssembledLeaf } from '../compiler/model/node-map.ts';
+import { AssembledLeaf, storageNodeOf } from '../compiler/model/node-map.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {
 	BLANK_ARM,
@@ -172,9 +172,10 @@ function kindFlagsOf(kindEntries: readonly IdEntry[], nodeMap: NodeMap, joins: J
 function leafEdgesTable(kindEntries: readonly IdEntry[], nodeMap: NodeMap): { readonly id: number; readonly flags: number }[] {
 	const rows = new Map<number, number>();
 	for (const node of nodeMap.nodes.values()) {
-		if (!(node instanceof AssembledLeaf)) continue;
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledLeaf)) continue;
 		const id = findEntryForKindName(kindEntries, node.kind)?.id;
-		const edges = leafEdgesOf(node, nodeMap);
+		const edges = leafEdgesOf(nodeStorage, nodeMap);
 		if (id !== undefined && edges !== undefined) rows.set(id, edges.leading | (edges.trailing << 8));
 	}
 	return [...rows].map(([id, flags]) => ({ id, flags })).sort((a, b) => a.id - b.id);

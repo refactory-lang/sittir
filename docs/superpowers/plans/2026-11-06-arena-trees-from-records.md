@@ -28,14 +28,16 @@
 
 The maintainer, 2026-12-01: the one-view work first, then the record-dedup cleanup. This plan is the arena plan; `docs/superpowers/plans/2026-12-01-one-view-per-kind.md` is the view plan. A task number always names its plan.
 
-1. View plan Tasks 1–6. Task 1 is #1342; Tasks 2–6 land together as one PR (the maintainer, 2026-12-01). Tasks 5 and 6, the one-word parsed cell and the compact link record, are the record dedup's first pieces (the maintainer, 2026-12-01: fewer words per node first, then one source per fact).
+1. View plan Tasks 1–6. Task 1 merged as #1342 (`512541614`); Tasks 2–6 land together as one PR (the maintainer, 2026-12-01). Tasks 5 and 6, the one-word parsed cell and the compact link record, are the record dedup's first pieces (the maintainer, 2026-12-01: fewer words per node first, then one source per fact).
 2. The record-dedup spec, written from what view plan Tasks 5 and 6 measure, then its plan.
 3. Arena plan Task 7b: how a caller bounds what it keeps.
 4. Arena plan Tasks 9–13: the lock-free state.
 
-Alongside, blocking none of these: arena plan Task 7 Step 1 (the measurements), and arena plan Task 6f Steps 3 and 4. Also alongside, as work by the rule that an arena row slower than object's is a defect: the two master rows the bench move (#1343) uncovered once the built-text phase left the timed process. Their causes are not checked:
-- arena's first leaf text read is 4.4–5.5 times object's on arm, and up to 6.9 times on x64 (python 0.855 ms);
-- python's pipeline after the GC is 1.34 times object's on arm.
+Alongside, blocking none of these: arena plan Task 7 Step 1 (the measurements), and arena plan Task 6f Steps 3 and 4. Also alongside, as work by the rule that an arena row slower than object's is a defect: the two master rows the bench move (#1343) uncovered once the built-text phase left the timed process. Their causes are not checked. Measured on view plan Task 1's final runs, under the harness that times reads in functions of their own:
+- arena's first leaf text read is 2.3–2.8 times object's on arm, and 2.2–3.0 times on x64;
+- python's pipeline after the GC is 1.23 times object's on arm, and 1.33 times on x64.
+
+The first numbers (4.4–6.9 and 1.34) came from the earlier harness, whose timed loops fell to a lower compiler tier at random, so they aren't comparable.
 
 sittir-prototype fixes both in the next PR after view plan Tasks 2–6 (the maintainer, 2026-12-01), starting from the leaf read path that view plan Task 5 leaves.
 

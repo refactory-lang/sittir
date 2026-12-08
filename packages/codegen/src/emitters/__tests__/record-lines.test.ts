@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { printRecordLines } from '../record-lines.ts';
+import { printRecordLines } from '../../util/record-lines.ts';
 
 describe('printRecordLines', () => {
 	it('prints each element of an array on its own line', () => {

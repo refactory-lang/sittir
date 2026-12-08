@@ -1031,7 +1031,7 @@ export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.f
 	'expression.update.increment': 'JavaScriptOperators',
 	'expression.yield': 'Coroutines',
 	'expression.yield.delegate': 'Generators',
-	'identifier.label': 'LabeledControlFlow',
+	'identifier.label': 'Lifetimes',
 	'identifier.lifetime': 'Lifetimes',
 	'identifier.metavariable': 'SyntacticMetaprogramming',
 	'identifier.receiver': 'MethodSignatures',

@@ -6,7 +6,8 @@ import {
 	AssembledBranch,
 	AbstractAssembledCompound,
 	AssembledPattern,
-	type AssembledNode
+	type AssembledNode,
+	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { SeqRule } from '../../types/rule.ts';
 import { kindIdTablesOf, makeNodeMapWith, withGeneratedIdTables, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
@@ -24,10 +25,10 @@ function makeHiddenGroupNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	return makeNodeMapWith(nodes);
 }
 
-function makeNoFactoryHiddenGroupNodeMap() {
-	const nodeMap = withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries)).nodeMap;
+function makeNoFactoryHiddenGroupNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
+	const nodeMap = makeHiddenGroupNodeMap(kindEntries);
 	const helper = nodeMap.nodes.get('_assignment_eq');
-	if (!helper || !(helper instanceof AbstractAssembledCompound) || !helper.seated)
+	if (!helper || !(storageNodeOf(helper) instanceof AbstractAssembledCompound) || !helper.seated)
 		throw new Error('Missing hidden helper group');
 	Object.defineProperty(helper, 'rawFactoryName', { value: undefined });
 	return nodeMap;
@@ -53,7 +54,7 @@ describe('wrap emitter — polymorph variant stamping', () => {
 		const wrapSrc = emitWrap({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeHiddenGroupNodeMap(kindEntries))});
 
 		expect(wrapSrc).toContain('export function wrapAssignmentEq(data: T.AssignmentEq, tree: TreeHandle): T.AssignmentEq.Parsed {');
-		expect(wrapSrc).toContain('right() { return hydrateSlot<');
+		expect(wrapSrc).toContain('right: O.objectAssignmentEq$right,');
 		expect(wrapSrc).toContain('[TSKindId.AssignmentEq]: (d, t) => wrapAssignmentEq(d as unknown as T.AssignmentEq, t),');
 		// A hidden helper visible only through its own alias name is MERGED
 		// into that alias symbol by tree-sitter — one id serves both
@@ -92,7 +93,7 @@ describe('wrap emitter — polymorph variant stamping', () => {
 		expect(wrapSrc).toContain(
 			'export function wrapExportStatementDefault(data: T.ExportStatementDefault, tree: TreeHandle): T.ExportStatementDefault.Parsed {'
 		);
-		expect(wrapSrc).toContain('return hydrateSlot<T.Identifier>(');
+		expect(wrapSrc).toMatch(/^\s+(\w+): O\.objectExportStatementDefault\$\1,$/m);
 		expect(wrapSrc).toContain(
 			'[TSKindId.ExportStatementDefault]: (d, t) => wrapExportStatementDefault(d as unknown as T.ExportStatementDefault, t),'
 		);

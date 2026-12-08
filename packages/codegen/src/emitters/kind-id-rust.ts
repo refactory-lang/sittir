@@ -7,6 +7,8 @@ import { findEntryForKindName, treeNameOf } from '../dsl/symbol-table.ts';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, unitKindIds } from './wrap.ts';
 import { innerRegions, namedExtras } from '../compiler/model/trivia.ts';
+import { displayClaimedIds } from './node-projection.ts';
+import { relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
 
 export interface EmitKindIdRustConfig {
 	grammar: string;
@@ -53,42 +55,67 @@ export function kindBitsOf(constants: readonly KindConstant[]): number {
 	return bits;
 }
 
-export function relaxedKeywordIds(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): number[] {
-	const fixed = nodeMap.word === null || nodeMap.word === undefined ? [] : (nodeMap.fixedNameLiterals?.[nodeMap.word] ?? []);
-	return [...new Set([...(nodeMap.relaxedLiterals ?? []), ...fixed])].flatMap((literal) => {
-		const entry = findKindEntryForLiteral(entries, literal);
+export function relaxedWordTokenIds(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): number[] {
+	return relaxedWordTexts(nodeMap).flatMap((text) => {
+		const entry = findKindEntryForLiteral(entries, text);
 		return entry === undefined ? [] : [entry.id];
 	});
 }
 
-export function relaxedDisplayIds(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): [number, number[]][] {
-	const shown = new Map(Object.entries(nodeMap.relaxedDisplayLiterals ?? {}));
-	for (const [display, literals] of Object.entries(nodeMap.fixedNameLiterals ?? {}))
-		if (display !== nodeMap.word) shown.set(display, [...new Set([...(shown.get(display) ?? []), ...literals])]);
-	return [...shown].flatMap(([display, literals]) => {
-		const shown = findEntryForKindName(entries, `_${display}`) ?? findEntryForKindName(entries, display);
-		const ids = literals.flatMap((literal) => {
-			const entry = findKindEntryForLiteral(entries, literal);
-			return entry === undefined ? [] : [entry.id];
-		});
-		return shown === undefined || ids.length === 0 ? [] : [[shown.id, ids] as [number, number[]]];
+export type TokenFolds = ReadonlyMap<number, readonly number[]>;
+
+export function shownFolds(folds: TokenFolds, nodeMap: NodeMap, entries: readonly KindEnumEntry[]): TokenFolds {
+	const relaxed = relaxedWordTokenIds(nodeMap, entries);
+	const word = nodeMap.word === null || nodeMap.word === undefined ? undefined : findEntryForKindName(entries, nodeMap.word)?.id;
+	if (relaxed.length === 0 || word === undefined) return folds;
+	return new Map(folds).set(word, [...new Set([...(folds.get(word) ?? []), ...relaxed])]);
+}
+
+export function foldedTokens(folds: TokenFolds, shown: number, entries: readonly KindEnumEntry[], nodeMap: Pick<NodeMap, 'nodes'>): number[] {
+	return (folds.get(shown) ?? []).filter((raw) => {
+		const entry = entries.find((row) => row.id === raw);
+		return entry?.literalText !== undefined || (entry !== undefined && nodeMap.nodes.get(entry.kind)?.foldedInto !== undefined);
 	});
 }
 
-export interface RelaxationTable {
-	/** The word rule's own display id and the keyword tokens aliased to it. */
-	readonly word?: { readonly display: number; readonly tokens: readonly number[] };
-	/** Each display that is an alias of the word rule, with the keyword tokens aliased to it. */
-	readonly displays: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+export interface DecidedKindCtx {
+	readonly entries: readonly KindEnumEntry[];
+	readonly folds: TokenFolds;
 }
 
-export function relaxationTable(nodeMap: NodeMap, entries: readonly KindEnumEntry[]): RelaxationTable {
-	const wordId = nodeMap.word === null || nodeMap.word === undefined ? undefined : findEntryForKindName(entries, nodeMap.word)?.id;
-	const tokens = relaxedKeywordIds(nodeMap, entries);
+export interface DecidedKinds {
+	readonly claimed: readonly number[];
+	readonly folded: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+	of(grammar: number, display: number): number;
+}
+
+function ascending(ids: Iterable<number>): number[] {
+	return [...new Set(ids)].sort((x, y) => x - y);
+}
+
+export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKinds {
+	const claimed = ascending(displayClaimedIds(nodeMap));
+	const claims = new Set(claimed);
+	const folds = shownFolds(ctx.folds, nodeMap, ctx.entries);
+	const folded = ascending(folds.keys()).flatMap((display) => {
+		const tokens = claims.has(display) ? [] : ascending(foldedTokens(folds, display, ctx.entries, nodeMap));
+		return tokens.length === 0 ? [] : [{ display, tokens }];
+	});
 	return {
-		...(wordId === undefined || tokens.length === 0 ? {} : { word: { display: wordId, tokens } }),
-		displays: relaxedDisplayIds(nodeMap, entries).map(([display, ids]) => ({ display, tokens: ids }))
+		claimed,
+		folded,
+		of: (grammar, display) => (claims.has(display) || folded.some((arm) => arm.display === display && arm.tokens.includes(grammar)) ? display : grammar)
 	};
+}
+
+function idPattern(ids: readonly number[]): string {
+	const runs: [number, number][] = [];
+	for (const id of ids) {
+		const run = runs.at(-1);
+		if (run !== undefined && id === run[1] + 1) run[1] = id;
+		else runs.push([id, id]);
+	}
+	return runs.flatMap(([from, to]) => (to - from > 1 ? [`${from}..=${to}`] : from === to ? [`${from}`] : [`${from}`, `${to}`])).join(' | ');
 }
 
 export function emitKindIdRust(config: EmitKindIdRustConfig): string {
@@ -115,7 +142,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const errorEntry = errorKindEntry(entries, `kind_ids.rs for ${grammar}`);
 	lines.push(`const _: () = assert!(${kindConstName(errorEntry)}.get() == KindId::ERROR.get());`);
 	lines.push('');
-	lines.push(`/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds whose template renders an inner side, and whether the grammar has trivia that isn't whitespace.`);
+	lines.push(`/// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.`);
 	lines.push(`pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {`);
 	const kindIds = (ids: readonly number[]): string => ids.map((id) => `KindId(${id})`).join(', ');
 	lines.push(`    lists: &[${kindIds(listKindIds(nodeMap))}],`);
@@ -125,28 +152,31 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const members = depthMembersOf(nodeMap);
 	const [indent, dedent] = [members.indent, members.dedent].map((kind) => (kind === undefined ? 0 : (findEntryForKindName(entries, kind)?.id ?? 0)));
 	lines.push(`    indent: KindId(${indent}),`, `    dedent: KindId(${dedent}),`);
-	lines.push(`    inner: &[${kindIds([...innerRegions(nodeMap).keys()])}],`);
+	const decided = decidedKindOf(nodeMap, { entries, folds: generatedIdTables.folds });
+	const regions = innerRegions(nodeMap);
+	const shownInside = entries.flatMap(({ id, parseId }) => (parseId !== undefined && regions.has(parseId) ? [decided.of(id, parseId)] : []));
+	lines.push(`    inner: &[${kindIds(ascending([...regions.keys(), ...shownInside]))}],`);
 	lines.push(`    named_extras: ${namedExtras(nodeMap)},`);
 	lines.push(`};`);
 	lines.push('');
 	lines.push(`/// The grammar's root kinds: a render whose root is one of them is a document.`);
 	lines.push(`pub const ROOT_KINDS: &[KindId] = &[${kindIds(rootKindIds(nodeMap))}];`);
 
-	const table = relaxationTable(nodeMap, entries);
+	const { claimed, folded } = decided;
 	lines.push('');
-	lines.push(`/// The keyword tokens the grammar aliases to its word rule: a node of one of them, displayed as the word rule, reads as the word rule.`);
-	lines.push(`pub const RELAXED_KEYWORDS: &[KindId] = &[${(table.word?.tokens ?? []).map((id) => `KindId(${id})`).join(', ')}];`);
-	lines.push('');
-	lines.push(`/// The display ids that stand for the word rule (an alias of it) and the keyword tokens aliased to each.`);
-	lines.push(`pub const RELAXED_DISPLAYS: &[(KindId, &[KindId])] = &[${table.displays.map(({ display, tokens }) => `(KindId(${display}), &[${tokens.map((id) => `KindId(${id})`).join(', ')}])`).join(', ')}];`);
-	lines.push('');
-	lines.push(`/// Whether a node with this grammar id and display id is a relaxed keyword (\`ReadCtx::relaxes\`).`);
+	lines.push(`/// The kind a node with this grammar id and display id stamps: the display id where the grammar claims the node by it, or where the node is a token the display id folds (a keyword relaxed into its word rule among them), the grammar id everywhere else (\`ReadCtx::decided_kind\`).`);
 	lines.push(`#[must_use]`);
-	lines.push(`pub fn relaxes(grammar: KindId, display: KindId) -> bool {`);
-	const wordClause = table.word === undefined ? undefined : `display == KindId(${table.word.display}) && RELAXED_KEYWORDS.contains(&grammar)`;
-	const displayClause = table.displays.length === 0 ? undefined : `RELAXED_DISPLAYS.iter().any(|(shown, tokens)| *shown == display && tokens.contains(&grammar))`;
-	const clauses = [wordClause, displayClause].filter((clause): clause is string => clause !== undefined);
-	lines.push(clauses.length === 0 ? `    let _ = (grammar, display);\n    false` : `    ${clauses.join(' || ')}`);
+	if (claimed.length === 0 && folded.length === 0) {
+		lines.push(`pub fn decided_kind(grammar: KindId, _display: KindId) -> KindId {`);
+		lines.push(`    grammar`);
+	} else {
+		lines.push(`pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {`);
+		lines.push(`    match (grammar.0, display.0) {`);
+		if (claimed.length > 0) lines.push(`        (_, ${idPattern(claimed)}) => display,`);
+		for (const { display, tokens } of folded) lines.push(`        (${idPattern(tokens)}, ${display}) => display,`);
+		lines.push(`        _ => grammar,`);
+		lines.push(`    }`);
+	}
 	lines.push(`}`);
 	lines.push('');
 	lines.push(`/// Map a \`KindId\` back to its grammar kind string for diagnostics.`);

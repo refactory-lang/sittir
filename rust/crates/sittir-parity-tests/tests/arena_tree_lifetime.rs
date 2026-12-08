@@ -104,8 +104,8 @@ fn a_deeply_nested_source_is_read_whole_at_parse() {
 }
 
 #[test]
-fn a_link_record_takes_eight_words() {
-    assert_eq!(LINK_WORDS, 8);
+fn a_link_record_takes_five_words() {
+    assert_eq!(LINK_WORDS, 5);
 }
 
 /// `text` with the id each `NodeIndex(…)` and `TreeId(…)` in it holds

@@ -137,7 +137,7 @@ describe('a side of a built record naming a read record by its coordinate', () =
 		using made = await createEngine(python, { nodeStorage: 'arena' });
 		const engine = made as unknown as Engine;
 		type Kept = { readonly format: { readonly kindBits: number }; writeSide(at: number, side: string, entries: readonly object[]): void; withKeptSides(sides: object, use: () => void): void; holdText(at: number): void; dropCell(cell: number, list: boolean): void };
-		const { format } = arenaRefOf(engine.build.identifier('b'))!.arena as unknown as Kept;
+		const { format } = arenaRefOf(engine.build.expressionStatement(engine.build.identifier('b')))!.arena as unknown as Kept;
 		const entries = [
 			{ $type: python.kinds.Comment, $text: '# c' },
 			{ $type: python.kinds.Comment, $text: 'x'.repeat(2 ** (32 - format.kindBits)) }

@@ -1,7 +1,6 @@
 import type { NodeMap } from '../../compiler/types.ts';
-import { AssembledList, type AssembledNode } from '../../compiler/model/node-map.ts';
-import { bundleKeyedNodes } from '../../compiler/model/ir-surface.ts';
-import { isSlotBearingCompound } from '../shared.ts';
+import { isAuthoredCompound, type AssembledNode } from '../../compiler/model/node-map.ts';
+import { bundleKeyedNodes } from '../surface/ir-surface.ts';
 import { collectRefineKindInfos, refineFormFactoryName } from '../refine-emit.ts';
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import { moduleRef, type Member } from './module.ts';
@@ -16,7 +15,7 @@ export function refinedEntries(nodeMap: NodeMap): ReadonlyMap<string, RefinedEnt
 	const out = new Map<string, RefinedEntry>();
 	for (const info of collectRefineKindInfos(nodeMap) ?? []) {
 		const node = info.node;
-		if (!isSlotBearingCompound(node) || node instanceof AssembledList || !node.rawFactoryName) continue;
+		if (!isAuthoredCompound(node) || !node.rawFactoryName) continue;
 		const key = keyByKind.get(node.kind);
 		if (key === undefined) continue;
 		const members: Member[] = [];

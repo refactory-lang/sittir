@@ -25,6 +25,7 @@ export interface HoldOptions {
 	readonly lockWaitMs?: number;
 	readonly exclusive?: boolean;
 	readonly holdWaitMs?: number;
+	readonly table?: () => readonly ProcessRow[];
 }
 
 interface Owner {
@@ -70,7 +71,8 @@ const SESSION = 'claude';
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 10;
 const HOLD_WAIT_MS = 30 * 60 * 1000;
-const DEFAULT_STATE = join(homedir(), 'Library', 'Caches', 'sittir', 'hold-peers-ledger.json');
+export const MAC_STATE_DIR = join(homedir(), 'Library', 'Caches', 'sittir');
+const DEFAULT_STATE = join(MAC_STATE_DIR, 'hold-peers-ledger.json');
 
 const isSession = (command: string, name: string) => command === name || command.endsWith(`/${name}`);
 const isCompilerCache = (command: string) => /(^|\/)sccache$/.test(command);
@@ -295,7 +297,8 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 	const intervalMs = options.intervalMs ?? 2000;
 	const path = options.state ?? DEFAULT_STATE;
 	const waitMs = options.lockWaitMs ?? LOCK_WAIT_MS;
-	const rows = processTable();
+	const readTable = options.table ?? processTable;
+	const rows = readTable();
 	const owner: Owner = { pid: process.pid, started: rows.find((row) => row.pid === process.pid)!.started };
 	const name = options.sessionName ?? SESSION;
 	const self = sessionOf(rows, process.pid, name);
@@ -336,7 +339,7 @@ export async function holdPeers(options: HoldOptions = {}): Promise<PeerHold> {
 	const sweep = () => {
 		withLock(path, waitMs, () => {
 			if (released) return;
-			const table = processTable();
+			const table = readTable();
 			const ledger = readLedger(path);
 			const shared = new Set(ledger.holds.filter((hold) => hold.id !== id).flatMap((hold) => stillHeld(table, hold)));
 			const found = claim(table, self, options.within, holding(), name, shared);

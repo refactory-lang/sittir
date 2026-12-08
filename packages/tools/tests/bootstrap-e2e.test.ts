@@ -13,7 +13,8 @@ import { loadPackageIdTables } from '../../codegen/src/compiler/generated-metada
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { evaluatePackage } from '../../codegen/src/dsl/evaluate-package.ts';
 import { GrammarDiagnosticError } from '../../codegen/src/compiler/diagnostics/grammar-diagnostics.ts';
-import { generate } from '../../codegen/src/compiler/generate.ts';
+import { generate } from '../../codegen/src/generate.ts';
+import { surfaceCompilation, surfaceDiagnosis } from '../../codegen/src/emitters/surface/diagnostics.ts';
 import type { GeneratedIdTables } from '../../codegen/src/dsl/symbol-table.ts';
 import type { GrammarDiagnostic } from '../../codegen/src/types/diagnostics.ts';
 import { grammarPackageFiles, type GrammarTemplateVars } from '../src/bootstrap/templates.ts';
@@ -27,11 +28,17 @@ const templateVars = (name: string): GrammarTemplateVars => ({
 	upstreamRange: '*'
 });
 
+const LINE_COMMENT_BODY = String.raw`(?:\\+(?:[^\\\n]|\r?\n)|[^\\\n])*(?:\\\\+)?`;
+
+const GRAMMAR_PATCHES: Readonly<Record<string, string>> = {
+	c: `\tedits: { comment: { '0/0/1': /${LINE_COMMENT_BODY}/ } },\n`
+};
+
 function entrySource(name: string, floors: Readonly<Record<string, readonly string[]>>): string {
 	const template = grammarPackageFiles(templateVars(name)).find((file) => file.path === 'grammar.sittir.ts')!.contents;
 	return template
 		.replace("'../codegen/src/dsl/index.ts'", JSON.stringify(resolve(__dirname, '../../codegen/src/dsl/index.ts')))
-		.replace('\tresolutions,\n', `\tresolutions,\n\texpectDiagnostics: ${JSON.stringify(floors)},\n`);
+		.replace('\tresolutions,\n', () => `\tresolutions,\n\texpectDiagnostics: ${JSON.stringify(floors)},\n${GRAMMAR_PATCHES[name] ?? ''}`);
 }
 
 function writePackage(dir: string, name: string): GrammarPackage {
@@ -57,10 +64,10 @@ function floorsOf(blocked: readonly GrammarDiagnostic[]): Record<string, string[
 
 async function blockedRecords(pkg: GrammarPackage, generatedIdTables: GeneratedIdTables | undefined): Promise<readonly GrammarDiagnostic[]> {
 	return compileGrammar({ package: pkg, generatedIdTables }).then(
-		() => [],
+		(compilation) => surfaceCompilation(compilation).blocked,
 		(error: unknown) => {
 			if (!(error instanceof GrammarDiagnosticError)) throw error;
-			return error.diagnostics;
+			return surfaceDiagnosis({ grammarDiagnostics: error.records, blocked: error.diagnostics, assembled: error.assembled }).blocked;
 		}
 	);
 }
@@ -93,7 +100,8 @@ async function bootstrapEndToEnd(name: string): Promise<{ floors: Record<string,
 
 describe('bootstrapping an upstream grammar runs the whole pipeline once every blocking record is floored', () => {
 	it('tree-sitter-c emits with no throw after the gate', async () => {
-		const { typesSource } = await bootstrapEndToEnd('c');
+		const { floors, typesSource } = await bootstrapEndToEnd('c');
+		expect(floors['pattern-backtracks-exponentially']).toBeUndefined();
 		expect(typesSource).toContain('export');
 	}, 600_000);
 

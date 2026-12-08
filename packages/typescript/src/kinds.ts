@@ -506,12 +506,7 @@ export enum TSKindId {
 	StringDoubleRepeat1 = 501,
 	StringSingleRepeat1 = 502,
 	InterfaceBody = 503,
-	PropertyIdentifier = 505,
-	ShorthandPropertyIdentifier = 506,
-	ShorthandPropertyIdentifierPattern = 507,
-	StatementIdentifier = 508,
-	ThisType = 509,
-	TypeIdentifier = 510,
+	ThisType = 505,
 	Error = 65535
 }
 Object.freeze(TSKindId);

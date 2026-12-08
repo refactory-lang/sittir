@@ -7,7 +7,7 @@ import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../ty
 import { LAYOUT_SUPERTYPE } from '../../dsl/primitives/spacing.ts';
 import { TIGHT_MEMBER } from '../../dsl/whitespace.ts';
 import type { SupertypeRule } from '../../types/rule.ts';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { deriveSurface } from '../../emitters/surface/surface.ts';
 import {
 	AssembledBranch,
 	AssembledEnum,
@@ -15,7 +15,8 @@ import {
 	AssembledPattern,
 	AssembledPunctuation,
 	AssembledSupertype,
-	isFixedTextLeaf
+	isFixedTextLeaf,
+	storageNodeOf
 } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
@@ -27,6 +28,7 @@ import type { GeneratedIdEntry, GeneratedIdTables, GeneratedKindEntry } from '..
 import { flatten } from '../../compiler/flatten.ts';
 import { queryRoutesOf } from '../../emitters/client-utils.ts';
 import { admittedLineEndings } from '../../compiler/model/line-endings.ts';
+import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
 export const FIXTURE_LINE_ENDINGS = admittedLineEndings({ name: 'fixture', rules: {} }, null);
 
@@ -41,7 +43,8 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		signatures: { signatures: new Map() },
 		externals: [],
 		word: undefined,
-		lineEndings: FIXTURE_LINE_ENDINGS
+		lineEndings: FIXTURE_LINE_ENDINGS,
+		metadata: opaqueFacts({})
 	};
 	return nodeMap;
 }
@@ -75,7 +78,7 @@ export function displayFamilyNodeMap<T extends { readonly kind: string; readonly
 		? new Map([[display, memberKinds.map((storage) => ({ storage, literal: false }))]])
 		: undefined;
 	const nodeMap = { ...baseModel, displayUnions };
-	stampIrSurface(nodeMap, generatedIdTables);
+	deriveSurface({ nodeMap, generatedIdTables });
 	return { nodeMap, generatedIdTables };
 }
 
@@ -92,7 +95,7 @@ export function withIdTables(
 	generatedIdTables: GeneratedIdTables
 ): NodeMapWithIdTables {
 	const nodeMap = build(collectGeneratedKindEntries(generatedIdTables));
-	stampIrSurface(nodeMap, generatedIdTables);
+	deriveSurface({ nodeMap, generatedIdTables });
 	return { nodeMap, generatedIdTables };
 }
 
@@ -135,7 +138,7 @@ export function withGeneratedIdTables(
 ): NodeMapWithIdTables {
 	const generatedIdTables = generatedIdTablesOf(build([]), tokens);
 	const nodeMap = build(collectGeneratedKindEntries(generatedIdTables));
-	stampIrSurface(nodeMap, generatedIdTables);
+	deriveSurface({ nodeMap, generatedIdTables });
 	return { nodeMap, generatedIdTables };
 }
 
@@ -171,7 +174,7 @@ function generatedIdTablesOf(nodeMap: NodeMap, tokens: Readonly<Record<string, s
 	rows.set(ERROR_KIND_NAME, ERROR_KIND_ROW);
 	const fields = new Map<string, GeneratedIdEntry>();
 	for (const node of nodeMap.nodes.values()) {
-		for (const slot of node.slots) {
+		for (const slot of storageNodeOf(node).slots) {
 			for (const name of queryRoutesOf(slot, nodeMap).fields) if (!fields.has(name)) fields.set(name, { id: fields.size + 1 });
 		}
 	}
@@ -179,6 +182,7 @@ function generatedIdTablesOf(nodeMap: NodeMap, tokens: Readonly<Record<string, s
 }
 
 function nodeParserRow(node: AssembledNode): KindParserMetadata {
+	const nodeStorage = storageNodeOf(node);
 	return {
 		cSymbol: `sym_${node.kind}`,
 		parserName: node.kind,
@@ -187,9 +191,9 @@ function nodeParserRow(node: AssembledNode): KindParserMetadata {
 		aux: false,
 		alias: false,
 		hidden: node.hidden || isParserHiddenName(node.kind),
-		...(isFixedTextLeaf(node) ? { literalText: node.text, literalRule: true } : {}),
-		...(node instanceof AssembledSupertype ? { supertype: true } : {}),
-		...(node.modelType === 'pattern' || isFixedTextLeaf(node) ? { terminal: true } : {})
+		...(isFixedTextLeaf(nodeStorage) ? { literalText: nodeStorage.text, literalRule: true } : {}),
+		...(nodeStorage instanceof AssembledSupertype ? { supertype: true } : {}),
+		...(nodeStorage.modelType === 'pattern' || isFixedTextLeaf(nodeStorage) ? { terminal: true } : {})
 	};
 }
 

@@ -5,6 +5,7 @@ import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
 import type {
 	Admit,
+	LeafLiteral,
 	ListOptions,
 	NonEmptyArray,
 	NumericConfig,
@@ -29,8 +30,11 @@ import {
 	elementsWith,
 	rebuilt,
 	refuseJSON,
+	nodeEquals,
 	RECEIVER,
 	applySetter,
+	handleToString,
+	leafLiteral,
 	describeValue,
 	restItems,
 	blankArmStored,
@@ -60,15 +64,15 @@ import {
 	patchListOptions,
 	handleOf,
 	leafText,
+	RELEASE_COUNT,
 	leafLeading,
 	leafTrailing,
-	LEAF_SITES,
 	handleRender,
-	handleToString,
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, ChunkWords, LeafSite, RecordHandle, TreeHandle } from '@sittir/common/utils';
+import * as O from './objects.js';
 
 import {
 	_leafRe_buildIdentifier,
@@ -125,8 +129,8 @@ export function buildSourceFile(config: Partial<T.SourceFile.Config> = {}): T.So
 	handle?.verifyStored?.(TSKindId.SourceFile as const, { _shebang, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SourceFile as const);
-		storeCell(arena, record, 2, 2, _shebang);
-		storeList(arena, record, 3, 5, _statements);
+		storeCell(arena, record, 2, _shebang);
+		storeList(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SourceFile.Bound;
 	});
@@ -143,7 +147,7 @@ function buildSourceFile$patch(source: object, config: Partial<T.SourceFile.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SourceFile as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'shebang', _shebang));
-		patchList(arena, record, 3, 5, _statements);
+		patchList(arena, record, 3, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SourceFile.Bound;
 	});
@@ -251,7 +255,7 @@ export function buildExpressionStatement(
 	handle?.verifyStored?.(TSKindId.ExpressionStatement as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExpressionStatement as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.ExpressionStatement.Bound;
 	});
@@ -327,8 +331,8 @@ export function buildMacroRule(config: T.MacroRule.Config): T.MacroRule.Bound {
 	handle?.verifyStored?.(TSKindId.MacroRule as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroRule as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 5, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.MacroRule.Bound;
 	});
@@ -345,7 +349,7 @@ function buildMacroRule$patch(source: object, config: T.MacroRule.Config): T.Mac
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroRule as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.MacroRule.Bound;
 	});
@@ -417,8 +421,8 @@ export function buildTokenBindingPattern(config: T.TokenBindingPattern.Config): 
 	handle?.verifyStored?.(TSKindId.TokenBindingPattern as const, { _name, _fragment });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenBindingPattern as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _fragment);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _fragment);
 		const node = arena.view(record);
 		return node as unknown as T.TokenBindingPattern.Bound;
 	});
@@ -438,7 +442,7 @@ function buildTokenBindingPattern$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TokenBindingPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'fragment', _fragment));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fragment', _fragment));
 		const node = arena.view(record);
 		return node as unknown as T.TokenBindingPattern.Bound;
 	});
@@ -526,9 +530,9 @@ export function buildTokenRepetitionPattern(config: T.TokenRepetitionPattern.Con
 	handle?.verifyStored?.(TSKindId.TokenRepetitionPattern as const, { _token_patterns, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetitionPattern as const);
-		storeList(arena, record, 2, 2, _token_patterns);
-		storeCell(arena, record, 3, 3, _separator);
-		storeCell(arena, record, 4, 6, _operator);
+		storeList(arena, record, 2, _token_patterns);
+		storeCell(arena, record, 3, _separator);
+		storeCell(arena, record, 4, _operator);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -557,7 +561,7 @@ function buildTokenRepetitionPattern$patch(
 		const record = arena.copy(source, TSKindId.TokenRepetitionPattern as const);
 		patchList(arena, record, 2, 2, _token_patterns);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetitionPattern.Bound;
 	});
@@ -675,9 +679,9 @@ export function buildTokenRepetition(config: T.TokenRepetition.Config): T.TokenR
 	handle?.verifyStored?.(TSKindId.TokenRepetition as const, { _tokens, _separator, _operator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenRepetition as const);
-		storeList(arena, record, 2, 2, _tokens);
-		storeCell(arena, record, 3, 3, _separator);
-		storeCell(arena, record, 4, 6, _operator);
+		storeList(arena, record, 2, _tokens);
+		storeCell(arena, record, 3, _separator);
+		storeCell(arena, record, 4, _operator);
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -697,7 +701,7 @@ function buildTokenRepetition$patch(source: object, config: T.TokenRepetition.Co
 		const record = arena.copy(source, TSKindId.TokenRepetition as const);
 		patchList(arena, record, 2, 2, _tokens);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'separator', _separator));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
 		const node = arena.view(record);
 		return node as unknown as T.TokenRepetition.Bound;
 	});
@@ -1041,7 +1045,7 @@ export function buildNonSpecialToken(
 	handle?.verifyStored?.(TSKindId.NonSpecialToken as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NonSpecialToken as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.NonSpecialToken.Bound;
 	});
@@ -1372,7 +1376,7 @@ function _buildAttributeItem(value: Admit<T.Attribute>): T.AttributeItem.Bound {
 	handle?.verifyStored?.(TSKindId.AttributeItem as const, { _attribute });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributeItem as const);
-		storeCell(arena, record, 2, 2, _attribute);
+		storeCell(arena, record, 2, _attribute);
 		const node = arena.view(record);
 		return node as unknown as T.AttributeItem.Bound;
 	});
@@ -1445,7 +1449,7 @@ function _buildInnerAttributeItem(value: Admit<T.Attribute>): T.InnerAttributeIt
 	handle?.verifyStored?.(TSKindId.InnerAttributeItem as const, { _attribute });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InnerAttributeItem as const);
-		storeCell(arena, record, 2, 2, _attribute);
+		storeCell(arena, record, 2, _attribute);
 		const node = arena.view(record);
 		return node as unknown as T.InnerAttributeItem.Bound;
 	});
@@ -1494,8 +1498,8 @@ export function buildAttribute(config: T.Attribute.Config): T.Attribute.Bound {
 	handle?.verifyStored?.(TSKindId.Attribute as const, { _path, _input });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Attribute as const);
-		storeCell(arena, record, 2, 2, _path);
-		storeCell(arena, record, 3, 6, _input);
+		storeCell(arena, record, 2, _path);
+		storeCell(arena, record, 3, _input);
 		const node = arena.view(record);
 		return node as unknown as T.Attribute.Bound;
 	});
@@ -1517,7 +1521,7 @@ function buildAttribute$patch(source: object, config: T.Attribute.Config): T.Att
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Attribute as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'path', _path));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'input', _input));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'input', _input));
 		const node = arena.view(record);
 		return node as unknown as T.Attribute.Bound;
 	});
@@ -1594,7 +1598,7 @@ export function buildDeclarationList(...children: Admit<T.DeclarationStatement[]
 	handle?.verifyStored?.(TSKindId.DeclarationList as const, { _declarations });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DeclarationList as const);
-		storeList(arena, record, 2, 2, _declarations);
+		storeList(arena, record, 2, _declarations);
 		const node = arena.view(record);
 		return node as unknown as T.DeclarationList.Bound;
 	});
@@ -1653,9 +1657,7 @@ export function buildUnionItem(config: T.UnionItem.Config): T.UnionItem.Bound {
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.UnionItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -1699,11 +1701,11 @@ export function buildUnionItem(config: T.UnionItem.Config): T.UnionItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnionItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.UnionItem.Bound;
 	});
@@ -1716,9 +1718,7 @@ function buildUnionItem$patch(source: object, config: T.UnionItem.Config): T.Uni
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.UnionItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -1763,10 +1763,10 @@ function buildUnionItem$patch(source: object, config: T.UnionItem.Config): T.Uni
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnionItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.UnionItem.Bound;
 	});
@@ -1810,9 +1810,7 @@ function buildUnionItem$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.UnionItem['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.UnionItem as const,
@@ -1904,7 +1902,7 @@ function withUnionItem(node: object, setter: string, args: readonly unknown[]): 
 				TSKindId.VisibilityModifier
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildUnionItem$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -2028,9 +2026,7 @@ export function buildEnumItem(config: T.EnumItem.Config): T.EnumItem.Bound {
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.EnumItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2074,11 +2070,11 @@ export function buildEnumItem(config: T.EnumItem.Config): T.EnumItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.EnumItem.Bound;
 	});
@@ -2091,9 +2087,7 @@ function buildEnumItem$patch(source: object, config: T.EnumItem.Config): T.EnumI
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.EnumItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -2138,10 +2132,10 @@ function buildEnumItem$patch(source: object, config: T.EnumItem.Config): T.EnumI
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.EnumItem.Bound;
 	});
@@ -2185,9 +2179,7 @@ function buildEnumItem$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.EnumItem['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(source, TSKindId.EnumItem as const, 'enum_item', 1, 'name', _name) as unknown as T.EnumItem.Bound;
 		}
 		case 'typeParameters': {
@@ -2265,7 +2257,7 @@ function withEnumItem(node: object, setter: string, args: readonly unknown[]): u
 				TSKindId.VisibilityModifier
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildEnumItem$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -2413,7 +2405,7 @@ function _buildEnumVariantList(value?: Admit<T.EnumVariantListElements>): T.Enum
 	handle?.verifyStored?.(TSKindId.EnumVariantList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumVariantList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariantList.Bound;
 	});
@@ -2515,10 +2507,10 @@ export function buildEnumVariant(config: T.EnumVariant.Config): T.EnumVariant.Bo
 	handle?.verifyStored?.(TSKindId.EnumVariant as const, { _visibility_modifier, _name, _body, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumVariant as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _body);
-		storeCell(arena, record, 5, 11, _value);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _body);
+		storeCell(arena, record, 5, _value);
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariant.Bound;
 	});
@@ -2547,9 +2539,9 @@ function buildEnumVariant$patch(source: object, config: T.EnumVariant.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumVariant as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariant.Bound;
 	});
@@ -2716,7 +2708,7 @@ function _buildFieldDeclarationList(value?: Admit<T.FieldDeclarationListElements
 	handle?.verifyStored?.(TSKindId.FieldDeclarationList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldDeclarationList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclarationList.Bound;
 	});
@@ -2803,13 +2795,8 @@ export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.Fiel
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.FieldDeclaration['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
-	const _type = admitAliasContent<NonNullable<T.FieldDeclaration['_type']>>(
-		kindIdStorage<NonNullable<T.FieldDeclaration['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _name = config.name;
+	const _type = kindIdStorage<NonNullable<T.FieldDeclaration['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_declaration', { visibilityModifier: _visibility_modifier, name: _name, type: _type });
@@ -2817,9 +2804,9 @@ export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.Fiel
 	handle?.verifyStored?.(TSKindId.FieldDeclaration as const, { _visibility_modifier, _name, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclaration.Bound;
 	});
@@ -2832,13 +2819,8 @@ function buildFieldDeclaration$patch(source: object, config: T.FieldDeclaration.
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.FieldDeclaration['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
-	const _type = admitAliasContent<NonNullable<T.FieldDeclaration['_type']>>(
-		kindIdStorage<NonNullable<T.FieldDeclaration['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _name = config.name;
+	const _type = kindIdStorage<NonNullable<T.FieldDeclaration['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_declaration', { visibilityModifier: _visibility_modifier, name: _name, type: _type });
@@ -2847,8 +2829,8 @@ function buildFieldDeclaration$patch(source: object, config: T.FieldDeclaration.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclaration.Bound;
 	});
@@ -2888,9 +2870,7 @@ function buildFieldDeclaration$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.FieldDeclaration['_name']>>(config.name, [
-				[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.FieldDeclaration as const,
@@ -2902,10 +2882,7 @@ function buildFieldDeclaration$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.FieldDeclaration['_type']>>(
-				kindIdStorage<NonNullable<T.FieldDeclaration['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.FieldDeclaration['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.FieldDeclaration as const,
@@ -2942,7 +2919,7 @@ function withFieldDeclaration(node: object, setter: string, args: readonly unkno
 				TSKindId.VisibilityModifier
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.FieldIdentifier | T.FieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildFieldDeclaration$set(node, 'name', { name: value }))
 			);
 		case 'type':
@@ -2957,15 +2934,13 @@ export function buildOrderedFieldDeclarationList(): T.EmptyOrderedFieldDeclarati
 export function buildOrderedFieldDeclarationList<V extends Admit<T.OrderedFieldDeclarationListElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildOrderedFieldDeclarationList>;
-export function buildOrderedFieldDeclarationList<
-	A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>
->(
+export function buildOrderedFieldDeclarationList<A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildOrderedFieldDeclarationList>;
-export function buildOrderedFieldDeclarationList<
-	A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildOrderedFieldDeclarationList>;
+export function buildOrderedFieldDeclarationList<A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildOrderedFieldDeclarationList>;
 export function buildOrderedFieldDeclarationList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildOrderedFieldDeclarationList(args[0] as Parameters<typeof _buildOrderedFieldDeclarationList>[0]);
@@ -3008,7 +2983,7 @@ function _buildOrderedFieldDeclarationList(
 	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrderedFieldDeclarationList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.OrderedFieldDeclarationList.Bound;
 	});
@@ -3110,9 +3085,9 @@ export function buildExternCrateDeclaration(config: T.ExternCrateDeclaration.Con
 	handle?.verifyStored?.(TSKindId.ExternCrateDeclaration as const, { _visibility_modifier, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExternCrateDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _alias);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _alias);
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
 	});
@@ -3142,8 +3117,8 @@ function buildExternCrateDeclaration$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExternCrateDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.ExternCrateDeclaration.Bound;
 	});
@@ -3265,10 +3240,7 @@ export function buildConstItem(config: T.ConstItem.Config): T.ConstItem.Bound {
 		TSKindId.VisibilityModifier
 	);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.ConstItem['_type']>>(
-		kindIdStorage<NonNullable<T.ConstItem['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ConstItem['_type']>>(config.type);
 	const _value = kindIdStorage<NonNullable<T.ConstItem['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -3282,10 +3254,10 @@ export function buildConstItem(config: T.ConstItem.Config): T.ConstItem.Bound {
 	handle?.verifyStored?.(TSKindId.ConstItem as const, { _visibility_modifier, _name, _type, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type);
-		storeCell(arena, record, 5, 12, _value);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
+		storeCell(arena, record, 5, _value);
 		const node = arena.view(record);
 		return node as unknown as T.ConstItem.Bound;
 	});
@@ -3299,10 +3271,7 @@ function buildConstItem$patch(source: object, config: T.ConstItem.Config): T.Con
 		TSKindId.VisibilityModifier
 	);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.ConstItem['_type']>>(
-		kindIdStorage<NonNullable<T.ConstItem['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ConstItem['_type']>>(config.type);
 	const _value = kindIdStorage<NonNullable<T.ConstItem['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -3317,9 +3286,9 @@ function buildConstItem$patch(source: object, config: T.ConstItem.Config): T.Con
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 5, 12, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.ConstItem.Bound;
 	});
@@ -3373,10 +3342,7 @@ function buildConstItem$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ConstItem['_type']>>(
-				kindIdStorage<NonNullable<T.ConstItem['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.ConstItem['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.ConstItem as const,
@@ -3459,10 +3425,7 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.StaticItem['_type']>>(
-		kindIdStorage<NonNullable<T.StaticItem['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.StaticItem['_type']>>(config.type);
 	const _value = kindIdStorage<NonNullable<T.StaticItem['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -3485,12 +3448,12 @@ export function buildStaticItem(config: T.StaticItem.Config): T.StaticItem.Bound
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StaticItem as const);
-		storeCell(arena, record, 3, 3, _visibility_modifier);
+		storeCell(arena, record, 3, _visibility_modifier);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 4, 6, _name);
-		storeCell(arena, record, 5, 9, _type);
-		storeCell(arena, record, 6, 13, _value);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type);
+		storeCell(arena, record, 6, _value);
 		const node = arena.view(record);
 		return node as unknown as T.StaticItem.Bound;
 	});
@@ -3506,10 +3469,7 @@ function buildStaticItem$patch(source: object, config: T.StaticItem.Config): T.S
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.StaticItem['_type']>>(
-		kindIdStorage<NonNullable<T.StaticItem['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.StaticItem['_type']>>(config.type);
 	const _value = kindIdStorage<NonNullable<T.StaticItem['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -3535,9 +3495,9 @@ function buildStaticItem$patch(source: object, config: T.StaticItem.Config): T.S
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 13, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.StaticItem.Bound;
 	});
@@ -3619,10 +3579,7 @@ function buildStaticItem$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.StaticItem['_type']>>(
-				kindIdStorage<NonNullable<T.StaticItem['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.StaticItem['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.StaticItem as const,
@@ -3719,9 +3676,7 @@ export function buildTypeItem(config: T.TypeItem.Config): T.TypeItem.Bound {
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.TypeItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3733,10 +3688,7 @@ export function buildTypeItem(config: T.TypeItem.Config): T.TypeItem.Bound {
 		TSKindId.TypeParameters
 	);
 	const _where_clause = config.whereClause;
-	const _value = admitAliasContent<NonNullable<T.TypeItem['_value']>>(
-		kindIdStorage<NonNullable<T.TypeItem['_value']>>(config.value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _value = kindIdStorage<NonNullable<T.TypeItem['_value']>>(config.value);
 	const _trailing_where_clause = config.trailingWhereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -3759,12 +3711,12 @@ export function buildTypeItem(config: T.TypeItem.Config): T.TypeItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _value);
-		storeCell(arena, record, 7, 18, _trailing_where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _value);
+		storeCell(arena, record, 7, _trailing_where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.TypeItem.Bound;
 	});
@@ -3777,9 +3729,7 @@ function buildTypeItem$patch(source: object, config: T.TypeItem.Config): T.TypeI
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.TypeItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -3791,10 +3741,7 @@ function buildTypeItem$patch(source: object, config: T.TypeItem.Config): T.TypeI
 		TSKindId.TypeParameters
 	);
 	const _where_clause = config.whereClause;
-	const _value = admitAliasContent<NonNullable<T.TypeItem['_value']>>(
-		kindIdStorage<NonNullable<T.TypeItem['_value']>>(config.value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _value = kindIdStorage<NonNullable<T.TypeItem['_value']>>(config.value);
 	const _trailing_where_clause = config.trailingWhereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -3818,11 +3765,11 @@ function buildTypeItem$patch(source: object, config: T.TypeItem.Config): T.TypeI
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 7, 18, carriedSlot(source, 'trailingWhereClause', _trailing_where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'trailingWhereClause', _trailing_where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.TypeItem.Bound;
 	});
@@ -3868,9 +3815,7 @@ function buildTypeItem$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.TypeItem['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(source, TSKindId.TypeItem as const, 'type_item', 1, 'name', _name) as unknown as T.TypeItem.Bound;
 		}
 		case 'typeParameters': {
@@ -3908,10 +3853,7 @@ function buildTypeItem$set(
 		}
 		case 'value': {
 			const config = input;
-			const _value = admitAliasContent<NonNullable<T.TypeItem['_value']>>(
-				kindIdStorage<NonNullable<T.TypeItem['_value']>>(config.value),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _value = kindIdStorage<NonNullable<T.TypeItem['_value']>>(config.value);
 			return setSlot(
 				source,
 				TSKindId.TypeItem as const,
@@ -3958,7 +3900,7 @@ function withTypeItem(node: object, setter: string, args: readonly unknown[]): u
 				TSKindId.VisibilityModifier
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildTypeItem$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -4078,10 +4020,7 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionItem['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionItem['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionItem['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
@@ -4109,14 +4048,14 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
-		storeCell(arena, record, 9, 24, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
+		storeCell(arena, record, 9, _body);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionItem.Bound;
 	});
@@ -4145,10 +4084,7 @@ function buildFunctionItem$patch(source: object, config: T.FunctionItem.Config):
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionItem['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionItem['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionItem['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
@@ -4177,13 +4113,13 @@ function buildFunctionItem$patch(source: object, config: T.FunctionItem.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 9, 24, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 9, 9, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionItem.Bound;
 	});
@@ -4293,10 +4229,7 @@ function buildFunctionItem$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.FunctionItem['_return_type']>>(
-				kindIdStorage<NonNullable<T.FunctionItem['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _return_type = kindIdStorage<NonNullable<T.FunctionItem['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
 				TSKindId.FunctionItem as const,
@@ -4512,10 +4445,7 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionSignatureItem['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionSignatureItem['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionSignatureItem['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -4540,13 +4470,13 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionSignatureItem as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionSignatureItem.Bound;
 	});
@@ -4578,10 +4508,7 @@ function buildFunctionSignatureItem$patch(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionSignatureItem['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionSignatureItem['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionSignatureItem['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -4607,12 +4534,12 @@ function buildFunctionSignatureItem$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionSignatureItem as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionSignatureItem.Bound;
 	});
@@ -4723,10 +4650,7 @@ function buildFunctionSignatureItem$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.FunctionSignatureItem['_return_type']>>(
-				kindIdStorage<NonNullable<T.FunctionSignatureItem['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _return_type = kindIdStorage<NonNullable<T.FunctionSignatureItem['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
 				TSKindId.FunctionSignatureItem as const,
@@ -4914,7 +4838,7 @@ export function buildFunctionModifiers(
 	handle?.verifyStored?.(TSKindId.FunctionModifiers as const, { _modifier });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionModifiers as const);
-		storeList(arena, record, 2, 2, _modifier);
+		storeList(arena, record, 2, _modifier);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionModifiers.Bound;
 	});
@@ -5013,7 +4937,7 @@ function _buildWhereClause(value?: Admit<T.WherePredicates>): T.WhereClause.Boun
 	handle?.verifyStored?.(TSKindId.WhereClause as const, { _where_predicates });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WhereClause as const);
-		storeCell(arena, record, 2, 2, _where_predicates);
+		storeCell(arena, record, 2, _where_predicates);
 		const node = arena.view(record);
 		return node as unknown as T.WhereClause.Bound;
 	});
@@ -5076,9 +5000,29 @@ export function buildWherePredicate<
 >(config: RefusingConfig<T.WherePredicate.Config, { left: LeftSlot; bounds: BoundsSlot }>): T.WherePredicate.Bound;
 export function buildWherePredicate(config: T.WherePredicate.Config): T.WherePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.WherePredicate, [config]);
-	const _left = admitAliasContent<NonNullable<T.WherePredicate['_left']>>(
+	const _left = rejectKeywordText(
 		kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+		'WherePredicate.left',
+		TSKindId.Identifier,
+		[
+			'u8',
+			'i8',
+			'u16',
+			'i16',
+			'u32',
+			'i32',
+			'u64',
+			'i64',
+			'u128',
+			'i128',
+			'isize',
+			'usize',
+			'f32',
+			'f64',
+			'bool',
+			'str',
+			'char'
+		]
 	);
 	const _bounds = wrapHoisted(
 		config.bounds,
@@ -5091,8 +5035,8 @@ export function buildWherePredicate(config: T.WherePredicate.Config): T.WherePre
 	handle?.verifyStored?.(TSKindId.WherePredicate as const, { _left, _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WherePredicate as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _bounds);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.WherePredicate.Bound;
 	});
@@ -5100,9 +5044,29 @@ export function buildWherePredicate(config: T.WherePredicate.Config): T.WherePre
 
 function buildWherePredicate$patch(source: object, config: T.WherePredicate.Config): T.WherePredicate.Bound {
 	currentHandle()?.admit?.(TSKindId.WherePredicate, [config]);
-	const _left = admitAliasContent<NonNullable<T.WherePredicate['_left']>>(
+	const _left = rejectKeywordText(
 		kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+		'WherePredicate.left',
+		TSKindId.Identifier,
+		[
+			'u8',
+			'i8',
+			'u16',
+			'i16',
+			'u32',
+			'i32',
+			'u64',
+			'i64',
+			'u128',
+			'i128',
+			'isize',
+			'usize',
+			'f32',
+			'f64',
+			'bool',
+			'str',
+			'char'
+		]
 	);
 	const _bounds = wrapHoisted(
 		config.bounds,
@@ -5116,7 +5080,7 @@ function buildWherePredicate$patch(source: object, config: T.WherePredicate.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.WherePredicate as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'bounds', _bounds));
 		const node = arena.view(record);
 		return node as unknown as T.WherePredicate.Bound;
 	});
@@ -5136,9 +5100,29 @@ function buildWherePredicate$set(
 	switch (slot) {
 		case 'left': {
 			const config = input;
-			const _left = admitAliasContent<NonNullable<T.WherePredicate['_left']>>(
+			const _left = rejectKeywordText(
 				kindIdStorage<NonNullable<T.WherePredicate['_left']>>(config.left),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
+				'WherePredicate.left',
+				TSKindId.Identifier,
+				[
+					'u8',
+					'i8',
+					'u16',
+					'i16',
+					'u32',
+					'i32',
+					'u64',
+					'i64',
+					'u128',
+					'i128',
+					'isize',
+					'usize',
+					'f32',
+					'f64',
+					'bool',
+					'str',
+					'char'
+				]
 			);
 			return setSlot(
 				source,
@@ -5228,9 +5212,7 @@ export function buildTraitItem(config: T.TraitItem.Config): T.TraitItem.Bound {
 		TSKindId.VisibilityModifier
 	);
 	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _name = admitAliasContent<NonNullable<T.TraitItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -5282,13 +5264,13 @@ export function buildTraitItem(config: T.TraitItem.Config): T.TraitItem.Bound {
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TraitItem as const);
-		storeCell(arena, record, 3, 3, _visibility_modifier);
+		storeCell(arena, record, 3, _visibility_modifier);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, 6, _name);
-		storeCell(arena, record, 5, 9, _type_parameters);
-		storeCell(arena, record, 6, 12, _bounds);
-		storeCell(arena, record, 7, 15, _where_clause);
-		storeCell(arena, record, 8, 18, _body);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _bounds);
+		storeCell(arena, record, 7, _where_clause);
+		storeCell(arena, record, 8, _body);
 		const node = arena.view(record);
 		return node as unknown as T.TraitItem.Bound;
 	});
@@ -5302,9 +5284,7 @@ function buildTraitItem$patch(source: object, config: T.TraitItem.Config): T.Tra
 		TSKindId.VisibilityModifier
 	);
 	const _unsafe = strictBooleanStorage(config.unsafe);
-	const _name = admitAliasContent<NonNullable<T.TraitItem['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -5358,11 +5338,11 @@ function buildTraitItem$patch(source: object, config: T.TraitItem.Config): T.Tra
 		const record = arena.copy(source, TSKindId.TraitItem as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
 		patchFlag(record, 2, 1, _unsafe);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 12, carriedSlot(source, 'bounds', _bounds));
-		patchCell(arena, record, 7, 15, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 8, 18, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.TraitItem.Bound;
 	});
@@ -5422,9 +5402,7 @@ function buildTraitItem$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.TraitItem['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.TraitItem as const,
@@ -5535,7 +5513,7 @@ function withTraitItem(node: object, setter: string, args: readonly unknown[]): 
 				rebuilt(node, handle, () => buildTraitItem$set(node, 'unsafe', { unsafe: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildTraitItem$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -5654,9 +5632,7 @@ export function buildAssociatedType<
 ): T.AssociatedType.Bound;
 export function buildAssociatedType(config: T.AssociatedType.Config): T.AssociatedType.Bound {
 	currentHandle()?.admit?.(TSKindId.AssociatedType, [config]);
-	const _name = admitAliasContent<NonNullable<T.AssociatedType['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -5686,10 +5662,10 @@ export function buildAssociatedType(config: T.AssociatedType.Config): T.Associat
 	handle?.verifyStored?.(TSKindId.AssociatedType as const, { _name, _type_parameters, _bounds, _where_clause });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AssociatedType as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type_parameters);
-		storeCell(arena, record, 4, 8, _bounds);
-		storeCell(arena, record, 5, 11, _where_clause);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type_parameters);
+		storeCell(arena, record, 4, _bounds);
+		storeCell(arena, record, 5, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.AssociatedType.Bound;
 	});
@@ -5697,9 +5673,7 @@ export function buildAssociatedType(config: T.AssociatedType.Config): T.Associat
 
 function buildAssociatedType$patch(source: object, config: T.AssociatedType.Config): T.AssociatedType.Bound {
 	currentHandle()?.admit?.(TSKindId.AssociatedType, [config]);
-	const _name = admitAliasContent<NonNullable<T.AssociatedType['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -5730,9 +5704,9 @@ function buildAssociatedType$patch(source: object, config: T.AssociatedType.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssociatedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'bounds', _bounds));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.AssociatedType.Bound;
 	});
@@ -5758,9 +5732,7 @@ function buildAssociatedType$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.AssociatedType['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.AssociatedType as const,
@@ -5826,7 +5798,7 @@ function withAssociatedType(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildAssociatedType$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -5907,23 +5879,21 @@ function withAssociatedType(node: object, setter: string, args: readonly unknown
 	throw new Error(`associated_type has no $with.${setter}`);
 }
 
-export function buildTraitBounds<
-	A extends NonEmptyArray<Admit<(T.Type | T.Lifetime | T.HigherRankedTraitBound) | T.TypeIdentifier.Types>>
->(...children: A & RefuseUndeclared<A>): T.TraitBounds.Bound;
+export function buildTraitBounds<A extends NonEmptyArray<Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>>>(
+	...children: A & RefuseUndeclared<A>
+): T.TraitBounds.Bound;
 export function buildTraitBounds(
-	...children: NonEmptyArray<Admit<(T.Type | T.Lifetime | T.HigherRankedTraitBound) | T.TypeIdentifier.Types>>
+	...children: NonEmptyArray<Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>>
 ): T.TraitBounds.Bound {
 	currentHandle()?.admit?.(TSKindId.TraitBounds, children);
-	const _bounds = admitAliasContent<NonNullable<T.TraitBounds['_bounds']>>(children, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _bounds = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'trait_bounds', { bounds: _bounds });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.TraitBounds as const, { _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TraitBounds as const);
-		storeList(arena, record, 2, 2, _bounds);
+		storeList(arena, record, 2, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.TraitBounds.Bound;
 	});
@@ -5931,12 +5901,10 @@ export function buildTraitBounds(
 
 function buildTraitBounds$patch(
 	source: object,
-	...children: NonEmptyArray<Admit<(T.Type | T.Lifetime | T.HigherRankedTraitBound) | T.TypeIdentifier.Types>>
+	...children: NonEmptyArray<Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>>
 ): T.TraitBounds.Bound {
 	currentHandle()?.admit?.(TSKindId.TraitBounds, children);
-	const _bounds = admitAliasContent<NonNullable<T.TraitBounds['_bounds']>>(children, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _bounds = children;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'trait_bounds', { bounds: _bounds });
 	const arena = engineArenaOf(handle);
@@ -5952,10 +5920,8 @@ function withTraitBounds(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'bounds':
-			return applySetter(
-				args,
-				(...vs: NonEmptyArray<Admit<(T.Type | T.Lifetime | T.HigherRankedTraitBound) | T.TypeIdentifier.Types>>) =>
-					rebuilt(node, handle, () => buildTraitBounds$patch(node, ...restItems('bounds', vs)))
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type | T.Lifetime | T.HigherRankedTraitBound>>) =>
+				rebuilt(node, handle, () => buildTraitBounds$patch(node, ...restItems('bounds', vs)))
 			);
 	}
 	throw new Error(`trait_bounds has no $with.${setter}`);
@@ -5975,10 +5941,7 @@ export function buildHigherRankedTraitBound(config: T.HigherRankedTraitBound.Con
 			buildTypeParameters((buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
 		TSKindId.TypeParameters
 	);
-	const _type = admitAliasContent<NonNullable<T.HigherRankedTraitBound['_type']>>(
-		kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'higher_ranked_trait_bound', { typeParameters: _type_parameters, type: _type });
@@ -5986,8 +5949,8 @@ export function buildHigherRankedTraitBound(config: T.HigherRankedTraitBound.Con
 	handle?.verifyStored?.(TSKindId.HigherRankedTraitBound as const, { _type_parameters, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.HigherRankedTraitBound as const);
-		storeCell(arena, record, 2, 2, _type_parameters);
-		storeCell(arena, record, 3, 5, _type);
+		storeCell(arena, record, 2, _type_parameters);
+		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
 		return node as unknown as T.HigherRankedTraitBound.Bound;
 	});
@@ -6004,10 +5967,7 @@ function buildHigherRankedTraitBound$patch(
 			buildTypeParameters((buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))),
 		TSKindId.TypeParameters
 	);
-	const _type = admitAliasContent<NonNullable<T.HigherRankedTraitBound['_type']>>(
-		kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'higher_ranked_trait_bound', { typeParameters: _type_parameters, type: _type });
@@ -6016,7 +5976,7 @@ function buildHigherRankedTraitBound$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.HigherRankedTraitBound as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.HigherRankedTraitBound.Bound;
 	});
@@ -6060,10 +6020,7 @@ function buildHigherRankedTraitBound$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.HigherRankedTraitBound['_type']>>(
-				kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.HigherRankedTraitBound['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.HigherRankedTraitBound as const,
@@ -6125,34 +6082,25 @@ function withHigherRankedTraitBound(node: object, setter: string, args: readonly
 	throw new Error(`higher_ranked_trait_bound has no $with.${setter}`);
 }
 
-export function buildRemovedTraitBound<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
+export function buildRemovedTraitBound<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V>
 ): T.RemovedTraitBound.Bound;
-export function buildRemovedTraitBound(value: Admit<T.Type | T.TypeIdentifier.Types>): T.RemovedTraitBound.Bound {
-	const _type = admitAliasContent<NonNullable<T.RemovedTraitBound['_type']>>(
-		kindIdStorage<NonNullable<T.RemovedTraitBound['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+export function buildRemovedTraitBound(value: Admit<T.Type>): T.RemovedTraitBound.Bound {
+	const _type = kindIdStorage<NonNullable<T.RemovedTraitBound['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'removed_trait_bound', { type: _type });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.RemovedTraitBound as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RemovedTraitBound as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.RemovedTraitBound.Bound;
 	});
 }
 
-function buildRemovedTraitBound$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.RemovedTraitBound.Bound {
-	const _type = admitAliasContent<NonNullable<T.RemovedTraitBound['_type']>>(
-		kindIdStorage<NonNullable<T.RemovedTraitBound['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+function buildRemovedTraitBound$patch(source: object, value: Admit<T.Type>): T.RemovedTraitBound.Bound {
+	const _type = kindIdStorage<NonNullable<T.RemovedTraitBound['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'removed_trait_bound', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -6168,7 +6116,7 @@ function withRemovedTraitBound(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
 				rebuilt(node, handle, () => buildRemovedTraitBound$patch(node, value))
 			);
 	}
@@ -6229,7 +6177,7 @@ function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypePar
 	handle?.verifyStored?.(TSKindId.TypeParameters as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameters as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameters.Bound;
 	});
@@ -6303,10 +6251,7 @@ export function buildConstParameter<
 export function buildConstParameter(config: T.ConstParameter.Config): T.ConstParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstParameter, [config]);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.ConstParameter['_type']>>(
-		kindIdStorage<NonNullable<T.ConstParameter['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ConstParameter['_type']>>(config.type);
 	const _default = kindIdStorage<NonNullable<T.ConstParameter['_default']>>(config.default);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'const_parameter', { name: _name, type: _type, default: _default });
@@ -6314,9 +6259,9 @@ export function buildConstParameter(config: T.ConstParameter.Config): T.ConstPar
 	handle?.verifyStored?.(TSKindId.ConstParameter as const, { _name, _type, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstParameter as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type);
-		storeCell(arena, record, 4, 9, _default);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type);
+		storeCell(arena, record, 4, _default);
 		const node = arena.view(record);
 		return node as unknown as T.ConstParameter.Bound;
 	});
@@ -6325,10 +6270,7 @@ export function buildConstParameter(config: T.ConstParameter.Config): T.ConstPar
 function buildConstParameter$patch(source: object, config: T.ConstParameter.Config): T.ConstParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstParameter, [config]);
 	const _name = config.name;
-	const _type = admitAliasContent<NonNullable<T.ConstParameter['_type']>>(
-		kindIdStorage<NonNullable<T.ConstParameter['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ConstParameter['_type']>>(config.type);
 	const _default = kindIdStorage<NonNullable<T.ConstParameter['_default']>>(config.default);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'const_parameter', { name: _name, type: _type, default: _default });
@@ -6337,8 +6279,8 @@ function buildConstParameter$patch(source: object, config: T.ConstParameter.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'default', _default));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.ConstParameter.Bound;
 	});
@@ -6374,10 +6316,7 @@ function buildConstParameter$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ConstParameter['_type']>>(
-				kindIdStorage<NonNullable<T.ConstParameter['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.ConstParameter['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.ConstParameter as const,
@@ -6429,19 +6368,14 @@ export function buildTypeParameter<
 ): T.TypeParameter.Bound;
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeParameter['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _bounds = wrapHoisted(
 		config.bounds,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TraitBounds
 	);
-	const _default = admitAliasContent<NonNullable<T.TypeParameter['_default']>>(
-		kindIdStorage<NonNullable<T.TypeParameter['_default']>>(config.default),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _default = kindIdStorage<NonNullable<T.TypeParameter['_default']>>(config.default);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_parameter', { name: _name, bounds: _bounds, default: _default });
@@ -6449,9 +6383,9 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 	handle?.verifyStored?.(TSKindId.TypeParameter as const, { _name, _bounds, _default });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParameter as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _bounds);
-		storeCell(arena, record, 4, 8, _default);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _bounds);
+		storeCell(arena, record, 4, _default);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -6459,19 +6393,14 @@ export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParame
 
 function buildTypeParameter$patch(source: object, config: T.TypeParameter.Config): T.TypeParameter.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeParameter['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _bounds = wrapHoisted(
 		config.bounds,
 		(v: readonly never[]) =>
 			v.length === 0 ? undefined : (buildTraitBounds as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.TraitBounds
 	);
-	const _default = admitAliasContent<NonNullable<T.TypeParameter['_default']>>(
-		kindIdStorage<NonNullable<T.TypeParameter['_default']>>(config.default),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _default = kindIdStorage<NonNullable<T.TypeParameter['_default']>>(config.default);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_parameter', { name: _name, bounds: _bounds, default: _default });
@@ -6480,8 +6409,8 @@ function buildTypeParameter$patch(source: object, config: T.TypeParameter.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'bounds', _bounds));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'default', _default));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -6505,9 +6434,7 @@ function buildTypeParameter$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.TypeParameter['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.TypeParameter as const,
@@ -6536,10 +6463,7 @@ function buildTypeParameter$set(
 		}
 		case 'default': {
 			const config = input;
-			const _default = admitAliasContent<NonNullable<T.TypeParameter['_default']>>(
-				kindIdStorage<NonNullable<T.TypeParameter['_default']>>(config.default),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _default = kindIdStorage<NonNullable<T.TypeParameter['_default']>>(config.default);
 			return setSlot(
 				source,
 				TSKindId.TypeParameter as const,
@@ -6555,7 +6479,7 @@ function withTypeParameter(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildTypeParameter$set(node, 'name', { name: value }))
 			);
 		case 'bounds':
@@ -6610,8 +6534,8 @@ export function buildLifetimeParameter(config: T.LifetimeParameter.Config): T.Li
 	handle?.verifyStored?.(TSKindId.LifetimeParameter as const, { _name, _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LifetimeParameter as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _bounds);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.LifetimeParameter.Bound;
 	});
@@ -6633,7 +6557,7 @@ function buildLifetimeParameter$patch(source: object, config: T.LifetimeParamete
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LifetimeParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'bounds', _bounds));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'bounds', _bounds));
 		const node = arena.view(record);
 		return node as unknown as T.LifetimeParameter.Bound;
 	});
@@ -6731,10 +6655,7 @@ export function buildLetDeclaration(config: T.LetDeclaration.Config): T.LetDecla
 	currentHandle()?.admit?.(TSKindId.LetDeclaration, [config]);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = kindIdStorage<NonNullable<T.LetDeclaration['_name']>>(config.name);
-	const _type = admitAliasContent<NonNullable<T.LetDeclaration['_type']>>(
-		kindIdStorage<NonNullable<T.LetDeclaration['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.LetDeclaration['_type']>>(config.type);
 	const _value = kindIdStorage<NonNullable<T.LetDeclaration['_value']>>(config.value);
 	const _alternative = config.alternative;
 	const handle = currentHandle();
@@ -6751,10 +6672,10 @@ export function buildLetDeclaration(config: T.LetDeclaration.Config): T.LetDecla
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LetDeclaration as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 7, _type);
-		storeCell(arena, record, 5, 11, _value);
-		storeCell(arena, record, 6, 15, _alternative);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
+		storeCell(arena, record, 5, _value);
+		storeCell(arena, record, 6, _alternative);
 		const node = arena.view(record);
 		return node as unknown as T.LetDeclaration.Bound;
 	});
@@ -6764,10 +6685,7 @@ function buildLetDeclaration$patch(source: object, config: T.LetDeclaration.Conf
 	currentHandle()?.admit?.(TSKindId.LetDeclaration, [config]);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = kindIdStorage<NonNullable<T.LetDeclaration['_name']>>(config.name);
-	const _type = admitAliasContent<NonNullable<T.LetDeclaration['_type']>>(
-		kindIdStorage<NonNullable<T.LetDeclaration['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.LetDeclaration['_type']>>(config.type);
 	const _value = kindIdStorage<NonNullable<T.LetDeclaration['_value']>>(config.value);
 	const _alternative = config.alternative;
 	const handle = currentHandle();
@@ -6785,9 +6703,9 @@ function buildLetDeclaration$patch(source: object, config: T.LetDeclaration.Conf
 		const record = arena.copy(source, TSKindId.LetDeclaration as const);
 		patchFlag(record, 2, 1, _mutable);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 6, 15, carriedSlot(source, 'alternative', _alternative));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'alternative', _alternative));
 		const node = arena.view(record);
 		return node as unknown as T.LetDeclaration.Bound;
 	});
@@ -6839,10 +6757,7 @@ function buildLetDeclaration$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.LetDeclaration['_type']>>(
-				kindIdStorage<NonNullable<T.LetDeclaration['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.LetDeclaration['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.LetDeclaration as const,
@@ -6934,8 +6849,8 @@ export function buildUseDeclaration(config: T.UseDeclaration.Config): T.UseDecla
 	handle?.verifyStored?.(TSKindId.UseDeclaration as const, { _visibility_modifier, _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _argument);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.UseDeclaration.Bound;
 	});
@@ -6962,7 +6877,7 @@ function buildUseDeclaration$patch(source: object, config: T.UseDeclaration.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UseDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'argument', _argument));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'argument', _argument));
 		const node = arena.view(record);
 		return node as unknown as T.UseDeclaration.Bound;
 	});
@@ -7078,8 +6993,8 @@ export function buildScopedUseList(config: Partial<T.ScopedUseList.Config> = {})
 	handle?.verifyStored?.(TSKindId.ScopedUseList as const, { _path, _list });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ScopedUseList as const);
-		storeCell(arena, record, 2, 2, _path);
-		storeCell(arena, record, 3, 6, _list);
+		storeCell(arena, record, 2, _path);
+		storeCell(arena, record, 3, _list);
 		const node = arena.view(record);
 		return node as unknown as T.ScopedUseList.Bound;
 	});
@@ -7111,7 +7026,7 @@ function buildScopedUseList$patch(source: object, config: Partial<T.ScopedUseLis
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ScopedUseList as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'path', _path));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'list', _list));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'list', _list));
 		const node = arena.view(record);
 		return node as unknown as T.ScopedUseList.Bound;
 	});
@@ -7284,7 +7199,7 @@ function _buildUseList(value?: Admit<T.UseClauses>): T.UseList.Bound {
 	handle?.verifyStored?.(TSKindId.UseList as const, { _use_clauses });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseList as const);
-		storeCell(arena, record, 2, 2, _use_clauses);
+		storeCell(arena, record, 2, _use_clauses);
 		const node = arena.view(record);
 		return node as unknown as T.UseList.Bound;
 	});
@@ -7360,8 +7275,8 @@ export function buildUseAsClause(config: T.UseAsClause.Config): T.UseAsClause.Bo
 	handle?.verifyStored?.(TSKindId.UseAsClause as const, { _name, _rename });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseAsClause as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 6, _rename);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _rename);
 		const node = arena.view(record);
 		return node as unknown as T.UseAsClause.Bound;
 	});
@@ -7383,7 +7298,7 @@ function buildUseAsClause$patch(source: object, config: T.UseAsClause.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UseAsClause as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'rename', _rename));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'rename', _rename));
 		const node = arena.view(record);
 		return node as unknown as T.UseAsClause.Bound;
 	});
@@ -7489,7 +7404,7 @@ function _buildUseWildcard(value?: Admit<T.UseWildcardGroup>): T.UseWildcard.Bou
 	handle?.verifyStored?.(TSKindId.UseWildcard as const, { _use_wildcard_group });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseWildcard as const);
-		storeCell(arena, record, 2, 2, _use_wildcard_group);
+		storeCell(arena, record, 2, _use_wildcard_group);
 		const node = arena.view(record);
 		return node as unknown as T.UseWildcard.Bound;
 	});
@@ -7551,7 +7466,7 @@ export function buildParameters(
 	handle?.verifyStored?.(TSKindId.Parameters as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Parameters as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.Parameters.Bound;
 	});
@@ -7600,7 +7515,7 @@ export function buildSelfParameter(config: Partial<T.SelfParameter.Config> = {})
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SelfParameter as const);
 		if (_reference) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _lifetime);
+		storeCell(arena, record, 3, _lifetime);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
 		const node = arena.view(record);
 		return node as unknown as T.SelfParameter.Bound;
@@ -7714,7 +7629,7 @@ export function buildVariadicParameter(config: Partial<T.VariadicParameter.Confi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VariadicParameter as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _pattern);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.VariadicParameter.Bound;
 	});
@@ -7801,10 +7716,7 @@ export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
 	currentHandle()?.admit?.(TSKindId.Parameter, [config]);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = kindIdStorage<NonNullable<T.Parameter['_name']>>(config.name);
-	const _type = admitAliasContent<NonNullable<T.Parameter['_type']>>(
-		kindIdStorage<NonNullable<T.Parameter['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.Parameter['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter', { mutable: _mutable, name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -7812,8 +7724,8 @@ export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Parameter as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 7, _type);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.Parameter.Bound;
 	});
@@ -7823,10 +7735,7 @@ function buildParameter$patch(source: object, config: T.Parameter.Config): T.Par
 	currentHandle()?.admit?.(TSKindId.Parameter, [config]);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = kindIdStorage<NonNullable<T.Parameter['_name']>>(config.name);
-	const _type = admitAliasContent<NonNullable<T.Parameter['_type']>>(
-		kindIdStorage<NonNullable<T.Parameter['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.Parameter['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter', { mutable: _mutable, name: _name, type: _type });
 	const arena = engineArenaOf(handle);
@@ -7835,7 +7744,7 @@ function buildParameter$patch(source: object, config: T.Parameter.Config): T.Par
 		const record = arena.copy(source, TSKindId.Parameter as const);
 		patchFlag(record, 2, 1, _mutable);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.Parameter.Bound;
 	});
@@ -7883,10 +7792,7 @@ function buildParameter$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.Parameter['_type']>>(
-				kindIdStorage<NonNullable<T.Parameter['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.Parameter['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.Parameter as const,
@@ -7960,7 +7866,7 @@ function _buildExternModifier(value?: Admit<T.StringLiteral>): T.ExternModifier.
 	handle?.verifyStored?.(TSKindId.ExternModifier as const, { _abi });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExternModifier as const);
-		storeCell(arena, record, 2, 2, _abi);
+		storeCell(arena, record, 2, _abi);
 		const node = arena.view(record);
 		return node as unknown as T.ExternModifier.Bound;
 	});
@@ -8003,7 +7909,7 @@ export function buildVisibilityModifier(
 	handle?.verifyStored?.(TSKindId.VisibilityModifier as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifier as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifier.Bound;
 	});
@@ -8038,36 +7944,25 @@ function withVisibilityModifier(node: object, setter: string, args: readonly unk
 	throw new Error(`visibility_modifier has no $with.${setter}`);
 }
 
-export function buildBracketedType<V extends Admit<(T.Type | T.QualifiedType) | T.TypeIdentifier.Types>>(
+export function buildBracketedType<V extends Admit<T.Type | T.QualifiedType>>(
 	value: V & RefuseUndeclared<V>
 ): T.BracketedType.Bound;
-export function buildBracketedType(
-	value: Admit<(T.Type | T.QualifiedType) | T.TypeIdentifier.Types>
-): T.BracketedType.Bound {
-	const _type = admitAliasContent<NonNullable<T.BracketedType['_type']>>(
-		kindIdStorage<NonNullable<T.BracketedType['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+export function buildBracketedType(value: Admit<T.Type | T.QualifiedType>): T.BracketedType.Bound {
+	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.BracketedType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BracketedType as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.BracketedType.Bound;
 	});
 }
 
-function buildBracketedType$patch(
-	source: object,
-	value: Admit<(T.Type | T.QualifiedType) | T.TypeIdentifier.Types>
-): T.BracketedType.Bound {
-	const _type = admitAliasContent<NonNullable<T.BracketedType['_type']>>(
-		kindIdStorage<NonNullable<T.BracketedType['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+function buildBracketedType$patch(source: object, value: Admit<T.Type | T.QualifiedType>): T.BracketedType.Bound {
+	const _type = kindIdStorage<NonNullable<T.BracketedType['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bracketed_type', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -8083,7 +7978,7 @@ function withBracketedType(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<(T.Type | T.QualifiedType) | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Type | T.QualifiedType>>) =>
 				rebuilt(node, handle, () => buildBracketedType$patch(node, value))
 			);
 	}
@@ -8096,22 +7991,16 @@ export function buildQualifiedType<
 >(config: RefusingConfig<T.QualifiedType.Config, { type: TypeSlot; alias: AliasSlot }>): T.QualifiedType.Bound;
 export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
-	const _type = admitAliasContent<NonNullable<T.QualifiedType['_type']>>(
-		kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const _alias = admitAliasContent<NonNullable<T.QualifiedType['_alias']>>(
-		kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
+	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.QualifiedType as const, { _type, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.QualifiedType as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 6, _alias);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _alias);
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
@@ -8119,14 +8008,8 @@ export function buildQualifiedType(config: T.QualifiedType.Config): T.QualifiedT
 
 function buildQualifiedType$patch(source: object, config: T.QualifiedType.Config): T.QualifiedType.Bound {
 	currentHandle()?.admit?.(TSKindId.QualifiedType, [config]);
-	const _type = admitAliasContent<NonNullable<T.QualifiedType['_type']>>(
-		kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const _alias = admitAliasContent<NonNullable<T.QualifiedType['_alias']>>(
-		kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
+	const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'qualified_type', { type: _type, alias: _alias });
 	const arena = engineArenaOf(handle);
@@ -8134,7 +8017,7 @@ function buildQualifiedType$patch(source: object, config: T.QualifiedType.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.QualifiedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedType.Bound;
 	});
@@ -8154,10 +8037,7 @@ function buildQualifiedType$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.QualifiedType['_type']>>(
-				kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.QualifiedType['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.QualifiedType as const,
@@ -8169,10 +8049,7 @@ function buildQualifiedType$set(
 		}
 		case 'alias': {
 			const config = input;
-			const _alias = admitAliasContent<NonNullable<T.QualifiedType['_alias']>>(
-				kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _alias = kindIdStorage<NonNullable<T.QualifiedType['_alias']>>(config.alias);
 			return setSlot(
 				source,
 				TSKindId.QualifiedType as const,
@@ -8208,7 +8085,7 @@ export function buildLifetime(value: Admit<T.Identifier>): T.Lifetime.Bound {
 	handle?.verifyStored?.(TSKindId.Lifetime as const, { _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Lifetime as const);
-		storeCell(arena, record, 2, 2, _name);
+		storeCell(arena, record, 2, _name);
 		const node = arena.view(record);
 		return node as unknown as T.Lifetime.Bound;
 	});
@@ -8244,10 +8121,7 @@ export function buildArrayType<
 >(config: RefusingConfig<T.ArrayType.Config, { element: ElementSlot; length: LengthSlot }>): T.ArrayType.Bound;
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
-	const _element = admitAliasContent<NonNullable<T.ArrayType['_element']>>(
-		kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
 	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, length: _length });
@@ -8255,8 +8129,8 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _length });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayType as const);
-		storeCell(arena, record, 2, 2, _element);
-		storeCell(arena, record, 3, 6, _length);
+		storeCell(arena, record, 2, _element);
+		storeCell(arena, record, 3, _length);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
@@ -8264,10 +8138,7 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 
 function buildArrayType$patch(source: object, config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
-	const _element = admitAliasContent<NonNullable<T.ArrayType['_element']>>(
-		kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
 	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, length: _length });
@@ -8276,7 +8147,7 @@ function buildArrayType$patch(source: object, config: T.ArrayType.Config): T.Arr
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'element', _element));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'length', _length));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'length', _length));
 		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
@@ -8296,10 +8167,7 @@ function buildArrayType$set(
 	switch (slot) {
 		case 'element': {
 			const config = input;
-			const _element = admitAliasContent<NonNullable<T.ArrayType['_element']>>(
-				kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
 			return setSlot(
 				source,
 				TSKindId.ArrayType as const,
@@ -8384,7 +8252,7 @@ function _buildForLifetimes(value: Admit<T.Lifetimes>): T.ForLifetimes.Bound {
 	handle?.verifyStored?.(TSKindId.ForLifetimes as const, { _lifetimes });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForLifetimes as const);
-		storeCell(arena, record, 2, 2, _lifetimes);
+		storeCell(arena, record, 2, _lifetimes);
 		const node = arena.view(record);
 		return node as unknown as T.ForLifetimes.Bound;
 	});
@@ -8443,11 +8311,11 @@ function withForLifetimes(node: object, setter: string, args: readonly unknown[]
 export function buildTupleType<V extends Admit<T.Types>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTupleType>;
-export function buildTupleType<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTupleType<A extends NonEmptyArray<Admit<T.Type>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTupleType>;
-export function buildTupleType<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTupleType<A extends NonEmptyArray<Admit<T.Type>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTupleType>;
 export function buildTupleType(...args: unknown[]) {
@@ -8484,7 +8352,7 @@ function _buildTupleType(value: Admit<T.Types>): T.TupleType.Bound {
 	handle?.verifyStored?.(TSKindId.TupleType as const, { _types });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleType as const);
-		storeCell(arena, record, 2, 2, _types);
+		storeCell(arena, record, 2, _types);
 		const node = arena.view(record);
 		return node as unknown as T.TupleType.Bound;
 	});
@@ -8562,8 +8430,8 @@ export function buildGenericFunction(config: T.GenericFunction.Config): T.Generi
 	handle?.verifyStored?.(TSKindId.GenericFunction as const, { _function, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericFunction as const);
-		storeCell(arena, record, 2, 2, _function);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericFunction.Bound;
 	});
@@ -8586,7 +8454,7 @@ function buildGenericFunction$patch(source: object, config: T.GenericFunction.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericFunction as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericFunction.Bound;
 	});
@@ -8710,8 +8578,8 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 	handle?.verifyStored?.(TSKindId.GenericType as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericType as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
 	});
@@ -8733,7 +8601,7 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
 	});
@@ -8788,10 +8656,8 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.TypeIdentifier | T.Identifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>) =>
-					rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
 			return hoistedWith(
@@ -8846,9 +8712,7 @@ export function buildGenericTypeWithTurbofish(
 	config: T.GenericTypeWithTurbofish.Config
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
-	const _type = admitAliasContent<NonNullable<T.GenericTypeWithTurbofish['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -8862,8 +8726,8 @@ export function buildGenericTypeWithTurbofish(
 	handle?.verifyStored?.(TSKindId.GenericTypeWithTurbofish as const, { _type, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericTypeWithTurbofish as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericTypeWithTurbofish.Bound;
 	});
@@ -8874,9 +8738,7 @@ function buildGenericTypeWithTurbofish$patch(
 	config: T.GenericTypeWithTurbofish.Config
 ): T.GenericTypeWithTurbofish.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericTypeWithTurbofish, [config]);
-	const _type = admitAliasContent<NonNullable<T.GenericTypeWithTurbofish['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -8891,7 +8753,7 @@ function buildGenericTypeWithTurbofish$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericTypeWithTurbofish as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericTypeWithTurbofish.Bound;
 	});
@@ -8916,9 +8778,7 @@ function buildGenericTypeWithTurbofish$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.GenericTypeWithTurbofish['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.GenericTypeWithTurbofish as const,
@@ -8953,7 +8813,7 @@ function withGenericTypeWithTurbofish(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildGenericTypeWithTurbofish$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
@@ -9005,22 +8865,16 @@ export function buildBoundedType<
 >(config: RefusingConfig<T.BoundedType.Config, { left: LeftSlot; right: RightSlot }>): T.BoundedType.Bound;
 export function buildBoundedType(config: T.BoundedType.Config): T.BoundedType.Bound {
 	currentHandle()?.admit?.(TSKindId.BoundedType, [config]);
-	const _left = admitAliasContent<NonNullable<T.BoundedType['_left']>>(
-		kindIdStorage<NonNullable<T.BoundedType['_left']>>(config.left),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const _right = admitAliasContent<NonNullable<T.BoundedType['_right']>>(
-		kindIdStorage<NonNullable<T.BoundedType['_right']>>(config.right),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _left = kindIdStorage<NonNullable<T.BoundedType['_left']>>(config.left);
+	const _right = kindIdStorage<NonNullable<T.BoundedType['_right']>>(config.right);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bounded_type', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.BoundedType as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BoundedType as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.BoundedType.Bound;
 	});
@@ -9028,14 +8882,8 @@ export function buildBoundedType(config: T.BoundedType.Config): T.BoundedType.Bo
 
 function buildBoundedType$patch(source: object, config: T.BoundedType.Config): T.BoundedType.Bound {
 	currentHandle()?.admit?.(TSKindId.BoundedType, [config]);
-	const _left = admitAliasContent<NonNullable<T.BoundedType['_left']>>(
-		kindIdStorage<NonNullable<T.BoundedType['_left']>>(config.left),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
-	const _right = admitAliasContent<NonNullable<T.BoundedType['_right']>>(
-		kindIdStorage<NonNullable<T.BoundedType['_right']>>(config.right),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _left = kindIdStorage<NonNullable<T.BoundedType['_left']>>(config.left);
+	const _right = kindIdStorage<NonNullable<T.BoundedType['_right']>>(config.right);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bounded_type', { left: _left, right: _right });
 	const arena = engineArenaOf(handle);
@@ -9043,7 +8891,7 @@ function buildBoundedType$patch(source: object, config: T.BoundedType.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BoundedType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.BoundedType.Bound;
 	});
@@ -9063,10 +8911,7 @@ function buildBoundedType$set(
 	switch (slot) {
 		case 'left': {
 			const config = input;
-			const _left = admitAliasContent<NonNullable<T.BoundedType['_left']>>(
-				kindIdStorage<NonNullable<T.BoundedType['_left']>>(config.left),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _left = kindIdStorage<NonNullable<T.BoundedType['_left']>>(config.left);
 			return setSlot(
 				source,
 				TSKindId.BoundedType as const,
@@ -9078,10 +8923,7 @@ function buildBoundedType$set(
 		}
 		case 'right': {
 			const config = input;
-			const _right = admitAliasContent<NonNullable<T.BoundedType['_right']>>(
-				kindIdStorage<NonNullable<T.BoundedType['_right']>>(config.right),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _right = kindIdStorage<NonNullable<T.BoundedType['_right']>>(config.right);
 			return setSlot(
 				source,
 				TSKindId.BoundedType as const,
@@ -9112,11 +8954,11 @@ export function buildUseBounds(): T.EmptyUseBounds;
 export function buildUseBounds<V extends Admit<T.UseBoundsElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildUseBounds>;
-export function buildUseBounds<A extends NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>>(
+export function buildUseBounds<A extends NonEmptyArray<Admit<T.Lifetime | T.Identifier>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildUseBounds>;
-export function buildUseBounds<A extends NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>>(
+export function buildUseBounds<A extends NonEmptyArray<Admit<T.Lifetime | T.Identifier>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildUseBounds>;
 export function buildUseBounds(...args: unknown[]) {
@@ -9155,7 +8997,7 @@ function _buildUseBounds(value?: Admit<T.UseBoundsElements>): T.UseBounds.Bound 
 	handle?.verifyStored?.(TSKindId.UseBounds as const, { _bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseBounds as const);
-		storeCell(arena, record, 2, 2, _bounds);
+		storeCell(arena, record, 2, _bounds);
 		const node = arena.view(record);
 		return node as unknown as T.UseBounds.Bound;
 	});
@@ -9216,17 +9058,13 @@ export function buildTypeArguments<V extends Admit<T.TypeArgumentsElements>>(
 	value: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildTypeArguments>;
 export function buildTypeArguments<
-	A extends NonEmptyArray<
-		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
-	>
+	A extends NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypeArguments>;
 export function buildTypeArguments<
-	A extends NonEmptyArray<
-		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
-	>
+	A extends NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildTypeArguments>;
 export function buildTypeArguments(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -9266,7 +9104,7 @@ function _buildTypeArguments(value: Admit<T.TypeArgumentsElements>): T.TypeArgum
 	handle?.verifyStored?.(TSKindId.TypeArguments as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArguments as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TypeArguments.Bound;
 	});
@@ -9339,9 +9177,7 @@ export function buildTypeBinding<
 ): T.TypeBinding.Bound;
 export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeBinding['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -9352,10 +9188,7 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 					),
 		TSKindId.TypeArguments
 	);
-	const _type = admitAliasContent<NonNullable<T.TypeBinding['_type']>>(
-		kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_binding', { name: _name, typeArguments: _type_arguments, type: _type });
@@ -9363,9 +9196,9 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 	handle?.verifyStored?.(TSKindId.TypeBinding as const, { _name, _type_arguments, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeBinding as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type_arguments);
-		storeCell(arena, record, 4, 8, _type);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type_arguments);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.TypeBinding.Bound;
 	});
@@ -9373,9 +9206,7 @@ export function buildTypeBinding(config: T.TypeBinding.Config): T.TypeBinding.Bo
 
 function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T.TypeBinding.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeBinding, [config]);
-	const _name = admitAliasContent<NonNullable<T.TypeBinding['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_arguments = wrapHoisted(
 		config.typeArguments,
 		(v: readonly never[]) =>
@@ -9386,10 +9217,7 @@ function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T
 					),
 		TSKindId.TypeArguments
 	);
-	const _type = admitAliasContent<NonNullable<T.TypeBinding['_type']>>(
-		kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_binding', { name: _name, typeArguments: _type_arguments, type: _type });
@@ -9398,8 +9226,8 @@ function buildTypeBinding$patch(source: object, config: T.TypeBinding.Config): T
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeBinding as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TypeBinding.Bound;
 	});
@@ -9423,9 +9251,7 @@ function buildTypeBinding$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.TypeBinding['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.TypeBinding as const,
@@ -9458,10 +9284,7 @@ function buildTypeBinding$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeBinding['_type']>>(
-				kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.TypeBinding as const,
@@ -9477,7 +9300,7 @@ function withTypeBinding(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildTypeBinding$set(node, 'name', { name: value }))
 			);
 		case 'typeArguments':
@@ -9537,10 +9360,7 @@ export function buildReferenceType(config: T.ReferenceType.Config): T.ReferenceT
 	currentHandle()?.admit?.(TSKindId.ReferenceType, [config]);
 	const _lifetime = config.lifetime;
 	const _exclusive = strictBooleanStorage(config.exclusive);
-	const _type = admitAliasContent<NonNullable<T.ReferenceType['_type']>>(
-		kindIdStorage<NonNullable<T.ReferenceType['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ReferenceType['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'reference_type', { lifetime: _lifetime, exclusive: _exclusive, type: _type });
@@ -9548,9 +9368,9 @@ export function buildReferenceType(config: T.ReferenceType.Config): T.ReferenceT
 	handle?.verifyStored?.(TSKindId.ReferenceType as const, { _lifetime, _exclusive, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceType as const);
-		storeCell(arena, record, 3, 3, _lifetime);
+		storeCell(arena, record, 3, _lifetime);
 		if (_exclusive) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 4, 6, _type);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceType.Bound;
 	});
@@ -9560,10 +9380,7 @@ function buildReferenceType$patch(source: object, config: T.ReferenceType.Config
 	currentHandle()?.admit?.(TSKindId.ReferenceType, [config]);
 	const _lifetime = config.lifetime;
 	const _exclusive = strictBooleanStorage(config.exclusive);
-	const _type = admitAliasContent<NonNullable<T.ReferenceType['_type']>>(
-		kindIdStorage<NonNullable<T.ReferenceType['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ReferenceType['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'reference_type', { lifetime: _lifetime, exclusive: _exclusive, type: _type });
@@ -9573,7 +9390,7 @@ function buildReferenceType$patch(source: object, config: T.ReferenceType.Config
 		const record = arena.copy(source, TSKindId.ReferenceType as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'lifetime', _lifetime));
 		patchFlag(record, 2, 1, _exclusive);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceType.Bound;
 	});
@@ -9621,10 +9438,7 @@ function buildReferenceType$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ReferenceType['_type']>>(
-				kindIdStorage<NonNullable<T.ReferenceType['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.ReferenceType['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.ReferenceType as const,
@@ -9675,17 +9489,15 @@ export function buildAbstractType(config: T.AbstractType.Config): T.AbstractType
 					),
 		TSKindId.TypeParameters
 	);
-	const _trait = admitAliasContent<NonNullable<T.AbstractType['_trait']>>(config.trait, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = config.trait;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'abstract_type', { typeParameters: _type_parameters, trait: _trait });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.AbstractType as const, { _type_parameters, _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AbstractType as const);
-		storeCell(arena, record, 2, 2, _type_parameters);
-		storeCell(arena, record, 3, 5, _trait);
+		storeCell(arena, record, 2, _type_parameters);
+		storeCell(arena, record, 3, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.AbstractType.Bound;
 	});
@@ -9703,9 +9515,7 @@ function buildAbstractType$patch(source: object, config: T.AbstractType.Config):
 					),
 		TSKindId.TypeParameters
 	);
-	const _trait = admitAliasContent<NonNullable<T.AbstractType['_trait']>>(config.trait, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = config.trait;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'abstract_type', { typeParameters: _type_parameters, trait: _trait });
 	const arena = engineArenaOf(handle);
@@ -9713,7 +9523,7 @@ function buildAbstractType$patch(source: object, config: T.AbstractType.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractType as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractType.Bound;
 	});
@@ -9754,9 +9564,7 @@ function buildAbstractType$set(
 		}
 		case 'trait': {
 			const config = input;
-			const _trait = admitAliasContent<NonNullable<T.AbstractType['_trait']>>(config.trait, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _trait = config.trait;
 			return setSlot(
 				source,
 				TSKindId.AbstractType as const,
@@ -9817,14 +9625,13 @@ function withAbstractType(node: object, setter: string, args: readonly unknown[]
 				args,
 				(
 					value: Admit<
-						| T.TypeIdentifier
+						| T.Identifier
 						| T.QualifiedIdentifier
 						| T.RemovedTraitBound
 						| T.GenericType
 						| T.FunctionType
 						| T.TupleType
 						| T.BoundedType
-						| T.TypeIdentifier.Types
 					>
 				) => rebuilt(node, handle, () => buildAbstractType$set(node, 'trait', { trait: value }))
 			);
@@ -9834,40 +9641,22 @@ function withAbstractType(node: object, setter: string, args: readonly unknown[]
 
 export function buildDynamicType<
 	V extends Admit<
-		| (
-				| T.HigherRankedTraitBound
-				| T.TypeIdentifier
-				| T.QualifiedIdentifier
-				| T.GenericType
-				| T.FunctionType
-				| T.TupleType
-		  )
-		| T.TypeIdentifier.Types
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 >(value: V & RefuseUndeclared<V>): T.DynamicType.Bound;
 export function buildDynamicType(
 	value: Admit<
-		| (
-				| T.HigherRankedTraitBound
-				| T.TypeIdentifier
-				| T.QualifiedIdentifier
-				| T.GenericType
-				| T.FunctionType
-				| T.TupleType
-		  )
-		| T.TypeIdentifier.Types
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 ): T.DynamicType.Bound {
-	const _trait = admitAliasContent<NonNullable<T.DynamicType['_trait']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dynamic_type', { trait: _trait });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.DynamicType as const, { _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DynamicType as const);
-		storeCell(arena, record, 2, 2, _trait);
+		storeCell(arena, record, 2, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.DynamicType.Bound;
 	});
@@ -9876,20 +9665,10 @@ export function buildDynamicType(
 function buildDynamicType$patch(
 	source: object,
 	value: Admit<
-		| (
-				| T.HigherRankedTraitBound
-				| T.TypeIdentifier
-				| T.QualifiedIdentifier
-				| T.GenericType
-				| T.FunctionType
-				| T.TupleType
-		  )
-		| T.TypeIdentifier.Types
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 ): T.DynamicType.Bound {
-	const _trait = admitAliasContent<NonNullable<T.DynamicType['_trait']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dynamic_type', { trait: _trait });
 	const arena = engineArenaOf(handle);
@@ -9909,15 +9688,12 @@ function withDynamicType(node: object, setter: string, args: readonly unknown[])
 				args,
 				(
 					value: Admit<
-						| (
-								| T.HigherRankedTraitBound
-								| T.TypeIdentifier
-								| T.QualifiedIdentifier
-								| T.GenericType
-								| T.FunctionType
-								| T.TupleType
-						  )
-						| T.TypeIdentifier.Types
+						| T.HigherRankedTraitBound
+						| T.Identifier
+						| T.QualifiedIdentifier
+						| T.GenericType
+						| T.FunctionType
+						| T.TupleType
 					>
 				) => rebuilt(node, handle, () => buildDynamicType$patch(node, value))
 			);
@@ -9943,8 +9719,8 @@ export function buildMacroInvocation(config: T.MacroInvocation.Config): T.MacroI
 	handle?.verifyStored?.(TSKindId.MacroInvocation as const, { _function, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroInvocation as const);
-		storeCell(arena, record, 2, 2, _function);
-		storeCell(arena, record, 3, 5, _arguments);
+		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.MacroInvocation.Bound;
 	});
@@ -9961,7 +9737,7 @@ function buildMacroInvocation$patch(source: object, config: T.MacroInvocation.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroInvocation as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.MacroInvocation.Bound;
 	});
@@ -10033,8 +9809,8 @@ export function buildUnaryExpression(config: T.UnaryExpression.Config): T.UnaryE
 	handle?.verifyStored?.(TSKindId.UnaryExpression as const, { _operator, _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnaryExpression as const);
-		storeCell(arena, record, 2, 2, _operator);
-		storeCell(arena, record, 3, 3, _argument);
+		storeCell(arena, record, 2, _operator);
+		storeCell(arena, record, 3, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.UnaryExpression.Bound;
 	});
@@ -10121,7 +9897,7 @@ export function buildTryExpression(value: Admit<T.Expression>): T.TryExpression.
 	handle?.verifyStored?.(TSKindId.TryExpression as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TryExpression as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.TryExpression.Bound;
 	});
@@ -10167,9 +9943,9 @@ export function buildBinaryExpression(config: T.BinaryExpression.Config): T.Bina
 	handle?.verifyStored?.(TSKindId.BinaryExpression as const, { _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BinaryExpression as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _right);
 		const node = arena.view(record);
 		return node as unknown as T.BinaryExpression.Bound;
 	});
@@ -10188,8 +9964,8 @@ function buildBinaryExpression$patch(source: object, config: T.BinaryExpression.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BinaryExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.BinaryExpression.Bound;
 	});
@@ -10284,8 +10060,8 @@ export function buildAssignmentExpression(config: T.AssignmentExpression.Config)
 	handle?.verifyStored?.(TSKindId.AssignmentExpression as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AssignmentExpression as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentExpression.Bound;
 	});
@@ -10305,7 +10081,7 @@ function buildAssignmentExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssignmentExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentExpression.Bound;
 	});
@@ -10385,9 +10161,9 @@ export function buildCompoundAssignmentExpr(config: T.CompoundAssignmentExpr.Con
 	handle?.verifyStored?.(TSKindId.CompoundAssignmentExpr as const, { _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CompoundAssignmentExpr as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _right);
 		const node = arena.view(record);
 		return node as unknown as T.CompoundAssignmentExpr.Bound;
 	});
@@ -10409,8 +10185,8 @@ function buildCompoundAssignmentExpr$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CompoundAssignmentExpr as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.CompoundAssignmentExpr.Bound;
 	});
@@ -10501,18 +10277,15 @@ export function buildTypeCastExpression<
 export function buildTypeCastExpression(config: T.TypeCastExpression.Config): T.TypeCastExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeCastExpression, [config]);
 	const _expression = kindIdStorage<NonNullable<T.TypeCastExpression['_expression']>>(config.expression);
-	const _type = admitAliasContent<NonNullable<T.TypeCastExpression['_type']>>(
-		kindIdStorage<NonNullable<T.TypeCastExpression['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.TypeCastExpression['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_cast_expression', { expression: _expression, type: _type });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.TypeCastExpression as const, { _expression, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeCastExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
-		storeCell(arena, record, 3, 6, _type);
+		storeCell(arena, record, 2, _expression);
+		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
 		return node as unknown as T.TypeCastExpression.Bound;
 	});
@@ -10524,10 +10297,7 @@ function buildTypeCastExpression$patch(
 ): T.TypeCastExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeCastExpression, [config]);
 	const _expression = kindIdStorage<NonNullable<T.TypeCastExpression['_expression']>>(config.expression);
-	const _type = admitAliasContent<NonNullable<T.TypeCastExpression['_type']>>(
-		kindIdStorage<NonNullable<T.TypeCastExpression['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.TypeCastExpression['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_cast_expression', { expression: _expression, type: _type });
 	const arena = engineArenaOf(handle);
@@ -10535,7 +10305,7 @@ function buildTypeCastExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeCastExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TypeCastExpression.Bound;
 	});
@@ -10569,10 +10339,7 @@ function buildTypeCastExpression$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.TypeCastExpression['_type']>>(
-				kindIdStorage<NonNullable<T.TypeCastExpression['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.TypeCastExpression['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.TypeCastExpression as const,
@@ -10610,7 +10377,7 @@ export function buildReturnExpression(value?: Admit<T.Expression>): T.ReturnExpr
 	handle?.verifyStored?.(TSKindId.ReturnExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReturnExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.ReturnExpression.Bound;
 	});
@@ -10651,7 +10418,7 @@ export function buildYieldExpression(value?: Admit<T.Expression>): T.YieldExpres
 	handle?.verifyStored?.(TSKindId.YieldExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.YieldExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.YieldExpression.Bound;
 	});
@@ -10712,8 +10479,8 @@ export function buildCallExpression(config: T.CallExpression.Config): T.CallExpr
 	handle?.verifyStored?.(TSKindId.CallExpression as const, { _function, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CallExpression as const);
-		storeCell(arena, record, 2, 2, _function);
-		storeCell(arena, record, 3, 6, _arguments);
+		storeCell(arena, record, 2, _function);
+		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.CallExpression.Bound;
 	});
@@ -10745,7 +10512,7 @@ function buildCallExpression$patch(source: object, config: T.CallExpression.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.CallExpression.Bound;
 	});
@@ -10903,7 +10670,7 @@ function _buildArguments(value?: Admit<T.ArgumentsElements>): T.Arguments.Bound 
 	handle?.verifyStored?.(TSKindId.Arguments as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Arguments as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.Arguments.Bound;
 	});
@@ -10980,7 +10747,7 @@ export function buildParenthesizedExpression(value: Admit<T.Expression>): T.Pare
 	handle?.verifyStored?.(TSKindId.ParenthesizedExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParenthesizedExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedExpression.Bound;
 	});
@@ -11061,7 +10828,7 @@ function _buildTupleExpression(value: Admit<T.TupleExpressionElements>): T.Tuple
 	handle?.verifyStored?.(TSKindId.TupleExpression as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleExpression as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TupleExpression.Bound;
 	});
@@ -11128,9 +10895,7 @@ export function buildStructExpression<
 >(config: RefusingConfig<T.StructExpression.Config, { name: NameSlot; body: BodySlot }>): T.StructExpression.Bound;
 export function buildStructExpression(config: T.StructExpression.Config): T.StructExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.StructExpression, [config]);
-	const _name = admitAliasContent<NonNullable<T.StructExpression['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -11150,8 +10915,8 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 	handle?.verifyStored?.(TSKindId.StructExpression as const, { _name, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructExpression as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _body);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.StructExpression.Bound;
 	});
@@ -11159,9 +10924,7 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 
 function buildStructExpression$patch(source: object, config: T.StructExpression.Config): T.StructExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.StructExpression, [config]);
-	const _name = admitAliasContent<NonNullable<T.StructExpression['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -11182,7 +10945,7 @@ function buildStructExpression$patch(source: object, config: T.StructExpression.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.StructExpression.Bound;
 	});
@@ -11202,9 +10965,7 @@ function buildStructExpression$set(
 	switch (slot) {
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.StructExpression['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.StructExpression as const,
@@ -11244,11 +11005,8 @@ function withStructExpression(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(
-				args,
-				(
-					value: Admit<T.TypeIdentifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish | T.TypeIdentifier.Types>
-				) => rebuilt(node, handle, () => buildStructExpression$set(node, 'name', { name: value }))
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>) =>
+				rebuilt(node, handle, () => buildStructExpression$set(node, 'name', { name: value }))
 			);
 		case 'body':
 			return hoistedWith(
@@ -11337,7 +11095,7 @@ function _buildFieldInitializerList(value?: Admit<T.FieldInitializerListElements
 	handle?.verifyStored?.(TSKindId.FieldInitializerList as const, { _initializers });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldInitializerList as const);
-		storeCell(arena, record, 2, 2, _initializers);
+		storeCell(arena, record, 2, _initializers);
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializerList.Bound;
 	});
@@ -11423,8 +11181,8 @@ export function buildShorthandFieldInitializer(
 	handle?.verifyStored?.(TSKindId.ShorthandFieldInitializer as const, { _attributes, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ShorthandFieldInitializer as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _name);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ShorthandFieldInitializer.Bound;
 	});
@@ -11551,9 +11309,7 @@ export function buildFieldInitializer(config: T.FieldInitializer.Config): T.Fiel
 	const _attributes = listStorage<NonNullable<T.FieldInitializer['_attributes']>>(
 		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
 	);
-	const _name = admitAliasContent<NonNullable<T.FieldInitializer['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _value = kindIdStorage<NonNullable<T.FieldInitializer['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -11562,9 +11318,9 @@ export function buildFieldInitializer(config: T.FieldInitializer.Config): T.Fiel
 	handle?.verifyStored?.(TSKindId.FieldInitializer as const, { _attributes, _name, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldInitializer as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 6, _value);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _value);
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializer.Bound;
 	});
@@ -11575,9 +11331,7 @@ function buildFieldInitializer$patch(source: object, config: T.FieldInitializer.
 	const _attributes = listStorage<NonNullable<T.FieldInitializer['_attributes']>>(
 		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
 	);
-	const _name = admitAliasContent<NonNullable<T.FieldInitializer['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _value = kindIdStorage<NonNullable<T.FieldInitializer['_value']>>(config.value);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -11588,7 +11342,7 @@ function buildFieldInitializer$patch(source: object, config: T.FieldInitializer.
 		const record = arena.copy(source, TSKindId.FieldInitializer as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializer.Bound;
 	});
@@ -11626,9 +11380,7 @@ function buildFieldInitializer$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.FieldInitializer['_name']>>(config.name, [
-				[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.FieldInitializer as const,
@@ -11683,7 +11435,7 @@ function withFieldInitializer(node: object, setter: string, args: readonly unkno
 				TSKindId.AttributeItem
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.FieldIdentifier | T.IntegerLiteral | T.FieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.IntegerLiteral>) =>
 				rebuilt(node, handle, () => buildFieldInitializer$set(node, 'name', { name: value }))
 			);
 		case 'value':
@@ -11705,7 +11457,7 @@ export function buildBaseFieldInitializer(value: Admit<T.Expression>): T.BaseFie
 	handle?.verifyStored?.(TSKindId.BaseFieldInitializer as const, { _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BaseFieldInitializer as const);
-		storeCell(arena, record, 2, 2, _value);
+		storeCell(arena, record, 2, _value);
 		const node = arena.view(record);
 		return node as unknown as T.BaseFieldInitializer.Bound;
 	});
@@ -11761,9 +11513,9 @@ export function buildIfExpression(config: T.IfExpression.Config): T.IfExpression
 	handle?.verifyStored?.(TSKindId.IfExpression as const, { _condition, _consequence, _alternative });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IfExpression as const);
-		storeCell(arena, record, 2, 2, _condition);
-		storeCell(arena, record, 3, 6, _consequence);
-		storeCell(arena, record, 4, 9, _alternative);
+		storeCell(arena, record, 2, _condition);
+		storeCell(arena, record, 3, _consequence);
+		storeCell(arena, record, 4, _alternative);
 		const node = arena.view(record);
 		return node as unknown as T.IfExpression.Bound;
 	});
@@ -11786,8 +11538,8 @@ function buildIfExpression$patch(source: object, config: T.IfExpression.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IfExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'consequence', _consequence));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'alternative', _alternative));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'consequence', _consequence));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'alternative', _alternative));
 		const node = arena.view(record);
 		return node as unknown as T.IfExpression.Bound;
 	});
@@ -11895,8 +11647,8 @@ export function buildLetCondition(config: T.LetCondition.Config): T.LetCondition
 	handle?.verifyStored?.(TSKindId.LetCondition as const, { _pattern, _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LetCondition as const);
-		storeCell(arena, record, 2, 2, _pattern);
-		storeCell(arena, record, 3, 6, _value);
+		storeCell(arena, record, 2, _pattern);
+		storeCell(arena, record, 3, _value);
 		const node = arena.view(record);
 		return node as unknown as T.LetCondition.Bound;
 	});
@@ -11913,7 +11665,7 @@ function buildLetCondition$patch(source: object, config: T.LetCondition.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LetCondition as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'pattern', _pattern));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.LetCondition.Bound;
 	});
@@ -11986,8 +11738,8 @@ export function buildLetChain(config: T.LetChain.Config): T.LetChain.Bound {
 	handle?.verifyStored?.(TSKindId.LetChain as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LetChain as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeList(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeList(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.LetChain.Bound;
 	});
@@ -12004,7 +11756,7 @@ function buildLetChain$patch(source: object, config: T.LetChain.Config): T.LetCh
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LetChain as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchList(arena, record, 3, 6, _right);
+		patchList(arena, record, 3, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.LetChain.Bound;
 	});
@@ -12070,7 +11822,7 @@ export function buildElseClause(value: Admit<T.Block | T.IfExpression>): T.ElseC
 	handle?.verifyStored?.(TSKindId.ElseClause as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ElseClause as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ElseClause.Bound;
 	});
@@ -12124,8 +11876,8 @@ export function buildMatchExpression(config: T.MatchExpression.Config): T.MatchE
 	handle?.verifyStored?.(TSKindId.MatchExpression as const, { _subject, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchExpression as const);
-		storeCell(arena, record, 2, 2, _subject);
-		storeCell(arena, record, 3, 6, _body);
+		storeCell(arena, record, 2, _subject);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MatchExpression.Bound;
 	});
@@ -12152,7 +11904,7 @@ function buildMatchExpression$patch(source: object, config: T.MatchExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MatchExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'subject', _subject));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MatchExpression.Bound;
 	});
@@ -12287,7 +12039,7 @@ function _buildMatchBlock(value?: Admit<T.MatchBlockArms>): T.MatchBlock.Bound {
 	handle?.verifyStored?.(TSKindId.MatchBlock as const, { _match_block_arms });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchBlock as const);
-		storeCell(arena, record, 2, 2, _match_block_arms);
+		storeCell(arena, record, 2, _match_block_arms);
 		const node = arena.view(record);
 		return node as unknown as T.MatchBlock.Bound;
 	});
@@ -12349,10 +12101,10 @@ export function buildLastMatchArm(
 	handle?.verifyStored?.(TSKindId.LastMatchArm as const, { _attributes, _match, _body, _trailing_comma });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LastMatchArm as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _match);
-		storeCell(arena, record, 4, 6, _body);
-		storeCell(arena, record, 5, 10, _trailing_comma);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _match);
+		storeCell(arena, record, 4, _body);
+		storeCell(arena, record, 5, _trailing_comma);
 		const node = arena.view(record);
 		return node as unknown as T.LastMatchArm.Bound;
 	});
@@ -12385,8 +12137,8 @@ function buildLastMatchArm$patch(
 		const record = arena.copy(source, TSKindId.LastMatchArm as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'match', _match));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 5, 10, carriedSlot(source, 'trailingComma', _trailing_comma));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'trailingComma', _trailing_comma));
 		const node = arena.view(record);
 		return node as unknown as T.LastMatchArm.Bound;
 	});
@@ -12553,8 +12305,8 @@ export function buildMatchPattern(config: T.MatchPattern.Config): T.MatchPattern
 	handle?.verifyStored?.(TSKindId.MatchPattern as const, { _pattern, _condition });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchPattern as const);
-		storeCell(arena, record, 2, 2, _pattern);
-		storeCell(arena, record, 3, 6, _condition);
+		storeCell(arena, record, 2, _pattern);
+		storeCell(arena, record, 3, _condition);
 		const node = arena.view(record);
 		return node as unknown as T.MatchPattern.Bound;
 	});
@@ -12571,7 +12323,7 @@ function buildMatchPattern$patch(source: object, config: T.MatchPattern.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MatchPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'pattern', _pattern));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'condition', _condition));
 		const node = arena.view(record);
 		return node as unknown as T.MatchPattern.Bound;
 	});
@@ -12649,9 +12401,9 @@ export function buildWhileExpression(config: T.WhileExpression.Config): T.WhileE
 	handle?.verifyStored?.(TSKindId.WhileExpression as const, { _label, _condition, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WhileExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _condition);
-		storeCell(arena, record, 4, 9, _body);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _condition);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.WhileExpression.Bound;
 	});
@@ -12670,8 +12422,8 @@ function buildWhileExpression$patch(source: object, config: T.WhileExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.WhileExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.WhileExpression.Bound;
 	});
@@ -12766,8 +12518,8 @@ export function buildLoopExpression(config: Partial<T.LoopExpression.Config> = {
 	handle?.verifyStored?.(TSKindId.LoopExpression as const, { _label, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LoopExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _body);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.LoopExpression.Bound;
 	});
@@ -12787,7 +12539,7 @@ function buildLoopExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LoopExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.LoopExpression.Bound;
 	});
@@ -12867,10 +12619,10 @@ export function buildForExpression(config: T.ForExpression.Config): T.ForExpress
 	handle?.verifyStored?.(TSKindId.ForExpression as const, { _label, _left, _right, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _left);
-		storeCell(arena, record, 4, 9, _right);
-		storeCell(arena, record, 5, 13, _body);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _left);
+		storeCell(arena, record, 4, _right);
+		storeCell(arena, record, 5, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ForExpression.Bound;
 	});
@@ -12890,9 +12642,9 @@ function buildForExpression$patch(source: object, config: T.ForExpression.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 4, 9, carriedSlot(source, 'right', _right));
-		patchCell(arena, record, 5, 13, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForExpression.Bound;
 	});
@@ -13039,7 +12791,7 @@ function _buildConstBlock(value?: Admit<T.Block>): T.ConstBlock.Bound {
 	handle?.verifyStored?.(TSKindId.ConstBlock as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ConstBlock as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ConstBlock.Bound;
 	});
@@ -13092,7 +12844,7 @@ export function buildClosureParameters(
 	handle?.verifyStored?.(TSKindId.ClosureParameters as const, { _parameters });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClosureParameters as const);
-		storeList(arena, record, 2, 2, _parameters);
+		storeList(arena, record, 2, _parameters);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureParameters.Bound;
 	});
@@ -13143,7 +12895,7 @@ export function buildLabel(value: Admit<T.Identifier>): T.Label.Bound {
 	handle?.verifyStored?.(TSKindId.Label as const, { _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Label as const);
-		storeCell(arena, record, 2, 2, _name);
+		storeCell(arena, record, 2, _name);
 		const node = arena.view(record);
 		return node as unknown as T.Label.Bound;
 	});
@@ -13189,8 +12941,8 @@ export function buildBreakExpression(config: Partial<T.BreakExpression.Config> =
 	handle?.verifyStored?.(TSKindId.BreakExpression as const, { _label, _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BreakExpression as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeCell(arena, record, 3, 5, _expression);
+		storeCell(arena, record, 2, _label);
+		storeCell(arena, record, 3, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.BreakExpression.Bound;
 	});
@@ -13210,7 +12962,7 @@ function buildBreakExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BreakExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.BreakExpression.Bound;
 	});
@@ -13280,7 +13032,7 @@ export function buildContinueExpression(value?: Admit<T.Label>): T.ContinueExpre
 	handle?.verifyStored?.(TSKindId.ContinueExpression as const, { _label });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ContinueExpression as const);
-		storeCell(arena, record, 2, 2, _label);
+		storeCell(arena, record, 2, _label);
 		const node = arena.view(record);
 		return node as unknown as T.ContinueExpression.Bound;
 	});
@@ -13324,8 +13076,8 @@ export function buildIndexExpression(config: T.IndexExpression.Config): T.IndexE
 	handle?.verifyStored?.(TSKindId.IndexExpression as const, { _object, _index });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IndexExpression as const);
-		storeCell(arena, record, 2, 2, _object);
-		storeCell(arena, record, 3, 6, _index);
+		storeCell(arena, record, 2, _object);
+		storeCell(arena, record, 3, _index);
 		const node = arena.view(record);
 		return node as unknown as T.IndexExpression.Bound;
 	});
@@ -13342,7 +13094,7 @@ function buildIndexExpression$patch(source: object, config: T.IndexExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IndexExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'index', _index));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'index', _index));
 		const node = arena.view(record);
 		return node as unknown as T.IndexExpression.Bound;
 	});
@@ -13412,7 +13164,7 @@ export function buildAwaitExpression(value: Admit<T.Expression>): T.AwaitExpress
 	handle?.verifyStored?.(TSKindId.AwaitExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AwaitExpression as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.AwaitExpression.Bound;
 	});
@@ -13451,17 +13203,15 @@ export function buildFieldExpression<
 export function buildFieldExpression(config: T.FieldExpression.Config): T.FieldExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldExpression, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldExpression['_object']>>(config.object);
-	const _property = admitAliasContent<NonNullable<T.FieldExpression['_property']>>(config.property, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_expression', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FieldExpression as const, { _object, _property });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldExpression as const);
-		storeCell(arena, record, 2, 2, _object);
-		storeCell(arena, record, 3, 6, _property);
+		storeCell(arena, record, 2, _object);
+		storeCell(arena, record, 3, _property);
 		const node = arena.view(record);
 		return node as unknown as T.FieldExpression.Bound;
 	});
@@ -13470,9 +13220,7 @@ export function buildFieldExpression(config: T.FieldExpression.Config): T.FieldE
 function buildFieldExpression$patch(source: object, config: T.FieldExpression.Config): T.FieldExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.FieldExpression, [config]);
 	const _object = kindIdStorage<NonNullable<T.FieldExpression['_object']>>(config.object);
-	const _property = admitAliasContent<NonNullable<T.FieldExpression['_property']>>(config.property, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _property = config.property;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_expression', { object: _object, property: _property });
 	const arena = engineArenaOf(handle);
@@ -13480,7 +13228,7 @@ function buildFieldExpression$patch(source: object, config: T.FieldExpression.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FieldExpression as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'property', _property));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'property', _property));
 		const node = arena.view(record);
 		return node as unknown as T.FieldExpression.Bound;
 	});
@@ -13512,9 +13260,7 @@ function buildFieldExpression$set(
 		}
 		case 'property': {
 			const config = input;
-			const _property = admitAliasContent<NonNullable<T.FieldExpression['_property']>>(config.property, [
-				[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-			]);
+			const _property = config.property;
 			return setSlot(
 				source,
 				TSKindId.FieldExpression as const,
@@ -13534,7 +13280,7 @@ function withFieldExpression(node: object, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildFieldExpression$set(node, 'object', { object: value }))
 			);
 		case 'property':
-			return applySetter(args, (value: Admit<T.FieldIdentifier | T.IntegerLiteral | T.FieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.IntegerLiteral>) =>
 				rebuilt(node, handle, () => buildFieldExpression$set(node, 'property', { property: value }))
 			);
 	}
@@ -13593,7 +13339,7 @@ function _buildUnsafeBlock(value?: Admit<T.Block>): T.UnsafeBlock.Bound {
 	handle?.verifyStored?.(TSKindId.UnsafeBlock as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UnsafeBlock as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.UnsafeBlock.Bound;
 	});
@@ -13637,7 +13383,7 @@ export function buildAsyncBlock(config: Partial<T.AsyncBlock.Config> = {}): T.As
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AsyncBlock as const);
 		if (_move) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _body);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.AsyncBlock.Bound;
 	});
@@ -13727,7 +13473,7 @@ export function buildGenBlock(config: Partial<T.GenBlock.Config> = {}): T.GenBlo
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenBlock as const);
 		if (_move) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _body);
+		storeCell(arena, record, 3, _body);
 		const node = arena.view(record);
 		return node as unknown as T.GenBlock.Bound;
 	});
@@ -13839,7 +13585,7 @@ function _buildTryBlock(value?: Admit<T.Block>): T.TryBlock.Bound {
 	handle?.verifyStored?.(TSKindId.TryBlock as const, { _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TryBlock as const);
-		storeCell(arena, record, 2, 2, _body);
+		storeCell(arena, record, 2, _body);
 		const node = arena.view(record);
 		return node as unknown as T.TryBlock.Bound;
 	});
@@ -13896,9 +13642,9 @@ export function buildBlock(config: Partial<T.Block.Config> = {}): T.Block.Bound 
 	handle?.verifyStored?.(TSKindId.Block as const, { _label, _statements, _trailing_expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Block as const);
-		storeCell(arena, record, 2, 2, _label);
-		storeList(arena, record, 3, 5, _statements);
-		storeCell(arena, record, 4, 6, _trailing_expression);
+		storeCell(arena, record, 2, _label);
+		storeList(arena, record, 3, _statements);
+		storeCell(arena, record, 4, _trailing_expression);
 		const node = arena.view(record);
 		return node as unknown as T.Block.Bound;
 	});
@@ -13921,8 +13667,8 @@ function buildBlock$patch(source: object, config: Partial<T.Block.Config> = {}):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Block as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchList(arena, record, 3, 5, _statements);
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'trailingExpression', _trailing_expression));
+		patchList(arena, record, 3, 3, _statements);
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'trailingExpression', _trailing_expression));
 		const node = arena.view(record);
 		return node as unknown as T.Block.Bound;
 	});
@@ -14025,8 +13771,8 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 	handle?.verifyStored?.(TSKindId.GenericPattern as const, { _name, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.GenericPattern as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _type_arguments);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _type_arguments);
 		const node = arena.view(record);
 		return node as unknown as T.GenericPattern.Bound;
 	});
@@ -14048,7 +13794,7 @@ function buildGenericPattern$patch(source: object, config: T.GenericPattern.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericPattern.Bound;
 	});
@@ -14196,7 +13942,7 @@ function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePatte
 	handle?.verifyStored?.(TSKindId.TuplePattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TuplePattern as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TuplePattern.Bound;
 	});
@@ -14300,7 +14046,7 @@ function _buildSlicePattern(value?: Admit<T.Patterns>): T.SlicePattern.Bound {
 	handle?.verifyStored?.(TSKindId.SlicePattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SlicePattern as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.SlicePattern.Bound;
 	});
@@ -14378,8 +14124,8 @@ export function buildTupleStructPattern(config: T.TupleStructPattern.Config): T.
 	handle?.verifyStored?.(TSKindId.TupleStructPattern as const, { _type, _fields });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleStructPattern as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _fields);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _fields);
 		const node = arena.view(record);
 		return node as unknown as T.TupleStructPattern.Bound;
 	});
@@ -14404,7 +14150,7 @@ function buildTupleStructPattern$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TupleStructPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'fields', _fields));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fields', _fields));
 		const node = arena.view(record);
 		return node as unknown as T.TupleStructPattern.Bound;
 	});
@@ -14500,9 +14246,7 @@ export function buildStructPattern<
 >(config: RefusingConfig<T.StructPattern.Config, { type: TypeSlot; fields: FieldsSlot }>): T.StructPattern.Bound;
 export function buildStructPattern(config: T.StructPattern.Config): T.StructPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.StructPattern, [config]);
-	const _type = admitAliasContent<NonNullable<T.StructPattern['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _fields = wrapHoisted(
 		config.fields,
 		(v: readonly never[]) =>
@@ -14517,8 +14261,8 @@ export function buildStructPattern(config: T.StructPattern.Config): T.StructPatt
 	handle?.verifyStored?.(TSKindId.StructPattern as const, { _type, _fields });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructPattern as const);
-		storeCell(arena, record, 2, 2, _type);
-		storeCell(arena, record, 3, 5, _fields);
+		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 3, _fields);
 		const node = arena.view(record);
 		return node as unknown as T.StructPattern.Bound;
 	});
@@ -14526,9 +14270,7 @@ export function buildStructPattern(config: T.StructPattern.Config): T.StructPatt
 
 function buildStructPattern$patch(source: object, config: T.StructPattern.Config): T.StructPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.StructPattern, [config]);
-	const _type = admitAliasContent<NonNullable<T.StructPattern['_type']>>(config.type, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _type = config.type;
 	const _fields = wrapHoisted(
 		config.fields,
 		(v: readonly never[]) =>
@@ -14544,7 +14286,7 @@ function buildStructPattern$patch(source: object, config: T.StructPattern.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'fields', _fields));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fields', _fields));
 		const node = arena.view(record);
 		return node as unknown as T.StructPattern.Bound;
 	});
@@ -14564,9 +14306,7 @@ function buildStructPattern$set(
 	switch (slot) {
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.StructPattern['_type']>>(config.type, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.StructPattern as const,
@@ -14601,7 +14341,7 @@ function withStructPattern(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildStructPattern$set(node, 'type', { type: value }))
 			);
 		case 'fields':
@@ -14649,7 +14389,7 @@ export function buildMutPattern(value: Admit<T.Pattern>): T.MutPattern.Bound {
 	handle?.verifyStored?.(TSKindId.MutPattern as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MutPattern as const);
-		storeCell(arena, record, 2, 2, _pattern);
+		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.MutPattern.Bound;
 	});
@@ -14688,7 +14428,7 @@ export function buildRefPattern(value: Admit<T.Pattern>): T.RefPattern.Bound {
 	handle?.verifyStored?.(TSKindId.RefPattern as const, { _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RefPattern as const);
-		storeCell(arena, record, 2, 2, _pattern);
+		storeCell(arena, record, 2, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.RefPattern.Bound;
 	});
@@ -14732,8 +14472,8 @@ export function buildCapturedPattern(config: T.CapturedPattern.Config): T.Captur
 	handle?.verifyStored?.(TSKindId.CapturedPattern as const, { _name, _pattern });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CapturedPattern as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _pattern);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.CapturedPattern.Bound;
 	});
@@ -14750,7 +14490,7 @@ function buildCapturedPattern$patch(source: object, config: T.CapturedPattern.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CapturedPattern as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.CapturedPattern.Bound;
 	});
@@ -14823,7 +14563,7 @@ export function buildReferencePattern(config: T.ReferencePattern.Config): T.Refe
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferencePattern as const);
 		if (_exclusive) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _pattern);
+		storeCell(arena, record, 3, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.ReferencePattern.Bound;
 	});
@@ -14910,7 +14650,7 @@ export function buildNegativeLiteral(value: Admit<T.IntegerLiteral | T.FloatLite
 	handle?.verifyStored?.(TSKindId.NegativeLiteral as const, { _value });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.NegativeLiteral as const);
-		storeCell(arena, record, 2, 2, _value);
+		storeCell(arena, record, 2, _value);
 		const node = arena.view(record);
 		return node as unknown as T.NegativeLiteral.Bound;
 	});
@@ -14959,8 +14699,8 @@ export function buildStringLiteral(config: T.StringLiteral.Config): T.StringLite
 	handle?.verifyStored?.(TSKindId.StringLiteral as const, { _string_open, _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StringLiteral as const);
-		storeCell(arena, record, 2, 2, _string_open);
-		storeList(arena, record, 3, 5, _elements);
+		storeCell(arena, record, 2, _string_open);
+		storeList(arena, record, 3, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.StringLiteral.Bound;
 	});
@@ -14977,7 +14717,7 @@ function buildStringLiteral$patch(source: object, config: T.StringLiteral.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StringLiteral as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'stringOpen', _string_open));
-		patchList(arena, record, 3, 5, _elements);
+		patchList(arena, record, 3, 3, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.StringLiteral.Bound;
 	});
@@ -15072,9 +14812,9 @@ export function buildRawStringLiteral(config: T.RawStringLiteral.Config): T.RawS
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringLiteral as const);
-		storeCell(arena, record, 2, 2, _raw_string_literal_start);
-		storeCell(arena, record, 3, 5, _string_content);
-		storeCell(arena, record, 4, 8, _raw_string_literal_end);
+		storeCell(arena, record, 2, _raw_string_literal_start);
+		storeCell(arena, record, 3, _string_content);
+		storeCell(arena, record, 4, _raw_string_literal_end);
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteral.Bound;
 	});
@@ -15101,8 +14841,8 @@ function buildRawStringLiteral$patch(source: object, config: T.RawStringLiteral.
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RawStringLiteral as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'rawStringLiteralStart', _raw_string_literal_start));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'stringContent', _string_content));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'rawStringLiteralEnd', _raw_string_literal_end));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'stringContent', _string_content));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'rawStringLiteralEnd', _raw_string_literal_end));
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteral.Bound;
 	});
@@ -15217,7 +14957,7 @@ export function buildLineComment(
 	handle?.verifyStored?.(TSKindId.LineComment as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LineComment as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.LineComment.Bound;
 	});
@@ -15270,7 +15010,7 @@ export function buildBlockComment(
 	handle?.verifyStored?.(TSKindId.BlockComment as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BlockComment as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildBlockComment, [_content]);
 		return node as unknown as T.BlockComment.Bound;
@@ -15307,29 +15047,38 @@ function withBlockComment(node: object, setter: string, args: readonly unknown[]
 	throw new Error(`block_comment has no $with.${setter}`);
 }
 
-export function buildIdentifier(text: string): T.Identifier.Bound {
+export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`identifier: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafIdentifier, text) as unknown as T.Identifier.Bound;
+	return leafLiteral(TSKindId.Identifier as const, text, O.objectIdentifier$view) as unknown as LeafLiteral<
+		T.Identifier.Bound['$type']
+	>;
 }
 
-function leafIdentifier(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafIdentifier(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -15355,7 +15104,7 @@ export function buildShebang(input: string, affix: boolean = true): T.Shebang.Bo
 	handle?.verifyStored?.(TSKindId.Shebang as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Shebang as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.Shebang.Bound;
 	});
@@ -15416,7 +15165,7 @@ export function buildMetavariable(input: string, affix: boolean = true): T.Metav
 	handle?.verifyStored?.(TSKindId.Metavariable as const, { _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Metavariable as const);
-		storeCell(arena, record, 2, 2, _name);
+		storeCell(arena, record, 2, _name);
 		const node = arena.view(record);
 		return node as unknown as T.Metavariable.Bound;
 	});
@@ -15485,7 +15234,7 @@ function _buildMacroRules(
 	handle?.verifyStored?.(TSKindId.MacroRules as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroRules as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.MacroRules.Bound;
@@ -15619,7 +15368,7 @@ function _buildEnumVariantListElements(
 	handle?.verifyStored?.(TSKindId.EnumVariantListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumVariantListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.EnumVariantListElements.Bound;
@@ -15785,7 +15534,7 @@ function _buildFieldDeclarationListElements(
 	handle?.verifyStored?.(TSKindId.FieldDeclarationListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldDeclarationListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.FieldDeclarationListElements.Bound;
@@ -15905,19 +15654,16 @@ function withFieldDeclarationListElements(node: object, setter: string, args: re
 }
 
 export function buildOrderedFieldDeclarationListElements<
-	A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>
+	A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildOrderedFieldDeclarationListElements>;
 export function buildOrderedFieldDeclarationListElements<
-	A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>
+	A extends NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildOrderedFieldDeclarationListElements>;
 export function buildOrderedFieldDeclarationListElements(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
-		| Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>
-	)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.AttributedOrderedField | T.Type>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -15927,12 +15673,12 @@ export function buildOrderedFieldDeclarationListElements(
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>
+		Admit<T.AttributedOrderedField | T.Type>
 	>;
 	return _buildOrderedFieldDeclarationListElements(elements, options);
 }
 function _buildOrderedFieldDeclarationListElements(
-	elements: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.OrderedFieldDeclarationListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.OrderedFieldDeclarationListElements, elements);
@@ -15951,7 +15697,7 @@ function _buildOrderedFieldDeclarationListElements(
 	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrderedFieldDeclarationListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.OrderedFieldDeclarationListElements.Bound;
@@ -15960,7 +15706,7 @@ function _buildOrderedFieldDeclarationListElements(
 
 function _buildOrderedFieldDeclarationListElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.OrderedFieldDeclarationListElements.Bound {
 	currentHandle()?.admit?.(TSKindId.OrderedFieldDeclarationListElements, elements);
@@ -15988,7 +15734,7 @@ function _buildOrderedFieldDeclarationListElements$patch(
 function _buildOrderedFieldDeclarationListElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>]
+		| ['items', NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.OrderedFieldDeclarationListElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -16003,7 +15749,7 @@ function _buildOrderedFieldDeclarationListElements$set(
 			case 'delimiter':
 				return _buildOrderedFieldDeclarationListElements$patch(
 					source,
-					inputs.elements as NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>,
+					inputs.elements as NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>,
 					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
 				);
 		}
@@ -16057,7 +15803,7 @@ function withOrderedFieldDeclarationListElements(node: object, setter: string, a
 							make: buildAttributedOrderedField,
 							wrapper: { kind: TSKindId.AttributedOrderedField, content: 'type' }
 						},
-						(...vs: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type | T.TypeIdentifier.Types>>) =>
+						(...vs: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>) =>
 							_buildOrderedFieldDeclarationListElements$set(node, 'items', vs)
 					)
 				)
@@ -16103,7 +15849,7 @@ function _buildWherePredicates(
 	handle?.verifyStored?.(TSKindId.WherePredicates as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WherePredicates as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.WherePredicates.Bound;
@@ -16248,7 +15994,7 @@ function _buildTypeParametersElements(
 	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParametersElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParametersElements.Bound;
@@ -16482,7 +16228,7 @@ function _buildUseClauses(
 	handle?.verifyStored?.(TSKindId.UseClauses as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseClauses as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.UseClauses.Bound;
@@ -16635,16 +16381,12 @@ function withUseClauses(node: object, setter: string, args: readonly unknown[]):
 
 export function buildParametersElements<
 	A extends NonEmptyArray<
-		Admit<
-			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type | T.TypeIdentifier.Types
-		>
+		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildParametersElements>;
 export function buildParametersElements<
 	A extends NonEmptyArray<
-		Admit<
-			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type | T.TypeIdentifier.Types
-		>
+		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
@@ -16653,14 +16395,7 @@ export function buildParametersElements<
 export function buildParametersElements(
 	...args: (
 		| { delimiter?: Delimiter.None | Delimiter.Trailing }
-		| Admit<
-				| T.AttributedParameter
-				| T.Parameter
-				| T.VariadicParameter
-				| TSKindId.Underscore
-				| T.Type
-				| T.TypeIdentifier.Types
-		  >
+		| Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	)[]
 ) {
 	const _optsFirst =
@@ -16671,17 +16406,13 @@ export function buildParametersElements(
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<
-			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type | T.TypeIdentifier.Types
-		>
+		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>;
 	return _buildParametersElements(elements, options);
 }
 function _buildParametersElements(
 	elements: NonEmptyArray<
-		Admit<
-			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type | T.TypeIdentifier.Types
-		>
+		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParametersElements.Bound {
@@ -16701,7 +16432,7 @@ function _buildParametersElements(
 	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParametersElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ParametersElements.Bound;
@@ -16711,9 +16442,7 @@ function _buildParametersElements(
 function _buildParametersElements$patch(
 	source: object,
 	elements: NonEmptyArray<
-		Admit<
-			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type | T.TypeIdentifier.Types
-		>
+		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ParametersElements.Bound {
@@ -16744,16 +16473,7 @@ function _buildParametersElements$set(
 	...[slot, input]:
 		| [
 				'items',
-				NonEmptyArray<
-					Admit<
-						| T.AttributedParameter
-						| T.Parameter
-						| T.VariadicParameter
-						| TSKindId.Underscore
-						| T.Type
-						| T.TypeIdentifier.Types
-					>
-				>
+				NonEmptyArray<Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>>
 		  ]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.ParametersElements.Bound {
@@ -16770,14 +16490,7 @@ function _buildParametersElements$set(
 				return _buildParametersElements$patch(
 					source,
 					inputs.elements as NonEmptyArray<
-						Admit<
-							| T.AttributedParameter
-							| T.Parameter
-							| T.VariadicParameter
-							| TSKindId.Underscore
-							| T.Type
-							| T.TypeIdentifier.Types
-						>
+						Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 					>,
 					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
 				);
@@ -16834,14 +16547,7 @@ function withParametersElements(node: object, setter: string, args: readonly unk
 						},
 						(
 							...vs: NonEmptyArray<
-								Admit<
-									| T.AttributedParameter
-									| T.Parameter
-									| T.VariadicParameter
-									| TSKindId.Underscore
-									| T.Type
-									| T.TypeIdentifier.Types
-								>
+								Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 							>
 						) => _buildParametersElements$set(node, 'items', vs)
 					)
@@ -16886,7 +16592,7 @@ function _buildLifetimes(
 	handle?.verifyStored?.(TSKindId.Lifetimes as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Lifetimes as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.Lifetimes.Bound;
@@ -16978,16 +16684,14 @@ function withLifetimes(node: object, setter: string, args: readonly unknown[]): 
 	throw new Error(`lifetimes has no $with.${setter}`);
 }
 
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypes>;
-export function buildTypes<A extends NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>>(
+export function buildTypes<A extends NonEmptyArray<Admit<T.Type>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildTypes>;
-export function buildTypes(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type | T.TypeIdentifier.Types>)[]
-) {
+export function buildTypes(...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Type>)[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
@@ -16995,19 +16699,15 @@ export function buildTypes(
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.Type | T.TypeIdentifier.Types>
-	>;
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Type>>;
 	return _buildTypes(elements, options);
 }
 function _buildTypes(
-	elements: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.Type>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = admitAliasContent<NonEmptyArray<T.Type>>(elements, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _item = elements;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -17015,7 +16715,7 @@ function _buildTypes(
 	handle?.verifyStored?.(TSKindId.Types as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Types as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.Types.Bound;
@@ -17024,13 +16724,11 @@ function _buildTypes(
 
 function _buildTypes$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.Type>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.Types.Bound {
 	currentHandle()?.admit?.(TSKindId.Types, elements);
-	const _item = admitAliasContent<NonEmptyArray<T.Type>>(elements, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _item = elements;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
@@ -17047,7 +16745,7 @@ function _buildTypes$patch(
 function _buildTypes$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>]
+		| ['items', NonEmptyArray<Admit<T.Type>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.Types.Bound {
 	if (!patchesByCopy(source)) {
@@ -17056,7 +16754,7 @@ function _buildTypes$set(
 			case 'items':
 				return _buildTypes$patch(source, input, inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing });
 			case 'delimiter':
-				return _buildTypes$patch(source, inputs.elements as NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>, {
+				return _buildTypes$patch(source, inputs.elements as NonEmptyArray<Admit<T.Type>>, {
 					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
 					...input
 				});
@@ -17065,9 +16763,7 @@ function _buildTypes$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = admitAliasContent<NonEmptyArray<T.Type>>(elements, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _item = elements;
 			return setSlot(source, TSKindId.Types as const, 'types', 0, 'items', _item) as unknown as T.Types.Bound;
 		}
 		case 'delimiter': {
@@ -17089,7 +16785,7 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Type>>) =>
 				rebuilt(node, handle, () => _buildTypes$set(node, 'items', vs))
 			);
 		case 'delimiter':
@@ -17100,20 +16796,15 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 	throw new Error(`types has no $with.${setter}`);
 }
 
-export function buildUseBoundsElements<
-	A extends NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>
->(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildUseBoundsElements>;
-export function buildUseBoundsElements<
-	A extends NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>
->(
+export function buildUseBoundsElements<A extends NonEmptyArray<Admit<T.Lifetime | T.Identifier>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildUseBoundsElements>;
+export function buildUseBoundsElements<A extends NonEmptyArray<Admit<T.Lifetime | T.Identifier>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildUseBoundsElements>;
 export function buildUseBoundsElements(
-	...args: (
-		| { delimiter?: Delimiter.None | Delimiter.Trailing }
-		| Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>
-	)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Lifetime | T.Identifier>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -17122,19 +16813,15 @@ export function buildUseBoundsElements(
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>
-	>;
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Lifetime | T.Identifier>>;
 	return _buildUseBoundsElements(elements, options);
 }
 function _buildUseBoundsElements(
-	elements: NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.Lifetime | T.Identifier>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.UseBoundsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.UseBoundsElements, elements);
-	const _item = admitAliasContent<NonEmptyArray<T.Lifetime | T.TypeIdentifier>>(elements, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _item = elements;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_bounds_elements', { items: _item });
@@ -17142,7 +16829,7 @@ function _buildUseBoundsElements(
 	handle?.verifyStored?.(TSKindId.UseBoundsElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseBoundsElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.UseBoundsElements.Bound;
@@ -17151,13 +16838,11 @@ function _buildUseBoundsElements(
 
 function _buildUseBoundsElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>,
+	elements: NonEmptyArray<Admit<T.Lifetime | T.Identifier>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.UseBoundsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.UseBoundsElements, elements);
-	const _item = admitAliasContent<NonEmptyArray<T.Lifetime | T.TypeIdentifier>>(elements, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _item = elements;
 	const _delimiter = options.delimiter;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_bounds_elements', { items: _item });
@@ -17174,7 +16859,7 @@ function _buildUseBoundsElements$patch(
 function _buildUseBoundsElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>]
+		| ['items', NonEmptyArray<Admit<T.Lifetime | T.Identifier>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.UseBoundsElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -17189,7 +16874,7 @@ function _buildUseBoundsElements$set(
 			case 'delimiter':
 				return _buildUseBoundsElements$patch(
 					source,
-					inputs.elements as NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>,
+					inputs.elements as NonEmptyArray<Admit<T.Lifetime | T.Identifier>>,
 					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
 				);
 		}
@@ -17197,9 +16882,7 @@ function _buildUseBoundsElements$set(
 	switch (slot) {
 		case 'items': {
 			const elements = input;
-			const _item = admitAliasContent<NonEmptyArray<T.Lifetime | T.TypeIdentifier>>(elements, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _item = elements;
 			return setSlot(
 				source,
 				TSKindId.UseBoundsElements as const,
@@ -17228,7 +16911,7 @@ function withUseBoundsElements(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Lifetime | T.TypeIdentifier | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Lifetime | T.Identifier>>) =>
 				rebuilt(node, handle, () => _buildUseBoundsElements$set(node, 'items', vs))
 			);
 		case 'delimiter':
@@ -17240,14 +16923,10 @@ function withUseBoundsElements(node: object, setter: string, args: readonly unkn
 }
 
 export function buildTypeArgumentsElements<
-	A extends NonEmptyArray<
-		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
-	>
+	A extends NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildTypeArgumentsElements>;
 export function buildTypeArgumentsElements<
-	A extends NonEmptyArray<
-		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
-	>
+	A extends NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
@@ -17255,7 +16934,7 @@ export function buildTypeArgumentsElements<
 export function buildTypeArgumentsElements(
 	...args: (
 		| { delimiter?: Delimiter.None | Delimiter.Trailing }
-		| Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
+		| Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>
 	)[]
 ) {
 	const _optsFirst =
@@ -17266,14 +16945,12 @@ export function buildTypeArgumentsElements(
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
+		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>
 	>;
 	return _buildTypeArgumentsElements(elements, options);
 }
 function _buildTypeArgumentsElements(
-	elements: NonEmptyArray<
-		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
-	>,
+	elements: NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeArgumentsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgumentsElements, elements);
@@ -17292,7 +16969,7 @@ function _buildTypeArgumentsElements(
 	handle?.verifyStored?.(TSKindId.TypeArgumentsElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArgumentsElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TypeArgumentsElements.Bound;
@@ -17301,9 +16978,7 @@ function _buildTypeArgumentsElements(
 
 function _buildTypeArgumentsElements$patch(
 	source: object,
-	elements: NonEmptyArray<
-		Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
-	>,
+	elements: NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.TypeArgumentsElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgumentsElements, elements);
@@ -17331,12 +17006,7 @@ function _buildTypeArgumentsElements$patch(
 function _buildTypeArgumentsElements$set(
 	source: object,
 	...[slot, input]:
-		| [
-				'items',
-				NonEmptyArray<
-					Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
-				>
-		  ]
+		| ['items', NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.TypeArgumentsElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -17352,7 +17022,7 @@ function _buildTypeArgumentsElements$set(
 				return _buildTypeArgumentsElements$patch(
 					source,
 					inputs.elements as NonEmptyArray<
-						Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types>
+						Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>
 					>,
 					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
 				);
@@ -17407,13 +17077,8 @@ function withTypeArgumentsElements(node: object, setter: string, args: readonly 
 							make: buildTypeArgument,
 							wrapper: { kind: TSKindId.TypeArgument, content: 'content' }
 						},
-						(
-							...vs: NonEmptyArray<
-								Admit<
-									T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block | T.TypeIdentifier.Types
-								>
-							>
-						) => _buildTypeArgumentsElements$set(node, 'items', vs)
+						(...vs: NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>) =>
+							_buildTypeArgumentsElements$set(node, 'items', vs)
 					)
 				)
 			);
@@ -17462,7 +17127,7 @@ function _buildArgumentsElements(
 	handle?.verifyStored?.(TSKindId.ArgumentsElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArgumentsElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ArgumentsElements.Bound;
@@ -17617,7 +17282,7 @@ function _buildFieldInitializerListElements(
 	handle?.verifyStored?.(TSKindId.FieldInitializerListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldInitializerListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.FieldInitializerListElements.Bound;
@@ -17749,7 +17414,7 @@ function _buildTuplePatternElements(
 	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TuplePatternElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TuplePatternElements.Bound;
@@ -17873,7 +17538,7 @@ function _buildPatterns(
 	handle?.verifyStored?.(TSKindId.Patterns as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Patterns as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.Patterns.Bound;
@@ -17998,7 +17663,7 @@ function _buildStructPatternElements(
 	handle?.verifyStored?.(TSKindId.StructPatternElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructPatternElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.StructPatternElements.Bound;
@@ -18113,7 +17778,7 @@ export function buildUseWildcardGroup(
 	handle?.verifyStored?.(TSKindId.UseWildcardGroup as const, { _path });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseWildcardGroup as const);
-		storeCell(arena, record, 2, 2, _path);
+		storeCell(arena, record, 2, _path);
 		const node = arena.view(record);
 		return node as unknown as T.UseWildcardGroup.Bound;
 	});
@@ -18165,62 +17830,81 @@ function withUseWildcardGroup(node: object, setter: string, args: readonly unkno
 	throw new Error(`use_wildcard_group has no $with.${setter}`);
 }
 
-export function buildTokenRepetitionPatternText(text: string): T.TokenRepetitionPatternText.Bound {
+export function buildTokenRepetitionPatternText(
+	text: string
+): LeafLiteral<T.TokenRepetitionPatternText.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`token_repetition_pattern_text: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`token_repetition_pattern_text: text must be non-empty`);
 	if (!_leafRe_buildTokenRepetitionPatternText.test(text))
 		throw new Error(`token_repetition_pattern_text: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(
-		leafTokenRepetitionPatternText,
-		text
-	) as unknown as T.TokenRepetitionPatternText.Bound;
+	return leafLiteral(
+		TSKindId.TokenRepetitionPatternText as const,
+		text,
+		O.objectTokenRepetitionPatternText$view
+	) as unknown as LeafLiteral<T.TokenRepetitionPatternText.Bound['$type']>;
 }
 
-function leafTokenRepetitionPatternText(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafTokenRepetitionPatternText(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.TokenRepetitionPatternText as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildStringOpen(text: string): T.StringOpen.Bound {
+export function buildStringOpen(text: string): LeafLiteral<T.StringOpen.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`string_open: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`string_open: text must be non-empty`);
 	if (!_leafRe_buildStringOpen.test(text))
 		throw new Error(`string_open: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafStringOpen, text) as unknown as T.StringOpen.Bound;
+	return leafLiteral(TSKindId.StringOpen as const, text, O.objectStringOpen$view) as unknown as LeafLiteral<
+		T.StringOpen.Bound['$type']
+	>;
 }
 
-function leafStringOpen(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafStringOpen(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.StringOpen as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -18246,8 +17930,8 @@ export function buildAttributedElement(config: T.AttributedElement.Config): T.At
 	handle?.verifyStored?.(TSKindId.AttributedElement as const, { _attributes, _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedElement as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _expression);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedElement.Bound;
 	});
@@ -18393,7 +18077,7 @@ function _buildArrayExpressionListElements(
 	handle?.verifyStored?.(TSKindId.ArrayExpressionListElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayExpressionListElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionListElements.Bound;
@@ -18525,7 +18209,7 @@ function _buildTupleExpressionElements(
 	handle?.verifyStored?.(TSKindId.TupleExpressionElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleExpressionElements as const);
-		storeList(arena, record, 2, 2, _item);
+		storeList(arena, record, 2, _item);
 		storeListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TupleExpressionElements.Bound;
@@ -18617,8 +18301,8 @@ export function buildIntegerLiteralDecimal(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralDecimal as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralDecimal as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralDecimal.Bound;
 	});
@@ -18769,8 +18453,8 @@ export function buildIntegerLiteralHex(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralHex as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralHex as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralHex.Bound;
 	});
@@ -18916,8 +18600,8 @@ export function buildIntegerLiteralBinary(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralBinary as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralBinary as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralBinary.Bound;
 	});
@@ -19068,8 +18752,8 @@ export function buildIntegerLiteralOctal(
 	handle?.verifyStored?.(TSKindId.IntegerLiteralOctal as const, { _content, _suffix });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.IntegerLiteralOctal as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 4, _suffix);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _suffix);
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralOctal.Bound;
 	});
@@ -19202,7 +18886,7 @@ export function buildCharLiteralPlain(config: T.CharLiteralPlain.Config): T.Char
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralPlain as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralPlain.Bound;
 	});
@@ -19286,29 +18970,38 @@ function withCharLiteralPlain(node: object, setter: string, args: readonly unkno
 	throw new Error(`char_literal_plain has no $with.${setter}`);
 }
 
-export function buildCharLiteralEmpty(text: string): T.CharLiteralEmpty.Bound {
+export function buildCharLiteralEmpty(text: string): LeafLiteral<T.CharLiteralEmpty.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`char_literal_empty: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`char_literal_empty: text must be non-empty`);
 	if (!_leafRe_buildCharLiteralEmpty.test(text))
 		throw new Error(`char_literal_empty: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafCharLiteralEmpty, text) as unknown as T.CharLiteralEmpty.Bound;
+	return leafLiteral(TSKindId.CharLiteralEmpty as const, text, O.objectCharLiteralEmpty$view) as unknown as LeafLiteral<
+		T.CharLiteralEmpty.Bound['$type']
+	>;
 }
 
-function leafCharLiteralEmpty(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafCharLiteralEmpty(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.CharLiteralEmpty as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -19335,7 +19028,7 @@ export function buildCharLiteralEscapedSimple(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedSimple as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedSimple.Bound;
 	});
@@ -19452,7 +19145,7 @@ export function buildCharLiteralEscapedUnicodeFixed(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedUnicodeFixed as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedUnicodeFixed.Bound;
 	});
@@ -19576,7 +19269,7 @@ export function buildCharLiteralEscapedUnicodeBraced(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedUnicodeBraced as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedUnicodeBraced.Bound;
 	});
@@ -19693,7 +19386,7 @@ export function buildCharLiteralEscapedHex(config: T.CharLiteralEscapedHex.Confi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.CharLiteralEscapedHex as const);
 		if (_byte) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _content);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.CharLiteralEscapedHex.Bound;
 	});
@@ -19805,7 +19498,7 @@ export function buildEscapeSequenceSimple(input: string, affix: boolean = true):
 	handle?.verifyStored?.(TSKindId.EscapeSequenceSimple as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceSimple as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceSimple.Bound;
 	});
@@ -19872,7 +19565,7 @@ export function buildEscapeSequenceUnicodeFixed(
 	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeFixed as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceUnicodeFixed as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceUnicodeFixed.Bound;
 	});
@@ -19942,7 +19635,7 @@ export function buildEscapeSequenceUnicodeBraced(
 	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeBraced as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceUnicodeBraced as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceUnicodeBraced.Bound;
 	});
@@ -20006,7 +19699,7 @@ export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.
 	handle?.verifyStored?.(TSKindId.EscapeSequenceHex as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EscapeSequenceHex as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequenceHex.Bound;
 	});
@@ -20062,8 +19755,8 @@ export function buildAttributeInput(config: Partial<T.AttributeInput.Config> = {
 	handle?.verifyStored?.(TSKindId.AttributeInput as const, { _value, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributeInput as const);
-		storeCell(arena, record, 2, 2, _value);
-		storeCell(arena, record, 3, 6, _arguments);
+		storeCell(arena, record, 2, _value);
+		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.AttributeInput.Bound;
 	});
@@ -20083,7 +19776,7 @@ function buildAttributeInput$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AttributeInput as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.AttributeInput.Bound;
 	});
@@ -20145,10 +19838,7 @@ export function buildClosureExpressionBlock(
 		),
 		() => buildClosureParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.ClosureExpressionBlock['_return_type']>>(
-		kindIdStorage<NonNullable<T.ClosureExpressionBlock['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.ClosureExpressionBlock['_return_type']>>(config.returnType);
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -20174,9 +19864,9 @@ export function buildClosureExpressionBlock(
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_async) storeFlag(record.data, record.base + 2, 2);
 		if (_move) storeFlag(record.data, record.base + 2, 4);
-		storeCell(arena, record, 3, 3, _parameters);
-		storeCell(arena, record, 4, 6, _return_type);
-		storeCell(arena, record, 5, 10, _body);
+		storeCell(arena, record, 3, _parameters);
+		storeCell(arena, record, 4, _return_type);
+		storeCell(arena, record, 5, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionBlock.Bound;
 	});
@@ -20201,10 +19891,7 @@ function buildClosureExpressionBlock$patch(
 		),
 		() => buildClosureParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.ClosureExpressionBlock['_return_type']>>(
-		kindIdStorage<NonNullable<T.ClosureExpressionBlock['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.ClosureExpressionBlock['_return_type']>>(config.returnType);
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -20231,8 +19918,8 @@ function buildClosureExpressionBlock$patch(
 		patchFlag(record, 2, 2, _async);
 		patchFlag(record, 2, 4, _move);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 5, 10, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionBlock.Bound;
 	});
@@ -20323,10 +20010,7 @@ function buildClosureExpressionBlock$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.ClosureExpressionBlock['_return_type']>>(
-				kindIdStorage<NonNullable<T.ClosureExpressionBlock['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _return_type = kindIdStorage<NonNullable<T.ClosureExpressionBlock['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
 				TSKindId.ClosureExpressionBlock as const,
@@ -20439,8 +20123,8 @@ export function buildClosureExpressionExpr(config: T.ClosureExpressionExpr.Confi
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_async) storeFlag(record.data, record.base + 2, 2);
 		if (_move) storeFlag(record.data, record.base + 2, 4);
-		storeCell(arena, record, 3, 3, _parameters);
-		storeCell(arena, record, 4, 6, _body);
+		storeCell(arena, record, 3, _parameters);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionExpr.Bound;
 	});
@@ -20483,7 +20167,7 @@ function buildClosureExpressionExpr$patch(
 		patchFlag(record, 2, 2, _async);
 		patchFlag(record, 2, 4, _move);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ClosureExpressionExpr.Bound;
 	});
@@ -20641,7 +20325,7 @@ export function buildReferenceExpressionRawConst(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionRawConst as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionRawConst as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionRawConst.Bound;
 	});
@@ -20685,7 +20369,7 @@ export function buildReferenceExpressionRawMut(value: Admit<T.Expression>): T.Re
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionRawMut as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionRawMut as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionRawMut.Bound;
 	});
@@ -20729,7 +20413,7 @@ export function buildReferenceExpressionMut(value: Admit<T.Expression>): T.Refer
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionMut as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionMut as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionMut.Bound;
 	});
@@ -20770,7 +20454,7 @@ export function buildReferenceExpressionBare(value: Admit<T.Expression>): T.Refe
 	handle?.verifyStored?.(TSKindId.ReferenceExpressionBare as const, { _argument });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReferenceExpressionBare as const);
-		storeCell(arena, record, 2, 2, _argument);
+		storeCell(arena, record, 2, _argument);
 		const node = arena.view(record);
 		return node as unknown as T.ReferenceExpressionBare.Bound;
 	});
@@ -20803,22 +20487,20 @@ function withReferenceExpressionBare(node: object, setter: string, args: readonl
 	throw new Error(`reference_expression_bare has no $with.${setter}`);
 }
 
-export function buildImplItemPositiveClause<
-	V extends Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
->(value: V & RefuseUndeclared<V>): T.ImplItemPositiveClause.Bound;
+export function buildImplItemPositiveClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
+	value: V & RefuseUndeclared<V>
+): T.ImplItemPositiveClause.Bound;
 export function buildImplItemPositiveClause(
-	value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
-	const _trait = admitAliasContent<NonNullable<T.ImplItemPositiveClause['_trait']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'impl_item_positive_clause', { trait: _trait });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ImplItemPositiveClause as const, { _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemPositiveClause as const);
-		storeCell(arena, record, 2, 2, _trait);
+		storeCell(arena, record, 2, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemPositiveClause.Bound;
 	});
@@ -20826,11 +20508,9 @@ export function buildImplItemPositiveClause(
 
 function buildImplItemPositiveClause$patch(
 	source: object,
-	value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
-	const _trait = admitAliasContent<NonNullable<T.ImplItemPositiveClause['_trait']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'impl_item_positive_clause', { trait: _trait });
 	const arena = engineArenaOf(handle);
@@ -20846,31 +20526,27 @@ function withImplItemPositiveClause(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'trait':
-			return applySetter(
-				args,
-				(value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>) =>
-					rebuilt(node, handle, () => buildImplItemPositiveClause$patch(node, value))
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
+				rebuilt(node, handle, () => buildImplItemPositiveClause$patch(node, value))
 			);
 	}
 	throw new Error(`impl_item_positive_clause has no $with.${setter}`);
 }
 
-export function buildImplItemNegativeClause<
-	V extends Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
->(value: V & RefuseUndeclared<V>): T.ImplItemNegativeClause.Bound;
+export function buildImplItemNegativeClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
+	value: V & RefuseUndeclared<V>
+): T.ImplItemNegativeClause.Bound;
 export function buildImplItemNegativeClause(
-	value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
-	const _trait = admitAliasContent<NonNullable<T.ImplItemNegativeClause['_trait']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'impl_item_negative_clause', { trait: _trait });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ImplItemNegativeClause as const, { _trait });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemNegativeClause as const);
-		storeCell(arena, record, 2, 2, _trait);
+		storeCell(arena, record, 2, _trait);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemNegativeClause.Bound;
 	});
@@ -20878,11 +20554,9 @@ export function buildImplItemNegativeClause(
 
 function buildImplItemNegativeClause$patch(
 	source: object,
-	value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
-	const _trait = admitAliasContent<NonNullable<T.ImplItemNegativeClause['_trait']>>(value, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'impl_item_negative_clause', { trait: _trait });
 	const arena = engineArenaOf(handle);
@@ -20898,10 +20572,8 @@ function withImplItemNegativeClause(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'trait':
-			return applySetter(
-				args,
-				(value: Admit<(T.TypeIdentifier | T.QualifiedIdentifier | T.GenericType) | T.TypeIdentifier.Types>) =>
-					rebuilt(node, handle, () => buildImplItemNegativeClause$patch(node, value))
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
+				rebuilt(node, handle, () => buildImplItemNegativeClause$patch(node, value))
 			);
 	}
 	throw new Error(`impl_item_negative_clause has no $with.${setter}`);
@@ -20939,10 +20611,7 @@ export function buildImplItemBody(config: T.ImplItemBody.Config): T.ImplItemBody
 		TSKindId.TypeParameters
 	);
 	const _trait_clause = config.traitClause;
-	const _type = admitAliasContent<NonNullable<T.ImplItemBody['_type']>>(
-		kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type);
 	const _where_clause = config.whereClause;
 	const _body = orDefault(
 		wrapHoisted(
@@ -20977,11 +20646,11 @@ export function buildImplItemBody(config: T.ImplItemBody.Config): T.ImplItemBody
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemBody as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _type_parameters);
-		storeCell(arena, record, 4, 6, _trait_clause);
-		storeCell(arena, record, 5, 9, _type);
-		storeCell(arena, record, 6, 13, _where_clause);
-		storeCell(arena, record, 7, 16, _body);
+		storeCell(arena, record, 3, _type_parameters);
+		storeCell(arena, record, 4, _trait_clause);
+		storeCell(arena, record, 5, _type);
+		storeCell(arena, record, 6, _where_clause);
+		storeCell(arena, record, 7, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemBody.Bound;
 	});
@@ -21001,10 +20670,7 @@ function buildImplItemBody$patch(source: object, config: T.ImplItemBody.Config):
 		TSKindId.TypeParameters
 	);
 	const _trait_clause = config.traitClause;
-	const _type = admitAliasContent<NonNullable<T.ImplItemBody['_type']>>(
-		kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type);
 	const _where_clause = config.whereClause;
 	const _body = orDefault(
 		wrapHoisted(
@@ -21040,10 +20706,10 @@ function buildImplItemBody$patch(source: object, config: T.ImplItemBody.Config):
 		const record = arena.copy(source, TSKindId.ImplItemBody as const);
 		patchFlag(record, 2, 1, _unsafe);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'traitClause', _trait_clause));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 13, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 7, 16, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'traitClause', _trait_clause));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemBody.Bound;
 	});
@@ -21118,10 +20784,7 @@ function buildImplItemBody$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ImplItemBody['_type']>>(
-				kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.ImplItemBody['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.ImplItemBody as const,
@@ -21285,10 +20948,7 @@ export function buildImplItemSemi(config: T.ImplItemSemi.Config): T.ImplItemSemi
 		TSKindId.TypeParameters
 	);
 	const _trait_clause = config.traitClause;
-	const _type = admitAliasContent<NonNullable<T.ImplItemSemi['_type']>>(
-		kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type);
 	const _where_clause = config.whereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -21310,10 +20970,10 @@ export function buildImplItemSemi(config: T.ImplItemSemi.Config): T.ImplItemSemi
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImplItemSemi as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _type_parameters);
-		storeCell(arena, record, 4, 6, _trait_clause);
-		storeCell(arena, record, 5, 9, _type);
-		storeCell(arena, record, 6, 13, _where_clause);
+		storeCell(arena, record, 3, _type_parameters);
+		storeCell(arena, record, 4, _trait_clause);
+		storeCell(arena, record, 5, _type);
+		storeCell(arena, record, 6, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemSemi.Bound;
 	});
@@ -21333,10 +20993,7 @@ function buildImplItemSemi$patch(source: object, config: T.ImplItemSemi.Config):
 		TSKindId.TypeParameters
 	);
 	const _trait_clause = config.traitClause;
-	const _type = admitAliasContent<NonNullable<T.ImplItemSemi['_type']>>(
-		kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type);
 	const _where_clause = config.whereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -21359,9 +21016,9 @@ function buildImplItemSemi$patch(source: object, config: T.ImplItemSemi.Config):
 		const record = arena.copy(source, TSKindId.ImplItemSemi as const);
 		patchFlag(record, 2, 1, _unsafe);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'traitClause', _trait_clause));
-		patchCell(arena, record, 5, 9, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 13, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'traitClause', _trait_clause));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.ImplItemSemi.Bound;
 	});
@@ -21434,10 +21091,7 @@ function buildImplItemSemi$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ImplItemSemi['_type']>>(
-				kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.ImplItemSemi['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.ImplItemSemi as const,
@@ -21553,7 +21207,7 @@ export function buildVisibilityModifierPubScopeInPath(
 	handle?.verifyStored?.(TSKindId.VisibilityModifierPubScopeInPath as const, { _path });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifierPubScopeInPath as const);
-		storeCell(arena, record, 2, 2, _path);
+		storeCell(arena, record, 2, _path);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifierPubScopeInPath.Bound;
 	});
@@ -21618,7 +21272,7 @@ export function buildVisibilityModifierPubScope(
 	handle?.verifyStored?.(TSKindId.VisibilityModifierPubScope as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifierPubScope as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifierPubScope.Bound;
 	});
@@ -21701,7 +21355,7 @@ function _buildVisibilityModifierPub(value?: Admit<T.VisibilityModifierPubScope>
 	handle?.verifyStored?.(TSKindId.VisibilityModifierPub as const, { _visibility_modifier_pub_scope });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VisibilityModifierPub as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier_pub_scope);
+		storeCell(arena, record, 2, _visibility_modifier_pub_scope);
 		const node = arena.view(record);
 		return node as unknown as T.VisibilityModifierPub.Bound;
 	});
@@ -21773,17 +21427,12 @@ export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Confi
 				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
 		TSKindId.ForLifetimes
 	);
-	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(config.trait, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = config.trait;
 	const _parameters = orDefault(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_trait_form', {
@@ -21801,10 +21450,10 @@ export function buildFunctionTypeTraitForm(config: T.FunctionTypeTraitForm.Confi
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeTraitForm as const);
-		storeCell(arena, record, 2, 2, _for_lifetimes);
-		storeCell(arena, record, 3, 5, _trait);
-		storeCell(arena, record, 4, 8, _parameters);
-		storeCell(arena, record, 5, 11, _return_type);
+		storeCell(arena, record, 2, _for_lifetimes);
+		storeCell(arena, record, 3, _trait);
+		storeCell(arena, record, 4, _parameters);
+		storeCell(arena, record, 5, _return_type);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeTraitForm.Bound;
 	});
@@ -21823,17 +21472,12 @@ function buildFunctionTypeTraitForm$patch(
 				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
 		TSKindId.ForLifetimes
 	);
-	const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(config.trait, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _trait = config.trait;
 	const _parameters = orDefault(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_trait_form', {
@@ -21852,9 +21496,9 @@ function buildFunctionTypeTraitForm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeTraitForm as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'trait', _trait));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'trait', _trait));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeTraitForm.Bound;
 	});
@@ -21902,9 +21546,7 @@ function buildFunctionTypeTraitForm$set(
 		}
 		case 'trait': {
 			const config = input;
-			const _trait = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_trait']>>(config.trait, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _trait = config.trait;
 			return setSlot(
 				source,
 				TSKindId.FunctionTypeTraitForm as const,
@@ -21931,10 +21573,7 @@ function buildFunctionTypeTraitForm$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(
-				kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _return_type = kindIdStorage<NonNullable<T.FunctionTypeTraitForm['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
 				TSKindId.FunctionTypeTraitForm as const,
@@ -21980,7 +21619,7 @@ function withFunctionTypeTraitForm(node: object, setter: string, args: readonly 
 				TSKindId.ForLifetimes
 			);
 		case 'trait':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.QualifiedIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'trait', { trait: value }))
 			);
 		case 'parameters':
@@ -22062,10 +21701,7 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeFnForm['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_fn_form', {
@@ -22083,10 +21719,10 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FunctionTypeFnForm as const);
-		storeCell(arena, record, 2, 2, _for_lifetimes);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _parameters);
-		storeCell(arena, record, 5, 11, _return_type);
+		storeCell(arena, record, 2, _for_lifetimes);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _parameters);
+		storeCell(arena, record, 5, _return_type);
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeFnForm.Bound;
 	});
@@ -22110,10 +21746,7 @@ function buildFunctionTypeFnForm$patch(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.FunctionTypeFnForm['_return_type']>>(
-		kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_fn_form', {
@@ -22132,9 +21765,9 @@ function buildFunctionTypeFnForm$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionTypeFnForm as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'forLifetimes', _for_lifetimes));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionTypeFnForm.Bound;
 	});
@@ -22206,10 +21839,7 @@ function buildFunctionTypeFnForm$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.FunctionTypeFnForm['_return_type']>>(
-				kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _return_type = kindIdStorage<NonNullable<T.FunctionTypeFnForm['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
 				TSKindId.FunctionTypeFnForm as const,
@@ -22329,8 +21959,8 @@ export function buildModItemExternal(config: T.ModItemExternal.Config): T.ModIte
 	handle?.verifyStored?.(TSKindId.ModItemExternal as const, { _visibility_modifier, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ModItemExternal as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ModItemExternal.Bound;
 	});
@@ -22352,7 +21982,7 @@ function buildModItemExternal$patch(source: object, config: T.ModItemExternal.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ModItemExternal as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ModItemExternal.Bound;
 	});
@@ -22470,9 +22100,9 @@ export function buildModItemInline(config: T.ModItemInline.Config): T.ModItemInl
 	handle?.verifyStored?.(TSKindId.ModItemInline as const, { _visibility_modifier, _name, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ModItemInline as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ModItemInline.Bound;
 	});
@@ -22505,8 +22135,8 @@ function buildModItemInline$patch(source: object, config: T.ModItemInline.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ModItemInline as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ModItemInline.Bound;
 	});
@@ -22649,8 +22279,8 @@ export function buildOrPatternBinary(config: T.OrPatternBinary.Config): T.OrPatt
 	handle?.verifyStored?.(TSKindId.OrPatternBinary as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrPatternBinary as const);
-		storeCell(arena, record, 2, 2, _left);
-		storeCell(arena, record, 3, 6, _right);
+		storeCell(arena, record, 2, _left);
+		storeCell(arena, record, 3, _right);
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternBinary.Bound;
 	});
@@ -22667,7 +22297,7 @@ function buildOrPatternBinary$patch(source: object, config: T.OrPatternBinary.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OrPatternBinary as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternBinary.Bound;
 	});
@@ -22737,7 +22367,7 @@ export function buildOrPatternPrefix(value: Admit<T.Pattern>): T.OrPatternPrefix
 	handle?.verifyStored?.(TSKindId.OrPatternPrefix as const, { _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrPatternPrefix as const);
-		storeCell(arena, record, 2, 2, _right);
+		storeCell(arena, record, 2, _right);
 		const node = arena.view(record);
 		return node as unknown as T.OrPatternPrefix.Bound;
 	});
@@ -22767,34 +22397,25 @@ function withOrPatternPrefix(node: object, setter: string, args: readonly unknow
 	throw new Error(`or_pattern_prefix has no $with.${setter}`);
 }
 
-export function buildPointerTypeConst<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
+export function buildPointerTypeConst<V extends Admit<T.Type>>(
 	value: V & RefuseUndeclared<V>
 ): T.PointerTypeConst.Bound;
-export function buildPointerTypeConst(value: Admit<T.Type | T.TypeIdentifier.Types>): T.PointerTypeConst.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerTypeConst['_type']>>(
-		kindIdStorage<NonNullable<T.PointerTypeConst['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+export function buildPointerTypeConst(value: Admit<T.Type>): T.PointerTypeConst.Bound {
+	const _type = kindIdStorage<NonNullable<T.PointerTypeConst['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type_const', { type: _type });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.PointerTypeConst as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PointerTypeConst as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.PointerTypeConst.Bound;
 	});
 }
 
-function buildPointerTypeConst$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.PointerTypeConst.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerTypeConst['_type']>>(
-		kindIdStorage<NonNullable<T.PointerTypeConst['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+function buildPointerTypeConst$patch(source: object, value: Admit<T.Type>): T.PointerTypeConst.Bound {
+	const _type = kindIdStorage<NonNullable<T.PointerTypeConst['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type_const', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -22810,41 +22431,30 @@ function withPointerTypeConst(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
 				rebuilt(node, handle, () => buildPointerTypeConst$patch(node, value))
 			);
 	}
 	throw new Error(`pointer_type_const has no $with.${setter}`);
 }
 
-export function buildPointerTypeMut<V extends Admit<T.Type | T.TypeIdentifier.Types>>(
-	value: V & RefuseUndeclared<V>
-): T.PointerTypeMut.Bound;
-export function buildPointerTypeMut(value: Admit<T.Type | T.TypeIdentifier.Types>): T.PointerTypeMut.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerTypeMut['_type']>>(
-		kindIdStorage<NonNullable<T.PointerTypeMut['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+export function buildPointerTypeMut<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.PointerTypeMut.Bound;
+export function buildPointerTypeMut(value: Admit<T.Type>): T.PointerTypeMut.Bound {
+	const _type = kindIdStorage<NonNullable<T.PointerTypeMut['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type_mut', { type: _type });
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.PointerTypeMut as const, { _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.PointerTypeMut as const);
-		storeCell(arena, record, 2, 2, _type);
+		storeCell(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.PointerTypeMut.Bound;
 	});
 }
 
-function buildPointerTypeMut$patch(
-	source: object,
-	value: Admit<T.Type | T.TypeIdentifier.Types>
-): T.PointerTypeMut.Bound {
-	const _type = admitAliasContent<NonNullable<T.PointerTypeMut['_type']>>(
-		kindIdStorage<NonNullable<T.PointerTypeMut['_type']>>(value),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+function buildPointerTypeMut$patch(source: object, value: Admit<T.Type>): T.PointerTypeMut.Bound {
+	const _type = kindIdStorage<NonNullable<T.PointerTypeMut['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'pointer_type_mut', { type: _type });
 	const arena = engineArenaOf(handle);
@@ -22860,7 +22470,7 @@ function withPointerTypeMut(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.Type | T.TypeIdentifier.Types>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Type>>) =>
 				rebuilt(node, handle, () => buildPointerTypeMut$patch(node, value))
 			);
 	}
@@ -22885,9 +22495,9 @@ export function buildRangeExpressionBounded(config: T.RangeExpressionBounded.Con
 	handle?.verifyStored?.(TSKindId.RangeExpressionBounded as const, { _start, _operator, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangeExpressionBounded as const);
-		storeCell(arena, record, 2, 2, _start);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _end);
+		storeCell(arena, record, 2, _start);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionBounded.Bound;
 	});
@@ -22909,8 +22519,8 @@ function buildRangeExpressionBounded$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RangeExpressionBounded as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'start', _start));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'end', _end));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'end', _end));
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionBounded.Bound;
 	});
@@ -23003,7 +22613,7 @@ export function buildRangeExpressionLowerBounded(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.RangeExpressionLowerBounded as const, { _start });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangeExpressionLowerBounded as const);
-		storeCell(arena, record, 2, 2, _start);
+		storeCell(arena, record, 2, _start);
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionLowerBounded.Bound;
 	});
@@ -23047,7 +22657,7 @@ export function buildRangeExpressionUpperBounded(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.RangeExpressionUpperBounded as const, { _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangeExpressionUpperBounded as const);
-		storeCell(arena, record, 2, 2, _end);
+		storeCell(arena, record, 2, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangeExpressionUpperBounded.Bound;
 	});
@@ -23106,7 +22716,7 @@ export function buildExpressionStatementWithSemi(value: Admit<T.Expression>): T.
 	handle?.verifyStored?.(TSKindId.ExpressionStatementWithSemi as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExpressionStatementWithSemi as const);
-		storeCell(arena, record, 2, 2, _expression);
+		storeCell(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.ExpressionStatementWithSemi.Bound;
 	});
@@ -23157,7 +22767,7 @@ export function buildForeignModItemSemi(config: Partial<T.ForeignModItemSemi.Con
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForeignModItemSemi as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _extern_modifier);
+		storeCell(arena, record, 3, _extern_modifier);
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItemSemi.Bound;
 	});
@@ -23292,8 +22902,8 @@ export function buildForeignModItemBody(config: Partial<T.ForeignModItemBody.Con
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForeignModItemBody as const);
 		if (_unsafe) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _extern_modifier);
-		storeCell(arena, record, 4, 6, _body);
+		storeCell(arena, record, 3, _extern_modifier);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItemBody.Bound;
 	});
@@ -23329,7 +22939,7 @@ function buildForeignModItemBody$patch(
 		const record = arena.copy(source, TSKindId.ForeignModItemBody as const);
 		patchFlag(record, 2, 1, _unsafe);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'externModifier', _extern_modifier));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForeignModItemBody.Bound;
 	});
@@ -23474,9 +23084,9 @@ export function buildMatchArmWithComma(config: T.MatchArmWithComma.Config): T.Ma
 	handle?.verifyStored?.(TSKindId.MatchArmWithComma as const, { _attributes, _match, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchArmWithComma as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _match);
-		storeCell(arena, record, 4, 6, _body);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _match);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmWithComma.Bound;
 	});
@@ -23496,7 +23106,7 @@ function buildMatchArmWithComma$patch(source: object, config: T.MatchArmWithComm
 		const record = arena.copy(source, TSKindId.MatchArmWithComma as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'match', _match));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmWithComma.Bound;
 	});
@@ -23637,9 +23247,9 @@ export function buildMatchArmBlockEnding(config: T.MatchArmBlockEnding.Config): 
 	handle?.verifyStored?.(TSKindId.MatchArmBlockEnding as const, { _attributes, _match, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchArmBlockEnding as const);
-		storeList(arena, record, 2, 2, _attributes);
-		storeCell(arena, record, 3, 3, _match);
-		storeCell(arena, record, 4, 6, _body);
+		storeList(arena, record, 2, _attributes);
+		storeCell(arena, record, 3, _match);
+		storeCell(arena, record, 4, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmBlockEnding.Bound;
 	});
@@ -23662,7 +23272,7 @@ function buildMatchArmBlockEnding$patch(
 		const record = arena.copy(source, TSKindId.MatchArmBlockEnding as const);
 		patchList(arena, record, 2, 2, _attributes);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'match', _match));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MatchArmBlockEnding.Bound;
 	});
@@ -23799,29 +23409,40 @@ function withMatchArmBlockEnding(node: object, setter: string, args: readonly un
 	throw new Error(`match_arm_block_ending has no $with.${setter}`);
 }
 
-export function buildLineCommentExtraSlashes(text: string): T.LineCommentExtraSlashes.Bound {
+export function buildLineCommentExtraSlashes(text: string): LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`line_comment_extra_slashes: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`line_comment_extra_slashes: text must be non-empty`);
 	if (!_leafRe_buildLineCommentExtraSlashes.test(text))
 		throw new Error(`line_comment_extra_slashes: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafLineCommentExtraSlashes, text) as unknown as T.LineCommentExtraSlashes.Bound;
+	return leafLiteral(
+		TSKindId.LineCommentExtraSlashes as const,
+		text,
+		O.objectLineCommentExtraSlashes$view
+	) as unknown as LeafLiteral<T.LineCommentExtraSlashes.Bound['$type']>;
 }
 
-function leafLineCommentExtraSlashes(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafLineCommentExtraSlashes(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.LineCommentExtraSlashes as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -23838,7 +23459,7 @@ export function buildLineCommentDocOuter(value: Admit<T.DocComment>): T.LineComm
 	handle?.verifyStored?.(TSKindId.LineCommentDocOuter as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LineCommentDocOuter as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.LineCommentDocOuter.Bound;
 	});
@@ -23879,7 +23500,7 @@ export function buildLineCommentDocInner(value: Admit<T.DocComment>): T.LineComm
 	handle?.verifyStored?.(TSKindId.LineCommentDocInner as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LineCommentDocInner as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.LineCommentDocInner.Bound;
 	});
@@ -23909,27 +23530,38 @@ function withLineCommentDocInner(node: object, setter: string, args: readonly un
 	throw new Error(`line_comment_doc_inner has no $with.${setter}`);
 }
 
-export function buildLineCommentRegular(text: string): T.LineCommentRegular.Bound {
+export function buildLineCommentRegular(text: string): LeafLiteral<T.LineCommentRegular.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`line_comment_regular: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildLineCommentRegular.test(text))
 		throw new Error(`line_comment_regular: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafLineCommentRegular, text) as unknown as T.LineCommentRegular.Bound;
+	return leafLiteral(
+		TSKindId.LineCommentRegular as const,
+		text,
+		O.objectLineCommentRegular$view
+	) as unknown as LeafLiteral<T.LineCommentRegular.Bound['$type']>;
 }
 
-function leafLineCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafLineCommentRegular(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.LineCommentRegular as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -23946,7 +23578,7 @@ export function buildBlockCommentDocOuter(value?: Admit<T.BlockCommentContent>):
 	handle?.verifyStored?.(TSKindId.BlockCommentDocOuter as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BlockCommentDocOuter as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.BlockCommentDocOuter.Bound;
 	});
@@ -23990,7 +23622,7 @@ export function buildBlockCommentDocInner(value?: Admit<T.BlockCommentContent>):
 	handle?.verifyStored?.(TSKindId.BlockCommentDocInner as const, { _doc });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.BlockCommentDocInner as const);
-		storeCell(arena, record, 2, 2, _doc);
+		storeCell(arena, record, 2, _doc);
 		const node = arena.view(record);
 		return node as unknown as T.BlockCommentDocInner.Bound;
 	});
@@ -24023,27 +23655,38 @@ function withBlockCommentDocInner(node: object, setter: string, args: readonly u
 	throw new Error(`block_comment_doc_inner has no $with.${setter}`);
 }
 
-export function buildBlockCommentRegular(text: string): T.BlockCommentRegular.Bound {
+export function buildBlockCommentRegular(text: string): LeafLiteral<T.BlockCommentRegular.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`block_comment_regular: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildBlockCommentRegular.test(text))
 		throw new Error(`block_comment_regular: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafBlockCommentRegular, text) as unknown as T.BlockCommentRegular.Bound;
+	return leafLiteral(
+		TSKindId.BlockCommentRegular as const,
+		text,
+		O.objectBlockCommentRegular$view
+	) as unknown as LeafLiteral<T.BlockCommentRegular.Bound['$type']>;
 }
 
-function leafBlockCommentRegular(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafBlockCommentRegular(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.BlockCommentRegular as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -24068,7 +23711,7 @@ export function buildTokenTreePatternParen(
 	handle?.verifyStored?.(TSKindId.TokenTreePatternParen as const, { _token_patterns });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreePatternParen as const);
-		storeList(arena, record, 2, 2, _token_patterns);
+		storeList(arena, record, 2, _token_patterns);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreePatternParen.Bound;
 	});
@@ -24128,7 +23771,7 @@ export function buildTokenTreePatternBracket(
 	handle?.verifyStored?.(TSKindId.TokenTreePatternBracket as const, { _token_patterns });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreePatternBracket as const);
-		storeList(arena, record, 2, 2, _token_patterns);
+		storeList(arena, record, 2, _token_patterns);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreePatternBracket.Bound;
 	});
@@ -24188,7 +23831,7 @@ export function buildTokenTreePatternBrace(
 	handle?.verifyStored?.(TSKindId.TokenTreePatternBrace as const, { _token_patterns });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreePatternBrace as const);
-		storeList(arena, record, 2, 2, _token_patterns);
+		storeList(arena, record, 2, _token_patterns);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreePatternBrace.Bound;
 	});
@@ -24244,7 +23887,7 @@ export function buildTokenTreeParen(
 	handle?.verifyStored?.(TSKindId.TokenTreeParen as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreeParen as const);
-		storeList(arena, record, 2, 2, _tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreeParen.Bound;
 	});
@@ -24293,7 +23936,7 @@ export function buildTokenTreeBracket(
 	handle?.verifyStored?.(TSKindId.TokenTreeBracket as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreeBracket as const);
-		storeList(arena, record, 2, 2, _tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreeBracket.Bound;
 	});
@@ -24342,7 +23985,7 @@ export function buildTokenTreeBrace(
 	handle?.verifyStored?.(TSKindId.TokenTreeBrace as const, { _tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TokenTreeBrace as const);
-		storeList(arena, record, 2, 2, _tokens);
+		storeList(arena, record, 2, _tokens);
 		const node = arena.view(record);
 		return node as unknown as T.TokenTreeBrace.Bound;
 	});
@@ -24391,7 +24034,7 @@ export function buildDelimTokenTreeParen(
 	handle?.verifyStored?.(TSKindId.DelimTokenTreeParen as const, { _delim_tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeParen as const);
-		storeList(arena, record, 2, 2, _delim_tokens);
+		storeList(arena, record, 2, _delim_tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeParen.Bound;
 	});
@@ -24440,7 +24083,7 @@ export function buildDelimTokenTreeBracket(
 	handle?.verifyStored?.(TSKindId.DelimTokenTreeBracket as const, { _delim_tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeBracket as const);
-		storeList(arena, record, 2, 2, _delim_tokens);
+		storeList(arena, record, 2, _delim_tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBracket.Bound;
 	});
@@ -24489,7 +24132,7 @@ export function buildDelimTokenTreeBrace(
 	handle?.verifyStored?.(TSKindId.DelimTokenTreeBrace as const, { _delim_tokens });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.DelimTokenTreeBrace as const);
-		storeList(arena, record, 2, 2, _delim_tokens);
+		storeList(arena, record, 2, _delim_tokens);
 		const node = arena.view(record);
 		return node as unknown as T.DelimTokenTreeBrace.Bound;
 	});
@@ -24530,9 +24173,7 @@ export function buildFieldPatternShorthand(config: T.FieldPatternShorthand.Confi
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = admitAliasContent<NonNullable<T.FieldPatternShorthand['_name']>>(config.name, [
-		[[1], (v: unknown) => buildShorthandFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_pattern_shorthand', { byReference: _by_reference, mutable: _mutable, name: _name });
@@ -24542,7 +24183,7 @@ export function buildFieldPatternShorthand(config: T.FieldPatternShorthand.Confi
 		const record = arena.record(TSKindId.FieldPatternShorthand as const);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, 3, _name);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternShorthand.Bound;
 	});
@@ -24555,9 +24196,7 @@ function buildFieldPatternShorthand$patch(
 	currentHandle()?.admit?.(TSKindId.FieldPatternShorthand, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = admitAliasContent<NonNullable<T.FieldPatternShorthand['_name']>>(config.name, [
-		[[1], (v: unknown) => buildShorthandFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'field_pattern_shorthand', { byReference: _by_reference, mutable: _mutable, name: _name });
@@ -24618,9 +24257,7 @@ function buildFieldPatternShorthand$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.FieldPatternShorthand['_name']>>(config.name, [
-				[[1], (v: unknown) => buildShorthandFieldIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.FieldPatternShorthand as const,
@@ -24644,7 +24281,7 @@ function withFieldPatternShorthand(node: object, setter: string, args: readonly 
 				rebuilt(node, handle, () => buildFieldPatternShorthand$set(node, 'mutable', { mutable: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.ShorthandFieldIdentifier | T.ShorthandFieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildFieldPatternShorthand$set(node, 'name', { name: value }))
 			);
 	}
@@ -24661,9 +24298,7 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = admitAliasContent<NonNullable<T.FieldPatternNamed['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _pattern = kindIdStorage<NonNullable<T.FieldPatternNamed['_pattern']>>(config.pattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -24679,8 +24314,8 @@ export function buildFieldPatternNamed(config: T.FieldPatternNamed.Config): T.Fi
 		const record = arena.record(TSKindId.FieldPatternNamed as const);
 		if (_by_reference) storeFlag(record.data, record.base + 2, 1);
 		if (_mutable) storeFlag(record.data, record.base + 2, 2);
-		storeCell(arena, record, 3, 3, _name);
-		storeCell(arena, record, 4, 6, _pattern);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _pattern);
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
 	});
@@ -24690,9 +24325,7 @@ function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternName
 	currentHandle()?.admit?.(TSKindId.FieldPatternNamed, [config]);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _name = admitAliasContent<NonNullable<T.FieldPatternNamed['_name']>>(config.name, [
-		[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _pattern = kindIdStorage<NonNullable<T.FieldPatternNamed['_pattern']>>(config.pattern);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -24709,7 +24342,7 @@ function buildFieldPatternNamed$patch(source: object, config: T.FieldPatternName
 		patchFlag(record, 2, 1, _by_reference);
 		patchFlag(record, 2, 2, _mutable);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'pattern', _pattern));
 		const node = arena.view(record);
 		return node as unknown as T.FieldPatternNamed.Bound;
 	});
@@ -24759,9 +24392,7 @@ function buildFieldPatternNamed$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.FieldPatternNamed['_name']>>(config.name, [
-				[[1], (v: unknown) => buildFieldIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.FieldPatternNamed as const,
@@ -24797,7 +24428,7 @@ function withFieldPatternNamed(node: object, setter: string, args: readonly unkn
 				rebuilt(node, handle, () => buildFieldPatternNamed$set(node, 'mutable', { mutable: value }))
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.FieldIdentifier | T.FieldIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildFieldPatternNamed$set(node, 'name', { name: value }))
 			);
 		case 'pattern':
@@ -24829,8 +24460,8 @@ export function buildMacroDefinitionParen(config: T.MacroDefinitionParen.Config)
 	handle?.verifyStored?.(TSKindId.MacroDefinitionParen as const, { _name, _macro_rules });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroDefinitionParen as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _macro_rules);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _macro_rules);
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionParen.Bound;
 	});
@@ -24855,7 +24486,7 @@ function buildMacroDefinitionParen$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroDefinitionParen as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'macroRules', _macro_rules));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'macroRules', _macro_rules));
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionParen.Bound;
 	});
@@ -24972,8 +24603,8 @@ export function buildMacroDefinitionBracket(config: T.MacroDefinitionBracket.Con
 	handle?.verifyStored?.(TSKindId.MacroDefinitionBracket as const, { _name, _macro_rules });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroDefinitionBracket as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _macro_rules);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _macro_rules);
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBracket.Bound;
 	});
@@ -24999,7 +24630,7 @@ function buildMacroDefinitionBracket$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroDefinitionBracket as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'macroRules', _macro_rules));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'macroRules', _macro_rules));
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBracket.Bound;
 	});
@@ -25115,8 +24746,8 @@ export function buildMacroDefinitionBrace(config: T.MacroDefinitionBrace.Config)
 	handle?.verifyStored?.(TSKindId.MacroDefinitionBrace as const, { _name, _macro_rules });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroDefinitionBrace as const);
-		storeCell(arena, record, 2, 2, _name);
-		storeCell(arena, record, 3, 5, _macro_rules);
+		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 3, _macro_rules);
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBrace.Bound;
 	});
@@ -25141,7 +24772,7 @@ function buildMacroDefinitionBrace$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MacroDefinitionBrace as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'macroRules', _macro_rules));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'macroRules', _macro_rules));
 		const node = arena.view(record);
 		return node as unknown as T.MacroDefinitionBrace.Bound;
 	});
@@ -25256,8 +24887,8 @@ export function buildRangePatternUpperBounded(
 	handle?.verifyStored?.(TSKindId.RangePatternUpperBounded as const, { _operator, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangePatternUpperBounded as const);
-		storeCell(arena, record, 2, 2, _operator);
-		storeCell(arena, record, 3, 3, _end);
+		storeCell(arena, record, 2, _operator);
+		storeCell(arena, record, 3, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternUpperBounded.Bound;
 	});
@@ -25379,9 +25010,9 @@ export function buildRangePatternBounded(config: T.RangePatternBounded.Config): 
 	handle?.verifyStored?.(TSKindId.RangePatternBounded as const, { _start, _operator, _end });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangePatternBounded as const);
-		storeCell(arena, record, 2, 2, _start);
-		storeCell(arena, record, 3, 6, _operator);
-		storeCell(arena, record, 4, 7, _end);
+		storeCell(arena, record, 2, _start);
+		storeCell(arena, record, 3, _operator);
+		storeCell(arena, record, 4, _end);
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternBounded.Bound;
 	});
@@ -25413,8 +25044,8 @@ function buildRangePatternBounded$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RangePatternBounded as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'start', _start));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 7, carriedSlot(source, 'end', _end));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'end', _end));
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternBounded.Bound;
 	});
@@ -25537,7 +25168,7 @@ export function buildRangePatternLowerBounded(
 	handle?.verifyStored?.(TSKindId.RangePatternLowerBounded as const, { _start });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RangePatternLowerBounded as const);
-		storeCell(arena, record, 2, 2, _start);
+		storeCell(arena, record, 2, _start);
 		const node = arena.view(record);
 		return node as unknown as T.RangePatternLowerBounded.Bound;
 	});
@@ -25621,9 +25252,7 @@ export function buildStructItemBrace(config: T.StructItemBrace.Config): T.Struct
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.StructItemBrace['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -25667,11 +25296,11 @@ export function buildStructItemBrace(config: T.StructItemBrace.Config): T.Struct
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructItemBrace as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _where_clause);
-		storeCell(arena, record, 6, 14, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _where_clause);
+		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.StructItemBrace.Bound;
 	});
@@ -25684,9 +25313,7 @@ function buildStructItemBrace$patch(source: object, config: T.StructItemBrace.Co
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.StructItemBrace['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -25731,10 +25358,10 @@ function buildStructItemBrace$patch(source: object, config: T.StructItemBrace.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructItemBrace as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.StructItemBrace.Bound;
 	});
@@ -25778,9 +25405,7 @@ function buildStructItemBrace$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.StructItemBrace['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.StructItemBrace as const,
@@ -25874,7 +25499,7 @@ function withStructItemBrace(node: object, setter: string, args: readonly unknow
 				TSKindId.VisibilityModifier
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildStructItemBrace$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -25998,9 +25623,7 @@ export function buildStructItemTuple(config: T.StructItemTuple.Config): T.Struct
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.StructItemTuple['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -26044,11 +25667,11 @@ export function buildStructItemTuple(config: T.StructItemTuple.Config): T.Struct
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructItemTuple as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
-		storeCell(arena, record, 5, 11, _body);
-		storeCell(arena, record, 6, 14, _where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _body);
+		storeCell(arena, record, 6, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.StructItemTuple.Bound;
 	});
@@ -26061,9 +25684,7 @@ function buildStructItemTuple$patch(source: object, config: T.StructItemTuple.Co
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.StructItemTuple['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -26108,10 +25729,10 @@ function buildStructItemTuple$patch(source: object, config: T.StructItemTuple.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructItemTuple as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.StructItemTuple.Bound;
 	});
@@ -26155,9 +25776,7 @@ function buildStructItemTuple$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.StructItemTuple['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.StructItemTuple as const,
@@ -26253,7 +25872,7 @@ function withStructItemTuple(node: object, setter: string, args: readonly unknow
 				TSKindId.VisibilityModifier
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildStructItemTuple$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -26371,9 +25990,7 @@ export function buildStructItemUnit(config: T.StructItemUnit.Config): T.StructIt
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.StructItemUnit['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -26395,9 +26012,9 @@ export function buildStructItemUnit(config: T.StructItemUnit.Config): T.StructIt
 	handle?.verifyStored?.(TSKindId.StructItemUnit as const, { _visibility_modifier, _name, _type_parameters });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructItemUnit as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _name);
-		storeCell(arena, record, 4, 8, _type_parameters);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _name);
+		storeCell(arena, record, 4, _type_parameters);
 		const node = arena.view(record);
 		return node as unknown as T.StructItemUnit.Bound;
 	});
@@ -26410,9 +26027,7 @@ function buildStructItemUnit$patch(source: object, config: T.StructItemUnit.Conf
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _name = admitAliasContent<NonNullable<T.StructItemUnit['_name']>>(config.name, [
-		[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-	]);
+	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
 		(v: readonly never[]) =>
@@ -26435,8 +26050,8 @@ function buildStructItemUnit$patch(source: object, config: T.StructItemUnit.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StructItemUnit as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
 		const node = arena.view(record);
 		return node as unknown as T.StructItemUnit.Bound;
 	});
@@ -26476,9 +26091,7 @@ function buildStructItemUnit$set(
 		}
 		case 'name': {
 			const config = input;
-			const _name = admitAliasContent<NonNullable<T.StructItemUnit['_name']>>(config.name, [
-				[[1], (v: unknown) => buildTypeIdentifier(v as never)]
-			]);
+			const _name = config.name;
 			return setSlot(
 				source,
 				TSKindId.StructItemUnit as const,
@@ -26536,7 +26149,7 @@ function withStructItemUnit(node: object, setter: string, args: readonly unknown
 				TSKindId.VisibilityModifier
 			);
 		case 'name':
-			return applySetter(args, (value: Admit<T.TypeIdentifier | T.TypeIdentifier.Types>) =>
+			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildStructItemUnit$set(node, 'name', { name: value }))
 			);
 		case 'typeParameters':
@@ -26613,8 +26226,8 @@ export function buildAttributedFieldDeclaration(
 	handle?.verifyStored?.(TSKindId.AttributedFieldDeclaration as const, { _attribute_item, _field_declaration });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedFieldDeclaration as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _field_declaration);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _field_declaration);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedFieldDeclaration.Bound;
 	});
@@ -26758,8 +26371,8 @@ export function buildAttributedEnumVariant(config: T.AttributedEnumVariant.Confi
 	handle?.verifyStored?.(TSKindId.AttributedEnumVariant as const, { _attribute_item, _enum_variant });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedEnumVariant as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _enum_variant);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _enum_variant);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedEnumVariant.Bound;
 	});
@@ -26889,10 +26502,7 @@ export function buildAttributedParameter(config: T.AttributedParameter.Config): 
 		(v: never) => buildAttributeItem(v),
 		TSKindId.AttributeItem
 	);
-	const _content = admitAliasContent<NonNullable<T.AttributedParameter['_content']>>(
-		kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _content = kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'attributed_parameter', { attributeItem: _attribute_item, content: _content });
@@ -26900,8 +26510,8 @@ export function buildAttributedParameter(config: T.AttributedParameter.Config): 
 	handle?.verifyStored?.(TSKindId.AttributedParameter as const, { _attribute_item, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedParameter as const);
-		storeCell(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 5, _content);
+		storeCell(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameter.Bound;
 	});
@@ -26917,10 +26527,7 @@ function buildAttributedParameter$patch(
 		(v: never) => buildAttributeItem(v),
 		TSKindId.AttributeItem
 	);
-	const _content = admitAliasContent<NonNullable<T.AttributedParameter['_content']>>(
-		kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _content = kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'attributed_parameter', { attributeItem: _attribute_item, content: _content });
@@ -26929,7 +26536,7 @@ function buildAttributedParameter$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AttributedParameter as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'attributeItem', _attribute_item));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameter.Bound;
 	});
@@ -26967,10 +26574,7 @@ function buildAttributedParameter$set(
 		}
 		case 'content': {
 			const config = input;
-			const _content = admitAliasContent<NonNullable<T.AttributedParameter['_content']>>(
-				kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _content = kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content);
 			return setSlot(
 				source,
 				TSKindId.AttributedParameter as const,
@@ -27033,8 +26637,8 @@ export function buildAttributedTypeParameter(
 	handle?.verifyStored?.(TSKindId.AttributedTypeParameter as const, { _attribute_item, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedTypeParameter as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _content);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedTypeParameter.Bound;
 	});
@@ -27172,8 +26776,8 @@ export function buildArgument(config: T.Argument.Config): T.Argument.Bound {
 	handle?.verifyStored?.(TSKindId.Argument as const, { _attribute_item, _expression });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Argument as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _expression);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.Argument.Bound;
 	});
@@ -27297,10 +26901,7 @@ export function buildAttributedOrderedField(config: T.AttributedOrderedField.Con
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _type = admitAliasContent<NonNullable<T.AttributedOrderedField['_type']>>(
-		kindIdStorage<NonNullable<T.AttributedOrderedField['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.AttributedOrderedField['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'attributed_ordered_field', {
@@ -27312,9 +26913,9 @@ export function buildAttributedOrderedField(config: T.AttributedOrderedField.Con
 	handle?.verifyStored?.(TSKindId.AttributedOrderedField as const, { _attribute_item, _visibility_modifier, _type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedOrderedField as const);
-		storeList(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 3, _visibility_modifier);
-		storeCell(arena, record, 4, 6, _type);
+		storeList(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _visibility_modifier);
+		storeCell(arena, record, 4, _type);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedOrderedField.Bound;
 	});
@@ -27333,10 +26934,7 @@ function buildAttributedOrderedField$patch(
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _type = admitAliasContent<NonNullable<T.AttributedOrderedField['_type']>>(
-		kindIdStorage<NonNullable<T.AttributedOrderedField['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.AttributedOrderedField['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'attributed_ordered_field', {
@@ -27350,7 +26948,7 @@ function buildAttributedOrderedField$patch(
 		const record = arena.copy(source, TSKindId.AttributedOrderedField as const);
 		patchList(arena, record, 2, 2, _attribute_item);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.AttributedOrderedField.Bound;
 	});
@@ -27407,10 +27005,7 @@ function buildAttributedOrderedField$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.AttributedOrderedField['_type']>>(
-				kindIdStorage<NonNullable<T.AttributedOrderedField['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.AttributedOrderedField['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.AttributedOrderedField as const,
@@ -27494,10 +27089,7 @@ export function buildTypeArgument<
 ): T.TypeArgument.Bound;
 export function buildTypeArgument(config: T.TypeArgument.Config): T.TypeArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgument, [config]);
-	const _content = admitAliasContent<NonNullable<T.TypeArgument['_content']>>(
-		kindIdStorage<NonNullable<T.TypeArgument['_content']>>(config.content),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _content = kindIdStorage<NonNullable<T.TypeArgument['_content']>>(config.content);
 	const _trait_bounds = wrapHoisted(
 		config.traitBounds,
 		(v: readonly never[]) =>
@@ -27510,8 +27102,8 @@ export function buildTypeArgument(config: T.TypeArgument.Config): T.TypeArgument
 	handle?.verifyStored?.(TSKindId.TypeArgument as const, { _content, _trait_bounds });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArgument as const);
-		storeCell(arena, record, 2, 2, _content);
-		storeCell(arena, record, 3, 6, _trait_bounds);
+		storeCell(arena, record, 2, _content);
+		storeCell(arena, record, 3, _trait_bounds);
 		const node = arena.view(record);
 		return node as unknown as T.TypeArgument.Bound;
 	});
@@ -27519,10 +27111,7 @@ export function buildTypeArgument(config: T.TypeArgument.Config): T.TypeArgument
 
 function buildTypeArgument$patch(source: object, config: T.TypeArgument.Config): T.TypeArgument.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgument, [config]);
-	const _content = admitAliasContent<NonNullable<T.TypeArgument['_content']>>(
-		kindIdStorage<NonNullable<T.TypeArgument['_content']>>(config.content),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _content = kindIdStorage<NonNullable<T.TypeArgument['_content']>>(config.content);
 	const _trait_bounds = wrapHoisted(
 		config.traitBounds,
 		(v: readonly never[]) =>
@@ -27536,7 +27125,7 @@ function buildTypeArgument$patch(source: object, config: T.TypeArgument.Config):
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeArgument as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'traitBounds', _trait_bounds));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'traitBounds', _trait_bounds));
 		const node = arena.view(record);
 		return node as unknown as T.TypeArgument.Bound;
 	});
@@ -27556,10 +27145,7 @@ function buildTypeArgument$set(
 	switch (slot) {
 		case 'content': {
 			const config = input;
-			const _content = admitAliasContent<NonNullable<T.TypeArgument['_content']>>(
-				kindIdStorage<NonNullable<T.TypeArgument['_content']>>(config.content),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _content = kindIdStorage<NonNullable<T.TypeArgument['_content']>>(config.content);
 			return setSlot(
 				source,
 				TSKindId.TypeArgument as const,
@@ -27634,7 +27220,7 @@ export function buildMatchBlockArms(...children: Admit<[...T.MatchArm[], T.LastM
 	handle?.verifyStored?.(TSKindId.MatchBlockArms as const, { _arms });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MatchBlockArms as const);
-		storeList(arena, record, 2, 2, _arms);
+		storeList(arena, record, 2, _arms);
 		const node = arena.view(record);
 		return node as unknown as T.MatchBlockArms.Bound;
 	});
@@ -27684,8 +27270,8 @@ export function buildArrayExpressionSemi(config: T.ArrayExpressionSemi.Config): 
 	handle?.verifyStored?.(TSKindId.ArrayExpressionSemi as const, { _element, _length });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayExpressionSemi as const);
-		storeCell(arena, record, 2, 2, _element);
-		storeCell(arena, record, 3, 6, _length);
+		storeCell(arena, record, 2, _element);
+		storeCell(arena, record, 3, _length);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionSemi.Bound;
 	});
@@ -27705,7 +27291,7 @@ function buildArrayExpressionSemi$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayExpressionSemi as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'element', _element));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'length', _length));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'length', _length));
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionSemi.Bound;
 	});
@@ -27815,7 +27401,7 @@ function _buildArrayExpressionList(value?: Admit<T.ArrayExpressionListElements>)
 	handle?.verifyStored?.(TSKindId.ArrayExpressionList as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayExpressionList as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayExpressionList.Bound;
 	});
@@ -27882,89 +27468,118 @@ function withArrayExpressionList(node: object, setter: string, args: readonly un
 
 export function buildFloatLiteral<const N extends string | number>(
 	text: N & NumericLiteral<N, false>
-): T.FloatLiteral.Bound;
-export function buildFloatLiteral(text: string | number): T.FloatLiteral.Bound {
+): LeafLiteral<T.FloatLiteral.Bound['$type']>;
+export function buildFloatLiteral(text: string | number): LeafLiteral<T.FloatLiteral.Bound['$type']> {
 	text = numberText('float', '.0', text);
 	if (typeof text !== 'string') throw new Error(`float_literal: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`float_literal: text must be non-empty`);
 	if (!_leafRe_buildFloatLiteral.test(text))
 		throw new Error(`float_literal: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafFloatLiteral, text) as unknown as T.FloatLiteral.Bound;
+	return leafLiteral(TSKindId.FloatLiteral as const, text, O.objectFloatLiteral$view) as unknown as LeafLiteral<
+		T.FloatLiteral.Bound['$type']
+	>;
 }
 
-function leafFloatLiteral(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafFloatLiteral(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.FloatLiteral as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildStringContent(text: string): T.StringContent.Bound {
+export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`string_content: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`string_content: text must be non-empty`);
 	if (!_leafRe_buildStringContent.test(text))
 		throw new Error(`string_content: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafStringContent, text) as unknown as T.StringContent.Bound;
+	return leafLiteral(TSKindId.StringContent as const, text, O.objectStringContent$view) as unknown as LeafLiteral<
+		T.StringContent.Bound['$type']
+	>;
 }
 
-function leafStringContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafStringContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.StringContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
 	return node;
 }
 
-export function buildRawStringLiteralContent(text: string): T.RawStringLiteralContent.Bound {
+export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStringLiteralContent.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`raw_string_literal_content: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildRawStringLiteralContent.test(text))
 		throw new Error(`raw_string_literal_content: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafRawStringLiteralContent, text) as unknown as T.RawStringLiteralContent.Bound;
+	return leafLiteral(
+		TSKindId.RawStringLiteralContent as const,
+		text,
+		O.objectRawStringLiteralContent$view
+	) as unknown as LeafLiteral<T.RawStringLiteralContent.Bound['$type']>;
 }
 
-function leafRawStringLiteralContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafRawStringLiteralContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.RawStringLiteralContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -27999,8 +27614,8 @@ export function buildRawStringLiteralStart(
 	handle?.verifyStored?.(TSKindId.RawStringLiteralStart as const, { _prefix, _hashes });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringLiteralStart as const);
-		storeCell(arena, record, 2, 2, _prefix);
-		storeCell(arena, record, 3, 4, _hashes);
+		storeCell(arena, record, 2, _prefix);
+		storeCell(arena, record, 3, _hashes);
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteralStart.Bound;
 	});
@@ -28115,7 +27730,7 @@ export function buildRawStringLiteralEnd(
 	handle?.verifyStored?.(TSKindId.RawStringLiteralEnd as const, { _hashes });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.RawStringLiteralEnd as const);
-		storeCell(arena, record, 2, 2, _hashes);
+		storeCell(arena, record, 2, _hashes);
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteralEnd.Bound;
 	});
@@ -28187,54 +27802,74 @@ function withRawStringLiteralEnd(node: object, setter: string, args: readonly un
 	throw new Error(`raw_string_literal_end has no $with.${setter}`);
 }
 
-export function buildDocComment(text: string): T.DocComment.Bound {
+export function buildDocComment(text: string): LeafLiteral<T.DocComment.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`doc_comment: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildDocComment.test(text))
 		throw new Error(`doc_comment: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafDocComment, text) as unknown as T.DocComment.Bound;
+	return leafLiteral(TSKindId.DocComment as const, text, O.objectDocComment$view) as unknown as LeafLiteral<
+		T.DocComment.Bound['$type']
+	>;
 }
 
-function leafDocComment(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafDocComment(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.DocComment as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
 }
 
-export function buildBlockCommentContent(text: string): T.BlockCommentContent.Bound {
+export function buildBlockCommentContent(text: string): LeafLiteral<T.BlockCommentContent.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`_block_comment_content: text must be a string: ${describeValue(text)}`);
 	if (!_leafRe_buildBlockCommentContent.test(text))
 		throw new Error(`_block_comment_content: text does not match pattern: ${describeValue(text)}`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafBlockCommentContent, text) as unknown as T.BlockCommentContent.Bound;
+	return leafLiteral(
+		TSKindId.BlockCommentContent as const,
+		text,
+		O.objectBlockCommentContent$view
+	) as unknown as LeafLiteral<T.BlockCommentContent.Bound['$type']>;
 }
 
-function leafBlockCommentContent(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafBlockCommentContent(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.BlockCommentContent as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	return node;
@@ -28271,7 +27906,7 @@ export function buildTraitInterfaceDeclarationBody(
 	handle?.verifyStored?.(TSKindId.TraitInterfaceDeclarationBody as const, { _declarations });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TraitInterfaceDeclarationBody as const);
-		storeList(arena, record, 2, 2, _declarations);
+		storeList(arena, record, 2, _declarations);
 		const node = arena.view(record);
 		return node as unknown as T.TraitInterfaceDeclarationBody.Bound;
 	});
@@ -28320,7 +27955,7 @@ export function buildExtensionDeclarationBody(
 	handle?.verifyStored?.(TSKindId.ExtensionDeclarationBody as const, { _declarations });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExtensionDeclarationBody as const);
-		storeList(arena, record, 2, 2, _declarations);
+		storeList(arena, record, 2, _declarations);
 		const node = arena.view(record);
 		return node as unknown as T.ExtensionDeclarationBody.Bound;
 	});
@@ -28362,10 +27997,7 @@ export function buildReceiverParameterDeclaration(
 ): T.ReceiverParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ReceiverParameterDeclaration, [config]);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _type = admitAliasContent<NonNullable<T.ReceiverParameterDeclaration['_type']>>(
-		kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'receiver_parameter_declaration', { mutable: _mutable, type: _type });
 	const arena = engineArenaOf(handle);
@@ -28373,7 +28005,7 @@ export function buildReceiverParameterDeclaration(
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ReceiverParameterDeclaration as const);
 		if (_mutable) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, 3, _type);
+		storeCell(arena, record, 3, _type);
 		const node = arena.view(record);
 		return node as unknown as T.ReceiverParameterDeclaration.Bound;
 	});
@@ -28385,10 +28017,7 @@ function buildReceiverParameterDeclaration$patch(
 ): T.ReceiverParameterDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.ReceiverParameterDeclaration, [config]);
 	const _mutable = strictBooleanStorage(config.mutable);
-	const _type = admitAliasContent<NonNullable<T.ReceiverParameterDeclaration['_type']>>(
-		kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_type']>>(config.type),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _type = kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_type']>>(config.type);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'receiver_parameter_declaration', { mutable: _mutable, type: _type });
 	const arena = engineArenaOf(handle);
@@ -28433,10 +28062,7 @@ function buildReceiverParameterDeclaration$set(
 		}
 		case 'type': {
 			const config = input;
-			const _type = admitAliasContent<NonNullable<T.ReceiverParameterDeclaration['_type']>>(
-				kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_type']>>(config.type),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _type = kindIdStorage<NonNullable<T.ReceiverParameterDeclaration['_type']>>(config.type);
 			return setSlot(
 				source,
 				TSKindId.ReceiverParameterDeclaration as const,
@@ -28489,8 +28115,8 @@ export function buildAttributedParameterReceiver(
 	handle?.verifyStored?.(TSKindId.AttributedParameterReceiver as const, { _attribute_item, _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AttributedParameterReceiver as const);
-		storeCell(arena, record, 2, 2, _attribute_item);
-		storeCell(arena, record, 3, 5, _content);
+		storeCell(arena, record, 2, _attribute_item);
+		storeCell(arena, record, 3, _content);
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameterReceiver.Bound;
 	});
@@ -28515,7 +28141,7 @@ function buildAttributedParameterReceiver$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AttributedParameterReceiver as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'attributeItem', _attribute_item));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.AttributedParameterReceiver.Bound;
 	});
@@ -28628,8 +28254,8 @@ export function buildParametersElementsReceiver(
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParametersElementsReceiver as const);
-		storeCell(arena, record, 2, 2, _receiver);
-		storeCell(arena, record, 3, 5, _parameters_elements_receiver_group);
+		storeCell(arena, record, 2, _receiver);
+		storeCell(arena, record, 3, _parameters_elements_receiver_group);
 		const node = arena.view(record);
 		return node as unknown as T.ParametersElementsReceiver.Bound;
 	});
@@ -28660,7 +28286,7 @@ function buildParametersElementsReceiver$patch(
 			arena,
 			record,
 			3,
-			5,
+			3,
 			carriedSlot(source, 'parametersElementsReceiverGroup', _parameters_elements_receiver_group)
 		);
 		const node = arena.view(record);
@@ -28792,9 +28418,7 @@ export function buildParametersElementsReceiverGroup<V extends Admit<T.Parameter
 ): ReturnType<typeof _buildParametersElementsReceiverGroup>;
 export function buildParametersElementsReceiverGroup<
 	A extends NonEmptyArray<
-		Admit<
-			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type | T.TypeIdentifier.Types
-		>
+		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
@@ -28802,9 +28426,7 @@ export function buildParametersElementsReceiverGroup<
 ): ReturnType<typeof _buildParametersElementsReceiverGroup>;
 export function buildParametersElementsReceiverGroup<
 	A extends NonEmptyArray<
-		Admit<
-			T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type | T.TypeIdentifier.Types
-		>
+		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildParametersElementsReceiverGroup>;
 export function buildParametersElementsReceiverGroup(...args: unknown[]) {
@@ -28851,7 +28473,7 @@ function _buildParametersElementsReceiverGroup(
 	handle?.verifyStored?.(TSKindId.ParametersElementsReceiverGroup as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParametersElementsReceiverGroup as const);
-		storeCell(arena, record, 2, 2, _elements);
+		storeCell(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.ParametersElementsReceiverGroup.Bound;
 	});
@@ -28921,27 +28543,36 @@ function withParametersElementsReceiverGroup(node: object, setter: string, args:
 	throw new Error(`parameters_elements_receiver_group has no $with.${setter}`);
 }
 
-export function buildErrorSentinel(text: string): T.ErrorSentinel.Bound {
+export function buildErrorSentinel(text: string): LeafLiteral<T.ErrorSentinel.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`_error_sentinel: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`_error_sentinel: text must be non-empty`);
-	const handle = currentHandle();
-	return engineArenaOf(handle).leaf(leafErrorSentinel, text) as unknown as T.ErrorSentinel.Bound;
+	return leafLiteral(TSKindId.ErrorSentinel as const, text, O.objectErrorSentinel$view) as unknown as LeafLiteral<
+		T.ErrorSentinel.Bound['$type']
+	>;
 }
 
-function leafErrorSentinel(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined): object {
+function leafErrorSentinel(
+	tree: TreeHandle,
+	entry: BuiltText,
+	site: LeafSite | undefined,
+	words: ChunkWords | undefined,
+	releaseCount: number
+): object {
 	const node = {
 		$type: TSKindId.ErrorSentinel as const,
 		$tree: tree,
 		$entry: entry,
 		$site: site,
+		$words: words,
+		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
 		$text: leafText,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
+		$equals: nodeEquals,
 		$trivia: undefined as unknown as object,
 		$engine: handleEngine,
-		[LEAF_SITES]: null,
 		[Symbol.dispose]: handleDispose
 	};
 	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
@@ -28989,8 +28620,8 @@ export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): 
 	handle?.verifyStored?.(TSKindId.QualifiedIdentifier as const, { _qualifier, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.QualifiedIdentifier as const);
-		storeCell(arena, record, 2, 2, _qualifier);
-		storeCell(arena, record, 3, 6, _name);
+		storeCell(arena, record, 2, _qualifier);
+		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedIdentifier.Bound;
 	});
@@ -29020,7 +28651,7 @@ function buildQualifiedIdentifier$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.QualifiedIdentifier as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 6, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.QualifiedIdentifier.Bound;
 	});
@@ -29091,88 +28722,6 @@ function withQualifiedIdentifier(node: object, setter: string, args: readonly un
 	throw new Error(`qualified_identifier has no $with.${setter}`);
 }
 
-export function buildTypeIdentifier<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): T.TypeIdentifier.Bound;
-export function buildTypeIdentifier(value: Admit<T.Identifier>): T.TypeIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.TypeIdentifier as const);
-		storeCell(arena, record, 2, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.TypeIdentifier.Bound;
-	});
-}
-
-function buildTypeIdentifier$patch(source: object, value: Admit<T.Identifier>): T.TypeIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'type_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.TypeIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.TypeIdentifier.Bound;
-	});
-}
-function withTypeIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildTypeIdentifier$patch(node, value))
-			);
-	}
-	throw new Error(`type_identifier has no $with.${setter}`);
-}
-
-export function buildFieldIdentifier<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): T.FieldIdentifier.Bound;
-export function buildFieldIdentifier(value: Admit<T.Identifier>): T.FieldIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.FieldIdentifier as const);
-		storeCell(arena, record, 2, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.FieldIdentifier.Bound;
-	});
-}
-
-function buildFieldIdentifier$patch(source: object, value: Admit<T.Identifier>): T.FieldIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'field_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FieldIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.FieldIdentifier.Bound;
-	});
-}
-function withFieldIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildFieldIdentifier$patch(node, value))
-			);
-	}
-	throw new Error(`field_identifier has no $with.${setter}`);
-}
-
 export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
 
 export function buildClosureParameter<V extends Admit<T.Pattern>>(
@@ -29186,7 +28735,7 @@ export function buildClosureParameter(value: Admit<T.Pattern>): T.ClosureParamet
 	handle?.verifyStored?.(TSKindId.ClosureParameter as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClosureParameter as const);
-		storeCell(arena, record, 2, 2, _content);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.ClosureParameter.Bound;
 	});
@@ -29214,50 +28763,6 @@ function withClosureParameter(node: object, setter: string, args: readonly unkno
 			);
 	}
 	throw new Error(`closure_parameter has no $with.${setter}`);
-}
-
-export function buildShorthandFieldIdentifier<V extends Admit<T.Identifier>>(
-	value: V & RefuseUndeclared<V>
-): T.ShorthandFieldIdentifier.Bound;
-export function buildShorthandFieldIdentifier(value: Admit<T.Identifier>): T.ShorthandFieldIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'shorthand_field_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ShorthandFieldIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ShorthandFieldIdentifier as const);
-		storeCell(arena, record, 2, 2, _content);
-		const node = arena.view(record);
-		return node as unknown as T.ShorthandFieldIdentifier.Bound;
-	});
-}
-
-function buildShorthandFieldIdentifier$patch(
-	source: object,
-	value: Admit<T.Identifier>
-): T.ShorthandFieldIdentifier.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'shorthand_field_identifier', { content: _content });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ShorthandFieldIdentifier as const, { _content });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ShorthandFieldIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		const node = arena.view(record);
-		return node as unknown as T.ShorthandFieldIdentifier.Bound;
-	});
-}
-function withShorthandFieldIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildShorthandFieldIdentifier$patch(node, value))
-			);
-	}
-	throw new Error(`shorthand_field_identifier has no $with.${setter}`);
 }
 
 export function buildMethodDeclaration<
@@ -29307,10 +28812,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.MethodDeclaration['_return_type']>>(
-		kindIdStorage<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
@@ -29338,14 +28840,14 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MethodDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
-		storeCell(arena, record, 9, 24, _body);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
+		storeCell(arena, record, 9, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MethodDeclaration.Bound;
 	});
@@ -29374,10 +28876,7 @@ function buildMethodDeclaration$patch(source: object, config: T.MethodDeclaratio
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.MethodDeclaration['_return_type']>>(
-		kindIdStorage<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const _body = orDefault(config.body, () => buildBlock());
 	const handle = currentHandle();
@@ -29406,13 +28905,13 @@ function buildMethodDeclaration$patch(source: object, config: T.MethodDeclaratio
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
-		patchCell(arena, record, 9, 24, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 9, 9, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MethodDeclaration.Bound;
 	});
@@ -29522,10 +29021,7 @@ function buildMethodDeclaration$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.MethodDeclaration['_return_type']>>(
-				kindIdStorage<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _return_type = kindIdStorage<NonNullable<T.MethodDeclaration['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
 				TSKindId.MethodDeclaration as const,
@@ -29743,10 +29239,7 @@ export function buildSignatureMethodDeclaration(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(
-		kindIdStorage<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -29771,13 +29264,13 @@ export function buildSignatureMethodDeclaration(
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SignatureMethodDeclaration as const);
-		storeCell(arena, record, 2, 2, _visibility_modifier);
-		storeCell(arena, record, 3, 5, _function_modifiers);
-		storeCell(arena, record, 4, 8, _name);
-		storeCell(arena, record, 5, 11, _type_parameters);
-		storeCell(arena, record, 6, 14, _parameters);
-		storeCell(arena, record, 7, 17, _return_type);
-		storeCell(arena, record, 8, 21, _where_clause);
+		storeCell(arena, record, 2, _visibility_modifier);
+		storeCell(arena, record, 3, _function_modifiers);
+		storeCell(arena, record, 4, _name);
+		storeCell(arena, record, 5, _type_parameters);
+		storeCell(arena, record, 6, _parameters);
+		storeCell(arena, record, 7, _return_type);
+		storeCell(arena, record, 8, _where_clause);
 		const node = arena.view(record);
 		return node as unknown as T.SignatureMethodDeclaration.Bound;
 	});
@@ -29809,10 +29302,7 @@ function buildSignatureMethodDeclaration$patch(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
-	const _return_type = admitAliasContent<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(
-		kindIdStorage<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(config.returnType),
-		[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-	);
+	const _return_type = kindIdStorage<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(config.returnType);
 	const _where_clause = config.whereClause;
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -29838,12 +29328,12 @@ function buildSignatureMethodDeclaration$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SignatureMethodDeclaration as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'visibilityModifier', _visibility_modifier));
-		patchCell(arena, record, 3, 5, carriedSlot(source, 'functionModifiers', _function_modifiers));
-		patchCell(arena, record, 4, 8, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 11, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 14, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 17, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 21, carriedSlot(source, 'whereClause', _where_clause));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'functionModifiers', _function_modifiers));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, 8, carriedSlot(source, 'whereClause', _where_clause));
 		const node = arena.view(record);
 		return node as unknown as T.SignatureMethodDeclaration.Bound;
 	});
@@ -29954,10 +29444,7 @@ function buildSignatureMethodDeclaration$set(
 		}
 		case 'returnType': {
 			const config = input;
-			const _return_type = admitAliasContent<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(
-				kindIdStorage<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(config.returnType),
-				[[[1], (v: unknown) => buildTypeIdentifier(v as never)]]
-			);
+			const _return_type = kindIdStorage<NonNullable<T.SignatureMethodDeclaration['_return_type']>>(config.returnType);
 			return setSlot(
 				source,
 				TSKindId.SignatureMethodDeclaration as const,
@@ -30384,11 +29871,8 @@ export type FluentKindMap = {
 	_error_sentinel: T.ErrorSentinel;
 	self_module: T.SelfModule;
 	qualified_identifier: T.QualifiedIdentifier.Bound;
-	type_identifier: T.TypeIdentifier.Bound;
-	field_identifier: T.FieldIdentifier.Bound;
 	crate_visibility_modifier: T.CrateVisibilityModifier;
 	closure_parameter: T.ClosureParameter.Bound;
-	shorthand_field_identifier: T.ShorthandFieldIdentifier.Bound;
 	method_declaration: T.MethodDeclaration.Bound;
 	signature_method_declaration: T.SignatureMethodDeclaration.Bound;
 };
@@ -30660,11 +30144,8 @@ export const _factoryMap = {
 	_error_sentinel: buildErrorSentinel,
 	self_module: buildSelfModule,
 	qualified_identifier: buildQualifiedIdentifier,
-	type_identifier: buildTypeIdentifier,
-	field_identifier: buildFieldIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
 	closure_parameter: buildClosureParameter,
-	shorthand_field_identifier: buildShorthandFieldIdentifier,
 	method_declaration: buildMethodDeclaration,
 	signature_method_declaration: buildSignatureMethodDeclaration
 } as const;
@@ -30903,11 +30384,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		440: withParametersElementsReceiver,
 		441: withParametersElementsReceiverGroup,
 		475: withClosureParameter,
-		477: withFieldIdentifier,
-		479: withMethodDeclaration,
-		481: withShorthandFieldIdentifier,
-		482: withSignatureMethodDeclaration,
-		483: withTypeIdentifier
+		478: withMethodDeclaration,
+		480: withSignatureMethodDeclaration
 	}),
 	words: Object.freeze({
 		123: 4,
@@ -31141,11 +30619,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		440: 4,
 		441: 3,
 		475: 3,
-		477: 3,
-		479: 10,
-		481: 3,
-		482: 9,
-		483: 3
+		478: 10,
+		480: 9
 	}),
 	cells: Object.freeze({
 		123: 2,
@@ -31379,11 +30854,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		440: 2,
 		441: 2,
 		475: 2,
-		477: 2,
-		479: 2,
-		481: 2,
-		482: 2,
-		483: 2
+		478: 2,
+		480: 2
 	}),
 	places: Object.freeze({
 		123: [[2, 2, 2, 4, 0, '_content']],
@@ -31434,720 +30906,717 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		161: [[2, 2, 2, 4, 0, '_hashes']],
 		176: [
-			[2, 2, 3, 1, 0, '_shebang'],
-			[5, 3, 1, 3, 4, '_statements']
+			[2, 2, 1, 1, 0, '_shebang'],
+			[3, 3, 1, 3, 1, '_statements']
 		],
-		179: [[2, 2, 3, 1, 0, '_content']],
+		179: [[2, 2, 1, 1, 0, '_content']],
 		181: [
-			[2, 2, 3, 1, 0, '_left'],
-			[5, 3, 3, 1, 0, '_right']
+			[2, 2, 1, 1, 0, '_left'],
+			[3, 3, 1, 1, 0, '_right']
 		],
 		184: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 1, 2, 0, '_fragment']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 2, 0, '_fragment']
 		],
 		185: [
-			[2, 2, 1, 1, 3, '_token_patterns'],
-			[3, 3, 3, 1, 0, '_separator'],
-			[6, 4, 1, 2, 0, '_operator']
+			[2, 2, 1, 1, 1, '_token_patterns'],
+			[3, 3, 1, 1, 0, '_separator'],
+			[4, 4, 1, 2, 0, '_operator']
 		],
 		188: [
-			[2, 2, 1, 1, 3, '_tokens'],
-			[3, 3, 3, 1, 0, '_separator'],
-			[6, 4, 1, 2, 0, '_operator']
+			[2, 2, 1, 1, 1, '_tokens'],
+			[3, 3, 1, 1, 0, '_separator'],
+			[4, 4, 1, 2, 0, '_operator']
 		],
-		189: [[2, 2, 4, 3, 0, '_content']],
-		190: [[2, 2, 3, 1, 0, '_attribute']],
-		191: [[2, 2, 3, 1, 0, '_attribute']],
+		189: [[2, 2, 1, 3, 0, '_content']],
+		190: [[2, 2, 1, 1, 0, '_attribute']],
+		191: [[2, 2, 1, 1, 0, '_attribute']],
 		192: [
-			[2, 2, 4, 3, 0, '_path'],
-			[6, 3, 3, 1, 0, '_input']
+			[2, 2, 1, 3, 0, '_path'],
+			[3, 3, 1, 1, 0, '_input']
 		],
-		195: [[2, 2, 1, 3, 4, '_declarations']],
+		195: [[2, 2, 1, 3, 1, '_declarations']],
 		197: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 1, 0, '_body']
 		],
 		198: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 1, 0, '_body']
 		],
-		199: [[2, 2, 3, 1, 0, '_elements']],
+		199: [[2, 2, 1, 1, 0, '_elements']],
 		200: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_body'],
-			[11, 5, 4, 3, 0, '_value']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_body'],
+			[5, 5, 1, 3, 0, '_value']
 		],
-		201: [[2, 2, 3, 1, 0, '_elements']],
+		201: [[2, 2, 1, 1, 0, '_elements']],
 		202: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type']
 		],
-		203: [[2, 2, 3, 1, 0, '_elements']],
+		203: [[2, 2, 1, 1, 0, '_elements']],
 		204: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_alias']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_alias']
 		],
 		205: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 4, 3, 0, '_type'],
-			[12, 5, 4, 3, 0, '_value']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type'],
+			[5, 5, 1, 3, 0, '_value']
 		],
 		206: [
-			[3, 3, 3, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[6, 4, 3, 1, 0, '_name'],
-			[9, 5, 4, 3, 0, '_type'],
-			[13, 6, 4, 3, 0, '_value']
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 3, 0, '_type'],
+			[6, 6, 1, 3, 0, '_value']
 		],
 		207: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 4, 3, 0, '_value'],
-			[18, 7, 3, 1, 0, '_trailing_where_clause']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 3, 0, '_value'],
+			[7, 7, 1, 1, 0, '_trailing_where_clause']
 		],
 		208: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause'],
-			[24, 9, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause'],
+			[9, 9, 1, 1, 0, '_body']
 		],
 		209: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause']
 		],
-		210: [[2, 2, 1, 3, 4, '_modifier']],
-		211: [[2, 2, 3, 1, 0, '_where_predicates']],
+		210: [[2, 2, 1, 3, 1, '_modifier']],
+		211: [[2, 2, 1, 1, 0, '_where_predicates']],
 		212: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 3, 1, 0, '_bounds']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 1, 0, '_bounds']
 		],
 		214: [
-			[3, 3, 3, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_visibility_modifier'],
 			[2, 0],
-			[6, 4, 3, 1, 0, '_name'],
-			[9, 5, 3, 1, 0, '_type_parameters'],
-			[12, 6, 3, 1, 0, '_bounds'],
-			[15, 7, 3, 1, 0, '_where_clause'],
-			[18, 8, 3, 1, 0, '_body']
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_bounds'],
+			[7, 7, 1, 1, 0, '_where_clause'],
+			[8, 8, 1, 1, 0, '_body']
 		],
 		215: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_type_parameters'],
-			[8, 4, 3, 1, 0, '_bounds'],
-			[11, 5, 3, 1, 0, '_where_clause']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_type_parameters'],
+			[4, 4, 1, 1, 0, '_bounds'],
+			[5, 5, 1, 1, 0, '_where_clause']
 		],
-		216: [[2, 2, 1, 3, 4, '_bounds']],
+		216: [[2, 2, 1, 3, 1, '_bounds']],
 		217: [
-			[2, 2, 3, 1, 0, '_type_parameters'],
-			[5, 3, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 0, '_type_parameters'],
+			[3, 3, 1, 3, 0, '_type']
 		],
-		218: [[2, 2, 4, 3, 0, '_type']],
-		219: [[2, 2, 3, 1, 0, '_elements']],
+		218: [[2, 2, 1, 3, 0, '_type']],
+		219: [[2, 2, 1, 1, 0, '_elements']],
 		220: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 4, 3, 0, '_type'],
-			[9, 4, 4, 3, 0, '_default']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 3, 0, '_type'],
+			[4, 4, 1, 3, 0, '_default']
 		],
 		221: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_bounds'],
-			[8, 4, 4, 3, 0, '_default']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_bounds'],
+			[4, 4, 1, 3, 0, '_default']
 		],
 		222: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_bounds']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_bounds']
 		],
 		223: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_name'],
-			[7, 4, 4, 3, 0, '_type'],
-			[11, 5, 4, 3, 0, '_value'],
-			[15, 6, 3, 1, 0, '_alternative']
+			[3, 3, 1, 3, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type'],
+			[5, 5, 1, 3, 0, '_value'],
+			[6, 6, 1, 1, 0, '_alternative']
 		],
 		224: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 4, 3, 0, '_argument']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 3, 0, '_argument']
 		],
 		226: [
-			[2, 2, 4, 3, 0, '_path'],
-			[6, 3, 3, 1, 0, '_list']
+			[2, 2, 1, 3, 0, '_path'],
+			[3, 3, 1, 1, 0, '_list']
 		],
-		227: [[2, 2, 3, 1, 0, '_use_clauses']],
+		227: [[2, 2, 1, 1, 0, '_use_clauses']],
 		228: [
-			[2, 2, 4, 3, 0, '_name'],
-			[6, 3, 3, 1, 0, '_rename']
+			[2, 2, 1, 3, 0, '_name'],
+			[3, 3, 1, 1, 0, '_rename']
 		],
-		229: [[2, 2, 3, 1, 0, '_use_wildcard_group']],
-		230: [[2, 2, 3, 1, 0, '_elements']],
+		229: [[2, 2, 1, 1, 0, '_use_wildcard_group']],
+		230: [[2, 2, 1, 1, 0, '_elements']],
 		231: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_lifetime'],
+			[3, 3, 1, 1, 0, '_lifetime'],
 			[2, 1]
 		],
 		232: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_pattern']
+			[3, 3, 1, 3, 0, '_pattern']
 		],
 		233: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_name'],
-			[7, 4, 4, 3, 0, '_type']
+			[3, 3, 1, 3, 0, '_name'],
+			[4, 4, 1, 3, 0, '_type']
 		],
-		234: [[2, 2, 3, 1, 0, '_abi']],
-		235: [[2, 2, 4, 3, 0, '_content']],
-		237: [[2, 2, 4, 3, 0, '_type']],
+		234: [[2, 2, 1, 1, 0, '_abi']],
+		235: [[2, 2, 1, 3, 0, '_content']],
+		237: [[2, 2, 1, 3, 0, '_type']],
 		238: [
-			[2, 2, 4, 3, 0, '_type'],
-			[6, 3, 4, 3, 0, '_alias']
+			[2, 2, 1, 3, 0, '_type'],
+			[3, 3, 1, 3, 0, '_alias']
 		],
-		239: [[2, 2, 3, 1, 0, '_name']],
+		239: [[2, 2, 1, 1, 0, '_name']],
 		240: [
-			[2, 2, 4, 3, 0, '_element'],
-			[6, 3, 4, 3, 0, '_length']
+			[2, 2, 1, 3, 0, '_element'],
+			[3, 3, 1, 3, 0, '_length']
 		],
-		241: [[2, 2, 3, 1, 0, '_lifetimes']],
-		243: [[2, 2, 3, 1, 0, '_types']],
+		241: [[2, 2, 1, 1, 0, '_lifetimes']],
+		243: [[2, 2, 1, 1, 0, '_types']],
 		245: [
-			[2, 2, 3, 1, 0, '_function'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		246: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		247: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
 		248: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
 		],
-		249: [[2, 2, 3, 1, 0, '_bounds']],
-		250: [[2, 2, 3, 1, 0, '_elements']],
+		249: [[2, 2, 1, 1, 0, '_bounds']],
+		250: [[2, 2, 1, 1, 0, '_elements']],
 		251: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_type_arguments'],
-			[8, 4, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_type_arguments'],
+			[4, 4, 1, 3, 0, '_type']
 		],
 		252: [
-			[3, 3, 3, 1, 0, '_lifetime'],
+			[3, 3, 1, 1, 0, '_lifetime'],
 			[2, 0],
-			[6, 4, 4, 3, 0, '_type']
+			[4, 4, 1, 3, 0, '_type']
 		],
 		255: [
-			[2, 2, 3, 1, 0, '_type_parameters'],
-			[5, 3, 3, 1, 0, '_trait']
+			[2, 2, 1, 1, 0, '_type_parameters'],
+			[3, 3, 1, 1, 0, '_trait']
 		],
-		256: [[2, 2, 3, 1, 0, '_trait']],
+		256: [[2, 2, 1, 1, 0, '_trait']],
 		259: [
-			[2, 2, 3, 1, 0, '_function'],
-			[5, 3, 3, 1, 0, '_arguments']
+			[2, 2, 1, 1, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
 		],
 		263: [
-			[2, 2, 4, 3, 0, '_qualifier'],
-			[6, 3, 4, 3, 0, '_name']
+			[2, 2, 1, 3, 0, '_qualifier'],
+			[3, 3, 1, 3, 0, '_name']
 		],
 		267: [
 			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 4, 3, 0, '_argument']
+			[3, 3, 1, 3, 0, '_argument']
 		],
-		268: [[2, 2, 4, 3, 0, '_argument']],
+		268: [[2, 2, 1, 3, 0, '_argument']],
 		270: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_right']
 		],
 		271: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
 		],
 		272: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_right']
 		],
 		273: [
-			[2, 2, 4, 3, 0, '_expression'],
-			[6, 3, 4, 3, 0, '_type']
+			[2, 2, 1, 3, 0, '_expression'],
+			[3, 3, 1, 3, 0, '_type']
 		],
-		274: [[2, 2, 4, 3, 0, '_expression']],
-		275: [[2, 2, 4, 3, 0, '_expression']],
+		274: [[2, 2, 1, 3, 0, '_expression']],
+		275: [[2, 2, 1, 3, 0, '_expression']],
 		276: [
-			[2, 2, 4, 3, 0, '_function'],
-			[6, 3, 3, 1, 0, '_arguments']
+			[2, 2, 1, 3, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
 		],
-		277: [[2, 2, 3, 1, 0, '_elements']],
-		279: [[2, 2, 4, 3, 0, '_expression']],
-		280: [[2, 2, 3, 1, 0, '_elements']],
+		277: [[2, 2, 1, 1, 0, '_elements']],
+		279: [[2, 2, 1, 3, 0, '_expression']],
+		280: [[2, 2, 1, 1, 0, '_elements']],
 		282: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_body']
 		],
-		283: [[2, 2, 3, 1, 0, '_initializers']],
+		283: [[2, 2, 1, 1, 0, '_initializers']],
 		284: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_name']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_name']
 		],
 		285: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_name'],
-			[6, 4, 4, 3, 0, '_value']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_value']
 		],
-		286: [[2, 2, 4, 3, 0, '_value']],
+		286: [[2, 2, 1, 3, 0, '_value']],
 		287: [
-			[2, 2, 4, 3, 0, '_condition'],
-			[6, 3, 3, 1, 0, '_consequence'],
-			[9, 4, 3, 1, 0, '_alternative']
+			[2, 2, 1, 3, 0, '_condition'],
+			[3, 3, 1, 1, 0, '_consequence'],
+			[4, 4, 1, 1, 0, '_alternative']
 		],
 		288: [
-			[2, 2, 4, 3, 0, '_pattern'],
-			[6, 3, 4, 3, 0, '_value']
+			[2, 2, 1, 3, 0, '_pattern'],
+			[3, 3, 1, 3, 0, '_value']
 		],
 		289: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 1, 3, 4, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 1, '_right']
 		],
-		291: [[2, 2, 3, 1, 0, '_body']],
+		291: [[2, 2, 1, 1, 0, '_body']],
 		292: [
-			[2, 2, 4, 3, 0, '_subject'],
-			[6, 3, 3, 1, 0, '_body']
+			[2, 2, 1, 3, 0, '_subject'],
+			[3, 3, 1, 1, 0, '_body']
 		],
-		293: [[2, 2, 3, 1, 0, '_match_block_arms']],
+		293: [[2, 2, 1, 1, 0, '_match_block_arms']],
 		295: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_match'],
-			[6, 4, 4, 3, 0, '_body'],
-			[10, 5, 1, 18, 0, '_trailing_comma']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_match'],
+			[4, 4, 1, 3, 0, '_body'],
+			[5, 5, 1, 18, 0, '_trailing_comma']
 		],
 		296: [
-			[2, 2, 4, 3, 0, '_pattern'],
-			[6, 3, 4, 3, 0, '_condition']
+			[2, 2, 1, 3, 0, '_pattern'],
+			[3, 3, 1, 3, 0, '_condition']
 		],
 		297: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 4, 3, 0, '_condition'],
-			[9, 4, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 0, '_condition'],
+			[4, 4, 1, 1, 0, '_body']
 		],
 		298: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 1, 0, '_body']
 		],
 		299: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 4, 3, 0, '_left'],
-			[9, 4, 4, 3, 0, '_right'],
-			[13, 5, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 0, '_left'],
+			[4, 4, 1, 3, 0, '_right'],
+			[5, 5, 1, 1, 0, '_body']
 		],
-		300: [[2, 2, 3, 1, 0, '_body']],
-		302: [[2, 2, 1, 1, 3, '_parameters']],
-		303: [[2, 2, 3, 1, 0, '_name']],
+		300: [[2, 2, 1, 1, 0, '_body']],
+		302: [[2, 2, 1, 1, 1, '_parameters']],
+		303: [[2, 2, 1, 1, 0, '_name']],
 		304: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 4, 3, 0, '_expression']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 0, '_expression']
 		],
-		305: [[2, 2, 3, 1, 0, '_label']],
+		305: [[2, 2, 1, 1, 0, '_label']],
 		306: [
-			[2, 2, 4, 3, 0, '_object'],
-			[6, 3, 4, 3, 0, '_index']
+			[2, 2, 1, 3, 0, '_object'],
+			[3, 3, 1, 3, 0, '_index']
 		],
-		307: [[2, 2, 4, 3, 0, '_expression']],
+		307: [[2, 2, 1, 3, 0, '_expression']],
 		308: [
-			[2, 2, 4, 3, 0, '_object'],
-			[6, 3, 3, 1, 0, '_property']
+			[2, 2, 1, 3, 0, '_object'],
+			[3, 3, 1, 1, 0, '_property']
 		],
-		309: [[2, 2, 3, 1, 0, '_body']],
+		309: [[2, 2, 1, 1, 0, '_body']],
 		310: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_body']
 		],
 		311: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_body']
 		],
-		312: [[2, 2, 3, 1, 0, '_body']],
+		312: [[2, 2, 1, 1, 0, '_body']],
 		313: [
-			[2, 2, 3, 1, 0, '_label'],
-			[5, 3, 1, 3, 4, '_statements'],
-			[6, 4, 4, 3, 0, '_trailing_expression']
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 3, 1, '_statements'],
+			[4, 4, 1, 3, 0, '_trailing_expression']
 		],
 		315: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_type_arguments']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_type_arguments']
 		],
-		316: [[2, 2, 3, 1, 0, '_elements']],
-		317: [[2, 2, 3, 1, 0, '_elements']],
+		316: [[2, 2, 1, 1, 0, '_elements']],
+		317: [[2, 2, 1, 1, 0, '_elements']],
 		318: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_fields']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_fields']
 		],
 		319: [
-			[2, 2, 3, 1, 0, '_type'],
-			[5, 3, 3, 1, 0, '_fields']
+			[2, 2, 1, 1, 0, '_type'],
+			[3, 3, 1, 1, 0, '_fields']
 		],
-		322: [[2, 2, 4, 3, 0, '_pattern']],
-		324: [[2, 2, 4, 3, 0, '_pattern']],
+		322: [[2, 2, 1, 3, 0, '_pattern']],
+		324: [[2, 2, 1, 3, 0, '_pattern']],
 		325: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 4, 3, 0, '_pattern']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 3, 0, '_pattern']
 		],
 		326: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_pattern']
+			[3, 3, 1, 3, 0, '_pattern']
 		],
-		330: [[2, 2, 3, 1, 0, '_value']],
+		330: [[2, 2, 1, 1, 0, '_value']],
 		332: [
-			[2, 2, 3, 1, 0, '_string_open'],
-			[5, 3, 1, 1, 3, '_elements']
+			[2, 2, 1, 1, 0, '_string_open'],
+			[3, 3, 1, 1, 1, '_elements']
 		],
 		333: [
-			[2, 2, 3, 1, 0, '_raw_string_literal_start'],
-			[5, 3, 3, 1, 0, '_string_content'],
-			[8, 4, 3, 1, 0, '_raw_string_literal_end']
+			[2, 2, 1, 1, 0, '_raw_string_literal_start'],
+			[3, 3, 1, 1, 0, '_string_content'],
+			[4, 4, 1, 1, 0, '_raw_string_literal_end']
 		],
-		337: [[2, 2, 3, 1, 0, '_content']],
-		340: [[2, 2, 3, 1, 0, '_content']],
+		337: [[2, 2, 1, 1, 0, '_content']],
+		340: [[2, 2, 1, 1, 0, '_content']],
 		342: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		343: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		344: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		345: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		346: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		347: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		348: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		349: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		350: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		351: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		352: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		353: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		354: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		355: [
-			[2, 2, 1, 1, 3, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		356: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		357: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		358: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		359: [[2, 2, 4, 3, 0, '_path']],
+		359: [[2, 2, 1, 3, 0, '_path']],
 		363: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 4, 3, 0, '_expression']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 3, 0, '_expression']
 		],
 		364: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		365: [
-			[2, 2, 1, 3, 4, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		368: [
-			[2, 2, 4, 3, 0, '_value'],
-			[6, 3, 3, 1, 0, '_arguments']
+			[2, 2, 1, 3, 0, '_value'],
+			[3, 3, 1, 1, 0, '_arguments']
 		],
 		369: [
 			[2, 0],
 			[2, 1],
 			[2, 2],
-			[3, 3, 3, 1, 0, '_parameters'],
-			[6, 4, 4, 3, 0, '_return_type'],
-			[10, 5, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_parameters'],
+			[4, 4, 1, 3, 0, '_return_type'],
+			[5, 5, 1, 1, 0, '_body']
 		],
 		370: [
 			[2, 0],
 			[2, 1],
 			[2, 2],
-			[3, 3, 3, 1, 0, '_parameters'],
-			[6, 4, 4, 3, 0, '_body']
+			[3, 3, 1, 1, 0, '_parameters'],
+			[4, 4, 1, 3, 0, '_body']
 		],
-		371: [[2, 2, 4, 3, 0, '_argument']],
-		372: [[2, 2, 4, 3, 0, '_argument']],
-		373: [[2, 2, 4, 3, 0, '_argument']],
-		374: [[2, 2, 4, 3, 0, '_argument']],
-		375: [[2, 2, 3, 1, 0, '_trait']],
-		376: [[2, 2, 3, 1, 0, '_trait']],
+		371: [[2, 2, 1, 3, 0, '_argument']],
+		372: [[2, 2, 1, 3, 0, '_argument']],
+		373: [[2, 2, 1, 3, 0, '_argument']],
+		374: [[2, 2, 1, 3, 0, '_argument']],
+		375: [[2, 2, 1, 1, 0, '_trait']],
+		376: [[2, 2, 1, 1, 0, '_trait']],
 		377: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_type_parameters'],
-			[6, 4, 3, 1, 0, '_trait_clause'],
-			[9, 5, 4, 3, 0, '_type'],
-			[13, 6, 3, 1, 0, '_where_clause'],
-			[16, 7, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_type_parameters'],
+			[4, 4, 1, 1, 0, '_trait_clause'],
+			[5, 5, 1, 3, 0, '_type'],
+			[6, 6, 1, 1, 0, '_where_clause'],
+			[7, 7, 1, 1, 0, '_body']
 		],
 		378: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_type_parameters'],
-			[6, 4, 3, 1, 0, '_trait_clause'],
-			[9, 5, 4, 3, 0, '_type'],
-			[13, 6, 3, 1, 0, '_where_clause']
+			[3, 3, 1, 1, 0, '_type_parameters'],
+			[4, 4, 1, 1, 0, '_trait_clause'],
+			[5, 5, 1, 3, 0, '_type'],
+			[6, 6, 1, 1, 0, '_where_clause']
 		],
-		379: [[2, 2, 4, 3, 0, '_path']],
-		380: [[2, 2, 4, 3, 0, '_content']],
-		381: [[2, 2, 3, 1, 0, '_visibility_modifier_pub_scope']],
+		379: [[2, 2, 1, 3, 0, '_path']],
+		380: [[2, 2, 1, 3, 0, '_content']],
+		381: [[2, 2, 1, 1, 0, '_visibility_modifier_pub_scope']],
 		382: [
-			[2, 2, 3, 1, 0, '_for_lifetimes'],
-			[5, 3, 3, 1, 0, '_trait'],
-			[8, 4, 3, 1, 0, '_parameters'],
-			[11, 5, 4, 3, 0, '_return_type']
+			[2, 2, 1, 1, 0, '_for_lifetimes'],
+			[3, 3, 1, 1, 0, '_trait'],
+			[4, 4, 1, 1, 0, '_parameters'],
+			[5, 5, 1, 3, 0, '_return_type']
 		],
 		383: [
-			[2, 2, 3, 1, 0, '_for_lifetimes'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_parameters'],
-			[11, 5, 4, 3, 0, '_return_type']
+			[2, 2, 1, 1, 0, '_for_lifetimes'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_parameters'],
+			[5, 5, 1, 3, 0, '_return_type']
 		],
 		384: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name']
 		],
 		385: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_body']
 		],
 		386: [
-			[2, 2, 4, 3, 0, '_left'],
-			[6, 3, 4, 3, 0, '_right']
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
 		],
-		387: [[2, 2, 4, 3, 0, '_right']],
-		388: [[2, 2, 4, 3, 0, '_type']],
-		389: [[2, 2, 4, 3, 0, '_type']],
+		387: [[2, 2, 1, 3, 0, '_right']],
+		388: [[2, 2, 1, 3, 0, '_type']],
+		389: [[2, 2, 1, 3, 0, '_type']],
 		390: [
-			[2, 2, 4, 3, 0, '_start'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_end']
+			[2, 2, 1, 3, 0, '_start'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_end']
 		],
-		391: [[2, 2, 4, 3, 0, '_start']],
-		392: [[2, 2, 4, 3, 0, '_end']],
+		391: [[2, 2, 1, 3, 0, '_start']],
+		392: [[2, 2, 1, 3, 0, '_end']],
 		393: [],
-		394: [[2, 2, 4, 3, 0, '_expression']],
+		394: [[2, 2, 1, 3, 0, '_expression']],
 		395: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_extern_modifier']
+			[3, 3, 1, 1, 0, '_extern_modifier']
 		],
 		396: [
 			[2, 0],
-			[3, 3, 3, 1, 0, '_extern_modifier'],
-			[6, 4, 3, 1, 0, '_body']
+			[3, 3, 1, 1, 0, '_extern_modifier'],
+			[4, 4, 1, 1, 0, '_body']
 		],
 		397: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_match'],
-			[6, 4, 4, 3, 0, '_body']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_match'],
+			[4, 4, 1, 3, 0, '_body']
 		],
 		398: [
-			[2, 2, 1, 1, 3, '_attributes'],
-			[3, 3, 3, 1, 0, '_match'],
-			[6, 4, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 1, '_attributes'],
+			[3, 3, 1, 1, 0, '_match'],
+			[4, 4, 1, 1, 0, '_body']
 		],
-		400: [[2, 2, 3, 1, 0, '_doc']],
-		401: [[2, 2, 3, 1, 0, '_doc']],
-		402: [[2, 2, 3, 1, 0, '_doc']],
-		403: [[2, 2, 3, 1, 0, '_doc']],
-		405: [[2, 2, 1, 1, 3, '_token_patterns']],
-		406: [[2, 2, 1, 1, 3, '_token_patterns']],
-		407: [[2, 2, 1, 1, 3, '_token_patterns']],
-		408: [[2, 2, 1, 1, 3, '_tokens']],
-		409: [[2, 2, 1, 1, 3, '_tokens']],
-		410: [[2, 2, 1, 1, 3, '_tokens']],
-		411: [[2, 2, 1, 3, 4, '_delim_tokens']],
-		412: [[2, 2, 1, 3, 4, '_delim_tokens']],
-		413: [[2, 2, 1, 3, 4, '_delim_tokens']],
+		400: [[2, 2, 1, 1, 0, '_doc']],
+		401: [[2, 2, 1, 1, 0, '_doc']],
+		402: [[2, 2, 1, 1, 0, '_doc']],
+		403: [[2, 2, 1, 1, 0, '_doc']],
+		405: [[2, 2, 1, 1, 1, '_token_patterns']],
+		406: [[2, 2, 1, 1, 1, '_token_patterns']],
+		407: [[2, 2, 1, 1, 1, '_token_patterns']],
+		408: [[2, 2, 1, 1, 1, '_tokens']],
+		409: [[2, 2, 1, 1, 1, '_tokens']],
+		410: [[2, 2, 1, 1, 1, '_tokens']],
+		411: [[2, 2, 1, 3, 1, '_delim_tokens']],
+		412: [[2, 2, 1, 3, 1, '_delim_tokens']],
+		413: [[2, 2, 1, 3, 1, '_delim_tokens']],
 		414: [
 			[2, 0],
 			[2, 1],
-			[3, 3, 3, 1, 0, '_name']
+			[3, 3, 1, 1, 0, '_name']
 		],
 		415: [
 			[2, 0],
 			[2, 1],
-			[3, 3, 3, 1, 0, '_name'],
-			[6, 4, 4, 3, 0, '_pattern']
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 3, 0, '_pattern']
 		],
 		416: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_macro_rules']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		417: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_macro_rules']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		418: [
-			[2, 2, 3, 1, 0, '_name'],
-			[5, 3, 3, 1, 0, '_macro_rules']
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_macro_rules']
 		],
 		419: [
 			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 4, 3, 0, '_end']
+			[3, 3, 1, 3, 0, '_end']
 		],
 		420: [
-			[2, 2, 4, 3, 0, '_start'],
-			[6, 3, 1, 2, 0, '_operator'],
-			[7, 4, 4, 3, 0, '_end']
+			[2, 2, 1, 3, 0, '_start'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_end']
 		],
-		421: [[2, 2, 4, 3, 0, '_start']],
+		421: [[2, 2, 1, 3, 0, '_start']],
 		422: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_where_clause'],
-			[14, 6, 3, 1, 0, '_body']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_where_clause'],
+			[6, 6, 1, 1, 0, '_body']
 		],
 		423: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters'],
-			[11, 5, 3, 1, 0, '_body'],
-			[14, 6, 3, 1, 0, '_where_clause']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_body'],
+			[6, 6, 1, 1, 0, '_where_clause']
 		],
 		424: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_name'],
-			[8, 4, 3, 1, 0, '_type_parameters']
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters']
 		],
 		426: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_field_declaration']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_field_declaration']
 		],
 		427: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_enum_variant']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_enum_variant']
 		],
 		428: [
-			[2, 2, 3, 1, 0, '_attribute_item'],
-			[5, 3, 4, 3, 0, '_content']
+			[2, 2, 1, 1, 0, '_attribute_item'],
+			[3, 3, 1, 3, 0, '_content']
 		],
 		429: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_content']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_content']
 		],
 		430: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 4, 3, 0, '_expression']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 3, 0, '_expression']
 		],
 		431: [
-			[2, 2, 1, 1, 3, '_attribute_item'],
-			[3, 3, 3, 1, 0, '_visibility_modifier'],
-			[6, 4, 4, 3, 0, '_type']
+			[2, 2, 1, 1, 1, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_visibility_modifier'],
+			[4, 4, 1, 3, 0, '_type']
 		],
 		432: [
-			[2, 2, 4, 3, 0, '_content'],
-			[6, 3, 3, 1, 0, '_trait_bounds']
+			[2, 2, 1, 3, 0, '_content'],
+			[3, 3, 1, 1, 0, '_trait_bounds']
 		],
-		433: [[2, 2, 1, 1, 3, '_arms']],
+		433: [[2, 2, 1, 1, 1, '_arms']],
 		434: [
-			[2, 2, 4, 3, 0, '_element'],
-			[6, 3, 4, 3, 0, '_length']
+			[2, 2, 1, 3, 0, '_element'],
+			[3, 3, 1, 3, 0, '_length']
 		],
-		435: [[2, 2, 3, 1, 0, '_elements']],
-		436: [[2, 2, 1, 3, 4, '_declarations']],
-		437: [[2, 2, 1, 3, 4, '_declarations']],
+		435: [[2, 2, 1, 1, 0, '_elements']],
+		436: [[2, 2, 1, 3, 1, '_declarations']],
+		437: [[2, 2, 1, 3, 1, '_declarations']],
 		438: [
 			[2, 0],
-			[3, 3, 4, 3, 0, '_type']
+			[3, 3, 1, 3, 0, '_type']
 		],
 		439: [
-			[2, 2, 3, 1, 0, '_attribute_item'],
-			[5, 3, 3, 1, 0, '_content']
+			[2, 2, 1, 1, 0, '_attribute_item'],
+			[3, 3, 1, 1, 0, '_content']
 		],
 		440: [
-			[2, 2, 3, 1, 0, '_receiver'],
-			[5, 3, 3, 1, 0, '_parameters_elements_receiver_group']
+			[2, 2, 1, 1, 0, '_receiver'],
+			[3, 3, 1, 1, 0, '_parameters_elements_receiver_group']
 		],
-		441: [[2, 2, 3, 1, 0, '_elements']],
-		475: [[2, 2, 4, 3, 0, '_content']],
-		477: [[2, 2, 3, 1, 0, '_content']],
-		479: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause'],
-			[24, 9, 3, 1, 0, '_body']
+		441: [[2, 2, 1, 1, 0, '_elements']],
+		475: [[2, 2, 1, 3, 0, '_content']],
+		478: [
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause'],
+			[9, 9, 1, 1, 0, '_body']
 		],
-		481: [[2, 2, 3, 1, 0, '_content']],
-		482: [
-			[2, 2, 3, 1, 0, '_visibility_modifier'],
-			[5, 3, 3, 1, 0, '_function_modifiers'],
-			[8, 4, 3, 1, 0, '_name'],
-			[11, 5, 3, 1, 0, '_type_parameters'],
-			[14, 6, 3, 1, 0, '_parameters'],
-			[17, 7, 4, 3, 0, '_return_type'],
-			[21, 8, 3, 1, 0, '_where_clause']
-		],
-		483: [[2, 2, 3, 1, 0, '_content']]
+		480: [
+			[2, 2, 1, 1, 0, '_visibility_modifier'],
+			[3, 3, 1, 1, 0, '_function_modifiers'],
+			[4, 4, 1, 1, 0, '_name'],
+			[5, 5, 1, 1, 0, '_type_parameters'],
+			[6, 6, 1, 1, 0, '_parameters'],
+			[7, 7, 1, 3, 0, '_return_type'],
+			[8, 8, 1, 1, 0, '_where_clause']
+		]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

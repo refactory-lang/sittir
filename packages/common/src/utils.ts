@@ -1,23 +1,22 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, EngineIdentity, ErrorNode, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { carryParsed, carryPlace, coordinateIndex, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
+import { carryParsed, carryPlace, coordinateOf, heldUnitSides, indexOf, isParsed, isStorageKey, PLAIN_KINDS, realignedUnits, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotSeparatorOf, sourceHandleOf, placeOf, tableAt, textOf, toNodeData, triviaOf, unitSidesOf, writtenSides, type SourceIdentity } from './node-data.ts';
 import { Source } from './source.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { admitSlot, engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, treeArena, treeEngineHandle, type EngineHandle } from './engine-scope.ts';
+import { admitSlot, engineArenaOf as handleArena, currentHandle, engineOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, treeEngineHandle, type EngineHandle } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
-import { decodeIndex, decodeTree, isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
-import { registered, wrapRegistered, type Role } from './identity.ts';
+import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
-import { hydrateSlotBy, hydrateSlotsBy, storedSlotRead } from './stored-slot.ts';
+import { hydrateSlotBy, hydrateSlotsBy, hydrateStoredSlot, hydrateStoredSlots, storedSlotRead } from './stored-slot.ts';
 import { treeOf, treeOfToken, treeTokenOf } from './tree-token.ts';
 import { sourceOf } from './source-stamp.ts';
 import { spelledForm } from './interior.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { cacheOf, chosenSeparatorOf, recordOf, recordSlot, recordSlots, rowTrivia, storedSlotValues } from './record-view.ts';
-import { HANDLE, isParsedPosition, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
-import { builtLeafOf, arenaRefOf, handleArenaOf, siteOf, type ArenaRef } from './built-ref.ts';
+import { HANDLE, INPUT, isParsedPosition, LEAF_TEXT, READ_TREE, receiverOf, type Held, type LeafHandle, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+import { builtLeafOf, arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { builtRecordOf, holdSideEntries, isArenaNode, patchCell, patchFlag, patchList, refuseArenaEntries, refuseForeignEntry, sideEntryOf, type Arena } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
@@ -32,7 +31,6 @@ export type { ErrorNode };
 
 type Scoped = <R>(fn: () => R) => R;
 
-const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
 const NO_SAVE_ENGINE = 'node has no engine; write it with engine.write(path, node)';
 
 /**
@@ -55,13 +53,6 @@ export function isTypedNode(node: object): boolean {
 	return typeof (node as { readonly $render?: unknown }).$render === 'function';
 }
 
-/** The text `node` renders to in the engine it was built or read in. */
-export function renderText(handle: EngineHandle | undefined, node: object): string {
-	if (handle === undefined) throw new Error(NO_ENGINE);
-	if (!isLive(handle.current)) throw new Error('engine disposed; render it with engine.render(node)');
-	return handle.current.render(node as AnyUntypedNode).toString();
-}
-
 export function queryOf(handle: EngineHandle, node: object): object {
 	if (!isLive(handle.current)) throw new Error('query: engine disposed; parse the source again with a live engine');
 	return handle.current.query(node);
@@ -79,7 +70,7 @@ export function handleQuery(this: Positioned): object {
 	return queryOf(handle, this);
 }
 
-export function handleSnapshot(this: Positioned): unknown {
+export function handleSnapshot(this: object): unknown {
 	return snapshotOf(this);
 }
 
@@ -101,12 +92,6 @@ export function handleEngine(this: Positioned): EngineHandle['current'] | undefi
 	return handleOf(this)?.current;
 }
 
-
-export function leafText(this: LeafHandle): string {
-	const arena = this.$tree.arena;
-	if (arena === undefined) throw new Error('a leaf handle names no built arena');
-	return arena.entryText(this.$entry);
-}
 
 export function leafLeading(this: Received<LeafHandle>, ...items: unknown[]): AnyUntypedNode | readonly TriviaEntry[] {
 	const node = receiverOf(this, '$trivia.leading');
@@ -138,6 +123,25 @@ export function objectInner(this: Received<Held>, ...items: unknown[]): AnyUntyp
 	return triviaInner(node, node[HANDLE], items);
 }
 
+export function objectRender(this: Held): string {
+	return renderText(this[HANDLE], this);
+}
+
+export function objectEngine(this: Held): EngineHandle['current'] | undefined {
+	return this[HANDLE]?.current;
+}
+
+export function objectQuery(this: Held): object {
+	const handle = this[HANDLE];
+	if (handle === undefined) throw new Error(NO_ENGINE);
+	return queryOf(handle, this);
+}
+
+export function objectText(this: Held & { readonly [LEAF_LITERAL]?: LeafLiteral }): string {
+	const literal = this[LEAF_LITERAL];
+	return literal === undefined ? textOf(this[INPUT] as object) : literal[LEAF_TEXT];
+}
+
 export function rebuilt<R>(source: object, handle: EngineHandle | undefined, build: () => R): R {
 	const node = source as AnyUntypedNode;
 	const built = handle === undefined ? build() : inEngine(handle, build);
@@ -150,6 +154,7 @@ export function rebuilt<R>(source: object, handle: EngineHandle | undefined, bui
 		carryParsed(node, result);
 		if (place !== undefined) carryPlace(node, result, place);
 		carryUnitSides(node, result, from);
+		if (from === undefined) carryLeafSides(node as unknown as Record<string, unknown>, result);
 		const facts = handle?.current.trivia;
 		if (facts !== undefined) carryRebuiltSlots(node as unknown as Record<string, unknown>, result as unknown as Record<string, unknown>, standsIn(facts));
 		const held = sideOf(node, 'inner', from);
@@ -199,16 +204,12 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 	if ((node as { readonly $type?: unknown }).$type === ERROR_KIND_ID && placeOf(node) === undefined) {
 		throw new Error('an ERROR read as a side entry holds no sides: a side entry never holds sides of its own');
 	}
-	const leaf = builtLeafOf(node);
-	if (leaf !== undefined) {
-		const wired = wireSides(node, trivia);
-		const sited = sitedLeaf(node);
-		const sites = sited === undefined ? leaf.arena.leafSites(node) : siteOf(sited.$site);
-		if (sited !== undefined) leaf.arena.refuseReleased(sites![0]!);
-		if (sites !== undefined) writeSites(leaf.arena, sites, trivia, wired);
-		if (sited !== undefined) return;
-		const own = triviaOf(node);
-		setTriviaOf(node, leaf.arena.repark(node, own, trivia, sites !== undefined));
+	const sited = sitedLeaf(node);
+	const leaf = sited === undefined ? undefined : builtLeafOf(sited);
+	if (sited !== undefined && leaf !== undefined) {
+		refuseReleasedLeaf(sited, leaf.arena);
+		const [holder, word, item] = siteOf(sited.$site);
+		writeSiteSides(leaf.arena, holder!, word!, item!, trivia, wireSides(node, trivia));
 		return;
 	}
 	const at = tableAt(node);
@@ -228,15 +229,8 @@ export function writeTrivia(node: object, trivia: NodeTrivia): void {
 	}
 }
 
-export function writeLeafSites(leaf: object, sites: readonly number[]): void {
-	const own = writtenSides(leaf);
-	if (own === undefined) return;
-	const ref = builtLeafOf(leaf);
-	if (ref !== undefined) writeSites(ref.arena, sites, own, wireSides(leaf, own));
-}
-
 export function leafWireSides(leaf: object): TriviaSides<WireNode> | undefined {
-	const own = triviaOf(leaf);
+	const own = writtenSides(leaf);
 	return own === undefined ? undefined : wireSides(leaf, own);
 }
 
@@ -245,13 +239,13 @@ function wireSides(node: object, trivia: NodeTrivia): TriviaSides<WireNode> {
 	return mapTriviaEntries(trivia as TriviaSides<TriviaEntry>, (entries) => entries.map(wire));
 }
 
-function writeSites(arena: Arena, sites: readonly number[], trivia: NodeTrivia, wired: TriviaSides<WireNode>): void {
+function writeSiteSides(arena: Arena, holder: number, word: number, item: number, trivia: NodeTrivia, wired: TriviaSides<WireNode>): void {
 	for (const side of TRIVIA_SIDES) {
 		const entries = trivia[side];
 		const wire = wired[side];
 		if (entries === undefined || wire === undefined) continue;
-		arena.writeLeafSide(sites, side, wire);
-		for (let n = 0; n < sites.length; n += 3) holdSideEntries(arena.tree, `${sites[n]}.${sites[n + 1]}.${sites[n + 2]}:${side}`, entries);
+		arena.writeLeafSide(holder, word, item, side, wire);
+		holdSideEntries(arena.tree, `${holder}.${word}.${item}:${side}`, entries);
 	}
 }
 
@@ -341,6 +335,31 @@ function sourcedRecord<R extends object>(source: object, built: R, own: boolean,
  * Hand an edited node's rebuilt wrapper slots what they keep of the wrappers they replace: that the
  * read produced them, and where they sit in the source.
  */
+function carryLeafSides(source: Record<string, unknown>, result: object): void {
+	const fresh = result as Record<string, unknown>;
+	for (const key of Object.keys(source)) {
+		if (!isStorageKey(key)) continue;
+		const held = source[key];
+		const taken = fresh[key];
+		if (!Array.isArray(held)) {
+			const sides = heldLeafSides(held, source, taken);
+			if (sides !== undefined) writeTrivia(hydrateStoredSlot(result, key) as object, sides);
+			continue;
+		}
+		if (!Array.isArray(taken)) continue;
+		let items: readonly unknown[] | undefined;
+		for (let index = 0; index < held.length; index++) {
+			const sides = heldLeafSides(held[index], source, taken[index]);
+			if (sides !== undefined) writeTrivia((items ??= hydrateStoredSlots(result, key))[index] as object, sides);
+		}
+	}
+}
+
+function heldLeafSides(held: unknown, holder: object, taken: unknown): NodeTrivia | undefined {
+	const literal = heldLeafLiteral(held, holder);
+	return literal !== undefined && literal === taken ? triviaOf(held as object) : undefined;
+}
+
 function carryRebuiltSlots(read: Record<string, unknown>, result: Record<string, unknown>, stands: (kindId: number) => boolean): void {
 	for (const key of Object.keys(result)) {
 		if (!isStorageKey(key)) continue;
@@ -424,7 +443,10 @@ export type NodeAddress = { readonly handle: number } | { readonly $node: number
 /** The address a query names `node` by; `undefined` for a node no read gave. */
 export function nodeAddressOf(node: AnyUntypedNode): NodeAddress | undefined {
 	const named = coordinateOf(node);
-	if (named !== undefined) return coordinateAddress(named);
+	if (named !== undefined) {
+		refuseReleasedCoordinate(node, named);
+		return coordinateAddress(named);
+	}
 	const handle = sourceHandleOf(node);
 	return handle === undefined ? undefined : { handle };
 }
@@ -598,9 +620,11 @@ export const listIterator: (this: ArrayLike<unknown>) => ArrayIterator<unknown> 
 
 export { holdListItems, holdReadItems } from './list-fills.ts';
 
-export function holdBuiltItems(node: object, items: readonly unknown[], wrapper?: ListViewWrapper): void {
+export function holdBuiltItems(node: object, key: string, wrapper?: ListViewWrapper): void {
+	if ((node as Record<string, unknown>)[key] == null) return;
+	const items = hydrateStoredSlots(node, key);
 	const held = node as Record<number, unknown>;
-	for (let index = 0; index < items.length; index++) held[index] = collapseWrapper(hydrateStored(items[index]), wrapper);
+	for (let index = 0; index < items.length; index++) held[index] = collapseWrapper(items[index], wrapper);
 }
 
 const NO_ITEMS: readonly unknown[] = Object.freeze([]);
@@ -892,43 +916,31 @@ export function hasKind(v: object): v is { kind: string } & Record<string, unkno
 export type WrapNode = (data: object, tree: TreeHandle) => unknown;
 
 /**
- * One stored value as an accessor returns it: the node the registry holds at its index and `role`, else a
- * coordinate read `depth` levels down (one when absent) and hydrated as the node it reads as, a
- * native node wrapped and registered (`wrapRegistered`), and anything else (a wrapped node, a kind id such as
- * a unit variant's, a boolean, text) as it is.
+ * One stored value as an accessor returns it: a coordinate read `depth` levels down (one when absent) and
+ * hydrated as the node it reads as, a native node wrapped, and anything else (a wrapped node, a kind id such
+ * as a unit variant's, a boolean, text) as it is.
  */
-export function hydrateWith(value: unknown, tree: TreeHandle, wrap: WrapNode, depth?: number, role: Role = 'node'): unknown {
+export function hydrateWith(value: unknown, tree: TreeHandle, wrap: WrapNode, depth?: number): unknown {
 	if (value === null || typeof value !== 'object' || Array.isArray(value)) return value;
 	if (isCoordinate(value)) {
-		if (tree.arena !== undefined && '$node' in value) return registered(tree, coordinateIndex(value, tree.arena.format.nodeId), role) ?? hydrateWith(tree.arena.named(value as never), tree, wrap, undefined, role);
-		const known = decodeTree(value.$treeHandle) === tree.id ? registered(tree, decodeIndex(value.$treeHandle), role) : undefined;
-		return known ?? hydrateWith(readNode(tree, value, depth), tree, wrap, undefined, role);
+		if (tree.arena !== undefined && '$node' in value) return hydrateWith(tree.arena.named(value as never), tree, wrap);
+		return hydrateWith(readNode(tree, value, depth), tree, wrap);
 	}
 	if (isTypedNode(value) || typeof (value as { readonly $type?: unknown }).$type !== 'number') return value;
-	return wrapRegistered(value, tree, wrap, role);
+	return wrap(value, tree);
 }
 
-
-/** The role an envelope's content is reached in: `aliasContent` when it shares the envelope's parser node (both stamp one index), else `node`. */
-export function contentRole(envelope: object, content: () => unknown): Role {
-	const own = indexOf(envelope);
-	if (own === undefined) return 'node';
-	const value = content();
-	return value !== null && typeof value === 'object' && own === indexOf(value) ? 'aliasContent' : 'node';
+/** The value of slot `key` of a wrapped node, hydrated by `hydrateWith` and written back into the slot. */
+export function hydrateSlotWith(node: object, key: string, tree: TreeHandle, wrap: WrapNode): unknown {
+	return hydrateSlotBy(node, key, (value) => hydrateWith(value, tree, wrap));
 }
 
-/** The value of slot `key` of a wrapped node, hydrated by `hydrateWith` in `role` and written back into the slot. */
-export function hydrateSlotWith(node: object, key: string, tree: TreeHandle, wrap: WrapNode, role: Role = 'node'): unknown {
-	return hydrateSlotBy(node, key, (value) => hydrateWith(value, tree, wrap, undefined, role));
-}
-
-export function childSlot(node: RecordHandle, word: number, width: number, forms: number, built: number, wrap?: WrapNode, aliasContent = false, spellings?: Readonly<Record<string, string>>): unknown {
+export function childSlot(node: RecordHandle, word: number, width: number, forms: number, built: number, wrap?: WrapNode, spellings?: Readonly<Record<string, string>>): unknown {
 	const cache = cacheOf(node);
 	const uncached = spellings !== undefined && readingStored();
 	if (!uncached && word in cache) return cache[word];
 	const value = recordSlot(node, word, width, forms, built);
-	const role = aliasContent ? contentRole(node, () => value) : 'node';
-	const child = wrap === undefined ? value : hydrateWith(value, node.$tree, wrap, undefined, role);
+	const child = wrap === undefined ? value : hydrateWith(value, node.$tree, wrap);
 	if (uncached) return child;
 	undoIfFillFails(cache, word, undefined);
 	return (cache[word] = spelledMember(child, spellings));
@@ -945,6 +957,25 @@ export function childItems(node: RecordHandle, word: number, width: number, run:
 /** `hydrateSlotWith` for a list slot. */
 export function hydrateSlotsWith(node: object, key: string, tree: TreeHandle, wrap: WrapNode): readonly unknown[] {
 	return hydrateSlotsBy(node, key, (value) => hydrateWith(value, tree, wrap));
+}
+
+const wrapOn: WrapNode = (data, tree) => hydrateOn(tree, data);
+
+export function objectSlot(node: Held, key: string): unknown {
+	const tree = node[READ_TREE];
+	return tree === undefined ? hydrateStoredSlot(node, key) : hydrateSlotWith(node, key, tree, wrapOn);
+}
+
+export function objectSlots(node: Held, key: string): readonly unknown[] {
+	const tree = node[READ_TREE];
+	return tree === undefined ? hydrateStoredSlots(node, key) : hydrateSlotsWith(node, key, tree, wrapOn);
+}
+
+export function objectHop(accessor: string, storage: string, many: boolean): HoistHop {
+	return function (this: Held) {
+		if (this[READ_TREE] === undefined) return storedSlotRead(this, accessor, storage, many);
+		return many ? objectSlots(this, storage) : objectSlot(this, storage);
+	};
 }
 
 export function hoistedWith(
@@ -1005,12 +1036,6 @@ export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, ki
 	return (Array.isArray(value) ? value : [value]).map((item) => wrapHoisted(item, wrap, kind) as R);
 }
 
-export function storedHop(accessor: string, storage: string, many: boolean): HoistHop {
-	return function (this: never) {
-		return storedSlotRead(this, accessor, storage, many);
-	};
-}
-
 export { hydrateStoredSlot, hydrateStoredSlots } from './stored-slot.ts';
 export { numberRefusal, numberText, type NumberBase } from './number.ts';
 export {
@@ -1019,17 +1044,21 @@ export {
 	encodeHandle,
 	isCoordinate,
 	readNode,
+	type ChunkWords,
 	type TreeHandle,
 	type TriviaSideName
 } from './read.ts';
-export type { Role } from './identity.ts';
-export { admitChildren, admitSlot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, type EngineHandle } from './engine-scope.ts';
+export { admitChildren, admitSlot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, renderText, type EngineHandle } from './engine-scope.ts';
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { inTreeEngine } from './engine-scope.ts';
 export { metricsEnabled, recordFfi } from './metrics.ts';
 export { toNodeData, toDetachedNodeData, PLAIN_KINDS, coordinateOf, indexOf, spanOf, sourceTextOf, nodeText, hasNodeText, textOf, sideOf, sidesOf, writtenSides, carryPlace, type NodeDataLayout, type KindView, markEdited, detachCoordinate, treeHandleOf, isStorageKey, isDataKey, holdsSlots, holdTree, carryParsed, carryParsedTree, placeOf } from './node-data.ts';
 export { TREE, holdTreeOn, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
 export { SOURCE, sourceOf } from './source-stamp.ts';
+export { LEAF_HOLDER, LEAF_LITERAL, leafLiteral, leafText, type LeafLiteral } from './leaf-literal.ts';
+export { isLeafLiteral, LEAF_TEXT } from './handle.ts';
+import { heldLeafLiteral, LEAF_LITERAL, type LeafLiteral } from './leaf-literal.ts';
+export { storedSlotRead } from './stored-slot.ts';
 export { snapshotOf } from './snapshot.ts';
 export {
 	interiorPattern,
@@ -1043,7 +1072,8 @@ export {
 	type InteriorSlot,
 	type ProjectedInterior
 } from './interior.ts';
-export { mapTriviaEntries, wrapRegistered };
+export { mapTriviaEntries };
+export { nodeEquals } from './equals.ts';
 export * from './runtime.ts';
 export {
 	positionWords,
@@ -1066,10 +1096,9 @@ export {
 	storedSlotValues,
 	type RefusedSlot
 } from './record-view.ts';
-export { HANDLE, handleDispose, INPUT, isLeafHandle, isRecordPosition, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Received, type RecordHandle, type RecordPosition } from './handle.ts';
+export { callSetter, HANDLE, handleDispose, INPUT, isLeafHandle, isRecordPosition, OPTIONS, READ_TREE, RECEIVER, receiverOf, releaseNothing, RELEASE_COUNT, WITH, type Held, type LeafHandle, type LeafMaker, type LeafSite, type Received, type RecordHandle, type RecordPosition, type WithMembers } from './handle.ts';
 
 export { Arena, builtRecordOf, isArenaNode, patchCell, patchFlag, patchList, patchListOptions, storeCell, storeFlag, storeList, storeListOptions, type BuiltDraft, type BuiltPlace, type BuiltText, type BuiltViews, type BuiltWith } from './built-arena.ts';
-export { LEAF_SITES } from './built-ref.ts';
 
 export interface KindDisplay {
 	readonly display: string;

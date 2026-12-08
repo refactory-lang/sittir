@@ -262,16 +262,16 @@ export declare const CELL_FORM_TEXT: number
 export declare const CELL_FORM_UNIT: number
 
 /**
- * r" The tag words of a parsed cell whose slot holds more than one
- * r" form (`arena::cell::parsed_tag`).
+ * r" The low two bits of a parsed cell, which name its form
+ * r" (`arena::cell::parsed_tag`).
  */
-export declare const CELL_TAG_ABSENT: number
+export declare const CELL_TAG_BUILT: number
 
-export declare const CELL_TAG_NODE: number
+export declare const CELL_TAG_LEAF: number
+
+export declare const CELL_TAG_MISSING: number
 
 export declare const CELL_TAG_TEXT: number
-
-export declare const CELL_TAG_UNIT: number
 
 /** A child's position under its parent as JavaScript holds it: a whole number. */
 export type ChildPosition = number
@@ -446,6 +446,8 @@ export interface NativeParseOptions {
   adoptStyle?: boolean
 }
 
+export declare const NODE_ALIASED: number
+
 /**
  * r" The bits of a node's key that hold its holder's address, its
  * r" item and its slot word (`types::NodeId::HOLDER_BITS`,
@@ -456,6 +458,10 @@ export declare const NODE_ID_HOLDER_BITS: number
 export declare const NODE_ID_ITEM_BITS: number
 
 export declare const NODE_ID_WORD_BITS: number
+
+export declare const NODE_KIND_MASK: number
+
+export declare const NODE_RECORD: number
 
 /** A node index as JavaScript holds it: a whole number. */
 export type NodeIndex = number
@@ -533,6 +539,12 @@ export declare const RECORD_FLAG_LINK: number
 export declare const RECORD_HEADER_WORDS: number
 
 /**
+ * r" The bit a record header holds once the record is released
+ * r" (`arena::cell::RELEASED`).
+ */
+export declare const RECORD_RELEASED: number
+
+/**
  * Render a typed node object (napi-native, numeric `$type`).
  *
  * The options a render takes are the call's own over the
@@ -580,6 +592,8 @@ export declare function renderBuiltLeafToFile(engine: object, owner: object, kin
  */
 export declare function renderToFile(engine: object, node: import('@sittir/types').WireNode, path: string, create: boolean, options?: object | undefined | null): boolean
 
+export declare const RUN_ROW_WORDS: number
+
 /**
  * r" A side record's fields before a list's delimiters setting, each
  * r" one's mask bit and its words (`arena::side::field`).
@@ -592,7 +606,18 @@ export declare const SIDE_FIELD_CHANGED_TRAILING: number
 
 export declare const SIDE_FIELD_DELIMITER: number
 
+export declare const SIDE_FIELD_DEPTH: number
+
 export declare const SIDE_FIELD_EDGES: number
+
+/**
+ * r" A side record's fields after a list's settings, up to a parsed
+ * r" node's run, the words a slot entry takes, a node's packed
+ * r" word's kind mask and its alias and record bits, and the words
+ * r" a run's row entry takes before its alias
+ * r" (`arena::side::field`, `arena::side::RUN_ROW_WORDS`).
+ */
+export declare const SIDE_FIELD_FLANKS: number
 
 export declare const SIDE_FIELD_INNER: number
 
@@ -604,6 +629,10 @@ export declare const SIDE_FIELD_LEADING: number
  */
 export declare const SIDE_FIELD_NEXT: number
 
+export declare const SIDE_FIELD_NODE: number
+
+export declare const SIDE_FIELD_PARENT: number
+
 /**
  * r" A read's own side record's list of replaced ranges: its mask
  * r" bit, the words of one entry, and its key word's layout
@@ -611,11 +640,15 @@ export declare const SIDE_FIELD_NEXT: number
  */
 export declare const SIDE_FIELD_REPLACED: number
 
+export declare const SIDE_FIELD_RUN: number
+
 export declare const SIDE_FIELD_SEPARATOR_KIND: number
 
 export declare const SIDE_FIELD_SIDES: number
 
 export declare const SIDE_FIELD_SITES: number
+
+export declare const SIDE_FIELD_SLOTS: number
 
 export declare const SIDE_FIELD_SOURCE: number
 
@@ -651,6 +684,8 @@ export declare const SIDE_WORDS_REPLACED: number
 export declare const SIDE_WORDS_SIDES: number
 
 export declare const SIDE_WORDS_SITE: number
+
+export declare const SIDE_WORDS_SLOT_ENTRY: number
 
 export declare const SIDE_WORDS_SOURCE: number
 

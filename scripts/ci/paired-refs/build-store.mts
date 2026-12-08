@@ -1,6 +1,6 @@
-// Usage: build-store.mts fetch|store <grammar> <profile> <scratch-dir>   (from a prepared tree's root, under its tsx)
-//        build-store.mts fetch-compiled|store-compiled <scratch-dir>    (from a checked-out tree's root)
-//        build-store.mts compiled-paths | ensure | prune <days> <kept-dir>
+// Usage: BUILD_STORE_TREE=<tree> build-store.mts fetch <grammar> <profile> <scratch-dir> | pack <grammar> <profile>   (from a prepared tree's root, under its tsx)
+//        BUILD_STORE_TREE=<tree> build-store.mts fetch-compiled <scratch-dir> | pack-compiled                       (from a checked-out tree's root)
+//        build-store.mts upload <outbox> <tree>... | compiled-paths | ensure | prune <days> <kept-dir> | cap <count> <kept-dir> [--dry-run]
 // Builds kept as assets of the RELEASE prerelease, so a tree whose build was
 // made before restores it instead of making it. Each is one bundle
 // (arena-benchmark-runtime.mjs) whose label names what it was built from:
@@ -13,15 +13,33 @@
 //   hash of packages/ and of the repository's root files, which are all the
 //   packages' build reads.
 // So a commit that changes neither names the same bundles as its parent.
-// fetch exits 1 when nothing is stored under the label; store uploads the
-// manifest last, since it marks the bundle complete. Each fetched or stored
-// bundle leaves a directory named by its label in <scratch-dir>. prune deletes
-// the assets older than <days> days whose label no directory in <kept-dir>
-// names.
+// Only a push to master writes a label as it is, which is master's label
+// space; any other run writes under ref-<head>-<tree>-<label>, its head being
+// a pull request's head commit or else the run's own and its tree the one
+// BUILD_STORE_TREE names, whose job built the bundle (writeScope,
+// writableLabel). So no other run can put a build where master's trees
+// restore from, and no tree's job can put one where another tree restores
+// from. A tree fetches under its own scope first, then feature's and base's,
+// never another candidate's, then master's (readScopes).
+// A job that builds a tree holds no token that can write: pack puts a bundle
+// in <outbox>/<tree>, the outbox being the directory BUILD_STORE_OUTBOX names,
+// and a job that runs no tree's code uploads it (upload), taking each tree's
+// bundles from <outbox>/<tree> for the trees it is told, and refusing the
+// whole lot if any bundle lies outside its tree's scope. fetch reads a public
+// release without a token, after the bundles an earlier job of this run
+// packed, which <inbox>/<tree> holds for each tree that job built, the inbox
+// being the directory BUILD_STORE_INBOX names; it exits 1 when nothing is
+// stored under the label. upload puts the manifest last, since it marks the
+// bundle complete. Each fetched bundle leaves a directory named by its label
+// in <scratch-dir>.
+// prune deletes the assets older than <days> days whose label no directory in
+// <kept-dir> names.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { pathToFileURL } from 'node:url';
 import { pack, restore } from '../arena-benchmark-runtime.mjs';
 
@@ -31,8 +49,64 @@ const repo = process.env.GITHUB_REPOSITORY ? ['--repo', process.env.GITHUB_REPOS
 const gh = (args: string[]): string => execFileSync('gh', args, { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
 const git = (args: string[]): string => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const sha256 = (text: string): string => createHash('sha256').update(text).digest('hex');
-const [action, ...args] = process.argv.slice(2);
 const root = process.cwd();
+
+export interface StoreContext {
+	readonly eventName: string | undefined;
+	readonly ref: string | undefined;
+	readonly sha: string | undefined;
+	readonly pullRequestHead: string | undefined;
+}
+
+export function contextOf(env: NodeJS.ProcessEnv): StoreContext {
+	const event = env.GITHUB_EVENT_PATH && existsSync(env.GITHUB_EVENT_PATH) ? JSON.parse(readFileSync(env.GITHUB_EVENT_PATH, 'utf8')) : {};
+	return { eventName: env.GITHUB_EVENT_NAME, ref: env.GITHUB_REF, sha: env.GITHUB_SHA, pullRequestHead: event.pull_request?.head?.sha };
+}
+
+export interface ReadScope {
+	readonly scope: string;
+	readonly tree: string | null;
+}
+
+const TREE = /^[a-z][a-z0-9-]*$/;
+const TRUSTED = ['feature', 'base'];
+const isMasterPush = (context: StoreContext): boolean => context.eventName === 'push' && context.ref === 'refs/heads/master';
+const headOf = (context: StoreContext): string | undefined => context.pullRequestHead ?? context.sha;
+
+export function writeScope(context: StoreContext, tree: string | undefined): string {
+	if (isMasterPush(context)) return '';
+	const head = headOf(context);
+	if (head === undefined) throw new Error('a bundle is stored only from a GitHub run, which names its head commit');
+	if (tree === undefined || !TREE.test(tree)) throw new Error(`a bundle is stored under the tree that built it, which BUILD_STORE_TREE names, and ${tree ?? 'nothing'} names no tree`);
+	return `ref-${head}-${tree}-`;
+}
+
+export function writableLabel(label: string, context: StoreContext, tree: string | undefined): string {
+	const scope = writeScope(context, tree);
+	if (!label.startsWith(scope)) throw new Error(`only a push to master writes master's bundles, and any other run writes under the scope of the tree that built them, ${scope}; ${tree}'s job may not write ${label}`);
+	if (label.length === scope.length) throw new Error(`${label} names no bundle`);
+	return label;
+}
+
+export function uploadable(outboxes: Readonly<Record<string, readonly string[]>>, context: StoreContext): { tree: string; label: string }[] {
+	return Object.entries(outboxes).flatMap(([tree, files]) => {
+		const halves = new Map<string, Set<string>>();
+		for (const file of files) {
+			const half = file.endsWith('.tar.gz') ? 'archive' : file.endsWith('.manifest.json') ? 'manifest' : undefined;
+			if (half === undefined) throw new Error(`${file} is no bundle`);
+			const label = writableLabel(labelOf(file), context, tree);
+			halves.set(label, (halves.get(label) ?? new Set()).add(half));
+		}
+		for (const [label, has] of halves) for (const half of ['archive', 'manifest']) if (!has.has(half)) throw new Error(`${label} lacks its ${half}`);
+		return [...halves.keys()].sort().map((label) => ({ tree, label }));
+	});
+}
+
+export function readScopes(context: StoreContext, tree: string | undefined): ReadScope[] {
+	if (isMasterPush(context) || headOf(context) === undefined) return [{ scope: '', tree: null }];
+	const trees = [...new Set([tree, ...TRUSTED])];
+	return [...trees.map((each) => ({ scope: writeScope(context, each), tree: each ?? null })), { scope: '', tree: null }];
+}
 
 function scratchFor(scratch: string, label: string): string {
 	const directory = join(scratch, label);
@@ -41,21 +115,77 @@ function scratchFor(scratch: string, label: string): string {
 	return directory;
 }
 
-function fetched(label: string, directory: string, stamp: object): boolean {
+function releaseAssets(): { asset: string; name: string; created: string }[] {
+	const id = gh(['api', `repos/${process.env.GITHUB_REPOSITORY}/releases/tags/${RELEASE}`, '--jq', '.id']).trim();
+	const rows = gh(['api', '--paginate', `repos/${process.env.GITHUB_REPOSITORY}/releases/${id}/assets?per_page=100`, '--jq', '.[] | [.id, .name, .created_at] | @tsv']);
+	return rows.split('\n').filter(Boolean).map((line) => {
+		const [asset, name, created] = line.split('\t');
+		return { asset, name, created };
+	});
+}
+
+const labelOf = (name: string): string => name.replace(/\.(tar\.gz|manifest\.json)$/, '');
+const kindOf = (label: string): string => label.replace(/-[0-9a-f]{32}$/, '');
+const USAGE = 'usage: build-store.mts fetch <grammar> <profile> <scratch-dir> | pack <grammar> <profile> | fetch-compiled <scratch-dir> | pack-compiled | upload <outbox> <tree>... | compiled-paths | ensure | prune <days> <kept-dir> | cap <count> <kept-dir> [--dry-run]';
+
+function wholeArgument(value: string | undefined): number {
+	const number = Number(value);
+	if (!/^\d+$/.test(value ?? '') || !Number.isSafeInteger(number)) throw new Error(USAGE);
+	return number;
+}
+
+function deleteAsset(asset: string, name: string): void {
 	try {
-		gh(['release', 'download', RELEASE, ...repo, '--dir', directory, '--pattern', `${label}.manifest.json`]);
-	} catch {
-		return false;
+		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
+	} catch (err) {
+		const stderr = err instanceof Error && 'stderr' in err ? String(err.stderr) : '';
+		if (!stderr.includes('HTTP 404')) throw err;
+		console.log(`already deleted ${name}`);
+		return;
 	}
-	gh(['release', 'download', RELEASE, ...repo, '--dir', directory, '--pattern', `${label}.tar.gz`]);
-	restore({ directory, required: [label], root, stamp });
+	console.log(`pruned ${name}`);
+}
+
+async function downloaded(name: string, directory: string): Promise<boolean> {
+	const repository = process.env.GITHUB_REPOSITORY;
+	if (!repository) throw new Error('the build store is read in a GitHub run, which names its repository (GITHUB_REPOSITORY)');
+	const response = await fetch(`https://github.com/${repository}/releases/download/${RELEASE}/${name}`);
+	if (response.status === 404) return false;
+	if (!response.ok || !response.body) throw new Error(`${name}: HTTP ${response.status}`);
+	await pipeline(Readable.fromWeb(response.body), createWriteStream(join(directory, name)));
 	return true;
 }
 
-function stored(label: string, directory: string, stamp: object, paths: string[]): void {
-	pack({ directory, label, paths, root, stamp });
-	gh(['release', 'upload', RELEASE, ...repo, join(directory, `${label}.tar.gz`), '--clobber']);
-	gh(['release', 'upload', RELEASE, ...repo, join(directory, `${label}.manifest.json`), '--clobber']);
+function copiedFromInbox(read: ReadScope, scoped: string, directory: string): boolean {
+	const inbox = process.env.BUILD_STORE_INBOX;
+	if (!inbox || read.tree === null || !existsSync(join(inbox, read.tree, `${scoped}.manifest.json`))) return false;
+	for (const name of [`${scoped}.manifest.json`, `${scoped}.tar.gz`]) copyFileSync(join(inbox, read.tree, name), join(directory, name));
+	return true;
+}
+
+async function fetchedAs(label: string, scratch: string, stamp: object, context: StoreContext): Promise<string | undefined> {
+	for (const read of readScopes(context, process.env.BUILD_STORE_TREE)) {
+		const scoped = read.scope + label;
+		const directory = scratchFor(scratch, label);
+		if (!copiedFromInbox(read, scoped, directory)) {
+			if (!(await downloaded(`${scoped}.manifest.json`, directory))) continue;
+			if (!(await downloaded(`${scoped}.tar.gz`, directory))) throw new Error(`${scoped} has a manifest but no archive`);
+		}
+		restore({ directory, required: [scoped], root, stamp });
+		return scoped;
+	}
+	return undefined;
+}
+
+function packedAs(label: string, stamp: object, paths: string[], context: StoreContext): string {
+	const outbox = process.env.BUILD_STORE_OUTBOX;
+	const tree = process.env.BUILD_STORE_TREE;
+	if (!outbox) throw new Error('pack writes into the outbox BUILD_STORE_OUTBOX names');
+	if (tree === undefined || !TREE.test(tree)) throw new Error('pack writes under the tree BUILD_STORE_TREE names');
+	const scoped = writableLabel(writeScope(context, tree) + label, context, tree);
+	mkdirSync(join(outbox, tree), { recursive: true });
+	pack({ directory: join(outbox, tree), label: scoped, paths, root, stamp });
+	return scoped;
 }
 
 async function addon(grammar: string, profile: string, built: boolean) {
@@ -86,56 +216,91 @@ function compiledLabel(): string {
 	return `compiled-${process.platform}-${process.arch}-node${process.version.slice(1).replaceAll('.', '-')}-${sources.slice(0, 32)}`;
 }
 
-if (action === 'fetch') {
-	const [grammar, profile, scratch] = args;
-	const { freshness, label, stamp } = await addon(grammar, profile, false);
-	if (!fetched(label, scratchFor(scratch, label), stamp)) {
-		console.log(`${grammar}: nothing stored as ${label}`);
-		process.exit(1);
+async function main(action: string | undefined, args: string[]): Promise<void> {
+	const context = contextOf(process.env);
+	if (action === 'fetch') {
+		const [grammar, profile, scratch] = args;
+		const { freshness, label, stamp } = await addon(grammar, profile, false);
+		const restored = await fetchedAs(label, scratch, stamp, context);
+		if (restored === undefined) {
+			console.log(`${grammar}: nothing stored as ${label}`);
+			process.exit(1);
+		}
+		const { fresh, reason } = freshness.nativeBuildFreshness(root, grammar, profile);
+		if (!fresh) throw new Error(`${grammar}: the stored addon ${restored} is not fresh in this tree: ${reason}`);
+		console.log(`${grammar}: restored ${restored}`);
+	} else if (action === 'pack') {
+		const [grammar, profile] = args;
+		const { label, stamp, paths } = await addon(grammar, profile, true);
+		console.log(`${grammar}: packed ${packedAs(label, stamp, paths, context)}`);
+	} else if (action === 'fetch-compiled') {
+		const [scratch] = args;
+		const label = compiledLabel();
+		const restored = await fetchedAs(label, scratch, { label }, context);
+		if (restored === undefined) {
+			console.log(`compiled packages: nothing stored as ${label}`);
+			process.exit(1);
+		}
+		console.log(`compiled packages: restored ${restored}`);
+	} else if (action === 'pack-compiled') {
+		const label = compiledLabel();
+		console.log(`compiled packages: packed ${packedAs(label, { label }, compiledPaths(), context)}`);
+	} else if (action === 'upload') {
+		const [outbox, ...trees] = args;
+		if (outbox === undefined || !trees.length) throw new Error(USAGE);
+		const bundles = uploadable(Object.fromEntries(trees.map((tree) => [tree, existsSync(join(outbox, tree)) ? readdirSync(join(outbox, tree)) : []])), context);
+		if (!bundles.length) console.log('nothing to store');
+		for (const { tree, label } of bundles) {
+			gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, `${label}.tar.gz`), '--clobber']);
+			gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, `${label}.manifest.json`), '--clobber']);
+			console.log(`stored ${label}`);
+		}
+	} else if (action === 'compiled-paths') {
+		console.log(compiledPaths().join('\n'));
+	} else if (action === 'ensure') {
+		try {
+			gh(['release', 'view', RELEASE, ...repo]);
+		} catch {
+			const notes = 'Builds for the paired-refs, probe and oxc-reference benchmarks: release addons and compiled packages, one bundle per label of what it was built from. Written by benchmark-builds.yml and by the benchmarks that build. Not a product release.';
+			gh(['release', 'create', RELEASE, ...repo, '--prerelease', '--title', 'Benchmark builds', '--notes', notes]);
+		}
+	} else if (action === 'prune') {
+		const [days, kept] = args;
+		const window = wholeArgument(days);
+		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
+		const cutoff = Date.now() - window * 86_400_000;
+		for (const { asset, name, created } of releaseAssets()) {
+			if (keep.has(labelOf(name)) || Date.parse(created) >= cutoff) continue;
+			deleteAsset(asset, name);
+		}
+	} else if (action === 'cap') {
+		const [count, kept, mode] = args;
+		const perKind = wholeArgument(count);
+		if (args.length > 3 || (mode !== undefined && mode !== '--dry-run')) throw new Error(USAGE);
+		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
+		const rows = releaseAssets();
+		const newest = new Map<string, number>();
+		for (const { name, created } of rows) {
+			const label = labelOf(name);
+			newest.set(label, Math.max(newest.get(label) ?? 0, Date.parse(created)));
+		}
+		const kinds = new Map<string, string[]>();
+		for (const label of newest.keys()) {
+			kinds.set(kindOf(label), [...(kinds.get(kindOf(label)) ?? []), label]);
+		}
+		const drop = new Set<string>();
+		for (const labels of kinds.values()) {
+			labels.sort((a, b) => (newest.get(b) ?? 0) - (newest.get(a) ?? 0));
+			for (const label of labels.slice(perKind)) if (!keep.has(label)) drop.add(label);
+		}
+		for (const { asset, name } of rows) {
+			if (!drop.has(labelOf(name))) continue;
+			if (mode === '--dry-run') console.log(`would prune ${name}`);
+			else deleteAsset(asset, name);
+		}
+	} else {
+		throw new Error(USAGE);
 	}
-	const { fresh, reason } = freshness.nativeBuildFreshness(root, grammar, profile);
-	if (!fresh) throw new Error(`${grammar}: the stored addon ${label} is not fresh in this tree: ${reason}`);
-	console.log(`${grammar}: restored ${label}`);
-} else if (action === 'store') {
-	const [grammar, profile, scratch] = args;
-	const { label, stamp, paths } = await addon(grammar, profile, true);
-	stored(label, scratchFor(scratch, label), stamp, paths);
-	console.log(`${grammar}: stored ${label}`);
-} else if (action === 'fetch-compiled') {
-	const [scratch] = args;
-	const label = compiledLabel();
-	if (!fetched(label, scratchFor(scratch, label), { label })) {
-		console.log(`compiled packages: nothing stored as ${label}`);
-		process.exit(1);
-	}
-	console.log(`compiled packages: restored ${label}`);
-} else if (action === 'store-compiled') {
-	const [scratch] = args;
-	const label = compiledLabel();
-	stored(label, scratchFor(scratch, label), { label }, compiledPaths());
-	console.log(`compiled packages: stored ${label}`);
-} else if (action === 'compiled-paths') {
-	console.log(compiledPaths().join('\n'));
-} else if (action === 'ensure') {
-	try {
-		gh(['release', 'view', RELEASE, ...repo]);
-	} catch {
-		const notes = 'Builds for the paired-refs, probe and oxc-reference benchmarks: release addons and compiled packages, one bundle per label of what it was built from. Written by benchmark-builds.yml and by the benchmarks that build. Not a product release.';
-		gh(['release', 'create', RELEASE, ...repo, '--prerelease', '--title', 'Benchmark builds', '--notes', notes]);
-	}
-} else if (action === 'prune') {
-	const [days, kept] = args;
-	const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
-	const cutoff = Date.now() - Number(days) * 86_400_000;
-	const id = gh(['api', `repos/${process.env.GITHUB_REPOSITORY}/releases/tags/${RELEASE}`, '--jq', '.id']).trim();
-	const assets = gh(['api', '--paginate', `repos/${process.env.GITHUB_REPOSITORY}/releases/${id}/assets?per_page=100`, '--jq', '.[] | [.id, .name, .created_at] | @tsv']);
-	for (const line of assets.split('\n').filter(Boolean)) {
-		const [asset, name, created] = line.split('\t');
-		const label = name.replace(/\.(tar\.gz|manifest\.json)$/, '');
-		if (keep.has(label) || Date.parse(created) >= cutoff) continue;
-		gh(['api', '-X', 'DELETE', `repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${asset}`]);
-		console.log(`pruned ${name}`);
-	}
-} else {
-	throw new Error('usage: build-store.mts fetch|store <grammar> <profile> <scratch-dir> | fetch-compiled|store-compiled <scratch-dir> | compiled-paths | ensure | prune <days> <kept-dir>');
 }
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await main(process.argv[2], process.argv.slice(3));

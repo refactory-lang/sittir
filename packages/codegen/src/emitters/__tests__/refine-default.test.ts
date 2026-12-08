@@ -3,7 +3,6 @@ import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL, REPEAT } from '../../types
 import type { RawGrammar, RefineForm } from '../../compiler/types.ts';
 import { assemblePredicted, linkPredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
 import { emitTypes } from '../types.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
@@ -41,7 +40,6 @@ function bracesRaw(forms: RefineForm[], defaultName?: string): RawGrammar {
 
 function emit(raw: RawGrammar) {
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
-	stampIrSurface(nodeMap, generatedIdTables);
 	return {
 		typesSrc: emitTypes({ grammar: 'synth', nodeMap, generatedIdTables }),
 		factoriesSrc: emitFactories({ grammar: 'synth', nodeMap, generatedIdTables }),

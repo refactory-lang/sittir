@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, posix, relative, win32 } from 'node:path';
+import { dirname, join, posix, relative, sep, win32 } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	type BuildSetting,
@@ -10,6 +10,7 @@ import {
 	hostBinaryName,
 	linkerMapOf,
 	llvmTool,
+	nativeBuildConfig,
 	nativeBuildFingerprint,
 	nativeBuildFreshness,
 	nativeBuildStamp,
@@ -26,6 +27,8 @@ let outer: string;
 let root: string;
 let BUILD_ENV: NodeJS.ProcessEnv;
 let current: BuildSetting;
+
+const configKey = (file: string): string => file.split(sep).join(posix.sep);
 
 function write(rel: string, contents: string): void {
 	mkdirSync(dirname(join(root, rel)), { recursive: true });
@@ -111,7 +114,7 @@ describe('native build freshness', () => {
 		const built = nativeBuildFingerprint(root, 'rust', current);
 		write('.cargo/config.toml', '[build]\nrustflags = ["-C", "opt-level=1"]\n');
 		writeNativeBuildStamp(root, 'rust', 'gate', BINARY, built);
-		expect(nativeBuildFreshness(root, 'rust', 'gate', current).reason).toBe('.cargo/config.toml changed since the build');
+		expect(nativeBuildFreshness(root, 'rust', 'gate', current).reason).toBe(`${configKey(join(root, '.cargo/config.toml'))} changed since the build`);
 	});
 
 	it('stays fresh when a crate the grammar crate does not depend on changes', () => {
@@ -166,8 +169,17 @@ describe('what only a rebuild cares about', () => {
 
 	it('is not fresh for a regeneration once cargo configuration changes', () => {
 		write('.cargo/config.toml', '[profile.gate]\nopt-level = 1\n');
-		expect(nativeBuildFreshness(root, 'rust', 'gate', current)).toEqual({ fresh: false, reason: '.cargo/config.toml changed since the build' });
+		expect(nativeBuildFreshness(root, 'rust', 'gate', current)).toEqual({ fresh: false, reason: `${configKey(join(root, '.cargo/config.toml'))} changed since the build` });
 		expect(hostBinaryFreshnessFor(root, 'rust')).toEqual([expect.objectContaining({ stale: false })]);
+	});
+
+	it('keys a cargo configuration file the same from the checkout and from a tree inside it', () => {
+		write('.cargo/config.toml', '[build]\nrustflags = ["-C", "opt-level=1"]\n');
+		mkdirSync(join(outer, 'cargo-home'), { recursive: true });
+		writeFileSync(join(outer, 'cargo-home/config.toml'), '[net]\nretry = 3\n');
+		const nested = join(root, 'scratchpad/wt-inside');
+		mkdirSync(join(nested, 'rust/crates/sittir-rust'), { recursive: true });
+		expect(nativeBuildConfig(nested, 'rust', BUILD_ENV)).toEqual(nativeBuildConfig(root, 'rust', BUILD_ENV));
 	});
 
 	for (const [where, path] of [
@@ -178,7 +190,7 @@ describe('what only a rebuild cares about', () => {
 		it(`is not fresh for a regeneration once cargo configuration ${where} changes`, () => {
 			mkdirSync(dirname(join(outer, path)), { recursive: true });
 			writeFileSync(join(outer, path), '[build]\nrustflags = ["-C", "opt-level=1"]\n');
-			expect(nativeBuildFreshness(root, 'rust', 'gate', current).reason).toBe(`${relative(root, join(outer, path))} changed since the build`);
+			expect(nativeBuildFreshness(root, 'rust', 'gate', current).reason).toBe(`${configKey(join(outer, path))} changed since the build`);
 		});
 	}
 

@@ -1,5 +1,5 @@
-export { generate } from './compiler/generate.ts';
-export type { GenerateConfig, GeneratedFiles } from './compiler/generate.ts';
+export { generate } from './generate.ts';
+export type { GenerateConfig, GeneratedFiles } from './generate.ts';
 
 export {
 	runCodegen,

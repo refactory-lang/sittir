@@ -275,11 +275,8 @@ export const buildParametersElementsReceiverGroup = dispatched(() => backend().b
 export const buildErrorSentinel = dispatched(() => backend().buildErrorSentinel);
 export const buildSelfModule = O.buildSelfModule;
 export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
-export const buildTypeIdentifier = dispatched(() => backend().buildTypeIdentifier);
-export const buildFieldIdentifier = dispatched(() => backend().buildFieldIdentifier);
 export const buildCrateVisibilityModifier = O.buildCrateVisibilityModifier;
 export const buildClosureParameter = dispatched(() => backend().buildClosureParameter);
-export const buildShorthandFieldIdentifier = dispatched(() => backend().buildShorthandFieldIdentifier);
 export const buildMethodDeclaration = dispatched(() => backend().buildMethodDeclaration);
 export const buildSignatureMethodDeclaration = dispatched(() => backend().buildSignatureMethodDeclaration);
 
@@ -550,11 +547,8 @@ export const _factoryMap = {
 	_error_sentinel: buildErrorSentinel,
 	self_module: buildSelfModule,
 	qualified_identifier: buildQualifiedIdentifier,
-	type_identifier: buildTypeIdentifier,
-	field_identifier: buildFieldIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
 	closure_parameter: buildClosureParameter,
-	shorthand_field_identifier: buildShorthandFieldIdentifier,
 	method_declaration: buildMethodDeclaration,
 	signature_method_declaration: buildSignatureMethodDeclaration
 } as const;

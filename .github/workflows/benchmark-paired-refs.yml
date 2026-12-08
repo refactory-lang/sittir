@@ -1,5 +1,20 @@
 name: Paired refs benchmark
 
+# Feature, master, the merge base and any candidates, timed by the paired
+# runner (`sittir tool paired-refs`). A job per tree restores its compiled
+# packages and release addons from the build store, or builds them and packs
+# them under the tree's ref- labels for the store job, the one job that holds
+# the store's write token and runs no tree's code (benchmark-store.yml). The
+# tree jobs run one at a time and each reads the bundles the jobs before it
+# packed, so a tree whose build feature's or the merge base's job already
+# made, a candidate whose native fingerprint matches feature's among them,
+# restores it instead of building it again. A run that measures the library
+# kind restores no addon in a tree's job: one library worker loads every
+# grammar's addon, so each tree builds them all and they carry its one engine
+# stamp. The measuring job only restores: it builds the harness alone and runs
+# every comparison the summary reports, each calibrated on its base with an
+# A/A pair of its base at each end.
+
 on:
   workflow_call:
     inputs:
@@ -31,27 +46,103 @@ on:
         required: false
         default: ''
       identity:
-        description: The tree whose corpus renders, corpus edits and construction hashes every version must hold, entry by entry; where it differs from base a version may hold base's instead, and those entries are listed
+        description: The tree whose renders and edits every version must hold, entry by entry; where it differs from base a version may hold base's instead, and those entries are listed
         type: string
         required: false
         default: base
+      built-profile:
+        description: Grammars, space-separated, on which every worker the run times runs once more for every version with the CPU profiler on over its timed window, after the timed pairs (paired-refs --cpu-profile); empty profiles none
+        type: string
+        required: false
+        default: ''
+      trajectory:
+        description: Grammars, space-separated, on which every worker the run times runs once more for every version, reading after each batch the memory, the native trees still live and the garbage collections by kind, after the timed pairs (paired-refs --trajectory); empty reads none
+        type: string
+        required: false
+        default: ''
+      calls:
+        description: Grammars, space-separated, on which the corpus batch runs once more for every version in each edit mode with every native call timed, after the timed pairs (paired-refs --calls); empty counts none
+        type: string
+        required: false
+        default: ''
+      rows:
+        description: The rows to time and summarize, space-separated, the corpus, built-text, render, hydration and library rows by name and the construction and validation steps as <kind>:<step> (paired-refs --rows); only the workers those rows need run. Empty times every row, the forced-collection work among them; not with kinds
+        type: string
+        required: false
+        default: ''
+      kinds:
+        description: The worker kinds to run, space-separated (paired-refs --kinds), every row of each; the validation and library kinds run only when named. Empty runs every other kind; not with rows
+        type: string
+        required: false
+        default: ''
+      arena-only:
+        description: Measure every tree in arena storage alone, with no object-storage version; needs arena
+        type: boolean
+        required: false
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_NET_RETRY: '10'
   CARGO_HTTP_MULTIPLEXING: 'false'
 
 jobs:
-  measure:
-    name: Feature, master, the candidates and the merge base on one runner (${{ inputs.runner }})
+  resolve:
+    name: Resolve the trees
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 360
+    outputs:
+      trees: ${{ steps.refs.outputs.trees }}
+      whole: ${{ steps.refs.outputs.whole }}
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+      - name: Test the build path, the build store's trust and the runner's arguments
+        run: node --test scripts/ci/paired-refs/build-path.test.mjs scripts/ci/paired-refs/resolve-refs.test.mjs scripts/ci/paired-refs/build-store.test.mts scripts/ci/paired-refs/paired-args.test.mjs
+      - name: Resolve the commits
+        id: refs
+        shell: bash
+        env:
+          FEATURE_REF: ${{ inputs.feature-ref }}
+          MASTER_REF: ${{ inputs.master-ref }}
+          PROFILE: ${{ inputs.profile }}
+          ARENA: ${{ inputs.arena }}
+          CANDIDATES: ${{ inputs.candidates }}
+          BUILD_PATH: ${{ inputs.build-path }}
+          ROWS: ${{ inputs.rows }}
+          KINDS: ${{ inputs.kinds }}
+        # The merge base is measured only when its code differs from master's;
+        # otherwise master stands for it, and the summary says so.
+        run: |
+          scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/paired-refs"
+          echo "trees=$(jq -c '["master", if .baseCodeEqualsMaster then empty else "base" end, "feature"] + (.candidates | keys_unsorted)' "$RUNNER_TEMP/paired-refs/refs.json")" >> "$GITHUB_OUTPUT"
+          echo "whole=$(node scripts/ci/paired-refs/paired-args.mjs library)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-refs-refs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/paired-refs/
+          retention-days: 7
+
+  build:
+    name: Restore or build ${{ matrix.tree }} (${{ inputs.runner }})
+    needs: resolve
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        tree: ${{ fromJSON(needs.resolve.outputs.trees) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v6
         with:
@@ -62,67 +153,126 @@ jobs:
       - uses: ./.github/actions/rust-toolchain
         with:
           components: llvm-tools
-      - name: Build every tree with the same RUSTFLAGS
+      - name: Build with the run's RUSTFLAGS
         if: inputs.rustflags != ''
         shell: bash
         env:
           FLAGS: ${{ inputs.rustflags }}
         run: echo "RUSTFLAGS=$FLAGS" >> "$GITHUB_ENV"
-      - name: Test the build path placement
-        run: node --test scripts/ci/paired-refs/build-path.test.mjs
-      - name: Resolve the commits
-        shell: bash
-        env:
-          FEATURE_REF: ${{ inputs.feature-ref }}
-          MASTER_REF: ${{ inputs.master-ref }}
-          PROFILE: ${{ inputs.profile }}
-          ARENA: ${{ inputs.arena }}
-          CANDIDATES: ${{ inputs.candidates }}
-          BUILD_PATH: ${{ inputs.build-path }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/trees"
-          scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/paired-refs"
-      - name: Build the merge base, master, feature and the candidates side by side
+      - uses: actions/download-artifact@v4
+        with:
+          name: paired-refs-refs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/paired-refs
+      # The bundles the tree jobs before this one packed, each tree's in the
+      # artifact this workflow named for it. The first tree finds none, and a
+      # failed read only means this tree builds what it would otherwise restore.
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/artifacts
+      - name: Restore ${{ matrix.tree }}, or build and pack it
         shell: bash
         env:
           BUILD_STORE: 'true'
-          BUILD_STORE_WRITE: 'true'
-          GH_TOKEN: ${{ github.token }}
-        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
+          BUILD_STORE_INBOX: ${{ runner.temp }}/inbox
+          BUILD_STORE_OUTBOX: ${{ runner.temp }}/outbox
+          BUILD_STORE_WHOLE: ${{ needs.resolve.outputs.whole }}
+          PREFIX: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+          TREE: ${{ matrix.tree }}
+          TREES: ${{ join(fromJSON(needs.resolve.outputs.trees), ' ') }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/trees" "$RUNNER_TEMP/inbox"
+          for tree in $TREES; do
+            if [[ -d $RUNNER_TEMP/artifacts/$PREFIX$tree ]]; then mv "$RUNNER_TEMP/artifacts/$PREFIX$tree" "$RUNNER_TEMP/inbox/$tree"; fi
+          done
+          scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" "$TREE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.tree }}
+          path: ${{ runner.temp }}/outbox/${{ matrix.tree }}/
+          retention-days: 1
+          if-no-files-found: ignore
+
+  store:
+    needs: [resolve, build]
+    if: ${{ !cancelled() && needs.resolve.result == 'success' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/benchmark-store.yml
+    with:
+      prefix: paired-refs-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+      trees: ${{ join(fromJSON(needs.resolve.outputs.trees), ' ') }}
+
+  measure:
+    name: Every comparison on one runner (${{ inputs.runner }})
+    needs: [resolve, build, store]
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+          cache: pnpm
+      # The gate holds each restored addon to its tree's freshness check,
+      # which reads the toolchain and RUSTFLAGS the addon was built with.
+      - uses: ./.github/actions/rust-toolchain
+        with:
+          components: llvm-tools
+      - name: Measure with the run's RUSTFLAGS
+        if: inputs.rustflags != ''
+        shell: bash
+        env:
+          FLAGS: ${{ inputs.rustflags }}
+        run: echo "RUSTFLAGS=$FLAGS" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: paired-refs-refs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/paired-refs
+      - name: Restore every tree
+        shell: bash
+        env:
+          BUILD_STORE: 'true'
+          BUILD_STORE_ONLY: 'true'
+          TREES: ${{ join(fromJSON(needs.resolve.outputs.trees), ' ') }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/trees"
+          scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" $TREES
       - name: Hold every tree to one build path
         shell: bash
-        run: node scripts/ci/paired-refs/build-path.mjs check "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json")
-      - name: Fingerprint the built trees
-        shell: bash
+        env:
+          TREES: ${{ join(fromJSON(needs.resolve.outputs.trees), ' ') }}
+        run: node scripts/ci/paired-refs/build-path.mjs check "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" $TREES
+      - name: Build the harness
         run: |
-          for tree in base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
-            (cd "$RUNNER_TEMP/trees/$tree" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/paired-refs/before-$tree.json")
-          done
-      - name: Measure every version in alternating fresh processes
+          pnpm install --frozen-lockfile
+          pnpm -r --filter './packages/*' --workspace-concurrency=4 run build
+      - name: Time every comparison in interleaved fresh process pairs
         shell: bash
         env:
           ARENA: ${{ inputs.arena }}
-        run: |
-          versions=(base="$RUNNER_TEMP/trees/base" master="$RUNNER_TEMP/trees/master" feature="$RUNNER_TEMP/trees/feature")
-          if [[ $ARENA == true ]]; then versions+=(base-arena="$RUNNER_TEMP/trees/base@arena" master-arena="$RUNNER_TEMP/trees/master@arena" feature-arena="$RUNNER_TEMP/trees/feature@arena"); fi
-          for tree in $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
-            versions+=("$tree=$RUNNER_TEMP/trees/$tree")
-            if [[ $ARENA == true ]]; then versions+=("$tree-arena=$RUNNER_TEMP/trees/$tree@arena"); fi
-          done
-          python3 scripts/ci/paired-refs/run.py "$RUNNER_TEMP/paired-refs/runs" "${versions[@]}" 2>&1 | tee "$RUNNER_TEMP/paired-refs/run.log"
-      - name: Check the trees did not change during measurement
-        shell: bash
-        run: |
-          for tree in base master feature $(jq -r '.candidates | keys_unsorted[]' "$RUNNER_TEMP/paired-refs/refs.json"); do
-            (cd "$RUNNER_TEMP/trees/$tree" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/paired-refs/after-$tree.json")
-            node scripts/ci/arena-benchmark-report.mjs verify "$RUNNER_TEMP/paired-refs/before-$tree.json" "$RUNNER_TEMP/paired-refs/after-$tree.json"
-          done
-      - name: Summarize the ratios beside 2026-10-29
-        shell: bash
-        env:
+          ARENA_ONLY: ${{ inputs.arena-only }}
           IDENTITY: ${{ inputs.identity }}
-        run: python3 scripts/ci/paired-refs/summarize.py "$RUNNER_TEMP/paired-refs" docs/reviews/2026-10-29-paired-backends/benchmarks/object-benchmark-summary.json --identity "$IDENTITY"
-      - name: Upload raw samples, fingerprints and summary
+          ROWS: ${{ inputs.rows }}
+          KINDS: ${{ inputs.kinds }}
+          BUILT_PROFILE: ${{ inputs.built-profile }}
+          TRAJECTORY: ${{ inputs.trajectory }}
+          CALLS: ${{ inputs.calls }}
+        run: |
+          node scripts/ci/paired-refs/paired-args.mjs "$RUNNER_TEMP/paired-refs/refs.json" "$RUNNER_TEMP/trees" > "$RUNNER_TEMP/paired-refs/args.txt"
+          mapfile -t args < "$RUNNER_TEMP/paired-refs/args.txt"
+          node --expose-gc packages/cli/dist/cli.js tool paired-refs "${args[@]}" --output "$RUNNER_TEMP/paired-refs/run" 2>&1 | tee "$RUNNER_TEMP/paired-refs/run.log"
+      - name: Summarize
+        if: always()
+        shell: bash
+        run: if [[ -f "$RUNNER_TEMP/paired-refs/run/summary.md" ]]; then cat "$RUNNER_TEMP/paired-refs/run/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload receipts, raw samples and summary
         if: always()
         uses: actions/upload-artifact@v4
         with:

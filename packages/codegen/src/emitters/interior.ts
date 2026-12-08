@@ -10,6 +10,7 @@ import {
 	AssembledSupertype,
 	isRequired,
 	storageKindOfRef,
+	storageNodeOf,
 	type AssembledNode
 } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -196,18 +197,20 @@ function walkInterior(node: AbstractAssembledCompound, members: readonly RenderR
 }
 
 function interiorTreeOf(node: AssembledNode): InteriorNode[] | undefined {
-	if (!(node instanceof AssembledLexedPattern)) return undefined;
-	const rule = node.renderRule;
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AssembledLexedPattern)) return undefined;
+	const rule = nodeStorage.renderRule;
 	if (rule.type !== SEQ) unsupported(node.kind, `its render rule is a ${rule.type}, not a sequence of literals and slots`);
-	return walkInterior(node, rule.members);
+	return walkInterior(nodeStorage, rule.members);
 }
 
 export function interiorOf(node: AssembledNode): NodeInterior | undefined {
 	const tree = interiorTreeOf(node);
-	if (tree === undefined || !(node instanceof AbstractAssembledCompound)) return undefined;
+	const nodeStorage = storageNodeOf(node);
+	if (tree === undefined || !(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
 	const entries = flattenNodes(tree);
 	assertUnambiguous(node.kind, entries);
-	const propertyNameOf = (name: string): string => node.slots.find((s) => s.name === name)!.propertyName;
+	const propertyNameOf = (name: string): string => nodeStorage.slots.find((s) => s.name === name)!.propertyName;
 	const slots = entries.flatMap((entry) =>
 		'lit' in entry
 			? []
@@ -223,7 +226,8 @@ export function interiorOf(node: AssembledNode): NodeInterior | undefined {
 const interiorBody = (tree: readonly InteriorNode[]): string => tree.map(interiorNodePattern).join('');
 
 export function wholeTextPattern(node: AssembledNode): string | undefined {
-	if (node instanceof AssembledPattern) return node.textPattern;
+	const nodeStorage = storageNodeOf(node);
+	if (nodeStorage instanceof AssembledPattern) return nodeStorage.textPattern;
 	const tree = interiorTreeOf(node);
 	return tree === undefined ? undefined : interiorBody(tree);
 }
@@ -331,7 +335,8 @@ function leafGuard(kind: string, node: AssembledNode): RegExp | undefined {
 	if (!node.rawFactoryName || node.surfaceHidden) return undefined;
 	const interior = interiorOf(node);
 	if (interior !== undefined) return interiorGuard(interior);
-	return node instanceof AssembledPattern ? anchoredLeafRegex(kind, node.textPattern) : undefined;
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AssembledPattern ? anchoredLeafRegex(kind, nodeStorage.textPattern) : undefined;
 }
 
 export function wholeTextShape(kind: string, node: AssembledNode): NumberShape | undefined {
@@ -355,8 +360,9 @@ export function numberSignatures(nodeMap: NodeMap): ReadonlyMap<string, NumberSi
 export function numericLeafKinds(nodeMap: NodeMap): readonly string[] {
 	const defaults = new Set<string>();
 	for (const node of nodeMap.nodes.values()) {
-		if (!(node instanceof AssembledSupertype)) continue;
-		const chosen = node.defaultVariantSubtype;
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledSupertype)) continue;
+		const chosen = nodeStorage.defaultVariantSubtype;
 		if (chosen !== undefined) defaults.add(storageKindOfRef(chosen.node));
 	}
 	const found = [...numberSignatures(nodeMap)].filter(([, signature]) => signature === 'decimal' || signature === 'float').map(([kind]) => kind);
@@ -388,9 +394,10 @@ export function numberSpelling(node: AssembledNode, content: AssembledNontermina
 	const shape = numericSlotShape(content);
 	if (pattern === undefined || shape === undefined) return undefined;
 	if (spellsItsBase(shape)) return { slots: [content], shape, pattern };
-	const open = node instanceof AbstractAssembledCompound ? node.fullForm?.open : undefined;
+	const nodeStorage = storageNodeOf(node);
+	const open = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fullForm?.open : undefined;
 	if (open === undefined) return undefined;
-	const prefix = open.slot === undefined ? undefined : node.slots.find((slot) => slot.name === open.slot);
+	const prefix = open.slot === undefined ? undefined : nodeStorage.slots.find((slot) => slot.name === open.slot);
 	if (open.slot !== undefined && prefix === undefined) return undefined;
 	const joined = `(?:${open.texts.map(escapeRegexLiteral).join('|')})(?:${pattern})`;
 	const spelled = numberShapeOfPattern(content.name, joined);
@@ -405,8 +412,9 @@ function prefixedDigits(node: AssembledNode): readonly AssembledNonterminal[] {
 	if (whole === undefined || whole.base === 'float' || whole.prefix === '') return [];
 	const first = interiorOf(node)?.entries[0];
 	if (first === undefined || !('enum' in first) || !first.values.includes(whole.prefix)) return [];
-	const prefix = node.slots.find((slot) => slot.name === first.enum);
-	const digits = node.slots.filter((slot) => numericSlotShape(slot)?.base === whole.base);
+	const nodeStorage = storageNodeOf(node);
+	const prefix = nodeStorage.slots.find((slot) => slot.name === first.enum);
+	const digits = nodeStorage.slots.filter((slot) => numericSlotShape(slot)?.base === whole.base);
 	return prefix === undefined || digits.length !== 1 ? [] : [prefix, digits[0]!];
 }
 
@@ -417,7 +425,8 @@ export function numberSlotsOf(node: AssembledNode, config: boolean): readonly As
 		return (content === undefined ? undefined : numberSpelling(node, content)?.slots) ?? [];
 	};
 	if (!config) return spelled();
-	const alone = node.slots.filter((slot) => {
+	const nodeStorage = storageNodeOf(node);
+	const alone = nodeStorage.slots.filter((slot) => {
 		const shape = numericSlotShape(slot);
 		return shape !== undefined && spellsItsBase(shape);
 	});
@@ -428,7 +437,7 @@ export function numberSlotsOf(node: AssembledNode, config: boolean): readonly As
 	if (alone.length === 1) return alone;
 	const partless = alone.filter((slot) => !DECIMAL_PARTS.some((part) => part === slot.propertyName)).map((slot) => slot.propertyName);
 	if (partless.length > 0) throw emitShapeFailure({ code: 'portable-vocabulary-mismatch', message: `${node.kind}'s numeric slots ${partless.join(', ')} are no part of a decimal spelling` });
-	return DECIMAL_PARTS.flatMap((part) => node.slots.find((slot) => slot.propertyName === part) ?? []);
+	return DECIMAL_PARTS.flatMap((part) => nodeStorage.slots.find((slot) => slot.propertyName === part) ?? []);
 }
 
 export function numberSlotsSpellValue(node: AssembledNode, config: boolean): boolean {
@@ -453,12 +462,13 @@ export function readsEveryInteger(pattern: string | undefined, shape: NumberShap
 }
 
 export function numericSlotKeys(node: AssembledNode): readonly string[] {
-	return node.slots.filter((slot) => numericSlotShape(slot) !== undefined).map((slot) => slot.propertyName);
+	return storageNodeOf(node).slots.filter((slot) => numericSlotShape(slot) !== undefined).map((slot) => slot.propertyName);
 }
 
 export function numericLeafShape(kind: string, node: AssembledNode): NumberShape | undefined {
-	if (!(node instanceof AssembledPattern) || node.textPattern === undefined) return undefined;
-	return numberShapeOfPattern(kind, node.textPattern);
+	const nodeStorage = storageNodeOf(node);
+	if (!(nodeStorage instanceof AssembledPattern) || nodeStorage.textPattern === undefined) return undefined;
+	return numberShapeOfPattern(kind, nodeStorage.textPattern);
 }
 
 export interface BareInteriorText {
@@ -491,7 +501,7 @@ export function numericLiteralSignature(fn: string, shape: NumberShape, param: s
 }
 
 export function numericConfigSlots(node: AssembledNode): string | undefined {
-	const slots = node.slots.flatMap((slot) => {
+	const slots = storageNodeOf(node).slots.flatMap((slot) => {
 		const shape = numericSlotShape(slot);
 		return shape === undefined ? [] : [`${JSON.stringify(slot.propertyName)}: ${shape.base === 'float' ? 'false' : 'true'}`];
 	});
@@ -523,7 +533,7 @@ export function numberInputTest(shape: NumberShape, value: string): string {
 }
 
 export function numericSlotInputs(node: AssembledNode): readonly (readonly [slot: AssembledNonterminal, input: string])[] {
-	return node.slots.flatMap((slot) => {
+	return storageNodeOf(node).slots.flatMap((slot) => {
 		const shape = numericSlotShape(slot);
 		return shape === undefined ? [] : [[slot, numberInputType(shape)] as const];
 	});

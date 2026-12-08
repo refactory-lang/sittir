@@ -32,9 +32,11 @@ describe('a leaf reached through a parent', () => {
 		expect(() => ir.identifier(name as never)).toThrow(/identifier/);
 	});
 
-	it('still fills a slot of a parent from a built leaf', () => {
+	it('still fills a slot of a parent from a built leaf, read back as a leaf of its kind and text', () => {
 		const name = ir.identifier('x');
-		expect(ir.typedParameter({ name, type: ir.type('int') }).name()).toBe(name);
+		const read = ir.typedParameter({ name, type: ir.type('int') }).name();
+		expect(read).toMatchObject({ $type: name.$type });
+		expect(typeof read === 'object' && '$text' in read ? read.$text() : undefined).toBe(name.$text());
 	});
 });
 

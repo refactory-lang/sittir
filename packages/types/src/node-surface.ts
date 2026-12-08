@@ -39,6 +39,30 @@ export interface HoldsSource {
 	readonly [SourceMember]: 0 | 2;
 }
 
+/**
+ * What a leaf builder returns, as `build.identifier('x')` does: the leaf's kind and text, frozen, until a builder places
+ * it in a slot. A builder takes it as it takes the leaf's text, from any engine of its language. It holds no trivia and
+ * has no address, so it is never `$equals` a node; the leaf read back from its holder is the kind's node, and trivia
+ * written through that read stays at that site.
+ */
+export interface LeafLiteral<Kind extends number = number> extends HoldsSource {
+	/** The leaf's kind id. */
+	readonly $type: Kind;
+	/**
+	 * The leaf's text.
+	 *
+	 * @returns The text the builder was given.
+	 */
+	$text(): string;
+	/**
+	 * The leaf's rendered text.
+	 *
+	 * @returns The text the engine that built it renders for it.
+	 * @throws When the leaf was built outside an engine, or its engine was disposed.
+	 */
+	$render(): string;
+}
+
 export interface SlotHint<Input, Optional extends boolean = false, Rest extends boolean = false, Config = never> {
 	readonly input: Input;
 	readonly optional: Optional;

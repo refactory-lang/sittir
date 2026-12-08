@@ -14,8 +14,10 @@ import {
 import {
 	coordinateOf,
 	hydrateTriviaEntry,
+	isLeafLiteral,
 	listSeparatorOf,
 	readStored,
+	storedSlotRead,
 	slotValuesOf as readSlotValues,
 	storedSlotValues as readStoredSlotValues,
 	spelledMember,
@@ -70,6 +72,7 @@ import {
 	type FactoryEntry,
 	type Hydrate
 } from '../grammar-internals.ts';
+import { resolvedModelNodes, type NodeModelEntry } from '@sittir/codegen/bindings';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, REPO_ROOT, UPSTREAM_WASM, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf, upstreamPackage } from '@sittir/codegen/grammars';
 import { CORPUS_ROOT, localCorpusPath, upstreamCorpusDir } from '../corpus/layout.ts';
 import type {
@@ -83,7 +86,8 @@ import type {
 } from '../codegen-surface.ts';
 
 const { languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
-const { opaqueFacts, readFacts } = await load('opaqueFacts');
+const { opaqueFacts } = await load('opaqueFacts');
+const { readFacts } = await load('surface');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
 const { storageKeyOf } = await load('modelNodeMap');
 const { factorySlotMetaOf, slotKindsOf, valueNameOf } = await load('nodeModelRead');
@@ -547,8 +551,8 @@ export interface LoadedNodeModel {
 	readonly delimiterTokens: ReadonlySet<string>;
 	readonly delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>>;
 	readonly flagTokens: Record<string, FlagTokens>;
-	/** Whether a node with these grammar and display ids is a relaxed keyword: the model's table read as the generated reader reads it. */
-	readonly relaxes: (grammar: number, display: number) => boolean;
+	/** Whether a node is a relaxed keyword or a fixed name of the word, which reads as its display kind. */
+	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
 	readonly folds: ReadonlyMap<string, readonly string[]>;
 	readonly foldedKindIds: ReadonlyMap<string, number>;
 }
@@ -564,70 +568,84 @@ export interface ModelFullForm {
 }
 
 interface RelaxationFacts {
-	readonly word?: { readonly display: number; readonly tokens: readonly number[] };
-	readonly displays: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
+	readonly nodes: readonly {
+		readonly slots?: readonly { readonly values?: readonly { readonly name?: string; readonly parseKind?: string; readonly relaxedKeywords?: readonly string[] }[] }[];
+	}[];
 }
 
 /**
- * Whether a node with these grammar and display ids reads as its display id:
- * a relaxed keyword of the word rule (`relaxes` in kind_ids.rs), or any node
- * shown as an alias of the word rule, whose display the reader stamps.
+ * Whether a node reads as its display kind because it is a relaxed keyword or
+ * a fixed name of the word: the union `decided_kind` in kind_ids.rs takes,
+ * read from the node model's word values and its fixed names.
  */
-export function relaxesOf(table: RelaxationFacts | null | undefined): (grammar: number, display: number) => boolean {
-	return (grammar, display) =>
-		table !== undefined &&
-		table !== null &&
-		((table.word?.display === display && table.word.tokens.includes(grammar)) || table.displays.some((site) => site.display === display));
+export function relaxesOf(model: RelaxationFacts): (node: { readonly type: string; readonly text: string }) => boolean {
+	const byWord = new Map<string, Set<string>>();
+	const add = (word: string, texts: readonly string[]): void => {
+		const held = byWord.get(word) ?? new Set<string>();
+		for (const text of texts) held.add(text);
+		byWord.set(word, held);
+	};
+	for (const [word, texts] of Object.entries(model.fixedNameLiterals ?? {})) add(word, texts);
+	for (const node of model.nodes) {
+		for (const value of (node.slots ?? []).flatMap((slot) => slot.values ?? [])) {
+			const word = value.parseKind ?? value.name;
+			if (word !== undefined && value.relaxedKeywords !== undefined) add(word, value.relaxedKeywords);
+		}
+	}
+	return (node) => byWord.get(node.type)?.has(node.text) ?? false;
 }
 
 interface ParsedNodeModel {
 	displayUnions?: DisplayFamilies;
 	root?: string | null;
-	relaxes?: RelaxationFacts | null;
-	nodes?: ReadonlyArray<{
-		kind: string;
-		irKey?: string;
-		builderPath?: readonly string[];
-		builderPathAlternates?: readonly (readonly string[])[];
-		modelType?: string;
-		typeName?: string;
-		seated?: true;
-		unit?: true;
-		renamedFrom?: string;
-		splitFrom?: string;
-		foldedKinds?: readonly string[];
-		kindId?: number;
-		slots?: ReadonlyArray<{
-			name: string;
-			accessor: string;
-			required?: boolean;
-			multiple?: boolean;
-			nonEmpty?: boolean;
-			storage?: string;
-			registered?: boolean;
-			optionDefault?: number | string;
-			separator?: { readonly default?: number };
-			delimiterRole?: DelimiterFacetRole;
-			values?: ReadonlyArray<ParsedSlotValue>;
-		}>;
-		elementSeats?: readonly Seat[];
-		elementKinds?: readonly string[];
-		factoryShape?: FactoryShape;
-		factoryFields?: readonly string[];
-		subtypes?: readonly string[];
-		bareAccepts?: readonly string[];
-		textLeavesThrough?: readonly string[];
-		forwardsTo?: string;
-	forwardsArguments?: true;
-		defaultDelimiter?: string;
-		separatorCandidates?: readonly string[];
-		leafPattern?: string;
-		fullForm?: ModelFullForm;
-		delimiterOf?: string;
-		preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
-	}>;
+	fixedNameLiterals?: Record<string, readonly string[]>;
+	nodes?: ReadonlyArray<NodeModelEntry<ParsedModelNode>>;
 	fieldAliasMap?: Record<string, Record<string, string>>;
 	polymorphVariants?: PolymorphVariantMap;
+}
+
+interface ParsedModelNode {
+	kind: string;
+	irKey?: string;
+	builderPath?: readonly string[];
+	builderPathAlternates?: readonly (readonly string[])[];
+	modelType?: string;
+	typeName?: string;
+	seated?: true;
+	unit?: true;
+	renamedFrom?: string;
+	splitFrom?: string;
+	foldedKinds?: readonly string[];
+	kindId?: number;
+	slots?: ReadonlyArray<{
+		name: string;
+		accessor: string;
+		required?: boolean;
+		multiple?: boolean;
+		nonEmpty?: boolean;
+		storage?: string;
+		registered?: boolean;
+		optionDefault?: number | string;
+		separator?: { readonly default?: number };
+		delimiterRole?: DelimiterFacetRole;
+		values?: ReadonlyArray<ParsedSlotValue>;
+	}>;
+	elementSeats?: readonly Seat[];
+	elementKinds?: readonly string[];
+	factoryShape?: FactoryShape;
+	factoryFields?: readonly string[];
+	subtypes?: readonly string[];
+	bareAccepts?: readonly string[];
+	textLeavesThrough?: readonly string[];
+	forwardsTo?: string;
+	forwardsArguments?: true;
+	defaultDelimiter?: string;
+	separatorCandidates?: readonly string[];
+	leafPattern?: string;
+	fullForm?: ModelFullForm;
+	delimiterOf?: string;
+	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
 }
 
 interface ParsedSlotValue {
@@ -753,6 +771,7 @@ export async function loadBoundNameOf(grammar: string): Promise<(name: string) =
 
 export function parseNodeModel(text: string): LoadedNodeModel {
 	const model = JSON.parse(text) as ParsedNodeModel;
+	const nodes = resolvedModelNodes(model.nodes ?? []);
 	const renamedFrom: Record<string, string> = {};
 	const splitFrom: Record<string, string> = {};
 	const irKeys: Record<string, string> = {};
@@ -792,7 +811,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	const folds = new Map<string, readonly string[]>();
 	const foldedKindIds = new Map<string, number>();
-	for (const node of model.nodes ?? []) {
+	for (const node of nodes) {
 		if (node.foldedKinds !== undefined) folds.set(node.kind, node.foldedKinds);
 		if (node.kindId !== undefined) foldedKindIds.set(node.kind, node.kindId);
 		if (node.irKey !== undefined) irKeys[node.kind] = node.irKey;
@@ -904,7 +923,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterTokens,
 		delimiterFacets,
 		flagTokens,
-		relaxes: relaxesOf(model.relaxes),
+		relaxes: relaxesOf({ fixedNameLiterals: model.fixedNameLiterals, nodes }),
 		folds,
 		foldedKindIds
 	};
@@ -1216,7 +1235,6 @@ export type { FactoryEntry, Hydrate } from '../grammar-internals.ts';
 
 export interface NodeToConfigOpts {
 	readonly accessorOf: SlotAccessorOf;
-	readonly placeText?: boolean;
 	readonly shownKind?: string;
 	readonly interiorOf?: (kind: string) => TokenInterior | undefined;
 	readonly tree?: TreeHandle;
@@ -1270,10 +1288,6 @@ function resolveChild(child: unknown, opts: NodeToConfigOpts): unknown {
 	const { tree, factoryMap, fieldAliasMap, _depth = 0, _parentKind, _fieldName } = opts;
 	if (!tree || !factoryMap) return child;
 	const hydrated = hydrateForConfig(c, opts);
-	if (opts.placeText === true && _parentKind !== undefined && opts.factoryShapes?.[_parentKind] === 'placed') {
-		const text = readNodeText(hydrated, opts);
-		if (text !== '') return text;
-	}
 	if (isFactoryNode(hydrated)) return hydrated;
 	const rawTypeId = hydrated.$type ?? c.$type;
 	const rawKind = rawTypeId !== undefined ? (opts.kindNameFromId?.(rawTypeId) ?? String(rawTypeId)) : undefined;
@@ -1648,11 +1662,50 @@ function buildWithFactory(
 	if (shape === 'constant') return entry;
 	const factory = entry as (...args: unknown[]) => unknown;
 	if (shape === 'text') {
-		return writeSides(referenceData, (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts)), opts);
+		const leaf = (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts));
+		if (!isLeafLiteral(leaf)) return writeSides(referenceData, leaf, opts);
+		leafSources.set(leaf, referenceData);
+		return leaf;
 	}
 	const config = nodeToConfig(referenceData, opts);
 	const built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
+	writePlacedLeafSides(referenceData, built, opts);
 	return writeSides(referenceData, built, opts);
+}
+
+function isTextKind(value: unknown, opts: NodeToConfigOpts): boolean {
+	const type = typeof value === 'object' && value !== null ? (value as { readonly $type?: unknown }).$type : undefined;
+	const name = typeof type === 'number' ? opts.kindNameFromId?.(type) : undefined;
+	return name !== undefined && opts.factoryShapes?.[name] === 'text';
+}
+
+const leafSources = new WeakMap<object, ReadNodeLike>();
+
+function writePlacedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
+	if (built === null || typeof built !== 'object') return;
+	const kind = (built as { readonly $type?: unknown }).$type;
+	if (typeof kind !== 'number' || kind !== source.$type) return;
+	const parentKind = opts.kindNameFromId?.(kind);
+	const reads = new Map(storedSlotValues(source as object, opts.accessorOf));
+	for (const [storage, held] of storedSlotValues(built, opts.accessorOf)) {
+		const value = reads.get(storage);
+		const sources = [value].flat();
+		const items = Array.isArray(held) ? held : [held];
+		let placed: readonly unknown[] | undefined;
+		for (let index = 0; index < items.length && index < sources.length; index++) {
+			const read = hydrateForConfig(sources[index] as ReadNodeLike, opts);
+			if (typeof read !== 'object' || read === null) continue;
+			if (!isTextKind(items[index], opts)) {
+				if (parentKind !== undefined && seatProjects(parentKind, storage.slice(1), value, read, opts)) writePlacedLeafSides(read, items[index], opts);
+				continue;
+			}
+			const from = isLeafLiteral(read) ? leafSources.get(read) : read;
+			const trivia = from === undefined ? undefined : groupSides(from, opts);
+			if (trivia === undefined) continue;
+			placed ??= [storedSlotRead(built, opts.accessorOf(kind).accessors[storage] ?? storage.slice(1), storage, Array.isArray(held))].flat();
+			writeTrivia(placed[index] as object, trivia);
+		}
+	}
 }
 
 export function tableSides(source: ReadNodeLike, accessorOf: SlotAccessorOf, build: (read: unknown) => unknown): NodeTrivia | undefined {
@@ -1954,7 +2007,6 @@ export interface FactoryDispatchOpts {
 	readonly accessorOf: SlotAccessorOf;
 	readonly tree?: TreeHandle;
 	readonly hydrate?: Hydrate;
-	readonly placeText?: boolean;
 }
 
 export function buildFactoryNodeFromReference(
@@ -1981,8 +2033,7 @@ export function buildFactoryNodeFromReference(
 		kindNameFromId: opts.kindNameFromId,
 		accessorOf: opts.accessorOf,
 		tree: opts.tree,
-		hydrate: opts.hydrate,
-		placeText: opts.placeText
+		hydrate: opts.hydrate
 	} as NodeToConfigOpts;
 	return buildWithFactory(referenceData, kind, factory, configOpts);
 }

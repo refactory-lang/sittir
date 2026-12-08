@@ -6177,24 +6177,6 @@
                 },
                 "named": true,
                 "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "async"
-                },
-                "named": true,
-                "value": "identifier"
-              },
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "STRING",
-                  "value": "await"
-                },
-                "named": true,
-                "value": "identifier"
               }
             ]
           }

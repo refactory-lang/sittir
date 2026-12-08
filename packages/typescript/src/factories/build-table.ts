@@ -2574,6 +2574,7 @@ export interface Ir<Table extends AnyTable> {
 	};
 	readonly primaryType: {
 		readonly parenthesized: Table['buildParenthesizedType'];
+		readonly identifier: typeof F.buildIdentifier;
 		readonly qualifiedIdentifier: Table['buildQualifiedIdentifier'];
 		readonly generic: Table['buildGenericType'];
 		readonly object: Routes<Table>['objectType'];
@@ -4419,6 +4420,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		} as const),
 		primaryType: Object.freeze({
 			parenthesized: $at('buildParenthesizedType'),
+			identifier: F.buildIdentifier,
 			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			generic: $at('buildGenericType'),
 			object: objectType,

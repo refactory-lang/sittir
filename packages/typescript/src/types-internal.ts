@@ -14,8 +14,6 @@ import type {
 	OptionalTupleParameter,
 	OptionalType,
 	RestType,
-	PropertyIdentifier,
-	TypeIdentifier,
 	Identifier,
 	ParenthesizedExpression,
 	String,
@@ -38,7 +36,7 @@ export type AugmentedAssignmentLhs =
 
 export type DestructuringPattern = ObjectPattern | ArrayPattern;
 
-export type PropertyName = PropertyIdentifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
+export type PropertyName = Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
 
 export type TupleTypeMember = TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type;
 
@@ -65,16 +63,6 @@ export namespace PropertyName {
 export namespace TupleTypeMember {
 	export type Kind = '_tuple_type_member';
 }
-
-export type NestedIdentifier = {
-	readonly $type: TSKindId.QualifiedIdentifier;
-	readonly name: () => PropertyIdentifier;
-};
-
-export type NestedTypeIdentifier = {
-	readonly $type: TSKindId.QualifiedIdentifier;
-	readonly name: () => TypeIdentifier;
-};
 
 export interface SubBuilderRowKind {
 	'abstractMethodSignature.getter': TSKindId.AbstractMethodSignatureGetter;

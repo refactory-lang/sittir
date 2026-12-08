@@ -309,7 +309,6 @@ function rebuildChildren(
 	node: Record<string, unknown>,
 	build: (node: Record<string, unknown>) => unknown,
 	sides: (node: ReadNodeLike, rebuild: (read: unknown) => unknown) => NodeTrivia | undefined,
-	takesText: (node: Record<string, unknown>) => boolean = () => false,
 	top: SeatReader = () => undefined,
 	reader: SeatReader = top
 ): Record<string, unknown> {
@@ -317,10 +316,7 @@ function rebuildChildren(
 		if (Array.isArray(value)) return value.map((item) => rebuild(item));
 		if (typeof value !== 'object' || value === null) return value;
 		const comparable = isComparableNode(value);
-		if (comparable && takesText(value as Record<string, unknown>)) {
-			return apart !== undefined ? value : (build(value as Record<string, unknown>) ?? value);
-		}
-		const data = rebuildChildren(value as Record<string, unknown>, build, sides, takesText, top, apart ?? (comparable ? top : reader));
+		const data = rebuildChildren(value as Record<string, unknown>, build, sides, top, apart ?? (comparable ? top : reader));
 		if (!comparable || apart !== undefined) return data;
 		return build(data) ?? data;
 	};
@@ -450,7 +446,7 @@ function buildFactoryUntypedNode(
 			referenceData,
 			renderedKind,
 			{ factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, surface },
-			{ cstNodeKindHint, firstNamedChildKindHint, namedChildKindHints, kindNameFromId, accessorOf, tree, placeText: tree !== undefined }
+			{ cstNodeKindHint, firstNamedChildKindHint, namedChildKindHints, kindNameFromId, accessorOf, tree }
 		) as AnyUntypedNode | null;
 	} catch (e) {
 		errors.push({
@@ -635,28 +631,16 @@ export async function validateFactoryStorage(
 						node,
 						innerKind,
 						{ factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, surface: surfaceOf(innerKind) },
-						{ kindNameFromId: rebuildNameFromId, accessorOf, tree: handle, placeText: true }
+						{ kindNameFromId: rebuildNameFromId, accessorOf, tree: handle }
 					);
 				};
 				const buildErrors: typeof errors = [];
 				let builtTree: AnyUntypedNode | null = null;
 				try {
 					builtTree = measureRoundtrip(options.profile, 'build', () => {
-						const takesText = (node: Record<string, unknown>): boolean => {
-							const name = typeof node.$type === 'number' ? rebuildNameFromId(node.$type) : undefined;
-							return name !== undefined && factoryShapes[name] === 'placed';
-						};
 						const root = referenceData as unknown as Record<string, unknown>;
 						return buildFactoryUntypedNode(
-							(takesText(root)
-								? root
-								: rebuildChildren(
-										root,
-										buildInner,
-										(read, rebuild) => tableSides(read, accessorOf, rebuild),
-										takesText,
-										seatReader(undefined)
-									)) as unknown as AnyUntypedNode,
+							rebuildChildren(root, buildInner, (read, rebuild) => tableSides(read, accessorOf, rebuild), seatReader(undefined)) as unknown as AnyUntypedNode,
 							builder,
 							node1?.type,
 							cstNamedChildKinds[0],

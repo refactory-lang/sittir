@@ -70,7 +70,7 @@ describe('a read node carries the whitespace beside a comment it owns, and the b
 		expect(b!.$trivia.trailing()).toEqual([]);
 	});
 
-	it('reads the trivia of an aliased node of a deep read', () => {
+	it('reads the trivia of a type name of a deep read', () => {
 		const item = rs.parse('fn f(\n    x: Foo,\n) {}\n', { depth: Infinity }).statements()[0];
 		if (item === undefined || !rs.is.functionItem(item)) throw new Error('expected a function item');
 		const list = item.parameters();
@@ -78,7 +78,7 @@ describe('a read node carries the whitespace beside a comment it owns, and the b
 		const parameter = list.items()[0]?.content();
 		if (parameter === undefined || !rs.is.parameter(parameter)) throw new Error('expected a parameter');
 		const type = parameter.type();
-		if (typeof type === 'number' || type.$type !== rs.kinds.TypeIdentifier) throw new Error('expected a type identifier');
+		if (typeof type === 'number' || type.$type !== rs.kinds.Identifier) throw new Error('expected an identifier');
 		expect(type.$trivia.leading()).toEqual([]);
 	});
 

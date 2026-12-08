@@ -492,7 +492,9 @@ The field a request leaves on its owner.
 
 ```text
 The grammar bindings from a grammar's facts, against its grammar evaluated
-without them. Claims: a kind is named by its first plain top-level
+without them. A placed claim on the grammar's word is refused with
+`placed-claim-on-word`, naming the claim, since a word in a role slot stays
+the word and the slot names its role. Claims: a kind is named by its first plain top-level
 claim, the first in file order as in `resolveRoutes`: that claim renames the
 kind to its path's bound name. A further kind named by the same path aliases to
 it only when nothing about its shape tells it from the path's first kind
@@ -589,6 +591,10 @@ Whether two kinds' slot models differ in the shape `mergeDifference` checks — 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::mergesOf`
 
 The merges the bindings propose, from the alias map (kind → shared display name): one `GrammarBindingsMerge` per display name, holding every kind that displays as it, in the alias map's order.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::relaxedFamilyOf`
+
+The family of a literal split: the contextual keywords of the slot the claim names its kind by, read from the model (`ModelSlot::contextualKeywords`). A new contextual keyword has to stay a name wherever the whole family already is one, which is what `relaxSitesOf` looks for. A globally reserved word is not in the family: where one is admitted as a name (a property key), it never becomes a name elsewhere, so it says nothing about where the new keyword must stay one.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
@@ -1156,10 +1162,6 @@ The order read entries are tried in: a claim both placed (made below enclosing k
 ### `packages/codegen/src/bindings/routes.ts::testCount`
 
 The tests a read entry's claim states: its field literals, held tokens, child facts, predicates and placement steps. Among entries of one `specificity`, more tests go first, so a read classifies to the deepest kind: a claim whose tests include another's (a refinement that adds a child test, as `declaration.member.property.getter.public` adds the accessibility modifier to `declaration.member.property.getter`) has strictly more of them, and the count never puts it after the claim it refines. The count is a total order, where including is only partial: a comparator that asked "includes?" and otherwise fell back to file order would not be transitive. Inclusion never crosses classes, since an including claim keeps the other's placement and predicates. The count reads the claim's own facts, not the entry's derived pins and child tests, because a derived test the model guarantees drops out and would break the strict count. Two claims no node matches together (a single comparison against a chain, a method in a class body against one under a decorator) may swap by the count; neither order changes a read.
-
-### `packages/codegen/src/bindings/routes.ts::isLeafAlias`
-
-Whether a model node is an alias envelope over leaf text: `modelType` `alias`, with every slot holding only `pattern` kinds. Rust's `field_identifier` and typescript's `property_identifier`, for example, are sittir envelopes whose one `content` slot holds `identifier`. The parser sees them as leaves, and their text is their own value, so such a kind supplies no members (`slotsOf` gives it no slot routes) and needs no `@dropped`. A bindings query couldn't reach the slot anyway. An alias envelope over a structured kind (typescript's `interface_body` over `object_type`) keeps its slot routes.
 
 ### `packages/codegen/src/bindings/routes.ts::guaranteedBy`
 
@@ -1992,6 +1994,22 @@ The separator token of the node's list, when the list has one.
 
 The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
 
+### `packages/codegen/src/bindings/input.ts::NodeModelRecord::reservedWordsets`
+
+The serialized model's reserved wordsets (`SerializedNodeModel::reservedWordsets`); the bindings read the global one.
+
+### `packages/codegen/src/bindings/input.ts::NodeModelAlias`
+
+An alias entry of node-model.json5: its identity and the kind of its storage, with no shape of its own.
+
+### `packages/codegen/src/bindings/input.ts::NodeModelEntry`
+
+An entry of node-model.json5 as written: a node with its shape, or an alias.
+
+### `packages/codegen/src/bindings/input.ts::resolvedModelNodes`
+
+The node model's entries with each alias answered by its storage's shape under the alias's identity; builder paths, seating and provenance are the alias's own, never inherited. Throws on an alias whose storage has no entry. A reader of node-model.json5 that reads shapes asks it.
+
 ### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap::slot`
 
 The slot a container unwraps through.
@@ -2180,6 +2198,10 @@ Whether the capture is tested by the container's read.
 
 The wrapper chain the hoist reads the slot through, stamped from `wrapperChainOfSlot` when the node model is written: the wrappers' stored kinds (`storage`), each wrapper's one slot (`slots`), and `list` when the hoist reads the slot as a list (`chainReadsAsList`). Absent when the hoist does not hoist the slot. A capture through a list container reads this stamp to take the hoist's route (`slotNamedThroughContainer`), so the bindings and the hoisted surface agree on which slots read through which wrappers.
 
+### `packages/codegen/src/bindings/facts.ts::ModelSlot::contextualKeywords`
+
+Per word kind the slot refers to, the keywords it relaxes that the grammar's global wordset does not reserve. `slotModelOf` takes both from the node model: the relaxed keywords on the slot's word references and the global wordset's words.
+
 ### `packages/codegen/src/bindings/routes.ts::readEntriesLookup`
 
 The read entries that claim a kind: the entries on the kind itself, else those of the nearest supertype that has any. The one lookup the typed reads, the exact slots and the build table ask, so no emitter keeps its own list of claimed kinds.
@@ -2247,3 +2269,47 @@ What the aliases at or beneath a path reach: their targets and, through those, t
 ### `packages/codegen/src/bindings/vocabulary.ts::ANY_WITH`
 
 The prefix of a shared union's name (`V.Expression.AnyWithLet`). The vocabulary reader marks a type alias so named as `shared`, and the augmentation exports a feature's beside its namespace's `Any`.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitCode`
+
+The portable module emitter's diagnostic codes: a path in a slot's type with no arm that fits the slot's seats in any arm of the slot's owner (`portable-emit-unplaced-path`); a path the slot's type admits that one arm's seats don't place, though another arm of the owner does (`portable-emit-unplaced-arm`); a path the emitter can't compile whole, which the module leaves out (`portable-emit-unfit-slot`); a construct the pinned builders can't express (`portable-emit-pinned-gap`); a generated module that fails its type-check (`portable-emit-type`); and a slot's tail that is the full name of another path (`portable-emit-tail-is-path`).
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitDiagnostic`
+
+One portable emit diagnostic: its code, the path it is about, the slot when it is about one, and its message. Gen reports them as grammar warnings. They count only functions the module keeps.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput`
+
+What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@sittir/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitOutput`
+
+The emitted module's text and its diagnostics.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitSlot`
+
+One slot of one path as its generated slot function types the value: the paths it takes, the token texts it takes, the unclaimed kinds it holds, whether it takes bare text, the bare scalars it takes (the scalar inputs of its paths: the types of a number, and `true` or `false` where a path's literal arms read that value), and whether it is optional.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim`
+
+A read claim that tests a node's own text, as `ownTextClaimsOf` finds it.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim::kind`
+
+The claimed kind's name, as a refusal names it.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim::fixed`
+
+The kind's fixed text in order, with a NUL at its text slot (`interiorTextForm`). Absent when the generated build can't check the claim.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim::pattern`
+
+The claim's pattern over the node's whole text. Absent when the generated build can't check the claim.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::ownTextClaims`
+
+The read claims that test a node's own text, by path and kind id (`ownTextClaimsOf`).
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::textChoices`
+
+The fixed texts each enum slot of a token's interior admits, keyed by the holder's kind id and the slot's key. A text value bound for a direct builder at such a seat is narrowed to them and any other text is refused, because that builder's parameter is the union of those texts rather than `string`.

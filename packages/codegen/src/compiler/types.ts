@@ -1,5 +1,4 @@
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
-import type { IrSurface } from './model/ir-surface.ts';
 import type { WhitespaceCollision } from '../dsl/whitespace.ts';
 import type { AuthoredExternalAlias, ExternalAliasSite, RenderAsAliasProblem } from '../dsl/wire/render-as-visibility.ts';
 import type { PrecedenceEntry, RuleListEntry } from '../dsl/rule-patterns.ts';
@@ -9,6 +8,8 @@ import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
 import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { VariantChild } from './variant-structural.ts';
+import type { AliasStorage } from './alias-envelopes.ts';
+import type { OpaqueFacts } from './opaque-facts.ts';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
@@ -136,8 +137,6 @@ export interface RawGrammar {
 	readonly precedences: PrecedenceEntry[][];
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly references: SymbolRef[];
@@ -229,8 +228,6 @@ export interface LinkedGrammar {
 	readonly lineEndings: LineEndings;
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -260,8 +257,6 @@ export interface NormalizedGrammar {
 	readonly word: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -286,6 +281,7 @@ export interface NormalizedGrammar {
 export interface SimplifiedGrammar {
 	readonly name: string;
 	readonly root?: string;
+	readonly aliasStorages: ReadonlyMap<string, AliasStorage>;
 	readonly displayUnions?: DisplayUnions;
 	readonly folds?: ReadonlyMap<string, readonly string[]>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
@@ -302,8 +298,6 @@ export interface SimplifiedGrammar {
 	readonly word: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -350,8 +344,6 @@ export interface NodeMap {
 	readonly word?: string | null;
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
-	readonly relaxedLiterals?: readonly string[];
-	readonly relaxedDisplayLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
@@ -362,7 +354,7 @@ export interface NodeMap {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
-	irSurface?: IrSurface;
+	readonly metadata: OpaqueFacts;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;
 }

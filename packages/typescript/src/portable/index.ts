@@ -402,15 +402,11 @@ export interface PortableIds {
 		| TSKindId.ParenthesizedExpressionSequence
 		| TSKindId.ParenthesizedExpressionTyped
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
 		| TSKindId.Regex
 		| TSKindId.RegexFlags
 		| TSKindId.RegexPattern
 		| TSKindId.SatisfiesExpression
 		| TSKindId.SequenceExpression
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.StringDouble
 		| TSKindId.StringSingle
 		| TSKindId.SubscriptExpression
@@ -421,7 +417,6 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.True
 		| TSKindId.TypeAssertion
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeQueryInstantiationExpression
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation
@@ -514,13 +509,8 @@ export interface PortableIds {
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.Super
 		| TSKindId.This
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
 	'expression.instantiation': TSKindId.InstantiationExpression | TSKindId.TypeQueryInstantiationExpression;
@@ -579,16 +569,10 @@ export interface PortableIds {
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.Super
 		| TSKindId.This
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
-	'identifier.label': TSKindId.StatementIdentifier;
 	'identifier.qualified':
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
@@ -720,14 +704,10 @@ export interface PortableIds {
 		| TSKindId.ObjectPattern
 		| TSKindId.PairPattern
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
 		| TSKindId.Regex
 		| TSKindId.RegexFlags
 		| TSKindId.RegexPattern
 		| TSKindId.RestPattern
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.StringDouble
 		| TSKindId.StringSingle
 		| TSKindId.SubscriptExpression
@@ -735,7 +715,6 @@ export interface PortableIds {
 		| TSKindId.TemplateString
 		| TSKindId.This
 		| TSKindId.True
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation
 		| TSKindId.Undefined
@@ -748,13 +727,8 @@ export interface PortableIds {
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.Super
 		| TSKindId.This
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
 	'pattern.list': TSKindId.ArrayPattern;
@@ -887,7 +861,6 @@ export interface PortableIds {
 		| TSKindId.ParenthesizedExpressionSequence
 		| TSKindId.ParenthesizedExpressionTyped
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
 		| TSKindId.PropertySignature
 		| TSKindId.PublicFieldDefinitionAccessor
 		| TSKindId.PublicFieldDefinitionPlain
@@ -900,10 +873,7 @@ export interface PortableIds {
 		| TSKindId.SatisfiesExpression
 		| TSKindId.SequenceExpression
 		| TSKindId.SetterParameter
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
 		| TSKindId.StatementBlock
-		| TSKindId.StatementIdentifier
 		| TSKindId.StringDouble
 		| TSKindId.StringSingle
 		| TSKindId.SubscriptExpression
@@ -918,7 +888,6 @@ export interface PortableIds {
 		| TSKindId.TryStatement
 		| TSKindId.TypeAliasDeclaration
 		| TSKindId.TypeAssertion
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeParameter
 		| TSKindId.TypeQueryInstantiationExpression
 		| TSKindId.TypeQueryMemberExpression
@@ -1038,15 +1007,11 @@ export interface PortableIds {
 		| TSKindId.ParenthesizedExpressionSequence
 		| TSKindId.ParenthesizedExpressionTyped
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
 		| TSKindId.Regex
 		| TSKindId.RegexFlags
 		| TSKindId.RegexPattern
 		| TSKindId.SatisfiesExpression
 		| TSKindId.SequenceExpression
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.StringDouble
 		| TSKindId.StringSingle
 		| TSKindId.SubscriptExpression
@@ -1057,7 +1022,6 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.True
 		| TSKindId.TypeAssertion
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeQueryInstantiationExpression
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation
@@ -1110,12 +1074,8 @@ export interface PortableIds {
 		| TSKindId.OptionalType
 		| TSKindId.ParenthesizedType
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
 		| TSKindId.ReadonlyType
 		| TSKindId.RestType
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.StringKeyword
 		| TSKindId.Super
 		| TSKindId.SymbolKeyword
@@ -1123,7 +1083,6 @@ export interface PortableIds {
 		| TSKindId.This
 		| TSKindId.ThisType
 		| TSKindId.TupleType
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypePredicate
 		| TSKindId.TypeQuery
 		| TSKindId.TypeQueryCallExpression
@@ -1146,13 +1105,8 @@ export interface PortableIds {
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.NestedTypeIdentifier
 		| TSKindId.PrivatePropertyIdentifier
-		| TSKindId.PropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifier
-		| TSKindId.ShorthandPropertyIdentifierPattern
-		| TSKindId.StatementIdentifier
 		| TSKindId.Super
 		| TSKindId.This
-		| TSKindId.TypeIdentifier
 		| TSKindId.TypeQueryMemberExpression
 		| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
 	'type.import': TSKindId.TypeQueryCallExpression | TSKindId.TypeQueryCallExpressionInTypeAnnotation;
@@ -1416,7 +1370,6 @@ export interface PortableTexts {
 	'expression.yield.delegate': never;
 	file: never;
 	identifier: 'default' | 'super' | 'this';
-	'identifier.label': never;
 	'identifier.qualified': never;
 	'identifier.receiver': 'this';
 	'identifier.super': 'super';
@@ -2122,12 +2075,10 @@ export interface PortableKindsAt {
 	file: { readonly $path: 'file' };
 	identifier: {
 		readonly $path: 'identifier';
-		readonly label: PortableKindsAt['identifier.label'];
 		readonly qualified: PortableKindsAt['identifier.qualified'];
 		readonly receiver: PortableKindsAt['identifier.receiver'];
 		readonly super: PortableKindsAt['identifier.super'];
 	};
-	'identifier.label': { readonly $path: 'identifier.label' };
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
 	'identifier.receiver': { readonly $path: 'identifier.receiver' };
 	'identifier.super': { readonly $path: 'identifier.super' };
@@ -3873,17 +3824,10 @@ export interface PortableIsAt {
 	> & {};
 	file: PortableGuard<PortableIds['file'], TypescriptNode, TSKindId, PortableTexts['file']> & {};
 	identifier: PortableGuard<PortableIds['identifier'], TypescriptNode, TSKindId, PortableTexts['identifier']> & {
-		readonly label: PortableIsAt['identifier.label'];
 		readonly qualified: PortableIsAt['identifier.qualified'];
 		readonly receiver: PortableIsAt['identifier.receiver'];
 		readonly super: PortableIsAt['identifier.super'];
 	};
-	'identifier.label': PortableGuard<
-		PortableIds['identifier.label'],
-		TypescriptNode,
-		TSKindId,
-		PortableTexts['identifier.label']
-	> & {};
 	'identifier.qualified': PortableGuard<
 		PortableIds['identifier.qualified'],
 		TypescriptNode,
@@ -5169,15 +5113,11 @@ const table: PortableTable = {
 				TSKindId.ParenthesizedExpressionSequence,
 				TSKindId.ParenthesizedExpressionTyped,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
 				TSKindId.Regex,
 				TSKindId.RegexFlags,
 				TSKindId.RegexPattern,
 				TSKindId.SatisfiesExpression,
 				TSKindId.SequenceExpression,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.StringDouble,
 				TSKindId.StringSingle,
 				TSKindId.SubscriptExpression,
@@ -5188,7 +5128,6 @@ const table: PortableTable = {
 				TSKindId.This,
 				TSKindId.True,
 				TSKindId.TypeAssertion,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeQueryInstantiationExpression,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation,
@@ -5298,13 +5237,8 @@ const table: PortableTable = {
 				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.Super,
 				TSKindId.This,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation
 			],
@@ -5385,19 +5319,13 @@ const table: PortableTable = {
 				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.Super,
 				TSKindId.This,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation
 			],
 			exact: false
 		},
-		'identifier.label': { ids: [TSKindId.StatementIdentifier], exact: true },
 		'identifier.qualified': {
 			ids: [
 				TSKindId.QualifiedIdentifier,
@@ -5563,14 +5491,10 @@ const table: PortableTable = {
 				TSKindId.ObjectPattern,
 				TSKindId.PairPattern,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
 				TSKindId.Regex,
 				TSKindId.RegexFlags,
 				TSKindId.RegexPattern,
 				TSKindId.RestPattern,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.StringDouble,
 				TSKindId.StringSingle,
 				TSKindId.SubscriptExpression,
@@ -5578,7 +5502,6 @@ const table: PortableTable = {
 				TSKindId.TemplateString,
 				TSKindId.This,
 				TSKindId.True,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation,
 				TSKindId.Undefined,
@@ -5596,13 +5519,8 @@ const table: PortableTable = {
 				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.Super,
 				TSKindId.This,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation
 			],
@@ -5748,7 +5666,6 @@ const table: PortableTable = {
 				TSKindId.ParenthesizedExpressionSequence,
 				TSKindId.ParenthesizedExpressionTyped,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
 				TSKindId.PropertySignature,
 				TSKindId.PublicFieldDefinitionAccessor,
 				TSKindId.PublicFieldDefinitionPlain,
@@ -5761,10 +5678,7 @@ const table: PortableTable = {
 				TSKindId.SatisfiesExpression,
 				TSKindId.SequenceExpression,
 				TSKindId.SetterParameter,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
 				TSKindId.StatementBlock,
-				TSKindId.StatementIdentifier,
 				TSKindId.StringDouble,
 				TSKindId.StringSingle,
 				TSKindId.SubscriptExpression,
@@ -5779,7 +5693,6 @@ const table: PortableTable = {
 				TSKindId.TryStatement,
 				TSKindId.TypeAliasDeclaration,
 				TSKindId.TypeAssertion,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeParameter,
 				TSKindId.TypeQueryInstantiationExpression,
 				TSKindId.TypeQueryMemberExpression,
@@ -5913,15 +5826,11 @@ const table: PortableTable = {
 				TSKindId.ParenthesizedExpressionSequence,
 				TSKindId.ParenthesizedExpressionTyped,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
 				TSKindId.Regex,
 				TSKindId.RegexFlags,
 				TSKindId.RegexPattern,
 				TSKindId.SatisfiesExpression,
 				TSKindId.SequenceExpression,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.StringDouble,
 				TSKindId.StringSingle,
 				TSKindId.SubscriptExpression,
@@ -5932,7 +5841,6 @@ const table: PortableTable = {
 				TSKindId.This,
 				TSKindId.True,
 				TSKindId.TypeAssertion,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeQueryInstantiationExpression,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation,
@@ -5993,12 +5901,8 @@ const table: PortableTable = {
 				TSKindId.OptionalType,
 				TSKindId.ParenthesizedType,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
 				TSKindId.ReadonlyType,
 				TSKindId.RestType,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.StringKeyword,
 				TSKindId.Super,
 				TSKindId.SymbolKeyword,
@@ -6006,7 +5910,6 @@ const table: PortableTable = {
 				TSKindId.This,
 				TSKindId.ThisType,
 				TSKindId.TupleType,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypePredicate,
 				TSKindId.TypeQuery,
 				TSKindId.TypeQueryCallExpression,
@@ -6034,13 +5937,8 @@ const table: PortableTable = {
 				TSKindId.QualifiedIdentifier,
 				TSKindId.NestedTypeIdentifier,
 				TSKindId.PrivatePropertyIdentifier,
-				TSKindId.PropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifier,
-				TSKindId.ShorthandPropertyIdentifierPattern,
-				TSKindId.StatementIdentifier,
 				TSKindId.Super,
 				TSKindId.This,
-				TSKindId.TypeIdentifier,
 				TSKindId.TypeQueryMemberExpression,
 				TSKindId.TypeQueryMemberExpressionInTypeAnnotation
 			],
@@ -6897,7 +6795,6 @@ const table: PortableTable = {
 		],
 		[TSKindId.PrivatePropertyIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.Program]: [{ path: 'file', within: [], test: [] }],
-		[TSKindId.PropertyIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.PropertySignature]: [
 			{
 				path: 'declaration.member.field.signature.private',
@@ -7088,11 +6985,8 @@ const table: PortableTable = {
 			},
 			{ path: 'declaration.parameter', within: [], test: [] }
 		],
-		[TSKindId.ShorthandPropertyIdentifier]: [{ path: 'identifier', within: [], test: [] }],
-		[TSKindId.ShorthandPropertyIdentifierPattern]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.SpreadElement]: [{ path: 'element.spread', within: [], test: [] }],
 		[TSKindId.StatementBlock]: [{ path: 'statement.block', within: [], test: [] }],
-		[TSKindId.StatementIdentifier]: [{ path: 'identifier.label', within: [], test: [] }],
 		[TSKindId.StringDouble]: [{ path: 'literal.string', within: [], test: [] }],
 		[TSKindId.StringKeyword]: [
 			{ path: 'type.primitive.string', within: [], test: [] },
@@ -7122,7 +7016,6 @@ const table: PortableTable = {
 		[TSKindId.TupleType]: [{ path: 'type.tuple', within: [], test: [] }],
 		[TSKindId.TypeAliasDeclaration]: [{ path: 'declaration.type.type_alias', within: [], test: [] }],
 		[TSKindId.TypeAssertion]: [{ path: 'expression.cast.assertion.angle_bracket', within: [], test: [] }],
-		[TSKindId.TypeIdentifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.TypeParameter]: [{ path: 'declaration.type_parameter', within: [], test: [] }],
 		[TSKindId.TypePredicate]: [{ path: 'type.predicate', within: [], test: [] }],
 		[TSKindId.TypeQuery]: [{ path: 'type.query', within: [], test: [] }],

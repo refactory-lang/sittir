@@ -10,7 +10,9 @@ const verifyingStrict = await createEngine(regex, { verifyStructure: 'runtime', 
 describe('a strict builder whose one slot holds a numeric leaf', () => {
 	it('takes the built leaf', () => {
 		const digits = rx.build.decimalDigits(3);
-		expect(buildCountQuantifierGroup(digits).decimalDigits()).toBe(digits);
+		const held = buildCountQuantifierGroup(digits).decimalDigits();
+		expect(held?.$type).toBe(digits.$type);
+		expect(held?.$text()).toBe('3');
 	});
 
 	it('does not take the leaf\'s number: a scalar to a leaf is coercion', () => {

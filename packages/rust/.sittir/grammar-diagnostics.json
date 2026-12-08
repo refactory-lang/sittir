@@ -1178,7 +1178,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1186,7 +1186,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1194,7 +1194,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1202,7 +1202,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1210,7 +1210,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1218,7 +1218,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 479 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 478 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1226,7 +1226,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1234,7 +1234,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1242,7 +1242,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1250,7 +1250,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1258,7 +1258,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1266,7 +1266,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -2042,7 +2042,7 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:114281: TS2322 Type 'Narrowed<Bound, { readonly $type: TSKindId.QualifiedIdentifier; readonly qualifier: () => 125 | 126 | 480 | GenericTypeWithTurbofish.Bound | Metavariable.Bound | Identifier.Bound | GenericTypeWithTurbofish.Parsed | Metavariable.Parsed | Narrowed<...> | Narrowed<...>; readonly name: ...; }, \"name\" | \"qualifier\", Boun...' is not assignable to type 'Narrowed<Bound, ScopedTypeIdentifierInExpressionPosition, \"name\" | \"qualifier\", BoundByKindId>'."
+    "message": "portable/build.ts:63639: TS2345 Argument of type 'LeafLiteral<TSKindId.Identifier>' is not assignable to parameter of type 'Types | ({ readonly $type: TSKindId.Parameter; } & NodeMarker) | ({ readonly $type: TSKindId.ClosureParameter; } & NodeMarker)'."
   },
   {
     "scope": "grammar",
@@ -2050,6 +2050,46 @@
     "code": "portable-emit-type",
     "severity": "warning",
     "canProceed": true,
-    "message": "portable/build.ts:114291: TS2322 Type 'Narrowed<Bound, { readonly $type: TSKindId.QualifiedIdentifier; readonly qualifier: () => 125 | 126 | 480 | BracketedType.Bound | GenericType.Bound | GenericTypeWithTurbofish.Bound | Metavariable.Bound | Identifier.Bound | Parsed | ... 4 more ... | Narrowed<...>; readonly name: ...; }, \"name\" | \"qualifier\", BoundByK...' is not assignable to type 'Narrowed<Bound, ScopedTypeIdentifier, \"name\" | \"qualifier\", BoundByKindId>'."
+    "message": "portable/build.ts:63640: TS2345 Argument of type 'LeafLiteral<TSKindId.Identifier>' is not assignable to parameter of type 'Types | ({ readonly $type: TSKindId.Parameter; } & NodeMarker) | ({ readonly $type: TSKindId.ClosureParameter; } & NodeMarker)'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:66330: TS2345 Argument of type 'LeafLiteral<TSKindId.Identifier>' is not assignable to parameter of type 'Types | ({ readonly $type: TSKindId.Parameter; } & NodeMarker) | ({ readonly $type: TSKindId.ClosureParameter; } & NodeMarker)'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:66331: TS2345 Argument of type 'LeafLiteral<TSKindId.Identifier>' is not assignable to parameter of type 'Types | ({ readonly $type: TSKindId.Parameter; } & NodeMarker) | ({ readonly $type: TSKindId.ClosureParameter; } & NodeMarker)'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:113969: TS2345 Argument of type 'Parameter.Bound | ClosureParameter.Bound | LeafLiteral<TSKindId.Identifier> | Parameter.Parsed | ClosureParameter.Parsed' is not assignable to parameter of type 'Types | ({ readonly $type: TSKindId.Parameter; } & NodeMarker) | ({ readonly $type: TSKindId.ClosureParameter; } & NodeMarker)'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:114001: TS2345 Argument of type 'Parameter.Bound | ClosureParameter.Bound | LeafLiteral<TSKindId.Identifier> | Parameter.Parsed | ClosureParameter.Parsed' is not assignable to parameter of type 'Types | ({ readonly $type: TSKindId.Parameter; } & NodeMarker) | ({ readonly $type: TSKindId.ClosureParameter; } & NodeMarker)'."
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:114018: TS2345 Argument of type 'Parameter.Bound | ClosureParameter.Bound | LeafLiteral<TSKindId.Identifier> | Parameter.Parsed | ClosureParameter.Parsed' is not assignable to parameter of type 'Types | ({ readonly $type: TSKindId.Parameter; } & NodeMarker) | ({ readonly $type: TSKindId.ClosureParameter; } & NodeMarker)'."
   }
 ]

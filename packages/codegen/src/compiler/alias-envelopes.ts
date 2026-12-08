@@ -1,18 +1,16 @@
 import { emitShapeFailure } from './diagnostics/emit-diagnostics.ts';
-import { STRING, SUPERTYPE } from '../types/rule-types.ts'; // @rule-type-consts
+import { SUPERTYPE } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, SimplifiedRule } from '../types/rule.ts';
 import type { GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import type { LinkedRefineForm } from './types.ts';
 import { foldOf, makeRuleMetadata } from '../dsl/rule-metadata.ts';
 import { reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { mergeDifference, type MergeShape } from './merge-shape.ts';
-import { AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type UnresolvedRef } from './model/node-map.ts';
+import { AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type StorageNode, type UnresolvedRef } from './model/node-map.ts';
 
 export interface AliasStorage {
 	readonly name: string;
 	readonly literal?: string;
 	readonly kindId?: number;
-	readonly fold?: readonly string[];
 }
 
 export function aliasEnvelopeStorages(
@@ -26,8 +24,7 @@ export function aliasEnvelopeStorages(
 		if (!isAliasEnvelopeKind(display, { simplifiedRules: rules, kindEntries, folds })) continue;
 		const refs = aliasContentRefs(rules[display]) as readonly AliasStorage[];
 		if (refs.some((ref) => ref.name === word)) continue;
-		const fold = folds.get(display);
-		if (refs.length !== 1 && fold === undefined)
+		if (refs.length !== 1)
 			throw emitShapeFailure({
 				code: 'alias-envelope-storage-count',
 				ownerKind: display,
@@ -36,29 +33,26 @@ export function aliasEnvelopeStorages(
 			});
 		const storage = refs[0]!;
 		if (rules[storage.name]?.type === SUPERTYPE) continue;
-		storages.set(display, fold === undefined ? storage : { ...storage, fold: refs.map((ref) => ref.name) });
+		storages.set(display, storage);
 	}
 	return storages;
 }
 
-export function copyAliasEnvelopeBodies<R extends AnyRule>(rules: Record<string, R>, storages: ReadonlyMap<string, AliasStorage>): void {
-	for (const [display, storage] of storages) {
-		const { annotations: _annotations, inlinedFrom: _inlinedFrom, metadata: _metadata, ...body } = rules[storage.name] ?? literalBody(display, storage);
-		const copy = withKindFacts(reownRuleIds(body as R, display), rules[display]!);
-		rules[display] = { ...copy, metadata: makeRuleMetadata(storage.fold === undefined ? { aliasStorage: storage.name } : { fold: storage.fold }) };
-	}
+export function foldStorages(rules: Readonly<Record<string, SimplifiedRule>>, folds: ReadonlyMap<string, readonly string[]> = new Map()): ReadonlyMap<string, readonly string[]> {
+	return new Map(
+		[...folds.keys()].flatMap((display) => {
+			const refs = aliasContentRefs(rules[display]);
+			return refs === undefined ? [] : [[display, refs.map((ref) => ref.name)] as const];
+		})
+	);
 }
 
-function literalBody(display: string, storage: AliasStorage): AnyRule {
-	if (storage.literal === undefined) {
-		throw emitShapeFailure({
-			code: 'alias-envelope-storage-empty',
-			ownerKind: display,
-			message: `alias envelope '${display}': its storage '${storage.name}' has no rule and no literal text`,
-			details: { display, storage: storage.name }
-		});
+export function copyFoldBodies<R extends AnyRule>(rules: Record<string, R>, folds: ReadonlyMap<string, readonly string[]>): void {
+	for (const [display, kinds] of folds) {
+		const { annotations: _annotations, inlinedFrom: _inlinedFrom, metadata: _metadata, ...body } = rules[kinds[0]!]!;
+		const copy = withKindFacts(reownRuleIds(body as R, display), rules[display]!);
+		rules[display] = { ...copy, metadata: makeRuleMetadata({ fold: kinds }) };
 	}
-	return { type: STRING, value: storage.literal, hidden: false, ...(storage.kindId === undefined ? {} : { resolvedKindId: storage.kindId }) } as AnyRule;
 }
 
 export function withAliasEnvelopeEntries<V>(table: ReadonlyMap<string, V> | undefined, storages: ReadonlyMap<string, AliasStorage>): ReadonlyMap<string, V> | undefined {
@@ -67,51 +61,27 @@ export function withAliasEnvelopeEntries<V>(table: ReadonlyMap<string, V> | unde
 	return entries.length === 0 ? table : new Map([...table, ...entries]);
 }
 
-export function linkAliasStorages(
-	nodes: ReadonlyMap<string, AssembledNode>,
-	refineForms: ReadonlyMap<string, readonly LinkedRefineForm[]> | undefined,
-	idFolds: ReadonlyMap<number, readonly number[]> = new Map()
-): void {
+export function linkFolds(nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]> = new Map()): void {
 	for (const node of nodes.values()) {
+		if (node.modelType === 'alias') continue;
 		const fold = foldOf(node.ruleMetadata);
 		if (fold !== undefined) linkFold(node, fold, nodes, idFolds);
-		const storageKind = node.aliasStorage;
-		if (storageKind === undefined) continue;
-		const storage = nodes.get(storageKind);
-		const own = slotsShape(node.slots);
-		const held = storage === undefined ? undefined : slotsShape(storage.slots);
-		if (storage === undefined || own !== held)
-			throw emitShapeFailure({
-				code: 'alias-envelope-slots-differ',
-				ownerKind: node.kind,
-				message: `alias envelope '${node.kind}': its slots ${own} are not its storage '${storageKind}' slots ${held ?? '(no such node)'}`,
-				details: { envelope: node.kind, storage: storageKind }
-			});
-		const ownForms = formsShape(refineForms?.get(node.kind));
-		const heldForms = formsShape(refineForms?.get(storageKind));
-		if (ownForms !== heldForms)
-			throw emitShapeFailure({
-				code: 'alias-envelope-forms-differ',
-				ownerKind: node.kind,
-				message: `alias envelope '${node.kind}': its forms ${ownForms} are not its storage '${storageKind}' forms ${heldForms}`,
-				details: { envelope: node.kind, storage: storageKind }
-			});
-		node.aliasStorageNode = storage;
-		storage.aliasDisplays = [...storage.aliasDisplays, node];
 	}
 }
 
-function linkFold(display: AssembledNode, fold: readonly string[], nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): void {
-	const members = fold.map((kind) => nodes.get(kind));
-	const missing = fold.find((kind, at) => members[at] === undefined);
+function linkFold(display: StorageNode, fold: readonly string[], nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): void {
+	const kinds = fold.flatMap((kind) => {
+		const node = nodes.get(kind);
+		return node === undefined || node.modelType === 'alias' ? [] : [node];
+	});
+	const missing = fold.find((kind) => !kinds.some((node) => node.kind === kind));
 	if (missing !== undefined)
 		throw emitShapeFailure({
 			code: 'merge-kind-missing',
 			ownerKind: display.kind,
-			message: `merge '${display.kind}': '${missing}' is no node of the grammar`,
+			message: `merge '${display.kind}': '${missing}' is no rule of the grammar`,
 			details: { merge: display.kind, kind: missing }
 		});
-	const kinds = members as readonly AssembledNode[];
 	const first = kinds.find((kind) => kind.kindId !== undefined && kinds.every((other) => other === kind || idFolds.get(kind.kindId!)?.includes(other.kindId!) === true));
 	if (first === undefined)
 		throw emitShapeFailure({
@@ -120,7 +90,7 @@ function linkFold(display: AssembledNode, fold: readonly string[], nodes: Readon
 			message: `merge '${display.kind}': the parser shows ${fold.join(', ')} as more than one symbol`,
 			details: { merge: display.kind, kinds: fold }
 		});
-	const shapeOf = (node: AssembledNode): MergeShape => ({
+	const shapeOf = (node: StorageNode): MergeShape => ({
 		kind: node.kind,
 		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) }))
 	});
@@ -163,24 +133,4 @@ function heldUnion(own: readonly NodeOrTerminal[], held: readonly NodeOrTerminal
 		seen.add(key);
 		return true;
 	});
-}
-
-function formsShape(forms: readonly LinkedRefineForm[] | undefined): string {
-	return JSON.stringify(
-		(forms ?? []).map((form) => [
-			form.name,
-			Object.entries(form.selections),
-			form.narrowedFields
-		])
-	);
-}
-
-function slotsShape(slots: readonly AssembledNonterminal[]): string {
-	return JSON.stringify(
-		slots.map((slot) => [
-			slot.name,
-			slot.fieldName,
-			slot.values.map((value) => [value.node === undefined ? undefined : isUnresolvedRef(value.node) ? value.node.name : value.node.kind, value.value, value.pattern, value.multiplicity])
-		])
-	);
 }

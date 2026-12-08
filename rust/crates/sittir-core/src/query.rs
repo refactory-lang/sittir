@@ -347,14 +347,9 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
             }
             true
         }
-        Router::Envelope { wraps_hidden, unit, .. } => {
+        Router::Envelope { unit, .. } => {
             if slot != crate::types::SlotId(0) {
                 return false;
-            }
-            if !wraps_hidden {
-                let kind = unit(nodes, at).unwrap_or(at.grammar);
-                visit(Hit { node: Some((at.index, kind)), text: text(at) });
-                return true;
             }
             let Some(child) = nodes.kids(at.index).iter().find(|child| !child.entry()).copied() else { return false };
             let kind = unit(nodes, &child).unwrap_or_else(|| (ctx.stamp)(&child));
@@ -430,7 +425,7 @@ mod tests {
     fn router(at: &Kid) -> Option<Router> {
         match crate::read::kind_name(language(), at.display).unwrap_or("") {
             "integer_literal" => Some(Router::Interior(&INTEGER, &["digits", "suffix"])),
-            "type_identifier" => Some(Router::Envelope { wraps_hidden: false, unit: |_, _| None, inner: |_, _| None }),
+            "match_pattern" => Some(Router::Envelope { unit: |_, _| None, inner: |_, _| None }),
             kind => TABLES.iter().position(|(name, ..)| *name == kind).map(|t| Router::Children(ROUTES[t], UNITS[t], |_, _| None)),
         }
     }
@@ -577,13 +572,13 @@ mod tests {
     }
 
     #[test]
-    fn an_envelope_slot_is_the_node_itself() {
-        let source = "struct Foo;\nstruct Bar;\n";
-        let named = |text: &str| plan(&format!(r#"{{"op":"eq",{},"text":"{text}"}}"#, slots(&[("type_identifier", 0)])));
-        assert_eq!(eval(&named("Bar"), source, "type_identifier"), [false, true]);
-        let content = plan(&format!(r#"{{"op":"is","types":[{}],{}}}"#, id("identifier"), slots(&[("type_identifier", 0)])));
-        assert_eq!(eval(&content, source, "type_identifier"), [true, true], "the content is read as its own kind");
-        let beyond = plan(&format!(r#"{{"op":"present",{}}}"#, slots(&[("type_identifier", 1)])));
-        assert_eq!(eval(&beyond, source, "type_identifier"), [false, false]);
+    fn an_envelope_slot_is_the_hidden_rule_it_wraps() {
+        let source = "fn f() { match a { b => c, D => e } }\n";
+        let named = |text: &str| plan(&format!(r#"{{"op":"eq",{},"text":"{text}"}}"#, slots(&[("match_pattern", 0)])));
+        assert_eq!(eval(&named("D"), source, "match_pattern"), [false, true]);
+        let content = plan(&format!(r#"{{"op":"is","types":[{}],{}}}"#, id("identifier"), slots(&[("match_pattern", 0)])));
+        assert_eq!(eval(&content, source, "match_pattern"), [true, true], "the content is read as its own kind");
+        let beyond = plan(&format!(r#"{{"op":"present",{}}}"#, slots(&[("match_pattern", 1)])));
+        assert_eq!(eval(&beyond, source, "match_pattern"), [false, false]);
     }
 }

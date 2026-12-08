@@ -41,6 +41,7 @@ export function makeNormalized(
 	}
 	return {
 		generatedIdTables: kindIdTablesOf([]),
+		aliasStorages: new Map(),
 		name: 'test',
 		fileTypes: [],
 		normalizedRules,

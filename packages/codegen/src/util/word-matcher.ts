@@ -2,6 +2,7 @@ import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING }
 import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
 import type { AnyRule } from '../types/rule.ts';
 import { compileAnchoredPattern, isPrecWrapperType, isTokenWrapperType } from '../types/runtime-shapes.ts';
+import { unboundedLoop } from './pattern-loop.ts';
 
 export function compileWordMatcher(
 	word: string | null | undefined,
@@ -83,12 +84,12 @@ export function ruleToRegexSource(rule: AnyRule | GrammarRule): string | null {
 		case REPEAT: {
 			const p = shaped.content ? ruleToRegexSource(shaped.content) : null;
 			if (p === null) return null;
-			return `(?:${p})*`;
+			return unboundedLoop(p, '*');
 		}
 		case REPEAT1: {
 			const p = shaped.content ? ruleToRegexSource(shaped.content) : null;
 			if (p === null) return null;
-			return `(?:${p})+`;
+			return unboundedLoop(p, '+');
 		}
 		default:
 			return null;

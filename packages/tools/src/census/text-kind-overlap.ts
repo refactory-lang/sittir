@@ -1,4 +1,4 @@
-import { buildNodeMap, invoke, load } from '../codegen-surface.ts';
+import { buildNodeMap, invoke, load, storageNodeOf } from '../codegen-surface.ts';
 import { loadCorpusEntries, loadLanguageForGrammar, treeParser, type TSNode } from '../validate/common.ts';
 
 export interface TextKindOverlap {
@@ -43,7 +43,7 @@ export async function textKindOverlapCensus(grammar: string): Promise<TextKindOv
 
 	const byPair = new Map<string, { winner: string; loser: string; slots: Set<string>; shadowed: string[]; sampled: boolean }>();
 	for (const node of nodeMap.nodes.values()) {
-		for (const slot of node.slots) {
+		for (const slot of storageNodeOf(node).slots) {
 			const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
 			const admitted = new Set([...leafKinds, ...branchKinds]);
 			const candidates = checks.filter((check) => admitted.has(check.kind));

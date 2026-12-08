@@ -1,5 +1,21 @@
 # Arena storage workflow measurements
 
+`sittir tool bench-storage`, which took every measurement below, is removed. Its
+workloads are kinds of the paired runner, `sittir tool paired-refs`:
+
+| Workload here | Paired-refs kind | Rows |
+| --- | --- | --- |
+| native workflow | `hydration`: each corpus entry parsed straight into arena records, its root rendered | `recordParseMs`, `recordRenderMs`, `recordPipelineMs` |
+| native workflow's retained memory | `held-unread` in arena storage, parsing through `engine.parse`, so each tree's JS handle is held too | `heapUsedBytes`, `externalBytes`, `rssBytes` |
+| validation buckets | `validation`: each version's own validators | `validation:<phase>Ms` |
+| memory left after validation | none: `--trajectory` on `validation` reads memory after every batch, and peak RSS is in every summary | |
+| library memory | `library`, with each grammar's host install in the fingerprint table | `oneGrammarRssBytes`, `allGrammarsRssBytes` |
+
+The tool's last native workflow already timed parse, render and pipeline alone,
+with no depth bound or after-shallow read, so the hydration rows cover all of it.
+Run the kinds with `node packages/cli/dist/cli.js tool paired-refs <name>=<tree> ... --kinds
+hydration validation library`. The commands below record how these results were taken.
+
 Without `--validation`, `sittir tool bench-storage` measures the native workflow over the upstream and
 local corpora used by the storage parity test. It parses fresh syntax trees,
 hydrates records to the requested depth in Rust, then renders using native
