@@ -1619,7 +1619,7 @@ The text of a portable value, or undefined when the value has none.
 
 A holder a set flag's plan steps into, as `flagHolders` reports it. `slot` is the accessor of the node's slot that holds it, `holder` is the held node, and `unclaimed` lists each of the holder's slots with the items in it whose text no set flag's `eq` test claims. For a Java class read with `abstract` set, the holder is the class's `modifiers` node, and its unclaimed items keep `public` beside the claimed `abstract`.
 
-### `packages/common/src/portable/classify.ts::flagHolders`
+### `packages/common/src/portable/classify.ts::RowsReader::flagHolders`
 
 The holders a node's set flags step into, each with the items no set flag's text claims (`FlagHolder`). A kind's flags whose plan is a `child` step are found once per kind and kept; a kind with none, or whose set flags take none of them, gets the shared empty list without its node being read. Every node held in a slot those steps enter is a holder, and one of its items is claimed when a set flag stepping into that slot tests `eq` on that item's text at the holder's slot: Java's `abstract` claims the `abstract` modifier and leaves `public`. The portable reader checks the unclaimed items before it reads the node apart (`portableReader`).
 
