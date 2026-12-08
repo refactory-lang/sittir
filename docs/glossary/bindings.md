@@ -257,7 +257,7 @@ After the namespaces come `vocabularyAliases`, each alias's path, target and own
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::writeVocabularyPaths`
 
-Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE`, leaving the file untouched when it already holds that text. The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
+Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE`, leaving the file untouched when it already holds that text. Output holding a character past ASCII is refused (`assertAsciiSource`). The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::Declared`
 
@@ -618,7 +618,7 @@ The kind renames as an object literal, each kind to its vocabulary name; `{}` wh
 
 ### `packages/codegen/src/util/string-literal.ts::stringLiteral`
 
-A string as a quoted TypeScript literal, for the generated layer.
+A string as a quoted TypeScript literal, for the generated layer, written by `asciiJson`: a character past ASCII becomes a `\u` escape.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::module`
 

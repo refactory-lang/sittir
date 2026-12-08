@@ -1,6 +1,7 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { irPlanOf, type IrMember } from '../compiler/model/ir-surface.ts';
-import { GENERATED_HEADER, IR_TYPE, irModuleOf, withMembers, type BuilderSurface, type Member, type Ref } from './overlays/module.ts';
+import { GENERATED_HEADER } from './generated-source.ts';
+import { IR_TYPE, irModuleOf, withMembers, type BuilderSurface, type Member, type Ref } from './overlays/module.ts';
 
 const SURFACE_NOTE: Readonly<Record<BuilderSurface, string>> = {
 	loose: "// The default engine's builder table: an entry takes loose input and coerces it.",
@@ -24,8 +25,8 @@ export function emitIrModule(surface: BuilderSurface): string {
 	return [
 		GENERATED_HEADER,
 		'//',
-		'// `ir.*` — flat namespace: every grammar kind exposed as `ir.<camelCaseKind>`.',
-		'// `ir.<supertype>.*` — grouped namespaces: each member re-keyed by its',
+		'// `ir.*`: flat namespace: every grammar kind exposed as `ir.<camelCaseKind>`.',
+		'// `ir.<supertype>.*`: grouped namespaces: each member re-keyed by its',
 		'//   supertype-stripped short name (e.g. `ir.expression.binary` === `ir.binaryExpression`).',
 		'//',
 		SURFACE_NOTE[surface],

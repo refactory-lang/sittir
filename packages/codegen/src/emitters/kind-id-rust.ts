@@ -1,4 +1,5 @@
 import type { NodeMap } from '../compiler/types.ts';
+import { parserTablesHeader } from './generated-source.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { collectKindEntries, errorKindEntry, findKindEntryForLiteral, type KindEnumEntry } from './kind-discriminant.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
@@ -120,7 +121,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const entries = collectKindEntries(nodeMap, generatedIdTables);
 
 	const lines: string[] = [
-		`// @generated from packages/${grammar}/.sittir/src/parser.c — do not hand-edit.`,
+		parserTablesHeader(grammar),
 		`// Per-kind numeric ID constants matching the TS-side \`TSKindId\` enum.`,
 		`//`,
 		`// IDs come from \`enum ts_symbol_identifiers\` in parser.c (KindID`,

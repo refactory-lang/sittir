@@ -1,10 +1,10 @@
+import { GENERATED_HEADER } from '../generated-source.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { flattenedVariantParents, type IrMember } from '../../compiler/model/ir-surface.ts';
 import { irModulePath, emitIrModule, irNamespaceOf } from '../ir.ts';
 import {
 	ANY_TABLE_TYPE,
 	BUILDER_SURFACES,
-	GENERATED_HEADER,
 	IR_TYPE,
 	localRef,
 	moduleRef,

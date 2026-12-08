@@ -49,7 +49,7 @@ A generator outside codegen that compares its output with a committed file, such
 
 ### `packages/codegen/src/run-codegen.ts::writeFile`
 
-Writes `content` to `path`, formatted by `formatSource`, creating parent directories as needed.
+Writes `content` to `path`, formatted by `formatSource`, creating parent directories as needed. Formatted content holding a character past ASCII is refused (`assertAsciiSource`) before anything is written.
 
 The write is content-aware: it is skipped when the file already holds identical bytes. Generated outputs are rewritten wholesale on every regen even when nothing changed. The mtime bump alone made cargo (release profile, `incremental = false`) recompile entire napi crates, and made every mtime-based freshness signal noisy. Skipping no-op writes keeps mtimes meaningful: unchanged crates fingerprint-match in cargo, so rebuilds and the workspace check finish in seconds on a no-change regen. The skip only works because formatting happens before the comparison. The file on disk is already formatted, so comparing it with unformatted content would never match, and every regen would rewrite every file.
 

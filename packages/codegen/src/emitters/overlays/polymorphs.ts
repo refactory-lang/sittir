@@ -596,7 +596,7 @@ export const ERASED_HELPERS = [
 	'const _c = (f: unknown) => f as (...a: readonly unknown[]) => unknown;',
 	'const _s = <R,>(f: unknown) => f as (...a: readonly unknown[]) => R;',
 	"// A kind's Config is a declared interface, and those are not assignable",
-	'// to an index signature — so reading or spreading one generically needs',
+	'// to an index signature, so reading or spreading one generically needs',
 	'// an erasure. It lives here, once, rather than at every method that',
 	'// merges or partitions a config.',
 	'const _o = (config: unknown) => config as Record<string, unknown>;',

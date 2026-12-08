@@ -728,7 +728,7 @@ export function renderOptionsRs(
 ): string {
 	const L: string[] = [];
 	const siteIndex = siteIndexOf(plan);
-	L.push('// @generated — render options: site table and resolver. Do not hand-edit.', '');
+	L.push('// @generated - render options: site table and resolver. Do not hand-edit.', '');
 	const fieldQualified =
 		plan.seatWrappers.some((row) => row.field !== undefined) ||
 		boundaries.some((row) => [...row.before, ...row.after].some((arm) => arm.field !== undefined));
