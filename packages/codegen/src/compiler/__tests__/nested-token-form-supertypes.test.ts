@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { armFactsOf, variantSubtypesOf } from '../../dsl/arm-facts.ts';
 import { compileGrammar } from '../compile.ts';
 import { AssembledSupertype, concreteKindsOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
@@ -22,7 +23,7 @@ describe('a token-form supertype nested under another supertype arm', () => {
 			expect(node).toBeInstanceOf(AssembledSupertype);
 			expect(node?.annotations?.hoisted).toBeUndefined();
 			expect(concreteKindsOf(kind, compilation.nodeMap)).toEqual([...arms]);
-			expect((node as AssembledSupertype).variantSubtypes?.map((ref) => ref.variantOf)).toEqual(arms.map(() => kind));
+			expect(variantSubtypesOf(node as AssembledSupertype)?.map((ref) => armFactsOf(ref).variantOf)).toEqual(arms.map(() => kind));
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

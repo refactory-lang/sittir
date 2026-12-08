@@ -147,6 +147,7 @@ const PIN_S2_CHOICE = {
           "type": "SYMBOL",
           "name": "owner_a",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "a",
             "variantOf": "_items"
           }
@@ -155,6 +156,7 @@ const PIN_S2_CHOICE = {
           "type": "SYMBOL",
           "name": "word",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "word",
             "variantOf": "_items"
           }
@@ -224,6 +226,7 @@ const PIN_S3 = {
           "type": "SYMBOL",
           "name": "method",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "fn",
             "variantOf": "_stmt"
           }
@@ -232,6 +235,7 @@ const PIN_S3 = {
           "type": "SYMBOL",
           "name": "konst",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "konst",
             "variantOf": "_stmt"
           }
@@ -318,6 +322,7 @@ const PIN_S4 = {
           "type": "SYMBOL",
           "name": "method",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "fn",
             "variantOf": "_stmt"
           }
@@ -326,6 +331,7 @@ const PIN_S4 = {
           "type": "SYMBOL",
           "name": "assoc",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "konst",
             "variantOf": "_stmt"
           }

@@ -1,4 +1,4 @@
-import type { VariantChild } from '../variant-structural.ts';
+import type { VariantChild } from './variant-children.ts';
 import type { ExternalRole } from '../../types/ir.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type {
@@ -13,8 +13,7 @@ import type {
 	SymbolRule,
 	Multiplicity,
 	RuleId,
-	RuleAnnotations,
-	LabelProvenance
+	RuleAnnotations
 } from '../../types/rule.ts';
 import { isBlank, isEnumChoiceRule, collectFixedLiteral } from '../../dsl/rule-patterns.ts';
 import {
@@ -33,7 +32,7 @@ import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
+import { undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
@@ -746,6 +745,17 @@ export interface ArmSource {
 	readonly annotations: RuleAnnotations;
 	readonly literalDisplay?: string;
 	readonly supertypes: ReadonlySet<string>;
+	readonly ownerRenames?: ReadonlyMap<string, string>;
+}
+
+const OWNER_RENAMES = new WeakMap<object, ReadonlyMap<string, string>>();
+
+export interface OwnerRenamesCtx {
+	readonly renamedTo: ReadonlyMap<string, string>;
+}
+
+export function registerOwnerRenames(rules: object, ctx: OwnerRenamesCtx): void {
+	if (ctx.renamedTo.size > 0) OWNER_RENAMES.set(rules, ctx.renamedTo);
 }
 
 const SUPERTYPE_KINDS = new WeakMap<object, ReadonlySet<string>>();
@@ -776,7 +786,8 @@ export function armOf(
 		arm: {
 			annotations,
 			...(resolvedKind === undefined ? {} : { literalDisplay: literalArmDisplayOf(resolvedKind, ctx) }),
-			supertypes: supertypeKindsOf(ctx.simplifiedRules)
+			supertypes: supertypeKindsOf(ctx.simplifiedRules),
+			...(ctx.simplifiedRules === undefined || !OWNER_RENAMES.has(ctx.simplifiedRules) ? {} : { ownerRenames: OWNER_RENAMES.get(ctx.simplifiedRules)! })
 		}
 	};
 }

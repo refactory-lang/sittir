@@ -12,8 +12,9 @@ import {
 	TOKEN,
 } from '../../types/rule-types.ts'; // @rule-type-consts
 // PR-P Task 2: TERMINAL removed from import — TerminalRule deleted from Rule union.
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { describe, it, expect } from 'vitest';
-import { stampLabelProvenance } from '../variant-structural.ts';
+import { deriveVariantChildren } from '../model/variant-children.ts';
 import { link, enrichPositions, computeParentSets, applyOverridePolymorphs, liftSeparators, LinkCtx, canonicalizeRuleLiterals, reportKindIdStampMisses, type KindIdStampMisses } from '../link.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
@@ -301,7 +302,7 @@ describe('Link — field provenance', () => {
 						type: FIELD,
 						name: 'body',
 						content: { type: 'SYMBOL', name: 'block' },
-						annotations: { fieldSource: 'override' }
+						annotations: makeAnnotations({ fieldSource: 'override' })
 					}
 				]
 			},
@@ -583,10 +584,10 @@ describe('Link — variant tagging + polymorph promotion', () => {
 			visibility_modifier: {
 				type: CHOICE,
 				members: [
-					{ type: SYMBOL, name: 'crate', annotations: { variant: 'crate', variantOf: 'visibility_modifier' } },
+					{ type: SYMBOL, name: 'crate', annotations: makeAnnotations({ variant: 'crate', variantOf: 'visibility_modifier' }) },
 					{
 							type: SEQ,
-							annotations: { variant: 'form1', variantOf: 'visibility_modifier' },
+							annotations: makeAnnotations({ variant: 'form1', variantOf: 'visibility_modifier' }),
 							members: [
 								{
 									type: FIELD,
@@ -605,12 +606,12 @@ describe('Link — variant tagging + polymorph promotion', () => {
 													{
 														type: SYMBOL,
 														name: 'visibility_modifier_pub_self',
-														annotations: { variant: 'pub_self', variantOf: 'visibility_modifier' }
+														annotations: makeAnnotations({ variant: 'pub_self', variantOf: 'visibility_modifier' })
 													},
 													{
 														type: SYMBOL,
 														name: 'visibility_modifier_pub_super',
-														annotations: { variant: 'pub_super', variantOf: 'visibility_modifier' }
+														annotations: makeAnnotations({ variant: 'pub_super', variantOf: 'visibility_modifier' })
 													}
 												]
 											},
@@ -625,10 +626,6 @@ describe('Link — variant tagging + polymorph promotion', () => {
 			visibility_modifier_pub_self: { type: SYMBOL, name: 'self' },
 			visibility_modifier_pub_super: { type: SYMBOL, name: 'super' }
 		};
-		// The variant children come from the arms' variant annotations
-		// (`deriveVariantChildren`), so the inner choice's two annotated
-		// symbols are found without an explicit pairs argument.
-		stampLabelProvenance(rules, undefined);
 		applyOverridePolymorphs(rules);
 		// Parent rule stays as a choice (not replaced by flat polymorph).
 		expect(rules['visibility_modifier']!.type).toBe('CHOICE');
@@ -1354,8 +1351,8 @@ describe('reportKindIdStampMisses — VAPORIZED classification', () => {
 	}, FULL_PIPELINE_TIMEOUT);
 });
 
-describe('link — variantChildren is stamped on the linked grammar', () => {
-	it('variant-annotated arms surface as variantChildren (the stamp normalize/assemble consume)', () => {
+describe('link — the linked rules keep the variant labels assembly derives its variant children from', () => {
+	it('variant-annotated arms surface as variant children of their parent', () => {
 		const arm = (visible: string, hidden: string, variant: string): Rule<'evaluate'> =>
 			({
 				type: ALIAS,
@@ -1380,8 +1377,7 @@ describe('link — variantChildren is stamped on the linked grammar', () => {
 			_list_body: { type: STRING, value: ',' } as Rule<'evaluate'>
 		});
 		const linked = linkPredicted(raw);
-		expect(linked.variantChildren).toBeDefined();
-		expect(linked.variantChildren?.get('array_expression')).toEqual([
+		expect(deriveVariantChildren(linked.rules as never).get('array_expression')).toEqual([
 			{ kind: 'array_expression_semi', name: 'semi', definedBy: 'override' },
 			{ kind: 'array_expression_list', name: 'list', definedBy: 'override' }
 		]);

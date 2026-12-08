@@ -84,7 +84,7 @@ function labelOf(owner: string, display: string | undefined, ownerIsSupertype: b
 	return display === undefined ? { variantOf: owner } : { variant: armNameOf(owner, display, ownerIsSupertype), variantOf: owner };
 }
 
-function withAutomaticLabel(core: ArmShape, label: RuleAnnotationsShape, automatic: AutomaticVariants): ArmShape {
+function withAutomaticLabel(core: ArmShape, label: RuleAnnotationsShape): ArmShape {
 	stampedLabels++;
 	return withAnnotations(core, { ...label, definedBy: 'enrich' });
 }
@@ -152,7 +152,7 @@ function stampRuleVariants(
 	symbols: SymbolSource
 ): unknown {
 	const ownerIsSupertype = automatic.supertypeOwners.has(owner);
-	const label = (core: ArmShape): ArmShape => withAutomaticLabel(core, labelOf(owner, armDisplayOf(core), ownerIsSupertype), automatic);
+	const label = (core: ArmShape): ArmShape => withAutomaticLabel(core, labelOf(owner, armDisplayOf(core), ownerIsSupertype));
 	const stamp = (member: ArmShape): ArmShape => {
 		const core = coreOf(member);
 		if (annotationsOf(core)?.variantOf !== undefined || isDisplayedLiteral(core)) return member;
@@ -232,7 +232,7 @@ export function seedAutomaticVariants(grammar: unknown): AutomaticVariants {
 		: { supertypeOwners: new Set(enriched.supertypeOwners) };
 }
 
-export function withoutAutomaticVariants(rule: unknown, automatic: AutomaticVariants): unknown {
+export function withoutAutomaticVariants(rule: unknown): unknown {
 	const strip = (node: ArmShape): ArmShape => {
 		const own = annotationsOf(node)?.variantOf !== undefined && annotationsOf(node)?.definedBy === 'enrich' ? withoutLabel(node) : node;
 		if (own.type !== undefined && SLOT_BOUNDARIES.has(own.type)) return own;
@@ -264,11 +264,11 @@ export function withoutLabel<T>(rule: T): T {
 	return (arm.type === 'ALIAS' && arm.content !== undefined ? { ...arm, content: rebuild(arm.content) } : rebuild(arm)) as T;
 }
 
-export function withAuthoredLabel<T>(site: T, label: RuleAnnotationsShape, automatic: AutomaticVariants): T {
+export function withAuthoredLabel<T>(site: T, label: RuleAnnotationsShape): T {
 	return withoutDefinedBy(withAnnotations(site, label));
 }
 
-export function carriedLabel<T>(site: T, original: unknown, automatic: AutomaticVariants): T {
+export function carriedLabel<T>(site: T, original: unknown): T {
 	const core = coreOf(original as ArmShape);
 	const annotations = annotationsOf(core);
 	if (annotations?.variantOf === undefined || annotationsOf(coreOf(site as ArmShape))?.variantOf !== undefined) return site;
@@ -285,8 +285,8 @@ export function relabelledArm(site: unknown, original: unknown, automatic: Autom
 	if (owner === undefined) return site;
 	if (annotations?.definedBy !== 'enrich') {
 		const { variant, default: isDefault } = annotations!;
-		return withAuthoredLabel(site, { variantOf: owner, ...(variant === undefined ? {} : { variant }), ...(isDefault === true ? { default: true } : {}) }, automatic);
+		return withAuthoredLabel(site, { variantOf: owner, ...(variant === undefined ? {} : { variant }), ...(isDefault === true ? { default: true } : {}) });
 	}
 	const ownerIsSupertype = automatic.supertypeOwners.has(owner);
-	return throughPrec(site as ArmShape, (siteCore) => withAutomaticLabel(siteCore, labelOf(owner, armDisplayOf(siteCore), ownerIsSupertype), automatic));
+	return throughPrec(site as ArmShape, (siteCore) => withAutomaticLabel(siteCore, labelOf(owner, armDisplayOf(siteCore), ownerIsSupertype)));
 }

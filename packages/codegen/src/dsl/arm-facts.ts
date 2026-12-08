@@ -17,12 +17,12 @@ const FACTS = new WeakMap<ArmSource, ArmFacts>();
 function factsOfArm(arm: ArmSource): ArmFacts {
 	const bag = readBag(arm.annotations);
 	if (bag === undefined) return NONE;
-	const literalName =
-		bag.variantOf === undefined || arm.literalDisplay === undefined ? undefined : armNameOf(bag.variantOf, arm.literalDisplay, arm.supertypes.has(bag.variantOf));
+	const variantOf = bag.variantOf === undefined ? undefined : (arm.ownerRenames?.get(bag.variantOf) ?? bag.variantOf);
+	const literalName = variantOf === undefined || arm.literalDisplay === undefined ? undefined : armNameOf(variantOf, arm.literalDisplay, arm.supertypes.has(variantOf));
 	const variant = bag.variant ?? literalName;
 	return {
-		...(variant === undefined ? {} : { variant, variantOf: bag.variantOf }),
-		...(variant === undefined || bag.definedBy === undefined ? {} : { definedBy: bag.definedBy }),
+		...(variant === undefined ? {} : { variant, variantOf }),
+		...(variant === undefined ? {} : { definedBy: bag.definedBy ?? ('override' as const) }),
 		...(bag.default === true ? { default: true as const } : {}),
 		...(bag.flattened === true ? { flattened: true as const } : {})
 	};

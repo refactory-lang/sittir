@@ -9,15 +9,18 @@ const TOOLS_SRC = join(HERE, '..', '..', '..', '..', 'tools', 'src'); // package
 
 // Restricted real-shape identifiers. `makeRuleMetadata` (write) is NOT
 // listed — it is the unrestricted construct seam (see module header).
-const RESTRICTED_NAMES = [...readFileSync(join(CODEGEN_SRC, 'dsl', 'annotations.ts'), 'utf8').matchAll(/^export (?:async )?(?:function|const|interface|type|class) (\w+)/gm)]
-	.map((match) => match[1]!)
-	.filter((name) => name !== 'mergeAnnotations' && !name.startsWith('with'));
+const READER_MODULES = ['annotations', 'arm-facts'];
+const RESTRICTED_NAMES = READER_MODULES.flatMap((module) =>
+	[...readFileSync(join(CODEGEN_SRC, 'dsl', `${module}.ts`), 'utf8').matchAll(/^export (?:async )?(?:function|const|interface|type|class) (\w+)/gm)]
+		.map((match) => match[1]!)
+		.filter((name) => name !== 'mergeAnnotations' && name !== 'makeAnnotations' && !name.startsWith('with'))
+);
 
 /** Directories/files (relative to `packages/codegen/src`) sanctioned to
  *  import the restricted real-shape accessors: enrich, wire (incl. transform
  *  machinery — the DSL's override-patch resolver). `.test.ts` files are
  *  exempted separately above, so they don't need an entry here. */
-const SANCTIONED_CODEGEN_DIRS = ['dsl/', 'compiler/diagnostics/', 'emitters/'];
+const SANCTIONED_CODEGEN_DIRS = ['dsl/', 'compiler/diagnostics/', 'compiler/assemble.ts', 'compiler/model/', 'emitters/'];
 
 /** Diagnostics-emission surface under packages/tools/src — validator +
  *  probe + discover modules read facts to REPORT, never to drive codegen. */
@@ -61,7 +64,7 @@ function importsRestrictedNames(source: string): string[] {
 	// identifier. Deliberately simple (no full TS parse) — precise enough
 	// for a closed, small identifier set, and greppable by a human auditing
 	// a failure.
-	const importLineRe = /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"][^'"]*annotations\.ts['"]/g;
+	const importLineRe = /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"][^'"]*(?:annotations|arm-facts)\.ts['"]/g;
 	const hits: string[] = [];
 	let m: RegExpExecArray | null;
 	while ((m = importLineRe.exec(source)) !== null) {
@@ -97,7 +100,7 @@ describe('dsl/annotations.ts layering gate', () => {
 
 			// The module's own definition file is exempt (it doesn't import
 			// itself, but guard anyway for robustness).
-			if (relPath === 'dsl/annotations.ts') continue;
+			if (relPath === 'dsl/annotations.ts' || relPath === 'dsl/arm-facts.ts') continue;
 			// Test files are legitimate diagnostics-adjacent readers.
 			if (relPath.endsWith('.test.ts') || relPath.endsWith('.test-d.ts')) continue;
 

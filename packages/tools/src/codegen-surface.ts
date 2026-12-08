@@ -61,7 +61,7 @@ const MODULES = {
 	workspaceCheck: '../../codegen/src/scripts/workspace-check.ts',
 	treeSitterCli: '../../codegen/src/transpile/tree-sitter-cli.ts',
 	indexSnapshot: '../../codegen/src/scripts/index-snapshot.ts',
-	variantStructural: '../../codegen/src/compiler/variant-structural.ts',
+	variantChildren: '../../codegen/src/compiler/model/variant-children.ts',
 	generate: '../../codegen/src/generate.ts',
 	generatedMetadata: '../../codegen/src/compiler/generated-metadata.ts',
 	symbolTable: '../../codegen/src/dsl/symbol-table.ts',
@@ -122,7 +122,7 @@ export interface CodegenSurface {
 	workspaceCheck: typeof import('../../codegen/src/scripts/workspace-check.ts');
 	treeSitterCli: typeof import('../../codegen/src/transpile/tree-sitter-cli.ts');
 	indexSnapshot: typeof import('../../codegen/src/scripts/index-snapshot.ts');
-	variantStructural: typeof import('../../codegen/src/compiler/variant-structural.ts');
+	variantChildren: typeof import('../../codegen/src/compiler/model/variant-children.ts');
 	generate: typeof import('../../codegen/src/generate.ts');
 	generatedMetadata: typeof import('../../codegen/src/compiler/generated-metadata.ts');
 	symbolTable: typeof import('../../codegen/src/dsl/symbol-table.ts');

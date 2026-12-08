@@ -18,6 +18,7 @@
  * emits), `resolvedKind = name` (the kindId read-time matching keys on).
  */
 
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { deriveValuesForRule, isTerminalValue, isNodeRef } from '../model/node-map.ts';
@@ -51,7 +52,7 @@ describe('deriveValuesForRule — link-synthesized operator symbols (D1)', () =>
 		// `literal` field alone, not on the opaque `metadata` bag — a symbol
 		// tagged `metadata.symbolSource: 'link'` but with no `literal` must
 		// still fall back to a node-ref.
-		const rule: Rule = { type: SYMBOL, name: 'lt', annotations: { symbolSource: 'link' } };
+		const rule: Rule = { type: SYMBOL, name: 'lt', annotations: makeAnnotations({ symbolSource: 'link' }) };
 		const out = deriveValuesForRule(rule, { kindEntries: [] }, 'single');
 		expect(out).toHaveLength(1);
 		expect(isNodeRef(out[0]!)).toBe(true);

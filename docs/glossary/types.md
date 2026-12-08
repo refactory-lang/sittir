@@ -378,68 +378,6 @@ The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's
  */
 ```
 
-### `packages/codegen/src/types/rule.ts::RuleAnnotations`
-
-`default` marks the arm a bare value means on a slot whose arms would otherwise
-admit the same input; it is stamped by `arm.default` and read once, by the from
-emitter.
-
-`arm` is the whitespace arm a `whitespaceChoice` member stands for, stamped
-as the member is built; `partOf` and `seamChoiceDefault` read it back rather
-than recover the arm from the member's symbol.
-
-`spacing` is the address of the site a `whitespaceChoice` member belongs to
-(`SpacingAddress`), stamped on every member as it is built. `isWhitespaceChoice`
-recognises a whitespace choice by it, and `partOf`, `isSeamChoice` and
-`seamChoiceDefault` read it back rather than parse a label.
-
-`origin` names where a seam choice's resolved default arm came from, stamped by
-`render-rules.ts::whitespaceChoice` alongside `default: true`. It never selects
-an arm or changes a rendered value: it is read back by the template emitter's
-seam census (`render-rules.ts::originOfSeamChoice`) and by
-`render-options-rs.ts::seamStrength`, which turns it into the site's strength,
-how firmly the default holds against the mark meeting it at the same gap.
-It rides in `RuleAnnotations` because that is the existing channel a
-`whitespaceChoice` member already carries per-arm facts on, not because it is
-meant to influence rendering. Its type, `SeamOrigin` (`'preference'` |
-`'literal-default'` | `'word-default'` | `'cascade'` | `'fallback'`), is defined right above `RuleAnnotations` in
-this file — the lower layer, so `compiler/model/site-addresses.ts` and
-`compiler/model/render-rules.ts` both import it rather than each declaring
-their own copy (`site-addresses.ts`'s `PreferenceOrigin` is
-`Exclude<SeamOrigin, 'fallback' | 'word-default'>`, the subset `resolveLabels`
-itself ever produces).
-
-`coOptional` marks a member of an optional sequence that holds two or more
-slot-bearing members: `required` is whether the member was required inside the
-sequence before the optional was pushed onto it. `buildSeq` stamps it where the
-push happens, because the push replaces the member's own multiplicity and the
-fact cannot be read back afterwards. `collectSlots` carries it to the slot
-(`SlotCoOptional`).
-
-```text
-/**
- * Declarative facts an author attached to a rule, carried through the phases
- * for downstream consumers to act on. Distinct from `metadata`, which is
- * descriptive only and never decides behavior: an annotation is authored
- * input that IS allowed to decide emitted output, which is why it needs a
- * channel of its own rather than riding along in metadata.
- *
- * `variant` is the name an author gave a polymorph arm; `variantOf` is the
- * kind that arm was declared under. The pair describes an edge, so a
- * consumer reaching the same arm from a different parent can tell the name
- * was not declared for it.
- */
-```
-
-`origin` admits `'cascade'` beside the declared origins and the fallback.
-`edgeLiterals` is set on a kind edge's whitespace choice only, naming the
-literal tokens the kind opens or closes with (a single token or every arm of
-a choice of tokens), so the edge can answer to their grammar-wide face.
-
-`definedBy` is a variant label's provenance (`LabelProvenance`): `'enrich'` for a label enrich stamped automatically, `'override'` for an authored one. Link stamps it (`variant-structural.ts::stampLabelProvenance`); it is annotation data for overlays.
-
-`emptyChoices` records the empty `choice()`s the rewrite that built this node erased because the layer phase reads one as blank (`dsl/rule-patterns.ts::isBlank`): the shared-optional factoring, the token-form hoist, the sibling variant hoist, the non-empty core an `alias()` or `variant()` carves, the inline-token mint, and the blank that replaces an unreachable enrich mint. The node is the records' carrier: `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` reports each record at the carrier's position in the final rules, so the record moves, is copied and is renamed with the node, an edit or redefinition that replaces the node drops it, and any other edit keeps it. Each entry is the erased choice's identity (`dsl/annotations.ts::emptyChoiceIdentity`), stamped once where the rewrite first erases it, on the empty choice itself as its one record, so a copy of the choice keeps it; it tells the records on one carrier apart and is never followed as a position. A pass that consumes an annotated node into another carries its entries unchanged to the node it builds (`dsl/annotations.ts::emptyChoicesAt`: the token-form split, the carve, the sibling variant hoist), and a merge keeps every entry. A real grammar never carries it, since any empty choice is refused.
-
 ### `packages/codegen/src/types/rule.ts::LabelProvenance`
 
 Where a variant label came from: `'enrich'` (automatic) or `'override'` (authored by `variant()`, `alias()` or a group).
@@ -1699,3 +1637,7 @@ The annotation bag of a node without its provenance keys (`fieldSource`, `symbol
 ### `packages/codegen/src/types/runtime-shapes.ts::withoutSourceKeys`
 
 The bag with the provenance keys removed, keeping every other key.
+
+### `packages/codegen/src/types/rule-annotations-brand.ts::RuleAnnotations`
+
+The opaque bag of the facts the DSL records on a rule. A rule pass carries it and never reads it; the only key a pass can read is `hoisted`, until the hoisted groups leave the bag. The shape is `RuleAnnotationsShape`, read through `readAnnotations` and written through `makeAnnotations`.

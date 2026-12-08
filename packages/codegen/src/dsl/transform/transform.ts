@@ -102,7 +102,7 @@ import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
 
 function withVariantAnnotation(rule: unknown, variantName: string, parentKind: string, isDefault: boolean): RuntimeRule {
-	return withAuthoredLabel(rule as RuntimeRule, { variant: variantName, variantOf: parentKind, ...(isDefault ? { default: true } : {}) }, wireAutomaticVariants());
+	return withAuthoredLabel(rule as RuntimeRule, { variant: variantName, variantOf: parentKind, ...(isDefault ? { default: true } : {}) });
 }
 
 function isDefaultArm(arm: unknown): boolean {
@@ -1077,7 +1077,7 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
 	}
-	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member, wireAutomaticVariants()) : resolved);
+	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member) : resolved);
 }
 
 function replacesMember(patch: PatchValue): boolean {
@@ -1415,7 +1415,7 @@ function resolveFieldPlaceholder(
 	if (maybeSymbolized !== content) {
 		content = maybeSymbolized;
 	}
-	content = withoutAutomaticVariants(content, wireAutomaticVariants());
+	content = withoutAutomaticVariants(content);
 	const native = (globalThis as { field?: (n: string, c: unknown) => unknown }).field;
 	if (typeof native !== 'function') {
 		throw new Error(

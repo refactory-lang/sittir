@@ -69,11 +69,11 @@ import { compileWordMatcher, matchesWordShape } from '../util/word-matcher.ts';
 import { dfaAccepts, patternDfa } from './model/pattern-automaton.ts';
 import { admittedLineEndings } from './model/line-endings.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
-import { polymorphVisibleName } from '../dsl/arm-names.ts';
+import { undisplayedKindAddress } from '../dsl/arm-names.ts';
 import { mappedName } from '../dsl/bind.ts';
 import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
-import { deriveVariantChildren, isAliasMintedRef, ownedVariants } from './variant-structural.ts';
-import { makeAnnotations, mergeAnnotations, readAnnotations, withOwnAnnotations } from '../dsl/annotations.ts';
+import { isAliasMintedRef } from './variant-structural.ts';
+import { makeAnnotations, mergeAnnotations } from '../dsl/annotations.ts';
 import {
 	composeTokenText,
 	deriveComplexAliasTargetHidden,
@@ -269,7 +269,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 
 	stampLinkMintedVisibility(rules, linkCtx);
 	stampCopyRefs(rules, linkCtx.copyBase);
-	const variantChildren = deriveVariantChildren(rules, linkCtx.copyBase);
 	const refineForms = new Map<string, readonly LinkedRefineForm[]>();
 	const refineDefaults = new Map<string, string>();
 	for (const [kind, forms] of raw.refineForms ?? []) {
@@ -326,7 +325,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		reserved: raw.reserved,
 		fixedNameLiterals: raw.fixedNameLiterals,
 		fileTypes: raw.fileTypes,
-		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, variantOf: ownedVariants(variantChildren, references, linkCtx.copyBase) },
+		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, collapsedFrom: raw.collapsedFrom },
 		references,
 		displayUnions,
 		topLevelAliasBodies,
@@ -337,7 +336,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		refineDefaults: refineDefaults.size > 0 ? refineDefaults : undefined,
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
-		variantChildren: variantChildren.size > 0 ? variantChildren : undefined,
 		splicedNames: splicedRuleNames(rules),
 		generatedIdTables
 	};
@@ -827,12 +825,8 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 		targets.set(to, from);
 	}
 	const rename = (name: string): string => renames.get(name) ?? name;
-	const renameOwner = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
-		const owner = readAnnotations(rule)?.variantOf;
-		return owner !== undefined && renames.has(owner) ? withOwnAnnotations(rule, { variantOf: rename(owner) }) : rule;
-	};
 	const renameRef = (ref: Rule<'evaluate'>): Rule<'evaluate'> => {
-		const rule = renameOwner(ref);
+		const rule = ref;
 		if (rule.type === SYMBOL) return renames.has(rule.name) ? { ...rule, name: rename(rule.name) } : rule;
 		if (rule.type === ALIAS && rule.named && rule.content.type === SYMBOL) {
 			const content = rule.content.name;
@@ -881,6 +875,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			raw.renamedFrom === undefined
 				? undefined
 				: Object.fromEntries(Object.entries(raw.renamedFrom).map(([to, from]) => [rename(to), from])),
+		collapsedFrom: Object.fromEntries(targets),
 		splitFrom:
 			raw.splitFrom === undefined
 				? undefined
@@ -1502,27 +1497,23 @@ export interface VariantChoiceLocation {
 	suffix: Rule<'link'>[];
 }
 
-export function applyOverridePolymorphs(rules: Record<string, Rule<'link'>>): void {
-	const structural = deriveVariantChildren(rules);
-	const parentToChildren = new Map<string, string[]>();
-	for (const [parentKind, variantChildren] of structural) {
-		const names = variantChildren.map((c) => c.name);
-		if (names.length > 0) parentToChildren.set(parentKind, names);
-	}
+const variantNameOf = (parentKind: string) => {
+	const prefix = `${undisplayedKindAddress(parentKind)}_`;
+	return (name: string): boolean => name.startsWith(prefix);
+};
 
-	for (const [parentKind, children] of parentToChildren) {
-		const rule = rules[parentKind];
-		if (!rule) continue;
+export function applyOverridePolymorphs(rules: Record<string, Rule<'link'>>): void {
+	for (const [parentKind, rule] of Object.entries(rules)) {
 
 		const found = findVariantChoice(rule);
 		if (!found) continue;
 
-		const variantChildSymbolNames = new Set(children.map((c) => polymorphVisibleName(parentKind, c)));
+		const isVariantName = variantNameOf(parentKind);
 		const symbolInNames = (r: Rule<'link'>): boolean => {
 			let inner = r;
 			if (inner.type === OPTIONAL) inner = inner.content;
-			if (inner.type === ALIAS) return variantChildSymbolNames.has(inner.value);
-			return inner.type === SYMBOL && variantChildSymbolNames.has(inner.name);
+			if (inner.type === ALIAS) return isVariantName(inner.value);
+			return inner.type === SYMBOL && isVariantName(inner.name);
 		};
 		const symbolInRule = (r: Rule<'link'>): boolean => {
 			if (symbolInNames(r)) return true;
@@ -1534,18 +1525,14 @@ export function applyOverridePolymorphs(rules: Record<string, Rule<'link'>>): vo
 		};
 		const anyChildMemberInFoundChoice = found.choice.members.some(symbolInRule);
 		if (!anyChildMemberInFoundChoice) {
-			pushAmbientScaffoldIntoVariantChildren(rules, parentKind, children);
+			pushAmbientScaffoldIntoVariantChildren(rules, parentKind);
 			continue;
 		}
 	}
 }
 
-function pushAmbientScaffoldIntoVariantChildren(
-	rules: Record<string, Rule<'link'>>,
-	parentKind: string,
-	children: readonly string[]
-): void {
-	const variantChildVisibleNames = new Set(children.map((c) => `${parentKind}_${c}`));
+function pushAmbientScaffoldIntoVariantChildren(rules: Record<string, Rule<'link'>>, parentKind: string): void {
+	const variantChildVisibleNames = (name: string): boolean => name.startsWith(`${parentKind}_`);
 	const parentRule = rules[parentKind];
 	if (!parentRule) return;
 
@@ -1556,7 +1543,7 @@ function pushAmbientScaffoldIntoVariantChildren(
 function rewriteSeqWithVariantAliasChoice(
 	rule: Rule<'link'>,
 	rules: Record<string, Rule<'link'>>,
-	variantChildVisibleNames: Set<string>
+	variantChildVisibleNames: (name: string) => boolean
 ): Rule<'link'> {
 	switch (rule.type) {
 		case SEQ: {
@@ -1588,12 +1575,12 @@ function rewriteSeqWithVariantAliasChoice(
 	}
 }
 
-function isAllAliasChoice(rule: Rule<'link'>, variantChildVisibleNames: Set<string>): boolean {
+function isAllAliasChoice(rule: Rule<'link'>, variantChildVisibleNames: (name: string) => boolean): boolean {
 	if (rule.type !== CHOICE || rule.members.length === 0) return false;
 	return rule.members.every((m) => {
 		const core = m;
-		if (core.type === ALIAS) return variantChildVisibleNames.has(core.value);
-		if (core.type === SYMBOL) return variantChildVisibleNames.has(core.name);
+		if (core.type === ALIAS) return variantChildVisibleNames(core.value);
+		if (core.type === SYMBOL) return variantChildVisibleNames(core.name);
 		return false;
 	});
 }

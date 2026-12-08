@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
@@ -53,7 +54,7 @@ describe('dangling internal refs', () => {
 		const raw = await evaluateSource(containerGrammar('$.visible, $.other'));
 		const nodeMap = assemble(AssembleCtx.from(normalizeGrammar(linkPredicted(raw))));
 		const container = nodeMap.nodes.get('_container') as AssembledSupertype;
-		Object.assign(container.subtypes[0]!, { variant: 'seen', variantOf: 'ghost' });
+		Object.assign(container.subtypes[0]!, { arm: { annotations: makeAnnotations({ variant: 'seen', variantOf: 'ghost' }), supertypes: new Set<string>() } });
 		expect(() => hydrateSlotRefs(nodeMap, { inline: new Set(raw.inline), grammar: 'dr' })).toThrow(/'ghost'/);
 		expect(() => hydrateSlotRefs(nodeMap, { inline: new Set(['ghost']), grammar: 'dr' })).not.toThrow();
 		expect(() => hydrateSlotRefs(nodeMap, { spliced: new Set(['ghost']), grammar: 'dr' })).not.toThrow();

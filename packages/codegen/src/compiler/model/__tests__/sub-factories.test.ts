@@ -1,4 +1,5 @@
 import { buildNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
+import { makeAnnotations } from '../../../dsl/annotations.ts';
 import type { NodeMapWithIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
@@ -20,7 +21,7 @@ function nodeArmOf(entries: readonly SubFactory[], name: string): NodeArm {
 	return entry.arm;
 }
 
-const label = (variantOf: string, variant: string) => ({ annotations: { variant, variantOf } });
+const label = (variantOf: string, variant: string) => ({ annotations: makeAnnotations({ variant, variantOf }) });
 
 function commentNodeMap(): NodeMapWithIdTables {
 	return buildNodeMap({
@@ -283,8 +284,8 @@ export function twoChoiceSlotsNodeMap(): NodeMapWithIdTables {
 					content: {
 						type: CHOICE,
 						members: [
-							{ type: SYMBOL, name: 'header_lhs', annotations: { variant: 'lhs', variantOf: 'header' } },
-							{ type: SYMBOL, name: 'header_kind', annotations: { variant: 'kind', variantOf: 'header' } }
+							{ type: SYMBOL, name: 'header_lhs', annotations: makeAnnotations({ variant: 'lhs', variantOf: 'header' }) },
+							{ type: SYMBOL, name: 'header_kind', annotations: makeAnnotations({ variant: 'kind', variantOf: 'header' }) }
 						]
 					}
 				},
@@ -304,7 +305,7 @@ export function twoChoiceSlotsNodeMap(): NodeMapWithIdTables {
 		header_lhs: {
 			type: SEQ,
 			members: [{ type: FIELD, name: 'left', content: { type: PATTERN, value: '[a-z]+' } }],
-			annotations: { hoisted: true, variant: 'lhs', variantOf: 'header' }
+			annotations: makeAnnotations({ hoisted: true, variant: 'lhs', variantOf: 'header' })
 		},
 		header_kind: {
 			type: SEQ,
@@ -312,7 +313,7 @@ export function twoChoiceSlotsNodeMap(): NodeMapWithIdTables {
 				{ type: FIELD, name: 'kind', content: { type: STRING, value: 'const' } },
 				{ type: FIELD, name: 'left', content: { type: PATTERN, value: '[a-z]+' } }
 			],
-			annotations: { hoisted: true, variant: 'kind', variantOf: 'header' }
+			annotations: makeAnnotations({ hoisted: true, variant: 'kind', variantOf: 'header' })
 		}
 	};
 	return buildNodeMap(rules);
@@ -570,8 +571,8 @@ describe('a hoisted token the factories do not emit mounts as a value arm', () =
 						content: {
 							type: CHOICE,
 							members: [
-								{ type: SYMBOL, name: '_pointer_const', annotations: { variant: 'const', variantOf: 'pointer' } },
-								{ type: SYMBOL, name: 'mutable', annotations: { variant: 'mutable', variantOf: 'pointer' } }
+								{ type: SYMBOL, name: '_pointer_const', annotations: makeAnnotations({ variant: 'const', variantOf: 'pointer' }) },
+								{ type: SYMBOL, name: 'mutable', annotations: makeAnnotations({ variant: 'mutable', variantOf: 'pointer' }) }
 							]
 						}
 					},

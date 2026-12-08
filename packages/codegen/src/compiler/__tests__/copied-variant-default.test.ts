@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { armFactsOf, defaultVariantSubtypeOf, variantSubtypesOf } from '../../dsl/arm-facts.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
@@ -22,7 +23,7 @@ describe("a context's copy of a variant-bearing choice keeps its default", () =>
 		const raw = await evaluateTempGrammar(UPSTREAM, '', { bindings: EDITS });
 		const arms = (raw.rules._suite_outer as unknown as { readonly members: readonly Arm[] }).members;
 		expect(arms.map(annotationsOf)).toEqual([
-			{ variant: 'outer_blk', variantOf: '_suite', default: true },
+			{ variant: 'outer_blk', variantOf: '_suite', default: true, definedBy: 'enrich' },
 			{ variant: 'inline', variantOf: '_suite' }
 		]);
 	}, 60_000);
@@ -31,8 +32,8 @@ describe("a context's copy of a variant-bearing choice keeps its default", () =>
 		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(UPSTREAM, '', { bindings: EDITS }));
 		const copy = nodeMap.nodes.get('_suite_outer');
 		expect(copy).toBeInstanceOf(AssembledSupertype);
-		expect((copy as AssembledSupertype).variantSubtypes?.map((ref) => ref.variantOf)).toEqual(['_suite', '_suite']);
-		const chosen = (copy as AssembledSupertype).defaultVariantSubtype;
+		expect(variantSubtypesOf(copy as AssembledSupertype)?.map((ref) => armFactsOf(ref).variantOf)).toEqual(['_suite', '_suite']);
+		const chosen = defaultVariantSubtypeOf(copy as AssembledSupertype);
 		expect(chosen === undefined ? undefined : storageKindOfRef(chosen.node)).toBe('outer_blk');
 	}, 60_000);
 
@@ -41,7 +42,7 @@ describe("a context's copy of a variant-bearing choice keeps its default", () =>
 		const chosen = (kind: string) => {
 			const node = nodeMap.nodes.get(kind);
 			const storage = node === undefined ? undefined : storageNodeOf(node);
-			const ref = storage instanceof AssembledSupertype ? storage.defaultVariantSubtype : undefined;
+			const ref = storage instanceof AssembledSupertype ? defaultVariantSubtypeOf(storage) : undefined;
 			return ref === undefined ? undefined : storageKindOfRef(ref.node);
 		};
 		expect([chosen('_suite'), chosen('_suite_class_definition')]).toEqual(['suite_block', 'suite_block_class_declaration']);

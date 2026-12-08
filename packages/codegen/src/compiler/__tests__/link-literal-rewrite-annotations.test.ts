@@ -1,11 +1,12 @@
 import { CHOICE, FIELD, SEQ, STRING, SYMBOL, TOKEN } from '../../types/rule-types.ts'; // @rule-type-consts
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { describe, expect, it } from 'vitest';
 import { canonicalizeRuleLiterals } from '../link.ts';
 import type { Rule } from '../../types/rule.ts';
 
 describe('canonicalizeRuleLiterals — a literal rewritten into its kind symbol', () => {
 	it('keeps the arm annotations on the symbol', () => {
-		const rule: Rule<'link'> = { type: STRING, value: ';', annotations: { default: true } };
+		const rule: Rule<'link'> = { type: STRING, value: ';', annotations: makeAnnotations({ default: true }) };
 		const entries = [{ kind: 'semi', id: 7, anon: true, symbolName: ';', literalText: ';' }];
 		const misses = { symbols: new Set<string>(), literals: new Set<string>(), aliasTargets: new Set<string>() };
 		const out = canonicalizeRuleLiterals(rule, entries, true, misses);

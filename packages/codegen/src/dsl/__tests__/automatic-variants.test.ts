@@ -8,8 +8,10 @@ import { withWireContext } from '../wire/wire.ts';
 import { getEnrichAutomaticVariants, isSupertypeOwner, relabelledArm } from '../automatic-variants.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
-import { stampLabelProvenance, variantChildrenOf } from '../../compiler/variant-structural.ts';
-import { armFactsOf } from '../../compiler/model/node-map.ts';
+import { variantChildrenOf } from '../../compiler/model/variant-children.ts';
+import { readBag, makeAnnotations, type RuleAnnotationsShape } from '../annotations.ts';
+import { armFactsOf } from '../arm-facts.ts';
+import { armOf } from '../../compiler/model/node-map.ts';
 import type { Rule, RuleAnnotations } from '../../types/rule.ts';
 import { withoutSourceKeys, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
@@ -22,8 +24,14 @@ function enriched(rules: Record<string, Rule<'evaluate'>>) {
 }
 
 const choiceOf = (rule: unknown): Members => (rule as { members: unknown[] }).members[1] as Members;
-const labelOf = (arm: Arm): RuleAnnotations | undefined => withoutSourceKeys(arm.annotations ?? arm.content?.annotations);
-const variantLabel = (annotations: RuleAnnotations | undefined): Pick<RuleAnnotations, 'variant' | 'variantOf'> | undefined =>
+const labelOf = (arm: Arm): RuleAnnotationsShape | undefined => {
+	const bag = readBag(withoutSourceKeys(arm.annotations ?? arm.content?.annotations));
+	if (bag === undefined) return undefined;
+	const { definedBy: _definedBy, ...rest } = bag;
+	return Object.keys(rest).length === 0 ? undefined : rest;
+};
+const definedByOf = (arm: Arm) => readBag(arm.annotations ?? arm.content?.annotations)?.definedBy;
+const variantLabel = (annotations: RuleAnnotationsShape | undefined): Pick<RuleAnnotationsShape, 'variant' | 'variantOf'> | undefined =>
 	annotations?.variantOf === undefined
 		? undefined
 		: { ...(annotations.variant === undefined ? {} : { variant: annotations.variant }), variantOf: annotations.variantOf };
@@ -225,9 +233,8 @@ describe('automatic variants', () => {
 
 	it('reads definedBy enrich from an automatic label and override from an authored one', () => {
 		const base = enriched({ pick, ...leaves });
-		const { result, ctx } = withWireContext('pick', () => transform(base.grammar.rules.pick as unknown as RuntimeRule, { '1/1': variant('yellow') }), base);
+		const { result } = withWireContext('pick', () => transform(base.grammar.rules.pick as unknown as RuntimeRule, { '1/1': variant('yellow') }), base);
 		const rules = { pick: result as never };
-		stampLabelProvenance(rules, ctx.automaticVariants);
 		expect(variantChildrenOf('pick', rules.pick).map((child) => [child.name, child.definedBy])).toEqual([
 			['apple', 'enrich'],
 			['yellow', 'override']
@@ -235,17 +242,17 @@ describe('automatic variants', () => {
 	});
 
 	it('names a literal arm from its resolved token kind, by the supertype member rule under a supertype owner', () => {
-		expect(armFactsOf({ annotations: { variantOf: 'logic' }, resolvedKind: 'logic_and' }, { kindEntries: [] })).toEqual({ variant: 'and', variantOf: 'logic' });
+		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'logic_and' }, { kindEntries: [] }))).toEqual({ variant: 'and', variantOf: 'logic', definedBy: 'override' });
 		const tokens = {
 			kindEntries: [
 				{ kind: 'or_keyword', id: 1, literalText: 'or', anon: true, keyword: true },
 				{ kind: 'pipe_pipe', id: 2, literalText: '||', anon: true }
 			]
 		} as never;
-		expect(armFactsOf({ annotations: { variantOf: 'logic' }, resolvedKind: 'or_keyword' }, tokens)).toEqual({ variant: 'or', variantOf: 'logic' });
-		expect(armFactsOf({ annotations: { variantOf: 'logic' }, resolvedKind: 'pipe_pipe' }, tokens)).toEqual({ variant: 'pipe_pipe', variantOf: 'logic' });
+		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'or_keyword' }, tokens))).toEqual({ variant: 'or', variantOf: 'logic', definedBy: 'override' });
+		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'pipe_pipe' }, tokens))).toEqual({ variant: 'pipe_pipe', variantOf: 'logic', definedBy: 'override' });
 		const supertypeOwner = { kindEntries: [], simplifiedRules: { _literal: { type: SUPERTYPE } } } as never;
-		expect(armFactsOf({ annotations: { variantOf: '_literal' }, resolvedKind: 'true_literal' }, supertypeOwner)).toEqual({ variant: 'true', variantOf: '_literal' });
+		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: '_literal' }), resolvedKind: 'true_literal' }, supertypeOwner))).toEqual({ variant: 'true', variantOf: '_literal', definedBy: 'override' });
 	});
 
 	it('keeps an authored variant() that spells the automatic name when a patch fields the slot', () => {
@@ -318,7 +325,7 @@ describe('relabelling an arm', () => {
 
 	it('keeps an authored label whole', () => {
 		const original = { type: SYMBOL, name: 'x', annotations: { variant: 'mine', variantOf: 'p', default: true } };
-		const out = relabelledArm(site, original, { keys: new Set(), supertypeOwners: new Set() }) as Arm;
+		const out = relabelledArm(site, original, { supertypeOwners: new Set() }) as Arm;
 		expect(labelOf(out)).toEqual({ variant: 'mine', variantOf: 'p', default: true });
 	});
 
@@ -329,9 +336,8 @@ describe('relabelling an arm', () => {
 			y: { type: STRING, value: 'y' }
 		} as Record<string, Rule<'evaluate'>>);
 		const record = getEnrichAutomaticVariants(stamped)!;
-		const before = record.keys.size;
 		const out = relabelledArm(site, choiceOf(stamped.grammar.rules.p).members[0]!, record) as Arm;
 		expect(labelOf(out)).toEqual({ variant: 'shown', variantOf: 'p' });
-		expect(record.keys.size).toBe(before + 1);
+		expect(definedByOf(out)).toBe('enrich');
 	});
 });

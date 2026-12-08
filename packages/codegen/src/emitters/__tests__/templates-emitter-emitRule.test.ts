@@ -9,6 +9,7 @@
  * field emissions. Other cases keep an empty map.
  */
 
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import type {
@@ -414,7 +415,7 @@ describe('emitRule — symbol', () => {
 		const rule: SymbolRule = {
 			type: SYMBOL,
 			name: '_kw_void',
-			annotations: { symbolSource: 'link' }
+			annotations: makeAnnotations({ symbolSource: 'link' })
 		};
 		// Fallback: bare kind-named scalar slot, name.replace(/^_+/, '') —
 		// strips only the leading underscore, not the `kw_` prefix.

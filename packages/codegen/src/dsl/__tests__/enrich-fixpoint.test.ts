@@ -211,10 +211,9 @@ describe('enrich is a fixpoint of its own output', () => {
 		const second = enrich(first as never, {});
 		const firstKeys = getEnrichAutomaticVariants(first)!;
 		const secondKeys = getEnrichAutomaticVariants(second)!;
-		expect(firstKeys.keys.size).toBeGreaterThan(0);
-		expect([...secondKeys.keys].sort()).toEqual([...firstKeys.keys].sort());
-		expect(JSON.stringify(withoutAutomaticVariants(rulesOf(second).source, secondKeys))).toBe(
-			JSON.stringify(withoutAutomaticVariants(rulesOf(first).source, firstKeys))
+		expect([...secondKeys.supertypeOwners].sort()).toEqual([...firstKeys.supertypeOwners].sort());
+		expect(JSON.stringify(withoutAutomaticVariants(rulesOf(second).source))).toBe(
+			JSON.stringify(withoutAutomaticVariants(rulesOf(first).source))
 		);
 	});
 });

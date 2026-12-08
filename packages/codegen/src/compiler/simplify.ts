@@ -40,6 +40,8 @@ export function makeNormalizedGrammar(rules: Record<string, RenderRule>): Normal
 		name: '',
 		fileTypes: NO_FILE_TYPES,
 		rules,
+		references: [],
+		linkedRules: {},
 		word: null
 	};
 }

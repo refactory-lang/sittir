@@ -3582,62 +3582,6 @@ the text a SEQ collapses to is spaced by the grammar's word shape, not `\w`.
  */
 ```
 
-### `packages/codegen/src/compiler/variant-structural.ts::VariantChild`
-
-One variant of a parent: the kind the arm names, the variant name it is
-addressed by, and `definedBy` — `'enrich'` when the arm's label is automatic
-(its key is in the automatic-variant record), `'override'` when an authored
-label (`variant()`, `alias()`, a group) placed it (the label's stamp, `stampLabelProvenance`). All three are
-resolved once in the derivation and read unchanged by every consumer.
-
-### `packages/codegen/src/compiler/variant-structural.ts::provenanceOf`
-
-`'enrich'` when the arm's key (`automaticVariantKey`) is in the automatic-variant record link was handed (`RawGrammar.automaticVariants`), else `'override'`. The record is the only source for whether a label is automatic; `stampLabelProvenance` is its one reader.
-
-### `packages/codegen/src/compiler/variant-structural.ts::withProvenance`
-
-A label's annotations with `definedBy` set.
-
-### `packages/codegen/src/compiler/variant-structural.ts::stampedArm`
-
-One node with its label's provenance stamped. A named alias's key comes from its content's label, so the alias stamps the label on itself and on its content, replacing what the content's own key gave it; any other labelled node is stamped once.
-
-### `packages/codegen/src/compiler/variant-structural.ts::stampLabelProvenance`
-
-Stamps every variant label in the rules with its provenance (`RuleAnnotations.definedBy`, by `provenanceOf`), descending a supertype's subtypes as well as every container. Link runs it once, before anything derives variant children, so every later reader takes the stamp. The stamp is annotation data: it rides through normalize and assemble onto each labelled ref (`armFactsOf`) for overlays to read, and no compiler decision depends on it.
-
-### `packages/codegen/src/compiler/variant-structural.ts::provenanceStamped`
-
-A label's stamped provenance. A label without one was minted after `stampLabelProvenance` ran, and reading it throws.
-
-### `packages/codegen/src/compiler/variant-structural.ts::deriveVariantChildren`
-
-`{parent -> VariantChild[]}` for every rule in `rules` that has at least one
-variant, by `variantChildrenOf`, with `definedBy` read from each label's stamp.
-
-### `packages/codegen/src/compiler/variant-structural.ts::ownedVariants`
-
-`{variant -> owner}` for every variant its owner owns: the variant's one reference in the grammar is the owner's arm stamped `variantOf` that owner. A variant referenced anywhere else is a kind of its own that the arm only names (rust `pointer_type`'s `mutable_specifier`), and gets no entry. `undefined` when no variant is owned. The owned variant of a supertype is a form of it: a node of the variant stands where a node of the supertype would.
-
-### `packages/codegen/src/compiler/variant-structural.ts::variantChildrenOf`
-
-The variants of `parentKind` in `rule`, in tree-walk order and listed once
-each. The walk descends every container and wrapper, and a flattened
-parent's supertype subtypes (link keeps the arm annotations on each subtype
-ref), stopping at the first node that is itself a variant arm.
-
-### `packages/codegen/src/compiler/variant-structural.ts::variantArmOf`
-
-The variant a node declares for `parentKind`: a symbol carrying the
-annotations (the child kind is the symbol's name), or a named alias whose own
-annotations — or its content symbol's — carry them (the child kind is the
-alias's visible value). Annotations for a different parent do not count.
-`definedBy` is the label's stamp (`provenanceStamped`).
-
-### `packages/codegen/src/compiler/variant-structural.ts::annotationsOf`
-
-The rule's annotation payload, when it has one.
-
 ### `packages/codegen/src/compiler/flatten.ts::flatten`
 
 ```text
@@ -4416,17 +4360,6 @@ grammar no wire ran over; then no label is automatic.
 	 */
 ```
 
-
-### `packages/codegen/src/compiler/types.ts::LinkedGrammar::variantChildren`
-
-```text
-/** `{parent -> childTargetName[]}` for every variant-adoption parent, stamped
- *  once at the end of link from the final link rules
- *  (`deriveStructuralVariantChildren`). Assemble's `variantChildrenByParent`
- *  consumes this table; it is carried
- *  unchanged onto `NormalizedGrammar` and `SimplifiedGrammar`. Absent when
- *  no kind adopts variants. */
-```
 
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::contentAliasedFrom`
 
@@ -7568,3 +7501,67 @@ One pattern with flags in the evaluated grammar: the rule that holds it (`ownerK
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
 The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`) and its reserved wordsets stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::VariantChild`
+
+One variant of a parent: the kind that carries it (`kind`), its label (`name`) and which step made the label (`definedBy`: `enrich` for an automatic label, `override` for an authored one).
+
+### `packages/codegen/src/compiler/model/variant-children.ts::OwnerOf`
+
+The owner a label names, after the collapse renames: the name a rule had when its label was written, mapped to the name it has now.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::variantChildrenOf`
+
+The variants of `parentKind` in `rule`, in tree-walk order and listed once each. The walk descends every container and wrapper and a flattened parent's subtypes; an arm counts when its label names `parentKind` as its owner (through `ownerOf`). Assembly calls it on the link-time rules: the rule passes carry the labels and never read them.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::deriveVariantChildren`
+
+`{parent -> variants}` for every parent with at least one variant, from every rule, keyed by the parent's copy base so a copied rule contributes to the rule it copies. Assembly reads it for the variant parents, the user-facing kinds and the owner of each variant.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::ownedVariants`
+
+`{variant kind -> owner}` for each variant kind whose owner is the only rule that references it, once, from the rule references. A kind several rules reference is shared and has no owner.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::provenanceStamped`
+
+Which step made a label: the label's own `definedBy`, or `override` when it carries none.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::variantArmOf`
+
+The variant an arm is, or `null`: a symbol or a named alias whose label names `parentKind` as its owner.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::annotationsOf`
+
+An arm's bag when it holds any fact beyond the provenance keys, else `undefined`.
+
+### `packages/codegen/src/compiler/diagnostics/variant-owner.ts::AbsentVariantOwner`
+
+A variant label whose owner is not in the node map: the label and the owner it names.
+
+### `packages/codegen/src/compiler/diagnostics/variant-owner.ts::absentVariantOwner`
+
+The absent owner a value's label names, or `undefined` when the value has no label or its owner is present. Assembly throws on it when the owner is neither external, spliced nor inline.
+
+### `packages/codegen/src/compiler/types.ts::KindProvenance::collapsedFrom`
+
+`{collapsed name -> original name}` for each hidden rule that link collapsed into the tree name tree-sitter shows for it. Assembly maps a label's owner through it.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::collapsedFrom`
+
+The collapse renames link made, carried to the linked grammar's provenance.
+
+### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::linkedRules`
+
+The link-time rules, bag intact. Assembly derives the variant parents and children from them, since later passes reshape the arms a label sits on.
+
+### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::references`
+
+The rule references link collected, carried to assembly for the owner of each variant.
+
+### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::linkedRules`
+
+The link-time rules, as on the normalized grammar.
+
+### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::references`
+
+The rule references, as on the normalized grammar.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { makeAnnotations } from '../../../dsl/annotations.ts';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
 import { seatedFormKinds } from '../../../emitters/surface/ir-surface.ts';
 import { surfaceOf } from '../../../emitters/surface/surface.ts';
@@ -19,8 +20,8 @@ const spliced = () =>
 			_initializer: {
 				type: CHOICE,
 				members: [
-					{ type: SYMBOL, name: 'foreach_initializer_arm', annotations: { variant: 'arm', variantOf: '_initializer' } },
-					{ type: FIELD, name: 'left', content: { type: SYMBOL, name: 'identifier' }, annotations: { variantOf: '_initializer' } }
+					{ type: SYMBOL, name: 'foreach_initializer_arm', annotations: makeAnnotations({ variant: 'arm', variantOf: '_initializer' }) },
+					{ type: FIELD, name: 'left', content: { type: SYMBOL, name: 'identifier' }, annotations: makeAnnotations({ variantOf: '_initializer' }) }
 				]
 			},
 			foreach_initializer_arm: {
@@ -29,7 +30,7 @@ const spliced = () =>
 					{ type: FIELD, name: 'type', content: { type: SYMBOL, name: 'identifier' } },
 					{ type: FIELD, name: 'left', content: { type: SYMBOL, name: 'identifier' } }
 				],
-				annotations: { hoisted: true, variant: 'arm', variantOf: '_initializer' }
+				annotations: makeAnnotations({ hoisted: true, variant: 'arm', variantOf: '_initializer' })
 			},
 			identifier: { type: PATTERN, value: '[a-z]+' }
 		},

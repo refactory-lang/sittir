@@ -1,5 +1,6 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
-import type { VariantChild } from './variant-structural.ts';
+import { deriveVariantChildren, ownedVariants, type OwnerOf, type VariantChild } from './model/variant-children.ts';
+import { copyBaseOf } from '../dsl/automatic-variants.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf } from './model/node-map.ts';
 import { opaqueFacts } from './opaque-facts.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
@@ -49,7 +50,7 @@ import type {
 	SubtypeRef,
 	UnresolvedRef
 } from './model/node-map.ts';
-import { armOf, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
+import { armOf, registerOwnerRenames, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
 import { absentVariantOwner } from './diagnostics/variant-owner.ts';
 import {
 	AbstractAssembledCompound,
@@ -149,10 +150,14 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const nodes = ctx.nodes;
 	const kindEntries = ctx.kindEntries;
 	const supertypeArms = supertypeArmsOf(supertypeKindsOf(normalized), normalized.normalizedRules);
-	const facts: KindFacts = { kindEntries, supertypeArms, provenance: normalized.provenance };
+	const copyBase = copyBaseOf(normalized.provenance?.splitFrom);
+	const renamedTo = new Map(Object.entries(normalized.provenance?.collapsedFrom ?? {}).map(([collapsed, original]) => [original, collapsed]));
+	const ownerOf: OwnerOf = (owner) => renamedTo.get(owner) ?? owner;
+	registerOwnerRenames(normalized.rules, { renamedTo });
+	const variantChildrenByParent: ReadonlyMap<string, readonly VariantChild[]> = deriveVariantChildren(normalized.linkedRules, copyBase, ownerOf);
+	const facts: KindFacts = { kindEntries, supertypeArms, provenance: { ...normalized.provenance, variantOf: ownedVariants(variantChildrenByParent, normalized.references, copyBase) } };
 	const assembleDiagnostics = ctx.assembleDiagnostics;
 	const droppedKinds = new Set<string>();
-	const variantChildrenByParent = normalized.variantChildren ?? new Map<string, readonly VariantChild[]>();
 	const variantParents = new Set(variantChildrenByParent.keys());
 	const nodeByKindId = new Map<number, AssembledNode>();
 

@@ -818,7 +818,7 @@ describe('enrich()', () => {
 				}
 			});
 			const out = runEnrich(input);
-			const label = (variant: string) => ({ annotations: { variant, variantOf: 'expr' } });
+			const label = (variant: string) => ({ annotations: { definedBy: 'enrich', variant, variantOf: 'expr' } });
 			expect(out.grammar.rules.expr).toEqual({
 				type: CHOICE,
 				members: [
@@ -877,7 +877,7 @@ describe('enrich()', () => {
 				members: ['+', '-', '*', '/'].map((value) => ({
 					type: 'STRING',
 					value,
-					annotations: { variantOf: '_binary_expression_operator' }
+					annotations: { definedBy: 'enrich', variantOf: '_binary_expression_operator' }
 				}))
 			});
 		});
