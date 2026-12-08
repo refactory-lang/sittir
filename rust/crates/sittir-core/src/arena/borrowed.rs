@@ -10,6 +10,19 @@ pub trait ArenaRead {
     /// The written UTF-8 bytes in string chunk `n`.
     fn string_chunk(&self, n: u32) -> Option<&[u8]>;
 
+    /// What chunk `n` holds; none for a number no chunk has. An arena that
+    /// writes no `TextRef` chunk tells words from strings by which reader
+    /// answers the chunk.
+    fn chunk_kind(&self, n: u32) -> Option<super::ChunkKind> {
+        if n == 0 {
+            Some(super::ChunkKind::Units)
+        } else if self.chunk(n).is_some() {
+            Some(super::ChunkKind::Words)
+        } else {
+            self.string_chunk(n).map(|_| super::ChunkKind::Strings)
+        }
+    }
+
     /// Whether the entry at `at` holds no count: released, though its chunk
     /// lives. An arena that counts no entry releases none.
     fn released(&self, at: Address) -> bool {

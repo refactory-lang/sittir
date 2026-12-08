@@ -41,6 +41,14 @@ impl TextRef {
         }
     }
 
+    /// The pool entry this `TextRef` names.
+    #[must_use]
+    pub const fn entry(&self) -> Address {
+        match *self {
+            TextRef::Whole { entry, .. } | TextRef::Slice { entry, .. } => entry,
+        }
+    }
+
     /// The words this `TextRef` takes: 2, 3, or 4 for an extended slice.
     #[must_use]
     pub const fn words(&self) -> u32 {

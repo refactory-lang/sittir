@@ -91,10 +91,11 @@ pub(crate) mod mask {
     pub const NEXT: u32 = 1 << 23;
     pub const REPLACED: u32 = 1 << 24;
     pub const SPANS_AND_STARTS: u32 = 1 << 25;
+    pub const TEXT_REFS: u32 = 1 << 26;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    pub const ALL: u32 = (1 << 26) - 1;
+    pub const ALL: u32 = (1 << 27) - 1;
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -783,6 +784,9 @@ pub struct SideRecord {
     /// and starts, which the read's end writes; none until then
     /// (`SideRecord::fill_spans_and_starts`).
     pub spans_and_starts: Option<Address>,
+    /// The side record of a read's spans and starts: the `TextRef` chunks the
+    /// read wrote into, each of which it holds one count of.
+    pub text_refs: Vec<u32>,
 }
 
 /// The words of one slot entry: word, before, after, separator and the two
@@ -1021,6 +1025,11 @@ impl SideRecord {
             flags |= mask::SPANS_AND_STARTS;
             words(&[at.0]);
         }
+        if !self.text_refs.is_empty() {
+            flags |= mask::TEXT_REFS;
+            words(&[u32::try_from(self.text_refs.len()).map_err(|_| ArenaError::Full)?]);
+            words(&self.text_refs);
+        }
         Ok(flags)
     }
 
@@ -1180,6 +1189,7 @@ impl SideRecord {
                 Field::Spans(spans) => found.spans = Some(spans),
                 Field::Starts(starts) => found.starts = Some(starts),
                 Field::SpansAndStarts(at) => record.spans_and_starts = Some(Address(at)),
+                Field::TextRefs(chunks) => record.text_refs = chunks.to_vec(),
             }
             Ok(())
         })?;
@@ -1419,6 +1429,7 @@ enum Field<'a> {
     Spans(SpansAt),
     Starts(StartsAt),
     SpansAndStarts(u32),
+    TextRefs(&'a [u32]),
 }
 
 /// Hands `visit` each field the mask `flags` names, in the order the side
@@ -1508,6 +1519,13 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
     if has(mask::SPANS_AND_STARTS) {
         let [written] = fields.array()?;
         visit(Field::SpansAndStarts(written))?;
+    }
+    if has(mask::TEXT_REFS) {
+        let [len] = fields.array()?;
+        if len == 0 {
+            return Err(malformed("side record TextRef chunks", len));
+        }
+        visit(Field::TextRefs(fields.take(len)?))?;
     }
     Ok(())
 }
@@ -1766,6 +1784,7 @@ mod tests {
             rows: RowFields::default(),
             replaced: Some(CellWord(0)),
             spans_and_starts: Some(Address(66)),
+            text_refs: vec![4, 9],
         }
     }
 

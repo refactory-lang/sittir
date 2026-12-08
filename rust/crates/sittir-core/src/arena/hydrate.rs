@@ -217,6 +217,9 @@ pub trait HydrateInto: RecordSpace {
     /// holds a count of it.
     fn names_read(&mut self);
 
+    /// The read's entry starts, which its end writes beside its spans.
+    fn keep_starts(&mut self, starts: Option<Vec<u32>>);
+
     /// The record at `at`, which lay inside a unit, is named by no run.
     fn leaves_unwritten(&mut self, at: Address);
 }
@@ -228,6 +231,10 @@ impl HydrateInto for super::ParsedWriter<'_> {
 
     fn names_read(&mut self) {
         super::ParsedWriter::names_read(self);
+    }
+
+    fn keep_starts(&mut self, starts: Option<Vec<u32>>) {
+        super::ParsedWriter::keep_starts(self, starts);
     }
 
     fn leaves_unwritten(&mut self, at: Address) {
@@ -1034,9 +1041,8 @@ impl<'a> Hydration<'a> {
                 if let Some(holder) = holder {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
                 }
-                if let (None, Some(read)) = (parent, self.read) {
-                    let written = SideRecord { spans: self.tree.spans(), starts: self.starts.take().map(sorted), ..SideRecord::default() }.write_in(&mut *self.tree)?;
-                    SideRecord::fill_spans_and_starts(&mut *self.tree, read, written)?;
+                if parent.is_none() && self.read.is_some() {
+                    self.tree.keep_starts(self.starts.take().map(sorted));
                 }
                 for at in 0..run.entries.len() {
                     if let RunEntry::Record { at: record, .. } = run.entries[at] {
