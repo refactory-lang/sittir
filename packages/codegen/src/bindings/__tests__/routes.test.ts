@@ -357,6 +357,16 @@ describe('resolveRoutes', () => {
 		expect(routes.readEntries.get('binary')?.map((e) => e.vocab)).toEqual(['expression.binary.add', 'expression.binary']);
 	});
 
+	it("tries a kind's own claim ahead of a claim on the name it is shown as, which counts as inherited", async () => {
+		const input = await grammar(['(public_name) @pattern.shown', '(shown_kind) @pattern.own'].join('\n'));
+		const model = new Map([...input.model, ['shown_kind', node('shown_kind', [], { shownAs: ['public_name'] })]]);
+		const entries = resolveRoutes({ ...input, model }).readEntries.get('shown_kind') ?? [];
+		expect(entries.map((e) => [e.claimed, e.inherited ?? false])).toEqual([
+			['shown_kind', false],
+			['public_name', true]
+		]);
+	});
+
 	it("tries a predicate claim ahead of the claim whose path names the kind, and every other claim after it", async () => {
 		const routes = resolveRoutes(
 			await grammar(['(binary operator: "+") @expression.add', '(binary) @binary', '((binary left: (expr) @_l) @expression.sum (#eq? @_l "x"))'].join('\n'))

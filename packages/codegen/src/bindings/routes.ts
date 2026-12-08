@@ -54,6 +54,7 @@ export interface ReadEntry {
 	readonly separated?: true;
 	readonly spelled?: true;
 	readonly decided?: true;
+	readonly inherited?: true;
 	readonly splitClone?: string;
 	readonly empty?: true;
 }
@@ -1738,7 +1739,6 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	const slotNamesOf = (kind: string): SlotNames => slotNames.get(kind) ?? new Map<string, string | null>();
 
 	const readEntries = new Map<string, ReadEntry[]>();
-	const inherited = new Set<ReadEntry>();
 	const cloned = new Set<ReadEntry>();
 	for (const [kind, at] of reads)
 		if (!shownNameOnly(input.model, kind))
@@ -1760,9 +1760,9 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 						...(separatedBy(input.model, kind, claim) ? { separated: true as const } : {}),
 						...(spelled ? { spelled: true as const } : {}),
 						...(decided ? { decided: true as const } : {}),
+						...(claimed !== kind ? { inherited: true as const } : {}),
 						...(splitClone === undefined ? {} : { splitClone })
 					};
-					if (form !== claimed) inherited.add(entry);
 					if (form !== claimed && modelNode(input.model, form)?.splitFrom != null) cloned.add(entry);
 					return entry;
 				})
@@ -1770,7 +1770,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 
 	const refined = refinedContainers(input.model, reads, input.bindings.containers);
 	const vocabOf = kindVocabs(input.model, reads, refined);
-	const rank = (e: ReadEntry): number => (inherited.has(e) ? 1 : 0);
+	const rank = (e: ReadEntry): number => (e.inherited === true ? 1 : 0);
 	const order = (kind: string, entries: ReadEntry[]): void => {
 		const named = (e: ReadEntry): number => (boundKindName(e.vocab, isParserHiddenName(kind), input.vocabulary.shortened) === kind ? 0 : 1);
 		const tested = (e: ReadEntry): number => Math.min(specificity(e), PREDICATED);
@@ -1779,7 +1779,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 	for (const [kind, entries] of readEntries) order(kind, entries);
 	const stopped: StoppedRead[] = [];
 	for (const [kind, entries] of readEntries) {
-		const own = entries.filter((entry) => !inherited.has(entry) && unconditional(entry));
+		const own = entries.filter((entry) => entry.inherited !== true && unconditional(entry));
 		const stops = (entry: ReadEntry): boolean => cloned.has(entry) && own.some((o) => !atOrUnder(entry.vocab, o.vocab) && !atOrUnder(o.vocab, entry.vocab));
 		for (const entry of entries.filter(stops)) stopped.push({ kind, vocab: entry.vocab, index: entry.index });
 		readEntries.set(kind, entries.filter((entry) => !stops(entry)));

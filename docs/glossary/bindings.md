@@ -2322,6 +2322,10 @@ The facts a read entry's test is lowered from, selected once for every reader (`
 
 What `testedFactsOf` selects from a read entry: the `pins`, `absent` slots and `separated` mark its test checks, the claim `predicates` and child tests (`children`) it compiles, and the capture comparisons (`compared`) that become its container fact instead.
 
+### `packages/codegen/src/bindings/routes.ts::ReadEntry::inherited`
+
+Set when the entry's claim names another kind than the one it reads (`claimed` is not `kind`): a claim on a kind whose form this is, or on the name this kind is shown as. `resolveRoutes` orders such an entry after the kind's own claims at the same specificity, and does not count it as one of the kind's own unconditional claims that stop a clone's inherited reads. Stamped on the entry when it is made, so the order a lifted kind takes keeps it.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 
 An alias as the vocabulary reader finds it: a type alias in a namespace whose right side is a `V.`-qualified name, such as `type If<G> = V.Statement.If<G>`. `target` is that name as written, `.Any` included.
