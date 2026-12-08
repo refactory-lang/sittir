@@ -93,7 +93,7 @@ The resolver gives original or constructed bytes. It applies no replacement rang
 
 ### Records and spans
 
-A composite record's span is a slice TextRef with the blank kind, `[BLANK | length, source entry, offset]`, held in its side record where `at` (kind, start, end) is today. The side record's `source` word names its read side record (§ The string pool). Its kind is the record header's. A composite of 65,534 bytes or more, a root among them, takes the extended form. A record's read source is the pool entry its span names.
+A composite record's span is a slice TextRef with the blank kind, `[BLANK | length, source entry, offset]`, held in its side record where `at` (kind, start, end) is today. The side record's `read` word names its read side record, whose `source` word names the read's source entry (§ The string pool). Its kind is the record header's. A composite of 65,534 bytes or more, a root among them, takes the extended form. A record's read source is the pool entry its span names.
 
 ### Navigation
 
