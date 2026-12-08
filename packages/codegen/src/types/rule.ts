@@ -16,7 +16,6 @@ import {
 	ALIAS,
 	TOKEN
 } from './rule-types.ts';
-import type { RuleMetadata } from './rule-metadata-brand.ts';
 import type { SpacingAddress } from './spacing.ts';
 
 export type RuleId = string;
@@ -34,7 +33,17 @@ export type SeamOrigin = 'preference' | 'literal-default' | 'word-default' | 'ca
 
 export type LabelProvenance = 'enrich' | 'override';
 
+export interface Placement {
+	readonly ownerKind: string;
+	readonly entry: string;
+	readonly supertype: string;
+}
+
 export type RuleAnnotations = {
+	readonly fieldSource?: 'grammar' | 'override' | 'enriched';
+	readonly symbolSource?: 'grammar' | 'link' | 'group-lift';
+	readonly aliasSource?: 'visible-group';
+	readonly placement?: Placement;
 	readonly variant?: string;
 	readonly variantOf?: string;
 	readonly definedBy?: LabelProvenance;
@@ -60,8 +69,6 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 	readonly inlinedFrom?: string;
 
 	readonly absorbedIds?: readonly RuleId[];
-
-	readonly metadata?: RuleMetadata;
 
 	readonly splicedBody?: boolean;
 

@@ -1,7 +1,6 @@
 import { CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, REPEAT, REPEAT1, SEQ, TOKEN } from '../types/rule-types.ts'; // @rule-type-consts
 import type { FieldRule, Rule } from '../types/rule.ts';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
-import { makeRuleMetadata } from '../dsl/rule-metadata.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { optionalContentOf, withoutBlankMembers } from '../dsl/rule-patterns.ts';
 import { grammarRootNames, pruneOrphanedRules } from '../util/reachable-rules.ts';
@@ -13,7 +12,7 @@ import { predictedKindsOf, type PredictedKinds } from '../dsl/symbol-table.ts';
 
 type EvalRule = Rule<'evaluate'>;
 
-const WRAPPER_FACT_KEYS = ['annotations', 'metadata'] as const;
+const WRAPPER_FACT_KEYS = ['annotations'] as const;
 
 export function peelWrapper(wrapper: EvalRule): EvalRule {
 	const bag = wrapper as unknown as { content?: EvalRule; members?: readonly EvalRule[] };
@@ -81,7 +80,7 @@ function canonicalChoiceRule(rule: EvalRule & { type: typeof CHOICE }): EvalRule
 				type: FIELD,
 				name,
 				content: { type: CHOICE, members: fields.map((f) => f.content) },
-				metadata: makeRuleMetadata({ fieldSource: 'grammar' })
+				annotations: { fieldSource: 'grammar' }
 			}
 		]
 	} as EvalRule);

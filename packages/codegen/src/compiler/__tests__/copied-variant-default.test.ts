@@ -5,6 +5,7 @@ import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { compileGrammar } from '../compile.ts';
 import { AssembledSupertype, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
+import { withoutSourceKeys } from '../../types/runtime-shapes.ts';
 
 const UPSTREAM = {
 	extras: '$.outer, $.other',
@@ -14,7 +15,7 @@ const UPSTREAM = {
 const EDITS = "edits: { _suite: { 0: variant('block', { default: true }), 1: variant('inline') }, outer: { 'body:/(_suite)/(blk as outer_blk)/1': alias('w') } }";
 
 type Arm = { readonly type: string; readonly annotations?: Record<string, unknown>; readonly content?: { readonly annotations?: Record<string, unknown> } };
-const annotationsOf = (arm: Arm): Record<string, unknown> | undefined => (arm.type === 'ALIAS' ? arm.content?.annotations : arm.annotations);
+const annotationsOf = (arm: Arm): Record<string, unknown> | undefined => withoutSourceKeys(arm.type === 'ALIAS' ? arm.content?.annotations : arm.annotations);
 
 describe("a context's copy of a variant-bearing choice keeps its default", () => {
 	it('the copy of the default arm stays the default', async () => {

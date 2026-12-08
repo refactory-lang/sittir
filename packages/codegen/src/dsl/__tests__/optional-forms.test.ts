@@ -7,7 +7,6 @@ import { grammarPackage, stableGrammars, upstreamGrammarEntry } from '../../gram
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { enrich } from '../enrich.ts';
 import { factorSharedOptional } from '../transform/token-forms.ts';
-import { makeRuleMetadata } from '../rule-metadata.ts';
 import { isComplexBody, optionalContentOf } from '../rule-patterns.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
@@ -163,7 +162,7 @@ describe('shared optionals factor to a fixed point in the three forms', () => {
 	}, 60_000);
 
 	it.each([0, 1] as const)('keeps the metadata of an inner optional, as the canonical fold does, as form %s', (form) => {
-		const inner = { ...writtenAs(choice(sym('id'), blank), form), metadata: makeRuleMetadata({ fieldSource: 'grammar' }) } as Node;
+		const inner = { ...writtenAs(choice(sym('id'), blank), form), annotations: { fieldSource: 'grammar' } } as Node;
 		const outer = writtenAs(choice(inner, blank), form);
 		expect(canonicalRuleTree(factorSharedOptional(outer as never) as never)).toEqual(canonicalRuleTree(outer as never));
 	});

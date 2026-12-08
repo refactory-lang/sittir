@@ -13,7 +13,7 @@
           "name": "definition"
         }
       },
-      "metadata": {
+      "annotations": {
         "fieldSource": "enriched"
       }
     },
@@ -95,10 +95,8 @@
           "content": {
             "type": "SYMBOL",
             "name": "group_expression_arm",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "arm",
               "variantOf": "_group_expression"
             }
@@ -131,10 +129,8 @@
           "content": {
             "type": "SYMBOL",
             "name": "named_node_expression_arm",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "arm",
               "variantOf": "_named_node_expression"
             }
@@ -258,7 +254,7 @@
                 "type": "SYMBOL",
                 "name": "string_content"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -353,7 +349,7 @@
           ]
         }
       },
-      "metadata": {
+      "annotations": {
         "fieldSource": "enriched"
       }
     },
@@ -394,7 +390,7 @@
               "name": "definition"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -410,12 +406,12 @@
             "content": {
               "type": "SYMBOL",
               "name": "_list_element",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -433,7 +429,7 @@
           "content": {
             "type": "SYMBOL",
             "name": "grouping_group",
-            "metadata": {
+            "annotations": {
               "symbolSource": "group-lift"
             }
           }
@@ -450,12 +446,12 @@
             "content": {
               "type": "SYMBOL",
               "name": "_list_element",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -509,12 +505,12 @@
             "content": {
               "type": "SYMBOL",
               "name": "_list_element",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -548,12 +544,12 @@
             "content": {
               "type": "SYMBOL",
               "name": "_list_element",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -611,7 +607,7 @@
             "type": "SYMBOL",
             "name": "definition"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -631,7 +627,7 @@
             "type": "SYMBOL",
             "name": "identifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -666,7 +662,7 @@
                     }
                   ]
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -762,10 +758,8 @@
         {
           "type": "SYMBOL",
           "name": "list_element_quantifier",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "quantifier",
             "variantOf": "_list_element"
           }
@@ -785,7 +779,7 @@
               "type": "SYMBOL",
               "name": "_group_expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -800,7 +794,7 @@
               "type": "SYMBOL",
               "name": "_group_expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -823,7 +817,7 @@
               "type": "SYMBOL",
               "name": "_named_node_expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -838,7 +832,7 @@
               "type": "SYMBOL",
               "name": "_named_node_expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -1014,10 +1008,8 @@
             {
               "type": "SYMBOL",
               "name": "named_node_group",
-              "metadata": {
-                "symbolSource": "group-lift"
-              },
               "annotations": {
+                "symbolSource": "group-lift",
                 "variant": "group",
                 "variantOf": "named_node"
               }
@@ -1039,12 +1031,12 @@
             "content": {
               "type": "SYMBOL",
               "name": "_list_element",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -1116,10 +1108,8 @@
             {
               "type": "SYMBOL",
               "name": "named_node_group",
-              "metadata": {
-                "symbolSource": "group-lift"
-              },
               "annotations": {
+                "symbolSource": "group-lift",
                 "variant": "group",
                 "variantOf": "named_node"
               }
@@ -1141,12 +1131,12 @@
             "content": {
               "type": "SYMBOL",
               "name": "_list_element",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -1185,10 +1175,8 @@
               "name": "_named_node_expression"
             }
           },
-          "metadata": {
-            "fieldSource": "enriched"
-          },
           "annotations": {
+            "fieldSource": "enriched",
             "variantOf": "named_node_group"
           }
         }
@@ -1230,7 +1218,7 @@
                   "name": "_named_node_expression"
                 }
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -1244,7 +1232,7 @@
                     "type": "SYMBOL",
                     "name": "_named_node_expression"
                   },
-                  "metadata": {
+                  "annotations": {
                     "fieldSource": "override"
                   }
                 },

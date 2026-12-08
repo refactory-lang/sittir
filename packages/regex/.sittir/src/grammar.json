@@ -68,7 +68,7 @@
           }
         ]
       },
-      "metadata": {
+      "annotations": {
         "fieldSource": "enriched"
       }
     },
@@ -77,10 +77,8 @@
       "content": {
         "type": "SYMBOL",
         "name": "term_group",
-        "metadata": {
-          "symbolSource": "group-lift"
-        },
         "annotations": {
+          "symbolSource": "group-lift",
           "variant": "group",
           "variantOf": "term"
         }
@@ -121,7 +119,7 @@
           },
           "named": true,
           "value": "lookahead_assertion",
-          "metadata": {
+          "annotations": {
             "aliasSource": "visible-group"
           }
         },
@@ -137,7 +135,7 @@
           },
           "named": true,
           "value": "lookbehind_assertion",
-          "metadata": {
+          "annotations": {
             "aliasSource": "visible-group"
           }
         }
@@ -263,7 +261,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -277,7 +275,7 @@
               "name": "_class_atom"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -301,7 +299,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -325,7 +323,7 @@
             "type": "SYMBOL",
             "name": "posix_class_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -374,7 +372,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -411,7 +409,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -490,7 +488,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -529,7 +527,7 @@
             "type": "SYMBOL",
             "name": "group_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -544,7 +542,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -568,7 +566,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -705,10 +703,8 @@
                 {
                   "type": "SYMBOL",
                   "name": "count_quantifier_arm",
-                  "metadata": {
-                    "symbolSource": "group-lift"
-                  },
                   "annotations": {
+                    "symbolSource": "group-lift",
                     "variant": "arm",
                     "variantOf": "count_quantifier"
                   }
@@ -774,7 +770,7 @@
             "type": "SYMBOL",
             "name": "group_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -798,7 +794,7 @@
             "type": "SYMBOL",
             "name": "group_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -825,10 +821,8 @@
         {
           "type": "SYMBOL",
           "name": "character_class_escape_arm",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "arm",
             "variantOf": "character_class_escape"
           }
@@ -871,7 +865,7 @@
             {
               "type": "SYMBOL",
               "name": "unicode_property_value_expression_group",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -989,7 +983,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -1182,7 +1176,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -1228,7 +1222,7 @@
             {
               "type": "SYMBOL",
               "name": "count_quantifier_group",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -1260,7 +1254,7 @@
             "type": "SYMBOL",
             "name": "unicode_property_value_expression"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -1377,7 +1371,7 @@
             "type": "SYMBOL",
             "name": "flags"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -1387,7 +1381,7 @@
             {
               "type": "SYMBOL",
               "name": "_inline_flags_group_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -1422,7 +1416,7 @@
                 "type": "SYMBOL",
                 "name": "flags"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -1437,7 +1431,7 @@
                 "type": "SYMBOL",
                 "name": "flags"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             }
@@ -1452,7 +1446,7 @@
             {
               "type": "SYMBOL",
               "name": "_inline_flags_group_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -1491,7 +1485,7 @@
                 "type": "SYMBOL",
                 "name": "flags"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             }
@@ -1506,7 +1500,7 @@
             {
               "type": "SYMBOL",
               "name": "_inline_flags_group_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },

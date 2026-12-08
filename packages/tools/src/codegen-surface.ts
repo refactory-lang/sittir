@@ -69,7 +69,7 @@ const MODULES = {
 	preferencePath: '../../codegen/src/dsl/primitives/preference-path.ts',
 	optionsBlock: '../../codegen/src/dsl/wire/options-block.ts',
 	kindDiscriminant: '../../codegen/src/emitters/kind-discriminant.ts',
-	ruleMetadata: '../../codegen/src/dsl/rule-metadata.ts',
+	annotations: '../../codegen/src/dsl/annotations.ts',
 	rulePatterns: '../../codegen/src/dsl/rule-patterns.ts',
 	types: '../../codegen/src/emitters/types.ts',
 	templates: '../../codegen/src/emitters/templates.ts',
@@ -130,7 +130,7 @@ export interface CodegenSurface {
 	preferencePath: typeof import('../../codegen/src/dsl/primitives/preference-path.ts');
 	optionsBlock: typeof import('../../codegen/src/dsl/wire/options-block.ts');
 	kindDiscriminant: typeof import('../../codegen/src/emitters/kind-discriminant.ts');
-	ruleMetadata: typeof import('../../codegen/src/dsl/rule-metadata.ts');
+	annotations: typeof import('../../codegen/src/dsl/annotations.ts');
 	rulePatterns: typeof import('../../codegen/src/dsl/rule-patterns.ts');
 	types: typeof import('../../codegen/src/emitters/types.ts');
 	templates: typeof import('../../codegen/src/emitters/templates.ts');

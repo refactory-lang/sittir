@@ -1,4 +1,5 @@
 import { CHOICE } from '../types/rule-types.ts'; // @rule-type-consts
+import { withoutSourceKeys } from '../types/runtime-shapes.ts';
 import type { AnyRule, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
@@ -98,7 +99,8 @@ export function structuralKey(rule: AnyRule): string {
 }
 
 export function withKindFacts<R extends AnyRule>(result: R, source: AnyRule): R {
-	const { hidden, inlinedFrom, annotations } = source;
+	const { hidden, inlinedFrom } = source;
+	const annotations = withoutSourceKeys(source.annotations);
 	const patch: { hidden?: boolean; inlinedFrom?: string; annotations?: RuleAnnotations } = {};
 	if (hidden !== undefined && result.hidden !== hidden) patch.hidden = hidden;
 	if (inlinedFrom !== undefined && result.inlinedFrom === undefined) patch.inlinedFrom = inlinedFrom;

@@ -12,12 +12,12 @@ describe('canonicalizeRuleLiterals — a literal rewritten into its kind symbol'
 		expect(out).toMatchObject({ type: SYMBOL, name: 'semi', literal: ';', annotations: { default: true } });
 	});
 
-	it('adds no annotations key when the literal had none', () => {
+	it('adds only the link stamp when the literal had no annotations', () => {
 		const rule: Rule<'link'> = { type: STRING, value: ';' };
 		const entries = [{ kind: 'semi', id: 7, anon: true, symbolName: ';', literalText: ';' }];
 		const misses = { symbols: new Set<string>(), literals: new Set<string>(), aliasTargets: new Set<string>() };
 		const out = canonicalizeRuleLiterals(rule, entries, true, misses) as { annotations?: unknown };
-		expect(out.annotations).toBeUndefined();
+		expect(out.annotations).toEqual({ symbolSource: 'link' });
 	});
 
 	it('leaves a literal inside a token as text, even under a field', () => {

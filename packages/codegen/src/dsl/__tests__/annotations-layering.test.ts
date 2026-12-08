@@ -1,50 +1,7 @@
-/**
- * dsl/__tests__/rule-metadata-layering.test.ts — enforcement gate for
- * `dsl/rule-metadata.ts`'s import-layering contract (debt PR-P1, item 5).
- *
- * Mechanism chosen: a vitest test that walks `packages/codegen/src` and
- * `packages/tools/src` for import specifiers naming `readRuleMetadata` /
- * `RuleMetadataShape` (the RESTRICTED real-shape READ accessors —
- * `makeRuleMetadata`, the write seam, is deliberately unrestricted; see
- * `dsl/rule-metadata.ts`'s module header for the two-seam rationale, mirrored
- * from `compiler/opaque-facts.ts`'s existing `opaqueFacts`/`readFacts` split)
- * and asserts every importing file is either (a) under a sanctioned
- * directory (`dsl/enrich.ts`, `dsl/wire/`, `dsl/transform/` — wire's
- * transform machinery — or a `packages/tools/src/validate*`/probe/discover
- * diagnostics module), (b) a `*.test.ts` file (tests are legitimate
- * diagnostics-adjacent readers — e.g. asserting Link/enrich blind-carries the
- * bag unchanged), or (c) explicitly allowlisted below with a comment tying it
- * to a tracked follow-up.
- *
- * WHY THIS MECHANISM (not an ast-grep rule or a shell script):
- *   - No prior ast-grep / dependency-direction test exists in this repo to
- *     extend (checked `.claude/hooks/`, `scripts/`, and every
- *     `packages/codegen/src/**\/__tests__/*.test.ts` for "layering" /
- *     "boundary" / "dependency-direction" precedent — none found; the
- *     closest analogue, `scripts/assert-scope-boundaries.sh`, is a
- *     rust-crate-scope bash gate, a different domain).
- *   - A vitest test runs in the same gate developers already run
- *     (`pnpm vitest`) and fails loudly with a stack trace pointing at the
- *     violating file — cheaper to author and maintain than a new ast-grep
- *     rule + wiring it into CI, and this repo already has ONE test-level
- *     opacity-enforcement precedent to mirror almost verbatim:
- *     `compiler/__tests__/opaque-facts.test.ts` (the `@ts-expect-error`
- *     round-trip pattern, reused below for `RuleMetadata` itself).
- *   - Pure Node `fs` walk + regex (no `rg` subprocess): no test in this repo
- *     shells out to `rg` at test time (checked), and a subprocess dependency
- *     would make the gate flaky in sandboxes without `rg` on PATH.
- *
- * Two checks:
- *   1. Import-scope scan (this file, below) — the mechanical item-5 ask.
- *   2. `RuleMetadata` opacity — a `@ts-expect-error` compile-time proof that
- *      the brand exposes no readable property (mirrors opaque-facts.test.ts).
- */
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeRuleMetadata, readRuleMetadata, type RuleMetadataShape } from '../rule-metadata.ts';
-import type { RuleMetadata } from '../../types/rule-metadata-brand.ts';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CODEGEN_SRC = join(HERE, '..', '..'); // packages/codegen/src
@@ -52,9 +9,9 @@ const TOOLS_SRC = join(HERE, '..', '..', '..', '..', 'tools', 'src'); // package
 
 // Restricted real-shape identifiers. `makeRuleMetadata` (write) is NOT
 // listed — it is the unrestricted construct seam (see module header).
-const RESTRICTED_NAMES = [...readFileSync(join(CODEGEN_SRC, 'dsl', 'rule-metadata.ts'), 'utf8').matchAll(/^export (?:async )?(?:function|const|interface|type|class) (\w+)/gm)]
+const RESTRICTED_NAMES = [...readFileSync(join(CODEGEN_SRC, 'dsl', 'annotations.ts'), 'utf8').matchAll(/^export (?:async )?(?:function|const|interface|type|class) (\w+)/gm)]
 	.map((match) => match[1]!)
-	.filter((name) => name !== 'makeRuleMetadata' && !name.startsWith('with'));
+	.filter((name) => name !== 'mergeAnnotations' && !name.startsWith('with'));
 
 /** Directories/files (relative to `packages/codegen/src`) sanctioned to
  *  import the restricted real-shape accessors: enrich, wire (incl. transform
@@ -104,7 +61,7 @@ function importsRestrictedNames(source: string): string[] {
 	// identifier. Deliberately simple (no full TS parse) — precise enough
 	// for a closed, small identifier set, and greppable by a human auditing
 	// a failure.
-	const importLineRe = /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"][^'"]*rule-metadata\.ts['"]/g;
+	const importLineRe = /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"][^'"]*annotations\.ts['"]/g;
 	const hits: string[] = [];
 	let m: RegExpExecArray | null;
 	while ((m = importLineRe.exec(source)) !== null) {
@@ -116,8 +73,8 @@ function importsRestrictedNames(source: string): string[] {
 	return hits;
 }
 
-describe('dsl/rule-metadata.ts layering gate (debt PR-P1, item 5)', () => {
-	it('restricted real-shape accessors (readRuleMetadata, RuleMetadataShape) are imported ONLY from sanctioned dirs, tests, or the explicit allowlist', () => {
+describe('dsl/annotations.ts layering gate', () => {
+	it('every reader of the rule bag is imported ONLY from sanctioned dirs, tests, or the explicit allowlist', () => {
 		const files: string[] = [];
 		walk(CODEGEN_SRC, files);
 		try {
@@ -140,7 +97,7 @@ describe('dsl/rule-metadata.ts layering gate (debt PR-P1, item 5)', () => {
 
 			// The module's own definition file is exempt (it doesn't import
 			// itself, but guard anyway for robustness).
-			if (relPath === 'dsl/rule-metadata.ts') continue;
+			if (relPath === 'dsl/annotations.ts') continue;
 			// Test files are legitimate diagnostics-adjacent readers.
 			if (relPath.endsWith('.test.ts') || relPath.endsWith('.test-d.ts')) continue;
 
@@ -157,17 +114,4 @@ describe('dsl/rule-metadata.ts layering gate (debt PR-P1, item 5)', () => {
 		expect(violations).toEqual([]);
 	});
 
-	it('RuleMetadata is genuinely opaque — no readable property without the dsl accessor', () => {
-		const meta: RuleMetadata = makeRuleMetadata({ fieldSource: 'grammar' });
-		// @ts-expect-error — RuleMetadata exposes no readable keys; the ONLY
-		// way to read a fact is `readRuleMetadata`. If this line ever stops
-		// erroring, the brand has been weakened and decision 3 (opaque
-		// metadata) is no longer type-enforced. Mirrors
-		// compiler/__tests__/opaque-facts.test.ts's identical proof for
-		// `OpaqueFacts`.
-		const leak = meta.fieldSource;
-		void leak;
-		const shape: RuleMetadataShape | undefined = readRuleMetadata(meta);
-		expect(shape?.fieldSource).toBe('grammar');
-	});
 });

@@ -15,7 +15,7 @@ import {
 	unwrapPrec,
 	type GrammarRecord
 } from '../rule-patterns.ts';
-import { withPlacement } from '../rule-metadata.ts';
+import { withOwnAnnotations } from '../annotations.ts';
 import { applyPathInRules, ApplyPathSkip, blankSiteSkip, parsePath } from '../transform/transform-path.ts';
 import { applyCopy, applyEntry, VerbRefusal, type VerbCtx } from './copy.ts';
 import type { LeadMatch, LeadWithin, NarrowingOrigin } from './effects.ts';
@@ -211,7 +211,7 @@ function stampedPlacement(rule: unknown, label: { readonly ownerKind: string; re
 	}
 	if (!isRecord(rule)) return rule;
 	if (rule.type === 'STRING' || rule.type === 'ALIAS') {
-		return { ...rule, metadata: withPlacement(rule.metadata, { ownerKind: label.ownerKind, entry: label.name, supertype: label.supertype }) };
+		return withOwnAnnotations(rule, { placement: { ownerKind: label.ownerKind, entry: label.name, supertype: label.supertype } });
 	}
 	if (rule.type === 'CHOICE') {
 		const members = stampedPlacement(rule.members, label);

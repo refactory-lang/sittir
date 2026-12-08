@@ -11,7 +11,7 @@ import type { RawGrammar } from '../../compiler/types.ts';
 import { stampLabelProvenance, variantChildrenOf } from '../../compiler/variant-structural.ts';
 import { armFactsOf } from '../../compiler/model/node-map.ts';
 import type { Rule, RuleAnnotations } from '../../types/rule.ts';
-import type { RuntimeRule } from '../../types/runtime-shapes.ts';
+import { withoutSourceKeys, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 type Arm = { readonly type?: string; readonly annotations?: RuleAnnotations; readonly content?: Arm; readonly members?: readonly Arm[] };
@@ -22,7 +22,7 @@ function enriched(rules: Record<string, Rule<'evaluate'>>) {
 }
 
 const choiceOf = (rule: unknown): Members => (rule as { members: unknown[] }).members[1] as Members;
-const labelOf = (arm: Arm): RuleAnnotations | undefined => arm.annotations ?? arm.content?.annotations;
+const labelOf = (arm: Arm): RuleAnnotations | undefined => withoutSourceKeys(arm.annotations ?? arm.content?.annotations);
 const variantLabel = (annotations: RuleAnnotations | undefined): Pick<RuleAnnotations, 'variant' | 'variantOf'> | undefined =>
 	annotations?.variantOf === undefined
 		? undefined

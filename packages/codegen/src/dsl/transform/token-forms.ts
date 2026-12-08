@@ -1,4 +1,4 @@
-import { isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
+import { isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType, withoutSourceKeys, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
 import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices } from '../annotations.ts';
 import { droppedEmptyChoices, isBlank, isBlankArm, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
@@ -180,7 +180,7 @@ function factorChoiceRoot(rule: RuntimeRule, erased: string[]): RuntimeRule {
 
 export const canonicalRuleText = (rule: RuntimeRule): string =>
 	JSON.stringify(rule, (key, value: unknown) =>
-		key === 'id' || key === 'metadata' ? undefined : key === 'annotations' ? withoutEmptyChoices(value as RuleAnnotations | undefined) : value
+		key === 'id' ? undefined : key === 'annotations' ? withoutEmptyChoices(withoutSourceKeys(value as RuleAnnotations | undefined)) : value
 	);
 
 const underWrapper = (fielded: SitePaths): SitePaths => fielded.flatMap((site) => (site[0] === 0 ? [site.slice(1)] : []));

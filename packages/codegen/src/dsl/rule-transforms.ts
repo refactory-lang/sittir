@@ -11,12 +11,11 @@ import {
 	SYMBOL,
 	TOKEN
 } from '../types/rule-types.ts'; // @rule-type-consts
-import { isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
+import { isPrecWrapperType, isTokenWrapperType, withoutSourceKeys, type RuntimeRule } from '../types/runtime-shapes.ts';
 import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
-import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices } from './annotations.ts';
+import { emptyChoicesAt, emptyChoicesWithin, isVisibleGroupAlias, withEmptyChoices, withoutEmptyChoices } from './annotations.ts';
 import { absorbIds, withId } from './rule-attrs.ts';
-import { isVisibleGroupAlias } from './rule-metadata.ts';
 import { unwrapPrec, choiceArmsOf, isInlineTokenBody, isParserHiddenName, isTerminalRootRule, rulesEqual, terminalContentOf, type SymbolSource } from './rule-patterns.ts';
 
 export type LeafMultiplicity = 'optional' | 'single' | 'array' | 'nonEmptyArray' | undefined;
@@ -93,7 +92,7 @@ export function isLiteralOnlyRule(rule: AnyRule): boolean {
 
 export function tokenBodyKey(rule: AnyRule): string {
 	return JSON.stringify(rule, (key, value: unknown) =>
-		key === 'annotations' || key === 'metadata' || key === 'id' || key === 'hidden' ? undefined : value
+		key === 'annotations' || key === 'id' || key === 'hidden' ? undefined : value
 	);
 }
 
@@ -217,7 +216,7 @@ export function mintInlineTextTokens<R extends AnyRule>(rules: Record<string, R>
 				const name = nameOf.get(key)!;
 				holds = true;
 				const { annotations } = site as R & { annotations?: RuleAnnotations };
-				const kept = withoutEmptyChoices(annotations);
+				const kept = withoutEmptyChoices(withoutSourceKeys(annotations));
 				const reference = kept === undefined ? ctx.symbol(name) : ({ ...ctx.symbol(name), annotations: kept } as R);
 				const spelled = site === bodySites.get(name) ? [] : emptyChoicesWithin(selected.get(key) ?? bodyOf(site));
 				return withEmptyChoices(reference, [...emptyChoicesAt(site), ...spelled]);

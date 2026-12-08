@@ -218,7 +218,7 @@ describe('effectsForOwners', () => {
 	});
 
 	it("gives a lifted group's field effect to the group's own rule and to the rule that lifts it, and binds a selector on the group by it", () => {
-		const lifted = { ...sym('subscripts'), metadata: { symbolSource: 'group-lift' } };
+		const lifted = { ...sym('subscripts'), annotations: { symbolSource: 'group-lift' } };
 		const grammar = { rules: { subscript: seq(field('object', sym('x')), lifted), subscripts: seq(field('elements', sym('x'))), x: sym('y') }, supertypes: [] };
 		const effects = [{ kind: 'segment', owner: 'subscripts', from: 'subscript:', to: 'elements:' }] as const;
 		expect(effectsForOwners(grammar, effects)).toEqual([

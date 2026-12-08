@@ -32,7 +32,7 @@ import type {
 	SymbolRule,
 	StringRule
 } from '../types/rule.ts';
-import { isPrecWrapper } from '../types/runtime-shapes.ts';
+import { annotationsWithoutSources, isPrecWrapper, withoutSourceKeys } from '../types/runtime-shapes.ts';
 import { aliasTargetOf, storageNameOf } from '../types/rule.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import {
@@ -47,7 +47,6 @@ import {
 	isOptional,
 	isField
 } from '../types/rule.ts';
-import { makeRuleMetadata } from '../dsl/rule-metadata.ts';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
@@ -540,9 +539,8 @@ export function canonicalizeRuleLiterals(
 								literal: rule.value,
 								inline: isParserHiddenKind(entry.kind, kindEntries),
 								kindId: parsedAs?.id ?? storageKindIdOf(entry),
-								metadata: makeRuleMetadata({ symbolSource: 'link' }),
-								...(rule.aliasedTo === undefined ? {} : { aliasedTo: rule.aliasedTo }),
-								...(rule.annotations === undefined ? {} : { annotations: rule.annotations })
+								annotations: { ...rule.annotations, symbolSource: 'link' },
+								...(rule.aliasedTo === undefined ? {} : { aliasedTo: rule.aliasedTo })
 							} satisfies SymbolRule<'link'>,
 							rule.id
 						),
@@ -840,7 +838,8 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 		if (rule.type === ALIAS && rule.named && rule.content.type === SYMBOL) {
 			const content = rule.content.name;
 			if (targets.has(rename(content)) && rule.value === rename(content)) {
-				const annotations = rule.annotations === undefined ? rule.content.annotations : { ...rule.content.annotations, ...rule.annotations };
+				const own = annotationsWithoutSources(rule.annotations);
+				const annotations = own === undefined ? rule.content.annotations : { ...rule.content.annotations, ...own };
 				return { ...rule.content, name: rename(content), ...(annotations === undefined ? {} : { annotations }) };
 			}
 		}
@@ -984,7 +983,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			return undefined;
 		}
 		relaxes = true;
-		return { type: SYMBOL, name: raw.word, inline: false, relaxedKeywords: [literal], ...(rule.metadata === undefined ? {} : { metadata: rule.metadata }) } as SymbolRule<'evaluate'>;
+		return { type: SYMBOL, name: raw.word, inline: false, relaxedKeywords: [literal] } as SymbolRule<'evaluate'>;
 	};
 	const dedupeWordArms = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== CHOICE) return rule;
@@ -999,7 +998,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		}
 		const kept = new Map<string, Rule<'evaluate'>>();
 		for (const [key, arms] of armsByKey) {
-			kept.set(key, arms.find((arm) => arm.annotations?.variant === raw.word) ?? arms.find((arm) => arm.annotations !== undefined) ?? arms[0]!);
+			kept.set(key, arms.find((arm) => arm.annotations?.variant === raw.word) ?? arms.find((arm) => annotationsWithoutSources(arm.annotations) !== undefined) ?? arms[0]!);
 		}
 		const members = rule.members.flatMap((member) => {
 			const key = wordArmKey(member);
@@ -1048,8 +1047,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 	const toWord = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== SYMBOL || !dissolved.has(rule.name)) return rule;
 		const body = rules[rule.name]!;
-		const metadata = rule.metadata ?? body.metadata;
-		return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false, ...(metadata === undefined ? {} : { metadata }) }, [rule, body]);
+		return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false }, [rule, body]);
 	};
 	const kept: Record<string, Rule<'evaluate'>> = {};
 	for (const [name, rule] of Object.entries(rules)) {
@@ -1131,7 +1129,7 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): void {
 		if (body === undefined) return r;
 		const { hidden: _sourceKindHidden, ...spliced } = body;
 		const annotations =
-			r.annotations === undefined ? spliced.annotations : { ...spliced.annotations, ...r.annotations };
+			annotationsWithoutSources(r.annotations) === undefined ? spliced.annotations : { ...spliced.annotations, ...withoutSourceKeys(r.annotations) };
 		return rebaseRuleIds(
 			{ ...spliced, inlinedFrom: r.name, ...(annotations === undefined ? {} : { annotations }) } as Rule<'link'>,
 			r.id ?? body.id
@@ -1269,7 +1267,7 @@ function mintDisplayUnionRules(
 					literal: member.storage,
 					inline: isParserHiddenKind(literalEntry.kind, kindEntries),
 					kindId: storageKindIdOf(literalEntry),
-					metadata: makeRuleMetadata({ symbolSource: 'link' })
+					annotations: { symbolSource: 'link' }
 				} as SymbolRule<'link'>,
 				literalEntry
 			);
@@ -2029,7 +2027,7 @@ function collectSubtypeRefs(rule: Rule<'link'>, ctx: LinkCtx): SymbolRule<'link'
 				if (current.content.type === SYMBOL) {
 					const storageName = current.content.name;
 					const parseName = typeof current.value === 'string' && current.value.length > 0 ? current.value : undefined;
-					const annotations = current.annotations ?? current.content.annotations;
+					const annotations = annotationsWithoutSources(current.annotations) ?? current.content.annotations;
 					subtypes.push({
 						type: SYMBOL,
 						name: storageName,
@@ -2443,7 +2441,7 @@ function liftRule(
 	synName: string,
 	_discriminator: string
 ): { liftedBody: Rule<'link'>; replacement: Rule<'link'> } {
-	const synSym = { ...sym(synName), metadata: makeRuleMetadata({ symbolSource: 'group-lift' }) };
+	const synSym = { ...sym(synName), annotations: { symbolSource: 'group-lift' as const } };
 	switch (target.type) {
 		case OPTIONAL:
 			return {

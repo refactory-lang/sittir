@@ -1,6 +1,7 @@
 import { isRuleNode, positionsWithin } from '../compiler/diagnostics/rule-positions.ts';
 import { isEmptyChoice } from './rule-patterns.ts';
-import type { RuleAnnotations } from '../types/rule.ts';
+import type { Placement, RuleAnnotations } from '../types/rule.ts';
+import { ALIAS, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 
 export function withAnnotations<R>(rule: R, extra: RuleAnnotations): R {
 	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotations };
@@ -73,4 +74,42 @@ export function withEmptyChoices<T>(rule: T, records: readonly string[]): T {
 
 export function withHoistedAnnotation<T>(rule: T): T {
 	return withAnnotations(rule, { hoisted: true });
+}
+
+export function readAnnotations(rule: unknown): RuleAnnotations | undefined {
+	return (rule as { readonly annotations?: RuleAnnotations } | null | undefined)?.annotations;
+}
+
+export function mergeAnnotations(a: RuleAnnotations | undefined, b: RuleAnnotations | undefined): RuleAnnotations | undefined {
+	return a === undefined ? b : b === undefined ? a : { ...a, ...b };
+}
+
+export function withOwnAnnotations<R extends object>(rule: R, extra: RuleAnnotations): R {
+	return { ...rule, annotations: { ...(rule as { annotations?: RuleAnnotations }).annotations, ...extra } };
+}
+
+export function placementOf(rule: unknown): Placement | undefined {
+	return readAnnotations(rule)?.placement;
+}
+
+export function isVisibleGroupAlias(rule: unknown): boolean {
+	return (rule as { readonly type?: unknown } | null | undefined)?.type === ALIAS && readAnnotations(rule)?.aliasSource === 'visible-group';
+}
+
+export function isGroupLiftReference(rule: unknown): boolean {
+	const annotations = readAnnotations(rule);
+	return (rule as { readonly type?: unknown } | null | undefined)?.type === SYMBOL && annotations?.symbolSource === 'group-lift' && annotations.variant === undefined;
+}
+
+export function groupLiftNames(rules: Readonly<Record<string, unknown>>): ReadonlySet<string> {
+	const names = new Set<string>();
+	const visit = (rule: unknown): void => {
+		if (Array.isArray(rule)) return rule.forEach(visit);
+		if (typeof rule !== 'object' || rule === null) return;
+		const name = (rule as { readonly name?: unknown }).name;
+		if (isGroupLiftReference(rule) && typeof name === 'string') names.add(name);
+		Object.values(rule).forEach(visit);
+	};
+	Object.values(rules).forEach(visit);
+	return names;
 }

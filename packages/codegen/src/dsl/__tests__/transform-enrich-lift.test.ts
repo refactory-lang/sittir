@@ -22,7 +22,7 @@ describe('resolvePatch — ALIAS + enrich-lift', () => {
 			const g = globalThis as any;
 			const aliasMember = {
 				type: 'ALIAS',
-				content: { type: 'SYMBOL', name: '_lift1', metadata: { symbolSource: 'group-lift' } },
+				content: { type: 'SYMBOL', name: '_lift1', annotations: { symbolSource: 'group-lift' } },
 				named: true,
 				value: '_lift1'
 			};
@@ -42,7 +42,7 @@ describe('resolvePatch — ALIAS + enrich-lift', () => {
 		const block = { type: 'TOKEN', content: { type: 'SEQ', members: [{ type: 'STRING', value: '/*' }, { type: 'STRING', value: '*/' }] } } as any;
 		const bodies: Record<string, any> = { comment_arm1: line, comment_arm2: block };
 		const { result: patched, ctx } = withWireContext('comment', () => {
-			const lift = (name: string) => ({ type: 'SYMBOL', name, metadata: { symbolSource: 'group-lift' } });
+			const lift = (name: string) => ({ type: 'SYMBOL', name, annotations: { symbolSource: 'group-lift' } });
 			const original = { type: 'CHOICE', members: [lift('comment_arm1'), lift('comment_arm2')] } as any;
 			return transform(original, { 0: variant('line'), 1: variant('block') }) as any;
 		}, { grammar: { rules: bodies } });
@@ -55,7 +55,7 @@ describe('resolvePatch — ALIAS + enrich-lift', () => {
 	it("records a field edit inside a lifted group under the group, the rule that holds the field", () => {
 		const body = { type: 'SEQ', members: [{ type: 'FIELD', name: 'subscript', content: { type: 'SYMBOL', name: 'X' } }] } as any;
 		const { ctx } = withWireContext('subscript', () => {
-			const original = { type: 'SEQ', members: [{ type: 'STRING', value: '[' }, { type: 'SYMBOL', name: 'subscripts', metadata: { symbolSource: 'group-lift' } }] } as any;
+			const original = { type: 'SEQ', members: [{ type: 'STRING', value: '[' }, { type: 'SYMBOL', name: 'subscripts', annotations: { symbolSource: 'group-lift' } }] } as any;
 			return transform(original, { '1/0': field('elements') } as any) as any;
 		}, { grammar: { rules: { subscripts: body } } });
 		expect(ctx.bindingEffects).toContainEqual({ kind: 'segment', owner: 'subscripts', from: 'subscript:', to: 'elements:' });
@@ -78,7 +78,7 @@ describe('resolvePatch — ALIAS + enrich-lift', () => {
 	it('alias() over a field enrich inferred aliases the symbol in place, dropping the field and minting nothing', () => {
 		const { result: patched, ctx } = withWireContext('extends_clause', () => {
 			const g = globalThis as any;
-			const inferred = { type: 'FIELD', name: 'extends_clause_single', content: { type: 'SYMBOL', name: '_extends_clause_single' }, metadata: { fieldSource: 'enriched' } };
+			const inferred = { type: 'FIELD', name: 'extends_clause_single', content: { type: 'SYMBOL', name: '_extends_clause_single' }, annotations: { fieldSource: 'enriched' } };
 			return transform(g.seq({ type: 'STRING', value: 'extends' }, inferred), { 1: alias('extends_clause_single') } as any) as any;
 		});
 

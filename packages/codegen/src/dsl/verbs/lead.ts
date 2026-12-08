@@ -2,7 +2,6 @@ import type { AnyRule, Rule } from '../../types/rule.ts';
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
 import { withHoistedAnnotation } from '../annotations.ts';
 import { collapseSingletonMintOrdinals, visibleGroupSynthName } from '../automatic-groups.ts';
-import { makeRuleMetadata } from '../rule-metadata.ts';
 import {
 	aliasOf,
 	countSymbols,
@@ -57,7 +56,7 @@ export function applyLead(lead: Lead, ctx: VerbCtx): void {
 	const restBody = { type: 'SEQ', members: [shape.separatorRule, shape.trailing === undefined ? held[0] : optional(held[0])] } as Rule;
 	const groupName = visibleGroupSynthName(restBody, `${list}_${field}`, groupContextOf(ctx, symbols), { grp: 0, arm: 0 });
 	if (groupName === null) throw new VerbRefusal('edit-entry-invalid', 'the receiver rest group could not be named');
-	const groupRef = { type: 'SYMBOL', name: groupName, metadata: makeRuleMetadata({ symbolSource: 'group-lift' }) };
+	const groupRef = { type: 'SYMBOL', name: groupName, annotations: { symbolSource: 'group-lift' as const } };
 	const body = { type: 'SEQ', members: [{ ...element, name: field, content: head }, optional(groupRef)] };
 	const display = `${list}_${field}`;
 	const receiverForm = aliasOf(applyCopy({ source: list, part: '.', context: field, body, origin, display }, ctx), display);

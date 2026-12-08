@@ -1,4 +1,4 @@
-import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRule } from './rule.ts';
+import type { ChoiceRule, FieldRule, OptionalRule, RuleAnnotations, SeqRule, StringRule, SymbolRule } from './rule.ts';
 import { IMMEDIATE_TOKEN, TOKEN } from './rule-types.ts'; // @rule-type-consts
 import { asLexed } from '../util/pattern-pieces.ts';
 
@@ -10,7 +10,7 @@ export type FieldLike = {
 	type: 'FIELD';
 	name: string;
 	content: unknown;
-	metadata?: unknown;
+	annotations?: unknown;
 };
 
 export function isSymbolLike(v: unknown): v is SymbolLike {
@@ -238,3 +238,16 @@ export function realizesEmpty<R>(rule: R, ctx: EmptinessCtx<R>): boolean {
 		: children.every((child) => realizesEmpty(child, ctx));
 }
 
+
+const SOURCE_KEYS: ReadonlySet<string> = new Set(['fieldSource', 'symbolSource', 'aliasSource', 'placement']);
+
+export function annotationsWithoutSources(annotations: RuleAnnotations | undefined): RuleAnnotations | undefined {
+	if (annotations === undefined) return undefined;
+	return Object.keys(annotations).some((key) => !SOURCE_KEYS.has(key)) ? annotations : undefined;
+}
+
+export function withoutSourceKeys(annotations: RuleAnnotations | undefined): RuleAnnotations | undefined {
+	if (annotations === undefined) return undefined;
+	const kept = Object.entries(annotations).filter(([key]) => !SOURCE_KEYS.has(key));
+	return kept.length === 0 ? undefined : (Object.fromEntries(kept) as RuleAnnotations);
+}

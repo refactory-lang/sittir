@@ -8,7 +8,7 @@ import {
 	listKindElementPlural,
 	coveredByAuthoredGroup
 } from './automatic-groups.ts';
-import { withAnnotations, withHoistedAnnotation } from './annotations.ts';
+import { withOwnAnnotations, withAnnotations, withHoistedAnnotation } from './annotations.ts';
 import { EnrichCtx, enrichSymbolSource, isMintOrigin, recordMintOwner, type EnrichRuleOrigin } from './enrich-ctx.ts';
 import { ENRICH_SHAPES_KEY } from './enrich-shapes.ts';
 import { keywordRuleName } from './wire/keyword-names.ts';
@@ -23,7 +23,6 @@ import {
 	unaliasOverloadedDisplays,
 	type DisplayFamilies
 } from './rule-transforms.ts';
-import { makeRuleMetadata } from './rule-metadata.ts';
 import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
 import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
@@ -1139,7 +1138,7 @@ export function nativeRuleFn<F>(...names: string[]): F {
 
 function makeField(name: string, content: unknown): Rule {
 	const field = nativeRuleFn<(n: string, c: unknown) => Rule>('field');
-	return { ...field(name, content), metadata: makeRuleMetadata({ fieldSource: 'enriched' }) };
+	return withOwnAnnotations(field(name, content), { fieldSource: 'enriched' });
 }
 
 function distributeExclusiveFieldChoices(rule: Rule, rulesBag: Record<string, Rule>): Rule {
@@ -1357,11 +1356,11 @@ function isHoistedBody(rule: unknown): boolean {
 }
 
 function isOverrideField(rule: unknown): boolean {
-	return (rule as { metadata?: { fieldSource?: string } } | null | undefined)?.metadata?.fieldSource === 'override';
+	return (rule as { annotations?: { fieldSource?: string } } | null | undefined)?.annotations?.fieldSource === 'override';
 }
 
 function isGroupLiftRef(rule: unknown): boolean {
-	return (rule as { metadata?: { symbolSource?: string } } | null | undefined)?.metadata?.symbolSource === 'group-lift';
+	return (rule as { annotations?: { symbolSource?: string } } | null | undefined)?.annotations?.symbolSource === 'group-lift';
 }
 
 function detectSymbolTarget(member: Rule, isTextToken: TextTokenTest): SymbolTarget | null {
@@ -2455,16 +2454,13 @@ function fieldOwnerPrefixedLists(
 function makeGroupLiftSymbol(_referenceRule: Rule, name: string): Rule {
 	const symbol = nativeRuleFn<(n: string) => Rule>('symbol', 'sym');
 	const base = symbol(name);
-	return {
-		...base,
-		metadata: makeRuleMetadata({ symbolSource: 'group-lift' })
-	} as unknown as Rule;
+	return withOwnAnnotations(base, { symbolSource: 'group-lift' }) as unknown as Rule;
 }
 
 function makeVisibleGroupAlias(symbolRef: Rule, name: string): Rule {
 	const aliasFn = nativeRuleFn<(r: unknown, v: unknown) => Rule>('alias');
 	const symbol = nativeRuleFn<(n: string) => Rule>('symbol', 'sym');
-	return { ...aliasFn(symbolRef, symbol(name)), metadata: makeRuleMetadata({ aliasSource: 'visible-group' }) };
+	return withOwnAnnotations(aliasFn(symbolRef, symbol(name)), { aliasSource: 'visible-group' });
 }
 
 function synthesizeFieldEnumRules(rules: Record<string, Rule>, ruleOrigins: Map<string, EnrichRuleOrigin>): void {
@@ -2698,7 +2694,7 @@ function rewriteFieldEnums(rule: Rule, parentKind: string, sweep: FieldEnumSweep
 	switch (rule.type as string) {
 		case 'FIELD': {
 			if (isOverrideField(rule)) return rule;
-			const fieldRule = rule as unknown as { name: string; content: Rule; metadata?: unknown };
+			const fieldRule = rule as unknown as { name: string; content: Rule; annotations?: unknown };
 			const synthesized = conflictingSites.has(fieldEnumSiteKey(parentKind, fieldRule.name))
 				? null
 				: tryExtractFieldEnum(fieldRule.content, rules, memberKeyToCanonicalName);
@@ -2713,7 +2709,7 @@ function rewriteFieldEnums(rule: Rule, parentKind: string, sweep: FieldEnumSweep
 					type: 'FIELD',
 					name: fieldRule.name,
 					content: replacementContent,
-					metadata: fieldRule.metadata
+					...(fieldRule.annotations === undefined ? {} : { annotations: fieldRule.annotations })
 				} as unknown as Rule;
 			}
 			const newContent = recurse(fieldRule.content);

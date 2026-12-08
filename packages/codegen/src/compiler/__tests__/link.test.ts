@@ -19,7 +19,7 @@ import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import type { Rule, SymbolRef, SymbolRule, StringRule, PatternRule } from '../../types/rule.ts';
 import type { RawGrammar } from '../types.ts';
-import { makeRuleMetadata, readRuleMetadata } from '../../dsl/rule-metadata.ts';
+import { readAnnotations } from '../../dsl/annotations.ts';
 import { DiagnosticSink, type CompilerDiagnostic } from '../../types/diagnostics.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { loadGeneratedIdTables } from '../generated-metadata.ts';
@@ -301,7 +301,7 @@ describe('Link — field provenance', () => {
 						type: FIELD,
 						name: 'body',
 						content: { type: 'SYMBOL', name: 'block' },
-						metadata: makeRuleMetadata({ fieldSource: 'override' })
+						annotations: { fieldSource: 'override' }
 					}
 				]
 			},
@@ -309,7 +309,7 @@ describe('Link — field provenance', () => {
 		});
 		const linked = linkPredicted(raw);
 		const item = linked.rules['item'] as any;
-		expect(readRuleMetadata(item.members[0].metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(item.members[0])?.fieldSource).toBe('override');
 	});
 });
 

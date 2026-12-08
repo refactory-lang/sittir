@@ -1,5 +1,6 @@
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { ALIAS, SUPERTYPE, SYMBOL } from '../types/rule-types.ts';
+import { annotationsWithoutSources } from '../types/runtime-shapes.ts';
 import type { AliasRule, LabelProvenance, Rule, RuleAnnotations, SymbolRef, SymbolRule } from '../types/rule.ts';
 import { automaticVariantKey, type AutomaticVariants, type CopyBase } from '../dsl/automatic-variants.ts';
 
@@ -18,7 +19,7 @@ export interface VariantChild {
 const walker = new RuleWalker<Rule<'link'>>();
 
 function annotationsOf(rule: Rule<'link'>): RuleAnnotations | undefined {
-	return (rule as { annotations?: RuleAnnotations }).annotations;
+	return annotationsWithoutSources((rule as { annotations?: RuleAnnotations }).annotations);
 }
 
 function provenanceOf(rule: Rule<'link'>, automatic: AutomaticVariants | undefined): LabelProvenance {

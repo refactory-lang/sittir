@@ -320,17 +320,6 @@ The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's
 	 */
 ```
 
-### `packages/codegen/src/types/rule-metadata-brand.ts::RuleMetadata`
-
-```text
-/**
- * Opaque provenance bag. Exposes NO readable properties to compiler code —
- * any attempt to read a fact off it directly (`rule.metadata.source`) is a
- * compile error. The only way to construct or read the real shape is through
- * `dsl/rule-metadata.ts`'s `makeRuleMetadata` / `readRuleMetadata`.
- */
-```
-
 ### `packages/codegen/src/types/rule.ts::Multiplicity`
 
 ```text
@@ -561,24 +550,6 @@ every phase from link on; both are set by the token-interior pass, not by the DS
  *  absorbed id itself, so no second derivation over another rule view is
  *  needed to find them.
  */
-```
-
-### `packages/codegen/src/types/rule.ts::RuleBase::metadata`
-
-```text
-/**
-	 * Inert, OPAQUE provenance bag (`RuleMetadata`). NEVER
-	 * drives compiler behavior beyond path-descent lookup keying
-	 * (`feedback_metadata_not_behavior`): structural facts decide
-	 * folding/slotting. The real shape (`source` / `inlinedFrom` / the
-	 * relocated `fieldSource` / `symbolSource` facts — see item 2 of debt)
-	 * and its construct/read accessors live in `dsl/rule-metadata.ts`,
-	 * importable only by enrich, wire (incl. its transform machinery), and
-	 * diagnostics-emission code. `types/` cannot import `dsl/` (layering:
-	 * dsl → types ← compiler), so only the opaque brand type lives here —
-	 * see `types/rule-metadata-brand.ts` for why the brand and the real
-	 * shape are split across two files.
-	 */
 ```
 
 ### `packages/codegen/src/types/rule.ts::RuleBase::splicedBody`
@@ -938,15 +909,6 @@ grammars' regenerated `wrap.ts` byte-for-byte against pre-refactor HEAD.
 	 */
 ```
 
-### `packages/codegen/src/types/runtime-shapes.ts::metadata`
-
-```text
-/** Opaque: `dsl/primitives/field.ts` stamps a field's provenance as
-	 *  `metadata.fieldSource` (via `dsl/rule-metadata.ts`'s `makeRuleMetadata`). Untyped
-	 *  here since `types/` cannot import the opaque brand's dsl-owned
-	 *  constructor; writers cast through `unknown`. */
-```
-
 ### `packages/codegen/src/types/rule.ts::isLinkSymbol`
 
 ```text
@@ -1161,28 +1123,6 @@ narrowing guard.
  * dedicated follow-up:
  * `docs/superpowers/plans/2026-06-05-rule-type-consts-codemod.md`. Do NOT add
  * new imports of these constants — use `rule.type` literals/guards.
- */
-```
-
-### `packages/codegen/src/types/rule-metadata-brand.ts::RULE_METADATA_BRAND`
-
-```text
-/**
- * types/rule-metadata-brand.ts — the OPAQUE type for `RuleBase.metadata`.
- *
- * Layering note (debt): `types/` cannot import from `dsl/` (dsl → types ←
- * compiler is the acyclic dependency shape; see docs/compiler-phase-glossary.md
- * "Rule IR"). But `RuleBase.metadata` (types/rule.ts) needs a TYPE here so
- * every phase-gated Rule shape can carry it, while the real provenance shape and
- * its construct/read accessors must live in `dsl/rule-metadata.ts` (only dsl-side
- * code — enrich, wire, diagnostics — is a sanctioned reader of the real shape).
- *
- * This file holds ONLY the brand: a nominal type with no structural properties.
- * `dsl/rule-metadata.ts` imports this brand type and casts through it internally
- * to implement `makeRuleMetadata` / `readRuleMetadata`. Nothing in `types/` or
- * `compiler/` may cast through the brand directly — that would defeat the
- * opacity contract (`feedback_metadata_not_behavior` / decision 3 in
- * docs/superpowers/specs/2026-07-02-rule-type-model-ssot-research.md).
  */
 ```
 
@@ -1747,3 +1687,15 @@ The escape text of the string, when it has one.
 ### `packages/codegen/src/types/rule.ts::StringRule::singleLine`
 
 `true` when the string is confined to one line.
+
+### `packages/codegen/src/types/rule.ts::Placement`
+
+The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
+
+### `packages/codegen/src/types/runtime-shapes.ts::annotationsWithoutSources`
+
+The annotation bag of a node without its provenance keys (`fieldSource`, `symbolSource`, `aliasSource`, `placement`), or `undefined` when nothing else remains. Used where a bag is carried onto a different node and the provenance of the source node must not follow.
+
+### `packages/codegen/src/types/runtime-shapes.ts::withoutSourceKeys`
+
+The bag with the provenance keys removed, keeping every other key.

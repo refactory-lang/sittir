@@ -3,7 +3,7 @@ import { describe, it, expect, vi, afterEach, beforeAll, afterAll } from 'vitest
 import { enrich } from '../enrich.ts';
 import type { Rule } from '../../types/rule.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { readRuleMetadata } from '../rule-metadata.ts';
+import { readAnnotations } from '../annotations.ts';
 
 // Minimal helper: build a tree-sitter grammar result in the shape our
 // grammarFn produces — `{ grammar: { name, rules } }`.
@@ -85,13 +85,13 @@ describe('enrich()', () => {
 				name: 'function',
 				content: { type: 'SYMBOL', name: 'function' }
 			});
-			expect(readRuleMetadata((rule.members[0] as { metadata?: unknown }).metadata)?.fieldSource).toBe('enriched');
+			expect(readAnnotations(rule.members[0])?.fieldSource).toBe('enriched');
 			expect(rule.members[2]).toMatchObject({
 				type: 'FIELD',
 				name: 'arguments',
 				content: { type: 'SYMBOL', name: 'arguments' }
 			});
-			expect(readRuleMetadata((rule.members[2] as { metadata?: unknown }).metadata)?.fieldSource).toBe('enriched');
+			expect(readAnnotations(rule.members[2])?.fieldSource).toBe('enriched');
 			// String delimiters untouched
 			expect(rule.members[1]).toMatchObject({ type: 'STRING', value: '(' });
 			expect(rule.members[3]).toMatchObject({ type: 'STRING', value: ')' });
@@ -157,13 +157,13 @@ describe('enrich()', () => {
 				name: 'expression1',
 				content: { type: 'SYMBOL', name: 'expression' }
 			});
-			expect(readRuleMetadata((rule.members[0] as { metadata?: unknown }).metadata)?.fieldSource).toBe('enriched');
+			expect(readAnnotations(rule.members[0])?.fieldSource).toBe('enriched');
 			expect(rule.members[2]).toMatchObject({
 				type: 'FIELD',
 				name: 'expression2',
 				content: { type: 'SYMBOL', name: 'expression' }
 			});
-			expect(readRuleMetadata((rule.members[2] as { metadata?: unknown }).metadata)?.fieldSource).toBe('enriched');
+			expect(readAnnotations(rule.members[2])?.fieldSource).toBe('enriched');
 		});
 
 		it('fields both the leading and repeated occurrence of a separated-list element with the same name', () => {
@@ -365,7 +365,7 @@ describe('enrich()', () => {
 				type: 'FIELD',
 				name: 'rhs'
 			});
-			expect(readRuleMetadata((rule.members[2] as { metadata?: unknown }).metadata)?.fieldSource).toBe('enriched');
+			expect(readAnnotations(rule.members[2])?.fieldSource).toBe('enriched');
 		});
 	});
 
@@ -401,9 +401,7 @@ describe('enrich()', () => {
 				}
 			});
 			expect(
-				readRuleMetadata(
-					((rule.members[0] as { content?: unknown }).content as { metadata?: unknown } | undefined)?.metadata
-				)?.fieldSource
+				readAnnotations((rule.members[0] as { content?: unknown }).content)?.fieldSource
 			).toBe('enriched');
 			// 'def' is NOT promoted — bare leading literal, only the
 			// optional variant is handled (spec 006 restriction).
