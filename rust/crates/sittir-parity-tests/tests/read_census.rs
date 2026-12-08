@@ -387,25 +387,26 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
                 tally.textref.chunk_capacity_words += chunk.len() as u64;
             }
         }
-        let Some(root) = parsed.root else { continue };
-        let source = sittir_core::arena::RunNodes::source_of(arena, root).expect("the root's source");
-        let read_side = SideRecord {
-            spans: sittir_core::arena::read_spans(arena, source).expect("the read's spans"),
-            starts: sittir_core::arena::read_entry_starts(arena, source).expect("the read's starts").map(<[u32]>::to_vec),
-            replaced: Some(CellWord(0)),
-            ..SideRecord::default()
-        };
-        tally.read_sides.add(encoded(&read_side).len() as u64);
-        let mut seen = HashSet::new();
-        let mut pending = vec![root];
-        tally.textref.sources.clear();
-        while let Some(at) = pending.pop() {
-            if seen.insert(at) {
-                walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
+        if let Some(root) = parsed.root {
+            let source = sittir_core::arena::RunNodes::source_of(arena, root).expect("the root's source");
+            let read_side = SideRecord {
+                spans: sittir_core::arena::read_spans(arena, source).expect("the read's spans"),
+                starts: sittir_core::arena::read_entry_starts(arena, source).expect("the read's starts").map(<[u32]>::to_vec),
+                replaced: Some(CellWord(0)),
+                ..SideRecord::default()
+            };
+            tally.read_sides.add(encoded(&read_side).len() as u64);
+            let mut seen = HashSet::new();
+            let mut pending = vec![root];
+            tally.textref.sources.clear();
+            while let Some(at) = pending.pop() {
+                if seen.insert(at) {
+                    walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
+                }
             }
-        }
-        if tally.textref.sources.len() > 1 {
-            tally.textref.reads_with_several_sources += 1;
+            if tally.textref.sources.len() > 1 {
+                tally.textref.reads_with_several_sources += 1;
+            }
         }
         if tally.textref.reads.is_some() {
             let line = serde_json::to_string(&ReadWords::of(&tally).since(&before)).expect("a read's words serialize");

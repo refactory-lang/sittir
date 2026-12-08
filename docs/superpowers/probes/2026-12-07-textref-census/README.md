@@ -51,7 +51,7 @@ With `SITTIR_CENSUS_LEAVES=<file>` the census also writes each leaf and captured
 
 The paired corpora split as the whole ones do (records 22–25%, side records 69–70%, list runs 3–5%).
 
-The last column is wrong for an engine holding many reads: the census reads each source in an engine of its own, so every read opens chunks of its own. One engine keeps one word chunk open for every read and one string chunk for every source (`ParsedWriter::alloc`, `write_source`), so reads share them. With every read of a corpus live in one engine (`chunk-numbers.jsonl`), matter.js's reads take 1,020 word chunks and 563 string chunks, against the census's 3,004 word chunks, and leave 0.1% of the word chunks' words unwritten:
+The last column is wrong for an engine holding many reads: the census reads each source in an engine of its own, so every read opens chunks of its own. One engine keeps one word chunk open, which every read writes into, and one string chunk open, into which every source that fits is packed, a longer source taking a chunk of its own (`ParsedWriter::alloc`, `write_source`), so reads share them. With every read of a corpus live in one engine (`chunk-numbers.jsonl`), matter.js's reads take 1,020 word chunks and 563 string chunks, against the census's 3,004 word chunks, and leave 0.1% of the word chunks' words unwritten:
 
 | corpus, one engine, every read live | reads | word chunks | string chunks | chunk numbers | a read on average |
 |---|---|---|---|---|---|
