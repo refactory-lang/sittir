@@ -299,7 +299,7 @@ function buildSlot(
 		leadingDelimiter,
 		sourceRuleIds,
 		reservedWordsets: slotReservedWordsets(rule),
-		...((rule.annotations?.coOptional) === undefined ? {} : { coOptional: { required: rule.annotations.coOptional.required } })
+		...(rule.coOptional === undefined ? {} : { coOptional: { required: rule.coOptional.required } })
 	});
 }
 

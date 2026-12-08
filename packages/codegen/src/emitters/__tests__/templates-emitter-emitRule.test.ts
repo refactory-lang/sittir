@@ -666,7 +666,7 @@ function seamChoice(label: string): ChoiceRule {
 			type: SYMBOL,
 			name,
 			nonterminal: true,
-			annotations: { spacing: parseSpacingAddress(label), arm, ...(i === 0 ? { default: true } : {}) }
+			spacing: parseSpacingAddress(label), arm, ...(i === 0 ? { default: true } : {})
 		}))
 	} as unknown as ChoiceRule;
 }

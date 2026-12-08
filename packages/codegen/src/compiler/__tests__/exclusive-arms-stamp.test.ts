@@ -79,7 +79,7 @@ describe('arm-crossing setters emission', () => {
 describe('arm-crossing setters in a co-optional branch', () => {
 	const branchArm = (): { generatedIdTables: never; nodeMap: NodeMap } => {
 		const { rules: catalogRules, ruleCatalog } = buildRuleCatalog({
-			input: choice(seq(field('left', sym('word')), { type: 'SEQ', multiplicity: 'optional', members: [{ ...field('exponent', sym('digits')), annotations: { coOptional: { required: true } } }, { ...field('sign', sym('word')), annotations: { coOptional: { required: false } } }] }), field('right', sym('word'))),
+			input: choice(seq(field('left', sym('word')), { type: 'SEQ', multiplicity: 'optional', members: [{ ...field('exponent', sym('digits')), coOptional: { required: true } }, { ...field('sign', sym('word')), coOptional: { required: false } }] }), field('right', sym('word'))),
 			...leaves
 		} as never);
 		const raw: RawGrammar = { name: 'synth', fileTypes: [], rules: catalogRules, ruleCatalog, evaluateSynthesized: new Set<string>(), extras: [], externals: [], supertypes: [], factoryInline: [], inline: [], conflicts: [], precedences: [], word: null, references: [] };
