@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deriveVariantChildren, variantChildrenOf } from '../variant-children.ts';
+import { deriveVariantChildren, variantChildrenOf, variantChildrenOfGrammar } from '../variant-children.ts';
 import { armNameOf } from '../../../dsl/arm-names.ts';
 import { makeAnnotations } from '../../../dsl/annotations.ts';
 import type { Rule } from '../../../types/rule.ts';
@@ -134,5 +134,18 @@ describe("a label's provenance", () => {
 	it('follows the owner a collapse renamed', () => {
 		const rule = choice(sym('visibility_pub', authored('_visibility', 'pub')));
 		expect(variantChildrenOf('visibility', rule, (owner) => (owner === '_visibility' ? 'visibility' : owner))).toEqual([{ kind: 'visibility_pub', name: 'pub', definedBy: 'override' }]);
+	});
+});
+
+describe('variantChildrenOfGrammar', () => {
+	const rules = {
+		_collapsed: choice(alias('_collapsed_literal', sym('x'), variantOf('original', 'literal')))
+	} as unknown as Record<string, Rule<'link'>>;
+
+	it('reads the owner through the collapse provenance and the copy base alike', () => {
+		const children = variantChildrenOfGrammar({ linkedRules: rules, provenance: { collapsedFrom: { _collapsed: 'original' } } });
+		expect([...children.keys()]).toEqual(['_collapsed']);
+		expect(children.get('_collapsed')?.map((c) => c.name)).toEqual(['literal']);
+		expect(variantChildrenOfGrammar({ linkedRules: rules }).size).toBe(0);
 	});
 });

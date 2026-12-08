@@ -1122,7 +1122,7 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): void {
 		if (body === undefined) return r;
 		const { hidden: _sourceKindHidden, ...spliced } = body;
 		const annotations =
-			annotationsWithoutSources(r.annotations) === undefined ? spliced.annotations : { ...spliced.annotations, ...withoutSourceKeys(r.annotations) };
+			annotationsWithoutSources(r.annotations) === undefined ? spliced.annotations : mergeAnnotations(spliced.annotations, withoutSourceKeys(r.annotations));
 		return rebaseRuleIds(
 			{ ...spliced, inlinedFrom: r.name, ...(annotations === undefined ? {} : { annotations }) } as Rule<'link'>,
 			r.id ?? body.id

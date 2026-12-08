@@ -2,7 +2,7 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { ALIAS, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts';
 import { readAnnotations, type RuleAnnotationsShape } from '../../dsl/annotations.ts';
 import type { AliasRule, LabelProvenance, Rule, SymbolRef, SymbolRule } from '../../types/rule.ts';
-import type { CopyBase } from '../../dsl/automatic-variants.ts';
+import { copyBaseOf, type CopyBase } from '../../dsl/automatic-variants.ts';
 
 export interface VariantChild {
 	readonly kind: string;
@@ -68,6 +68,20 @@ export function deriveVariantChildren(rules: Record<string, Rule<'link'>>, baseO
 		if (children.length > 0) out.set(owner, [...held, ...children]);
 	}
 	return out;
+}
+
+export interface VariantChildrenSource {
+	readonly linkedRules: Record<string, Rule<'link'>>;
+	readonly provenance?: { readonly splitFrom?: Readonly<Record<string, string>>; readonly collapsedFrom?: Readonly<Record<string, string>> };
+}
+
+export function collapseRenamesOf(source: Pick<VariantChildrenSource, 'provenance'>): ReadonlyMap<string, string> {
+	return new Map(Object.entries(source.provenance?.collapsedFrom ?? {}).map(([collapsed, original]) => [original, collapsed]));
+}
+
+export function variantChildrenOfGrammar(source: VariantChildrenSource): Map<string, VariantChild[]> {
+	const renamedTo = collapseRenamesOf(source);
+	return deriveVariantChildren(source.linkedRules, copyBaseOf(source.provenance?.splitFrom), (owner) => renamedTo.get(owner) ?? owner);
 }
 
 export function ownedVariants(

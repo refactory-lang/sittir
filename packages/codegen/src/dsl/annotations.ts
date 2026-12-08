@@ -82,7 +82,10 @@ export function readAnnotations(rule: unknown): RuleAnnotationsShape | undefined
 }
 
 export function mergeAnnotations(a: RuleAnnotationsShape | undefined, b: RuleAnnotationsShape | undefined): RuleAnnotationsShape | undefined {
-	return a === undefined ? b : b === undefined ? a : { ...a, ...b };
+	if (a === undefined || b === undefined) return a ?? b;
+	if (b.variant === undefined && b.definedBy === undefined) return { ...a, ...b };
+	const { variant: _variant, variantOf: _variantOf, definedBy: _definedBy, ...rest } = a;
+	return { ...rest, ...b };
 }
 
 export function withOwnAnnotations<R extends object>(rule: R, extra: RuleAnnotationsShape): R {

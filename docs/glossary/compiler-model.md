@@ -6069,6 +6069,18 @@ What assembly keeps of an arm so the surface can work out its facts: the arm's o
 
 The `arm` of a value built from an arm: its bag and what the facts need beyond it, or nothing when the arm has no bag.
 
+### `packages/codegen/src/compiler/model/variant-children.ts::VariantChildrenSource`
+
+What the variant-children derivation reads from a grammar: its link-time rules and the split and collapse provenance.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::collapseRenamesOf`
+
+The collapse renames of a grammar, keyed by the owner as written.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::variantChildrenOfGrammar`
+
+The variant children of every parent in a grammar, with owners read through its collapse and split provenance. Assembly and the variant probe both call it.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::OwnerRenamesCtx`
 
 The collapse renames, keyed by the kind each rename produced, that `registerOwnerRenames` records.
