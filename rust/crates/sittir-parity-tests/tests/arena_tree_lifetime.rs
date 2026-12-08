@@ -522,10 +522,10 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
     assert_eq!(engine.written().built().allocated_bytes(), before, "the starts go with the last record of the read");
 }
 
-/// A plan call reads the nodes of one source: a name of another read is
+/// A plan call reads the nodes of one read: a name of another read is
 /// refused, whichever comes first, and never read against the first's text.
 #[test]
-fn a_plan_call_refuses_a_name_of_another_source() {
+fn a_plan_call_refuses_a_name_of_another_read() {
     use sittir_core::query::{NamedAddress, Plan, PlanSpec};
     use sittir_core::types::{ChildPosition, NodeId};
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
@@ -537,6 +537,6 @@ fn a_plan_call_refuses_a_name_of_another_source() {
     let child = NamedAddress::Child { parent: NodeId::record(second.0), index: ChildPosition::new(0) };
     for names in [[own(first), own(second)], [own(second), own(first)], [own(first), child]] {
         let refused = engine.plan_holds_of(&names, &plan).expect_err("a name of another source");
-        assert!(refused.contains("another source"), "{refused}");
+        assert!(refused.contains("another read"), "{refused}");
     }
 }

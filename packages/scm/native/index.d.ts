@@ -633,6 +633,8 @@ export declare const SIDE_FIELD_NODE: number
 
 export declare const SIDE_FIELD_PARENT: number
 
+export declare const SIDE_FIELD_READ: number
+
 /**
  * r" A read's own side record's list of replaced ranges: its mask
  * r" bit, the words of one entry, and its key word's layout
@@ -679,6 +681,8 @@ export declare const SIDE_WORDS_AT: number
 
 export declare const SIDE_WORDS_EDGES: number
 
+export declare const SIDE_WORDS_READ: number
+
 export declare const SIDE_WORDS_REPLACED: number
 
 export declare const SIDE_WORDS_SIDES: number
@@ -720,13 +724,8 @@ export declare function slotSeparator(treeId: TreeId, index: NodeIndex): import(
  */
 export declare function snapshotLayouts(treeId: TreeId, index: NodeIndex, holderByte?: number | undefined | null): [number, object][]
 
-/**
- * r" A source entry's head bytes, and where in it the address of
- * r" the read's own side record starts (`arena::source`).
- */
+/** r" A source entry's head bytes (`arena::source`). */
 export declare const SOURCE_HEAD_BYTES: number
-
-export declare const SOURCE_SIDE_BYTE: number
 
 /**
  * How much of its layout the live tree `treeId` stores apart from

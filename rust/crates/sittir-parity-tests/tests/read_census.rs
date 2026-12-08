@@ -179,14 +179,13 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             }
         }
         let Some(root) = parsed.root else { continue };
-        let source = sittir_core::arena::RunNodes::source_of(arena, root).expect("the root's source");
-        let read_side = SideRecord {
-            spans: sittir_core::arena::read_spans(arena, source).expect("the read's spans"),
-            starts: sittir_core::arena::read_entry_starts(arena, source).expect("the read's starts").map(<[u32]>::to_vec),
-            replaced: Some(CellWord(0)),
+        let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
+        let spans_and_starts = SideRecord {
+            spans: sittir_core::arena::read_spans(arena, read).expect("the read's spans"),
+            starts: sittir_core::arena::read_entry_starts(arena, read).expect("the read's starts").map(<[u32]>::to_vec),
             ..SideRecord::default()
         };
-        tally.read_sides.add(encoded(&read_side).len() as u64);
+        tally.read_sides.add((encoded(&SideRecord::of_read(parsed.source)).len() + encoded(&spans_and_starts).len()) as u64);
         let mut seen = HashSet::new();
         let mut pending = vec![root];
         while let Some(at) = pending.pop() {
@@ -496,7 +495,7 @@ fn encoded(side: &SideRecord) -> Vec<u32> {
 
 type Clear = fn(&mut SideRecord);
 
-const SIDE_FIELDS: [(&str, Clear); 15] = [
+const SIDE_FIELDS: [(&str, Clear); 17] = [
     ("at", |side| side.at = None),
     ("edges", |side| side.edges = None),
     ("span", |side| side.span = None),
@@ -508,10 +507,12 @@ const SIDE_FIELDS: [(&str, Clear); 15] = [
     ("parent", |side| side.parent = None),
     ("node", |side| side.node = None),
     ("source", |side| side.source = None),
+    ("read", |side| side.read = None),
     ("depth", |side| side.depth = 0),
     ("run", |side| side.run.clear()),
     ("spans", |side| side.spans.clear()),
     ("starts", |side| side.starts = None),
+    ("spans_and_starts", |side| side.spans_and_starts = None),
 ];
 
 fn words_after_flags(side: &SideRecord) -> u64 {

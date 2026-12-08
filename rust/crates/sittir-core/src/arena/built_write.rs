@@ -35,8 +35,8 @@ pub struct ParsedWriter<'a> {
     chunks: &'a mut ArenaChunks,
     spans: Vec<std::ops::Range<Address>>,
     open: Option<usize>,
-    sourced: u32,
-    read_side: Option<Address>,
+    naming: u32,
+    read: Option<Address>,
     /// The records the walk wrote and no run names: what lay inside a unit.
     unwritten: Vec<Address>,
 }
@@ -52,7 +52,7 @@ enum Taken {
 impl<'a> ParsedWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
     pub fn new(chunks: &'a mut ArenaChunks) -> Self {
-        Self { chunks, spans: Vec::new(), open: None, sourced: 0, read_side: None, unwritten: Vec::new() }
+        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new() }
     }
 
     /// The addresses the writer's records lie in, one range for each run of
@@ -62,15 +62,24 @@ impl<'a> ParsedWriter<'a> {
         self.spans.clone()
     }
 
-    /// One more side record the writer wrote names the read's source.
-    pub fn names_source(&mut self) {
-        self.sourced += 1;
+    /// One more side record the writer wrote names the read's own side
+    /// record.
+    pub fn names_read(&mut self) {
+        self.naming += 1;
     }
 
-    /// The side record at `at` is the read's own: its spans and entry
-    /// starts.
-    pub fn keeps_source_side(&mut self, at: Address) {
-        self.read_side = Some(at);
+    /// Writes the read's own side record, naming the source's entry
+    /// `source`, before any record of the read (`SideRecord::of_read`), and
+    /// answers its address. It takes the count `write_source` took of the
+    /// entry.
+    ///
+    /// # Errors
+    ///
+    /// What the arena refuses the side record's words for.
+    pub fn open_read(&mut self, source: Address) -> Result<Address, ArenaError> {
+        let read = super::SideRecord::of_read(source).write_in(self)?;
+        self.read = Some(read);
+        Ok(read)
     }
 
     /// The chunks this writer writes into.
@@ -78,35 +87,31 @@ impl<'a> ParsedWriter<'a> {
         self.chunks
     }
 
-    /// Ends the read whose source's entry is `source` and whose root's
-    /// record is `root`: each side record that names the source holds a
-    /// count of it in place of the read's own, and a count of the read's
-    /// own side record, which the source names, so its spans and starts
-    /// live as long as the source does; the root's one count is its
+    /// Ends the read whose root's record is `root`: each side record that
+    /// names the read's own side record holds a count of it in place of the
+    /// writer's, so the read's source, spans, starts and replaced ranges
+    /// live as long as one of its records does; the root's one count is its
     /// handle's.
     ///
     /// # Errors
     ///
-    /// What reaching the source's, the read's side record's or the root's
-    /// count refuses.
-    pub fn finish(self, source: Address, root: Option<Address>) -> Result<(), ArenaError> {
-        self.chunks.hold_texts(source, self.sourced)?;
-        if let Some(read) = self.read_side {
-            self.chunks.name_source_side(source, read)?;
-            self.chunks.hold_more(read, self.sourced)?;
+    /// What reaching the read's side record's or the root's count refuses.
+    pub fn finish(self, root: Option<Address>) -> Result<(), ArenaError> {
+        if let Some(read) = self.read {
+            self.chunks.hold_more(read, self.naming)?;
             self.chunks.release(super::count::Held::Side(read), false)?;
         }
         for record in self.unwritten {
             self.chunks.release(super::count::Held::Record(record), false)?;
         }
-        self.chunks.release(super::count::Held::Text(source), false)?;
         root.map_or(Ok(()), |root| self.chunks.hand_to_handle(root))
     }
 
     /// Gives back what a refused read placed: each entry it wrote, which no
     /// holder names yet, and the count `write_source` took of the source's
-    /// entry `source`. Entries an earlier read placed in the same chunk stay;
-    /// a chunk left with nothing live is freed.
+    /// entry `source`, which a read that opened its side record had handed
+    /// it. Entries an earlier read placed in the same chunk stay; a chunk
+    /// left with nothing live is freed.
     ///
     /// # Errors
     ///

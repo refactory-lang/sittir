@@ -158,6 +158,17 @@ pub struct EdgeLevel {
 pub trait SourceTable {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str>;
 
+    /// Whether `one` and `other` are nodes of one source as a tree or a read
+    /// holds it: of one tree, or left by one read. Two reads of one text are
+    /// two sources. A table that knows no more compares the texts it slices
+    /// by address.
+    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        match (self.source_of(one), self.source_of(other)) {
+            (Some(one), Some(other)) => std::ptr::eq(one, other),
+            _ => false,
+        }
+    }
+
     /// Whether the source of `at` spells every line break `\n`, holding
     /// no `\r`, as its parse found: a slice of it enters the writer as it is.
     /// A table that does not know says no, and the writer respells the slice.
@@ -411,6 +422,10 @@ pub struct ThroughTemplates<'a>(pub &'a dyn SourceTable);
 impl SourceTable for ThroughTemplates<'_> {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
         self.0.source_of(at)
+    }
+
+    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.0.same_source(one, other)
     }
 
     fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {

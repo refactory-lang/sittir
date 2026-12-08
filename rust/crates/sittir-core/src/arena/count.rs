@@ -665,11 +665,14 @@ impl ArenaChunks {
                     }
                 } else {
                     let (side, _) = SideRecord::read_facts(self, at)?;
+                    if let Some(read) = side.read {
+                        self.drop_count(Held::Side(read), walk)?;
+                    }
                     if let Some(source) = side.source {
-                        if let Some(read) = super::source::Source::source_side_of(self, Address(source))? {
-                            self.drop_count(Held::Side(read), walk)?;
-                        }
                         self.drop_cell(Address(source), walk)?;
+                    }
+                    if let Some(written) = side.spans_and_starts.filter(|&at| at != Address::NONE) {
+                        self.drop_count(Held::Side(written), walk)?;
                     }
                     if let Some(sides) = side.sides {
                         self.drop_cell(Address(sides.tree.0), walk)?;

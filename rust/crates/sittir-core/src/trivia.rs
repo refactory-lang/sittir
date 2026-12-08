@@ -87,12 +87,13 @@ pub struct RecordEntry<T> {
 }
 
 /// What a record a read left renders as its source with: its bytes, the
-/// entry of the source they index, and the seams prepare gave it.
+/// read's own side record, which names the source they index, and the seams
+/// prepare gave it.
 #[cfg(feature = "arena")]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SourceEntry {
     pub span: crate::types::Span,
-    pub source: crate::arena::Address,
+    pub read: crate::arena::Address,
     pub edges: Option<crate::slot::CoordinateEdges>,
 }
 
@@ -150,14 +151,14 @@ pub trait TriviaSeam: 'static {
 
 impl<T> TriviaEntry<T> {
     /// The node an entry renders as its source names, which source it is
-    /// (a tree's id, or a read's entry) and the bytes it spans; none for an
-    /// entry that renders any other way.
+    /// (a tree's id, or a read's own side record) and the bytes it spans;
+    /// none for an entry that renders any other way.
     #[must_use]
     pub fn source_bytes(&self) -> Option<(crate::slot::NodeIdOrOwnedCoordinate, (bool, u32), crate::types::Span)> {
         match self {
             Self::Value(SlotValue::Coord(coord)) if coord.name().is_none() => Some((crate::slot::NodeIdOrOwnedCoordinate::Coordinate(coord.clone()), (false, coord.tree.0), coord.span)),
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((crate::slot::NodeIdOrOwnedCoordinate::NodeId(crate::types::NodeId::record(record.at.0)), (true, source.source.0), source.span)),
+            Self::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((crate::slot::NodeIdOrOwnedCoordinate::NodeId(crate::types::NodeId::record(record.at.0)), (true, source.read.0), source.span)),
             _ => None,
         }
     }

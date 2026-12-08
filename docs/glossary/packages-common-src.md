@@ -989,7 +989,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. It carries the cell tags (a parsed cell's low two bits: the built cell's word, a leaf's row, a `MISSING` unit's row, captured text's length), the inline-record header size, packed chunk addressing, ordered side fields, the way to a parsed record's run (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read record's `source` field (`sideSource`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a source entry (`sourceEntry`: its bytes, and where the address of the read's own side record starts), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
+The checked JavaScript decoder format derived from native codec exports. It carries the cell tags (a parsed cell's low two bits: the built cell's word, a leaf's row, a `MISSING` unit's row, captured text's length), the inline-record header size, packed chunk addressing, ordered side fields, the way to a parsed record's run (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read's own side record's `source` field (`sideSource`), a read record's `read` field (`sideRead`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a source entry (`sourceEntry`: its bytes), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1066,7 +1066,11 @@ The key of one side of a unit or leaf site in its holder's side record of rows (
 
 ### `packages/common/src/record-cell.ts::decodeSideSource`
 
-Reads the address of a read record's source entry from its side record: the string chunk entry that holds the read's text, and names the read's own side record. Native writes `source` right after `sides`, so its offset is the mask-selected sum of the fixed-width fields before it (`at`, `edges`, `span`, `sides`), with no walk past the slots or the node facts, whose widths vary. It returns undefined when the field is absent, as in every built record, and rejects a truncated record.
+Reads the address of the source entry a read's own side record names: the string chunk entry that holds the read's text. Native writes `source` right after `sides`, so its offset is the mask-selected sum of the fixed-width fields before it (`replaced`, `at`, `edges`, `span`, `sides`), with no walk past the slots or the node facts, whose widths vary. It returns undefined when the field is absent, as in a record's own side record and every built record, and rejects a truncated record.
+
+### `packages/common/src/record-cell.ts::decodeSideRead`
+
+Reads the address of the read's own side record that a read record's side record names (`read`). Every record one read leaves names the same one; it names the read's source entry (`decodeSideSource`) and holds the read's list of replaced ranges. Native writes `read` right after `source`, so its offset is the mask-selected sum of the fixed-width fields before it, as for `source`. It returns undefined when the field is absent, as in a read's own side record and every built record, and rejects a truncated record.
 
 ### `packages/common/src/record-cell.ts::decodeParsedCell`
 
@@ -1239,7 +1243,7 @@ Runs a build callback as one commit. A callback that throws settles its commit a
 
 ### `packages/common/src/built-arena.ts::Arena::errorsOf`
 
-Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each source's regions under its source entry when it has any, and a node finds its source entry from its own record (`sourceOf`), so every node of one parse answers the same frozen list. `parseErrorsOf` is its caller.
+Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each read's regions under the read's own side record when it has any, and a node finds its read from its own record (`readOf`), so every node of one parse answers the same frozen list, and each of two reads of one text answers its own. `parseErrorsOf` is its caller.
 
 ### `packages/common/src/built-arena.ts::Arena::isRoot`
 
@@ -1255,7 +1259,7 @@ Turns a node's name back into the node: with no site, a record's view (`node`); 
 
 ### `packages/common/src/built-arena.ts::Arena::parse`
 
-Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root for `isRoot` and keeps the error regions by source entry for `errorsOf`. The view it answers names the root by its record address, and no call after it reads a tree.
+Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root for `isRoot` and keeps the error regions by the read's own side record for `errorsOf`, and the source's `SourceText` by its source entry. The view it answers names the root by its record address, and no call after it reads a tree.
 
 ### `packages/common/src/built-arena.ts::Arena::readText`
 
@@ -1279,7 +1283,7 @@ A chunk a read wrote, its words (or a sources chunk's bytes) and its count table
 
 ### `packages/common/src/built-arena.ts::ParsedRecords`
 
-What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, and the source's error regions, which the arena keeps by that entry.
+What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, which the arena keeps the source's text by (`SourceText`), the address of the read's own side record, which it keeps the root and the error regions by, and the source's error regions.
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 
@@ -1303,11 +1307,15 @@ Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`)
 
 ### `packages/common/src/built-arena.ts::Arena::sourceOf`
 
-The address of the entry a read's record names as its source, read from the record's side record (`source`). Every record a read writes names it, so `errorsOf` and `readText` find a node's source from the node alone; a builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`, as a read leaf's first text read does after `liveWords`, so the chunk is looked up once.
+The address of the source entry a read's record was read from: the `source` its read's own side record names (`readOf`, `decodeSideSource`). `readText` finds a node's source from the node alone this way; a builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`, as a read leaf's first text read does after `liveWords`, so the chunk is looked up once. The entry names the read's text, not the read: whether two records share a read is decided by `readOf`.
+
+### `packages/common/src/built-arena.ts::Arena::readOf`
+
+The address of the own side record of the read that left a record, read from the record's side record (`read`, `decodeSideRead`). Every record one read leaves names the same one and no other read's record names it, so it is the read's identity: `errorsOf` finds a node's errors by it, a read's list of replaced ranges is read from it (`readSide`, `readUnitSides`, `writeSide`), and an entry of a side is placed as its parse placed it only when its record's read is the side's (`readSide`). `sourceOf` reads the read's source entry through it. A builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`.
 
 ### `packages/common/src/built-arena.ts::Arena::readSide`
 
-One side of the node a key names, as wire entries, read from the arena's views with no native call: what `TreeHandle.triviaSide` answers for the key, whichever of a read or a builder wrote the record. The record decides which. For a node a read left: where the read's list of replaced ranges holds an entry for the node and side, its row is the side, as written; otherwise the side is what the record holds, as the parse placed it. A record that same read left for a node that still renders as its source (no entry of the list replaces its inner side) is named by that node, `{ $node, $span, $type }`, or for an `ERROR` by its kind and source text; any other entry keeps its written form. For a built record: what it holds, with entries in their written form, and `undefined` when it holds neither gap kinds nor a row. What a record holds is the gap kinds its header keeps for a side of its own, then the row its side record of rows holds. A site has no inner side.
+One side of the node a key names, as wire entries, read from the arena's views with no native call: what `TreeHandle.triviaSide` answers for the key, whichever of a read or a builder wrote the record. The record decides which. For a node a read left: where the read's list of replaced ranges holds an entry for the node and side, its row is the side, as written; otherwise the side is what the record holds, as the parse placed it. A record that same read left (`readOf`) for a node that still renders as its source (no entry of the list replaces its inner side) is named by that node, `{ $node, $span, $type }`, or for an `ERROR` by its kind and source text; any other entry keeps its written form. For a built record: what it holds, with entries in their written form, and `undefined` when it holds neither gap kinds nor a row. What a record holds is the gap kinds its header keeps for a side of its own, then the row its side record of rows holds. A site has no inner side.
 
 ### `packages/common/src/built-arena.ts::Arena::readUnitSides`
 
@@ -1319,7 +1327,7 @@ One entry of a read's list of replaced ranges, as `Arena.readSide` decodes it fr
 
 ### `packages/common/src/built-arena.ts::byteWord`
 
-The little-endian `u32` at a byte offset of a string chunk's view: a source entry's length and the address of its read's side record, which native writes as words into a bytes chunk.
+The little-endian `u32` at a byte offset of a string chunk's view: a source entry's length, which native writes as a word into a bytes chunk.
 
 ### `packages/common/src/built-arena.ts::Arena::writeSide`
 
@@ -1361,7 +1369,7 @@ Two callers share it, so a tree never mixes arena engines whichever way it was b
 
 ### `packages/common/src/built-arena.ts::SourceText`
 
-One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or decodes the entry's bytes once for a source read with no string, and builds the source's `ByteIndexTable` when it is not ASCII. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: every side record naming the source holds a count of it, so the source's chunk is freed only after every record naming it is released, which a leaf's release check refuses first, and a read past it finds the source's bytes gone (`#wholeText`).
+One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or decodes the entry's bytes once for a source read with no string, and builds the source's `ByteIndexTable` when it is not ASCII. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: the read's own side record holds a count of it and every record the read left holds a count of that side record, so the source's chunk is freed only after every record of the read is released, which a leaf's release check refuses first, and a read past it finds the source's bytes gone (`#wholeText`).
 
 ### `packages/common/src/built-arena.ts::Arena::liveWords`
 

@@ -899,6 +899,10 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_WORDS_SOURCE: u32 = $crate::arena::side::field::SOURCE_WORDS;
             #[::napi_derive::napi]
+            pub const SIDE_FIELD_READ: u32 = $crate::arena::side::field::READ;
+            #[::napi_derive::napi]
+            pub const SIDE_WORDS_READ: u32 = $crate::arena::side::field::READ_WORDS;
+            #[::napi_derive::napi]
             pub const SIDE_FIELD_CHANGED_LEADING: u32 = $crate::arena::side::field::CHANGED_LEADING;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_CHANGED_TRAILING: u32 = $crate::arena::side::field::CHANGED_TRAILING;
@@ -971,12 +975,9 @@ macro_rules! napi_engine {
             pub const NODE_RECORD: u32 = $crate::arena::side::field::NODE_RECORD;
             #[::napi_derive::napi]
             pub const RUN_ROW_WORDS: u32 = $crate::arena::side::RUN_ROW_WORDS;
-            /// A source entry's head bytes, and where in it the address of
-            /// the read's own side record starts (`arena::source`).
+            /// A source entry's head bytes (`arena::source`).
             #[::napi_derive::napi]
             pub const SOURCE_HEAD_BYTES: u32 = $crate::arena::source::HEAD_BYTES;
-            #[::napi_derive::napi]
-            pub const SOURCE_SIDE_BYTE: u32 = $crate::arena::source::SIDE_BYTE;
 
             /// Whether the records a read of `source` leaves answer its nodes
             /// as the tree a parse of it gives does (`Engine::backer_parity`):
@@ -1214,6 +1215,7 @@ macro_rules! napi_engine {
                 Ok(::serde_json::json!({
                     "root": parsed.root.map(|at| at.0),
                     "source": parsed.source.0,
+                    "read": parsed.read.0,
                     "errors": parsed.errors,
                 })
                 .to_string())
@@ -2098,6 +2100,10 @@ where
 {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
         self.table(at).source_of(at)
+    }
+
+    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        std::ptr::addr_eq(self.table(one), self.table(other)) && self.table(one).same_source(one, other)
     }
 
     fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
