@@ -206,7 +206,7 @@ impl super::ArenaRead for ParsedWriter<'_> {
         super::ArenaRead::chunk_kind(&*self.chunks, n)
     }
 
-    fn text_ref_chunk(&self, n: u32) -> Option<(&[u32], &[u8])> {
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
         super::ArenaRead::text_ref_chunk(&*self.chunks, n)
     }
 }
@@ -267,7 +267,7 @@ impl super::ArenaRead for BuiltWriter<'_> {
         super::ArenaRead::chunk_kind(&*self.chunks, n)
     }
 
-    fn text_ref_chunk(&self, n: u32) -> Option<(&[u32], &[u8])> {
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
         super::ArenaRead::text_ref_chunk(&*self.chunks, n)
     }
 

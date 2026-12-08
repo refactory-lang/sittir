@@ -864,7 +864,6 @@ impl ArenaChunks {
         let word = count::read_u32(meta, count::STRINGS_WRITTEN);
         text.write(&mut out[word as usize..(word + words) as usize]);
         count::write_u32(meta, count::STRINGS_WRITTEN, word + words);
-        meta[count::TEXT_REF_STARTS + word as usize / 8] |= 1 << (word % 8);
         let first = !strings.contains(&entry.chunk());
         if first {
             strings.push(entry.chunk());
@@ -886,7 +885,7 @@ impl ArenaChunks {
 
     fn alloc_text_refs(&mut self) -> Result<u32, ArenaError> {
         let chunk = self.number(CHUNK_WORDS)?;
-        let refs = NewChunk { chunk, mem: ChunkMem::zeroed(CHUNK_WORDS as usize), meta: ChunkMem::zeroed(count::TEXT_REF_META_BYTES), sealed: None };
+        let refs = NewChunk { chunk, mem: ChunkMem::zeroed(CHUNK_WORDS as usize), meta: ChunkMem::zeroed(count::CELLS_META_BYTES), sealed: None };
         self.put(chunk, ArenaChunk::TextRefs { refs, strings: Vec::new() });
         self.text_refs = Some(chunk);
         Ok(chunk)
@@ -1034,13 +1033,12 @@ impl ArenaRead for ArenaChunks {
         }
     }
 
-    fn text_ref_chunk(&self, n: u32) -> Option<(&[u32], &[u8])> {
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
         match self.chunks.get(n as usize)? {
             Some(ArenaChunk::TextRefs { refs, .. }) => {
                 // SAFETY: as `chunk`.
                 let (words, meta) = unsafe { (refs.mem.slice(), refs.meta.slice()) };
-                let written = count::read_u32(meta, count::STRINGS_WRITTEN) as usize;
-                Some((words.get(..written)?, meta.get(count::TEXT_REF_STARTS..)?))
+                words.get(..count::read_u32(meta, count::STRINGS_WRITTEN) as usize)
             }
             _ => None,
         }
@@ -1324,7 +1322,7 @@ mod tests {
             let spec: Vec<(usize, u32, u32)> = refs.iter().map(|text| (number(&text["source"]) as usize, text.get("offset").map_or(u32::MAX, number), text.get("length").map_or(0, number))).collect();
             let (arena, at) = read(&sources, &spec);
             let chunk = at[0].chunk();
-            let (words, _) = arena.text_ref_chunk(chunk).expect("the TextRef chunk");
+            let words = arena.text_ref_chunk(chunk).expect("the TextRef chunk");
             let actual = serde_json::json!({
                 "entries": at.iter().map(|&at| arena.text_ref_at(at).expect("a TextRef").entry().0).collect::<Vec<_>>(),
                 "at": at.iter().map(|at| at.0).collect::<Vec<_>>(),
@@ -1341,11 +1339,19 @@ mod tests {
         }
 
         #[test]
-        fn an_interior_address_and_an_address_past_the_written_words_are_refused() {
+        #[cfg(feature = "read-debug-checks")]
+        fn an_interior_address_is_refused_under_read_debug_checks() {
+            let (arena, at) = read(&["fn f() {}"], &[(0, 3, 1), (0, 0, 2), (0, u32::MAX, 0)]);
+            for interior in [Address(at[0].0 + 1), Address(at[0].0 + 2), Address(at[1].0 + 2), Address(at[2].0 + 1)] {
+                assert!(matches!(arena.text_ref_at(interior), Err(ArenaError::Malformed { what: "TextRef address", .. })), "{interior:?}");
+            }
+            assert!(matches!(arena.resolve_text(Address(at[1].0 + 1)), Err(ArenaError::Malformed { what: "TextRef address", .. })));
+            assert_eq!(at.iter().map(|&at| arena.resolve_text(at).expect("a TextRef starts there")).collect::<Vec<_>>(), ["f", "fn", "fn f() {}"]);
+        }
+
+        #[test]
+        fn an_address_past_the_written_words_is_refused() {
             let (arena, at) = read(&["fn f() {}"], &[(0, 3, 1), (0, 0, 2)]);
-            let interior = Address(at[0].0 + 1);
-            assert!(matches!(arena.text_ref_at(interior), Err(ArenaError::Malformed { what: "TextRef address", .. })));
-            assert!(matches!(arena.resolve_text(Address(at[1].0 + 2)), Err(ArenaError::Malformed { what: "TextRef address", .. })));
             assert!(matches!(arena.text_ref_at(Address(at[1].0 + 3)), Err(ArenaError::OutOfBounds { .. })), "past the written words");
             assert!(matches!(arena.text_ref_at(Address::new(0, 1).expect("an address")), Err(ArenaError::OutOfBounds { .. })), "a unit's chunk holds no TextRefs");
         }

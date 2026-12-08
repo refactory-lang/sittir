@@ -35,18 +35,12 @@ pub const SATURATED: u8 = 0x7f;
 /// The fewest words an entry of a word chunk takes: a record's header, or a
 /// run's length and one item.
 pub const ENTRY_MIN_WORDS: u32 = 2;
-/// The bytes of a string chunk's meta: its cell count, then the bytes
-/// builders wrote into it (`STRINGS_WRITTEN`).
+/// The bytes of a string or `TextRef` chunk's meta: its cell count, then
+/// the bytes or words written into it (`STRINGS_WRITTEN`).
 pub const CELLS_META_BYTES: usize = 8;
 /// The byte of a string chunk's meta the bytes builders wrote into it start
 /// at: the one write position every builder appends at, native or JavaScript.
 pub(super) const STRINGS_WRITTEN: usize = 4;
-/// The byte of a `TextRef` chunk's meta its starts begin at, past a string
-/// chunk's meta: one bit for each word, set where a `TextRef` starts.
-pub const TEXT_REF_STARTS: usize = CELLS_META_BYTES;
-/// The bytes of a `TextRef` chunk's meta: its count, the words written,
-/// and its starts.
-pub(super) const TEXT_REF_META_BYTES: usize = TEXT_REF_STARTS + (super::CHUNK_WORDS / 8) as usize;
 const META_HEAD: usize = 8;
 const LIVE: usize = 0;
 const PLACED: usize = 4;

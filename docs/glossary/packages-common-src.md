@@ -1307,11 +1307,11 @@ Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`)
 
 ### `packages/common/src/built-arena.ts::Arena::textOf`
 
-The text a TextRef names, its pool entry's whole text or its slice of it, read from the arena's views with no native call: the one path TypeScript resolves a leaf's, a captured text's and a composite's text by, as Rust's `ArenaRead::resolve_text` does. It refuses an address no TextRef starts at, by the chunk's starts (`TextRefFormat.startsByte`), so an address inside a TextRef never reads as one. The entry's text comes through its `SourceText`, one per pool entry, and a slice through `spanText`, which refuses a slice past the entry's end; like `readText`, it does not refuse a slice that splits a character, which Rust's resolver does. Its views of a TextRef chunk are kept apart from a read's record chunks (`TextRefChunk`), and a freed chunk's view refuses as released. The two resolvers read one shared fixture, `text-resolution.json`, which a Rust test writes and resolves.
+The text a TextRef names, its pool entry's whole text or its slice of it, read from the arena's views with no native call: the one path TypeScript resolves a leaf's, a captured text's and a composite's text by, as Rust's `ArenaRead::resolve_text` does. It trusts its address to start a TextRef: only the engine's writer hands one out, and Rust's resolver refuses an address inside a TextRef under `read-debug-checks`. The entry's text comes through its `SourceText`, one per pool entry, and a slice through `spanText`, which refuses a slice past the entry's end; like `readText`, it does not refuse a slice that splits a character, which Rust's resolver does. Its views of a TextRef chunk are kept apart from a read's record chunks (`TextRefChunk`), and a freed chunk's view refuses as released. The two resolvers read one shared fixture, `text-resolution.json`, which a Rust test writes and resolves.
 
 ### `packages/common/src/built-arena.ts::TextRefChunk`
 
-A TextRef chunk as the addon answers it (`NativeEngineLike.readWords`): `refs`, its words, and `meta`, its count, the words written and its starts, both views over native memory with no copy. Every read and build writes into the engine's TextRef chunks, so no chunk is one read's; `Arena.textOf` reads its TextRefs, and freeing the chunk detaches both views.
+A TextRef chunk as the addon answers it (`NativeEngineLike.readWords`): `refs`, its words, and `meta`, its count and the words written, both views over native memory with no copy. Every read and build writes into the engine's TextRef chunks, so no chunk is one read's; `Arena.textOf` reads its TextRefs, and freeing the chunk detaches both views.
 
 ### `packages/common/src/built-arena.ts::Arena::sourceOf`
 
@@ -1911,7 +1911,7 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 
 ### `packages/common/src/record-cell.ts::TextRefFormat`
 
-A TextRef head's split and its two reserved length values, as `cellFormatOf` reads them from the addon's `TEXT_REF_LENGTH_BITS`, `TEXT_REF_WHOLE` and `TEXT_REF_EXTENDED` (napi consts over `arena::text_ref`): the head is `kind | length`, the length field `lengthBits` wide; a whole string's length field is `whole`, and an extended slice's is `extended`. `startsByte`, the addon's `TEXT_REF_STARTS_BYTE`, is the byte of a TextRef chunk's meta its starts begin at: one bit for each word of the chunk, set where a TextRef starts, past the chunk's count and the words written, which a string chunk's meta holds too.
+A TextRef head's split and its two reserved length values, as `cellFormatOf` reads them from the addon's `TEXT_REF_LENGTH_BITS`, `TEXT_REF_WHOLE` and `TEXT_REF_EXTENDED` (napi consts over `arena::text_ref`): the head is `kind | length`, the length field `lengthBits` wide; a whole string's length field is `whole`, and an extended slice's is `extended`.
 
 ### `packages/common/src/text-ref.ts::TextRefFields`
 

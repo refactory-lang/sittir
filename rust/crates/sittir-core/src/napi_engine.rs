@@ -790,10 +790,6 @@ macro_rules! napi_engine {
             /// (`arena::text_ref::EXTENDED`).
             #[::napi_derive::napi]
             pub const TEXT_REF_EXTENDED: u32 = $crate::arena::text_ref::EXTENDED as u32;
-            /// The byte of a `TextRef` chunk's meta its starts begin at, one
-            /// bit for each word (`arena::count::TEXT_REF_STARTS`).
-            #[::napi_derive::napi]
-            pub const TEXT_REF_STARTS_BYTE: u32 = $crate::arena::count::TEXT_REF_STARTS as u32;
             /// The bits a record header's or a leaf entry's kind field takes
             /// in the built arena (`EngineGrammar::KIND_BITS`).
             #[::napi_derive::napi]

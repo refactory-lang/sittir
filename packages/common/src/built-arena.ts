@@ -1677,8 +1677,7 @@ export class Arena {
 	/** The text the TextRef at `textRef` names: its pool entry's whole text, or its slice of it, through the entry's `SourceText`. */
 	textOf(textRef: number): string {
 		const word = wordOf(textRef, this.format);
-		const { refs, meta } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
-		if ((((meta[this.format.textRef.startsByte + (word >>> 3)] ?? 0) >>> (word & 7)) & 1) === 0) throw new Error(`no TextRef starts at ${textRef}`);
+		const { refs } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
 		const { entry, offset, length } = decodeTextRef(refs, word, this.format);
 		const source = this.sourceText(entry, textRef);
 		const text = source.text ?? this.#wholeText(source, textRef);

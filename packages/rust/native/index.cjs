@@ -817,7 +817,6 @@ module.exports.storedLayout = nativeBinding.storedLayout
 module.exports.text = nativeBinding.text
 module.exports.TEXT_REF_EXTENDED = nativeBinding.TEXT_REF_EXTENDED
 module.exports.TEXT_REF_LENGTH_BITS = nativeBinding.TEXT_REF_LENGTH_BITS
-module.exports.TEXT_REF_STARTS_BYTE = nativeBinding.TEXT_REF_STARTS_BYTE
 module.exports.TEXT_REF_WHOLE = nativeBinding.TEXT_REF_WHOLE
 module.exports.treeMemory = nativeBinding.treeMemory
 module.exports.triviaSide = nativeBinding.triviaSide

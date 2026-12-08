@@ -755,12 +755,6 @@ export declare const TEXT_REF_EXTENDED: number
  */
 export declare const TEXT_REF_LENGTH_BITS: number
 
-/**
- * r" The byte of a `TextRef` chunk's meta its starts begin at, one
- * r" bit for each word (`arena::count::TEXT_REF_STARTS`).
- */
-export declare const TEXT_REF_STARTS_BYTE: number
-
 /** r" A whole string's `TextRef` length field (`arena::text_ref::WHOLE`). */
 export declare const TEXT_REF_WHOLE: number
 

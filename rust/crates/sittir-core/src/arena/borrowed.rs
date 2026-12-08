@@ -2,6 +2,17 @@ use super::{word_range, Address, ArenaError, StringRef, MAX_CHUNKS};
 use crate::record::HEADER_WORDS;
 use crate::types::KindId;
 
+/// Whether a `TextRef` starts at `word` of a `TextRef` chunk's written
+/// `words`, walking them from the first.
+fn starts_a_text_ref(words: &[u32], word: usize) -> bool {
+    let mut at = 0;
+    while at < word {
+        let Some(&head) = words.get(at) else { return false };
+        at += super::TextRef::words_of(head) as usize;
+    }
+    at == word
+}
+
 /// Bounds-checked reads shared by native-owned and call-borrowed arena storage.
 pub trait ArenaRead {
     /// The written words in chunk `n`.
@@ -10,9 +21,9 @@ pub trait ArenaRead {
     /// The written UTF-8 bytes in string chunk `n`.
     fn string_chunk(&self, n: u32) -> Option<&[u8]>;
 
-    /// The written words of the `TextRef` chunk `n` and the bitmap of the
-    /// words a `TextRef` starts at, one bit a word; none for any other chunk.
-    fn text_ref_chunk(&self, n: u32) -> Option<(&[u32], &[u8])> {
+    /// The written words of the `TextRef` chunk `n`; none for any other
+    /// chunk.
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
         let _ = n;
         None
     }
@@ -22,14 +33,15 @@ pub trait ArenaRead {
     /// # Errors
     ///
     /// `ArenaError::OutOfBounds` for an address in no `TextRef` chunk or past
-    /// its written words, `ArenaError::Malformed` for one no `TextRef` starts
-    /// at, and what `TextRef::read` refuses.
+    /// its written words, and what `TextRef::read` refuses. Under
+    /// `read-debug-checks`, `ArenaError::Malformed` for an address inside a
+    /// `TextRef`, by walking the chunk from its first `TextRef`.
     fn text_ref_at(&self, at: Address) -> Result<super::TextRef, ArenaError> {
         let out = ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 };
-        let (words, starts) = self.text_ref_chunk(at.chunk()).ok_or_else(|| out.clone())?;
+        let words = self.text_ref_chunk(at.chunk()).ok_or_else(|| out.clone())?;
         let word = at.word() as usize;
         let head = *words.get(word).ok_or_else(|| out.clone())?;
-        if starts.get(word / 8).is_none_or(|&byte| byte >> (word % 8) & 1 == 0) {
+        if crate::read::DEBUG_READ_CHECKS && !starts_a_text_ref(words, word) {
             return Err(ArenaError::Malformed { what: "TextRef address", word: at.0 });
         }
         super::TextRef::read(words.get(word..word + super::TextRef::words_of(head) as usize).ok_or(out)?)

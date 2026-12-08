@@ -22,9 +22,8 @@ function chunks(): Records['read'] {
 	const refsChunk = chunkOf(fixture.refs[0]!.at, format!);
 	const refs = new Uint32Array(2 ** format!.chunkShift);
 	refs.set(fixture.words);
-	const meta = new Uint8Array(format!.textRef.startsByte + refs.length / 8);
+	const meta = new Uint8Array(8);
 	new Uint32Array(meta.buffer, 0, 2).set([1, fixture.words.length]);
-	for (const { at } of fixture.refs) meta[format!.textRef.startsByte + (wordOf(at, format!) >> 3)]! |= 1 << (wordOf(at, format!) & 7);
 	const sources = new Map<number, Uint8Array>();
 	fixture.refs.forEach(({ source, entry }) => {
 		const bytes = sources.get(chunkOf(entry, format!)) ?? new Uint8Array(2 ** format!.chunkShift);
@@ -74,9 +73,5 @@ describe('one resolver gives a TextRef its text', () => {
 	it('refuses a slice past its entry', () => {
 		const past = fixture.refs.find((ref) => ref.text === null)!;
 		expect(() => arenaOf().textOf(past.at)).toThrow(/is not a span/);
-	});
-
-	it('refuses an address no TextRef starts at', () => {
-		expect(() => arenaOf().textOf(fixture.refs[0]!.at + 1)).toThrow(/no TextRef starts/);
 	});
 });
