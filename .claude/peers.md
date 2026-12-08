@@ -23,11 +23,17 @@ For every peer:
    - There are no architecture-specific optimization paths. Optimize the representation, allocations, crossings and computational work, rather than chasing each timing variation on each CPU.
    - A small, quantified overhead that correctness requires is an acceptable trade-off, subject to the user's approval. Report it, with its measured cost, rather than redesigning again and again to remove it.
 
+10. **A question for the user in your own area, you ask the user yourself, in your session** (the user, 2026-12-08). That covers a design choice, an API row, a ceiling, or a ruling's reach.
+    - **Before you ask**, send `sittir-brainstorm` one line naming the question and the spec sentences and earlier rulings it touches. Brainstorm replies only if it sees a clash with an earlier ruling or with another peer's work. The user may also ask for brainstorm's opinion.
+    - **Ask in a question box**, with the usual standards: the governing sentence and earlier rulings quoted, an example per option, a recommendation, and what is not checked marked so.
+    - **After the user answers**, send brainstorm the user's words and the date. Brainstorm writes the ruling into the spec on master and carries it to any other peer it touches. Build on it once you have sent it. Your PR cites the spec section, not your session.
+    - **Two kinds still go through brainstorm.** A merge question goes there, since brainstorm checks the base, the threads, the review section and the tree before asking. So does a question that spans peers.
+
 For `sittir-brainstorm`:
 
-10. **A ruling goes into the spec first,** and the plan task if it changes the work. The message to a peer then cites the path and section; it doesn't carry the ruling as its only copy.
-11. **A new design that changes an existing spec** amends that spec, or is linked from it with the superseded sentences named.
-12. **This table changes with the work.** A row is updated in the same commit that hands a peer a new task.
+11. **A ruling goes into the spec first,** and the plan task if it changes the work. That includes a ruling a peer relays from the user under rule 10, recorded on the day it arrives. The message to a peer then cites the path and section; it doesn't carry the ruling as its only copy.
+12. **A new design that changes an existing spec** amends that spec, or is linked from it with the superseded sentences named.
+13. **This table changes with the work.** A row is updated in the same commit that hands a peer a new task.
 
 ## Bindings
 
