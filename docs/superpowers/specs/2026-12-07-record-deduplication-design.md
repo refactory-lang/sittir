@@ -1,0 +1,163 @@
+# Record deduplication and common text references: design
+
+**Status:** the user ruled the representation, 2026-12-08, and it is settled (§ Rulings; the brief's §15). It is reopened only for a concrete correctness issue that makes it impossible. The plan: `docs/superpowers/plans/2026-12-08-record-deduplication.md`. The brief: `docs/superpowers/notes/2026-12-07-record-deduplication-brief.md`. The evidence: the census, `docs/superpowers/probes/2026-12-07-textref-census/`, and the candidates, `docs/superpowers/probes/2026-12-07-textref-candidates/`.
+
+## Intent
+
+The brief: "converge parsed and built storage, eliminating duplicated information and unnecessary representations rather than merely reducing the width of individual records", through a common text reference for interned strings, source-backed substrings, typed text leaves, captured interior strings and source spans.
+
+The direction the brief sets: cells describe structural relationships; text references describe text and its geometry; holder and site describe occurrence identity; replacement ranges describe edits to original source; navigation metadata exists only where those cannot supply a fact.
+
+## Today
+
+Measured on master `ffe35c80b`, after the one-word parsed cell and the five-word link.
+
+- **A built cell** is `address:30 | changed edges:2`, and the chunk its address lies in gives its form (`Cell::decode_built`): chunk 0, a unit, its kind the address's word; a word chunk, a record, whose header gives its kind (a header with the link flag is a five-word link, which names a read's node by its holder, its site and its span); a string chunk, a leaf entry, a head word `length | kind` and then the text's UTF-8 bytes, interned per kind and text, the blank kind (`KindId::BLANK`, 0) for captured text.
+- **A parsed cell** is one word whose low two bits name its form (`parsed_tag`): 0, the built cell's word, for a child with a record or a unit; 1, a leaf, naming its row; 2, a unit that is or holds `MISSING`, naming its row; 3, captured text, `length << 2 | 3` and then its start, the one form that takes two words.
+- **A parsed leaf's row** is 4 words in its holder's navigation run, 5 when aliased: its facts word (kind, field, named, extra, missing, holds error, abuts next), start, end and inner. It holds the decided kind.
+- **Every parsed record has a side record**, about 12 words on average: its navigation run (41 to 43% of the side record's words), its `at` (kind and span), its node facts, its flags, its read's source and its parent. Side records are 70% of a well-formed read's words; records are 23 to 24%, and list runs 5%. 66 to 68% of the words in a read's chunks are never written.
+- **A read's source** is a string chunk entry. A source that fits takes room in a 16 KiB string chunk that other sources share, and a longer one takes a chunk of its own. JavaScript reads it through one `SourceText` per source entry.
+- **A parsed leaf's kind and span** take 3 chunk lookups and 9 to 12 word loads before its bytes (`decodeParsedCell` and `cellRow`, `packages/common/src/record-cell.ts`, and their native twin `SideFacts::cell_row`).
+- **A kept first `$text()`** of a parsed leaf is a slice of its read's source string, and a slice of 13 characters or more names that string: one 20-character identifier kept 1.8 MB of a 2 MB source after its tree's release (4.1 MB for a two-byte source).
+- **Parsed and built record layouts** agree word for word for every kind except the 16 whose captured-text cell takes two parsed words.
+- **A kind id** is tree-sitter's symbol, a `u16` (`KindId`): `ERROR` is `u16::MAX`, the blank kind 0.
+
+## Rulings
+
+The user, 2026-12-08 (the brief's §15). The representation is an approved architectural decision; its added descriptor storage and indirection are accepted trade-offs. It is not reopened for another representation comparison, an experiment to reconfirm it, conditional kind storage, grammar-specific head widths, another approval cycle, an intermediate abstraction kept only to preserve an obsolete storage format, or an isolated operation that becomes marginally slower.
+
+1. **The string pool owns bytes.** A pool entry holds a length and UTF-8 bytes, with no grammatical kind, and is interned by its text alone. A read's source and a constructed string use the same storage.
+2. **A TextRef identifies typed text**: a kind id, the address of its backing pool entry and, for a substring, an offset and a length, under one head word `kind:16 | length:16` for every grammar. Whole: `[kind | WHOLE, address]`. Slice: `[kind | length, address, offset]`. A substring too long for the length field takes the extended form. Captured text takes the blank kind.
+3. **TextRefs sit in chunks that reads share**, independently of their backing strings, and each names its backing string itself. There are no dedicated source chunks, no source-group directories and no text references relative to a holder. Whole strings and substrings resolve by one mechanism, not split into parsed and built, and either storage can reference either form. Reuse across sources shares or transfers the TextRef and retains its backing string; it copies no bytes and keeps no originating holder alive just to resolve text.
+4. **Structure.** Cells stay one word wherever possible. Grammatical identity, occurrence identity, placement, trivia and replacement ranges stay separate from text resolution. Link records go wherever a TextRef is sufficient, and stay only where identity or occurrence semantics need them. Redundant navigation rows go, and parsed and built record layouts, offsets, codecs and traversal converge. A composite's source span uses the same text-reference form without repeating its kind.
+5. **Rendering.** Source-as-template rendering, immutable original source coordinates and replacement ranges are kept. No ancestor edited flag is reintroduced.
+6. **First text.** A first `$text()` copies a slice of 13 characters or more (the ruling of 2026-12-07), provided the paired runner's first-text row stays at or below the object storage's; otherwise it keeps the slice.
+7. **Implementation.** Phases 3 to 6 implement this representation directly. Each change runs the correctness, ownership, rendering and parity tests. The integrated implementation is measured on the paired runner, on ARM64, not each representation decision on its own. A material regression is fixed in the implementation and does not reopen the representation.
+
+Brainstorm's calls on the encoding, relayed with the ruling: the extended form is a second reserved length value followed by a fourth word holding the length; a composite's span is the slice form with the blank kind, since the record's header holds the kind.
+
+This supersedes the rulings of 2026-12-07 on the cell and entry forms (a substring entry's source supplied by its chunk), the per-grammar head widths, and a read's own substring-entry chunks sized after the parse, and the box ruling of 2026-12-08 that took a substring's source from what it is read through. The standing rulings kept: a leaf cell holds no kind, and the decided kind is the TextRef's (2026-12-02); the arena storage is never slower than the object storage, ARM64 the reference.
+
+## Design
+
+### The string pool
+
+A pool entry is a length word and then the text's UTF-8 bytes, padded to a word. It holds no kind. The pool interns entries by their text: one entry per distinct text an engine holds, a read's source and a built leaf's text alike. An entry that fits shares a 16 KiB string chunk, and a longer one takes a chunk of its own, as a read's source does today.
+
+A pool entry is bytes and nothing else. Replacement ranges, edits, trivia and every other fact of a read stay with the read: two reads of one text share its entry and nothing else, so sharing identical source bytes never shares an edit.
+
+### TextRefs
+
+| form | words |
+|---|---|
+| whole | head `kind:16 \| WHOLE`, then the pool entry's address |
+| slice | head `kind:16 \| length:16`, then the pool entry's address, then the offset of the text's first byte in the entry |
+| extended slice | head `kind:16 \| EXTENDED`, then the address, then the offset, then the length |
+
+`WHOLE` and `EXTENDED` are the two highest length values, `0xFFFF` and `0xFFFE`. A slice holds up to 65,533 bytes; a longer one takes the extended form. A whole string's length is its pool entry's, never stored again. The kind is the decided kind, the one a leaf's row holds today; 16 bits hold every kind id a grammar issues, `ERROR` included, with no mapping. Captured text has the blank kind.
+
+The example: `startTestApp` in `startTestApp("AllClusters…")` (matter.js, `chip-testing/src/AllClustersTestApp.ts`), an `identifier` (kind 1), bytes 450 to 462 of its source. Its TextRef is `0x0001000C` (kind 1, length 12), the source entry's address, then 450. A block comment's captured content, bytes 22 to 117, is `0x0000005F` (the blank kind, length 95), the address, then 22. A built `identifier` spelled `foo` is `0x0001FFFF`, then the address of the pool entry `foo`.
+
+A built whole TextRef is interned per kind and pool entry, as a built leaf entry is interned per kind and text today; a parsed TextRef is the read's own.
+
+### TextRef chunks
+
+TextRefs sit in TextRef chunks: word chunks whose metadata marks them as holding TextRefs, at most 2^14 words each. They are the engine's, shared by every read and every build: a read writes its leaves' and captured texts' TextRefs into the engine's current TextRef chunk, and a full chunk gives way to a new one. No chunk belongs to one read, one source or one holder, and no read takes a chunk number of its own for its text.
+
+### The cell
+
+Every cell, parsed or built, is one word, `address:30 | changed edges:2`. A parsed cell is written with no changed edges; a site's changed edges are a built holder's, as today. The parsed form tag goes, and with it the parsed cell forms (a leaf naming its row, a missing unit naming its row, two-word captured text) and their decoders; `Cell::decode_built` and its TypeScript twin become the one cell decoder. Captured text takes one word, so every kind's parsed and built layouts agree.
+
+What an address names, by its chunk:
+
+| chunk | names | its kind is in |
+|---|---|---|
+| chunk 0 | a unit | the cell: the address's word |
+| a word chunk | a record: a composite node, or a link | the record's header |
+| a TextRef chunk | a TextRef: a leaf or captured text, parsed or built | the TextRef's head |
+
+A cell never names a pool entry; only a TextRef does.
+
+### Resolving text
+
+One resolver, in Rust and in TypeScript, resolves every TextRef:
+
+1. the TextRef's chunk, from the chunk table: its kind and base;
+2. the head (1 load): the kind, and the length or a reserved value;
+3. the pool entry's address (1 load), and its chunk's base;
+4. a whole string: the entry's length word and bytes; a slice: the offset (1 load) and the bytes from the entry's start plus the offset; an extended slice: the offset and the length (2 loads).
+
+A leaf's kind takes steps 1 and 2. Its span in its source takes the offset besides, and no pool lookup. JavaScript reads a source entry's bytes through its `SourceText`, one per pool entry, as today.
+
+The resolver gives original or constructed bytes. It applies no replacement range (§ Rendering).
+
+### Records and spans
+
+A composite record's span is a slice TextRef with the blank kind, `[BLANK | length, source entry, offset]`, held in its side record where `at` (kind, start, end) and the `source` word are today. Its kind is the record header's. A composite of 65,534 bytes or more, a root among them, takes the extended form. A record's read source is the pool entry its span names.
+
+### Navigation
+
+A record keeps a navigation run only where its cells cannot state a fact. Where each fact comes from:
+
+| fact | from |
+|---|---|
+| a leaf's kind | its TextRef's head |
+| a leaf's span and source | its TextRef: the offset, the length and the pool entry |
+| a record's kind | its header |
+| a record's span and source | its side record's span TextRef |
+| a child's field | the slot (`CellShape::field`) |
+| a child's named flag | the slot (`CellShape::listed`) and the grammar's kind |
+| child records, in document order | the holder's cells, in its render body's order (`RecordShape::order`); the run's record entries go |
+| extra | trivia records, as today; a trivia row stays in its holder's run |
+| missing, holds error, unnamed rows, inner | the holder's run, kept |
+| abuts next | the two tokens' spans where the next one's is in hand; else a kept row |
+
+A record keeps its navigation run, rows and facts as today when it holds an error, a missing node, a trivia row or an unnamed row. A kept run's row for a cell is found by the cell's span. A missing node's cell takes its kind's form: a unit cell for a unit, a zero-length slice at its position for a leaf. Every other record has no run, and its side record keeps its node facts only when it is aliased, extra or an error.
+
+### Links
+
+A built cell that places a read's leaf names the leaf's TextRef wherever the placement needs only its text, its kind and its span: the TextRef names its backing string, so nothing keeps the read's holder alive to resolve it. A link stays wherever the placed node's identity or occurrence is observed: its NodeId and `$equals` against the read's node, its trivia, its site-specific changed edges, and render preparation that depends on the link's distinct address. Each placement path is classified by a parity test before its link goes.
+
+### First text
+
+A leaf's first `$text()` returns a copy of its slice when the slice is 13 characters or more, the copy the second ask makes today (`(' ' + slice).slice(1)`), and its slice otherwise, which V8 already copies. No answer names its read's source string, so a kept text keeps about its own bytes. If the paired runner's first-text row then reads above the object storage's, the first ask keeps the slice.
+
+### Ownership and lifetime
+
+- **A TextRef lives as long as its chunk.** A record holds a count on each TextRef chunk its cells name, as a built record holds each string chunk its texts lie in today (the shared-arena spec's § Reclamation), and a chunk frees when it holds nothing live. A TextRef's address is an interior address of its chunk, and the chunk is the allocation retained.
+- **A pool entry lives as long as anything names it.** A TextRef chunk holds a count on each string chunk its TextRefs' entries lie in, and a side record's span holds one on its source's. The pool drops an interned entry when its chunk frees, as it drops a built leaf entry today.
+- **Reuse shares, never copies.** Placing a leaf of one source under a holder of another shares its TextRef and counts its chunk. No bytes are copied, and the originating holder is not retained to resolve the text.
+- **A link retains its holder**, as today, where a link stays (§ Links).
+- **A released view refuses at once**, as today. A text a view returned before its release is a JavaScript string and keeps only its own bytes (§ First text).
+- The design keeps NodeId and `$equals`, plain unplaced built leaves, per-kind functions, tombstones and backing-allocation identity, protection against reused chunk numbers, adoption, scopes and site-specific changed edges. It adds no JavaScript ownership tracking.
+
+Text identity is not node identity. Two leaves of one spelling share a pool entry and may share a TextRef, and still differ in grammatical role, source provenance and occurrence: holder and site name the occurrence.
+
+### Rendering
+
+A TextRef locates original bytes, and rendering applies replacements: `resolveText(ref)` gives a node's original or constructed bytes, and `renderSource(span, replacements)` gives the source bytes with the replacement ranges that apply. A source's bytes and offsets never change; a replacement shifts no original coordinate; nested, adjacent and zero-width replacements keep their order; and no ancestor flag is reintroduced. A record's span is its side record's span TextRef, so a source-backed render of a composite reads its geometry from it.
+
+## Requirements
+
+- **Parity before removal.** Before any record's node facts go, parity tests show, on every fixture, that a node's field is its parent cell's slot's and that its named flag follows from its kind. Before any run goes, the readers that walk runs answer as today: edge levels, depth moves, list delimiters and separators, line starts, placed sides, and query results as (kind, span) sequences, units included. Before any link goes, the placement path's NodeId, `$equals`, trivia and changed edges answer as today.
+- **Error regions keep their rows**, on every grammar, with malformed source in the fixtures.
+- **Regression tests** for: whole-string and substring resolution; the extended form; typed leaves and captured text; ASCII, non-ASCII and astral UTF-8; empty and zero-width spans; chunk-address and chunk-number limits; decided kinds, folded symbols and aliases; parsed and built structural parity; traversal order, fields and query filtering; missing nodes, malformed source and error regions; trivia placement and replacement-range rendering; leaves moved or reused across holders and sources; two reads of one text sharing a pool entry and no edit; roots released while a placed leaf is kept; repeated placement, sharing and release; failed construction and rollback; freed chunks and reused addresses; invalid references, out-of-range spans and interior addresses; Rust and TypeScript codec parity, on one shared fixture; generated record-layout consistency.
+- **Corpus validation and source round trips** unchanged (`sittir validate history`, every grammar, per row). Binary goldens change only after logical parity holds and the expected physical differences are listed.
+- **Codecs from one definition.** The cell form, the TextRef head and forms, and the chunk kinds are stated once and derived in Rust and TypeScript.
+
+## Measured at Phase 6
+
+The integrated implementation, on the paired runner (ARM64), against a prebuilt master reference: parse, deep read, view acquisition, first and repeated text, captured and linked text, render preparation, queries, structural edits, release and reclamation, and whole-arena memory. Besides those rows, Phase 6 reports: the native chunks' residency; whether the chunk table keeps a chunk's kind beside its base; link records under edit workloads; malformed python and rust sources; and the cost of interning a read's source by its text.
+
+## Phases
+
+1. **Phase 3, common resolution.** The string pool's kind-free entries, the TextRef forms and TextRef chunks, the one cell form, and the one resolver in Rust and TypeScript, the codecs derived from one definition.
+2. **Phase 4, navigation.** The parity tests first, then the runs, record entries, side record words and node facts the navigation table removes. Error regions keep their rows.
+3. **Phase 5, links and layout convergence.** Links replaced by TextRefs where a placement needs only text; superseded readers, flags, offsets, caches and codegen paths removed.
+4. **Phase 6, validation and performance.** Correctness and storage parity, goldens, and the integrated measurement (§ Measured at Phase 6).
+
+## Non-goals
+
+- General structural `$set`; this design keeps its intended semantics possible.
+- The word chunks' 64 KiB minimum per read.
+- Object storage.
