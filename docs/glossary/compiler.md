@@ -7564,3 +7564,7 @@ One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) an
 ### `packages/codegen/src/compiler/types.ts::FlaggedPattern`
 
 One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
+
+### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
+
+The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`) and its reserved wordsets stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.

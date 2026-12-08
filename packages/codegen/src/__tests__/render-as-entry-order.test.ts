@@ -64,6 +64,17 @@ describe('the render-as-entry records', () => {
 		expect(surfaced.grammarDiagnostics.filter((d) => d.code === 'render-as-entry-missing')).toHaveLength(2);
 	}, 60_000);
 
+	it('block again when the same compilation is surfaced a second time', async () => {
+		const compilation = await compilationOf('');
+		const first = surfaceCompilation(compilation);
+		const again = surfaceCompilation(compilation);
+		const fromCopy = surfaceCompilation(first.compilation);
+		expect(again.blocked).toEqual(first.blocked);
+		expect(fromCopy.blocked).toEqual(first.blocked);
+		expect(again.compilation.grammarDiagnostics).toEqual(first.compilation.grammarDiagnostics);
+		expect(fromCopy.compilation.grammarDiagnostics).toEqual(first.compilation.grammarDiagnostics);
+	}, 60_000);
+
 	it('are silent once every token has a renderAs entry', async () => {
 		const compilation = await compilationOf("renderAs: (_$) => ({ tok_open: token.immediate('<'), tok_close: token.immediate('>') })");
 		const { compilation: surfaced, blocked } = surfaceCompilation(compilation);

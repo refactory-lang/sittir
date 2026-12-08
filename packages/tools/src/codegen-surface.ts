@@ -45,6 +45,7 @@ const MODULES = {
 	stage: '../../codegen/src/compiler/stage.ts',
 	ruleCatalog: '../../codegen/src/compiler/rule-catalog.ts',
 	compile: '../../codegen/src/compiler/compile.ts',
+	surfaceDiagnostics: '../../codegen/src/emitters/surface/diagnostics.ts',
 	patchSites: '../../codegen/src/compiler/diagnostics/patch-sites.ts',
 	opaqueFacts: '../../codegen/src/compiler/opaque-facts.ts',
 	surface: '../../codegen/src/emitters/surface/surface.ts',
@@ -105,6 +106,7 @@ export interface CodegenSurface {
 	stage: typeof import('../../codegen/src/compiler/stage.ts');
 	ruleCatalog: typeof import('../../codegen/src/compiler/rule-catalog.ts');
 	compile: typeof import('../../codegen/src/compiler/compile.ts');
+	surfaceDiagnostics: typeof import('../../codegen/src/emitters/surface/diagnostics.ts');
 	patchSites: typeof import('../../codegen/src/compiler/diagnostics/patch-sites.ts');
 	opaqueFacts: typeof import('../../codegen/src/compiler/opaque-facts.ts');
 	surface: typeof import('../../codegen/src/emitters/surface/surface.ts');

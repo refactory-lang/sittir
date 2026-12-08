@@ -56,13 +56,7 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 	const { stages, grammarDiagnostics, surfacedCompilerAt, diagnosticRecords } = diagnosis;
 	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.collected;
 
-	hydrateSlotRefs(nodeMap, {
-		inline: new Set(raw.inline),
-		spliced: linked.splicedNames,
-		reportedAbsentNames: nodeMap.droppedKinds,
-		grammar
-	});
-	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
+	completeNodeMap(diagnosis.collected, grammar);
 	if (!bound) nodeMap.unbound = true;
 
 	return {
@@ -81,6 +75,16 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		stages,
 		diagnosticRecords
 	};
+}
+
+export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof collectGrammarDiagnosticsForGrammar>, grammar: string): void {
+	hydrateSlotRefs(nodeMap, {
+		inline: new Set(raw.inline),
+		spliced: linked.splicedNames,
+		reportedAbsentNames: nodeMap.droppedKinds,
+		grammar
+	});
+	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
 }
 
 export async function evaluationIdTables(

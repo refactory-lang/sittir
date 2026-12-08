@@ -837,6 +837,14 @@ One blocking `render-as-entry-missing` record per external scanner token that ha
 
 A compilation after its surface is derived and checked: `compilation` carries the grammar diagnostics with the surface-side records in place (a compilation with none is returned as it came), and `blocked` is the records among them that stop generation.
 
+### `packages/codegen/src/emitters/surface/diagnostics.ts::SurfacedDiagnostics`
+
+The grammar diagnostics with the surface-side records in place, and the records among them that block: what a gate that has no compilation (a diagnosis alone) reads.
+
+### `packages/codegen/src/emitters/surface/diagnostics.ts::surfaceDiagnosis`
+
+The same check over a diagnosis that passed the compile gate, for `tool grammar-diagnostics`, which diagnoses an evaluated grammar without compiling a package. It completes the node map first (`completeNodeMap`), since the surface is derived over a hydrated map.
+
 ### `packages/codegen/src/emitters/surface/diagnostics.ts::surfaceCompilation`
 
-Derives the compilation's surface once and runs the surface-side checks. A compilation whose surface is already derived is returned unchanged with nothing blocked. The records go into `grammarDiagnostics` at `surfacedCompilerAt`, where the compile-time check used to put them, and they block as any grammar diagnostic does: `blockedRecords` over the grammar's expectations and the allowed codes. Both the generation gate and `generate` call it, so a compilation that reaches generation unsurfaced is checked the same way.
+Derives the compilation's surface once, if it is not derived yet, and runs the surface-side checks on every call: the records are computed once per node map and kept, and the blocking decision is made again from the current expectations and allowed codes, so a retry over the same compilation blocks as the first call did. The records go into `grammarDiagnostics` at `surfacedCompilerAt`, where the compile-time check used to put them, and they block as any grammar diagnostic does: `blockedRecords` over the grammar's expectations and the allowed codes. Both the generation gate and `generate` call it, so a compilation that reaches generation unsurfaced is checked the same way.

@@ -43,9 +43,10 @@ export async function run(opts: GrammarDiagnosticsOptions): Promise<number> {
 
 export async function diagnoseEvaluated(grammar: string, evaluated: RawGrammar, generatedIdTables: GeneratedIdTables): Promise<number> {
 	const diagnosis = await invoke('compile', 'diagnoseGrammar', { grammar, evaluated, generatedIdTables });
-	process.stdout.write((await invoke('grammarDiagnostics', 'formatGrammarDiagnostics', diagnosis.grammarDiagnostics)) + '\n');
-	if (diagnosis.passed) return 0;
-	process.stderr.write(`${grammar}: generation is blocked by ${diagnosis.blocked.length} diagnostic(s): ${[...new Set(diagnosis.blocked.map((d) => d.code))].join(', ')}\n`);
+	const { grammarDiagnostics, blocked } = diagnosis.passed ? await invoke('surfaceDiagnostics', 'surfaceDiagnosis', evaluated, diagnosis) : diagnosis;
+	process.stdout.write((await invoke('grammarDiagnostics', 'formatGrammarDiagnostics', grammarDiagnostics)) + '\n');
+	if (blocked.length === 0) return 0;
+	process.stderr.write(`${grammar}: generation is blocked by ${blocked.length} diagnostic(s): ${[...new Set(blocked.map((d) => d.code))].join(', ')}\n`);
 	return 1;
 }
 

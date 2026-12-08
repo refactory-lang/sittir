@@ -1,4 +1,4 @@
-import type { Compilation } from '../../compiler/compile.ts';
+import { completeNodeMap, type Compilation, type GrammarDiagnosis } from '../../compiler/compile.ts';
 import { blockedRecords, expectationsInEitherSpelling, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
@@ -38,20 +38,52 @@ export function renderAsEntryRecords(nodeMap: NodeMap, linked: LinkedGrammar, ra
 	);
 }
 
+export interface SurfacedDiagnostics {
+	readonly grammarDiagnostics: readonly GrammarDiagnostic[];
+	readonly blocked: readonly GrammarDiagnostic[];
+}
+
 export interface SurfacedCompilation {
 	readonly compilation: Compilation;
 	readonly blocked: readonly GrammarDiagnostic[];
 }
 
+const RECORDS = new WeakMap<object, readonly GrammarDiagnostic[]>();
+
+function surfacedRecordsOf(nodeMap: NodeMap, linked: LinkedGrammar, evaluated: RawGrammar): readonly GrammarDiagnostic[] {
+	const known = RECORDS.get(nodeMap);
+	if (known !== undefined) return known;
+	if (!surfaceDerived(nodeMap)) deriveSurface({ nodeMap, generatedIdTables: linked.generatedIdTables });
+	const records = renderAsEntryRecords(nodeMap, linked, evaluated);
+	RECORDS.set(nodeMap, records);
+	return records;
+}
+
+function placedAt(
+	existing: readonly GrammarDiagnostic[],
+	at: number,
+	records: readonly GrammarDiagnostic[],
+	evaluated: RawGrammar,
+	allowDiagnostics: ReadonlySet<string> | undefined
+): SurfacedDiagnostics {
+	const placed = records.length === 0 || existing.includes(records[0]!) ? existing : [...existing.slice(0, at), ...records, ...existing.slice(at)];
+	return { grammarDiagnostics: placed, blocked: blockedRecords(records, expectationsInEitherSpelling(evaluated), allowDiagnostics) };
+}
+
 export function surfaceCompilation(compilation: Compilation, allowDiagnostics?: ReadonlySet<string>): SurfacedCompilation {
-	if (surfaceDerived(compilation.nodeMap)) return { compilation, blocked: [] };
-	deriveSurface(compilation);
-	const records = renderAsEntryRecords(compilation.nodeMap, compilation.linked, compilation.evaluated);
-	if (records.length === 0) return { compilation, blocked: [] };
-	const at = compilation.surfacedCompilerAt;
-	const grammarDiagnostics = [...compilation.grammarDiagnostics.slice(0, at), ...records, ...compilation.grammarDiagnostics.slice(at)];
-	return {
-		compilation: { ...compilation, grammarDiagnostics },
-		blocked: blockedRecords(records, expectationsInEitherSpelling(compilation.evaluated), allowDiagnostics)
-	};
+	const { nodeMap, linked, evaluated } = compilation;
+	const records = surfacedRecordsOf(nodeMap, linked, evaluated);
+	const { grammarDiagnostics, blocked } = placedAt(compilation.grammarDiagnostics, compilation.surfacedCompilerAt, records, evaluated, allowDiagnostics);
+	return { compilation: grammarDiagnostics === compilation.grammarDiagnostics ? compilation : { ...compilation, grammarDiagnostics }, blocked };
+}
+
+export function surfaceDiagnosis(
+	evaluated: RawGrammar,
+	diagnosis: Extract<GrammarDiagnosis, { readonly passed: true }>,
+	allowDiagnostics?: ReadonlySet<string>
+): SurfacedDiagnostics {
+	const { collected } = diagnosis;
+	if (!RECORDS.has(collected.nodeMap)) completeNodeMap(collected, evaluated.name);
+	const records = surfacedRecordsOf(collected.nodeMap, collected.linked, evaluated);
+	return placedAt(diagnosis.grammarDiagnostics, diagnosis.surfacedCompilerAt, records, evaluated, allowDiagnostics);
 }

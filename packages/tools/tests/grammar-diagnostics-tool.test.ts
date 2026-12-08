@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { evaluate } from '../../codegen/src/dsl/evaluate.ts';
+import { evaluateTempGrammar } from '../../codegen/src/__tests__/helpers/temp-grammar.ts';
 import { predictedIdTablesOf } from '../../codegen/src/dsl/symbol-table.ts';
 import { NO_FILE_TYPES } from '../../codegen/src/compiler/upstream-file-types.ts';
 import { diagnoseEvaluated, run } from '../src/inspect/grammar-diagnostics.ts';
@@ -24,6 +25,17 @@ describe('tool grammar-diagnostics runs the gate generation runs', () => {
 		expect(stdout.join('')).toMatch(/rule-cause-missing/);
 		expect(stdout.join('')).not.toMatch(/No grammar diagnostics/);
 		expect(stderr.join('')).toMatch(/rule_cause: generation is blocked by \d+ diagnostic\(s\): .*rule-cause-missing/);
+	}, 60_000);
+
+	it('reports the render-as-entry records the surface side adds and exits 1', async () => {
+		const evaluated = await evaluateTempGrammar(
+			{ extras: '', externals: '$.tok_open, $.tok_close', rules: 'source: ($) => repeat(choice($.word, $.group)), group: ($) => seq($.tok_open, $.word, $.tok_close)' },
+			''
+		);
+		expect(await diagnoseEvaluated('demo', evaluated, predictedIdTablesOf(evaluated))).toBe(1);
+		expect(stdout.join('')).toMatch(/render-as-entry-missing {2}tok_open/);
+		expect(stdout.join('')).toMatch(/render-as-entry-missing {2}tok_close/);
+		expect(stderr.join('')).toMatch(/demo: generation is blocked by 2 diagnostic\(s\): render-as-entry-missing/);
 	}, 60_000);
 
 	it('exits 0 for a grammar generation accepts', async () => {
