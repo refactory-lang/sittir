@@ -360,7 +360,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	}
 	for (const node of nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {
-			for (const id of slot.sourceRuleIds) slotByRuleId.set(id, slot);
+			for (const id of slot.sourceRuleIds) if (node.foldedKinds === undefined || !slotByRuleId.has(id)) slotByRuleId.set(id, slot);
 		}
 	}
 

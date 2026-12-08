@@ -1834,11 +1834,15 @@ One slot as a merge compares it: its name (empty where the caller does not know 
 
 ### `packages/codegen/src/compiler/merge-shape.ts::MergeShape`
 
-What `mergeDifference` compares of one kind: its slots, then its options and its template body when the caller has them.
+What `mergeDifference` compares of one kind: its slots, then its template's structure (`layoutOf`) when the caller has the kind's render rule. It has no options: a fold's options are its display's, and an `options:` address that names a kind under a fold names no site (`option-address-invalid`).
 
 ### `packages/codegen/src/compiler/merge-shape.ts::mergeDifference`
 
-The one test of whether two kinds may fold under a display: it names the first difference between the first kind and another, or `undefined` when they agree. Slots are compared in name order by name, requiredness and arity, then options, then templates (a caller strips join stamps from the templates it passes). The bindings derivation calls it with unnamed slots, since the fields its own edits add are not yet in the model it reads, and the compiler's declared-fold check calls it with the assembled nodes' slots.
+The one test of whether two kinds may fold under a display: it names the first difference between the first kind and another, or `undefined` when they agree. Slots are compared in name order by name, requiredness and arity, then templates by structure: the fixed tokens and slot multiplicities `layoutOf` records. Join stamps are not compared; the fold's one template takes every kind's together (`copyFoldBodies`). Kinds whose templates differ only where a kind's own template specializes by content, a slot holding one fixed token written as its text or a seam gated by the kinds a slot holds, agree, since the fold's one template makes those choices per content; a census test over every grammar holds equal structure to those two differences. The bindings derivation calls it with unnamed slots and no template, since the fields its own edits add are not yet in the model it reads, and the compiler's declared-fold check calls it with the assembled nodes' slots and render rules.
+
+### `packages/codegen/src/compiler/merge-shape.ts::layoutOf`
+
+A render rule's structure, as the fold check compares templates: each fixed token by its text, each field as its slot name and multiplicity, and every other rule by its type and children. It stops at a field, so what a slot holds is not part of it: two kinds whose render rules differ only in a slot's content, a fixed token in place of a kind's node or other kinds held, have one structure.
 
 ### `packages/codegen/src/compiler/link.ts::buildExternalRolesMap`
 
@@ -7425,7 +7429,7 @@ One node's canonical form at the compile boundary, applied bottom-up by `canonic
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::aliasEnvelopeStorages`
 
-Maps each alias over a visible kind to its one storage. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`; an alias with several storages is the `alias-envelope-storage-count` diagnostic, unless a `merge` declares it as a fold: `isAliasEnvelopeKind` then answers no and `foldStorages` takes it.
+Maps each alias over a visible kind to its one storage. It first refuses, with `alias-envelope-storage-count`, each use-site display that `foldDisplays` names a fold and no `merge` declares (`kindDisplaysOf`): such a display has no rule, so without a `merge` it would be only a display union with no node and no builder. An alias over a supertype is left out and stays an `AssembledSupertypeEnvelope`; an alias with several storages is the `alias-envelope-storage-count` diagnostic, unless a `merge` declares it as a fold: `isAliasEnvelopeKind` then answers no and `foldStorages` takes it.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::AliasStorage`
 
@@ -7449,7 +7453,7 @@ Adds the envelope entries for a grammar's aliases.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
 
-Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind's slots must have the first's shape (`mergeDifference`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind's slots and template structure must be the first's (`mergeDifference` over the slots and `layoutOf` of the render rule, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
 
@@ -7465,11 +7469,19 @@ Maps each `merge`-declared fold to the kinds its display rule holds, in the rule
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::copyFoldBodies`
 
-Gives each fold's display the body of the first kind under it, reowned to the display (`reownRuleIds`, `withKindFacts`), with `fold` in its rule metadata naming the kinds. A fold display is a node of its own, unlike an alias, which has no rule: its slots later hold what every kind under it holds (`linkFold`), so it can't read its shape from one storage. Normalize runs it on the simplified and the normalized rules alike.
+Gives each fold's display the body of the first kind under it, reowned to the display (`reownRuleIds`, `withKindFacts`), with `fold` in its rule metadata naming the kinds. Each rule of the copy absorbs the ids of the rule at the same position in every kind's body (`absorbAlignedIds`), so a fact keyed by a kind's rule ids, a join stamp above all, reaches the display's template and slots, and the fold's one template takes its kinds' join stamps together. A fold display is a node of its own, unlike an alias, which has no rule: its slots later hold what every kind under it holds (`linkFold`), so it can't read its shape from one storage. Normalize runs it on the simplified and the normalized rules alike.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFolds`
 
 Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::kindDisplaysOf`
+
+The grammar's display unions as `foldDisplays` reads them: one item per display and member, its storage, and whether the member is a terminal (a literal, or a kind whose kind entry is terminal).
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::storageCountFailure`
+
+The one `alias-envelope-storage-count` failure, for an alias rule with several storages and for an undeclared use-site fold alike: it names the display and its storages, and proposes the `merge` that would declare the fold.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 

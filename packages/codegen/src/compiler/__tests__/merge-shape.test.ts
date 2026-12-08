@@ -24,8 +24,7 @@ describe('mergeDifference', () => {
 		expect(mergeDifference(shape('a', [slot('')]), shape('b', [slot('')]))).toBeUndefined();
 	});
 
-	it('then compares options and templates', () => {
-		expect(mergeDifference(shape('a', [], { options: { x: 1 } }), shape('b', [], { options: { x: 2 } }))).toBe("'a' and 'b' have different options");
+	it('then compares templates', () => {
 		expect(mergeDifference(shape('a', [], { template: ['x'] }), shape('b', [], { template: ['y'] }))).toBe("'a' and 'b' have different templates");
 		expect(mergeDifference(shape('a', [], { template: ['x'] }), shape('b', [], { template: ['x'] }))).toBeUndefined();
 	});

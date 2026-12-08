@@ -334,7 +334,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		}
 	}
 
-	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word, linked.folds);
+	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word, linked.folds, linked.displayUnions);
 	const folds = foldStorages(simplifiedRules, linked.folds);
 	copyFoldBodies(simplifiedRules, folds);
 	copyFoldBodies(normalizedRules, folds);

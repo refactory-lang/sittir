@@ -453,7 +453,7 @@ Applies each queued merge, a refusal of one leaving the grammar as it was and fi
 
 ### `packages/codegen/src/dsl/verbs/merge.ts::applyMerge`
 
-Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots, options and templates (`mergeDifference`).
+Shows every reference to a listed kind, in every rule of the layer, as the display: a reference an alias already shows stays as it is. It logs one `AliasEffect` per reference, scoped to the rule it sits in when that rule is shown (not hidden and not a base supertype), then the `MergeEffect`. It refuses fewer than two kinds, a kind that is no rule, and a display the grammar already names. It does not compare the kinds: the compiler holds them to the same slots and template structure (`mergeDifference`).
 
 ### `packages/codegen/src/dsl/verbs/rename.ts::RenameEntry`
 

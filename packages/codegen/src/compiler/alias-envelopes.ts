@@ -1,11 +1,13 @@
-import { emitShapeFailure } from './diagnostics/emit-diagnostics.ts';
+import { foldDisplays, type KindDisplay } from '@sittir/common/fold-displays';
+import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { SUPERTYPE } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, SimplifiedRule } from '../types/rule.ts';
-import type { GeneratedKindEntry } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
+import type { DisplayUnions } from './types.ts';
 import { foldOf, makeRuleMetadata } from '../dsl/rule-metadata.ts';
-import { reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
-import { mergeDifference, type MergeShape } from './merge-shape.ts';
-import { AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type StorageNode, type UnresolvedRef } from './model/node-map.ts';
+import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
+import { layoutOf, mergeDifference, type MergeShape } from './merge-shape.ts';
+import { AbstractAssembledCompound, AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type StorageNode, type UnresolvedRef } from './model/node-map.ts';
 
 export interface AliasStorage {
 	readonly name: string;
@@ -17,25 +19,39 @@ export function aliasEnvelopeStorages(
 	rules: Readonly<Record<string, SimplifiedRule>>,
 	kindEntries: readonly GeneratedKindEntry[],
 	word: string | null,
-	folds: ReadonlyMap<string, readonly string[]> = new Map()
+	folds: ReadonlyMap<string, readonly string[]> = new Map(),
+	displayUnions: DisplayUnions = new Map()
 ): ReadonlyMap<string, AliasStorage> {
+	const undeclared = [...foldDisplays(kindDisplaysOf(displayUnions, kindEntries))].filter(([display]) => !folds.has(display));
+	if (undeclared.length > 0) throw emitShapeFailures(undeclared.map(([display, storages]) => storageCountFailure(display, storages)));
 	const storages = new Map<string, AliasStorage>();
 	for (const display of Object.keys(rules)) {
 		if (!isAliasEnvelopeKind(display, { simplifiedRules: rules, kindEntries, folds })) continue;
 		const refs = aliasContentRefs(rules[display]) as readonly AliasStorage[];
 		if (refs.some((ref) => ref.name === word)) continue;
 		if (refs.length !== 1)
-			throw emitShapeFailure({
-				code: 'alias-envelope-storage-count',
-				ownerKind: display,
-				message: `alias envelope '${display}' has ${refs.length} storages (${refs.map((ref) => ref.name).join(', ')}); an alias envelope has one storage`,
-				details: { display, storages: refs.map((ref) => ref.name) }
-			});
+			throw emitShapeFailure(storageCountFailure(display, refs.map((ref) => ref.name)));
 		const storage = refs[0]!;
 		if (rules[storage.name]?.type === SUPERTYPE) continue;
 		storages.set(display, storage);
 	}
 	return storages;
+}
+
+function kindDisplaysOf(displayUnions: DisplayUnions, kindEntries: readonly GeneratedKindEntry[]): readonly KindDisplay[] {
+	return [...displayUnions].flatMap(([display, members]) =>
+		members.map((member) => ({ display, storage: member.storage, terminal: member.literal || findEntryForKindName(kindEntries, member.storage)?.terminal === true }))
+	);
+}
+
+function storageCountFailure(display: string, storages: readonly string[]): EmitShapeFailure {
+	return {
+		code: 'alias-envelope-storage-count',
+		ownerKind: display,
+		message: `alias envelope '${display}' has ${storages.length} storages (${storages.join(', ')}); an alias envelope has one storage`,
+		proposal: `declare the fold: merge(${JSON.stringify(display)}, ${JSON.stringify(storages)})`,
+		details: { display, storages }
+	};
 }
 
 export function foldStorages(rules: Readonly<Record<string, SimplifiedRule>>, folds: ReadonlyMap<string, readonly string[]> = new Map()): ReadonlyMap<string, readonly string[]> {
@@ -50,7 +66,7 @@ export function foldStorages(rules: Readonly<Record<string, SimplifiedRule>>, fo
 export function copyFoldBodies<R extends AnyRule>(rules: Record<string, R>, folds: ReadonlyMap<string, readonly string[]>): void {
 	for (const [display, kinds] of folds) {
 		const { annotations: _annotations, inlinedFrom: _inlinedFrom, metadata: _metadata, ...body } = rules[kinds[0]!]!;
-		const copy = withKindFacts(reownRuleIds(body as R, display), rules[display]!);
+		const copy = withKindFacts(absorbAlignedIds(reownRuleIds(body as R, display), ...kinds.map((kind) => rules[kind]!)), rules[display]!);
 		rules[display] = { ...copy, metadata: makeRuleMetadata({ fold: kinds }) };
 	}
 }
@@ -92,7 +108,8 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 		});
 	const shapeOf = (node: StorageNode): MergeShape => ({
 		kind: node.kind,
-		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) }))
+		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })),
+		...(node instanceof AbstractAssembledCompound ? { template: layoutOf(node.renderRule) } : {})
 	});
 	for (const member of kinds) {
 		const difference = mergeDifference(shapeOf(first), shapeOf(member));

@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { assembleUnsurfaced, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
+import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import { isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode } from '../model/node-map.ts';
+import type { RenderRule } from '../../types/rule.ts';
+import { STRING as STRING_TYPE } from '../../types/rule-types.ts';
+import { preference } from '../../dsl/primitives/preference.ts';
+import { joinArmOf, NO_JOINS, ruleJoinArm } from '../model/join-seams/index.ts';
+import { collectSitePreferences } from '../model/site-preferences.ts';
+import { AbstractAssembledCompound, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode } from '../model/node-map.ts';
 import type { RawGrammar } from '../types.ts';
 
 const SYM = (name: string) => ({ type: 'SYMBOL', name });
@@ -58,6 +64,38 @@ describe('a merge folds its kinds into one display node', () => {
 
 	it('refuses kinds whose templates differ, though their slots agree', () => {
 		expect(blockingCodes(grammarOf({ ...rules, scoped_type: qualified('.', 'type_word') }, true))).toEqual(['merge-shape-differs']);
+	});
+
+	it('takes the join stamps of every kind together in the fold template, and keeps each kind its own slots', () => {
+		const { nodeMap } = assembleUnsurfaced(grammarOf(rules, true));
+		const [scoped, scopedType, display] = ['scoped', 'scoped_type', 'path'].map((kind) => storageNodeOf(nodeMap.nodes.get(kind)!) as AbstractAssembledCompound);
+		const separator = (node: AbstractAssembledCompound) => tokenRule(node.renderRule, '::')!;
+		const name = (node: AbstractAssembledCompound) => node.slots.find((slot) => slot.name === 'name')!;
+		const tokenJoins = { ...NO_JOINS, joinsNext: new Set([separator(scoped!).id!]), joinsPrevious: new Set([separator(scopedType!).id!]) };
+		expect(ruleJoinArm(tokenJoins, separator(display!))).toEqual({ previous: true, next: true });
+		const slotJoins = { ...NO_JOINS, joinsPrevious: new Set(name(scopedType!).sourceRuleIds) };
+		expect(joinArmOf(slotJoins, name(display!).sourceRuleIds)).toEqual({ previous: true, next: false });
+		for (const kind of [scoped!, scopedType!]) for (const id of name(kind).sourceRuleIds) expect(nodeMap.slotByRuleId.get(id)).toBe(name(kind));
+	});
+});
+
+const walker = new RuleWalker<RenderRule>();
+const tokenRule = (rule: RenderRule, text: string): RenderRule | undefined =>
+	rule.type === STRING_TYPE && rule.value === text ? rule : walker.childrenOf(rule).map((child) => tokenRule(child, text)).find((found) => found !== undefined);
+
+describe('a fold holds the options, not its kinds', () => {
+	const spelled = (name: string) => SEQ(FIELD('qualifier', SYM('word')), FIELD('sep', CHOICE(STRING('::'), STRING(':::'))), FIELD('name', SYM(name)));
+	const rules = { scoped: spelled('word'), scoped_type: spelled('type_word') };
+	const declare = (kind: string) => ({ nodeMap: assembleUnsurfaced(grammarOf(rules, true)).nodeMap, kindEntries: [], options: { [kind]: { 'sep:': preference(':::') } } as never });
+
+	it('registers an option addressed to the fold on the display', () => {
+		const config = declare('path');
+		collectSitePreferences(config);
+		expect(storageNodeOf(config.nodeMap.nodes.get('path')!).slots.find((slot) => slot.name === 'sep')!.optionDefaultArm).toBe(':::');
+	});
+
+	it('refuses an option addressed to a kind under the fold', () => {
+		expect(() => collectSitePreferences(declare('scoped'))).toThrow("option-address-invalid: options: 'scoped/sep:' names no site");
 	});
 });
 

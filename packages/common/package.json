@@ -58,6 +58,11 @@
 			"import": "./src/error-kind.ts",
 			"default": "./src/error-kind.ts"
 		},
+		"./fold-displays": {
+			"types": "./src/fold-displays.ts",
+			"import": "./src/fold-displays.ts",
+			"default": "./src/fold-displays.ts"
+		},
 		"./language": {
 			"types": "./dist/language.d.ts",
 			"import": "./dist/language.js",

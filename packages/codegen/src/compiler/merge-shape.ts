@@ -1,3 +1,6 @@
+import { RuleWalker } from '../dsl/rule-walker.ts';
+import type { RenderRule } from '../types/rule.ts';
+
 export interface MergeSlotShape {
 	readonly name: string;
 	readonly required: boolean;
@@ -7,7 +10,6 @@ export interface MergeSlotShape {
 export interface MergeShape {
 	readonly kind: string;
 	readonly slots: readonly MergeSlotShape[];
-	readonly options?: unknown;
 	readonly template?: unknown;
 }
 
@@ -26,7 +28,14 @@ export function mergeDifference(first: MergeShape, other: MergeShape): string | 
 		if (a !== undefined && b !== undefined && a.name === b.name && a.required === b.required && a.multiple === b.multiple) continue;
 		return `'${first.kind}' has ${a === undefined ? 'no more slots' : slotText(a)} where '${other.kind}' has ${b === undefined ? 'no more slots' : slotText(b)}`;
 	}
-	if (!same(first.options, other.options)) return `'${first.kind}' and '${other.kind}' have different options`;
 	if (!same(first.template, other.template)) return `'${first.kind}' and '${other.kind}' have different templates`;
 	return undefined;
+}
+
+const layoutWalker = new RuleWalker<RenderRule>();
+
+export function layoutOf(rule: RenderRule): unknown {
+	if (rule.fieldName !== undefined) return { slot: rule.fieldName, multiplicity: rule.multiplicity ?? 'one' };
+	const children = layoutWalker.childrenOf(rule);
+	return { [rule.type]: children.length > 0 ? children.map(layoutOf) : 'value' in rule ? rule.value : 'name' in rule ? rule.name : null };
 }
