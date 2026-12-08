@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fieldContentsOf, judgeFields, recordedRenames, type FieldEditSite } from '../../__tests__/helpers/reauthored-fields.ts';
+import { contentKeysOf, fieldContentsOf, judgeFields, recordedRenames, type FieldEditSite } from '../../__tests__/helpers/reauthored-fields.ts';
+import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
 const field = (name: string, content: object, id = name) => ({ type: 'FIELD', name, content, id });
@@ -16,6 +17,22 @@ describe('the reauthored-field guard', () => {
 		const bare = new Set([JSON.stringify(sym('declaration'))]);
 		const verdict = judgeFields(fieldContentsOf(upstream), fieldContentsOf(sym('declaration')), bare);
 		expect(verdict).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'] });
+	});
+
+	describe('a field whose content stays bare as a named copy', () => {
+		const upstream = field('declaration', sym('declaration'));
+		const judgeCopy = (kept: unknown, splitFrom: Readonly<Record<string, string>>) => {
+			const baseOf = copyBaseOf(splitFrom);
+			return judgeFields(fieldContentsOf(upstream), fieldContentsOf(kept, new Map(), baseOf), contentKeysOf(kept, new Set(), baseOf));
+		};
+
+		it('is accounted for when the copy is made from the upstream content', () => {
+			expect(judgeCopy(sym('_declaration_without_using'), { _declaration_without_using: 'declaration' })).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'] });
+		});
+
+		it('is dropped when the copy is made from other content', () => {
+			expect(judgeCopy(sym('_statement_without_declaration'), { _statement_without_declaration: 'statement' }).dropped).toEqual(['declaration']);
+		});
 	});
 
 	it('reports a field that is gone with nothing over its content', () => {

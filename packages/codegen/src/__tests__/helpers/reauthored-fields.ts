@@ -1,32 +1,38 @@
 import { isContainerType, isPrecWrapperType, isWrapperType } from '../../types/runtime-shapes.ts';
+import type { CopyBase } from '../../dsl/automatic-variants.ts';
 
 export type FieldContents = Map<string, Set<string>>;
 
 const IGNORED_KEYS = new Set(['id', 'metadata', 'annotations', 'inline']);
 
-const contentKey = (rule: unknown): string =>
-	JSON.stringify(rule, (key, value) => (IGNORED_KEYS.has(key) ? undefined : value));
+const sameName: CopyBase = (name) => name;
 
-export function fieldContentsOf(rule: unknown, out: FieldContents = new Map()): FieldContents {
-	if (Array.isArray(rule)) rule.forEach((r) => fieldContentsOf(r, out));
+const contentKey = (rule: unknown, baseOf: CopyBase): string =>
+	JSON.stringify(rule, function (this: Readonly<Record<string, unknown>>, key, value: unknown) {
+		if (IGNORED_KEYS.has(key)) return undefined;
+		return key === 'name' && this.type === 'SYMBOL' && typeof value === 'string' ? baseOf(value) : value;
+	});
+
+export function fieldContentsOf(rule: unknown, out: FieldContents = new Map(), baseOf: CopyBase = sameName): FieldContents {
+	if (Array.isArray(rule)) rule.forEach((r) => fieldContentsOf(r, out, baseOf));
 	else if (rule !== null && typeof rule === 'object') {
 		const r = rule as Record<string, unknown>;
 		if (r.type === 'FIELD') {
 			const name = r.name as string;
 			if (!out.has(name)) out.set(name, new Set());
-			out.get(name)!.add(contentKey(r.content));
+			out.get(name)!.add(contentKey(r.content, baseOf));
 		}
-		Object.values(r).forEach((v) => fieldContentsOf(v, out));
+		Object.values(r).forEach((v) => fieldContentsOf(v, out, baseOf));
 	}
 	return out;
 }
 
-export function contentKeysOf(rule: unknown, out: Set<string> = new Set()): Set<string> {
-	if (Array.isArray(rule)) rule.forEach((r) => contentKeysOf(r, out));
+export function contentKeysOf(rule: unknown, out: Set<string> = new Set(), baseOf: CopyBase = sameName): Set<string> {
+	if (Array.isArray(rule)) rule.forEach((r) => contentKeysOf(r, out, baseOf));
 	else if (rule !== null && typeof rule === 'object') {
 		const r = rule as Record<string, unknown>;
-		if (typeof r.type === 'string') out.add(contentKey(rule));
-		Object.values(r).forEach((v) => contentKeysOf(v, out));
+		if (typeof r.type === 'string') out.add(contentKey(rule, baseOf));
+		Object.values(r).forEach((v) => contentKeysOf(v, out, baseOf));
 	}
 	return out;
 }
