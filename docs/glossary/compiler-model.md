@@ -464,20 +464,6 @@ A required slot that holds fixed text (`holdsFixedText`) needs no argument: its 
 	 */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::ruleMetadata`
-
-```text
-/**
-	 * (debt: source-homonym resolution, decision 6) Blind opaque passthrough
-	 * of the owning rule's `RuleMetadata` bag — mirrors
-	 * `AssembledNonterminal.ruleMetadata`. Never read/branched on here or by any compiler consumer;
-	 * only a dsl-sanctioned reader (`dsl/rule-metadata.ts`'s
-	 * `readRuleMetadata`, from enrich/wire/diagnostics code) may open it —
-	 * e.g. node-model serialization or validator diagnostics surfacing a
-	 * link-classified ('promoted') kind as an override candidate.
-	 */
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::hidden`
 
 Whether the kind is not a named node, as the grammar says at construction: a
@@ -1332,19 +1318,6 @@ literals are lexeme fragments and take no kind.
 	 *  never read here to drive logic or emission; defaults to empty. */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::ruleMetadata`
-
-```text
-/**
-	 * Blind passthrough of the owning rule's opaque
-	 * `RuleMetadata` bag (`types/rule.ts`'s `RuleBase.metadata`). Collect-slots
-	 * copies this WITHOUT reading it — never branch on it here. Only a
-	 * dsl-sanctioned reader (`dsl/rule-metadata.ts`'s `readRuleMetadata`, from
-	 * enrich/wire/diagnostics code) may open it, e.g. for node-model
-	 * serialization or validator diagnostics.
-	 */
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal`
 
 ```text
@@ -2079,13 +2052,6 @@ Whether the node has entries of its own on the generated surface: a bundle entry
 ```text
 /** Validator-only facts. OPAQUE to the compiler (see {@link OpaqueFacts}) —
 	 *  never read here to drive logic or emission. */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::ruleMetadata`
-
-```text
-/** Blind passthrough of the owning rule's opaque
-	 *  `RuleMetadata` — see {@link AssembledNonterminalInit.ruleMetadata}. */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotAliasPairsCtx`

@@ -52,13 +52,15 @@ const TOOLS_SRC = join(HERE, '..', '..', '..', '..', 'tools', 'src'); // package
 
 // Restricted real-shape identifiers. `makeRuleMetadata` (write) is NOT
 // listed — it is the unrestricted construct seam (see module header).
-const RESTRICTED_NAMES = ['readRuleMetadata', 'RuleMetadataShape'];
+const RESTRICTED_NAMES = [...readFileSync(join(CODEGEN_SRC, 'dsl', 'rule-metadata.ts'), 'utf8').matchAll(/^export (?:async )?(?:function|const|interface|type|class) (\w+)/gm)]
+	.map((match) => match[1]!)
+	.filter((name) => name !== 'makeRuleMetadata' && !name.startsWith('with'));
 
 /** Directories/files (relative to `packages/codegen/src`) sanctioned to
  *  import the restricted real-shape accessors: enrich, wire (incl. transform
  *  machinery — the DSL's override-patch resolver). `.test.ts` files are
  *  exempted separately above, so they don't need an entry here. */
-const SANCTIONED_CODEGEN_DIRS = ['dsl/enrich.ts', 'dsl/wire/', 'dsl/transform/'];
+const SANCTIONED_CODEGEN_DIRS = ['dsl/', 'compiler/diagnostics/', 'emitters/'];
 
 /** Diagnostics-emission surface under packages/tools/src — validator +
  *  probe + discover modules read facts to REPORT, never to drive codegen. */
@@ -77,7 +79,10 @@ const SANCTIONED_TOOLS_DIRS = ['validate/', 'probe/', 'discover/'];
  * gate is exception-free; any future entry here needs the same bar this one
  * met (individually justified, with a tracked follow-up) before landing.
  */
-const ALLOWLIST: ReadonlyMap<string, string> = new Map([]);
+const ALLOWLIST: ReadonlyMap<string, string> = new Map([
+	['bindings/grammar-bindings.ts', 'the bindings compiler reads the group-lift helpers until it leaves the compiler project'],
+	['bindings/input.ts', 'the bindings compiler reads the group-lift helpers until it leaves the compiler project']
+]);
 
 function walk(dir: string, out: string[]): void {
 	for (const name of readdirSync(dir)) {

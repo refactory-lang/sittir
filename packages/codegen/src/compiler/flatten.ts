@@ -22,7 +22,6 @@ import { runToFixpoint } from './fixpoint.ts';
 import { attributeBuilder, buildOptional, carryNodeFacts } from '../dsl/builders.ts';
 import { withId, withKindFacts, withAttrsFrom, sharedArmAttrs, absorbIds, absorbAlignedIds, structuralKey } from '../dsl/rule-attrs.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import { reservedWordsetsOf, withReservedWordsets } from '../dsl/rule-metadata.ts';
 import { supertypeArmsOf } from '../dsl/symbol-table.ts';
 import { LAYOUT_SUPERTYPE } from '../dsl/primitives/spacing.ts';
 
@@ -76,8 +75,7 @@ function construct(node: Input): Output {
 			return withKindFacts(b.field(node.name, rebuild(node.content)), node);
 		case ALIAS: {
 			const aliased = b.alias(rebuild(node.content), node.named ? { ...b.symbol(node.value), kindId: node.kindId } : node.value);
-			const reservedWordsets = reservedWordsetsOf(node.metadata);
-			return reservedWordsets === undefined ? aliased : { ...aliased, metadata: withReservedWordsets(aliased.metadata, reservedWordsets) };
+			return node.reservedWordsets === undefined ? aliased : { ...aliased, reservedWordsets: node.reservedWordsets };
 		}
 		case TOKEN:
 			return node.immediate ? b.token.immediate(rebuild(node.content)) : b.token(rebuild(node.content));

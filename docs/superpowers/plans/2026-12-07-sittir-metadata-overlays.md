@@ -354,8 +354,8 @@ Built on master, not after the rule-library branch (brainstorm, 2026-12-08). The
 - Modify: `dsl/rule-metadata.ts`. `reservedWordsets`, `reservedWordsetsOf` and `withReservedWordsets` go. `GLOBAL_WORDSET` moves to `compiler/model/reserved-wordsets.ts`, and `normalizeEnumMembers` to `dsl/rule-patterns.ts`.
 - Modify: the writers and the four readers: link, flatten, collect-slots and node-map.
 
-- [ ] **Step 1: Classify the branch's new rule fields** (above), and write the result into this task.
-- [ ] **Step 2: Extend the gate, and see it fail**
+- [ ] **Step 1: Classify the branch's new rule fields** (above), and write the result into this task. Deferred: the rule-library branch has not merged, so its three fields are classified in a follow-up commit after it does.
+- [x] **Step 2: Extend the gate, and see it fail**
 
 Run: `pnpm exec vitest run packages/codegen/src/dsl/__tests__/rule-metadata-layering.test.ts`
 Expected: FAIL. It lists:
@@ -363,9 +363,9 @@ Expected: FAIL. It lists:
 - `compiler/diagnostics`, for `placementOf`. Diagnostics is a sanctioned reader and joins the allowed set.
 
 The bindings readers of the group-lift helpers (`grammar-bindings.ts`, `input.ts`) stay on the allowlist until Phase 5.
-- [ ] **Step 3: Move `reservedWordsets` to the fields.** The allowed set becomes `dsl/**`, `compiler/diagnostics/**`, `emitters/**`, the tests and the bindings allowlist.
-- [ ] **Step 4: Run the gate and the suite, then regen.** Expected: byte-identical, since the reserved wordsets aren't written to `grammar.json`.
-- [ ] **Step 5: Commit**
+- [x] **Step 3: Move `reservedWordsets` to the fields.** The allowed set becomes `dsl/**`, `compiler/diagnostics/**`, `emitters/**`, the tests and the bindings allowlist.
+- [x] **Step 4: Run the gate and the suite, then regen.** Expected: byte-identical, since the reserved wordsets aren't written to `grammar.json`.
+- [x] **Step 5: Commit**
 
 ### Task 8: One bag: `annotations`
 

@@ -27,8 +27,7 @@ import {
 } from '../../types/rule.ts';
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
-import type { RuleMetadata } from '../../types/rule-metadata-brand.ts';
-import { GLOBAL_WORDSET, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
+import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
@@ -1216,10 +1215,6 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 
 	protected readonly rule: R;
 
-	get ruleMetadata(): RuleMetadata | undefined {
-		return this.rule.metadata;
-	}
-
 	get diagnosticRule(): R {
 		return this.rule;
 	}
@@ -1308,7 +1303,7 @@ export interface AssembledNonterminalInit {
 	readonly leadingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly metadata?: OpaqueFacts;
-	readonly ruleMetadata?: RuleMetadata;
+	readonly reservedWordsets?: readonly string[];
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1347,7 +1342,7 @@ export class AssembledNonterminal {
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly metadata: OpaqueFacts;
-	readonly ruleMetadata?: RuleMetadata;
+	readonly declaredWordsets?: readonly string[];
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1378,7 +1373,7 @@ export class AssembledNonterminal {
 		return this.fieldName === undefined;
 	}
 	get reservedWordsets(): readonly string[] {
-		return reservedWordsetsOf(this.ruleMetadata) ?? [GLOBAL_WORDSET];
+		return this.declaredWordsets ?? [GLOBAL_WORDSET];
 	}
 	get arity(): 'one' | 'many' {
 		return isMultiple(this) ? 'many' : 'one';
@@ -1397,7 +1392,7 @@ export class AssembledNonterminal {
 		this.leadingDelimiter = init.leadingDelimiter ?? (init.hasLeadingDelimiter ? 'mandatory' : 'none');
 		this.sourceRuleIds = init.sourceRuleIds;
 		this.metadata = init.metadata ?? opaqueFacts({});
-		this.ruleMetadata = init.ruleMetadata;
+		this.declaredWordsets = init.reservedWordsets;
 		this.coOptional = init.coOptional;
 		this.arms = init.arms;
 		this.storageInfo = init.storageInfo;
@@ -1414,7 +1409,7 @@ export class AssembledNonterminal {
 			leadingDelimiter: this.leadingDelimiter,
 			sourceRuleIds: this.sourceRuleIds,
 			metadata: this.metadata,
-			ruleMetadata: this.ruleMetadata,
+			reservedWordsets: this.declaredWordsets,
 			coOptional: this.coOptional,
 			arms: this.arms,
 			storageInfo: this.storageInfo,

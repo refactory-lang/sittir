@@ -1,8 +1,5 @@
 import type { RuleMetadata } from '../types/rule-metadata-brand.ts';
-import type { ChoiceRule, StringRule } from '../types/rule.ts';
-import { ALIAS, CHOICE, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
-
-export const GLOBAL_WORDSET = 'global';
+import { ALIAS, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 
 export interface Placement {
 	readonly ownerKind: string;
@@ -14,7 +11,6 @@ export interface RuleMetadataShape {
 	fieldSource?: 'grammar' | 'override' | 'enriched';
 	symbolSource?: 'grammar' | 'link' | 'group-lift';
 	aliasSource?: 'visible-group';
-	reservedWordsets?: readonly string[];
 	placement?: Placement;
 }
 
@@ -24,10 +20,6 @@ export function makeRuleMetadata(shape: RuleMetadataShape): RuleMetadata {
 
 export function readRuleMetadata(meta: unknown): RuleMetadataShape | undefined {
 	return meta as RuleMetadataShape | undefined;
-}
-
-export function reservedWordsetsOf(meta: unknown): readonly string[] | undefined {
-	return readRuleMetadata(meta)?.reservedWordsets;
 }
 
 export function isVisibleGroupAlias(rule: unknown): boolean {
@@ -66,12 +58,3 @@ export function placementOf(meta: unknown): Placement | undefined {
 	return readRuleMetadata(meta)?.placement;
 }
 
-
-export function withReservedWordsets(meta: unknown, reservedWordsets: readonly string[]): RuleMetadata {
-	return makeRuleMetadata({ ...readRuleMetadata(meta), reservedWordsets });
-}
-
-export function normalizeEnumMembers(members: readonly StringRule[]): StringRule | ChoiceRule {
-	if (members.length === 1) return members[0]!;
-	return { type: CHOICE, members: members as StringRule[] } satisfies ChoiceRule;
-}

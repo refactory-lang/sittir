@@ -23,7 +23,7 @@ import {
 	unaliasOverloadedDisplays,
 	type DisplayFamilies
 } from './rule-transforms.ts';
-import { makeRuleMetadata, normalizeEnumMembers } from './rule-metadata.ts';
+import { makeRuleMetadata } from './rule-metadata.ts';
 import { isLexedBoundary, RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import type { GrammarJson } from '../grammar-shapes/grammar-json.ts';
 import type { EnrichRule } from '../grammar-shapes/enrich-type.ts';
@@ -97,7 +97,8 @@ import {
 	type RuleListEntry,
 	peelPrecs,
 	unwrapPrec,
-	isEmptyChoice
+	isEmptyChoice,
+	normalizeEnumMembers
 } from './rule-patterns.ts';
 import { baseRulesOf } from './shared.ts';
 import { enrichWhitespace, type EnrichedWhitespace } from './whitespace.ts';

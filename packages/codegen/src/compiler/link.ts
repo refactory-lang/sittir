@@ -47,7 +47,9 @@ import {
 	isOptional,
 	isField
 } from '../types/rule.ts';
-import { GLOBAL_WORDSET, normalizeEnumMembers, makeRuleMetadata, reservedWordsetsOf } from '../dsl/rule-metadata.ts';
+import { makeRuleMetadata } from '../dsl/rule-metadata.ts';
+import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
+import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, findOwnKindEntry, seatedOf, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type {
@@ -956,7 +958,7 @@ function stampWordRefs(rules: Record<string, Rule<'evaluate'>>, word: string | n
 	const within = (rule: Rule<'evaluate'>, wordsets: readonly string[]): Rule<'evaluate'> =>
 		under(visibilityWalker.map(rule, (child) => under(child, wordsets)), wordsets);
 	const enclosing = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
-		const wordsets = reservedWordsetsOf(rule.metadata);
+		const wordsets = rule.reservedWordsets;
 		return wordsets === undefined ? rule : within(rule, wordsets);
 	};
 	return Object.fromEntries(

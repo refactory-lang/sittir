@@ -1843,12 +1843,12 @@ rebuild goes through here.
  */
 ```
 
-### `packages/codegen/src/dsl/rule-metadata.ts::normalizeEnumMembers`
+### `packages/codegen/src/dsl/rule-patterns.ts::normalizeEnumMembers`
 
 Normalizes a closed literal set to its canonical rule shape. A single literal
 collapses to that StringRule, so downstream phases classify it as the
 corresponding keyword or token instead of carrying a degenerate enum; two or
-more members stay a ChoiceRule (enum-shaped). No metadata is attached.
+more members stay a ChoiceRule (enum-shaped). No annotations are attached.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::combineMultiplicity`
 

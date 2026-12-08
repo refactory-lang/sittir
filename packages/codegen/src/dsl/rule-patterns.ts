@@ -48,6 +48,11 @@ import type {
 import { assertNever } from '../polymorph-variant.ts';
 import { RuleWalker } from './rule-walker.ts';
 
+export function normalizeEnumMembers(members: readonly StringRule[]): StringRule | ChoiceRule {
+	if (members.length === 1) return members[0]!;
+	return { type: CHOICE, members: members as StringRule[] } satisfies ChoiceRule;
+}
+
 export function classifyByType(
 	ruleType: Rule<'evaluate'>['type'],
 	anyChildNonterminal: boolean
