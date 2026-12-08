@@ -38,7 +38,6 @@ function entrySource(name: string, floors: Readonly<Record<string, readonly stri
 	const template = grammarPackageFiles(templateVars(name)).find((file) => file.path === 'grammar.sittir.ts')!.contents;
 	return template
 		.replace("'../codegen/src/dsl/index.ts'", JSON.stringify(resolve(__dirname, '../../codegen/src/dsl/index.ts')))
-		.replace('import { enrich, preference, wire }', 'import { enrich, preference, wire }')
 		.replace('\tresolutions,\n', () => `\tresolutions,\n\texpectDiagnostics: ${JSON.stringify(floors)},\n${GRAMMAR_PATCHES[name] ?? ''}`);
 }
 
