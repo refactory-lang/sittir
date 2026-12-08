@@ -44,7 +44,7 @@ This supersedes the rulings of 2026-12-07 on the cell and entry forms (a substri
 
 A pool entry is a length word and then the text's UTF-8 bytes, padded to a word. It holds no kind. The pool interns entries by their text: one entry per distinct text an engine holds, a read's source and a built leaf's text alike. An entry that fits shares a 16 KiB string chunk, and a longer one takes a chunk of its own, as a read's source does today.
 
-A pool entry is bytes and nothing else. Replacement ranges, edits, trivia and every other fact of a read stay with the read: two reads of one text share its entry and nothing else, so sharing identical source bytes never shares an edit.
+A pool entry is bytes and nothing else. Replacement ranges, edits, trivia and every other fact of a read stay with the read: two reads of one text share its entry and nothing else, so sharing identical source bytes never shares an edit. A read's identity is its read side record: each of its records' side records names it, and the read's errors, trivia and release are keyed by it, never by its source entry.
 
 ### TextRefs
 
@@ -124,8 +124,8 @@ A leaf's first `$text()` returns a copy of its slice when the slice is 13 charac
 
 ### Ownership and lifetime
 
-- **A TextRef lives as long as its chunk.** A record holds a count on each TextRef chunk its cells name, as a built record holds each string chunk its texts lie in today (the shared-arena spec's § Reclamation), and a chunk frees when it holds nothing live. A TextRef's address is an interior address of its chunk, and the chunk is the allocation retained.
-- **A pool entry lives as long as anything names it.** A TextRef chunk holds a count on each string chunk its TextRefs' entries lie in, and a side record's span holds one on its source's. The pool drops an interned entry when its chunk frees, as it drops a built leaf entry today.
+- **A TextRef lives as long as its chunk.** A read's side record holds one count on each TextRef chunk the read writes into, and each of the read's records' side records holds a count on the read side record, so a holder a link retains keeps its read's TextRefs alive after the root's release. A built record holds a count on each TextRef chunk its cells name, as it holds each string chunk its texts lie in today (the shared-arena spec's § Reclamation). A chunk frees when it holds nothing live. A TextRef's address is an interior address of its chunk, and the chunk is the allocation retained.
+- **A pool entry lives as long as anything names it.** A TextRef chunk holds a count on each string chunk its TextRefs' entries lie in, and a read's side record holds one on its source's. The pool drops an interned entry when its chunk frees, as it drops a built leaf entry today.
 - **Reuse shares, never copies.** Placing a leaf of one source under a holder of another shares its TextRef and counts its chunk. No bytes are copied, and the originating holder is not retained to resolve the text.
 - **A link retains its holder**, as today, where a link stays (§ Links).
 - **A released view refuses at once**, as today. A text a view returned before its release is a JavaScript string and keeps only its own bytes (§ First text).

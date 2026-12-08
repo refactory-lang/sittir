@@ -250,3 +250,12 @@ That is 3 chunk lookups and 9 to 12 word loads before the bytes, from the code r
 - Lookups per acquisition counted at run time rather than read from the code (`RUN_ENTRIES_DECODED` counts run-entry decodes natively); Phase 1 counts them for each candidate.
 - Native source storage: the bytes a read's source chunk takes and when it frees, beside the JavaScript retention above.
 - Malformed python and rust sources; the halved corpus is typescript only.
+
+## Limits
+
+The instrument's figures are estimates in three ways, which the rerun after the implementation repairs (the plan's storage-parity task):
+
+- Written words are read from a chunk's last nonzero word, so a final zero word a writer wrote (a row's `inner` of 0) is counted as unwritten, and a hole before a later allocation as written.
+- The per-read dump omits side-row records and their list runs, read-level sides and link records, and does not say whether the read has a root.
+- A run is counted as removable when its only exceptional row is a slot row holding a missing node or an error, which the design keeps; the removal estimate is high by those runs.
+
