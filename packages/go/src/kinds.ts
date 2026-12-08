@@ -270,7 +270,6 @@ export enum TSKindId {
 	ChannelTypeBidirectional = 265,
 	ChannelTypeSendOnly = 266,
 	ChannelTypeReceiveOnly = 267,
-	PointerTypeFieldDeclarationArm = 268,
 	SourceFileRepeat1 = 269,
 	ConstSpecRepeat1 = 270,
 	VarSpecRepeat1 = 271,

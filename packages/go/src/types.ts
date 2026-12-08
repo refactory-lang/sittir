@@ -415,7 +415,6 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[265, 'channel_type_bidirectional'],
 	[266, 'channel_type_send_only'],
 	[267, 'channel_type_receive_only'],
-	[268, '_pointer_type_field_declaration_arm'],
 	[269, 'source_file_repeat1'],
 	[270, 'const_spec_repeat1'],
 	[271, 'var_spec_repeat1'],
@@ -713,7 +712,6 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[265, 'channel_type_bidirectional'],
 	[266, 'channel_type_send_only'],
 	[267, 'channel_type_receive_only'],
-	[268, 'pointer_type'],
 	[269, 'source_file_repeat1'],
 	[270, 'const_spec_repeat1'],
 	[271, 'var_spec_repeat1'],
@@ -1285,8 +1283,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.ChannelTypeSendOnly;
 		case 'channel_type_receive_only':
 			return TSKindId.ChannelTypeReceiveOnly;
-		case '_pointer_type_field_declaration_arm':
-			return TSKindId.PointerTypeFieldDeclarationArm;
 		case 'source_file_repeat1':
 			return TSKindId.SourceFileRepeat1;
 		case 'const_spec_repeat1':
@@ -2354,23 +2350,13 @@ export interface FieldDeclaration {
 		readonly _tag: 'tag';
 	};
 	readonly __inputHints__?: {
-		readonly field_declaration_arm?:
-			| PointerTypeFieldDeclarationArm
-			| Identifier
-			| QualifiedType
-			| GenericType
-			| undefined;
+		readonly field_declaration_arm?: PointerType | Identifier | QualifiedType | GenericType | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly field_declaration_arm: FieldDeclarationArm;
 	};
 	readonly __looseHints__?: {
-		readonly field_declaration_arm?: readonly (
-			| PointerTypeFieldDeclarationArm
-			| Identifier
-			| QualifiedType
-			| GenericType
-		)[];
+		readonly field_declaration_arm?: readonly (PointerType | Identifier | QualifiedType | GenericType)[];
 	};
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
@@ -2385,12 +2371,7 @@ export interface FieldDeclaration {
 	};
 	readonly names: () => readonly Identifier[];
 	readonly type: () => Type | undefined;
-	readonly fieldDeclarationArm: () =>
-		| PointerTypeFieldDeclarationArm
-		| Identifier
-		| QualifiedType
-		| GenericType
-		| undefined;
+	readonly fieldDeclarationArm: () => PointerType | Identifier | QualifiedType | GenericType | undefined;
 	readonly tag: () => RawStringLiteral | InterpretedStringLiteral | undefined;
 }
 
@@ -4608,14 +4589,14 @@ export interface FieldDeclarationListGroup {
 
 export interface FieldDeclarationArm {
 	readonly $type: TSKindId.FieldDeclarationArm;
-	readonly _type: PointerTypeFieldDeclarationArm | Identifier | QualifiedType | GenericType;
+	readonly _type: PointerType | Identifier | QualifiedType | GenericType;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
 	};
 	readonly __slotHints__?: {
-		readonly type: SlotHint<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>;
+		readonly type: SlotHint<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>;
 	};
-	readonly type: () => PointerTypeFieldDeclarationArm | Identifier | QualifiedType | GenericType;
+	readonly type: () => PointerType | Identifier | QualifiedType | GenericType;
 }
 
 export interface InterfaceTypeGroup {
@@ -4790,18 +4771,6 @@ export interface ChannelTypeReceiveOnly {
 		readonly value: SlotHint<T.Type>;
 	};
 	readonly value: () => Type;
-}
-
-export interface PointerTypeFieldDeclarationArm {
-	readonly $type: TSKindId.PointerTypeFieldDeclarationArm;
-	readonly _type: Identifier | QualifiedType | GenericType;
-	readonly __slotNames__?: {
-		readonly _type: 'type';
-	};
-	readonly __slotHints__?: {
-		readonly type: SlotHint<T.Identifier | T.QualifiedType | T.GenericType>;
-	};
-	readonly type: () => Identifier | QualifiedType | GenericType;
 }
 
 export interface TypeConstraint {
@@ -8699,20 +8668,6 @@ export interface ChannelTypeReceiveOnlyNs extends NodeNs<
 	readonly BuildArgs: ChannelTypeReceiveOnly.BuildArgs;
 	readonly LooseArgs: ChannelTypeReceiveOnly.LooseArgs;
 }
-export interface PointerTypeFieldDeclarationArmNs extends NodeNs<
-	PointerTypeFieldDeclarationArm,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	PointerTypeFieldDeclarationArm.Bound,
-	'type',
-	TSKindId.PointerTypeFieldDeclarationArm,
-	PointerTypeFieldDeclarationArm.Parsed,
-	never
-> {
-	readonly BuildArgs: PointerTypeFieldDeclarationArm.BuildArgs;
-	readonly LooseArgs: PointerTypeFieldDeclarationArm.LooseArgs;
-}
 export interface TypeConstraintNs extends NodeNs<
 	TypeConstraint,
 	LeafScalarMap,
@@ -8951,7 +8906,6 @@ export interface NamespaceMap {
 	[TSKindId.ChannelTypeBidirectional]: ChannelTypeBidirectionalNs;
 	[TSKindId.ChannelTypeSendOnly]: ChannelTypeSendOnlyNs;
 	[TSKindId.ChannelTypeReceiveOnly]: ChannelTypeReceiveOnlyNs;
-	[TSKindId.PointerTypeFieldDeclarationArm]: PointerTypeFieldDeclarationArmNs;
 	[TSKindId.TypeConstraint]: TypeConstraintNs;
 	[TSKindId.Dot]: DotNs;
 	[TSKindId.BlankIdentifier]: BlankIdentifierNs;
@@ -9129,7 +9083,6 @@ export interface BoundByKindId {
 	[TSKindId.ChannelTypeBidirectional]: ChannelTypeBidirectional.Bound;
 	[TSKindId.ChannelTypeSendOnly]: ChannelTypeSendOnly.Bound;
 	[TSKindId.ChannelTypeReceiveOnly]: ChannelTypeReceiveOnly.Bound;
-	[TSKindId.PointerTypeFieldDeclarationArm]: PointerTypeFieldDeclarationArm.Bound;
 	[TSKindId.TypeConstraint]: TypeConstraint.Bound;
 	[TSKindId.SourceFileText]: SourceFileText.Bound;
 	[TSKindId.Identifier]: Identifier.Bound;
@@ -9290,7 +9243,6 @@ export interface ParsedByKindId {
 	[TSKindId.ChannelTypeBidirectional]: ChannelTypeBidirectional.Parsed;
 	[TSKindId.ChannelTypeSendOnly]: ChannelTypeSendOnly.Parsed;
 	[TSKindId.ChannelTypeReceiveOnly]: ChannelTypeReceiveOnly.Parsed;
-	[TSKindId.PointerTypeFieldDeclarationArm]: PointerTypeFieldDeclarationArm.Parsed;
 	[TSKindId.TypeConstraint]: TypeConstraint.Parsed;
 	[TSKindId.SourceFileText]: SourceFileText.Parsed;
 	[TSKindId.Identifier]: Identifier.Parsed;
@@ -9545,7 +9497,6 @@ export interface TypeKeyOf {
 	[TSKindId.ChannelTypeBidirectional]: 'channelTypeBidirectional';
 	[TSKindId.ChannelTypeSendOnly]: 'channelTypeSendOnly';
 	[TSKindId.ChannelTypeReceiveOnly]: 'channelTypeReceiveOnly';
-	[TSKindId.PointerTypeFieldDeclarationArm]: 'pointerTypeFieldDeclarationArm';
 	[TSKindId.TypeConstraint]: 'typeConstraint';
 	[TSKindId.Dot]: 'dot';
 	[TSKindId.BlankIdentifier]: 'blankIdentifier';
@@ -13598,9 +13549,7 @@ export namespace FieldDeclarationArm {
 	}
 	export type Loose = LooseFor<TSKindId.FieldDeclarationArm>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FieldDeclarationArm>;
-	export type BuildArgs = [
-		value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
-	];
+	export type BuildArgs = [value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>];
 	export type LooseArgs = [value: T.FieldDeclarationArm.Loose];
 	export type Kind = TSKindId.FieldDeclarationArm;
 }
@@ -13806,31 +13755,6 @@ export namespace ChannelTypeReceiveOnly {
 	export type BuildArgs = [value: Admit<T.Type>];
 	export type LooseArgs = [value: T.ChannelTypeReceiveOnly.Loose];
 	export type Kind = TSKindId.ChannelTypeReceiveOnly;
-}
-export namespace PointerTypeFieldDeclarationArm {
-	export type Config = ConfigFor<TSKindId.PointerTypeFieldDeclarationArm>;
-	export interface Bound extends BoundOf<T.PointerTypeFieldDeclarationArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.PointerTypeFieldDeclarationArm['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.PointerTypeFieldDeclarationArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.PointerTypeFieldDeclarationArm['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.PointerTypeFieldDeclarationArm['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.PointerTypeFieldDeclarationArm>;
-	export type LooseConfig = LooseConfigFor<TSKindId.PointerTypeFieldDeclarationArm>;
-	export type BuildArgs = [value: Admit<T.Identifier | T.QualifiedType | T.GenericType>];
-	export type LooseArgs = [value: T.PointerTypeFieldDeclarationArm.Loose];
-	export type Kind = TSKindId.PointerTypeFieldDeclarationArm;
 }
 export namespace TypeConstraint {
 	export type Config = ConfigFor<TSKindId.TypeConstraint>;

@@ -18,7 +18,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
-import { foldedTokens, kindConstants } from './kind-id-rust.ts';
+import { foldedIds, foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, isTextLeaf, slotDropKindIds, slotKindNames } from './shared.ts';
@@ -313,7 +313,7 @@ export function nodeArgs(
 			message: `${node.kind} has no parser symbol, so no reader can claim it: a kind minted only after the parser was generated cannot be read`,
 			proposal: `declare ${node.kind} in the grammar so the parser issues it, or stop referring to it from a slot`
 		});
-	const folded = foldedTokens(ctx.folds, ownId, ctx.kindEntries);
+	const folded = foldedIds(ctx.folds, ctx.nodeMap, ownId, ctx.kindEntries);
 	const displays = displayIdsOf(node.kindId, { nodeMap: ctx.nodeMap });
 	const shown = envelopesOverList(node, ctx.nodeMap);
 	const foldedAway = [...ctx.folds.keys()].some((display) => display !== ownId && foldedTokens(ctx.folds, display, ctx.kindEntries).includes(ownId));

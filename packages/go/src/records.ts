@@ -644,6 +644,5 @@ export const records = {
 	},
 	ChannelTypeBidirectionalNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } },
 	ChannelTypeSendOnlyNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } },
-	ChannelTypeReceiveOnlyNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } },
-	PointerTypeFieldDeclarationArmNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 1, built: 2 } }
+	ChannelTypeReceiveOnlyNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } }
 } as const;

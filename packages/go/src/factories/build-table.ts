@@ -784,7 +784,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly channelTypeBidirectional: Table['buildChannelTypeBidirectional'];
 	readonly channelTypeSendOnly: Table['buildChannelTypeSendOnly'];
 	readonly channelTypeReceiveOnly: Table['buildChannelTypeReceiveOnly'];
-	readonly pointerTypeFieldDeclarationArm: Table['buildPointerTypeFieldDeclarationArm'];
 	readonly typeConstraint: Table['buildTypeConstraint'];
 	readonly channelType: Routes<Table>['channelType'];
 	readonly simpleStatement: Routes<Table>['simpleStatement'];
@@ -1420,7 +1419,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		channelTypeBidirectional: $at('buildChannelTypeBidirectional'),
 		channelTypeSendOnly: $at('buildChannelTypeSendOnly'),
 		channelTypeReceiveOnly: $at('buildChannelTypeReceiveOnly'),
-		pointerTypeFieldDeclarationArm: $at('buildPointerTypeFieldDeclarationArm'),
 		typeConstraint: $at('buildTypeConstraint'),
 		channelType: channelType,
 		simpleStatement: simpleStatement,

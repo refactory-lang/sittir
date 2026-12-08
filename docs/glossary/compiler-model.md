@@ -6440,6 +6440,10 @@ The id of a kind's catalog row.
 
 `coerceTo<TypeName>`, when the kind has a factory.
 
+### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::narrowing`
+
+The slots a folded copy narrows (`copy-folds.ts::SlotNarrowing`), on a reference `copy-folds.ts::stampCopyFolds` moved from the copy to its source. The holder's builder refuses a source node whose slot holds a kind outside them (`emitters/factories.ts::narrowingLines`).
+
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 
 Whether a render rule has a seam at the first or last edge of its arms.
@@ -6811,3 +6815,35 @@ Every keyword some slot value relaxes into the word.
 ### `packages/codegen/src/compiler/model/reserved-wordsets.ts::relaxedWordTexts`
 
 The texts a keyword token read as the word may have: the relaxed keywords of the slots and the names the grammar fixes on the word.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::stampCopyFolds`
+
+Decides, once and after slot refs are hydrated, whether each copy shown under its source's name folds into its source, and applies the folds. A copy is shown under its source's name when a slot holds a reference to it whose parse kind is the source's (`node-map.ts::NodeRef::copyOf`); a supertype copy and a copy whose kind id implies its text are left to `emitters/shared.ts::isNamelessCopy`.
+
+A copy folds only when it and its source are compounds, no supertype lists the copy, it has the source's slots in order, its layout is the source's (the render rules match once each slot's content is replaced by its name and multiplicity), no slot is an option where the source slot is not, and each slot admits only kinds the source slot admits. Kinds are compared as concrete kinds; a held copy that folds counts as its source, and one that narrows its own source refuses the fold.
+
+A fold moves each holder's reference to the source, carrying the copy's `SlotNarrowing`s and clearing the slot's storage facts so they re-derive. It renames each rule symbol naming the copy to the source, drops the copy from the display unions (an entry left holding only its display goes), and removes the copy from the node map and its indexes. The parser keeps the copy; the read decides its id as the source's (`emitters/kind-id-rust.ts::decidedKindOf`). Every decision is stamped in `NodeMap::copyFolds`, and a second call does nothing.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::CopyFold`
+
+The decision `stampCopyFolds` stamps for a copy shown under its source's name, keyed by the copy's kind in `NodeMap::copyFolds`: a `FoldedCopy` or a `RefusedCopy`.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::FoldedCopy`
+
+A copy that folds into its source: the `copy` kind and its parser id `copyId`, the `source` kind, and the slots the copy narrows (`SlotNarrowing`), empty when each of its slots admits what the source slot admits. The copy is gone from the node map; `emitters/kind-id-rust.ts::copyFoldsOf` reads `copyId` for the decided kind.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::RefusedCopy`
+
+A copy shown under its source's name that stays its own kind, with the first fold condition it fails (`refused`). `copyFoldDiagnostics` reports each one.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::SlotNarrowing`
+
+One slot a folded copy narrows: the source slot's name, and the concrete kinds the copy's slot admits, sorted, fewer than the source slot admits. A holder's reference to the source carries the list (`node-map.ts::NodeRef::narrowing`), and its builder refuses a value outside it (`emitters/factories.ts::narrowingLines`).
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::isFoldedCopy`
+
+Whether a copy's decision folds it into its source.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::copyFoldDiagnostics`
+
+A `shown-copy-not-narrowing` warning for each copy shown under its source's name that does not fold (`RefusedCopy`), naming the condition it fails and the fix: a visible name of its own (`alias(copy(…), $.<name>)`). The diagnostic ceilings count these warnings, and the count may only fall.

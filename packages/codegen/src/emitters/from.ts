@@ -4,7 +4,8 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
-import { hasOptionalElements, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
+import { hasOptionalElements, isBuilderTextLeaf, storageKindOfValue } from '../compiler/model/node-map.ts';
+import type { SlotNarrowing } from '../compiler/model/copy-folds.ts';
 import { configKeysOf } from '../compiler/model/sub-factories.ts';
 import { bareInteriorText, bareNumberShape, interiorSlotGuards, kindNumberShape, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts, numericLeafShape, numericSlotShape, type NumberShape } from './interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -1438,10 +1439,12 @@ function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal
 	}
 }
 
-function bareSlotKinds(kind: string, nodeMap: NodeMap): readonly string[] | undefined {
+function bareSlotKinds(kind: string, nodeMap: NodeMap, narrowing?: readonly SlotNarrowing[]): readonly string[] | undefined {
 	const node = nodeMap.nodes.get(kind);
 	const slot = node === undefined ? undefined : bareSlotOf(node, nodeMap);
 	if (slot === undefined) return undefined;
+	const narrowed = narrowing?.find((each) => each.slot === slot.name);
+	if (narrowed !== undefined) return narrowed.kinds;
 	const slotKinds =
 		node !== undefined && storageNodeOf(node) instanceof AssembledList ? transparentContentKindNames(slotKindNames(slot), nodeMap) : slotKindNames(slot);
 	return expandAndDedupeContentTypes(slotKinds, nodeMap);
@@ -1461,17 +1464,21 @@ export function bareAcceptClosure(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): Map<string, ReadonlySet<string>> {
-	const acceptedBy = (kind: string, seen: Set<string>): Set<string> => {
+	const acceptedBy = (kind: string, seen: Set<string>, narrowing?: readonly SlotNarrowing[]): Set<string> => {
 		const names = new Set<string>();
-		if (seen.has(kind)) return names;
-		seen.add(kind);
-		for (const admitted of bareSlotKinds(kind, nodeMap) ?? []) {
+		const visit = narrowing === undefined ? kind : `${kind} ${JSON.stringify(narrowing)}`;
+		if (seen.has(visit)) return names;
+		seen.add(visit);
+		const node = nodeMap.nodes.get(kind);
+		const slot = node === undefined ? undefined : bareSlotOf(node, nodeMap);
+		for (const admitted of bareSlotKinds(kind, nodeMap, narrowing) ?? []) {
 			names.add(admitted);
 			const admittedNode = nodeMap.nodes.get(admitted);
 			const admittedStorage = admittedNode === undefined ? undefined : storageNodeOf(admittedNode);
 			if (admittedStorage instanceof AssembledEnum) for (const member of admittedStorage.resolvedKinds) names.add(member);
 			if (storageNodeOf(admittedNode)?.foldsFixedWord === true) continue;
-			for (const inner of acceptedBy(admitted, seen)) names.add(inner);
+			const narrowed = slot?.values.find((value) => value.narrowing !== undefined && storageKindOfValue(value) === admitted)?.narrowing;
+			for (const inner of acceptedBy(admitted, seen, narrowed)) names.add(inner);
 		}
 		return names;
 	};

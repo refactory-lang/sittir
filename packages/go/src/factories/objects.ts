@@ -19,6 +19,7 @@ import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	admitChildren,
+	rejectOutsideNarrowing,
 	checkDelimited,
 	hasSlot,
 	hoistedWith,
@@ -12086,14 +12087,22 @@ export function objectFieldDeclarationListGroup$with$importSpecListArm(this: Wit
 }
 
 export function buildFieldDeclarationArm<
-	V extends Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
+	V extends Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
 >(value: V & RefuseUndeclared<V>): T.FieldDeclarationArm.Bound;
 export function buildFieldDeclarationArm(
-	value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
+	value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
 ): T.FieldDeclarationArm.Bound {
 	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
+	rejectOutsideNarrowing(
+		_type,
+		'FieldDeclarationArm.type',
+		TSKindId.PointerType,
+		'type',
+		[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
+		'a PointerType whose type is GenericType / Identifier / QualifiedType'
+	);
 	const node = {
 		$type: TSKindId.FieldDeclarationArm as const,
 		_type,
@@ -12120,10 +12129,8 @@ function buildFieldDeclarationArm$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>) =>
-					rebuilt(node, handle, () => buildFieldDeclarationArm(value))
+			return applySetter(args, (value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>) =>
+				rebuilt(node, handle, () => buildFieldDeclarationArm(value))
 			);
 	}
 	throw new Error(`field_declaration_arm has no $with.${setter}`);
@@ -12758,54 +12765,6 @@ export function objectChannelTypeReceiveOnly$with$value(this: WithMembers, ...ar
 	return callSetter(this, 'value', args);
 }
 
-export function buildPointerTypeFieldDeclarationArm<V extends Admit<T.Identifier | T.QualifiedType | T.GenericType>>(
-	value: V & RefuseUndeclared<V>
-): T.PointerTypeFieldDeclarationArm.Bound;
-export function buildPointerTypeFieldDeclarationArm(
-	value: Admit<T.Identifier | T.QualifiedType | T.GenericType>
-): T.PointerTypeFieldDeclarationArm.Bound {
-	const _type = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_pointer_type_field_declaration_arm', { type: _type });
-	const node = {
-		$type: TSKindId.PointerTypeFieldDeclarationArm as const,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		type: objectPointerTypeFieldDeclarationArm$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildPointerTypeFieldDeclarationArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: objectPointerTypeFieldDeclarationArm$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.PointerTypeFieldDeclarationArm.Bound;
-}
-
-function buildPointerTypeFieldDeclarationArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedType | T.GenericType>) =>
-				rebuilt(node, handle, () => buildPointerTypeFieldDeclarationArm(value))
-			);
-	}
-	throw new Error(`_pointer_type_field_declaration_arm has no $with.${setter}`);
-}
-export function objectPointerTypeFieldDeclarationArm$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectPointerTypeFieldDeclarationArm$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-
 export const buildTight: TSKindId.Tight = TSKindId.Tight;
 
 export const buildSpace: TSKindId.Space = TSKindId.Space;
@@ -13035,7 +12994,6 @@ export type FluentKindMap = {
 	channel_type_bidirectional: T.ChannelTypeBidirectional.Bound;
 	channel_type_send_only: T.ChannelTypeSendOnly.Bound;
 	channel_type_receive_only: T.ChannelTypeReceiveOnly.Bound;
-	_pointer_type_field_declaration_arm: T.PointerTypeFieldDeclarationArm.Bound;
 	_tight: T.Tight;
 	_space: T.Space;
 	_tab: T.Tab;
@@ -13213,7 +13171,6 @@ export const _factoryMap = {
 	channel_type_bidirectional: buildChannelTypeBidirectional,
 	channel_type_send_only: buildChannelTypeSendOnly,
 	channel_type_receive_only: buildChannelTypeReceiveOnly,
-	_pointer_type_field_declaration_arm: buildPointerTypeFieldDeclarationArm,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,

@@ -671,9 +671,6 @@ export interface IsGuards {
 	channelTypeReceiveOnly<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ChannelTypeReceiveOnly };
-	pointerTypeFieldDeclarationArm<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PointerTypeFieldDeclarationArm };
 	typeConstraint<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeConstraint };
@@ -1195,7 +1192,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_FieldDeclarationListGroup_guard = _g(TSKindId.FieldDeclarationListGroup);
 	const _kind_InterfaceTypeGroup_guard = _g(TSKindId.InterfaceTypeGroup);
 	const _kind_SpecialArgumentListGroup_guard = _g(TSKindId.SpecialArgumentListGroup);
-	const _kind_PointerTypeFieldDeclarationArm_guard = _g(TSKindId.PointerTypeFieldDeclarationArm);
 	const _kind_TypeConstraint_guard = _g(TSKindId.TypeConstraint);
 	const _kind_SourceFileText_guard = _g(TSKindId.SourceFileText);
 	const _kind_Dot_guard = _mg(TSKindId.Dot);
@@ -1511,7 +1507,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		channelTypeBidirectional: _kind_ChannelTypeBidirectional_guard,
 		channelTypeSendOnly: _kind_ChannelTypeSendOnly_guard,
 		channelTypeReceiveOnly: _kind_ChannelTypeReceiveOnly_guard,
-		pointerTypeFieldDeclarationArm: _kind_PointerTypeFieldDeclarationArm_guard,
 		typeConstraint: _kind_TypeConstraint_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		type: _supertype_type_guard,

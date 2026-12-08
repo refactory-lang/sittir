@@ -20,7 +20,7 @@ import {
 	fixedTextKinds,
 	hasKindId,
 	kindIdRef,
-	isHiddenCopyEntry,
+	isUncarriedCopyEntry,
 	type KindEnumEntry
 } from './kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
@@ -203,7 +203,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	lines.push('};');
 	lines.push('');
 
-	emitKindIdEnumAndLookups(lines, kindEntries.filter((entry) => !isHiddenCopyEntry(entry)), nodeMap);
+	emitKindIdEnumAndLookups(lines, kindEntries.filter((entry) => !isUncarriedCopyEntry(entry, nodeMap)), nodeMap);
 	const aliases = config.sites === undefined ? undefined : layoutKindAliasesOf(nodeMap, kindEntries, config.sites);
 	if (aliases !== undefined) {
 		lines.push(`export type WhitespaceKindId = ${aliases.whitespaceType};`);

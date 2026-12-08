@@ -17,6 +17,7 @@ import type {
 import {
 	currentHandle,
 	admitChildren,
+	rejectOutsideNarrowing,
 	checkDelimited,
 	hoistedWith,
 	wrapHoisted,
@@ -14199,14 +14200,22 @@ function withFieldDeclarationListGroup(node: object, setter: string, args: reado
 }
 
 export function buildFieldDeclarationArm<
-	V extends Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
+	V extends Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
 >(value: V & RefuseUndeclared<V>): T.FieldDeclarationArm.Bound;
 export function buildFieldDeclarationArm(
-	value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
+	value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
 ): T.FieldDeclarationArm.Bound {
 	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
+	rejectOutsideNarrowing(
+		_type,
+		'FieldDeclarationArm.type',
+		TSKindId.PointerType,
+		'type',
+		[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
+		'a PointerType whose type is GenericType / Identifier / QualifiedType'
+	);
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FieldDeclarationArm as const, { _type });
 	return arena.scope(() => {
@@ -14219,11 +14228,19 @@ export function buildFieldDeclarationArm(
 
 function buildFieldDeclarationArm$patch(
 	source: object,
-	value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>
+	value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>
 ): T.FieldDeclarationArm.Bound {
 	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
+	rejectOutsideNarrowing(
+		_type,
+		'FieldDeclarationArm.type',
+		TSKindId.PointerType,
+		'type',
+		[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
+		'a PointerType whose type is GenericType / Identifier / QualifiedType'
+	);
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FieldDeclarationArm as const, { _type });
 	return arena.scope(() => {
@@ -14237,10 +14254,8 @@ function withFieldDeclarationArm(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(
-				args,
-				(value: Admit<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>) =>
-					rebuilt(node, handle, () => buildFieldDeclarationArm$patch(node, value))
+			return applySetter(args, (value: Admit<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>) =>
+				rebuilt(node, handle, () => buildFieldDeclarationArm$patch(node, value))
 			);
 	}
 	throw new Error(`field_declaration_arm has no $with.${setter}`);
@@ -15073,52 +15088,6 @@ function withChannelTypeReceiveOnly(node: object, setter: string, args: readonly
 	throw new Error(`channel_type_receive_only has no $with.${setter}`);
 }
 
-export function buildPointerTypeFieldDeclarationArm<V extends Admit<T.Identifier | T.QualifiedType | T.GenericType>>(
-	value: V & RefuseUndeclared<V>
-): T.PointerTypeFieldDeclarationArm.Bound;
-export function buildPointerTypeFieldDeclarationArm(
-	value: Admit<T.Identifier | T.QualifiedType | T.GenericType>
-): T.PointerTypeFieldDeclarationArm.Bound {
-	const _type = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_pointer_type_field_declaration_arm', { type: _type });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PointerTypeFieldDeclarationArm as const, { _type });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.PointerTypeFieldDeclarationArm as const);
-		storeCell(arena, record, 2, _type);
-		const node = arena.view(record);
-		return node as unknown as T.PointerTypeFieldDeclarationArm.Bound;
-	});
-}
-
-function buildPointerTypeFieldDeclarationArm$patch(
-	source: object,
-	value: Admit<T.Identifier | T.QualifiedType | T.GenericType>
-): T.PointerTypeFieldDeclarationArm.Bound {
-	const _type = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_pointer_type_field_declaration_arm', { type: _type });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.PointerTypeFieldDeclarationArm as const, { _type });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.PointerTypeFieldDeclarationArm as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		const node = arena.view(record);
-		return node as unknown as T.PointerTypeFieldDeclarationArm.Bound;
-	});
-}
-function withPointerTypeFieldDeclarationArm(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedType | T.GenericType>) =>
-				rebuilt(node, handle, () => buildPointerTypeFieldDeclarationArm$patch(node, value))
-			);
-	}
-	throw new Error(`_pointer_type_field_declaration_arm has no $with.${setter}`);
-}
-
 export const buildTight: TSKindId.Tight = TSKindId.Tight;
 
 export const buildSpace: TSKindId.Space = TSKindId.Space;
@@ -15344,7 +15313,6 @@ export type FluentKindMap = {
 	channel_type_bidirectional: T.ChannelTypeBidirectional.Bound;
 	channel_type_send_only: T.ChannelTypeSendOnly.Bound;
 	channel_type_receive_only: T.ChannelTypeReceiveOnly.Bound;
-	_pointer_type_field_declaration_arm: T.PointerTypeFieldDeclarationArm.Bound;
 	_tight: T.Tight;
 	_space: T.Space;
 	_tab: T.Tab;
@@ -15522,7 +15490,6 @@ export const _factoryMap = {
 	channel_type_bidirectional: buildChannelTypeBidirectional,
 	channel_type_send_only: buildChannelTypeSendOnly,
 	channel_type_receive_only: buildChannelTypeReceiveOnly,
-	_pointer_type_field_declaration_arm: buildPointerTypeFieldDeclarationArm,
 	_tight: buildTight,
 	_space: buildSpace,
 	_tab: buildTab,
@@ -15683,7 +15650,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		265: withChannelTypeBidirectional,
 		266: withChannelTypeSendOnly,
 		267: withChannelTypeReceiveOnly,
-		268: withPointerTypeFieldDeclarationArm,
 		293: withTypeConstraint
 	}),
 	words: Object.freeze({
@@ -15833,7 +15799,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		265: 3,
 		266: 3,
 		267: 3,
-		268: 3,
 		293: 3
 	}),
 	cells: Object.freeze({
@@ -15983,7 +15948,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		265: 2,
 		266: 2,
 		267: 2,
-		268: 2,
 		293: 2
 	}),
 	places: Object.freeze({
@@ -16380,7 +16344,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		265: [[2, 2, 1, 1, 0, '_value']],
 		266: [[2, 2, 1, 1, 0, '_value']],
 		267: [[2, 2, 1, 1, 0, '_value']],
-		268: [[2, 2, 1, 1, 0, '_type']],
 		293: [[2, 2, 1, 1, 1, '_type']]
 	} as const),
 	leaves: Object.freeze({

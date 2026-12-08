@@ -10,6 +10,7 @@ import { innerRegions, namedExtras, type InnerSideCtx } from '../compiler/model/
 import { rustStringLiteral } from '../util/string-literal.ts';
 import { displayClaimedIds } from './node-projection.ts';
 import { relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
+import { isFoldedCopy } from '../compiler/model/copy-folds.ts';
 
 export interface EmitKindIdRustConfig extends InnerSideCtx {
 	grammar: string;
@@ -75,6 +76,20 @@ export function foldedTokens(folds: TokenFolds, shown: number, entries: readonly
 	return (folds.get(shown) ?? []).filter((raw) => entries.find((entry) => entry.id === raw)?.literalText !== undefined);
 }
 
+export function copyFoldsOf(nodeMap: NodeMap): TokenFolds {
+	const folds = new Map<number, number[]>();
+	for (const fold of nodeMap.copyFolds?.values() ?? []) {
+		if (!isFoldedCopy(fold)) continue;
+		const display = nodeMap.nodes.get(fold.source)!.kindId!;
+		folds.set(display, [...(folds.get(display) ?? []), fold.copyId]);
+	}
+	return folds;
+}
+
+export function foldedIds(folds: TokenFolds, nodeMap: NodeMap, shown: number, entries: readonly KindEnumEntry[]): number[] {
+	return [...foldedTokens(folds, shown, entries), ...(copyFoldsOf(nodeMap).get(shown) ?? [])];
+}
+
 export interface DecidedKindCtx {
 	readonly entries: readonly KindEnumEntry[];
 	readonly folds: TokenFolds;
@@ -82,7 +97,7 @@ export interface DecidedKindCtx {
 
 export interface DecidedKinds {
 	readonly claimed: readonly number[];
-	readonly folded: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+	readonly folded: readonly { readonly display: number; readonly grammarIds: readonly number[] }[];
 	of(grammar: number, display: number): number;
 }
 
@@ -94,14 +109,14 @@ export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKin
 	const claimed = ascending(displayClaimedIds(nodeMap));
 	const claims = new Set(claimed);
 	const folds = shownFolds(ctx.folds, nodeMap, ctx.entries);
-	const folded = ascending(folds.keys()).flatMap((display) => {
-		const tokens = claims.has(display) ? [] : ascending(foldedTokens(folds, display, ctx.entries));
-		return tokens.length === 0 ? [] : [{ display, tokens }];
+	const folded = ascending([...folds.keys(), ...copyFoldsOf(nodeMap).keys()]).flatMap((display) => {
+		const grammarIds = claims.has(display) ? [] : ascending(foldedIds(folds, nodeMap, display, ctx.entries));
+		return grammarIds.length === 0 ? [] : [{ display, grammarIds }];
 	});
 	return {
 		claimed,
 		folded,
-		of: (grammar, display) => (claims.has(display) || folded.some((arm) => arm.display === display && arm.tokens.includes(grammar)) ? display : grammar)
+		of: (grammar, display) => (claims.has(display) || folded.some((arm) => arm.display === display && arm.grammarIds.includes(grammar)) ? display : grammar)
 	};
 }
 
@@ -170,7 +185,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 		lines.push(`pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {`);
 		lines.push(`    match (grammar.0, display.0) {`);
 		if (claimed.length > 0) lines.push(`        (_, ${idPattern(claimed)}) => display,`);
-		for (const { display, tokens } of folded) lines.push(`        (${idPattern(tokens)}, ${display}) => display,`);
+		for (const { display, grammarIds } of folded) lines.push(`        (${idPattern(grammarIds)}, ${display}) => display,`);
 		lines.push(`        _ => grammar,`);
 		lines.push(`    }`);
 	}

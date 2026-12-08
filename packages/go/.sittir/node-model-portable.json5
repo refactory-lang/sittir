@@ -1,38 +1,6 @@
 {
   "grammar": "go",
   "kinds": {
-    "_pointer_type_field_declaration_arm": {
-      "vocab": "type.pointer",
-      "read": [
-        {
-          "vocab": "type.pointer",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "type.pointer",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "type",
-          "route": "slot",
-          "slot": "type",
-          "path": [
-            {
-              "owner": "_pointer_type_field_declaration_arm",
-              "slot": "type"
-            }
-          ]
-        }
-      ]
-    },
     "argument_list": {
       "container": {
         "slot": "elements",
@@ -4969,7 +4937,7 @@
       {
         "depth": 2,
         "paths": 51,
-        "kinds": 53,
+        "kinds": 52,
         "refinements": 8
       },
       {

@@ -2820,20 +2820,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('_pointer_type_field_declaration_arm', () => {
-		it('factory produces correct type', () => {
-			const node = ir.pointerTypeFieldDeclarationArm({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.PointerTypeFieldDeclarationArm);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.pointerTypeFieldDeclarationArm({ $type: TSKindId.Identifier, text: 'test' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
-		});
-	});
-
 	describe('type_constraint', () => {
 		it('factory produces correct type', () => {
 			const node = ir.typeConstraint({ $type: TSKindId.Identifier, text: 'test' } as never);

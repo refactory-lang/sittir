@@ -1,4 +1,5 @@
 import type { VariantChild } from '../variant-structural.ts';
+import type { SlotNarrowing } from './copy-folds.ts';
 import type { ExternalRole } from '../../types/ir.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type {
@@ -250,6 +251,7 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 	readonly immediate?: boolean;
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
+	readonly narrowing?: readonly SlotNarrowing[];
 	readonly final?: true;
 	readonly relaxedKeywords?: readonly string[];
 	readonly reservedWordsets?: readonly string[];

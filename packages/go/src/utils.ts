@@ -409,7 +409,6 @@ export const querySlots: QuerySlots = Object.freeze({
 	265: [['value', 0, undefined, '_value']],
 	266: [['value', 0, undefined, '_value']],
 	267: [['value', 0, undefined, '_value']],
-	268: [['type', 0, undefined, '_type']],
 	293: [['types', 0, undefined, '_type']]
 });
 
@@ -1041,7 +1040,7 @@ export const structure: StructureTable = Object.freeze({
 				'fieldDeclarationArm',
 				'FieldDeclaration.fieldDeclarationArm',
 				'a built FieldDeclarationArm',
-				[1, 157, 225, 259, 268]
+				[1, 157, 159, 225, 259]
 			]
 		],
 		config: ['names', 'type', 'fieldDeclarationArm', 'tag'],
@@ -2026,7 +2025,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'field_declaration_arm',
 		required: [['_type', 'type']],
 		single: [['_type', 'FieldDeclarationArm.type']],
-		nodeOnly: [['_type', 'FieldDeclarationArm.type', 'buildIdentifier(…)', [1, 157, 225, 268]]],
+		nodeOnly: [['_type', 'FieldDeclarationArm.type', 'buildIdentifier(…)', [1, 157, 159, 225]]],
 		config: ['type']
 	},
 	260: {
@@ -2141,13 +2140,6 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		config: ['value']
-	},
-	268: {
-		kind: '_pointer_type_field_declaration_arm',
-		required: [['_type', 'type']],
-		single: [['_type', 'PointerTypeFieldDeclarationArm.type']],
-		nodeOnly: [['_type', 'PointerTypeFieldDeclarationArm.type', 'buildIdentifier(…)', [1, 157, 225]]],
-		config: ['type']
 	},
 	293: {
 		kind: 'type_constraint',

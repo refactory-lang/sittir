@@ -466,7 +466,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	const_declaration_arm: new Set([140]),
 	type_declaration_arm: new Set([256]),
-	field_declaration_arm: new Set([1, 157, 225, 268]),
+	field_declaration_arm: new Set([1, 157, 159, 225]),
 	channel_type_bidirectional: new Set([
 		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
 	]),
@@ -475,8 +475,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	]),
 	channel_type_receive_only: new Set([
 		1, 155, 157, 159, 160, 162, 163, 164, 165, 167, 170, 172, 225, 258, 260, 265, 266, 267
-	]),
-	_pointer_type_field_declaration_arm: new Set([1, 157, 225])
+	])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {};
 
@@ -692,7 +691,6 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	channel_type_bidirectional: TSKindId.ChannelTypeBidirectional,
 	channel_type_send_only: TSKindId.ChannelTypeSendOnly,
 	channel_type_receive_only: TSKindId.ChannelTypeReceiveOnly,
-	_pointer_type_field_declaration_arm: TSKindId.PointerTypeFieldDeclarationArm,
 	type_constraint: TSKindId.TypeConstraint
 };
 
@@ -788,8 +786,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'field_declaration_arm',
 	'channel_type_bidirectional',
 	'channel_type_send_only',
-	'channel_type_receive_only',
-	'_pointer_type_field_declaration_arm'
+	'channel_type_receive_only'
 ]);
 
 const _wrapOptionalSoleKinds: ReadonlySet<string> = new Set([
@@ -930,10 +927,6 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildChannelTypeSendOnly(children[0] as Parameters<typeof F.buildChannelTypeSendOnly>[0]);
 		case 'channel_type_receive_only':
 			return F.buildChannelTypeReceiveOnly(children[0] as Parameters<typeof F.buildChannelTypeReceiveOnly>[0]);
-		case '_pointer_type_field_declaration_arm':
-			return F.buildPointerTypeFieldDeclarationArm(
-				children[0] as Parameters<typeof F.buildPointerTypeFieldDeclarationArm>[0]
-			);
 		case 'type_constraint':
 			return (coerceToTypeConstraint as (...args: unknown[]) => unknown)(...children);
 		default:
@@ -1309,8 +1302,7 @@ const _K33: readonly string[] = [
 	'variadic_argument'
 ];
 const _K34: readonly string[] = ['literal_element', 'keyed_element'];
-const _K35: readonly string[] = ['_pointer_type_field_declaration_arm', 'qualified_type', 'generic_type'];
-const _K36: readonly string[] = ['qualified_type', 'generic_type'];
+const _K35: readonly string[] = ['pointer_type', 'qualified_type', 'generic_type'];
 
 export function resolveSourceFile_elements(
 	value: T.SourceFile.LooseConfig['elements']
@@ -5801,11 +5793,7 @@ export function coerceToFieldDeclarationListGroup(
 export function resolveFieldDeclarationArm_type(
 	value: T.FieldDeclarationArm.LooseConfig['type']
 ): Admit<T.FieldDeclarationArm['_type']> {
-	return _resolveOne<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>(
-		value,
-		_K9,
-		_K35
-	);
+	return _resolveOne<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(value, _K9, _K35);
 }
 
 export function coerceToFieldDeclarationArm<const I extends T.FieldDeclarationArm.Loose>(
@@ -5819,7 +5807,7 @@ export function coerceToFieldDeclarationArm(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.FieldDeclarationArm))
 		currentHandle()?.admit?.(TSKindId.FieldDeclarationArm, [input], undefined, true);
 	return F.buildFieldDeclarationArm(
-		_resolveOne<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>(
+		_resolveOne<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(
 			configFieldOr(input, 'type', () => input, TSKindId.FieldDeclarationArm),
 			_K9,
 			_K35
@@ -6066,31 +6054,6 @@ export function coerceToChannelTypeReceiveOnly(
 	);
 }
 
-export function resolvePointerTypeFieldDeclarationArm_type(
-	value: T.PointerTypeFieldDeclarationArm.LooseConfig['type']
-): Admit<T.PointerTypeFieldDeclarationArm['_type']> {
-	return _resolveOne<T.Identifier | T.QualifiedType | T.GenericType>(value, _K9, _K36);
-}
-
-export function coerceToPointerTypeFieldDeclarationArm<const I extends T.PointerTypeFieldDeclarationArm.Loose>(
-	input: RefusingInput<I, T.PointerTypeFieldDeclarationArm.Loose>
-): ReturnType<typeof F.buildPointerTypeFieldDeclarationArm>;
-export function coerceToPointerTypeFieldDeclarationArm(
-	input: T.PointerTypeFieldDeclarationArm.Loose
-): ReturnType<typeof F.buildPointerTypeFieldDeclarationArm> {
-	if (isNodeOfKind(input, TSKindId.PointerTypeFieldDeclarationArm))
-		return input as unknown as ReturnType<typeof F.buildPointerTypeFieldDeclarationArm>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerTypeFieldDeclarationArm))
-		currentHandle()?.admit?.(TSKindId.PointerTypeFieldDeclarationArm, [input], undefined, true);
-	return F.buildPointerTypeFieldDeclarationArm(
-		_resolveOne<T.Identifier | T.QualifiedType | T.GenericType>(
-			configFieldOr(input, 'type', () => input, TSKindId.PointerTypeFieldDeclarationArm),
-			_K9,
-			_K36
-		)
-	);
-}
-
 export function coerceToTight(_input?: T.Tight.Loose): typeof F.buildTight {
 	return F.buildTight;
 }
@@ -6309,7 +6272,6 @@ export interface _FromMap {
 	readonly channel_type_bidirectional: typeof coerceToChannelTypeBidirectional;
 	readonly channel_type_send_only: typeof coerceToChannelTypeSendOnly;
 	readonly channel_type_receive_only: typeof coerceToChannelTypeReceiveOnly;
-	readonly _pointer_type_field_declaration_arm: typeof coerceToPointerTypeFieldDeclarationArm;
 	readonly _tight: typeof coerceToTight;
 	readonly _space: typeof coerceToSpace;
 	readonly _tab: typeof coerceToTab;
@@ -6486,7 +6448,6 @@ export const _fromMap: _FromMap = {
 	channel_type_bidirectional: coerceToChannelTypeBidirectional,
 	channel_type_send_only: coerceToChannelTypeSendOnly,
 	channel_type_receive_only: coerceToChannelTypeReceiveOnly,
-	_pointer_type_field_declaration_arm: coerceToPointerTypeFieldDeclarationArm,
 	_tight: coerceToTight,
 	_space: coerceToSpace,
 	_tab: coerceToTab,
@@ -6654,7 +6615,6 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		channel_type_bidirectional: ['value'],
 		channel_type_send_only: ['value'],
 		channel_type_receive_only: ['value'],
-		_pointer_type_field_declaration_arm: ['type'],
 		type_constraint: ['types']
 	}
 );

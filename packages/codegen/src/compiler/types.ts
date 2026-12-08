@@ -1,4 +1,5 @@
 import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
+import type { CopyFold } from './model/copy-folds.ts';
 import type { ChoicePartition } from './model/choice-partition.ts';
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
 import type { IrSurface } from './model/ir-surface.ts';
@@ -357,6 +358,7 @@ export interface NodeMap {
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
 	irSurface?: IrSurface;
+	copyFolds?: ReadonlyMap<string, CopyFold>;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;
 }

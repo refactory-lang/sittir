@@ -1,18 +1,4 @@
 {
-	"_pointer_type_field_declaration_arm": [
-		{
-			"kind": "text",
-			"text": "*"
-		},
-		{
-			"kind": "seam",
-			"field": "star_after"
-		},
-		{
-			"kind": "slot",
-			"name": "type"
-		}
-	],
 	"argument_list": [
 		{
 			"kind": "seam",

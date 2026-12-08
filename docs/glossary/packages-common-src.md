@@ -1531,6 +1531,10 @@ Wraps a builder with its empty form, typed `EmptyForm<Empty, F>`.
 
 Stores a count slot's input as the whole number its record word holds. Absent (`undefined` or `null`) is 0. Anything that isn't a whole number from `least` to 2³²−1 is refused with an error naming the slot. `least` is 1 for a keyword the grammar repeats at least once (`repeat1`), else 0. Builders, a record's `$set` and an object node's `$with` all store through it, because the slot's type, `number`, admits values the word can't hold.
 
+### `packages/common/src/runtime.ts::rejectOutsideNarrowing`
+
+Refuses a value of `kind` whose `slot` holds a node outside `admitted`, throwing `<where> takes <expected>, not one whose <slot> is a node of kind <id>`. A value of another kind passes, and an array is checked item by item. The slot is read through its accessor, so a built node of either storage and a read node check alike. A builder holding a folded copy's source calls it for each slot the copy narrows, in every structure-verification mode, because the builder's parameter type admits every node of the source kind.
+
 ### `packages/common/src/portable/build.ts::PortableBuildContext`
 
 What the portable builder needs: the language, the build table, the builders, the kind-name lookup, and the reads-as test.

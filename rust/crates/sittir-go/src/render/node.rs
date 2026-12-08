@@ -335,8 +335,6 @@ pub enum AnyNode {
     ChannelTypeSendOnly(ChannelTypeSendOnlyNode),
     #[kind(kind::CHANNEL_TYPE_RECEIVE_ONLY)]
     ChannelTypeReceiveOnly(ChannelTypeReceiveOnlyNode),
-    #[kind(kind::_POINTER_TYPE_FIELD_DECLARATION_ARM)]
-    PointerTypeFieldDeclarationArm(PointerTypeFieldDeclarationArmNode),
     #[kind(display(kind::_TYPE_CONSTRAINT))]
     TypeConstraint(TypeElemNode),
     #[kind(kind::DOT)]
@@ -695,7 +693,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeBidirectional(t) => t.prepare(ctx),
             AnyNode::ChannelTypeSendOnly(t) => t.prepare(ctx),
             AnyNode::ChannelTypeReceiveOnly(t) => t.prepare(ctx),
-            AnyNode::PointerTypeFieldDeclarationArm(t) => t.prepare(ctx),
             AnyNode::TypeConstraint(t) => t.prepare(ctx),
             AnyNode::Dot => Ok(()),
             AnyNode::BlankIdentifier => Ok(()),
@@ -951,7 +948,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeBidirectional(t) => t.gap_edges(),
             AnyNode::ChannelTypeSendOnly(t) => t.gap_edges(),
             AnyNode::ChannelTypeReceiveOnly(t) => t.gap_edges(),
-            AnyNode::PointerTypeFieldDeclarationArm(t) => t.gap_edges(),
             AnyNode::TypeConstraint(t) => t.gap_edges(),
             AnyNode::Dot => None,
             AnyNode::BlankIdentifier => None,
@@ -1207,7 +1203,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeBidirectional(t) => t.snapshot_edge(),
             AnyNode::ChannelTypeSendOnly(t) => t.snapshot_edge(),
             AnyNode::ChannelTypeReceiveOnly(t) => t.snapshot_edge(),
-            AnyNode::PointerTypeFieldDeclarationArm(t) => t.snapshot_edge(),
             AnyNode::TypeConstraint(t) => t.snapshot_edge(),
             AnyNode::Dot => None,
             AnyNode::BlankIdentifier => None,
@@ -1463,7 +1458,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::ChannelTypeBidirectional(t) => t.source_coordinate(),
             AnyNode::ChannelTypeSendOnly(t) => t.source_coordinate(),
             AnyNode::ChannelTypeReceiveOnly(t) => t.source_coordinate(),
-            AnyNode::PointerTypeFieldDeclarationArm(t) => t.source_coordinate(),
             AnyNode::TypeConstraint(t) => t.source_coordinate(),
             AnyNode::Dot => None,
             AnyNode::BlankIdentifier => None,
@@ -7771,8 +7765,8 @@ impl ::sittir_core::render::Render for LiteralValueElementsItemNodeSlotRecord<'_
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = FieldDeclarationArmTypeNodeSlotRecord)]
 pub enum FieldDeclarationArmTypeNodeSlot {
-    #[kind(kind::_POINTER_TYPE_FIELD_DECLARATION_ARM, kind::POINTER_TYPE)]
-    PointerTypeFieldDeclarationArm(PointerTypeFieldDeclarationArmNode),
+    #[kind(kind::POINTER_TYPE)]
+    PointerType(PointerTypeNode),
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),
     #[kind(kind::QUALIFIED_TYPE)]
@@ -7786,7 +7780,7 @@ pub enum FieldDeclarationArmTypeNodeSlot {
 impl ::sittir_core::prepare::Prepare for FieldDeclarationArmTypeNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.prepare(ctx),
+            FieldDeclarationArmTypeNodeSlot::PointerType(t) => t.prepare(ctx),
             FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.prepare(ctx),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.prepare(ctx),
@@ -7795,7 +7789,7 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationArmTypeNodeSlot {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.gap_edges(),
+            FieldDeclarationArmTypeNodeSlot::PointerType(t) => t.gap_edges(),
             FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.gap_edges(),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.gap_edges(),
@@ -7804,7 +7798,7 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationArmTypeNodeSlot {
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.snapshot_edge(),
+            FieldDeclarationArmTypeNodeSlot::PointerType(t) => t.snapshot_edge(),
             FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
@@ -7813,7 +7807,7 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationArmTypeNodeSlot {
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(t) => t.source_coordinate(),
+            FieldDeclarationArmTypeNodeSlot::PointerType(t) => t.source_coordinate(),
             FieldDeclarationArmTypeNodeSlot::Identifier(t) => t.source_coordinate(),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
             FieldDeclarationArmTypeNodeSlot::GenericType(t) => t.source_coordinate(),
@@ -7831,7 +7825,7 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationArmTypeNodeSlot {
 impl ::sittir_core::view::KindOf for FieldDeclarationArmTypeNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
+            Self::PointerType(inner) => inner.kind_in(kinds),
             Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
@@ -7843,7 +7837,7 @@ impl ::sittir_core::view::KindOf for FieldDeclarationArmTypeNodeSlot {
 impl ::sittir_core::render::Render for FieldDeclarationArmTypeNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            FieldDeclarationArmTypeNodeSlot::PointerTypeFieldDeclarationArm(inner) => inner.render(w),
+            FieldDeclarationArmTypeNodeSlot::PointerType(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlot::Identifier(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlot::QualifiedType(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlot::GenericType(inner) => inner.render(w),
@@ -7856,7 +7850,7 @@ impl ::sittir_core::render::Render for FieldDeclarationArmTypeNodeSlot {
 impl ::sittir_core::view::KindOf for FieldDeclarationArmTypeNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
+            Self::PointerType(inner) => inner.kind_in(kinds),
             Self::Identifier(inner) => inner.kind_in(kinds),
             Self::QualifiedType(inner) => inner.kind_in(kinds),
             Self::GenericType(inner) => inner.kind_in(kinds),
@@ -7868,7 +7862,7 @@ impl ::sittir_core::view::KindOf for FieldDeclarationArmTypeNodeSlotRecord<'_> {
 impl ::sittir_core::render::Render for FieldDeclarationArmTypeNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            FieldDeclarationArmTypeNodeSlotRecord::PointerTypeFieldDeclarationArm(inner) => inner.render(w),
+            FieldDeclarationArmTypeNodeSlotRecord::PointerType(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
             FieldDeclarationArmTypeNodeSlotRecord::GenericType(inner) => inner.render(w),
@@ -7918,106 +7912,6 @@ impl ::sittir_core::render::Render for ReceiveStatementGroupOperatorNodeSlot {
             ReceiveStatementGroupOperatorNodeSlot::ColonEq => render_colon_eq(w),
         }
     }
-}
-
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = PointerTypeFieldDeclarationArmTypeNodeSlotRecord)]
-pub enum PointerTypeFieldDeclarationArmTypeNodeSlot {
-    #[kind(kind::IDENTIFIER)]
-    Identifier(IdentifierNode),
-    #[kind(kind::QUALIFIED_TYPE)]
-    QualifiedType(QualifiedTypeNode),
-    #[kind(kind::GENERIC_TYPE)]
-    GenericType(GenericTypeNode),
-    #[node(verbatim)]
-    Verbatim(VerbatimNode),
-}
-
-impl ::sittir_core::prepare::Prepare for PointerTypeFieldDeclarationArmTypeNodeSlot {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.prepare(ctx),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.prepare(ctx),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.prepare(ctx),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.prepare(ctx),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.gap_edges(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.gap_edges(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(t) => t.source_coordinate(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(t) => t.source_coordinate(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(t) => t.source_coordinate(),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(t) => t.source_coordinate(),
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmTypeNodeSlot {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::QualifiedType(inner) => inner.kind_in(kinds),
-            Self::GenericType(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmTypeNodeSlot {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Identifier(inner) => inner.render(w),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::QualifiedType(inner) => inner.render(w),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::GenericType(inner) => inner.render(w),
-            PointerTypeFieldDeclarationArmTypeNodeSlot::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmTypeNodeSlotRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::QualifiedType(inner) => inner.kind_in(kinds),
-            Self::GenericType(inner) => inner.kind_in(kinds),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmTypeNodeSlotRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            PointerTypeFieldDeclarationArmTypeNodeSlotRecord::Identifier(inner) => inner.render(w),
-            PointerTypeFieldDeclarationArmTypeNodeSlotRecord::QualifiedType(inner) => inner.render(w),
-            PointerTypeFieldDeclarationArmTypeNodeSlotRecord::GenericType(inner) => inner.render(w),
-            PointerTypeFieldDeclarationArmTypeNodeSlotRecord::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
 }
 
 
@@ -10110,7 +10004,7 @@ fn prepare_type_arguments<N: TypeArgumentsPrepare + ?Sized>(node: &mut N, overla
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::POINTER_TYPE, layout = [kind::STAR], words = 3, built_words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = PointerTypeFields, prepare = PointerTypePrepare, view = PointerTypeNodeRecord, prepare_fn = prepare_pointer_type)]
+#[node(kind = kind::POINTER_TYPE, stamp = kind::decided_kind, layout = [kind::STAR], words = 3, built_words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = PointerTypeFields, prepare = PointerTypePrepare, view = PointerTypeNodeRecord, prepare_fn = prepare_pointer_type)]
 pub struct PointerTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -20735,80 +20629,6 @@ fn prepare_channel_type_receive_only<N: ChannelTypeReceiveOnlyPrepare + ?Sized>(
     Ok(())
 }
 
-#[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_POINTER_TYPE_FIELD_DECLARATION_ARM, layout = [kind::STAR], words = 3, built_words = 3, order = [type_], edges = ([token(kind::STAR)], [slot(type_)]), fields = PointerTypeFieldDeclarationArmFields, prepare = PointerTypeFieldDeclarationArmPrepare, view = PointerTypeFieldDeclarationArmNodeRecord, prepare_fn = prepare_pointer_type_field_declaration_arm)]
-pub struct PointerTypeFieldDeclarationArmNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2, width = 1, forms = 1, built = 2)]
-    pub type_: ::sittir_core::SlotValue<PointerTypeFieldDeclarationArmTypeNodeSlot>,
-}
-
-impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(268)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for PointerTypeFieldDeclarationArmNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId { ::sittir_core::types::KindId(268) }
-    fn edges(&self) -> &::sittir_core::options::Edges { self.layout.edges() }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges { self.layout.edges_mut() }
-}
-
-impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(268)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_pointer_type_field_declaration_arm(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for PointerTypeFieldDeclarationArmNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(268)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for PointerTypeFieldDeclarationArmNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(PointerTypeFieldDeclarationArmFields::layout(self), Some(::sittir_core::types::KindId(268)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_pointer_type_field_declaration_arm(self, w))
-    }
-}
-
-}
-
-impl ::sittir_core::prepare::Prepare for PointerTypeFieldDeclarationArmNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_pointer_type_field_declaration_arm(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_pointer_type_field_declaration_arm<N: PointerTypeFieldDeclarationArmPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_, overlay, ctx)?;
-    Ok(())
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum TightNode {
@@ -24569,16 +24389,7 @@ impl ::sittir_core::prepare::SeatTarget for LiteralValueElementsItemNodeSlot {
 impl ::sittir_core::prepare::SeatTarget for FieldDeclarationArmTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::QualifiedType(t) => t.seat_target(table, ctx),
-            Self::GenericType(t) => t.seat_target(table, ctx),
-            Self::PointerTypeFieldDeclarationArm { .. } | Self::Identifier { .. } | Self::Verbatim { .. } => None,
-        }
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for PointerTypeFieldDeclarationArmTypeNodeSlot {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        match self {
+            Self::PointerType(t) => t.seat_target(table, ctx),
             Self::QualifiedType(t) => t.seat_target(table, ctx),
             Self::GenericType(t) => t.seat_target(table, ctx),
             Self::Identifier { .. } | Self::Verbatim { .. } => None,
@@ -24669,7 +24480,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
             Self::ChannelTypeBidirectional(t) => t.seat_target(table, ctx),
             Self::ChannelTypeSendOnly(t) => t.seat_target(table, ctx),
             Self::ChannelTypeReceiveOnly(t) => t.seat_target(table, ctx),
-            Self::SourceFile { .. } | Self::SourceFileText { .. } | Self::PackageClause { .. } | Self::ImportSpecList { .. } | Self::VarSpecList { .. } | Self::FunctionDeclaration { .. } | Self::MethodDeclaration { .. } | Self::TypeParameterList { .. } | Self::ParameterList { .. } | Self::ExpressionList { .. } | Self::TypeArguments { .. } | Self::ImplicitLengthArrayType { .. } | Self::FieldDeclarationList { .. } | Self::StatementList { .. } | Self::ExpressionStatement { .. } | Self::ReceiveStatement { .. } | Self::EmptyLabeledStatement { .. } | Self::ForClause { .. } | Self::RangeClause { .. } | Self::SpecialArgumentList { .. } | Self::ArgumentList { .. } | Self::Identifier { .. } | Self::RawStringLiteralContent { .. } | Self::InterpretedStringLiteralContent { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::IntLiteralArm1 { .. } | Self::IntLiteralArm3 { .. } | Self::IntLiteralArm4 { .. } | Self::IntLiteralArm5 { .. } | Self::FloatLiteralArm1 { .. } | Self::FloatLiteralArm2 { .. } | Self::FloatLiteralArm3 { .. } | Self::FloatLiteralArm4Arm1 { .. } | Self::FloatLiteralArm4Arm2 { .. } | Self::FloatLiteralArm4Arm3 { .. } | Self::ImaginaryLiteralArm1 { .. } | Self::ImaginaryLiteralArm2 { .. } | Self::ImaginaryLiteralArm3 { .. } | Self::ImaginaryLiteralArm4 { .. } | Self::ImaginaryLiteralArm5 { .. } | Self::ImaginaryLiteralArm6 { .. } | Self::ImaginaryLiteralArm7 { .. } | Self::ImaginaryLiteralArm8 { .. } | Self::ImaginaryLiteralArm9Arm1 { .. } | Self::ImaginaryLiteralArm9Arm2 { .. } | Self::ImaginaryLiteralArm9Arm3 { .. } | Self::RuneLiteralArm1 { .. } | Self::RuneLiteralArm2Arm1 { .. } | Self::RuneLiteralArm2Arm2 { .. } | Self::RuneLiteralArm2Arm3 { .. } | Self::RuneLiteralArm2Arm4 { .. } | Self::RuneLiteralArm2Arm5 { .. } | Self::CommentArm1 { .. } | Self::CommentArm2 { .. } | Self::ImportSpecs { .. } | Self::TypeParameterDeclarations { .. } | Self::ParameterListElements { .. } | Self::TypeDeclarationElements { .. } | Self::TypeElems { .. } | Self::FieldDeclarations { .. } | Self::InterfaceElems { .. } | Self::Statements { .. } | Self::ArgumentListElements { .. } | Self::Types { .. } | Self::LiteralValueElements { .. } | Self::ImportSpecListArm { .. } | Self::ImportSpecListGroup { .. } | Self::ConstDeclarationArm { .. } | Self::ConstSpecGroup { .. } | Self::VarSpecArm { .. } | Self::TypeDeclarationGroup { .. } | Self::TypeDeclarationArm { .. } | Self::FieldDeclarationListGroup { .. } | Self::FieldDeclarationArm { .. } | Self::InterfaceTypeGroup { .. } | Self::StatementListGroup { .. } | Self::StatementListArm { .. } | Self::ReceiveStatementGroup { .. } | Self::SpecialArgumentListGroup { .. } | Self::PointerTypeFieldDeclarationArm { .. } | Self::TypeConstraint { .. } | Self::Dot { .. } | Self::BlankIdentifier { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::DotPunctuation { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::ConstKeyword { .. } | Self::VarKeyword { .. } | Self::Eq { .. } | Self::FuncKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::DotDotDot { .. } | Self::TypeKeyword { .. } | Self::Star { .. } | Self::StructKeyword { .. } | Self::Tilde { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::InterfaceKeyword { .. } | Self::MapKeyword { .. } | Self::Semi { .. } | Self::LtDash { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::AmpEq { .. } | Self::AmpCaretEq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::ColonEq { .. } | Self::Colon { .. } | Self::FallthroughKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::GotoKeyword { .. } | Self::ReturnKeyword { .. } | Self::GoKeyword { .. } | Self::DeferKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::RangeKeyword { .. } | Self::SwitchKeyword { .. } | Self::CaseKeyword { .. } | Self::DefaultKeyword { .. } | Self::SelectKeyword { .. } | Self::Comma { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Bang { .. } | Self::Caret { .. } | Self::Amp { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::AmpCaret { .. } | Self::Pipe { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::Lt { .. } | Self::LtEq { .. } | Self::Gt { .. } | Self::GtEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Bquote { .. } | Self::Dquote { .. } | Self::Null { .. } | Self::ChanKeyword { .. } | Self::Verbatim { .. } => None,
+            Self::SourceFile { .. } | Self::SourceFileText { .. } | Self::PackageClause { .. } | Self::ImportSpecList { .. } | Self::VarSpecList { .. } | Self::FunctionDeclaration { .. } | Self::MethodDeclaration { .. } | Self::TypeParameterList { .. } | Self::ParameterList { .. } | Self::ExpressionList { .. } | Self::TypeArguments { .. } | Self::ImplicitLengthArrayType { .. } | Self::FieldDeclarationList { .. } | Self::StatementList { .. } | Self::ExpressionStatement { .. } | Self::ReceiveStatement { .. } | Self::EmptyLabeledStatement { .. } | Self::ForClause { .. } | Self::RangeClause { .. } | Self::SpecialArgumentList { .. } | Self::ArgumentList { .. } | Self::Identifier { .. } | Self::RawStringLiteralContent { .. } | Self::InterpretedStringLiteralContent { .. } | Self::EscapeSequenceArm1 { .. } | Self::EscapeSequenceArm2 { .. } | Self::EscapeSequenceArm3 { .. } | Self::EscapeSequenceArm4 { .. } | Self::EscapeSequenceArm5 { .. } | Self::IntLiteralArm1 { .. } | Self::IntLiteralArm3 { .. } | Self::IntLiteralArm4 { .. } | Self::IntLiteralArm5 { .. } | Self::FloatLiteralArm1 { .. } | Self::FloatLiteralArm2 { .. } | Self::FloatLiteralArm3 { .. } | Self::FloatLiteralArm4Arm1 { .. } | Self::FloatLiteralArm4Arm2 { .. } | Self::FloatLiteralArm4Arm3 { .. } | Self::ImaginaryLiteralArm1 { .. } | Self::ImaginaryLiteralArm2 { .. } | Self::ImaginaryLiteralArm3 { .. } | Self::ImaginaryLiteralArm4 { .. } | Self::ImaginaryLiteralArm5 { .. } | Self::ImaginaryLiteralArm6 { .. } | Self::ImaginaryLiteralArm7 { .. } | Self::ImaginaryLiteralArm8 { .. } | Self::ImaginaryLiteralArm9Arm1 { .. } | Self::ImaginaryLiteralArm9Arm2 { .. } | Self::ImaginaryLiteralArm9Arm3 { .. } | Self::RuneLiteralArm1 { .. } | Self::RuneLiteralArm2Arm1 { .. } | Self::RuneLiteralArm2Arm2 { .. } | Self::RuneLiteralArm2Arm3 { .. } | Self::RuneLiteralArm2Arm4 { .. } | Self::RuneLiteralArm2Arm5 { .. } | Self::CommentArm1 { .. } | Self::CommentArm2 { .. } | Self::ImportSpecs { .. } | Self::TypeParameterDeclarations { .. } | Self::ParameterListElements { .. } | Self::TypeDeclarationElements { .. } | Self::TypeElems { .. } | Self::FieldDeclarations { .. } | Self::InterfaceElems { .. } | Self::Statements { .. } | Self::ArgumentListElements { .. } | Self::Types { .. } | Self::LiteralValueElements { .. } | Self::ImportSpecListArm { .. } | Self::ImportSpecListGroup { .. } | Self::ConstDeclarationArm { .. } | Self::ConstSpecGroup { .. } | Self::VarSpecArm { .. } | Self::TypeDeclarationGroup { .. } | Self::TypeDeclarationArm { .. } | Self::FieldDeclarationListGroup { .. } | Self::FieldDeclarationArm { .. } | Self::InterfaceTypeGroup { .. } | Self::StatementListGroup { .. } | Self::StatementListArm { .. } | Self::ReceiveStatementGroup { .. } | Self::SpecialArgumentListGroup { .. } | Self::TypeConstraint { .. } | Self::Dot { .. } | Self::BlankIdentifier { .. } | Self::Tight { .. } | Self::Space { .. } | Self::Tab { .. } | Self::Newline { .. } | Self::Blankline { .. } | Self::DoubleBlankline { .. } | Self::Indent { .. } | Self::Dedent { .. } | Self::PackageKeyword { .. } | Self::ImportKeyword { .. } | Self::DotPunctuation { .. } | Self::Lparen { .. } | Self::Rparen { .. } | Self::ConstKeyword { .. } | Self::VarKeyword { .. } | Self::Eq { .. } | Self::FuncKeyword { .. } | Self::Lbrack { .. } | Self::Rbrack { .. } | Self::DotDotDot { .. } | Self::TypeKeyword { .. } | Self::Star { .. } | Self::StructKeyword { .. } | Self::Tilde { .. } | Self::Lbrace { .. } | Self::Rbrace { .. } | Self::InterfaceKeyword { .. } | Self::MapKeyword { .. } | Self::Semi { .. } | Self::LtDash { .. } | Self::PlusPlus { .. } | Self::DashDash { .. } | Self::StarEq { .. } | Self::SlashEq { .. } | Self::PercentEq { .. } | Self::LtLtEq { .. } | Self::GtGtEq { .. } | Self::AmpEq { .. } | Self::AmpCaretEq { .. } | Self::PlusEq { .. } | Self::DashEq { .. } | Self::PipeEq { .. } | Self::CaretEq { .. } | Self::ColonEq { .. } | Self::Colon { .. } | Self::FallthroughKeyword { .. } | Self::BreakKeyword { .. } | Self::ContinueKeyword { .. } | Self::GotoKeyword { .. } | Self::ReturnKeyword { .. } | Self::GoKeyword { .. } | Self::DeferKeyword { .. } | Self::IfKeyword { .. } | Self::ElseKeyword { .. } | Self::ForKeyword { .. } | Self::RangeKeyword { .. } | Self::SwitchKeyword { .. } | Self::CaseKeyword { .. } | Self::DefaultKeyword { .. } | Self::SelectKeyword { .. } | Self::Comma { .. } | Self::Plus { .. } | Self::Dash { .. } | Self::Bang { .. } | Self::Caret { .. } | Self::Amp { .. } | Self::Slash { .. } | Self::Percent { .. } | Self::LtLt { .. } | Self::GtGt { .. } | Self::AmpCaret { .. } | Self::Pipe { .. } | Self::EqEq { .. } | Self::BangEq { .. } | Self::Lt { .. } | Self::LtEq { .. } | Self::Gt { .. } | Self::GtEq { .. } | Self::AmpAmp { .. } | Self::PipePipe { .. } | Self::Bquote { .. } | Self::Dquote { .. } | Self::Null { .. } | Self::ChanKeyword { .. } | Self::Verbatim { .. } => None,
         }
     }
 }
@@ -26766,14 +26577,6 @@ fn render_channel_type_receive_only<N: ChannelTypeReceiveOnlyFields + ?Sized>(no
     Ok(())
 }
 
-fn render_pointer_type_field_declaration_arm<N: PointerTypeFieldDeclarationArmFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let type_ = node.type_();
-    w.text("*")?;
-    w.site_at(options::SITE__POINTER_TYPE_FIELD_DECLARATION_ARM_STAR_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_type", ::sittir_core::types::ItemIndex(0), w, |w| type_.render(w))?;
-    Ok(())
-}
-
 fn render_dot(w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     NodeLayout::render(None, Some(::sittir_core::types::KindId(136)), ::sittir_core::layout::TriviaRole::Owner, w, |w| w.text("."))
 }
@@ -27771,7 +27574,6 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::ChannelTypeBidirectional(inner) => inner.kind_in(kinds),
             Self::ChannelTypeSendOnly(inner) => inner.kind_in(kinds),
             Self::ChannelTypeReceiveOnly(inner) => inner.kind_in(kinds),
-            Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
             Self::TypeConstraint(inner) => inner.kind_in(kinds),
             Self::Dot => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
             Self::BlankIdentifier => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
@@ -28030,7 +27832,6 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::ChannelTypeBidirectional(t) => t.render(w),
             AnyNode::ChannelTypeSendOnly(t) => t.render(w),
             AnyNode::ChannelTypeReceiveOnly(t) => t.render(w),
-            AnyNode::PointerTypeFieldDeclarationArm(t) => t.render(w),
             AnyNode::TypeConstraint(t) => t.render(w),
             AnyNode::Dot => render_dot(w),
             AnyNode::BlankIdentifier => render_blank_identifier(w),
@@ -28290,7 +28091,6 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::ChannelTypeBidirectional(inner) => inner.kind_in(kinds),
             Self::ChannelTypeSendOnly(inner) => inner.kind_in(kinds),
             Self::ChannelTypeReceiveOnly(inner) => inner.kind_in(kinds),
-            Self::PointerTypeFieldDeclarationArm(inner) => inner.kind_in(kinds),
             Self::TypeConstraint(inner) => inner.kind_in(kinds),
             Self::Dot => [::sittir_core::types::KindId(136)].iter().any(|k| kinds.contains(k)),
             Self::BlankIdentifier => [::sittir_core::types::KindId(6)].iter().any(|k| kinds.contains(k)),
@@ -28549,7 +28349,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::ChannelTypeBidirectional(t) => t.render(w),
             AnyNodeRecord::ChannelTypeSendOnly(t) => t.render(w),
             AnyNodeRecord::ChannelTypeReceiveOnly(t) => t.render(w),
-            AnyNodeRecord::PointerTypeFieldDeclarationArm(t) => t.render(w),
             AnyNodeRecord::TypeConstraint(t) => t.render(w),
             AnyNodeRecord::Dot => render_dot(w),
             AnyNodeRecord::BlankIdentifier => render_blank_identifier(w),
@@ -28777,7 +28576,6 @@ const _: () = assert!(::core::mem::size_of::<ParameterListElementsNode>() <= 256
 const _: () = assert!(::core::mem::size_of::<ParameterListNode>() <= 256, "ParameterListNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParenthesizedExpressionNode>() <= 256, "ParenthesizedExpressionNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ParenthesizedTypeNode>() <= 256, "ParenthesizedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmNode>() <= 256, "PointerTypeFieldDeclarationArmNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PointerTypeNode>() <= 256, "PointerTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<QualifiedTypeNode>() <= 256, "QualifiedTypeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<RangeClauseNode>() > 256, "RangeClauseNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
@@ -28839,7 +28637,7 @@ const _: () = assert!(::core::mem::size_of::<VarSpecNode>() > 256, "VarSpecNode 
 const _: () = assert!(::core::mem::size_of::<VariadicArgumentNode>() <= 256, "VariadicArgumentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<VariadicParameterDeclarationNode>() <= 256, "VariadicParameterDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralArm2Node, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecPathNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, PointerTypeFieldDeclarationArmTypeNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, RuneLiteralArm1Node, RuneLiteralArm2Arm1Node, RuneLiteralArm2Arm2Node, RuneLiteralArm2Arm3Node, RuneLiteralArm2Arm4Node, RuneLiteralArm2Arm5Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, PointerTypeFieldDeclarationArmNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, TypeNode, SimpleTypeNode, ChannelTypeNode, StatementNode, SimpleStatementNode, ExpressionNode, IntLiteralNode, FloatLiteralNode, ImaginaryLiteralNode, RuneLiteralNode, FloatLiteralArm4Node, ImaginaryLiteralArm9Node, RuneLiteralArm2Node, SourceFileElementsNodeSlot, SourceFileTopLevelDeclarationNodeSlot, ImportDeclarationContentNodeSlot, ImportSpecNameNodeSlot, ImportSpecPathNodeSlot, ConstDeclarationContentNodeSlot, VarDeclarationContentNodeSlot, VarSpecContentNodeSlot, FunctionDeclarationReturnTypeNodeSlot, TypeDeclarationContentNodeSlot, GenericTypeTypeNodeSlot, StatementListContentNodeSlot, AssignmentStatementOperatorNodeSlot, IfStatementAlternativeNodeSlot, ForStatementContentNodeSlot, ExpressionSwitchStatementElementsNodeSlot, TypeSwitchStatementElementsNodeSlot, SelectStatementElementsNodeSlot, CommunicationCaseCommunicationNodeSlot, CallExpressionContentNodeSlot, TypeConversionExpressionTrailingCommaNodeSlot, CompositeLiteralTypeNodeSlot, LiteralElementContentNodeSlot, UnaryExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, InterpretedStringLiteralElementsNodeSlot, SourceFileArm1TerminatorNodeSlot, ParameterListElementsItemNodeSlot, TypeDeclarationElementsItemNodeSlot, InterfaceElemsItemNodeSlot, ArgumentListElementsItemNodeSlot, LiteralValueElementsItemNodeSlot, FieldDeclarationArmTypeNodeSlot, ReceiveStatementGroupOperatorNodeSlot, SourceFileNode, SourceFileTextNode, PackageClauseNode, ImportDeclarationNode, ImportSpecNode, DotNode, BlankIdentifierNode, ImportSpecListNode, ConstDeclarationNode, ConstSpecNode, VarDeclarationNode, VarSpecNode, VarSpecListNode, FunctionDeclarationNode, MethodDeclarationNode, TypeParameterListNode, TypeParameterDeclarationNode, ParameterListNode, ParameterDeclarationNode, VariadicParameterDeclarationNode, TypeAliasNode, TypeDeclarationNode, TypeSpecNode, ExpressionListNode, ParenthesizedTypeNode, GenericTypeNode, TypeArgumentsNode, PointerTypeNode, ArrayTypeNode, ImplicitLengthArrayTypeNode, SliceTypeNode, StructTypeNode, NegatedTypeNode, FieldDeclarationListNode, FieldDeclarationNode, InterfaceTypeNode, MethodElemNode, TypeElemNode, MapTypeNode, FunctionTypeNode, BlockNode, StatementListNode, EmptyStatementNode, ExpressionStatementNode, SendStatementNode, ReceiveStatementNode, IncStatementNode, DecStatementNode, AssignmentStatementNode, ShortVarDeclarationNode, LabeledStatementNode, EmptyLabeledStatementNode, FallthroughStatementNode, BreakStatementNode, ContinueStatementNode, GotoStatementNode, ReturnStatementNode, GoStatementNode, DeferStatementNode, IfStatementNode, ForStatementNode, ForClauseNode, RangeClauseNode, ExpressionSwitchStatementNode, ExpressionCaseNode, DefaultCaseNode, TypeSwitchStatementNode, TypeCaseNode, SelectStatementNode, CommunicationCaseNode, ParenthesizedExpressionNode, CallExpressionNode, VariadicArgumentNode, SpecialArgumentListNode, ArgumentListNode, SelectorExpressionNode, IndexExpressionNode, SliceExpressionNode, TypeAssertionExpressionNode, TypeConversionExpressionNode, TypeInstantiationExpressionNode, CompositeLiteralNode, LiteralValueNode, LiteralElementNode, KeyedElementNode, FuncLiteralNode, UnaryExpressionNode, BinaryExpressionNode, QualifiedTypeNode, IdentifierNode, RawStringLiteralNode, InterpretedStringLiteralNode, NilNode, TrueNode, FalseNode, IotaNode, RawStringLiteralContentNode, InterpretedStringLiteralContentNode, EscapeSequenceArm1Node, EscapeSequenceArm2Node, EscapeSequenceArm3Node, EscapeSequenceArm4Node, EscapeSequenceArm5Node, IntLiteralArm1Node, IntLiteralArm2Node, IntLiteralArm3Node, IntLiteralArm4Node, IntLiteralArm5Node, FloatLiteralArm1Node, FloatLiteralArm2Node, FloatLiteralArm3Node, FloatLiteralArm4Arm1Node, FloatLiteralArm4Arm2Node, FloatLiteralArm4Arm3Node, ImaginaryLiteralArm1Node, ImaginaryLiteralArm2Node, ImaginaryLiteralArm3Node, ImaginaryLiteralArm4Node, ImaginaryLiteralArm5Node, ImaginaryLiteralArm6Node, ImaginaryLiteralArm7Node, ImaginaryLiteralArm8Node, ImaginaryLiteralArm9Arm1Node, ImaginaryLiteralArm9Arm2Node, ImaginaryLiteralArm9Arm3Node, RuneLiteralArm1Node, RuneLiteralArm2Arm1Node, RuneLiteralArm2Arm2Node, RuneLiteralArm2Arm3Node, RuneLiteralArm2Arm4Node, RuneLiteralArm2Arm5Node, CommentArm1Node, CommentArm2Node, SourceFileArm1Node, SourceFileArm2Node, ImportSpecsNode, TypeParameterDeclarationsNode, ParameterListElementsNode, TypeDeclarationElementsNode, TypeElemsNode, FieldDeclarationsNode, InterfaceElemsNode, StatementsNode, CallExpressionArm1Node, CallExpressionArm2Node, ArgumentListElementsNode, TypesNode, LiteralValueElementsNode, ImportSpecListArmNode, ImportSpecListGroupNode, ConstDeclarationArmNode, ConstSpecGroupNode, VarSpecArmNode, TypeDeclarationGroupNode, TypeDeclarationArmNode, FieldDeclarationListGroupNode, FieldDeclarationArmNode, InterfaceTypeGroupNode, StatementListGroupNode, StatementListArmNode, ReceiveStatementGroupNode, SpecialArgumentListGroupNode, ChannelTypeBidirectionalNode, ChannelTypeSendOnlyNode, ChannelTypeReceiveOnlyNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, PackageKeywordNode, ImportKeywordNode, DotPunctuationNode, LparenNode, RparenNode, ConstKeywordNode, VarKeywordNode, EqNode, FuncKeywordNode, LbrackNode, RbrackNode, DotDotDotNode, TypeKeywordNode, StarNode, StructKeywordNode, TildeNode, LbraceNode, RbraceNode, InterfaceKeywordNode, MapKeywordNode, SemiNode, LtDashNode, PlusPlusNode, DashDashNode, StarEqNode, SlashEqNode, PercentEqNode, LtLtEqNode, GtGtEqNode, AmpEqNode, AmpCaretEqNode, PlusEqNode, DashEqNode, PipeEqNode, CaretEqNode, ColonEqNode, ColonNode, FallthroughKeywordNode, BreakKeywordNode, ContinueKeywordNode, GotoKeywordNode, ReturnKeywordNode, GoKeywordNode, DeferKeywordNode, IfKeywordNode, ElseKeywordNode, ForKeywordNode, RangeKeywordNode, SwitchKeywordNode, CaseKeywordNode, DefaultKeywordNode, SelectKeywordNode, CommaNode, PlusNode, DashNode, BangNode, CaretNode, AmpNode, SlashNode, PercentNode, LtLtNode, GtGtNode, AmpCaretNode, PipeNode, EqEqNode, BangEqNode, LtNode, LtEqNode, GtNode, GtEqNode, AmpAmpNode, PipePipeNode, BquoteNode, DquoteNode, NullNode, ChanKeywordNode, TriviaNode);
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AmpAmpNode>() == 0, "AmpAmpNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29009,15 +28807,15 @@ const _: () = assert!(::core::mem::size_of::<FallthroughStatementNode>() == 8, "
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FalseNode>() == 8, "FalseNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmNode>() == 208, "FieldDeclarationArmNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmNode>() == 192, "FieldDeclarationArmNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmTypeNodeSlot>() == 192, "FieldDeclarationArmTypeNodeSlot is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationArmTypeNodeSlot>() == 176, "FieldDeclarationArmTypeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListGroupNode>() == 104, "FieldDeclarationListGroupNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationListNode>() == 120, "FieldDeclarationListNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 488, "FieldDeclarationNode is not the 488 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<FieldDeclarationNode>() == 472, "FieldDeclarationNode is not the 472 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<FieldDeclarationsNode>() == 48, "FieldDeclarationsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -29244,10 +29042,6 @@ const _: () = assert!(::core::mem::size_of::<PlusEqNode>() == 0, "PlusEqNode is 
 const _: () = assert!(::core::mem::size_of::<PlusNode>() == 0, "PlusNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PlusPlusNode>() == 0, "PlusPlusNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmNode>() == 192, "PointerTypeFieldDeclarationArmNode is not the 192 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<PointerTypeFieldDeclarationArmTypeNodeSlot>() == 176, "PointerTypeFieldDeclarationArmTypeNodeSlot is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<PointerTypeNode>() == 56, "PointerTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

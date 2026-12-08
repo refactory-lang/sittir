@@ -2826,6 +2826,32 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
+    "code": "shown-copy-not-narrowing",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "_formal_parameters_elements_set_accessor_signature",
+    "message": "_formal_parameters_elements_set_accessor_signature is shown as formal_parameters_elements but does not narrow it: its slots are not the source slots: it has item, trailing_comma where the source has item; give it a visible name of its own with alias(copy(…), $.<name>)",
+    "details": {
+      "copy": "_formal_parameters_elements_set_accessor_signature",
+      "source": "formal_parameters_elements"
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "shown-copy-not-narrowing",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "_formal_parameters_set_accessor_signature",
+    "message": "_formal_parameters_set_accessor_signature is shown as formal_parameters but does not narrow it: its layout is not the source layout: elements is required where the source has it optional; give it a visible name of its own with alias(copy(…), $.<name>)",
+    "details": {
+      "copy": "_formal_parameters_set_accessor_signature",
+      "source": "formal_parameters"
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,

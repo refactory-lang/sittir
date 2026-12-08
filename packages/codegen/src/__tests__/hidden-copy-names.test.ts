@@ -8,7 +8,6 @@ import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import { kindTypeName, lowerCamelCase } from '../compiler/model/casing.ts';
 
 const copiesWithOwnShape = new Set([
-	'_pointer_type_field_declaration_arm',
 	'_formal_parameters_set_accessor_signature',
 	'_formal_parameters_elements_set_accessor_signature'
 ]);

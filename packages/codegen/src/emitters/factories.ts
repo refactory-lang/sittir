@@ -10,7 +10,7 @@ import { accessorMemberLines, withHoists, groupSeatMemberLines, groupSeatMembers
 import { findOwnKindEntry, reservedWordset, reservedWordsAdmittedIn } from '../dsl/symbol-table.ts';
 import type { AssembledAlias, AuthoredCompound, ModelType, StorageNode } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf } from '../compiler/model/node-map.ts';
+import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, isUnresolvedRef } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -2234,11 +2234,42 @@ function storedRead(hint: GroupSeatHint): string {
 	return `(node as unknown as Readonly<Record<string, object | undefined>>)[${JSON.stringify(hint.stored)}]`;
 }
 
-function builderHandleLines(kind: string, slots: readonly (readonly [name: string, storage: string])[]): string[] {
+interface AdmittedSlot {
+	readonly name: string;
+	readonly storage: string;
+	readonly holds: readonly AssembledNonterminal[];
+}
+
+function admittedSlot(slot: AssembledNonterminal): AdmittedSlot {
+	return { name: slot.propertyName, storage: slot.storageKey, holds: [slot] };
+}
+
+function narrowingLines(node: AssembledNode, admitted: AdmittedSlot, kindEntries: readonly KindEnumEntry[]): string[] {
+	return admitted.holds.flatMap((slot) =>
+		slot.values.flatMap((value) => {
+			if (value.narrowing === undefined || value.node === undefined || isUnresolvedRef(value.node)) return [];
+			const source = value.node;
+			const sourceSlots = storageNodeOf(source).slots;
+			const sourceId = kindIdRef(findKindEntry(kindEntries, source.kind)!);
+			return value.narrowing.map(({ slot: name, kinds }) => {
+				const accessor = sourceSlots.find((each) => each.name === name)!.propertyName;
+				const entries = kinds.map((kind) => findKindEntry(kindEntries, kind)!);
+				const expected = `a ${source.typeName} whose ${name} is ${entries.map((entry) => entry.member).join(' / ')}`;
+				return `  rejectOutsideNarrowing(${admitted.storage}, '${node.typeName}.${slot.name}', ${sourceId}, '${accessor}', [${entries.map(kindIdRef).join(', ')}], ${JSON.stringify(expected)});`;
+			});
+		})
+	);
+}
+
+function holdsNarrowing(nodeMap: NodeMap): boolean {
+	return [...nodeMap.nodes.values()].some((node) => storageNodeOf(node).slots.some((slot) => slot.values.some((value) => value.narrowing !== undefined)));
+}
+
+function builderHandleLines(node: AssembledNode, slots: readonly AdmittedSlot[], kindEntries: readonly KindEnumEntry[]): string[] {
 	const handle = '  const handle = currentHandle();';
 	if (slots.length === 0) return [handle];
-	const admitted = slots.map(([name, storage]) => `${name}: ${storage}`).join(', ');
-	return [handle, `  if (handle !== undefined) admitChildren(handle, '${kind}', { ${admitted} });`];
+	const admitted = slots.map(({ name, storage }) => `${name}: ${storage}`).join(', ');
+	return [handle, `  if (handle !== undefined) admitChildren(handle, '${node.kind}', { ${admitted} });`, ...slots.flatMap((slot) => narrowingLines(node, slot, kindEntries))];
 }
 
 function emitFieldCarryingFactory(
@@ -2465,7 +2496,7 @@ function fieldCarryingFactoryText(
 	const kindMembers = objectMembersOf(node.typeName);
 	const view = plan.viewPlan === undefined || owner === undefined ? undefined : ownerViewParts(plan.viewPlan, owner.storage, owner.accessor, 'factory', fn, kindMembers);
 	lines.push(...(view?.prelude ?? []));
-	lines.push(...builderHandleLines(node.kind, slotsToEmit.map((f) => [f.propertyName, f.storageKey] as const)));
+	lines.push(...builderHandleLines(node, slotsToEmit.map(admittedSlot), kindEntries));
 	const seated = seatedSetters(withHoists(inSlotOrder(setters, nodeStorage.slots), node, nodeMap, kindEntries), plan);
 	const trivia = triviaPositionsOf(typeKind, ctx);
 	const typeExpr = factoryTypeDiscriminant(typeKind, nodeMap, kindEntries);
@@ -2809,7 +2840,7 @@ function emitRefineFormFactory(
 			body: `${formFn}(config, { ...options, ${f.propertyName}: spelling })`
 		});
 	}
-	lines.push(...builderHandleLines(node.kind, allSlots.map((f) => [f.propertyName, f.storageKey] as const)));
+	lines.push(...builderHandleLines(node, allSlots.map(admittedSlot), kindEntries));
 	const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
 	const trivia = triviaPositionsOf(node.kind, ctx);
 	const hoisted: string[] = [];
@@ -3637,7 +3668,7 @@ function emitSeparatedListFactory(
 			lines.unshift(...view.hoisted);
 			lines.push(...view.prelude);
 		}
-		lines.push(...builderHandleLines(node.kind, [[contentAccessorName, contentStorageKey]]));
+		lines.push(...builderHandleLines(node, [{ name: contentAccessorName, storage: contentStorageKey, holds: storageNodeOf(node).slots }], kindEntries));
 		const typeExpr = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
 		const seated = seatedSetters(withHoists(setters, node, nodeMap, kindEntries), plan);
 		const trivia = triviaPositionsOf(node.kind, ctx);
@@ -3680,7 +3711,7 @@ function emitSeparatedListFactory(
 						input: optionsType,
 						partial: true,
 						bound: `{ ...(listSettingsOf(source) as ${optionsType}), ...input }`,
-						lines: [...sideHead, ...builderHandleLines(node.kind, []), ...sideTail]
+						lines: [...sideHead, ...builderHandleLines(node, [], kindEntries), ...sideTail]
 					}
 				];
 				after.push(...setTwinLines({ fn: impl, builtName: listBuiltName, held, params: [{ local: 'elements' }, { local: 'options' }], cases }));
@@ -3830,7 +3861,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(holdsNarrowing(nodeMap) ? ['rejectOutsideNarrowing'] : []), ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(nodeMap, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'releaseNothing', 'RECEIVER', 'SOURCE', 'Source', 'hydrateStoredSlot', 'hydrateStoredSlots', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');

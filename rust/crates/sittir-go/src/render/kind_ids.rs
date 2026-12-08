@@ -329,6 +329,7 @@ pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
         (_, 293) => display,
         (47 | 48, 1) => display,
         (69, 68) => display,
+        (268, 159) => display,
         _ => grammar,
     }
 }

@@ -39,6 +39,24 @@ export function rejectBareText<T>(value: T, where: string, expected: string): T 
 	return value;
 }
 
+export function rejectOutsideNarrowing<T>(value: T, where: string, kind: number, slot: string, admitted: readonly number[], expected: string): T {
+	if (Array.isArray(value)) {
+		for (const item of value) rejectOutsideNarrowing(item, where, kind, slot, admitted, expected);
+		return value;
+	}
+	if (!isRecord(value) || value.$type !== kind) return value;
+	const read = value[slot];
+	const held: unknown = typeof read === 'function' ? (read as (this: unknown) => unknown).call(value) : read;
+	for (const child of Array.isArray(held) ? held : [held]) {
+		if (child === undefined || child === null) continue;
+		const type = isRecord(child) ? child.$type : undefined;
+		if (typeof type !== 'number' || !admitted.includes(type)) {
+			throw new Error(`${where} takes ${expected}, not one whose ${slot} is a node of kind ${String(type)}`);
+		}
+	}
+	return value;
+}
+
 export function rejectKeywordText<T>(value: T, where: string, word: number, keywords: readonly string[]): T {
 	if (Array.isArray(value)) {
 		for (const item of value) rejectKeywordText(item, where, word, keywords);

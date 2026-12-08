@@ -3,6 +3,7 @@ import { loadPackageIdTables } from './generated-metadata.ts';
 import { assertPackageBindingsFresh } from '../bindings/module.ts';
 import type { GrammarPackage } from '../grammars.ts';
 import { stampIrSurface } from './model/ir-surface.ts';
+import { stampCopyFolds } from './model/copy-folds.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
@@ -61,6 +62,7 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		reportedAbsentNames: nodeMap.droppedKinds,
 		grammar
 	});
+	stampCopyFolds(nodeMap);
 	stampIrSurface(nodeMap, linked.generatedIdTables);
 	if (!bound) nodeMap.unbound = true;
 

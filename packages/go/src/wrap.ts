@@ -10492,54 +10492,6 @@ function wrapChannelTypeReceiveOnly$with(node: Held, setter: string, args: reado
 	throw new Error(`channel_type_receive_only has no $with.${setter}`);
 }
 
-export function wrapPointerTypeFieldDeclarationArm(
-	data: T.PointerTypeFieldDeclarationArm,
-	tree: TreeHandle
-): T.PointerTypeFieldDeclarationArm.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.PointerTypeFieldDeclarationArm as const,
-		$with: undefined as unknown as object,
-		type: O.objectPointerTypeFieldDeclarationArm$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapPointerTypeFieldDeclarationArm$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: O.objectPointerTypeFieldDeclarationArm$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.PointerTypeFieldDeclarationArm.Parsed;
-}
-function wrapPointerTypeFieldDeclarationArm$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.PointerTypeFieldDeclarationArm;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.PointerTypeFieldDeclarationArm['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapPointerTypeFieldDeclarationArm(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.PointerTypeFieldDeclarationArm, 'type', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`_pointer_type_field_declaration_arm has no $with.${setter}`);
-}
-
 export function wrapTypeConstraint(data: T.TypeConstraint, tree: TreeHandle): T.TypeConstraint.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -11850,13 +11802,7 @@ function viewFieldDeclaration$fieldDeclarationArm(this: RecordHandle) {
 		viewSlot<T.FieldDeclarationArm | undefined>(this, 4, 1, 1, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>(
-					this,
-					2,
-					1,
-					1,
-					2
-				);
+				return viewSlot<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(this, 2, 1, 1, 2);
 			}
 		],
 		false
@@ -16027,7 +15973,7 @@ function viewFieldDeclarationListGroup(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewFieldDeclarationArm$type(this: RecordHandle) {
-	return viewSlot<T.PointerTypeFieldDeclarationArm | T.Identifier | T.QualifiedType | T.GenericType>(this, 2, 1, 1, 2);
+	return viewSlot<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(this, 2, 1, 1, 2);
 }
 function viewFieldDeclarationArm(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationArm.Parsed {
 	const node = {
@@ -16326,37 +16272,6 @@ function viewChannelTypeReceiveOnly(data: RecordPosition, tree: TreeHandle): T.C
 	node.$with = { value: $with$value, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ChannelTypeReceiveOnly.Parsed;
-}
-
-function viewPointerTypeFieldDeclarationArm$type(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.QualifiedType | T.GenericType>(this, 2, 1, 1, 2);
-}
-function viewPointerTypeFieldDeclarationArm(
-	data: RecordPosition,
-	tree: TreeHandle
-): T.PointerTypeFieldDeclarationArm.Parsed {
-	const node = {
-		$type: TSKindId.PointerTypeFieldDeclarationArm as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		type: viewPointerTypeFieldDeclarationArm$type,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.PointerTypeFieldDeclarationArm.Parsed;
 }
 
 function viewTypeConstraint$types(this: RecordHandle) {
@@ -16815,8 +16730,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapChannelTypeBidirectional(d as unknown as T.ChannelTypeBidirectional, t),
 	[TSKindId.ChannelTypeSendOnly]: (d, t) => wrapChannelTypeSendOnly(d as unknown as T.ChannelTypeSendOnly, t),
 	[TSKindId.ChannelTypeReceiveOnly]: (d, t) => wrapChannelTypeReceiveOnly(d as unknown as T.ChannelTypeReceiveOnly, t),
-	[TSKindId.PointerTypeFieldDeclarationArm]: (d, t) =>
-		wrapPointerTypeFieldDeclarationArm(d as unknown as T.PointerTypeFieldDeclarationArm, t),
 	[TSKindId.TypeConstraint]: (d, t) => wrapTypeConstraint(d as unknown as T.TypeConstraint, t),
 	[TSKindId.SourceFileText]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.Identifier]: (d, t) => wrapLeaf(d, t),
@@ -16978,7 +16891,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ChannelTypeBidirectional]: viewChannelTypeBidirectional,
 	[TSKindId.ChannelTypeSendOnly]: viewChannelTypeSendOnly,
 	[TSKindId.ChannelTypeReceiveOnly]: viewChannelTypeReceiveOnly,
-	[TSKindId.PointerTypeFieldDeclarationArm]: viewPointerTypeFieldDeclarationArm,
 	[TSKindId.TypeConstraint]: viewTypeConstraint
 };
 

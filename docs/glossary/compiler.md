@@ -1643,7 +1643,7 @@ Evaluates the grammar package through `evaluatePackage`
 and gates it through `diagnoseGrammar`, throwing `GrammarDiagnosticError` with the blocked
 records and every record the gate saw when it does not pass. The config names the package, not the grammar, so the
 caller resolves it once. Hydrate then runs on the collected grammar with
-`droppedKinds` as the names whose absence is already reported, and the `ir` surface is stamped on the hydrated node map (`stampIrSurface`).
+`droppedKinds` as the names whose absence is already reported, the copies shown under their source's name fold where they narrow it (`model/copy-folds.ts::stampCopyFolds`), and the `ir` surface is stamped on the result (`stampIrSurface`).
 Before it evaluates a package with its grammar bindings (`dsl/evaluate-package.ts::readsGrammarBindings`), it refuses stale ones (`bindings/module.ts::assertPackageBindingsFresh`), so
 nothing the compile evaluates or generates uses grammar bindings derived from other sources than the ones on disk.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
@@ -8036,6 +8036,10 @@ One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) an
 ### `packages/codegen/src/compiler/types.ts::FlaggedPattern`
 
 One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
+
+### `packages/codegen/src/compiler/types.ts::NodeMap::copyFolds`
+
+The decision for each copy shown under its source's name (`model/copy-folds.ts::CopyFold`), keyed by the copy's kind, stamped once by `stampCopyFolds` after slot refs are hydrated and before the `ir` surface is stamped.
 
 ### `packages/codegen/src/compiler/generate.ts::GeneratedFiles::tableFiles`
 

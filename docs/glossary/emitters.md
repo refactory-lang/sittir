@@ -1852,7 +1852,7 @@ factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an
 
 ### `packages/codegen/src/emitters/from.ts::bareSlotKinds`
 
-The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value.
+The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value. Given a folded copy's narrowing (`compiler/model/node-map.ts::NodeRef::narrowing`) that names the bare-value slot, it returns the narrowed kinds instead.
 
 ### `packages/codegen/src/emitters/from.ts::forwardsBareString`
 
@@ -2154,7 +2154,7 @@ assemble mints a node for it.
 
 The `TSKindId` rows of the id tables' kind catalog: every catalog row with an id, in catalog order, sorted by id at the end. It is the one derivation every emitter and the `ir` surface read their kind entries through, given the tables they are handed; no emitter takes the entries in as a separate input.
 
-A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error. A row no node carries (`isHiddenCopyEntry`) and a copy `shared.ts::isNamelessCopy` names are marked `nameless`.
+A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error. A row no node carries (`isUncarriedCopyEntry`) and a copy `shared.ts::isNamelessCopy` names are marked `nameless`.
 
 #### body
 
@@ -2295,7 +2295,7 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
 
-The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node is a token the display id folds (`shownFolds`), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
+The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node's grammar id is one the display kind takes (`foldedIds`: a token the display id folds, `shownFolds`, or a copy folded into the display kind), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
 
@@ -2303,7 +2303,7 @@ What `decidedKindOf` reads besides the node map: the grammar's kind entries and 
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds`
 
-The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` tokens by display, and `of`.
+The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` grammar ids by display (`foldedIds`), and `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds::of`
 
@@ -10894,6 +10894,8 @@ a member id given at a parent slot that admits only the wrapper is hoisted
 through it (rule 5) exactly as a node would be, instead of reaching the
 node unwrapped.
 
+A slot reference that carries a folded copy's narrowing (`compiler/model/node-map.ts::NodeRef::narrowing`) is walked through its narrowed kinds: go's embedded field holds `pointer_type` narrowed to a type name, so a bare input reaches `identifier`, `qualified_type` and `generic_type` through it, not every type a `pointer_type` takes, and a bare `[]int` is not wrapped into a pointer the builder would refuse.
+
 #### list elements through a transparent wrapper
 
 A list's admitted kinds are its content slot's kinds plus, when that slot holds exactly one kind that is a transparent wrapper (`transparentContentKindNames`), the wrapper's own required slot's kinds. A list of `_attributed_field_declaration` therefore accepts a bare `field_declaration`, and a slot that holds the list (or a forwarding envelope over it) takes one element on its own, the same as an array of one.
@@ -13916,7 +13918,7 @@ The item slot of a separated list that has a delimiter flank or a separator, or 
 
 ### `packages/codegen/src/emitters/node-projection.ts::nodeArgs`
 
-The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind on either side of a fold (`kind-id-rust.ts::foldedTokens`), one the parser folds into another kind's token or one whose token others fold into, also takes `DECIDED_STAMP`, so its node admits exactly the nodes that stamp as its kind: where the parser shows a folded kind as the other token, it is that token, read as a fixed token, not this node (a C# interpolation quote shown as `"`), and a token folded into this kind is this node only where the parser shows it as this kind (a C# `into` used as a name, not the `into` that continues a query). The node names no folded tokens of its own. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
+The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind on either side of a fold (`kind-id-rust.ts::foldedTokens`), one the parser folds into another kind's token or one whose token others fold into, also takes `DECIDED_STAMP`, as does a kind a copy folds into (`kind-id-rust.ts::foldedIds`), so its node admits exactly the nodes that stamp as its kind: where the parser shows a folded kind as the other token, it is that token, read as a fixed token, not this node (a C# interpolation quote shown as `"`), and a token folded into this kind is this node only where the parser shows it as this kind (a C# `into` used as a name, not the `into` that continues a query). The node names no folded tokens of its own. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
 
 ### `packages/codegen/src/emitters/node-projection.ts::takesUntagged`
 
@@ -14050,7 +14052,7 @@ Emits one `_delimited_<factory>` constant per delimited kind into the raw module
 
 ### `packages/codegen/src/emitters/factories.ts::builderHandleLines`
 
-The lines every builder opens its node with: the engine handle in scope (`currentHandle`), then, for a builder with slots, its children's admission (`admitChildren`) under that handle, by each slot's config key and storage variable. A builder outside any engine admits without a check, having no language to compare. The field-carrying, refine-form, separated-list and text builders all take their handle here.
+The lines every builder opens its node with: the engine handle in scope (`currentHandle`), then, for a builder with slots, its children's admission (`admitChildren`) under that handle, by each slot's config key and storage variable (`AdmittedSlot`), then the refusals of a value outside a folded copy's narrowing (`narrowingLines`). A builder outside any engine admits without a check, having no language to compare; the narrowing refusals run either way. The field-carrying, refine-form, separated-list and text builders all take their handle here.
 
 ### `packages/codegen/src/emitters/factories.ts::refusingWhole`
 
@@ -14572,7 +14574,7 @@ The options the is-guard emitter takes.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::KindEnumEntry`
 
-One entry of the kind discriminant enum. `member` names it in `TSKindId` and in the Rust kind constants. `nameless` is set on a copy that gets no generated TypeScript name: a row no node carries (`isHiddenCopyEntry`), or a copy `shared.ts::isNamelessCopy` names. Such an entry has no `TSKindId` member, and `kindIdRef` spells its id as a bare number; the Rust constants still take `member`.
+One entry of the kind discriminant enum. `member` names it in `TSKindId` and in the Rust kind constants. `nameless` is set on a copy that gets no generated TypeScript name: a row no node carries (`isUncarriedCopyEntry`), or a copy `shared.ts::isNamelessCopy` names. Such an entry has no `TSKindId` member, and `kindIdRef` spells its id as a bare number; the Rust constants still take `member`.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindEnumEntryOf`
 
@@ -14580,11 +14582,15 @@ The `TSKindId` row of a catalog row a node carries as its stamp (`AssembledNodeB
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::isHiddenCopyEntry`
 
-Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. Such a row's entry is `nameless` (`collectKindEntries`), so `TSKindId` has no member for it and a table keyed by kind id spells its id as a bare number (`kindIdRef`). No parse carries its id either, so `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave the row out. A copy shown under its source's name or another visible name is not hidden: nodes carry its id, and it keeps its lookup rows, a nameless one under its bare id.
+Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. No parse carries its id, so it is one of the rows `isUncarriedCopyEntry` names: its entry is `nameless`, and the lookup rows leave it out. A copy shown under its source's name or another visible name is not hidden: unless it folds into its source, nodes carry its id, and it keeps its lookup rows, a nameless one under its bare id.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdRef`
 
 How the generated TypeScript spells a kind's id: `TSKindId.<member>`, or the bare number when the entry is `nameless` (`KindEnumEntry`). Every emitter that writes a kind id writes it through this function, so a copy that gets no generated name (`shared.ts::isNamelessCopy`) is keyed by its id wherever a table or a type names it.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::isUncarriedCopyEntry`
+
+Whether a kind row names a copy no node carries: a hidden copy (`isHiddenCopyEntry`), or a copy folded into its source (`compiler/types.ts::NodeMap::copyFolds`), whose id the read decides as the source's. Its entry is `nameless` (`collectKindEntries`), and `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave the row out.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::EmitKindIdRustConfig`
 
@@ -14601,6 +14607,14 @@ The parser's fold table with the relaxed keyword tokens added under the word rul
 ### `packages/codegen/src/emitters/kind-id-rust.ts::TokenFolds`
 
 A fold table: the raw symbol ids each shown kind id takes.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::copyFoldsOf`
+
+The fold table of the folded copies (`compiler/types.ts::NodeMap::copyFolds`): each source's kind id with the parser ids of the copies that fold into it.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::foldedIds`
+
+The grammar ids a shown kind takes besides its own: the tokens the parser folds into it (`foldedTokens`) and the copies that fold into it (`copyFoldsOf`). `decidedKindOf` prints them as the shown kind's arm, and a struct with any takes `DECIDED_STAMP` (`node-projection.ts::nodeArgs`).
 
 ### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::separator`
 
@@ -15685,6 +15699,22 @@ The name prefix of a kind's shared object member functions (`object<TypeName>`):
 ### `packages/codegen/src/emitters/factories.ts::objectLeafViewOf`
 
 The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
+
+### `packages/codegen/src/emitters/factories.ts::AdmittedSlot`
+
+A slot a builder admits: its config key, the storage variable holding its value, and the model slots that value comes from (one for a field, each of the list's slots for a list's content).
+
+### `packages/codegen/src/emitters/factories.ts::admittedSlot`
+
+The `AdmittedSlot` of one model slot: its property name, its storage key, and the slot itself.
+
+### `packages/codegen/src/emitters/factories.ts::narrowingLines`
+
+The builder lines that refuse a value outside a folded copy's narrowing. For each reference in the admitted slots that carries `compiler/model/node-map.ts::NodeRef::narrowing`, one `rejectOutsideNarrowing` call per narrowed slot names the source's kind id, the accessor of the source's slot, the admitted kind ids and the expected text (`a PointerType whose type is GenericType / Identifier / QualifiedType`). The lines are not gated on a handle, so they run in every structure-verification mode and in both storages.
+
+### `packages/codegen/src/emitters/factories.ts::holdsNarrowing`
+
+Whether any slot of the grammar holds a reference that carries a narrowing, so the factories import `rejectOutsideNarrowing`.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
