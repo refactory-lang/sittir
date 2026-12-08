@@ -4,6 +4,8 @@
 
 ## 1. The rule: provenance
 
+**The bag opens at `AssembledNode`** (the user, 2026-12-08: "Rules have the DSL metadata, but it remains in the opaque bag. AssembledNode works out variants... etc..."). The rule passes (the DSL's evaluation, link, normalize and every other pass over rules) carry each rule's bag and never read it. `AssembledNode` is the model the emitters share. It is built from the rules and their bags, works out every fact computed from DSL metadata (variant parents and children, a label's owner and provenance, user-facing kinds, arm facts, builder paths) and holds them, so `node-model.json5`, its serialized form, holds them too. The wall stands between the rule passes and the bag's readers. The sections below are rewritten to this line with design's node-model census; where they still say "the compiler" cannot read the bag, read "the rule passes".
+
 The user, 2026-12-07: "grammar derivable rules can go on the model/rule surface.... it's metadata provided by the sittir dsl that we put in the opaque bag".
 
 - **A derived fact** is one the compiler computes from the grammar's structure. It may be an ordinary field on a rule or a node.
