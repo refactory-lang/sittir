@@ -5327,12 +5327,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('_formal_parameters_get_accessor_signature', () => {
-		it('is the kind id', () => {
-			expect(ir.formalParametersGetAccessorSignature).toBe(TSKindId.FormalParametersGetAccessorSignature);
-		});
-	});
-
 	describe('_formal_parameters_set_accessor_signature', () => {
 		it('factory produces correct type', () => {
 			const node = ir.formalParametersSetAccessorSignature({

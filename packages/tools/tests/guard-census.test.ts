@@ -65,7 +65,7 @@ async function censusOf(grammar: string): Promise<Census> {
 	const ir = ((await import(`../../${grammar}/src/ir.ts`)) as { ir: Tree }).ir;
 	const seated = seatedFormKinds(nodeMap);
 	const readSide = [...nodeMap.nodes.values()].filter(
-		(n: any) => !n.hidden && n.modelType !== 'supertype' && findOwnKindEntry(entries, n.kind) !== undefined
+		(n: any) => !n.hidden && n.modelType !== 'supertype' && findOwnKindEntry(entries, n.kind) !== undefined && findOwnKindEntry(entries, n.kind)!.nameless !== true
 	) as any[];
 	const selfPath = (n: any): string[] => (n.builderPath !== undefined && !seated.has(n.kind) ? n.builderPath : [n.typeKey]);
 	const ownId = (n: any): number => findOwnKindEntry(entries, n.kind)!.id;

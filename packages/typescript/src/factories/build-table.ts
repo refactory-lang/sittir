@@ -2284,7 +2284,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly optionalChainMarker: typeof F.buildOptionalChainMarker;
 	readonly metaPropertyNewTarget: typeof F.buildMetaPropertyNewTarget;
 	readonly metaPropertyImportMeta: typeof F.buildMetaPropertyImportMeta;
-	readonly formalParametersGetAccessorSignature: typeof F.buildFormalParametersGetAccessorSignature;
 	readonly automaticSemicolon: typeof F.buildAutomaticSemicolon;
 	readonly functionSignatureAutomaticSemicolon: typeof F.buildFunctionSignatureAutomaticSemicolon;
 	readonly thisType: typeof F.buildThisType;
@@ -4009,7 +4008,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		optionalChainMarker: F.buildOptionalChainMarker,
 		metaPropertyNewTarget: F.buildMetaPropertyNewTarget,
 		metaPropertyImportMeta: F.buildMetaPropertyImportMeta,
-		formalParametersGetAccessorSignature: F.buildFormalParametersGetAccessorSignature,
 		automaticSemicolon: F.buildAutomaticSemicolon,
 		functionSignatureAutomaticSemicolon: F.buildFunctionSignatureAutomaticSemicolon,
 		thisType: F.buildThisType,

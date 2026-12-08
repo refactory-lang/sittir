@@ -30,6 +30,7 @@ import {
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import {
 	collectKindEntries,
+	kindIdRef,
 	kindDiscriminantExpr,
 	findKindEntry,
 	findKindEntryForLiteral,
@@ -72,6 +73,7 @@ import {
 	slotLiteralValues,
 	narrowedTypeText,
 	nodeTypeText,
+	isNamelessCopy,
 	valueStorageOf,
 	resolveFieldStorageInfo,
 	isTextEnum,
@@ -503,7 +505,7 @@ function buildFactoryMapEntries(
 		const isHiddenGroup = node.surfaceHidden && !(storageNodeOf(node) instanceof AssembledPunctuation);
 		if (!node.userFacing && !isHiddenGroup) continue;
 		if (!node.rawFactoryName) continue;
-		if (isHiddenPresenceMarker(node)) continue;
+		if (isHiddenPresenceMarker(node) || isNamelessCopy(node)) continue;
 		if (!hasCatalogEntry(kindEntries, kind)) continue;
 		const fluent = emitsPlainBuiltAlias(kind, node, { nodeMap, kindEntries });
 		const classified = classifyFactoryShape(node, nodeMap, { includeTokenText: true });
@@ -2640,7 +2642,7 @@ export function valueKindIdExpr(
 		storage.kindId !== undefined
 			? kindEntries.find((e) => e.id === storage.kindId)
 			: findKindEntry(kindEntries, storage.kind);
-	return entry === undefined ? undefined : `TSKindId.${entry.member}`;
+	return entry === undefined ? undefined : kindIdRef(entry);
 }
 
 export function valueStorageExpr(
@@ -2653,7 +2655,7 @@ export function valueStorageExpr(
 
 export function kindEnumTextExpr(text: string, kindEntries: readonly KindEnumEntry[]): string {
 	const entry = findKindEntryForLiteral(kindEntries, text);
-	return entry === undefined ? `'${escForSource(text)}'` : `TSKindId.${entry.member}`;
+	return entry === undefined ? `'${escForSource(text)}'` : kindIdRef(entry);
 }
 
 function inSlotOrder(setters: readonly SetterEntry[], slots: readonly AssembledNonterminal[]): SetterEntry[] {
@@ -3097,7 +3099,7 @@ interface ListElementFacts {
 	readonly items: string;
 	readonly keys: readonly string[] | undefined;
 	readonly factory: string;
-	readonly wrapper: { readonly member: string; readonly content: string } | undefined;
+	readonly wrapper: { readonly kindId: string; readonly content: string } | undefined;
 }
 
 function listElementFacts(list: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ListElementFacts | undefined {
@@ -3108,14 +3110,14 @@ function listElementFacts(list: AssembledList | AssembledAlias<AssembledList>, n
 	if (seat !== undefined && seat.factory !== wrapper.factory) {
 		throw new Error(`emitFactories: '${list.kind}' builds its element seat with ${seat.factory} but wraps its items with ${wrapper.factory}`);
 	}
-	return { items, keys: seat?.keys, factory: wrapper.factory, wrapper: { member: wrapper.member, content: wrapper.contentKey } };
+	return { items, keys: seat?.keys, factory: wrapper.factory, wrapper: { kindId: wrapper.kindId, content: wrapper.contentKey } };
 }
 
 function listElementFields(facts: ListElementFacts, factoryScope: string, configs: boolean): string {
 	return [
 		...(configs && facts.keys !== undefined ? [`keys: ${JSON.stringify(facts.keys)}`] : []),
 		`make: ${factoryScope}${facts.factory}`,
-		...(facts.wrapper === undefined ? [] : [`wrapper: { kind: TSKindId.${facts.wrapper.member}, content: ${JSON.stringify(facts.wrapper.content)} }`])
+		...(facts.wrapper === undefined ? [] : [`wrapper: { kind: ${facts.wrapper.kindId}, content: ${JSON.stringify(facts.wrapper.content)} }`])
 	].join(', ');
 }
 
@@ -3222,7 +3224,7 @@ function viewPlanOfTarget(
 		options: listOptionDefaults(storageNodeOf(target.list), nodeMap, kindEntries),
 		...(wrapper === undefined
 			? {}
-			: { wrapper: `{ kind: TSKindId.${wrapper.member}, content: ${JSON.stringify(wrapper.contentProperty)}, decorations: ${JSON.stringify(wrapper.decorations)} }` })
+			: { wrapper: `{ kind: ${wrapper.kindId}, content: ${JSON.stringify(wrapper.contentProperty)}, decorations: ${JSON.stringify(wrapper.decorations)} }` })
 	};
 }
 
@@ -3403,7 +3405,7 @@ export function separatedListSurface(
 	readonly hasDelimiterOption: boolean;
 	readonly optionsType: string | undefined;
 	readonly wrapper?: {
-		readonly member: string;
+		readonly kindId: string;
 		readonly factory: string;
 		readonly contentKey: string;
 		readonly contentProperty: string;
@@ -3430,7 +3432,7 @@ export function separatedListSurface(
 		const wrapperSlots = wrapperStorage !== undefined && isSlotBearingCompound(wrapperStorage) ? wrapperStorage.slots : [];
 		if (wrapperNode !== undefined && entry !== undefined && content !== undefined && factoryName !== undefined) {
 			wrapper = {
-				member: entry.member,
+				kindId: kindIdRef(entry),
 				factory: factoryName,
 				contentKey: content.propertyName,
 				contentProperty: content.propertyName,

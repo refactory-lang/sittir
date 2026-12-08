@@ -1714,9 +1714,6 @@ export interface IsGuards {
 	metaPropertyImportMeta<T extends { readonly $type: number } | number>(
 		v: T
 	): v is NarrowTo<T, TSKindId.MetaPropertyImportMeta>;
-	formalParametersGetAccessorSignature<T extends { readonly $type: number } | number>(
-		v: T
-	): v is NarrowTo<T, TSKindId.FormalParametersGetAccessorSignature>;
 	htmlComment<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.HtmlComment };
@@ -2166,7 +2163,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_PredefinedType_guard = _mg(TSKindId.PredefinedType);
 	const _kind_DefaultCaseLabel_guard = _mg(TSKindId.DefaultCaseLabel);
 	const _kind_OptionalChainMarker_guard = _mg(TSKindId.OptionalChainMarker);
-	const _kind_FormalParametersGetAccessorSignature_guard = _mg(TSKindId.FormalParametersGetAccessorSignature);
 	const _kind_HtmlComment_guard = _g(TSKindId.HtmlComment);
 	const _kind_JsxText_guard = _g(TSKindId.JsxText);
 	const _kind_TemplateChars_guard = _g(TSKindId.TemplateChars);
@@ -2685,7 +2681,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		optionalChainMarker: _kind_OptionalChainMarker_guard,
 		metaPropertyNewTarget: _kind_MetaPropertyNewTarget_guard,
 		metaPropertyImportMeta: _kind_MetaPropertyImportMeta_guard,
-		formalParametersGetAccessorSignature: _kind_FormalParametersGetAccessorSignature_guard,
 		htmlComment: _kind_HtmlComment_guard,
 		jsxText: _kind_JsxText_guard,
 		templateChars: _kind_TemplateChars_guard,

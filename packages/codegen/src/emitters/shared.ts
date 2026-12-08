@@ -16,7 +16,8 @@ import {
 	isHiddenPresenceMarker,
 	isDelimiterToken,
 	spelledReadOf,
-	storageKindIdByNameOf
+	storageKindIdByNameOf,
+	kindIdText
 } from '../compiler/model/node-map.ts';
 import type {
 	AssembledNonterminal,
@@ -106,6 +107,7 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 import type { KindEnumEntry } from './kind-discriminant.ts';
 import {
 	findKindEntry,
+	kindIdRef,
 	findKindEntryForLiteral,
 	hasCatalogEntry,
 	kindDiscriminantExpr,
@@ -1245,6 +1247,7 @@ export type FactoryEmission =
 	| 'emit'
 	| Exclude<ParserSymbolEmission, 'emit'>
 	| 'skip-non-surface-kind'
+	| 'skip-nameless-copy'
 	| 'skip-hidden-keyword-literal'
 	| 'skip-no-factory-name';
 
@@ -1254,7 +1257,7 @@ export function enumMemberDiscriminant(node: AssembledEnum, kindEntries: readonl
 		const rec = node.resolvedByText.get(value);
 		const entry = rec !== undefined ? findKindEntry(kindEntries, rec.kind) : findKindEntry(kindEntries, value);
 		if (entry) {
-			members.push(`TSKindId.${entry.member}`);
+			members.push(kindIdRef(entry));
 		}
 	}
 	if (members.length === 0) return 'number';
@@ -1289,6 +1292,7 @@ export function classifyFactoryEmission(
 	context: FactoryDispatchContext
 ): FactoryEmission {
 	if (!node.userFacing && !isHiddenStructuralFactoryKind(kind, node)) return 'skip-non-surface-kind';
+	if (isNamelessCopy(node)) return 'skip-nameless-copy';
 	if (isHiddenPresenceMarker(node)) return 'skip-hidden-keyword-literal';
 	const parserSymbolEmission = classifyParserSymbolEmission(kind, context);
 	if (parserSymbolEmission !== 'emit') return parserSymbolEmission;
@@ -1417,6 +1421,10 @@ export function isAuthoredSupertype(node: AssembledNode | undefined): boolean {
 
 export function isSupertypeCopy(node: AssembledNode | undefined): boolean {
 	return isDeclaredSupertype(node) && node.splitFrom !== undefined;
+}
+
+export function isNamelessCopy(node: AssembledNode | undefined): boolean {
+	return isSupertypeCopy(node) || (node !== undefined && node.splitFrom !== undefined && kindIdText(node) !== undefined);
 }
 
 export interface SupertypeCopyNarrowing {

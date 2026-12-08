@@ -124,10 +124,6 @@ const _leafRegistry: { readonly [kind: string]: _LeafEntry } = {
 	optional_chain_marker: { values: ['?.'], factory: () => F.buildOptionalChainMarker },
 	meta_property_new_target: { values: ['new.target'], factory: () => F.buildMetaPropertyNewTarget },
 	meta_property_import_meta: { values: ['import.meta'], factory: () => F.buildMetaPropertyImportMeta },
-	_formal_parameters_get_accessor_signature: {
-		values: ['()'],
-		factory: () => F.buildFormalParametersGetAccessorSignature
-	},
 	html_comment: { pattern: F._leafRe_buildHtmlComment, factory: F.buildHtmlComment },
 	jsx_text: { pattern: F._leafRe_buildJsxText, factory: F.buildJsxText },
 	_template_chars: { pattern: F._leafRe_buildTemplateChars, factory: F.buildTemplateChars },
@@ -173,7 +169,6 @@ const _SLOTLESS_TEXT_KINDS: ReadonlySet<string> = new Set([
 	'optional_chain_marker',
 	'meta_property_new_target',
 	'meta_property_import_meta',
-	'_formal_parameters_get_accessor_signature',
 	'html_comment',
 	'jsx_text',
 	'_template_chars',
@@ -224,8 +219,7 @@ const _TEXT_KINDS_BY_RANK: readonly string[] = [
 	'number_octal',
 	'identifier',
 	'meta_property_new_target',
-	'meta_property_import_meta',
-	'_formal_parameters_get_accessor_signature'
+	'meta_property_import_meta'
 ];
 
 const _ENVELOPE_TEXT_LEAVES: Record<string, readonly string[] | undefined> = {
@@ -11230,12 +11224,6 @@ export function coerceToForInitializerUsingKind(
 	});
 }
 
-export function coerceToFormalParametersGetAccessorSignature(
-	_input?: T.FormalParametersGetAccessorSignature.Loose
-): typeof F.buildFormalParametersGetAccessorSignature {
-	return F.buildFormalParametersGetAccessorSignature;
-}
-
 export function resolveFormalParametersSetAccessorSignature_elements(
 	value: T.FormalParametersSetAccessorSignature.LooseConfig['elements']
 ): Admit<T.FormalParametersSetAccessorSignature['_elements']> {
@@ -12964,7 +12952,6 @@ export interface _FromMap {
 	readonly for_initializer_let_const_kind: typeof coerceToForInitializerLetConstKind;
 	readonly for_initializer_var_kind: typeof coerceToForInitializerVarKind;
 	readonly for_initializer_using_kind: typeof coerceToForInitializerUsingKind;
-	readonly _formal_parameters_get_accessor_signature: typeof coerceToFormalParametersGetAccessorSignature;
 	readonly _formal_parameters_set_accessor_signature: typeof coerceToFormalParametersSetAccessorSignature;
 	readonly _formal_parameters_elements_set_accessor_signature: typeof coerceToFormalParametersElementsSetAccessorSignature;
 	readonly setter_parameter: typeof coerceToSetterParameter;
@@ -13239,7 +13226,6 @@ export const _fromMap: _FromMap = {
 	for_initializer_let_const_kind: coerceToForInitializerLetConstKind,
 	for_initializer_var_kind: coerceToForInitializerVarKind,
 	for_initializer_using_kind: coerceToForInitializerUsingKind,
-	_formal_parameters_get_accessor_signature: coerceToFormalParametersGetAccessorSignature,
 	_formal_parameters_set_accessor_signature: coerceToFormalParametersSetAccessorSignature,
 	_formal_parameters_elements_set_accessor_signature: coerceToFormalParametersElementsSetAccessorSignature,
 	setter_parameter: coerceToSetterParameter,

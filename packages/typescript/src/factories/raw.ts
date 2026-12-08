@@ -265,7 +265,6 @@ export const buildForDeclarationUsingKind = dispatched(() => backend().buildForD
 export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
 export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
 export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
-export const buildFormalParametersGetAccessorSignature = O.buildFormalParametersGetAccessorSignature;
 export const buildFormalParametersSetAccessorSignature = dispatched(
 	() => backend().buildFormalParametersSetAccessorSignature
 );
@@ -551,7 +550,6 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	_formal_parameters_get_accessor_signature: buildFormalParametersGetAccessorSignature,
 	_formal_parameters_set_accessor_signature: buildFormalParametersSetAccessorSignature,
 	_formal_parameters_elements_set_accessor_signature: buildFormalParametersElementsSetAccessorSignature,
 	setter_parameter: buildSetterParameter,

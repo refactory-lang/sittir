@@ -453,7 +453,6 @@ export enum TSKindId {
 	ForInitializerLetConstKind = 448,
 	ForInitializerVarKind = 449,
 	ForInitializerUsingKind = 450,
-	FormalParametersGetAccessorSignature = 452,
 	FormalParametersSetAccessorSignature = 453,
 	FormalParametersElementsSetAccessorSignature = 454,
 	SetterParameter = 455,

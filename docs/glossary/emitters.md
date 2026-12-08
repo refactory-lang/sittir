@@ -390,7 +390,7 @@ descends into its content slot finds an arm for whichever reaches.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyFactoryEmission`
 
-Whether a kind gets a top-level factory, and the skip reason when it does not. A presence marker (`isHiddenPresenceMarker`) is skipped as a hidden keyword literal; `buildFactoryMapEntries` skips the same kinds, and both read that one model predicate.
+Whether a kind gets a top-level factory, and the skip reason when it does not. A copy that gets no generated name (`isNamelessCopy`) is skipped as `skip-nameless-copy`, before the parser-symbol check. A presence marker (`isHiddenPresenceMarker`) is skipped as a hidden keyword literal; `buildFactoryMapEntries` skips the same kinds, and both read that one model predicate.
 
 Hidden punctuation with an explicitly assigned builder, including layout arms
 stamped by assemble, passes the surface gate. Ordinary punctuation without a
@@ -2154,7 +2154,7 @@ assemble mints a node for it.
 
 The `TSKindId` rows of the id tables' kind catalog: every catalog row with an id, in catalog order, sorted by id at the end. It is the one derivation every emitter and the `ir` surface read their kind entries through, given the tables they are handed; no emitter takes the entries in as a separate input.
 
-A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error.
+A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error. A row no node carries (`isHiddenCopyEntry`) and a copy `shared.ts::isNamelessCopy` names are marked `nameless`.
 
 #### body
 
@@ -2248,8 +2248,8 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 ```text
 /**
- * Render the runtime discriminant expression for a given kind: always
- * `TSKindId.<Member>`. Throws at codegen time when the kind has no
+ * Render the runtime discriminant expression for a given kind:
+ * `TSKindId.<Member>`, or a nameless entry's bare id (`kindIdRef`). Throws at codegen time when the kind has no
  * parser symbol — kinds without runtime presence (TSGrammar-only,
  * tree-sitter-inlined) must not reach a TSKindId reference. Per the
  * user's direction (2026-04-30): if there is a TSKindId, it should
@@ -5491,7 +5491,7 @@ nodes and names the variants; `slotElementKinds` reads the kinds alone.
  */
 ```
 
-A supertype copy (`shared.ts::isSupertypeCopy`) falls in no category, so no type is declared for it. An authored supertype's subtypes pass through `shared.ts::subtypesThroughCopies`, so one that lists a copy lists the copy's members in its place.
+A supertype copy (`shared.ts::isSupertypeCopy`) falls in no category, so no type is declared for it. A fixed-text copy (`shared.ts::isNamelessCopy`) is no leaf kind either; its text stays in the token texts, keyed by its bare id. An authored supertype's subtypes pass through `shared.ts::subtypesThroughCopies`, so one that lists a copy lists the copy's members in its place.
 
 #### body
 
@@ -5535,7 +5535,7 @@ A supertype copy (`shared.ts::isSupertypeCopy`) falls in no category, so no type
 
 ### `packages/codegen/src/emitters/types.ts::emitKindsModule`
 
-The grammar's `kinds.ts`: the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module. A row that names a copy no node carries (`kind-discriminant.ts::isHiddenCopyEntry`) gets no member; `emitKindIdEnumAndLookups` takes the same rows, so `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave it out too.
+The grammar's `kinds.ts`: the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module. A nameless entry (`kind-discriminant.ts::KindEnumEntry`) gets no member. `emitKindIdEnumAndLookups` leaves out only the rows no node carries (`kind-discriminant.ts::isHiddenCopyEntry`): a nameless copy a parse carries keeps its `KIND_NAMES` and `KIND_DISPLAY_NAMES` rows, and `kindIdFromName` returns its bare id, which its return type names beside `TSKindId`.
 
 ### `packages/codegen/src/emitters/types.ts::emitKindIdEnumAndLookups`
 
@@ -14572,7 +14572,7 @@ The options the is-guard emitter takes.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::KindEnumEntry`
 
-One entry of the kind discriminant enum.
+One entry of the kind discriminant enum. `member` names it in `TSKindId` and in the Rust kind constants. `nameless` is set on a copy that gets no generated TypeScript name: a row no node carries (`isHiddenCopyEntry`), or a copy `shared.ts::isNamelessCopy` names. Such an entry has no `TSKindId` member, and `kindIdRef` spells its id as a bare number; the Rust constants still take `member`.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindEnumEntryOf`
 
@@ -14580,7 +14580,11 @@ The `TSKindId` row of a catalog row a node carries as its stamp (`AssembledNodeB
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::isHiddenCopyEntry`
 
-Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. The generated TypeScript gives such a row no name: `TSKindId`, `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave it out, and a table keyed by kind id spells its id as a bare number. A copy shown under its source's name or another visible name is not hidden: nodes carry its id, and it keeps its row.
+Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. Such a row's entry is `nameless` (`collectKindEntries`), so `TSKindId` has no member for it and a table keyed by kind id spells its id as a bare number (`kindIdRef`). No parse carries its id either, so `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave the row out. A copy shown under its source's name or another visible name is not hidden: nodes carry its id, and it keeps its lookup rows, a nameless one under its bare id.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdRef`
+
+How the generated TypeScript spells a kind's id: `TSKindId.<member>`, or the bare number when the entry is `nameless` (`KindEnumEntry`). Every emitter that writes a kind id writes it through this function, so a copy that gets no generated name (`shared.ts::isNamelessCopy`) is keyed by its id wherever a table or a type names it.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::EmitKindIdRustConfig`
 
@@ -15525,6 +15529,10 @@ A supertype's subtype names with each supertype copy replaced by the copy's own 
 ### `packages/codegen/src/emitters/shared.ts::nodeTypeText`
 
 The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it.
+
+### `packages/codegen/src/emitters/shared.ts::isNamelessCopy`
+
+Whether a copy gets no generated TypeScript name: a supertype copy (`isSupertypeCopy`), or a copy whose kind id implies its text (`node-map.ts::kindIdText`), such as typescript's getter `()`, which every getter carries as a fixed token. `kind-discriminant.ts::collectKindEntries` marks such a copy's entry `nameless`. The types emitter declares no type for it, `classifyFactoryEmission` skips it (`skip-nameless-copy`), and so do the factory map (`factories.ts::buildFactoryMapEntries`) and the IR's flat leaves (`ir-surface.ts::isFlatLeafOrKeyword`).
 
 ### `packages/codegen/src/typecheck.ts::TypeCheckDiagnostic`
 

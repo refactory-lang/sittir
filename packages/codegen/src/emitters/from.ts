@@ -10,6 +10,7 @@ import { bareInteriorText, bareNumberShape, interiorSlotGuards, kindNumberShape,
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import {
 	collectKindEntries,
+	kindIdRef,
 	kindDiscriminantExpr,
 	kindDiscriminantExprForId,
 	hasCatalogEntry,
@@ -1403,8 +1404,8 @@ function emitResolveByKindHelper(lines: string[]): void {
 }
 
 interface ScalarResolution {
-	readonly trueMember: string | undefined;
-	readonly falseMember: string | undefined;
+	readonly trueRef: string | undefined;
+	readonly falseRef: string | undefined;
 	readonly numeric: readonly (readonly [kind: string, integer: boolean, signed: boolean])[];
 	readonly resolves: boolean;
 }
@@ -1412,15 +1413,17 @@ interface ScalarResolution {
 function scalarResolutionOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ScalarResolution {
 	const scalars = scalarLeafKinds(nodeMap);
 	const numeric = numericLeafFacts(nodeMap);
-	const booleanMember = (kind: string): string | undefined =>
-		findKindEntry(kindEntries, kind)?.member;
-	const trueMember = scalars.boolean === undefined ? undefined : booleanMember(scalars.boolean.trueKind);
-	const falseMember = scalars.boolean === undefined ? undefined : booleanMember(scalars.boolean.falseKind);
+	const booleanRef = (kind: string): string | undefined => {
+		const entry = findKindEntry(kindEntries, kind);
+		return entry === undefined ? undefined : kindIdRef(entry);
+	};
+	const trueRef = scalars.boolean === undefined ? undefined : booleanRef(scalars.boolean.trueKind);
+	const falseRef = scalars.boolean === undefined ? undefined : booleanRef(scalars.boolean.falseKind);
 	return {
-		trueMember,
-		falseMember,
+		trueRef,
+		falseRef,
 		numeric,
-		resolves: (trueMember !== undefined && falseMember !== undefined) || numeric.length > 0
+		resolves: (trueRef !== undefined && falseRef !== undefined) || numeric.length > 0
 	};
 }
 
@@ -1686,7 +1689,7 @@ function collectWrapChildrenEntries(
 			factoryName,
 			fromFunctionName: node.fromFunctionName,
 			childSurface,
-			kindIdExpr: `TSKindId.${entry.member}`,
+			kindIdExpr: kindIdRef(entry),
 			elementKind: soleElementKindOf(node, nodeMap),
 			soleSlotOptional: childSurface === 'direct' && soleSlotFacts(node, nodeMap)?.required === false,
 			forwardsFinalSeat: childSurface === 'direct' && holdsFinalSeat(soleElementKindOf(node, nodeMap), nodeMap)
@@ -1874,8 +1877,8 @@ function emitResolverHelpers(
 	const scalar = scalarResolutionOf(nodeMap, kindEntries);
 	if (scalar.resolves) {
 		lines.push(`function _resolveScalar(v: boolean | number | bigint): AnyUntypedNode | number | undefined {`);
-		if (scalar.trueMember !== undefined && scalar.falseMember !== undefined) {
-			lines.push(`  if (typeof v === "boolean") return v ? TSKindId.${scalar.trueMember} : TSKindId.${scalar.falseMember};`);
+		if (scalar.trueRef !== undefined && scalar.falseRef !== undefined) {
+			lines.push(`  if (typeof v === "boolean") return v ? ${scalar.trueRef} : ${scalar.falseRef};`);
 		}
 		if (scalar.numeric.length > 0) {
 			lines.push('  if (typeof v === "number" || typeof v === "bigint") {');

@@ -27,7 +27,7 @@ import {
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../../emitters/kind-discriminant.ts';
 import { lowerCamelCase } from './casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
-import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, isValidIdent, ownTextLeaf } from '../../emitters/shared.ts';
+import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, isNamelessCopy, isValidIdent, ownTextLeaf } from '../../emitters/shared.ts';
 import { stampReservedWordsets } from './reserved-wordsets.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
 
@@ -106,7 +106,7 @@ export function isFlatLeafOrKeyword(
 	kindEntries: ReturnType<typeof collectKindEntries>
 ): boolean {
 	if (!node.userFacing || node.factoryInline) return false;
-	if (isDelimiterToken(node)) return false;
+	if (isDelimiterToken(node) || isNamelessCopy(node)) return false;
 	if (!hasOneSurface(node) || (isBuilderTextLeaf(node) && node.surfaceHidden)) return false;
 	if (isDepthLeaf(node)) return false;
 	if (!node.irKey || !node.rawFactoryName || !isValidIdent(node.irKey)) return false;

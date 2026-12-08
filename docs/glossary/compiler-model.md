@@ -5191,6 +5191,7 @@ The shortest text a pattern's DFA accepts (`shortestAccepted`), returned only wh
 
 ```text
 /** Does this keyword / pattern kind get a flat `ir.<irKey>` entry —
+ *  no copy that gets no generated name (`shared.ts::isNamelessCopy`),
  *  user-facing (the assemble-time fact: visible, or hidden but an alias
  *  source or a variant child; sittir's own layout kinds are not), not
  *  inlined, with a factory, a legal identifier key and a catalog id?

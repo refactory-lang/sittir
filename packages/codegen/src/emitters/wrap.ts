@@ -33,7 +33,7 @@ import {
 import { formDefinedProperties } from './refine-emit.ts';
 import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, chainItemsAt, anyShapes, clearedSlotEntries, coOptionalBranchOfNode, hasShapes, chainItemsHop, delimitedCheck, delimitedSpecName, fieldElementType, listOptionKeys, listSelfViewPlan, objectMembersOf, seatPlanOf, separatedListSurface, slotStorageCoercion, splicedEnvelopeAdmission, splicedEnvelopeType, storageCallExpr, storedSlotType, type GroupSeatHint, type ListViewPlan, type SeatPlan } from './factories.ts';
-import { collectKindEntries, errorKindEntry, kindEnumEntryOf, type KindEnumEntry } from './kind-discriminant.ts';
+import { collectKindEntries, errorKindEntry, kindEnumEntryOf, kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
 import type { CodegenEmitter } from './emitter.ts';
 import { recordPlacesOf, recordVerbatimPlaceOf } from './record-construction.ts';
 import type { RecordPlace } from './record-layout.ts';
@@ -135,7 +135,7 @@ function renameUnusedTreeParam(source: string): string {
 }
 
 function typeStampLines(node: Pick<AssembledNode, 'kindEntry'>, kindEntries: readonly KindEnumEntry[]): string[] {
-	return node.kindEntry === undefined ? [] : [`    $type: TSKindId.${kindEnumEntryOf(node.kindEntry, kindEntries).member} as const,`];
+	return node.kindEntry === undefined ? [] : [`    $type: ${kindIdRef(kindEnumEntryOf(node.kindEntry, kindEntries))} as const,`];
 }
 
 export namespace wrap {
@@ -200,7 +200,7 @@ function emitEnvelopeOverListHandle(envelope: AuthoredCompound, list: AssembledN
 	const parsed = declaredParsedType(envelope);
 	return [
 		`function view${envelope.typeName}(data: RecordPosition, tree: TreeHandle)${returnAnnotation(parsed)} {`,
-		`  const list = view${list.typeName}({ ...data, $type: TSKindId.${entry.member} }, tree);`,
+		`  const list = view${list.typeName}({ ...data, $type: ${kindIdRef(entry)} }, tree);`,
 		`  return ${castToParsed('{ ...list, $type: data.$type, content: list }', parsed)};`,
 		'}'
 	].join('\n');
@@ -652,7 +652,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 	const formDefined = formDefinedProperties(nodeMap, node.kind);
 	const branch = coOptionalBranchOfNode(node);
 	if (node.kindEntry === undefined) return [];
-	const kindId = `TSKindId.${kindEnumEntryOf(node.kindEntry, kindEntries).member}`;
+	const kindId = kindIdRef(kindEnumEntryOf(node.kindEntry, kindEntries));
 	return nodeStorage.slots.filter((f) => !formDefined.has(f.propertyName)).map((f) => {
 		const method = f.propertyName;
 		const envelopeType = splicedEnvelopeType(f, nodeMap);
@@ -826,10 +826,10 @@ export class WrapEmitter implements CodegenEmitter<string> {
 				);
 			}
 			const memberName = entry.member;
-			const row = `  [TSKindId.${memberName}]: (d, t) => wrap${node.typeName}(d as unknown as T.${node.typeName}, t),`;
-			const view = this.#viewKinds.has(kind) ? `  [TSKindId.${memberName}]: view${node.typeName},` : undefined;
+			const row = `  [${kindIdRef(entry)}]: (d, t) => wrap${node.typeName}(d as unknown as T.${node.typeName}, t),`;
+			const view = this.#viewKinds.has(kind) ? `  [${kindIdRef(entry)}]: view${node.typeName},` : undefined;
 			const exact = node.modelType === 'supertypeEnvelope' || entry.kind === kind;
-			const native = this.#nativeRow(node, memberName);
+			const native = this.#nativeRow(node, kindIdRef(entry));
 			const existing = rows.get(memberName);
 			if (existing === undefined || (exact && !existing.exact)) rows.set(memberName, { row, view, native, exact });
 		}
@@ -841,19 +841,19 @@ export class WrapEmitter implements CodegenEmitter<string> {
 		const leafNodes = [...storedTextKinds(this.#ctx.nodeMap, this.#kindEntries).map((stored) => stored.node), ...extras.flatMap((kind) => this.#ctx.nodeMap.nodes.get(kind) ?? [])];
 		for (const leafNode of leafNodes) {
 			if (leafNode.kindEntry === undefined) continue;
-			const memberName = kindEnumEntryOf(leafNode.kindEntry, this.#kindEntries).member;
-			if (table.has(memberName)) continue;
+			const leafEntry = kindEnumEntryOf(leafNode.kindEntry, this.#kindEntries);
+			if (table.has(leafEntry.member)) continue;
 			const leaf = triviaPositionsOf(leafNode.kind, this.#ctx) === undefined ? 'wrapInteriorLeaf' : 'wrapLeaf';
 			this.#leafWraps.add(leaf);
-			table.set(memberName, `  [TSKindId.${memberName}]: (d, t) => ${leaf}(d, t),`);
+			table.set(leafEntry.member, `  [${kindIdRef(leafEntry)}]: (d, t) => ${leaf}(d, t),`);
 		}
-		const error = errorKindEntry(this.#kindEntries, 'wrap dispatch').member;
+		const error = errorKindEntry(this.#kindEntries, 'wrap dispatch');
 		this.#leafWraps.add('wrapLeaf');
-		table.set(error, `  [TSKindId.${error}]: (d, t) => wrapLeaf(d, t),`);
+		table.set(error.member, `  [${kindIdRef(error)}]: (d, t) => wrapLeaf(d, t),`);
 		return { wraps: table, views, natives };
 	}
 
-	#nativeRow(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, member: string): string | undefined {
+	#nativeRow(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, kindId: string): string | undefined {
 		const hoisted = accessorSlotsOf(node, this.#kindEntries, this.#ctx.nodeMap).filter(({ hoist }) => hoist !== undefined);
 		if (hoisted.length === 0) return undefined;
 		const entries = hoisted.map((accessor) => {
@@ -862,7 +862,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			const read = this.#viewKinds.has(node.kind) ? `isRecordPosition(this) ? ${record}.call(this as unknown as RecordHandle) : ${object}.call(this)` : `${object}.call(this)`;
 			return `${accessor.slot.propertyName}(this: object) { return ${read}; }`;
 		});
-		return `  [TSKindId.${member}]: Object.freeze({ ${entries.join(', ')} }),`;
+		return `  [${kindId}]: Object.freeze({ ${entries.join(', ')} }),`;
 	}
 
 	#rootTreeLines(rows: ReadonlyMap<string, string>): string[] {

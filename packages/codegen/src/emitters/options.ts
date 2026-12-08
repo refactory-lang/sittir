@@ -12,7 +12,7 @@ import {
 	type PreferenceArm,
 	type SitePreference
 } from '../compiler/model/site-preferences.ts';
-import type { KindEnumEntry } from './kind-discriminant.ts';
+import { kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
 import { DELIMITER_IMPORT } from './shared.ts';
 import { indentChars, newlineArms, whitespaceKindsOf, layoutKindsOf } from '../compiler/model/layout-kinds.ts';
 import { addressSegments, addressSites, matchAddress, type AddressedSite } from '../compiler/model/site-addresses.ts';
@@ -31,7 +31,7 @@ export function kindIdArmType(kindEntries: readonly KindEnumEntry[]): ArmTypeRes
 				ownerKind: arm.kind,
 				message: `options: arm '${arm.value}' names kind '${arm.kind}', which has no kind id`
 			});
-		return `TSKindId.${entry.member}`;
+		return kindIdRef(entry);
 	};
 }
 

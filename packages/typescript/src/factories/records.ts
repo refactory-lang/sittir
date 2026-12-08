@@ -28284,9 +28284,6 @@ function withForInitializerUsingKind(node: object, setter: string, args: readonl
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
 
-export const buildFormalParametersGetAccessorSignature: TSKindId.FormalParametersGetAccessorSignature =
-	TSKindId.FormalParametersGetAccessorSignature;
-
 export function buildFormalParametersSetAccessorSignature<
 	V extends Admit<T.FormalParametersElementsSetAccessorSignature>
 >(value: V & RefuseUndeclared<V>): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
@@ -33722,7 +33719,6 @@ export type FluentKindMap = {
 	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
 	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
 	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
-	_formal_parameters_get_accessor_signature: T.FormalParametersGetAccessorSignature;
 	_formal_parameters_set_accessor_signature: T.FormalParametersSetAccessorSignature.Bound;
 	_formal_parameters_elements_set_accessor_signature: T.FormalParametersElementsSetAccessorSignature.Bound;
 	setter_parameter: T.SetterParameter.Bound;
@@ -34001,7 +33997,6 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	_formal_parameters_get_accessor_signature: buildFormalParametersGetAccessorSignature,
 	_formal_parameters_set_accessor_signature: buildFormalParametersSetAccessorSignature,
 	_formal_parameters_elements_set_accessor_signature: buildFormalParametersElementsSetAccessorSignature,
 	setter_parameter: buildSetterParameter,

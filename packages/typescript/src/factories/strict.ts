@@ -244,7 +244,6 @@ export {
 	buildForInitializerLetConstKind,
 	buildForInitializerVarKind,
 	buildForInitializerUsingKind,
-	buildFormalParametersGetAccessorSignature,
 	buildFormalParametersSetAccessorSignature,
 	buildFormalParametersElementsSetAccessorSignature,
 	buildSetterParameter,

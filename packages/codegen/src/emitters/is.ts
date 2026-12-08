@@ -5,7 +5,7 @@ import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLeaf, storageNodeOf, type AssembledNode } from '../compiler/model/node-map.ts';
 import { isAuthoredSupertype, isDeclaredSupertype } from './shared.ts';
 import { membershipKindsOf } from './membership.ts';
-import { collectKindEntries, findKindEntry, isHiddenCopyEntry, kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
+import { collectKindEntries, findKindEntry, kindDiscriminantExpr, kindIdRef, type KindEnumEntry } from './kind-discriminant.ts';
 import { wrapperChainFor, wrapperChainsOf } from '../compiler/model/wrapper-chain.ts';
 import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from '../compiler/model/ir-surface.ts';
 
@@ -58,7 +58,7 @@ export function emitIs(config: EmitIsConfig): string {
 		kind: string;
 		typeName: string;
 		guardKey: string;
-		member?: string;
+		ref?: string;
 	}> = [];
 
 	const seated = seatedFormKinds(nodeMap);
@@ -66,13 +66,14 @@ export function emitIs(config: EmitIsConfig): string {
 		!node.hidden &&
 		storageNodeOf(node).modelType !== 'supertype' &&
 		kindIdOf(kind) !== undefined &&
+		findOwnKindEntry(kindEntries, kind)?.nameless !== true &&
 		(node.builderPath === undefined || node.builderPath.length === 1 || seated.has(kind));
 
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!guardedAtOwnKey(kind, node) || leafShapeOf(node) !== undefined) continue;
 		const guardKey = claimGuardKey(node);
-		const member = findOwnKindEntry(kindEntries, kind)?.member;
-		structuralKinds.push({ kind, typeName: node.typeName, guardKey, member });
+		const own = findOwnKindEntry(kindEntries, kind);
+		structuralKinds.push({ kind, typeName: node.typeName, guardKey, ref: own === undefined ? undefined : kindIdRef(own) });
 	}
 
 	const variantParents = flattenedVariantParents(nodeMap);
@@ -83,7 +84,7 @@ export function emitIs(config: EmitIsConfig): string {
 	const supertypes: Array<{
 		kind: string;
 		id: number | undefined;
-		member: string | undefined;
+		ref: string | undefined;
 		typeName: string;
 		guardKey: string;
 		memberKinds: string[];
@@ -104,15 +105,14 @@ export function emitIs(config: EmitIsConfig): string {
 			const entry = findKindEntry(kindEntries, sub);
 			if (entry === undefined || memberIds.includes(entry.id)) continue;
 			memberIds.push(entry.id);
-			memberKindIds.push(`TSKindId.${entry.member}`);
+			memberKindIds.push(kindIdRef(entry));
 		}
 		if (memberKinds.length === 0) continue;
 		const guarded = isAuthoredSupertype(st);
 		const own = findOwnKindEntry(kindEntries, kind);
-		const nameless = own !== undefined && isHiddenCopyEntry(own);
-		const guardKey = guarded ? claimGuardKey(st) : nameless ? String(own.id) : node.typeKey!;
+		const guardKey = guarded ? claimGuardKey(st) : own?.nameless === true ? String(own.id) : node.typeKey!;
 		const variants = (variantParents.find((parent) => parent.node === st)?.variants ?? []).filter((route) => !isBlankVariantName(route.name));
-		supertypes.push({ kind, id: own?.id, member: nameless ? undefined : own?.member, typeName, guardKey, memberKinds, memberIds, memberKindIds, variants, guarded });
+		supertypes.push({ kind, id: own?.id, ref: own === undefined ? undefined : kindIdRef(own), typeName, guardKey, memberKinds, memberIds, memberKindIds, variants, guarded });
 	}
 
 	const leafGuards: Array<{
@@ -132,7 +132,7 @@ export function emitIs(config: EmitIsConfig): string {
 			kind,
 			guardKey,
 			shape,
-			discriminant: storageNodeOf(node) instanceof AssembledEnum ? (memberEntries.length > 0 ? memberEntries.map((m) => `TSKindId.${m.member}`).join(' | ') : 'number') : entry ? `TSKindId.${entry.member}` : 'number',
+			discriminant: storageNodeOf(node) instanceof AssembledEnum ? (memberEntries.length > 0 ? memberEntries.map((m) => kindIdRef(m)).join(' | ') : 'number') : entry ? kindIdRef(entry) : 'number',
 			memberIds: [...new Set(memberEntries.map((m) => m.id))]
 		});
 	}
@@ -214,7 +214,7 @@ export function emitIs(config: EmitIsConfig): string {
 	};
 
 	const supertypeKey = (s: (typeof supertypes)[number]): string | undefined =>
-		s.memberIds.length === 0 ? undefined : s.member !== undefined ? `TSKindId.${s.member}` : s.id === undefined ? undefined : String(s.id);
+		s.memberIds.length === 0 ? undefined : s.ref;
 	const enumKey = (leaf: (typeof leafGuards)[number]): string | undefined =>
 		leaf.shape === 'enum' && leaf.memberIds.length > 0 ? kindDiscriminantExpr(leaf.kind, nodeMap, kindEntries) : undefined;
 	const memberRows = [
@@ -250,7 +250,7 @@ export function emitIs(config: EmitIsConfig): string {
 	lines.push('// IsGuards — per-kind + supertype type-narrowing guards.');
 	lines.push('export interface IsGuards {');
 	for (const s of structuralKinds) {
-		const own = kindPredicate(s.member ? `TSKindId.${s.member}` : 'number');
+		const own = kindPredicate(s.ref ?? 'number');
 		const routes = seated.has(s.kind) ? undefined : formsOf(s.kind);
 		if (routes === undefined) {
 			lines.push(`    ${s.guardKey}${own};`);

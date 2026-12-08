@@ -3,13 +3,14 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry } from '../dsl/symbol-table.ts';
 import { kindIdText } from '../compiler/model/node-map.ts';
-import { compareOrdinal } from './shared.ts';
+import { compareOrdinal, isNamelessCopy } from './shared.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
 
 
 export interface KindEnumEntry extends GeneratedKindEntry {
 	readonly member: string;
+	readonly nameless?: true;
 }
 
 export function kindIdMemberName(nodeMap: NodeMap, kind: string): string {
@@ -28,13 +29,14 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 	const entries: KindEnumEntry[] = [];
 	const seenMembers = new Map<string, string>();
 	for (const row of rows) {
-		const member = kindIdMemberName(nodeMap, modelKindOfEntry(row, rows));
+		const modelKind = modelKindOfEntry(row, rows);
+		const member = kindIdMemberName(nodeMap, modelKind);
 		const existing = seenMembers.get(member);
 		if (existing !== undefined && existing !== row.kind) {
 			throw new Error(`TSKindId: kinds '${existing}' and '${row.kind}' both name member '${member}'`);
 		}
 		seenMembers.set(member, row.kind);
-		entries.push({ ...row, member });
+		entries.push(isHiddenCopyEntry(row) || (row.copy === true && isNamelessCopy(nodeMap.nodes.get(modelKind))) ? { ...row, member, nameless: true } : { ...row, member });
 	}
 	entries.sort((a, b) => a.id - b.id || compareOrdinal(a.kind, b.kind));
 	return entries;
@@ -42,6 +44,10 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 
 export function isHiddenCopyEntry(entry: GeneratedKindEntry): boolean {
 	return entry.copy === true && entry.hidden === true;
+}
+
+export function kindIdRef(entry: KindEnumEntry): string {
+	return entry.nameless === true ? String(entry.id) : `TSKindId.${entry.member}`;
 }
 
 export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
@@ -94,12 +100,12 @@ export function kindDiscriminantExpr(kind: string, nodeMap: NodeMap, kindEntries
 				`Either remove the codegen surface that references it, or add a synthetic parser-symbol entry to the catalog.`
 		});
 	}
-	return `TSKindId.${entry.member}`;
+	return kindIdRef(entry);
 }
 
 export function kindDiscriminantExprForId(id: number, kindEntries: readonly KindEnumEntry[]): string | undefined {
 	const entry = kindEntries.find((e) => e.id === id);
-	return entry === undefined ? undefined : `TSKindId.${entry.member}`;
+	return entry === undefined ? undefined : kindIdRef(entry);
 }
 
 export function kindDiscriminantExprForLiteral(literalText: string, kindEntries: readonly KindEnumEntry[]): string {
@@ -111,7 +117,7 @@ export function kindDiscriminantExprForLiteral(literalText: string, kindEntries:
 			details: { text: literalText }
 		});
 	}
-	return `TSKindId.${entry.member}`;
+	return kindIdRef(entry);
 }
 
 function toIdMap(ids: GeneratedIdTables['kindIds']): Map<string, number> {

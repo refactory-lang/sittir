@@ -79,7 +79,7 @@ export type LeafStringMap = {
 	[TSKindId.OptionalChainMarker]: '?.';
 	[TSKindId.MetaPropertyNewTarget]: 'new.target';
 	[TSKindId.MetaPropertyImportMeta]: 'import.meta';
-	[TSKindId.FormalParametersGetAccessorSignature]: '()';
+	[452]: '()';
 	[TSKindId.AutomaticSemicolon]: '\n';
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: '\n';
 	[TSKindId.ThisType]: 'this';
@@ -1268,7 +1268,7 @@ export const KIND_LITERAL_TEXT: ReadonlyMap<number, string> = new Map([
 	[174, '\n']
 ]);
 
-export function kindIdFromName(kindName: string): TSKindId {
+export function kindIdFromName(kindName: string): TSKindId | 452 {
 	switch (kindName) {
 		case 'identifier':
 			return TSKindId.Identifier;
@@ -2171,7 +2171,7 @@ export function kindIdFromName(kindName: string): TSKindId {
 		case 'for_initializer_using_kind':
 			return TSKindId.ForInitializerUsingKind;
 		case '_formal_parameters_get_accessor_signature':
-			return TSKindId.FormalParametersGetAccessorSignature;
+			return 452;
 		case '_formal_parameters_set_accessor_signature':
 			return TSKindId.FormalParametersSetAccessorSignature;
 		case '_formal_parameters_elements_set_accessor_signature':
@@ -11506,7 +11506,6 @@ export type EmptyMember = TSKindId.EmptyMember;
 export type OptionalChainMarker = TSKindId.OptionalChainMarker;
 export type MetaPropertyNewTarget = TSKindId.MetaPropertyNewTarget;
 export type MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
-export type FormalParametersGetAccessorSignature = TSKindId.FormalParametersGetAccessorSignature;
 export type HtmlComment = Terminal<TSKindId.HtmlComment, string>;
 export type JsxText = Terminal<TSKindId.JsxText, string>;
 export type TemplateChars = Terminal<TSKindId.TemplateChars, string>;
@@ -18422,11 +18421,6 @@ export interface MetaPropertyImportMetaNs extends KeywordNs<
 	'import.meta',
 	TSKindId.MetaPropertyImportMeta
 > {}
-export interface FormalParametersGetAccessorSignatureNs extends KeywordNs<
-	TSKindId.FormalParametersGetAccessorSignature,
-	'()',
-	TSKindId.FormalParametersGetAccessorSignature
-> {}
 export interface AutomaticSemicolonNs extends KeywordNs<
 	TSKindId.AutomaticSemicolon,
 	'\n',
@@ -18729,7 +18723,6 @@ export interface NamespaceMap {
 	[TSKindId.OptionalChainMarker]: OptionalChainMarkerNs;
 	[TSKindId.MetaPropertyNewTarget]: MetaPropertyNewTargetNs;
 	[TSKindId.MetaPropertyImportMeta]: MetaPropertyImportMetaNs;
-	[TSKindId.FormalParametersGetAccessorSignature]: FormalParametersGetAccessorSignatureNs;
 	[TSKindId.AutomaticSemicolon]: AutomaticSemicolonNs;
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: FunctionSignatureAutomaticSemicolonNs;
 	[TSKindId.Tight]: TightNs;
@@ -19277,7 +19270,7 @@ export type FixedTextKindId =
 	| TSKindId.OptionalChainMarker
 	| TSKindId.MetaPropertyNewTarget
 	| TSKindId.MetaPropertyImportMeta
-	| TSKindId.FormalParametersGetAccessorSignature
+	| 452
 	| TSKindId.AutomaticSemicolon
 	| TSKindId.FunctionSignatureAutomaticSemicolon
 	| TSKindId.Space
@@ -19688,7 +19681,6 @@ export interface TypeKeyOf {
 	[TSKindId.OptionalChainMarker]: 'optionalChainMarker';
 	[TSKindId.MetaPropertyNewTarget]: 'metaPropertyNewTarget';
 	[TSKindId.MetaPropertyImportMeta]: 'metaPropertyImportMeta';
-	[TSKindId.FormalParametersGetAccessorSignature]: 'formalParametersGetAccessorSignature';
 	[TSKindId.AutomaticSemicolon]: 'automaticSemicolon';
 	[TSKindId.FunctionSignatureAutomaticSemicolon]: 'functionSignatureAutomaticSemicolon';
 	[TSKindId.Tight]: 'tight';
@@ -26957,16 +26949,6 @@ export namespace MetaPropertyImportMeta {
 	export type BuildArgs = MetaPropertyImportMetaNs['BuildArgs'];
 	export type LooseArgs = MetaPropertyImportMetaNs['LooseArgs'];
 	export type Kind = TSKindId.MetaPropertyImportMeta;
-}
-export namespace FormalParametersGetAccessorSignature {
-	export type Config = FormalParametersGetAccessorSignatureNs['Config'];
-	export type Bound = FormalParametersGetAccessorSignatureNs['Bound'];
-	export type Parsed = FormalParametersGetAccessorSignatureNs['Bound'];
-	export type Loose = FormalParametersGetAccessorSignatureNs['Loose'];
-	export type LooseConfig = FormalParametersGetAccessorSignatureNs['LooseConfig'];
-	export type BuildArgs = FormalParametersGetAccessorSignatureNs['BuildArgs'];
-	export type LooseArgs = FormalParametersGetAccessorSignatureNs['LooseArgs'];
-	export type Kind = TSKindId.FormalParametersGetAccessorSignature;
 }
 export namespace AutomaticSemicolon {
 	export type Config = AutomaticSemicolonNs['Config'];
