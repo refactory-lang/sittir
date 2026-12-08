@@ -26,7 +26,7 @@ describe('a surfaced compiler code is gated once, by the generation gate', () =>
 	it('lets an expected record through the generation gate and through assertCompilation, the token staying opaque', async () => {
 		const { diagnosis } = await diagnose("expectDiagnostics: { 'token-interior-unstructurable': ['ident'] }");
 		if (!diagnosis.passed) throw new Error(`gate blocked: ${diagnosis.blocked.map((d) => d.code).join(', ')}`);
-		const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.collected;
+		const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 		expect(compilerDiagnostics.all().some((d) => d.code === 'token-interior-unstructurable' && d.severity === 'fail')).toBe(true);
 		const compilation: Compilation = {
 			grammar: 'demo',
@@ -40,7 +40,7 @@ describe('a surfaced compiler code is gated once, by the generation gate', () =>
 			diagnostics: compilerDiagnostics,
 			slotGroupingDiagnostics,
 			grammarDiagnostics: diagnosis.grammarDiagnostics,
-			surfacedCompilerAt: diagnosis.surfacedCompilerAt,
+			surfacedCompilerAt: diagnosis.assembled.surfacedCompilerAt,
 			diagnosticRecords: diagnosis.diagnosticRecords
 		};
 		expect(() => assertCompilation(compilation)).not.toThrow();
@@ -50,9 +50,9 @@ describe('a surfaced compiler code is gated once, by the generation gate', () =>
 	it('still halts on a fail the generation gate does not own', async () => {
 		const { diagnosis } = await diagnose("expectDiagnostics: { 'token-interior-unstructurable': ['ident'] }");
 		if (!diagnosis.passed) throw new Error('gate blocked');
-		const { compilerDiagnostics } = diagnosis.collected;
+		const { compilerDiagnostics } = diagnosis.assembled.collected;
 		compilerDiagnostics.fail({ code: 'HALT', message: 'not surfaced' });
-		const { raw, linked, normalized, nodeMap, slotGroupingDiagnostics } = diagnosis.collected;
+		const { raw, linked, normalized, nodeMap, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 		expect(() =>
 			assertCompilation({
 				grammar: 'demo',

@@ -841,9 +841,13 @@ A compilation after its surface is derived and checked: `compilation` carries th
 
 The grammar diagnostics with the surface-side records in place, and the records among them that block: what a gate that has no compilation (a diagnosis alone) reads.
 
+### `packages/codegen/src/emitters/surface/diagnostics.ts::DiagnosisToSurface`
+
+What `surfaceDiagnosis` reads: the grammar diagnostics, the blocked subset, and the assembled model when there is one (`AssembledDiagnosis`). A gate's outcome and a `GrammarDiagnosticError` both have this shape.
+
 ### `packages/codegen/src/emitters/surface/diagnostics.ts::surfaceDiagnosis`
 
-The same check over a diagnosis that passed the compile gate, for `tool grammar-diagnostics`, which diagnoses an evaluated grammar without compiling a package. It completes the node map first (`completeNodeMap`), since the surface is derived over a hydrated map.
+The same check over a diagnosis the front half assembled, whether or not the compile gate passed it, for `tool grammar-diagnostics` (which diagnoses an evaluated grammar without compiling a package) and for the generation gate when `compileGrammar` rejects a grammar: the surface-side records join the list beside the compiler's, and the ones that block join `blocked`, so one run reports every blocker. It completes the node map first (`completeNodeMap`), since the surface is derived over a hydrated map. A diagnosis with no assembled model (a blocker found before the front half ran) is returned as it is.
 
 ### `packages/codegen/src/emitters/surface/diagnostics.ts::surfaceCompilation`
 

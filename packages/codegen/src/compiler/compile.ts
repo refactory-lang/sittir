@@ -7,7 +7,7 @@ import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
 import { placementRecords } from './diagnostics/placement.ts';
-import { blockedRecords, CompilePhaseFailed, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
+import { blockedRecords, CompilePhaseFailed, type AssembledDiagnosis, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { DiagnosticSink, EmitHaltedError, type GrammarDiagnostic } from '../types/diagnostics.ts';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar } from './types.ts';
@@ -52,11 +52,12 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 		generatedIdTables: cfg.generatedIdTables ?? (await evaluationIdTables(cfg.package, cfg.evaluation, evaluated)),
 		allowDiagnostics: cfg.allowDiagnostics
 	});
-	if (!diagnosis.passed) throw new GrammarDiagnosticError(diagnosis.blocked, diagnosis.grammarDiagnostics);
-	const { stages, grammarDiagnostics, surfacedCompilerAt, diagnosticRecords } = diagnosis;
-	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.collected;
+	if (!diagnosis.passed) throw new GrammarDiagnosticError(diagnosis.blocked, diagnosis.grammarDiagnostics, diagnosis.assembled);
+	const { stages, grammarDiagnostics, diagnosticRecords } = diagnosis;
+	const { surfacedCompilerAt } = diagnosis.assembled;
+	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = diagnosis.assembled.collected;
 
-	completeNodeMap(diagnosis.collected, grammar);
+	completeNodeMap(diagnosis.assembled.collected, grammar);
 	if (!bound) nodeMap.unbound = true;
 
 	return {
@@ -109,11 +110,10 @@ interface GrammarDiagnosisFacts {
 }
 
 export type GrammarDiagnosis =
-	| (GrammarDiagnosisFacts & { readonly passed: false })
+	| (GrammarDiagnosisFacts & { readonly passed: false; readonly assembled?: AssembledDiagnosis })
 	| (GrammarDiagnosisFacts & {
 			readonly passed: true;
-			readonly collected: ReturnType<typeof collectGrammarDiagnosticsForGrammar>;
-			readonly surfacedCompilerAt: number;
+			readonly assembled: AssembledDiagnosis;
 			readonly diagnosticRecords: readonly DiagnosticRecord[];
 		});
 
@@ -161,8 +161,10 @@ export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 		stages === undefined ? [] : diagnosePatchSites({ grammar, sites: labelPatchSites(evaluated.patchSites ?? [], diagnosticRecords) });
 	const grammarDiagnostics = [...evaluateDiagnostics, ...patchSiteDiagnostics, ...collected.diagnostics];
 	const blocked = blockedRecords(grammarDiagnostics, expectations, allowDiagnostics);
-	if (blocked.length > 0) return { passed: false, stages, grammarDiagnostics, blocked };
-	return { passed: true, stages, grammarDiagnostics, blocked, collected, surfacedCompilerAt: grammarDiagnostics.length - collected.surfacedCompilerCount, diagnosticRecords };
+	const surfacedCompilerAt = grammarDiagnostics.length - collected.surfacedCompilerCount;
+	const assembled = { evaluated, collected, surfacedCompilerAt };
+	if (blocked.length > 0) return { passed: false, stages, grammarDiagnostics, blocked, assembled };
+	return { passed: true, stages, grammarDiagnostics, blocked, assembled, diagnosticRecords };
 }
 
 export function assertCompilation(compilation: Compilation): void {

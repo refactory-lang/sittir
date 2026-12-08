@@ -426,6 +426,10 @@ One blocking `trivia-line-end-undetermined` error per trivia kind whose `lineTer
 
 One blocking `grammar-root-terminal` error when the grammar root is a terminal of the model (`isTerminalNode`): a choice of literals, a keyword or a single pattern. The root owns the edges around its items (its before and after sites, written at the two ends of a render), so it needs children for those edges to sit around; a terminal has only its text. The record names the root and its model type. The parser cannot flag this: tree-sitter always gives the start rule a non-terminal symbol, so the classification read is the model's. No grammar has a terminal root today.
 
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::AssembledDiagnosis`
+
+The front half's result kept with the grammar it diagnosed (`evaluated`, which still names the externals as the author wrote them) and the index in the grammar diagnostics where the surfaced compiler diagnostics begin (`surfacedCompilerAt`). A gate keeps it whether it passed or blocked, and a `GrammarDiagnosticError` carries it, so the surface side can add its records to a grammar the compiler already rejected.
+
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::collectGrammarDiagnosticsForGrammar`
 
 The front half of a compile over one evaluated stage: link, normalize and assemble, and the grammar diagnostics

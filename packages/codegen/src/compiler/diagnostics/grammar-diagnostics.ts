@@ -44,12 +44,19 @@ import { unresolvedEnumTextsOf } from '../model/field-storage.ts';
 
 export type { GrammarDiagnostic };
 
+export interface AssembledDiagnosis {
+	readonly evaluated: RawGrammar;
+	readonly collected: ReturnType<typeof collectGrammarDiagnosticsForGrammar>;
+	readonly surfacedCompilerAt: number;
+}
+
 export class GrammarDiagnosticError extends Error {
 	readonly codes: readonly string[];
 
 	constructor(
 		readonly diagnostics: readonly GrammarDiagnostic[],
-		readonly records: readonly GrammarDiagnostic[] = diagnostics
+		readonly records: readonly GrammarDiagnostic[] = diagnostics,
+		readonly assembled?: AssembledDiagnosis
 	) {
 		super(diagnostics.map((diagnostic) => `${diagnostic.code}: ${diagnostic.message}`).join('\n'));
 		this.name = 'GrammarDiagnosticError';

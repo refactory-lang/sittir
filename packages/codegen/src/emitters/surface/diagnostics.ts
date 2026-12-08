@@ -1,5 +1,5 @@
-import { completeNodeMap, type Compilation, type GrammarDiagnosis } from '../../compiler/compile.ts';
-import { blockedRecords, expectationsInEitherSpelling, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
+import { completeNodeMap, type Compilation } from '../../compiler/compile.ts';
+import { blockedRecords, type AssembledDiagnosis, expectationsInEitherSpelling, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
@@ -77,13 +77,18 @@ export function surfaceCompilation(compilation: Compilation, allowDiagnostics?: 
 	return { compilation: grammarDiagnostics === compilation.grammarDiagnostics ? compilation : { ...compilation, grammarDiagnostics }, blocked };
 }
 
-export function surfaceDiagnosis(
-	evaluated: RawGrammar,
-	diagnosis: Extract<GrammarDiagnosis, { readonly passed: true }>,
-	allowDiagnostics?: ReadonlySet<string>
-): SurfacedDiagnostics {
-	const { collected } = diagnosis;
+export interface DiagnosisToSurface {
+	readonly grammarDiagnostics: readonly GrammarDiagnostic[];
+	readonly blocked: readonly GrammarDiagnostic[];
+	readonly assembled?: AssembledDiagnosis;
+}
+
+export function surfaceDiagnosis(diagnosis: DiagnosisToSurface, allowDiagnostics?: ReadonlySet<string>): SurfacedDiagnostics {
+	const { assembled } = diagnosis;
+	if (assembled === undefined) return diagnosis;
+	const { evaluated, collected, surfacedCompilerAt } = assembled;
 	if (!RECORDS.has(collected.nodeMap)) completeNodeMap(collected, evaluated.name);
 	const records = surfacedRecordsOf(collected.nodeMap, collected.linked, evaluated);
-	return placedAt(diagnosis.grammarDiagnostics, diagnosis.surfacedCompilerAt, records, evaluated, allowDiagnostics);
+	const placed = placedAt(diagnosis.grammarDiagnostics, surfacedCompilerAt, records, evaluated, allowDiagnostics);
+	return { grammarDiagnostics: placed.grammarDiagnostics, blocked: [...diagnosis.blocked, ...placed.blocked] };
 }

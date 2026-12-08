@@ -7,7 +7,7 @@ import { OXFMT_EFFECTIVE_CONFIG } from './oxfmt-config.ts';
 import { validateRenderableFromNodeMap, formatRenderableReport } from './validate/renderable.ts';
 
 import { generate } from './generate.ts';
-import { surfaceCompilation } from './emitters/surface/diagnostics.ts';
+import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import { compileGrammar, type Compilation } from './compiler/compile.ts';
 import {
@@ -200,7 +200,8 @@ async function gatedCompilation(pkg: GrammarPackage, allowDiagnostics: ReadonlyS
 		},
 		(error: unknown): GatedCompilation => {
 			if (!(error instanceof GrammarDiagnosticError)) throw error;
-			return { records: error.records, blocked: error.diagnostics };
+			const { grammarDiagnostics, blocked } = surfaceDiagnosis({ grammarDiagnostics: error.records, blocked: error.diagnostics, assembled: error.assembled }, allowDiagnostics);
+			return { records: grammarDiagnostics, blocked };
 		}
 	);
 	writeGrammarDiagnosticsJson(gated.records, join(sittirDirOf(pkg), 'grammar-diagnostics.json'));

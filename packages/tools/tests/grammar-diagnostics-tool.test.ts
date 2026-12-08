@@ -38,6 +38,17 @@ describe('tool grammar-diagnostics runs the gate generation runs', () => {
 		expect(stderr.join('')).toMatch(/demo: generation is blocked by 2 diagnostic\(s\): render-as-entry-missing/);
 	}, 60_000);
 
+	it('reports the render-as-entry records beside a compiler blocker', async () => {
+		const evaluated = await evaluateTempGrammar(
+			{ extras: '', externals: '$.tok_open, $.tok_close', rules: "source: ($) => repeat(choice($.word, $.group, $.bare)), group: ($) => seq($.tok_open, $.word, $.tok_close), bare: ($) => seq('a', $._hid), _hid: () => /x+/" },
+			''
+		);
+		expect(await diagnoseEvaluated('demo', evaluated, predictedIdTablesOf(evaluated))).toBe(1);
+		expect(stdout.join('')).toMatch(/render-as-entry-missing {2}tok_open/);
+		expect(stdout.join('')).toMatch(/hidden-terminal-nonliteral/);
+		expect(stderr.join('')).toMatch(/generation is blocked by 3 diagnostic\(s\): hidden-terminal-nonliteral, render-as-entry-missing/);
+	}, 60_000);
+
 	it('exits 0 for a grammar generation accepts', async () => {
 		expect(await run({ grammar: 'python' })).toBe(0);
 		expect(stderr.join('')).not.toMatch(/generation is blocked/);
