@@ -8,8 +8,12 @@ export function parserTablesHeader(grammar: string): string {
 
 const PAST_ASCII = /[\u0080-\uffff]/g;
 
+export const isAscii = (text: string): boolean => text.search(PAST_ASCII) < 0;
+
+export const unicodeEscape = (char: string): string => `u${char.charCodeAt(0).toString(16).padStart(4, '0')}`;
+
 export function asciiJson(value: unknown, space?: string | number): string {
-	return JSON.stringify(value, null, space).replace(PAST_ASCII, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
+	return JSON.stringify(value, null, space)?.replace(PAST_ASCII, (char) => `\\${unicodeEscape(char)}`);
 }
 
 export function assertAsciiSource(path: string, text: string): void {

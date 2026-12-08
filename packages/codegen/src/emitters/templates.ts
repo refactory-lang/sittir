@@ -1,4 +1,3 @@
-import { asciiJson } from '../util/generated-source.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
@@ -1396,7 +1395,7 @@ function emitKindGatedLiterals(
 	for (const member of rule.members) {
 		const arm = fieldName === undefined ? member : withFieldOnCarriers(member, fieldName);
 		const kinds = armSlotKinds(arm);
-		if (kinds === undefined) return bail(`arm carries no single slot: ${asciiJson(arm).slice(0, 160)}`);
+		if (kinds === undefined) return bail(`arm carries no single slot: ${JSON.stringify(arm).slice(0, 160)}`);
 		const body = emitRule(arm, ctx);
 		restoreEmittedSlotNames(ctx, beforeSlots);
 		const at = body.findIndex((n) => n.kind === 'slot');
@@ -1410,7 +1409,7 @@ function emitKindGatedLiterals(
 		}
 		if (at < 0) {
 			if (kinds.length !== 1 || !isLiteralOnly(body))
-				return bail(`slotless arm not a lone literal kind: ${asciiJson(body).slice(0, 160)}`);
+				return bail(`slotless arm not a lone literal kind: ${JSON.stringify(body).slice(0, 160)}`);
 			arms.push({ prefix: undefined, residual: EMPTY, kinds });
 			continue;
 		}
@@ -1419,16 +1418,16 @@ function emitKindGatedLiterals(
 		if (key !== undefined && slotName !== key) return bail(`slot ${slotName} differs from ${key}`);
 		key = slotName;
 		const residual = body.slice(at + 1);
-		if (!isLiteralOnly(residual)) return bail(`residual not literal-only: ${asciiJson(residual).slice(0, 160)}`);
+		if (!isLiteralOnly(residual)) return bail(`residual not literal-only: ${JSON.stringify(residual).slice(0, 160)}`);
 		arms.push({ prefix: body.slice(0, at + 1), residual, kinds });
 	}
 	if (key === undefined) return bail('no arm carries the slot');
 	if (!arms.some((arm) => arm.prefix !== undefined)) return bail('no arm keeps text before the slot');
 	const prefix = (arms.find((a) => a.prefix !== undefined && a.residual.length > 0) ?? arms.find((a) => a.prefix !== undefined)!).prefix!;
 	if (!arms.every((a) => a.prefix === undefined || equalBodies(withoutSlotJoins(a.prefix), withoutSlotJoins(prefix))))
-		return bail(`prefixes differ: ${asciiJson(arms.map((a) => a.prefix)).slice(0, 300)}`);
+		return bail(`prefixes differ: ${JSON.stringify(arms.map((a) => a.prefix)).slice(0, 300)}`);
 	if (arms.some((a) => a.prefix === undefined) && prefix.some((n) => n.kind !== 'slot'))
-		return bail(`a lone literal arm cannot share leading text: ${asciiJson(prefix).slice(0, 160)}`);
+		return bail(`a lone literal arm cannot share leading text: ${JSON.stringify(prefix).slice(0, 160)}`);
 	const gated: { kinds: string[]; body: Body }[] = [];
 	for (const arm of arms) {
 		if (arm.residual.length === 0) continue;
@@ -1528,7 +1527,7 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 		}
 		if (process.env.SITTIR_DEBUG_FLATCHOICE) {
 			process.stderr.write(
-				`[flatchoice] id=${String((rule as { id?: string }).id)} ungateable=${ungateableArm} litFallback=${asciiJson(literalFallback)} arms=${armInfos.length} bodies=${asciiJson(armInfos.map((i) => i.body))}\n`
+				`[flatchoice] id=${String((rule as { id?: string }).id)} ungateable=${ungateableArm} litFallback=${JSON.stringify(literalFallback)} arms=${armInfos.length} bodies=${JSON.stringify(armInfos.map((i) => i.body))}\n`
 			);
 		}
 		if (!ungateableArm && literalFallback === undefined && armInfos.length >= 2) {

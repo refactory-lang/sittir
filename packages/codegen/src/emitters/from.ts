@@ -1,3 +1,4 @@
+import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
@@ -388,7 +389,7 @@ function emitBranchUntypedNodePassthrough(
 function refuseSiblingLeadExpr(interior: string, siblings: readonly TriviaSibling[]): string {
 	if (siblings.length === 0) return interior;
 	const leads = siblings.map(
-		(sibling) => `[/${sibling.lead.source}/${sibling.lead.flags}, ${asciiJson(sibling.builder)}]`
+		(sibling) => `[${regexLiteral(sibling.lead)}, ${asciiJson(sibling.builder)}]`
 	);
 	return `refuseSiblingLead(${interior}, [${leads.join(', ')}])`;
 }

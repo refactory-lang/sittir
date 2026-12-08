@@ -1,4 +1,3 @@
-import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableSpelledFact, PortableSpelling } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import type { SlotModel } from '../../../bindings/facts.ts';
@@ -39,7 +38,7 @@ function spelledText(spelled: Spelled, bodies: ReadonlyMap<string, Body>, refuse
 	const pieces = spelledPieces(spelled, bodies, refuse).filter((piece) => piece !== '');
 	for (let i = 1; i < pieces.length; i++) {
 		const [before, after] = [pieces[i - 1]!, pieces[i]!];
-		if (before !== null && after !== null && WORD.test(before.at(-1)!) && WORD.test(after[0]!)) refuse(`${spelled.kind} spells ${asciiJson(before)} and ${asciiJson(after)} with no gap between them`);
+		if (before !== null && after !== null && WORD.test(before.at(-1)!) && WORD.test(after[0]!)) refuse(`${spelled.kind} spells ${JSON.stringify(before)} and ${JSON.stringify(after)} with no gap between them`);
 	}
 	return pieces.reduce<string[]>((parts, piece) => (piece === null ? [...parts, ''] : [...parts.slice(0, -1), parts.at(-1)! + piece]), ['']);
 }

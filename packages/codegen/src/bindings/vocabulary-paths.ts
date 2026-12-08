@@ -1,4 +1,5 @@
 import { GENERATED_HEADER, assertAsciiSource } from '../util/generated-source.ts';
+import { singleQuotedLiteral } from '../util/string-literal.ts';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACKAGES_DIR } from '../grammars.ts';
@@ -20,25 +21,25 @@ export function emitVocabularyPaths(vocabulary: Vocabulary): string {
 		GENERATED_HEADER,
 		'',
 		'export const vocabularyPaths = Object.freeze([',
-		paths.map((path) => `\t'${path}'`).join(',\n'),
+		paths.map((path) => `\t${singleQuotedLiteral(path)}`).join(',\n'),
 		'] as const);',
 		'',
 		'export const vocabularyNamespaces = Object.freeze([',
-		[...vocabulary.namespaces].sort(byCodepoint).map((path) => `\t'${path}'`).join(',\n'),
+		[...vocabulary.namespaces].sort(byCodepoint).map((path) => `\t${singleQuotedLiteral(path)}`).join(',\n'),
 		'] as const);',
 		'',
 		'export const vocabularyAliases = Object.freeze([',
-		vocabulary.aliases.map(({ path, target, feature }) => `\t['${path}', '${target}', ${feature === undefined ? 'null' : `'${feature}'`}]`).join(',\n'),
+		vocabulary.aliases.map(({ path, target, feature }) => `\t[${singleQuotedLiteral(path)}, ${singleQuotedLiteral(target)}, ${feature === undefined ? 'null' : singleQuotedLiteral(feature)}]`).join(',\n'),
 		'] as const);',
 		'',
 		'export const vocabularyAliasPaths = Object.freeze(vocabularyAliases.map(([path]) => path));',
 		'',
 		'export const vocabularyPathFeatures: Readonly<Record<string, string>> = Object.freeze({',
-		[...vocabulary.kinds].flatMap(([path, kind]) => (kind.feature === undefined ? [] : [[path, kind.feature] as const])).sort(([a], [b]) => byCodepoint(a, b)).map(([path, feature]) => `\t'${path}': '${feature}'`).join(',\n'),
+		[...vocabulary.kinds].flatMap(([path, kind]) => (kind.feature === undefined ? [] : [[path, kind.feature] as const])).sort(([a], [b]) => byCodepoint(a, b)).map(([path, feature]) => `\t${singleQuotedLiteral(path)}: ${singleQuotedLiteral(feature)}`).join(',\n'),
 		'});',
 		'',
 		'export const vocabularyFlags = Object.freeze([',
-		vocabularyFlagPaths(vocabulary).map(([path, segment, flag]) => `\t['${path}', '${segment}', '${flag}']`).join(',\n'),
+		vocabularyFlagPaths(vocabulary).map(([path, segment, flag]) => `\t[${singleQuotedLiteral(path)}, ${singleQuotedLiteral(segment)}, ${singleQuotedLiteral(flag)}]`).join(',\n'),
 		'] as const);',
 		''
 	].join('\n');

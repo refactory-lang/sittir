@@ -5268,7 +5268,7 @@ The subtype a supertype's option defaults to, when it names one.
 
 ### `packages/codegen/src/compiler/model/leaf-pattern.ts::regexLiteral`
 
-Renders a regular expression as a source literal.
+Renders a regular expression as source: its literal when its source is ASCII (`isAscii`), else `new RegExp` over its source and flags written by `asciiJson`, which matches alike and has the same `source`. Every emitter that writes a regular expression as text goes through it: leaf guards, slot guards, sibling leads and the trivia run. The portable build emitter, which builds nodes rather than text, makes the same choice in `regexOf`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isFixedTextValue`
 

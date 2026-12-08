@@ -1,4 +1,4 @@
-import { GENERATED_HEADER_TEXT, asciiJson } from '../../../../util/generated-source.ts';
+import { GENERATED_HEADER_TEXT, asciiJson, isAscii, unicodeEscape } from '../../../../util/generated-source.ts';
 import { loadPinnedBuild } from '../../../../bootstrap/pinned.ts';
 import { readPin } from '../../../../bootstrap/bootstrap.ts';
 import type {
@@ -37,6 +37,19 @@ type TypeNode = string | Built<B['genericType']> | Built<B['literalType']> | Bui
 class Unfit extends Error {}
 
 export class PinnedGap extends Unfit {}
+
+const ESCAPES: Readonly<Record<string, string>> = { '\\': '\\', "'": "'", '\n': 'n', '\r': 'r', '\t': 't' };
+
+export function stringOf(t: B, text: string): Built<B['stringSingle']> {
+	const parts: (string | Built<B['escapeSequence']>)[] = [];
+	for (const part of text.split(/([\\'\n\r\t\u0080-\uffff])/)) if (part !== '') parts.push(Object.hasOwn(ESCAPES, part) ? t.escapeSequence(ESCAPES[part]!) : isAscii(part) ? part : t.escapeSequence(unicodeEscape(part)));
+	return t.stringSingle(...parts);
+}
+
+export function regexOf(t: B, pattern: { readonly source: string; readonly flags: string }): Built<B['regex']> | Built<B['parenthesizedExpression']['sequence']> {
+	if (isAscii(pattern.source)) return t.regex({ pattern: pattern.source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
+	return t.parenthesizedExpression.sequence(t.newExpression({ function: 'RegExp', arguments: t.arguments(stringOf(t, pattern.source), stringOf(t, pattern.flags)) }));
+}
 
 export const pinnedGapsOf = <T extends object>(builders: T, pin: string): T => {
 	const wrap = (value: object, name: string): object =>
@@ -95,12 +108,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const dot = (object: Primary, property: string) => t.memberExpression({ object, operator: '.', property });
 	const call = (callee: Primary, ...args: Argument[]) => t.callExpressionCall({ function: callee, arguments: t.arguments(...args) });
 	const builderRef = (builder: string) => builder.split('.').reduce<Built<B['identifier']> | Built<B['memberExpression']>>((object, property) => dot(object, property), id('b'));
-	const ESCAPES: Readonly<Record<string, string>> = { '\\': '\\', "'": "'", '\n': 'n', '\r': 'r', '\t': 't' };
-	const str = (text: string) => {
-		const parts: (string | Built<B['escapeSequence']>)[] = [];
-		for (const part of text.split(/([\\'\n\r\t])/)) if (part !== '') parts.push(Object.hasOwn(ESCAPES, part) ? t.escapeSequence(ESCAPES[part]!) : part);
-		return t.stringSingle(...parts);
-	};
+	const str = (text: string) => stringOf(t, text);
 	const num = (value: number) => t.number.decimal(String(value));
 	const key = (name: string) => (/^[A-Za-z_$][\w$]*$/.test(name) ? name : str(name));
 	const obj = (entries: readonly (readonly [string, Expression])[]) => t.object(...entries.map(([name, value]) => t.pair({ key: key(name), value })));
@@ -393,18 +401,17 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const builtSlotsOf = (arm: PortableBuildArm): readonly PortableSlotRoute[] => [...arm.slots, ...(arm.content === undefined ? [] : [arm.content])];
-	const regexOf = (pattern: NonNullable<PortableSeat['pattern']>) => t.regex({ pattern: pattern.source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
 	const spelledFit = (arm: PortableBuildArm, route: PortableSlotRoute, text: Primary): Operand | boolean => {
 		const tokens = route === arm.content ? [] : [...new Set(route.seats.flatMap((seat) => Object.keys(seat.tokens ?? {})))].sort();
 		const spelling = route === arm.content ? route.seats : route.seats.filter((seat) => seat.leaf !== undefined || seat.text === true);
 		if (spelling.some((seat) => seat.pattern === undefined)) return true;
-		return or([...(tokens.length === 0 ? [] : [call(dot(t.array(...tokens.map(str)), 'includes'), text)]), ...spelling.flatMap((seat) => (seat.pattern === undefined ? [] : [call(dot(regexOf(seat.pattern), 'test'), text)]))]) ?? false;
+		return or([...(tokens.length === 0 ? [] : [call(dot(t.array(...tokens.map(str)), 'includes'), text)]), ...spelling.flatMap((seat) => (seat.pattern === undefined ? [] : [call(dot(regexOf(t, seat.pattern), 'test'), text)]))]) ?? false;
 	};
 	const notText = (value: Operand) => binary(t.unaryExpression({ operator: 'typeof', argument: value }), '!==', str('string'));
 	const givenText = (path: string, value: Primary): Expression => (textInputs.has(path) ? ternary(typeIs(value, 'string'), value, dot(value, '$value')) : dot(value, '$value'));
 	const statedValue = (path: string, value: Primary, name: string): Primary => (name === '$value' && textInputs.has(path) ? paren(givenText(path, value)) : dot(value, name));
 	const spelledBy = (path: string, arm: PortableBuildArm, value: Primary): Operand | undefined => {
-		const routes = builtSlotsOf(arm).filter((route, i, all) => all.findIndex((other) => other.name === route.name && asciiJson(other.steps) === asciiJson(route.steps)) === i);
+		const routes = builtSlotsOf(arm).filter((route, i, all) => all.findIndex((other) => other.name === route.name && JSON.stringify(other.steps) === JSON.stringify(route.steps)) === i);
 		const names = [...new Set(routes.map((route) => route.name))].filter((name) => statesName(path, name));
 		const parts = names.map((name): Operand | true => {
 			const fits = routes
@@ -481,7 +488,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (!seat.kinds.includes(arm.kind)) continue;
 			const within = seat.within ?? [];
 			const at = within.findIndex((container) => slots.every((name) => (container.slots ?? []).some((route) => route.name === name)));
-			if (at >= 0) chains.set(asciiJson(within.slice(at)), within.slice(at));
+			if (at >= 0) chains.set(JSON.stringify(within.slice(at)), within.slice(at));
 		}
 		if (chains.size !== 1) return fail(`arm ${arm.kind} spells its facts in ${chains.size} containers`);
 		return [...chains.values()];
@@ -615,7 +622,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const choices: { readonly seat: PortableSeat; readonly condition?: Operand }[] = [];
 		for (const seat of leaves) {
 			if (seat.pattern === undefined) return [...choices, { seat }];
-			choices.push({ seat, condition: call(dot(regexOf(seat.pattern), 'test'), value) });
+			choices.push({ seat, condition: call(dot(regexOf(t, seat.pattern), 'test'), value) });
 		}
 		return leaves.length === 0 ? choices : [...choices, { seat: leaves[0]! }];
 	};
@@ -663,7 +670,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return within.at(-1)!.key !== arm.mounted.key ? [rest] : rest.length === 0 ? [] : [rest.slice(0, -1)];
 		});
 		if (placedWithin.length === 0) return undefined;
-		const groups = [...new Map(placedWithin.map((within) => [asciiJson(within), within] as const)).values()];
+		const groups = [...new Map(placedWithin.map((within) => [JSON.stringify(within), within] as const)).values()];
 		const statements = placement(path, arm, groups, value, (given) => call(id(name), given), `${slot.name}'s seats`);
 		return statements.length === 1 ? statements[0] : block(...statements);
 	};
@@ -728,7 +735,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		for (const seat of slot.seats) {
 			if (!fillsWithout(seat, skip)) continue;
 			const within = (seat.within ?? []).slice(skip);
-			const key = asciiJson(within);
+			const key = JSON.stringify(within);
 			const group = groups.get(key) ?? groups.set(key, { within, kinds: new Set() }).get(key)!;
 			for (const kind of seat.kinds)
 				if (!seated.has(kind)) {

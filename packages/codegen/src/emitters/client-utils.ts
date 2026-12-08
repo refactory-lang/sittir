@@ -1,3 +1,4 @@
+import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { QuerySlotEntry, StructureRow } from '@sittir/types';
 import type { NodeMap } from '../compiler/types.ts';
@@ -70,7 +71,7 @@ function emitTriviaFacts(
 		...(whitespace === undefined
 			? []
 			: [
-					`    whitespace: Object.freeze({ run: /${whitespace.run.source}/${whitespace.run.flags}, kindIdByText: Object.freeze(${asciiJson(Object.fromEntries(whitespace.kindIdByText))}) })`
+					`    whitespace: Object.freeze({ run: ${regexLiteral(whitespace.run)}, kindIdByText: Object.freeze(${asciiJson(Object.fromEntries(whitespace.kindIdByText))}) })`
 				])
 	];
 	return ['export const triviaFacts = Object.freeze({', facts.join(',\n'), '} satisfies TriviaFacts<TSKindId>);'];
@@ -113,7 +114,7 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 					: [slot.propertyName, number, keyword?.text, storageKey, keywordKind];
 			});
 			const claimed = rows.get(kindId);
-			if (claimed !== undefined && asciiJson(claimed) !== asciiJson(row)) {
+			if (claimed !== undefined && JSON.stringify(claimed) !== JSON.stringify(row)) {
 				throw new Error(`client-utils: kind id ${kindId} ('${node.kind}') has two slot tables`);
 			}
 			rows.set(kindId, row);

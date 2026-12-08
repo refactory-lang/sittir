@@ -173,7 +173,7 @@ export function readTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSu
 	const conditions = [...pins, ...absent, ...separated, ...predicates.map((p) => (typeof p === 'string' ? p : conditionOf(entry, p, model, subjectOf, typeOf)))];
 	const refused = conditions.filter((c) => typeof c === 'string');
 	if (refused.length > 0) throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `cannot test ${entry.kind} as ${entry.vocab}: ${refused.join('; ')}`, details: { vocab: entry.vocab } });
-	const unique = new Map((conditions as PortableCondition[]).map((condition) => [asciiJson(condition), condition]));
+	const unique = new Map((conditions as PortableCondition[]).map((condition) => [JSON.stringify(condition), condition]));
 	return [...unique.values()];
 }
 
@@ -205,7 +205,7 @@ export function ownTextClaimsOf(
 
 export type PortableFactRecord = Omit<PortableFact, 'container'> & { readonly container: string };
 
-const sameJson = (values: readonly unknown[]): boolean => values.every((value) => asciiJson(value) === asciiJson(values[0]));
+const sameJson = (values: readonly unknown[]): boolean => values.every((value) => JSON.stringify(value) === JSON.stringify(values[0]));
 
 function enteredSlot(condition: PortableCondition): SlotSubject | undefined {
 	const step = condition.via[1];

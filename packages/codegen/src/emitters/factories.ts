@@ -1883,14 +1883,14 @@ function forwardedConstruction(
 		return extra === undefined ? entry : withTrailingParam(entry, extra);
 	});
 	const uniqueForwardingDeclarations = forwardingTargetDeclarations && [
-		...new Map(forwardingTargetDeclarations.map((entry) => [asciiJson(entry), entry])).values()
+		...new Map(forwardingTargetDeclarations.map((entry) => [JSON.stringify(entry), entry])).values()
 	];
 	const targetDeclarations = withheld
 		? []
 		: targetSurface === undefined
 			? undefined
 			: (uniqueForwardingDeclarations ??
-				[...new Map([...targetSurface.declarations, ...chainedDeclarations].map((entry) => [asciiJson(entry), entry])).values()]);
+				[...new Map([...targetSurface.declarations, ...chainedDeclarations].map((entry) => [JSON.stringify(entry), entry])).values()]);
 	const ownSurface = forwardedOptionsTarget(node, nodeMap) === undefined ? surface : resolveConfigFactorySurface(node, nodeMap, kindEntries);
 	const ordered = <E>(all: readonly E[], paramsOf: (entry: E) => string): E[] => [
 		...all.filter((entry) => paramsOf(entry) === ''),

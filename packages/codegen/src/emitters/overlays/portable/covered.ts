@@ -1,4 +1,3 @@
-import { asciiJson } from '../../../util/generated-source.ts';
 import { portablePathHasFacts, readableEntries } from '@sittir/common/engine';
 import { entriesHolding, type PlanItems } from '@sittir/common/portable/utils';
 import type { PortableCondition, QueryPlan, QuerySubject } from '@sittir/types';
@@ -53,7 +52,7 @@ class Case {
 type Item = Leaf | Case;
 
 const describe = (item: unknown): string => {
-	if (item instanceof Leaf) return item.text === undefined ? 'a token of no fixed text' : asciiJson(item.text);
+	if (item instanceof Leaf) return item.text === undefined ? 'a token of no fixed text' : JSON.stringify(item.text);
 	if (!(item instanceof Case)) return String(item);
 	const slots = [...item.slots.values()].map(({ name, multiple, items }) => `${name}: ${multiple ? `[${items.map(describe).join(', ')}]` : items.length === 0 ? 'none' : describe(items[0])}`);
 	return slots.length === 0 ? item.kind : `${item.kind} { ${slots.join(', ')} }`;

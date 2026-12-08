@@ -1,4 +1,4 @@
-import { rustStringLiteral } from '../util/string-literal.ts';
+import { rustCharLiteral, rustStringLiteral } from '../util/string-literal.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { shownFolds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -3844,7 +3844,7 @@ function rustStr(text: string): string {
 function rustChar(text: string | undefined): string {
 	if (text === undefined) return 'None';
 	if ([...text].length !== 1) throw new Error(`render-module: '${text}' is not one character`);
-	return `Some('${text === '\\' || text === "'" ? `\\${text}` : text}')`;
+	return `Some(${rustCharLiteral(text)})`;
 }
 
 function delimiterFill(node: AssembledNode, kindEntries: readonly KindEnumEntry[]): string[] {

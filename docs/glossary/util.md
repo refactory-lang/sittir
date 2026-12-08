@@ -281,7 +281,15 @@ The line a grammar crate's kind id and field id tables open with, naming the `pa
 
 ### `packages/codegen/src/util/generated-source.ts::asciiJson`
 
-`JSON.stringify`, with each character past ASCII written as a `\u` escape (a character past the Basic Multilingual Plane as its two surrogate escapes), so the text is ASCII and `JSON.parse` reads back the same value. An emitter writes a value through it where the value can hold such a character; `printRecordLines` prints every value through it.
+`JSON.stringify`, with each character past ASCII written as a `\u` escape (a character past the Basic Multilingual Plane as its two surrogate escapes), so the text is ASCII and `JSON.parse` reads back the same value. Every value an emitter writes into a generated TypeScript or JSON module goes through it, `stringLiteral` and `printRecordLines` included. A value the emitters only compare or key a map by keeps `JSON.stringify`, and so does a diagnostic, so a message shows the character. Like `JSON.stringify`, it gives `undefined` for a value JSON has no text for.
+
+### `packages/codegen/src/util/generated-source.ts::isAscii`
+
+Whether `text` holds only ASCII characters: the one test of what a generated module may hold, which `assertAsciiSource` refuses past and `regexLiteral` and the portable build emitter choose an escaped form by.
+
+### `packages/codegen/src/util/generated-source.ts::unicodeEscape`
+
+The escape of one UTF-16 code unit without its backslash, `u` and four lowercase hex digits (`u00e9`): what `asciiJson` writes after a backslash for each character past ASCII, and what the portable build emitter hands its escape-sequence builder.
 
 ### `packages/codegen/src/util/generated-source.ts::assertAsciiSource`
 
@@ -350,3 +358,12 @@ The one place a pattern repeats a body without bound, used by every composer of 
 ### `packages/codegen/src/util/pattern-pieces.ts::groupForm`
 
 A pattern with every group that has no top-level alternation and no quantifier after it taken off. `sameUpToGroups` compares two patterns by it, and `unboundedLoop` reads a body through it.
+
+### `packages/codegen/src/util/string-literal.ts::singleQuotedLiteral`
+
+`stringLiteral` in single quotes: the same escapes, with each single quote escaped and each double quote left as it is. For a generated module written without the formatter, whose strings are single-quoted (`emitVocabularyPaths`).
+
+### `packages/codegen/src/util/string-literal.ts::rustCharLiteral`
+
+A character as a Rust character literal, by the escapes `rustStringLiteral` uses, with the single quote escaped in place of the double quote.
+
