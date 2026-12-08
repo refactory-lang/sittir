@@ -41,6 +41,12 @@ pub const CELLS_META_BYTES: usize = 8;
 /// The byte of a string chunk's meta the bytes builders wrote into it start
 /// at: the one write position every builder appends at, native or JavaScript.
 pub(super) const STRINGS_WRITTEN: usize = 4;
+/// The byte of a `TextRef` chunk's meta its starts begin at, past a string
+/// chunk's meta: one bit for each word, set where a `TextRef` starts.
+pub const TEXT_REF_STARTS: usize = CELLS_META_BYTES;
+/// The bytes of a `TextRef` chunk's meta: its count, the words written,
+/// and its starts.
+pub(super) const TEXT_REF_META_BYTES: usize = TEXT_REF_STARTS + (super::CHUNK_WORDS / 8) as usize;
 const META_HEAD: usize = 8;
 const LIVE: usize = 0;
 const PLACED: usize = 4;

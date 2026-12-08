@@ -6,6 +6,7 @@ import { getActiveBackend } from '../src/backend.ts';
 const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-ref-forms.json', import.meta.url), 'utf8')) as {
 	readonly whole: number;
 	readonly extended: number;
+	readonly startsByte: number;
 	readonly forms: readonly {
 		readonly name: string;
 		readonly kind: number;
@@ -20,8 +21,8 @@ describe('a TextRef is read as the shared fixture holds it', () => {
 	const backend = getActiveBackend();
 	const format = backend.name === 'native' ? cellFormatOf(backend.native) : undefined;
 
-	it('takes its head split and reserved lengths from the native codec', () => {
-		expect(format?.textRef).toEqual({ lengthBits: 16, whole: fixture.whole, extended: fixture.extended });
+	it('takes its head split, reserved lengths and starts byte from the native codec', () => {
+		expect(format?.textRef).toEqual({ lengthBits: 16, whole: fixture.whole, extended: fixture.extended, startsByte: fixture.startsByte });
 	});
 
 	it.each(fixture.forms.map((form) => [form.name, form] as const))('%s', (_name, form) => {

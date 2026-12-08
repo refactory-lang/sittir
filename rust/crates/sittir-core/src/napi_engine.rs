@@ -790,6 +790,10 @@ macro_rules! napi_engine {
             /// (`arena::text_ref::EXTENDED`).
             #[::napi_derive::napi]
             pub const TEXT_REF_EXTENDED: u32 = $crate::arena::text_ref::EXTENDED as u32;
+            /// The byte of a `TextRef` chunk's meta its starts begin at, one
+            /// bit for each word (`arena::count::TEXT_REF_STARTS`).
+            #[::napi_derive::napi]
+            pub const TEXT_REF_STARTS_BYTE: u32 = $crate::arena::count::TEXT_REF_STARTS as u32;
             /// The bits a record header's or a leaf entry's kind field takes
             /// in the built arena (`EngineGrammar::KIND_BITS`).
             #[::napi_derive::napi]
@@ -1180,7 +1184,7 @@ macro_rules! napi_engine {
             /// keeps no copy of such a word. Freeing the chunk, or disposing
             /// the engine, detaches both. Refuses an engine already disposed
             /// and a runtime that does not allow external array buffers.
-            #[::napi_derive::napi(ts_return_type = "{ data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | null")]
+            #[::napi_derive::napi(ts_return_type = "{ data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | null")]
             pub fn read_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, chunk: f64) -> ::napi::Result<Option<$crate::napi_engine::Made>> {
                 let engine = engine_of(engine)?;
                 let chunk: u32 = $crate::napi_engine::checked_whole(chunk, "chunk")?;
@@ -2218,8 +2222,9 @@ where
 
 /// The buffers JavaScript reads chunk `chunk` of `store`'s built arena
 /// through, when a read wrote the chunk: `{ data, meta }` for a words chunk
-/// of its records, `{ bytes, meta }` for a string chunk of its sources, the
-/// meta held weakly, so freeing the chunk detaches it.
+/// of its records, `{ bytes, meta }` for a string chunk of its sources,
+/// `{ refs, meta }` for a `TextRef` chunk, the meta held weakly, so freeing
+/// the chunk detaches it.
 ///
 /// # Errors
 ///
@@ -2235,6 +2240,9 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     } else if let Some(read) = built.parsed_string_mem(chunk) {
         let Some(data) = buffers.view::<u8>(env, true, chunk, || Some(read.mem))? else { return Ok(None) };
         ("bytes", data, read.meta)
+    } else if let Some(read) = built.text_refs_mem(chunk) {
+        let Some(data) = buffers.view::<u32>(env, false, chunk, || Some(read.mem))? else { return Ok(None) };
+        ("refs", data, read.meta)
     } else {
         return Ok(None);
     };

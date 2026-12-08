@@ -8,6 +8,7 @@ import type { TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, builtUnitCell, chunkOf, decodeLinkedLeaf, decodeListCell, decodeParsedCell, packedSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { decodeTextRef } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
@@ -82,7 +83,12 @@ interface CountAt {
 	readonly index: number;
 }
 
-export type ParsedChunk = { readonly data: WritableWords; readonly meta: Uint8Array } | { readonly bytes: Uint8Array; readonly meta: Uint8Array };
+export type ParsedChunk = { readonly data: WritableWords; readonly meta: Uint8Array } | { readonly bytes: Uint8Array; readonly meta: Uint8Array } | TextRefChunk;
+
+export interface TextRefChunk {
+	readonly refs: Uint32Array;
+	readonly meta: Uint8Array;
+}
 
 export interface ParsedRecords {
 	readonly root: number | null;
@@ -324,6 +330,7 @@ export class Arena {
 	readonly #entries: (Map<string, BuiltText> | undefined)[] = [];
 	readonly #entryAt: (Map<number, BuiltText> | undefined)[] = [];
 	readonly #sourceTexts: (Map<number, SourceText> | undefined)[] = [];
+	readonly #textRefChunks: (TextRefChunk | undefined)[] = [];
 	readonly #unitSpan: ArenaRecords['unitSpan'];
 	readonly #exemplars: object[] = [];
 	readonly #siteAlive = (holder: number): boolean => this.#words.has(chunkOf(holder, this.format)) && this.#linkHeld(holder);
@@ -434,6 +441,7 @@ export class Arena {
 				text.table = null;
 			}
 			this.#sourceTexts[chunk] = undefined;
+			this.#textRefChunks[chunk] = undefined;
 			this.#deferredCount -= this.#deferred[chunk]?.size ?? 0;
 			this.#deferred[chunk] = undefined;
 		}
@@ -1496,6 +1504,10 @@ export class Arena {
 		this.#sweepIfFreed(chunk);
 		this.#words.vacate(chunk);
 		this.#bytes.vacate(chunk);
+		if ('refs' in read) {
+			this.#textRefChunks[chunk] = read;
+			return undefined;
+		}
 		if ('bytes' in read) return (this.#parsedChunks[chunk] = read.bytes);
 		this.#tables[chunk] = { ...countViews(read.meta, read.data.length), ranked: 0 };
 		return (this.#parsedChunks[chunk] = read.data);
@@ -1660,6 +1672,27 @@ export class Arena {
 		source.table = length === text.length ? null : byteIndexTable(text);
 		source.text = text;
 		return text;
+	}
+
+	/** The text the TextRef at `textRef` names: its pool entry's whole text, or its slice of it, through the entry's `SourceText`. */
+	textOf(textRef: number): string {
+		const word = wordOf(textRef, this.format);
+		const { refs, meta } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
+		if ((((meta[this.format.textRef.startsByte + (word >>> 3)] ?? 0) >>> (word & 7)) & 1) === 0) throw new Error(`no TextRef starts at ${textRef}`);
+		const { entry, offset, length } = decodeTextRef(refs, word, this.format);
+		const source = this.sourceText(entry, textRef);
+		const text = source.text ?? this.#wholeText(source, textRef);
+		return length === undefined ? text : this.spanText(source, textRef, { start: offset, end: offset + length });
+	}
+
+	#textRefChunk(chunk: number, textRef: number): TextRefChunk {
+		const held = this.#textRefChunks[chunk];
+		if (held !== undefined && held.refs.length !== 0) return held;
+		if (held !== undefined) throw new Error(releasedRecord(textRef));
+		const read = chunk === 0 ? undefined : this.#read(chunk);
+		if (read === undefined || !('refs' in read)) throw new Error(`chunk ${chunk} holds no TextRefs, so no TextRef starts at ${textRef}`);
+		this.#sweepIfFreed(chunk);
+		return (this.#textRefChunks[chunk] = read);
 	}
 
 	/** The address of the source entry the read's record at `at` was read from, through its read's own side record (`readOf`), `words` the chunk that holds the record when its caller already has it. */

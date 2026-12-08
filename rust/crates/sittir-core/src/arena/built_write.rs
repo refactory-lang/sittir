@@ -201,6 +201,14 @@ impl super::ArenaRead for ParsedWriter<'_> {
     fn string_chunk(&self, n: u32) -> Option<&[u8]> {
         super::ArenaRead::string_chunk(&*self.chunks, n)
     }
+
+    fn chunk_kind(&self, n: u32) -> Option<super::ChunkKind> {
+        super::ArenaRead::chunk_kind(&*self.chunks, n)
+    }
+
+    fn text_ref_chunk(&self, n: u32) -> Option<(&[u32], &[u8])> {
+        super::ArenaRead::text_ref_chunk(&*self.chunks, n)
+    }
 }
 
 impl super::RecordSpace for ParsedWriter<'_> {
@@ -253,6 +261,14 @@ impl super::ArenaRead for BuiltWriter<'_> {
 
     fn string_chunk(&self, n: u32) -> Option<&[u8]> {
         super::ArenaRead::string_chunk(&*self.chunks, n)
+    }
+
+    fn chunk_kind(&self, n: u32) -> Option<super::ChunkKind> {
+        super::ArenaRead::chunk_kind(&*self.chunks, n)
+    }
+
+    fn text_ref_chunk(&self, n: u32) -> Option<(&[u32], &[u8])> {
+        super::ArenaRead::text_ref_chunk(&*self.chunks, n)
     }
 
     fn released(&self, at: Address) -> bool {

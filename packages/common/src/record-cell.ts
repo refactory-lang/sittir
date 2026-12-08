@@ -19,6 +19,7 @@ export interface RecordCodecConstants {
 	readonly TEXT_REF_LENGTH_BITS: number;
 	readonly TEXT_REF_WHOLE: number;
 	readonly TEXT_REF_EXTENDED: number;
+	readonly TEXT_REF_STARTS_BYTE: number;
 	readonly KIND_BITS: number;
 	readonly RECORD_FLAG_LINK: number;
 	readonly RECORD_FLAG_BITS: number;
@@ -159,6 +160,7 @@ export interface TextRefFormat {
 	readonly lengthBits: number;
 	readonly whole: number;
 	readonly extended: number;
+	readonly startsByte: number;
 }
 
 export interface CellFormat {
@@ -257,6 +259,7 @@ const CODEC_KEYS = [
 	'TEXT_REF_LENGTH_BITS',
 	'TEXT_REF_WHOLE',
 	'TEXT_REF_EXTENDED',
+	'TEXT_REF_STARTS_BYTE',
 	'KIND_BITS',
 	'RECORD_FLAG_LINK',
 	'RECORD_FLAG_BITS',
@@ -353,7 +356,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		tag: { built: codec.CELL_TAG_BUILT, leaf: codec.CELL_TAG_LEAF, missing: codec.CELL_TAG_MISSING, text: codec.CELL_TAG_TEXT },
 		forms: { node: codec.CELL_FORM_NODE, unit: codec.CELL_FORM_UNIT, text: codec.CELL_FORM_TEXT, blank: codec.CELL_FORM_BLANK },
 		blankUnit: codec.CELL_BLANK_UNIT,
-		textRef: { lengthBits: codec.TEXT_REF_LENGTH_BITS, whole: codec.TEXT_REF_WHOLE, extended: codec.TEXT_REF_EXTENDED },
+		textRef: { lengthBits: codec.TEXT_REF_LENGTH_BITS, whole: codec.TEXT_REF_WHOLE, extended: codec.TEXT_REF_EXTENDED, startsByte: codec.TEXT_REF_STARTS_BYTE },
 		kindBits: codec.KIND_BITS,
 		linkFlag: codec.RECORD_FLAG_LINK,
 		flagBits: codec.RECORD_FLAG_BITS,

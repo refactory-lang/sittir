@@ -1,6 +1,7 @@
 {
 	"whole": 65535,
 	"extended": 65534,
+	"startsByte": 8,
 	"forms": [
 		{ "name": "a whole string", "kind": 1, "entry": 65540, "words": [131071, 65540] },
 		{ "name": "a slice", "kind": 1, "entry": 65540, "offset": 450, "length": 12, "words": [65548, 65540, 450] },

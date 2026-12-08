@@ -57,7 +57,7 @@ impl<'a> Source<'a> {
     ///
     /// `ArenaError::Malformed` for an address no source entry is at, or an
     /// entry no writer writes.
-    pub fn read(arena: &'a dyn ArenaRead, at: Address) -> Result<Source<'a>, ArenaError> {
+    pub fn read<A: ArenaRead + ?Sized>(arena: &'a A, at: Address) -> Result<Source<'a>, ArenaError> {
         let chunk = arena.string_chunk(at.chunk()).ok_or(malformed("source chunk", at))?;
         let mut words = Words { bytes: chunk.get(at.word() as usize..).ok_or(malformed("source entry", at))?, at };
         let (len, found) = (words.word()?, words.word()?);

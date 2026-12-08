@@ -10,6 +10,57 @@ pub trait ArenaRead {
     /// The written UTF-8 bytes in string chunk `n`.
     fn string_chunk(&self, n: u32) -> Option<&[u8]>;
 
+    /// The written words of the `TextRef` chunk `n` and the bitmap of the
+    /// words a `TextRef` starts at, one bit a word; none for any other chunk.
+    fn text_ref_chunk(&self, n: u32) -> Option<(&[u32], &[u8])> {
+        let _ = n;
+        None
+    }
+
+    /// The `TextRef` that starts at `at`.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::OutOfBounds` for an address in no `TextRef` chunk or past
+    /// its written words, `ArenaError::Malformed` for one no `TextRef` starts
+    /// at, and what `TextRef::read` refuses.
+    fn text_ref_at(&self, at: Address) -> Result<super::TextRef, ArenaError> {
+        let out = ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 };
+        let (words, starts) = self.text_ref_chunk(at.chunk()).ok_or_else(|| out.clone())?;
+        let word = at.word() as usize;
+        let head = *words.get(word).ok_or_else(|| out.clone())?;
+        if starts.get(word / 8).is_none_or(|&byte| byte >> (word % 8) & 1 == 0) {
+            return Err(ArenaError::Malformed { what: "TextRef address", word: at.0 });
+        }
+        super::TextRef::read(words.get(word..word + super::TextRef::words_of(head) as usize).ok_or(out)?)
+    }
+
+    /// The text of the pool entry at `entry`, read through its head.
+    ///
+    /// # Errors
+    ///
+    /// What reading the entry refuses (`source::Source::read`).
+    fn entry_text(&self, entry: Address) -> Result<&str, ArenaError> {
+        Ok(super::source::Source::read(self, entry)?.text)
+    }
+
+    /// The text the `TextRef` at `at` names: its entry's whole text, or the
+    /// bytes of its slice. No replacement applies.
+    ///
+    /// # Errors
+    ///
+    /// What `text_ref_at` and `entry_text` refuse, and
+    /// `ArenaError::Malformed` for a slice past its entry's end or splitting
+    /// a character.
+    fn resolve_text(&self, at: Address) -> Result<&str, ArenaError> {
+        let text = self.text_ref_at(at)?;
+        let whole = self.entry_text(text.entry())?;
+        match text {
+            super::TextRef::Whole { .. } => Ok(whole),
+            super::TextRef::Slice { offset, len, .. } => offset.checked_add(len).and_then(|end| whole.get(offset as usize..end as usize)).ok_or(ArenaError::Malformed { what: "TextRef slice", word: at.0 }),
+        }
+    }
+
     /// What chunk `n` holds; none for a number no chunk has. An arena that
     /// writes no `TextRef` chunk tells words from strings by which reader
     /// answers the chunk.

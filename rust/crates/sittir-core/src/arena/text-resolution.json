@@ -1,0 +1,14 @@
+{
+	"sources": ["fn é() { \"日本🎉\" }", "", "abc"],
+	"refs": [
+		{ "source": 0, "offset": 0, "length": 2, "entry": 16384, "at": 49152, "text": "fn" },
+		{ "source": 0, "offset": 3, "length": 2, "entry": 16384, "at": 49155, "text": "é" },
+		{ "source": 0, "offset": 11, "length": 6, "entry": 16384, "at": 49158, "text": "日本" },
+		{ "source": 0, "offset": 17, "length": 4, "entry": 16384, "at": 49161, "text": "🎉" },
+		{ "source": 0, "entry": 16384, "at": 49164, "text": "fn é() { \"日本🎉\" }" },
+		{ "source": 1, "entry": 16416, "at": 49166, "text": "" },
+		{ "source": 2, "offset": 2, "length": 0, "entry": 16424, "at": 49168, "text": "" },
+		{ "source": 2, "offset": 2, "length": 5, "entry": 16424, "at": 49171, "text": null }
+	],
+	"words": [65538, 16384, 0, 65538, 16384, 3, 65542, 16384, 11, 65540, 16384, 17, 131071, 16384, 131071, 16416, 65536, 16424, 2, 65541, 16424, 2]
+}

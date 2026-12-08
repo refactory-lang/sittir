@@ -135,6 +135,7 @@ mod tests {
         let fixture = fixture();
         assert_eq!(u32::from(WHOLE), number(&fixture["whole"]));
         assert_eq!(u32::from(EXTENDED), number(&fixture["extended"]));
+        assert_eq!(crate::arena::count::TEXT_REF_STARTS, number(&fixture["startsByte"]) as usize);
     }
 
     #[test]
