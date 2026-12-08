@@ -1,0 +1,12 @@
+python: _simple_pattern in a case_pattern: the node says field=- named=true, its slot _content says field=- named=false
+python: _simple_statements in a block_class_declaration: the node says field=statements named=true, its slot _statements says field=statements named=false
+python: _simple_statements in a block_statement: the node says field=statements named=true, its slot _statements says field=statements named=false
+python: _simple_statements in a module: the node says field=statements named=true, its slot _statements says field=statements named=false
+rust: _block_comment_content in a block_comment_doc_inner: the node says field=doc named=true, its slot _doc says field=doc named=false
+rust: _block_comment_content in a block_comment_doc_outer: the node says field=doc named=true, its slot _doc says field=doc named=false
+rust: _let_chain in a if_expression: the node says field=condition named=true, its slot _condition says field=condition named=false
+rust: _let_chain in a match_pattern: the node says field=condition named=true, its slot _condition says field=condition named=false
+typescript: _lhs_expression in a assignment_expression: the node says field=left named=true, its slot _left says field=left named=false
+typescript: _lhs_expression in a for_header_lhs: the node says field=left named=true, its slot _left says field=left named=false
+typescript: _lhs_expression in a optional_parameter: the node says field=name named=true, its slot _name says field=name named=false
+typescript: _lhs_expression in a required_parameter: the node says field=name named=true, its slot _name says field=name named=false

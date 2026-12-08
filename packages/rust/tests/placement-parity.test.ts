@@ -1,0 +1,139 @@
+// What each path that places a node a read left with no record under a built
+// holder answers, recorded before any link goes: whether the placed node is
+// the read's node (`$equals`), its kind, text and span, the sides it holds,
+// and its holder's render, alone and after its neighbour changes. Each path
+// is classified from those answers: it observes identity when the placed node
+// is the read's, occurrence when its sides or its render differ from those of
+// a built leaf of the same kind and text placed the same way, both when both,
+// and only text, kind and span otherwise. Object storage is the oracle: its
+// answers equal the records'.
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
+import { coordinateOf } from '@sittir/common/utils';
+import rust from '../src/index.ts';
+
+const records = await sharedEngine(() => createEngine(rust));
+const objects = await sharedEngine(() => createEngine(rust, { nodeStorage: 'object' }));
+type Engine = typeof records;
+
+interface Placed {
+	readonly $type: number;
+	readonly $equals: (other: unknown) => boolean;
+	readonly $text?: () => string;
+	readonly $trivia: { leading(): readonly unknown[]; trailing(): readonly unknown[] };
+}
+
+interface Holder {
+	name(): Placed;
+	readonly $with: Record<string, (...args: unknown[]) => Holder>;
+	readonly $trivia: { leading(...items: unknown[]): unknown };
+}
+
+const SOURCES = ['fn /* n */ f /* m */ () /* b */ {}\nfn g() {}\n', 'fn h() {}\nfn g() {}\n'];
+
+interface Observed {
+	readonly kind: string;
+	readonly text: string;
+	readonly equalsRead: boolean;
+	readonly span: string;
+	readonly leading: readonly string[];
+	readonly trailing: readonly string[];
+	readonly render: string;
+	readonly renderAfterNeighbourChanges: string;
+}
+
+const sidesOf = (rs: Engine, sides: readonly unknown[]): string[] => sides.map((side) => (typeof side === 'number' ? `layout ${rs.trivia.kindName(side as never) ?? 'unnamed'}` : String(side)));
+
+function observe(rs: Engine, placed: Placed, read: Placed, holder: Holder): Observed {
+	const changed = holder.$with.parameters!(rs.build.parameters()) as Holder;
+	const coordinate = coordinateOf(placed) as { readonly $span: { readonly start: number; readonly end: number } } | undefined;
+	return {
+		kind: placed.$type === read.$type ? 'the read kind' : 'another kind',
+		text: placed.$text?.() ?? rs.render(placed as never).toString(),
+		equalsRead: placed.$equals(read),
+		span: coordinate === undefined ? 'none' : `${coordinate.$span.start}..${coordinate.$span.end}`,
+		leading: sidesOf(rs, placed.$trivia.leading()),
+		trailing: sidesOf(rs, placed.$trivia.trailing()),
+		render: rs.render(holder as never).toString(),
+		renderAfterNeighbourChanges: rs.render(changed as never).toString()
+	};
+}
+
+type Slot = 'name' | 'body';
+
+const SLOTS: Readonly<Record<Slot, { readonly what: string; readonly plain: (rs: Engine, read: Placed) => unknown; readonly other: unknown }>> = {
+	name: { what: 'a leaf', plain: (rs, read) => rs.build.identifier(read.$text!()), other: undefined },
+	body: { what: 'a node with a record', plain: (rs) => rs.build.block(), other: undefined }
+};
+
+const hollow = (rs: Engine, slot: Slot, value: unknown): Holder => {
+	const b = rs.build;
+	return b.functionItem({ name: slot === 'name' ? (value as never) : b.identifier('z'), parameters: b.parameters(), body: slot === 'body' ? (value as never) : b.block() }) as unknown as Holder;
+};
+
+const otherSlot = (slot: Slot): Slot => (slot === 'name' ? 'body' : 'name');
+
+interface Path {
+	readonly name: string;
+	readonly place: (rs: Engine, slot: Slot, value: unknown, readHolder: Holder, otherHolder: Holder) => Holder;
+}
+
+const fresh = (rs: Engine, slot: Slot): unknown => (slot === 'name' ? rs.build.identifier('w') : rs.build.block({ statements: [rs.build.expressionStatement(rs.build.identifier('w'))] }));
+
+const PATHS: readonly Path[] = [
+	{ name: 'a builder is given the read node', place: (rs, slot, value) => hollow(rs, slot, value) },
+	{ name: '$with sets the slot of a built holder to the read node', place: (rs, slot, value) => hollow(rs, slot, fresh(rs, slot)).$with[slot]!(value) },
+	{ name: '$with sets the slot of a read holder to the read node', place: (_, slot, value, __, other) => other.$with[slot]!(value) },
+	{ name: '$with of another slot carries the read holder`s node', place: (rs, slot, _, readHolder) => readHolder.$with[otherSlot(slot)]!(fresh(rs, otherSlot(slot))) },
+	{ name: '$with of another slot copies the built holder`s node', place: (rs, slot, value) => hollow(rs, slot, value).$with[otherSlot(slot)]!(fresh(rs, otherSlot(slot))) },
+	{
+		name: 'a side written on the built holder rebuilds it',
+		place: (rs, slot, value) => {
+			const holder = hollow(rs, slot, value);
+			const comment = rs.build.blockComment(rs.build.blockCommentRegular(' c '));
+			const written = holder.$trivia.leading(comment) as Holder | undefined;
+			return written !== undefined && 'name' in written ? written : holder;
+		}
+	}
+];
+
+function rowsOf(rs: Engine): Record<string, unknown> {
+	const rows: Record<string, unknown> = {};
+	for (const source of SOURCES) {
+		const parsed = rs.parse(source);
+		const readHolder = parsed.statements()[0] as unknown as Holder;
+		const otherHolder = parsed.statements()[1] as unknown as Holder;
+		for (const slot of ['name', 'body'] as const) {
+			const read = (readHolder as unknown as Record<Slot, () => Placed>)[slot]();
+			for (const path of PATHS) {
+				const carried = path.name.includes('carries');
+				const placed = path.place(rs, slot, read, readHolder, otherHolder);
+				const observed = observe(rs, (placed as unknown as Record<Slot, () => Placed>)[slot](), read, placed);
+				const plain = SLOTS[slot].plain(rs, read);
+				const control = carried ? hollow(rs, slot, plain).$with[otherSlot(slot)]!(fresh(rs, otherSlot(slot))) : path.place(rs, slot, plain, readHolder, otherHolder);
+				const built = observe(rs, (control as unknown as Record<Slot, () => Placed>)[slot](), plain as Placed, control);
+				const identity = observed.equalsRead;
+				const occurrence = observed.leading.join() !== built.leading.join() || observed.trailing.join() !== built.trailing.join() || observed.render !== built.render || observed.renderAfterNeighbourChanges !== built.renderAfterNeighbourChanges;
+				rows[`${JSON.stringify(source)} ${SLOTS[slot].what} ${path.name}`] = { observed, classified: identity && occurrence ? 'identity and occurrence' : identity ? 'identity' : occurrence ? 'occurrence' : 'text, kind and span only' };
+			}
+		}
+	}
+	return rows;
+}
+
+describe('a read node placed under a built holder', () => {
+	it('answers on each path as recorded, and object storage answers alike', async () => {
+		const held = rowsOf(records);
+		await expect(JSON.stringify(held, null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-parity.json');
+		expect(rowsOf(objects)).toEqual(held);
+	});
+
+	it('is the read node on every path', () => {
+		for (const [path, row] of Object.entries(rowsOf(records))) {
+			const { observed } = row as { observed: Observed };
+			expect(observed.equalsRead, path).toBe(true);
+			expect(observed.kind, path).toBe('the read kind');
+		}
+	});
+});
