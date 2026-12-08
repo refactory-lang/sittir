@@ -91,7 +91,7 @@ const PRELUDE = [
 	'',
 	'type Present<N, G> = [keyof G] extends [never] ? N : [keyof G & keyof N] extends [never] ? (N extends { readonly $type: unknown } ? N : N extends readonly [infer H, ...infer T] ? readonly [Present<H, G>, ...{ [I in keyof T]: Present<T[I], G> }] : N extends readonly (infer E)[] ? readonly Present<E, G>[] : N) : Omit<N, keyof G> & { readonly [P in keyof G & keyof N]: () => G[P] extends readonly [infer Id, infer Sub] ? Present<Narrow<Ret<N[P]>, Id>, Sub> : never };',
 	'',
-	'type Of<N, K> =N extends { readonly $type: infer T } ? (K extends T ? N : undefined) : N extends readonly (infer E)[] ? ([E] extends [never] ? undefined : readonly Of<E, K>[]) : undefined;',
+	'type Of<N, K> =N extends { readonly $type: infer T } ? ([T] extends [K] ? N : undefined) : N extends readonly (infer E)[] ? ([E] extends [never] ? undefined : readonly Of<E, K>[]) : undefined;',
 	'',
 	'type Without<N, K> = N extends { readonly $type: K } ? never : N extends { readonly $type: unknown } ? N : N extends readonly (infer E)[] ? readonly Without<E, K>[] : N;',
 	'',
@@ -124,7 +124,7 @@ const PRELUDE = [
 	'declare function read<N>(node: N): ViewOf<N>;',
 	'declare function readEnum<N>(node: N): ViewEnumOf<N>;',
 	'declare function stored<W>(node: unknown, key: string): W;',
-	'declare function of<N, K extends TSKindId>(node: N, kind: K): Of<N, K>;',
+	'declare function of<N, K extends TSKindId>(node: N, ...kinds: K[]): Of<N, K>;',
 	'declare function without<N, K extends TSKindId>(node: N, ...kinds: K[]): Without<N, K>;',
 	'declare function kindOf(node: { readonly $type: TSKindId } | TSKindId): TSKindId;',
 	'declare function textOf(node: unknown): string;',
@@ -377,9 +377,12 @@ export function emitPortableTyped(typedInput: PortableTypedInput): PortableTyped
 		const one = route.route === 'nested' ? capturedKinds(route) : null;
 		const selected = route.route === 'kind' ? route.kind : one?.length === 1 && !chain.last.multiple && admitsBeside(chain.last, one[0]!) ? one[0] : undefined;
 		if (selected !== undefined) {
-			const id = idOf(selected);
+			const kinds = concreteKinds(model, [selected]);
+			const unnumbered = kinds.find((kind) => idOf(kind) === undefined);
 			const optional = chain.optional || chain.pinned === undefined || chain.pinned.some((k) => k !== selected);
-			return id === undefined ? { reason: `${selected} has no kind id` } : { ...listedRead(route, `${reader}(of(${chain.expr}, ${id}))`, false, listsOnly({ ...chain.last, kinds: [selected] })), optional, present };
+			return unnumbered !== undefined || kinds.length === 0
+				? { reason: `${unnumbered ?? selected} has no kind id` }
+				: { ...listedRead(route, `${reader}(of(${chain.expr}, ${kinds.map((kind) => idOf(kind)!).join(', ')}))`, false, listsOnly({ ...chain.last, kinds: [selected] })), optional, present };
 		}
 		if (chain.last.storage === 'boolean' || chain.last.storage === 'count') return { body: chain.expr, list: false, optional: false, present };
 		const except = [...exceptOf(route), ...chain.last.kinds.filter((k) => closed.has(k)), ...refined(route.path)].flatMap((k) => concreteKinds(model, [k]).flatMap((c) => idOf(c) ?? []));

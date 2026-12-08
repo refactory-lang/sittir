@@ -16874,7 +16874,7 @@ const declaration_type_class$179_members$item = (value: declaration_type_class$1
 			);
 	}
 	if (isNode(value)) {
-		if (seated(value, [156, 159, 162, 163, 164, 167, 179, 317, 318, 359])) return value;
+		if (seated(value, [156, 159, 162, 163, 164, 167, 179, 317, 359])) return value;
 		if (seated(value, [136, 139, 140, 146, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178]))
 			return b.simpleStatements(b.simpleStatementsElements(value));
 		if (seated(value, [288, 289])) return b.simpleStatements(b.simpleStatementsElements(b.printStatement(value)));

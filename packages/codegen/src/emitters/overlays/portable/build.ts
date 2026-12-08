@@ -498,7 +498,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 					const named = unwrap!.named === true ? new Set([...unwrap!.kinds, ...concreteKinds(model, unwrap!.kinds)].map(storageName)) : undefined;
 					nested.push(...seatsOf(visible ? node : holder, visible ? element.propertyName : key, kind, element, next, [...entered, kind], unwrap!.list, final, named));
 				} else if (nodeStorage instanceof AssembledSupertype) {
-					if (node.kindId !== undefined && admitted(kind)) kinds.add(kind);
+					if (node.kindId !== undefined && admitted(kind) && findKindEntry(kindEntries, kind)?.nameless !== true) kinds.add(kind);
 					visit(nodeStorage.subtypes);
 				} else if (node.kindId !== undefined && admitted(kind)) for (const member of [kind, ...membershipKindsOf([kind], nodeMap)]) kinds.add(member);
 			}

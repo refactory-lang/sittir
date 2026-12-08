@@ -26747,8 +26747,10 @@ function withExportStatementDefaultDeclaration(node: object, setter: string, arg
 				TSKindId.Decorator
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKw>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclaration$set(node, 'content', { content: value }))
+			return applySetter(
+				args,
+				(value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>) =>
+					rebuilt(node, handle, () => buildExportStatementDefaultDeclaration$set(node, 'content', { content: value }))
 			);
 	}
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
@@ -27096,10 +27098,10 @@ function withExportStatementDefaultFromClauseFrom(node: object, setter: string, 
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw<
-	V extends Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	V extends Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 >(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefaultKw.Bound;
 export function buildExportStatementDefaultDeclarationDefaultKw(
-	value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -27117,7 +27119,7 @@ export function buildExportStatementDefaultDeclarationDefaultKw(
 
 function buildExportStatementDefaultDeclarationDefaultKw$patch(
 	source: object,
-	value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -27140,8 +27142,11 @@ function withExportStatementDefaultDeclarationDefaultKw(
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw$patch(node, value))
 			);
 	}
 	throw new Error(`export_statement_default_declaration_default_kw has no $with.${setter}`);

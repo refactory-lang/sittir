@@ -287,6 +287,36 @@ describe('sub-factories — subFactoriesOf', () => {
 		expect(subFactoriesOf(nodeMap.nodes.get('copied')!, nodeMap).entries.map((e) => e.name).sort()).toEqual(['circle', 'square']);
 	});
 
+	describe('a hidden copy in an unnamed slot mounts the labelled members it holds', () => {
+		const shape = (name: string): Rule<'evaluate'> => ({ type: SYMBOL, name, ...label('_shape', name) });
+		const copiedMap = (copied: readonly Rule<'evaluate'>[]) =>
+			buildNodeMap(
+				{
+					root: { type: SEQ, members: [{ type: SYMBOL, name: 'copied' }, { type: SYMBOL, name: '_shape' }, { type: SYMBOL, name: 'triangle' }] },
+					copied: { type: SEQ, members: [{ type: STRING, value: 'c' }, { type: SYMBOL, name: '_shape_copied' }] },
+					_shape: { type: CHOICE, members: [shape('circle'), shape('square'), shape('star')] },
+					_shape_copied: { type: CHOICE, members: [...copied] },
+					circle: { type: SEQ, members: [{ type: STRING, value: 'o' }, { type: FIELD, name: 'r', content: { type: PATTERN, value: '[0-9]+' } }] },
+					square: { type: SEQ, members: [{ type: STRING, value: '#' }, { type: FIELD, name: 'side', content: { type: PATTERN, value: '[0-9]+' } }] },
+					star: { type: SEQ, members: [{ type: STRING, value: '*' }, { type: FIELD, name: 'points', content: { type: PATTERN, value: '[0-9]+' } }] },
+					triangle: { type: SEQ, members: [{ type: STRING, value: '^' }, { type: FIELD, name: 'base', content: { type: PATTERN, value: '[0-9]+' } }] }
+				},
+				{ supertypes: ['_shape', '_shape_copied'], splitFrom: { _shape_copied: '_shape' } }
+			).nodeMap;
+		const armNames = (nodeMap: NodeMapWithIdTables['nodeMap']) =>
+			subFactoriesOf(nodeMap.nodes.get('copied')!, nodeMap)
+				.entries.map((e) => e.name)
+				.sort();
+
+		it('a member the copy drops is no arm', () => {
+			expect(armNames(copiedMap([shape('circle'), shape('square')]))).toEqual(['circle', 'square']);
+		});
+
+		it('an unlabelled member the copy adds is no arm, and the labelled members stay arms', () => {
+			expect(armNames(copiedMap([shape('circle'), shape('square'), shape('star'), { type: SYMBOL, name: 'triangle' }]))).toEqual(['circle', 'square', 'star']);
+		});
+	});
+
 	it("an inline rule's labels are arms only in the host's unnamed slot", () => {
 		const { nodeMap } = inlineNodeMap();
 		expect(subFactoriesOf(nodeMap.nodes.get('statement')!, nodeMap).entries).toEqual([]);

@@ -5892,7 +5892,7 @@ The context in which a list slot's facts are read.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::copyOf`
 
-The copy a node reference points at, when it is a copy.
+On a reference to a hidden copy, the kind the copy was made from: the copy's source, followed through any source that is itself a hidden copy (`copyBaseOf`). Absent on a reference to any other kind. Carried from the linked rule's `SymbolRule::copyOf`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::RenderTemplateSlot`
 

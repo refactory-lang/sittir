@@ -5061,7 +5061,7 @@
       "container": {
         "slot": "content",
         "kinds": [
-          "declaration",
+          "_declaration_without_using",
           "export_statement_default_declaration_default_kw_value"
         ],
         "terminals": [],

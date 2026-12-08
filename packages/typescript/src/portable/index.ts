@@ -8270,18 +8270,16 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	435: {
 		content: {
 			abstract: { types: [313], kinds: [] },
-			async: { types: [], kinds: [208, 248, 250, 302] },
+			async: { types: [], kinds: [248, 250, 302] },
 			const: { types: [], kinds: [321] },
-			disposable: { types: [208], kinds: [] },
 			generator: { types: [250], kinds: [] }
 		}
 	},
 	439: {
 		content: {
 			abstract: { types: [313], kinds: [] },
-			async: { types: [], kinds: [208, 248, 250, 302] },
+			async: { types: [], kinds: [248, 250, 302] },
 			const: { types: [], kinds: [321] },
-			disposable: { types: [208], kinds: [] },
 			generator: { types: [250], kinds: [] }
 		}
 	},
@@ -8921,10 +8919,10 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly argument: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };
 	}
 	interface ExportStatementDefaultDeclaration {
-		readonly __slotFlags__?: { readonly content: 'abstract' | 'async' | 'const' | 'disposable' | 'generator' };
+		readonly __slotFlags__?: { readonly content: 'abstract' | 'async' | 'const' | 'generator' };
 	}
 	interface ExportStatementDefaultDeclarationDefaultKw {
-		readonly __slotFlags__?: { readonly content: 'abstract' | 'async' | 'const' | 'disposable' | 'generator' };
+		readonly __slotFlags__?: { readonly content: 'abstract' | 'async' | 'const' | 'generator' };
 	}
 	interface ExportStatementDefaultDeclarationDefaultKwValue {
 		readonly __slotFlags__?: { readonly value: 'async' | 'generator' | 'optionalChain' | 'prefix' | 'privateName' };

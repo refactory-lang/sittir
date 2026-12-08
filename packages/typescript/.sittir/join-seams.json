@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "8e9f6a316263866a70386b0611ed9621c6bf96290e5eef8f088d1c4f8df80492",
-		"wasm": "2bb516419ae2e0327caea2560c3c1b79068b950f46ece07bc05befed796635b2"
+		"source": "b9da18b01075e32ffa722ddf3206711850448ccf120fd82e0a65dc6e9aaf906f",
+		"wasm": "53b475fe78ad191e9831fbc25e1d10881b1ce368b3df148fceafdb8ac7617aef"
 	},
 	"inputs": "d2aa7f53c320397b61ef26b1f1fc4312c066fcb0296701c96ecf8360461a78ea",
 	"seams": [
@@ -409,9 +409,9 @@
 		"|"
 	],
 	"blocked": [
-		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,195,212,213,215,230,234],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
-		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,195,212,213,215,230,234],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
-		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,129,139,141,152,154,155,156,157,511,512,513,514],"reasons":["the tight text does not parse as built"]}
+		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,192,211,213,216,218,232],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,192,211,213,216,218,232],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,133,134,139,149,152,153,154,155,509,510,511,512],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"string_double:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},

@@ -111,7 +111,10 @@ describe('declarations in a one-statement body', () => {
 		['const declaration as a do body', 'do const y = 1; while (x);\n'],
 		['const declaration as a with body', 'with (o) const y = 1;\n'],
 		['using declaration after a label', 'L: using d = f();\n'],
-		['var declaration after a label', 'L: var y = 1;\n']
+		['var declaration after a label', 'L: var y = 1;\n'],
+		['exported using declaration', 'export using d = f();\n'],
+		['exported await using declaration', 'export await using d = f();\n'],
+		['default-exported using declaration', 'export default using d = f();\n']
 	])('rejects the %s', (_, source) => {
 		expect(errorsOf(source)).not.toEqual([]);
 	});

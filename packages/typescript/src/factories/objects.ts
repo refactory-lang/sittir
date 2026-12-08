@@ -20152,8 +20152,10 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 				TSKindId.Decorator
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKw>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclaration({ ...config, content: value }))
+			return applySetter(
+				args,
+				(value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>) =>
+					rebuilt(node, handle, () => buildExportStatementDefaultDeclaration({ ...config, content: value }))
 			);
 	}
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
@@ -20450,10 +20452,10 @@ export function objectExportStatementDefaultFromClauseFrom$with$source(this: Wit
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw<
-	V extends Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	V extends Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 >(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefaultKw.Bound;
 export function buildExportStatementDefaultDeclarationDefaultKw(
-	value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -20489,8 +20491,11 @@ function buildExportStatementDefaultDeclarationDefaultKw$with(
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw(value))
+			return applySetter(
+				args,
+				(
+					value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw(value))
 			);
 	}
 	throw new Error(`export_statement_default_declaration_default_kw has no $with.${setter}`);

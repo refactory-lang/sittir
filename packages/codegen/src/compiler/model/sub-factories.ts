@@ -107,9 +107,10 @@ function seatsInlinedLabel(slot: AssembledNonterminal, value: LabelledValue, nod
 function armValuesOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly LabelledValue[] {
 	const out: LabelledValue[] = [];
 	for (const value of slot.values) {
-		const child = isNodeRef(value) ? nodeMap.nodes.get(sourceKindOfRef(value)) : undefined;
-		const childStorage = storageNodeOf(child);
-		const variants = childStorage instanceof AssembledSupertype ? childStorage.variantSubtypes : undefined;
+		const source = isNodeRef(value) ? storageNodeOf(nodeMap.nodes.get(sourceKindOfRef(value))) : undefined;
+		const held = isNodeRef(value) ? storageNodeOf(nodeMap.nodes.get(storageKindOfRef(value.node))) : undefined;
+		const variants =
+			source instanceof AssembledSupertype && source.variantSubtypes !== undefined && held instanceof AssembledSupertype ? held.subtypes.filter(isNodeRef) : undefined;
 		const mounts = isLabelled(value) ? !isInlinedMember(value, nodeMap) && seatsInlinedLabel(slot, value, nodeMap) : variants !== undefined && slot.isUnnamed;
 		if (!mounts) continue;
 		if (variants === undefined) {

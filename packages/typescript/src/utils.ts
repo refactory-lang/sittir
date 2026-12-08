@@ -3654,8 +3654,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'ExportStatementDefaultDeclaration.content',
-				'a built Declaration / ExportStatementDefaultDeclarationDefaultKw',
-				[195, 439]
+				'a built Exclude<Declaration, UsingDeclaration> / ExportStatementDefaultDeclarationDefaultKw',
+				[439, 459]
 			]
 		],
 		hoisted: [
@@ -3716,8 +3716,8 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'ExportStatementDefaultDeclarationDefaultKw.content',
-				'a built Declaration / ExportStatementDefaultDeclarationDefaultKwValue',
-				[195, 440]
+				'a built Exclude<Declaration, UsingDeclaration> / ExportStatementDefaultDeclarationDefaultKwValue',
+				[440, 459]
 			]
 		],
 		config: ['content']

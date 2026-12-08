@@ -2242,7 +2242,7 @@ const clause_case_switch$229_statements = (value: clause_case_switch$229_stateme
 				value,
 				[
 					206, 207, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 245, 248, 250, 302,
-					312, 313, 314, 315, 317, 319, 321, 324, 458, 459
+					312, 313, 314, 315, 317, 319, 321, 324
 				]
 			)
 		)
@@ -3120,7 +3120,7 @@ const clause_case_switch$230_statements = (value: clause_case_switch$230_stateme
 				value,
 				[
 					206, 207, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 245, 248, 250, 302,
-					312, 313, 314, 315, 317, 319, 321, 324, 458, 459
+					312, 313, 314, 315, 317, 319, 321, 324
 				]
 			)
 		)
@@ -104964,9 +104964,6 @@ type statement_export$435_declaration$Item =
 	| BuildInput<TypeScriptMap, 'declaration.type.type_alias'>
 	| TailInput<TypeScriptMap, 'declaration.type.type_alias', 'type_alias'>
 	| TypeScriptMap['nodes']['declaration.type.type_alias']
-	| BuildInput<TypeScriptMap, 'declaration.variable'>
-	| TailInput<TypeScriptMap, 'declaration.variable', 'variable'>
-	| TypeScriptMap['nodes']['declaration.variable']
 	| BuildInput<TypeScriptMap, 'declaration.variable.constant'>
 	| TailInput<TypeScriptMap, 'declaration.variable.constant', 'constant'>
 	| TypeScriptMap['nodes']['declaration.variable.constant']
@@ -104987,7 +104984,7 @@ const statement_export$435_declaration = (value: statement_export$435_declaratio
 		return unnumbered('statement.export.declaration', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [195, 206, 207, 208, 245, 248, 250, 302, 312, 313, 314, 315, 317, 319, 321, 324])) return value;
+		if (seated(value, [206, 207, 245, 248, 250, 302, 312, 313, 314, 315, 317, 319, 321, 324])) return value;
 		return unseated('statement.export.declaration', value);
 	}
 	switch (value.$path) {
@@ -105018,9 +105015,6 @@ const statement_export$435_declaration = (value: statement_export$435_declaratio
 		case 'type_alias':
 		case 'declaration.type.type_alias':
 			return declaration_type_type_alias$324(value);
-		case 'variable':
-		case 'declaration.variable':
-			return declaration_variable$208(value);
 		case 'constant':
 		case 'declaration.variable.constant':
 			return declaration_variable_constant$207(value);
@@ -107446,8 +107440,7 @@ const statement_labeled$227_body = (value: statement_labeled$227_body$Item) => {
 			return b.expressionStatement(literal_boolean_false$281({ $path: 'literal.boolean.false', $value: value }));
 	}
 	if (isNode(value)) {
-		if (seated(value, [210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 463]))
-			return value;
+		if (seated(value, [210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227])) return value;
 		if (
 			seated(
 				value,
@@ -117308,7 +117301,7 @@ const statement_scope$220_body = (value: statement_scope$220_body$Item) => {
 				value,
 				[
 					206, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 245, 248, 250, 302, 313,
-					321, 460, 462
+					321
 				]
 			)
 		)

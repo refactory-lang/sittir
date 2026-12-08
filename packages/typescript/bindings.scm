@@ -256,8 +256,8 @@
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
 (export_statement_default_from (export_statement_default_from_star_from)) @statement.export.all
-(export_statement_default_declaration (declaration) @declaration)
-(export_statement_default_declaration (export_statement_default_declaration_default_kw (declaration) @declaration))
+(export_statement_default_declaration (_declaration_without_using) @declaration)
+(export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_without_using) @declaration))
 (export_statement_default_declaration (export_statement_default_declaration_default_kw (export_statement_default_declaration_default_kw_value value: (_) @value)))
 (export_statement_equals_export expression: (_) @value)
 (export_statement_default_from type: _ @typeOnly)

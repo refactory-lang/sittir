@@ -10013,7 +10013,7 @@ export interface ExportStatementDefaultFrom {
 export interface ExportStatementDefaultDeclaration {
 	readonly $type: TSKindId.ExportStatementDefaultDeclaration;
 	readonly _decorator: readonly Decorator[];
-	readonly _content: Declaration | ExportStatementDefaultDeclarationDefaultKw;
+	readonly _content: Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefaultKw;
 	readonly __slotNames__?: {
 		readonly _decorator: 'decorators';
 		readonly _content: 'content';
@@ -10038,7 +10038,9 @@ export interface ExportStatementDefaultDeclaration {
 			true,
 			true
 		>;
-		readonly content: SlotHint<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKw>;
+		readonly content: SlotHint<
+			Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw
+		>;
 	};
 	readonly decorators: () => readonly (
 		| Identifier
@@ -10046,7 +10048,7 @@ export interface ExportStatementDefaultDeclaration {
 		| DecoratorCallExpression
 		| DecoratorParenthesizedExpression
 	)[];
-	readonly content: () => Declaration | ExportStatementDefaultDeclarationDefaultKw;
+	readonly content: () => Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefaultKw;
 }
 
 export interface ExportStatementDefaultFromStarFrom {
@@ -10113,14 +10115,16 @@ export interface ExportStatementDefaultFromClauseFrom {
 
 export interface ExportStatementDefaultDeclarationDefaultKw {
 	readonly $type: TSKindId.ExportStatementDefaultDeclarationDefaultKw;
-	readonly _content: Declaration | ExportStatementDefaultDeclarationDefaultKwValue;
+	readonly _content: Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefaultKwValue;
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
 	readonly __slotHints__?: {
-		readonly content: SlotHint<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>;
+		readonly content: SlotHint<
+			Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue
+		>;
 	};
-	readonly content: () => Declaration | ExportStatementDefaultDeclarationDefaultKwValue;
+	readonly content: () => Exclude<Declaration, UsingDeclaration> | ExportStatementDefaultDeclarationDefaultKwValue;
 }
 
 export interface ExportStatementDefaultDeclarationDefaultKwValue {
@@ -25918,7 +25922,9 @@ export namespace ExportStatementDefaultDeclarationDefaultKw {
 	}
 	export type Loose = LooseFor<TSKindId.ExportStatementDefaultDeclarationDefaultKw>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ExportStatementDefaultDeclarationDefaultKw>;
-	export type BuildArgs = [value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>];
+	export type BuildArgs = [
+		value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	];
 	export type LooseArgs = [value: T.ExportStatementDefaultDeclarationDefaultKw.Loose];
 	export type Kind = TSKindId.ExportStatementDefaultDeclarationDefaultKw;
 }

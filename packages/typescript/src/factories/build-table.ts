@@ -487,10 +487,6 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<Table['buildVariableDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
-	readonly exportStatementDefaultDeclarationDefaultKw$using: Seat<
-		ArgsOf<Table['buildUsingDeclaration']>,
-		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
-	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$functionSignature: Seat<
 		ArgsOf<Table['buildFunctionSignature']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
@@ -605,7 +601,6 @@ export interface Routes<Table extends AnyTable> {
 		readonly class: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$class'];
 		readonly lexical: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$lexical'];
 		readonly variable: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$variable'];
-		readonly using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using'];
 		readonly functionSignature: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$functionSignature'];
 		readonly abstractClass: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$abstractClass'];
 		readonly module: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$module'];
@@ -697,18 +692,6 @@ export interface Routes<Table extends AnyTable> {
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 					content: ArgsOf<Table['buildVariableDeclaration']>;
 				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$using: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildUsingDeclaration']>[0]>
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildUsingDeclaration']>[0]>
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
 	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
@@ -1114,20 +1097,6 @@ export interface Routes<Table extends AnyTable> {
 				V,
 				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$variable']>;
-				}
-			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration$defaultKw$using: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using']>;
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using']>;
 				}
 			>,
 		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
@@ -1562,7 +1531,6 @@ export interface Routes<Table extends AnyTable> {
 		readonly class: Routes<Table>['exportStatementDefaultDeclaration$class'];
 		readonly lexical: Routes<Table>['exportStatementDefaultDeclaration$lexical'];
 		readonly variable: Routes<Table>['exportStatementDefaultDeclaration$variable'];
-		readonly using: Routes<Table>['exportStatementDefaultDeclaration$using'];
 		readonly functionSignature: Routes<Table>['exportStatementDefaultDeclaration$functionSignature'];
 		readonly abstractClass: Routes<Table>['exportStatementDefaultDeclaration$abstractClass'];
 		readonly module: Routes<Table>['exportStatementDefaultDeclaration$module'];
@@ -1594,7 +1562,6 @@ export interface Routes<Table extends AnyTable> {
 			readonly class: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$class'];
 			readonly lexical: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$lexical'];
 			readonly variable: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$variable'];
-			readonly using: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using'];
 			readonly functionSignature: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$functionSignature'];
 			readonly abstractClass: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$abstractClass'];
 			readonly module: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$module'];
@@ -2770,11 +2737,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			F.buildExportStatementDefaultDeclarationDefaultKw,
 			$at('buildVariableDeclaration')
 		);
-	const exportStatementDefaultDeclarationDefaultKw$using: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$using'] =
-		K.exportStatementDefaultDeclarationDefaultKw$using(
-			F.buildExportStatementDefaultDeclarationDefaultKw,
-			$at('buildUsingDeclaration')
-		);
 	const exportStatementDefaultDeclarationDefaultKw$functionSignature: Routes<Table>['exportStatementDefaultDeclarationDefaultKw$functionSignature'] =
 		K.exportStatementDefaultDeclarationDefaultKw$functionSignature(
 			F.buildExportStatementDefaultDeclarationDefaultKw,
@@ -2917,7 +2879,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			class: exportStatementDefaultDeclarationDefaultKw$class,
 			lexical: exportStatementDefaultDeclarationDefaultKw$lexical,
 			variable: exportStatementDefaultDeclarationDefaultKw$variable,
-			using: exportStatementDefaultDeclarationDefaultKw$using,
 			functionSignature: exportStatementDefaultDeclarationDefaultKw$functionSignature,
 			abstractClass: exportStatementDefaultDeclarationDefaultKw$abstractClass,
 			module: exportStatementDefaultDeclarationDefaultKw$module,
@@ -2976,11 +2937,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		K.exportStatementDefaultDeclaration$variable(
 			$at('buildExportStatementDefaultDeclaration'),
 			$at('buildVariableDeclaration')
-		);
-	const exportStatementDefaultDeclaration$using: Routes<Table>['exportStatementDefaultDeclaration$using'] =
-		K.exportStatementDefaultDeclaration$using(
-			$at('buildExportStatementDefaultDeclaration'),
-			$at('buildUsingDeclaration')
 		);
 	const exportStatementDefaultDeclaration$functionSignature: Routes<Table>['exportStatementDefaultDeclaration$functionSignature'] =
 		K.exportStatementDefaultDeclaration$functionSignature(
@@ -3129,11 +3085,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			$at('buildExportStatementDefaultDeclaration'),
 			exportStatementDefaultDeclarationDefaultKw.variable
 		);
-	const exportStatementDefaultDeclaration$defaultKw$using: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$using'] =
-		K.exportStatementDefaultDeclaration$defaultKw$using(
-			$at('buildExportStatementDefaultDeclaration'),
-			exportStatementDefaultDeclarationDefaultKw.using
-		);
 	const exportStatementDefaultDeclaration$defaultKw$functionSignature: Routes<Table>['exportStatementDefaultDeclaration$defaultKw$functionSignature'] =
 		K.exportStatementDefaultDeclaration$defaultKw$functionSignature(
 			$at('buildExportStatementDefaultDeclaration'),
@@ -3276,7 +3227,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			class: exportStatementDefaultDeclaration$class,
 			lexical: exportStatementDefaultDeclaration$lexical,
 			variable: exportStatementDefaultDeclaration$variable,
-			using: exportStatementDefaultDeclaration$using,
 			functionSignature: exportStatementDefaultDeclaration$functionSignature,
 			abstractClass: exportStatementDefaultDeclaration$abstractClass,
 			module: exportStatementDefaultDeclaration$module,
@@ -3311,7 +3261,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 					class: exportStatementDefaultDeclaration$defaultKw$class,
 					lexical: exportStatementDefaultDeclaration$defaultKw$lexical,
 					variable: exportStatementDefaultDeclaration$defaultKw$variable,
-					using: exportStatementDefaultDeclaration$defaultKw$using,
 					functionSignature: exportStatementDefaultDeclaration$defaultKw$functionSignature,
 					abstractClass: exportStatementDefaultDeclaration$defaultKw$abstractClass,
 					module: exportStatementDefaultDeclaration$defaultKw$module,

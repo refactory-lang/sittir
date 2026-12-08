@@ -27530,7 +27530,13 @@ function viewExportStatementDefaultDeclaration$decorators(this: RecordHandle) {
 	);
 }
 function viewExportStatementDefaultDeclaration$content(this: RecordHandle) {
-	return viewSlot<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKw>(this, 3, 1, 1, 3);
+	return viewSlot<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>(
+		this,
+		3,
+		1,
+		1,
+		3
+	);
 }
 function viewExportStatementDefaultDeclaration$decorators$native(this: RecordHandle) {
 	return viewSlots<T.Decorator>(this, 2, 1, 1, 1, 2);
@@ -27669,7 +27675,13 @@ function viewExportStatementDefaultFromClauseFrom(
 }
 
 function viewExportStatementDefaultDeclarationDefaultKw$content(this: RecordHandle) {
-	return viewSlot<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>(this, 2, 1, 1, 2);
+	return viewSlot<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>(
+		this,
+		2,
+		1,
+		1,
+		2
+	);
 }
 function viewExportStatementDefaultDeclarationDefaultKw(
 	data: RecordPosition,

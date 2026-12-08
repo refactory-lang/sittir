@@ -5116,7 +5116,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [319, 'statements'],
-									kinds: [156, 159, 162, 163, 164, 167, 179, 317, 318, 359],
+									kinds: [156, 159, 162, 163, 164, 167, 179, 317, 359],
 									many: true
 								},
 								{
@@ -17146,7 +17146,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [319, 'statements'],
-									kinds: [156, 159, 162, 163, 164, 167, 179, 317, 318, 359],
+									kinds: [156, 159, 162, 163, 164, 167, 179, 317, 359],
 									many: true
 								},
 								{

@@ -40,6 +40,13 @@ describe('the portable read', () => {
 		expect(roundTrip('const o = {a: 1};')).toBe('const o = { a: 1 };\n');
 	});
 
+	it.each([
+		['export const y = 1;\n', 'statement.export', 'declaration.variable.constant'],
+		['export default function g() {}\n', 'statement.export.default', 'declaration.function']
+	])('reads the declaration an export holds in its declaration slot: %j', (source, path, declared) => {
+		expect(firstOf(source)).toMatchObject({ $path: path, declaration: { $path: declared } });
+	});
+
 	it('builds an exported declaration, and a catch clause whose parameter the clause takes flattened', () => {
 		expect(roundTrip('export function g() {}')).toBe('export function g() {}\n');
 		expect(roundTrip('try {} catch (e: unknown) {}')).toBe('try {} catch (e: unknown) {}\n');

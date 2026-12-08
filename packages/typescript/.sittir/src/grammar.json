@@ -16521,9 +16521,9 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "declaration",
+              "name": "_declaration_without_using",
               "annotations": {
-                "variant": "declaration",
+                "variant": "declaration_without_using",
                 "variantOf": "export_statement_default_declaration"
               }
             },
@@ -16610,9 +16610,9 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "declaration",
+              "name": "_declaration_without_using",
               "annotations": {
-                "variant": "declaration",
+                "variant": "declaration_without_using",
                 "variantOf": "export_statement_default_declaration_default_kw"
               }
             },

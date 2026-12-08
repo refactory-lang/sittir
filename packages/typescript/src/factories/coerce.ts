@@ -2270,7 +2270,6 @@ const _K87: readonly string[] = [
 	'class_declaration',
 	'lexical_declaration',
 	'variable_declaration',
-	'using_declaration',
 	'function_signature',
 	'abstract_class_declaration',
 	'module',
@@ -2288,7 +2287,6 @@ const _K88: readonly string[] = [
 	'class_declaration',
 	'lexical_declaration',
 	'variable_declaration',
-	'using_declaration',
 	'function_signature',
 	'abstract_class_declaration',
 	'module',
@@ -10726,7 +10724,11 @@ export function resolveExportStatementDefaultDeclaration_decorators(
 export function resolveExportStatementDefaultDeclaration_content(
 	value: T.ExportStatementDefaultDeclaration.LooseConfig['content']
 ): Admit<T.ExportStatementDefaultDeclaration['_content']> {
-	return _resolveOne<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKw>(value, _K2, _K87);
+	return _resolveOne<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>(
+		value,
+		_K2,
+		_K87
+	);
 }
 
 export function coerceToExportStatementDefaultDeclaration<const I extends T.ExportStatementDefaultDeclaration.Loose>(
@@ -10842,7 +10844,11 @@ export function coerceToExportStatementDefaultFromClauseFrom(
 export function resolveExportStatementDefaultDeclarationDefaultKw_content(
 	value: T.ExportStatementDefaultDeclarationDefaultKw.LooseConfig['content']
 ): Admit<T.ExportStatementDefaultDeclarationDefaultKw['_content']> {
-	return _resolveOne<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>(value, _K2, _K88);
+	return _resolveOne<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>(
+		value,
+		_K2,
+		_K88
+	);
 }
 
 export function coerceToExportStatementDefaultDeclarationDefaultKw<
@@ -10861,7 +10867,7 @@ export function coerceToExportStatementDefaultDeclarationDefaultKw(
 	)
 		currentHandle()?.admit?.(TSKindId.ExportStatementDefaultDeclarationDefaultKw, [input], undefined, true);
 	return F.buildExportStatementDefaultDeclarationDefaultKw(
-		_resolveOne<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>(
+		_resolveOne<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>(
 			configFieldOr(input, 'content', () => input, TSKindId.ExportStatementDefaultDeclarationDefaultKw),
 			_K2,
 			_K88

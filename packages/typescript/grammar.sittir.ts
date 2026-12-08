@@ -124,6 +124,7 @@ const moduleItems = () => [match('export_statement'), match('import_statement')]
 const SINGLE_STATEMENT_BODY = 'ECMAScript IfStatement and IterationStatement: the body is a Statement, never a lexical or `using` declaration, an import or an export; TypeScript also allows no type alias, interface, namespace, ambient or import-alias declaration there (tsc TS1156, TS1235, TS1184, TS1232)';
 const WITH_BODY = 'ECMAScript WithStatement: the body is a Statement, as an if or loop body is; tsc refuses every `with` (TS1101 in strict code, TS2410)';
 const LABELLED_ITEM = 'ECMAScript LabelledItem: a label takes a Statement, or outside strict code a function declaration; TypeScript takes no declaration after a label, `var` and functions included (tsc TS1344)';
+const EXPORTED_USING = 'TypeScript ExportDeclaration: neither `export` nor `export default` takes a `using` or `await using` declaration (tsc TS1491, TS1495, TS1005)';
 const EMPTY_IF_BODY = 'TypeScript IfStatement: the consequence is never the empty statement, which ECMA-262 accepts there (tsc TS1313)';
 const ifBody = (text: string, declared: string, production = SINGLE_STATEMENT_BODY) => ({ text, form: ['if', { symbol: 'parenthesized_expression' }, { symbol: declared }], kind: 'if_statement', production });
 const labelled = (text: string, declared: string) => ({ text, form: [{ symbol: 'identifier' }, ':', { symbol: declared }], kind: 'labeled_statement', production: LABELLED_ITEM });
@@ -150,6 +151,11 @@ const WITH_BODY_WITNESSES = [{ text: 'with (o) const y = 1;\n', form: ['with', {
 const LABELLED_WITNESSES = [
 	labelled('L: using d = f();\n', 'using_declaration'),
 	labelled('L: var y = 1;\n', 'variable_declaration')
+] as const;
+const EXPORTED_USING_WITNESSES = [
+	{ text: 'export using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+	{ text: 'export await using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
 ] as const;
 const singleStatement = ($: Readonly<Record<string, SymbolRule<string>>>, name: string, ...refused: ReturnType<typeof match>[]) =>
 	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
@@ -709,9 +715,9 @@ export default grammar(enrich(base), wire({
 			'0/2/2': variant('clause_from'),
 			'0/3': field('terminator'),
 			1: variant('declaration'),
-			'1/2/0': { type: 'SYMBOL', name: 'declaration' },
+			'1/2/0': { type: 'SYMBOL', name: '_declaration_without_using' },
 			'1/2/1': variant('default_kw'),
-			'1/2/1/1/0': { type: 'SYMBOL', name: 'declaration' },
+			'1/2/1/1/0': { type: 'SYMBOL', name: '_declaration_without_using' },
 			'1/2/1/1/1': variant('value')
 		},
 
@@ -932,13 +938,18 @@ export default grammar(enrich(base), wire({
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 
 		export_statement: reauthored(
-			'rejects-valid-syntax',
 			[
-				{
-					text: "export type * from './x.ts';",
-					form: ['export', 'type', '*', 'from', { symbol: 'string' }, ';'],
-					kind: 'export_statement'
-				}
+				[
+					'rejects-valid-syntax',
+					[
+						{
+							text: "export type * from './x.ts';",
+							form: ['export', 'type', '*', 'from', { symbol: 'string' }, ';'],
+							kind: 'export_statement'
+						}
+					]
+				],
+				['accepts-invalid-syntax', EXPORTED_USING_WITNESSES]
 			],
 			($) =>
 				choice(
@@ -957,10 +968,10 @@ export default grammar(enrich(base), wire({
 							repeat(field('decorator', $.decorator)),
 							'export',
 							choice(
-								field('declaration', $.declaration),
+								field('declaration', $._declaration_without_using),
 								seq(
 									'default',
-									choice(field('declaration', $.declaration), seq(field('value', $.expression), $._semicolon))
+									choice(field('declaration', $._declaration_without_using), seq(field('value', $.expression), $._semicolon))
 								)
 							)
 						)

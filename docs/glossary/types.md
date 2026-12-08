@@ -1550,7 +1550,7 @@ Where a seam key of the join-seams derivation sits: `before` a rule position, or
 
 ### `packages/codegen/src/types/rule.ts::SymbolRule::copyOf`
 
-The copy a symbol rule refers to, when it is a copy.
+On a symbol naming a hidden copy, the kind the copy was made from: the copy's source, followed through any source that is itself a hidden copy (`copyBaseOf`). Link stamps it (`stampCopyRefs`); absent on a symbol naming any other kind.
 
 ### `packages/codegen/src/types/rule.ts::RuleBase::multiplicity`
 

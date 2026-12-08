@@ -3549,7 +3549,7 @@
       "required": true,
       "types": [
         {
-          "type": "declaration",
+          "type": "_declaration_without_using",
           "named": true
         },
         {
@@ -3568,7 +3568,7 @@
       "required": true,
       "types": [
         {
-          "type": "declaration",
+          "type": "_declaration_without_using",
           "named": true
         },
         {
