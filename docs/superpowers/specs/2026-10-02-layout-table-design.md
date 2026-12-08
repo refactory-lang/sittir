@@ -425,7 +425,7 @@ Lines differing from the original source, both sides counted:
 2. **The table is a faithful record.** A rule that breaks nothing, rendered through the table, equals the direct writer byte for byte on the same suites. This needs a test-only way to force the table. Prototype, at a width nothing reaches: validator counts identical, 21 of 21 byte fixtures, the four rebuilds identical.
 3. **Breaking never changes the parse.** The validators through the table at width 1 keep every count in all five grammars. Prototype: identical.
 4. **The five examples** render as tabled above.
-5. **Benchmark.** `sittir tool bench` and `check-perf` unchanged with the width unset; reported with it set. Prototype: writer plus 70 to 80%, a render call plus 6 to 7%.
+5. **Benchmark.** The paired runner's render rows (`renderMs`, `fixtureRenderMs`) and `check-perf` unchanged with the width unset; reported with it set. Prototype: writer plus 70 to 80%, a render call plus 6 to 7%.
 6. **Every site that admits a line break takes one.** One validator run per grammar with a line break forced at every admitting site at once keeps every count. It widens gate 3 from list seams to the whole fact, and it is how rust's three lexical exceptions were found. Prototype, with every site that takes a forced break on its own: 495 typescript sites, 303 python and 785 rust sites forced together, every count unchanged. The run costs one validator pass. It sees what the parser sees, so it cannot stand in for python's bracket rule.
 
 The table can be filled without changing output when the setting is off. It is not filled at all then.

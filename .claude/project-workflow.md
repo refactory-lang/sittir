@@ -35,7 +35,7 @@ Developer diagnostics live behind the unified `sittir` CLI (`@sittir/cli`). Pref
 - `inspect-type`, `inspect-refs`, `compare-overrides` — inspection tools
 - `walk`, `exercise` — round-trip exercise harnesses
 
-Timing tools (`bench`, `bench-storage`, `trivia-timing`, and `check-baseline --collect --metrics`) measure built code: run `pnpm build`, then `node packages/cli/dist/cli.js tool <tool> [flags]`. Under tsx (which forces esbuild's `keepNames`) or against a build older than its sources, they refuse to run.
+Timing tools (`paired-refs`, `trivia-timing`, and `check-baseline --collect --metrics`) measure built code: run `pnpm build`, then `node packages/cli/dist/cli.js tool <tool> [flags]`. Under tsx (which forces esbuild's `keepNames`) or against a build older than its sources, they refuse to run.
 
 Validator entry points live under `sittir validate` (not `tool`): `validate counts` — per-grammar validator pass/total (rrp / shallow / factory-rp + AST match); `validate history [n]` — objective before/after comparison of recorded runs; `validate probe-factory`; `validate trace-rt`.
 

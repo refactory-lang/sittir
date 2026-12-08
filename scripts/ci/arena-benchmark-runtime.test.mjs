@@ -64,3 +64,27 @@ test('restored outputs carry the time they were restored, so they are not older 
 		rmSync(directory, { recursive: true, force: true });
 	}
 });
+
+test('every restored output carries one restore time, so no package looks older than a dependency restored after it', () => {
+	const directory = mkdtempSync(join(tmpdir(), 'arena-bundle-test-'));
+	try {
+		const root = join(directory, 'source');
+		const output = join(directory, 'bundles');
+		const destination = join(directory, 'restored');
+		const stamp = { label: 'compiled' };
+		const packages = Array.from({ length: 24 }, (_, at) => `packages/p${String(at).padStart(2, '0')}`);
+		for (const path of packages) {
+			mkdirSync(join(root, path, 'dist'), { recursive: true });
+			writeFileSync(join(root, path, 'dist/index.d.ts'), 'export {};');
+			writeFileSync(join(root, path, 'tsconfig.build.tsbuildinfo'), '{}');
+		}
+		pack({ root, directory: output, label: 'compiled', paths: packages, stamp });
+		restore({ root: destination, directory: output, required: ['compiled'], stamp });
+		const times = new Set(
+			packages.flatMap((path) => ['dist', 'dist/index.d.ts', 'tsconfig.build.tsbuildinfo'].map((file) => statSync(join(destination, path, file)).mtimeMs))
+		);
+		assert.equal(times.size, 1);
+	} finally {
+		rmSync(directory, { recursive: true, force: true });
+	}
+});

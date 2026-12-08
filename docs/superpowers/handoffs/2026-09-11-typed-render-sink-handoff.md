@@ -47,7 +47,8 @@ render measurement at HEAD.
 
 ## Benchmark
 
-`BENCH_ITERATIONS=200 pnpm exec tsx packages/cli/src/cli.ts tool bench`,
+`BENCH_ITERATIONS=200 pnpm exec tsx packages/cli/src/cli.ts tool bench`
+(a tool since removed: its corpus-root and parity-fixture renders are now the paired runner's `renderMs` and `fixtureRenderMs` rows, `node packages/cli/dist/cli.js tool paired-refs before=<tree> after=<tree> --rows renderMs fixtureRenderMs`),
 three runs each, idle machine. "Before" = `2d8771e0b` (the last commit
 before the sink emitters landed — Task 2's predecessor), built in a
 temporary worktree (`git worktree add /tmp/sittir-bench-before 2d8771e0b`,
