@@ -1,3 +1,4 @@
+import { asciiJson } from '../util/generated-source.ts';
 import { SEPARATING_KINDS, TIGHT_KINDS, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
 import { isWhitespaceOnly, type Body, type BodyNode } from './render-body.ts';
 
@@ -146,7 +147,7 @@ function stepOf(node: BodyNode, template: BoundaryTemplate, prior: BodyNode | un
 	switch (node.kind) {
 		case 'text':
 			return text === '' || isWhitespaceOnly(text) || leadingRun(text) !== '' || text.trimEnd() !== text
-				? { step: 'unsupported', reason: `text ${JSON.stringify(node.text)}` }
+				? { step: 'unsupported', reason: `text ${asciiJson(node.text)}` }
 				: { step: 'token', text };
 		case 'slot':
 			return { step: 'slot', name: node.name };

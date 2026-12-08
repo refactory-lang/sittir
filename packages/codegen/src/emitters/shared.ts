@@ -1,3 +1,4 @@
+import { asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { SlotBearingCompound, StorageNode, AssembledAlias } from '../compiler/model/node-map.ts';
@@ -559,7 +560,7 @@ export function ownTextLeaf(node: AssembledNode | undefined): OwnTextLeaf | unde
 	};
 	const open = fixed(form.open);
 	const close = fixed(form.close);
-	const literal = (text: string): string => JSON.stringify(text).slice(1, -1).replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
+	const literal = (text: string): string => asciiJson(text).slice(1, -1).replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
 	return { slot, open, close, spelledType: `\`${literal(open)}\${string}${literal(close)}\`` };
 }
 
@@ -684,7 +685,7 @@ export function kindEnumTextEntries(
 						? kindDiscriminantExprForLiteral(text, kindEntries)
 						: hasCatalogEntry(kindEntries, resolved.kind)
 							? kindDiscriminantExpr(resolved.kind, nodeMap, kindEntries)
-							: `kindIdFromName(${JSON.stringify(resolved.kind)})`;
+							: `kindIdFromName(${asciiJson(resolved.kind)})`;
 			const keywordKind = rec !== undefined ? rec.kind : findKindEntryForLiteral(kindEntries, text)?.kind;
 			byText.push({
 				text,
@@ -767,12 +768,12 @@ export function spelledReadImports(nodeMap: NodeMap): readonly string[] {
 
 export function spelledReadExpr(slot: AssembledNonterminal, expr: string): string {
 	const spelled = spelledReadOf(slot);
-	return spelled === undefined ? expr : `spelledMember(${expr}, ${JSON.stringify(spelled.spellings)})`;
+	return spelled === undefined ? expr : `spelledMember(${expr}, ${asciiJson(spelled.spellings)})`;
 }
 
 export function spelledReadType(slot: AssembledNonterminal): string | undefined {
 	return spelledReadOf(slot)
-		?.members.map((member) => JSON.stringify(member))
+		?.members.map((member) => asciiJson(member))
 		.join(' | ');
 }
 
@@ -1053,7 +1054,7 @@ export function isIdentifierKey(key: string): boolean {
 }
 
 export function quoteKey(key: string): string {
-	return isIdentifierKey(key) ? key : JSON.stringify(key);
+	return isIdentifierKey(key) ? key : asciiJson(key);
 }
 
 export interface LooseRefusal {

@@ -60,17 +60,17 @@ function emitTriviaFacts(
 ): string[] {
 	const facts = [
 		"    kindName: (type: AnyUntypedNode['$type']) => (typeof type === 'number' ? KIND_NAMES.get(type) : type)",
-		`    kinds: new Set<string>(${JSON.stringify([...triviaKinds].sort(compareOrdinal))})`,
+		`    kinds: new Set<string>(${asciiJson([...triviaKinds].sort(compareOrdinal))})`,
 		'    innerKinds: INNER_SITES',
-		`    rebuildWrappers: new Set<number>(${JSON.stringify(rebuildWrappers)})`,
-		`    listKinds: new Set<number>(${JSON.stringify(listKinds)})`,
-		`    layout: new Set<number>(${JSON.stringify(layoutKinds)})`,
-		`    innerRegions: new Map<number, readonly string[]>(${JSON.stringify([...regions])})`,
-		`    namedUnits: new Set<number>(${JSON.stringify(namedUnits)})`,
+		`    rebuildWrappers: new Set<number>(${asciiJson(rebuildWrappers)})`,
+		`    listKinds: new Set<number>(${asciiJson(listKinds)})`,
+		`    layout: new Set<number>(${asciiJson(layoutKinds)})`,
+		`    innerRegions: new Map<number, readonly string[]>(${asciiJson([...regions])})`,
+		`    namedUnits: new Set<number>(${asciiJson(namedUnits)})`,
 		...(whitespace === undefined
 			? []
 			: [
-					`    whitespace: Object.freeze({ run: /${whitespace.run.source}/${whitespace.run.flags}, kindIdByText: Object.freeze(${JSON.stringify(Object.fromEntries(whitespace.kindIdByText))}) })`
+					`    whitespace: Object.freeze({ run: /${whitespace.run.source}/${whitespace.run.flags}, kindIdByText: Object.freeze(${asciiJson(Object.fromEntries(whitespace.kindIdByText))}) })`
 				])
 	];
 	return ['export const triviaFacts = Object.freeze({', facts.join(',\n'), '} satisfies TriviaFacts<TSKindId>);'];
@@ -113,7 +113,7 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 					: [slot.propertyName, number, keyword?.text, storageKey, keywordKind];
 			});
 			const claimed = rows.get(kindId);
-			if (claimed !== undefined && JSON.stringify(claimed) !== JSON.stringify(row)) {
+			if (claimed !== undefined && asciiJson(claimed) !== asciiJson(row)) {
 				throw new Error(`client-utils: kind id ${kindId} ('${node.kind}') has two slot tables`);
 			}
 			rows.set(kindId, row);
@@ -129,7 +129,7 @@ function emitStructure(structure: ReadonlyMap<number, StructureRow>): string[] {
 }
 
 function emitQuerySlots(rows: ReadonlyMap<number, readonly QuerySlotEntry[]>): string[] {
-	const entries = [...rows].map(([kindId, row]) => `    ${kindId}: [${row.map((entry) => `[${entry.map((part) => (part === undefined ? 'undefined' : JSON.stringify(part))).join(', ')}]`).join(', ')}]`);
+	const entries = [...rows].map(([kindId, row]) => `    ${kindId}: [${row.map((entry) => `[${entry.map((part) => (part === undefined ? 'undefined' : asciiJson(part))).join(', ')}]`).join(', ')}]`);
 	return ['export const querySlots: QuerySlots = Object.freeze({', entries.join(',\n'), '});'];
 }
 

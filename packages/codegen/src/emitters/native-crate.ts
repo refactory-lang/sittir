@@ -1,3 +1,4 @@
+import { asciiJson } from '../util/generated-source.ts';
 import { NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES, grammarDisplayName, nativeBinaryName, nativePlatformPackage, type GrammarName } from '../grammars.ts';
 import { NATIVE_PROFILE_FLAGS, type NativeProfile } from '../scripts/native-binary-freshness.ts';
 import { TRIVIA_NODE } from './render-module.ts';
@@ -9,7 +10,7 @@ export interface NativeCrateFile {
 	readonly contents: string;
 }
 
-const json = (value: unknown): string => `${JSON.stringify(value, null, '\t')}\n`;
+const json = (value: unknown): string => `${asciiJson(value, '\t')}\n`;
 
 const buildNative = (grammar: GrammarName, profile: NativeProfile): string =>
 	['tsx ../../../scripts/build-native.mts', grammar, ...NATIVE_PROFILE_FLAGS[profile]].join(' ');

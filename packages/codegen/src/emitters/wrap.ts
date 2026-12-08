@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { continuationTriviaKinds, depthTriviaKinds, emptyForms, layoutTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
@@ -251,7 +251,7 @@ function hoistedExpr(expr: string, hoist: Hoist | undefined, hop: (reader: Hoist
 function slotReadExpr(slot: SlotModel, config: SlotAccessorConfig): string {
 	const one = config.required ? config.elemType : `${config.elemType} | undefined`;
 	if (!storesNodes(config.storageInfo)) return blankForRead(config.blank, `this.${slot.storageKey}`);
-	const key = JSON.stringify(slot.storageKey);
+	const key = asciiJson(slot.storageKey);
 	if (slot.arity === 'many') return `hydrateSlots<${config.elemType}>(this, ${key}, tree)`;
 	return spelledReadExpr(config.source, `hydrateSlot<${one}>(this, ${key}, tree)`);
 }
@@ -259,7 +259,7 @@ function slotReadExpr(slot: SlotModel, config: SlotAccessorConfig): string {
 const SAFE_IDENT_KEY = /^_[A-Za-z_$][A-Za-z0-9_$]*$/;
 
 function dataAccessExpr(dataExpr: string, storageKey: string): string {
-	return SAFE_IDENT_KEY.test(storageKey) ? `${dataExpr}.${storageKey}` : `${dataExpr}[${JSON.stringify(storageKey)}]`;
+	return SAFE_IDENT_KEY.test(storageKey) ? `${dataExpr}.${storageKey}` : `${dataExpr}[${asciiJson(storageKey)}]`;
 }
 
 export function buildSeparatedListContentSlot(node: AssembledList): AssembledNonterminal {
@@ -414,7 +414,7 @@ function emitFieldCarryingWrap(node: AuthoredCompound | AssembledAlias<AuthoredC
 	const owner = plan.viewPlan?.owner;
 	const kindMembers = `O.${objectMembersOf(node.typeName)}`;
 	const view = plan.viewPlan !== undefined && owner !== undefined ? ownerViewParts(plan.viewPlan, dataAccessExpr('data', owner.storage), owner.accessor, 'wrap', `wrap${node.typeName}`, kindMembers) : undefined;
-	const groupRead = ({ stored, group }: GroupSeatHint): string => `hydrateSlot<T.${group} | undefined>(node, ${JSON.stringify(stored)}, tree)`;
+	const groupRead = ({ stored, group }: GroupSeatHint): string => `hydrateSlot<T.${group} | undefined>(node, ${asciiJson(stored)}, tree)`;
 	const members = nodeMemberParts({
 		members: kindMembers,
 		setters: { kind: node.kind, prefix: `wrap${node.typeName}`, entries: settersOf(node, nodeMap, kindEntries, plan), held: wrapHeld(node), readers: groupSeatReaders(plan, groupRead) },
@@ -457,7 +457,7 @@ function handleReadExpr({ slot, config }: AccessorSlot, places: RecordPlaces): s
 	if (slot.arity === 'many') return `viewSlots<${config.elemType}>(this, ${cellArgs(place, true)})`;
 	const args = cellArgs(place);
 	const spellings = spelledReadOf(config.source)?.spellings;
-	const tail = spellings === undefined ? '' : `, ${JSON.stringify(spellings)}`;
+	const tail = spellings === undefined ? '' : `, ${asciiJson(spellings)}`;
 	return `viewSlot<${one}>(this, ${args}${tail})`;
 }
 
@@ -530,9 +530,9 @@ function ownerListParts(view: ListViewPlan, owner: NonNullable<ListViewPlan['own
 		view,
 		prefix,
 		listReadLines(prefix, owner.accessor, view.elements, listWrapperOf(view, prefix)),
-		(key) => `listOption(listView.list, ${JSON.stringify(key)}, undefined)`,
+		(key) => `listOption(listView.list, ${asciiJson(key)}, undefined)`,
 		[
-			`  const listView = ownerView(childSlot(node, ${cellArgs(placeIn(places, owner.storage))}, _wrap), ${JSON.stringify(view.count)}, (list) => hydrate(list, tree));`,
+			`  const listView = ownerView(childSlot(node, ${cellArgs(placeIn(places, owner.storage))}, _wrap), ${asciiJson(view.count)}, (list) => hydrate(list, tree));`,
 			'  node.length = listView.length ?? 0;'
 		],
 		{
@@ -569,7 +569,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 	for (const { hint } of plan.groups) {
 		const args = cellArgs(placeIn(places, hint.stored));
 		for (const key of hint.keys) {
-			const fn = member(key.name, `return groupField(viewSlot<T.${hint.group} | undefined>(this, ${args}), ${JSON.stringify(key.field ?? key.name)})`);
+			const fn = member(key.name, `return groupField(viewSlot<T.${hint.group} | undefined>(this, ${args}), ${asciiJson(key.field ?? key.name)})`);
 			fields.push(`    ${key.name}: undefined as typeof ${fn} | undefined,`);
 			presence.push(`  node.${key.name} = recordPresent(node, ${args}) ? ${fn} : undefined;`);
 		}
@@ -631,14 +631,14 @@ function handleSharedLines(shared: HandleShared): string[] {
 		...(shared.inner ? trivia('inner') : []),
 		...[...shared.setters].sort().flatMap((name) => [
 			`function $with$${name}(this: Received<RecordPosition>, ...args: unknown[]): unknown {`,
-			`  return rowWith(receiverOf(this, ${JSON.stringify(`$with.${name}`)}), _wrap, ${JSON.stringify(name)}, args);`,
+			`  return rowWith(receiverOf(this, ${asciiJson(`$with.${name}`)}), _wrap, ${asciiJson(name)}, args);`,
 			'}'
 		])
 	];
 }
 
 function admittedSlot(kind: string, slot: string, value: string): string {
-	return `admitSlot(handle, ${JSON.stringify(kind)}, ${JSON.stringify(slot)}, ${value})`;
+	return `admitSlot(handle, ${asciiJson(kind)}, ${asciiJson(slot)}, ${value})`;
 }
 
 function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): SetterEntry[] {
@@ -665,7 +665,7 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 			return {
 				name: method,
 				params: `...v: ${restType}`,
-				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(node.kind, method, splicedEnvelopeAdmission(f, `restItems(${JSON.stringify(method)}, v)`, nodeMap, kindEntries, node.typeName))} }, tree)`
+				body: `${wrapFn}({ ...$edited(data), ${clearedKeys}${f.storageKey}: ${admittedSlot(node.kind, method, splicedEnvelopeAdmission(f, `restItems(${asciiJson(method)}, v)`, nodeMap, kindEntries, node.typeName))} }, tree)`
 			};
 		}
 		const setterValueType = `NonNullable<T.${node.typeName}['${f.storageKey}']>${admitted}${hasBlankArm(f) ? ' | null' : ''}`;
@@ -673,10 +673,10 @@ function inlineSetters(node: AuthoredCompound | AssembledList | AssembledAlias<A
 		const branchDefaults = joinsBranch
 			? nodeStorage.slots
 					.filter((option) => branch!.options.includes(option.propertyName) && option.optionDefaultArm !== undefined)
-					.map((option) => `, ${option.storageKey}: data.${option.storageKey} ?? ${JSON.stringify(option.optionDefaultArm)}`)
+					.map((option) => `, ${option.storageKey}: data.${option.storageKey} ?? ${asciiJson(option.optionDefaultArm)}`)
 					.join('')
 			: '';
-		const input = branch?.options.includes(method) === true && f.optionDefaultArm !== undefined ? `(v ?? ${JSON.stringify(f.optionDefaultArm)})` : 'v';
+		const input = branch?.options.includes(method) === true && f.optionDefaultArm !== undefined ? `(v ?? ${asciiJson(f.optionDefaultArm)})` : 'v';
 		const setOf = (cleared: string): string =>
 			`${wrapFn}({ ...$edited(data), ${cleared}${f.storageKey}: ${admittedSlot(node.kind, method, splicedEnvelopeAdmission(f, blankFromInput(hasBlankArm(f), input), nodeMap, kindEntries, node.typeName))}${branchDefaults} }, tree)`;
 		const set = setOf('');
@@ -697,7 +697,7 @@ function listOptionSetters(node: AssembledList | AssembledAlias<AssembledList>, 
 	const surface = separatedListSurface(node, nodeMap, kindEntries);
 	return listOptionKeys(surface).map((key) => ({
 		name: key,
-		params: `v: NonNullable<(${surface.optionsType})[${JSON.stringify(key)}]>`,
+		params: `v: NonNullable<(${surface.optionsType})[${asciiJson(key)}]>`,
 		body: `wrap${node.typeName}({ ...$edited(data), _${key}: v }, tree)`
 	}));
 }

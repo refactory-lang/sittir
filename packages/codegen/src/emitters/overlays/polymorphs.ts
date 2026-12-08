@@ -1,3 +1,4 @@
+import { asciiJson } from '../../util/generated-source.ts';
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
 import type { PortableMountCall } from '@sittir/types';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
@@ -437,7 +438,7 @@ function seatedDeclarationOf(
 			nodeMap,
 			node.kind,
 			name,
-			functionTypeOf(refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...(branch === undefined ? {} : { branch: branch.needed.map((name) => JSON.stringify(name)).join(' | ') }) }), returnType),
+			functionTypeOf(refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...(branch === undefined ? {} : { branch: branch.needed.map((name) => asciiJson(name)).join(' | ') }) }), returnType),
 			expr
 		);
 }
@@ -488,7 +489,7 @@ export function seatedRowsOf(
 	const seatedType = (base: string, surface: 'strict' | 'loose'): string =>
 		gatedListsOf(wireSet, wires).reduce(
 			(type, gated) =>
-				`GatedList<${type}, '${gated.facet}', ${gated.opens[surface].map((text) => JSON.stringify(text)).join(' | ')}, '${gated.list}', ${gated.opened.join(' | ')}>`,
+				`GatedList<${type}, '${gated.facet}', ${gated.opens[surface].map((text) => asciiJson(text)).join(' | ')}, '${gated.list}', ${gated.opened.join(' | ')}>`,
 			seats.reduce(
 				(type, seat) =>
 					seat.typeFor!(
@@ -714,7 +715,7 @@ function shape(
 				paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & ArgsOf<${c}>[0]`, p, loose)
 			};
 		}
-		const keyTests = mergeKeys.map((key) => `key === ${JSON.stringify(key)}`).join(' || ');
+		const keyTests = mergeKeys.map((key) => `key === ${asciiJson(key)}`).join(' || ');
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
@@ -791,7 +792,7 @@ function flattenShape(
 			typeFor
 		};
 	}
-	const keyTests = keys.map(({ key }) => `key === ${JSON.stringify(key)}`).join(' || ');
+	const keyTests = keys.map(({ key }) => `key === ${asciiJson(key)}`).join(' || ');
 	const renames = Object.fromEntries(keys.filter(({ key, field }) => key !== field).map(({ key, field }) => [field, key]));
 	const renamed = Object.keys(renames).length > 0;
 	const outerKey = (field: string): string => renames[field] ?? field;
@@ -799,16 +800,16 @@ function flattenShape(
 		directKey !== undefined
 			? `{ ${outerKey(directKey)}: ${c} }`
 			: renamed
-				? `RenameKeys<${c}, ${JSON.stringify(renames)}>`
+				? `RenameKeys<${c}, ${asciiJson(renames)}>`
 				: c;
 	const fieldOf = renamed
-		? `(${JSON.stringify(Object.fromEntries(keys.map(({ key, field }) => [key, field])))} as Record<string, string>)[key]!`
+		? `(${asciiJson(Object.fromEntries(keys.map(({ key, field }) => [key, field])))} as Record<string, string>)[key]!`
 		: 'key';
 	const flattened = (p: string, c: string, config: string): string => {
 		const groupKeys = `OmitEach<NonNullable<${groupConfig(config)}>, '$type'>`;
 		return `WithoutGroup<${p}, ${groupKeys}> | (OmitEach<NonNullable<${p}>, '${k}'> & { readonly ${k}?: never } & (${groupConfig(`${c}[0]`)} | NoneOf<${groupKeys}>))`;
 	};
-	const buildGroup = directKey === undefined ? `${CALL_C}(inner)` : `${CALL_C}(inner[${JSON.stringify(directKey)}])`;
+	const buildGroup = directKey === undefined ? `${CALL_C}(inner)` : `${CALL_C}(inner[${asciiJson(directKey)}])`;
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
@@ -834,12 +835,12 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 	const keyOf = Object.fromEntries(keys.map(({ key, field }) => [key, field]));
 	const groupOf = (config: string): string => (directKey === undefined ? config : `{ ${keys.find(({ field }) => field === directKey)?.key ?? directKey}${optional ? '?' : ''}: ${config} }`);
 	const childOptions = preferred === undefined ? '' : `, { ${preferred}: (options as { readonly ${preferred}?: unknown } | undefined)?.${preferred} }`;
-	const buildGroup = directKey === undefined ? `${CALL_C}(inner${childOptions})` : `${CALL_C}(inner[${JSON.stringify(directKey)}]${childOptions})`;
+	const buildGroup = directKey === undefined ? `${CALL_C}(inner${childOptions})` : `${CALL_C}(inner[${asciiJson(directKey)}]${childOptions})`;
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
-			`		const keys: Record<string, string> = ${JSON.stringify(keyOf)};`,
+			`		const keys: Record<string, string> = ${asciiJson(keyOf)};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
 			`		for (const [key, value] of Object.entries(_o(config ?? {}))) {`,
@@ -859,7 +860,7 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 const PFS = 'PF extends (...args: never[]) => unknown';
 
 function configTest(keys: readonly string[]): string {
-	return `(e: unknown): boolean => isGroupConfig(e, ${JSON.stringify(keys)})`;
+	return `(e: unknown): boolean => isGroupConfig(e, ${asciiJson(keys)})`;
 }
 
 function elementsShape(
@@ -890,7 +891,7 @@ function elementsShape(
 			`	const isConfig = ${configTest(groupKeys)};`,
 			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
-			`		const seat = _o(config)[${JSON.stringify(k)}];`,
+			`		const seat = _o(config)[${asciiJson(k)}];`,
 			`		if (!Array.isArray(seat)) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: seat.map((e) => (isConfig(e) ? ${CALL_C}(e) : e)) }`)};`,
 			`	};`,
@@ -908,7 +909,7 @@ function tupleShape(k: string, m: string): SeatShape {
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
 			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
-			`		const seat = _o(config)[${JSON.stringify(k)}];`,
+			`		const seat = _o(config)[${asciiJson(k)}];`,
 			`		if (!Array.isArray(seat)) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: ${CALL_C}(...seat) }`)};`,
 			`	};`,

@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { PORTABLE_SURFACE_FILE, PORTABLE_TABLE_FILE, grammarNodeTypeName, grammarTypePrefix, languageApiName, moduleSpecifier } from '../grammars.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { spelledTriviaTable } from './surface/trivia.ts';
@@ -50,7 +50,7 @@ function triviaHook(config: EmitEngineConfig): string {
 					`spelled: Object.freeze([${config.spelledTrivia
 						.map(
 							(form) =>
-								`{ open: ${JSON.stringify(form.open)}, close: ${JSON.stringify(form.close)}, build: (text: string) => ${
+								`{ open: ${asciiJson(form.open)}, close: ${asciiJson(form.close)}, build: (text: string) => ${
 									form.spelledType === undefined ? `${form.builder}(text)` : `${form.builder}(text as ${form.spelledType}, false)`
 								} }`
 						)

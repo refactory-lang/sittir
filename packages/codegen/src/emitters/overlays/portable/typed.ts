@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../../../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
 import { type ModelNode, type ModelSlot } from '../../../bindings/facts.ts';
 import { tsname } from '../../../bindings/names.ts';
 import { textValued } from '../../../bindings/vocabulary.ts';
@@ -53,7 +53,7 @@ export interface PortableTypedOutput {
 export const PORTABLE_TYPED_FILE = 'portable.typed.ts';
 export const PORTABLE_TYPED_TSCONFIG = 'tsconfig.portable.json';
 
-export const portableTsconfigText = `${JSON.stringify({ extends: '../../../tsconfig.json', compilerOptions: { noEmit: true, types: ['node'] }, include: [PORTABLE_TYPED_FILE, `../${PORTABLE_TYPE_TESTS}`] }, null, '\t')}\n`;
+export const portableTsconfigText = `${asciiJson({ extends: '../../../tsconfig.json', compilerOptions: { noEmit: true, types: ['node'] }, include: [PORTABLE_TYPED_FILE, `../${PORTABLE_TYPE_TESTS}`] }, '\t')}\n`;
 
 const VOCABULARY_INDEX = '../../types/src/vocabulary/index.ts';
 

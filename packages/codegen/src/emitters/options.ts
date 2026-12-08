@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { snakeToCamel } from '../compiler/model/node-map.ts';
@@ -282,9 +282,9 @@ export function renderOptionsModule(inputs: OptionsModuleInputs = {}): string {
 		L.push('export type { WhitespaceKindId, LayoutKindId };', '');
 	}
 	const indentChars = inputs.indentChars ?? [];
-	L.push(`export type IndentChar = ${indentChars.length === 0 ? 'never' : indentChars.map((c) => JSON.stringify(c)).join(' | ')};`, '');
+	L.push(`export type IndentChar = ${indentChars.length === 0 ? 'never' : indentChars.map((c) => asciiJson(c)).join(' | ')};`, '');
 	const arms = inputs.newlineArms ?? [];
-	L.push(`export type LineEnding = ${arms.length === 0 ? 'never' : arms.map((arm) => JSON.stringify(arm)).join(' | ')};`, '');
+	L.push(`export type LineEnding = ${arms.length === 0 ? 'never' : arms.map((arm) => asciiJson(arm)).join(' | ')};`, '');
 	L.push('/// The virtual kinds the grammar declares beside its node kinds, by the sites bound to them.');
 	L.push('export interface LabelOptions {');
 	for (const l of labels) L.push(`\treadonly ${l.key}?: ${l.hint};`);

@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../../../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
 import { byCodepoint, compositionOf, lineageOf, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { PORTABLE_MAP_FILE, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier, type GrammarName } from '../../../grammars.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
@@ -211,7 +211,7 @@ export const mapFactsOf = ({ table }: PortableTypedInput): MapFacts =>
 		.flatMap((path) => {
 			const facts = new Map<string, Map<string, readonly string[]>>();
 			for (const fact of table.paths[path]!.arms.flatMap((arm) => arm.facts ?? []))
-				for (const { text } of fact.spellings) (facts.get(fact.name) ?? facts.set(fact.name, new Map()).get(fact.name)!).set(JSON.stringify(text), text);
+				for (const { text } of fact.spellings) (facts.get(fact.name) ?? facts.set(fact.name, new Map()).get(fact.name)!).set(asciiJson(text), text);
 			return facts.size === 0 ? [] : [[path, [...facts].sort(([a], [b]) => byCodepoint(a, b)).map(([fact, texts]) => [fact, [...texts.values()]] as const)] as const];
 		});
 

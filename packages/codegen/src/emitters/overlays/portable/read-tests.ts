@@ -1,3 +1,4 @@
+import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition, PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
@@ -56,7 +57,7 @@ function stepsOf(entry: ReadEntry, site: CaptureSite, model: SlotModel, subjectO
 		if (holder === undefined || holder === WILDCARD) return 'its capture sits under a wildcard';
 		const held = heldSteps(model, holder, selector);
 		const subjects = held?.map((step) => subjectOf(step.holder, step.slot.name));
-		if (held === undefined || subjects === undefined || subjects.some((subject) => subject === undefined)) return `no slot of ${holder} holds ${JSON.stringify(selector)}`;
+		if (held === undefined || subjects === undefined || subjects.some((subject) => subject === undefined)) return `no slot of ${holder} holds ${asciiJson(selector)}`;
 		const anchor = slotAnchor(model, held.at(-1)!.holder, selector);
 		steps.push(...subjects.map((subject, i) => (anchor === null || i < subjects.length - 1 ? subject! : { ...subject!, anchor })));
 		holder = selector.kind ?? undefined;
@@ -130,7 +131,7 @@ export function keywordTestOf(owner: string, slot: string, text: string, subject
 	if (subject === undefined) return `no number for ${owner}'s slot ${slot}`;
 	const keyword = presenceOf(owner, slot);
 	if (keyword === undefined) return { op: 'eq', text, ...subject };
-	if (text !== keyword) return `${JSON.stringify(text)} in ${owner}'s ${slot}, a boolean slot that holds only the keyword '${keyword}'`;
+	if (text !== keyword) return `${asciiJson(text)} in ${owner}'s ${slot}, a boolean slot that holds only the keyword '${keyword}'`;
 	return { op: 'present', ...subject };
 }
 
@@ -172,7 +173,7 @@ export function readTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSu
 	const conditions = [...pins, ...absent, ...separated, ...predicates.map((p) => (typeof p === 'string' ? p : conditionOf(entry, p, model, subjectOf, typeOf)))];
 	const refused = conditions.filter((c) => typeof c === 'string');
 	if (refused.length > 0) throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `cannot test ${entry.kind} as ${entry.vocab}: ${refused.join('; ')}`, details: { vocab: entry.vocab } });
-	const unique = new Map((conditions as PortableCondition[]).map((condition) => [JSON.stringify(condition), condition]));
+	const unique = new Map((conditions as PortableCondition[]).map((condition) => [asciiJson(condition), condition]));
 	return [...unique.values()];
 }
 
@@ -204,7 +205,7 @@ export function ownTextClaimsOf(
 
 export type PortableFactRecord = Omit<PortableFact, 'container'> & { readonly container: string };
 
-const sameJson = (values: readonly unknown[]): boolean => values.every((value) => JSON.stringify(value) === JSON.stringify(values[0]));
+const sameJson = (values: readonly unknown[]): boolean => values.every((value) => asciiJson(value) === asciiJson(values[0]));
 
 function enteredSlot(condition: PortableCondition): SlotSubject | undefined {
 	const step = condition.via[1];

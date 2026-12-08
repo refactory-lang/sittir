@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../../../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,
@@ -225,7 +225,7 @@ function undecidedShape(slots: readonly PortableSlotRoute[], a: readonly number[
 	};
 	const shape = settle([...names(a)].filter((name) => names(b).has(name) && overlaps(name)));
 	if (shape.length === 0) return undefined;
-	const key = (slot: PortableSlotRoute): string => JSON.stringify(slot.steps);
+	const key = (slot: PortableSlotRoute): string => asciiJson(slot.steps);
 	const differs = shape.some((name) => {
 		const left = new Set(routesIn(a, name).map(key));
 		const right = routesIn(b, name).map(key);
@@ -784,7 +784,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const owners = ownersOf(slots);
 		const covers = (i: number, j: number): boolean =>
 			slots[i]!.name === slots[j]!.name &&
-			JSON.stringify(slots[i]!.requires ?? []) === JSON.stringify(slots[j]!.requires ?? []) &&
+			asciiJson(slots[i]!.requires ?? []) === asciiJson(slots[j]!.requires ?? []) &&
 			[...shapesOf(slots[j]!)].every((shape) => shapesOf(slots[i]!).has(shape)) &&
 			throughDefaultForm(fills[i]!.site.path, fills[j]!.site.path);
 		const beaten = (owner: readonly number[]): boolean =>
@@ -883,7 +883,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const entries = routes.readEntries.get(kind) ?? [];
 		const own = entries.filter((other) => other.vocab === entry.vocab).map((other) => formOf(kind, other));
 		const below = entries.filter((other) => other.vocab.startsWith(`${entry.vocab}.`)).flatMap((other) => formOf(kind, other) ?? []);
-		const untested = (other: ReadEntry): ReadEntry => ({ ...other, children: other.children.filter((child) => !entry.children.some((mine) => JSON.stringify(mine) === JSON.stringify(child))) });
+		const untested = (other: ReadEntry): ReadEntry => ({ ...other, children: other.children.filter((child) => !entry.children.some((mine) => asciiJson(mine) === asciiJson(child))) });
 		const beside = entries
 			.filter((other) => other.vocab !== entry.vocab && !other.vocab.startsWith(`${entry.vocab}.`) && portablePathHasFacts(entry.vocab, other.vocab))
 			.flatMap((other) => formOf(kind, untested(other)) ?? []);
@@ -968,13 +968,13 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		if (!isDelimiterToken(token)) return undefined;
 		const input = token.slots.find((slot) => slot.delimiterRole === 'input');
 		const preferred = token.slots.find((slot) => slot.delimiterRole === 'preferred');
-		const openerSlots = JSON.stringify(subjectOf(node.kind, open)?.slots);
+		const openerSlots = asciiJson(subjectOf(node.kind, open)?.slots);
 		const readsOpener = (plan: QueryPlan<QuerySubject>): boolean => {
 			switch (plan.op) {
 				case 'eq':
 				case 'match':
 				case 'present':
-					return 'slots' in plan && JSON.stringify(plan.slots) === openerSlots;
+					return 'slots' in plan && asciiJson(plan.slots) === openerSlots;
 				case 'not':
 					return readsOpener(plan.of);
 				case 'and':
@@ -1060,7 +1060,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 			const [value, ...more] = predicate.arguments;
 			if (predicate.operator !== 'eq' || value === undefined || more.length > 0 || !('text' in value)) return [];
 			const path = held(kind, predicate.subject ?? { up: 0, down: [] });
-			return path === undefined ? [] : [JSON.stringify(path)];
+			return path === undefined ? [] : [asciiJson(path)];
 		});
 		const claimed = [
 			...delimiterPresets(kind, entry),
@@ -1074,7 +1074,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				if (path === undefined) return [];
 				if ('text' in child) return placedText(path, child.text) ?? [];
 				if ('kinds' in child) {
-					if (spelledPaths.includes(JSON.stringify(path))) return [];
+					if (spelledPaths.includes(asciiJson(path))) return [];
 					const filler = fillingSlot(guaranteed, routed, path);
 					if (filler !== undefined) return (tested.add(filler), []);
 					if (forms > 1 && builtThrough(guaranteed, routed, path)) return [];
@@ -1449,7 +1449,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 				const test = literal(arm);
 				return test === undefined ? [] : [[arm, test] as const];
 			});
-			if (fixed.length === 0 || new Set(fixed.map(([, test]) => JSON.stringify(test))).size < fixed.length) return undefined;
+			if (fixed.length === 0 || new Set(fixed.map(([, test]) => asciiJson(test))).size < fixed.length) return undefined;
 			const rest = group.filter((arm) => literal(arm) === undefined);
 			return [...fixed.map(([arm, test]): Part => [test, [arm]]), ...(rest.length === 0 ? [] : [[undefined, rest] as Part])];
 		};
@@ -1800,7 +1800,7 @@ export function emitPortableBuild(input: PortableBuildInput): PortableBuildOutpu
 			'',
 			"import type { PortableBuildTable } from '@sittir/types';",
 			'',
-			`export const build: PortableBuildTable = ${JSON.stringify(table, null, '\t')};`,
+			`export const build: PortableBuildTable = ${asciiJson(table, '\t')};`,
 			''
 		].join('\n'),
 		diagnostics,

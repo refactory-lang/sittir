@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { PORTABLE_SURFACE_FILE, languageApiName, moduleSpecifier } from '../grammars.ts';
 
@@ -35,7 +35,7 @@ export function emitDescriptor(config: EmitIndexConfig): string {
 		`export type Engine<M extends ApiSurface = 'default'> = EngineOf<${api}, M>;`,
 		'',
 		`export const name = '${config.grammar}';`,
-		`export const fileTypes: readonly string[] = Object.freeze(${JSON.stringify(config.nodeMap.fileTypes)});`,
+		`export const fileTypes: readonly string[] = Object.freeze(${asciiJson(config.nodeMap.fileTypes)});`,
 		...(config.portable === true
 			? [
 					'export const kinds: typeof TSKindId & { readonly portable: PortableKinds } = Object.freeze({ ...TSKindId, portable: portable.kinds as PortableKinds });',

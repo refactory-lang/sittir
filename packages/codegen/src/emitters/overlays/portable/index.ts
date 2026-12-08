@@ -1,3 +1,4 @@
+import { asciiJson } from '../../../util/generated-source.ts';
 import { resolveRoutes, valueTokensOf, type GrammarInput, type ReadEntry } from '../../../bindings/routes.ts';
 import { byCodepoint, compositionOf, declaredFlags, textKind } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
@@ -55,7 +56,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 		if (plans.size === 0) continue;
 		const id = kindIdOf(kind);
 		const claimed = flags.get(id);
-		if (claimed !== undefined && JSON.stringify([...claimed]) !== JSON.stringify([...plans])) throw new Error(`portable: kind id ${id} ('${kind}') has two flag tables`);
+		if (claimed !== undefined && asciiJson([...claimed]) !== asciiJson([...plans])) throw new Error(`portable: kind id ${id} ('${kind}') has two flag tables`);
 		flags.set(id, plans);
 		plansByKind.set(kind, plans);
 		const node = nodeMap.nodes.get(kind);

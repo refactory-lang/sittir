@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 
@@ -27,7 +27,7 @@ export function emitConsts(config: EmitConstsConfig): string {
 function emitInnerKinds(lines: string[], nodeMap: NodeMap): void {
 	const kinds = [...innerKinds(nodeMap)].sort(compareOrdinal);
 	lines.push('/** The kinds whose template renders an inner side, where an empty node of the kind holds its trivia. */');
-	lines.push(`export const INNER_SITES: ReadonlySet<string> = new Set<string>(${JSON.stringify(kinds)});`);
+	lines.push(`export const INNER_SITES: ReadonlySet<string> = new Set<string>(${asciiJson(kinds)});`);
 	lines.push('');
 }
 
@@ -39,7 +39,7 @@ function emitTokenInteriors(lines: string[], nodeMap: NodeMap): void {
 	lines.push('/** Slot structure of every token whose lexed text carries literal affixes, flags or enums around its content. */');
 	lines.push('export const TOKEN_INTERIORS = {');
 	for (const [kind, interior] of [...interiors].sort(([a], [b]) => compareOrdinal(a, b))) {
-		lines.push(`  ${JSON.stringify(kind)}: ${JSON.stringify({ regex: interior.regex, slots: interior.slots })},`);
+		lines.push(`  ${asciiJson(kind)}: ${asciiJson({ regex: interior.regex, slots: interior.slots })},`);
 	}
 	lines.push("} as const satisfies { readonly [kind: string]: TokenInterior };");
 	lines.push('');
@@ -58,7 +58,7 @@ function emitBitflagConstEnums(lines: string[], nodeMap: NodeMap): void {
 	if (bindings.length === 0) return;
 	bindings.sort((a, b) => compareOrdinal(a.constName, b.constName));
 
-	lines.push('// Bitflag enums — ordered-unique literal sets per bitflag field');
+	lines.push('// Bitflag enums: ordered-unique literal sets per bitflag field');
 	const seen = new Set<string>();
 	for (const b of bindings) {
 		if (seen.has(b.constName)) continue;

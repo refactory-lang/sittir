@@ -1,3 +1,4 @@
+import { asciiJson } from '../../util/generated-source.ts';
 
 export const BUILDER_SURFACES = ['loose', 'strict'] as const;
 export type BuilderSurface = (typeof BUILDER_SURFACES)[number];
@@ -79,7 +80,7 @@ export function memberAt(locals: ReadonlyMap<string, Ref>, ref: Ref, steps: read
 }
 
 function propertyKey(key: string): string {
-	return /^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key);
+	return /^[A-Za-z_$][\w$]*$/.test(key) ? key : asciiJson(key);
 }
 
 export function objectOf(members: readonly Member[]): Ref {

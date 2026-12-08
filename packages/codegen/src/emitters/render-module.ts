@@ -1,3 +1,4 @@
+import { rustStringLiteral } from '../util/string-literal.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { shownFolds, decidedKindOf, type DecidedKinds } from './kind-id-rust.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
@@ -133,7 +134,6 @@ import {
 	mentions,
 	printRustBody,
 	references,
-	rustStringLiteral,
 	isWhitespaceOnly,
 	joinArmConst,
 	templateOf,
@@ -828,7 +828,7 @@ function separatorTextFn(
 	for (const { name, text } of candidates) {
 		const id = kindIdByKind.get(name);
 		if (id === undefined) continue;
-		arms.push(`KindId(${id}) => ${JSON.stringify(text)}`);
+		arms.push(`KindId(${id}) => ${rustStringLiteral(text)}`);
 	}
 	if (arms.length === 0) return undefined;
 	return `|kind| match kind { ${[...arms, `_ => ${fallbackSeparator}`].join(', ')} }`;
@@ -846,7 +846,7 @@ function buildTypedTemplateBody(
 	joins: JoinFacts
 ): string[] {
 	const lines: string[] = [];
-	const sepLiteral = JSON.stringify(separator);
+	const sepLiteral = rustStringLiteral(separator);
 
 	const shapeByName = new Map<string, NodeSlotShape>();
 	const slotByName = new Map<string, AssembledNonterminal>();
@@ -886,7 +886,7 @@ function buildTypedTemplateBody(
 		}
 		if (f.view === 'list' || f.multiple) {
 			const items = f.hasNodeField ? `node.${rIdent}()` : 'NO_ITEMS';
-			const fieldSepLiteral = f.separator !== undefined ? JSON.stringify(f.separator) : sepLiteral;
+			const fieldSepLiteral = f.separator !== undefined ? rustStringLiteral(f.separator) : sepLiteral;
 			const nodeStorage = storageNodeOf(node);
 			const separatedList = nodeStorage instanceof AssembledList ? nodeStorage : undefined;
 			const leadingExpr =
@@ -906,12 +906,12 @@ function buildTypedTemplateBody(
 				: trailingOption;
 			const separatorSite = separatedList === undefined ? undefined : separatorSiteOf(plan, separatedList);
 			const fallback =
-				separatorSite?.defaultText === undefined ? fieldSepLiteral : JSON.stringify(separatorSite.defaultText);
+				separatorSite?.defaultText === undefined ? fieldSepLiteral : rustStringLiteral(separatorSite.defaultText);
 			const separatorText =
 				separatedList?.separatorRule !== undefined
 					? separatorTextFn(separatorCandidateTexts(separatedList, nodeMap), fallback, kindIdByKind)
 					: undefined;
-			const wireKey = JSON.stringify(slotWireKey(f.storageName));
+			const wireKey = rustStringLiteral(slotWireKey(f.storageName));
 			const spacing = spacingFieldExprs(plan, node, f.name);
 			const spaced = (site: string | undefined): string =>
 				site === undefined ? 'KindId::BLANK' : `${site}.unwrap_or(KindId::BLANK)`;
@@ -3092,7 +3092,7 @@ function separatorSiteOf(plan: RenderPlan, node: AssembledNode): SpacingSite | u
 function slotGapFills(node: AssembledNode): string[] {
 	const slotModel = renderSlotModelOf(node);
 	return [...slotModel.named, ...slotModel.unnamed].filter(isMultiple).map((field) => {
-		const slot = `${PREPARE_MOD}::LayoutTarget::slot(&parts.layout, overlay, ${JSON.stringify(slotWireKey(field.storageName))})`;
+		const slot = `${PREPARE_MOD}::LayoutTarget::slot(&parts.layout, overlay, ${rustStringLiteral(slotWireKey(field.storageName))})`;
 		return `    { let slot = ${slot}; ${PREPARE_MOD}::SlotTarget::fill_gaps(&mut parts.${rustFieldIdent(field.storageName)}, overlay, slot.as_deref()); }`;
 	});
 }
@@ -3495,7 +3495,7 @@ function prepareStructImpl(
 		}
 		const sep = nodeStorage instanceof AssembledList ? separatorSiteOf(plan, nodeStorage) : undefined;
 		if (sep !== undefined && nodeStorage instanceof AssembledList) {
-			const key = JSON.stringify(listItemWireKey(nodeStorage));
+			const key = rustStringLiteral(listItemWireKey(nodeStorage));
 			body.push(
 				`    if let Some(kind) = ${PREPARE_MOD}::LayoutTarget::slot(&parts.layout, overlay, ${key}).and_then(|slot| slot.separator).and_then(${structName}::separator_kind_of) {`,
 				`        ${PREPARE_MOD}::Setting::fill(&mut parts.separator_kind, overlay, kind);`,
@@ -3838,7 +3838,7 @@ function renderNodeDataStruct(
 }
 
 function rustStr(text: string): string {
-	return JSON.stringify(text);
+	return rustStringLiteral(text);
 }
 
 function rustChar(text: string | undefined): string {
@@ -4201,7 +4201,7 @@ function slotWireKey(storageName: string): string {
 }
 
 function wireKeyAttr(key: string): string {
-	return `    #[wire(key = ${JSON.stringify(key)})]`;
+	return `    #[wire(key = ${rustStringLiteral(key)})]`;
 }
 
 function spaceAttr(
@@ -4806,13 +4806,13 @@ function renderEnumType(node: AssembledEnum, kindEntries: readonly KindEnumEntry
 	);
 	if (seamPairs.size === 0) {
 		lines.push(`        w.text(match self {`);
-		for (const v of values) lines.push(`            Self::${literalToVariantName(v)} => ${JSON.stringify(v)},`);
+		for (const v of values) lines.push(`            Self::${literalToVariantName(v)} => ${rustStringLiteral(v)},`);
 		lines.push(`        })`);
 	} else {
 		lines.push(`        match self {`);
 		for (const v of values) {
 			const pair = seamPairs.get(v);
-			const text = `w.text(${JSON.stringify(v)})`;
+			const text = `w.text(${rustStringLiteral(v)})`;
 			lines.push(
 				pair === undefined
 					? `            Self::${literalToVariantName(v)} => ${text},`

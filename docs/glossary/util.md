@@ -265,7 +265,7 @@ Writes `text` to `path`, creating its directory. The text goes to a scratch file
 
 ### `packages/codegen/src/util/string-literal.ts::rustStringLiteral`
 
-A string as a Rust string literal: quoted, with backslash, double quote and control characters escaped. A control character with no short escape becomes a `\u{...}` escape.
+A string as a Rust string literal: quoted, with backslash, double quote and control characters escaped. A control character with no short escape, and every character past ASCII, becomes a `\u{...}` escape, so the literal is ASCII and holds the same text. Every emitter of a Rust string literal writes it here.
 
 ### `packages/codegen/src/util/generated-source.ts::GENERATED_HEADER_TEXT`
 

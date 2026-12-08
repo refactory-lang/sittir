@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { isBlankVariantName } from '../dsl/primitives/variant.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -176,8 +176,8 @@ export function emitIs(config: EmitIsConfig): string {
 		const child = route.forms === undefined ? kindTest(route.child.kind) : guardTree(route.child.kind, route.forms);
 		seatsRead = true;
 		const stored = storedSeatKey(kind, route.seat);
-		const tail = stored === undefined ? (chainWrappers.has(kind) ? ', true' : '') : `, ${chainWrappers.has(kind)}, ${JSON.stringify(stored)}`;
-		return `${route.name}: _at(${kindTest(kind)}, ${JSON.stringify(route.seat)}, ${child}${tail})`;
+		const tail = stored === undefined ? (chainWrappers.has(kind) ? ', true' : '') : `, ${chainWrappers.has(kind)}, ${asciiJson(stored)}`;
+		return `${route.name}: _at(${kindTest(kind)}, ${asciiJson(route.seat)}, ${child}${tail})`;
 	};
 	const formGuardNames = new Set<string>();
 	const formGuard = (kind: string): string => {

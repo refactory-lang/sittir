@@ -1,4 +1,4 @@
-import { GENERATED_HEADER_TEXT } from '../../../../util/generated-source.ts';
+import { GENERATED_HEADER_TEXT, asciiJson } from '../../../../util/generated-source.ts';
 import { loadPinnedBuild } from '../../../../bootstrap/pinned.ts';
 import { readPin } from '../../../../bootstrap/bootstrap.ts';
 import type {
@@ -404,7 +404,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const givenText = (path: string, value: Primary): Expression => (textInputs.has(path) ? ternary(typeIs(value, 'string'), value, dot(value, '$value')) : dot(value, '$value'));
 	const statedValue = (path: string, value: Primary, name: string): Primary => (name === '$value' && textInputs.has(path) ? paren(givenText(path, value)) : dot(value, name));
 	const spelledBy = (path: string, arm: PortableBuildArm, value: Primary): Operand | undefined => {
-		const routes = builtSlotsOf(arm).filter((route, i, all) => all.findIndex((other) => other.name === route.name && JSON.stringify(other.steps) === JSON.stringify(route.steps)) === i);
+		const routes = builtSlotsOf(arm).filter((route, i, all) => all.findIndex((other) => other.name === route.name && asciiJson(other.steps) === asciiJson(route.steps)) === i);
 		const names = [...new Set(routes.map((route) => route.name))].filter((name) => statesName(path, name));
 		const parts = names.map((name): Operand | true => {
 			const fits = routes
@@ -481,7 +481,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (!seat.kinds.includes(arm.kind)) continue;
 			const within = seat.within ?? [];
 			const at = within.findIndex((container) => slots.every((name) => (container.slots ?? []).some((route) => route.name === name)));
-			if (at >= 0) chains.set(JSON.stringify(within.slice(at)), within.slice(at));
+			if (at >= 0) chains.set(asciiJson(within.slice(at)), within.slice(at));
 		}
 		if (chains.size !== 1) return fail(`arm ${arm.kind} spells its facts in ${chains.size} containers`);
 		return [...chains.values()];
@@ -493,7 +493,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (typeof value === 'string') return str(value);
 		if (typeof value === 'number') return num(value);
 		if (typeof value === 'boolean') return value ? t.true : t.false;
-		if (Array.isArray(value) || (value !== undefined && (value === null || typeof value !== 'object'))) return fail(`a spelling item holding ${JSON.stringify(value)}`);
+		if (Array.isArray(value) || (value !== undefined && (value === null || typeof value !== 'object'))) return fail(`a spelling item holding ${asciiJson(value)}`);
 		const entries = value === undefined ? [] : Object.entries(value);
 		const named = new Set(entries.map(([key]) => key));
 		const added = [...holes.keys()].map((at) => at.split('.')).filter((at) => at.length > keys.length && keys.every((key, i) => at[i] === key) && !named.has(at[keys.length]!)).map((at) => at[keys.length]!);
@@ -663,7 +663,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return within.at(-1)!.key !== arm.mounted.key ? [rest] : rest.length === 0 ? [] : [rest.slice(0, -1)];
 		});
 		if (placedWithin.length === 0) return undefined;
-		const groups = [...new Map(placedWithin.map((within) => [JSON.stringify(within), within] as const)).values()];
+		const groups = [...new Map(placedWithin.map((within) => [asciiJson(within), within] as const)).values()];
 		const statements = placement(path, arm, groups, value, (given) => call(id(name), given), `${slot.name}'s seats`);
 		return statements.length === 1 ? statements[0] : block(...statements);
 	};
@@ -728,7 +728,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		for (const seat of slot.seats) {
 			if (!fillsWithout(seat, skip)) continue;
 			const within = (seat.within ?? []).slice(skip);
-			const key = JSON.stringify(within);
+			const key = asciiJson(within);
 			const group = groups.get(key) ?? groups.set(key, { within, kinds: new Set() }).get(key)!;
 			for (const kind of seat.kinds)
 				if (!seated.has(kind)) {

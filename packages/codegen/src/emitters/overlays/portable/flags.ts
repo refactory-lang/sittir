@@ -1,3 +1,4 @@
+import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition, QueryPlan, QuerySubject, SlotFlagRefusal, SlotFlagTest, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD } from '../../../bindings/facts.ts';
@@ -81,7 +82,7 @@ export function flagPlansOf(input: FlagPlansInput): Map<string, QueryPlan | null
 	const alternatives = new Map<string, QueryPlan[]>();
 	const add = (flag: string, plan: QueryPlan): void => {
 		const known = alternatives.get(flag) ?? alternatives.set(flag, []).get(flag)!;
-		if (!known.some((other) => JSON.stringify(other) === JSON.stringify(plan))) known.push(plan);
+		if (!known.some((other) => asciiJson(other) === asciiJson(plan))) known.push(plan);
 	};
 	for (const route of input.slots) if (route.flag === true) add(route.name, planOf(route));
 	const contextual = new Set<string>();
@@ -145,7 +146,7 @@ export function slotFlagsOf({ nodes, kindsOf, plans, typeOf, typesOf }: SlotFlag
 		}
 		if (slots.size === 0) continue;
 		const claimed = rows.get(node.kindId);
-		if (claimed !== undefined && JSON.stringify([...claimed.slots].map(([k, v]) => [k, [...v]])) !== JSON.stringify([...slots].map(([k, v]) => [k, [...v]])))
+		if (claimed !== undefined && asciiJson([...claimed.slots].map(([k, v]) => [k, [...v]])) !== asciiJson([...slots].map(([k, v]) => [k, [...v]])))
 			throw new Error(`portable: kind id ${node.kindId} ('${node.kind}') has two slot flag tables`);
 		rows.set(node.kindId, { node, slots });
 	}

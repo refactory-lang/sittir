@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../../../util/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition, QueryPlan } from '@sittir/types';
 import { portableRowHasFacts } from '@sittir/common/engine';
 import { WILDCARD } from '../../../bindings/facts.ts';
@@ -45,7 +45,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 	const entries = [...routes.readEntries].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 	const entryRecord = (entry: ReadEntry): string => {
 		const within = entry.claim.within.map((kind) => (kind === WILDCARD ? 'null' : kindIdOf(kind)));
-		return `{ path: ${q(entry.vocab)}, within: [${within.join(', ')}], test: ${JSON.stringify(readTest(entry))} }`;
+		return `{ path: ${q(entry.vocab)}, within: [${within.join(', ')}], test: ${asciiJson(readTest(entry))} }`;
 	};
 	const idsOf = (kinds: readonly string[]): string[] => [...new Set(kinds.map(kindIdOf))];
 	const textById = new Map(fixedText.filter(([id]) => !literals.includes(id)));
@@ -60,7 +60,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 		const id = kindIdOf(kind);
 		for (const fact of [...read].sort((a, b) => a.index - b.index).flatMap((entry) => factOf(entry) ?? [])) {
 			const { container, ...rest } = fact;
-			const record = JSON.stringify(rest).replace(/^\{/, `{"container":${kindIdOf(container)},`);
+			const record = asciiJson(rest).replace(/^\{/, `{"container":${kindIdOf(container)},`);
 			const facts = factsById.get(id) ?? factsById.set(id, []).get(id)!;
 			if (!facts.includes(record)) facts.push(record);
 		}
@@ -106,13 +106,13 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 		'};',
 		'',
 		'export const queryFlags: QueryFlags = Object.freeze({',
-		...flags.map(([id, plans]) => `\t[${id}]: ${JSON.stringify(Object.fromEntries(plans))},`),
+		...flags.map(([id, plans]) => `\t[${id}]: ${asciiJson(Object.fromEntries(plans))},`),
 		'} satisfies QueryFlags);',
 		'',
 		'export const rows: PortableRows = Object.freeze({ table, querySlots, flags: queryFlags });',
 		'',
 		'export const querySlotFlags: QuerySlotFlags = Object.freeze({',
-		...slotFlags.map(([id, slots]) => `\t${id}: ${JSON.stringify(Object.fromEntries([...slots].map(([accessor, held]) => [accessor, Object.fromEntries(held)])))},`),
+		...slotFlags.map(([id, slots]) => `\t${id}: ${asciiJson(Object.fromEntries([...slots].map(([accessor, held]) => [accessor, Object.fromEntries(held)])))},`),
 		'} satisfies QuerySlotFlags);',
 		'',
 		`declare module '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'types.ts')}' {`,

@@ -1,3 +1,4 @@
+import { rustStringLiteral } from '../util/string-literal.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { parserTablesHeader } from '../util/generated-source.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -184,9 +185,9 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	lines.push(`    match id.0 {`);
 	for (const entry of entries) {
 		const displayStr = treeNameOf(entry);
-		lines.push(`        ${entry.id} => ${JSON.stringify(displayStr)}, // ${JSON.stringify(entry.kind)}`);
+		lines.push(`        ${entry.id} => ${rustStringLiteral(displayStr)}, // ${rustStringLiteral(entry.kind)}`);
 		if (entry.parseId !== undefined && entry.parseId !== entry.id && entry.parseName !== undefined) {
-			lines.push(`        ${entry.parseId} => ${JSON.stringify(entry.parseName)}, // ${JSON.stringify(entry.kind)}`);
+			lines.push(`        ${entry.parseId} => ${rustStringLiteral(entry.parseName)}, // ${rustStringLiteral(entry.kind)}`);
 		}
 	}
 	lines.push(`        _ => "<unknown>",`);
