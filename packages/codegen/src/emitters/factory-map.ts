@@ -5,7 +5,7 @@ import { armIdOf } from './render-options-rs.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { numberSlotsOf } from './interior.ts';
 import { AssembledList, deriveSlotCardinality, resolveSlotAliasPairs, storageNodeOf } from '../compiler/model/node-map.ts';
-import { hoistedCardinality, wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
+import { hoistedCardinality, wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import {
 	classifyFactoryShape,
 	collectAliasSourceKinds,
@@ -13,9 +13,9 @@ import {
 	forwardsTargetArguments,
 	resolveFactoryFieldNames,
 	isAuthoredCompound,
-	registeredSlots,
-	resolveFieldStorageInfo
+	registeredSlots
 } from './shared.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import type { FactoryShape } from './shared.ts';
 import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '../polymorph-variant.ts';
 import type { VariantChild } from '../compiler/variant-structural.ts';

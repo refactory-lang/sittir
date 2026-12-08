@@ -2,7 +2,7 @@ import { collectKindEntries, type KindEnumEntry } from '../kind-discriminant.ts'
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { readFileSync } from 'node:fs';
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileSurfaced } from '../../__tests__/helpers/compile-surfaced.ts';
 import { allGrammars, grammarPackage } from '../../grammars.ts';
 import { listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
 
@@ -31,12 +31,12 @@ const factoryElement = (raw: string, factory: string): string | undefined => {
 };
 
 const GRAMMARS = allGrammars();
-const nodeMaps: Record<string, Awaited<ReturnType<typeof compileGrammar>>['nodeMap']> = {};
+const nodeMaps: Record<string, Awaited<ReturnType<typeof compileSurfaced>>['nodeMap']> = {};
 const kindEntriesOf: Record<string, readonly KindEnumEntry[]> = {};
 
 for (const grammar of GRAMMARS) {
 	beforeAll(async () => {
-		const { nodeMap, generatedIdTables } = await compileGrammar({ package: grammarPackage(grammar) });
+		const { nodeMap, generatedIdTables } = await compileSurfaced({ package: grammarPackage(grammar) });
 		nodeMaps[grammar] = nodeMap;
 		kindEntriesOf[grammar] = collectKindEntries(nodeMap, generatedIdTables);
 	}, FULL_PIPELINE_TIMEOUT);

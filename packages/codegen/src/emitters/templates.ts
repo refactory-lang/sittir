@@ -29,7 +29,8 @@ import type { DiagnosticSink } from '../types/diagnostics.ts';
 import type { DroppedTokens, MisplacedToken } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { DEDENT_TEXT, INDENT_TEXT, type Layout } from '../dsl/primitives/spacing.ts';
 import type { CodegenEmitter } from './emitter.ts';
-import { classifyTemplateEmission, listDelimitersOf, resolveFieldStorageInfo, type ListDelimiters } from './shared.ts';
+import { classifyTemplateEmission, listDelimitersOf, type ListDelimiters } from './shared.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import { ruleJoinArm, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import {

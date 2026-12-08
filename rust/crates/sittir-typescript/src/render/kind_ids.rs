@@ -1,4 +1,4 @@
-// @generated from packages/typescript/.sittir/src/parser.c — do not hand-edit.
+// @generated from packages/typescript/.sittir/src/parser.c - do not hand-edit.
 // Per-kind numeric ID constants matching the TS-side `TSKindId` enum.
 //
 // IDs come from `enum ts_symbol_identifiers` in parser.c (KindID

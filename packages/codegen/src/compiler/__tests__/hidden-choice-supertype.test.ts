@@ -6,7 +6,7 @@ import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { normalizeGrammar } from '../normalize.ts';
 import { assemble, AssembleCtx } from '../assemble.ts';
 import { AbstractAssembledCompound, AssembledSupertype } from '../model/node-map.ts';
-import { slotKindNames } from '../../emitters/shared.ts';
+import { slotKindNames } from '../model/slot-kinds.ts';
 
 function buildNodeMap(rules: Record<string, Rule<'evaluate'>>) {
 	const raw: RawGrammar = {

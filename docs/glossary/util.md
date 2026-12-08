@@ -269,7 +269,7 @@ Writes `text` to `path`, creating its directory. The text goes to a scratch file
 
 ### `packages/codegen/src/util/string-literal.ts::rustStringLiteral`
 
-A string as a Rust string literal, the one spelling every Rust emitter writes one with: quoted, with backslash, double quote, newline, carriage return and tab escaped, and every other control character and every writer mark (U+FDD0 and up) written as an uppercase `\u{…}`, so neither sits raw in generated source. JSON's escapes (`\u0000`, `\b`) are not Rust's, so no emitter writes a Rust string with `JSON.stringify`.
+A string as a Rust string literal: quoted, with backslash, double quote and control characters escaped. A control character with no short escape, and every character past ASCII, becomes a `\u{...}` escape, so the literal is ASCII and holds the same text. Every emitter of a Rust string literal writes it here.
 
 ### `packages/codegen/src/util/pattern-pieces.ts::patternParts`
 
@@ -282,3 +282,104 @@ The one string a pattern's language holds, when `patternParts` reads it as a sin
 ### `packages/codegen/src/util/pattern-pieces.ts::PatternPart`
 
 One part of a pattern `patternParts` reads: a literal run (`lit`) or a named group with its name and inner pattern.
+
+### `packages/codegen/src/util/generated-source.ts::GENERATED_HEADER_TEXT`
+
+The text of the line every generated TypeScript module opens with, for an emitter whose comment builder writes the `//` itself.
+
+### `packages/codegen/src/util/generated-source.ts::GENERATED_HEADER`
+
+The line every generated TypeScript module opens with: `//` and `GENERATED_HEADER_TEXT`. Every emitter of a TypeScript module writes it from here.
+
+### `packages/codegen/src/util/generated-source.ts::parserTablesHeader`
+
+The line a grammar crate's kind id and field id tables open with, naming the `parser.c` their ids are read from.
+
+### `packages/codegen/src/util/generated-source.ts::asciiJson`
+
+`JSON.stringify`, with each character past ASCII written as a `\u` escape (a character past the Basic Multilingual Plane as its two surrogate escapes), so the text is ASCII and `JSON.parse` reads back the same value. Every value an emitter writes into a generated TypeScript or JSON module goes through it, `stringLiteral` and `printRecordLines` included. A value the emitters only compare or key a map by keeps `JSON.stringify`, and so does a diagnostic, so a message shows the character. Like `JSON.stringify`, it gives `undefined` for a value JSON has no text for.
+
+### `packages/codegen/src/util/generated-source.ts::isAscii`
+
+Whether `text` holds only ASCII characters: the one test of what a generated module may hold, which `assertAsciiSource` refuses past and `regexLiteral` and the portable build emitter choose an escaped form by.
+
+### `packages/codegen/src/util/generated-source.ts::unicodeEscape`
+
+The escape of one UTF-16 code unit without its backslash, `u` and four lowercase hex digits (`u00e9`): what `asciiJson` writes after a backslash for each character past ASCII, and what the portable build emitter hands its escape-sequence builder.
+
+### `packages/codegen/src/util/generated-source.ts::assertAsciiSource`
+
+Refuses generated text that holds a character past ASCII, naming the file, the line and column, and the code point. V8 keeps a module's source for as long as the module is loaded, at one byte a character only when every character is Latin-1, so a single other character anywhere in the text, a comment's included, doubles the memory the source takes. `writeFile` and `writeVocabularyPaths` check every module they write, after formatting and before comparing or writing.
+
+### `packages/codegen/src/util/record-lines.ts::module`
+
+The one text format of the committed generated records (`node-model.json5`, `resolutions.json`, the validation report): one record per line, so a diff shows whole changed records.
+
+### `packages/codegen/src/util/record-lines.ts::printRecordLines`
+
+Prints a JSON value one record per line, ending in a newline. Each array element is a record. The top-level object, and any object holding an array, is a section: one key per line, in the writer's key order, with each value printed by the same rules. Any other object is a map: one entry per line, sorted by key. A record or map entry prints compactly on its line. The writer orders array elements; the printer sorts only map keys. Every value prints through `asciiJson`, so the text is ASCII, and `JSON.parse` reads back the value printed.
+
+### `packages/codegen/src/util/record-lines.ts::printBlock`
+
+One value at a nesting depth, by `printRecordLines`' rules: an array as its records, a section key by key, a map entry by entry, and anything else compactly.
+
+### `packages/codegen/src/util/record-lines.ts::printLines`
+
+Lines between an opening and a closing bracket, each indented one tab past the depth and joined by commas. With no lines, the brackets print together.
+
+### `packages/codegen/src/util/record-lines.ts::isObject`
+
+Whether a JSON value is an object (a section or a map), as opposed to a scalar or `null`.
+
+### `packages/codegen/src/util/record-lines.ts::Json`
+
+A JSON value as the printer walks it.
+
+### `packages/codegen/src/util/identifier-shape.ts::isValidIdent`
+
+```text
+/** True when `s` is a valid unquoted TypeScript identifier. */
+```
+
+### `packages/codegen/src/util/ordinal.ts::compareOrdinal`
+
+```text
+Code-unit ordering, the same comparator generated bytes are sorted with
+everywhere a stable, locale-independent order matters. `localeCompare`
+orders `_` and case differently from code units and varies by runtime ICU
+data — neither is acceptable for output that must be byte-identical across
+machines.
+```
+
+### `packages/codegen/src/util/rust-identifier.ts::RUST_KEYWORDS`
+
+```text
+// ----------------------------------------------------------------------
+// Rust identifier safety
+// ----------------------------------------------------------------------
+```
+
+### `packages/codegen/src/util/rust-identifier.ts::rustFieldIdent`
+
+```text
+/** A Rust keyword cannot itself be a field identifier (`pub`, `type`,
+ *  `crate`, …); a trailing `_` is the escape (`pub_`, `type_`, `crate_`).
+ *  Every non-keyword id passes through unchanged. */
+```
+
+### `packages/codegen/src/util/pattern-loop.ts::unboundedLoop`
+
+The one place a pattern repeats a body without bound, used by every composer of a token's pattern (`composeTokenText`, `ruleToRegexSource`, `nodelessExtrasSource`). It reads the body with its groups that do not matter taken off and rewrites the shapes that nest one unbounded repetition in another, each to a pattern that accepts the same texts and reads each in one way: a lone `X+` or `X*` repeated is `X+` when both are `+` and `X*` otherwise; a run `X+` followed by an optional separator `s?`, with `X` and `s` single characters no text reads as both, repeated with `+` is `X(?:s?X)*s?` (with `*`, that in an optional group), and the separator first, `(?:s?X+)+`, is `(?:s?X)+`; and alternation arms that are single characters, pairwise disjoint, some of them `X+`, lose their `+` (`(?:A+|B)+` is `(?:A|B)+`), as does an arm that does not accept the empty text and whose texts are all runs of the other arms' texts. The arm rules stop at disjoint single characters because the next pattern a loop feeds may take what it left: with overlapping arms the rewrite can change which text a later capture takes, though not which texts the whole accepts. Every rewrite is kept only when the automaton shows the rewritten loop and the written one accept the same texts, and a body with a numeric escape is never rewritten, since removing its group could fuse the escape with the digit after it, nor is a body with a capture group or a backreference, since the language check cannot see a capture and the rewrite would drop it. Any other body is wrapped as it was written, and the backtracking check decides whether it is safe.
+
+### `packages/codegen/src/util/pattern-pieces.ts::groupForm`
+
+A pattern with every group that has no top-level alternation and no quantifier after it taken off. `sameUpToGroups` compares two patterns by it, and `unboundedLoop` reads a body through it.
+
+### `packages/codegen/src/util/string-literal.ts::singleQuotedLiteral`
+
+`stringLiteral` in single quotes: the same escapes, with each single quote escaped and each double quote left as it is. For a generated module written without the formatter, whose strings are single-quoted (`emitVocabularyPaths`).
+
+### `packages/codegen/src/util/string-literal.ts::rustCharLiteral`
+
+A character as a Rust character literal, by the escapes `rustStringLiteral` uses, with the single quote escaped in place of the double quote.
+

@@ -1,8 +1,8 @@
 import type { NodeMap } from '../types.ts';
-import { reservedWordsAdmittedIn } from '../../dsl/symbol-table.ts';
-import type { KindEnumEntry } from '../../emitters/kind-discriminant.ts';
-import { expandAndDedupeContentTypes, slotKindNames } from '../../emitters/shared.ts';
+import { reservedWordsAdmittedIn, type GeneratedKindEntry } from '../../dsl/symbol-table.ts';
+
 import { storageNodeOf, storageKindOfRef, aliasesByStorage, isNodeRef, AssembledSupertype, type AssembledNonterminal, type NodeOrTerminal } from './node-map.ts';
+import { expandAndDedupeContentTypes, slotKindNames } from './slot-kinds.ts';
 
 export function wordLeafKinds(nodeMap: NodeMap): readonly string[] {
 	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word) : undefined;
@@ -40,7 +40,7 @@ export function holdsWord(slot: AssembledNonterminal, nodeMap: NodeMap): boolean
 	return expandAndDedupeContentTypes(slotKindNames(slot), nodeMap).some((kind) => leaves.includes(kind));
 }
 
-export function stampReservedWordsets(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): void {
+export function stampReservedWordsets(nodeMap: NodeMap, kindEntries: readonly GeneratedKindEntry[]): void {
 	const holderIds = new Set<string>();
 	for (const node of nodeMap.nodes.values()) {
 		for (const slot of storageNodeOf(node).slots) {

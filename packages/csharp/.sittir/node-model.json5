@@ -35,7 +35,7 @@
 			{"storage":"\n\n","literal":true}
 		],
 		"dedent": [
-			{"storage":"﷑\n","literal":true}
+			{"storage":"\ufdd1\n","literal":true}
 		],
 		"double_blankline": [
 			{"storage":"\n\n\n","literal":true}
@@ -44,7 +44,7 @@
 			{"storage":"bracketed_argument_list","literal":false}
 		],
 		"indent": [
-			{"storage":"﷐\n","literal":true}
+			{"storage":"\ufdd0\n","literal":true}
 		],
 		"interpolation_brace": [
 			{"storage":"interpolation_open_brace","literal":false},
@@ -172,10 +172,10 @@
 		{"kind":"_attribute_list","modelType":"supertype","typeName":"_AttributeList","subtypes":["attribute_list","preproc_if_in_attribute_list"]},
 		{"kind":"_blankline","modelType":"punctuation","typeName":"Blankline","builderPathAlternates":[["layout","blankline"]],"unit":true,"layout":true,"text":"\n\n","factoryShape":"constant"},
 		{"kind":"_declaration_list_body","modelType":"supertype","typeName":"DeclarationListBody","irKey":"declarationListBody","builderPath":["declarationListBody"],"subtypes":["declaration_list_body_with_body","declaration_list_body_without_body"]},
-		{"kind":"_dedent","modelType":"punctuation","typeName":"Dedent","builderPathAlternates":[["layout","dedent"]],"unit":true,"layout":true,"text":"﷑\n","factoryShape":"constant"},
+		{"kind":"_dedent","modelType":"punctuation","typeName":"Dedent","builderPathAlternates":[["layout","dedent"]],"unit":true,"layout":true,"text":"\ufdd1\n","factoryShape":"constant"},
 		{"kind":"_double_blankline","modelType":"punctuation","typeName":"DoubleBlankline","builderPathAlternates":[["layout","doubleBlankline"]],"unit":true,"layout":true,"text":"\n\n\n","factoryShape":"constant"},
 		{"kind":"_expression_statement_expression","modelType":"supertype","typeName":"ExpressionStatementExpression","subtypes":["assignment_expression","await_expression","invocation_expression","object_creation_expression","parenthesized_expression","postfix_unary_expression","prefix_unary_expression"]},
-		{"kind":"_indent","modelType":"punctuation","typeName":"Indent","builderPathAlternates":[["layout","indent"]],"unit":true,"layout":true,"text":"﷐\n","factoryShape":"constant"},
+		{"kind":"_indent","modelType":"punctuation","typeName":"Indent","builderPathAlternates":[["layout","indent"]],"unit":true,"layout":true,"text":"\ufdd0\n","factoryShape":"constant"},
 		{"kind":"_interpolated_raw_string_content","modelType":"supertype","typeName":"InterpolatedRawStringContent","subtypes":["interpolation","string_content"]},
 		{"kind":"_interpolated_string_content","modelType":"supertype","typeName":"InterpolatedStringContent","subtypes":["escape_sequence","interpolation","string_content"]},
 		{"kind":"_interpolated_verbatim_string_content","modelType":"supertype","typeName":"InterpolatedVerbatimStringContent","subtypes":["interpolation","string_content"]},

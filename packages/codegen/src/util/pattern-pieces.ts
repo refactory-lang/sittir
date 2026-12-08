@@ -104,7 +104,7 @@ function topLevelAlternation(source: string): boolean {
 	return false;
 }
 
-function groupForm(source: string): string {
+export function groupForm(source: string): string {
 	let out = '';
 	for (let at = 0; at < source.length; ) {
 		const piece = pieceAt(source, at);

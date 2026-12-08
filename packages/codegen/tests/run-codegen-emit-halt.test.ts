@@ -19,8 +19,8 @@ vi.mock('../src/compiler/diagnostics/grammar-diagnostics.ts', async (importOrigi
 	return { ...actual, writeGrammarDiagnosticsJson: vi.fn() };
 });
 
-vi.mock('../src/compiler/generate.ts', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('../src/compiler/generate.ts')>();
+vi.mock('../src/generate.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('../src/generate.ts')>();
 	const { EmitHaltedError } = await import('../src/types/diagnostics.ts');
 	return {
 		...actual,

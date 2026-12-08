@@ -1,7 +1,7 @@
+import { rustStringLiteral } from '../util/string-literal.ts';
 import { NO_KINDS, SEPARATING_KINDS, TIGHT_KINDS, breakingKindsOfText, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
 import { isDepthText, DEDENT_TEXT, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
 import type { JoinArm } from '../compiler/model/join-seams/index.ts';
-import { rustStringLiteral } from '../util/string-literal.ts';
 
 export function isWhitespaceOnly(text: string): boolean {
 	return text.trim() === '';
@@ -894,7 +894,7 @@ function printStatements(
 				const render =
 					unit === undefined
 						? `${field}.render(w)?;`
-						: `::sittir_core::layout::BodyLayout::render_unit(node.layout(), ${JSON.stringify(unit)}, ::sittir_core::types::ItemIndex(0), w, |w| ${field}.render(w))?;`;
+						: `::sittir_core::layout::BodyLayout::render_unit(node.layout(), ${rustStringLiteral(unit)}, ::sittir_core::types::ItemIndex(0), w, |w| ${field}.render(w))?;`;
 				const join = node.join === undefined ? [] : [printer.optional?.(node.name) === true ? `if ${field}.is_present() { w.join_arm(${joinArmConst(node.join)}); }` : `w.join_arm(${joinArmConst(node.join)});`];
 				lines.push(...[...join, ...armSeamLines(field, arms, 'before'), render, ...armSeamLines(field, arms, 'after')].map((line) => `${pad}${line}`));
 				break;

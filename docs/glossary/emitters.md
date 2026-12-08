@@ -1109,7 +1109,7 @@ The lines that split a leading options object off a rest argument list: the firs
 
 The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) whose name has no `\b` use in the body is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`) is dropped whole when `X` is unused. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior` / `TokenInterior` / `TOKEN_INTERIORS`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
 
-### `packages/codegen/src/emitters/shared.ts::isDeclaredSupertype`
+### `packages/codegen/src/compiler/model/node-map.ts::isDeclaredSupertype`
 
 Whether a node is a supertype the grammar declares (`AssembledSupertype.declared`, stamped at link from the grammar's `supertypes`). Every public surface that exists for supertypes only (the `ir` namespace groups, the `is` guards, the exported union alias and its namespace) reads this one predicate; an undeclared hidden choice keeps its alias in the internal types module and gets no guard. A grammar that wants a public guard for a hidden choice declares it a supertype.
 
@@ -1600,43 +1600,6 @@ elements: the leading options object is split off before it is called.
 
 `_listElements` dispatches a tagged bag on its tag first, whether or not the element slot is resolvable: the tag names the kind, so it needs no slot knowledge. It reads the tag against `tagKinds` (the wrapper and the element slot's leaf and branch kinds). A list that seats a wrapper also passes `bagKinds`, the wrapper and the element slot's branch kinds: an untagged bag with several of them throws naming them, and an untagged bag with one is that kind's.
 
-### `packages/codegen/src/emitters/shared.ts::expandAndDedupeContentTypes`
-
-```text
-/**
- * Expands supertype references in a field's content types to their concrete
- * subtypes, deduplicating the result.
- *
- * @remarks
- * A content entry whose kind is a supertype in the NodeMap expands to that
- * supertype's declared subtypes — the resolver works at the concrete kind
- * layer, so dispatching through a supertype literal would never match
- * anything. Expansion also lets the interner reach for the named `_super_<name>`
- * dedup entry since the interner keys on the full subtype set.
- *
- * Deduplication is applied after expansion: contentTypes may legitimately
- * contain a supertype AND one of its concrete subtypes (e.g. `_expression`
- * and `range_expression` can both appear on the same field), and the
- * expansion would otherwise surface the concrete kind twice.
- *
- * @param contentTypes - The raw content types from the field.
- * @param nodeMap - The assembled node map (used to look up supertype subtypes).
- * @returns Deduplicated list of concrete kind strings.
- */
-```
-
-#### body
-
-```text
-// dedupe by the mint-stamped id where the slot's values carry one —
-// same-id kinds are one runtime identity even under different names.
-// Name key for stamp-less kinds (incl. supertype expansions).
-```
-
-### `packages/codegen/src/emitters/shared.ts::expandAndDedupeContentTypes`
-
-The supertype expansion `from.ts` documents under the same name, shared so the factory emitter's alias admission (`slotAliases`, `slotStoredIds`) expands a slot's kinds exactly as the loose resolver does.
-
 ### `packages/codegen/src/emitters/shared.ts::classifyKindsForResolver`
 
 ```text
@@ -2088,7 +2051,7 @@ supplied by `emitSeparatedListFrom`.
 // options-leading overload, not the rest tuple).
 ```
 
-`_wrapElementKinds` names each wrapper kind's element kind, and is read only to ask whether that element kind is itself in `_wrapKindIds`. A supertype copy (`shared.ts::isSupertypeCopy`) never is, so a wrapper whose element kind is one gets no row and the copy's name stays out of the module.
+`_wrapElementKinds` names each wrapper kind's element kind, and is read only to ask whether that element kind is itself in `_wrapKindIds`. A supertype copy (`node-map.ts::isSupertypeCopy`) never is, so a wrapper whose element kind is one gets no row and the copy's name stays out of the module.
 
 `_wrapOptionalSoleKinds` names the direct wrapper kinds whose sole slot is optional. `_wrapArray` given an empty array for one of them builds the wrapper with no children rather than an empty inner elements node, which is the same optional-slot rule applied through the wrapper (`arguments: []` on a call).
 
@@ -2154,7 +2117,7 @@ assemble mints a node for it.
 
 The `TSKindId` rows of the id tables' kind catalog: every catalog row with an id, in catalog order, sorted by id at the end. It is the one derivation every emitter and the `ir` surface read their kind entries through, given the tables they are handed; no emitter takes the entries in as a separate input.
 
-A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error. A row no node carries (`isUncarriedCopyEntry`) and a copy `shared.ts::isNamelessCopy` names are marked `nameless`.
+A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error. A row no node carries (`isUncarriedCopyEntry`) and a copy `node-map.ts::isNamelessCopy` names are marked `nameless`.
 
 #### body
 
@@ -2420,64 +2383,6 @@ Surface`
  * slot. `usesChildren`/`usesVariant`/`usesText` are all false here —
  * mergeTemplateSurfaceFromBody fills those in via body-regex fallback.
  */
-```
-
-### `packages/codegen/src/emitters/node-common.ts::classifySlotForEmit`
-
-```text
-/**
- * Classify a slot for emit purposes — same as `classifySlot` but also:
- * - resolves `concrete` using the assembled typeName (PascalCase)
- * - downgrades `concrete` to `heterogeneous` when the single kind maps to a
- *   multi node (no native node struct) or polymorph (no ToNapiValue)
- * - classifies multi-kind slots as `supertype` when they match an assembled
- *   supertype's subtypes
- *
- * @param kinds - the kind set for this slot
- * @param nodeMap - for modelType lookup + supertype map construction
- */
-```
-
-```text
-// ----------------------------------------------------------------------
-// Slot classification — single source for slot type width
-// ----------------------------------------------------------------------
-```
-
-```text
-// unknown kind — no node struct, use bare AnyNode
-```
-
-#### body
-
-```text
-// Multi nodes have no native node struct — fall back to bare AnyNode.
-```
-
-#### body
-
-```text
-// A single-kind slot whose kind IS a supertype: classify as supertype
-// (the concrete kind IS the supertype itself). Use its typeName.
-// Skip when the enum name is reserved (e.g. 'LiteralNode').
-```
-
-#### body
-
-```text
-// Concrete node: use the assembled typeName (PascalCase, leading-underscore-
-// stripped by the assemble phase). This ensures the render fn name and
-// struct type name match what renderTypedLeafFn / renderTypedBranchFn emit
-// (both use node.typeName). Hidden kinds like `_kw_abstract` have
-// typeName `KwAbstract` — using kind would produce double-underscore
-// render fn names that don't match.
-```
-
-#### body
-
-```text
-// `supertype`: downgrade to heterogeneous when enum name is reserved.
-// `heterogeneous`: pass through unchanged.
 ```
 
 ### `packages/codegen/src/emitters/render-module.ts::mergeTemplateSurfaceFromBody`
@@ -3723,47 +3628,12 @@ sides use. An arm missing either side is left out.
 // leave its own wrap dispatch in charge.
 ```
 
-### `packages/codegen/src/emitters/shared.ts::slotKindNames`
-
-```text
-/**
- * Extract the node kind names from a slot's `values` array.
- * Returns the name string for each NodeRef entry (resolved or unresolved).
- * Terminal values are excluded — they're not kinds.
- */
-```
-
 ### `packages/codegen/src/emitters/shared.ts::slotLiteralValues`
 
 ```text
 /**
  * Extract the terminal literal values from a slot's `values` array.
  */
-```
-
-### `packages/codegen/src/emitters/shared.ts::isValidIdent`
-
-```text
-/** True when `s` is a valid unquoted TypeScript identifier. */
-```
-
-### `packages/codegen/src/emitters/shared.ts::compareOrdinal`
-
-```text
-Code-unit ordering, the same comparator generated bytes are sorted with
-everywhere a stable, locale-independent order matters. `localeCompare`
-orders `_` and case differently from code units and varies by runtime ICU
-data — neither is acceptable for output that must be byte-identical across
-machines.
-```
-
-### `packages/codegen/src/emitters/shared.ts::_identOrQuoted`
-
-```text
-/** If `name` is a valid identifier, return `name`. Otherwise return its
- * JSON-quoted form — suitable for emission inside union / indexed-access
- * type positions where a non-identifier key would otherwise be a syntax
- * error. */
 ```
 
 ### `packages/codegen/src/emitters/shared.ts::fieldTypeComponents`
@@ -3780,49 +3650,6 @@ machines.
  * callers deduplicate at emission time. Values with no storage (neither a
  * node nor a literal) are dropped.
  */
-```
-
-### `packages/codegen/src/emitters/shared.ts::classifyValueStorage`
-
-```text
-/**
- * The one producer of a value's storage kind. Every entry in a slot's
- * `values` maps to exactly one of:
- *
- * - `node`   — a reference to a kind with a real factory; the built node
- *              is stored. A kind missing from the map still gets `node`
- *              storage under a synthesized PascalCase type name, flagged
- *              `missing` so types.ts can emit its stub.
- * - `kindId` — identity only: a reference whose storage target — the
- *              kind itself, or the leaf a transparent single-subtype
- *              supertype chain ends in (`storageTargetOf`) — carries
- *              `storage: 'kindId'` (`isKindIdStored`), or an inline
- *              literal that resolved to a kind. An enum target stamps its
- *              member set (`members`) instead of one text and id: the
- *              slot stores one of the members' ids. The text is carried for
- *              the verbatim-slot and fallback paths; the id is the
- *              reference's wire identity (`keywordRefWireIdentity` — the
- *              grammar type id a parse surfaces the arm under), the same
- *              derivation the slot-level tables use, so type, table and
- *              node never disagree on which id a slot stores.
- * - `literal` — an inline literal with no kind at all.
- *
- * Whether the value arrived as a node reference or an inline terminal is
- * not recorded: a `kindId` value carries its kind either way, and the
- * node keys a fixed-text arm by that kind whichever way it was
- * written in the grammar. `immediate` is a fact of an inline terminal
- * only (a `token.immediate` wrapper) and is carried as such.
- *
- * Resolved once per value in `computeFieldStorageInfo`, read verbatim by
- * every consumer, never re-derived from a slot-level verdict.
- */
-```
-
-### `packages/codegen/src/emitters/shared.ts::valueStorageOf`
-
-```text
-/** A value's storage stamp, classifying and stamping it on first use when
- *  the eager pass in `computeFieldStorageInfo` has not reached it. */
 ```
 
 ### `packages/codegen/src/emitters/shared.ts::typeComponentOf`
@@ -3866,88 +3693,9 @@ the literal component, for `literalSeamsOf`.
 // would make those grammar-valid members unconstructible type-safely.
 ```
 
-### `packages/codegen/src/emitters/shared.ts::resolveEntryLiteral`
-
-```text
-/**
- * The fixed text a slot value carries, or `undefined` when it carries a
- * node. Reads the stamped value storage: a `kindId` or `literal` value has
- * exactly one text (a keyword / token kind is a single string rule; an
- * inline literal is one text), a `node` value has none. This is the
- * presence classifier's only input — it never asks whether the kind is
- * hidden, visible, or `_`-prefixed.
- */
-```
-
-```text
-// ---------------------------------------------------------------------------
-// Keyword-presence classifier
-// ---------------------------------------------------------------------------
-```
-
-### `packages/codegen/src/emitters/shared.ts::keywordPresenceKind`
-
-Classifies a slot's keyword presence from its values and their multiplicity. `'boolean'`: every value is optional and together they spell one literal (is the keyword there?). `'count'`: every value is a repeat (`array` or `nonEmptyArray`) of one and the same literal (how many times does it occur?). `'bitflag'`: every value is a repeat of a literal and they spell two or more (which of them occur?). `null` otherwise: a value that is not a literal, a required or mixed multiplicity, or a slot registered as a choice option. Boolean and count slots are presence slots: a keyword with no cell, held as a bit or a word.
-
-#### body
-
-```text
-// Single optional entry → boolean when the entry resolves to a literal.
-```
-
-#### body
-
-```text
-// Every entry must resolve to a literal and be array / nonEmptyArray
-// for the repeat-of-literals cases.
-```
-
-```text
-// degenerate repeat(single-literal)
-```
-
-A slot registered as a choice preference is never a presence flag: its token and its blank are two arms of one choice, stored as kind ids.
-
 ### `packages/codegen/src/emitters/shared.ts::blankFromInput`
 
 The stored value of a caller's input to a slot with a blank arm: `null` is the blank id, `undefined` stays unset (the options fill it at render), and a kind id is stored as given.
-
-### `packages/codegen/src/emitters/shared.ts::keywordPresenceValue`
-
-```text
-/**
- * The single literal for a boolean-keyword field. Returns `undefined` if
- * the field is not a boolean-keyword field.
- */
-```
-
-#### body
-
-```text
-// For single-entry optional: the entry's literal. For degenerate
-// repeat(single-literal): the one distinct literal.
-```
-
-### `packages/codegen/src/emitters/shared.ts::keywordPresenceValues`
-
-```text
-/**
- * The ordered-unique literal set for a bitflag field. Returns an empty
- * array if the field is not a bitflag field. Order follows the order
- * the literals appear in the grammar's `values` array — that order is
- * the canonical render / enum-declaration order.
- */
-```
-
-### `packages/codegen/src/emitters/shared.ts::keywordPresenceIsNonEmptyRepeat`
-
-```text
-/**
- * Returns `true` when EVERY entry in the slot's `values` has multiplicity
- * `nonEmptyArray`. Used by the consts emitter to decide whether a bitflag
- * enum needs a `None = 0` member (repeat allows zero → yes, repeat1 no).
- */
-```
 
 ### `packages/codegen/src/emitters/shared.ts::classifyPrimitiveField`
 
@@ -4051,15 +3799,6 @@ native node.
 
 ```text
 // The arms come from enumArmsOf — the same walk classifyFieldStorageInfo reads.
-```
-
-### `packages/codegen/src/emitters/shared.ts::resolveFieldStorageInfo`
-
-```text
-/**
- * Shared classification for the public field-storage contract emitted by the
- * generator.
- */
 ```
 
 ### `packages/codegen/src/emitters/shared.ts::resolveSingleFieldFactorySlot`
@@ -5385,37 +5124,6 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
 // numeric discriminant instead in that position.
 ```
 
-### `packages/codegen/src/emitters/node-common.ts::classifySlot`
-
-```text
-/**
- * Classify a slot's kind set against the supertype registry.
- *
- * Single source of derivation for slot class — all emitters (field type,
- * children type, render call, list buffer) MUST call this. DRY constraint.
- *
- * Tiebreak when multiple supertypes cover the kinds: the narrower supertype
- * (smallest `subtypes.size`) wins. If tied, Map insertion order (grammar order)
- * is the tiebreak — deterministic across runs.
- *
- * @param kinds - the kind set for this slot (projection.kinds for fields;
- *   the children slot's node-ref kinds for children)
- * @param supertypeMap - result of `buildSupertypeNodeSet(nodeMap)`; when
- *   absent (test path / no nodeMap) multi-kind slots fall back to `heterogeneous`.
- */
-```
-
-### `packages/codegen/src/emitters/node-common.ts::buildSupertypeNodeSet`
-
-```text
-/**
- * Build a registry of supertype typeName → resolved concrete subtype set
- * from the assembled node map.
- *
- * @param nodeMap - the assembled node map for the grammar
- */
-```
-
 ### `packages/codegen/src/emitters/node-common.ts::acceptedNodeKinds`
 
 ```text
@@ -5433,26 +5141,6 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
  *   its target id too.
  */
 ```
-
-### `packages/codegen/src/emitters/node-common.ts::slotElementKinds`
-
-The child kinds a repeat slot's element type actually carries as variants.
-A per-slot enum flattens a supertype to its concrete kinds; a supertype enum
-stops at any subtype holding its own node type, so `Declaration` stays
-one variant rather than the fourteen declarations under it. Read by the enum
-emitters and by the model that mints seated sites, so an address always has
-a variant behind it.
-
-A slot whose element type is a single concrete kind yields that kind, so a
-homogeneous repeat can seat its one child like any other.
-
-### `packages/codegen/src/emitters/node-common.ts::supertypeNodeKinds`
-
-The walk behind a supertype's node enum: its subtypes in declaration
-order, with a reserved supertype flattened through rather than kept as a
-variant, plus the kinds that flattening suppressed and the parse names the
-subtypes carry. `collectEffectiveSupertypeNodeShape` maps the result to
-nodes and names the variants; `slotElementKinds` reads the kinds alone.
 
 ### `packages/codegen/src/emitters/types.ts::kindDiscriminantOrLiteral`
 
@@ -5491,7 +5179,7 @@ nodes and names the variants; `slotElementKinds` reads the kinds alone.
  */
 ```
 
-A supertype copy (`shared.ts::isSupertypeCopy`) falls in no category, so no type is declared for it. A fixed-text copy (`shared.ts::isNamelessCopy`) is no leaf kind either; its text stays in the token texts, keyed by its bare id. An authored supertype's subtypes pass through `shared.ts::subtypesThroughCopies`, so one that lists a copy lists the copy's members in its place.
+A supertype copy (`node-map.ts::isSupertypeCopy`) falls in no category, so no type is declared for it. A fixed-text copy (`node-map.ts::isNamelessCopy`) is no leaf kind either; its text stays in the token texts, keyed by its bare id. An authored supertype's subtypes pass through `shared.ts::subtypesThroughCopies`, so one that lists a copy lists the copy's members in its place.
 
 #### body
 
@@ -6827,25 +6515,6 @@ arm that forwards the child's whole argument list (no residual parent slots)
 builds the child the same way the child's own generated test does. Arms that
 seat the child into a config or tuple take the value arguments only.
 
-### `packages/codegen/src/emitters/node-common.ts::SlotClass`
-
-```text
-/**
- * Classification of a node slot by its type width.
- *
- * - `concrete`      — exactly one known kind; emit `<Kind>Node` directly.
- *                     `typeName` is the assembled node's typeName (PascalCase,
- *                     leading-underscore-stripped) used to derive the Rust
- *                     struct name and render fn name. Falls back to the kind
- *                     string when nodeMap is unavailable (test / exported path).
- * - `supertype`     — kind set is a subset of a known assembled supertype's
- *                     resolved subtypes; emit `<Supertype>Node` enum.
- *                     `supertypeName` is the supertype's `typeName` (PascalCase).
- * - `heterogeneous` — no grammar-bound type (theoretically unreachable in
- *                     sittir's pipeline; retained as a compile-safety escape).
- */
-```
-
 ### `packages/codegen/src/emitters/wrap.ts::EmitWrapConfig::generatedIdTables`
 
 `EmitWrapConfig.generatedIdTables`: the parser-symbol id tables (from `loadGeneratedIdTables`). When the config passes no `kindEntries`, the emitter derives its kind catalog from them; with a catalog, every wrap function stamps `$type: TSKindId.X` (`typeStampLines`) and `wrapNode` dispatches by numeric id. Without one (synthetic test grammars) dispatch is by kind name.
@@ -6897,18 +6566,6 @@ seat the child into a config or tuple take the value arguments only.
 
 ```text
 /** Methods on the `is` namespace beyond per-kind entries. */
-```
-
-### `packages/codegen/src/emitters/node-common.ts::RESERVED_SUPERTYPE_ENUM_NAMES`
-
-```text
-/**
- * Per-supertype node enum names that collide with pre-existing
- * generated items and must be skipped during supertype-enum emission.  The `_literal` supertype has `typeName = 'Literal'` which
- * would produce `pub enum LiteralNode`.  Keep reserved so the
- * supertype enum is not emitted; slots fall back to `Box<AnyNode>`
- * (`heterogeneous`).
- */
 ```
 
 ### `packages/codegen/src/emitters/render-module.ts::RESERVED_NODE_STRUCT_NAMES`
@@ -7080,14 +6737,6 @@ prints through it.
 // Fragment specifiers
 ```
 
-### `packages/codegen/src/emitters/shared.ts::IDENT_RE`
-
-```text
-/** TypeScript identifier pattern — starts with letter/underscore/dollar,
- * continues with word chars or dollar. Used by emitters to decide whether
- * a kind name can be emitted as a bare identifier vs. a quoted literal. */
-```
-
 ### `packages/codegen/src/emitters/test.ts::MAX_DUMMY_DEPTH`
 
 ```text
@@ -7150,20 +6799,6 @@ and two kinds that differ only by a leading underscore stay two kinds.
 // Reads the stamp `compiler/supertype-closure.ts::stampSupertypeClosures`
 // computes once, during assemble — see glossary.
 ```
-
-### `packages/codegen/src/emitters/node-common.ts::coversExactly`
-
-A slot only collapses onto a supertype node when its kind set EQUALS the
-supertype's full resolved subtype set — a proper subset is not enough.
-
-A subset match would collapse the slot onto a wider supertype node than it
-actually ranges over, and when that supertype is large and self-recursive the
-result is a native stack overflow: rust's `match_arm` slot
-`{attribute_item, inner_attribute_item}` is a 2-of-21 subset of
-`declaration_statement`, which transitively references `match_arm` again, so
-the generated `FromNapiValue` recurses through the whole statement graph.
-Subset slots instead fall through to `heterogeneous`, which emits a per-slot
-enum of exactly their kinds.
 
 ### `emitIs` — numeric `$type` guard bodies (`packages/codegen/src/emitters/is.ts`)
 
@@ -7553,52 +7188,6 @@ The leaf shape of a kind's guard. A pattern leaf is `'text'` and is tested like 
 // `token.immediate` fact.
 ```
 
-### `packages/codegen/src/emitters/shared.ts::enumArmsOf`
-
-```text
-/**
- * The one walk over a slot's arms that seats id-stored members: an
- * enum-of-literals arm contributes the member set its storage stamp
- * carries (`seatMembers`, reading `valueStorageOf`), a keyword or token
- * arm contributes its wire identity, and a transparent supertype arm is
- * looked through to its subtypes, recursively, so `_delim_tokens` →
- * `_non_special_token` → `token_tree_punctuation` seats `TSKindId.Comma`
- * exactly as a direct enum arm does. A subtype the supertype aliases into
- * another public kind (`subtypeParseNames`) is a node arm, as is any
- * pattern or compound. `verbatim` marks a direct arm that cannot be
- * seated as an id at all (an enum with no resolved members, a keyword
- * with no wire identity, a non-terminal value); the classifier then falls
- * back to text for the whole slot. `classifyFieldStorageInfo` and
- * `kindEnumTextIdPairs` both read this walk; neither re-derives it.
- */
-```
-
-#### own symbol
-
-```text
-Seating an enum arm also records the enum's own parser symbol (`ownSymbolIds`): the reference's stamped storage
-symbol, for an enum that is not hidden. A parse surfaces such an enum as one node of that symbol carrying the member
-text (`{ $type: 346, $text: 'object' }`), not as the member's own id, so the symbol is what identifies a read enum
-leaf. A hidden enum is never issued by the parser and records nothing.
-```
-
-### `packages/codegen/src/emitters/shared.ts::classifyFieldStorageInfo`
-
-One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`keywordPresenceKind`: boolean / bitflag). Otherwise: a slot whose arms are all fixed-text members (directly or through a supertype) classifies `kindEnum` (whole-slot id storage); a slot mixing those with node arms classifies `mixedEnum` — `kindId` arms seat as ids, `node` arms as nodes, and a genuinely anonymous `literal` arm (no kind at all) seats as its quoted text: it contributes to `texts` but not `enumKinds`, so the text→id table has no row for it and `coerceMixedEnumStorage` passes it through unchanged. `enumKinds` / `texts` / `enumKindsById` describe only the fixed-text arms. `verbatim` survives only for a slot with no kind-bearing arm at all (nothing to seat as an id), an enum arm with no resolved members, and a keyword reference with no wire identity. There is no longer an escape from `mixedEnum` back to text for layout literals, visible keyword references, or named-owner terminals: a keyword kind stores as its id everywhere, and the two ambiguities that escape used to dodge — an identifier spelled like a soft keyword (`type`), and whitespace-only layout tokens beside nodes — are answered by the coercion table (a string matching a fixed-text arm IS that arm) and measured by `validate:native`, not by a second encoding.
-
-#### body
-
-```text
-// Prefer this reference SITE's own stamped id/name over the
-// shared node's `resolvedKind`/`resolvedKindId` — the latter is
-// derived once from the rule's own catalog-text/name lookup and
-// has no way to know this occurrence is an alias (e.g. rust's
-// `_pointer_type_const`, aliased to visible `pointer_type_const`
-// at link time — its correct wire id lives on `value.parseKind`/
-// `value.parseKindId`, stamped per-occurrence, not on the
-// canonical AssembledKeyword instance shared across all sites).
-```
-
 ### `packages/codegen/src/emitters/shared.ts::enumMemberDiscriminant`
 
 ```text
@@ -7656,25 +7245,6 @@ One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`ke
  * `suite_empty`, but in the invalid-python empty-block corpus case the
  * parser recovers with the raw `newline` token, which would otherwise
  * reach the node as an unknown kind id.
- */
-```
-
-### `packages/codegen/src/emitters/shared.ts::keywordRefWireIdentity`
-
-```text
-/**
- * The wire identity a keyword/token REFERENCE surfaces under in a real
- * parse. An ALIASED occurrence surfaces as its alias target — the
- * per-occurrence `parseKind`/`parseKindId` stamps (e.g. rust's
- * `_pointer_type_const` aliased to visible `pointer_type_const`). An
- * UNALIASED reference to a HIDDEN keyword/token rule surfaces as the rule's
- * CONTENT — hidden rules are inlined, so the parse yields the anon token,
- * whose identity is the node's literal-chain stamp (`resolvedKind`/
- * `resolvedKindId`, anon-wins): stamping the rule's own id there compares a
- * kind no parse can produce (typescript `_kw_static` id vs the anon
- * `'static'` token the tree actually holds). A visible unaliased rule
- * surfaces as itself. Single preference derivation — every enum/keyword
- * storage emitter consumes this instead of ordering the stamps locally.
  */
 ```
 
@@ -11367,22 +10937,6 @@ A display form also seats on its parent (`StructItemBrace` is the struct itself)
 // (shared.ts).
 ```
 
-### `packages/codegen/src/emitters/node-common.ts::RUST_KEYWORDS`
-
-```text
-// ----------------------------------------------------------------------
-// Rust identifier safety
-// ----------------------------------------------------------------------
-```
-
-### `packages/codegen/src/emitters/node-common.ts::rustFieldIdent`
-
-```text
-/** A Rust keyword cannot itself be a field identifier (`pub`, `type`,
- *  `crate`, …); a trailing `_` is the escape (`pub_`, `type_`, `crate_`).
- *  Every non-keyword id passes through unchanged. */
-```
-
 ### `packages/codegen/src/emitters/render-module.ts::EmittedField`
 
 ```text
@@ -12020,14 +11574,6 @@ treats `false` as not present.
  * the type because it is a grammar fact about the position, not about the
  * value that arrives there.
  */
-```
-
-### `packages/codegen/src/emitters/node-common.ts::supertypeKindByTypeNameCache`
-
-```text
-// Memoized lookup: supertype typeName → supertype kind. Used by back-edge
-// detection in rustNodeSlotType to map a supertype-classified slot
-// to the supertype kind that the SCC graph carries as a relay node.
 ```
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::parentRefs`
@@ -14296,30 +13842,6 @@ The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference
 
 A slot's factory metadata read back from the slot itself: its model name (`slotPropertyName` of the written name and value multiplicities, which the record omits), its `required` and `nonEmpty` flags and whether it stores a list (`multiple`, from `isWrittenListStorage`), which equal the factory map's for every kind with a factory shape, and `registered` and `optionDefault` where the slot carries them. A reader builds it only for kinds with a `factoryShape` (`buildNodeModel` throws on a kind with factory slots and no shape).
 
-### `packages/codegen/src/emitters/record-lines.ts::module`
-
-The one text format of the committed generated records (`node-model.json5`, `resolutions.json`, the validation report): one record per line, so a diff shows whole changed records.
-
-### `packages/codegen/src/emitters/record-lines.ts::printRecordLines`
-
-Prints a JSON value one record per line, ending in a newline. Each array element is a record. The top-level object, and any object holding an array, is a section: one key per line, in the writer's key order, with each value printed by the same rules. Any other object is a map: one entry per line, sorted by key. A record or map entry prints compactly on its line. The writer orders array elements; the printer sorts only map keys. `JSON.parse` reads back the value printed.
-
-### `packages/codegen/src/emitters/record-lines.ts::printBlock`
-
-One value at a nesting depth, by `printRecordLines`' rules: an array as its records, a section key by key, a map entry by entry, and anything else compactly.
-
-### `packages/codegen/src/emitters/record-lines.ts::printLines`
-
-Lines between an opening and a closing bracket, each indented one tab past the depth and joined by commas. With no lines, the brackets print together.
-
-### `packages/codegen/src/emitters/record-lines.ts::isObject`
-
-Whether a JSON value is an object (a section or a map), as opposed to a scalar or `null`.
-
-### `packages/codegen/src/emitters/record-lines.ts::Json`
-
-A JSON value as the printer walks it.
-
 ### `packages/codegen/src/emitters/membership.ts::membershipKindsOf`
 
 The kinds a value of any of `names` can read as, each once: a supertype's transitive parse kinds (`expandToConcreteParseKinds`), with each enum kind among them replaced by its members (`memberKindsOf`). The enum kind's own id is left out: a read stores the member id and never the enum's, a query walk yields such a node as that member id rather than as a coordinate, and a coordinate's `$type` is the shared stamp, so no value a guard or `ofType` meets has the enum's kind. It is the one membership derivation: the `is` guards' rows in `_members` (so `isMember`, `membersOf` and a query's `ofType` read the same sets), the same rows as types in `KindMembers` (which the guards and a query view's `ofType` narrow through), and the portable flag tables' kinds (`emitPortable`'s `typesOf`, `slotFlagsOf`'s `kindsOf`) all come from it.
@@ -14500,14 +14022,6 @@ claims.
 
 The `#[node(…)]` argument naming the function a native node stamps a kind with from its grammar and display ids: each grammar's `kind_ids.rs` `decided_kind` (`kind-id-rust.ts::decidedKindOf`). A choice picks its variant by it, and a struct that carries it admits only a node that stamps as the struct's kind (`node-projection.ts::nodeArgs`).
 
-### `packages/codegen/src/emitters/shared.ts::EnumArm`
-
-One arm of an enum: its kind and its name. The name is absent for a layout kind, which has no text of its own.
-
-### `packages/codegen/src/emitters/shared.ts::EnumArms`
-
-The arms of an enum.
-
 ### `packages/codegen/src/emitters/shared.ts::FactoryDispatchContext`
 
 The context a factory dispatch runs in.
@@ -14574,7 +14088,7 @@ The options the is-guard emitter takes.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::KindEnumEntry`
 
-One entry of the kind discriminant enum. `member` names it in `TSKindId` and in the Rust kind constants. `nameless` is set on a copy that gets no generated TypeScript name: a row no node carries (`isUncarriedCopyEntry`), or a copy `shared.ts::isNamelessCopy` names. Such an entry has no `TSKindId` member, and `kindIdRef` spells its id as a bare number; the Rust constants still take `member`.
+One entry of the kind discriminant enum. `member` names it in `TSKindId` and in the Rust kind constants. `nameless` is set on a copy that gets no generated TypeScript name: a row no node carries (`isUncarriedCopyEntry`), or a copy `node-map.ts::isNamelessCopy` names. Such an entry has no `TSKindId` member, and `kindIdRef` spells its id as a bare number; the Rust constants still take `member`.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindEnumEntryOf`
 
@@ -14586,7 +14100,7 @@ Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symb
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdRef`
 
-How the generated TypeScript spells a kind's id: `TSKindId.<member>`, or the bare number when the entry is `nameless` (`KindEnumEntry`). Every emitter that writes a kind id writes it through this function, so a copy that gets no generated name (`shared.ts::isNamelessCopy`) is keyed by its id wherever a table or a type names it.
+How the generated TypeScript spells a kind's id: `TSKindId.<member>`, or the bare number when the entry is `nameless` (`KindEnumEntry`). Every emitter that writes a kind id writes it through this function, so a copy that gets no generated name (`node-map.ts::isNamelessCopy`) is keyed by its id wherever a table or a type names it.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::isUncarriedCopyEntry`
 
@@ -14676,7 +14190,7 @@ One row of the edge-arm table.
 
 The path to a render site.
 
-### `packages/codegen/src/emitters/shared.ts::isAuthoredSupertype`
+### `packages/codegen/src/compiler/model/node-map.ts::isAuthoredSupertype`
 
 Whether a supertype was authored, not synthesized.
 
@@ -15044,10 +14558,6 @@ The generated table modules, one per builder surface, in emit order.
 
 The IR module source file for a builder surface.
 
-### `packages/codegen/src/emitters/overlays/module.ts::GENERATED_HEADER`
-
-The header line every generated builder module starts with.
-
 ### `packages/codegen/src/emitters/overlays/module.ts::usedImports`
 
 The import lines the body uses, from the given import list.
@@ -15320,7 +14830,7 @@ The arm's text form.
 
 The number shape of the bare value a kind's loose entry takes as its whole text: the shape of its interior when the kind is a lexed leaf that takes a bare string, otherwise that of its sole numeric slot, `undefined` when it takes none. `numericInputRefusal` (the coercer's own refusal) and `numericSeatRefusal` (a seat's) both read it, so a bare number is judged one way wherever it is refused.
 
-### `packages/codegen/src/emitters/overlays/portable/build.ts::PickDiagnosticCode`
+### `packages/codegen/src/types/diagnostics.ts::PickDiagnosticCode`
 
 The codes a pick diagnostic can carry.
 
@@ -15432,10 +14942,6 @@ The emitted portable build source.
 
 The pick diagnostics the build raised.
 
-### `packages/codegen/src/emitters/shared.ts::keywordPresenceStorage`
-
-The storage of a keyword-presence field, when it has one.
-
 ### `packages/codegen/src/emitters/shared.ts::blankArmImports`
 
 The runtime helpers a generated module imports for blank arms: `blankArmRead` and `blankArmStored` when any node in the map has a slot with a blank arm, and none otherwise.
@@ -15443,10 +14949,6 @@ The runtime helpers a generated module imports for blank arms: `blankArmRead` an
 ### `packages/codegen/src/emitters/shared.ts::blankForRead`
 
 The read expression for a slot value: `blankArmRead(expr)` when the slot has a blank arm, and the expression unchanged otherwise.
-
-### `packages/codegen/src/emitters/shared.ts::optionalChoiceTexts`
-
-The keyword texts of an optional choice field: every value of the field must store text, and the result is the set of those texts. A field with a value that stores no text yields undefined.
 
 ### `packages/codegen/src/emitters/shared.ts::arrayTypeOf`
 
@@ -15500,11 +15002,7 @@ Prints a coercer declared by its seats: the zero-argument overload when the kind
 
 Joins a parameter, argument or row entry after an existing list. When the list is empty the entry stands alone, so a zero-argument target that gains options emits `options?: …` rather than a leading comma.
 
-### `packages/codegen/src/emitters/shared.ts::countLeastOf`
-
-A count slot's least count: 1 when its keyword repeats at least once (`keywordPresenceIsNonEmptyRepeat`), else 0. The factories' `countStorage` call and the native slot attribute's `least` (`slotAttr`) both take it from here, so a build and the native decode of a snapshot refuse the same counts.
-
-### `packages/codegen/src/emitters/shared.ts::isSupertypeCopy`
+### `packages/codegen/src/compiler/model/node-map.ts::isSupertypeCopy`
 
 Whether a node is a copy of a supertype: a declared supertype (`isDeclaredSupertype`) with a `splitFrom`. Among declared supertypes it is the complement of `isAuthoredSupertype`. Tree-sitter never shows a supertype as a node, so no generated name comes from such a copy: a slot that holds one is typed as its source narrowed (`narrowedTypeText`), and an authored supertype that lists one lists the copy's members in its place (`subtypesThroughCopies`).
 
@@ -15544,7 +15042,7 @@ A supertype's subtype names with each supertype copy replaced by the copy's own 
 
 The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it.
 
-### `packages/codegen/src/emitters/shared.ts::isNamelessCopy`
+### `packages/codegen/src/compiler/model/node-map.ts::isNamelessCopy`
 
 Whether a copy gets no generated TypeScript name: a supertype copy (`isSupertypeCopy`), or a copy whose kind id implies its text (`node-map.ts::kindIdText`), such as typescript's getter `()`, which every getter carries as a fixed token. `kind-discriminant.ts::collectKindEntries` marks such a copy's entry `nameless`. The types emitter declares no type for it, `classifyFactoryEmission` skips it (`skip-nameless-copy`), and so do the factory map (`factories.ts::buildFactoryMapEntries`) and the IR's flat leaves (`ir-surface.ts::isFlatLeafOrKeyword`).
 
@@ -15767,7 +15265,3 @@ Given only by the builder that owns the kind's members: the kind's accessor, gro
 ### `packages/codegen/src/emitters/node-members.ts::NodeMemberSpec::accessors`
 
 The names of the kind's accessors; the literal writes each as the kind's shared function of that name.
-
-### `packages/codegen/src/emitters/overlays/portable/emit-input.ts::PortableEmitInput::textChoices`
-
-The fixed texts each enum slot of a token's interior admits, keyed by the holder's kind id and the slot's key. A text value bound for a direct builder at such a seat is narrowed to them and any other text is refused, because that builder's parameter is the union of those texts rather than `string`.

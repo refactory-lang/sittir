@@ -1,3 +1,4 @@
+import { asciiJson } from '../util/generated-source.ts';
 import { CHOICE, PATTERN, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { RenderRule } from '../types/rule.ts';
@@ -130,7 +131,7 @@ function isOptionalLiteral(entry: InteriorEntry): boolean {
 }
 
 function memberName(entry: InteriorEntry): string {
-	if ('lit' in entry) return JSON.stringify(entry.lit);
+	if ('lit' in entry) return asciiJson(entry.lit);
 	if ('flag' in entry) return entry.flag;
 	return 'enum' in entry ? entry.enum : entry.slot;
 }
@@ -488,7 +489,7 @@ export function kindNumberShape(kind: string, node: AssembledNode): NumberShape 
 }
 
 export function numberTextArgs(shape: NumberShape): string {
-	return `${JSON.stringify(shape.base)}, ${JSON.stringify(shape.base === 'float' ? shape.whole : shape.prefix)}`;
+	return `${asciiJson(shape.base)}, ${asciiJson(shape.base === 'float' ? shape.whole : shape.prefix)}`;
 }
 
 export function numberInputType(shape: NumberShape): string {
@@ -503,7 +504,7 @@ export function numericLiteralSignature(fn: string, shape: NumberShape, param: s
 export function numericConfigSlots(node: AssembledNode): string | undefined {
 	const slots = storageNodeOf(node).slots.flatMap((slot) => {
 		const shape = numericSlotShape(slot);
-		return shape === undefined ? [] : [`${JSON.stringify(slot.propertyName)}: ${shape.base === 'float' ? 'false' : 'true'}`];
+		return shape === undefined ? [] : [`${asciiJson(slot.propertyName)}: ${shape.base === 'float' ? 'false' : 'true'}`];
 	});
 	return slots.length === 0 ? undefined : `{ ${slots.join('; ')} }`;
 }

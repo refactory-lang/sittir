@@ -1,3 +1,4 @@
+import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition, PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
@@ -6,9 +7,10 @@ import { aliasContentSlot, heldSteps, heldStepsDown, listItems, slotAnchor, test
 import type { NodeMap } from '../../../compiler/types.ts';
 import { storageNodeOf } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
-import { keywordPresenceValue } from '../../shared.ts';
+
 import { interiorTextForm } from '../../interior.ts';
-import type { PortableOwnTextClaim } from './emit-input.ts';
+import type { PortableOwnTextClaim } from '../../../bindings/portable-emit-input.ts';
+import { keywordPresenceValue } from '../../../compiler/model/field-storage.ts';
 
 export type SlotSubjectOf = (kind: string, slot: string) => SlotSubject | undefined;
 
@@ -55,7 +57,7 @@ function stepsOf(entry: ReadEntry, site: CaptureSite, model: SlotModel, subjectO
 	for (const [at, held] of down.held.entries()) {
 		const selector = site.down[at]!;
 		const subjects = held.map((step) => subjectOf(step.holder, step.slot.name));
-		if (subjects.some((subject) => subject === undefined)) return `no slot of ${held[0]!.holder} holds ${JSON.stringify(selector)}`;
+		if (subjects.some((subject) => subject === undefined)) return `no slot of ${held[0]!.holder} holds ${asciiJson(selector)}`;
 		const anchor = slotAnchor(model, held.at(-1)!.holder, selector);
 		steps.push(...subjects.map((subject, i) => (anchor === null || i < subjects.length - 1 ? subject! : { ...subject!, anchor })));
 	}
@@ -128,7 +130,7 @@ export function keywordTestOf(owner: string, slot: string, text: string, subject
 	if (subject === undefined) return `no number for ${owner}'s slot ${slot}`;
 	const keyword = presenceOf(owner, slot);
 	if (keyword === undefined) return { op: 'eq', text, ...subject };
-	if (text !== keyword) return `${JSON.stringify(text)} in ${owner}'s ${slot}, a boolean slot that holds only the keyword '${keyword}'`;
+	if (text !== keyword) return `${asciiJson(text)} in ${owner}'s ${slot}, a boolean slot that holds only the keyword '${keyword}'`;
 	return { op: 'present', ...subject };
 }
 

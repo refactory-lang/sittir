@@ -8,7 +8,7 @@ import type { RulePathSegment } from './types.ts';
 import type { SpellingFields, SpellingGroup } from '../dsl/primitives/spellings.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import { patternParts, type PatternPart } from '../util/pattern-pieces.ts';
-import { isValidIdent } from '../emitters/shared.ts';
+import { isValidIdent } from '../util/identifier-shape.ts';
 
 type LinkRule = Rule<'link'>;
 

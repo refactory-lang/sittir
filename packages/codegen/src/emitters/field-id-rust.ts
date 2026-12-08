@@ -1,4 +1,5 @@
 import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
+import { parserTablesHeader } from '../util/generated-source.ts';
 
 export function fieldConstName(name: string): string {
 	return name.toUpperCase();
@@ -6,7 +7,7 @@ export function fieldConstName(name: string): string {
 
 export function emitFieldIdRust(grammar: string, tables: GeneratedIdTables): string {
 	const lines = [
-		`// @generated from packages/${grammar}/.sittir/src/parser.c — do not hand-edit.`,
+		parserTablesHeader(grammar),
 		'',
 		'use ::sittir_core::types::FieldId;',
 		''

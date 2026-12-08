@@ -358,6 +358,17 @@ export interface PatternDfa {
 	readonly states: readonly DfaState[];
 }
 
+export type PatternNode = Node;
+
+export function parsePattern(pattern: string): PatternNode | undefined {
+	try {
+		return new PatternParser(asLexed(pattern)).parse();
+	} catch (error) {
+		if (!(error instanceof UnsupportedPattern)) throw error;
+		return undefined;
+	}
+}
+
 const dfaByPattern = new Map<string, PatternDfa | undefined>();
 
 export function patternDfa(pattern: string): PatternDfa | undefined {

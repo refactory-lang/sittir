@@ -257,7 +257,7 @@ After the namespaces come `vocabularyAliases`, each alias's path, target and own
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::writeVocabularyPaths`
 
-Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE`, leaving the file untouched when it already holds that text. The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
+Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE`, leaving the file untouched when it already holds that text. Output holding a character past ASCII is refused (`assertAsciiSource`). The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::Declared`
 
@@ -618,7 +618,7 @@ The kind renames as an object literal, each kind to its vocabulary name; `{}` wh
 
 ### `packages/codegen/src/util/string-literal.ts::stringLiteral`
 
-A string as a quoted TypeScript literal, for the generated layer.
+A string as a quoted TypeScript literal, for the generated layer, written by `asciiJson`: a character past ASCII becomes a `\u` escape.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::module`
 
@@ -2353,3 +2353,51 @@ What the aliases at or beneath a path reach: their targets and, through those, t
 ### `packages/codegen/src/bindings/vocabulary.ts::ANY_WITH`
 
 The prefix of a shared union's name (`V.Expression.AnyWithLet`). The vocabulary reader marks a type alias so named as `shared`, and the augmentation exports a feature's beside its namespace's `Any`.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitCode`
+
+The portable module emitter's diagnostic codes: a path in a slot's type with no arm that fits the slot's seats in any arm of the slot's owner (`portable-emit-unplaced-path`); a path the slot's type admits that one arm's seats don't place, though another arm of the owner does (`portable-emit-unplaced-arm`); a path the emitter can't compile whole, which the module leaves out (`portable-emit-unfit-slot`); a construct the pinned builders can't express (`portable-emit-pinned-gap`); a generated module that fails its type-check (`portable-emit-type`); and a slot's tail that is the full name of another path (`portable-emit-tail-is-path`).
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitDiagnostic`
+
+One portable emit diagnostic: its code, the path it is about, the slot when it is about one, and its message. Gen reports them as grammar warnings. They count only functions the module keeps.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput`
+
+What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@sittir/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitOutput`
+
+The emitted module's text and its diagnostics.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitSlot`
+
+One slot of one path as its generated slot function types the value: the paths it takes, the token texts it takes, the unclaimed kinds it holds, whether it takes bare text, the bare scalars it takes (the scalar inputs of its paths: the types of a number, and `true` or `false` where a path's literal arms read that value), and whether it is optional.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim`
+
+A read claim that tests a node's own text, as `ownTextClaimsOf` finds it.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim::kind`
+
+The claimed kind's name, as a refusal names it.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim::fixed`
+
+The kind's fixed text in order, with a NUL at its text slot (`interiorTextForm`). Absent when the generated build can't check the claim.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableOwnTextClaim::pattern`
+
+The claim's pattern over the node's whole text. Absent when the generated build can't check the claim.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::ownTextClaims`
+
+The read claims that test a node's own text, by path and kind id (`ownTextClaimsOf`).
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::textChoices`
+
+The fixed texts each enum slot of a token's interior admits, keyed by the holder's kind id and the slot's key. A text value bound for a direct builder at such a seat is narrowed to them and any other text is refused, because that builder's parameter is the union of those texts rather than `string`.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::readsEmptyWhenAbsent`
+
+Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs, as the interpreter's do.

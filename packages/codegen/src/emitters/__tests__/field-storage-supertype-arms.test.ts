@@ -12,7 +12,8 @@ import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { ChoiceRule, SeqRule } from '../../types/rule.ts';
 import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith } from '../../__tests__/helpers/node-map-fixtures.ts';
-import { enumArmsOf, resolveFieldStorageInfo, kindEnumTextIdPairs } from '../shared.ts';
+import { kindEnumTextIdPairs } from '../shared.ts';
+import { enumArmsOf, resolveFieldStorageInfo } from '../../compiler/model/field-storage.ts';
 
 const kindEntries = [
 	{ id: 1, kind: 'u8', symbolName: 'primitive_type', literalText: 'u8', anon: true },

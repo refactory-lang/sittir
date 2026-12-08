@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, realpathSync } from 'node:fs';
+import { existsSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { grammarPackageDir, REPO_ROOT, type GrammarName } from '@sittir/codegen/grammars';
 
@@ -15,9 +15,16 @@ function projectOf(file: string): string {
 	}
 }
 
-export function staleBuilds(projects: readonly string[]): string[] {
-	const report = execFileSync(join(REPO_ROOT, 'node_modules', '.bin', 'tsrs'), ['--build', '--dry', '--verbose', ...projects], {
-		cwd: REPO_ROOT,
+export function buildProjects(root: string): string[] {
+	const packages = join(root, 'packages');
+	return readdirSync(packages)
+		.map((name) => join(packages, name, BUILD_PROJECT))
+		.filter((project) => existsSync(project));
+}
+
+export function staleBuilds(projects: readonly string[], root: string = REPO_ROOT): string[] {
+	const report = execFileSync(join(root, 'node_modules', '.bin', 'tsrs'), ['--build', '--dry', '--verbose', ...projects], {
+		cwd: root,
 		encoding: 'utf8'
 	});
 	return [...report.matchAll(/A non-dry build would build project '([^']+)'/g)].map((match) => match[1]!);

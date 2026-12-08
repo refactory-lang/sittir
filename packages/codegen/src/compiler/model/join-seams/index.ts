@@ -8,7 +8,7 @@ import type { AnyRule, Rule, RuleId } from '../../../types/rule.ts';
 import type { SeamRole } from '../../../types/spacing.ts';
 import { ownRuleIds, ruleIdsWithin } from '../../../dsl/rule-attrs.ts';
 import { sha256 } from '../../../util/content-hash.ts';
-import { compareOrdinal } from '../../../emitters/shared.ts';
+import { compareOrdinal } from '../../../util/ordinal.ts';
 import type { NodeMap } from '../../types.ts';
 import { lineEndingsOf } from '../line-endings.ts';
 import type { CharSet } from '../pattern-automaton.ts';

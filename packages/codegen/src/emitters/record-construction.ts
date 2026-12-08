@@ -1,10 +1,12 @@
+import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtWithLines, receivedMembers, triviaSides, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
-import { rustFieldIdent } from './node-common.ts';
+
 import { firstBuiltCell, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
+import { rustFieldIdent } from '../util/rust-identifier.ts';
 
 export const RECORD_CONSTRUCTION_IMPORTS = [
 	'engineArenaOf',
@@ -94,7 +96,7 @@ function slotPatch({ place, local, accessor }: PlacedSlot): string {
 	if ('count' in place) return `  patchCount(record, ${place.word}, ${local});`;
 	if ('bit' in place) return `  patchFlag(record, ${place.word}, ${2 ** place.bit}, ${local});`;
 	if (place.run !== undefined) return `  patchList(arena, record, ${place.built}, ${place.word}, ${local});`;
-	return `  patchCell(arena, record, ${place.built}, ${place.word}, carriedSlot(source, ${JSON.stringify(accessor)}, ${local}));`;
+	return `  patchCell(arena, record, ${place.built}, ${place.word}, carriedSlot(source, ${asciiJson(accessor)}, ${local}));`;
 }
 
 export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: BuiltViewTable): RecordParts {
@@ -130,7 +132,7 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		if (spec.check !== undefined) throw new Error(`recordParts: ${spec.node.kind} checks its slots together, so no one slot is written alone`);
 		const at = placed.findIndex((candidate) => candidate.local === storageKey);
 		if (at < 0) throw new Error(`recordParts: ${spec.node.kind} stores no slot ${storageKey}`);
-		return [`  return setSlot(source, ${spec.kind}, ${JSON.stringify(spec.node.kind)}, ${at}, ${JSON.stringify(placed[at]!.accessor)}, ${storageKey}) as unknown as ${spec.result};`];
+		return [`  return setSlot(source, ${spec.kind}, ${asciiJson(spec.node.kind)}, ${at}, ${asciiJson(placed[at]!.accessor)}, ${storageKey}) as unknown as ${spec.result};`];
 	};
 	const sided = options !== undefined && (options.delimiter || options.separator);
 	const optionsTail = sided
@@ -160,7 +162,7 @@ export function patchTwinLines(head: readonly string[], impl: string, twin: stri
 }
 
 export function recordRefusalLines(node: { readonly kind: string }): string[] {
-	return [`  throw new Error(${JSON.stringify(`${node.kind} has no record view, so a record engine cannot build it yet`)});`];
+	return [`  throw new Error(${asciiJson(`${node.kind} has no record view, so a record engine cannot build it yet`)});`];
 }
 
 export function leafLiteralLines(typeExpr: string, textExpr: string, view: string, result: string): string[] {
@@ -263,7 +265,7 @@ export class BuiltViewTable {
 
 function placeRow(place: RecordPlace, storageKey: string): string {
 	if ('count' in place) return `[${place.word}]`;
-	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.built}, ${place.width}, ${place.forms}, ${place.run ?? 0}, ${JSON.stringify(storageKey)}]`;
+	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.built}, ${place.width}, ${place.forms}, ${place.run ?? 0}, ${asciiJson(storageKey)}]`;
 }
 
 function viewKindId(node: ViewKind): number {

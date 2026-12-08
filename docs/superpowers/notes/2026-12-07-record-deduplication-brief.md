@@ -335,7 +335,7 @@ Reserve comprehensive CI runs and x64 performance measurements for integration m
 
 **Phase 1 — Representation probes.** Implement small, isolated physical-layout and lookup experiments. Compare candidates A–D and establish the memory/performance trade-offs.
 
-**Phase 2 — Design ruling.** Present the proposed physical encoding, authoritative sources of facts, ownership rules, expected navigation elimination and measured evidence. Request maintainer approval before implementing a new persistent format or weakening an existing contract.
+**Phase 2 — Design ruling.** Present the proposed physical encoding, authoritative sources of facts, ownership rules, expected navigation elimination and measured evidence. Request maintainer approval before implementing a new persistent format or weakening an existing contract. Ruled 2026-12-08: §15.
 
 **Phase 3 — Common resolution.** Implement the selected representation and shared resolution mechanisms in Rust and TypeScript. Derive codecs and layout facts from one definition wherever practical.
 
@@ -359,6 +359,40 @@ The work is successful when it demonstrates:
 - Compatibility with source-template structural editing.
 
 Report unresolved questions instead of silently accepting additional representation complexity.
+
+## 15. The representation ruling (the user, 2026-12-08)
+
+The representation is settled. It is an approved architectural decision, not a candidate for further investigation, and its added descriptor storage and indirection are accepted trade-offs. It is reopened only for a concrete correctness issue that makes it impossible. Not for another representation comparison, a preliminary experiment to reconfirm it, conditional kind storage, grammar-specific header widths, another approval cycle, an intermediate abstraction kept only to preserve an obsolete storage format, or an isolated operation that becomes marginally slower.
+
+**The string pool owns bytes.** A pool entry holds a length and UTF-8 bytes, with no grammatical kind, and is interned by its text alone. A read's source text and a constructed string use the same storage.
+
+**A TextRef identifies typed text.** It holds a kind id, the address of its backing pool entry, and, for a substring, an offset and a length. Every grammar uses one head word, `kind:16 | length:16`:
+
+- Whole: `[kind | WHOLE, address]`, two words. `WHOLE` is a reserved length value, and the whole string's length is read from the pool entry, never stored again.
+- Slice: `[kind | length, address, offset]`, three words.
+- A substring too long for the length field takes an extended form. No separate flags word is needed. Brainstorm's call on the encoding: a second reserved length value, followed by a fourth word holding the length.
+- Captured text takes the reserved blank kind.
+
+**Allocation and resolution.**
+
+- TextRefs sit in chunks that reads share, independently of their backing strings, and each names its backing string itself.
+- There are no dedicated source chunks, no source-group directories and no text references relative to a holder.
+- Whole strings and substrings resolve by one mechanism, which isn't split into parsed and built: either storage can reference either form.
+- Reuse across sources transfers or shares the TextRef and retains its backing string. It copies no bytes and keeps no originating holder alive just to resolve text.
+- Retention is per chunk (the user's review, 2026-12-08: "Clarify chunk-level retention"). A live TextRef chunk keeps every string chunk its TextRefs name, a released read's source included. What it keeps is string chunks, never a holder.
+
+**Structure.**
+
+- Cells stay one word wherever possible.
+- Grammatical identity, occurrence identity, placement, trivia and replacement ranges stay separate from text resolution.
+- Link records go wherever a TextRef is sufficient. A link stays only where identity or occurrence semantics need it.
+  - `$equals` between a placed leaf and the read's node it came from is not such a need (the user, 2026-12-08: "i'm not worried about equals.. if the semantics change, that's fine"). A placement that keeps a link only so that `$equals` holds names the TextRef instead. Occurrence still decides: a leaf whose sides (trivia) or changed edges the placement keeps holds them where the placement needs them.
+- Redundant navigation rows go, and parsed and built record layouts, offsets, codecs and traversal converge (Phases 4 and 5).
+- A composite's source span uses the same text-reference form without repeating its kind. Brainstorm's call: the slice form with the blank kind, since the record's header holds the kind.
+- Source-as-template rendering, immutable original source coordinates and replacement ranges are kept. Ancestor edited flags are not reintroduced.
+- The first `$text()` of a slice of 13 or more characters always copies it (Q2, 2026-12-07, without its fallback: the user, 2026-12-08, "Drop the fallback"), so a kept text holds about its own bytes. A first-text row above the object storage's is a material regression the implementation fixes; the first ask never goes back to returning the slice.
+
+**Implementation.** Phases 3 to 6 implement this representation directly. Each change runs the normal correctness, ownership, rendering and parity tests. The integrated implementation is measured with the established local benchmark workflow (the paired runner, on ARM64), not each representation decision on its own. A material regression is fixed in the implementation, and doesn't reopen the representation.
 
 ## Deliverables
 

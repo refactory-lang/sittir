@@ -1,3 +1,4 @@
+import { asciiJson } from '../util/generated-source.ts';
 import type { NodeMap, LinkedRefineForm, NarrowedField } from '../compiler/types.ts';
 import { AbstractAssembledCompound, storageNodeOf, type AssembledNode } from '../compiler/model/node-map.ts';
 import { pascalCase } from '../compiler/model/casing.ts';
@@ -93,7 +94,7 @@ export function formDefinedProperties(nodeMap: NodeMap, kind: string): ReadonlyS
 }
 
 export function omittableWithDefault(fullConfig: string, pinnedProperties: readonly string[]): string {
-	const keys = pinnedProperties.map((name) => JSON.stringify(name)).join(' | ');
+	const keys = pinnedProperties.map((name) => asciiJson(name)).join(' | ');
 	const refused = pinnedProperties.map((name) => `readonly ${name}?: never`).join('; ');
 	return `(OmitEach<${fullConfig}, ${keys}> & { ${refused} }) | ${fullConfig}`;
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import type { GrammarInput } from '../../bindings/routes.ts';
-import { generate } from '../generate.ts';
+import { generate } from '../../generate.ts';
 import { GrammarDiagnosticError } from '../diagnostics/grammar-diagnostics.ts';
 
 const UNDECLARED = 'statement.nowhere';

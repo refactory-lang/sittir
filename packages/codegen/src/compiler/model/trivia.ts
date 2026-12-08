@@ -4,20 +4,15 @@ import {
 	storageNodeOf,
 	AbstractAssembledCompound,
 	AssembledPattern,
-	AssembledPolymorph,
 	type AssembledNode,
-	type FullFormAffix,
 	AssembledPunctuation,
 	AssembledSupertype,
-	isNodeRef,
 	storageKindOfRef,
 	type AdmitsOnlyTightCtx
 } from './node-map.ts';
-import { leadingRegex } from './leaf-pattern.ts';
 import { endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
-import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { extrasClosure } from '../../dsl/extras.ts';
 import { DEDENT_TEXT, isDepthText } from '../../dsl/primitives/spacing.ts';
@@ -27,127 +22,6 @@ import { RuleWalker } from '../../dsl/rule-walker.ts';
 import type { RenderRule } from '../../types/rule.ts';
 
 const triviaKindsByNodeMap = new WeakMap<NodeMap, ReadonlySet<string>>();
-export const COMMENT_IR_KEY = 'comment';
-
-export interface TriviaSibling {
-	readonly lead: RegExp;
-	readonly texts?: readonly string[];
-	readonly builder: string;
-}
-
-export type LeadAlternative = { readonly literal: string } | { readonly pattern: string };
-
-export interface TriviaForm {
-	readonly kind: string;
-	readonly open: string;
-	readonly close: string;
-	readonly coercer: string;
-	readonly siblings: readonly TriviaSibling[];
-}
-
-export function defaultTriviaForm(nodeMap: NodeMap): TriviaForm | undefined {
-	const comment = [...nodeMap.nodes.values()].find((node) => node.irKey === COMMENT_IR_KEY);
-	if (comment === undefined) return undefined;
-	const commentStorage = storageNodeOf(comment);
-	const defaultRef =
-		commentStorage instanceof AssembledSupertype
-			? commentStorage.subtypes.filter(isNodeRef).find((ref) => ref.default === true)
-			: undefined;
-	const arm = defaultRef === undefined ? comment : nodeMap.nodes.get(storageKindOfRef(defaultRef.node));
-	const armStorage = storageNodeOf(arm);
-	if (arm === undefined || !(armStorage instanceof AbstractAssembledCompound) || armStorage.fullForm === undefined) {
-		throw emitShapeFailure({ code: 'trivia-comment-default-invalid', message: `trivia: ir.${COMMENT_IR_KEY} has no default arm with a full form to take delimiters from` });
-	}
-	const fullForm = armStorage.fullForm;
-	const fixedText = (affix: FullFormAffix): string => {
-		const [text] = affix.texts;
-		if (text === undefined || affix.texts.length !== 1)
-			throw emitShapeFailure({ code: 'trivia-comment-default-invalid', message: `trivia: the default comment kind '${arm.kind}' has a spelled delimiter` });
-		return text;
-	};
-	if (arm.fromFunctionName === undefined)
-		throw emitShapeFailure({ code: 'trivia-comment-default-invalid', message: `trivia: the default comment kind '${arm.kind}' has no coercer` });
-	return {
-		kind: arm.kind,
-		open: fixedText(fullForm.open),
-		close: fixedText(fullForm.close),
-		coercer: arm.fromFunctionName,
-		siblings: siblingLeads(nodeMap, arm)
-	};
-}
-
-export interface SpelledTriviaForm {
-	readonly kind: string;
-	readonly opens: readonly string[];
-	readonly closes: readonly string[];
-}
-
-export type SpelledTriviaTable = { readonly forms: readonly SpelledTriviaForm[] } | { readonly reason: string };
-
-export function spelledTriviaTable(nodeMap: NodeMap): SpelledTriviaTable | undefined {
-	const comment = [...nodeMap.nodes.values()].find((node) => node.irKey === COMMENT_IR_KEY);
-	if (comment === undefined) return undefined;
-	const commentStorage = storageNodeOf(comment);
-	if (!(commentStorage instanceof AssembledSupertype)) return { reason: `ir.${COMMENT_IR_KEY} is one kind, '${comment.kind}'` };
-	const forms = commentStorage.subtypes.filter(isNodeRef).flatMap((ref): SpelledTriviaForm[] => {
-		const arm = nodeMap.nodes.get(storageKindOfRef(ref.node));
-		const armStorage = storageNodeOf(arm);
-		const form = armStorage instanceof AbstractAssembledCompound ? armStorage.fullForm : undefined;
-		if (arm === undefined || form === undefined) return [];
-		return [{ kind: arm.kind, opens: form.open.texts, closes: form.close.texts }];
-	});
-	if (forms.length < 2) return { reason: `fewer than two kinds of ir.${COMMENT_IR_KEY} have a fixed spelling` };
-	const clash = spelledFormsClash(forms);
-	if (clash !== undefined) return { reason: clash };
-	const longest = (form: SpelledTriviaForm): number => Math.max(...form.opens.map((open) => open.length));
-	return { forms: [...forms].sort((a, b) => longest(b) - longest(a) || (a.kind < b.kind ? -1 : 1)) };
-}
-
-export function spelledFormsClash(forms: readonly SpelledTriviaForm[]): string | undefined {
-	for (const [index, a] of forms.entries()) {
-		for (const b of forms.slice(index + 1)) {
-			for (const open of a.opens) {
-				const other = b.opens.find((text) => open === '' || text === '' || open.startsWith(text) || text.startsWith(open));
-				if (other !== undefined) {
-					return `'${a.kind}' (${JSON.stringify(open)}) and '${b.kind}' (${JSON.stringify(other)}) are not told apart by how they open`;
-				}
-			}
-		}
-	}
-	return undefined;
-}
-
-export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibling[] {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledPolymorph)) return [];
-	return nodeStorage.arms.flatMap((ref) => {
-		if (ref.type !== SYMBOL || ref.annotations?.default === true) return [];
-		const arm = nodeMap.nodes.get(ref.name);
-		if (arm?.builderPath === undefined) throw emitShapeFailure({ code: 'trivia-arm-without-builder', message: `trivia: '${node.kind}' arm '${ref.name}' has no builder` });
-		const leads = leadSources(nodeMap, ref.name, new Set());
-		const sources = leads.map((lead) => ('literal' in lead ? escapeRegexLiteral(lead.literal) : `(?:${lead.pattern})`));
-		const texts = leads.flatMap((lead) => ('literal' in lead ? [lead.literal] : []));
-		return [
-			{
-				lead: leadingRegex(ref.name, sources.join('|')),
-				...(texts.length === leads.length ? { texts } : {}),
-				builder: `ir.${arm.builderPath.join('.')}`
-			}
-		];
-	});
-}
-
-function leadSources(nodeMap: NodeMap, kind: string, seen: ReadonlySet<string>): LeadAlternative[] {
-	const node = nodeMap.nodes.get(kind);
-	if (node === undefined || seen.has(kind)) throw emitShapeFailure({ code: 'trivia-start-unreadable', message: `trivia: cannot read how '${kind}' starts` });
-	const within = new Set([...seen, kind]);
-	return storageNodeOf(node).leadingTerminals.flatMap((terminal) => {
-		if (terminal === 'empty') throw emitShapeFailure({ code: 'trivia-can-start-empty', message: `trivia: '${kind}' can start empty, so any text could read as it` });
-		if ('symbol' in terminal) return leadSources(nodeMap, terminal.symbol, within);
-		return ['literal' in terminal ? { literal: terminal.literal } : { pattern: terminal.pattern }];
-	});
-}
-
 const lineTerminatedByNodeMap = new WeakMap<NodeMap, Map<string, boolean | undefined>>();
 
 export function namedExtras(nodeMap: NodeMap): boolean {

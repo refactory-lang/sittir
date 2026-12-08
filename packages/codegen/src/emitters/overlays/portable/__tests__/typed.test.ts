@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { generate } from '../../../../compiler/generate.ts';
+import { generate } from '../../../../generate.ts';
 import type { PortableTypedOutput } from '../typed.ts';
 import { tmpdir } from 'node:os';
 

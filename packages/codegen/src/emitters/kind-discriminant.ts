@@ -1,13 +1,11 @@
 import type { KindParserMetadata, NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry } from '../dsl/symbol-table.ts';
-import { kindIdText } from '../compiler/model/node-map.ts';
+import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry, orderKindEntries } from '../dsl/symbol-table.ts';
+import { kindIdText, isNamelessCopy } from '../compiler/model/node-map.ts';
 import { isFoldedCopy } from '../compiler/model/copy-folds.ts';
-import { compareOrdinal, isNamelessCopy } from './shared.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
-
 
 export interface KindEnumEntry extends GeneratedKindEntry {
 	readonly member: string;
@@ -39,8 +37,7 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 		seenMembers.set(member, row.kind);
 		entries.push(isUncarriedCopyEntry(row, nodeMap) || (row.copy === true && isNamelessCopy(nodeMap.nodes.get(modelKind))) ? { ...row, member, nameless: true } : { ...row, member });
 	}
-	entries.sort((a, b) => a.id - b.id || compareOrdinal(a.kind, b.kind));
-	return entries;
+	return orderKindEntries(entries);
 }
 
 export function isHiddenCopyEntry(entry: GeneratedKindEntry): boolean {

@@ -272,6 +272,14 @@ Every kind `argumentOptional` says can be built with no argument is built with n
 
 The files a packed grammar package must hold for its native binding and does not: the loader, its typings, and a binary for each required platform suffix. The caller chooses the suffixes — the host's alone for a development pack, every declared target for a release — so one check serves both. `unexpectedNativeBinaries` is the other direction: binaries in the pack outside those suffixes. The binding directory is packed whole and local builds accumulate in it, so a release also has to be free of a binary for a target that is no longer declared; a development pack is not checked for extras.
 
+### `packages/tools/src/native-pack.ts::hostAddonStamp`
+
+The engine stamp of a grammar's host addon in a tree (`engineStampOf`), which names the engine build it links. The paired runner's library kind reads it for every stable grammar of each measured tree.
+
+### `packages/tools/src/native-pack.ts::hostInstallSize`
+
+The bytes a consumer on this host installs of a grammar, from one tree: the grammar package as `npm pack` reports it unpacked, plus the host's platform package, which napi assembles in the package's `npm` folder from the tree's own build and which is removed again afterwards. A tree whose `npm` folder already holds packages, such as a release's staging, is refused, so sizing never replaces them. The paired runner's library kind reads it for each measured tree.
+
 ### `packages/tools/src/scripts/published-shape.ts::module`
 
 Checks a grammar package as a consumer receives it. It packs `@sittir/types`, `@sittir/common` and each grammar with `pnpm pack` (which rewrites `workspace:*` to versions), runs `nativePackGaps` over each grammar tarball, installs the tarballs into a directory under the system temp directory — outside the workspace, so nothing resolves through workspace links or source aliases — and there creates an engine, parses a sample and renders it back. Failures the workspace hides show up here: a binary missing from `files`, a loader path that only resolves in the repo, a dependency that is not declared. `--release` requires a binary for every target in `NATIVE_TARGETS` and no other binary; without it the host's binary is enough. The temp directory is removed when the run ends, pass or fail.
@@ -413,6 +421,10 @@ The round-trip result for the grammar, when it ran.
 ### `packages/tools/src/commands.ts::GrammarCounts::portableConformance`
 
 The grammar's portable conformance report, or undefined when the grammar has no typed module.
+
+### `packages/tools/src/commands.ts::ALL_CLI_BACKENDS`
+
+The backends the `validate` commands validate against: native alone, the only render engine there is. `CliBackend` is its element type.
 
 ### `packages/tools/src/history.ts::ValidationRun::portableRoundTripPass`
 
@@ -582,10 +594,18 @@ Tallies a cargo test log. Each binary's totals come from its `test result:` line
 
 Tallies the cargo test log and prints the per-binary and total passed, failed and ignored counts, labelled with the storage, as text or JSON. Returns 0 when the log was tallied. Returns 1, printing the reason to stderr, when the log cannot be read, has no result line, or its totals do not match its per-test lines.
 
+### `packages/tools/src/built.ts::runsBuilt`
+
+Whether this module runs from built output (`dist`), not its TypeScript source.
+
+### `packages/tools/src/built.ts::buildProjects`
+
+Every package's `tsconfig.build.json` under a tree's `packages/`: the projects a check of the whole tree hands `staleBuilds`.
+
 ### `packages/tools/src/built.ts::staleBuilds`
 
-The build projects a non-dry `tsrs --build` would rebuild, starting from the given `tsconfig.build.json` projects and following their references transitively, as `tsrs --build --dry --verbose` reports them. A project neither given nor referenced is not asked about, so its build may be out of date without appearing.
+The build projects a non-dry `tsrs --build` would rebuild in a tree (this one unless given), starting from the given `tsconfig.build.json` projects and following their references transitively, as `tsrs --build --dry --verbose` reports them. A project neither given nor referenced is not asked about, so its build may be out of date without appearing.
 
 ### `packages/tools/src/built.ts::measureBuilt`
 
-Refuses a measurement that would time code other than what its sources say. The tool must run from built output, and every build the run loads must be current: the project holding the entry script (`process.argv[1]`, the CLI or a tools script) and the build project of each grammar the run loads, with their references (`staleBuilds`). A grammar the run does not load is not checked, so one package that fails to build stops only the measurements that load it. Callers pass the grammars they load: every stable grammar for `bench`, `collect-baseline`, and `bench-storage` with a baseline (its memory workers load them all); the measured grammars for `bench-storage` otherwise; the one grammar for `trivia-timing`. On success it sets `NODE_ENV` to `production` unless already set.
+Refuses a measurement that would time code other than what its sources say. The tool must run from built output, and every build the run loads must be current: the project holding the entry script (`process.argv[1]`, the CLI or a tools script) and the build project of each grammar the run loads, with their references (`staleBuilds`). A grammar the run does not load is not checked, so one package that fails to build stops only the measurements that load it. Callers pass the grammars they load: every stable grammar for `collect-baseline`; the one grammar for `trivia-timing`; none for `paired-refs`, whose gate checks each measured tree's builds itself (`buildProjects`). On success it sets `NODE_ENV` to `production` unless already set.

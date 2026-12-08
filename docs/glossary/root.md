@@ -49,7 +49,7 @@ A generator outside codegen that compares its output with a committed file, such
 
 ### `packages/codegen/src/run-codegen.ts::writeFile`
 
-Writes `content` to `path`, formatted by `formatSource`, creating parent directories as needed.
+Writes `content` to `path`, formatted by `formatSource`, creating parent directories as needed. Formatted content holding a character past ASCII is refused (`assertAsciiSource`) before anything is written.
 
 The write is content-aware: it is skipped when the file already holds identical bytes. Generated outputs are rewritten wholesale on every regen even when nothing changed. The mtime bump alone made cargo (release profile, `incremental = false`) recompile entire napi crates, and made every mtime-based freshness signal noisy. Skipping no-op writes keeps mtimes meaningful: unchanged crates fingerprint-match in cargo, so rebuilds and the workspace check finish in seconds on a no-change regen. The skip only works because formatting happens before the comparison. The file on disk is already formatted, so comparing it with unformatted content would never match, and every regen would rewrite every file.
 
@@ -929,3 +929,424 @@ cuts them (the expected tree is not kept).
 ### `packages/codegen/src/corpus.ts::corpusDir`
 
 The directory that holds `grammar`'s corpus: its fetched upstream files (`upstreamCorpusDir`) and its sittir-authored entries (`localCorpusPath`), both derived from it. Generation reads no corpus for a grammar without one (`join-seams/index.ts::corpusSourcesOf`).
+
+### `packages/codegen/src/generate.ts::generate`
+
+```text
+/**
+ * Generate typed factory code using the new five-phase pipeline.
+ *
+ * evaluate(grammar.js) → link → normalize → assemble → adapter → emitters
+ */
+```
+
+The compile-and-emit body runs inside a `try`/`finally` around the
+`addUnnamedChoiceListener` registration: `removeUnnamedChoiceListener()` used
+to run only on the success path, so a thrown diagnostic (or any other
+mid-generate failure) left that closure registered in
+`collect-slots.ts`'s `_extraUnnamedChoiceListeners` forever — a leak that
+grows by one stale listener per failed `generate()` call in a long-lived
+process (a watch daemon, a test run that retries).
+
+The node model is serialized after the emitters' walk, not before it: the
+site-preference resolution that walk runs (`collectSitePreferences`) stamps
+each list's `resolvedDelimiterArm` on the model, and the serialized
+`defaultDelimiter` must be that stamped arm, the default the options table
+renders with, not the fallback an unstamped list reports.
+
+The bindings are checked against the grammar's composed vocabulary before the
+portable emit (`vocabularyDiagnostics`), so a claim on a path the vocabulary
+does not declare stops the run before anything is built from it.
+
+The build table's pick diagnostics pass the same gate. `portable-presence-unflagged` and `portable-preset-stepless` are errors (`REFUSED_PORTABLE_CODES`), so a route that seats a presence slot as a slot, or a claim whose preset takes no step, stops the run at gen, where no build would otherwise refuse it; every other pick diagnostic is a warning.
+
+#### body
+
+```text
+// Diagnostics accumulator for the Assemble→Project gate, threaded into
+// phase contexts so pipeline diagnostics flow here.
+```
+
+#### body
+
+```text
+// forward unnamed-choice-slot events to the DiagnosticSink in addition to the
+// module-global accumulator (drainUnnamedChoiceSlots still works).
+// addUnnamedChoiceListener does NOT replace the primary warner, so tests that
+// install spies via setUnnamedChoiceWarner are unaffected.
+```
+
+#### body
+
+```text
+// Resolve grammar.js path
+```
+
+#### body
+
+```text
+// Use grammar.sittir.ts if it exists (grammar extension), else base grammar.js
+```
+
+#### body
+
+```text
+// Phase 1: Evaluate
+```
+
+#### body
+
+```text
+// Phase 2: Link — pass the include filter so derivation passes know
+// whether to mutate the rule tree or only log to the sidecar. Also
+// thread the pipeline's live `diagnostics` sink — without this,
+// Link-phase diagnostics (e.g. `non-literal-separator`) land in a
+// throwaway sink `link()` discards internally and never reach the
+// surfacing code below.
+```
+
+#### body
+
+```text
+// Authoritative inline list from the compiled grammar.json (if present).
+// `raw.inline` only contains what the overrides callback explicitly
+// returns — base-grammar string items in `previous` are silently dropped
+// by evaluate's normalize() pass (which only handles symbol-ref objects).
+// Reading grammar.json directly gives us the full merged inline list that
+// tree-sitter itself used when compiling the parser.
+// Loaded BEFORE normalize so inlineRefs in computeSimplifiedRules can inline
+// auto-synthesized helpers (e.g., _type_arguments_repeat1) that tree-sitter
+// expands at parse time.
+//TODO: Pull into evaluate() so the inline list is available to link() and normalize() without a separate read.
+// Fail loudly on dangling inline names — tree-sitter warns about only
+// the FIRST undefined inline rule per run and silently drops the rest.
+```
+
+#### body
+
+```text
+// Inline-DECISION set for the simplify pass: which grammar.inline kinds
+// inlineRefs should substitute. The gate is "in grammar.inline AND
+// modelType is NOT a supertype / keyword / token". Supertypes are typed
+// unions referenced by name (inlining them explodes a clean union into its
+// alternatives at a seq position → non-canonical choice-at-seq); keyword /
+// token helpers are leaf lexemes that must stay as scalar slot refs. The
+// remaining inline kinds — auto-synthesized group-lift helpers (`branch`)
+// and the hidden structural helpers tree-sitter expands at parse time — ARE
+// inlined so sittir's derivation matches the flat parser output.
+//
+// NOTE: this is a SEPARATE set from `inlineKinds` above, which the emitters
+// use as the "skip emitting this inlined kind" list (emitters/shared.ts).
+// Filtering that list would un-skip supertypes/keywords and emit phantom
+// concrete kinds — so the decision set is kept distinct.
+// TODO: Pull this into simplify() so that inlineKinds is available to the simplify pass without a separate read.
+```
+
+#### body
+
+```text
+// Phase 3: Normalize — build a NormalizeCtx carrying the inline-decision set
+// and polymorph skip-set; pass it to normalizeGrammar so the simplify phase
+// can read them off ctx (ctx threading).
+```
+
+#### body
+
+```text
+// tracePhaseRules('simplify', simplified.rules); — `simplified` doesn't exist yet;
+// simplify() is still called inside assemble() below. Re-enable once the TODO
+// below is implemented (simplify() hoisted out and called here directly).
+//TODO: call simplify here and pass the simplified grammar to assemble() so the pipeline is evaluate → link → normalize → simplify → assemble → emitters. Currently simplify() is called inside assemble(). The pipeline should be refactored to call simplify() here and pass the simplified grammar to assemble().
+```
+
+#### body
+
+```text
+// Phase 4: Assemble — caller-owned ctx: built from `normalized` via the
+// canonical factory, threading the pipeline's live DiagnosticSink.
+```
+
+#### body
+
+```text
+// Assemble→Project gate. Nothing emits `fail` yet, so the sink is empty
+// and this never throws.
+```
+
+#### body
+
+```text
+// Surface accumulated compiler-phase warnings — e.g. the link-phase
+// `non-literal-separator` warning — to the author. `fail` diagnostics
+// already halted the pipeline via assertCompilation above.
+//
+// Deliberately scoped to `severity === 'warning'` AND `scope ===
+// 'compiler'` — NOT "every non-`fail` diagnostic". Empirically (all 3
+// real grammars), the sink already carries a pre-existing `info`-severity
+// `unnamed-choice-slot` entry, forwarded into this SAME shared sink and
+// already drained by its own `console.warn` path (`addUnnamedChoiceListener`
+// below). Reprinting it here via a blanket `!== 'fail'` filter would
+// duplicate that output on every real-grammar run — not silent, contrary
+// to this diagnostic's design. (`content-collision` is a separate case:
+// `warning`-severity, but it never reaches this sink at all — it lives in
+// `simplify.ts`'s own `_slotGroupingDiagnostics` accumulator, drained
+// independently into `GeneratedFiles.slotGroupingDiagnostics` below, so it
+// isn't part of this filter's job to begin with.) `warning` + `scope:
+// 'compiler'` is the exact vocabulary this task introduces; nothing else
+// emits at that severity/scope pair today.
+```
+
+#### body
+
+```text
+// The root kind is the rule record's FIRST rule (tree-sitter convention,
+// preserved through every phase); it types the engine root.
+// Trivia kinds are used to type the `$trivia` positions in utils.ts.
+```
+
+#### body
+
+```text
+// Kinds evaluate synthesized on the sittir side only (provenance
+// 'evaluate-synthesized') have no parser symbol — tree-sitter's execution
+// never registers them. Warn-and-skip at emit time is correct.
+```
+
+#### body
+
+```text
+// Prune determined slots — a required singular slot with exactly one
+// possible value leaves the slot record (no storage, node, wrap,
+// accessor, or from() surface) and renders as template text. Runs
+// BEFORE node-model emission (so the serialized fields match the wire)
+// and before hydration — unresolved refs resolve by name here.
+```
+
+#### body
+
+```text
+// Phase 5a: Serialize the unhydrated NodeMap. `node-model.json5` is
+// JSON-stringified, so it MUST run BEFORE `hydrateSlotRefs` wires the
+// slot graph cyclically. Capture the result here; the rest of the emit
+// phase reads the hydrated form.
+```
+
+#### body
+
+```text
+// Phase 5b: Hydrate slot refs in place. After this, every
+// `slot.values[*].node` is a fully-resolved `AssembledNode` — emitters
+// read `.kind` / `.modelType` directly without the per-call-site
+// `isUnresolvedRef` fallback ternary. Throws on unresolvable refs.
+```
+
+#### body
+
+```text
+// Phase 5b½: Compute slot taxonomy (singleSlot vs multiSlot) on each
+// branch/group node. Runs after hydration so parameterless-kind refs
+// resolve through the hydrated slot graph.
+```
+
+#### body
+
+```text
+// Phase 5b¾: Compute SCC over the singular node-reference graph.
+// Render-module's per-slot and supertype enum emitters consult
+// `nodeMap.scc.sameSCC(variantKind, ownerKind)` to decide Box vs
+// inline for each variant — Box only when the variant can reach the
+// enum's owner kind through singular (non-Vec) references. Runs
+// after slot-class computation since the SCC walks slot graphs.
+```
+
+#### body
+
+```text
+// Phase 5c: Emit — every emitter consumes the hydrated NodeMap directly.
+// The ir-namespace keys are populated on each AssembledNode during
+// assemble() (see resolveIrKeys), so emitters read node.irKey
+// directly. No side-channel map plumbing, no NodeMap→Hydrated adapter.
+```
+
+#### body
+
+```text
+// Single-loop orchestrator: factory/from/wrap share ONE iteration
+// over nodeMap.nodes; other emitters run their own internal loops
+// via emitAll. See emitters/emit.ts for architecture.
+//TODO: Only input should be the NodeMap and normalized.rules (for render emission); all other inputsgeneratedIdTables, inlineKinds, etc.) should be read off the NodeMap
+```
+
+#### body
+
+```text
+// The stamped `root` role types the engine's raw root and its wrapped surface.
+```
+
+#### body
+
+```text
+// drain slot-grouping diagnostics accumulated during the normalize phase
+```
+
+#### body
+
+```text
+// Clean up the unnamed-choice listener to avoid double-forwarding on
+// subsequent generate() calls in long-lived processes.
+```
+
+### `packages/codegen/src/generate.ts::collectEvaluateSynthesizedKinds`
+
+```text
+/**
+ * Collect kinds whose root rule body evaluate injected (render-only rules,
+ * visible externals, the body-pattern-group fallback, synthetic rule
+ * injection). Most have no parser symbol; a visible external does.
+ *
+ * @remarks
+ * Each synthesized rule's name is in `raw.evaluateSynthesized`; the result is
+ * that set limited to kinds with a catalog root. An emitter first looks the
+ * kind up in the parser catalog and emits it when it is there; only a kind
+ * missing from the parser catalog is classified by this set, the same
+ * as inline-list kinds: warn and skip, never throw.
+ *
+ * @param raw - The evaluated grammar, which carries the rule catalog.
+ * @returns A `ReadonlySet<string>` of synthesized kind names.
+ */
+```
+
+### `packages/codegen/src/trace.ts::tracePhaseRules`
+
+```text
+/**
+ * Emit the shape of each traced kind from a rules map after a pipeline
+ * phase. Rules listed in `SITTIR_TRACE` that don't exist in the current
+ * map are silently skipped — the same rule set won't necessarily exist
+ * in every phase (Link may classify a kind into a synthetic type;
+ * Normalize may inline single-use hidden rules, removing the entry).
+ */
+```
+
+### `packages/codegen/src/trace.ts::traceAssembleNodes`
+
+```text
+/**
+ * Emit NodeMap-level state (post-Assemble) for each traced kind. The
+ * structure is different from raw rules — branches carry fields/children
+ * derivations, polymorphs carry forms — so we format the essentials
+ * rather than full JSON (which pulls in parent-map cycles).
+ */
+```
+
+### `packages/codegen/src/generate.ts::is`
+
+```text
+/** is.ts — per-grammar kind guards (`is`). */
+```
+
+### `packages/codegen/src/generate.ts::kindIds`
+
+```text
+/** kind_ids.rs — per-grammar numeric KindId constants for the Rust render crate */
+```
+
+### `packages/codegen/src/generate.ts::nodeMap`
+
+```text
+/** The intermediate NodeMap — available for inspection */
+```
+
+### `packages/codegen/src/generate.ts::generatedIdTables`
+
+```text
+/** Generated ID tables (from parser.c) — exposed for CLI callers that need
+	 *  to pass them to Rust-render emitters such as render-module emission. */
+```
+
+### `packages/codegen/src/generate.ts::renderModule`
+
+```text
+/** Grammar-owned Rust render-module outputs, when requested by the caller. */
+```
+
+### `packages/codegen/src/generate.ts::slotGroupingDiagnostics`
+
+```text
+/**
+	 * Slot-grouping diagnostics accumulated during the normalize phase.
+	 * Surfaced by runCodegen() via stderr so propose-promotion suggestions
+	 * print during `sittir gen --all` without requiring a separate preflight run.
+	 */
+```
+
+### `packages/codegen/src/generate.ts::strict`
+
+```text
+/**
+	 * Emit runtime validation in leaf factories (regex check against
+	 * the grammar's declared pattern). Default `false` — enum
+	 * factories always validate, keywords have nothing to check, but
+	 * leaf patterns can diverge from JS RegExp syntax (Unicode
+	 * property escapes without the `u` flag, PCRE-only features) so
+	 * opt-in avoids surprising the non-strict call sites.
+	 */
+```
+
+### `packages/codegen/src/generate.ts::emitRenderModule`
+
+```text
+/** Emit grammar-owned Rust render-module artifacts in emit.ts. */
+```
+
+### `packages/codegen/src/generate.ts::module`
+
+```text
+/**
+ * compiler/generate.ts — pipeline entry point.
+ *
+ * Pipeline: evaluate → link → normalize → assemble → emitters.
+ */
+```
+
+```text
+// exposed via GeneratedFiles
+```
+
+### `packages/codegen/src/trace.ts::module`
+
+```text
+/**
+ * Permanent diagnostic trace logging for the compiler pipeline.
+ *
+ * Enable by setting `SITTIR_TRACE=<kind1>,<kind2>,...` in the environment.
+ * Each listed kind is emitted as structured JSON after every pipeline
+ * phase (Evaluate, Link, Normalize, Assemble), letting authors see exactly
+ * where a rule changes shape — or fails to.
+ *
+ *   SITTIR_TRACE=import_statement,_import_list npx tsx cli.ts --grammar python --all
+ *
+ * Noise-free when unset: the env-var lookup is O(1) and returns early.
+ */
+```
+
+### `packages/codegen/src/generate.ts::compileFromPackage`
+
+The gated compile `generate` runs when the caller passes no compilation:
+the package's own id tables, then `compileGrammar` on that package.
+
+### `packages/codegen/src/generate.ts::GeneratedFiles::tableFiles`
+
+The generated builder table files, by path, for the grammar.
+
+### `packages/codegen/src/generate.ts::GeneratedFiles::portableBuild`
+
+The generated portable build module source, when the grammar emits one.
+
+### `packages/codegen/src/generate.ts::GeneratedFiles::emitDiagnostics`
+
+The diagnostics emit raised for the grammar: an accessor name that holds more than one value class, a disagreement between the bindings and the vocabulary, and the portable build's picks.
+
+### `packages/codegen/src/generate.ts::GeneratedFiles::portableTyped`
+
+The typed portable module for the grammar, or undefined when the grammar has no routes input.

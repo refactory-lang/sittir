@@ -1,4 +1,6 @@
+import { rustStringLiteral } from '../util/string-literal.ts';
 import type { NodeMap } from '../compiler/types.ts';
+import { parserTablesHeader } from '../util/generated-source.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { collectKindEntries, errorKindEntry, findKindEntryForLiteral, type KindEnumEntry } from './kind-discriminant.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
@@ -7,7 +9,6 @@ import { findEntryForKindName, treeNameOf } from '../dsl/symbol-table.ts';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, unitKindIds } from './wrap.ts';
 import { innerRegions, namedExtras, type InnerSideCtx } from '../compiler/model/trivia.ts';
-import { rustStringLiteral } from '../util/string-literal.ts';
 import { displayClaimedIds } from './node-projection.ts';
 import { relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
 import { isFoldedCopy } from '../compiler/model/copy-folds.ts';
@@ -135,7 +136,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const entries = collectKindEntries(nodeMap, generatedIdTables);
 
 	const lines: string[] = [
-		`// @generated from packages/${grammar}/.sittir/src/parser.c — do not hand-edit.`,
+		parserTablesHeader(grammar),
 		`// Per-kind numeric ID constants matching the TS-side \`TSKindId\` enum.`,
 		`//`,
 		`// IDs come from \`enum ts_symbol_identifiers\` in parser.c (KindID`,
@@ -198,9 +199,9 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	lines.push(`    match id.0 {`);
 	for (const entry of entries) {
 		const displayStr = treeNameOf(entry);
-		lines.push(`        ${entry.id} => ${rustStringLiteral(displayStr)}, // ${JSON.stringify(entry.kind)}`);
+		lines.push(`        ${entry.id} => ${rustStringLiteral(displayStr)}, // ${rustStringLiteral(entry.kind)}`);
 		if (entry.parseId !== undefined && entry.parseId !== entry.id && entry.parseName !== undefined) {
-			lines.push(`        ${entry.parseId} => ${rustStringLiteral(entry.parseName)}, // ${JSON.stringify(entry.kind)}`);
+			lines.push(`        ${entry.parseId} => ${rustStringLiteral(entry.parseName)}, // ${rustStringLiteral(entry.kind)}`);
 		}
 	}
 	lines.push(`        _ => "<unknown>",`);

@@ -1,4 +1,4 @@
-// @generated — render options: site table and resolver. Do not hand-edit.
+// @generated - render options: site table and resolver. Do not hand-edit.
 
 use ::sittir_core::options::{KindFlags, ResolvedOptions, SeatPath};
 use ::sittir_core::types::{Delimiter, EdgeRow, FieldId, FlankId, KindId, SiteId};

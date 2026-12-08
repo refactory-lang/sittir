@@ -2,7 +2,6 @@ import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { CopyFold } from './model/copy-folds.ts';
 import type { ChoicePartition } from './model/choice-partition.ts';
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
-import type { IrSurface } from './model/ir-surface.ts';
 import type { WhitespaceCollision } from '../dsl/whitespace.ts';
 import type { AuthoredExternalAlias, ExternalAliasSite, RenderAsAliasProblem } from '../dsl/wire/render-as-visibility.ts';
 import type { PrecedenceEntry, RuleListEntry } from '../dsl/rule-patterns.ts';
@@ -13,6 +12,7 @@ import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
 import type { VariantChild } from './variant-structural.ts';
 import type { AliasStorage } from './alias-envelopes.ts';
+import type { OpaqueFacts } from './opaque-facts.ts';
 
 import type { ExternalRole } from '../types/ir.ts';
 export type { ExternalRole };
@@ -357,8 +357,8 @@ export interface NodeMap {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
-	irSurface?: IrSurface;
 	copyFolds?: ReadonlyMap<string, CopyFold>;
+	readonly metadata: OpaqueFacts;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;
 }

@@ -39,6 +39,7 @@ async function compileGrammarSource(source: string): Promise<AssembledNodeMap> {
 			diagnostics,
 			slotGroupingDiagnostics: [],
 			grammarDiagnostics: [],
+			surfacedCompilerAt: 0,
 			diagnosticRecords: []
 		});
 		return nodeMap;

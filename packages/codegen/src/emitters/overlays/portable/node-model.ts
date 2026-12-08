@@ -1,3 +1,4 @@
+import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition } from '@sittir/types';
 import type { GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
 import { distinctReadEntries } from './read-tests.ts';
@@ -74,5 +75,5 @@ export function emitPortableNodeModel(routes: GrammarRoutes, readTest: (entry: R
 		),
 		namespaces: namespaceSection(routes.readEntries)
 	};
-	return `${JSON.stringify(record, null, 2)}\n`;
+	return `${asciiJson(record, 2)}\n`;
 }

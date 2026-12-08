@@ -1,4 +1,4 @@
-// @generated from packages/rust/.sittir/src/parser.c — do not hand-edit.
+// @generated from packages/rust/.sittir/src/parser.c - do not hand-edit.
 
 use ::sittir_core::types::FieldId;
 

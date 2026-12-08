@@ -1,0 +1,88 @@
+name: Paired runner A/A
+
+# The paired runner's A/A run on master's tree: the tree is restored from the
+# build store where a bundle is stored (built otherwise, which its log shows),
+# the workspace builds only the harness, and `sittir tool paired-refs --aa`
+# times base-against-base pairs for every grammar and worker kind.
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: The runner label the job runs on, which benchmarks.yml sets once
+        type: string
+        required: true
+      master-ref:
+        type: string
+        required: true
+      profile:
+        type: string
+        required: true
+      pairs:
+        description: A/A pairs per worker kind and grammar
+        type: string
+        required: false
+        default: '9'
+
+permissions:
+  contents: read
+
+env:
+  CARGO_NET_RETRY: '10'
+  CARGO_HTTP_MULTIPLEXING: 'false'
+
+jobs:
+  measure:
+    name: Master against itself on one runner (${{ inputs.runner }})
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+          cache: pnpm
+      - uses: ./.github/actions/rust-toolchain
+        with:
+          components: llvm-tools
+      - name: Resolve master
+        shell: bash
+        env:
+          FEATURE_REF: ${{ inputs.master-ref }}
+          MASTER_REF: ${{ inputs.master-ref }}
+          PROFILE: ${{ inputs.profile }}
+          ARENA: 'false'
+          CANDIDATES: ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/trees"
+          scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/paired-refs"
+      - name: Restore or build master's tree
+        shell: bash
+        env:
+          BUILD_STORE: 'true'
+        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/paired-refs" "$RUNNER_TEMP/trees" master
+      - name: Build the harness
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -r --filter './packages/*' --workspace-concurrency=4 run build
+      - name: Time master against itself
+        shell: bash
+        env:
+          PAIRS: ${{ inputs.pairs }}
+        run: node --expose-gc packages/cli/dist/cli.js tool paired-refs master="$RUNNER_TEMP/trees/master" --aa "$PAIRS" --output "$RUNNER_TEMP/paired-aa"
+      - name: Summarize
+        if: always()
+        shell: bash
+        run: if [[ -f "$RUNNER_TEMP/paired-aa/summary.md" ]]; then cat "$RUNNER_TEMP/paired-aa/summary.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Upload receipts, raw samples and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-aa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/paired-aa/
+          retention-days: 30
+          if-no-files-found: warn

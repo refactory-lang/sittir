@@ -12,6 +12,7 @@ import {
 	AssembledNonterminal,
 	type AssembledNode
 } from '../../compiler/model/node-map.ts';
+import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
 function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 	return {
@@ -22,6 +23,7 @@ function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 		nodeByKindId: new Map(),
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
+		metadata: opaqueFacts({})
 	};
 }
 

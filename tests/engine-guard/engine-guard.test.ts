@@ -18,23 +18,47 @@ function fixture(disposes: boolean): string {
 	].join('\n');
 }
 
-async function run(file: string, config: string, testNamePattern?: string): Promise<'passed' | 'failed'> {
-	const vitest = await startVitest('test', [], {
-		run: true,
-		watch: false,
-		include: [file],
-		config,
-		testNamePattern,
-		globalSetup: [],
-		reporters: [],
-		outputFile: undefined,
-		coverage: { enabled: false }
-	});
+function captureOutput(chunks: string[]): () => void {
+	const streams = [process.stdout, process.stderr];
+	const writes = streams.map((stream) => stream.write);
+	for (const stream of streams) {
+		stream.write = (chunk: string | Uint8Array, ...rest: unknown[]): boolean => {
+			chunks.push(String(chunk));
+			const callback = rest.at(-1);
+			if (typeof callback === 'function') callback();
+			return true;
+		};
+	}
+	return () => streams.forEach((stream, index) => (stream.write = writes[index]!));
+}
+
+async function run(file: string, config: string, testNamePattern?: string): Promise<{ state: 'passed' | 'failed'; output: string }> {
+	const chunks: string[] = [];
+	const restore = captureOutput(chunks);
 	try {
-		const files = vitest.state.getFiles();
-		return files.length > 0 && files.every((f) => f.result?.state === 'pass') ? 'passed' : 'failed';
+		const vitest = await startVitest('test', [], {
+			run: true,
+			watch: false,
+			include: [file],
+			config,
+			testNamePattern,
+			globalSetup: [],
+			reporters: [],
+			outputFile: undefined,
+			coverage: { enabled: false }
+		});
+		try {
+			const files = vitest.state.getFiles();
+			const errors = files.flatMap((f) => (f.result?.errors ?? []).map((e) => e.message));
+			const output = [...chunks, ...errors].join('');
+			if (files.length === 0) throw new Error(`no test file was collected from ${file}\n${output}`);
+			const state = files.every((f) => f.result?.state === 'pass') ? 'passed' : 'failed';
+			return { state, output };
+		} finally {
+			await vitest.close();
+		}
 	} finally {
-		await vitest.close();
+		restore();
 	}
 }
 
@@ -49,8 +73,11 @@ describe('the engine guard runs in every package', () => {
 				writeFileSync(leak, fixture(false));
 				writeFileSync(clean, fixture(true));
 				for (const config of [join(ROOT, 'vitest.config.ts'), join(ROOT, 'packages', pkg, 'vitest.config.ts')]) {
-					expect(await run(leak, config)).toBe('failed');
-					expect(await run(clean, config)).toBe('passed');
+					const leaking = await run(leak, config);
+					expect(leaking.state, leaking.output).toBe('failed');
+					expect(leaking.output, leaking.output).toContain('engine(s) never disposed');
+					const disposing = await run(clean, config);
+					expect(disposing.state, disposing.output).toBe('passed');
 				}
 			} finally {
 				rmSync(dir, { recursive: true, force: true });
@@ -62,7 +89,8 @@ describe('the engine guard runs in every package', () => {
 describe('the allowlist check holds for a filtered run', () => {
 	it('does not call an allowlisted file stale when only part of it ran', async () => {
 		const file = join(ROOT, 'packages/common/tests/create-engine.test.ts');
-		expect(await run(file, join(ROOT, 'vitest.config.ts'), 'disposes its native engine')).toBe('passed');
+		const filtered = await run(file, join(ROOT, 'vitest.config.ts'), 'disposes its native engine');
+		expect(filtered.state, filtered.output).toBe('passed');
 	}, 120_000);
 });
 

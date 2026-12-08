@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { spelledFormsClash } from '../trivia.ts';
+import { spelledFormsClash } from '../../../emitters/surface/trivia.ts';
 
 const form = (kind: string, opens: string[], closes: string[] = ['']) => ({ kind, opens, closes });
 

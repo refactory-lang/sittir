@@ -6,7 +6,7 @@ import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
 import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../../compiler/assemble.ts';
-import { stampIrSurface } from '../../compiler/model/ir-surface.ts';
+import { deriveSurface } from '../surface/surface.ts';
 import { emitTypes } from '../types.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 
@@ -43,7 +43,7 @@ function chainRaw(forms: RefineForm[], armRule: Rule<'evaluate'> = { type: STRIN
 function emit(raw: RawGrammar) {
 	const normalized = normalizeGrammar(linkPredicted(raw));
 	const nodeMap = assemble(AssembleCtx.from(normalized));
-	stampIrSurface(nodeMap, normalized.generatedIdTables);
+	deriveSurface({ nodeMap: nodeMap, generatedIdTables: normalized.generatedIdTables });
 	return {
 		typesSrc: emitTypes({ grammar: 'synth', nodeMap, generatedIdTables: normalized.generatedIdTables }),
 		factoriesSrc: emitFactories({ grammar: 'synth', nodeMap, generatedIdTables: normalized.generatedIdTables })

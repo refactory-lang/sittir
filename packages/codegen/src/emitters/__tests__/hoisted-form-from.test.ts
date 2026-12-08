@@ -8,7 +8,7 @@ import { flatten } from '../../compiler/flatten.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
 import { classifyFromEmission } from '../shared.ts';
-import { bundleKeyedNodes } from '../../compiler/model/ir-surface.ts';
+import { bundleKeyedNodes } from '../surface/ir-surface.ts';
 
 /**
  * Mirrors rust's `impl_item` trait clause: a single-value slot whose two arms

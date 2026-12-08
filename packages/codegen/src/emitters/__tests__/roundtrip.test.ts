@@ -16,7 +16,7 @@
 
 import { beforeAll, describe, it, expect } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { generate } from '../../compiler/generate.ts';
+import { generate } from '../../generate.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../../compiler/model/node-map.ts';
 import { tmpdir } from 'node:os';
 

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { bindingsPath } from '../../bindings/facts.ts';
-import { generate } from '../generate.ts';
+import { generate } from '../../generate.ts';
 import { GrammarDiagnosticError, unexpectableExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
 
 const SELF_TEXT_CLAIM = '((identifier) @type.primitive.boolean (#eq? @type.primitive.boolean "bool"))';

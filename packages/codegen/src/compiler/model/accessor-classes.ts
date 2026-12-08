@@ -1,8 +1,9 @@
-import { isTextEnum, resolveFieldStorageInfo } from '../../emitters/shared.ts';
+
 import type { LeadEffect } from '../../dsl/verbs/effects.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { NodeMap } from '../types.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledList, isMultiple, valueParseKindsOf, type AssembledNonterminal } from './node-map.ts';
+import { isTextEnum, resolveFieldStorageInfo } from './field-storage.ts';
 
 export type AccessorValueClass = 'boolean' | 'count' | 'flags' | 'choice' | 'single' | 'list';
 

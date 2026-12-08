@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "napi-rs binding for the sittir Rust engine — Rust grammar."
+description = "napi-rs binding for the sittir Rust engine, Rust grammar."
 
 [lib]
 crate-type = ["cdylib", "rlib"]

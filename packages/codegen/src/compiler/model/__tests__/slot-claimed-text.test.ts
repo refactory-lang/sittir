@@ -7,7 +7,7 @@ import { collectKindEntries } from '../../../emitters/kind-discriminant.ts';
 import { runTemplateEmitter } from '../../../emitters/templates.ts';
 import { assemble, AssembleCtx, hydrateSlotRefs } from '../../assemble.ts';
 import { normalizeGrammar } from '../../normalize.ts';
-import { stampIrSurface } from '../ir-surface.ts';
+import { deriveSurface } from '../../../emitters/surface/surface.ts';
 import { NO_JOINS } from '../join-seams/index.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
@@ -100,7 +100,7 @@ describe('the refusal of a slot-claimed choice', () => {
 		const raw = await evaluateTempGrammar({ extras: '/\\s/', rules }, '');
 		const normalized = normalizeGrammar(linkPredicted(raw, { generatedIdTables: withFixtureLexicalRanks(rawIdTablesOf(raw)) }));
 		const nodeMap = assemble(AssembleCtx.from(normalized));
-		stampIrSurface(nodeMap, normalized.generatedIdTables);
+		deriveSurface({ nodeMap, generatedIdTables: normalized.generatedIdTables });
 		return { nodeMap, generatedIdTables: normalized.generatedIdTables };
 	};
 	const emitted = async (allowDiagnostics?: ReadonlySet<string>) => {

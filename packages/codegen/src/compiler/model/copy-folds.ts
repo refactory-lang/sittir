@@ -13,9 +13,9 @@ import {
 	storageNodeOf,
 	type AssembledNode,
 	type AssembledNonterminal,
-	type NodeRef
+	type NodeRef,
+	isNamelessCopy
 } from './node-map.ts';
-import { isNamelessCopy } from '../../emitters/shared.ts';
 
 export interface SlotNarrowing {
 	readonly slot: string;

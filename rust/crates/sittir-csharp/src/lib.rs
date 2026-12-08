@@ -152,8 +152,8 @@ sittir_core::records_codec! {
     }
 }
 
-// The engine class itself — parse, read, render, edits, and the live-tree
-// table — is defined once in `sittir_core::napi_engine`.
+// The engine class itself (parse, read, render, edits, and the live-tree
+// table) is defined once in `sittir_core::napi_engine`.
 #[cfg(feature = "napi-bindings")]
 sittir_core::napi_engine!(
     CsharpGrammar,
