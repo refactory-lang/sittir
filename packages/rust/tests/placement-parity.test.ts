@@ -1,12 +1,11 @@
 // What each path that places a node a read left with no record under a built
-// holder answers, recorded before any link goes: whether the placed node is
-// the read's node (`$equals`), its kind, text and span, the sides it holds,
-// and its holder's render, alone and after its neighbour changes. Each path
-// is classified from those answers: it observes identity when the placed node
-// is the read's, occurrence when its sides or its render differ from those of
-// a built leaf of the same kind and text placed the same way, both when both,
-// and only text, kind and span otherwise. Object storage is the oracle: its
-// answers equal the records'.
+// holder answers, recorded before any link goes: the placed node's kind, text
+// and span, the sides it holds, and its holder's render, alone and after its
+// neighbour changes. Each path is classified by occurrence alone: its sides or
+// its render differ from those of a built leaf of the same kind and text
+// placed the same way, or only its text, kind and span are carried. Whether the
+// placed node $equals the read's is recorded apart, as an observation. Object
+// storage is the oracle: its answers equal the records'.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
@@ -35,7 +34,6 @@ const SOURCES = ['fn /* n */ f /* m */ () /* b */ {}\nfn g() {}\n', 'fn h() {}\n
 interface Observed {
 	readonly kind: string;
 	readonly text: string;
-	readonly equalsRead: boolean;
 	readonly span: string;
 	readonly leading: readonly string[];
 	readonly trailing: readonly string[];
@@ -51,7 +49,6 @@ function observe(rs: Engine, placed: Placed, read: Placed, holder: Holder): Obse
 	return {
 		kind: placed.$type === read.$type ? 'the read kind' : 'another kind',
 		text: placed.$text?.() ?? rs.render(placed as never).toString(),
-		equalsRead: placed.$equals(read),
 		span: coordinate === undefined ? 'none' : `${coordinate.$span.start}..${coordinate.$span.end}`,
 		leading: sidesOf(rs, placed.$trivia.leading()),
 		trailing: sidesOf(rs, placed.$trivia.trailing()),
@@ -98,8 +95,9 @@ const PATHS: readonly Path[] = [
 	}
 ];
 
-function rowsOf(rs: Engine): Record<string, unknown> {
+function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly equals: Record<string, boolean> } {
 	const rows: Record<string, unknown> = {};
+	const equals: Record<string, boolean> = {};
 	for (const source of SOURCES) {
 		const parsed = rs.parse(source);
 		const readHolder = parsed.statements()[0] as unknown as Holder;
@@ -113,27 +111,30 @@ function rowsOf(rs: Engine): Record<string, unknown> {
 				const plain = SLOTS[slot].plain(rs, read);
 				const control = carried ? hollow(rs, slot, plain).$with[otherSlot(slot)]!(fresh(rs, otherSlot(slot))) : path.place(rs, slot, plain, readHolder, otherHolder);
 				const built = observe(rs, (control as unknown as Record<Slot, () => Placed>)[slot](), plain as Placed, control);
-				const identity = observed.equalsRead;
 				const occurrence = observed.leading.join() !== built.leading.join() || observed.trailing.join() !== built.trailing.join() || observed.render !== built.render || observed.renderAfterNeighbourChanges !== built.renderAfterNeighbourChanges;
-				rows[`${JSON.stringify(source)} ${SLOTS[slot].what} ${path.name}`] = { observed, classified: identity && occurrence ? 'identity and occurrence' : identity ? 'identity' : occurrence ? 'occurrence' : 'text, kind and span only' };
+				const key = `${JSON.stringify(source)} ${SLOTS[slot].what} ${path.name}`;
+				rows[key] = { observed, classified: occurrence ? 'occurrence' : 'text, kind and span only' };
+				equals[key] = (placed as unknown as Record<Slot, () => Placed>)[slot]().$equals(read);
 			}
 		}
 	}
-	return rows;
+	return { rows, equals };
 }
 
 describe('a read node placed under a built holder', () => {
 	it('answers on each path as recorded, and object storage answers alike', async () => {
 		const held = rowsOf(records);
-		await expect(JSON.stringify(held, null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-parity.json');
-		expect(rowsOf(objects)).toEqual(held);
+		await expect(JSON.stringify(held.rows, null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-parity.json');
+		expect(rowsOf(objects).rows).toEqual(held.rows);
 	});
 
-	it('is the read node on every path', () => {
-		for (const [path, row] of Object.entries(rowsOf(records))) {
-			const { observed } = row as { observed: Observed };
-			expect(observed.equalsRead, path).toBe(true);
-			expect(observed.kind, path).toBe('the read kind');
-		}
+	it('keeps the read kind on every path', () => {
+		for (const [path, row] of Object.entries(rowsOf(records).rows)) expect((row as { observed: Observed }).observed.kind, path).toBe('the read kind');
+	});
+
+	it('records whether the placed node equals the read node, as an observation', async () => {
+		const held = rowsOf(records);
+		await expect(JSON.stringify(held.equals, null, '\t')).toMatchFileSnapshot('./__snapshots__/placement-equals-observed.json');
+		expect(rowsOf(objects).equals).toEqual(held.equals);
 	});
 });

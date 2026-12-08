@@ -3,7 +3,6 @@
 		"observed": {
 			"kind": "the read kind",
 			"text": "f",
-			"equalsRead": true,
 			"span": "11..12",
 			"leading": [
 				"layout _space",
@@ -15,13 +14,12 @@
 			"render": "fn /* n */ f /* m */() {}",
 			"renderAfterNeighbourChanges": "fn /* n */ f /* m */() {}"
 		},
-		"classified": "identity and occurrence"
+		"classified": "occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "f",
-			"equalsRead": true,
 			"span": "11..12",
 			"leading": [
 				"layout _space",
@@ -33,13 +31,12 @@
 			"render": "fn /* n */ f /* m */() {}",
 			"renderAfterNeighbourChanges": "fn /* n */ f /* m */() {}"
 		},
-		"classified": "identity and occurrence"
+		"classified": "occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "f",
-			"equalsRead": true,
 			"span": "11..12",
 			"leading": [
 				"layout _space",
@@ -51,13 +48,12 @@
 			"render": "fn /* n */ f /* m */() {}",
 			"renderAfterNeighbourChanges": "fn /* n */ f /* m */() {}"
 		},
-		"classified": "identity and occurrence"
+		"classified": "occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "f",
-			"equalsRead": true,
 			"span": "11..12",
 			"leading": [
 				"layout _space",
@@ -69,13 +65,12 @@
 			"render": "fn /* n */ f /* m */() /* b */ {\n    w;\n}",
 			"renderAfterNeighbourChanges": "fn /* n */ f /* m */() {\n    w;\n}"
 		},
-		"classified": "identity and occurrence"
+		"classified": "occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "f",
-			"equalsRead": true,
 			"span": "11..12",
 			"leading": [
 				"layout _space",
@@ -87,13 +82,12 @@
 			"render": "fn /* n */ f /* m */() {\n    w;\n}",
 			"renderAfterNeighbourChanges": "fn /* n */ f /* m */() {\n    w;\n}"
 		},
-		"classified": "identity and occurrence"
+		"classified": "occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "f",
-			"equalsRead": true,
 			"span": "11..12",
 			"leading": [
 				"layout _space",
@@ -105,240 +99,222 @@
 			"render": "/* c */ fn /* n */ f /* m */() {}",
 			"renderAfterNeighbourChanges": "/* c */ fn /* n */ f /* m */() {}"
 		},
-		"classified": "identity and occurrence"
+		"classified": "occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
 			"render": "fn z() {}",
 			"renderAfterNeighbourChanges": "fn z() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a built holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
 			"render": "fn z() {}",
 			"renderAfterNeighbourChanges": "fn z() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a read holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
 			"render": "fn g() {}",
 			"renderAfterNeighbourChanges": "fn g() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
 			"render": "fn w() /* b */ {}",
 			"renderAfterNeighbourChanges": "fn w() {}"
 		},
-		"classified": "identity and occurrence"
+		"classified": "occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with of another slot copies the built holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
 			"render": "fn w() {}",
 			"renderAfterNeighbourChanges": "fn w() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record a side written on the built holder rebuilds it": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "32..34",
 			"leading": [],
 			"trailing": [],
 			"render": "/* c */ fn z() {}",
 			"renderAfterNeighbourChanges": "/* c */ fn z() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf a builder is given the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "h",
-			"equalsRead": true,
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
 			"render": "fn h() {}",
 			"renderAfterNeighbourChanges": "fn h() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "h",
-			"equalsRead": true,
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
 			"render": "fn h() {}",
 			"renderAfterNeighbourChanges": "fn h() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "h",
-			"equalsRead": true,
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
 			"render": "fn h() {}",
 			"renderAfterNeighbourChanges": "fn h() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "h",
-			"equalsRead": true,
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
 			"render": "fn h() {\n    w;\n}",
 			"renderAfterNeighbourChanges": "fn h() {\n    w;\n}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "h",
-			"equalsRead": true,
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
 			"render": "fn h() {\n    w;\n}",
 			"renderAfterNeighbourChanges": "fn h() {\n    w;\n}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "h",
-			"equalsRead": true,
 			"span": "3..4",
 			"leading": [],
 			"trailing": [],
 			"render": "/* c */ fn h() {}",
 			"renderAfterNeighbourChanges": "/* c */ fn h() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
 			"render": "fn z() {}",
 			"renderAfterNeighbourChanges": "fn z() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a built holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
 			"render": "fn z() {}",
 			"renderAfterNeighbourChanges": "fn z() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a read holder to the read node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
 			"render": "fn g() {}",
 			"renderAfterNeighbourChanges": "fn g() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
 			"render": "fn w() {}",
 			"renderAfterNeighbourChanges": "fn w() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with of another slot copies the built holder`s node": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
 			"render": "fn w() {}",
 			"renderAfterNeighbourChanges": "fn w() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record a side written on the built holder rebuilds it": {
 		"observed": {
 			"kind": "the read kind",
 			"text": "{}",
-			"equalsRead": true,
 			"span": "7..9",
 			"leading": [],
 			"trailing": [],
 			"render": "/* c */ fn z() {}",
 			"renderAfterNeighbourChanges": "/* c */ fn z() {}"
 		},
-		"classified": "identity"
+		"classified": "text, kind and span only"
 	}
 }
