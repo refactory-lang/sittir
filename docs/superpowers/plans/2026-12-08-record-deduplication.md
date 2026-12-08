@@ -32,8 +32,9 @@
 ## Review Focus
 
 - A slice of exactly 65,533, 65,534 and 65,535 bytes: the first is a slice, the other two extended; a whole string of any length reads its pool entry's length. Pinned in Task 1.
-- Two reads of one source text share a pool entry; an edit (a replacement range) on one never shows in the other's render. Pinned in Task 2.
-- A built leaf placed under a read's holder, and a read's leaf placed under a built holder, after the read's root is released: both resolve, and neither keeps the released holder alive. Pinned in Task 6.
+- Two reads of one source text share a pool entry; an edit (a replacement range) on one never shows in the other's render, and neither's errors, sides or release reach the other. Pinned in Task 5; the read identity it rests on, in Task 2.
+- A built leaf placed under a read's holder, and a read's leaf placed under a built holder, after the read's root is released: both resolve. Pinned in Task 6. Once a text-only placement names its TextRef, the read's leaf under a built holder keeps no read holder alive. Pinned in Task 11.
+- A missing node and a zero-width node at one offset of one holder: each cell finds its own kept row. Pinned in Tasks 5 and 9.
 - A missing leaf in malformed source: a zero-length slice at its position, rendered and queried as today. Pinned in Task 5.
 - A non-ASCII source whose leaf is read first after its root's release: the text is right, and the kept string holds only its own bytes. Pinned in Task 6.
 
@@ -63,43 +64,43 @@
 - [ ] **Step 6:** `pnpm exec vitest run packages/rust/tests/text-ref.test.ts` — Expected: FAIL, then implement `text-ref.ts`, then PASS.
 - [ ] **Step 7:** Glossary entries for `text-ref.ts`'s exports in `docs/glossary/packages-common-src.md`. Commit: `feat(arena): the TextRef codec, defined once in Rust and read by TypeScript`.
 
-### Task 2: A read's identity leaves its source entry; pool entries are kind-free and interned by text
+### Task 2: A read's identity leaves its source entry
 
 **Status:** not started.
 
-Today a read's metadata is keyed by its source entry: `ParsedWriter::finish` writes the read's side pointer into the entry, native release follows it, and TypeScript keys a read's parse errors by the entry's address. Reads of one text will share one entry, so that metadata moves to the read's own side record first, then sources are interned.
+Today a read is found through its source entry. `ParsedWriter::finish` writes the read side record's address into the entry; native release and the readers of a read's replaced ranges, spans and starts follow it; and several readers decide that two records belong to one read by comparing their source entries, by address or by string. Reads of one text will share one entry (Task 5), so each of these moves to the read side record now, while every read still has its own entry. The entry's format and the pool do not change in this task.
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/arena.rs` (`Arena::intern`, `StringRef`, `ArenaRead::text`), `arena/built_write.rs` (`ParsedWriter::finish` and the parsed source writer), `arena/source.rs`, the native release of a read, `packages/common/src/built-arena.ts` (`SourceText` kept by pool entry; parse errors, trivia and release keyed by the read's side record)
-- Test: `arena.rs` unit tests; `packages/common/tests/pool-entry.test.ts`
+- Modify: `rust/crates/sittir-core/src/arena/hydrate.rs` (`Hydration::finish` writes the read side record before the read's records: its source entry, its `replaced` list word, and list words for its spans and starts, which the read's end fills as a first replacement fills `replaced`), `arena/built_write.rs` (`ParsedWriter::finish`: the read side record holds the read's one count on its source entry, and each record's side record a count on the read side record), `arena/source.rs` (the entry's head loses its read word; `Source::source_side_of` and `ArenaChunks::name_source_side` go), `arena/side.rs` (a parsed record's side record's `source` word names its read side record; `replaced_list_of_source`, `read_entry_starts` and `read_spans` take the read side record), `arena/count.rs` (`release_held`), `arena/run_nodes.rs` (`RunNodes::source_of` becomes `RunNodes::read_of`), `arena/prep.rs` (`replaced`'s cache is keyed by the read), `engine.rs` (`holds`, `address_index`, `read_index`, `of_source`, `holding`, `read_starts`), `spacing.rs` (`MeasuringTable::within`'s same-source test), `layout.rs` (`inner_item`'s same-source test), `packages/common/src/record-cell.ts` (`decodeSideSource` becomes `decodeSideRead`), `packages/common/src/built-arena.ts` (`readOf`; `#roots`, `#errors`, `#replacedOf`, `errorsOf`, `#siteRows`, `readSide`, `#writeReplaced`, `#parsePlaced` and `release` keyed by, and compared on, the read side record; `SourceText` stays one per entry), the native parse's result, `read_census.rs`, `read_spans.rs`
+- Test: `side.rs`, `count.rs` and `engine.rs` unit tests; `packages/common/tests/read-identity.test.ts`
 
 **Interfaces:**
 - Consumes: nothing from Task 1.
-- Produces: `Arena::intern(&mut self, text: &str) -> Result<Address, ArenaError>` returning the entry's address (its length word, word-aligned, in a string chunk); `ArenaRead::entry_text(&self, entry: Address) -> Result<&str, ArenaError>`; each parsed record's side record names its read's side record, which holds the read's source entry; a read's errors, trivia and release are keyed by its read side record, never by its source entry.
+- Produces: `RunNodes::read_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError>`, a parsed record's read side record; a read side record's `source` names its source entry, and every other parsed side record's `source` names its read side record; `replaced_list_of_read`, `read_entry_starts(arena, read)` and `read_spans(arena, read)` take the read side record; the native parse returns the read side record beside the root and the source entry; TypeScript `Arena.readOf(at: number): number`, with `Arena.sourceOf(at)` reading through it.
 
-- [ ] **Step 1: Write tests.** `a_pool_entry_is_its_length_then_its_bytes`; `one_text_is_one_entry`; `two_reads_of_one_source_share_its_entry`. In TypeScript: two identical malformed reads, either released first, leave the survivor's parse errors, trivia and rendering as they were; an edit on one read never shows in the other's render.
-- [ ] **Step 2:** Run them — Expected: FAIL.
-- [ ] **Step 3:** Move the read's side pointer and every cache keyed by the source entry to the read's side record; then write the length word ahead of the bytes in `intern`, return the entry's address, and route a read's source through `intern`.
+- [ ] **Step 1: Write tests.** Rust: `a_records_side_record_names_its_read_side_record`; `a_read_side_record_names_its_source_entry_and_the_entry_names_no_read`; `a_read_side_record_is_written_before_its_records_and_its_spans_and_starts_are_filled_at_the_reads_end`; `releasing_a_read_releases_its_source_entry_through_its_read_side_record`. TypeScript: two reads of one text, each still in its own entry, keep their own errors, sides and replaced ranges, and a record of one is never placed as the other's (`#parsePlaced` compares `readOf`); `readOf` of any record of a read is its root's. These behavior assertions hold before the change too; they guard Task 5, where the two reads share an entry.
+- [ ] **Step 2:** Run them — Expected: FAIL (a side record names the entry; `readOf` is missing).
+- [ ] **Step 3:** Implement as the Files list says. Every comparison that decides two records share a read compares read side records; none compares source entries or source strings.
 - [ ] **Step 4:** Run the tests, CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0.
-- [ ] **Step 5:** Commit: `feat(arena): a read's identity is its side record; a pool entry is a length and its bytes, interned by text`.
+- [ ] **Step 5:** Commit: `feat(arena): a read's identity is its side record, not its source entry`.
 
 ### Task 3: TextRef chunks and their counts
 
 **Status:** not started.
 
-Counts come with the chunks, so no commit after this one leaks a TextRef chunk or frees one early. A read's TextRefs are counted per read, by its read side record (a count taken per record cost corpus edits +4% to +22% when it was measured); each record's side record already counts the read side, so a holder a link retains keeps its read's TextRefs alive after the root's release. The integrated measurement (Task 14) settles the granularity.
+Counts come with the chunks, so no commit after this one leaks a TextRef chunk or frees one early. Ownership is per chunk: a chunk lives while any read side record or built record counts it, and while it lives it holds every string chunk its TextRefs' entries lie in, a released read's source among them. A released read's TextRefs free with their chunk, not one by one. A read's TextRefs are counted per read, by its read side record (a count taken per record cost corpus edits +4% to +22% when it was measured); each record's side record already counts the read side, so a holder a link retains keeps its read's TextRefs alive after the root's release. The integrated measurement (Task 14) settles the granularity.
 
 **Files:**
 - Modify: `rust/crates/sittir-core/src/arena.rs` (chunk metadata and kinds, `ArenaRead`), `arena/memory.rs` and `arena/count.rs` (counts), `packages/common/src/built-arena.ts` (the chunk kind its views read, and reclamation)
 - Test: `arena.rs` unit tests
 
 **Interfaces:**
-- Consumes: `TextRef` (Task 1), pool entry addresses and the read side record (Task 2).
-- Produces: `pub enum ChunkKind { Units, Words, TextRefs, Strings }`; `ArenaRead::chunk_kind(&self, n: u32) -> Option<ChunkKind>`; `Arena::text_ref(&mut self, read: Address, r: &TextRef) -> Result<Address, ArenaError>`, writing into the engine's open TextRef chunk (at most 2^14 words), opening a new one when it is full, and counting the chunk for the read side record `read` the first time that read writes into it; `Arena::built_text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError>`, a whole TextRef interned per kind and entry, which a built record counts when its cell names it, as it counts string chunks today. A TextRef chunk holds one count on each string chunk its TextRefs' entries lie in; the pool drops an interned entry when its chunk frees.
+- Consumes: `TextRef` (Task 1); a read's source entry and its read side record (Task 2).
+- Produces: `pub enum ChunkKind { Units, Words, TextRefs, Strings }`; `ArenaRead::chunk_kind(&self, n: u32) -> Option<ChunkKind>`; `Arena::text_ref(&mut self, read: Address, r: &TextRef) -> Result<Address, ArenaError>`, writing into the engine's open TextRef chunk (at most 2^14 words), opening a new one when it is full, and counting the chunk for the read side record `read` the first time that read writes into it. A TextRef chunk holds one count on each string chunk its TextRefs' entries lie in. Built TextRefs come with the pool's migration (Task 5).
 
-- [ ] **Step 1: Write tests.** `two_reads_share_one_text_ref_chunk`; `a_full_text_ref_chunk_gives_way_to_a_new_one`; `a_text_ref_chunk_frees_when_its_last_holder_is_released_and_then_its_entries_chunks`; `a_released_reads_text_refs_free_while_another_reads_in_the_same_chunk_stay`; `a_retained_holder_keeps_its_reads_text_ref_chunk_after_the_roots_release` (retain a holder, release the root: the chunk lives; release the holder: it frees); `a_built_text_ref_is_interned_per_kind_and_entry`; `a_chunk_number_past_the_limit_is_refused`.
+- [ ] **Step 1: Write tests.** `two_reads_share_one_text_ref_chunk`; `a_full_text_ref_chunk_gives_way_to_a_new_one`; `a_text_ref_chunk_frees_when_its_last_holder_is_released_and_then_its_entries_chunks`; `a_released_reads_source_stays_while_another_read_counts_the_text_ref_chunk_it_wrote_into`; `a_retained_holder_keeps_its_reads_text_ref_chunk_after_the_roots_release` (retain a holder, release the root: the chunk lives; release the holder, its read the only one counting the chunk: it frees); `a_chunk_number_past_the_limit_is_refused`.
 - [ ] **Step 2:** Run — Expected: FAIL.
-- [ ] **Step 3:** Implement the chunk kind in the chunk table beside each chunk's base, the two writers and their counts.
+- [ ] **Step 3:** Implement the chunk kind in the chunk table beside each chunk's base, the writer and its counts.
 - [ ] **Step 4:** Run the tests, CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0. Commit: `feat(arena): TextRef chunks every read and build shares, and their counts`.
 
 ### Task 4: One resolver
@@ -113,48 +114,49 @@ The resolver lands before any cell names a TextRef, so the cell switch (Task 5) 
 - Test: `arena.rs` tests; `packages/common/tests/text-resolution.test.ts`
 
 **Interfaces:**
-- Consumes: `TextRef`, `ArenaRead::entry_text`, `ArenaRead::chunk_kind`, `Arena::text_ref`, `Arena::built_text_ref`.
-- Produces: `ArenaRead::text_ref_at(&self, at: Address) -> Result<TextRef, ArenaError>`; `ArenaRead::resolve_text(&self, at: Address) -> Result<&str, ArenaError>`; `Arena.textOf(textRef: number): string` in TypeScript, the one path for leaf, captured and composite text.
+- Consumes: `TextRef`, `ArenaRead::chunk_kind`, `Arena::text_ref`.
+- Produces: `ArenaRead::entry_text(&self, entry: Address) -> Result<&str, ArenaError>`, an entry's text through its head (Task 5 changes the head under it, not its signature); `ArenaRead::text_ref_at(&self, at: Address) -> Result<TextRef, ArenaError>`; `ArenaRead::resolve_text(&self, at: Address) -> Result<&str, ArenaError>`; `Arena.textOf(textRef: number): string` in TypeScript, the one path for leaf, captured and composite text.
 
-- [ ] **Step 1: Write tests** on TextRefs Task 3's writers write, parsed and built: ASCII, non-ASCII and astral; an empty source; a zero-width span; an extended slice (a 70,000-byte block comment); an out-of-range offset and an interior address refused.
+- [ ] **Step 1: Write tests** on the TextRefs Task 3's writer writes for reads (built TextRefs arrive with Task 5, whose tests resolve them): ASCII, non-ASCII and astral; an empty source; a zero-width span; an extended slice (a 70,000-byte block comment); an out-of-range offset and an interior address refused.
 - [ ] **Step 2:** Run — Expected: FAIL.
 - [ ] **Step 3:** Implement `text_ref_at`, `resolve_text` and `textOf`.
 - [ ] **Step 4:** Run the tests, CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0. Commit: `feat(arena): one text resolver for whole strings and slices`.
 
-### Task 5: One cell form; reads write TextRefs; every reader follows
+### Task 5: The pool and the cells switch together; every reader follows
 
 **Status:** not started.
 
-The switch and every consumer's migration are one gated task: no commit leaves a reader on a decoder that is gone.
+A built leaf's entry holds its kind today (`kind | length` in its head), and the built-cell decoder reads the kind there (`entryAt`). So pool entries lose their kinds in the same task as cells gain TextRefs, and the switch and every consumer's migration are one gated task: no commit carries two entry formats or two cell decoders, or leaves a reader on a decoder that is gone.
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/arena/cell.rs` (`Cell::decode_built` becomes `Cell::decode`; remove `BUILT`, `LEAF`, `MISSING`, `TEXT`, `PARSED_VALUE_BITS`, `row_cell`, `text_cell`, `encode_parsed`, `decode_parsed`, `decode_parsed_in`, `parsed_form`, `ParsedForm`), `cell-forms.json`, the read's writers (`arena/admit.rs`, `arena/write.rs`, `arena/parsed.rs`), the built writers (`arena/built_write.rs`, `packages/common/src/built-arena.ts`), every reader of a parsed cell (`arena/view.rs`, `arena/hydrate.rs`, `arena/prep.rs`, `packages/common/src/record-view.ts`), the node macros' parsed cell attributes (`rust/crates/sittir-node-macros/src/{record.rs,write.rs,prepare_record.rs}`), `packages/common/src/record-cell.ts` (`decodeParsedCell` and the built decoder become `decodeCell`), and the census instrument (`rust/crates/sittir-parity-tests/tests/read_census.rs`, which calls `Cell::decode_parsed`)
-- Test: `cell.rs` tests, `packages/rust/tests/record-cell.test.ts`, the parity tests
+- Modify: the pool: `rust/crates/sittir-core/src/arena.rs` (`Arena::intern` writes a length word and the bytes and returns the entry's `Address`; `StringRef` goes), `arena/source.rs` (a read's source is interned; `write_source` goes; the breaks-LF flag moves to the read side record), the binding's source entry head, `packages/common/src/built-arena.ts` (`entry`, `entryAt`, `placeEntry` and `BuiltText` lose the kind; the entries are interned by text alone)
+- Modify: the cells: `rust/crates/sittir-core/src/arena/cell.rs` (`Cell::decode_built` becomes `Cell::decode`; remove `BUILT`, `LEAF`, `MISSING`, `TEXT`, `PARSED_VALUE_BITS`, `row_cell`, `text_cell`, `encode_parsed`, `decode_parsed`, `decode_parsed_in`, `parsed_form`, `ParsedForm`), `cell-forms.json`, the read's writers (`arena/admit.rs`, `arena/write.rs`, `arena/parsed.rs`), the built writers (`arena/built_write.rs`, `packages/common/src/built-arena.ts`), every reader of a parsed cell (`arena/view.rs`, `arena/hydrate.rs`, `arena/prep.rs`, `packages/common/src/record-view.ts`), the node macros' parsed cell attributes (`rust/crates/sittir-node-macros/src/{record.rs,write.rs,prepare_record.rs}`), `packages/common/src/record-cell.ts` (`decodeParsedCell` and the built decoder become `decodeCell`), and the census instrument (`rust/crates/sittir-parity-tests/tests/read_census.rs`, which calls `Cell::decode_parsed`)
+- Test: `arena.rs` and `cell.rs` tests, `packages/rust/tests/record-cell.test.ts`, `packages/common/tests/pool-entry.test.ts`, the parity tests
 
 **Interfaces:**
-- Consumes: `Arena::text_ref`, `Arena::built_text_ref`, `ArenaRead::chunk_kind`, `ArenaRead::resolve_text`, `Arena.textOf`.
-- Produces: `Cell::decode(cell: CellWord, arena: &dyn ArenaRead) -> Result<Cell, ArenaError>` with leaves as `Cell::Leaf { kind: KindId, text: Address, changed }` and captured text as `Cell::Text { text: Address }` (the TextRef's address); `decodeCell(records: RecordWords, word: number): RecordCell` in TypeScript. No `bits` parameter anywhere: the head's split is fixed.
+- Consumes: `Arena::text_ref`, `ArenaRead::chunk_kind`, `ArenaRead::entry_text`, `ArenaRead::resolve_text`, `Arena.textOf`; the read identity of Task 2.
+- Produces: `Arena::intern(&mut self, text: &str) -> Result<Address, ArenaError>`, the entry's address (its length word, word-aligned, in a string chunk); `Arena::built_text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError>`, a whole TextRef interned per kind and entry, which a built record counts when its cell names it, as it counts string chunks today; the pool drops an interned entry when its chunk frees. `Cell::decode(cell: CellWord, arena: &dyn ArenaRead) -> Result<Cell, ArenaError>` with leaves as `Cell::Leaf { kind: KindId, text: Address, changed }` and captured text as `Cell::Text { text: Address }` (the TextRef's address); `decodeCell(records: RecordWords, word: number): RecordCell` in TypeScript. No `bits` parameter anywhere: the head's split is fixed.
 
 - [ ] **Step 1: Rewrite `cell-forms.json`** to the one form: a unit, a record, a link, a whole leaf, a slice leaf, captured text, a missing leaf (a zero-length slice at its position), each with its TextRef words. The tests `every_cell_form_is_decoded_as_the_shared_fixture_holds_it` and the TypeScript twin in `record-cell.test.ts` read it.
-- [ ] **Step 2:** Run both — Expected: FAIL.
-- [ ] **Step 3:** Implement `Cell::decode` and `decodeCell`. Reads write a TextRef per leaf and captured text and name it from the cell; a missing leaf writes a zero-length slice; built leaves name `built_text_ref`; every writer takes Task 3's counts as it writes. Every reader resolves a leaf's text through `resolve_text`/`textOf`; kept rows are found by the cell's span where a reader still needs a row in this phase.
-- [ ] **Step 4:** Tests: `a_missing_leaf_renders_and_queries_as_today` on the malformed python and rust fixtures; a retained holder, its root released, resolves its leaves' text through its cells, and its release frees the read's TextRef chunk.
+- [ ] **Step 2: Write the pool's tests:** `a_pool_entry_is_its_length_then_its_bytes`; `one_text_is_one_entry`; `two_reads_of_one_source_share_its_entry`; `a_built_text_ref_is_interned_per_kind_and_entry`; in TypeScript, two identical malformed reads, either released first, leave the survivor's parse errors, trivia and rendering as they were, and an edit on one never shows in the other's render. Run all of them and Step 1's — Expected: FAIL.
+- [ ] **Step 3:** Intern every pool entry by its text, a read's source and a built leaf's text alike, with no kind. Implement `Cell::decode` and `decodeCell`. Reads write a TextRef per leaf and captured text and name it from the cell; a missing leaf writes a zero-length slice; built leaves name `built_text_ref`; every writer takes Task 3's counts as it writes. Every reader resolves a leaf's text through `resolve_text`/`textOf`; where a reader still needs a kept row in this phase, it finds the row by the cell's position in its holder, which the kept row records (spec § Navigation), never by span alone.
+- [ ] **Step 4:** Tests: `a_missing_leaf_renders_and_queries_as_today` on the malformed python and rust fixtures; `a_missing_node_and_a_zero_width_node_at_one_offset_find_their_own_rows`; a retained holder, its root released, resolves its leaves' text through its cells, and its release, its read the only one counting the TextRef chunk, frees the chunk and then the read's source.
 - [ ] **Step 5:** Run CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0. Regenerate (the node macros change generated crates). Update the binary goldens, with the physical differences listed in the commit.
-- [ ] **Step 6:** Commit: `feat(arena): one cell form; a leaf's cell names its TextRef`.
+- [ ] **Step 6:** Commit: `feat(arena): kind-free pool entries and one cell form; a leaf's cell names its TextRef`.
 
 ### Task 6: Composite spans, first text, and ownership across holders and sources
 
 **Status:** not started.
 
 **Files:**
-- Modify: `rust/crates/sittir-core/src/arena/side.rs` (the side record's `at` span and `source` word become the span TextRef), `arena/memory.rs`, `arena/count.rs`, `packages/common/src/built-arena.ts` (`readText`, `parsedLeaf`, `sourceOf`, the first-text copy), `packages/common/src/record-cell.ts` (remove `decodeSideSource`)
+- Modify: `rust/crates/sittir-core/src/arena/side.rs` (the side record's `at` span becomes the span TextRef; its `source` word keeps naming the read side record), `arena/memory.rs`, `arena/count.rs`, `packages/common/src/built-arena.ts` (`readText`, `parsedLeaf`, `sourceOf` reading the entry the span names, the first-text copy)
 - Test: `arena.rs` and `count.rs` tests; `packages/common/tests/text-ref-ownership.test.ts`
 
 **Interfaces:**
 - Consumes: Tasks 2 to 5.
 - Produces: `SideRecord::span: TextRef` (blank kind); a side record's count on its span's string chunk; whatever count the tests below find missing.
 
-- [ ] **Step 1: Write tests:** an extended composite span (a root over 65,534 bytes); `a_first_text_of_13_characters_or_more_is_a_copy` (the kept string does not hold the source, measured as the census's `retention.mts` does); `a_leaf_read_after_its_roots_release_resolves_and_pins_only_its_bytes`, on a non-ASCII source; a read's leaf placed under a built holder after the read's root is released resolves, and the read's holder is freed; a built leaf placed under a read's holder; repeated placement and release; a failed construction rolls back its counts; a freed chunk's number reused, with a stale address refused.
+- [ ] **Step 1: Write tests:** an extended composite span (a root over 65,534 bytes); `a_first_text_of_13_characters_or_more_is_a_copy` (the kept string does not hold the source, measured as the census's `retention.mts` does); `a_leaf_read_after_its_roots_release_resolves_and_pins_only_its_bytes`, on a non-ASCII source; a read's leaf placed under a built holder after the read's root is released resolves, its link still retaining the read's holder (Task 11 frees it); a built leaf placed under a read's holder; repeated placement and release; a failed construction rolls back its counts; a freed chunk's number reused, with a stale address refused.
 - [ ] **Step 2:** Run — Expected: FAIL.
 - [ ] **Step 3:** Implement the span TextRef and the first-text copy for slices of 13 or more characters; add any count the tests find missing.
 - [ ] **Step 4:** Run the tests, CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0. Commit: `feat(arena): composite spans are TextRefs; a first text copies; text is owned across holders`.
@@ -191,7 +193,7 @@ The switch and every consumer's migration are one gated task: no commit leaves a
 
 **Files:** `arena/side.rs` (`RunEntry::Row`, `NodeFacts`, `SideFacts::cell_row`), `arena/admit.rs`, `packages/common/src/record-cell.ts` (`cellRow`, `decodeSideRow`)
 
-- [ ] **Step 1:** Tests: a well-formed record has no run; a run whose only exceptional row is a slot-named missing node, or a slot row holding an error, is kept; a record with an error, a missing node, a trivia row or an unnamed row keeps its run, its rows found by span; `abuts next` from the two spans where the next is in hand, else a kept row; a side record keeps node facts only when aliased, extra or an error.
+- [ ] **Step 1:** Tests: a well-formed record has no run; a run whose only exceptional row is a slot-named missing node, or a slot row holding an error, is kept; a record with an error, a missing node, a trivia row or an unnamed row keeps its run, each cell's row found by the cell's position (Task 5), a missing node and a zero-width node at one offset included; `abuts next` from the two spans where the next is in hand, else a kept row; a side record keeps node facts only when aliased, extra or an error.
 - [ ] **Step 2:** Remove the ordinary rows, `cell_row`/`cellRow` for ordinary leaves and the node facts the navigation table removes.
 - [ ] **Step 3:** Task 7's parity test on every grammar, CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0. Update the goldens with the physical differences listed. Commit.
 
@@ -215,7 +217,7 @@ The switch and every consumer's migration are one gated task: no commit leaves a
 **Files:** `arena/cell.rs` (`linked`, `LINK_WORDS`), `arena/built_write.rs`, `packages/common/src/record-cell.ts` (`decodeLinkedLeaf`), `packages/common/src/built-arena.ts` (`#copyCells`, `#placesOf`, `#widthOf`)
 
 - [ ] **Step 1:** Run Task 10's tests — Expected: PASS before the change. After it, every expectation but a text-only path's `$equals` holds.
-- [ ] **Step 2:** The text-only paths name the TextRef. A test: such a placement keeps no read holder alive. List in the commit each path whose `$equals` against the read's node changed.
+- [ ] **Step 2:** The text-only paths name the TextRef. Tests: such a placement keeps no read holder alive; Task 6's read leaf under a built holder, its read's root released, resolves and its read's holder is freed. List in the commit each path whose `$equals` against the read's node changed.
 - [ ] **Step 3:** Task 10's tests, CI's cargo test, the suite and the gate — Expected: PASS, history +0 −0. Commit.
 
 ### Task 12: Superseded paths go

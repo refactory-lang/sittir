@@ -62,7 +62,7 @@ A built whole TextRef is interned per kind and pool entry, as a built leaf entry
 
 ### TextRef chunks
 
-TextRefs sit in TextRef chunks: word chunks whose metadata marks them as holding TextRefs, at most 2^14 words each. They are the engine's, shared by every read and every build: a read writes its leaves' and captured texts' TextRefs into the engine's current TextRef chunk, and a full chunk gives way to a new one. No chunk belongs to one read, one source or one holder, and no read takes a chunk number of its own for its text.
+TextRefs sit in TextRef chunks: word chunks whose metadata marks them as holding TextRefs, at most 2^14 words each. They are the engine's, shared by every read and every build: a read writes its leaves' and captured texts' TextRefs into the engine's current TextRef chunk, and a full chunk gives way to a new one. No chunk belongs to one read, one source or one holder, and no read takes a chunk number of its own for its text. Ownership is therefore per chunk (§ Ownership and lifetime).
 
 ### The cell
 
@@ -93,7 +93,7 @@ The resolver gives original or constructed bytes. It applies no replacement rang
 
 ### Records and spans
 
-A composite record's span is a slice TextRef with the blank kind, `[BLANK | length, source entry, offset]`, held in its side record where `at` (kind, start, end) and the `source` word are today. Its kind is the record header's. A composite of 65,534 bytes or more, a root among them, takes the extended form. A record's read source is the pool entry its span names.
+A composite record's span is a slice TextRef with the blank kind, `[BLANK | length, source entry, offset]`, held in its side record where `at` (kind, start, end) is today. The side record's `source` word names its read side record (§ The string pool). Its kind is the record header's. A composite of 65,534 bytes or more, a root among them, takes the extended form. A record's read source is the pool entry its span names.
 
 ### Navigation
 
@@ -112,7 +112,7 @@ A record keeps a navigation run only where its cells cannot state a fact. Where 
 | missing, holds error, unnamed rows, inner | the holder's run, kept |
 | abuts next | the two tokens' spans where the next one's is in hand; else a kept row |
 
-A record keeps its navigation run, rows and facts as today when it holds an error, a missing node, a trivia row or an unnamed row. A kept run's row for a cell is found by the cell's span. A missing node's cell takes its kind's form: a unit cell for a unit, a zero-length slice at its position for a leaf. Every other record has no run, and its side record keeps its node facts only when it is aliased, extra or an error.
+A record keeps its navigation run, rows and facts as today when it holds an error, a missing node, a trivia row or an unnamed row. A kept run's row records the position of the cell it describes in its holder, and a reader finds a cell's row by that position, never by span alone: a missing node and a zero-width node can share a holder's coordinates. A missing node's cell takes its kind's form: a unit cell for a unit, a zero-length slice at its position for a leaf. Every other record has no run, and its side record keeps its node facts only when it is aliased, extra or an error.
 
 ### Links
 
@@ -124,7 +124,8 @@ A leaf's first `$text()` returns a copy of its slice when the slice is 13 charac
 
 ### Ownership and lifetime
 
-- **A TextRef lives as long as its chunk.** A read's side record holds one count on each TextRef chunk the read writes into, and each of the read's records' side records holds a count on the read side record, so a holder a link retains keeps its read's TextRefs alive after the root's release. A built record holds a count on each TextRef chunk its cells name, as it holds each string chunk its texts lie in today (the shared-arena spec's § Reclamation). A chunk frees when it holds nothing live. A TextRef's address is an interior address of its chunk, and the chunk is the allocation retained.
+- **A TextRef lives as long as its chunk.** A read's side record holds one count on each TextRef chunk the read writes into, and each of the read's records' side records holds a count on the read side record, so a holder a link retains keeps its read's TextRefs alive after the root's release. A built record holds a count on each TextRef chunk its cells name, as it holds each string chunk its texts lie in today (the shared-arena spec's § Reclamation). A chunk frees when no read side record or built record counts it.
+- **Ownership is per chunk, not per TextRef.** While a TextRef chunk lives, it holds every string chunk its TextRefs' entries lie in, a released read's source among them: a read's TextRefs free with their chunk, once every read and build that counts the chunk is released. A TextRef's address is an interior address of its chunk, and the chunk is the allocation retained.
 - **A pool entry lives as long as anything names it.** A TextRef chunk holds a count on each string chunk its TextRefs' entries lie in, and a read's side record holds one on its source's. The pool drops an interned entry when its chunk frees, as it drops a built leaf entry today.
 - **Reuse shares, never copies.** Placing a leaf of one source under a holder of another shares its TextRef and counts its chunk. No bytes are copied, and the originating holder is not retained to resolve the text.
 - **A link retains its holder**, as today, where a link stays (§ Links).
@@ -141,17 +142,17 @@ A TextRef locates original bytes, and rendering applies replacements: `resolveTe
 
 - **Parity before removal.** Before any record's node facts go, parity tests show, on every fixture, that a node's field is its parent cell's slot's and that its named flag follows from its kind. Before any run goes, the readers that walk runs answer as today: edge levels, depth moves, list delimiters and separators, line starts, placed sides, and query results as (kind, span) sequences, units included. Before any link goes, the placement path's NodeId, trivia and changed edges answer as today; its `$equals` against the read's node may change (§ Links).
 - **Error regions keep their rows**, on every grammar, with malformed source in the fixtures.
-- **Regression tests** for: whole-string and substring resolution; the extended form; typed leaves and captured text; ASCII, non-ASCII and astral UTF-8; empty and zero-width spans; chunk-address and chunk-number limits; decided kinds, folded symbols and aliases; parsed and built structural parity; traversal order, fields and query filtering; missing nodes, malformed source and error regions; trivia placement and replacement-range rendering; leaves moved or reused across holders and sources; two reads of one text sharing a pool entry and no edit; roots released while a placed leaf is kept; repeated placement, sharing and release; failed construction and rollback; freed chunks and reused addresses; invalid references, out-of-range spans and interior addresses; Rust and TypeScript codec parity, on one shared fixture; generated record-layout consistency.
+- **Regression tests** for: whole-string and substring resolution; the extended form; typed leaves and captured text; ASCII, non-ASCII and astral UTF-8; empty and zero-width spans; chunk-address and chunk-number limits; decided kinds, folded symbols and aliases; parsed and built structural parity; traversal order, fields and query filtering; missing nodes, malformed source and error regions; trivia placement and replacement-range rendering; leaves moved or reused across holders and sources; two reads of one text sharing a pool entry and no edit; roots released while a placed leaf is kept; a released read's source kept by a live TextRef chunk, and freed with it; a missing node and a zero-width node at one coordinate; repeated placement, sharing and release; failed construction and rollback; freed chunks and reused addresses; invalid references, out-of-range spans and interior addresses; Rust and TypeScript codec parity, on one shared fixture; generated record-layout consistency.
 - **Corpus validation and source round trips** unchanged (`sittir validate history`, every grammar, per row). Binary goldens change only after logical parity holds and the expected physical differences are listed.
 - **Codecs from one definition.** The cell form, the TextRef head and forms, and the chunk kinds are stated once and derived in Rust and TypeScript.
 
 ## Measured at Phase 6
 
-The integrated implementation, on the paired runner (ARM64), against a prebuilt master reference: parse, deep read, view acquisition, first and repeated text, captured and linked text, render preparation, queries, structural edits, release and reclamation, and whole-arena memory. Besides those rows, Phase 6 reports: the native chunks' residency; whether the chunk table keeps a chunk's kind beside its base; link records under edit workloads; malformed python and rust sources; and the cost of interning a read's source by its text.
+The integrated implementation, on the paired runner (ARM64), against a prebuilt master reference: parse, deep read, view acquisition, first and repeated text, captured and linked text, render preparation, queries, structural edits, release and reclamation, and whole-arena memory. Besides those rows, Phase 6 reports: the native chunks' residency; whether the chunk table keeps a chunk's kind beside its base; link records under edit workloads; malformed python and rust sources; the cost of interning a read's source by its text; and the source bytes live TextRef chunks keep after their reads' release.
 
 ## Phases
 
-1. **Phase 3, common resolution.** The string pool's kind-free entries, the TextRef forms and TextRef chunks, the one cell form, and the one resolver in Rust and TypeScript, the codecs derived from one definition.
+1. **Phase 3, common resolution.** A read's identity on its read side record, then the TextRef forms, TextRef chunks and the one resolver, then the string pool's kind-free entries and the one cell form together, in Rust and TypeScript, the codecs derived from one definition.
 2. **Phase 4, navigation.** The parity tests first, then the runs, record entries, side record words and node facts the navigation table removes. Error regions keep their rows.
 3. **Phase 5, links and layout convergence.** Links replaced by TextRefs where a placement needs only text; superseded readers, flags, offsets, caches and codegen paths removed.
 4. **Phase 6, validation and performance.** Correctness and storage parity, goldens, and the integrated measurement (§ Measured at Phase 6).
