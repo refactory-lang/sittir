@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { PortableContainer, PortableSeat, PortableSlotRoute, PortableSpelledFact } from '@sittir/types';
 import { describe, expect, it } from 'vitest';
 import { runPinned, type PinnedInput } from '../read.ts';
-import { GENERATED_HEADER } from '../../emitters/generated-source.ts';
+import { GENERATED_HEADER } from '../../util/generated-source.ts';
 
 describe('the pinned child emits a portable build module', () => {
 	it('writes the module through the pinned builders and returns its text and diagnostics', async () => {

@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { writeFile } from '../src/run-codegen.ts';
-import { GENERATED_HEADER, asciiJson } from '../src/emitters/generated-source.ts';
+import { GENERATED_HEADER, asciiJson } from '../src/util/generated-source.ts';
 import { emitVocabularyPaths } from '../src/bindings/vocabulary-paths.ts';
 import { stringLiteral } from '../src/util/string-literal.ts';
 

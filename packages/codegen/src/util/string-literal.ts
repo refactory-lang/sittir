@@ -1,4 +1,4 @@
-import { asciiJson } from '../emitters/generated-source.ts';
+import { asciiJson } from './generated-source.ts';
 
 export const stringLiteral = (text: string): string => asciiJson(text);
 

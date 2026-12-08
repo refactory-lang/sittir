@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../../generated-source.ts';
+import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import { type ModelNode, type ModelSlot } from '../../../bindings/facts.ts';
 import { tsname } from '../../../bindings/names.ts';
 import { textValued } from '../../../bindings/vocabulary.ts';

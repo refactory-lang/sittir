@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from './generated-source.ts';
+import { GENERATED_HEADER } from '../util/generated-source.ts';
 import { isBlankVariantName } from '../dsl/primitives/variant.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
 import type { NodeMap } from '../compiler/types.ts';

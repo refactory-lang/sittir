@@ -1,6 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { irPlanOf, type IrMember } from '../compiler/model/ir-surface.ts';
-import { GENERATED_HEADER } from './generated-source.ts';
+import { GENERATED_HEADER } from '../util/generated-source.ts';
 import { IR_TYPE, irModuleOf, withMembers, type BuilderSurface, type Member, type Ref } from './overlays/module.ts';
 
 const SURFACE_NOTE: Readonly<Record<BuilderSurface, string>> = {

@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from './generated-source.ts';
+import { GENERATED_HEADER } from '../util/generated-source.ts';
 import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';

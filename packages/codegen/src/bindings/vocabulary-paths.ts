@@ -1,4 +1,4 @@
-import { GENERATED_HEADER, assertAsciiSource } from '../emitters/generated-source.ts';
+import { GENERATED_HEADER, assertAsciiSource } from '../util/generated-source.ts';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PACKAGES_DIR } from '../grammars.ts';

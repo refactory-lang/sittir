@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from './generated-source.ts';
+import { GENERATED_HEADER } from '../util/generated-source.ts';
 import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '../grammars.ts';
 import { NATIVE_RENDER_NODE_ABI } from './native-crate.ts';
 

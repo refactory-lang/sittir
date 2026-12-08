@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../../generated-source.ts';
+import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import type {
 	PortableBuildArm,
 	PortableBuildPath,

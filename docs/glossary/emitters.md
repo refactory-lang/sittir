@@ -15149,26 +15149,6 @@ The generated table modules, one per builder surface, in emit order.
 
 The IR module source file for a builder surface.
 
-### `packages/codegen/src/emitters/generated-source.ts::GENERATED_HEADER_TEXT`
-
-The text of the line every generated TypeScript module opens with, for an emitter whose comment builder writes the `//` itself.
-
-### `packages/codegen/src/emitters/generated-source.ts::GENERATED_HEADER`
-
-The line every generated TypeScript module opens with: `//` and `GENERATED_HEADER_TEXT`. Every emitter of a TypeScript module writes it from here.
-
-### `packages/codegen/src/emitters/generated-source.ts::parserTablesHeader`
-
-The line a grammar crate's kind id and field id tables open with, naming the `parser.c` their ids are read from.
-
-### `packages/codegen/src/emitters/generated-source.ts::asciiJson`
-
-`JSON.stringify`, with each character past ASCII written as a `\u` escape (a character past the Basic Multilingual Plane as its two surrogate escapes), so the text is ASCII and `JSON.parse` reads back the same value. An emitter writes a value through it where the value can hold such a character; `printRecordLines` prints every value through it.
-
-### `packages/codegen/src/emitters/generated-source.ts::assertAsciiSource`
-
-Refuses generated text that holds a character past ASCII, naming the file, the line and column, and the code point. V8 keeps a module's source for as long as the module is loaded, at one byte a character only when every character is Latin-1, so a single other character anywhere in the text, a comment's included, doubles the memory the source takes. `writeFile` and `writeVocabularyPaths` check every module they write, after formatting and before comparing or writing.
-
 ### `packages/codegen/src/emitters/overlays/module.ts::usedImports`
 
 The import lines the body uses, from the given import list.

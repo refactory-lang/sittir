@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { emitApi, emitRenderEngine } from '../engine.ts';
 import { languageApiName } from '../../grammars.ts';
 import { emitDescriptor, emitIndex } from '../index-file.ts';
-import { GENERATED_HEADER } from '../generated-source.ts';
+import { GENERATED_HEADER } from '../../util/generated-source.ts';
 
 describe('emitRenderEngine', () => {
 	const output = emitRenderEngine({ grammar: 'rust', rootTypeName: 'SourceFile', rootTreeTypeName: 'SourceFileTree' });

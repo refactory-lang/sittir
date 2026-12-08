@@ -35,7 +35,7 @@ import { formatEmitDiff } from './scripts/emit-diff.ts';
 import { clearNapiTypedefs } from './scripts/napi-typedefs.ts';
 import { WORKSPACE_CHECK, runWorkspaceCheck } from './scripts/workspace-check.ts';
 import { compareOrdinal } from './emitters/shared.ts';
-import { assertAsciiSource } from './emitters/generated-source.ts';
+import { assertAsciiSource } from './util/generated-source.ts';
 import { PORTABLE_TYPED_FILE, PORTABLE_TYPED_TSCONFIG, portableTsconfigText, type PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
 import { tsrsDiagnostics } from './typecheck.ts';
 export interface CodegenOptions {

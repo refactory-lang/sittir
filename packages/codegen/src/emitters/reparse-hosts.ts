@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from './generated-source.ts';
+import { GENERATED_HEADER } from '../util/generated-source.ts';
 import { REPARSE_HOST_PRIORITY, type ReparseHostsConfig } from '../dsl/wire/reparse-hosts.ts';
 
 export function emitReparseHosts(config: ReparseHostsConfig | undefined): string | undefined {

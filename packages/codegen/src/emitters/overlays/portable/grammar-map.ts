@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from '../../generated-source.ts';
+import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import { byCodepoint, compositionOf, lineageOf, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { PORTABLE_MAP_FILE, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier, type GrammarName } from '../../../grammars.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';

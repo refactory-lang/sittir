@@ -1,4 +1,4 @@
-import { GENERATED_HEADER } from './generated-source.ts';
+import { GENERATED_HEADER } from '../util/generated-source.ts';
 import { PORTABLE_SURFACE_FILE, PORTABLE_TABLE_FILE, grammarNodeTypeName, grammarTypePrefix, languageApiName, moduleSpecifier } from '../grammars.ts';
 import { spelledTriviaTable } from '../compiler/model/trivia.ts';
 import type { NodeMap } from '../compiler/types.ts';

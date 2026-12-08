@@ -1,5 +1,5 @@
 import type { NodeMap } from '../compiler/types.ts';
-import { parserTablesHeader } from './generated-source.ts';
+import { parserTablesHeader } from '../util/generated-source.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { collectKindEntries, errorKindEntry, findKindEntryForLiteral, type KindEnumEntry } from './kind-discriminant.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';

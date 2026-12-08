@@ -1,5 +1,5 @@
 import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { parserTablesHeader } from './generated-source.ts';
+import { parserTablesHeader } from '../util/generated-source.ts';
 
 export function fieldConstName(name: string): string {
 	return name.toUpperCase();

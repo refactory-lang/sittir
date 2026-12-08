@@ -1,4 +1,4 @@
-import { GENERATED_HEADER_TEXT } from '../../../generated-source.ts';
+import { GENERATED_HEADER_TEXT } from '../../../../util/generated-source.ts';
 import { loadPinnedBuild } from '../../../../bootstrap/pinned.ts';
 import { readPin } from '../../../../bootstrap/bootstrap.ts';
 import type {
