@@ -322,3 +322,11 @@ machines.
  *  `crate`, …); a trailing `_` is the escape (`pub_`, `type_`, `crate_`).
  *  Every non-keyword id passes through unchanged. */
 ```
+
+### `packages/codegen/src/util/pattern-loop.ts::unboundedLoop`
+
+The one place a pattern repeats a body without bound, used by every composer of a token's pattern (`composeTokenText`, `ruleToRegexSource`, `nodelessExtrasSource`). It reads the body with its groups that do not matter taken off and rewrites the shapes that nest one unbounded repetition in another, each to a pattern that accepts the same texts and reads each in one way: a lone `X+` or `X*` repeated is `X+` when both are `+` and `X*` otherwise (for any `X`: the repetition of a repetition accepts what one does, the empty text aside); a run `X+` followed by an optional separator `s?`, with `X` and `s` single characters no text reads as both, repeated with `+` is `X(?:s?X)*s?` (with `*`, that in an optional group); alternation arms of the form `X+` or `X` repeated lose their `+` (`(?:A+|B)+` is `(?:A|B)+`); and an arm whose texts are all runs of the other arms' texts is dropped (`(?:[\\s]|\\r?\\n)+` is `[\\s]+`, since a newline and a carriage return are both whitespace). Any other body is wrapped as it was written, and the backtracking check decides whether it is safe.
+
+### `packages/codegen/src/util/pattern-pieces.ts::groupForm`
+
+A pattern with every group that has no top-level alternation and no quantifier after it taken off. `sameUpToGroups` compares two patterns by it, and `unboundedLoop` reads a body through it.

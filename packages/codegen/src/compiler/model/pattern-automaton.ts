@@ -279,7 +279,7 @@ class PatternParser {
 	}
 }
 
-interface NfaState {
+export interface NfaState {
 	readonly edges: { readonly set: CharSet; readonly to: number }[];
 	readonly epsilon: number[];
 }
@@ -356,6 +356,23 @@ export interface DfaState {
 
 export interface PatternDfa {
 	readonly states: readonly DfaState[];
+}
+
+export interface PatternNfa {
+	readonly states: readonly NfaState[];
+	readonly start: number;
+	readonly end: number;
+}
+
+export function patternNfa(pattern: string): PatternNfa | undefined {
+	try {
+		const nfa = new NfaBuilder();
+		const { start, end } = nfa.fragment(new PatternParser(asLexed(pattern)).parse());
+		return { states: nfa.states, start, end };
+	} catch (error) {
+		if (!(error instanceof UnsupportedPattern)) throw error;
+		return undefined;
+	}
 }
 
 const dfaByPattern = new Map<string, PatternDfa | undefined>();

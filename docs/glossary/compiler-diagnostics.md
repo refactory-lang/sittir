@@ -963,3 +963,7 @@ Whether a value is a `RuleNode`: an object that is not an array. A list of rules
 ### `packages/codegen/src/compiler/diagnostics/rule-positions.ts::childPositionsOf`
 
 A node's children in walk order, each with its path: the `members` in order as `members.<index>`, then the `content` as `content`, each step joined to `path` by `/` (the root being the empty path). It is the one definition of what a walk of the evaluated rules descends through; `positionsWithin` follows it, and placement's walks read its children from it.
+
+### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::patternBacktrackingRecords`
+
+One blocking `pattern-backtracks-exponentially` record for each kind whose whole-text pattern, and for the extras run when its pattern, backtracks exponentially (`backtracksExponentially`). Every emitted regex derives from these patterns, so a pattern that passes here is safe at each site that writes it: the leaf guards, the coercer and sniff tables, and the interior tables. The composers write a repetition of a repetition as the one repetition (`unboundedLoop`), so the record fires only for a pattern a grammar author wrote, or a body the composer has no rewrite for.

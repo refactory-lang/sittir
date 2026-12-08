@@ -6123,3 +6123,19 @@ The storage of a keyword-presence field, when it has one.
 ### `packages/codegen/src/compiler/model/field-storage.ts::optionalChoiceTexts`
 
 The keyword texts of an optional choice field: every value of the field must store text, and the result is the set of those texts. A field with a value that stores no text yields undefined.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::NfaState`
+
+One state of the pattern's Thompson-style automaton before it is made deterministic: its edges, each a character set and a target, and its empty moves.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::PatternNfa`
+
+The automaton `patternDfa` determinizes, with its start and end state. It keeps one edge per way the pattern can step, so two alternatives that read the same character stay two edges; `backtracksExponentially` counts ways through it.
+
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::patternNfa`
+
+The automaton for a pattern, or `undefined` when it uses syntax the parser does not read. Not cached: it is read once per pattern by the backtracking check.
+
+### `packages/codegen/src/compiler/model/pattern-ambiguity.ts::backtracksExponentially`
+
+Whether a backtracking matcher takes time exponential in the text for some pattern text: some state of the automaton can return to itself on one text by two different ways. It leaves the empty moves out by listing, for each state, every edge reachable through them once per way of reaching it, then searches the product of the automaton with itself for a loop through a pair of equal states that takes two different edges at some step. A loop of empty moves counts as ambiguous at once, since `(?:x*)*` can go round without reading. `undefined` when the pattern uses syntax the automaton does not read, and `true` when the listing grows past a fixed size. A loop that two ways of reading share only polynomially (`a*a*`) is not flagged.

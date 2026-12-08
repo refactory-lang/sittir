@@ -50,7 +50,7 @@ export const triviaFacts = Object.freeze({
 	]),
 	namedUnits: new Set<number>([63, 67, 68, 69, 112, 120, 121, 122, 123, 143, 153, 154, 155, 258, 263, 264, 289]),
 	whitespace: Object.freeze({
-		run: /^(?:(?:(?:[\x09-\x0D\x20\f\uFEFF\u2060\u200B]|\r?\n))+)$/u,
+		run: /^(?:(?:[\x09-\x0D\x20\f\uFEFF\u2060\u200B])+)$/u,
 		kindIdByText: Object.freeze({ '': 128, ' ': 129, '\t': 130, '\n': 121, '\n\n': 131, '\n\n\n': 132 })
 	})
 } satisfies TriviaFacts<TSKindId>);
