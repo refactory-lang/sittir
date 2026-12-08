@@ -6,9 +6,10 @@ import { aliasContentSlot, comparesOwnText, heldSteps, listItems, slotAnchor, ty
 import type { NodeMap } from '../../../compiler/types.ts';
 import { storageNodeOf } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
-import { keywordPresenceValue } from '../../shared.ts';
+
 import { interiorTextForm } from '../../interior.ts';
-import type { PortableOwnTextClaim } from './emit-input.ts';
+import type { PortableOwnTextClaim } from '../../../bindings/portable-emit-input.ts';
+import { keywordPresenceValue } from '../../../compiler/model/field-storage.ts';
 
 export type SlotSubjectOf = (kind: string, slot: string) => SlotSubject | undefined;
 

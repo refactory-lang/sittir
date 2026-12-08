@@ -9335,3 +9335,7 @@ Whether a kind parses under its own name, with no alias entry for it.
 ### `packages/codegen/src/dsl/symbol-table.ts::predictedFolds`
 
 Predicts the parser's public symbol map (public id → its raw ids) from the grammar, mirroring how tree-sitter 0.27.1 builds it. Symbols that share a default alias are shown as an unaliased symbol with the alias's name and kind if one exists, else as the lowest in tree-sitter's symbol order: externals, then terminals, then non-terminals, each by index. A terminal with no default alias is shown as the first symbol with the same name and kind. The whole map is mirrored; only the union folds are stamped onto kind entries.
+
+### `packages/codegen/src/dsl/symbol-table.ts::orderKindEntries`
+
+Sorts kind entries in place by id, then by kind in ordinal order, the order every reader of the kind table sees.

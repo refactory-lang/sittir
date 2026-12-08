@@ -1,4 +1,4 @@
-import { compareOrdinal } from './shared.ts';
+import { compareOrdinal } from './ordinal.ts';
 
 type Json = null | boolean | number | string | readonly Json[] | { readonly [key: string]: Json };
 

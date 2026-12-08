@@ -1,0 +1,18 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"composite": true,
+		"incremental": true,
+		"rootDir": "..",
+		"tsBuildInfoFile": "./tsconfig.compiler.tsbuildinfo"
+	},
+	"include": ["src", "../common/src", "../types/src"],
+	"exclude": [
+		"**/__tests__", "**/*.test.ts", "**/*.test-d.ts",
+		"src/emitters",
+		"src/index.ts", "src/run-codegen.ts", "src/generate.ts", "src/trace.ts",
+		"src/validate", "src/scripts/emit-diff.ts",
+		"src/bindings/index.ts", "src/bindings/input.ts",
+		"src/bootstrap/pinned.ts", "src/bindings/pinned-reader.child.ts", "src/bindings/pinned-reader.ts", "src/bindings/pinned-vocabulary.ts", "src/bindings/pinned-typescript.ts"
+	]
+}

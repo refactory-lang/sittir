@@ -1,5 +1,5 @@
-import type { AnyRule } from '../types/rule.ts';
-import { storageNodeOf, type AssembledNode } from './model/node-map.ts';
+import type { AnyRule } from './types/rule.ts';
+import { storageNodeOf, type AssembledNode } from './compiler/model/node-map.ts';
 
 const FLAG = 'SITTIR_TRACE';
 

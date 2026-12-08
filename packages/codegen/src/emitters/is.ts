@@ -6,8 +6,9 @@ import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLea
 import { isAuthoredSupertype, isDeclaredSupertype } from './shared.ts';
 import { membershipKindsOf } from './membership.ts';
 import { collectKindEntries, findKindEntry, kindDiscriminantExpr, type KindEnumEntry } from './kind-discriminant.ts';
-import { wrapperChainFor, wrapperChainsOf } from '../compiler/model/wrapper-chain.ts';
-import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from '../compiler/model/ir-surface.ts';
+import { wrapperChainFor, wrapperChainsOf } from './surface/wrapper-chain.ts';
+import { flattenedVariantParents, formRoutesOf, seatedFormKinds, type FlattenedVariantRoute, type FormRoute } from './surface/ir-surface.ts';
+import { surfaceOf } from './surface/surface.ts';
 
 export interface EmitIsConfig {
 	grammar: string;
@@ -62,7 +63,7 @@ export function emitIs(config: EmitIsConfig): string {
 		!node.hidden &&
 		storageNodeOf(node).modelType !== 'supertype' &&
 		kindIdOf(kind) !== undefined &&
-		(node.builderPath === undefined || node.builderPath.length === 1 || seated.has(kind));
+		(surfaceOf(node).builderPath === undefined || surfaceOf(node).builderPath!.length === 1 || seated.has(kind));
 
 	for (const [kind, node] of nodeMap.nodes) {
 		if (!guardedAtOwnKey(kind, node) || leafShapeOf(node) !== undefined) continue;
@@ -74,7 +75,7 @@ export function emitIs(config: EmitIsConfig): string {
 	const variantParents = flattenedVariantParents(nodeMap);
 	const supertypeKindByKey = new Map(variantParents.map((parent) => [parent.key, parent.node.kind]));
 	const formRoutes: ReadonlyMap<string, readonly FormRoute[]> = formRoutesOf(nodeMap);
-	const formsOf = (kind: string): readonly FormRoute[] | undefined => (nodeMap.nodes.get(kind)!.builderPath === undefined ? undefined : formRoutes.get(kind));
+	const formsOf = (kind: string): readonly FormRoute[] | undefined => (surfaceOf(nodeMap.nodes.get(kind)!).builderPath === undefined ? undefined : formRoutes.get(kind));
 
 	const supertypes: Array<{
 		kind: string;
