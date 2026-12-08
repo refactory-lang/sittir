@@ -12837,7 +12837,7 @@
     },
     "_set_accessor_signature": {
       "type": "FIELD",
-      "name": "parameters",
+      "name": "parameter",
       "content": {
         "type": "ALIAS",
         "content": {
@@ -12845,7 +12845,7 @@
           "name": "_formal_parameters_set_accessor_signature"
         },
         "named": true,
-        "value": "formal_parameters"
+        "value": "setter_parameters"
       },
       "metadata": {
         "fieldSource": "override"
@@ -17070,72 +17070,50 @@
           "value": "("
         },
         {
-          "type": "FIELD",
-          "name": "elements",
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_formal_parameters_elements_set_accessor_signature"
-            },
-            "named": true,
-            "value": "formal_parameters_elements"
-          },
-          "metadata": {
-            "fieldSource": "override"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        }
-      ]
-    },
-    "_formal_parameters_elements_set_accessor_signature": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "item",
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_required_parameter_set_accessor_signature"
-            },
-            "named": true,
-            "value": "setter_parameter"
-          },
-          "metadata": {
-            "fieldSource": "enriched"
-          }
-        },
-        {
-          "type": "BLANK"
-        },
-        {
-          "type": "CHOICE",
+          "type": "SEQ",
           "members": [
             {
               "type": "FIELD",
-              "name": "trailing_comma",
+              "name": "parameter",
               "content": {
-                "type": "SYMBOL",
-                "name": "_kw_trailing_comma"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_required_parameter_set_accessor_signature"
+                },
+                "named": true,
+                "value": "setter_parameter"
               },
               "metadata": {
                 "fieldSource": "override"
               }
             },
             {
-              "type": "BLANK"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "trailing_comma",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_kw_trailing_comma"
+                  },
+                  "metadata": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
         }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
+      ]
     },
     "_required_parameter_set_accessor_signature": {
       "type": "SEQ",

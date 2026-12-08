@@ -10620,7 +10620,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.setter.private': {
 			readonly decorators:
@@ -10940,7 +10940,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.setter.protected': {
 			readonly decorators:
@@ -11260,7 +11260,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.setter.public': {
 			readonly decorators:
@@ -11580,7 +11580,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.abstract': {
 			readonly decorators:
@@ -12788,7 +12788,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.abstract.setter.private': {
 			readonly decorators: never;
@@ -12929,7 +12929,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.abstract.setter.protected': {
 			readonly decorators: never;
@@ -13070,7 +13070,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.abstract.setter.public': {
 			readonly decorators: never;
@@ -13211,7 +13211,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.getter': {
 			readonly decorators: never;
@@ -14100,7 +14100,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.setter.private': {
 			readonly decorators: never;
@@ -14241,7 +14241,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.setter.protected': {
 			readonly decorators: never;
@@ -14382,7 +14382,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.property.signature.setter.public': {
 			readonly decorators: never;
@@ -14523,7 +14523,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'declaration.parameter.public'>;
 			readonly type: never;
 			readonly value: never;
-			readonly $forms: V.Form<'name' | 'parameters'>;
+			readonly $forms: V.Form<'name', never, {}, 'parameters'>;
 		};
 		readonly 'declaration.member.signature.call': {
 			readonly parameters:

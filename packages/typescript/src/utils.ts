@@ -27,8 +27,8 @@ export const triviaFacts = Object.freeze({
 	rebuildWrappers: new Set<number>([
 		137, 138, 139, 140, 141, 142, 143, 145, 146, 147, 148, 149, 150, 383, 384, 386, 387, 389, 390, 391, 392, 393, 394,
 		403, 405, 406, 409, 410, 411, 412, 413, 414, 415, 417, 418, 419, 420, 422, 423, 424, 425, 426, 427, 428, 429, 430,
-		431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 445, 446, 447, 448, 449, 450, 454, 464, 465, 466, 467,
-		468, 469, 470, 471, 472, 473, 474, 479, 486
+		431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 445, 446, 447, 448, 449, 450, 463, 464, 465, 466, 467,
+		468, 469, 470, 471, 472, 473, 478, 485
 	]),
 	listKinds: new Set<number>([383, 384, 386, 389, 390, 391, 392, 402]),
 	layout: new Set<number>([181, 182, 183, 184, 185, 186, 187, 188]),
@@ -49,7 +49,7 @@ export const triviaFacts = Object.freeze({
 		[378, ['_tuple_type_members']]
 	]),
 	namedUnits: new Set<number>([
-		53, 109, 174, 179, 196, 226, 254, 278, 279, 280, 281, 282, 326, 363, 407, 408, 416, 443, 444, 452, 515
+		53, 109, 174, 179, 196, 226, 254, 278, 279, 280, 281, 282, 326, 363, 407, 408, 416, 443, 444, 452, 514
 	]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20\p{Zs}\uFEFF\u2028\u2029\u2060\u200B]))+)$/u,
@@ -766,12 +766,11 @@ export const querySlots: QuerySlots = Object.freeze({
 		['async', 0, 'await', '_async', 50],
 		['declarators', 1, undefined, '_declarators']
 	],
-	453: [['elements', 0, undefined, '_elements']],
-	454: [
-		['item', 0, undefined, '_item'],
+	453: [
+		['parameter', 0, undefined, '_parameter'],
 		['trailingComma', 1, undefined, '_trailing_comma', undefined, true]
 	],
-	455: [
+	454: [
 		['decorators', 0, undefined, '_decorator'],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['override', 2, 'override', '_override', 326],
@@ -779,7 +778,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['pattern', 4, undefined, '_pattern'],
 		['type', 5, undefined, '_type']
 	],
-	464: [
+	463: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['static', 1, 'static', '_static', 51],
 		['override', 2, 'override', '_override', 326],
@@ -793,7 +792,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['returnType', 10, undefined, '_return_type'],
 		['body', 11, undefined, '_body']
 	],
-	465: [
+	464: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['static', 1, 'static', '_static', 51],
 		['override', 2, 'override', '_override', 326],
@@ -801,15 +800,15 @@ export const querySlots: QuerySlots = Object.freeze({
 		['type', 4, undefined, '_type'],
 		['body', 5, undefined, '_body']
 	],
-	466: [
+	465: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['static', 1, 'static', '_static', 51],
 		['override', 2, 'override', '_override', 326],
 		['name', 3, undefined, '_name'],
-		['parameters', 4, undefined, '_parameters'],
+		['parameter', 4, undefined, '_parameter'],
 		['body', 5, undefined, '_body']
 	],
-	467: [
+	466: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['static', 1, 'static', '_static', 51],
 		['override', 2, 'override', '_override', 326],
@@ -822,21 +821,21 @@ export const querySlots: QuerySlots = Object.freeze({
 		['parameters', 9, undefined, '_parameters'],
 		['returnType', 10, undefined, '_return_type']
 	],
-	468: [
+	467: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['static', 1, 'static', '_static', 51],
 		['override', 2, 'override', '_override', 326],
 		['name', 3, undefined, '_name'],
 		['type', 4, undefined, '_type']
 	],
-	469: [
+	468: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['static', 1, 'static', '_static', 51],
 		['override', 2, 'override', '_override', 326],
 		['name', 3, undefined, '_name'],
-		['parameters', 4, undefined, '_parameters']
+		['parameter', 4, undefined, '_parameter']
 	],
-	470: [
+	469: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['override', 1, 'override', '_override', 326],
 		['generator', 2, '*', '_generator', 3],
@@ -846,19 +845,19 @@ export const querySlots: QuerySlots = Object.freeze({
 		['parameters', 6, undefined, '_parameters'],
 		['returnType', 7, undefined, '_return_type']
 	],
-	471: [
+	470: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['override', 1, 'override', '_override', 326],
 		['name', 2, undefined, '_name'],
 		['type', 3, undefined, '_type']
 	],
-	472: [
+	471: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['override', 1, 'override', '_override', 326],
 		['name', 2, undefined, '_name'],
-		['parameters', 3, undefined, '_parameters']
+		['parameter', 3, undefined, '_parameter']
 	],
-	473: [
+	472: [
 		['decorators', 0, undefined, '_decorator'],
 		['declare', 1, 'declare', '_declare', 31],
 		['accessibilityModifier', 2, undefined, '_accessibility_modifier'],
@@ -871,7 +870,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['type', 9, undefined, '_type'],
 		['value', 10, undefined, '_value']
 	],
-	474: [
+	473: [
 		['decorators', 0, undefined, '_decorator'],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['static', 2, 'static', '_static', 51],
@@ -881,12 +880,12 @@ export const querySlots: QuerySlots = Object.freeze({
 		['type', 6, undefined, '_type'],
 		['value', 7, undefined, '_value']
 	],
-	479: [
+	478: [
 		['accessibilityModifier', 0, undefined, '_accessibility_modifier'],
 		['parameters', 1, undefined, '_parameters'],
 		['body', 2, undefined, '_body']
 	],
-	483: [
+	482: [
 		['decorators', 0, undefined, '_decorator'],
 		['accessibilityModifier', 1, undefined, '_accessibility_modifier'],
 		['override', 2, 'override', '_override', 326],
@@ -894,12 +893,12 @@ export const querySlots: QuerySlots = Object.freeze({
 		['type', 4, undefined, '_type'],
 		['value', 5, undefined, '_value']
 	],
-	485: [
+	484: [
 		['receiver', 0, undefined, '_receiver'],
 		['formalParametersElementsReceiverGroup', 1, undefined, '_formal_parameters_elements_receiver_group']
 	],
-	486: [['elements', 0, undefined, '_elements']],
-	513: [
+	485: [['elements', 0, undefined, '_elements']],
+	512: [
 		['opening', 0, undefined, '_opening'],
 		['members', 1, undefined, '_members'],
 		['closing', 2, undefined, '_closing']
@@ -1196,7 +1195,7 @@ export const structure: StructureTable = Object.freeze({
 				'_body',
 				'ElseClause.body',
 				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
-				[460]
+				[459]
 			]
 		],
 		config: ['body']
@@ -1218,11 +1217,11 @@ export const structure: StructureTable = Object.freeze({
 				'_consequence',
 				'IfStatement.consequence',
 				'a built Exclude<Statement, AmbientDeclaration | EmptyStatement | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
-				[461]
+				[460]
 			],
 			['_alternative', 'IfStatement.alternative', 'a built ElseClause', [211]]
 		],
-		hoisted: [['alternative', 'IfStatement.alternative', 'a built ElseClause', [211, 460]]],
+		hoisted: [['alternative', 'IfStatement.alternative', 'a built ElseClause', [211, 459]]],
 		config: ['condition', 'consequence', 'alternative']
 	},
 	213: {
@@ -1268,7 +1267,7 @@ export const structure: StructureTable = Object.freeze({
 				'_body',
 				'ForStatement.body',
 				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
-				[460]
+				[459]
 			]
 		],
 		config: ['initializer', 'condition', 'increment', 'body']
@@ -1298,7 +1297,7 @@ export const structure: StructureTable = Object.freeze({
 				'_body',
 				'ForInStatement.body',
 				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
-				[460]
+				[459]
 			]
 		],
 		booleans: [['_async', 'ForInStatement.async']],
@@ -1321,7 +1320,7 @@ export const structure: StructureTable = Object.freeze({
 				'_body',
 				'WhileStatement.body',
 				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
-				[460]
+				[459]
 			]
 		],
 		config: ['condition', 'body']
@@ -1341,7 +1340,7 @@ export const structure: StructureTable = Object.freeze({
 				'_body',
 				'DoStatement.body',
 				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
-				[460]
+				[459]
 			],
 			['_condition', 'DoStatement.condition', 'a built ParenthesizedExpression', [233]]
 		],
@@ -1381,7 +1380,7 @@ export const structure: StructureTable = Object.freeze({
 				'_body',
 				'WithStatement.body',
 				'a built Exclude<Statement, AmbientDeclaration | ExportStatement | ImportAlias | ImportStatement | InterfaceDeclaration | InternalModule | LexicalDeclaration | Module | TypeAliasDeclaration | UsingDeclaration>',
-				[460]
+				[459]
 			]
 		],
 		config: ['object', 'body']
@@ -1441,7 +1440,7 @@ export const structure: StructureTable = Object.freeze({
 				'_body',
 				'LabeledStatement.body',
 				'a built Exclude<Statement, Declaration | ExportStatement | ImportStatement>',
-				[463]
+				[462]
 			]
 		],
 		config: ['label', 'body']
@@ -1461,7 +1460,7 @@ export const structure: StructureTable = Object.freeze({
 				'_statements',
 				'SwitchCase.statements',
 				'a built Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>',
-				[458]
+				[457]
 			]
 		],
 		config: ['labels', 'statements'],
@@ -1474,7 +1473,7 @@ export const structure: StructureTable = Object.freeze({
 				'_statements',
 				'SwitchDefault.statements',
 				'a built Exclude<Statement, ExportStatement | ImportStatement | UsingDeclaration>',
-				[458]
+				[457]
 			]
 		],
 		lists: [['statements', false, 0]]
@@ -1671,7 +1670,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'FunctionExpression.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
@@ -1710,7 +1709,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'FunctionDeclaration.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body', 'terminator'],
@@ -1748,7 +1747,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'GeneratorFunction.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
@@ -1787,7 +1786,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'GeneratorFunctionDeclaration.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body', 'terminator'],
@@ -2048,7 +2047,7 @@ export const structure: StructureTable = Object.freeze({
 				'_elements',
 				'FormalParameters.elements',
 				'a built FormalParametersElements / FormalParametersElementsReceiver',
-				[386, 485]
+				[386, 484]
 			]
 		],
 		config: ['elements']
@@ -2148,7 +2147,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'FunctionSignature.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'terminator'],
@@ -2387,7 +2386,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'InterfaceDeclaration.name', 'buildIdentifier(…)', [1]],
 			['_type_parameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameters', [371]],
 			['_extends_type_clause', 'InterfaceDeclaration.extendsTypeClause', 'a built ExtendsTypeClause', [320]],
-			['_body', 'InterfaceDeclaration.body', 'a built InterfaceBody', [513]]
+			['_body', 'InterfaceDeclaration.body', 'a built InterfaceBody', [512]]
 		],
 		hoisted: [
 			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameters', [1, 371, 372, 391]],
@@ -2668,7 +2667,7 @@ export const structure: StructureTable = Object.freeze({
 		booleans: [['_abstract', 'ConstructorType.abstract']],
 		hoisted: [
 			['typeParameters', 'ConstructorType.typeParameters', 'a built TypeParameters', [1, 371, 372, 391]],
-			['parameters', 'ConstructorType.parameters', 'a built FormalParameters', [278, 288, 290, 327, 328, 386, 483, 485]]
+			['parameters', 'ConstructorType.parameters', 'a built FormalParameters', [278, 288, 290, 327, 328, 386, 482, 484]]
 		],
 		config: ['abstract', 'typeParameters', 'parameters', 'type']
 	},
@@ -2947,7 +2946,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['typeParameters', 'CallSignature.typeParameters', 'a built TypeParameters', [1, 371, 372, 391]],
-			['parameters', 'CallSignature.parameters', 'a built FormalParameters', [278, 288, 290, 327, 328, 386, 483, 485]]
+			['parameters', 'CallSignature.parameters', 'a built FormalParameters', [278, 288, 290, 327, 328, 386, 482, 484]]
 		],
 		config: ['typeParameters', 'parameters', 'returnType']
 	},
@@ -3033,7 +3032,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'ConstructSignature.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			],
 			['type', 'ConstructSignature.type', 'a built TypeAnnotation', [333, 338]]
 		],
@@ -3106,7 +3105,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['typeParameters', 'FunctionType.typeParameters', 'a built TypeParameters', [1, 371, 372, 391]],
-			['parameters', 'FunctionType.parameters', 'a built FormalParameters', [278, 288, 290, 327, 328, 386, 483, 485]]
+			['parameters', 'FunctionType.parameters', 'a built FormalParameters', [278, 288, 290, 327, 328, 386, 482, 484]]
 		],
 		config: ['typeParameters', 'parameters', 'returnType']
 	},
@@ -3307,7 +3306,7 @@ export const structure: StructureTable = Object.freeze({
 				'_method_definition',
 				'ClassBodyMemberMethod.methodDefinition',
 				'a built (MethodDefinition | ConstructorDeclaration)',
-				[481]
+				[480]
 			]
 		],
 		kindIds: [['_terminator', 'ClassBodyMemberMethod.terminator', [0, 21, 174]]],
@@ -3655,7 +3654,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'ExportStatementDefaultDeclaration.content',
 				'a built Exclude<Declaration, UsingDeclaration> / ExportStatementDefaultDeclarationDefaultKw',
-				[439, 459]
+				[439, 458]
 			]
 		],
 		hoisted: [
@@ -3717,7 +3716,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'ExportStatementDefaultDeclarationDefaultKw.content',
 				'a built Exclude<Declaration, UsingDeclaration> / ExportStatementDefaultDeclarationDefaultKwValue',
-				[440, 459]
+				[440, 458]
 			]
 		],
 		config: ['content']
@@ -3825,29 +3824,15 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['declarators', false, 'key']]
 	},
 	453: {
-		kind: '_formal_parameters_set_accessor_signature',
-		required: [['_elements', 'elements']],
-		single: [['_elements', 'FormalParametersSetAccessorSignature.elements']],
-		nodeOnly: [
-			[
-				'_elements',
-				'FormalParametersSetAccessorSignature.elements',
-				'a built FormalParametersElementsSetAccessorSignature',
-				[454]
-			]
-		],
-		config: ['elements']
-	},
-	454: {
-		kind: '_formal_parameters_elements_set_accessor_signature',
-		required: [['_item', 'item']],
-		single: [['_item', 'FormalParametersElementsSetAccessorSignature.item']],
-		nodeOnly: [['_item', 'FormalParametersElementsSetAccessorSignature.item', 'a built SetterParameter', [455]]],
-		kindIds: [['_trailing_comma', 'FormalParametersElementsSetAccessorSignature.trailingComma', [0, 15]]],
-		config: ['item', 'trailingComma'],
+		kind: 'setter_parameters',
+		required: [['_parameter', 'parameter']],
+		single: [['_parameter', 'SetterParameters.parameter']],
+		nodeOnly: [['_parameter', 'SetterParameters.parameter', 'a built SetterParameter', [454]]],
+		kindIds: [['_trailing_comma', 'SetterParameters.trailingComma', [0, 15]]],
+		config: ['parameter', 'trailingComma'],
 		options: ['trailingComma']
 	},
-	455: {
+	454: {
 		kind: 'setter_parameter',
 		required: [['_pattern', 'pattern']],
 		single: [
@@ -3871,7 +3856,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
 		lists: [['decorators', false, 'key']]
 	},
-	464: {
+	463: {
 		kind: 'method_definition_plain',
 		required: [
 			['_name', 'name'],
@@ -3912,7 +3897,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'MethodDefinitionPlain.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: [
@@ -3930,7 +3915,7 @@ export const structure: StructureTable = Object.freeze({
 			'body'
 		]
 	},
-	465: {
+	464: {
 		kind: 'method_definition_getter',
 		required: [
 			['_name', 'name'],
@@ -3958,21 +3943,21 @@ export const structure: StructureTable = Object.freeze({
 		kindIds: [['_accessibility_modifier', 'MethodDefinitionGetter.accessibilityModifier', [33, 34, 35]]],
 		config: ['accessibilityModifier', 'static', 'override', 'name', 'type', 'body']
 	},
-	466: {
+	465: {
 		kind: 'method_definition_setter',
 		required: [
 			['_name', 'name'],
-			['_parameters', 'parameters'],
+			['_parameter', 'parameter'],
 			['_body', 'body']
 		],
 		single: [
 			['_name', 'MethodDefinitionSetter.name'],
-			['_parameters', 'MethodDefinitionSetter.parameters'],
+			['_parameter', 'MethodDefinitionSetter.parameter'],
 			['_body', 'MethodDefinitionSetter.body']
 		],
 		nodeOnly: [
 			['_name', 'MethodDefinitionSetter.name', 'buildIdentifier(…)', [1, 108, 272, 276, 296]],
-			['_parameters', 'MethodDefinitionSetter.parameters', 'a built FormalParametersSetAccessorSignature', [453]],
+			['_parameter', 'MethodDefinitionSetter.parameter', 'a built SetterParameters', [453]],
 			['_body', 'MethodDefinitionSetter.body', 'a built StatementBlock', [210]]
 		],
 		booleans: [
@@ -3980,17 +3965,10 @@ export const structure: StructureTable = Object.freeze({
 			['_override', 'MethodDefinitionSetter.override']
 		],
 		kindIds: [['_accessibility_modifier', 'MethodDefinitionSetter.accessibilityModifier', [33, 34, 35]]],
-		hoisted: [
-			[
-				'parameters',
-				'MethodDefinitionSetter.parameters',
-				'a built FormalParametersSetAccessorSignature',
-				[260, 278, 453, 454, 455]
-			]
-		],
-		config: ['accessibilityModifier', 'static', 'override', 'name', 'parameters', 'body']
+		hoisted: [['parameter', 'MethodDefinitionSetter.parameter', 'a built SetterParameters', [260, 278, 453, 454]]],
+		config: ['accessibilityModifier', 'static', 'override', 'name', 'parameter', 'body']
 	},
-	467: {
+	466: {
 		kind: 'method_signature_plain',
 		required: [
 			['_name', 'name'],
@@ -4028,7 +4006,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'MethodSignaturePlain.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: [
@@ -4045,7 +4023,7 @@ export const structure: StructureTable = Object.freeze({
 			'returnType'
 		]
 	},
-	468: {
+	467: {
 		kind: 'method_signature_getter',
 		required: [['_name', 'name']],
 		single: [
@@ -4068,36 +4046,29 @@ export const structure: StructureTable = Object.freeze({
 		kindIds: [['_accessibility_modifier', 'MethodSignatureGetter.accessibilityModifier', [33, 34, 35]]],
 		config: ['accessibilityModifier', 'static', 'override', 'name', 'type']
 	},
-	469: {
+	468: {
 		kind: 'method_signature_setter',
 		required: [
 			['_name', 'name'],
-			['_parameters', 'parameters']
+			['_parameter', 'parameter']
 		],
 		single: [
 			['_name', 'MethodSignatureSetter.name'],
-			['_parameters', 'MethodSignatureSetter.parameters']
+			['_parameter', 'MethodSignatureSetter.parameter']
 		],
 		nodeOnly: [
 			['_name', 'MethodSignatureSetter.name', 'buildIdentifier(…)', [1, 108, 272, 276, 296]],
-			['_parameters', 'MethodSignatureSetter.parameters', 'a built FormalParametersSetAccessorSignature', [453]]
+			['_parameter', 'MethodSignatureSetter.parameter', 'a built SetterParameters', [453]]
 		],
 		booleans: [
 			['_static', 'MethodSignatureSetter.static'],
 			['_override', 'MethodSignatureSetter.override']
 		],
 		kindIds: [['_accessibility_modifier', 'MethodSignatureSetter.accessibilityModifier', [33, 34, 35]]],
-		hoisted: [
-			[
-				'parameters',
-				'MethodSignatureSetter.parameters',
-				'a built FormalParametersSetAccessorSignature',
-				[260, 278, 453, 454, 455]
-			]
-		],
-		config: ['accessibilityModifier', 'static', 'override', 'name', 'parameters']
+		hoisted: [['parameter', 'MethodSignatureSetter.parameter', 'a built SetterParameters', [260, 278, 453, 454]]],
+		config: ['accessibilityModifier', 'static', 'override', 'name', 'parameter']
 	},
-	470: {
+	469: {
 		kind: 'abstract_method_signature_plain',
 		required: [
 			['_name', 'name'],
@@ -4132,7 +4103,7 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'AbstractMethodSignaturePlain.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: [
@@ -4146,7 +4117,7 @@ export const structure: StructureTable = Object.freeze({
 			'returnType'
 		]
 	},
-	471: {
+	470: {
 		kind: 'abstract_method_signature_getter',
 		required: [['_name', 'name']],
 		single: [
@@ -4166,33 +4137,28 @@ export const structure: StructureTable = Object.freeze({
 		kindIds: [['_accessibility_modifier', 'AbstractMethodSignatureGetter.accessibilityModifier', [33, 34, 35]]],
 		config: ['accessibilityModifier', 'override', 'name', 'type']
 	},
-	472: {
+	471: {
 		kind: 'abstract_method_signature_setter',
 		required: [
 			['_name', 'name'],
-			['_parameters', 'parameters']
+			['_parameter', 'parameter']
 		],
 		single: [
 			['_name', 'AbstractMethodSignatureSetter.name'],
-			['_parameters', 'AbstractMethodSignatureSetter.parameters']
+			['_parameter', 'AbstractMethodSignatureSetter.parameter']
 		],
 		nodeOnly: [
 			['_name', 'AbstractMethodSignatureSetter.name', 'buildIdentifier(…)', [1, 108, 272, 276, 296]],
-			['_parameters', 'AbstractMethodSignatureSetter.parameters', 'a built FormalParametersSetAccessorSignature', [453]]
+			['_parameter', 'AbstractMethodSignatureSetter.parameter', 'a built SetterParameters', [453]]
 		],
 		booleans: [['_override', 'AbstractMethodSignatureSetter.override']],
 		kindIds: [['_accessibility_modifier', 'AbstractMethodSignatureSetter.accessibilityModifier', [33, 34, 35]]],
 		hoisted: [
-			[
-				'parameters',
-				'AbstractMethodSignatureSetter.parameters',
-				'a built FormalParametersSetAccessorSignature',
-				[260, 278, 453, 454, 455]
-			]
+			['parameter', 'AbstractMethodSignatureSetter.parameter', 'a built SetterParameters', [260, 278, 453, 454]]
 		],
-		config: ['accessibilityModifier', 'override', 'name', 'parameters']
+		config: ['accessibilityModifier', 'override', 'name', 'parameter']
 	},
-	473: {
+	472: {
 		kind: 'public_field_definition_plain',
 		required: [['_name', 'name']],
 		single: [
@@ -4236,7 +4202,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		lists: [['decorators', false, 'key']]
 	},
-	474: {
+	473: {
 		kind: 'public_field_definition_accessor',
 		required: [['_name', 'name']],
 		single: [
@@ -4263,7 +4229,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['decorators', 'accessibilityModifier', 'static', 'abstract', 'override', 'name', 'type', 'value'],
 		lists: [['decorators', false, 'key']]
 	},
-	479: {
+	478: {
 		kind: 'constructor_declaration',
 		required: [
 			['_parameters', 'parameters'],
@@ -4283,12 +4249,12 @@ export const structure: StructureTable = Object.freeze({
 				'parameters',
 				'ConstructorDeclaration.parameters',
 				'a built FormalParameters',
-				[278, 288, 290, 327, 328, 386, 483, 485]
+				[278, 288, 290, 327, 328, 386, 482, 484]
 			]
 		],
 		config: ['accessibilityModifier', 'parameters', 'body']
 	},
-	483: {
+	482: {
 		kind: 'receiver_parameter_declaration',
 		single: [
 			['_type', 'ReceiverParameterDeclaration.type'],
@@ -4311,7 +4277,7 @@ export const structure: StructureTable = Object.freeze({
 		config: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'type', 'value'],
 		lists: [['decorators', false, 'key']]
 	},
-	485: {
+	484: {
 		kind: 'formal_parameters_elements_receiver',
 		required: [['_receiver', 'receiver']],
 		single: [
@@ -4322,17 +4288,17 @@ export const structure: StructureTable = Object.freeze({
 			]
 		],
 		nodeOnly: [
-			['_receiver', 'FormalParametersElementsReceiver.receiver', 'a built ReceiverParameterDeclaration', [483]],
+			['_receiver', 'FormalParametersElementsReceiver.receiver', 'a built ReceiverParameterDeclaration', [482]],
 			[
 				'_formal_parameters_elements_receiver_group',
 				'FormalParametersElementsReceiver.formalParametersElementsReceiverGroup',
 				'a built FormalParametersElementsReceiverGroup',
-				[486]
+				[485]
 			]
 		],
 		config: ['receiver', 'formalParametersElementsReceiverGroup']
 	},
-	486: {
+	485: {
 		kind: 'formal_parameters_elements_receiver_group',
 		single: [['_elements', 'FormalParametersElementsReceiverGroup.elements']],
 		nodeOnly: [
@@ -4348,7 +4314,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['elements']
 	},
-	513: {
+	512: {
 		kind: 'interface_body',
 		required: [
 			['_opening', 'opening'],

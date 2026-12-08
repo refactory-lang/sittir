@@ -6570,7 +6570,7 @@ One holder slot's wrapper chain: the holder kind, the slot, the accessor that re
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::wrapperChainOf`
 
-The chain a holder slot hoists through, or `undefined` when the slot reads as its own wrapper: each wrapper holds one slot of nodes only and the slot holds one wrapper kind, the chain stops where a list sits in a list, and a hidden or leaf-holding wrapper is not hoisted.
+The chain a holder slot hoists through, or `undefined` when the slot reads as its own wrapper: each wrapper holds one slot of nodes only and the slot holds one wrapper kind, the chain stops where a list sits in a list, and a hidden or leaf-holding wrapper is not hoisted. A wrapper spells only fixed tokens besides its slot, except an optional trailing separator written right after the slot (`isTrailingSeparator`), which it keeps.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::wrapperChainsOf`
 
@@ -6603,6 +6603,14 @@ Whether `slot` is the last slot of some chain: a slot the hoisted surface reads 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isListHop`
 
 Whether hop `hop` of a chain is a list or holds one: its wrapper is a list node or the wrapper's slot is multiple. The one per-hop list fact: `chainWrapExpr` spreads items at such a hop, `hoistedCardinality` makes the hoisted slot multiple, and `chainReadsAsList` reads the slot as a list.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::writtenSlotOf`
+
+The wrapper's slot that `rule` writes: the slot its field names, else the slot its rule id names (`slotWrittenAt`). The wrapper walk's one answer to which slot a member writes, read by `isTheSlot` and `isTrailingSeparator`.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::isTrailingSeparator`
+
+Whether `rule` is an optional trailing separator: an optional member that writes an option (a slot bound to a preference). The wrapper walk passes over one written right after the wrapper's one slot, as a list's optional trailing separator is passed over: the separator stays on the wrapper, a set through the wrapper keeps it, and a new build's options decide it. Typescript's `setter_parameters` holds its one parameter and an optional trailing comma this way, so the setters read their `SetterParameter` through it. An option anywhere else in the wrapper still stops the chain.
 
 ### `packages/codegen/src/compiler/model/choice-partition.ts::ArmTest`
 

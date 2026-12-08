@@ -632,6 +632,6 @@ fn a_comment_in_a_union_members_empty_parentheses_is_placed_inside_it() {
         assert_eq!(rendered::<_, N>(grammar, options, source), source);
         let (sides, _) = placed_sides::<_, N>(grammar, options, source);
         let held: Vec<(KindId, TriviaSide)> = sides.iter().map(|side| (side.0, side.2)).collect();
-        assert_eq!(held, [(kind_ids::_FORMAL_PARAMETERS_SET_ACCESSOR_SIGNATURE, TriviaSide::Inner)], "{source}");
+        assert_eq!(held, [(kind_ids::_SETTER_PARAMETERS, TriviaSide::Inner)], "{source}");
     }
 }

@@ -1050,15 +1050,10 @@ export const records = {
 		async_: { word: 2, bit: 0 },
 		declarators: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
-	FormalParametersSetAccessorSignatureNode: {
-		words: 3,
-		builtWords: 3,
-		elements: { word: 2, width: 1, forms: 1, built: 2 }
-	},
-	FormalParametersElementsSetAccessorSignatureNode: {
+	SetterParametersNode: {
 		words: 4,
 		builtWords: 4,
-		item: { word: 2, width: 1, forms: 1, built: 2 },
+		parameter: { word: 2, width: 1, forms: 1, built: 2 },
 		trailing_comma: { word: 3, width: 1, forms: 18, built: 3 }
 	},
 	SetterParameterNode: {
@@ -1104,7 +1099,7 @@ export const records = {
 		static_: { word: 2, bit: 0 },
 		override_: { word: 2, bit: 1 },
 		name: { word: 4, width: 1, forms: 1, built: 4 },
-		parameters: { word: 5, width: 1, forms: 1, built: 5 },
+		parameter: { word: 5, width: 1, forms: 1, built: 5 },
 		body: { word: 6, width: 1, forms: 1, built: 6 }
 	},
 	MethodSignaturePlainNode: {
@@ -1138,7 +1133,7 @@ export const records = {
 		static_: { word: 2, bit: 0 },
 		override_: { word: 2, bit: 1 },
 		name: { word: 4, width: 1, forms: 1, built: 4 },
-		parameters: { word: 5, width: 1, forms: 1, built: 5 }
+		parameter: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	AbstractMethodSignaturePlainNode: {
 		words: 8,
@@ -1166,7 +1161,7 @@ export const records = {
 		accessibility_modifier: { word: 3, width: 1, forms: 2, built: 3 },
 		override_: { word: 2, bit: 0 },
 		name: { word: 4, width: 1, forms: 1, built: 4 },
-		parameters: { word: 5, width: 1, forms: 1, built: 5 }
+		parameter: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	PublicFieldDefinitionPlainNode: {
 		words: 9,

@@ -250,7 +250,7 @@ export default grammar(enrich(base), wire({
 		abstract_method_signature_plain: { 'optional:/before': preference('tight') },
 		method_definition_plain: { 'optional:/before': preference('tight') },
 		public_field_definition_plain: { 'optionality:/before': preference('tight') },
-		_formal_parameters_elements_set_accessor_signature: { 'trailing_comma:': preference('blank') },
+		setter_parameters: { 'trailing_comma:': preference('blank') },
 		variable_declarator_definite: { '"!"/before': preference('tight') },
 		optional_tuple_parameter: { '"?"/before': preference('tight') },
 		optional_type: { '"?"/before': preference('tight') },
@@ -753,21 +753,20 @@ export default grammar(enrich(base), wire({
 		_get_accessor_signature: vocabulary(() => edit(copy('_call_signature'), { 0: blank(), 'parameters:': replace(copy('formal_parameters'), '1', blank()) })),
 		_set_accessor_signature: vocabulary(($) =>
 			field(
-				'parameters',
-				replace(
-					copy('formal_parameters'),
-					'1',
-					field(
-						'elements',
-						edit(copy('formal_parameters_elements'), {
-							1: blank(),
-							'2/0': field('trailing_comma'),
-							'item:': alias(
-								edit(copy('required_parameter'), { 0: replace(copy('_parameter_name'), 'pattern:/0', copy('pattern', '0')), 2: blank() }),
-								$.setter_parameter
-							)
-						})
-					)
+				'parameter',
+				alias(
+					replace(
+						copy('formal_parameters'),
+						'1',
+						seq(
+							field(
+								'parameter',
+								alias(edit(copy('required_parameter'), { 0: replace(copy('_parameter_name'), 'pattern:/0', copy('pattern', '0')), 2: blank() }), $.setter_parameter)
+							),
+							optional(field('trailing_comma', ','))
+						)
+					),
+					$.setter_parameters
 				)
 			)
 		),

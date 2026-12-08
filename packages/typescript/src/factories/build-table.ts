@@ -1593,13 +1593,6 @@ export interface Routes<Table extends AnyTable> {
 			};
 		};
 	};
-	readonly formalParametersSetAccessorSignature$elements: Seat<
-		ArgsOf<Table['buildFormalParametersElementsSetAccessorSignature']>,
-		ReturnType<typeof F.buildFormalParametersSetAccessorSignature>
-	>;
-	readonly formalParametersSetAccessorSignature: Table['buildFormalParametersSetAccessorSignature'] & {
-		readonly elements: Routes<Table>['formalParametersSetAccessorSignature$elements'];
-	};
 	readonly formalParametersElementsReceiver: Table['formalParametersElementsReceiver$seated'];
 	readonly declaration: {
 		readonly function: Table['buildFunctionDeclaration'];
@@ -2193,7 +2186,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly forInitializerLetConstKind: Table['buildForInitializerLetConstKind'];
 	readonly forInitializerVarKind: Table['buildForInitializerVarKind'];
 	readonly forInitializerUsingKind: Table['buildForInitializerUsingKind'];
-	readonly formalParametersSetAccessorSignature: Routes<Table>['formalParametersSetAccessorSignature'];
+	readonly setterParameters: Table['buildSetterParameters'];
 	readonly setterParameter: Table['buildSetterParameter'];
 	readonly methodDefinitionPlain: Table['buildMethodDefinitionPlain'];
 	readonly methodDefinitionGetter: Table['buildMethodDefinitionGetter'];
@@ -3298,16 +3291,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const formalParametersSetAccessorSignature$elements: Routes<Table>['formalParametersSetAccessorSignature$elements'] =
-		K.formalParametersSetAccessorSignature$elements(
-			F.buildFormalParametersSetAccessorSignature,
-			$at('buildFormalParametersElementsSetAccessorSignature')
-		);
-	const formalParametersSetAccessorSignature: Routes<Table>['formalParametersSetAccessorSignature'] = Object.freeze(
-		Object.assign(delegate($at('buildFormalParametersSetAccessorSignature')), {
-			elements: formalParametersSetAccessorSignature$elements
-		} as const)
-	);
 	const formalParametersElementsReceiver: Routes<Table>['formalParametersElementsReceiver'] = $at(
 		'formalParametersElementsReceiver$seated'
 	);
@@ -3899,7 +3882,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		forInitializerLetConstKind: $at('buildForInitializerLetConstKind'),
 		forInitializerVarKind: $at('buildForInitializerVarKind'),
 		forInitializerUsingKind: $at('buildForInitializerUsingKind'),
-		formalParametersSetAccessorSignature: formalParametersSetAccessorSignature,
+		setterParameters: $at('buildSetterParameters'),
 		setterParameter: $at('buildSetterParameter'),
 		methodDefinitionPlain: $at('buildMethodDefinitionPlain'),
 		methodDefinitionGetter: $at('buildMethodDefinitionGetter'),

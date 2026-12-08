@@ -94,8 +94,6 @@ export const build: PortableBuildTable = {
 		formalParameters: 'direct',
 		formalParametersElements: 'elements',
 		formalParametersElementsReceiver: 'config',
-		formalParametersSetAccessorSignature: 'forwarded',
-		'formalParametersSetAccessorSignature.elements': 'forwarded',
 		functionDeclaration: 'config',
 		functionExpression: 'config',
 		functionSignature: 'config',
@@ -194,6 +192,7 @@ export const build: PortableBuildTable = {
 		satisfiesExpression: 'config',
 		sequenceExpression: 'spread',
 		setterParameter: 'config',
+		setterParameters: 'forwarded',
 		spreadElement: 'direct',
 		statementBlock: 'spread',
 		stringDouble: 'spread',
@@ -276,6 +275,7 @@ export const build: PortableBuildTable = {
 		numberHex: ['radixPrefix'],
 		numberOctal: ['radixPrefix'],
 		returnStatement: ['terminator'],
+		setterParameters: ['trailingComma'],
 		statementBlock: ['terminator'],
 		throwStatement: ['terminator'],
 		typeAliasDeclaration: ['terminator'],
@@ -333,7 +333,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -347,7 +347,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -884,7 +884,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -898,7 +898,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -1046,7 +1046,7 @@ export const build: PortableBuildTable = {
 									at: [373, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1060,7 +1060,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -1460,7 +1460,7 @@ export const build: PortableBuildTable = {
 									at: [311, 'types'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -1474,7 +1474,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -2121,7 +2121,7 @@ export const build: PortableBuildTable = {
 									at: [360, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2135,7 +2135,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -2163,7 +2163,7 @@ export const build: PortableBuildTable = {
 									at: [360, 'alias'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2177,7 +2177,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -2460,7 +2460,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2474,7 +2474,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -2553,7 +2553,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -2593,7 +2593,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -2603,8 +2603,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -2819,7 +2819,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -2833,7 +2833,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -2912,7 +2912,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -2952,7 +2952,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -2962,8 +2962,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -3185,7 +3185,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -3199,7 +3199,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -3278,7 +3278,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -3318,7 +3318,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -3328,8 +3328,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -3370,7 +3370,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 479,
+					kind: 478,
 					builder: 'constructorDeclaration',
 					slots: [
 						{
@@ -3511,7 +3511,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 479,
+					kind: 478,
 					builder: 'constructorDeclaration',
 					slots: [
 						{
@@ -3662,7 +3662,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 479,
+					kind: 478,
 					builder: 'constructorDeclaration',
 					slots: [
 						{
@@ -3813,7 +3813,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 479,
+					kind: 478,
 					builder: 'constructorDeclaration',
 					slots: [
 						{
@@ -4154,7 +4154,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 473,
+					kind: 472,
 					builder: 'publicFieldDefinitionPlain',
 					slots: [
 						{
@@ -4169,7 +4169,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [473, 'decorators'],
+									at: [472, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -4203,7 +4203,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'name'],
+									at: [472, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -4265,7 +4265,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'optionality'],
+									at: [472, 'optionality'],
 									kinds: [95, 120],
 									tokens: {
 										'!': 95,
@@ -4287,14 +4287,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'type'],
+									at: [472, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4308,7 +4308,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -4339,7 +4339,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'value'],
+									at: [472, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -4517,7 +4517,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 473,
+					kind: 472,
 					builder: 'publicFieldDefinitionPlain',
 					slots: [
 						{
@@ -4532,7 +4532,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [473, 'decorators'],
+									at: [472, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -4566,7 +4566,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'name'],
+									at: [472, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -4628,7 +4628,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'optionality'],
+									at: [472, 'optionality'],
 									kinds: [95, 120],
 									tokens: {
 										'!': 95,
@@ -4650,14 +4650,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'type'],
+									at: [472, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -4671,7 +4671,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -4702,7 +4702,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'value'],
+									at: [472, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -4890,7 +4890,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 473,
+					kind: 472,
 					builder: 'publicFieldDefinitionPlain',
 					slots: [
 						{
@@ -4905,7 +4905,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [473, 'decorators'],
+									at: [472, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -4939,7 +4939,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'name'],
+									at: [472, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -5001,7 +5001,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'optionality'],
+									at: [472, 'optionality'],
 									kinds: [95, 120],
 									tokens: {
 										'!': 95,
@@ -5023,14 +5023,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'type'],
+									at: [472, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5044,7 +5044,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -5075,7 +5075,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'value'],
+									at: [472, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -5263,7 +5263,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 473,
+					kind: 472,
 					builder: 'publicFieldDefinitionPlain',
 					slots: [
 						{
@@ -5278,7 +5278,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [473, 'decorators'],
+									at: [472, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -5312,7 +5312,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'name'],
+									at: [472, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -5374,7 +5374,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'optionality'],
+									at: [472, 'optionality'],
 									kinds: [95, 120],
 									tokens: {
 										'!': 95,
@@ -5396,14 +5396,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'type'],
+									at: [472, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5417,7 +5417,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -5448,7 +5448,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [473, 'value'],
+									at: [472, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -5720,7 +5720,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5734,7 +5734,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -5945,7 +5945,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -5959,7 +5959,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -6180,7 +6180,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -6194,7 +6194,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -6415,7 +6415,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -6429,7 +6429,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -6566,7 +6566,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 464,
+					kind: 463,
 					builder: 'methodDefinitionPlain',
 					slots: [
 						{
@@ -6580,7 +6580,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'name'],
+									at: [463, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -6642,7 +6642,7 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [464, 'typeParameters'],
+									at: [463, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -6674,14 +6674,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'returnType'],
+									at: [463, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -6695,7 +6695,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -6774,7 +6774,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -6814,7 +6814,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -6824,8 +6824,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -7068,7 +7068,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 464,
+					kind: 463,
 					builder: 'methodDefinitionPlain',
 					slots: [
 						{
@@ -7082,7 +7082,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'name'],
+									at: [463, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -7144,7 +7144,7 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [464, 'typeParameters'],
+									at: [463, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -7176,14 +7176,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'returnType'],
+									at: [463, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -7197,7 +7197,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -7276,7 +7276,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -7316,7 +7316,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -7326,8 +7326,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -7580,7 +7580,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 464,
+					kind: 463,
 					builder: 'methodDefinitionPlain',
 					slots: [
 						{
@@ -7594,7 +7594,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'name'],
+									at: [463, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -7656,7 +7656,7 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [464, 'typeParameters'],
+									at: [463, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -7688,14 +7688,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'returnType'],
+									at: [463, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -7709,7 +7709,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -7788,7 +7788,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -7828,7 +7828,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -7838,8 +7838,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -8092,7 +8092,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 464,
+					kind: 463,
 					builder: 'methodDefinitionPlain',
 					slots: [
 						{
@@ -8106,7 +8106,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'name'],
+									at: [463, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -8168,7 +8168,7 @@ export const build: PortableBuildTable = {
 							multiple: false,
 							seats: [
 								{
-									at: [464, 'typeParameters'],
+									at: [463, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -8200,14 +8200,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [464, 'returnType'],
+									at: [463, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -8221,7 +8221,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -8300,7 +8300,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -8340,7 +8340,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -8350,8 +8350,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -8604,7 +8604,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 467,
+					kind: 466,
 					builder: 'methodSignaturePlain',
 					slots: [
 						{
@@ -8618,7 +8618,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'name'],
+									at: [466, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -8681,7 +8681,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [467, 'typeParameters'],
+									at: [466, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -8713,14 +8713,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'returnType'],
+									at: [466, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -8734,7 +8734,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -8813,7 +8813,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -8853,7 +8853,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -8863,8 +8863,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -8998,7 +8998,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 470,
+					kind: 469,
 					builder: 'abstractMethodSignaturePlain',
 					slots: [
 						{
@@ -9012,7 +9012,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'name'],
+									at: [469, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -9075,7 +9075,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [470, 'typeParameters'],
+									at: [469, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -9107,14 +9107,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'returnType'],
+									at: [469, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -9128,7 +9128,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -9207,7 +9207,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -9247,7 +9247,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -9257,8 +9257,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -9350,7 +9350,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 470,
+					kind: 469,
 					builder: 'abstractMethodSignaturePlain',
 					slots: [
 						{
@@ -9364,7 +9364,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'name'],
+									at: [469, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -9427,7 +9427,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [470, 'typeParameters'],
+									at: [469, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -9459,14 +9459,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'returnType'],
+									at: [469, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -9480,7 +9480,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -9559,7 +9559,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -9599,7 +9599,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -9609,8 +9609,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -9712,7 +9712,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 470,
+					kind: 469,
 					builder: 'abstractMethodSignaturePlain',
 					slots: [
 						{
@@ -9726,7 +9726,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'name'],
+									at: [469, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -9789,7 +9789,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [470, 'typeParameters'],
+									at: [469, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -9821,14 +9821,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'returnType'],
+									at: [469, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -9842,7 +9842,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -9921,7 +9921,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -9961,7 +9961,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -9971,8 +9971,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -10074,7 +10074,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 470,
+					kind: 469,
 					builder: 'abstractMethodSignaturePlain',
 					slots: [
 						{
@@ -10088,7 +10088,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'name'],
+									at: [469, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -10151,7 +10151,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [470, 'typeParameters'],
+									at: [469, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -10183,14 +10183,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [470, 'returnType'],
+									at: [469, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -10204,7 +10204,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -10283,7 +10283,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -10323,7 +10323,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -10333,8 +10333,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -10436,7 +10436,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 467,
+					kind: 466,
 					builder: 'methodSignaturePlain',
 					slots: [
 						{
@@ -10450,7 +10450,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'name'],
+									at: [466, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -10513,7 +10513,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [467, 'typeParameters'],
+									at: [466, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -10545,14 +10545,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'returnType'],
+									at: [466, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -10566,7 +10566,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -10645,7 +10645,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -10685,7 +10685,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -10695,8 +10695,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -10840,7 +10840,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 467,
+					kind: 466,
 					builder: 'methodSignaturePlain',
 					slots: [
 						{
@@ -10854,7 +10854,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'name'],
+									at: [466, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -10917,7 +10917,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [467, 'typeParameters'],
+									at: [466, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -10949,14 +10949,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'returnType'],
+									at: [466, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -10970,7 +10970,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -11049,7 +11049,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -11089,7 +11089,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -11099,8 +11099,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -11244,7 +11244,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 467,
+					kind: 466,
 					builder: 'methodSignaturePlain',
 					slots: [
 						{
@@ -11258,7 +11258,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'name'],
+									at: [466, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -11321,7 +11321,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [467, 'typeParameters'],
+									at: [466, 'typeParameters'],
 									kinds: []
 								},
 								{
@@ -11353,14 +11353,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [467, 'returnType'],
+									at: [466, 'returnType'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -11374,7 +11374,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -11453,7 +11453,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -11493,7 +11493,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -11503,8 +11503,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -11648,7 +11648,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 474,
+					kind: 473,
 					builder: 'publicFieldDefinitionAccessor',
 					slots: [
 						{
@@ -11663,7 +11663,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [474, 'decorators'],
+									at: [473, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -11697,7 +11697,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'name'],
+									at: [473, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -11760,14 +11760,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'type'],
+									at: [473, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -11781,7 +11781,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -11812,7 +11812,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'value'],
+									at: [473, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -11912,7 +11912,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 465,
+					kind: 464,
 					builder: 'methodDefinitionGetter',
 					slots: [
 						{
@@ -11926,7 +11926,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'name'],
+									at: [464, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -11988,14 +11988,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'type'],
+									at: [464, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -12009,7 +12009,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -12217,7 +12217,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 465,
+					kind: 464,
 					builder: 'methodDefinitionGetter',
 					slots: [
 						{
@@ -12231,7 +12231,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'name'],
+									at: [464, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -12293,14 +12293,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'type'],
+									at: [464, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -12314,7 +12314,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -12532,7 +12532,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 465,
+					kind: 464,
 					builder: 'methodDefinitionGetter',
 					slots: [
 						{
@@ -12546,7 +12546,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'name'],
+									at: [464, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -12608,14 +12608,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'type'],
+									at: [464, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -12629,7 +12629,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -12847,7 +12847,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 465,
+					kind: 464,
 					builder: 'methodDefinitionGetter',
 					slots: [
 						{
@@ -12861,7 +12861,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'name'],
+									at: [464, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -12923,14 +12923,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [465, 'type'],
+									at: [464, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -12944,7 +12944,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -13162,7 +13162,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 474,
+					kind: 473,
 					builder: 'publicFieldDefinitionAccessor',
 					slots: [
 						{
@@ -13177,7 +13177,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [474, 'decorators'],
+									at: [473, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -13211,7 +13211,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'name'],
+									at: [473, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -13274,14 +13274,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'type'],
+									at: [473, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -13295,7 +13295,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -13326,7 +13326,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'value'],
+									at: [473, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -13436,7 +13436,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 474,
+					kind: 473,
 					builder: 'publicFieldDefinitionAccessor',
 					slots: [
 						{
@@ -13451,7 +13451,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [474, 'decorators'],
+									at: [473, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -13485,7 +13485,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'name'],
+									at: [473, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -13548,14 +13548,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'type'],
+									at: [473, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -13569,7 +13569,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -13600,7 +13600,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'value'],
+									at: [473, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -13710,7 +13710,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 474,
+					kind: 473,
 					builder: 'publicFieldDefinitionAccessor',
 					slots: [
 						{
@@ -13725,7 +13725,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [474, 'decorators'],
+									at: [473, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -13759,7 +13759,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'name'],
+									at: [473, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -13822,14 +13822,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'type'],
+									at: [473, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -13843,7 +13843,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -13874,7 +13874,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'value'],
+									at: [473, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -13984,7 +13984,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 466,
+					kind: 465,
 					builder: 'methodDefinitionSetter',
 					slots: [
 						{
@@ -13998,7 +13998,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [466, 'name'],
+									at: [465, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -14052,30 +14052,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						},
@@ -14248,7 +14239,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 466,
+					kind: 465,
 					builder: 'methodDefinitionSetter',
 					slots: [
 						{
@@ -14262,7 +14253,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [466, 'name'],
+									at: [465, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -14316,30 +14307,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						},
@@ -14522,7 +14504,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 466,
+					kind: 465,
 					builder: 'methodDefinitionSetter',
 					slots: [
 						{
@@ -14536,7 +14518,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [466, 'name'],
+									at: [465, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -14590,30 +14572,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						},
@@ -14796,7 +14769,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 466,
+					kind: 465,
 					builder: 'methodDefinitionSetter',
 					slots: [
 						{
@@ -14810,7 +14783,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [466, 'name'],
+									at: [465, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -14864,30 +14837,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						},
@@ -15070,7 +15034,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 474,
+					kind: 473,
 					builder: 'publicFieldDefinitionAccessor',
 					slots: [
 						{
@@ -15085,7 +15049,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [474, 'decorators'],
+									at: [473, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -15119,7 +15083,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'name'],
+									at: [473, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -15182,14 +15146,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'type'],
+									at: [473, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -15203,7 +15167,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -15234,7 +15198,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [474, 'value'],
+									at: [473, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -15345,7 +15309,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 471,
+					kind: 470,
 					builder: 'abstractMethodSignatureGetter',
 					slots: [
 						{
@@ -15359,7 +15323,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'name'],
+									at: [470, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -15421,14 +15385,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'type'],
+									at: [470, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -15442,7 +15406,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -15537,7 +15501,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 471,
+					kind: 470,
 					builder: 'abstractMethodSignatureGetter',
 					slots: [
 						{
@@ -15551,7 +15515,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'name'],
+									at: [470, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -15613,14 +15577,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'type'],
+									at: [470, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -15634,7 +15598,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -15739,7 +15703,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 471,
+					kind: 470,
 					builder: 'abstractMethodSignatureGetter',
 					slots: [
 						{
@@ -15753,7 +15717,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'name'],
+									at: [470, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -15815,14 +15779,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'type'],
+									at: [470, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -15836,7 +15800,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -15941,7 +15905,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 471,
+					kind: 470,
 					builder: 'abstractMethodSignatureGetter',
 					slots: [
 						{
@@ -15955,7 +15919,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'name'],
+									at: [470, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -16017,14 +15981,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [471, 'type'],
+									at: [470, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -16038,7 +16002,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -16143,7 +16107,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 472,
+					kind: 471,
 					builder: 'abstractMethodSignatureSetter',
 					slots: [
 						{
@@ -16157,7 +16121,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [472, 'name'],
+									at: [471, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -16211,30 +16175,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -16294,7 +16249,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 472,
+					kind: 471,
 					builder: 'abstractMethodSignatureSetter',
 					slots: [
 						{
@@ -16308,7 +16263,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [472, 'name'],
+									at: [471, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -16362,30 +16317,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -16455,7 +16401,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 472,
+					kind: 471,
 					builder: 'abstractMethodSignatureSetter',
 					slots: [
 						{
@@ -16469,7 +16415,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [472, 'name'],
+									at: [471, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -16523,30 +16469,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -16616,7 +16553,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 472,
+					kind: 471,
 					builder: 'abstractMethodSignatureSetter',
 					slots: [
 						{
@@ -16630,7 +16567,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [472, 'name'],
+									at: [471, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -16684,30 +16621,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -16777,7 +16705,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 468,
+					kind: 467,
 					builder: 'methodSignatureGetter',
 					slots: [
 						{
@@ -16791,7 +16719,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'name'],
+									at: [467, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -16853,14 +16781,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'type'],
+									at: [467, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -16874,7 +16802,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -16983,7 +16911,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 468,
+					kind: 467,
 					builder: 'methodSignatureGetter',
 					slots: [
 						{
@@ -16997,7 +16925,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'name'],
+									at: [467, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -17059,14 +16987,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'type'],
+									at: [467, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17080,7 +17008,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -17199,7 +17127,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 468,
+					kind: 467,
 					builder: 'methodSignatureGetter',
 					slots: [
 						{
@@ -17213,7 +17141,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'name'],
+									at: [467, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -17275,14 +17203,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'type'],
+									at: [467, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17296,7 +17224,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -17415,7 +17343,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 468,
+					kind: 467,
 					builder: 'methodSignatureGetter',
 					slots: [
 						{
@@ -17429,7 +17357,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'name'],
+									at: [467, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -17491,14 +17419,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [468, 'type'],
+									at: [467, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -17512,7 +17440,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -17631,7 +17559,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 469,
+					kind: 468,
 					builder: 'methodSignatureSetter',
 					slots: [
 						{
@@ -17645,7 +17573,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [469, 'name'],
+									at: [468, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -17699,30 +17627,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -17796,7 +17715,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 469,
+					kind: 468,
 					builder: 'methodSignatureSetter',
 					slots: [
 						{
@@ -17810,7 +17729,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [469, 'name'],
+									at: [468, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -17864,30 +17783,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -17971,7 +17881,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 469,
+					kind: 468,
 					builder: 'methodSignatureSetter',
 					slots: [
 						{
@@ -17985,7 +17895,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [469, 'name'],
+									at: [468, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -18039,30 +17949,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -18146,7 +18047,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 469,
+					kind: 468,
 					builder: 'methodSignatureSetter',
 					slots: [
 						{
@@ -18160,7 +18061,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [469, 'name'],
+									at: [468, 'name'],
 									kinds: [1, 108, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 272, 276, 404, 427, 428],
 									leaf: 'identifier',
 									texts: [1],
@@ -18214,30 +18115,21 @@ export const build: PortableBuildTable = {
 							name: 'parameters',
 							steps: [
 								{
-									key: 'parameters',
-									stored: '_parameters',
-									builder: 'formalParametersSetAccessorSignature',
-									kinds: [453]
+									key: 'parameter',
+									stored: '_parameter',
+									builder: 'setterParameters'
 								},
 								{
-									key: 'elements',
-									builder: 'formalParametersSetAccessorSignature.elements',
-									mounted: {
-										call: 'child',
-										key: 'elements'
-									},
-									kinds: [454]
-								},
-								{
-									key: 'item'
+									key: 'parameter'
 								}
 							],
-							multiple: true,
+							multiple: false,
+							nonEmpty: true,
 							list: true,
 							seats: [
 								{
-									at: [454, 'item'],
-									kinds: [455]
+									at: [453, 'parameter'],
+									kinds: [454]
 								}
 							]
 						}
@@ -18376,7 +18268,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18390,7 +18282,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -18469,7 +18361,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -18509,7 +18401,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -18519,8 +18411,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -18595,7 +18487,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18609,7 +18501,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -18744,7 +18636,7 @@ export const build: PortableBuildTable = {
 									at: [412, 'indexType'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18758,7 +18650,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -18789,7 +18681,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18803,7 +18695,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -18824,7 +18716,7 @@ export const build: PortableBuildTable = {
 									at: [330, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18838,7 +18730,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -18859,7 +18751,7 @@ export const build: PortableBuildTable = {
 									at: [331, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18873,7 +18765,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -18894,7 +18786,7 @@ export const build: PortableBuildTable = {
 									at: [332, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -18908,7 +18800,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19017,7 +18909,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19031,7 +18923,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19052,7 +18944,7 @@ export const build: PortableBuildTable = {
 									at: [330, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19066,7 +18958,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19087,7 +18979,7 @@ export const build: PortableBuildTable = {
 									at: [331, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19101,7 +18993,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19122,7 +19014,7 @@ export const build: PortableBuildTable = {
 									at: [332, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19136,7 +19028,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19627,7 +19519,7 @@ export const build: PortableBuildTable = {
 									at: [399, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19641,7 +19533,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19765,7 +19657,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19779,7 +19671,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19885,7 +19777,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 483,
+					kind: 482,
 					builder: 'receiverParameterDeclaration',
 					slots: [
 						{
@@ -19900,7 +19792,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [483, 'decorators'],
+									at: [482, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -19936,14 +19828,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'type'],
+									at: [482, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -19957,7 +19849,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -19988,7 +19880,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'value'],
+									at: [482, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -20060,7 +19952,7 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[485, 'receiver']]
+					holders: [[484, 'receiver']]
 				},
 				{
 					kind: 327,
@@ -20154,7 +20046,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20168,7 +20060,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -20274,7 +20166,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 455,
+					kind: 454,
 					builder: 'setterParameter',
 					slots: [
 						{
@@ -20289,7 +20181,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [455, 'decorators'],
+									at: [454, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -20323,7 +20215,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'pattern'],
+									at: [454, 'pattern'],
 									kinds: [278],
 									tokens: {
 										this: 278
@@ -20361,14 +20253,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'type'],
+									at: [454, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20382,7 +20274,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -20443,7 +20335,7 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[454, 'item']]
+					holders: [[453, 'parameter']]
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -20546,7 +20438,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20560,7 +20452,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -20676,7 +20568,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 483,
+					kind: 482,
 					builder: 'receiverParameterDeclaration',
 					slots: [
 						{
@@ -20691,7 +20583,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [483, 'decorators'],
+									at: [482, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -20727,14 +20619,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'type'],
+									at: [482, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20748,7 +20640,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -20779,7 +20671,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'value'],
+									at: [482, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -20861,7 +20753,7 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[485, 'receiver']]
+					holders: [[484, 'receiver']]
 				},
 				{
 					kind: 327,
@@ -20955,7 +20847,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -20969,7 +20861,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -21085,7 +20977,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 455,
+					kind: 454,
 					builder: 'setterParameter',
 					slots: [
 						{
@@ -21100,7 +20992,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [455, 'decorators'],
+									at: [454, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -21134,7 +21026,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'pattern'],
+									at: [454, 'pattern'],
 									kinds: [278],
 									tokens: {
 										this: 278
@@ -21172,14 +21064,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'type'],
+									at: [454, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21193,7 +21085,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -21264,7 +21156,7 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[454, 'item']]
+					holders: [[453, 'parameter']]
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -21367,7 +21259,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21381,7 +21273,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -21497,7 +21389,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 483,
+					kind: 482,
 					builder: 'receiverParameterDeclaration',
 					slots: [
 						{
@@ -21512,7 +21404,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [483, 'decorators'],
+									at: [482, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -21548,14 +21440,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'type'],
+									at: [482, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21569,7 +21461,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -21600,7 +21492,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'value'],
+									at: [482, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -21682,7 +21574,7 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[485, 'receiver']]
+					holders: [[484, 'receiver']]
 				},
 				{
 					kind: 327,
@@ -21776,7 +21668,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -21790,7 +21682,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -21906,7 +21798,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 455,
+					kind: 454,
 					builder: 'setterParameter',
 					slots: [
 						{
@@ -21921,7 +21813,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [455, 'decorators'],
+									at: [454, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -21955,7 +21847,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'pattern'],
+									at: [454, 'pattern'],
 									kinds: [278],
 									tokens: {
 										this: 278
@@ -21993,14 +21885,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'type'],
+									at: [454, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22014,7 +21906,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -22085,7 +21977,7 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[454, 'item']]
+					holders: [[453, 'parameter']]
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -22188,7 +22080,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22202,7 +22094,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -22318,7 +22210,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 483,
+					kind: 482,
 					builder: 'receiverParameterDeclaration',
 					slots: [
 						{
@@ -22333,7 +22225,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [483, 'decorators'],
+									at: [482, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -22369,14 +22261,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'type'],
+									at: [482, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22390,7 +22282,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -22421,7 +22313,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'value'],
+									at: [482, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -22503,7 +22395,7 @@ export const build: PortableBuildTable = {
 							value: 'this'
 						}
 					],
-					holders: [[485, 'receiver']]
+					holders: [[484, 'receiver']]
 				},
 				{
 					kind: 327,
@@ -22597,7 +22489,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22611,7 +22503,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -22727,7 +22619,7 @@ export const build: PortableBuildTable = {
 					holders: [[386, 'items']]
 				},
 				{
-					kind: 455,
+					kind: 454,
 					builder: 'setterParameter',
 					slots: [
 						{
@@ -22742,7 +22634,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [455, 'decorators'],
+									at: [454, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -22776,7 +22668,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'pattern'],
+									at: [454, 'pattern'],
 									kinds: [278],
 									tokens: {
 										this: 278
@@ -22814,14 +22706,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [455, 'type'],
+									at: [454, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22835,7 +22727,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -22906,7 +22798,7 @@ export const build: PortableBuildTable = {
 							required: ['name']
 						}
 					],
-					holders: [[454, 'item']]
+					holders: [[453, 'parameter']]
 				}
 			],
 			flags: ['override', 'readonly', 'optional']
@@ -22915,7 +22807,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 483,
+					kind: 482,
 					builder: 'receiverParameterDeclaration',
 					slots: [
 						{
@@ -22930,7 +22822,7 @@ export const build: PortableBuildTable = {
 							list: true,
 							seats: [
 								{
-									at: [483, 'decorators'],
+									at: [482, 'decorators'],
 									kinds: [],
 									many: true
 								},
@@ -22966,14 +22858,14 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'type'],
+									at: [482, 'type'],
 									kinds: []
 								},
 								{
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -22987,7 +22879,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -23018,7 +22910,7 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [483, 'value'],
+									at: [482, 'value'],
 									kinds: [
 										1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 233, 234, 235, 236, 237, 241,
 										244, 247, 249, 251, 255, 256, 257, 258, 259, 261, 263, 267, 268, 269, 270, 272, 273, 275, 276, 277,
@@ -23214,7 +23106,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [409, 'methodDefinition'],
-									kinds: [464, 465, 466, 479],
+									kinds: [463, 464, 465, 478],
 									within: [
 										{
 											builder: 'classBody',
@@ -23266,7 +23158,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [410, 'methodSignature'],
-									kinds: [300, 467, 468, 469],
+									kinds: [300, 466, 467, 468],
 									within: [
 										{
 											builder: 'classBody',
@@ -23281,7 +23173,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [411, 'member'],
-									kinds: [297, 300, 301, 376, 412, 413, 467, 468, 469, 470, 471, 472, 473, 474],
+									kinds: [297, 300, 301, 376, 412, 413, 466, 467, 468, 469, 470, 471, 472, 473],
 									within: [
 										{
 											builder: 'classBody',
@@ -23363,7 +23255,7 @@ export const build: PortableBuildTable = {
 									at: [311, 'types'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -23377,7 +23269,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -23417,7 +23309,7 @@ export const build: PortableBuildTable = {
 									at: [311, 'types'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -23431,7 +23323,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -23589,7 +23481,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [409, 'methodDefinition'],
-									kinds: [464, 465, 466, 479],
+									kinds: [463, 464, 465, 478],
 									within: [
 										{
 											builder: 'classBody',
@@ -23641,7 +23533,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [410, 'methodSignature'],
-									kinds: [300, 467, 468, 469],
+									kinds: [300, 466, 467, 468],
 									within: [
 										{
 											builder: 'classBody',
@@ -23656,7 +23548,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [411, 'member'],
-									kinds: [297, 300, 301, 376, 412, 413, 467, 468, 469, 470, 471, 472, 473, 474],
+									kinds: [297, 300, 301, 376, 412, 413, 466, 467, 468, 469, 470, 471, 472, 473],
 									within: [
 										{
 											builder: 'classBody',
@@ -23738,7 +23630,7 @@ export const build: PortableBuildTable = {
 									at: [311, 'types'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -23752,7 +23644,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -23792,7 +23684,7 @@ export const build: PortableBuildTable = {
 									at: [311, 'types'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -23806,7 +23698,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -24048,7 +23940,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [402, 'items'],
-									kinds: [190, 300, 369, 370, 375, 376, 412, 413, 421, 422, 423, 434, 435, 467, 468, 469],
+									kinds: [190, 300, 369, 370, 375, 376, 412, 413, 421, 422, 423, 434, 435, 466, 467, 468],
 									many: true
 								}
 							]
@@ -24167,7 +24059,7 @@ export const build: PortableBuildTable = {
 									at: [324, 'value'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -24181,7 +24073,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -24274,7 +24166,7 @@ export const build: PortableBuildTable = {
 									at: [374, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -24288,7 +24180,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -24378,7 +24270,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -24392,7 +24284,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -24666,7 +24558,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -24680,7 +24572,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -25008,7 +24900,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -25022,7 +24914,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -25606,7 +25498,7 @@ export const build: PortableBuildTable = {
 									at: [346, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 348, 349, 350, 357, 358, 359, 361,
-										363, 364, 365, 366, 368, 377, 378, 380, 381, 515
+										363, 364, 365, 366, 368, 377, 378, 380, 381, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -25620,7 +25512,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -25694,7 +25586,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -25708,7 +25600,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -25788,7 +25680,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -25802,7 +25694,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -30182,7 +30074,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -30196,7 +30088,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -30353,7 +30245,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -30367,7 +30259,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -30528,7 +30420,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -30542,7 +30434,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -30700,7 +30592,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -30714,7 +30606,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -30807,7 +30699,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -30821,7 +30713,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -31059,7 +30951,7 @@ export const build: PortableBuildTable = {
 									at: [305, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -31073,7 +30965,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -31171,7 +31063,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -31185,7 +31077,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -31339,7 +31231,7 @@ export const build: PortableBuildTable = {
 									at: [306, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -31353,7 +31245,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -31509,7 +31401,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [409, 'methodDefinition'],
-									kinds: [464, 465, 466, 479],
+									kinds: [463, 464, 465, 478],
 									within: [
 										{
 											builder: 'classBody',
@@ -31561,7 +31453,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [410, 'methodSignature'],
-									kinds: [300, 467, 468, 469],
+									kinds: [300, 466, 467, 468],
 									within: [
 										{
 											builder: 'classBody',
@@ -31576,7 +31468,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [411, 'member'],
-									kinds: [297, 300, 301, 376, 412, 413, 467, 468, 469, 470, 471, 472, 473, 474],
+									kinds: [297, 300, 301, 376, 412, 413, 466, 467, 468, 469, 470, 471, 472, 473],
 									within: [
 										{
 											builder: 'classBody',
@@ -31658,7 +31550,7 @@ export const build: PortableBuildTable = {
 									at: [311, 'types'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -31672,7 +31564,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -31712,7 +31604,7 @@ export const build: PortableBuildTable = {
 									at: [311, 'types'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -31726,7 +31618,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -31833,7 +31725,7 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [237, 'properties'],
-									kinds: [1, 266, 292, 293, 464, 465, 466],
+									kinds: [1, 266, 292, 293, 463, 464, 465],
 									leaf: 'identifier',
 									texts: [1],
 									pattern: {
@@ -32077,7 +31969,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -32091,7 +31983,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -32170,7 +32062,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -32210,7 +32102,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -32220,8 +32112,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -32433,7 +32325,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -32447,7 +32339,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -32526,7 +32418,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -32566,7 +32458,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -32576,8 +32468,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						},
@@ -32780,7 +32672,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -32794,7 +32686,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -32875,7 +32767,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -32889,7 +32781,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -33167,7 +33059,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -33181,7 +33073,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -33604,7 +33496,7 @@ export const build: PortableBuildTable = {
 									at: [333, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -33618,7 +33510,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -40766,7 +40658,7 @@ export const build: PortableBuildTable = {
 									at: [377, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
-										364, 365, 366, 368, 377, 378, 380, 381, 515
+										364, 365, 366, 368, 377, 378, 380, 381, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -40780,7 +40672,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -40826,7 +40718,7 @@ export const build: PortableBuildTable = {
 									at: [349, 'left'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -40840,7 +40732,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -40867,7 +40759,7 @@ export const build: PortableBuildTable = {
 									at: [349, 'right'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -40881,7 +40773,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -40908,7 +40800,7 @@ export const build: PortableBuildTable = {
 									at: [349, 'consequence'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -40922,7 +40814,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -40949,7 +40841,7 @@ export const build: PortableBuildTable = {
 									at: [349, 'alternative'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -40963,7 +40855,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41054,7 +40946,7 @@ export const build: PortableBuildTable = {
 									at: [382, 'returnType'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 336, 338, 344, 345, 347, 348, 349,
-										350, 351, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										350, 351, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41068,7 +40960,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41121,7 +41013,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -41161,7 +41053,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -41171,8 +41063,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -41246,7 +41138,7 @@ export const build: PortableBuildTable = {
 									at: [344, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41260,7 +41152,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41313,7 +41205,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'formalParametersElementsReceiverGroup',
@@ -41353,7 +41245,7 @@ export const build: PortableBuildTable = {
 									key: 'elements',
 									builder: 'formalParametersElementsReceiver',
 									optional: true,
-									kinds: [485]
+									kinds: [484]
 								},
 								{
 									key: 'receiver'
@@ -41363,8 +41255,8 @@ export const build: PortableBuildTable = {
 							list: false,
 							seats: [
 								{
-									at: [485, 'receiver'],
-									kinds: [483]
+									at: [484, 'receiver'],
+									kinds: [482]
 								}
 							]
 						}
@@ -41460,7 +41352,7 @@ export const build: PortableBuildTable = {
 									at: [390, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41474,7 +41366,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41694,7 +41586,7 @@ export const build: PortableBuildTable = {
 									at: [358, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
-										364, 365, 366, 368, 377, 378, 380, 381, 515
+										364, 365, 366, 368, 377, 378, 380, 381, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41708,7 +41600,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41778,7 +41670,7 @@ export const build: PortableBuildTable = {
 									at: [348, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41792,7 +41684,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41839,7 +41731,7 @@ export const build: PortableBuildTable = {
 									at: [381, 'left'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41853,7 +41745,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41880,7 +41772,7 @@ export const build: PortableBuildTable = {
 									at: [381, 'right'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41894,7 +41786,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -41985,7 +41877,7 @@ export const build: PortableBuildTable = {
 									at: [359, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
-										364, 365, 366, 368, 377, 378, 380, 381, 515
+										364, 365, 366, 368, 377, 378, 380, 381, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -41999,7 +41891,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42026,7 +41918,7 @@ export const build: PortableBuildTable = {
 									at: [359, 'indexType'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42040,7 +41932,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42086,7 +41978,7 @@ export const build: PortableBuildTable = {
 									at: [364, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363,
-										364, 365, 366, 368, 377, 378, 380, 381, 515
+										364, 365, 366, 368, 377, 378, 380, 381, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42100,7 +41992,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42170,7 +42062,7 @@ export const build: PortableBuildTable = {
 								},
 								{
 									at: [402, 'items'],
-									kinds: [190, 300, 369, 370, 375, 376, 412, 413, 421, 422, 423, 434, 435, 467, 468, 469],
+									kinds: [190, 300, 369, 370, 375, 376, 412, 413, 421, 422, 423, 434, 435, 466, 467, 468],
 									within: [
 										{
 											builder: 'objectTypeContent',
@@ -42234,7 +42126,7 @@ export const build: PortableBuildTable = {
 									at: [341, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42248,7 +42140,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42294,7 +42186,7 @@ export const build: PortableBuildTable = {
 									at: [365, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42308,7 +42200,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42390,7 +42282,7 @@ export const build: PortableBuildTable = {
 									at: [351, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42404,7 +42296,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42779,7 +42671,7 @@ export const build: PortableBuildTable = {
 									at: [379, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42793,7 +42685,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42822,7 +42714,7 @@ export const build: PortableBuildTable = {
 			root: true,
 			arms: [
 				{
-					kind: 515,
+					kind: 514,
 					slots: [],
 					presets: [],
 					flags: {},
@@ -42851,7 +42743,7 @@ export const build: PortableBuildTable = {
 									at: [342, 'type'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42865,7 +42757,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -42955,7 +42847,7 @@ export const build: PortableBuildTable = {
 									at: [392, 'items'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 339, 340, 341, 342, 344, 345,
-										347, 348, 349, 350, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										347, 348, 349, 350, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -42969,7 +42861,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -43018,7 +42910,7 @@ export const build: PortableBuildTable = {
 									at: [380, 'left'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -43032,7 +42924,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -43059,7 +42951,7 @@ export const build: PortableBuildTable = {
 									at: [380, 'right'],
 									kinds: [
 										1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350,
-										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
+										357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
 									],
 									leaf: 'identifier',
 									texts: [1],
@@ -43073,7 +42965,7 @@ export const build: PortableBuildTable = {
 										object: 45,
 										string: 42,
 										symbol: 43,
-										this: 515,
+										this: 514,
 										'unique symbol': 124,
 										unknown: 125,
 										void: 78
@@ -43170,6 +43062,7 @@ export const build: PortableBuildTable = {
 		'430': ['argument'],
 		'440': ['value'],
 		'441': ['value'],
+		'463': ['name'],
 		'464': ['name'],
 		'465': ['name'],
 		'466': ['name'],
@@ -43178,10 +43071,9 @@ export const build: PortableBuildTable = {
 		'469': ['name'],
 		'470': ['name'],
 		'471': ['name'],
-		'472': ['name'],
+		'472': ['name', 'value'],
 		'473': ['name', 'value'],
-		'474': ['name', 'value'],
-		'483': ['value']
+		'482': ['value']
 	},
 	features: [
 		'AbstractClasses',

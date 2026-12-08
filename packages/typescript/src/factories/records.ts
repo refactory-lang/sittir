@@ -28289,113 +28289,18 @@ function withForInitializerUsingKind(node: object, setter: string, args: readonl
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
 
-export function buildFormalParametersSetAccessorSignature<
-	V extends Admit<T.FormalParametersElementsSetAccessorSignature>
->(value: V & RefuseUndeclared<V>): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature<V extends Admit<T.SetterParameter>>(
+export function buildSetterParameters<V extends Admit<T.SetterParameter>>(
 	value: V & RefuseUndeclared<V>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature<
-	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
-	PatternSlot extends T.SetterParameter.Config['pattern'],
-	TypeSlot extends T.SetterParameter.Config['type']
->(
-	config: RefusingConfig<
-		T.SetterParameter.Config,
-		{ decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }
-	>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFormalParametersSetAccessorSignature(
-			args[0] as Parameters<typeof _buildFormalParametersSetAccessorSignature>[0]
-		);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersElementsSetAccessorSignature as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersSetAccessorSignature as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildFormalParametersSetAccessorSignature(
-				args[0] as Parameters<typeof _buildFormalParametersSetAccessorSignature>[0]
-			)
-		: _buildFormalParametersSetAccessorSignature(
-				(buildFormalParametersElementsSetAccessorSignature as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildFormalParametersSetAccessorSignature
-				>[0]
-			);
-}
-function _buildFormalParametersSetAccessorSignature(
-	value: Admit<T.FormalParametersElementsSetAccessorSignature>
-): T.FormalParametersSetAccessorSignature.Bound {
-	const _elements = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_formal_parameters_set_accessor_signature', { elements: _elements });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersSetAccessorSignature as const, { _elements });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.FormalParametersSetAccessorSignature as const);
-		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
-		return node as unknown as T.FormalParametersSetAccessorSignature.Bound;
-	});
-}
-
-function _buildFormalParametersSetAccessorSignature$patch(
-	source: object,
-	value: Admit<T.FormalParametersElementsSetAccessorSignature>
-): T.FormalParametersSetAccessorSignature.Bound {
-	const _elements = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_formal_parameters_set_accessor_signature', { elements: _elements });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersSetAccessorSignature as const, { _elements });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FormalParametersSetAccessorSignature as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
-		return node as unknown as T.FormalParametersSetAccessorSignature.Bound;
-	});
-}
-function withFormalParametersSetAccessorSignature(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (value: Admit<T.FormalParametersElementsSetAccessorSignature>) =>
-				rebuilt(node, handle, () => _buildFormalParametersSetAccessorSignature$patch(node, value))
-			);
-	}
-	throw new Error(`_formal_parameters_set_accessor_signature has no $with.${setter}`);
-}
-
-export function buildFormalParametersElementsSetAccessorSignature<V extends Admit<T.SetterParameter>>(
-	value: V & RefuseUndeclared<V>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature<
+	options?: T.SetterParameters.Options
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters<
 	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
 	PatternSlot extends T.SetterParameter.Config['pattern'],
 	TypeSlot extends T.SetterParameter.Config['type']
 >(
 	config: RefusingConfig<T.SetterParameter.Config, { decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }>
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature<
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters<
 	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
 	PatternSlot extends T.SetterParameter.Config['pattern'],
 	TypeSlot extends T.SetterParameter.Config['type']
@@ -28404,14 +28309,11 @@ export function buildFormalParametersElementsSetAccessorSignature<
 		T.SetterParameter.Config,
 		{ decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }
 	>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature(...args: unknown[]) {
+	options?: T.SetterParameters.Options
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters(...args: unknown[]) {
 	if (args[0] === undefined) {
-		return _buildFormalParametersElementsSetAccessorSignature(
-			args[0] as unknown as Parameters<typeof _buildFormalParametersElementsSetAccessorSignature>[0],
-			args[1] as never
-		);
+		return _buildSetterParameters(args[0] as unknown as Parameters<typeof _buildSetterParameters>[0], args[1] as never);
 	}
 	const prebuilt =
 		typeof args[0] === 'object' &&
@@ -28421,145 +28323,122 @@ export function buildFormalParametersElementsSetAccessorSignature(...args: unkno
 		args.slice(1).some((arg) => arg !== undefined) &&
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersElementsSetAccessorSignature as const)
+		(args[0] as { $type?: unknown }).$type === (TSKindId.SetterParameters as const)
 	) {
-		throw new TypeError(
-			'FormalParametersElementsSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
+		throw new TypeError('SetterParameters: a built node carries its own options; pass them when the node is built');
 	}
 	return prebuilt
-		? _buildFormalParametersElementsSetAccessorSignature(
-				args[0] as Parameters<typeof _buildFormalParametersElementsSetAccessorSignature>[0],
-				args[1] as never
-			)
-		: _buildFormalParametersElementsSetAccessorSignature(
-				(buildSetterParameter as (...a: unknown[]) => unknown)(args[0]) as Parameters<
-					typeof _buildFormalParametersElementsSetAccessorSignature
-				>[0],
+		? _buildSetterParameters(args[0] as Parameters<typeof _buildSetterParameters>[0], args[1] as never)
+		: _buildSetterParameters(
+				(buildSetterParameter as (...a: unknown[]) => unknown)(args[0]) as Parameters<typeof _buildSetterParameters>[0],
 				args[1] as never
 			);
 }
-function _buildFormalParametersElementsSetAccessorSignature(
+function _buildSetterParameters(
 	value: Admit<T.SetterParameter>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): T.FormalParametersElementsSetAccessorSignature.Bound {
-	const _item = value;
-	const _trailing_comma = coerceKindEnumStorage<
-		NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']>
-	>(blankArmStored(options?.trailingComma), [[',', TSKindId.Comma] as const]);
+	options?: T.SetterParameters.Options
+): T.SetterParameters.Bound {
+	const _parameter = value;
+	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+		blankArmStored(options?.trailingComma),
+		[[',', TSKindId.Comma] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, '_formal_parameters_elements_set_accessor_signature', {
-			item: _item,
-			trailingComma: _trailing_comma
-		});
+		admitChildren(handle, 'setter_parameters', { parameter: _parameter, trailingComma: _trailing_comma });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersElementsSetAccessorSignature as const, { _item, _trailing_comma });
+	handle?.verifyStored?.(TSKindId.SetterParameters as const, { _parameter, _trailing_comma });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.FormalParametersElementsSetAccessorSignature as const);
-		storeCell(arena, record, 2, _item);
+		const record = arena.record(TSKindId.SetterParameters as const);
+		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _trailing_comma);
 		const node = arena.view(record);
-		return node as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+		return node as unknown as T.SetterParameters.Bound;
 	});
 }
 
-function _buildFormalParametersElementsSetAccessorSignature$patch(
+function _buildSetterParameters$patch(
 	source: object,
 	value: Admit<T.SetterParameter>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): T.FormalParametersElementsSetAccessorSignature.Bound {
-	const _item = value;
-	const _trailing_comma = coerceKindEnumStorage<
-		NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']>
-	>(blankArmStored(options?.trailingComma), [[',', TSKindId.Comma] as const]);
+	options?: T.SetterParameters.Options
+): T.SetterParameters.Bound {
+	const _parameter = value;
+	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+		blankArmStored(options?.trailingComma),
+		[[',', TSKindId.Comma] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, '_formal_parameters_elements_set_accessor_signature', {
-			item: _item,
-			trailingComma: _trailing_comma
-		});
+		admitChildren(handle, 'setter_parameters', { parameter: _parameter, trailingComma: _trailing_comma });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersElementsSetAccessorSignature as const, { _item, _trailing_comma });
+	handle?.verifyStored?.(TSKindId.SetterParameters as const, { _parameter, _trailing_comma });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FormalParametersElementsSetAccessorSignature as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'item', _item));
+		const record = arena.copy(source, TSKindId.SetterParameters as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'parameter', _parameter));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'trailingComma', _trailing_comma));
 		const node = arena.view(record);
-		return node as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+		return node as unknown as T.SetterParameters.Bound;
 	});
 }
-function _buildFormalParametersElementsSetAccessorSignature$set(
+function _buildSetterParameters$set(
 	source: object,
-	...[slot, input]:
-		| ['item', Admit<T.SetterParameter>]
-		| ['trailingComma', T.FormalParametersElementsSetAccessorSignature.Options]
-): T.FormalParametersElementsSetAccessorSignature.Bound {
+	...[slot, input]: ['parameter', Admit<T.SetterParameter>] | ['trailingComma', T.SetterParameters.Options]
+): T.SetterParameters.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'item':
-				return _buildFormalParametersElementsSetAccessorSignature$patch(
-					source,
-					input,
-					inputs.options as T.FormalParametersElementsSetAccessorSignature.Options
-				);
+			case 'parameter':
+				return _buildSetterParameters$patch(source, input, inputs.options as T.SetterParameters.Options);
 			case 'trailingComma':
-				return _buildFormalParametersElementsSetAccessorSignature$patch(
-					source,
-					inputs.config['item'] as Admit<T.SetterParameter>,
-					{ ...(inputs.options as T.FormalParametersElementsSetAccessorSignature.Options), ...input }
-				);
+				return _buildSetterParameters$patch(source, inputs.config['parameter'] as Admit<T.SetterParameter>, {
+					...(inputs.options as T.SetterParameters.Options),
+					...input
+				});
 		}
 	}
 	switch (slot) {
-		case 'item': {
+		case 'parameter': {
 			const value = input;
-			const _item = value;
+			const _parameter = value;
 			return setSlot(
 				source,
-				TSKindId.FormalParametersElementsSetAccessorSignature as const,
-				'_formal_parameters_elements_set_accessor_signature',
+				TSKindId.SetterParameters as const,
+				'setter_parameters',
 				0,
-				'item',
-				_item
-			) as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+				'parameter',
+				_parameter
+			) as unknown as T.SetterParameters.Bound;
 		}
 		case 'trailingComma': {
 			const options = input;
-			const _trailing_comma = coerceKindEnumStorage<
-				NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']>
-			>(blankArmStored(options?.trailingComma), [[',', TSKindId.Comma] as const]);
+			const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+				blankArmStored(options?.trailingComma),
+				[[',', TSKindId.Comma] as const]
+			);
 			return setSlot(
 				source,
-				TSKindId.FormalParametersElementsSetAccessorSignature as const,
-				'_formal_parameters_elements_set_accessor_signature',
+				TSKindId.SetterParameters as const,
+				'setter_parameters',
 				1,
 				'trailingComma',
 				_trailing_comma
-			) as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+			) as unknown as T.SetterParameters.Bound;
 		}
 	}
 }
-function withFormalParametersElementsSetAccessorSignature(
-	node: object,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
+function withSetterParameters(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'item':
+		case 'parameter':
 			return applySetter(args, (value: Admit<T.SetterParameter>) =>
-				rebuilt(node, handle, () => _buildFormalParametersElementsSetAccessorSignature$set(node, 'item', value))
+				rebuilt(node, handle, () => _buildSetterParameters$set(node, 'parameter', value))
 			);
 		case 'trailingComma':
 			return applySetter(args, (spelling: TSKindId.Comma | null) =>
-				rebuilt(node, handle, () =>
-					_buildFormalParametersElementsSetAccessorSignature$set(node, 'trailingComma', { trailingComma: spelling })
-				)
+				rebuilt(node, handle, () => _buildSetterParameters$set(node, 'trailingComma', { trailingComma: spelling }))
 			);
 	}
-	throw new Error(`_formal_parameters_elements_set_accessor_signature has no $with.${setter}`);
+	throw new Error(`setter_parameters has no $with.${setter}`);
 }
 
 export function buildSetterParameter<
@@ -29557,13 +29436,10 @@ function withMethodDefinitionGetter(node: object, setter: string, args: readonly
 
 export function buildMethodDefinitionSetter<
 	NameSlot extends T.MethodDefinitionSetter.Config['name'],
-	ParametersSlot extends T.MethodDefinitionSetter.Config['parameters'],
+	ParameterSlot extends T.MethodDefinitionSetter.Config['parameter'],
 	BodySlot extends T.MethodDefinitionSetter.Config['body']
 >(
-	config: RefusingConfig<
-		T.MethodDefinitionSetter.Config,
-		{ name: NameSlot; parameters: ParametersSlot; body: BodySlot }
-	>
+	config: RefusingConfig<T.MethodDefinitionSetter.Config, { name: NameSlot; parameter: ParameterSlot; body: BodySlot }>
 ): T.MethodDefinitionSetter.Bound;
 export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Config): T.MethodDefinitionSetter.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDefinitionSetter, [config]);
@@ -29573,11 +29449,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const _body = orDefault(config.body, () => buildStatementBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -29586,7 +29458,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters,
+			parameter: _parameter,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
@@ -29595,7 +29467,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		_static,
 		_override,
 		_name,
-		_parameters,
+		_parameter,
 		_body
 	});
 	return arena.scope(() => {
@@ -29604,7 +29476,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_override) storeFlag(record.data, record.base + 2, 2);
 		storeCell(arena, record, 4, _name);
-		storeCell(arena, record, 5, _parameters);
+		storeCell(arena, record, 5, _parameter);
 		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MethodDefinitionSetter.Bound;
@@ -29622,11 +29494,7 @@ function buildMethodDefinitionSetter$patch(
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const _body = orDefault(config.body, () => buildStatementBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -29635,7 +29503,7 @@ function buildMethodDefinitionSetter$patch(
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters,
+			parameter: _parameter,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
@@ -29644,7 +29512,7 @@ function buildMethodDefinitionSetter$patch(
 		_static,
 		_override,
 		_name,
-		_parameters,
+		_parameter,
 		_body
 	});
 	return arena.scope(() => {
@@ -29653,7 +29521,7 @@ function buildMethodDefinitionSetter$patch(
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
 		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MethodDefinitionSetter.Bound;
@@ -29666,7 +29534,7 @@ function buildMethodDefinitionSetter$set(
 		| ['static', Partial<T.MethodDefinitionSetter.Config>]
 		| ['override', Partial<T.MethodDefinitionSetter.Config>]
 		| ['name', Partial<T.MethodDefinitionSetter.Config>]
-		| ['parameters', Partial<T.MethodDefinitionSetter.Config>]
+		| ['parameter', Partial<T.MethodDefinitionSetter.Config>]
 		| ['body', Partial<T.MethodDefinitionSetter.Config>]
 ): T.MethodDefinitionSetter.Bound {
 	if (!patchesByCopy(source)) {
@@ -29676,7 +29544,7 @@ function buildMethodDefinitionSetter$set(
 			case 'static':
 			case 'override':
 			case 'name':
-			case 'parameters':
+			case 'parameter':
 			case 'body':
 				return buildMethodDefinitionSetter$patch(source, {
 					...(inputs.config as T.MethodDefinitionSetter.Config),
@@ -29735,20 +29603,20 @@ function buildMethodDefinitionSetter$set(
 				_name
 			) as unknown as T.MethodDefinitionSetter.Bound;
 		}
-		case 'parameters': {
+		case 'parameter': {
 			const config = input;
-			const _parameters = wrapHoisted(
-				config.parameters,
-				(v: never) => buildFormalParametersSetAccessorSignature(v),
-				TSKindId.FormalParametersSetAccessorSignature
+			const _parameter = wrapHoisted(
+				config.parameter,
+				(v: never) => buildSetterParameters(v),
+				TSKindId.SetterParameters
 			);
 			return setSlot(
 				source,
 				TSKindId.MethodDefinitionSetter as const,
 				'method_definition_setter',
 				4,
-				'parameters',
-				_parameters
+				'parameter',
+				_parameter
 			) as unknown as T.MethodDefinitionSetter.Bound;
 		}
 		case 'body': {
@@ -29788,30 +29656,24 @@ function withMethodDefinitionSetter(node: object, setter: string, args: readonly
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'name', { name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.MethodDefinitionSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'parameters', { parameters: value }))
+					applySetter(args, (value: Admit<NonNullable<T.MethodDefinitionSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'parameter', { parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.StatementBlock>) =>
@@ -30490,9 +30352,9 @@ function withMethodSignatureGetter(node: object, setter: string, args: readonly 
 
 export function buildMethodSignatureSetter<
 	NameSlot extends T.MethodSignatureSetter.Config['name'],
-	ParametersSlot extends T.MethodSignatureSetter.Config['parameters']
+	ParameterSlot extends T.MethodSignatureSetter.Config['parameter']
 >(
-	config: RefusingConfig<T.MethodSignatureSetter.Config, { name: NameSlot; parameters: ParametersSlot }>
+	config: RefusingConfig<T.MethodSignatureSetter.Config, { name: NameSlot; parameter: ParameterSlot }>
 ): T.MethodSignatureSetter.Bound;
 export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Config): T.MethodSignatureSetter.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodSignatureSetter, [config]);
@@ -30502,11 +30364,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_signature_setter', {
@@ -30514,7 +30372,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.MethodSignatureSetter as const, {
@@ -30522,7 +30380,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 		_static,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MethodSignatureSetter as const);
@@ -30530,7 +30388,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_override) storeFlag(record.data, record.base + 2, 2);
 		storeCell(arena, record, 4, _name);
-		storeCell(arena, record, 5, _parameters);
+		storeCell(arena, record, 5, _parameter);
 		const node = arena.view(record);
 		return node as unknown as T.MethodSignatureSetter.Bound;
 	});
@@ -30547,11 +30405,7 @@ function buildMethodSignatureSetter$patch(
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_signature_setter', {
@@ -30559,7 +30413,7 @@ function buildMethodSignatureSetter$patch(
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.MethodSignatureSetter as const, {
@@ -30567,7 +30421,7 @@ function buildMethodSignatureSetter$patch(
 		_static,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodSignatureSetter as const);
@@ -30575,7 +30429,7 @@ function buildMethodSignatureSetter$patch(
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
 		const node = arena.view(record);
 		return node as unknown as T.MethodSignatureSetter.Bound;
 	});
@@ -30587,7 +30441,7 @@ function buildMethodSignatureSetter$set(
 		| ['static', Partial<T.MethodSignatureSetter.Config>]
 		| ['override', Partial<T.MethodSignatureSetter.Config>]
 		| ['name', Partial<T.MethodSignatureSetter.Config>]
-		| ['parameters', Partial<T.MethodSignatureSetter.Config>]
+		| ['parameter', Partial<T.MethodSignatureSetter.Config>]
 ): T.MethodSignatureSetter.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -30596,7 +30450,7 @@ function buildMethodSignatureSetter$set(
 			case 'static':
 			case 'override':
 			case 'name':
-			case 'parameters':
+			case 'parameter':
 				return buildMethodSignatureSetter$patch(source, {
 					...(inputs.config as T.MethodSignatureSetter.Config),
 					...input
@@ -30654,20 +30508,20 @@ function buildMethodSignatureSetter$set(
 				_name
 			) as unknown as T.MethodSignatureSetter.Bound;
 		}
-		case 'parameters': {
+		case 'parameter': {
 			const config = input;
-			const _parameters = wrapHoisted(
-				config.parameters,
-				(v: never) => buildFormalParametersSetAccessorSignature(v),
-				TSKindId.FormalParametersSetAccessorSignature
+			const _parameter = wrapHoisted(
+				config.parameter,
+				(v: never) => buildSetterParameters(v),
+				TSKindId.SetterParameters
 			);
 			return setSlot(
 				source,
 				TSKindId.MethodSignatureSetter as const,
 				'method_signature_setter',
 				4,
-				'parameters',
-				_parameters
+				'parameter',
+				_parameter
 			) as unknown as T.MethodSignatureSetter.Bound;
 		}
 	}
@@ -30695,30 +30549,24 @@ function withMethodSignatureSetter(node: object, setter: string, args: readonly 
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'name', { name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.MethodSignatureSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'parameters', { parameters: value }))
+					applySetter(args, (value: Admit<NonNullable<T.MethodSignatureSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'parameter', { parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`method_signature_setter has no $with.${setter}`);
@@ -31301,9 +31149,9 @@ function withAbstractMethodSignatureGetter(node: object, setter: string, args: r
 
 export function buildAbstractMethodSignatureSetter<
 	NameSlot extends T.AbstractMethodSignatureSetter.Config['name'],
-	ParametersSlot extends T.AbstractMethodSignatureSetter.Config['parameters']
+	ParameterSlot extends T.AbstractMethodSignatureSetter.Config['parameter']
 >(
-	config: RefusingConfig<T.AbstractMethodSignatureSetter.Config, { name: NameSlot; parameters: ParametersSlot }>
+	config: RefusingConfig<T.AbstractMethodSignatureSetter.Config, { name: NameSlot; parameter: ParameterSlot }>
 ): T.AbstractMethodSignatureSetter.Bound;
 export function buildAbstractMethodSignatureSetter(
 	config: T.AbstractMethodSignatureSetter.Config
@@ -31314,32 +31162,28 @@ export function buildAbstractMethodSignatureSetter(
 	>(config.accessibilityModifier);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'abstract_method_signature_setter', {
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.AbstractMethodSignatureSetter as const, {
 		_accessibility_modifier,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AbstractMethodSignatureSetter as const);
 		storeCell(arena, record, 3, _accessibility_modifier);
 		if (_override) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 4, _name);
-		storeCell(arena, record, 5, _parameters);
+		storeCell(arena, record, 5, _parameter);
 		const node = arena.view(record);
 		return node as unknown as T.AbstractMethodSignatureSetter.Bound;
 	});
@@ -31355,32 +31199,28 @@ function buildAbstractMethodSignatureSetter$patch(
 	>(config.accessibilityModifier);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'abstract_method_signature_setter', {
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.AbstractMethodSignatureSetter as const, {
 		_accessibility_modifier,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractMethodSignatureSetter as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractMethodSignatureSetter.Bound;
 	});
@@ -31391,7 +31231,7 @@ function buildAbstractMethodSignatureSetter$set(
 		| ['accessibilityModifier', Partial<T.AbstractMethodSignatureSetter.Config>]
 		| ['override', Partial<T.AbstractMethodSignatureSetter.Config>]
 		| ['name', Partial<T.AbstractMethodSignatureSetter.Config>]
-		| ['parameters', Partial<T.AbstractMethodSignatureSetter.Config>]
+		| ['parameter', Partial<T.AbstractMethodSignatureSetter.Config>]
 ): T.AbstractMethodSignatureSetter.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -31399,7 +31239,7 @@ function buildAbstractMethodSignatureSetter$set(
 			case 'accessibilityModifier':
 			case 'override':
 			case 'name':
-			case 'parameters':
+			case 'parameter':
 				return buildAbstractMethodSignatureSetter$patch(source, {
 					...(inputs.config as T.AbstractMethodSignatureSetter.Config),
 					...input
@@ -31445,20 +31285,20 @@ function buildAbstractMethodSignatureSetter$set(
 				_name
 			) as unknown as T.AbstractMethodSignatureSetter.Bound;
 		}
-		case 'parameters': {
+		case 'parameter': {
 			const config = input;
-			const _parameters = wrapHoisted(
-				config.parameters,
-				(v: never) => buildFormalParametersSetAccessorSignature(v),
-				TSKindId.FormalParametersSetAccessorSignature
+			const _parameter = wrapHoisted(
+				config.parameter,
+				(v: never) => buildSetterParameters(v),
+				TSKindId.SetterParameters
 			);
 			return setSlot(
 				source,
 				TSKindId.AbstractMethodSignatureSetter as const,
 				'abstract_method_signature_setter',
 				3,
-				'parameters',
-				_parameters
+				'parameter',
+				_parameter
 			) as unknown as T.AbstractMethodSignatureSetter.Bound;
 		}
 	}
@@ -31484,32 +31324,24 @@ function withAbstractMethodSignatureSetter(node: object, setter: string, args: r
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildAbstractMethodSignatureSetter$set(node, 'name', { name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () =>
-							buildAbstractMethodSignatureSetter$set(node, 'parameters', { parameters: value })
-						)
+					applySetter(args, (value: Admit<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildAbstractMethodSignatureSetter$set(node, 'parameter', { parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`abstract_method_signature_setter has no $with.${setter}`);
@@ -33724,8 +33556,7 @@ export type FluentKindMap = {
 	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
 	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
 	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
-	_formal_parameters_set_accessor_signature: T.FormalParametersSetAccessorSignature.Bound;
-	_formal_parameters_elements_set_accessor_signature: T.FormalParametersElementsSetAccessorSignature.Bound;
+	setter_parameters: T.SetterParameters.Bound;
 	setter_parameter: T.SetterParameter.Bound;
 	method_definition_plain: T.MethodDefinitionPlain.Bound;
 	method_definition_getter: T.MethodDefinitionGetter.Bound;
@@ -34002,8 +33833,7 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	_formal_parameters_set_accessor_signature: buildFormalParametersSetAccessorSignature,
-	_formal_parameters_elements_set_accessor_signature: buildFormalParametersElementsSetAccessorSignature,
+	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
 	method_definition_getter: buildMethodDefinitionGetter,
@@ -34260,25 +34090,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: withForInitializerLetConstKind,
 		449: withForInitializerVarKind,
 		450: withForInitializerUsingKind,
-		453: withFormalParametersSetAccessorSignature,
-		454: withFormalParametersElementsSetAccessorSignature,
-		455: withSetterParameter,
-		464: withMethodDefinitionPlain,
-		465: withMethodDefinitionGetter,
-		466: withMethodDefinitionSetter,
-		467: withMethodSignaturePlain,
-		468: withMethodSignatureGetter,
-		469: withMethodSignatureSetter,
-		470: withAbstractMethodSignaturePlain,
-		471: withAbstractMethodSignatureGetter,
-		472: withAbstractMethodSignatureSetter,
-		473: withPublicFieldDefinitionPlain,
-		474: withPublicFieldDefinitionAccessor,
-		479: withConstructorDeclaration,
-		483: withReceiverParameterDeclaration,
-		485: withFormalParametersElementsReceiver,
-		486: withFormalParametersElementsReceiverGroup,
-		513: withInterfaceBody
+		453: withSetterParameters,
+		454: withSetterParameter,
+		463: withMethodDefinitionPlain,
+		464: withMethodDefinitionGetter,
+		465: withMethodDefinitionSetter,
+		466: withMethodSignaturePlain,
+		467: withMethodSignatureGetter,
+		468: withMethodSignatureSetter,
+		469: withAbstractMethodSignaturePlain,
+		470: withAbstractMethodSignatureGetter,
+		471: withAbstractMethodSignatureSetter,
+		472: withPublicFieldDefinitionPlain,
+		473: withPublicFieldDefinitionAccessor,
+		478: withConstructorDeclaration,
+		482: withReceiverParameterDeclaration,
+		484: withFormalParametersElementsReceiver,
+		485: withFormalParametersElementsReceiverGroup,
+		512: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
@@ -34499,25 +34328,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		448: 4,
 		449: 3,
 		450: 4,
-		453: 3,
-		454: 4,
-		455: 7,
-		464: 9,
+		453: 4,
+		454: 7,
+		463: 9,
+		464: 7,
 		465: 7,
-		466: 7,
-		467: 8,
+		466: 8,
+		467: 6,
 		468: 6,
-		469: 6,
-		470: 8,
+		469: 8,
+		470: 6,
 		471: 6,
-		472: 6,
-		473: 9,
-		474: 8,
-		479: 5,
-		483: 7,
-		485: 4,
-		486: 3,
-		513: 5
+		472: 9,
+		473: 8,
+		478: 5,
+		482: 7,
+		484: 4,
+		485: 3,
+		512: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
@@ -34739,8 +34567,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		449: 2,
 		450: 3,
 		453: 2,
-		454: 2,
-		455: 3,
+		454: 3,
+		463: 3,
 		464: 3,
 		465: 3,
 		466: 3,
@@ -34751,12 +34579,11 @@ export const builtViews: BuiltViews = Object.freeze({
 		471: 3,
 		472: 3,
 		473: 3,
-		474: 3,
-		479: 2,
-		483: 3,
+		478: 2,
+		482: 3,
+		484: 2,
 		485: 2,
-		486: 2,
-		513: 2
+		512: 2
 	}),
 	places: Object.freeze({
 		2: [[2, 2, 2, 4, 0, '_content']],
@@ -35491,12 +35318,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 0],
 			[3, 3, 1, 1, 1, '_declarators']
 		],
-		453: [[2, 2, 1, 1, 0, '_elements']],
-		454: [
-			[2, 2, 1, 1, 0, '_item'],
+		453: [
+			[2, 2, 1, 1, 0, '_parameter'],
 			[3, 3, 1, 18, 0, '_trailing_comma']
 		],
-		455: [
+		454: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35504,7 +35330,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_pattern'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		464: [
+		463: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35518,7 +35344,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_return_type'],
 			[8, 8, 1, 1, 0, '_body']
 		],
-		465: [
+		464: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35526,15 +35352,15 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		466: [
+		465: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameters'],
+			[5, 5, 1, 1, 0, '_parameter'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		467: [
+		466: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35547,21 +35373,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		468: [
+		467: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		469: [
+		468: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameters']
+			[5, 5, 1, 1, 0, '_parameter']
 		],
-		470: [
+		469: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35571,19 +35397,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		471: [
+		470: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		472: [
+		471: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameters']
+			[5, 5, 1, 1, 0, '_parameter']
 		],
-		473: [
+		472: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[2, 0],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
@@ -35596,7 +35422,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_type'],
 			[8, 8, 1, 3, 0, '_value']
 		],
-		474: [
+		473: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35606,12 +35432,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		479: [
+		478: [
 			[2, 2, 1, 2, 0, '_accessibility_modifier'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		483: [
+		482: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35619,12 +35445,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 3, 0, '_value']
 		],
-		485: [
+		484: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
 		],
-		486: [[2, 2, 1, 1, 0, '_elements']],
-		513: [
+		485: [[2, 2, 1, 1, 0, '_elements']],
+		512: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']

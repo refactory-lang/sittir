@@ -559,6 +559,13 @@ impl OpenRun {
         Some((edge(true), edge(false)))
     }
 
+    /// `siblings`, the siblings of `children`, as a tree read gives them: a
+    /// named child with width holds sides whether or not its row is written
+    /// (`Kid::holder`).
+    fn read_siblings(&self, children: &[usize], siblings: &[crate::trivia_table::Sibling]) -> Vec<crate::trivia_table::Sibling> {
+        children.iter().zip(siblings).map(|(&child, &sibling)| crate::trivia_table::Sibling { holder: self.beside[child].holder, ..sibling }).collect()
+    }
+
     /// The facts of the row at `holder`, or of the record's node for none.
     fn holder_facts(&self, holder: Option<usize>) -> Option<NodeFacts> {
         match holder {
@@ -575,7 +582,8 @@ impl OpenRun {
     /// (`trivia_table::owner`, its siblings the children around it), the
     /// node that side is kept on its `target`, or the `inner` of the node
     /// that holds it, where the surface places it there
-    /// (`SurfaceKinds::places_inner`).
+    /// (`SurfaceKinds::places_inner`), or where the node has an inside and a
+    /// tree read places it there too (`read_siblings`).
     fn placed(&self, kinds: Option<crate::trivia_table::SurfaceKinds>, text: &str, out: &mut Vec<Placed>) {
         use crate::trivia_table::{owner, Owner, Sibling, TriviaSide};
         if self.within || self.beside.iter().all(|beside| beside.extra.is_none()) {
@@ -597,7 +605,19 @@ impl OpenRun {
                 let (site, side, within) = match owner(&siblings[..position], span, kind, &siblings[position + 1..], text, inner) {
                     Owner::Trailing { at } => (self.target(children[at], false, kinds), TriviaSide::Trailing, siblings[at].span.end),
                     Owner::Leading { at } => (self.target(children[position + 1 + at], true, kinds), TriviaSide::Leading, siblings[position + 1 + at].span.start),
-                    Owner::Inner if kinds.is_some_and(|kinds| self.holder_facts(holder).is_some_and(|facts| !kinds.places_inner(kind, facts.kind, facts.stamped_kind()))) => continue,
+                    Owner::Inner
+                        if kinds.is_some_and(|kinds| {
+                            self.holder_facts(holder).is_some_and(|facts| {
+                                let read = || {
+                                    let read = self.read_siblings(children, &siblings);
+                                    matches!(owner(&read[..position], span, kind, &read[position + 1..], text, inner), Owner::Inner)
+                                };
+                                !(kinds.places_inner(kind, facts.kind, facts.stamped_kind()) || (kinds.has_inside(facts.kind) && read()))
+                            })
+                        }) =>
+                    {
+                        continue
+                    }
                     Owner::Inner => (holder.map_or(super::NodeSite::Record(self.at), |holder| self.site(holder)), TriviaSide::Inner, span.start),
                 };
                 if self.keeps_as_fixed_token_or_presence(site) {

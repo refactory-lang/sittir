@@ -3761,10 +3761,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('setter builds the parent', () => {
 			const node = ir.classBodyMemberMethod.setter({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: {
-					$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-					item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-				} as never,
+				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.ClassBodyMemberMethod);
@@ -3866,10 +3863,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.classBodyMemberMethodSig
 				.setter({
 					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					parameters: {
-						$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-						item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-					} as never
+					parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
 				})
 				.$with.terminator(TSKindId.FunctionSignatureAutomaticSemicolon);
 			expect(node.$type).toBe(TSKindId.ClassBodyMemberMethodSig);
@@ -5296,38 +5290,34 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('_formal_parameters_set_accessor_signature', () => {
+	describe('setter_parameters', () => {
 		it('factory produces correct type', () => {
-			const node = ir.formalParametersSetAccessorSignature({
-				$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-				item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never,
-				trailingComma: TSKindId.Comma
+			const node = ir.setterParameters({
+				$type: TSKindId.SetterParameter,
+				decorators: [],
+				accessibilityModifier: TSKindId.PublicKeyword,
+				override: true,
+				readonly: true,
+				pattern: TSKindId.This as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
-			expect(node.$type).toBe(TSKindId.FormalParametersSetAccessorSignature);
+			expect(node.$type).toBe(TSKindId.SetterParameters);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.formalParametersSetAccessorSignature({
-				$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-				item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never,
-				trailingComma: TSKindId.Comma
+			const node = ir.setterParameters({
+				$type: TSKindId.SetterParameter,
+				decorators: [],
+				accessibilityModifier: TSKindId.PublicKeyword,
+				override: true,
+				readonly: true,
+				pattern: TSKindId.This as never,
+				type: { $type: TSKindId.Identifier, text: 'test' } as never
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('this');
-		});
-	});
-
-	describe('_formal_parameters_set_accessor_signature sub-factories', () => {
-		it('elements builds the parent', () => {
-			const node = ir.formalParametersSetAccessorSignature.elements({
-				$type: TSKindId.SetterParameter,
-				decorators: [],
-				pattern: TSKindId.This as never
-			} as never);
-			expect(node.$type).toBe(TSKindId.FormalParametersSetAccessorSignature);
-			expect((node as any).elements()?.$type).toBe(TSKindId.FormalParametersElementsSetAccessorSignature);
-			expect(node.$render!().length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
 		});
 	});
 
@@ -5396,10 +5386,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.methodDefinitionSetter({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: {
-					$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-					item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-				} as never,
+				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodDefinitionSetter);
@@ -5408,10 +5395,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.methodDefinitionSetter({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: {
-					$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-					item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-				} as never,
+				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never,
 				body: { $type: TSKindId.StatementBlock, statements: [] } as never
 			});
 			const rendered = node.$render!();
@@ -5463,10 +5447,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.methodSignatureSetter({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: {
-					$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-					item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-				} as never
+				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
 			});
 			expect(node.$type).toBe(TSKindId.MethodSignatureSetter);
 			expectBuiltNode(node);
@@ -5474,10 +5455,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.methodSignatureSetter({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: {
-					$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-					item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-				} as never
+				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -5528,10 +5506,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.abstractMethodSignatureSetter({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: {
-					$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-					item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-				} as never
+				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
 			});
 			expect(node.$type).toBe(TSKindId.AbstractMethodSignatureSetter);
 			expectBuiltNode(node);
@@ -5539,10 +5514,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.abstractMethodSignatureSetter({
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				parameters: {
-					$type: TSKindId.FormalParametersElementsSetAccessorSignature,
-					item: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
-				} as never
+				parameter: { $type: TSKindId.SetterParameter, decorators: [], pattern: TSKindId.This as never } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

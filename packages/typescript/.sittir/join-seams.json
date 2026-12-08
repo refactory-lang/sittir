@@ -1,7 +1,7 @@
 {
 	"parser": {
-		"source": "b9da18b01075e32ffa722ddf3206711850448ccf120fd82e0a65dc6e9aaf906f",
-		"wasm": "53b475fe78ad191e9831fbc25e1d10881b1ce368b3df148fceafdb8ac7617aef"
+		"source": "2584204a301412cc6f44ce4a7539f1fca93538ab78d87b3c8cab8c3fceeacf45",
+		"wasm": "14eb69e74507757732e8ab600b3626022c3d2f4e9966f2e56009f41a1a550816"
 	},
 	"inputs": "d2aa7f53c320397b61ef26b1f1fc4312c066fcb0296701c96ecf8360461a78ea",
 	"seams": [
@@ -15,6 +15,7 @@
 		{"seam":"_for_header:members.1/members.0/members.0","next":"proven"},
 		{"seam":"_for_header:members.3","next":"proven"},
 		{"seam":"_formal_parameters_set_accessor_signature:members.1","next":"proven"},
+		{"seam":"_formal_parameters_set_accessor_signature:members.1/members.0","next":"proven"},
 		{"seam":"_infer_type_optional1:members.1","next":"proven"},
 		{"seam":"_initializer:members.1","next":"proven"},
 		{"seam":"_kw_optional:root","next":"proven"},
@@ -270,7 +271,6 @@
 		"_for_initializer",
 		"_formal_parameter",
 		"_formal_parameters_elements_receiver",
-		"_formal_parameters_elements_set_accessor_signature",
 		"_get_accessor_signature",
 		"_infer_type_optional1",
 		"_initializer",
@@ -409,8 +409,8 @@
 		"|"
 	],
 	"blocked": [
-		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,192,211,213,216,218,232],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
-		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,192,211,213,216,218,232],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"flow_maybe_type:members.1","pair":"?.","states":[2,3,192,211,212,213,215,228],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
+		{"seam":"flow_maybe_type:members.1","pair":"??","states":[2,3,192,211,212,213,215,228],"reasons":["spaced text has a parse error at the seam","the instance lexed the token in another state"]},
 		{"seam":"regex:members.1","pair":"/=","states":[2,3,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,133,134,139,149,152,153,154,155,509,510,511,512],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [

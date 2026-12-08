@@ -505,7 +505,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[258, 'member_expression'],
 	[259, 'subscript_expression'],
 	[260, '_lhs_expression'],
-	[514, '_lhs_expression'],
+	[513, '_lhs_expression'],
 	[261, 'assignment_expression'],
 	[262, '_augmented_assignment_lhs'],
 	[263, 'augmented_assignment_expression'],
@@ -697,58 +697,57 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[449, 'for_initializer_var_kind'],
 	[450, 'for_initializer_using_kind'],
 	[452, '_formal_parameters_get_accessor_signature'],
-	[453, '_formal_parameters_set_accessor_signature'],
-	[454, '_formal_parameters_elements_set_accessor_signature'],
-	[455, 'setter_parameter'],
-	[464, 'method_definition_plain'],
-	[465, 'method_definition_getter'],
-	[466, 'method_definition_setter'],
-	[467, 'method_signature_plain'],
-	[468, 'method_signature_getter'],
-	[469, 'method_signature_setter'],
-	[470, 'abstract_method_signature_plain'],
-	[471, 'abstract_method_signature_getter'],
-	[472, 'abstract_method_signature_setter'],
-	[473, 'public_field_definition_plain'],
-	[474, 'public_field_definition_accessor'],
-	[475, '_for_header_arm1_for_declaration'],
-	[476, '_for_header_arm2_for_declaration'],
-	[477, '_for_header_arm3_for_declaration'],
-	[478, '_for_binding_name'],
-	[479, 'constructor_declaration'],
-	[482, '_parameter_name_receiver'],
-	[483, 'receiver_parameter_declaration'],
-	[484, '_parameter_name_formal_parameter'],
-	[485, 'formal_parameters_elements_receiver'],
-	[486, 'formal_parameters_elements_receiver_group'],
-	[487, 'program_repeat1'],
-	[488, 'variable_declaration_repeat1'],
-	[489, 'switch_body_repeat1'],
-	[490, 'switch_case_repeat1'],
-	[491, 'object_repeat1'],
-	[492, 'object_pattern_repeat1'],
-	[493, 'array_repeat1'],
-	[494, 'array_pattern_repeat1'],
-	[495, 'class_repeat1'],
-	[496, 'sequence_expression_repeat1'],
-	[497, 'template_string_repeat1'],
-	[498, 'class_body_repeat1'],
-	[499, 'extends_clause_repeat1'],
-	[500, 'implements_clause_repeat1'],
-	[501, 'extends_type_clause_repeat1'],
-	[502, 'template_literal_type_repeat1'],
-	[503, 'export_specifiers_repeat1'],
-	[504, 'import_specifiers_repeat1'],
-	[505, 'formal_parameters_elements_repeat1'],
-	[506, 'enum_body_elements_repeat1'],
-	[507, 'types_repeat1'],
-	[508, 'type_parameters_elements_repeat1'],
-	[509, 'tuple_type_members_repeat1'],
-	[510, 'object_type_content_repeat1'],
-	[511, 'string_double_repeat1'],
-	[512, 'string_single_repeat1'],
-	[513, 'interface_body'],
-	[515, 'this_type'],
+	[453, 'setter_parameters'],
+	[454, 'setter_parameter'],
+	[463, 'method_definition_plain'],
+	[464, 'method_definition_getter'],
+	[465, 'method_definition_setter'],
+	[466, 'method_signature_plain'],
+	[467, 'method_signature_getter'],
+	[468, 'method_signature_setter'],
+	[469, 'abstract_method_signature_plain'],
+	[470, 'abstract_method_signature_getter'],
+	[471, 'abstract_method_signature_setter'],
+	[472, 'public_field_definition_plain'],
+	[473, 'public_field_definition_accessor'],
+	[474, '_for_header_arm1_for_declaration'],
+	[475, '_for_header_arm2_for_declaration'],
+	[476, '_for_header_arm3_for_declaration'],
+	[477, '_for_binding_name'],
+	[478, 'constructor_declaration'],
+	[481, '_parameter_name_receiver'],
+	[482, 'receiver_parameter_declaration'],
+	[483, '_parameter_name_formal_parameter'],
+	[484, 'formal_parameters_elements_receiver'],
+	[485, 'formal_parameters_elements_receiver_group'],
+	[486, 'program_repeat1'],
+	[487, 'variable_declaration_repeat1'],
+	[488, 'switch_body_repeat1'],
+	[489, 'switch_case_repeat1'],
+	[490, 'object_repeat1'],
+	[491, 'object_pattern_repeat1'],
+	[492, 'array_repeat1'],
+	[493, 'array_pattern_repeat1'],
+	[494, 'class_repeat1'],
+	[495, 'sequence_expression_repeat1'],
+	[496, 'template_string_repeat1'],
+	[497, 'class_body_repeat1'],
+	[498, 'extends_clause_repeat1'],
+	[499, 'implements_clause_repeat1'],
+	[500, 'extends_type_clause_repeat1'],
+	[501, 'template_literal_type_repeat1'],
+	[502, 'export_specifiers_repeat1'],
+	[503, 'import_specifiers_repeat1'],
+	[504, 'formal_parameters_elements_repeat1'],
+	[505, 'enum_body_elements_repeat1'],
+	[506, 'types_repeat1'],
+	[507, 'type_parameters_elements_repeat1'],
+	[508, 'tuple_type_members_repeat1'],
+	[509, 'object_type_content_repeat1'],
+	[510, 'string_double_repeat1'],
+	[511, 'string_single_repeat1'],
+	[512, 'interface_body'],
+	[514, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -1014,7 +1013,7 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[258, 'member_expression'],
 	[259, 'subscript_expression'],
 	[260, '_lhs_expression'],
-	[514, 'lhs_expression'],
+	[513, 'lhs_expression'],
 	[261, 'assignment_expression'],
 	[262, '_augmented_assignment_lhs'],
 	[263, 'augmented_assignment_expression'],
@@ -1206,58 +1205,57 @@ export const KIND_DISPLAY_NAMES: ReadonlyMap<number, string> = new Map([
 	[449, 'for_initializer_var_kind'],
 	[450, 'for_initializer_using_kind'],
 	[452, 'formal_parameters'],
-	[453, 'formal_parameters'],
-	[454, 'formal_parameters_elements'],
-	[455, 'setter_parameter'],
-	[464, 'method_definition_plain'],
-	[465, 'method_definition_getter'],
-	[466, 'method_definition_setter'],
-	[467, 'method_signature_plain'],
-	[468, 'method_signature_getter'],
-	[469, 'method_signature_setter'],
-	[470, 'abstract_method_signature_plain'],
-	[471, 'abstract_method_signature_getter'],
-	[472, 'abstract_method_signature_setter'],
-	[473, 'public_field_definition_plain'],
-	[474, 'public_field_definition_accessor'],
-	[475, '_for_header_arm1_for_declaration'],
-	[476, '_for_header_arm2_for_declaration'],
-	[477, '_for_header_arm3_for_declaration'],
-	[478, '_for_binding_name'],
-	[479, 'constructor_declaration'],
-	[482, '_parameter_name_receiver'],
-	[483, 'receiver_parameter_declaration'],
-	[484, '_parameter_name_formal_parameter'],
-	[485, 'formal_parameters_elements_receiver'],
-	[486, 'formal_parameters_elements_receiver_group'],
-	[487, 'program_repeat1'],
-	[488, 'variable_declaration_repeat1'],
-	[489, 'switch_body_repeat1'],
-	[490, 'switch_case_repeat1'],
-	[491, 'object_repeat1'],
-	[492, 'object_pattern_repeat1'],
-	[493, 'array_repeat1'],
-	[494, 'array_pattern_repeat1'],
-	[495, 'class_repeat1'],
-	[496, 'sequence_expression_repeat1'],
-	[497, 'template_string_repeat1'],
-	[498, 'class_body_repeat1'],
-	[499, 'extends_clause_repeat1'],
-	[500, 'implements_clause_repeat1'],
-	[501, 'extends_type_clause_repeat1'],
-	[502, 'template_literal_type_repeat1'],
-	[503, 'export_specifiers_repeat1'],
-	[504, 'import_specifiers_repeat1'],
-	[505, 'formal_parameters_elements_repeat1'],
-	[506, 'enum_body_elements_repeat1'],
-	[507, 'types_repeat1'],
-	[508, 'type_parameters_elements_repeat1'],
-	[509, 'tuple_type_members_repeat1'],
-	[510, 'object_type_content_repeat1'],
-	[511, 'string_double_repeat1'],
-	[512, 'string_single_repeat1'],
-	[513, 'interface_body'],
-	[515, 'this_type'],
+	[453, 'setter_parameters'],
+	[454, 'setter_parameter'],
+	[463, 'method_definition_plain'],
+	[464, 'method_definition_getter'],
+	[465, 'method_definition_setter'],
+	[466, 'method_signature_plain'],
+	[467, 'method_signature_getter'],
+	[468, 'method_signature_setter'],
+	[469, 'abstract_method_signature_plain'],
+	[470, 'abstract_method_signature_getter'],
+	[471, 'abstract_method_signature_setter'],
+	[472, 'public_field_definition_plain'],
+	[473, 'public_field_definition_accessor'],
+	[474, '_for_header_arm1_for_declaration'],
+	[475, '_for_header_arm2_for_declaration'],
+	[476, '_for_header_arm3_for_declaration'],
+	[477, '_for_binding_name'],
+	[478, 'constructor_declaration'],
+	[481, '_parameter_name_receiver'],
+	[482, 'receiver_parameter_declaration'],
+	[483, '_parameter_name_formal_parameter'],
+	[484, 'formal_parameters_elements_receiver'],
+	[485, 'formal_parameters_elements_receiver_group'],
+	[486, 'program_repeat1'],
+	[487, 'variable_declaration_repeat1'],
+	[488, 'switch_body_repeat1'],
+	[489, 'switch_case_repeat1'],
+	[490, 'object_repeat1'],
+	[491, 'object_pattern_repeat1'],
+	[492, 'array_repeat1'],
+	[493, 'array_pattern_repeat1'],
+	[494, 'class_repeat1'],
+	[495, 'sequence_expression_repeat1'],
+	[496, 'template_string_repeat1'],
+	[497, 'class_body_repeat1'],
+	[498, 'extends_clause_repeat1'],
+	[499, 'implements_clause_repeat1'],
+	[500, 'extends_type_clause_repeat1'],
+	[501, 'template_literal_type_repeat1'],
+	[502, 'export_specifiers_repeat1'],
+	[503, 'import_specifiers_repeat1'],
+	[504, 'formal_parameters_elements_repeat1'],
+	[505, 'enum_body_elements_repeat1'],
+	[506, 'types_repeat1'],
+	[507, 'type_parameters_elements_repeat1'],
+	[508, 'tuple_type_members_repeat1'],
+	[509, 'object_type_content_repeat1'],
+	[510, 'string_double_repeat1'],
+	[511, 'string_single_repeat1'],
+	[512, 'interface_body'],
+	[514, 'this_type'],
 	[65535, 'ERROR']
 ]);
 
@@ -2172,10 +2170,8 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.ForInitializerUsingKind;
 		case '_formal_parameters_get_accessor_signature':
 			return 452;
-		case '_formal_parameters_set_accessor_signature':
-			return TSKindId.FormalParametersSetAccessorSignature;
-		case '_formal_parameters_elements_set_accessor_signature':
-			return TSKindId.FormalParametersElementsSetAccessorSignature;
+		case 'setter_parameters':
+			return TSKindId.SetterParameters;
 		case 'setter_parameter':
 			return TSKindId.SetterParameter;
 		case 'method_definition_plain':
@@ -10357,43 +10353,23 @@ export interface ForInitializerUsingKind {
 	readonly declarators: () => NonEmptyArray<VariableDeclarator>;
 }
 
-export interface FormalParametersSetAccessorSignature {
-	readonly $type: TSKindId.FormalParametersSetAccessorSignature;
-	readonly _elements: FormalParametersElementsSetAccessorSignature;
-	readonly __slotNames__?: {
-		readonly _elements: 'elements';
-	};
-	readonly __looseHints__?: {
-		readonly elements: readonly Decorator[];
-	};
-	readonly __slotHints__?: {
-		readonly elements: SlotHint<T.FormalParametersElementsSetAccessorSignature>;
-	};
-	readonly elements: () => FormalParametersElementsSetAccessorSignature;
-}
-
-export interface FormalParametersElementsSetAccessorSignature {
-	readonly $type: TSKindId.FormalParametersElementsSetAccessorSignature;
-	readonly _item: SetterParameter;
+export interface SetterParameters {
+	readonly $type: TSKindId.SetterParameters;
+	readonly _parameter: SetterParameter;
 	readonly _trailing_comma?: TSKindId.Comma | 0;
 	readonly __slotNames__?: {
-		readonly _item: 'item';
+		readonly _parameter: 'parameter';
 		readonly _trailing_comma: 'trailingComma';
 	};
 	readonly __inputHints__?: {
 		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
 	};
 	readonly __slotHints__?: {
-		readonly item: SlotHint<T.SetterParameter>;
-		readonly trailingComma: SlotHint<
-			NonNullable<T.FormalParametersElementsSetAccessorSignature.Options>['trailingComma'],
-			true
-		>;
+		readonly parameter: SlotHint<T.SetterParameter>;
+		readonly trailingComma: SlotHint<NonNullable<T.SetterParameters.Options>['trailingComma'], true>;
 	};
-	readonly item: () => SetterParameter;
-	readonly trailingComma: () =>
-		| NonNullable<T.FormalParametersElementsSetAccessorSignature.Options>['trailingComma']
-		| undefined;
+	readonly parameter: () => SetterParameter;
+	readonly trailingComma: () => NonNullable<T.SetterParameters.Options>['trailingComma'] | undefined;
 }
 
 export interface SetterParameter {
@@ -10619,14 +10595,14 @@ export interface MethodDefinitionSetter {
 	readonly _static: boolean;
 	readonly _override: boolean;
 	readonly _name: Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly _parameters: FormalParametersSetAccessorSignature;
+	readonly _parameter: SetterParameters;
 	readonly _body: StatementBlock;
 	readonly __slotNames__?: {
 		readonly _accessibility_modifier: 'accessibilityModifier';
 		readonly _static: 'static';
 		readonly _override: 'override';
 		readonly _name: 'name';
-		readonly _parameters: 'parameters';
+		readonly _parameter: 'parameter';
 		readonly _body: 'body';
 	};
 	readonly __inputHints__?: {
@@ -10636,14 +10612,14 @@ export interface MethodDefinitionSetter {
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
 		readonly override?: BaseBooleanKeyword<'override'>;
-		readonly parameters: FormalParametersElementsSetAccessorSignature;
+		readonly parameter: SetterParameter;
 	};
 	readonly __wrapperHints__?: {
-		readonly parameters: FormalParametersSetAccessorSignature;
+		readonly parameter: SetterParameters;
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly parameters: readonly Decorator[];
+		readonly parameter: readonly Decorator[];
 		readonly body: readonly Statement[];
 	};
 	readonly __slotHints__?: {
@@ -10654,7 +10630,7 @@ export interface MethodDefinitionSetter {
 		readonly static: SlotHint<NonNullable<T.MethodDefinitionSetter.Config>['static'], true>;
 		readonly override: SlotHint<NonNullable<T.MethodDefinitionSetter.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
-		readonly parameters: SlotHint<NonNullable<T.MethodDefinitionSetter.Config>['parameters']>;
+		readonly parameter: SlotHint<NonNullable<T.MethodDefinitionSetter.Config>['parameter']>;
 		readonly body: SlotHint<T.StatementBlock>;
 	};
 	readonly accessibilityModifier: () =>
@@ -10665,7 +10641,7 @@ export interface MethodDefinitionSetter {
 	readonly static: () => boolean;
 	readonly override: () => boolean;
 	readonly name: () => Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly parameters: () => FormalParametersElementsSetAccessorSignature;
+	readonly parameter: () => SetterParameter;
 	readonly body: () => StatementBlock;
 }
 
@@ -10810,13 +10786,13 @@ export interface MethodSignatureSetter {
 	readonly _static: boolean;
 	readonly _override: boolean;
 	readonly _name: Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly _parameters: FormalParametersSetAccessorSignature;
+	readonly _parameter: SetterParameters;
 	readonly __slotNames__?: {
 		readonly _accessibility_modifier: 'accessibilityModifier';
 		readonly _static: 'static';
 		readonly _override: 'override';
 		readonly _name: 'name';
-		readonly _parameters: 'parameters';
+		readonly _parameter: 'parameter';
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
@@ -10825,14 +10801,14 @@ export interface MethodSignatureSetter {
 		>;
 		readonly static?: BaseBooleanKeyword<'static'>;
 		readonly override?: BaseBooleanKeyword<'override'>;
-		readonly parameters: FormalParametersElementsSetAccessorSignature;
+		readonly parameter: SetterParameter;
 	};
 	readonly __wrapperHints__?: {
-		readonly parameters: FormalParametersSetAccessorSignature;
+		readonly parameter: SetterParameters;
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly parameters: readonly Decorator[];
+		readonly parameter: readonly Decorator[];
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -10842,7 +10818,7 @@ export interface MethodSignatureSetter {
 		readonly static: SlotHint<NonNullable<T.MethodSignatureSetter.Config>['static'], true>;
 		readonly override: SlotHint<NonNullable<T.MethodSignatureSetter.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
-		readonly parameters: SlotHint<NonNullable<T.MethodSignatureSetter.Config>['parameters']>;
+		readonly parameter: SlotHint<NonNullable<T.MethodSignatureSetter.Config>['parameter']>;
 	};
 	readonly accessibilityModifier: () =>
 		| TSKindId.PublicKeyword
@@ -10852,7 +10828,7 @@ export interface MethodSignatureSetter {
 	readonly static: () => boolean;
 	readonly override: () => boolean;
 	readonly name: () => Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly parameters: () => FormalParametersElementsSetAccessorSignature;
+	readonly parameter: () => SetterParameter;
 }
 
 export interface AbstractMethodSignaturePlain {
@@ -10978,12 +10954,12 @@ export interface AbstractMethodSignatureSetter {
 	readonly _accessibility_modifier?: TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword;
 	readonly _override: boolean;
 	readonly _name: Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly _parameters: FormalParametersSetAccessorSignature;
+	readonly _parameter: SetterParameters;
 	readonly __slotNames__?: {
 		readonly _accessibility_modifier: 'accessibilityModifier';
 		readonly _override: 'override';
 		readonly _name: 'name';
-		readonly _parameters: 'parameters';
+		readonly _parameter: 'parameter';
 	};
 	readonly __inputHints__?: {
 		readonly accessibility_modifier?: KindEnum<
@@ -10991,14 +10967,14 @@ export interface AbstractMethodSignatureSetter {
 			TSKindId.PublicKeyword | TSKindId.PrivateKeyword | TSKindId.ProtectedKeyword
 		>;
 		readonly override?: BaseBooleanKeyword<'override'>;
-		readonly parameters: FormalParametersElementsSetAccessorSignature;
+		readonly parameter: SetterParameter;
 	};
 	readonly __wrapperHints__?: {
-		readonly parameters: FormalParametersSetAccessorSignature;
+		readonly parameter: SetterParameters;
 	};
 	readonly __looseHints__?: {
 		readonly override?: 'override' | 'override';
-		readonly parameters: readonly Decorator[];
+		readonly parameter: readonly Decorator[];
 	};
 	readonly __slotHints__?: {
 		readonly accessibilityModifier: SlotHint<
@@ -11007,7 +10983,7 @@ export interface AbstractMethodSignatureSetter {
 		>;
 		readonly override: SlotHint<NonNullable<T.AbstractMethodSignatureSetter.Config>['override'], true>;
 		readonly name: SlotHint<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>;
-		readonly parameters: SlotHint<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameters']>;
+		readonly parameter: SlotHint<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameter']>;
 	};
 	readonly accessibilityModifier: () =>
 		| TSKindId.PublicKeyword
@@ -11016,7 +10992,7 @@ export interface AbstractMethodSignatureSetter {
 		| undefined;
 	readonly override: () => boolean;
 	readonly name: () => Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
-	readonly parameters: () => FormalParametersElementsSetAccessorSignature;
+	readonly parameter: () => SetterParameter;
 }
 
 export interface PublicFieldDefinitionPlain {
@@ -12085,6 +12061,7 @@ export interface OptionsHintMap {
 	forInitializerLetConstKind: ForInitializerLetConstKind.Hints;
 	forInitializerVarKind: ForInitializerVarKind.Hints;
 	forInitializerUsingKind: ForInitializerUsingKind.Hints;
+	setterParameters: SetterParameters.Hints;
 	setterParameter: SetterParameter.Hints;
 	methodDefinitionPlain: MethodDefinitionPlain.Hints;
 	methodDefinitionGetter: MethodDefinitionGetter.Hints;
@@ -14105,7 +14082,6 @@ export namespace FormalParametersElements {
 		readonly __optionsHint__?: {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly comma?: { readonly before?: LayoutKindId };
 			readonly item?: {
 				readonly delimiter?: Delimiter.None | Delimiter.Trailing;
 				readonly end?: LayoutKindId;
@@ -14116,7 +14092,6 @@ export namespace FormalParametersElements {
 				};
 				readonly start?: LayoutKindId;
 			};
-			readonly trailingComma?: TSKindId.Comma | null;
 		};
 	}
 }
@@ -14785,6 +14760,19 @@ export namespace ForInitializerUsingKind {
 				readonly variableDeclaratorPlain?: { readonly after?: LayoutKindId };
 			};
 			readonly disposable?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
+export namespace SetterParameters {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly comma?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+			readonly lparen?: { readonly after?: LayoutKindId };
+			readonly rparen?: { readonly before?: LayoutKindId };
+			readonly trailingComma?: TSKindId.Comma | null;
 		};
 	}
 }
@@ -18123,33 +18111,19 @@ export interface ForInitializerUsingKindNs extends NodeNs<
 	readonly BuildArgs: ForInitializerUsingKind.BuildArgs;
 	readonly LooseArgs: ForInitializerUsingKind.LooseArgs;
 }
-export interface FormalParametersSetAccessorSignatureNs extends NodeNs<
-	FormalParametersSetAccessorSignature,
+export interface SetterParametersNs extends NodeNs<
+	SetterParameters,
 	LeafScalarMap,
 	LeafStringMap,
 	NamespaceMap,
-	FormalParametersSetAccessorSignature.Bound,
-	'elements',
-	TSKindId.FormalParametersSetAccessorSignature,
-	FormalParametersSetAccessorSignature.Parsed,
+	SetterParameters.Bound,
+	'parameter',
+	TSKindId.SetterParameters,
+	SetterParameters.Parsed,
 	never
 > {
-	readonly BuildArgs: FormalParametersSetAccessorSignature.BuildArgs;
-	readonly LooseArgs: FormalParametersSetAccessorSignature.LooseArgs;
-}
-export interface FormalParametersElementsSetAccessorSignatureNs extends NodeNs<
-	FormalParametersElementsSetAccessorSignature,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	FormalParametersElementsSetAccessorSignature.Bound,
-	'item',
-	TSKindId.FormalParametersElementsSetAccessorSignature,
-	FormalParametersElementsSetAccessorSignature.Parsed,
-	never
-> {
-	readonly BuildArgs: FormalParametersElementsSetAccessorSignature.BuildArgs;
-	readonly LooseArgs: FormalParametersElementsSetAccessorSignature.LooseArgs;
+	readonly BuildArgs: SetterParameters.BuildArgs;
+	readonly LooseArgs: SetterParameters.LooseArgs;
 }
 export interface SetterParameterNs extends NodeNs<
 	SetterParameter,
@@ -18692,8 +18666,7 @@ export interface NamespaceMap {
 	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKindNs;
 	[TSKindId.ForInitializerVarKind]: ForInitializerVarKindNs;
 	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKindNs;
-	[TSKindId.FormalParametersSetAccessorSignature]: FormalParametersSetAccessorSignatureNs;
-	[TSKindId.FormalParametersElementsSetAccessorSignature]: FormalParametersElementsSetAccessorSignatureNs;
+	[TSKindId.SetterParameters]: SetterParametersNs;
 	[TSKindId.SetterParameter]: SetterParameterNs;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlainNs;
 	[TSKindId.MethodDefinitionGetter]: MethodDefinitionGetterNs;
@@ -18972,8 +18945,7 @@ export interface BoundByKindId {
 	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKind.Bound;
 	[TSKindId.ForInitializerVarKind]: ForInitializerVarKind.Bound;
 	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKind.Bound;
-	[TSKindId.FormalParametersSetAccessorSignature]: FormalParametersSetAccessorSignature.Bound;
-	[TSKindId.FormalParametersElementsSetAccessorSignature]: FormalParametersElementsSetAccessorSignature.Bound;
+	[TSKindId.SetterParameters]: SetterParameters.Bound;
 	[TSKindId.SetterParameter]: SetterParameter.Bound;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlain.Bound;
 	[TSKindId.MethodDefinitionGetter]: MethodDefinitionGetter.Bound;
@@ -19223,8 +19195,7 @@ export interface ParsedByKindId {
 	[TSKindId.ForInitializerLetConstKind]: ForInitializerLetConstKind.Parsed;
 	[TSKindId.ForInitializerVarKind]: ForInitializerVarKind.Parsed;
 	[TSKindId.ForInitializerUsingKind]: ForInitializerUsingKind.Parsed;
-	[TSKindId.FormalParametersSetAccessorSignature]: FormalParametersSetAccessorSignature.Parsed;
-	[TSKindId.FormalParametersElementsSetAccessorSignature]: FormalParametersElementsSetAccessorSignature.Parsed;
+	[TSKindId.SetterParameters]: SetterParameters.Parsed;
 	[TSKindId.SetterParameter]: SetterParameter.Parsed;
 	[TSKindId.MethodDefinitionPlain]: MethodDefinitionPlain.Parsed;
 	[TSKindId.MethodDefinitionGetter]: MethodDefinitionGetter.Parsed;
@@ -19650,8 +19621,7 @@ export interface TypeKeyOf {
 	[TSKindId.ForInitializerLetConstKind]: 'forInitializerLetConstKind';
 	[TSKindId.ForInitializerVarKind]: 'forInitializerVarKind';
 	[TSKindId.ForInitializerUsingKind]: 'forInitializerUsingKind';
-	[TSKindId.FormalParametersSetAccessorSignature]: 'formalParametersSetAccessorSignature';
-	[TSKindId.FormalParametersElementsSetAccessorSignature]: 'formalParametersElementsSetAccessorSignature';
+	[TSKindId.SetterParameters]: 'setterParameters';
 	[TSKindId.SetterParameter]: 'setterParameter';
 	[TSKindId.MethodDefinitionPlain]: 'methodDefinitionPlain';
 	[TSKindId.MethodDefinitionGetter]: 'methodDefinitionGetter';
@@ -26216,53 +26186,15 @@ export namespace ForInitializerUsingKind {
 		]
 	>;
 }
-export namespace FormalParametersSetAccessorSignature {
-	export type Config = ConfigFor<TSKindId.FormalParametersSetAccessorSignature>;
-	export interface Bound
-		extends BoundOf<T.FormalParametersSetAccessorSignature, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.FormalParametersSetAccessorSignature['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.FormalParametersSetAccessorSignature, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.FormalParametersSetAccessorSignature['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.FormalParametersSetAccessorSignature['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.FormalParametersSetAccessorSignature>;
-	export type LooseConfig = LooseConfigFor<TSKindId.FormalParametersSetAccessorSignature>;
-	export type BuildArgs =
-		| [value: Admit<T.FormalParametersElementsSetAccessorSignature>]
-		| [value: Admit<T.SetterParameter>, options?: T.FormalParametersElementsSetAccessorSignature.Options]
-		| [config: T.SetterParameter.Config, options?: T.FormalParametersElementsSetAccessorSignature.Options];
-	export type LooseArgs = [
-		value: T.FormalParametersSetAccessorSignature.Loose,
-		options?: T.FormalParametersElementsSetAccessorSignature.Options
-	];
-	export type Kind = TSKindId.FormalParametersSetAccessorSignature;
-}
-export namespace FormalParametersElementsSetAccessorSignature {
-	export type Config = OmitEach<ConfigFor<TSKindId.FormalParametersElementsSetAccessorSignature>, 'trailingComma'>;
+export namespace SetterParameters {
+	export type Config = OmitEach<ConfigFor<TSKindId.SetterParameters>, 'trailingComma'>;
 	export type Options = { readonly trailingComma?: TSKindId.Comma | null };
-	export interface Bound
-		extends BoundOf<T.FormalParametersElementsSetAccessorSignature, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.FormalParametersElementsSetAccessorSignature['$type'];
+	export interface Bound extends BoundOf<T.SetterParameters, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.SetterParameters['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends
-			ParsedOf<T.FormalParametersElementsSetAccessorSignature, ParsedByKindId>,
-			NodeMethodsOf,
-			HoldsSource,
-			HoldsTree {
-		readonly $type: T.FormalParametersElementsSetAccessorSignature['$type'];
+	export interface Parsed extends ParsedOf<T.SetterParameters, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.SetterParameters['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<
 			this,
@@ -26271,25 +26203,16 @@ export namespace FormalParametersElementsSetAccessorSignature {
 			KindMembers,
 			FixedTextKindId
 		>;
-		readonly $snapshot: () => Snapshot<T.FormalParametersElementsSetAccessorSignature['$type']>;
+		readonly $snapshot: () => Snapshot<T.SetterParameters['$type']>;
 	}
-	export type Loose =
-		| OmitEach<LooseFor<TSKindId.FormalParametersElementsSetAccessorSignature>, 'trailingComma'>
-		| LooseConfig;
-	export type LooseConfig = OmitEach<
-		LooseConfigFor<TSKindId.FormalParametersElementsSetAccessorSignature>,
-		'trailingComma'
-	> &
-		Options;
+	export type Loose = OmitEach<LooseFor<TSKindId.SetterParameters>, 'trailingComma'> | LooseConfig;
+	export type LooseConfig = OmitEach<LooseConfigFor<TSKindId.SetterParameters>, 'trailingComma'> & Options;
 	export type BuildArgs =
-		| [value: Admit<T.SetterParameter>, options?: T.FormalParametersElementsSetAccessorSignature.Options]
+		| [value: Admit<T.SetterParameter>, options?: T.SetterParameters.Options]
 		| [config: T.SetterParameter.Config]
-		| [config: T.SetterParameter.Config, options?: T.FormalParametersElementsSetAccessorSignature.Options];
-	export type LooseArgs = [
-		value: T.FormalParametersElementsSetAccessorSignature.Loose,
-		options?: T.FormalParametersElementsSetAccessorSignature.Options
-	];
-	export type Kind = TSKindId.FormalParametersElementsSetAccessorSignature;
+		| [config: T.SetterParameter.Config, options?: T.SetterParameters.Options];
+	export type LooseArgs = [value: T.SetterParameters.Loose, options?: T.SetterParameters.Options];
+	export type Kind = TSKindId.SetterParameters;
 }
 export namespace SetterParameter {
 	export type Config = ConfigFor<TSKindId.SetterParameter>;

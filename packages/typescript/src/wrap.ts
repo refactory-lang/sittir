@@ -16386,16 +16386,14 @@ function wrapForInitializerUsingKind$with(node: Held, setter: string, args: read
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
 
-export function wrapFormalParametersSetAccessorSignature(
-	data: T.FormalParametersSetAccessorSignature,
-	tree: TreeHandle
-): T.FormalParametersSetAccessorSignature.Parsed {
+export function wrapSetterParameters(data: T.SetterParameters, tree: TreeHandle): T.SetterParameters.Parsed {
 	const handle = currentHandle();
 	const node = {
 		...data,
-		$type: TSKindId.FormalParametersSetAccessorSignature as const,
+		$type: TSKindId.SetterParameters as const,
 		$with: undefined as unknown as object,
-		elements: O.objectFormalParametersSetAccessorSignature$elements,
+		parameter: O.objectSetterParameters$parameter,
+		trailingComma: O.objectSetterParameters$trailingComma,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -16409,111 +16407,45 @@ export function wrapFormalParametersSetAccessorSignature(
 		[HANDLE]: handle,
 		[READ_TREE]: tree,
 		[INPUT]: data,
-		[WITH]: wrapFormalParametersSetAccessorSignature$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { elements: O.objectFormalParametersSetAccessorSignature$with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FormalParametersSetAccessorSignature.Parsed;
-}
-function wrapFormalParametersSetAccessorSignature$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FormalParametersSetAccessorSignature;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (v: NonNullable<T.FormalParametersSetAccessorSignature['_elements']>) =>
-				rebuilt(node, handle, () =>
-					wrapFormalParametersSetAccessorSignature(
-						{
-							...$edited(data),
-							_elements: admitSlot(handle, TSKindId.FormalParametersSetAccessorSignature, 'elements', v)
-						},
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`_formal_parameters_set_accessor_signature has no $with.${setter}`);
-}
-
-export function wrapFormalParametersElementsSetAccessorSignature(
-	data: T.FormalParametersElementsSetAccessorSignature,
-	tree: TreeHandle
-): T.FormalParametersElementsSetAccessorSignature.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FormalParametersElementsSetAccessorSignature as const,
-		$with: undefined as unknown as object,
-		item: O.objectFormalParametersElementsSetAccessorSignature$item,
-		trailingComma: O.objectFormalParametersElementsSetAccessorSignature$trailingComma,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFormalParametersElementsSetAccessorSignature$with,
+		[WITH]: wrapSetterParameters$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		item: O.objectFormalParametersElementsSetAccessorSignature$with$item,
-		trailingComma: O.objectFormalParametersElementsSetAccessorSignature$with$trailingComma,
+		parameter: O.objectSetterParameters$with$parameter,
+		trailingComma: O.objectSetterParameters$with$trailingComma,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FormalParametersElementsSetAccessorSignature.Parsed;
+	return node as unknown as T.SetterParameters.Parsed;
 }
-function wrapFormalParametersElementsSetAccessorSignature$with(
-	node: Held,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
+function wrapSetterParameters$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FormalParametersElementsSetAccessorSignature;
+	const data = node[INPUT] as T.SetterParameters;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'item':
-			return applySetter(args, (v: NonNullable<T.FormalParametersElementsSetAccessorSignature['_item']>) =>
+		case 'parameter':
+			return applySetter(args, (v: NonNullable<T.SetterParameters['_parameter']>) =>
 				rebuilt(node, handle, () =>
-					wrapFormalParametersElementsSetAccessorSignature(
-						{
-							...$edited(data),
-							_item: admitSlot(handle, TSKindId.FormalParametersElementsSetAccessorSignature, 'item', v)
-						},
+					wrapSetterParameters(
+						{ ...$edited(data), _parameter: admitSlot(handle, TSKindId.SetterParameters, 'parameter', v) },
 						tree
 					)
 				)
 			);
 		case 'trailingComma':
-			return applySetter(
-				args,
-				(v: NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']> | null) =>
-					rebuilt(node, handle, () =>
-						wrapFormalParametersElementsSetAccessorSignature(
-							{
-								...$edited(data),
-								_trailing_comma: admitSlot(
-									handle,
-									TSKindId.FormalParametersElementsSetAccessorSignature,
-									'trailingComma',
-									blankArmStored(v)
-								)
-							},
-							tree
-						)
+			return applySetter(args, (v: NonNullable<T.SetterParameters['_trailing_comma']> | null) =>
+				rebuilt(node, handle, () =>
+					wrapSetterParameters(
+						{
+							...$edited(data),
+							_trailing_comma: admitSlot(handle, TSKindId.SetterParameters, 'trailingComma', blankArmStored(v))
+						},
+						tree
 					)
+				)
 			);
 	}
-	throw new Error(`_formal_parameters_elements_set_accessor_signature has no $with.${setter}`);
+	throw new Error(`setter_parameters has no $with.${setter}`);
 }
 
 export function wrapSetterParameter(data: T.SetterParameter, tree: TreeHandle): T.SetterParameter.Parsed {
@@ -17049,7 +16981,7 @@ export function wrapMethodDefinitionSetter(
 		static: O.objectMethodDefinitionSetter$static,
 		override: O.objectMethodDefinitionSetter$override,
 		name: O.objectMethodDefinitionSetter$name,
-		parameters: O.objectMethodDefinitionSetter$parameters,
+		parameter: O.objectMethodDefinitionSetter$parameter,
 		body: O.objectMethodDefinitionSetter$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -17072,7 +17004,7 @@ export function wrapMethodDefinitionSetter(
 		static: O.objectMethodDefinitionSetter$with$static,
 		override: O.objectMethodDefinitionSetter$with$override,
 		name: O.objectMethodDefinitionSetter$with$name,
-		parameters: O.objectMethodDefinitionSetter$with$parameters,
+		parameter: O.objectMethodDefinitionSetter$with$parameter,
 		body: O.objectMethodDefinitionSetter$with$body,
 		[RECEIVER]: node
 	};
@@ -17123,35 +17055,29 @@ function wrapMethodDefinitionSetter$with(node: Held, setter: string, args: reado
 					)
 				)
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.MethodDefinitionSetter['_parameters']>) =>
+					applySetter(args, (v: NonNullable<T.MethodDefinitionSetter['_parameter']>) =>
 						rebuilt(node, handle, () =>
 							wrapMethodDefinitionSetter(
-								{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.MethodDefinitionSetter, 'parameters', v) },
+								{ ...$edited(data), _parameter: admitSlot(handle, TSKindId.MethodDefinitionSetter, 'parameter', v) },
 								tree
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => RAW.buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.MethodDefinitionSetter['_body']>) =>
@@ -17166,9 +17092,9 @@ function wrapMethodDefinitionSetter$with(node: Held, setter: string, args: reado
 	throw new Error(`method_definition_setter has no $with.${setter}`);
 }
 
-function wrapMethodDefinitionSetter$parameters$native(this: object) {
+function wrapMethodDefinitionSetter$parameter$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FormalParametersSetAccessorSignature>(this, '_parameters', tree);
+	return hydrateSlot<T.SetterParameters>(this, '_parameter', tree);
 }
 
 export function wrapMethodSignaturePlain(
@@ -17533,7 +17459,7 @@ export function wrapMethodSignatureSetter(
 		static: O.objectMethodSignatureSetter$static,
 		override: O.objectMethodSignatureSetter$override,
 		name: O.objectMethodSignatureSetter$name,
-		parameters: O.objectMethodSignatureSetter$parameters,
+		parameter: O.objectMethodSignatureSetter$parameter,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -17555,7 +17481,7 @@ export function wrapMethodSignatureSetter(
 		static: O.objectMethodSignatureSetter$with$static,
 		override: O.objectMethodSignatureSetter$with$override,
 		name: O.objectMethodSignatureSetter$with$name,
-		parameters: O.objectMethodSignatureSetter$with$parameters,
+		parameter: O.objectMethodSignatureSetter$with$parameter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -17605,43 +17531,37 @@ function wrapMethodSignatureSetter$with(node: Held, setter: string, args: readon
 					)
 				)
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.MethodSignatureSetter['_parameters']>) =>
+					applySetter(args, (v: NonNullable<T.MethodSignatureSetter['_parameter']>) =>
 						rebuilt(node, handle, () =>
 							wrapMethodSignatureSetter(
-								{ ...$edited(data), _parameters: admitSlot(handle, TSKindId.MethodSignatureSetter, 'parameters', v) },
+								{ ...$edited(data), _parameter: admitSlot(handle, TSKindId.MethodSignatureSetter, 'parameter', v) },
 								tree
 							)
 						)
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => RAW.buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`method_signature_setter has no $with.${setter}`);
 }
 
-function wrapMethodSignatureSetter$parameters$native(this: object) {
+function wrapMethodSignatureSetter$parameter$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FormalParametersSetAccessorSignature>(this, '_parameters', tree);
+	return hydrateSlot<T.SetterParameters>(this, '_parameter', tree);
 }
 
 export function wrapAbstractMethodSignaturePlain(
@@ -17977,7 +17897,7 @@ export function wrapAbstractMethodSignatureSetter(
 		accessibilityModifier: O.objectAbstractMethodSignatureSetter$accessibilityModifier,
 		override: O.objectAbstractMethodSignatureSetter$override,
 		name: O.objectAbstractMethodSignatureSetter$name,
-		parameters: O.objectAbstractMethodSignatureSetter$parameters,
+		parameter: O.objectAbstractMethodSignatureSetter$parameter,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -17998,7 +17918,7 @@ export function wrapAbstractMethodSignatureSetter(
 		accessibilityModifier: O.objectAbstractMethodSignatureSetter$with$accessibilityModifier,
 		override: O.objectAbstractMethodSignatureSetter$with$override,
 		name: O.objectAbstractMethodSignatureSetter$with$name,
-		parameters: O.objectAbstractMethodSignatureSetter$with$parameters,
+		parameter: O.objectAbstractMethodSignatureSetter$with$parameter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -18044,23 +17964,23 @@ function wrapAbstractMethodSignatureSetter$with(node: Held, setter: string, args
 					)
 				)
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.AbstractMethodSignatureSetter['_parameters']>) =>
+					applySetter(args, (v: NonNullable<T.AbstractMethodSignatureSetter['_parameter']>) =>
 						rebuilt(node, handle, () =>
 							wrapAbstractMethodSignatureSetter(
 								{
 									...$edited(data),
-									_parameters: admitSlot(handle, TSKindId.AbstractMethodSignatureSetter, 'parameters', v)
+									_parameter: admitSlot(handle, TSKindId.AbstractMethodSignatureSetter, 'parameter', v)
 								},
 								tree
 							)
@@ -18068,22 +17988,16 @@ function wrapAbstractMethodSignatureSetter$with(node: Held, setter: string, args
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => RAW.buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`abstract_method_signature_setter has no $with.${setter}`);
 }
 
-function wrapAbstractMethodSignatureSetter$parameters$native(this: object) {
+function wrapAbstractMethodSignatureSetter$parameter$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.FormalParametersSetAccessorSignature>(this, '_parameters', tree);
+	return hydrateSlot<T.SetterParameters>(this, '_parameter', tree);
 }
 
 export function wrapPublicFieldDefinitionPlain(
@@ -28061,56 +27975,22 @@ function viewForInitializerUsingKind(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.ForInitializerUsingKind.Parsed;
 }
 
-function viewFormalParametersSetAccessorSignature$elements(this: RecordHandle) {
-	return viewSlot<T.FormalParametersElementsSetAccessorSignature>(this, 2, 1, 1, 2);
-}
-function viewFormalParametersSetAccessorSignature(
-	data: RecordPosition,
-	tree: TreeHandle
-): T.FormalParametersSetAccessorSignature.Parsed {
-	const node = {
-		$type: TSKindId.FormalParametersSetAccessorSignature as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		elements: viewFormalParametersSetAccessorSignature$elements,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { elements: $with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FormalParametersSetAccessorSignature.Parsed;
-}
-
-function viewFormalParametersElementsSetAccessorSignature$item(this: RecordHandle) {
+function viewSetterParameters$parameter(this: RecordHandle) {
 	return viewSlot<T.SetterParameter>(this, 2, 1, 1, 2);
 }
-function viewFormalParametersElementsSetAccessorSignature$trailingComma(this: RecordHandle) {
+function viewSetterParameters$trailingComma(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 3, 1, 18, 3));
 }
-function viewFormalParametersElementsSetAccessorSignature(
-	data: RecordPosition,
-	tree: TreeHandle
-): T.FormalParametersElementsSetAccessorSignature.Parsed {
+function viewSetterParameters(data: RecordPosition, tree: TreeHandle): T.SetterParameters.Parsed {
 	const node = {
-		$type: TSKindId.FormalParametersElementsSetAccessorSignature as const,
+		$type: TSKindId.SetterParameters as const,
 		$tree: tree,
 		$at: data.$at,
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		item: viewFormalParametersElementsSetAccessorSignature$item,
-		trailingComma: viewFormalParametersElementsSetAccessorSignature$trailingComma,
+		parameter: viewSetterParameters$parameter,
+		trailingComma: viewSetterParameters$trailingComma,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28122,9 +28002,9 @@ function viewFormalParametersElementsSetAccessorSignature(
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { item: $with$item, trailingComma: $with$trailingComma, [RECEIVER]: node };
+	node.$with = { parameter: $with$parameter, trailingComma: $with$trailingComma, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FormalParametersElementsSetAccessorSignature.Parsed;
+	return node as unknown as T.SetterParameters.Parsed;
 }
 
 function viewSetterParameter$decorators(this: RecordHandle) {
@@ -28397,12 +28277,12 @@ function viewMethodDefinitionSetter$name(this: RecordHandle) {
 		4
 	);
 }
-function viewMethodDefinitionSetter$parameters(this: RecordHandle) {
+function viewMethodDefinitionSetter$parameter(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.FormalParametersSetAccessorSignature>(this, 5, 1, 1, 5),
+		viewSlot<T.SetterParameters>(this, 5, 1, 1, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.FormalParametersElementsSetAccessorSignature>(this, 2, 1, 1, 2);
+				return viewSlot<T.SetterParameter>(this, 2, 1, 1, 2);
 			}
 		],
 		false
@@ -28411,8 +28291,8 @@ function viewMethodDefinitionSetter$parameters(this: RecordHandle) {
 function viewMethodDefinitionSetter$body(this: RecordHandle) {
 	return viewSlot<T.StatementBlock>(this, 6, 1, 1, 6);
 }
-function viewMethodDefinitionSetter$parameters$native(this: RecordHandle) {
-	return viewSlot<T.FormalParametersSetAccessorSignature>(this, 5, 1, 1, 5);
+function viewMethodDefinitionSetter$parameter$native(this: RecordHandle) {
+	return viewSlot<T.SetterParameters>(this, 5, 1, 1, 5);
 }
 function viewMethodDefinitionSetter(data: RecordPosition, tree: TreeHandle): T.MethodDefinitionSetter.Parsed {
 	const node = {
@@ -28426,7 +28306,7 @@ function viewMethodDefinitionSetter(data: RecordPosition, tree: TreeHandle): T.M
 		static: viewMethodDefinitionSetter$static,
 		override: viewMethodDefinitionSetter$override,
 		name: viewMethodDefinitionSetter$name,
-		parameters: viewMethodDefinitionSetter$parameters,
+		parameter: viewMethodDefinitionSetter$parameter,
 		body: viewMethodDefinitionSetter$body,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -28444,7 +28324,7 @@ function viewMethodDefinitionSetter(data: RecordPosition, tree: TreeHandle): T.M
 		static: $with$static,
 		override: $with$override,
 		name: $with$name,
-		parameters: $with$parameters,
+		parameter: $with$parameter,
 		body: $with$body,
 		[RECEIVER]: node
 	};
@@ -28632,19 +28512,19 @@ function viewMethodSignatureSetter$name(this: RecordHandle) {
 		4
 	);
 }
-function viewMethodSignatureSetter$parameters(this: RecordHandle) {
+function viewMethodSignatureSetter$parameter(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.FormalParametersSetAccessorSignature>(this, 5, 1, 1, 5),
+		viewSlot<T.SetterParameters>(this, 5, 1, 1, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.FormalParametersElementsSetAccessorSignature>(this, 2, 1, 1, 2);
+				return viewSlot<T.SetterParameter>(this, 2, 1, 1, 2);
 			}
 		],
 		false
 	);
 }
-function viewMethodSignatureSetter$parameters$native(this: RecordHandle) {
-	return viewSlot<T.FormalParametersSetAccessorSignature>(this, 5, 1, 1, 5);
+function viewMethodSignatureSetter$parameter$native(this: RecordHandle) {
+	return viewSlot<T.SetterParameters>(this, 5, 1, 1, 5);
 }
 function viewMethodSignatureSetter(data: RecordPosition, tree: TreeHandle): T.MethodSignatureSetter.Parsed {
 	const node = {
@@ -28658,7 +28538,7 @@ function viewMethodSignatureSetter(data: RecordPosition, tree: TreeHandle): T.Me
 		static: viewMethodSignatureSetter$static,
 		override: viewMethodSignatureSetter$override,
 		name: viewMethodSignatureSetter$name,
-		parameters: viewMethodSignatureSetter$parameters,
+		parameter: viewMethodSignatureSetter$parameter,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28675,7 +28555,7 @@ function viewMethodSignatureSetter(data: RecordPosition, tree: TreeHandle): T.Me
 		static: $with$static,
 		override: $with$override,
 		name: $with$name,
-		parameters: $with$parameters,
+		parameter: $with$parameter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -28845,19 +28725,19 @@ function viewAbstractMethodSignatureSetter$name(this: RecordHandle) {
 		4
 	);
 }
-function viewAbstractMethodSignatureSetter$parameters(this: RecordHandle) {
+function viewAbstractMethodSignatureSetter$parameter(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.FormalParametersSetAccessorSignature>(this, 5, 1, 1, 5),
+		viewSlot<T.SetterParameters>(this, 5, 1, 1, 5),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.FormalParametersElementsSetAccessorSignature>(this, 2, 1, 1, 2);
+				return viewSlot<T.SetterParameter>(this, 2, 1, 1, 2);
 			}
 		],
 		false
 	);
 }
-function viewAbstractMethodSignatureSetter$parameters$native(this: RecordHandle) {
-	return viewSlot<T.FormalParametersSetAccessorSignature>(this, 5, 1, 1, 5);
+function viewAbstractMethodSignatureSetter$parameter$native(this: RecordHandle) {
+	return viewSlot<T.SetterParameters>(this, 5, 1, 1, 5);
 }
 function viewAbstractMethodSignatureSetter(
 	data: RecordPosition,
@@ -28873,7 +28753,7 @@ function viewAbstractMethodSignatureSetter(
 		accessibilityModifier: viewAbstractMethodSignatureSetter$accessibilityModifier,
 		override: viewAbstractMethodSignatureSetter$override,
 		name: viewAbstractMethodSignatureSetter$name,
-		parameters: viewAbstractMethodSignatureSetter$parameters,
+		parameter: viewAbstractMethodSignatureSetter$parameter,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -28889,7 +28769,7 @@ function viewAbstractMethodSignatureSetter(
 		accessibilityModifier: $with$accessibilityModifier,
 		override: $with$override,
 		name: $with$name,
-		parameters: $with$parameters,
+		parameter: $with$parameter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
@@ -29572,9 +29452,6 @@ function $with$initializer(this: Received<RecordPosition>, ...args: unknown[]): 
 function $with$integer(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.integer'), _wrap, 'integer', args);
 }
-function $with$item(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.item'), _wrap, 'item', args);
-}
 function $with$items(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.items'), _wrap, 'items', args);
 }
@@ -30049,10 +29926,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ForInitializerVarKind]: (d, t) => wrapForInitializerVarKind(d as unknown as T.ForInitializerVarKind, t),
 	[TSKindId.ForInitializerUsingKind]: (d, t) =>
 		wrapForInitializerUsingKind(d as unknown as T.ForInitializerUsingKind, t),
-	[TSKindId.FormalParametersSetAccessorSignature]: (d, t) =>
-		wrapFormalParametersSetAccessorSignature(d as unknown as T.FormalParametersSetAccessorSignature, t),
-	[TSKindId.FormalParametersElementsSetAccessorSignature]: (d, t) =>
-		wrapFormalParametersElementsSetAccessorSignature(d as unknown as T.FormalParametersElementsSetAccessorSignature, t),
+	[TSKindId.SetterParameters]: (d, t) => wrapSetterParameters(d as unknown as T.SetterParameters, t),
 	[TSKindId.SetterParameter]: (d, t) => wrapSetterParameter(d as unknown as T.SetterParameter, t),
 	[TSKindId.MethodDefinitionPlain]: (d, t) => wrapMethodDefinitionPlain(d as unknown as T.MethodDefinitionPlain, t),
 	[TSKindId.MethodDefinitionGetter]: (d, t) => wrapMethodDefinitionGetter(d as unknown as T.MethodDefinitionGetter, t),
@@ -30309,8 +30183,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ForInitializerLetConstKind]: viewForInitializerLetConstKind,
 	[TSKindId.ForInitializerVarKind]: viewForInitializerVarKind,
 	[TSKindId.ForInitializerUsingKind]: viewForInitializerUsingKind,
-	[TSKindId.FormalParametersSetAccessorSignature]: viewFormalParametersSetAccessorSignature,
-	[TSKindId.FormalParametersElementsSetAccessorSignature]: viewFormalParametersElementsSetAccessorSignature,
+	[TSKindId.SetterParameters]: viewSetterParameters,
 	[TSKindId.SetterParameter]: viewSetterParameter,
 	[TSKindId.MethodDefinitionPlain]: viewMethodDefinitionPlain,
 	[TSKindId.MethodDefinitionGetter]: viewMethodDefinitionGetter,
@@ -30899,10 +30772,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.MethodDefinitionSetter]: Object.freeze({
-		parameters(this: object) {
+		parameter(this: object) {
 			return isRecordPosition(this)
-				? viewMethodDefinitionSetter$parameters$native.call(this as unknown as RecordHandle)
-				: wrapMethodDefinitionSetter$parameters$native.call(this);
+				? viewMethodDefinitionSetter$parameter$native.call(this as unknown as RecordHandle)
+				: wrapMethodDefinitionSetter$parameter$native.call(this);
 		}
 	}),
 	[TSKindId.MethodSignaturePlain]: Object.freeze({
@@ -30918,10 +30791,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.MethodSignatureSetter]: Object.freeze({
-		parameters(this: object) {
+		parameter(this: object) {
 			return isRecordPosition(this)
-				? viewMethodSignatureSetter$parameters$native.call(this as unknown as RecordHandle)
-				: wrapMethodSignatureSetter$parameters$native.call(this);
+				? viewMethodSignatureSetter$parameter$native.call(this as unknown as RecordHandle)
+				: wrapMethodSignatureSetter$parameter$native.call(this);
 		}
 	}),
 	[TSKindId.AbstractMethodSignaturePlain]: Object.freeze({
@@ -30937,10 +30810,10 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.AbstractMethodSignatureSetter]: Object.freeze({
-		parameters(this: object) {
+		parameter(this: object) {
 			return isRecordPosition(this)
-				? viewAbstractMethodSignatureSetter$parameters$native.call(this as unknown as RecordHandle)
-				: wrapAbstractMethodSignatureSetter$parameters$native.call(this);
+				? viewAbstractMethodSignatureSetter$parameter$native.call(this as unknown as RecordHandle)
+				: wrapAbstractMethodSignatureSetter$parameter$native.call(this);
 		}
 	}),
 	[TSKindId.PublicFieldDefinitionPlain]: Object.freeze({

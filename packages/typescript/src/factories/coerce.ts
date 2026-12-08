@@ -391,7 +391,7 @@ const _KIND_ID_STORED: ReadonlySet<number> = new Set([
 	92, 93, 94, 95, 96, 97, 98, 102, 103, 104, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123,
 	124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160,
 	161, 162, 163, 164, 165, 166, 168, 170, 171, 172, 173, 174, 179, 181, 182, 183, 184, 185, 186, 187, 188, 196, 226,
-	254, 278, 279, 280, 281, 282, 325, 326, 363, 366, 407, 408, 416, 443, 444, 452, 515
+	254, 278, 279, 280, 281, 282, 325, 326, 363, 366, 407, 408, 416, 443, 444, 452, 514
 ]);
 const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	namespace_export: new Set([1, 427, 428]),
@@ -450,7 +450,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		420, 424, 425, 426, 427, 428, 429, 430, 443, 444
 	]),
 	decorator: new Set([1, 285, 286, 303]),
-	formal_parameters: new Set([327, 328, 386, 485]),
+	formal_parameters: new Set([327, 328, 386, 484]),
 	class_static_block: new Set([210]),
 	rest_pattern: new Set([
 		1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 236, 237, 238, 241, 242, 244, 247, 249, 251,
@@ -479,39 +479,39 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	omitting_type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	adding_type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	opting_type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	type_annotation: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	asserts: new Set([1, 278, 351]),
 	asserts_annotation: new Set([1, 278, 336, 351]),
 	optional_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	rest_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	template_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	type_predicate_annotation: new Set([351]),
 	type_query_call_expression: new Set([283]),
@@ -519,7 +519,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	index_type_query: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	literal_type: new Set([
 		109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 280, 281, 282, 403, 427, 428
@@ -527,43 +527,43 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	flow_maybe_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	parenthesized_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	type_arguments: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 390, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 390, 392, 403, 427, 428, 514
 	]),
 	type_parameters: new Set([1, 372, 391]),
 	default_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	constraint: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	array_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	tuple_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	readonly_type: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	export_specifiers: new Set([1, 193, 427, 428]),
 	import_specifiers: new Set([417, 418]),
@@ -581,13 +581,13 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	types: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	type_parameters_elements: new Set([1, 372]),
 	tuple_type_members: new Set([
 		1, 39, 40, 41, 42, 43, 45, 68, 78, 109, 124, 125, 126, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150,
 		278, 280, 281, 282, 318, 334, 335, 339, 340, 341, 342, 344, 347, 348, 349, 350, 353, 354, 355, 356, 357, 358, 359,
-		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 515
+		361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 392, 403, 427, 428, 514
 	]),
 	import_clause_group: new Set([1, 200, 201, 384, 417, 418]),
 	ambient_declaration_global: new Set([210]),
@@ -595,11 +595,11 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 	object_type_content: new Set([
 		1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 236, 237, 241, 244, 247, 249, 251, 256, 257,
 		258, 259, 261, 263, 267, 269, 271, 273, 275, 278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 369, 370, 375, 405,
-		406, 412, 413, 415, 419, 420, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 443, 444, 467, 468, 469
+		406, 412, 413, 415, 419, 420, 422, 423, 424, 425, 426, 427, 428, 429, 430, 434, 435, 443, 444, 466, 467, 468
 	]),
 	literal_type_negative_number: new Set([139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150]),
-	class_body_member_method_sig: new Set([467, 468, 469]),
-	class_body_member_declaration: new Set([412, 413, 467, 468, 469, 470, 471, 472, 473, 474]),
+	class_body_member_method_sig: new Set([466, 467, 468]),
+	class_body_member_declaration: new Set([412, 413, 466, 467, 468, 469, 470, 471, 472, 473]),
 	yield_expression_delegate: new Set([
 		1, 109, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 236, 237, 241, 244, 247, 249, 251, 256, 257,
 		258, 259, 261, 263, 267, 269, 271, 273, 275, 278, 279, 280, 281, 282, 299, 304, 305, 306, 307, 405, 406, 415, 419,
@@ -626,8 +626,7 @@ const _BARE_ACCEPTS: Record<string, ReadonlySet<number> | undefined> = {
 		420, 424, 425, 426, 427, 428, 429, 430, 443, 444
 	]),
 	for_declaration_var_kind: new Set([1, 238, 242, 401]),
-	_formal_parameters_set_accessor_signature: new Set([454, 455]),
-	_formal_parameters_elements_set_accessor_signature: new Set([455]),
+	setter_parameters: new Set([454]),
 	formal_parameters_elements_receiver_group: new Set([327, 328, 386])
 };
 const _ENUMS_OF_MEMBER: Record<number, readonly string[] | undefined> = {
@@ -891,8 +890,7 @@ const _wrapKindIds: { readonly [kind: string]: number } = {
 	export_statement_default_declaration_default_kw_value: TSKindId.ExportStatementDefaultDeclarationDefaultKwValue,
 	for_declaration_var_kind: TSKindId.ForDeclarationVarKind,
 	for_initializer_var_kind: TSKindId.ForInitializerVarKind,
-	_formal_parameters_set_accessor_signature: TSKindId.FormalParametersSetAccessorSignature,
-	_formal_parameters_elements_set_accessor_signature: TSKindId.FormalParametersElementsSetAccessorSignature,
+	setter_parameters: TSKindId.SetterParameters,
 	formal_parameters_elements_receiver_group: TSKindId.FormalParametersElementsReceiverGroup
 };
 
@@ -951,8 +949,7 @@ const _wrapElementKinds: { readonly [kind: string]: string } = {
 	export_statement_default_declaration_default_kw_value: 'expression',
 	for_declaration_var_kind: 'for_binding',
 	for_initializer_var_kind: 'variable_declarator',
-	_formal_parameters_set_accessor_signature: '_formal_parameters_elements_set_accessor_signature',
-	_formal_parameters_elements_set_accessor_signature: 'setter_parameter',
+	setter_parameters: 'setter_parameter',
 	formal_parameters_elements_receiver_group: 'formal_parameters_elements'
 };
 
@@ -1023,8 +1020,7 @@ const _wrapDirectKinds: ReadonlySet<string> = new Set([
 	'export_statement_default_declaration_default_kw',
 	'export_statement_default_declaration_default_kw_value',
 	'for_declaration_var_kind',
-	'_formal_parameters_set_accessor_signature',
-	'_formal_parameters_elements_set_accessor_signature',
+	'setter_parameters',
 	'formal_parameters_elements_receiver_group'
 ]);
 
@@ -1243,14 +1239,8 @@ function _wrapWithChildren(kind: string, children: readonly unknown[]): unknown 
 			return F.buildForDeclarationVarKind(children[0] as Parameters<typeof F.buildForDeclarationVarKind>[0]);
 		case 'for_initializer_var_kind':
 			return (coerceToForInitializerVarKind as (...args: unknown[]) => unknown)(...children);
-		case '_formal_parameters_set_accessor_signature':
-			return F.buildFormalParametersSetAccessorSignature(
-				children[0] as Parameters<typeof F.buildFormalParametersSetAccessorSignature>[0]
-			);
-		case '_formal_parameters_elements_set_accessor_signature':
-			return F.buildFormalParametersElementsSetAccessorSignature(
-				children[0] as Parameters<typeof F.buildFormalParametersElementsSetAccessorSignature>[0]
-			);
+		case 'setter_parameters':
+			return F.buildSetterParameters(children[0] as Parameters<typeof F.buildSetterParameters>[0]);
 		case 'formal_parameters_elements_receiver_group':
 			return F.buildFormalParametersElementsReceiverGroup(
 				children[0] as Parameters<typeof F.buildFormalParametersElementsReceiverGroup>[0]
@@ -11230,96 +11220,40 @@ export function coerceToForInitializerUsingKind(
 	});
 }
 
-export function resolveFormalParametersSetAccessorSignature_elements(
-	value: T.FormalParametersSetAccessorSignature.LooseConfig['elements']
-): Admit<T.FormalParametersSetAccessorSignature['_elements']> {
-	return _resolveOneBranch<T.FormalParametersElementsSetAccessorSignature>(
-		value,
-		'_formal_parameters_elements_set_accessor_signature'
-	);
-}
-
-export function coerceToFormalParametersSetAccessorSignature<
-	const I extends T.FormalParametersSetAccessorSignature.Loose
->(
-	input: I & RefuseUndeclared<I, T.FormalParametersSetAccessorSignature.Loose>,
-	...options: [options?: T.FormalParametersElementsSetAccessorSignature.Options]
-): ReturnType<typeof F.buildFormalParametersSetAccessorSignature>;
-export function coerceToFormalParametersSetAccessorSignature(
-	input: T.FormalParametersSetAccessorSignature.Loose,
-	...options: [options?: T.FormalParametersElementsSetAccessorSignature.Options]
-): ReturnType<typeof F.buildFormalParametersSetAccessorSignature> {
-	if (isNodeOfKind(input, TSKindId.FormalParametersSetAccessorSignature) && options[0] !== undefined)
-		throw new TypeError(
-			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
-	if (isNodeOfKind(input, TSKindId.FormalParametersSetAccessorSignature))
-		return input as unknown as ReturnType<typeof F.buildFormalParametersSetAccessorSignature>;
-	if (
-		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'elements', TSKindId.FormalParametersSetAccessorSignature)
-	)
-		currentHandle()?.admit?.(TSKindId.FormalParametersSetAccessorSignature, [input], undefined, true);
-	const _child = configFieldOr(input, 'elements', () => input, TSKindId.FormalParametersSetAccessorSignature);
-	if (
-		_child !== undefined &&
-		isNodeOfKind(_child, TSKindId.FormalParametersElementsSetAccessorSignature) &&
-		options[0] !== undefined
-	)
-		throw new TypeError(
-			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
-	return F.buildFormalParametersSetAccessorSignature(
-		_resolveByKind('_formal_parameters_elements_set_accessor_signature', _child as _LooseFieldInput, options[0])
-	);
-}
-
-export function resolveFormalParametersElementsSetAccessorSignature_item(
-	value: T.FormalParametersElementsSetAccessorSignature.LooseConfig['item']
-): Admit<T.FormalParametersElementsSetAccessorSignature['_item']> {
+export function resolveSetterParameters_parameter(
+	value: T.SetterParameters.LooseConfig['parameter']
+): Admit<T.SetterParameters['_parameter']> {
 	return _resolveOneBranch<T.SetterParameter>(value, 'setter_parameter');
 }
 
-export function coerceToFormalParametersElementsSetAccessorSignature<
-	const I extends T.FormalParametersElementsSetAccessorSignature.Loose
->(
-	input: I & RefuseUndeclared<I, T.FormalParametersElementsSetAccessorSignature.Loose>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature>;
-export function coerceToFormalParametersElementsSetAccessorSignature(
-	input: T.FormalParametersElementsSetAccessorSignature.Loose,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature> {
-	if (
-		_isConfigBag(input) &&
-		isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature, _K90)
-	) {
+export function coerceToSetterParameters<const I extends T.SetterParameters.Loose>(
+	input: I & RefuseUndeclared<I, T.SetterParameters.Loose>,
+	options?: T.SetterParameters.Options
+): ReturnType<typeof F.buildSetterParameters>;
+export function coerceToSetterParameters(
+	input: T.SetterParameters.Loose,
+	options?: T.SetterParameters.Options
+): ReturnType<typeof F.buildSetterParameters> {
+	if (_isConfigBag(input) && isWrapperConfig(input, 'parameter', TSKindId.SetterParameters, _K90)) {
 		const _own0 = (input as Record<string, unknown>)['trailingComma'];
 		const _held0 = (options as Record<string, unknown> | undefined)?.['trailingComma'];
 		if (_own0 !== undefined && _held0 !== undefined)
-			throw new TypeError(
-				'_formal_parameters_elements_set_accessor_signature: trailingComma given twice, in the options and in the config'
-			);
+			throw new TypeError('setter_parameters: trailingComma given twice, in the options and in the config');
 		if (_own0 !== undefined) {
 			const _merged: Record<string, unknown> = {};
 			_merged['trailingComma'] = _own0;
 			options = _merged as typeof options;
 		}
 	}
-	if (isNodeOfKind(input, TSKindId.FormalParametersElementsSetAccessorSignature) && options !== undefined)
-		throw new TypeError(
-			'FormalParametersElementsSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
-	if (isNodeOfKind(input, TSKindId.FormalParametersElementsSetAccessorSignature))
-		return input as unknown as ReturnType<typeof F.buildFormalParametersElementsSetAccessorSignature>;
-	if (
-		currentHandle()?.admit !== undefined &&
-		isWrapperConfig(input, 'item', TSKindId.FormalParametersElementsSetAccessorSignature, _K90)
-	)
-		currentHandle()?.admit?.(TSKindId.FormalParametersElementsSetAccessorSignature, [input], undefined, true);
-	return F.buildFormalParametersElementsSetAccessorSignature(
+	if (isNodeOfKind(input, TSKindId.SetterParameters) && options !== undefined)
+		throw new TypeError('SetterParameters: a built node carries its own options; pass them when the node is built');
+	if (isNodeOfKind(input, TSKindId.SetterParameters))
+		return input as unknown as ReturnType<typeof F.buildSetterParameters>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'parameter', TSKindId.SetterParameters, _K90))
+		currentHandle()?.admit?.(TSKindId.SetterParameters, [input], undefined, true);
+	return F.buildSetterParameters(
 		_resolveOneBranch<T.SetterParameter>(
-			configFieldOr(input, 'item', () => input, TSKindId.FormalParametersElementsSetAccessorSignature, _K90),
+			configFieldOr(input, 'parameter', () => input, TSKindId.SetterParameters, _K90),
 			'setter_parameter'
 		),
 		options
@@ -11644,13 +11578,13 @@ export function resolveMethodDefinitionSetter_name(
 	);
 }
 
-export function resolveMethodDefinitionSetter_parameters(
-	value: T.MethodDefinitionSetter.LooseConfig['parameters']
-): T.MethodDefinitionSetter.Config['parameters'] {
-	return _resolveOneBranch<T.FormalParametersSetAccessorSignature>(
+export function resolveMethodDefinitionSetter_parameter(
+	value: T.MethodDefinitionSetter.LooseConfig['parameter']
+): T.MethodDefinitionSetter.Config['parameter'] {
+	return _resolveOneBranch<T.SetterParameters>(
 		value,
-		'_formal_parameters_set_accessor_signature'
-	) as unknown as T.MethodDefinitionSetter.Config['parameters'];
+		'setter_parameters'
+	) as unknown as T.MethodDefinitionSetter.Config['parameter'];
 }
 
 export function resolveMethodDefinitionSetter_body(
@@ -11673,7 +11607,7 @@ export function coerceToMethodDefinitionSetter(
 		static: resolveMethodDefinitionSetter_static(input.static),
 		override: resolveMethodDefinitionSetter_override(input.override),
 		name: resolveMethodDefinitionSetter_name(input.name),
-		parameters: resolveMethodDefinitionSetter_parameters(input.parameters),
+		parameter: resolveMethodDefinitionSetter_parameter(input.parameter),
 		body: resolveMethodDefinitionSetter_body(input.body) ?? F.buildStatementBlock()
 	});
 }
@@ -11907,13 +11841,13 @@ export function resolveMethodSignatureSetter_name(
 	);
 }
 
-export function resolveMethodSignatureSetter_parameters(
-	value: T.MethodSignatureSetter.LooseConfig['parameters']
-): T.MethodSignatureSetter.Config['parameters'] {
-	return _resolveOneBranch<T.FormalParametersSetAccessorSignature>(
+export function resolveMethodSignatureSetter_parameter(
+	value: T.MethodSignatureSetter.LooseConfig['parameter']
+): T.MethodSignatureSetter.Config['parameter'] {
+	return _resolveOneBranch<T.SetterParameters>(
 		value,
-		'_formal_parameters_set_accessor_signature'
-	) as unknown as T.MethodSignatureSetter.Config['parameters'];
+		'setter_parameters'
+	) as unknown as T.MethodSignatureSetter.Config['parameter'];
 }
 
 export function coerceToMethodSignatureSetter<const I extends T.MethodSignatureSetter.Loose>(
@@ -11930,7 +11864,7 @@ export function coerceToMethodSignatureSetter(
 		static: resolveMethodSignatureSetter_static(input.static),
 		override: resolveMethodSignatureSetter_override(input.override),
 		name: resolveMethodSignatureSetter_name(input.name),
-		parameters: resolveMethodSignatureSetter_parameters(input.parameters)
+		parameter: resolveMethodSignatureSetter_parameter(input.parameter)
 	});
 }
 
@@ -12129,13 +12063,13 @@ export function resolveAbstractMethodSignatureSetter_name(
 	);
 }
 
-export function resolveAbstractMethodSignatureSetter_parameters(
-	value: T.AbstractMethodSignatureSetter.LooseConfig['parameters']
-): T.AbstractMethodSignatureSetter.Config['parameters'] {
-	return _resolveOneBranch<T.FormalParametersSetAccessorSignature>(
+export function resolveAbstractMethodSignatureSetter_parameter(
+	value: T.AbstractMethodSignatureSetter.LooseConfig['parameter']
+): T.AbstractMethodSignatureSetter.Config['parameter'] {
+	return _resolveOneBranch<T.SetterParameters>(
 		value,
-		'_formal_parameters_set_accessor_signature'
-	) as unknown as T.AbstractMethodSignatureSetter.Config['parameters'];
+		'setter_parameters'
+	) as unknown as T.AbstractMethodSignatureSetter.Config['parameter'];
 }
 
 export function coerceToAbstractMethodSignatureSetter<const I extends T.AbstractMethodSignatureSetter.Loose>(
@@ -12151,7 +12085,7 @@ export function coerceToAbstractMethodSignatureSetter(
 		accessibilityModifier: resolveAbstractMethodSignatureSetter_accessibilityModifier(input.accessibilityModifier),
 		override: resolveAbstractMethodSignatureSetter_override(input.override),
 		name: resolveAbstractMethodSignatureSetter_name(input.name),
-		parameters: resolveAbstractMethodSignatureSetter_parameters(input.parameters)
+		parameter: resolveAbstractMethodSignatureSetter_parameter(input.parameter)
 	});
 }
 
@@ -12958,8 +12892,7 @@ export interface _FromMap {
 	readonly for_initializer_let_const_kind: typeof coerceToForInitializerLetConstKind;
 	readonly for_initializer_var_kind: typeof coerceToForInitializerVarKind;
 	readonly for_initializer_using_kind: typeof coerceToForInitializerUsingKind;
-	readonly _formal_parameters_set_accessor_signature: typeof coerceToFormalParametersSetAccessorSignature;
-	readonly _formal_parameters_elements_set_accessor_signature: typeof coerceToFormalParametersElementsSetAccessorSignature;
+	readonly setter_parameters: typeof coerceToSetterParameters;
 	readonly setter_parameter: typeof coerceToSetterParameter;
 	readonly method_definition_plain: typeof coerceToMethodDefinitionPlain;
 	readonly method_definition_getter: typeof coerceToMethodDefinitionGetter;
@@ -13232,8 +13165,7 @@ export const _fromMap: _FromMap = {
 	for_initializer_let_const_kind: coerceToForInitializerLetConstKind,
 	for_initializer_var_kind: coerceToForInitializerVarKind,
 	for_initializer_using_kind: coerceToForInitializerUsingKind,
-	_formal_parameters_set_accessor_signature: coerceToFormalParametersSetAccessorSignature,
-	_formal_parameters_elements_set_accessor_signature: coerceToFormalParametersElementsSetAccessorSignature,
+	setter_parameters: coerceToSetterParameters,
 	setter_parameter: coerceToSetterParameter,
 	method_definition_plain: coerceToMethodDefinitionPlain,
 	method_definition_getter: coerceToMethodDefinitionGetter,
@@ -13314,10 +13246,7 @@ const _fromOptionedRows: { readonly [kind: string]: (rest: unknown, options: obj
 	for_declaration_let_const_kind: (rest, options) =>
 		coerceToForDeclarationLetConstKind(rest as never, options as never),
 	for_declaration_using_kind: (rest, options) => coerceToForDeclarationUsingKind(rest as never, options as never),
-	_formal_parameters_set_accessor_signature: (rest, options) =>
-		coerceToFormalParametersSetAccessorSignature(rest as never, options as never),
-	_formal_parameters_elements_set_accessor_signature: (rest, options) =>
-		coerceToFormalParametersElementsSetAccessorSignature(rest as never, options as never)
+	setter_parameters: (rest, options) => coerceToSetterParameters(rest as never, options as never)
 };
 export const _fromOptioned: { readonly [kind: string]: ((rest: unknown, options: object) => unknown) | undefined } =
 	Object.assign(Object.create(null), _fromOptionedRows);
@@ -13549,8 +13478,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		for_initializer_let_const_kind: ['kind', 'declarators'],
 		for_initializer_var_kind: ['declarators'],
 		for_initializer_using_kind: ['async', 'declarators'],
-		_formal_parameters_set_accessor_signature: ['elements'],
-		_formal_parameters_elements_set_accessor_signature: ['item', 'trailingComma'],
+		setter_parameters: ['parameter', 'trailingComma'],
 		setter_parameter: ['decorators', 'accessibilityModifier', 'override', 'readonly', 'pattern', 'type'],
 		method_definition_plain: [
 			'accessibilityModifier',
@@ -13567,7 +13495,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 			'body'
 		],
 		method_definition_getter: ['accessibilityModifier', 'static', 'override', 'name', 'type', 'body'],
-		method_definition_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameters', 'body'],
+		method_definition_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameter', 'body'],
 		method_signature_plain: [
 			'accessibilityModifier',
 			'static',
@@ -13582,7 +13510,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 			'returnType'
 		],
 		method_signature_getter: ['accessibilityModifier', 'static', 'override', 'name', 'type'],
-		method_signature_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameters'],
+		method_signature_setter: ['accessibilityModifier', 'static', 'override', 'name', 'parameter'],
 		abstract_method_signature_plain: [
 			'accessibilityModifier',
 			'override',
@@ -13594,7 +13522,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 			'returnType'
 		],
 		abstract_method_signature_getter: ['accessibilityModifier', 'override', 'name', 'type'],
-		abstract_method_signature_setter: ['accessibilityModifier', 'override', 'name', 'parameters'],
+		abstract_method_signature_setter: ['accessibilityModifier', 'override', 'name', 'parameter'],
 		public_field_definition_plain: [
 			'decorators',
 			'declare',

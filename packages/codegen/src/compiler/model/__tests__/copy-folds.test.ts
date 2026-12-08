@@ -4,6 +4,10 @@ import { emitReadyModel } from '../../../__tests__/helpers/emit-ready-model.ts';
 import { AbstractAssembledCompound, isNodeRef, storageKindOfRef, storageNodeOf } from '../node-map.ts';
 import type { NodeMap } from '../../types.ts';
 import { bareAcceptClosure } from '../../../emitters/from.ts';
+import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
+import { assemblePredicted } from '../../../__tests__/helpers/linked.ts';
+import { hydrateSlotRefs } from '../../assemble.ts';
+import { copyFoldDiagnostics, stampCopyFolds } from '../copy-folds.ts';
 
 function slotKinds(nodeMap: NodeMap, kind: string, slot: string): string[] {
 	const node = storageNodeOf(nodeMap.nodes.get(kind));
@@ -37,22 +41,30 @@ describe('a copy shown under its source name', () => {
 		FULL_PIPELINE_TIMEOUT
 	);
 
+	it.each([
+		['admits a kind its source slot does not', "replace(copy($.pair), 'left:', choice($.word, $.num))", 'left admits num, which the source slot does not'],
+		['requires a slot its source holds as optional', "replace(copy($.pair), '2', field('right', $.word))", 'its layout is not the source layout: right is required where the source has it optional'],
+		['holds a slot its source does not', "replace(copy($.pair), '3', seq(')', field('extra', $.num)))", 'its slots are not the source slots: it has left, right, extra where the source has left, right']
+	])('stays its own kind when it %s, with the reason', async (_label, shown, refused) => {
+		const upstream = {
+			extras: '/\\s/',
+			rules: "source: ($) => repeat(choice($.holder, $.other)), holder: ($) => seq('h', $.pair), pair: ($) => seq('(', field('left', choice($.word, $.other)), optional(field('right', $.word)), ')'), num: () => /[0-9]+/, other: ($) => seq('o', $.pair, $.num)"
+		};
+		const { nodeMap } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { holder: ($) => seq('h', field('pair', ${shown})) }`));
+		hydrateSlotRefs(nodeMap);
+		stampCopyFolds(nodeMap);
+		expect(nodeMap.copyFolds?.get('_pair_holder')).toEqual({ copy: '_pair_holder', source: 'pair', refused });
+		expect(nodeMap.nodes.has('_pair_holder')).toBe(true);
+		expect(copyFoldDiagnostics(nodeMap, 'demo').map(({ code, ownerKind }) => [code, ownerKind])).toEqual([['shown-copy-not-narrowing', '_pair_holder']]);
+	});
+
 	it(
-		'stays its own kind when it does not narrow its source, with the reason',
+		'is no fold when it is given a name of its own',
 		async () => {
 			const { nodeMap } = await emitReadyModel('typescript');
-			expect(nodeMap.copyFolds?.get('_formal_parameters_elements_set_accessor_signature')).toEqual({
-				copy: '_formal_parameters_elements_set_accessor_signature',
-				source: 'formal_parameters_elements',
-				refused: 'its slots are not the source slots: it has item, trailing_comma where the source has item'
-			});
-			expect(nodeMap.copyFolds?.get('_formal_parameters_set_accessor_signature')).toEqual({
-				copy: '_formal_parameters_set_accessor_signature',
-				source: 'formal_parameters',
-				refused: 'its layout is not the source layout: elements is required where the source has it optional'
-			});
-			expect(nodeMap.nodes.has('_formal_parameters_set_accessor_signature')).toBe(true);
-			expect(nodeMap.nodes.has('_formal_parameters_elements_set_accessor_signature')).toBe(true);
+			expect([...(nodeMap.copyFolds?.keys() ?? [])]).toEqual([]);
+			expect(nodeMap.nodes.has('setter_parameters')).toBe(true);
+			expect(copyFoldDiagnostics(nodeMap, 'typescript')).toEqual([]);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

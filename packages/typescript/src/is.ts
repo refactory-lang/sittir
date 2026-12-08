@@ -292,7 +292,7 @@ export interface KindMembers {
 		| TSKindId.NumberBigintOctal
 		| TSKindId.NumberBigintDecimal;
 	[TSKindId.ExportStatementDefault]: TSKindId.ExportStatementDefaultFrom | TSKindId.ExportStatementDefaultDeclaration;
-	[458]:
+	[457]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -324,7 +324,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[459]:
+	[458]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -339,6 +339,31 @@ export interface KindMembers {
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.ImportAlias
 		| TSKindId.AmbientDeclaration;
+	[459]:
+		| TSKindId.DebuggerStatement
+		| TSKindId.ExpressionStatement
+		| TSKindId.FunctionDeclaration
+		| TSKindId.GeneratorFunctionDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.VariableDeclaration
+		| TSKindId.FunctionSignature
+		| TSKindId.AbstractClassDeclaration
+		| TSKindId.EnumDeclaration
+		| TSKindId.StatementBlock
+		| TSKindId.IfStatement
+		| TSKindId.SwitchStatement
+		| TSKindId.ForStatement
+		| TSKindId.ForInStatement
+		| TSKindId.WhileStatement
+		| TSKindId.DoStatement
+		| TSKindId.TryStatement
+		| TSKindId.WithStatement
+		| TSKindId.BreakStatement
+		| TSKindId.ContinueStatement
+		| TSKindId.ReturnStatement
+		| TSKindId.ThrowStatement
+		| TSKindId.EmptyStatement
+		| TSKindId.LabeledStatement;
 	[460]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
@@ -362,33 +387,8 @@ export interface KindMembers {
 		| TSKindId.ContinueStatement
 		| TSKindId.ReturnStatement
 		| TSKindId.ThrowStatement
-		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
 	[461]:
-		| TSKindId.DebuggerStatement
-		| TSKindId.ExpressionStatement
-		| TSKindId.FunctionDeclaration
-		| TSKindId.GeneratorFunctionDeclaration
-		| TSKindId.ClassDeclaration
-		| TSKindId.VariableDeclaration
-		| TSKindId.FunctionSignature
-		| TSKindId.AbstractClassDeclaration
-		| TSKindId.EnumDeclaration
-		| TSKindId.StatementBlock
-		| TSKindId.IfStatement
-		| TSKindId.SwitchStatement
-		| TSKindId.ForStatement
-		| TSKindId.ForInStatement
-		| TSKindId.WhileStatement
-		| TSKindId.DoStatement
-		| TSKindId.TryStatement
-		| TSKindId.WithStatement
-		| TSKindId.BreakStatement
-		| TSKindId.ContinueStatement
-		| TSKindId.ReturnStatement
-		| TSKindId.ThrowStatement
-		| TSKindId.LabeledStatement;
-	[462]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -396,7 +396,7 @@ export interface KindMembers {
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.EnumDeclaration;
-	[463]:
+	[462]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.StatementBlock
@@ -414,7 +414,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[481]:
+	[480]:
 		| TSKindId.MethodDefinitionPlain
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.MethodDefinitionGetter
@@ -1178,23 +1178,9 @@ export interface IsGuards {
 	forInitializerUsingKind<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ForInitializerUsingKind };
-	readonly formalParametersSetAccessorSignature: {
-		<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FormalParametersSetAccessorSignature };
-		elements<T extends { readonly $type: number }>(
-			v: T
-		): v is T & {
-			readonly $type:
-				| TSKindId.FormalParametersSetAccessorSignature
-				| TSKindId.FormalParametersElementsSetAccessorSignature;
-		};
-	};
-	formalParametersElementsSetAccessorSignature<T extends { readonly $type: number } | number>(
+	setterParameters<T extends { readonly $type: number } | number>(
 		v: T
-	): v is Extract<T, { readonly $type: number }> & {
-		readonly $type: TSKindId.FormalParametersElementsSetAccessorSignature;
-	};
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.SetterParameters };
 	setterParameter<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.SetterParameter };
@@ -1766,16 +1752,16 @@ const _supertype_comment_ids = new Set<number>([137, 138]);
 const _supertype_number_ids = new Set<number>([139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150]);
 const _supertype_metaProperty_ids = new Set<number>([443, 444]);
 const _supertype_pattern_ids = new Set<number>([260, 291]);
-const _supertype_methodDefinition_ids = new Set<number>([464, 465, 466]);
-const _supertype_publicFieldDefinition_ids = new Set<number>([473, 474]);
-const _supertype_methodSignature_ids = new Set<number>([467, 468, 469]);
-const _supertype_abstractMethodSignature_ids = new Set<number>([470, 471, 472]);
+const _supertype_methodDefinition_ids = new Set<number>([463, 464, 465]);
+const _supertype_publicFieldDefinition_ids = new Set<number>([472, 473]);
+const _supertype_methodSignature_ids = new Set<number>([466, 467, 468]);
+const _supertype_abstractMethodSignature_ids = new Set<number>([469, 470, 471]);
 const _supertype_type_ids = new Set<number>([
-	243, 515, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
+	243, 514, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
 	349, 347, 381, 380, 68, 382, 379, 344, 348, 334, 335
 ]);
 const _supertype_primaryType_ids = new Set<number>([
-	243, 515, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
+	243, 514, 365, 39, 40, 41, 42, 43, 124, 78, 125, 126, 45, 1, 318, 350, 368, 377, 378, 364, 357, 358, 363, 361, 359,
 	349, 347, 381, 380, 68
 ]);
 const _supertype_indexSignature_ids = new Set<number>([412, 413]);
@@ -1785,23 +1771,23 @@ const _supertype_forInitializer_ids = new Set<number>([448, 449, 450]);
 const _supertype_forDeclaration_ids = new Set<number>([445, 446, 447]);
 const _supertype_numberBigint_ids = new Set<number>([147, 148, 149, 150]);
 const _supertype_exportStatementDefault_ids = new Set<number>([434, 435]);
-const _supertype_458_ids = new Set<number>([
+const _supertype_457_ids = new Set<number>([
 	223, 205, 248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312, 210, 212, 213, 214, 215, 217, 218,
 	219, 220, 221, 222, 224, 225, 226, 227
 ]);
-const _supertype_459_ids = new Set<number>([248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312]);
-const _supertype_460_ids = new Set<number>([
+const _supertype_458_ids = new Set<number>([248, 250, 245, 207, 206, 302, 313, 314, 315, 324, 321, 319, 317, 312]);
+const _supertype_459_ids = new Set<number>([
 	223, 205, 248, 250, 245, 206, 302, 313, 321, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 226, 227
 ]);
-const _supertype_461_ids = new Set<number>([
+const _supertype_460_ids = new Set<number>([
 	223, 205, 248, 250, 245, 206, 302, 313, 321, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 227
 ]);
-const _supertype_462_ids = new Set<number>([248, 250, 245, 206, 302, 313, 321]);
-const _supertype_463_ids = new Set<number>([
+const _supertype_461_ids = new Set<number>([248, 250, 245, 206, 302, 313, 321]);
+const _supertype_462_ids = new Set<number>([
 	223, 205, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 224, 225, 226, 227
 ]);
 const _supertype_layout_ids = new Set<number>([181, 182, 183, 184, 185, 186, 187, 188]);
-const _supertype_481_ids = new Set<number>([464, 479, 465, 466]);
+const _supertype_480_ids = new Set<number>([463, 478, 464, 465]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ExportStatement, _supertype_exportStatement_ids],
@@ -1832,13 +1818,13 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.ForDeclaration, _supertype_forDeclaration_ids],
 	[TSKindId.NumberBigint, _supertype_numberBigint_ids],
 	[TSKindId.ExportStatementDefault, _supertype_exportStatementDefault_ids],
+	[457, _supertype_457_ids],
 	[458, _supertype_458_ids],
 	[459, _supertype_459_ids],
 	[460, _supertype_460_ids],
 	[461, _supertype_461_ids],
 	[462, _supertype_462_ids],
-	[463, _supertype_463_ids],
-	[481, _supertype_481_ids],
+	[480, _supertype_480_ids],
 	[TSKindId.AccessibilityModifier, new Set<number>([33, 34, 35])],
 	[TSKindId.PredefinedType, new Set<number>([39, 40, 41, 42, 43, 124, 78, 125, 126, 45])]
 ]);
@@ -2138,10 +2124,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ForBinding_guard = _g(TSKindId.ForBinding);
 	const _kind_ObjectTypeContent_guard = _g(TSKindId.ObjectTypeContent);
 	const _kind_BinaryExpressionDefault_guard = _g(TSKindId.BinaryExpressionDefault);
-	const _kind_FormalParametersElementsSetAccessorSignature_guard = _g(
-		TSKindId.FormalParametersElementsSetAccessorSignature
-	);
-	const _kind_FormalParametersSetAccessorSignature_guard = _g(TSKindId.FormalParametersSetAccessorSignature);
+	const _kind_SetterParameters_guard = _g(TSKindId.SetterParameters);
 	const _kind_SetterParameter_guard = _g(TSKindId.SetterParameter);
 	const _kind_ConstructorDeclaration_guard = _g(TSKindId.ConstructorDeclaration);
 	const _kind_ReceiverParameterDeclaration_guard = _g(TSKindId.ReceiverParameterDeclaration);
@@ -2239,14 +2222,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		false: _at(_kind_LiteralType_guard, 'content', _kind_False_guard),
 		null: _at(_kind_LiteralType_guard, 'content', _kind_Null_guard),
 		undefined: _at(_kind_LiteralType_guard, 'content', _kind_Undefined_guard)
-	});
-	const _form_FormalParametersSetAccessorSignature_guard = _vg(_g(TSKindId.FormalParametersSetAccessorSignature), {
-		elements: _at(
-			_kind_FormalParametersSetAccessorSignature_guard,
-			'elements',
-			_kind_FormalParametersElementsSetAccessorSignature_guard,
-			true
-		)
 	});
 	const _supertype_declaration_guard = _vg(_mg(195), {
 		function: _kind_FunctionDeclaration_guard,
@@ -2608,8 +2583,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		forInitializerLetConstKind: _kind_ForInitializerLetConstKind_guard,
 		forInitializerVarKind: _kind_ForInitializerVarKind_guard,
 		forInitializerUsingKind: _kind_ForInitializerUsingKind_guard,
-		formalParametersSetAccessorSignature: _form_FormalParametersSetAccessorSignature_guard,
-		formalParametersElementsSetAccessorSignature: _kind_FormalParametersElementsSetAccessorSignature_guard,
+		setterParameters: _kind_SetterParameters_guard,
 		setterParameter: _kind_SetterParameter_guard,
 		methodDefinitionPlain: _kind_MethodDefinitionPlain_guard,
 		methodDefinitionGetter: _kind_MethodDefinitionGetter_guard,

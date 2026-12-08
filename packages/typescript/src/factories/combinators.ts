@@ -346,7 +346,7 @@ export const classBodyMemberMethod$setter =
 				key === 'static' ||
 				key === 'override' ||
 				key === 'name' ||
-				key === 'parameters' ||
+				key === 'parameter' ||
 				key === 'body'
 			)
 				inner[key] = value;
@@ -1045,11 +1045,6 @@ export const exportStatementDefaultDeclaration$defaultKw$value$semi =
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
-
-export const formalParametersSetAccessorSignature$elements =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const formalParametersElementsReceiver$formalParametersElementsReceiverGroup = <
 	PF extends (config: never) => unknown,

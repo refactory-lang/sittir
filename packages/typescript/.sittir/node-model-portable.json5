@@ -1,16 +1,6 @@
 {
   "grammar": "typescript",
   "kinds": {
-    "_formal_parameters_set_accessor_signature": {
-      "container": {
-        "slot": "elements",
-        "kinds": [
-          "_formal_parameters_elements_set_accessor_signature"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "_lhs_expression": {
       "container": {
         "slot": "content",
@@ -243,7 +233,7 @@
                   35
                 ],
                 "slots": {
-                  "471": 0
+                  "470": 0
                 }
               }
             },
@@ -254,7 +244,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "471": 0
+                  "470": 0
                 }
               }
             }
@@ -278,7 +268,7 @@
                   35
                 ],
                 "slots": {
-                  "471": 0
+                  "470": 0
                 }
               }
             },
@@ -289,7 +279,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "471": 0
+                  "470": 0
                 }
               }
             }
@@ -313,7 +303,7 @@
                   35
                 ],
                 "slots": {
-                  "471": 0
+                  "470": 0
                 }
               }
             },
@@ -324,7 +314,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "471": 0
+                  "470": 0
                 }
               }
             }
@@ -420,7 +410,7 @@
                   35
                 ],
                 "slots": {
-                  "470": 0
+                  "469": 0
                 }
               }
             },
@@ -431,7 +421,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "470": 0
+                  "469": 0
                 }
               }
             }
@@ -455,7 +445,7 @@
                   35
                 ],
                 "slots": {
-                  "470": 0
+                  "469": 0
                 }
               }
             },
@@ -466,7 +456,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "470": 0
+                  "469": 0
                 }
               }
             }
@@ -490,7 +480,7 @@
                   35
                 ],
                 "slots": {
-                  "470": 0
+                  "469": 0
                 }
               }
             },
@@ -501,7 +491,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "470": 0
+                  "469": 0
                 }
               }
             }
@@ -758,7 +748,7 @@
                   35
                 ],
                 "slots": {
-                  "472": 0
+                  "471": 0
                 }
               }
             },
@@ -769,7 +759,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "472": 0
+                  "471": 0
                 }
               }
             }
@@ -793,7 +783,7 @@
                   35
                 ],
                 "slots": {
-                  "472": 0
+                  "471": 0
                 }
               }
             },
@@ -804,7 +794,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "472": 0
+                  "471": 0
                 }
               }
             }
@@ -828,7 +818,7 @@
                   35
                 ],
                 "slots": {
-                  "472": 0
+                  "471": 0
                 }
               }
             },
@@ -839,7 +829,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "472": 0
+                  "471": 0
                 }
               }
             }
@@ -907,32 +897,22 @@
           "via": [
             {
               "field": null,
-              "kind": "formal_parameters_elements",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "formal_parameters",
+              "kind": "setter_parameters",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "formal_parameters_elements",
-          "slot": "item",
-          "multiple": true,
+          "parent": "setter_parameters",
+          "slot": "parameter",
+          "multiple": false,
           "path": [
             {
               "owner": "abstract_method_signature_setter",
-              "slot": "parameters"
+              "slot": "parameter"
             },
             {
-              "owner": "_formal_parameters_set_accessor_signature",
-              "slot": "elements"
-            },
-            {
-              "owner": "_formal_parameters_elements_set_accessor_signature",
-              "slot": "item"
+              "owner": "setter_parameters",
+              "slot": "parameter"
             }
           ]
         }
@@ -3961,7 +3941,7 @@
                   35
                 ],
                 "slots": {
-                  "479": 0
+                  "478": 0
                 }
               }
             },
@@ -3972,7 +3952,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "479": 0
+                  "478": 0
                 }
               }
             }
@@ -3996,7 +3976,7 @@
                   35
                 ],
                 "slots": {
-                  "479": 0
+                  "478": 0
                 }
               }
             },
@@ -4007,7 +3987,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "479": 0
+                  "478": 0
                 }
               }
             }
@@ -4031,7 +4011,7 @@
                   35
                 ],
                 "slots": {
-                  "479": 0
+                  "478": 0
                 }
               }
             },
@@ -4042,7 +4022,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "479": 0
+                  "478": 0
                 }
               }
             }
@@ -8261,7 +8241,7 @@
                 "op": "eq",
                 "text": "{",
                 "slots": {
-                  "513": 0
+                  "512": 0
                 }
               }
             },
@@ -8278,7 +8258,7 @@
                 "op": "eq",
                 "text": "}",
                 "slots": {
-                  "513": 2
+                  "512": 2
                 }
               }
             }
@@ -8916,7 +8896,7 @@
                   35
                 ],
                 "slots": {
-                  "465": 0
+                  "464": 0
                 }
               }
             },
@@ -8927,7 +8907,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "465": 0
+                  "464": 0
                 }
               }
             }
@@ -8951,7 +8931,7 @@
                   35
                 ],
                 "slots": {
-                  "465": 0
+                  "464": 0
                 }
               }
             },
@@ -8962,7 +8942,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "465": 0
+                  "464": 0
                 }
               }
             }
@@ -8986,7 +8966,7 @@
                   35
                 ],
                 "slots": {
-                  "465": 0
+                  "464": 0
                 }
               }
             },
@@ -8997,7 +8977,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "465": 0
+                  "464": 0
                 }
               }
             }
@@ -9130,7 +9110,7 @@
                   35
                 ],
                 "slots": {
-                  "464": 0
+                  "463": 0
                 }
               }
             },
@@ -9141,7 +9121,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "464": 0
+                  "463": 0
                 }
               }
             }
@@ -9165,7 +9145,7 @@
                   35
                 ],
                 "slots": {
-                  "464": 0
+                  "463": 0
                 }
               }
             },
@@ -9176,7 +9156,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "464": 0
+                  "463": 0
                 }
               }
             }
@@ -9200,7 +9180,7 @@
                   35
                 ],
                 "slots": {
-                  "464": 0
+                  "463": 0
                 }
               }
             },
@@ -9211,7 +9191,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "464": 0
+                  "463": 0
                 }
               }
             }
@@ -9542,7 +9522,7 @@
                   35
                 ],
                 "slots": {
-                  "466": 0
+                  "465": 0
                 }
               }
             },
@@ -9553,7 +9533,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "466": 0
+                  "465": 0
                 }
               }
             }
@@ -9577,7 +9557,7 @@
                   35
                 ],
                 "slots": {
-                  "466": 0
+                  "465": 0
                 }
               }
             },
@@ -9588,7 +9568,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "466": 0
+                  "465": 0
                 }
               }
             }
@@ -9612,7 +9592,7 @@
                   35
                 ],
                 "slots": {
-                  "466": 0
+                  "465": 0
                 }
               }
             },
@@ -9623,7 +9603,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "466": 0
+                  "465": 0
                 }
               }
             }
@@ -9703,32 +9683,22 @@
           "via": [
             {
               "field": null,
-              "kind": "formal_parameters_elements",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "formal_parameters",
+              "kind": "setter_parameters",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "formal_parameters_elements",
-          "slot": "item",
-          "multiple": true,
+          "parent": "setter_parameters",
+          "slot": "parameter",
+          "multiple": false,
           "path": [
             {
               "owner": "method_definition_setter",
-              "slot": "parameters"
+              "slot": "parameter"
             },
             {
-              "owner": "_formal_parameters_set_accessor_signature",
-              "slot": "elements"
-            },
-            {
-              "owner": "_formal_parameters_elements_set_accessor_signature",
-              "slot": "item"
+              "owner": "setter_parameters",
+              "slot": "parameter"
             }
           ]
         },
@@ -9780,7 +9750,7 @@
                   35
                 ],
                 "slots": {
-                  "468": 0
+                  "467": 0
                 }
               }
             },
@@ -9791,7 +9761,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "468": 0
+                  "467": 0
                 }
               }
             }
@@ -9815,7 +9785,7 @@
                   35
                 ],
                 "slots": {
-                  "468": 0
+                  "467": 0
                 }
               }
             },
@@ -9826,7 +9796,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "468": 0
+                  "467": 0
                 }
               }
             }
@@ -9850,7 +9820,7 @@
                   35
                 ],
                 "slots": {
-                  "468": 0
+                  "467": 0
                 }
               }
             },
@@ -9861,7 +9831,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "468": 0
+                  "467": 0
                 }
               }
             }
@@ -9969,7 +9939,7 @@
                   35
                 ],
                 "slots": {
-                  "467": 0
+                  "466": 0
                 }
               }
             },
@@ -9980,7 +9950,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "467": 0
+                  "466": 0
                 }
               }
             }
@@ -10004,7 +9974,7 @@
                   35
                 ],
                 "slots": {
-                  "467": 0
+                  "466": 0
                 }
               }
             },
@@ -10015,7 +9985,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "467": 0
+                  "466": 0
                 }
               }
             }
@@ -10039,7 +10009,7 @@
                   35
                 ],
                 "slots": {
-                  "467": 0
+                  "466": 0
                 }
               }
             },
@@ -10050,7 +10020,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "467": 0
+                  "466": 0
                 }
               }
             }
@@ -10343,7 +10313,7 @@
                   35
                 ],
                 "slots": {
-                  "469": 0
+                  "468": 0
                 }
               }
             },
@@ -10354,7 +10324,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "469": 0
+                  "468": 0
                 }
               }
             }
@@ -10378,7 +10348,7 @@
                   35
                 ],
                 "slots": {
-                  "469": 0
+                  "468": 0
                 }
               }
             },
@@ -10389,7 +10359,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "469": 0
+                  "468": 0
                 }
               }
             }
@@ -10413,7 +10383,7 @@
                   35
                 ],
                 "slots": {
-                  "469": 0
+                  "468": 0
                 }
               }
             },
@@ -10424,7 +10394,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "469": 0
+                  "468": 0
                 }
               }
             }
@@ -10504,32 +10474,22 @@
           "via": [
             {
               "field": null,
-              "kind": "formal_parameters_elements",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "formal_parameters",
+              "kind": "setter_parameters",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "formal_parameters_elements",
-          "slot": "item",
-          "multiple": true,
+          "parent": "setter_parameters",
+          "slot": "parameter",
+          "multiple": false,
           "path": [
             {
               "owner": "method_signature_setter",
-              "slot": "parameters"
+              "slot": "parameter"
             },
             {
-              "owner": "_formal_parameters_set_accessor_signature",
-              "slot": "elements"
-            },
-            {
-              "owner": "_formal_parameters_elements_set_accessor_signature",
-              "slot": "item"
+              "owner": "setter_parameters",
+              "slot": "parameter"
             }
           ]
         }
@@ -12130,7 +12090,7 @@
                   35
                 ],
                 "slots": {
-                  "474": 1
+                  "473": 1
                 }
               }
             },
@@ -12141,7 +12101,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "474": 1
+                  "473": 1
                 }
               }
             }
@@ -12165,7 +12125,7 @@
                   35
                 ],
                 "slots": {
-                  "474": 1
+                  "473": 1
                 }
               }
             },
@@ -12176,7 +12136,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "474": 1
+                  "473": 1
                 }
               }
             }
@@ -12200,7 +12160,7 @@
                   35
                 ],
                 "slots": {
-                  "474": 1
+                  "473": 1
                 }
               }
             },
@@ -12211,7 +12171,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "474": 1
+                  "473": 1
                 }
               }
             }
@@ -12235,7 +12195,7 @@
               "plan": {
                 "op": "present",
                 "slots": {
-                  "474": 3
+                  "473": 3
                 }
               }
             }
@@ -12365,7 +12325,7 @@
                   35
                 ],
                 "slots": {
-                  "473": 2
+                  "472": 2
                 }
               }
             },
@@ -12376,7 +12336,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "473": 2
+                  "472": 2
                 }
               }
             }
@@ -12400,7 +12360,7 @@
                   35
                 ],
                 "slots": {
-                  "473": 2
+                  "472": 2
                 }
               }
             },
@@ -12411,7 +12371,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "473": 2
+                  "472": 2
                 }
               }
             }
@@ -12435,7 +12395,7 @@
                   35
                 ],
                 "slots": {
-                  "473": 2
+                  "472": 2
                 }
               }
             },
@@ -12446,7 +12406,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "473": 2
+                  "472": 2
                 }
               }
             }
@@ -12709,7 +12669,7 @@
                   35
                 ],
                 "slots": {
-                  "483": 1
+                  "482": 1
                 }
               }
             },
@@ -12720,7 +12680,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "483": 1
+                  "482": 1
                 }
               }
             }
@@ -12744,7 +12704,7 @@
                   35
                 ],
                 "slots": {
-                  "483": 1
+                  "482": 1
                 }
               }
             },
@@ -12755,7 +12715,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "483": 1
+                  "482": 1
                 }
               }
             }
@@ -12779,7 +12739,7 @@
                   35
                 ],
                 "slots": {
-                  "483": 1
+                  "482": 1
                 }
               }
             },
@@ -12790,7 +12750,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "483": 1
+                  "482": 1
                 }
               }
             }
@@ -13328,7 +13288,7 @@
                   35
                 ],
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             },
@@ -13339,7 +13299,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             }
@@ -13363,7 +13323,7 @@
                   35
                 ],
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             },
@@ -13374,7 +13334,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             }
@@ -13398,7 +13358,7 @@
                   35
                 ],
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             },
@@ -13409,7 +13369,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             }

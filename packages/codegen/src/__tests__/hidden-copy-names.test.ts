@@ -7,11 +7,6 @@ import { evaluatePackage } from '../dsl/evaluate-package.ts';
 import { isParserHiddenName } from '../dsl/rule-patterns.ts';
 import { kindTypeName, lowerCamelCase } from '../compiler/model/casing.ts';
 
-const copiesWithOwnShape = new Set([
-	'_formal_parameters_set_accessor_signature',
-	'_formal_parameters_elements_set_accessor_signature'
-]);
-
 const escaped = (text: string): string => text.replace(/[$]/g, '\\$&');
 
 function spellingsOf(copy: string, carried: boolean): RegExp {
@@ -46,7 +41,7 @@ describe('a hidden copy', () => {
 			const pkg = grammarPackage(grammar);
 			const { splitFrom = {} } = await evaluatePackage(pkg);
 			const carried = aliasedSymbols(JSON.parse(readFileSync(join(pkg.dir, '.sittir', 'src', 'grammar.json'), 'utf8')).rules, new Set());
-			const copies = Object.keys(splitFrom).filter((copy) => isParserHiddenName(copy) && !copiesWithOwnShape.has(copy));
+			const copies = Object.keys(splitFrom).filter(isParserHiddenName);
 			const named = generatedSources(join(pkg.dir, 'src')).flatMap((file) => {
 				const text = readFileSync(file, 'utf8');
 				return copies.filter((copy) => spellingsOf(copy, carried.has(copy)).test(text)).map((copy) => `${copy} in ${file.slice(pkg.dir.length + 1)}`);

@@ -167,7 +167,7 @@
 
 ; Each owner keeps the ordinary list after receiver extraction.
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(abstract_method_signature_setter (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
+(abstract_method_signature_setter (setter_parameters parameter: (_) @parameters))
 (call_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (construct_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (constructor_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
@@ -179,9 +179,9 @@
 (generator_function (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (generator_function_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (method_definition_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_definition_setter (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
+(method_definition_setter (setter_parameters parameter: (_) @parameters))
 (method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_signature_setter (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
+(method_signature_setter (setter_parameters parameter: (_) @parameters))
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (call_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 ((construct_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @dropped))) (#set! reason "a construct signature does not declare a receiver"))

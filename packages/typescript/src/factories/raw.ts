@@ -265,12 +265,7 @@ export const buildForDeclarationUsingKind = dispatched(() => backend().buildForD
 export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
 export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
 export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
-export const buildFormalParametersSetAccessorSignature = dispatched(
-	() => backend().buildFormalParametersSetAccessorSignature
-);
-export const buildFormalParametersElementsSetAccessorSignature = dispatched(
-	() => backend().buildFormalParametersElementsSetAccessorSignature
-);
+export const buildSetterParameters = dispatched(() => backend().buildSetterParameters);
 export const buildSetterParameter = dispatched(() => backend().buildSetterParameter);
 export const buildMethodDefinitionPlain = dispatched(() => backend().buildMethodDefinitionPlain);
 export const buildMethodDefinitionGetter = dispatched(() => backend().buildMethodDefinitionGetter);
@@ -550,8 +545,7 @@ export const _factoryMap = {
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	_formal_parameters_set_accessor_signature: buildFormalParametersSetAccessorSignature,
-	_formal_parameters_elements_set_accessor_signature: buildFormalParametersElementsSetAccessorSignature,
+	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
 	method_definition_getter: buildMethodDefinitionGetter,

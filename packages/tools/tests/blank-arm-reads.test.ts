@@ -43,9 +43,9 @@ const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 		'DoStatement.terminator': 'do {} while (a) x',
 		'ForDeclarationLetConstKind.terminator': 'for (let x of y) {}',
 		'ForDeclarationUsingKind.terminator': 'for (using x of y) {}',
-		'FormalParametersElementsSetAccessorSignature.trailing_comma': 'class C { set x(v) {} }',
 		'FunctionDeclaration.terminator': 'function f() {} x',
 		'GeneratorFunctionDeclaration.terminator': 'function* g() {} x',
+		'SetterParameters.trailing_comma': 'class C { set x(v) {} }',
 		'StatementBlock.terminator': '{} x'
 	}
 };
