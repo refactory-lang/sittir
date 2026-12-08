@@ -4,6 +4,8 @@
 
 ## 1. The rule: provenance
 
+**The bag opens at `AssembledNode`** (the user, 2026-12-08: "Rules have the DSL metadata, but it remains in the opaque bag. AssembledNode works out variants... etc..."). The rule passes (the DSL's evaluation, link, normalize and every other pass over rules) carry each rule's bag and never read it. `AssembledNode` is the model the emitters share. It is built from the rules and their bags, works out every fact computed from DSL metadata (variant parents and children, a label's owner and provenance, user-facing kinds, arm facts, builder paths) and holds them, so `node-model.json5`, its serialized form, holds them too. The wall stands between the rule passes and the bag's readers. The sections below are rewritten to this line with design's node-model census; where they still say "the compiler" cannot read the bag, read "the rule passes".
+
 The user, 2026-12-07: "grammar derivable rules can go on the model/rule surface.... it's metadata provided by the sittir dsl that we put in the opaque bag".
 
 - **A derived fact** is one the compiler computes from the grammar's structure. It may be an ordinary field on a rule or a node.
@@ -60,7 +62,7 @@ The changes:
 | `reservedWordsets` | `withReservedWordsets`, from tree-sitter's `reserved` | derived: tree-sitter's own | a rule field, and a slot field |
 | `variant`, `variantOf` | `variant()` (`transform.ts:106`); enrich's automatic variants (`enrich.ts:572`, `automatic-variants.ts:279–297`) | DSL | the bag |
 | `default` on an arm | `arm.default` (`transform.ts:1197`, `transform-path.ts:481`); enrich's preferred automatic variant (`enrich.ts:572`) | DSL | the bag |
-| `definedBy` | link's `stampLabelProvenance` (`variant-structural.ts`), copying the automatic-variants record | downstream: says which DSL step made a label | the surface computes it from the record |
+| `definedBy` | enrich, where it stamps an automatic variant's label: the arm's bag records that enrich made it, and the record is carried or erased with the label (`withoutAutomaticVariants`, `withAuthoredLabel`, `carriedLabel`). Today link's `stampLabelProvenance` matches the arm's key against the automatic-variants record instead. | DSL: which DSL step made a label | the bag, read by the surface. The record's key set goes: a key computed from the arm's shape does not survive link's shape changes (brainstorm, 2026-12-08, from implement's measurement: 19 of 294 labelled arms in python, 33 of 529 in rust and 22 of 396 in typescript stamp otherwise than their final key predicts) |
 | `flattened` | `flatten()` (`transform.ts:1203`) | DSL | the bag |
 | `tokenForm` | enrich's token forms (`enrich.ts:486`, `498`) | DSL | the bag |
 | `emptyChoices` | the DSL's rewrites (`dsl/annotations.ts:30`, `71`) | DSL | the bag |
@@ -83,7 +85,7 @@ The compiler's reads of a variant label go as follows. Link's `variantArmOf` alr
 
 | compiler reader | what it does | end state |
 |---|---|---|
-| link `stampLabelProvenance` | writes `definedBy` | the surface computes `definedBy` |
+| link `stampLabelProvenance` | writes `definedBy` | goes: the surface reads the bag's provenance, which enrich wrote with the label |
 | link `deriveVariantChildren` → `applyOverridePolymorphs` | pushes the ambient scaffold into typescript's `public_field_definition` variant children | derived from the variant choice's minted-kind arms, or moved into wire so the parser sees it too |
 | link `ownedVariants` → `provenance.variantOf` → `KindIdentity.variantOf` | each form's owner | a surface fact |
 | link `renameOwner` | keeps the owner across renames | the surface applies link's rename record (`provenance.renamedFrom`) |
