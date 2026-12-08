@@ -1402,6 +1402,29 @@ export function comparesOwnText(predicate: PredicateFact): boolean {
 	return own && (predicate.operator === 'eq' || predicate.operator === 'match') && argument !== undefined && 'text' in argument && rest.length === 0;
 }
 
+export interface TestedFacts {
+	readonly pins: readonly Pin[];
+	readonly absent: readonly string[];
+	readonly separated: boolean;
+	readonly predicates: readonly PredicateFact[];
+	readonly children: readonly ChildTest[];
+	readonly compared: readonly PredicateFact[];
+}
+
+const comparesCaptures = (entry: ReadEntry, predicate: PredicateFact): boolean => entry.claim.within.length > 0 && predicate.arguments.some((argument) => 'capture' in argument);
+
+export function testedFactsOf(entry: ReadEntry): TestedFacts {
+	const decided = entry.decided === true;
+	return {
+		pins: entry.pins,
+		absent: entry.absent,
+		separated: entry.separated === true,
+		predicates: decided ? [] : entry.claim.predicates.filter((p) => (entry.spelled !== true || !comparesOwnText(p)) && !comparesCaptures(entry, p)),
+		children: decided ? [] : entry.children,
+		compared: entry.claim.predicates.filter((p) => comparesCaptures(entry, p))
+	};
+}
+
 function ownTextAdmits(claim: ClaimFact, text: string): boolean {
 	return (
 		claim.tokens.every((token) => token === text) &&

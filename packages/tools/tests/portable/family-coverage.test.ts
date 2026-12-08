@@ -9,6 +9,7 @@ import { collectGeneratedKindEntries, findEntryForKindName } from '../../../code
 import { collectKindEntries } from '../../../codegen/src/emitters/kind-discriminant.ts';
 import { PORTABLE_NODE_MODEL_FILE, grammarPackage, nodeModelPath } from '../../../codegen/src/grammars.ts';
 import { familyCoverageOf } from '../../../codegen/src/emitters/overlays/portable/covered.ts';
+import { distinctReadEntries } from '../../../codegen/src/emitters/overlays/portable/read-tests.ts';
 import { build as pythonTable } from '../../../python/src/portable/table.ts';
 import { build as rustTable } from '../../../rust/src/portable/table.ts';
 import { build as typescriptTable } from '../../../typescript/src/portable/table.ts';
@@ -84,7 +85,12 @@ describe('a family path no build takes', () => {
 			const { nodeMap } = await compileGrammar({ package: grammarPackage('python'), generatedIdTables });
 			const routes = resolveRoutes(input!);
 			const model = modelOf('python');
-			const tests = new Map<ReadEntry, readonly PortableCondition[]>([...routes.readEntries].flatMap(([kind, list]) => list.map((entry, i) => [entry, model[kind]!.read![i]!.test] as const)));
+			const tests = new Map<ReadEntry, readonly PortableCondition[]>(
+				[...routes.readEntries].flatMap(([kind, list]) => {
+					const written = distinctReadEntries(list);
+					return list.map((entry) => [entry, model[kind]!.read![written.findIndex((alike) => distinctReadEntries([alike, entry]).length === 1)]!.test] as const);
+				})
+			);
 			const readEntries = new Map([...routes.readEntries].map(([kind, list]) => [kind, kind === 'binary_operator' ? list.filter((entry) => entry.vocab !== 'expression.binary.arithmetic.add') : list]));
 			expect(() => familyCoverageOf({ routes: { ...routes, readEntries }, nodeMap, table: pythonTable, readTest: (entry) => tests.get(entry)!, kindEntries: collectKindEntries(nodeMap, generatedIdTables) })).toThrow(
 				'portable-family-uncovered: binary_operator reads as expression.binary, a path no build takes, when no refinement of it holds: binary_operator { operator: "+" }'

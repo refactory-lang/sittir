@@ -15498,13 +15498,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -15541,13 +15534,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -15578,20 +15564,6 @@
     "scoped_type_identifier_in_expression_position": {
       "vocab": "identifier.qualified",
       "read": [
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "identifier.qualified",
           "toplevel": true,

@@ -6,7 +6,7 @@ import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../../../grammars.ts';
 import type { GrammarRoutes, ReadEntry } from '../../../bindings/routes.ts';
 import type { VocabularyAlias } from '../../../bindings/vocabulary.ts';
 import type { SlotFlag } from './flags.ts';
-import { tableReadEntries, type PortableFactRecord } from './read-tests.ts';
+import { distinctReadEntries, tableReadEntries, type PortableFactRecord } from './read-tests.ts';
 import { descendants, namespaceTree, type NamespaceNode } from './namespaces.ts';
 
 export interface PortableSurfaceConfig {
@@ -54,7 +54,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, routes, rea
 	};
 	const recordsById = new Map<string, string[]>();
 	const factsById = new Map<string, string[]>();
-	for (const [id, read] of tableReadEntries(routes.readEntries, factOf, kindIdOf)) recordsById.set(id, [...new Set(read.map(entryRecord))]);
+	for (const [id, read] of tableReadEntries(routes.readEntries, factOf, kindIdOf)) recordsById.set(id, distinctReadEntries(read).map(entryRecord));
 	for (const [kind, read] of entries) {
 		const id = kindIdOf(kind);
 		for (const fact of [...read].sort((a, b) => a.index - b.index).flatMap((entry) => factOf(entry) ?? [])) {

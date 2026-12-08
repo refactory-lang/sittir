@@ -2098,13 +2098,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "literal.number.float",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -3122,13 +3115,6 @@
     "hex_floating_point_literal": {
       "vocab": "literal.number.float",
       "read": [
-        {
-          "vocab": "literal.number.float",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "literal.number.float",
           "toplevel": true,

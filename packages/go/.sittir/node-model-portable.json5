@@ -2802,13 +2802,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "literal.number.integer",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": []

@@ -3944,13 +3944,6 @@
           "test": []
         },
         {
-          "vocab": "declaration.member.constructor",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
           "vocab": "declaration.member.constructor.private",
           "toplevel": true,
           "within": [],
@@ -10680,13 +10673,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -10717,13 +10703,6 @@
     "nested_type_identifier": {
       "vocab": "identifier.qualified",
       "read": [
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "identifier.qualified",
           "toplevel": true,
@@ -13435,118 +13414,6 @@
               }
             }
           ]
-        },
-        {
-          "vocab": "declaration.parameter.private",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  325,
-                  33,
-                  34,
-                  35
-                ],
-                "slots": {
-                  "455": 1
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "private",
-                "slots": {
-                  "455": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.parameter.protected",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  325,
-                  33,
-                  34,
-                  35
-                ],
-                "slots": {
-                  "455": 1
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "protected",
-                "slots": {
-                  "455": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.parameter.public",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": [
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "is",
-                "types": [
-                  325,
-                  33,
-                  34,
-                  35
-                ],
-                "slots": {
-                  "455": 1
-                }
-              }
-            },
-            {
-              "up": 0,
-              "via": [],
-              "plan": {
-                "op": "eq",
-                "text": "public",
-                "slots": {
-                  "455": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "vocab": "declaration.parameter",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         },
         {
           "vocab": "declaration.parameter",

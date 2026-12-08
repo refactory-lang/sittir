@@ -1258,13 +1258,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "statement.block",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -1682,13 +1675,6 @@
     "case_pattern_list": {
       "vocab": "pattern.tuple.bare",
       "read": [
-        {
-          "vocab": "pattern.tuple.bare",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "pattern.tuple.bare",
           "toplevel": true,
@@ -3416,13 +3402,6 @@
     "dictionary_splat_pattern": {
       "vocab": "pattern.rest.map",
       "read": [
-        {
-          "vocab": "pattern.rest.map",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "pattern.rest.map",
           "toplevel": true,
@@ -5608,13 +5587,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "expression.lambda",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -5655,13 +5627,6 @@
     "lambda_within_for_in_clause": {
       "vocab": "expression.lambda",
       "read": [
-        {
-          "vocab": "expression.lambda",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "expression.lambda",
           "toplevel": true,
@@ -5849,13 +5814,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "pattern.rest",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -5921,13 +5879,6 @@
     "member_type": {
       "vocab": "identifier.qualified",
       "read": [
-        {
-          "vocab": "identifier.qualified",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "identifier.qualified",
           "toplevel": true,
@@ -6274,13 +6225,6 @@
               "stem"
             ]
           }
-        },
-        {
-          "vocab": "declaration.member.method",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         },
         {
           "vocab": "declaration.member.method",
@@ -7278,13 +7222,6 @@
           "within": [],
           "pins": [],
           "test": []
-        },
-        {
-          "vocab": "pattern.rest.map",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
         }
       ],
       "slots": [
@@ -7304,13 +7241,6 @@
     "splat_pattern_list": {
       "vocab": "pattern.rest",
       "read": [
-        {
-          "vocab": "pattern.rest",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "pattern.rest",
           "toplevel": true,
@@ -8045,13 +7975,6 @@
     },
     "suite_empty": {
       "read": [
-        {
-          "vocab": "statement.block",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
         {
           "vocab": "statement.block",
           "toplevel": true,
