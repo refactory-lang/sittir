@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { backtracksExponentially, nestsUnboundedLoop } from '../../compiler/model/pattern-ambiguity.ts';
+import { backtracksExponentially, usesUnboundedLoop } from '../../compiler/model/pattern-ambiguity.ts';
 import { unboundedLoop } from '../pattern-loop.ts';
 
 function strings(alphabet: readonly string[], length: number): string[] {
@@ -47,6 +47,11 @@ describe('unboundedLoop', () => {
 		expect(unboundedLoop(body, '+')).toBe(`(?:${body})+`);
 	});
 
+	it('leaves a body with a capture or a backreference as written', () => {
+		expect(unboundedLoop('(?<n>aa)|a', '+')).toBe('(?:(?<n>aa)|a)+');
+		expect(unboundedLoop('a|\\k<n>', '+')).toBe('(?:a|\\k<n>)+');
+	});
+
 	it('keeps an arm that accepts the empty text', () => {
 		expect(unboundedLoop('a|a?', '+')).toBe('(?:a|a?)+');
 	});
@@ -82,14 +87,25 @@ describe('backtracksExponentially', () => {
 		}
 	});
 
-	it('answers nothing for a pattern the automaton does not read or a count it will not expand', () => {
-		expect(backtracksExponentially('(?=a)b')).toBeUndefined();
-		expect(backtracksExponentially('^a$')).toBeUndefined();
-		expect(backtracksExponentially('(?:a{1000})*')).toBeUndefined();
+	it('reads a pattern without its outer anchors', () => {
+		expect(backtracksExponentially('^(?:a+)+$')).toBe(true);
+		expect(backtracksExponentially('^a+b*$')).toBe(false);
 	});
 
-	it('names a nested loop in a pattern it cannot read', () => {
-		expect(nestsUnboundedLoop('^(?:a+)+$')).toBe(true);
-		expect(nestsUnboundedLoop('^a+b*$')).toBe(false);
+	it('answers nothing for a pattern the automaton does not read, a count it will not expand, or a size past its budget', () => {
+		expect(backtracksExponentially('(?=a)b')).toBeUndefined();
+		expect(backtracksExponentially('(?:a{1000})*')).toBeUndefined();
+		expect(backtracksExponentially('(?:(?:(?:a{64}){64}){64}){64}')).toBeUndefined();
+		expect(backtracksExponentially('c(?:a{0}|b{0}){64}')).toBeUndefined();
+	});
+
+	it('counts only repetition bounds, not braces in a class or a code point escape', () => {
+		expect(backtracksExponentially('(?:[{1000}]+x)+')).toBe(false);
+		expect(backtracksExponentially('(?:a+\\u{100})+')).toBe(false);
+	});
+
+	it('names an unbounded repetition in a pattern it cannot read', () => {
+		expect(usesUnboundedLoop('(?=a)(?:a|aa)+')).toBe(true);
+		expect(usesUnboundedLoop('(?=a)a{2}')).toBe(false);
 	});
 });

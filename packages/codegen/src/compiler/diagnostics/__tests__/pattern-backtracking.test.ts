@@ -12,8 +12,8 @@ describe('patternBacktrackingRecords', () => {
 		expect(record).toMatchObject({ code: 'pattern-backtracks-exponentially', canProceed: false, severity: 'error', grammar: 'g' });
 	});
 
-	it('blocks, as unchecked, a nested repetition in a pattern the automaton does not read', () => {
-		const [record] = patternBacktrackingRecords(extras('^(?:a+)+$'), NO_NODES);
+	it('blocks, as unchecked, an unbounded repetition in a pattern the automaton does not read', () => {
+		const [record] = patternBacktrackingRecords(extras('(?=a)(?:a|aa)+'), NO_NODES);
 		expect(record).toMatchObject({ code: 'pattern-backtracking-unchecked', canProceed: false });
 	});
 

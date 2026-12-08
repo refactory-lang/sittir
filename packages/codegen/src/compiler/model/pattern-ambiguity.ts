@@ -20,9 +20,12 @@ interface Step {
 const MAX_STEPS = 50_000;
 const MAX_COUNT = 64;
 
+class BudgetExceeded extends Error {}
+
 function machineOf(root: PatternNode): { readonly machine: Machine; readonly start: number; readonly end: number } {
 	const machine: Machine = { edges: [], moves: [] };
 	const state = (): number => {
+		if (machine.edges.length >= MAX_STEPS) throw new BudgetExceeded();
 		machine.edges.push([]);
 		machine.moves.push([]);
 		return machine.edges.length - 1;
@@ -111,7 +114,9 @@ function usefulStates(machine: Machine, start: number, end: number): ReadonlySet
 
 function stepsFrom(machine: Machine, useful: ReadonlySet<number>): Step[][] | undefined {
 	let id = 0;
+	let work = 0;
 	const reach = (at: number, path: ReadonlySet<number>): { readonly set: CharSet; readonly to: number }[] | undefined => {
+		if (++work > MAX_STEPS * 4) return undefined;
 		const out = machine.edges[at]!.filter((edge) => useful.has(edge.to));
 		const onward = new Set([...path, at]);
 		for (const next of machine.moves[at]!) {
@@ -215,8 +220,24 @@ function componentsOf(walks: readonly Walk[]): number[] {
 	return component;
 }
 
-function countsTooLarge(pattern: string): boolean {
-	return [...pattern.matchAll(/\{(\d+)(?:,(\d*))?\}/g)].some((match) => Number(match[1]) > MAX_COUNT || Number(match[2] ?? 0) > MAX_COUNT);
+function countsTooLarge(source: string): boolean {
+	for (let at = 0; at < source.length; ) {
+		const piece = pieceAt(source, at);
+		at += piece.text.length;
+		if (piece.kind === 'escape' && /^\\[upPk]$/.test(piece.text) && source[at] === '{') {
+			const close = source.indexOf('}', at);
+			at = close < 0 ? source.length : close + 1;
+		} else if (piece.kind === 'char' && piece.text === '{') {
+			const bounds = /^(\d+)(?:,(\d*))?\}/.exec(source.slice(at));
+			if (bounds !== null && (Number(bounds[1]) > MAX_COUNT || Number(bounds[2] ?? 0) > MAX_COUNT)) return true;
+		}
+	}
+	return false;
+}
+
+function anchorless(pattern: string): string {
+	const open = pattern.startsWith('^') ? pattern.slice(1) : pattern;
+	return open.endsWith('$') && !open.endsWith('\\$') ? open.slice(0, -1) : open;
 }
 
 function isUnbounded(source: string, at: number): boolean {
@@ -245,15 +266,23 @@ function loopsWithin(source: string, from: number, to: number): { readonly loops
 	return { loops, nested };
 }
 
-export function nestsUnboundedLoop(pattern: string): boolean {
-	return loopsWithin(pattern, 0, pattern.length).nested;
+export function usesUnboundedLoop(pattern: string): boolean {
+	return loopsWithin(pattern, 0, pattern.length).loops;
 }
 
 export function backtracksExponentially(pattern: string): boolean | undefined {
-	if (countsTooLarge(pattern)) return undefined;
-	const root = parsePattern(pattern);
+	const source = anchorless(pattern);
+	if (countsTooLarge(source)) return undefined;
+	const root = parsePattern(source);
 	if (root === undefined) return undefined;
-	const { machine, start, end } = machineOf(root);
+	let built: ReturnType<typeof machineOf>;
+	try {
+		built = machineOf(root);
+	} catch (error) {
+		if (error instanceof BudgetExceeded) return undefined;
+		throw error;
+	}
+	const { machine, start, end } = built;
 	const useful = usefulStates(machine, start, end);
 	if (!useful.has(start)) return false;
 	const steps = stepsFrom(machine, useful);

@@ -2,13 +2,13 @@ import { nodelessExtrasSource } from '../../dsl/rule-patterns.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
 import type { AssembledNodeMap } from '../assemble.ts';
-import { backtracksExponentially, nestsUnboundedLoop } from '../model/pattern-ambiguity.ts';
+import { backtracksExponentially, usesUnboundedLoop } from '../model/pattern-ambiguity.ts';
 import { storageNodeOf } from '../model/node-map.ts';
 import type { RawGrammar } from '../types.ts';
 
 export function backtrackingRecord(grammar: string, ownerKind: string | undefined, site: string, pattern: string): GrammarDiagnostic | undefined {
 	const verdict = backtracksExponentially(pattern);
-	if (verdict === false || (verdict === undefined && !nestsUnboundedLoop(pattern))) return undefined;
+	if (verdict === false || (verdict === undefined && !usesUnboundedLoop(pattern))) return undefined;
 	const proven = verdict === true;
 	return {
 		scope: 'grammar',
@@ -18,10 +18,10 @@ export function backtrackingRecord(grammar: string, ownerKind: string | undefine
 		...(ownerKind === undefined ? {} : { ownerKind }),
 		message: proven
 			? `${site} has the pattern ${pattern}, which nests an unbounded repetition in another whose body can match one text in more than one way: a text that almost matches takes time exponential in its length to refuse`
-			: `${site} has the pattern ${pattern}, which nests an unbounded repetition in another, and the automaton cannot read it or is too small a budget for it, so it is not known to match each text one way`,
+			: `${site} has the pattern ${pattern}, which repeats without bound, and the automaton cannot read it or the pattern is past its budget, so it is not known to match each text one way`,
 		proposal: proven
 			? 'Write the repetition so each text splits one way: a repetition of a repetition is one repetition, and a run with an optional separator is the run, then separator and run again, then the separator.'
-			: 'Write the pattern without anchors, lookarounds, backreferences or large counts, or without the nested repetition.',
+			: 'Write the pattern without lookarounds, backreferences, large counts or a size past the budget, or without the unbounded repetition.',
 		canProceed: false,
 		details: { pattern }
 	};

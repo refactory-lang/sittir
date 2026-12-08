@@ -970,4 +970,4 @@ The records for the patterns the compiler holds: each kind's whole-text pattern,
 
 ### `packages/codegen/src/compiler/diagnostics/pattern-backtracking.ts::backtrackingRecord`
 
-The blocking record for one pattern at one site, or nothing. `pattern-backtracks-exponentially` when `backtracksExponentially` says so; `pattern-backtracking-unchecked` when the answer is not known and `nestsUnboundedLoop` finds a repetition inside a repetition, since then no check shows each text splits one way. A pattern with no nested repetition passes unchecked.
+The blocking record for one pattern at one site, or nothing. `pattern-backtracks-exponentially` when `backtracksExponentially` says so; `pattern-backtracking-unchecked` when the answer is not known and `usesUnboundedLoop` finds an unbounded repetition, since an alternation of overlapping arms under one repetition is already exponential and no check shows each text splits one way. A pattern with no unbounded repetition passes unchecked.

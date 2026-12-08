@@ -1,5 +1,5 @@
 import { includesNonEmpty, patternDfa, patternsMeet } from '../compiler/model/pattern-automaton.ts';
-import { closingParen, groupForm, pieceAt } from './pattern-pieces.ts';
+import { closingParen, groupForm, pieceAt, pieces } from './pattern-pieces.ts';
 
 type Quantifier = '' | '+' | '*' | '?';
 
@@ -106,8 +106,12 @@ function rewriteArms(arms: readonly string[], loop: '+' | '*'): string | undefin
 	return atoms.length === 1 ? `${atoms[0]}${loop}` : `(?:${atoms.join('|')})${loop}`;
 }
 
+function capturesIn(source: string): boolean {
+	return [...pieces(source)].some((piece) => piece.kind === 'open' && piece.group !== 'plain');
+}
+
 function rewrittenLoop(body: string, loop: '+' | '*'): string | undefined {
-	if (/\\[0-9]/.test(body)) return undefined;
+	if (/\\[0-9k]/.test(body) || capturesIn(body)) return undefined;
 	const core = peeled(body);
 	const arms = armsOf(core);
 	if (arms.length > 1) return rewriteArms(arms, loop);
