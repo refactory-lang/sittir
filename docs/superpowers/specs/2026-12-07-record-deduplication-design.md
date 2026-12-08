@@ -36,6 +36,8 @@ The user, 2026-12-08 (the brief's §15). The representation is an approved archi
 
 Brainstorm's calls on the encoding, relayed with the ruling: the extended form is a second reserved length value followed by a fourth word holding the length; a composite's span is the slice form with the blank kind, since the record's header holds the kind.
 
+The user, 2026-12-08, on a kept row's position (§ Navigation): the row records its cell's position in its own inner word when it holds no entries inside it, and in one word after the row when it does; the inner word's two top bits tell the two apart. This adds words only to rows that hold entries inside them (in the read census: python 4 in all, regex 18, rust 1, scm and typescript none). Finding a node's site from its record then scans the holder's run where it was a direct read. That cost is measured on the paired runner, arena against object on ARM64, in the change that switches the cells, and a regression is fixed in that change.
+
 This supersedes the rulings of 2026-12-07 on the cell and entry forms (a substring entry's source supplied by its chunk), the per-grammar head widths, and a read's own substring-entry chunks sized after the parse, and the box ruling of 2026-12-08 that took a substring's source from what it is read through. The standing rulings kept: a leaf cell holds no kind, and the decided kind is the TextRef's (2026-12-02); the arena storage is never slower than the object storage, ARM64 the reference.
 
 ## Design
@@ -112,7 +114,7 @@ A record keeps a navigation run only where its cells cannot state a fact. Where 
 | missing, holds error, unnamed rows, inner | the holder's run, kept |
 | abuts next | the two tokens' spans where the next one's is in hand; else a kept row |
 
-A record keeps its navigation run, rows and facts as today when it holds an error, a missing node, a trivia row or an unnamed row. A kept run's row records the position of the cell it describes in its holder, and a reader finds a cell's row by that position, never by span alone: a missing node and a zero-width node can share a holder's coordinates. A missing node's cell takes its kind's form: a unit cell for a unit, a zero-length slice at its position for a leaf. Every other record has no run, and its side record keeps its node facts only when it is aliased, extra or an error.
+A record keeps its navigation run, rows and facts as today when it holds an error, a missing node, a trivia row or an unnamed row. A kept run's row records the position of the cell it describes in its holder, and a reader finds a cell's row by that position, never by span alone: a missing node and a zero-width node can share a holder's coordinates. A cell that names its holder's own node records its position in a side field of the holder's own row, written only for that cell. A missing node's cell takes its kind's form: a unit cell for a unit, a zero-length slice at its position for a leaf. Every other record has no run, and its side record keeps its node facts only when it is aliased, extra or an error.
 
 ### Links
 
