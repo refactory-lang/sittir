@@ -1,4 +1,7 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
+import { defaultVariantSubtypeOf } from '../../dsl/arm-facts.ts';
+import { armFactsOf } from '../../dsl/arm-facts.ts';
+import { readBag } from '../../dsl/annotations.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import { splicedEnvelopesOf } from './spliced-envelopes.ts';
@@ -119,7 +122,7 @@ export function hasFlatEntry(
 	node: AssembledNode,
 	kindEntries: ReturnType<typeof collectKindEntries>
 ): boolean {
-	return isFlatLeafOrKeyword(kind, node, kindEntries) && node.annotations?.tokenForm !== true;
+	return isFlatLeafOrKeyword(kind, node, kindEntries) && readBag(node.annotations)?.tokenForm !== true;
 }
 
 function flatLeafKindByKey(nodeMap: NodeMap, kindEntries: KindEntries): ReadonlyMap<string, string> {
@@ -153,18 +156,19 @@ function deriveFlattenedVariantParents(
 		for (const ref of node.subtypes.filter(isNodeRef)) {
 			const childKind = storageKindOfRef(ref.node);
 			const child = nodeMap.nodes.get(childKind);
-			if (ref.variantOf !== kind || ref.variant === undefined || child === undefined) return null;
+			const { variant, variantOf, default: isDefault } = armFactsOf(ref);
+			if (variantOf !== kind || variant === undefined || child === undefined) return null;
 			const nestedParentKey = keyByParent.get(childKind);
 			const childStorage = storageNodeOf(child);
-			const facts = { ...(ref.default ? { default: true as const } : {}), ...(childStorage instanceof AssembledPunctuation && childStorage.unbuildable ? { unbuildable: true as const } : {}) };
+			const facts = { ...(isDefault ? { default: true as const } : {}), ...(childStorage instanceof AssembledPunctuation && childStorage.unbuildable ? { unbuildable: true as const } : {}) };
 			if (nestedParentKey !== undefined) {
-				routes.push({ name: lowerCamelCase(ref.variant), child, nestedParentKey, ...facts });
+				routes.push({ name: lowerCamelCase(variant), child, nestedParentKey, ...facts });
 			} else if (child.rawFactoryName !== undefined) {
-				routes.push({ name: lowerCamelCase(ref.variant), child, ...facts });
+				routes.push({ name: lowerCamelCase(variant), child, ...facts });
 			} else if (storageNodeOf(child) instanceof AssembledSupertype && pending.some(([k]) => k === childKind)) {
 				waiting = true;
 			} else if (isKindIdStored(child) && !(storageNodeOf(child) instanceof AssembledEnum)) {
-				routes.push({ name: lowerCamelCase(ref.variant), child, leaf: true, ...facts });
+				routes.push({ name: lowerCamelCase(variant), child, leaf: true, ...facts });
 			} else {
 				return null;
 			}
@@ -235,7 +239,7 @@ export function variantAliasWires(
 export function isNamespaceArm(sub: SubFactory): boolean {
 	if (sub.arm.via !== 'node' || sub.arm.path.length !== 0) return false;
 	const child = storageNodeOf(sub.arm.child);
-	return child instanceof AssembledSupertype && child.defaultVariantSubtype === undefined;
+	return child instanceof AssembledSupertype && defaultVariantSubtypeOf(child) === undefined;
 }
 
 export interface FormRoute {

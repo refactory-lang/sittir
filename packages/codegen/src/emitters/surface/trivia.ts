@@ -1,4 +1,6 @@
 import type { NodeMap } from '../../compiler/types.ts';
+import { readAnnotations } from '../../dsl/annotations.ts';
+import { armFactsOf } from '../../dsl/arm-facts.ts';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import {
 	storageNodeOf,
@@ -39,7 +41,7 @@ export function defaultTriviaForm(nodeMap: NodeMap): TriviaForm | undefined {
 	const commentStorage = storageNodeOf(comment);
 	const defaultRef =
 		commentStorage instanceof AssembledSupertype
-			? commentStorage.subtypes.filter(isNodeRef).find((ref) => ref.default === true)
+			? commentStorage.subtypes.filter(isNodeRef).find((ref) => armFactsOf(ref).default === true)
 			: undefined;
 	const arm = defaultRef === undefined ? comment : nodeMap.nodes.get(storageKindOfRef(defaultRef.node));
 	const armStorage = storageNodeOf(arm);
@@ -109,7 +111,7 @@ export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibli
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledPolymorph)) return [];
 	return nodeStorage.arms.flatMap((ref) => {
-		if (ref.type !== SYMBOL || ref.annotations?.default === true) return [];
+		if (ref.type !== SYMBOL || readAnnotations(ref)?.default === true) return [];
 		const arm = nodeMap.nodes.get(ref.name);
 		const builderPath = arm === undefined ? undefined : surfaceOf(arm).builderPath;
 		if (arm === undefined || builderPath === undefined) throw emitShapeFailure({ code: 'trivia-arm-without-builder', message: `trivia: '${node.kind}' arm '${ref.name}' has no builder` });

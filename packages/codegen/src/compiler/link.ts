@@ -72,7 +72,8 @@ import { rootRuleName } from '../util/reachable-rules.ts';
 import { polymorphVisibleName } from '../dsl/arm-names.ts';
 import { mappedName } from '../dsl/bind.ts';
 import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
-import { deriveVariantChildren, isAliasMintedRef, ownedVariants, stampLabelProvenance } from './variant-structural.ts';
+import { deriveVariantChildren, isAliasMintedRef, ownedVariants } from './variant-structural.ts';
+import { makeAnnotations, mergeAnnotations, readAnnotations, withOwnAnnotations } from '../dsl/annotations.ts';
 import {
 	composeTokenText,
 	deriveComplexAliasTargetHidden,
@@ -237,7 +238,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 
 	classifyHiddenRules(rules, linkCtx);
 
-	stampLabelProvenance(rules, raw.automaticVariants);
 	applyOverridePolymorphs(rules);
 	const complexAliasTargetHidden = deriveComplexAliasTargetHidden(rawRules);
 	const topLevelAliasBodies = collectTopLevelAliasBodies(
@@ -539,7 +539,7 @@ export function canonicalizeRuleLiterals(
 								literal: rule.value,
 								inline: isParserHiddenKind(entry.kind, kindEntries),
 								kindId: parsedAs?.id ?? storageKindIdOf(entry),
-								annotations: { ...rule.annotations, symbolSource: 'link' },
+								annotations: mergeAnnotations(rule.annotations, { symbolSource: 'link' }),
 								...(rule.aliasedTo === undefined ? {} : { aliasedTo: rule.aliasedTo })
 							} satisfies SymbolRule<'link'>,
 							rule.id
@@ -827,10 +827,9 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 		targets.set(to, from);
 	}
 	const rename = (name: string): string => renames.get(name) ?? name;
-	const renameKey = (key: string): string => key.split('\u0000').map(rename).join('\u0000');
 	const renameOwner = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
-		const owner = rule.annotations?.variantOf;
-		return owner !== undefined && renames.has(owner) ? { ...rule, annotations: { ...rule.annotations, variantOf: rename(owner) } } : rule;
+		const owner = readAnnotations(rule)?.variantOf;
+		return owner !== undefined && renames.has(owner) ? withOwnAnnotations(rule, { variantOf: rename(owner) }) : rule;
 	};
 	const renameRef = (ref: Rule<'evaluate'>): Rule<'evaluate'> => {
 		const rule = renameOwner(ref);
@@ -920,7 +919,6 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			raw.automaticVariants === undefined
 				? undefined
 				: {
-						keys: new Set([...raw.automaticVariants.keys].map(renameKey)),
 						supertypeOwners: new Set([...raw.automaticVariants.supertypeOwners].map(rename))
 					}
 	};
@@ -998,7 +996,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		}
 		const kept = new Map<string, Rule<'evaluate'>>();
 		for (const [key, arms] of armsByKey) {
-			kept.set(key, arms.find((arm) => arm.annotations?.variant === raw.word) ?? arms.find((arm) => annotationsWithoutSources(arm.annotations) !== undefined) ?? arms[0]!);
+			kept.set(key, arms.find((arm) => annotationsWithoutSources(arm.annotations) !== undefined) ?? arms[0]!);
 		}
 		const members = rule.members.flatMap((member) => {
 			const key = wordArmKey(member);
@@ -2441,7 +2439,7 @@ function liftRule(
 	synName: string,
 	_discriminator: string
 ): { liftedBody: Rule<'link'>; replacement: Rule<'link'> } {
-	const synSym = { ...sym(synName), annotations: { symbolSource: 'group-lift' as const } };
+	const synSym = { ...sym(synName), annotations: makeAnnotations({ symbolSource: 'group-lift' }) };
 	switch (target.type) {
 		case OPTIONAL:
 			return {

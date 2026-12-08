@@ -2,6 +2,7 @@ import { CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, REPEAT, REPEAT1, SEQ, TOKEN }
 import type { FieldRule, Rule } from '../types/rule.ts';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
+import { makeAnnotations } from '../dsl/annotations.ts';
 import { optionalContentOf, withoutBlankMembers } from '../dsl/rule-patterns.ts';
 import { grammarRootNames, pruneOrphanedRules } from '../util/reachable-rules.ts';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
@@ -80,7 +81,7 @@ function canonicalChoiceRule(rule: EvalRule & { type: typeof CHOICE }): EvalRule
 				type: FIELD,
 				name,
 				content: { type: CHOICE, members: fields.map((f) => f.content) },
-				annotations: { fieldSource: 'grammar' }
+				annotations: makeAnnotations({ fieldSource: 'grammar' })
 			}
 		]
 	} as EvalRule);

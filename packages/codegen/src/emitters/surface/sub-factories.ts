@@ -1,4 +1,6 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
+import { variantSubtypesOf } from '../../dsl/arm-facts.ts';
+import { armFactsOf } from '../../dsl/arm-facts.ts';
 import type { PortableMountCall } from '@sittir/types';
 import type { NodeMap } from '../../compiler/types.ts';
 import { EmitHaltedError, type GrammarDiagnostic } from '../../types/diagnostics.ts';
@@ -82,10 +84,11 @@ function textStorageOf(value: NodeOrTerminal, nodeMap: NodeMap): TextValueStorag
 	return storage !== undefined && isTextStorage(storage) ? storage : undefined;
 }
 
-type LabelledValue = NodeOrTerminal & { readonly variant: string };
+type LabelledValue = NodeOrTerminal & { readonly variant: string; readonly variantOf?: string };
 
-function isLabelled(value: NodeOrTerminal): value is LabelledValue {
-	return value.variant !== undefined && !isBlankVariantName(value.variant);
+function labelledOf(value: NodeOrTerminal): LabelledValue | undefined {
+	const { variant, variantOf } = armFactsOf(value);
+	return variant === undefined || isBlankVariantName(variant) ? undefined : { ...value, variant, ...(variantOf === undefined ? {} : { variantOf }) };
 }
 
 function kindOfValue(value: NodeOrTerminal): string | undefined {
@@ -109,14 +112,18 @@ function armValuesOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly Lab
 	for (const value of slot.values) {
 		const child = isNodeRef(value) ? nodeMap.nodes.get(sourceKindOfRef(value)) : undefined;
 		const childStorage = storageNodeOf(child);
-		const variants = childStorage instanceof AssembledSupertype ? childStorage.variantSubtypes : undefined;
-		const mounts = isLabelled(value) ? !isInlinedMember(value, nodeMap) && seatsInlinedLabel(slot, value, nodeMap) : variants !== undefined && slot.isUnnamed;
+		const variants = childStorage instanceof AssembledSupertype ? variantSubtypesOf(childStorage) : undefined;
+		const labelled = labelledOf(value);
+		const mounts = labelled !== undefined ? !isInlinedMember(labelled, nodeMap) && seatsInlinedLabel(slot, labelled, nodeMap) : variants !== undefined && slot.isUnnamed;
 		if (!mounts) continue;
 		if (variants === undefined) {
-			if (isLabelled(value)) out.push(value);
+			if (labelled !== undefined) out.push(labelled);
 			continue;
 		}
-		for (const ref of variants) if (isLabelled(ref)) out.push({ ...ref, multiplicity: value.multiplicity });
+		for (const ref of variants) {
+			const arm = labelledOf(ref);
+			if (arm !== undefined) out.push({ ...arm, multiplicity: value.multiplicity });
+		}
 	}
 	return out;
 }
@@ -130,12 +137,12 @@ function claimantOf(entry: SubFactory): string {
 }
 
 export function variantArmsOf(node: AssembledSupertype): readonly { readonly name: string; readonly ref: NodeBackedRef }[] {
-	return (node.variantSubtypes ?? []).filter((ref) => !isBlankVariantName(ref.variant)).map((ref) => ({ name: lowerCamelCase(ref.variant!), ref }));
+	return (variantSubtypesOf(node) ?? []).filter((ref) => !isBlankVariantName(armFactsOf(ref).variant)).map((ref) => ({ name: lowerCamelCase(armFactsOf(ref).variant!), ref }));
 }
 
 function isCallableArm(child: AssembledNode, isEmitted: IsEmittedPredicate): boolean {
 	const childStorage = storageNodeOf(child);
-	if (childStorage instanceof AssembledSupertype) return childStorage.variantSubtypes !== undefined;
+	if (childStorage instanceof AssembledSupertype) return variantSubtypesOf(childStorage) !== undefined;
 	return child.rawFactoryName !== undefined && isEmitted(child.kind) && (isSlotBearingCompound(child) || isTextLeaf(child));
 }
 
@@ -224,7 +231,7 @@ function derive(
 function forwardedGroupOf(slot: AssembledNonterminal, nodeMap: NodeMap): AssembledNode | undefined {
 	if (slot.values.length !== 1) return undefined;
 	const value = slot.values[0]!;
-	if (!isNodeRef(value) || value.variant !== undefined) return undefined;
+	if (!isNodeRef(value) || armFactsOf(value).variant !== undefined) return undefined;
 	const group = nodeMap.nodes.get(storageKindOfRef(value.node));
 	if (!isHoistedAt(value, group) || group === undefined || classifyFactoryShape(group, nodeMap) !== 'forwarded') return undefined;
 	return forwardsToSpreadTarget(group, nodeMap, true) ? undefined : group;
@@ -310,7 +317,7 @@ function subFactoriesInternal(
 }
 
 function isHoistedAt(value: NodeBackedRef, group: AssembledNode | undefined, owner?: AssembledNode): boolean {
-	return group?.seated === true || value.flattened === true || isDelimiterOf(group, owner);
+	return group?.seated === true || armFactsOf(value).flattened === true || isDelimiterOf(group, owner);
 }
 
 function isDelimiterOf(group: AssembledNode | undefined, owner: AssembledNode | undefined): boolean {
@@ -360,7 +367,7 @@ export function flattenSeatsOf(node: AssembledNode, nodeMap: NodeMap): readonly 
 		if (isMultiple(slot) || slot.values.length !== 1) continue;
 		const value = slot.values[0]!;
 		if (!isNodeRef(value)) continue;
-		if (value.variant !== undefined) continue;
+		if (armFactsOf(value).variant !== undefined) continue;
 		const group = nodeMap.nodes.get(storageKindOfRef(value.node));
 		const groupStorage = storageNodeOf(group);
 		if (group === undefined || !(groupStorage instanceof AbstractAssembledCompound) || !isHoistedAt(value, group, node)) continue;

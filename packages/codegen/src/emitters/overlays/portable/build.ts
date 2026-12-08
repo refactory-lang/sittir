@@ -21,6 +21,7 @@ import type {
 	QueryPlan,
 	QuerySubject
 } from '@sittir/types';
+import { defaultVariantSubtypeOf, optionDefaultSubtypeOf } from '../../../dsl/arm-facts.ts';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { Delimiter } from '@sittir/common/delimiter';
 import { builtSlots, builtSteps, buildsOnlyItem, holds, portablePathHasFacts, readableEntries, textBuilt } from '@sittir/common/engine';
@@ -1428,7 +1429,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 	};
 	const defaultOf = (node: AssembledNode | undefined): string | undefined => {
 		const storage = node === undefined ? undefined : storageNodeOf(node);
-		const chosen = storage instanceof AssembledSupertype ? (storage.optionDefaultSubtype ?? storage.defaultVariantSubtype) : undefined;
+		const chosen = storage instanceof AssembledSupertype ? (optionDefaultSubtypeOf(storage) ?? defaultVariantSubtypeOf(storage)) : undefined;
 		if (chosen === undefined) return undefined;
 		const kind = storageKindOfRef(chosen.node);
 		const next = nodeMap.nodes.get(kind);

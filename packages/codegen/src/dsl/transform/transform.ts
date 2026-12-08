@@ -37,7 +37,7 @@ import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/renam
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
 import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices } from '../annotations.ts';
-import type { RuleAnnotations } from '../../types/rule.ts';
+import type { RuleAnnotationsShape } from '../annotations.ts';
 import {
 	wireRenameLift,
 	wireWithPatchSites,
@@ -106,7 +106,7 @@ function withVariantAnnotation(rule: unknown, variantName: string, parentKind: s
 }
 
 function isDefaultArm(arm: unknown): boolean {
-	const node = arm as { type?: string; content?: { annotations?: RuleAnnotations }; annotations?: RuleAnnotations } | undefined;
+	const node = arm as { type?: string; content?: { annotations?: RuleAnnotationsShape }; annotations?: RuleAnnotationsShape } | undefined;
 	const annotations = node?.type === 'ALIAS' ? node.content?.annotations : node?.annotations;
 	return annotations?.default === true;
 }
@@ -330,7 +330,7 @@ function clearSiblingDefaults(rule: RuntimeRule, segments: readonly PathSegment[
 
 function dropDefault(rule: RuntimeRule): RuntimeRule {
 	const strip = (node: RuntimeRule): RuntimeRule => {
-		const { default: _drop, ...rest } = (((node as { annotations?: RuleAnnotations }).annotations) ?? {}) as RuleAnnotations & { default?: true };
+		const { default: _drop, ...rest } = (((node as { annotations?: RuleAnnotationsShape }).annotations) ?? {}) as RuleAnnotationsShape & { default?: true };
 		return { ...node, annotations: rest } as RuntimeRule;
 	};
 	const node = rule as { type?: string; content?: RuntimeRule };
@@ -560,7 +560,7 @@ function hoistWithinArms(
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {
-	const node = rule as RuntimeRule & { annotations?: RuleAnnotations & { variantOf?: string }; members?: RuntimeRule[]; content?: RuntimeRule };
+	const node = rule as RuntimeRule & { annotations?: RuleAnnotationsShape & { variantOf?: string }; members?: RuntimeRule[]; content?: RuntimeRule };
 	const { variantOf, ...kept } = node.annotations ?? {};
 	return {
 		...node,
@@ -1209,10 +1209,10 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 	}
 	if (isVariantPlaceholder(patch)) {
 		if (textToken !== undefined) {
-			const { annotations } = originalMember as RuntimeRule & { annotations?: RuleAnnotations };
+			const { annotations } = originalMember as RuntimeRule & { annotations?: RuleAnnotationsShape };
 			const body = wireTextTokenBody(textToken) as RuntimeRule;
 			const own = withoutEmptyChoices(withoutSourceKeys(annotations));
-			const { annotations: _annotations, ...bare } = body as RuntimeRule & { annotations?: RuleAnnotations };
+			const { annotations: _annotations, ...bare } = body as RuntimeRule & { annotations?: RuleAnnotationsShape };
 			const faced = annotations === undefined ? body : withEmptyChoices((own === undefined ? bare : { ...bare, annotations: own }) as RuntimeRule, emptyChoicesAt(body));
 			return resolvePatch(patch, withEmptyChoices(faced, emptyChoicesAt(originalMember)), key, enclosing);
 		}
@@ -1374,9 +1374,9 @@ function resolveFieldPlaceholder(
 	enclosing?: readonly RuntimeRule[]
 ): RuntimeRule {
 	let content: unknown = originalMember;
-	let carried: RuleAnnotations | undefined;
+	let carried: RuleAnnotationsShape | undefined;
 	if (isFieldLike(content)) {
-		carried = withoutSourceKeys((content as { annotations?: RuleAnnotations }).annotations);
+		carried = withoutSourceKeys((content as { annotations?: RuleAnnotationsShape }).annotations);
 		const overrideName = patch.name;
 		const existingName = (content as { name?: string }).name ?? '(unknown)';
 		const isEnrichShaped = isEnrichShapedFieldWrapper(content);

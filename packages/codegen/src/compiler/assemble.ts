@@ -49,7 +49,8 @@ import type {
 	SubtypeRef,
 	UnresolvedRef
 } from './model/node-map.ts';
-import { armFactsOf, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
+import { armOf, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
+import { absentVariantOwner } from './diagnostics/variant-owner.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledPattern,
@@ -453,8 +454,8 @@ function resolveSupertypeSubtypes(
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		return display !== undefined
-			? { name: display, storageKindId: s.aliasedToId, ...armFactsOf(s, compoundCtx) }
-			: { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFactsOf(s, compoundCtx) };
+			? { name: display, storageKindId: s.aliasedToId, ...armOf(s, compoundCtx) }
+			: { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armOf(s, compoundCtx) };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE
@@ -810,9 +811,10 @@ interface HydrateValuesCtx {
 function hydrateValues(values: readonly NodeOrTerminal[], ctx: HydrateValuesCtx): void {
 	const { parentKind, siteLabel, grammar } = ctx;
 	for (const v of values) {
-		if (v.variantOf !== undefined && !ctx.nodes.has(v.variantOf) && !isAbsentByDesign(v.variantOf, ctx)) {
+		const absent = absentVariantOwner(v, (owner) => ctx.nodes.has(owner) || isAbsentByDesign(owner, ctx));
+		if (absent !== undefined) {
 			throw new Error(
-				`hydrateSlotRefs: kind '${parentKind}' ${siteLabel} labels variant '${v.variant}' of '${v.variantOf}', which is absent from ` +
+				`hydrateSlotRefs: kind '${parentKind}' ${siteLabel} labels variant '${absent.variant}' of '${absent.variantOf}', which is absent from ` +
 					`the ${grammar ?? ''} node map, is not external, was not spliced, and is not in the grammar's inline: array`
 			);
 		}

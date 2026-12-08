@@ -228,11 +228,7 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 	readonly parseKind?: UnresolvedRef;
 	readonly parseKindId?: number;
 	readonly parseName?: string;
-	readonly variant?: string;
-	readonly variantOf?: string;
-	readonly definedBy?: LabelProvenance;
-	readonly default?: true;
-	readonly flattened?: true;
+	readonly arm?: ArmSource;
 	readonly multiplicity: Multiplicity;
 	readonly separator?: string;
 	readonly separatorKindId?: number;
@@ -249,7 +245,8 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 
 export type NodeOrTerminal = NodeRef;
 
-export interface SubtypeRef extends ArmFacts {
+export interface SubtypeRef {
+	readonly arm?: ArmSource;
 	readonly name: string;
 	readonly storageKindId?: number;
 	readonly relaxedKeywords?: readonly string[];
@@ -745,12 +742,21 @@ function findKindEntryById(lookup: {
 	return lookup.entries.find((entry) => entry.id === lookup.id);
 }
 
-export interface ArmFacts {
-	readonly variant?: string;
-	readonly variantOf?: string;
-	readonly definedBy?: LabelProvenance;
-	readonly default?: true;
-	readonly flattened?: true;
+export interface ArmSource {
+	readonly annotations: RuleAnnotations;
+	readonly literalDisplay?: string;
+	readonly supertypes: ReadonlySet<string>;
+}
+
+const SUPERTYPE_KINDS = new WeakMap<object, ReadonlySet<string>>();
+
+function supertypeKindsOf(rules: NonNullable<DeriveCtx['simplifiedRules']> | undefined): ReadonlySet<string> {
+	if (rules === undefined) return new Set();
+	const known = SUPERTYPE_KINDS.get(rules);
+	if (known !== undefined) return known;
+	const kinds = new Set(Object.entries(rules).filter(([, rule]) => rule.type === SUPERTYPE).map(([kind]) => kind));
+	SUPERTYPE_KINDS.set(rules, kinds);
+	return kinds;
 }
 
 function literalArmDisplayOf(resolvedKind: string, ctx: DeriveCtx): string {
@@ -760,26 +766,18 @@ function literalArmDisplayOf(resolvedKind: string, ctx: DeriveCtx): string {
 		: undisplayedKindAddress(resolvedKind);
 }
 
-export function armFactsOf(
+export function armOf(
 	arm: { readonly annotations?: RuleAnnotations; readonly resolvedKind?: string },
 	ctx: DeriveCtx
-): ArmFacts {
+): { readonly arm?: ArmSource } {
 	const { annotations, resolvedKind } = arm;
 	if (annotations === undefined) return {};
-	const literalName =
-		annotations.variantOf === undefined || resolvedKind === undefined
-			? undefined
-			: armNameOf(
-					annotations.variantOf,
-					literalArmDisplayOf(resolvedKind, ctx),
-					ctx.simplifiedRules?.[annotations.variantOf]?.type === SUPERTYPE
-				);
-	const variant = annotations.variant ?? literalName;
 	return {
-		...(variant === undefined ? {} : { variant, variantOf: annotations.variantOf }),
-		...(variant === undefined || annotations.definedBy === undefined ? {} : { definedBy: annotations.definedBy }),
-		...(annotations.default === true ? { default: true as const } : {}),
-		...(annotations.flattened === true ? { flattened: true as const } : {})
+		arm: {
+			annotations,
+			...(resolvedKind === undefined ? {} : { literalDisplay: literalArmDisplayOf(resolvedKind, ctx) }),
+			supertypes: supertypeKindsOf(ctx.simplifiedRules)
+		}
 	};
 }
 
@@ -812,7 +810,7 @@ export function deriveValuesForRule(
 	const inner: DeriveCtx = rule.tokenized === true && ctx.lexical !== true ? { ...ctx, lexical: true } : ctx;
 	switch (rule.type) {
 		case SYMBOL: {
-			const armFacts = armFactsOf(
+			const armFacts = armOf(
 				{ annotations: rule.annotations, resolvedKind: rule.literal === undefined ? undefined : rule.name },
 				ctx
 			);
@@ -824,7 +822,7 @@ export function deriveValuesForRule(
 							storageKindId: rule.kindId ?? rule.aliasedToId,
 							parseKind: { kind: 'unresolved-ref', name: rule.aliasedTo },
 							parseKindId: rule.aliasedToId,
-							...armFactsOf({ annotations: rule.annotations, resolvedKind: rule.aliasedTo }, ctx),
+							...armOf({ annotations: rule.annotations, resolvedKind: rule.aliasedTo }, ctx),
 							multiplicity
 						}
 					];
@@ -890,7 +888,7 @@ export function deriveValuesForRule(
 		case SUPERTYPE:
 			return rule.subtypes.map((subRef) => {
 				const name = subRef.name;
-				const armFacts = armFactsOf(subRef, ctx);
+				const armFacts = armOf(subRef, ctx);
 				const display = aliasEnvelopeValueOf(subRef, ctx, multiplicity);
 				if (display !== undefined) return { ...display, ...armFacts };
 				if (subRef.kindId !== undefined) {
@@ -916,7 +914,7 @@ export function deriveValuesForRule(
 		case STRING:
 		case PATTERN: {
 			if (rule.type === PATTERN && rule.fieldName !== undefined) {
-				return [{ pattern: rule.value, ...armFactsOf(rule, ctx), multiplicity }];
+				return [{ pattern: rule.value, ...armOf(rule, ctx), multiplicity }];
 			}
 			if (rule.resolvedKindId !== undefined) {
 				const entry = findKindEntryById({ entries: ctx.kindEntries, id: rule.resolvedKindId });
@@ -929,7 +927,7 @@ export function deriveValuesForRule(
 						resolvedKindId: rule.resolvedKindId,
 						parseKind: rk !== undefined ? { kind: 'unresolved-ref', name: rk } : undefined,
 						parseKindId: entry?.parseId ?? rule.resolvedKindId,
-						...armFactsOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
+						...armOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
 						multiplicity
 					}
 				];
@@ -944,7 +942,7 @@ export function deriveValuesForRule(
 					resolvedKindId: entry?.id,
 					parseKind: rk !== undefined ? { kind: 'unresolved-ref', name: rk } : undefined,
 					parseKindId: entry?.parseId ?? entry?.id,
-					...armFactsOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
+					...armOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
 					multiplicity
 				}
 			];
@@ -966,7 +964,7 @@ export function deriveValuesForRule(
 						resolvedKindId: entry?.id,
 						parseKind: rk !== undefined ? { kind: 'unresolved-ref' as const, name: rk } : undefined,
 						parseKindId: entry?.parseId ?? entry?.id,
-						...armFactsOf({ annotations: m.annotations, resolvedKind: rk }, ctx),
+						...armOf({ annotations: m.annotations, resolvedKind: rk }, ctx),
 						multiplicity
 					};
 				});
@@ -1432,14 +1430,6 @@ export function concreteKindsOf(kind: string, ctx: NodesCtx): string[] {
 		return [...concrete];
 	};
 	return walk(kind);
-}
-
-export function defaultConcreteKindOf(kind: string, ctx: NodesCtx): string | undefined {
-	const node = ctx.nodes.get(kind);
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledSupertype)) return kind;
-	const chosen = nodeStorage.defaultVariantSubtype;
-	return chosen === undefined ? undefined : defaultConcreteKindOf(storageKindOfRef(chosen.node), ctx);
 }
 
 export function kindsOf(slot: AssembledNonterminal): readonly string[] {
@@ -2625,7 +2615,7 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		return true;
 	}
 	readonly #subtypes: readonly NodeOrTerminal[];
-	readonly #variantOwner: string;
+	readonly variantOwner: string;
 	transitiveParseKinds?: readonly NodeOrTerminal[];
 	optionDefaultArm?: string;
 
@@ -2636,7 +2626,7 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		opts: KindFacts
 	) {
 		super(kind, rule, { ...opts, hidden: true, rowless: 'supertype' });
-		this.#variantOwner = copyBaseOf(opts.provenance?.splitFrom)(kind);
+		this.variantOwner = copyBaseOf(opts.provenance?.splitFrom)(kind);
 		this.#subtypes = subtypes.map(
 			({ name, storageKindId, ...armFacts }): NodeOrTerminal => ({
 				node: { kind: 'unresolved-ref', name },
@@ -2657,21 +2647,6 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 
 	get subtypeNames(): readonly string[] {
 		return this.#subtypes.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
-	}
-
-	get variantSubtypes(): readonly NodeBackedRef[] | undefined {
-		const refs = this.#subtypes.filter(isNodeRef);
-		return refs.length >= 2 && refs.every((ref) => ref.variantOf === this.#variantOwner && ref.variant !== undefined)
-			? refs
-			: undefined;
-	}
-
-	get defaultVariantSubtype(): NodeBackedRef | undefined {
-		return this.variantSubtypes?.find((ref) => ref.default === true);
-	}
-
-	get optionDefaultSubtype(): NodeBackedRef | undefined {
-		return this.optionDefaultArm === undefined ? undefined : this.variantSubtypes?.find((ref) => ref.variant === this.optionDefaultArm);
 	}
 
 	get subtypeParseNames(): Readonly<Record<string, string>> | undefined {

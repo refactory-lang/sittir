@@ -50,7 +50,8 @@
           "name": "expression_statement",
           "annotations": {
             "variant": "expression",
-            "variantOf": "_statement"
+            "variantOf": "_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -58,7 +59,8 @@
           "name": "_declaration_statement",
           "annotations": {
             "variant": "declaration",
-            "variantOf": "_statement"
+            "variantOf": "_statement",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -101,7 +103,8 @@
           "name": "const_item",
           "annotations": {
             "variant": "const",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -109,7 +112,8 @@
           "name": "macro_invocation",
           "annotations": {
             "variant": "macro_invocation",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -117,7 +121,8 @@
           "name": "macro_definition",
           "annotations": {
             "variant": "macro",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -125,7 +130,8 @@
           "name": "empty_statement",
           "annotations": {
             "variant": "empty",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -133,7 +139,8 @@
           "name": "attribute_item",
           "annotations": {
             "variant": "attribute",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -141,7 +148,8 @@
           "name": "inner_attribute_item",
           "annotations": {
             "variant": "inner_attribute",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -149,7 +157,8 @@
           "name": "mod_item",
           "annotations": {
             "variant": "mod",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -157,7 +166,8 @@
           "name": "foreign_mod_item",
           "annotations": {
             "variant": "foreign_mod",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -165,7 +175,8 @@
           "name": "struct_item",
           "annotations": {
             "variant": "struct",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -173,7 +184,8 @@
           "name": "union_item",
           "annotations": {
             "variant": "union",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -181,7 +193,8 @@
           "name": "enum_item",
           "annotations": {
             "variant": "enum",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -189,7 +202,8 @@
           "name": "type_item",
           "annotations": {
             "variant": "type",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -197,7 +211,8 @@
           "name": "function_item",
           "annotations": {
             "variant": "function",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -205,7 +220,8 @@
           "name": "function_signature_item",
           "annotations": {
             "variant": "function_signature",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -213,7 +229,8 @@
           "name": "impl_item",
           "annotations": {
             "variant": "impl",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -221,7 +238,8 @@
           "name": "trait_item",
           "annotations": {
             "variant": "trait",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -229,7 +247,8 @@
           "name": "associated_type",
           "annotations": {
             "variant": "associated",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -237,7 +256,8 @@
           "name": "let_declaration",
           "annotations": {
             "variant": "let",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -245,7 +265,8 @@
           "name": "use_declaration",
           "annotations": {
             "variant": "use",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -253,7 +274,8 @@
           "name": "extern_crate_declaration",
           "annotations": {
             "variant": "extern_crate",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -261,7 +283,8 @@
           "name": "static_item",
           "annotations": {
             "variant": "static",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -329,7 +352,8 @@
           "name": "token_tree_pattern",
           "annotations": {
             "variant": "tree",
-            "variantOf": "_token_pattern"
+            "variantOf": "_token_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -337,7 +361,8 @@
           "name": "token_repetition_pattern",
           "annotations": {
             "variant": "repetition",
-            "variantOf": "_token_pattern"
+            "variantOf": "_token_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -345,7 +370,8 @@
           "name": "token_binding_pattern",
           "annotations": {
             "variant": "binding",
-            "variantOf": "_token_pattern"
+            "variantOf": "_token_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -353,7 +379,8 @@
           "name": "metavariable",
           "annotations": {
             "variant": "metavariable",
-            "variantOf": "_token_pattern"
+            "variantOf": "_token_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -363,7 +390,8 @@
             "name": "_non_special_token",
             "annotations": {
               "variant": "non_special",
-              "variantOf": "_token_pattern"
+              "variantOf": "_token_pattern",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -517,105 +545,120 @@
           "type": "STRING",
           "value": "block",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "expr",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "expr_2021",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "ident",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "item",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "lifetime",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "literal",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "meta",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "pat",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "pat_param",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "path",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "stmt",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "tt",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "ty",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "vis",
           "annotations": {
-            "variantOf": "fragment_specifier"
+            "variantOf": "fragment_specifier",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -628,7 +671,8 @@
           "name": "token_tree",
           "annotations": {
             "variant": "token_tree",
-            "variantOf": "_tokens"
+            "variantOf": "_tokens",
+            "definedBy": "enrich"
           }
         },
         {
@@ -636,7 +680,8 @@
           "name": "token_repetition",
           "annotations": {
             "variant": "token_repetition",
-            "variantOf": "_tokens"
+            "variantOf": "_tokens",
+            "definedBy": "enrich"
           }
         },
         {
@@ -644,7 +689,8 @@
           "name": "metavariable",
           "annotations": {
             "variant": "metavariable",
-            "variantOf": "_tokens"
+            "variantOf": "_tokens",
+            "definedBy": "enrich"
           }
         },
         {
@@ -654,7 +700,8 @@
             "name": "_non_special_token",
             "annotations": {
               "variant": "non_special_token",
-              "variantOf": "_tokens"
+              "variantOf": "_tokens",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -777,7 +824,8 @@
           "name": "_literal",
           "annotations": {
             "variant": "literal",
-            "variantOf": "_non_special_token"
+            "variantOf": "_non_special_token",
+            "definedBy": "enrich"
           }
         },
         {
@@ -785,7 +833,8 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_non_special_token"
+            "variantOf": "_non_special_token",
+            "definedBy": "enrich"
           }
         },
         {
@@ -793,7 +842,8 @@
           "name": "mutable_specifier",
           "annotations": {
             "variant": "mutable_specifier",
-            "variantOf": "_non_special_token"
+            "variantOf": "_non_special_token",
+            "definedBy": "enrich"
           }
         },
         {
@@ -801,7 +851,8 @@
           "name": "self",
           "annotations": {
             "variant": "self",
-            "variantOf": "_non_special_token"
+            "variantOf": "_non_special_token",
+            "definedBy": "enrich"
           }
         },
         {
@@ -809,7 +860,8 @@
           "name": "super",
           "annotations": {
             "variant": "super",
-            "variantOf": "_non_special_token"
+            "variantOf": "_non_special_token",
+            "definedBy": "enrich"
           }
         },
         {
@@ -817,7 +869,8 @@
           "name": "crate",
           "annotations": {
             "variant": "crate",
-            "variantOf": "_non_special_token"
+            "variantOf": "_non_special_token",
+            "definedBy": "enrich"
           }
         },
         {
@@ -829,7 +882,8 @@
             "name": "_primitive_type",
             "annotations": {
               "variant": "primitive_type",
-              "variantOf": "_non_special_token"
+              "variantOf": "_non_special_token",
+              "definedBy": "enrich"
             }
           }
         },
@@ -843,7 +897,8 @@
               "name": "_token_tree_punctuation",
               "annotations": {
                 "variant": "tree_punctuation",
-                "variantOf": "_non_special_token"
+                "variantOf": "_non_special_token",
+                "definedBy": "enrich"
               }
             },
             "named": true,
@@ -855,7 +910,8 @@
           "name": "_token_keywords",
           "annotations": {
             "variant": "keywords",
-            "variantOf": "_non_special_token"
+            "variantOf": "_non_special_token",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -2815,7 +2871,8 @@
           "name": "_path",
           "annotations": {
             "variant": "path",
-            "variantOf": "_use_clause"
+            "variantOf": "_use_clause",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2823,7 +2880,8 @@
           "name": "use_as_clause",
           "annotations": {
             "variant": "as",
-            "variantOf": "_use_clause"
+            "variantOf": "_use_clause",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2831,7 +2889,8 @@
           "name": "use_list",
           "annotations": {
             "variant": "list",
-            "variantOf": "_use_clause"
+            "variantOf": "_use_clause",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2839,7 +2898,8 @@
           "name": "scoped_use_list",
           "annotations": {
             "variant": "scoped_list",
-            "variantOf": "_use_clause"
+            "variantOf": "_use_clause",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2847,7 +2907,8 @@
           "name": "use_wildcard",
           "annotations": {
             "variant": "wildcard",
-            "variantOf": "_use_clause"
+            "variantOf": "_use_clause",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -3258,7 +3319,8 @@
           "name": "abstract_type",
           "annotations": {
             "variant": "abstract",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3266,7 +3328,8 @@
           "name": "reference_type",
           "annotations": {
             "variant": "reference",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3274,7 +3337,8 @@
           "name": "metavariable",
           "annotations": {
             "variant": "metavariable",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3282,7 +3346,8 @@
           "name": "pointer_type",
           "annotations": {
             "variant": "pointer",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3290,7 +3355,8 @@
           "name": "generic_type",
           "annotations": {
             "variant": "generic",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3300,7 +3366,8 @@
             "name": "scoped_type_identifier",
             "annotations": {
               "variant": "scoped_identifier",
-              "variantOf": "_type"
+              "variantOf": "_type",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -3311,7 +3378,8 @@
           "name": "tuple_type",
           "annotations": {
             "variant": "tuple",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3319,7 +3387,8 @@
           "name": "unit_type",
           "annotations": {
             "variant": "unit",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3327,7 +3396,8 @@
           "name": "array_type",
           "annotations": {
             "variant": "array",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3335,7 +3405,8 @@
           "name": "function_type",
           "annotations": {
             "variant": "function",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3343,7 +3414,8 @@
           "name": "_type_identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3351,7 +3423,8 @@
           "name": "macro_invocation",
           "annotations": {
             "variant": "macro_invocation",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3359,7 +3432,8 @@
           "name": "never_type",
           "annotations": {
             "variant": "never",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3367,7 +3441,8 @@
           "name": "dynamic_type",
           "annotations": {
             "variant": "dynamic",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3375,7 +3450,8 @@
           "name": "bounded_type",
           "annotations": {
             "variant": "bounded",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3383,7 +3459,8 @@
           "name": "removed_trait_bound",
           "annotations": {
             "variant": "removed_trait_bound",
-            "variantOf": "_type"
+            "variantOf": "_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -3395,7 +3472,8 @@
             "name": "_primitive_type",
             "annotations": {
               "variant": "primitive",
-              "variantOf": "_type"
+              "variantOf": "_type",
+              "definedBy": "enrich"
             }
           }
         }
@@ -4156,7 +4234,8 @@
           "name": "unary_expression",
           "annotations": {
             "variant": "unary",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4164,7 +4243,8 @@
           "name": "reference_expression",
           "annotations": {
             "variant": "reference",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4172,7 +4252,8 @@
           "name": "try_expression",
           "annotations": {
             "variant": "try",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4180,7 +4261,8 @@
           "name": "binary_expression",
           "annotations": {
             "variant": "binary",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4188,7 +4270,8 @@
           "name": "assignment_expression",
           "annotations": {
             "variant": "assignment",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4196,7 +4279,8 @@
           "name": "compound_assignment_expr",
           "annotations": {
             "variant": "compound_assignment",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4204,7 +4288,8 @@
           "name": "type_cast_expression",
           "annotations": {
             "variant": "type_cast",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4212,7 +4297,8 @@
           "name": "call_expression",
           "annotations": {
             "variant": "call",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4220,7 +4306,8 @@
           "name": "return_expression",
           "annotations": {
             "variant": "return",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4228,7 +4315,8 @@
           "name": "yield_expression",
           "annotations": {
             "variant": "yield",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4236,7 +4324,8 @@
           "name": "_literal",
           "annotations": {
             "variant": "literal",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4247,7 +4336,8 @@
             "name": "identifier",
             "annotations": {
               "variant": "identifier",
-              "variantOf": "_expression_except_range"
+              "variantOf": "_expression_except_range",
+              "definedBy": "enrich"
             }
           }
         },
@@ -4454,7 +4544,8 @@
           "name": "self",
           "annotations": {
             "variant": "self",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4464,7 +4555,8 @@
             "name": "scoped_identifier",
             "annotations": {
               "variant": "scoped_identifier",
-              "variantOf": "_expression_except_range"
+              "variantOf": "_expression_except_range",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -4475,7 +4567,8 @@
           "name": "generic_function",
           "annotations": {
             "variant": "generic_function",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4483,7 +4576,8 @@
           "name": "await_expression",
           "annotations": {
             "variant": "await",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4491,7 +4585,8 @@
           "name": "field_expression",
           "annotations": {
             "variant": "field",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4499,7 +4594,8 @@
           "name": "array_expression",
           "annotations": {
             "variant": "array",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4507,7 +4603,8 @@
           "name": "tuple_expression",
           "annotations": {
             "variant": "tuple",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4518,7 +4615,8 @@
             "name": "macro_invocation",
             "annotations": {
               "variant": "macro_invocation",
-              "variantOf": "_expression_except_range"
+              "variantOf": "_expression_except_range",
+              "definedBy": "enrich"
             }
           }
         },
@@ -4527,7 +4625,8 @@
           "name": "unit_expression",
           "annotations": {
             "variant": "unit",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4535,7 +4634,8 @@
           "name": "break_expression",
           "annotations": {
             "variant": "break",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4543,7 +4643,8 @@
           "name": "continue_expression",
           "annotations": {
             "variant": "continue",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4551,7 +4652,8 @@
           "name": "index_expression",
           "annotations": {
             "variant": "index",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4559,7 +4661,8 @@
           "name": "metavariable",
           "annotations": {
             "variant": "metavariable",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4567,7 +4670,8 @@
           "name": "closure_expression",
           "annotations": {
             "variant": "closure",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4575,7 +4679,8 @@
           "name": "parenthesized_expression",
           "annotations": {
             "variant": "parenthesized",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4583,7 +4688,8 @@
           "name": "struct_expression",
           "annotations": {
             "variant": "struct",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4591,7 +4697,8 @@
           "name": "_expression_ending_with_block",
           "annotations": {
             "variant": "ending_with_block",
-            "variantOf": "_expression_except_range"
+            "variantOf": "_expression_except_range",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4604,7 +4711,8 @@
           "name": "_expression_except_range",
           "annotations": {
             "variant": "except_range",
-            "variantOf": "_expression"
+            "variantOf": "_expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4612,7 +4720,8 @@
           "name": "range_expression",
           "annotations": {
             "variant": "range",
-            "variantOf": "_expression"
+            "variantOf": "_expression",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4625,7 +4734,8 @@
           "name": "unsafe_block",
           "annotations": {
             "variant": "unsafe_block",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4633,7 +4743,8 @@
           "name": "async_block",
           "annotations": {
             "variant": "async_block",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4641,7 +4752,8 @@
           "name": "gen_block",
           "annotations": {
             "variant": "gen_block",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4649,7 +4761,8 @@
           "name": "try_block",
           "annotations": {
             "variant": "try_block",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4657,7 +4770,8 @@
           "name": "block",
           "annotations": {
             "variant": "block",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4665,7 +4779,8 @@
           "name": "if_expression",
           "annotations": {
             "variant": "if_expression",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4673,7 +4788,8 @@
           "name": "match_expression",
           "annotations": {
             "variant": "match_expression",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4681,7 +4797,8 @@
           "name": "while_expression",
           "annotations": {
             "variant": "while_expression",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4689,7 +4806,8 @@
           "name": "loop_expression",
           "annotations": {
             "variant": "loop_expression",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4697,7 +4815,8 @@
           "name": "for_expression",
           "annotations": {
             "variant": "for_expression",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4705,7 +4824,8 @@
           "name": "const_block",
           "annotations": {
             "variant": "const_block",
-            "variantOf": "_expression_ending_with_block"
+            "variantOf": "_expression_ending_with_block",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4829,7 +4949,8 @@
           "name": "_non_delim_token",
           "annotations": {
             "variant": "non_token",
-            "variantOf": "_delim_tokens"
+            "variantOf": "_delim_tokens",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4837,7 +4958,8 @@
           "name": "delim_token_tree",
           "annotations": {
             "variant": "token_tree",
-            "variantOf": "_delim_tokens"
+            "variantOf": "_delim_tokens",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4852,7 +4974,8 @@
             "name": "_non_special_token",
             "annotations": {
               "variant": "special",
-              "variantOf": "_non_delim_token"
+              "variantOf": "_non_delim_token",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -4865,7 +4988,8 @@
           "type": "STRING",
           "value": "$",
           "annotations": {
-            "variantOf": "_non_delim_token"
+            "variantOf": "_non_delim_token",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -5211,7 +5335,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5247,7 +5372,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5283,7 +5409,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5319,7 +5446,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5355,7 +5483,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5416,7 +5545,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5461,7 +5591,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5506,7 +5637,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5555,7 +5687,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         }
@@ -5722,7 +5855,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "return_expression"
+              "variantOf": "return_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5733,7 +5867,8 @@
             "type": "STRING",
             "value": "return",
             "annotations": {
-              "variantOf": "return_expression"
+              "variantOf": "return_expression",
+              "definedBy": "enrich"
             }
           }
         }
@@ -5765,7 +5900,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "yield_expression"
+              "variantOf": "yield_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -5776,7 +5912,8 @@
             "type": "STRING",
             "value": "yield",
             "annotations": {
-              "variantOf": "yield_expression"
+              "variantOf": "yield_expression",
+              "definedBy": "enrich"
             }
           }
         }
@@ -6220,7 +6357,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "_let_chain"
+              "variantOf": "_let_chain",
+              "definedBy": "enrich"
             }
           },
           {
@@ -6254,7 +6392,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "_let_chain"
+              "variantOf": "_let_chain",
+              "definedBy": "enrich"
             }
           },
           {
@@ -6288,7 +6427,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "_let_chain"
+              "variantOf": "_let_chain",
+              "definedBy": "enrich"
             }
           },
           {
@@ -6322,7 +6462,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "_let_chain"
+              "variantOf": "_let_chain",
+              "definedBy": "enrich"
             }
           },
           {
@@ -6356,7 +6497,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "_let_chain"
+              "variantOf": "_let_chain",
+              "definedBy": "enrich"
             }
           }
         ]
@@ -6370,7 +6512,8 @@
           "name": "_expression",
           "annotations": {
             "variant": "expression",
-            "variantOf": "_condition"
+            "variantOf": "_condition",
+            "definedBy": "enrich"
           }
         },
         {
@@ -6378,7 +6521,8 @@
           "name": "let_condition",
           "annotations": {
             "variant": "let",
-            "variantOf": "_condition"
+            "variantOf": "_condition",
+            "definedBy": "enrich"
           }
         },
         {
@@ -6388,7 +6532,8 @@
             "name": "_let_chain",
             "annotations": {
               "variant": "let_chain",
-              "variantOf": "_condition"
+              "variantOf": "_condition",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -7198,7 +7343,8 @@
           "name": "_literal_pattern",
           "annotations": {
             "variant": "literal",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7359,7 +7505,8 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7369,7 +7516,8 @@
             "name": "scoped_identifier",
             "annotations": {
               "variant": "scoped_identifier",
-              "variantOf": "_pattern"
+              "variantOf": "_pattern",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -7380,7 +7528,8 @@
           "name": "generic_pattern",
           "annotations": {
             "variant": "generic",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7388,7 +7537,8 @@
           "name": "tuple_pattern",
           "annotations": {
             "variant": "tuple",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7396,7 +7546,8 @@
           "name": "tuple_struct_pattern",
           "annotations": {
             "variant": "tuple_struct",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7404,7 +7555,8 @@
           "name": "struct_pattern",
           "annotations": {
             "variant": "struct",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7448,7 +7600,8 @@
           "name": "ref_pattern",
           "annotations": {
             "variant": "ref",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7456,7 +7609,8 @@
           "name": "slice_pattern",
           "annotations": {
             "variant": "slice",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7464,7 +7618,8 @@
           "name": "captured_pattern",
           "annotations": {
             "variant": "captured",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7472,7 +7627,8 @@
           "name": "reference_pattern",
           "annotations": {
             "variant": "reference",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7480,7 +7636,8 @@
           "name": "remaining_field_pattern",
           "annotations": {
             "variant": "remaining_field",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7488,7 +7645,8 @@
           "name": "mut_pattern",
           "annotations": {
             "variant": "mut",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7496,7 +7654,8 @@
           "name": "range_pattern",
           "annotations": {
             "variant": "range",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7504,7 +7663,8 @@
           "name": "or_pattern",
           "annotations": {
             "variant": "or",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7512,7 +7672,8 @@
           "name": "const_block",
           "annotations": {
             "variant": "const_block",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7520,7 +7681,8 @@
           "name": "macro_invocation",
           "annotations": {
             "variant": "macro_invocation",
-            "variantOf": "_pattern"
+            "variantOf": "_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7530,7 +7692,8 @@
             "name": "_wildcard_pattern",
             "annotations": {
               "variant": "wildcard",
-              "variantOf": "_pattern"
+              "variantOf": "_pattern",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -7978,7 +8141,8 @@
           "name": "string_literal",
           "annotations": {
             "variant": "string",
-            "variantOf": "_literal"
+            "variantOf": "_literal",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7986,7 +8150,8 @@
           "name": "raw_string_literal",
           "annotations": {
             "variant": "raw_string",
-            "variantOf": "_literal"
+            "variantOf": "_literal",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7994,7 +8159,8 @@
           "name": "char_literal",
           "annotations": {
             "variant": "char",
-            "variantOf": "_literal"
+            "variantOf": "_literal",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8002,7 +8168,8 @@
           "name": "boolean_literal",
           "annotations": {
             "variant": "boolean",
-            "variantOf": "_literal"
+            "variantOf": "_literal",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8010,7 +8177,8 @@
           "name": "integer_literal",
           "annotations": {
             "variant": "integer",
-            "variantOf": "_literal"
+            "variantOf": "_literal",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8018,7 +8186,8 @@
           "name": "float_literal",
           "annotations": {
             "variant": "float",
-            "variantOf": "_literal"
+            "variantOf": "_literal",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -8031,7 +8200,8 @@
           "name": "string_literal",
           "annotations": {
             "variant": "string",
-            "variantOf": "_literal_pattern"
+            "variantOf": "_literal_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8039,7 +8209,8 @@
           "name": "raw_string_literal",
           "annotations": {
             "variant": "raw_string",
-            "variantOf": "_literal_pattern"
+            "variantOf": "_literal_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8047,7 +8218,8 @@
           "name": "char_literal",
           "annotations": {
             "variant": "char",
-            "variantOf": "_literal_pattern"
+            "variantOf": "_literal_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8055,7 +8227,8 @@
           "name": "boolean_literal",
           "annotations": {
             "variant": "boolean",
-            "variantOf": "_literal_pattern"
+            "variantOf": "_literal_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8063,7 +8236,8 @@
           "name": "integer_literal",
           "annotations": {
             "variant": "integer",
-            "variantOf": "_literal_pattern"
+            "variantOf": "_literal_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8071,7 +8245,8 @@
           "name": "float_literal",
           "annotations": {
             "variant": "float",
-            "variantOf": "_literal_pattern"
+            "variantOf": "_literal_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8079,7 +8254,8 @@
           "name": "negative_literal",
           "annotations": {
             "variant": "negative",
-            "variantOf": "_literal_pattern"
+            "variantOf": "_literal_pattern",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -8343,14 +8519,16 @@
           "type": "STRING",
           "value": "true",
           "annotations": {
-            "variantOf": "boolean_literal"
+            "variantOf": "boolean_literal",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "false",
           "annotations": {
-            "variantOf": "boolean_literal"
+            "variantOf": "boolean_literal",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -8364,6 +8542,7 @@
           "annotations": {
             "variant": "line_comment",
             "variantOf": "comment",
+            "definedBy": "enrich",
             "default": true
           }
         },
@@ -8372,7 +8551,8 @@
           "name": "block_comment",
           "annotations": {
             "variant": "block_comment",
-            "variantOf": "comment"
+            "variantOf": "comment",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -8512,7 +8692,8 @@
             "name": "self",
             "annotations": {
               "variant": "self",
-              "variantOf": "_path"
+              "variantOf": "_path",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -8676,7 +8857,8 @@
           "name": "metavariable",
           "annotations": {
             "variant": "metavariable",
-            "variantOf": "_path"
+            "variantOf": "_path",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8684,7 +8866,8 @@
           "name": "super",
           "annotations": {
             "variant": "super",
-            "variantOf": "_path"
+            "variantOf": "_path",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8692,7 +8875,8 @@
           "name": "crate",
           "annotations": {
             "variant": "crate",
-            "variantOf": "_path"
+            "variantOf": "_path",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8700,7 +8884,8 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_path"
+            "variantOf": "_path",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8710,7 +8895,8 @@
             "name": "scoped_identifier",
             "annotations": {
               "variant": "scoped_identifier",
-              "variantOf": "_path"
+              "variantOf": "_path",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -8793,119 +8979,136 @@
           "type": "STRING",
           "value": "u8",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "i8",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "u16",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "i16",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "u32",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "i32",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "u64",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "i64",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "u128",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "i128",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "isize",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "usize",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "f32",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "f64",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "bool",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "str",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "char",
           "annotations": {
-            "variantOf": "_primitive_type"
+            "variantOf": "_primitive_type",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -10433,308 +10636,352 @@
           "type": "STRING",
           "value": "+",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "-",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "*",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "/",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "%",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "^",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "!",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "&",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "|",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "&&",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "||",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "<<",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ">>",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "+=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "-=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "*=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "/=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "%=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "^=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "&=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "|=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "<<=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ">>=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "==",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "!=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ">",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "<",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ">=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "<=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "@",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "_",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ".",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "..",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "...",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "..=",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ",",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ";",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": ":",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "::",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "->",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "=>",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "#",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "?",
           "annotations": {
-            "variantOf": "_token_tree_punctuation"
+            "variantOf": "_token_tree_punctuation",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -10746,203 +10993,232 @@
           "type": "STRING",
           "value": "'",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "as",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "async",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "await",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "break",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "const",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "continue",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "default",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "enum",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "fn",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "for",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "gen",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "if",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "impl",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "let",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "loop",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "match",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "mod",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "pub",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "return",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "static",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "struct",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "trait",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "type",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "union",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "unsafe",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "use",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "where",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "while",
           "annotations": {
-            "variantOf": "_token_keywords"
+            "variantOf": "_token_keywords",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -11924,7 +12200,8 @@
             }
           ],
           "annotations": {
-            "variantOf": "attribute_input"
+            "variantOf": "attribute_input",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11935,7 +12212,8 @@
             "name": "delim_token_tree"
           },
           "annotations": {
-            "variantOf": "attribute_input"
+            "variantOf": "attribute_input",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -12143,7 +12421,8 @@
               ]
             },
             "annotations": {
-              "variantOf": "closure_expression"
+              "variantOf": "closure_expression",
+              "definedBy": "enrich"
             }
           }
         ],
@@ -12702,7 +12981,8 @@
                 "name": "self",
                 "annotations": {
                   "variant": "self",
-                  "variantOf": "visibility_modifier_pub_scope"
+                  "variantOf": "visibility_modifier_pub_scope",
+                  "definedBy": "enrich"
                 }
               },
               "named": true,
@@ -12713,7 +12993,8 @@
               "name": "super",
               "annotations": {
                 "variant": "super",
-                "variantOf": "visibility_modifier_pub_scope"
+                "variantOf": "visibility_modifier_pub_scope",
+                "definedBy": "enrich"
               }
             },
             {
@@ -12721,7 +13002,8 @@
               "name": "crate",
               "annotations": {
                 "variant": "crate",
-                "variantOf": "visibility_modifier_pub_scope"
+                "variantOf": "visibility_modifier_pub_scope",
+                "definedBy": "enrich"
               }
             },
             {
@@ -12822,7 +13104,8 @@
                   ]
                 },
                 "annotations": {
-                  "variantOf": "function_type"
+                  "variantOf": "function_type",
+                  "definedBy": "enrich"
                 }
               },
               {
@@ -12981,7 +13264,8 @@
           "type": "STRING",
           "value": ";",
           "annotations": {
-            "variantOf": "mod_item"
+            "variantOf": "mod_item",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -13031,7 +13315,8 @@
             "name": "declaration_list"
           },
           "annotations": {
-            "variantOf": "mod_item"
+            "variantOf": "mod_item",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -13101,6 +13386,7 @@
         ],
         "annotations": {
           "variantOf": "or_pattern",
+          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -13116,7 +13402,8 @@
           "type": "STRING",
           "value": "const",
           "annotations": {
-            "variantOf": "pointer_type"
+            "variantOf": "pointer_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -13218,6 +13505,7 @@
         ],
         "annotations": {
           "variantOf": "range_expression",
+          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -13253,6 +13541,7 @@
         ],
         "annotations": {
           "variantOf": "range_expression",
+          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -13288,6 +13577,7 @@
         ],
         "annotations": {
           "variantOf": "range_expression",
+          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -13363,7 +13653,8 @@
           "type": "STRING",
           "value": ";",
           "annotations": {
-            "variantOf": "foreign_mod_item"
+            "variantOf": "foreign_mod_item",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -13412,7 +13703,8 @@
             "name": "declaration_list"
           },
           "annotations": {
-            "variantOf": "foreign_mod_item"
+            "variantOf": "foreign_mod_item",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -13485,7 +13777,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "match_arm"
+              "variantOf": "match_arm",
+              "definedBy": "enrich"
             }
           }
         ],
@@ -13552,7 +13845,8 @@
             },
             "annotations": {
               "fieldSource": "override",
-              "variantOf": "match_arm"
+              "variantOf": "match_arm",
+              "definedBy": "enrich"
             }
           }
         ],
@@ -14066,7 +14360,8 @@
             "name": "identifier"
           },
           "annotations": {
-            "variantOf": "field_pattern"
+            "variantOf": "field_pattern",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -14442,14 +14737,16 @@
               "type": "STRING",
               "value": "..=",
               "annotations": {
-                "variantOf": "range_pattern_upper_bounded"
+                "variantOf": "range_pattern_upper_bounded",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "..",
               "annotations": {
-                "variantOf": "range_pattern_upper_bounded"
+                "variantOf": "range_pattern_upper_bounded",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -14509,21 +14806,24 @@
               "type": "STRING",
               "value": "...",
               "annotations": {
-                "variantOf": "range_pattern_bounded"
+                "variantOf": "range_pattern_bounded",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "..=",
               "annotations": {
-                "variantOf": "range_pattern_bounded"
+                "variantOf": "range_pattern_bounded",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "..",
               "annotations": {
-                "variantOf": "range_pattern_bounded"
+                "variantOf": "range_pattern_bounded",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -14579,7 +14879,9 @@
         {
           "type": "STRING",
           "value": "..",
-          "annotations": {}
+          "annotations": {
+            "definedBy": "enrich"
+          }
         }
       ],
       "annotations": {
@@ -14824,7 +15126,8 @@
           "type": "STRING",
           "value": ";",
           "annotations": {
-            "variantOf": "struct_item"
+            "variantOf": "struct_item",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -14897,7 +15200,8 @@
               "name": "parameter",
               "annotations": {
                 "variant": "parameter",
-                "variantOf": "parameters_elements"
+                "variantOf": "parameters_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -14905,14 +15209,16 @@
               "name": "variadic_parameter",
               "annotations": {
                 "variant": "variadic_parameter",
-                "variantOf": "parameters_elements"
+                "variantOf": "parameters_elements",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "_",
               "annotations": {
-                "variantOf": "parameters_elements"
+                "variantOf": "parameters_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -14920,7 +15226,8 @@
               "name": "_type",
               "annotations": {
                 "variant": "type",
-                "variantOf": "parameters_elements"
+                "variantOf": "parameters_elements",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -14948,7 +15255,8 @@
               "name": "metavariable",
               "annotations": {
                 "variant": "metavariable",
-                "variantOf": "type_parameters_elements"
+                "variantOf": "type_parameters_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -14956,7 +15264,8 @@
               "name": "type_parameter",
               "annotations": {
                 "variant": "type_parameter",
-                "variantOf": "type_parameters_elements"
+                "variantOf": "type_parameters_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -14964,7 +15273,8 @@
               "name": "lifetime_parameter",
               "annotations": {
                 "variant": "lifetime_parameter",
-                "variantOf": "type_parameters_elements"
+                "variantOf": "type_parameters_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -14972,7 +15282,8 @@
               "name": "const_parameter",
               "annotations": {
                 "variant": "const_parameter",
-                "variantOf": "type_parameters_elements"
+                "variantOf": "type_parameters_elements",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -15050,7 +15361,8 @@
               "name": "_type",
               "annotations": {
                 "variant": "type",
-                "variantOf": "type_arguments_elements"
+                "variantOf": "type_arguments_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -15058,7 +15370,8 @@
               "name": "type_binding",
               "annotations": {
                 "variant": "type_binding",
-                "variantOf": "type_arguments_elements"
+                "variantOf": "type_arguments_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -15066,7 +15379,8 @@
               "name": "lifetime",
               "annotations": {
                 "variant": "lifetime",
-                "variantOf": "type_arguments_elements"
+                "variantOf": "type_arguments_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -15074,7 +15388,8 @@
               "name": "_literal",
               "annotations": {
                 "variant": "literal",
-                "variantOf": "type_arguments_elements"
+                "variantOf": "type_arguments_elements",
+                "definedBy": "enrich"
               }
             },
             {
@@ -15082,7 +15397,8 @@
               "name": "block",
               "annotations": {
                 "variant": "block",
-                "variantOf": "type_arguments_elements"
+                "variantOf": "type_arguments_elements",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -15318,7 +15634,8 @@
           "name": "const_item",
           "annotations": {
             "variant": "const",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15326,7 +15643,8 @@
           "name": "macro_invocation",
           "annotations": {
             "variant": "macro_invocation",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15334,7 +15652,8 @@
           "name": "macro_definition",
           "annotations": {
             "variant": "macro",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15342,7 +15661,8 @@
           "name": "empty_statement",
           "annotations": {
             "variant": "empty",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15350,7 +15670,8 @@
           "name": "attribute_item",
           "annotations": {
             "variant": "attribute",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15358,7 +15679,8 @@
           "name": "inner_attribute_item",
           "annotations": {
             "variant": "inner_attribute",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15366,7 +15688,8 @@
           "name": "mod_item",
           "annotations": {
             "variant": "mod",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15374,7 +15697,8 @@
           "name": "foreign_mod_item",
           "annotations": {
             "variant": "foreign_mod",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15382,7 +15706,8 @@
           "name": "struct_item",
           "annotations": {
             "variant": "struct",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15390,7 +15715,8 @@
           "name": "union_item",
           "annotations": {
             "variant": "union",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15398,7 +15724,8 @@
           "name": "enum_item",
           "annotations": {
             "variant": "enum",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15406,7 +15733,8 @@
           "name": "type_item",
           "annotations": {
             "variant": "type",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15416,7 +15744,8 @@
             "name": "function_item",
             "annotations": {
               "variant": "function",
-              "variantOf": "_declaration_statement"
+              "variantOf": "_declaration_statement",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -15429,7 +15758,8 @@
             "name": "function_signature_item",
             "annotations": {
               "variant": "function_signature",
-              "variantOf": "_declaration_statement"
+              "variantOf": "_declaration_statement",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -15440,7 +15770,8 @@
           "name": "impl_item",
           "annotations": {
             "variant": "impl",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15448,7 +15779,8 @@
           "name": "trait_item",
           "annotations": {
             "variant": "trait",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15456,7 +15788,8 @@
           "name": "associated_type",
           "annotations": {
             "variant": "associated",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15464,7 +15797,8 @@
           "name": "let_declaration",
           "annotations": {
             "variant": "let",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15472,7 +15806,8 @@
           "name": "use_declaration",
           "annotations": {
             "variant": "use",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15480,7 +15815,8 @@
           "name": "extern_crate_declaration",
           "annotations": {
             "variant": "extern_crate",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15488,7 +15824,8 @@
           "name": "static_item",
           "annotations": {
             "variant": "static",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -15528,7 +15865,8 @@
           "name": "const_item",
           "annotations": {
             "variant": "const",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15536,7 +15874,8 @@
           "name": "macro_invocation",
           "annotations": {
             "variant": "macro_invocation",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15544,7 +15883,8 @@
           "name": "macro_definition",
           "annotations": {
             "variant": "macro",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15552,7 +15892,8 @@
           "name": "empty_statement",
           "annotations": {
             "variant": "empty",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15560,7 +15901,8 @@
           "name": "attribute_item",
           "annotations": {
             "variant": "attribute",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15568,7 +15910,8 @@
           "name": "inner_attribute_item",
           "annotations": {
             "variant": "inner_attribute",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15576,7 +15919,8 @@
           "name": "mod_item",
           "annotations": {
             "variant": "mod",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15584,7 +15928,8 @@
           "name": "foreign_mod_item",
           "annotations": {
             "variant": "foreign_mod",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15592,7 +15937,8 @@
           "name": "struct_item",
           "annotations": {
             "variant": "struct",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15600,7 +15946,8 @@
           "name": "union_item",
           "annotations": {
             "variant": "union",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15608,7 +15955,8 @@
           "name": "enum_item",
           "annotations": {
             "variant": "enum",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15616,7 +15964,8 @@
           "name": "type_item",
           "annotations": {
             "variant": "type",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15626,7 +15975,8 @@
             "name": "function_item",
             "annotations": {
               "variant": "function",
-              "variantOf": "_declaration_statement"
+              "variantOf": "_declaration_statement",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -15637,7 +15987,8 @@
           "name": "function_signature_item",
           "annotations": {
             "variant": "function_signature",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15645,7 +15996,8 @@
           "name": "impl_item",
           "annotations": {
             "variant": "impl",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15653,7 +16005,8 @@
           "name": "trait_item",
           "annotations": {
             "variant": "trait",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15661,7 +16014,8 @@
           "name": "associated_type",
           "annotations": {
             "variant": "associated",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15669,7 +16023,8 @@
           "name": "let_declaration",
           "annotations": {
             "variant": "let",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15677,7 +16032,8 @@
           "name": "use_declaration",
           "annotations": {
             "variant": "use",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15685,7 +16041,8 @@
           "name": "extern_crate_declaration",
           "annotations": {
             "variant": "extern_crate",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15693,7 +16050,8 @@
           "name": "static_item",
           "annotations": {
             "variant": "static",
-            "variantOf": "_declaration_statement"
+            "variantOf": "_declaration_statement",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -15797,7 +16155,8 @@
                 "name": "_parameter_receiver",
                 "annotations": {
                   "variant": "receiver_parameter_declaration",
-                  "variantOf": "parameters"
+                  "variantOf": "parameters",
+                  "definedBy": "enrich"
                 }
               },
               "named": true,
@@ -15808,7 +16167,8 @@
               "name": "self_parameter",
               "annotations": {
                 "variant": "self_parameter",
-                "variantOf": "parameters_elements"
+                "variantOf": "parameters_elements",
+                "definedBy": "enrich"
               }
             }
           ]

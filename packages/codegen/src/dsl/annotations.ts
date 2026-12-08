@@ -1,12 +1,13 @@
 import { isRuleNode, positionsWithin } from '../compiler/diagnostics/rule-positions.ts';
 import { isEmptyChoice } from './rule-patterns.ts';
-import type { Placement, RuleAnnotations } from '../types/rule.ts';
+import type { LabelProvenance, Placement } from '../types/rule.ts';
+import type { RuleAnnotations } from '../types/rule-annotations-brand.ts';
 import { ALIAS, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 
-export function withAnnotations<R>(rule: R, extra: RuleAnnotations): R {
-	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotations };
+export function withAnnotations<R>(rule: R, extra: RuleAnnotationsShape): R {
+	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotationsShape };
 	if (node?.type === 'ALIAS' && node.content !== null && typeof node.content === 'object') {
-		const content = node.content as { annotations?: RuleAnnotations };
+		const content = node.content as { annotations?: RuleAnnotationsShape };
 		return {
 			...(node as object),
 			content: { ...(content as object), annotations: { ...content.annotations, ...extra } }
@@ -15,16 +16,16 @@ export function withAnnotations<R>(rule: R, extra: RuleAnnotations): R {
 	return { ...(node as object), annotations: { ...node.annotations, ...extra } } as R;
 }
 
-export function annotationsOf(rule: unknown): RuleAnnotations | undefined {
-	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotations } | undefined;
-	if (node?.type === 'ALIAS') return node.content !== null && typeof node.content === 'object' ? (node.content as { annotations?: RuleAnnotations }).annotations : undefined;
+export function annotationsOf(rule: unknown): RuleAnnotationsShape | undefined {
+	const node = rule as { type?: string; content?: unknown; annotations?: RuleAnnotationsShape } | undefined;
+	if (node?.type === 'ALIAS') return node.content !== null && typeof node.content === 'object' ? (node.content as { annotations?: RuleAnnotationsShape }).annotations : undefined;
 	return node?.annotations;
 }
 
 let mintedEmptyChoices = 0;
 
 export function emptyChoiceIdentity(choice: object): string {
-	const node = choice as { annotations?: RuleAnnotations };
+	const node = choice as { annotations?: RuleAnnotationsShape };
 	const known = node.annotations?.emptyChoices?.[0];
 	if (known !== undefined) return known;
 	const minted = `#${mintedEmptyChoices++}`;
@@ -33,17 +34,17 @@ export function emptyChoiceIdentity(choice: object): string {
 }
 
 export function emptyChoicesAt(rule: unknown): readonly string[] {
-	return (rule as { annotations?: RuleAnnotations } | null | undefined)?.annotations?.emptyChoices ?? [];
+	return (rule as { annotations?: RuleAnnotationsShape } | null | undefined)?.annotations?.emptyChoices ?? [];
 }
 
-export function withoutEmptyChoices(annotations: RuleAnnotations | undefined): RuleAnnotations | undefined {
+export function withoutEmptyChoices(annotations: RuleAnnotationsShape | undefined): RuleAnnotationsShape | undefined {
 	if (annotations === undefined) return undefined;
 	const { emptyChoices: _emptyChoices, ...rest } = annotations;
 	return Object.keys(rest).length === 0 ? undefined : rest;
 }
 
 export function clearedEmptyChoices<T>(rule: T): T {
-	const { annotations, ...rest } = rule as { annotations?: RuleAnnotations };
+	const { annotations, ...rest } = rule as { annotations?: RuleAnnotationsShape };
 	if (annotations?.emptyChoices === undefined) return rule;
 	const kept = withoutEmptyChoices(annotations);
 	return (kept === undefined ? rest : { ...rest, annotations: kept }) as T;
@@ -68,7 +69,7 @@ export function clearedEmptyChoicesWithin<T>(rule: T, records: readonly string[]
 
 export function withEmptyChoices<T>(rule: T, records: readonly string[]): T {
 	if (records.length === 0) return rule;
-	const node = rule as { annotations?: RuleAnnotations };
+	const node = rule as { annotations?: RuleAnnotationsShape };
 	return { ...(node as object), annotations: { ...node.annotations, emptyChoices: [...(node.annotations?.emptyChoices ?? []), ...records] } } as T;
 }
 
@@ -76,16 +77,16 @@ export function withHoistedAnnotation<T>(rule: T): T {
 	return withAnnotations(rule, { hoisted: true });
 }
 
-export function readAnnotations(rule: unknown): RuleAnnotations | undefined {
-	return (rule as { readonly annotations?: RuleAnnotations } | null | undefined)?.annotations;
+export function readAnnotations(rule: unknown): RuleAnnotationsShape | undefined {
+	return (rule as { readonly annotations?: RuleAnnotationsShape } | null | undefined)?.annotations;
 }
 
-export function mergeAnnotations(a: RuleAnnotations | undefined, b: RuleAnnotations | undefined): RuleAnnotations | undefined {
+export function mergeAnnotations(a: RuleAnnotationsShape | undefined, b: RuleAnnotationsShape | undefined): RuleAnnotationsShape | undefined {
 	return a === undefined ? b : b === undefined ? a : { ...a, ...b };
 }
 
-export function withOwnAnnotations<R extends object>(rule: R, extra: RuleAnnotations): R {
-	return { ...rule, annotations: { ...(rule as { annotations?: RuleAnnotations }).annotations, ...extra } };
+export function withOwnAnnotations<R extends object>(rule: R, extra: RuleAnnotationsShape): R {
+	return { ...rule, annotations: { ...(rule as { annotations?: RuleAnnotationsShape }).annotations, ...extra } };
 }
 
 export function placementOf(rule: unknown): Placement | undefined {
@@ -112,4 +113,39 @@ export function groupLiftNames(rules: Readonly<Record<string, unknown>>): Readon
 	};
 	Object.values(rules).forEach(visit);
 	return names;
+}
+
+export interface RuleAnnotationsShape {
+	readonly fieldSource?: 'grammar' | 'override' | 'enriched';
+	readonly symbolSource?: 'grammar' | 'link' | 'group-lift';
+	readonly aliasSource?: 'visible-group';
+	readonly placement?: Placement;
+	readonly variant?: string;
+	readonly variantOf?: string;
+	readonly definedBy?: LabelProvenance;
+	readonly default?: true;
+	readonly hoisted?: true;
+	readonly flattened?: true;
+	readonly tokenForm?: true;
+	readonly emptyChoices?: readonly string[];
+}
+
+export function withoutDefinedBy<T>(rule: T): T {
+	const strip = (node: { annotations?: RuleAnnotationsShape }): object => {
+		if (node.annotations?.definedBy === undefined) return node;
+		const { definedBy: _definedBy, ...rest } = node.annotations;
+		const { annotations: _annotations, ...bare } = node;
+		return Object.keys(rest).length === 0 ? bare : { ...bare, annotations: rest };
+	};
+	const node = rule as { type?: string; content?: object; annotations?: RuleAnnotationsShape };
+	if (node?.type === 'ALIAS' && node.content !== null && typeof node.content === 'object') return { ...node, content: strip(node.content) } as T;
+	return strip(node) as T;
+}
+
+export function readBag(annotations: RuleAnnotations | undefined): RuleAnnotationsShape | undefined {
+	return annotations as RuleAnnotationsShape | undefined;
+}
+
+export function makeAnnotations(shape: RuleAnnotationsShape): RuleAnnotations {
+	return shape as unknown as RuleAnnotationsShape;
 }

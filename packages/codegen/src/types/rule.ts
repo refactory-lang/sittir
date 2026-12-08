@@ -17,6 +17,7 @@ import {
 	TOKEN
 } from './rule-types.ts';
 import type { SpacingAddress } from './spacing.ts';
+import type { RuleAnnotations } from './rule-annotations-brand.ts';
 
 export type RuleId = string;
 
@@ -39,20 +40,7 @@ export interface Placement {
 	readonly supertype: string;
 }
 
-export type RuleAnnotations = {
-	readonly fieldSource?: 'grammar' | 'override' | 'enriched';
-	readonly symbolSource?: 'grammar' | 'link' | 'group-lift';
-	readonly aliasSource?: 'visible-group';
-	readonly placement?: Placement;
-	readonly variant?: string;
-	readonly variantOf?: string;
-	readonly definedBy?: LabelProvenance;
-	readonly default?: true;
-	readonly hoisted?: true;
-	readonly flattened?: true;
-	readonly tokenForm?: true;
-	readonly emptyChoices?: readonly string[];
-};
+export type { RuleAnnotations };
 
 export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 	readonly id?: RuleId;

@@ -1,4 +1,5 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
+import { defaultVariantSubtypeOf } from '../../dsl/arm-facts.ts';
 import type { PortableMountCall } from '@sittir/types';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
@@ -133,7 +134,7 @@ function isNestedNamespaceArm(sub: SubFactory, wires: PolymorphWires): boolean {
 	if (sub.arm.via !== 'node' || sub.arm.path.length === 0) return false;
 	const target = armTargetAt(sub.arm.child, sub.arm.path, wires);
 	const targetStorage = target === undefined ? undefined : storageNodeOf(target);
-	return targetStorage instanceof AssembledSupertype && targetStorage.defaultVariantSubtype === undefined && wires.flattened.has(targetStorage.kind);
+	return targetStorage instanceof AssembledSupertype && defaultVariantSubtypeOf(targetStorage) === undefined && wires.flattened.has(targetStorage.kind);
 }
 
 function variantChildAt(kind: string, path: readonly string[], wires: PolymorphWires): AssembledNode | undefined {

@@ -1,4 +1,6 @@
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
+import { optionDefaultSubtypeOf } from '../dsl/arm-facts.ts';
+import { armFactsOf } from '../dsl/arm-facts.ts';
 import { findOwnKindEntry } from '../dsl/symbol-table.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
@@ -1118,17 +1120,17 @@ function defaultArmKindOf(
 ): string | undefined {
 	const declared = field.optionDefaultArm;
 	if (declared !== undefined) {
-		const chosen = field.values.find((v) => isNodeRef(v) && (v.variant ?? v.resolvedKind) === declared);
+		const chosen = field.values.find((v) => isNodeRef(v) && (armFactsOf(v).variant ?? v.resolvedKind) === declared);
 		if (chosen !== undefined && isNodeRef(chosen)) return storageKindOfRef(chosen.node);
 	}
 	const supertypeDefaults = field.values.flatMap((v) => {
 		const node = isNodeRef(v) ? nodeMap.nodes.get(storageKindOfRef(v.node)) : undefined;
 		const nodeStorage = node === undefined ? undefined : storageNodeOf(node);
-		const chosen = nodeStorage instanceof AssembledSupertype ? nodeStorage.optionDefaultSubtype : undefined;
+		const chosen = nodeStorage instanceof AssembledSupertype ? optionDefaultSubtypeOf(nodeStorage) : undefined;
 		return chosen === undefined ? [] : [storageKindOfRef(chosen.node)];
 	});
 	if (supertypeDefaults.length === 1) return supertypeDefaults[0];
-	const flagged = field.values.filter((v) => v.default === true && isNodeRef(v));
+	const flagged = field.values.filter((v) => armFactsOf(v).default === true && isNodeRef(v));
 	if (flagged.length > 1) {
 		const names = flagged.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
 		throw emitShapeFailure({

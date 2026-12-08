@@ -1,4 +1,6 @@
 import type { NodeMap } from '../types.ts';
+import { variantSubtypesOf } from '../../dsl/arm-facts.ts';
+import { armFactsOf } from '../../dsl/arm-facts.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { findEntryForLiteralText, type KindEntryLike } from '../../dsl/symbol-table.ts';
 import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts
@@ -273,7 +275,7 @@ function armKind(v: NodeOrTerminal, config: SitePreferencesConfig): string | und
 }
 
 function armValue(v: NodeOrTerminal, kind: string | undefined): string | undefined {
-	return isTerminalValue(v) ? v.value : (v.variant ?? kind);
+	return isTerminalValue(v) ? v.value : (armFactsOf(v).variant ?? kind);
 }
 
 function armsOf(values: readonly NodeOrTerminal[], config: SitePreferencesConfig): PreferenceArm[] | undefined {
@@ -292,7 +294,7 @@ function variantChoiceCandidate(
 	node: AssembledSupertype,
 	config: SitePreferencesConfig
 ): SiteCandidate | undefined {
-	const variants = node.variantSubtypes;
+	const variants = variantSubtypesOf(node);
 	const arms = variants === undefined ? undefined : armsOf(variants, config);
 	if (arms === undefined) return undefined;
 	const name = displayNameOf(kind, config.nodeMap);
