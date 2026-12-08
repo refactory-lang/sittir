@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, utimesSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -52,6 +52,7 @@ export function restore({ directory, required = [], root = process.cwd(), stamp 
 	const labels = manifests.map((manifest) => manifest.label);
 	assert.equal(new Set(labels).size, labels.length, 'duplicate runtime bundle');
 	for (const label of required) assert(labels.includes(label), `missing runtime bundle ${label}`);
+	const members = [];
 	for (const manifest of manifests) {
 		assert.equal(manifest.format, 1);
 		validLabel(manifest.label);
@@ -59,7 +60,10 @@ export function restore({ directory, required = [], root = process.cwd(), stamp 
 		assert.deepEqual(manifest.identity, stamp, 'runtime identity mismatch');
 		const archive = join(directory, manifest.archive);
 		assert.equal(digest(readFileSync(archive)), manifest.sha256, 'runtime bundle checksum mismatch');
-		for (const member of command('tar', ['-tzf', archive]).split('\n')) validPath(member);
+		for (const member of command('tar', ['-tzf', archive]).split('\n')) {
+			validPath(member);
+			members.push(member);
+		}
 		assert(
 			command('tar', ['-tvzf', archive])
 				.split('\n')
@@ -68,6 +72,7 @@ export function restore({ directory, required = [], root = process.cwd(), stamp 
 		);
 	}
 	mkdirSync(root, { recursive: true });
+	const restoredAt = new Date();
 	for (const manifest of manifests)
 		execFileSync('tar', [
 			'-xzmf',
@@ -77,6 +82,7 @@ export function restore({ directory, required = [], root = process.cwd(), stamp 
 			'--no-same-owner',
 			'--no-same-permissions'
 		]);
+	for (const member of members) utimesSync(join(root, member), restoredAt, restoredAt);
 	return manifests;
 }
 

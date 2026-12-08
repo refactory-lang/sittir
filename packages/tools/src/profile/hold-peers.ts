@@ -70,7 +70,8 @@ const SESSION = 'claude';
 const LOCK_WAIT_MS = 5000;
 const LOCK_POLL_MS = 10;
 const HOLD_WAIT_MS = 30 * 60 * 1000;
-const DEFAULT_STATE = join(homedir(), 'Library', 'Caches', 'sittir', 'hold-peers-ledger.json');
+export const MAC_STATE_DIR = join(homedir(), 'Library', 'Caches', 'sittir');
+const DEFAULT_STATE = join(MAC_STATE_DIR, 'hold-peers-ledger.json');
 
 const isSession = (command: string, name: string) => command === name || command.endsWith(`/${name}`);
 const isCompilerCache = (command: string) => /(^|\/)sccache$/.test(command);

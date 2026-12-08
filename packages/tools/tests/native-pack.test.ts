@@ -265,4 +265,11 @@ describe('hostInstallSize', () => {
 		expect(size.bytes).toBe(size.packages['@sittir/regex']! + size.packages['sittir-regex-linux-x64-gnu']!);
 		expect(existsSync(join(root, 'packages', 'regex', 'npm'))).toBe(false);
 	}, 60_000);
+
+	it('refuses a tree whose npm folder already holds packages, and leaves them there', () => {
+		const staged = 'packages/regex/npm/linux-x64-gnu/package.json';
+		const root = tree(scratch('install-size'), { ...grammarPackage, [staged]: '{"name":"sittir-regex-linux-x64-gnu"}' });
+		expect(() => hostInstallSize(root, 'regex', 'linux-x64-gnu')).toThrow(`${join(root, 'packages', 'regex', 'npm')} already holds packages`);
+		expect(existsSync(join(root, staged))).toBe(true);
+	});
 });

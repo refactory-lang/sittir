@@ -1,10 +1,12 @@
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import type { NativeModuleLike } from '@sittir/common/engine';
 import type { TreeHandle } from '@sittir/common/utils';
+import { bucketFingerprint, type ValidationStorageRun } from '../src/profile/validation-storage.ts';
 import { languageByName } from '../src/languages.ts';
-import { reportFor, storageBenchTestTimeout } from './storage-bench.helpers.ts';
 
 const native = createRequire(import.meta.url)('../../scm/native/index.cjs') as Required<NativeModuleLike>;
 
@@ -46,13 +48,23 @@ it('reads each diagnostic root at its own depth, keeping each tree, error stamp 
 	}
 });
 
+const SAMPLER = fileURLToPath(new URL('../dist/profile/validation-storage-worker.js', import.meta.url));
+
+const sampled = (grammar: string, storage: 'object' | 'arena'): ValidationStorageRun =>
+	JSON.parse(
+		execFileSync(process.execPath, ['--expose-gc', SAMPLER, JSON.stringify({ grammar, storage, warmup: 0, iterations: 1 })], {
+			encoding: 'utf8',
+			maxBuffer: 64 * 2 ** 20,
+			env: { ...process.env, NODE_ENV: 'production' }
+		})
+	) as ValidationStorageRun;
+
 it.each(['python', 'regex', 'rust', 'scm', 'typescript'])(
 	'%s deep arena validation covers the same typed candidates and outcomes as objects',
-	async (grammar) => {
-		const report = await reportFor([grammar, '--validation', '--rounds', '1', '--warmup', '0', '--iterations', '1']);
-		expect(report.mode).toBe('validation-storage');
-		expect(report.validationSamples).toHaveLength(2);
-		expect(report.validationSamples.every((sample: { grammar: string }) => sample.grammar === grammar)).toBe(true);
+	(grammar) => {
+		const [object, arena] = (['object', 'arena'] as const).map((storage) => sampled(grammar, storage));
+		expect(arena!.corpus).toEqual(object!.corpus);
+		expect(arena!.buckets.map(bucketFingerprint)).toEqual(object!.buckets.map(bucketFingerprint));
 	},
-	storageBenchTestTimeout
+	330_000
 );

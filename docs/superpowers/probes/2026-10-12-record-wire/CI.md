@@ -1,5 +1,12 @@
 # Manual arena benchmarks
 
+The corpus pipeline this note describes, with its build, native and corpus
+workflows, is removed; the results it took stay as recorded. Its validation
+buckets and library memory are now the paired runner's `validation` and
+`library` kinds, dispatched as
+`gh workflow run benchmarks.yml --ref <branch> -f benchmark=paired-refs -f kinds='validation library'`
+([workflow](../../../../.github/workflows/benchmark-paired-refs.yml)).
+
 New runs compare two complete backend pairs: object storage with object construction, and arena storage with record construction. The workflow has no independent construction selector. Historical reports may contain the retired arena/object hybrid; keep their recorded labels. Ratios between the paired modes measure end-to-end backend paths, not the isolated cost of storage.
 
 The **Arena benchmarks** workflow runs on request: it is dispatched for
@@ -18,8 +25,7 @@ the workflow from the ref it targets. The reusable jobs it calls need only be
 on the branch measured. See [GitHub's manual-run
 contract](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
 
-The dispatcher first calls a shared [build](../../../../.github/workflows/benchmark-build.yml)
-workflow, then the reusable [corpus](../../../../.github/workflows/benchmark-corpus.yml) workflow.
+The dispatcher first called a shared build workflow, then the reusable corpus workflow.
 Jobs use Ubuntu 24.04 x64 runners, pinned Node 26.12.0 and the repository's pinned
 Rust toolchain. TypeScript compiles once; each grammar addon builds in parallel
 on separate runners, with the workspace release profile. Benchmarks consume committed generated
