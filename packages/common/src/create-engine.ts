@@ -217,7 +217,7 @@ function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: 
 	if (mode !== 'runtime') return undefined;
 	return (kindId, args, declared, keysOnly) => {
 		const row = typeof kindId === 'number' ? table[kindId] : undefined;
-		if (row !== undefined) checkInput(row, args, declared, keysOnly === true ? undefined : membership);
+		if (row !== undefined) checkInput(row, args, declared, keysOnly === true ? undefined : membership, table);
 	};
 }
 

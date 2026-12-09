@@ -13,7 +13,7 @@ import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTex
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
-import { foldNarrowingsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
+import { foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import {
 	interiorSlotGuards,
 	numberInputType,
@@ -51,6 +51,8 @@ import {
 	type FieldStorageInfo
 } from '../compiler/model/node-map.ts';
 import {
+	isNodeRef,
+	isUnresolvedRef,
 	isTerminalValue,
 	isFixedTextLeaf,
 	hasOptionalElements,
@@ -2161,7 +2163,58 @@ export function compoundStructureRow(
 		const kinds = chain === undefined ? undefined : hoistedKindIds(chain, nodeMap);
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
-	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(nodeStorage), ...options])] : [], lists, options });
+	const folds = stored.flatMap((f) => foldPlacementsOf(f, `${node.kind}.${f === spreadFacts?.slot ? 'children' : f.propertyName}`, nodeMap, kindEntries));
+	return structureRow(node.kind, { required, single, nonEmpty, final, ...checks, hoisted, folds, narrowings: foldNarrowingRows(node, nodeMap, kindEntries), config: configFirst || isWrapperShape(shape) ? [...new Set([...configKeysOf(nodeStorage), ...options])] : [], lists, options });
+}
+
+function foldPlacementsOf(slot: AssembledNonterminal, label: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): NonNullable<StructureRow['folds']> {
+	return [...foldHoldingsOf(slot.values, foldNarrowingsOf(nodeMap, kindEntries), new Set())].flatMap(([fold, members]) =>
+		fold.kindId === undefined || members === 'whole' || fold.foldedKinds?.every((kind) => members.includes(kind)) ? [] : [[slot.propertyName, label, fold.kindId, members.map((member) => member.kind)] as const]
+	);
+}
+
+function foldNarrowingRows(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): NonNullable<StructureRow['narrowings']> {
+	if (node.foldedKinds === undefined) return [];
+	return [...foldNarrowingsOf(nodeMap, kindEntries)].flatMap(([member, narrowed]) => (member.foldedInto === node ? [[member.kind, foldReadsUnder(member, narrowed, nodeMap)] as const] : []));
+}
+
+function foldHoldingsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing, seen: Set<AssembledNode>): ReadonlyMap<AssembledNode, readonly AssembledNode[] | 'whole'> {
+	const holdings = new Map<AssembledNode, readonly AssembledNode[] | 'whole'>();
+	const hold = (fold: AssembledNode, members: readonly AssembledNode[] | 'whole'): void => {
+		const held = holdings.get(fold);
+		holdings.set(fold, held === 'whole' || members === 'whole' ? 'whole' : [...new Set([...(held ?? []), ...members])]);
+	};
+	const narrowed = foldPositionsOf(values, narrowing);
+	for (const value of values) {
+		if (!isNodeRef(value) || isUnresolvedRef(value.node)) continue;
+		const node = value.node;
+		if (node.foldedKinds !== undefined) {
+			hold(node, narrowed.get(node) ?? 'whole');
+			continue;
+		}
+		const nodeStorage = storageNodeOf(node);
+		if (!(nodeStorage instanceof AssembledSupertype) || seen.has(node)) continue;
+		seen.add(node);
+		for (const [fold, members] of foldHoldingsOf(nodeStorage.subtypes, narrowing, seen)) hold(fold, members);
+	}
+	return holdings;
+}
+
+function foldReadsUnder(member: AssembledNode, narrowed: readonly (readonly [accessor: string, read: string])[], nodeMap: NodeMap): readonly (readonly [accessor: string, kinds: readonly number[], required: boolean])[] {
+	const fold = member.foldedInto;
+	if (fold === undefined) return [];
+	const memberStorage = storageNodeOf(member);
+	const foldStorage = storageNodeOf(fold);
+	if (!isSlotBearingCompound(memberStorage) || !isSlotBearingCompound(foldStorage)) return [];
+	return narrowed.flatMap(([accessor]): (readonly [accessor: string, kinds: readonly number[], required: boolean])[] => {
+		const name = foldStorage.slots.find((slot) => slot.propertyName === accessor)?.name;
+		const own = memberStorage.slots.find((slot) => slot.name === name);
+		if (own === undefined) return [[accessor, [], false]];
+		const stored = resolveFieldStorageInfo(own, nodeMap).kind;
+		const nodes = slotNodeKindIds(own, nodeMap);
+		const ids = stored === 'kindEnum' || stored === 'mixedEnum' ? storedKindIds(own, nodeMap) : [];
+		return nodes === undefined && ids.length === 0 ? [] : [[accessor, [...new Set([...(nodes ?? []), ...ids])].sort((a, b) => a - b), isRequired(own)]];
+	});
 }
 
 function hoistedKindIds(chain: WrapperChain, nodeMap: NodeMap): number[] | undefined {
@@ -2220,7 +2273,7 @@ export function structureRowOfKind(
 ): StructureRow | undefined {
 	const node = nodeMap.nodes.get(kind);
 	const listStorage = node === undefined ? undefined : storageNodeOf(node);
-	if (listStorage instanceof AssembledList) return listStructureRow(node as AssembledList | AssembledAlias<AssembledList>, nodeMap);
+	if (listStorage instanceof AssembledList) return listStructureRow(node as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries);
 	return node !== undefined && isAuthoredCompound(node) ? compoundStructureRow(node, nodeMap, kindEntries) : undefined;
 }
 
@@ -2244,12 +2297,14 @@ export function admitStatement(
 	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${keys});`];
 }
 
-export function listStructureRow(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap): StructureRow | undefined {
+export function listStructureRow(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): StructureRow | undefined {
 	const nodeStorage = storageNodeOf(node);
 	const elements = canonicalSeparatedListField(nodeStorage);
 	return structureRow(node.kind, {
 		nonEmpty: nodeStorage.nonEmpty ? [[listContentStorageKey(nodeStorage), `${node.kind}.elements`]] : [],
 		...slotStorageChecks([[elements, listContentStorageKey(nodeStorage)]], node.typeName, nodeMap),
+		folds: foldPlacementsOf(elements, `${node.kind}.elements`, nodeMap, kindEntries),
+		narrowings: foldNarrowingRows(node, nodeMap, kindEntries),
 		lists: [[elements.propertyName, hasOptionalElements(elements), 0]]
 	});
 }
@@ -3936,7 +3991,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	emitSeparatedList(node: AssembledList | AssembledAlias<AssembledList>): void {
 		factory.separatedList('objects', this.#output, node, this.#nodeMap, this.#kindEntries, undefined);
 		factory.separatedList('records', this.#records, node, this.#nodeMap, this.#kindEntries, this.#views);
-		this.#recordStructure(node, listStructureRow(node, this.#nodeMap));
+		this.#recordStructure(node, listStructureRow(node, this.#nodeMap, this.#kindEntries));
 	}
 
 	#recordStructure(node: AssembledNode, row: StructureRow | undefined): void {

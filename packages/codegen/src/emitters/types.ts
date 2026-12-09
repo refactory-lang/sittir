@@ -1163,16 +1163,20 @@ function emitFoldNarrowings(internalLines: string[], nodeMap: NodeMap, generated
 	return names;
 }
 
-export function foldPositionTypes(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing): ReadonlyMap<string, readonly string[]> {
-	const byFold = new Map<string, string[] | null>();
+export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing): ReadonlyMap<AssembledNode, readonly AssembledNode[]> {
+	const byFold = new Map<AssembledNode, AssembledNode[] | null>();
 	for (const value of values) {
 		if (!isNodeRef(value) || isUnresolvedRef(value.node) || value.node.foldedKinds === undefined) continue;
 		const fold = value.node;
 		const member = foldedKindOf(value);
-		const held = byFold.get(fold.typeName);
-		byFold.set(fold.typeName, member === undefined || !narrowing.has(member) || held === null ? null : [...(held ?? []), member.typeName]);
+		const held = byFold.get(fold);
+		byFold.set(fold, member === undefined || !narrowing.has(member) || held === null ? null : [...(held ?? []), member]);
 	}
-	return new Map([...byFold].flatMap(([typeName, names]) => (names === null ? [] : [[typeName, names] as const])));
+	return new Map([...byFold].flatMap(([fold, members]) => (members === null ? [] : [[fold, members] as const])));
+}
+
+export function foldPositionTypes(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing): ReadonlyMap<string, readonly string[]> {
+	return new Map([...foldPositionsOf(values, narrowing)].map(([fold, members]) => [fold.typeName, members.map((member) => member.typeName)] as const));
 }
 
 function emitSlotHints(

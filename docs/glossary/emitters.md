@@ -623,7 +623,7 @@ The slots a field-carrying builder stores on its node: every slot, or for a spre
 
 ### `packages/codegen/src/emitters/factories.ts::compoundStructureRow`
 
-A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). `undefined` when there is nothing to check.
+A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). It records each stored slot's fold positions (`foldPlacementsOf`) and, on a fold's own row, the reads each grammar kind under it narrows (`foldNarrowingRows`), which `'runtime'` placement checks. `undefined` when there is nothing to check.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRowOfKind`
 
@@ -635,7 +635,7 @@ The generated line that hands a call's input to the current engine handle: `curr
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
-A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them.
+A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRow`
 
@@ -14290,6 +14290,14 @@ The options the types emitter takes.
 
 The set of a node map's fold narrowings, as a slot-type derivation consults it (`has`): the members `foldNarrowingsOf` settled, or, while it settles them, the candidate set of the current round. Every derivation of a slot's value type takes it: the storage and read types here, the factories' setter, config and slot-hint types (`fieldElementType`) and the coercers' resolvers. So all of them name a fold position by the same narrowing, and a loose surface built over the storage types cannot admit a value its setters refuse. A derivation reached while the set is being settled (a read type's blank-arm setter) is passed the candidate; asking `foldNarrowingsOf` for the set then throws rather than recursing.
 
+### `packages/codegen/src/emitters/types.ts::foldPositionsOf`
+
+The fold positions among a slot's values: for each fold the values reference, the grammar kinds under it that the slot holds, when every reference to that fold is a kind that narrows it (`FoldNarrowing`); a fold referenced through any kind that does not narrow it is held whole and left out. It is the one derivation of what a fold position holds: `foldPositionTypes` names the kinds for the type emitters, and the structure table checks the same kinds at run time.
+
+### `packages/codegen/src/emitters/types.ts::foldPositionTypes`
+
+`foldPositionsOf` by type name: each fold's type name maps to the type names of the narrowing records its position holds. A slot type, a supertype union and the factories' value types replace the fold's name with these, so a position names the narrowing of the grammar kind it holds.
+
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
 Which side of a kind a boundary arm applies to: before or after the kind's own text.
@@ -15217,6 +15225,22 @@ The input shape of a fold's loose builder, which decides where each slot's value
 ### `packages/codegen/src/emitters/factories.ts::looseFoldBuiltType`
 
 The exact return type of a fold's loose builder for its input type parameter, wrapped in `FoldBuilt`; `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. Each slot reads through `FoldRead`, or `FoldItems` for a list, with the keyword texts `foldBuiltType` gives the strict builder and, for text, the leaves the caller's `stringRead` names. A config input's slot is read with `infer`, so an omitted optional slot reads as `undefined`; a wrapper reads a node or text input as the value itself, else the value under the slot's name. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body cannot produce a type that depends on its input.
+
+### `packages/codegen/src/emitters/factories.ts::foldPlacementsOf`
+
+A slot's `folds` entries in the structure table: for each fold the slot holds narrowed (`foldHoldingsOf`), the fold's kind id and the names of the grammar kinds under it the slot holds. A fold held whole, or held under every kind under it, gets no entry, since any node of it fits. The reads each grammar kind narrows live once on the fold's own row (`foldNarrowingRows`), so a fold reached through a supertype that many slots hold costs each of them one short entry.
+
+### `packages/codegen/src/emitters/factories.ts::foldNarrowingRows`
+
+A fold's `narrowings` in the structure table: for each grammar kind under it that narrows it, the reads that narrowing record differs in (`foldReadsUnder`). Empty for a kind that is no fold. A slot entry names grammar kinds; run-time placement reads their reads here.
+
+### `packages/codegen/src/emitters/factories.ts::foldHoldingsOf`
+
+What a slot holds of each fold it reaches, directly or through the supertypes among its values, followed to their members: the grammar kinds under the fold it holds, or `'whole'` when any path holds the fold itself. Each supertype narrows its own members (`foldPositionsOf`), as its type union does, and the paths are taken together: `field_declaration.type` holds `_type`, whose members hold `qualified_identifier` as `scoped_type_identifier`, so the slot holds that narrowing.
+
+### `packages/codegen/src/emitters/factories.ts::foldReadsUnder`
+
+The run-time reads of one narrowing record: for each accessor it narrows, the kind ids the grammar kind's own slot admits (its node kinds and, for a slot stored as kind ids, those ids) and whether that slot is required. A fold slot the grammar kind lacks reads as no kinds and not required, so it must be absent. A slot whose kinds cannot all be resolved to ids is left out, unchecked, rather than refusing what it may admit.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 
