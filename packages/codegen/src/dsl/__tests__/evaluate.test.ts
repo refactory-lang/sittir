@@ -15,7 +15,7 @@ import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx } from '../../compiler/assemble.ts';
 import { transform } from '../transform/transform.ts';
 import { expectCompleteCatalog, serializeCatalog, walkRule } from '../../__tests__/helpers/rule-catalog.ts';
-import { readRuleMetadata } from '../rule-metadata.ts';
+import { readAnnotations } from '../annotations.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { emptyChoiceRecords } from '../../compiler/diagnostics/empty-choice.ts';
 import { flaggedPatternRecords } from '../../compiler/diagnostics/flagged-pattern.ts';
@@ -85,7 +85,7 @@ describe('canonicalRuleTree — the compile-boundary canonical shape', () => {
 			type: 'FIELD',
 			name: 'operator',
 			content: { type: 'CHOICE', members: [str('+'), str('-')] },
-			metadata: { fieldSource: 'grammar' }
+			annotations: { fieldSource: 'grammar' }
 		});
 	});
 
@@ -176,16 +176,13 @@ describe('transform', () => {
 			});
 			expect(result.type).toBe('SEQ');
 			const member = (result as any).members[1];
-			// (debt PR-P1) `source` moved into the opaque `metadata` bag as
-			// `fieldSource`; assert the structural shape + the metadata fact
-			// separately instead of a flat `.toEqual` including a raw `source`.
 			expect(member).toEqual({
 				type: 'FIELD',
 				name: 'body',
 				content: { type: 'SYMBOL', name: 'block' },
-				metadata: expect.anything()
+				annotations: { fieldSource: 'override' }
 			});
-			expect(readRuleMetadata(member.metadata)?.fieldSource).toBe('override');
+			expect(readAnnotations(member)?.fieldSource).toBe('override');
 		});
 
 		it('preserves members not targeted by patches', () => {
@@ -210,7 +207,7 @@ describe('transform', () => {
 			const result = transform(original, {
 				1: structuralBuilder.field('body', { type: 'SYMBOL', name: 'block' })
 			});
-			expect(readRuleMetadata((result as any).members[1].metadata)?.fieldSource).toBe('override');
+			expect(readAnnotations((result as any).members[1])?.fieldSource).toBe('override');
 		});
 
 		it('supports multiple patches in one call', () => {

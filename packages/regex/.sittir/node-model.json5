@@ -4,7 +4,7 @@
 	"polymorphVariants": {
 		"character_class_escape": {"definedBy":"enrich","childKind":{"character_class_escape_arm":"arm","unicode_character_escape":"unicode_character_escape"}},
 		"count_quantifier": {"definedBy":"enrich","childKind":{"count_quantifier_arm":"arm"}},
-		"lookaround_assertion": {"definedBy":"override","childKind":{"lookahead_assertion":"lookahead_assertion","lookbehind_assertion":"lookbehind_assertion"}},
+		"lookaround_assertion": {"definedBy":"enrich","childKind":{"lookahead_assertion":"lookahead_assertion","lookbehind_assertion":"lookbehind_assertion"}},
 		"pattern": {"definedBy":"enrich","childKind":{"alternation":"alternation","term":"term"}},
 		"term": {"definedBy":"enrich","childKind":{"term_group":"group"}},
 		"term_group": {"definedBy":"enrich","childKind":{"start_assertion":"start_assertion","end_assertion":"end_assertion","boundary_assertion":"boundary_assertion","non_boundary_assertion":"non_boundary_assertion","lookaround_assertion":"lookaround_assertion","pattern_character":"pattern_character","character_class":"character_class","posix_character_class":"posix_character_class","any_character":"any_character","decimal_escape":"decimal_escape","character_class_escape":"character_class_escape","backreference_escape":"backreference_escape","named_group_backreference":"named_group_backreference","anonymous_capturing_group":"anonymous_capturing_group","named_capturing_group":"named_capturing_group","non_capturing_group":"non_capturing_group","inline_flags_group":"inline_flags_group"}}

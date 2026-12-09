@@ -28,14 +28,6 @@ the node emitters, which need the same closure to decide what a slot's
 element type can hold — one derivation, so the sites addressed against a
 generated enum and the enum's own variants cannot disagree.
 
-### `packages/codegen/src/compiler/model/node-map.ts::defaultConcreteKindOf`
-
-The concrete kind a kind stands for by default: itself when it is not a
-supertype, otherwise its default variant subtype's, followed down the chain
-(python `integer` → `integer_decimal` → `integer_decimal_plain`). Undefined
-when a supertype on the way has no default. The same chain a namespace call
-takes, shared by the loose resolver's kind tags.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::isNodeRef`
 
 ```text
@@ -229,20 +221,6 @@ address (`undisplayedKindAddress(resolvedKind)`), so `'||'` stays
 `pipe_pipe`. The text is read from the stamped row, never recovered by
 stripping `_keyword` from the name. A keyword arm whose text equals another
 arm's name reaches the same ambiguous-name diagnostic as any other clash.
-
-### `packages/codegen/src/compiler/model/node-map.ts::armFactsOf`
-
-The per-arm annotations a slot value carries: the declared `variant`/`variantOf`
-pair, its provenance (`definedBy`, carried for overlays and read by no compiler pass), `default`, and `flattened`. A `variantOf`-only literal arm has no display of
-its own, so it is named from the resolved catalog kind it carries
-(`resolvedKind`): `armNameOf(variantOf, literalArmDisplayOf(resolvedKind, ctx),
-<owner is a SUPERTYPE>)`, where the owner's classification is read from the
-derive context's simplified rules, so a literal arm of a supertype owner is
-named by the supertype member rule like the owner's other arms. With no owner
-or resolved kind it gets no name. One derivation spread into every SYMBOL
-branch of `deriveValuesForRule` and into supertype subtype refs, so an arm fact
-added to the model reaches every value shape and every subtype without further
-edits.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::deriveValuesForRule`
 
@@ -463,20 +441,6 @@ A required slot that holds fixed text (`holdsFixedText`) needs no argument: its 
 	 *
 	 * Overridden by `AssembledKeyword`, `AssembledPunctuation` (constructors set
 	 * a backing field); compounds derive from `rawFactoryName`.
-	 */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::ruleMetadata`
-
-```text
-/**
-	 * (debt: source-homonym resolution, decision 6) Blind opaque passthrough
-	 * of the owning rule's `RuleMetadata` bag — mirrors
-	 * `AssembledNonterminal.ruleMetadata`. Never read/branched on here or by any compiler consumer;
-	 * only a dsl-sanctioned reader (`dsl/rule-metadata.ts`'s
-	 * `readRuleMetadata`, from enrich/wire/diagnostics code) may open it —
-	 * e.g. node-model serialization or validator diagnostics surfacing a
-	 * link-classified ('promoted') kind as an override candidate.
 	 */
 ```
 
@@ -1299,19 +1263,6 @@ literals are lexeme fragments and take no kind.
 	 *  never read here to drive logic or emission; defaults to empty. */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::ruleMetadata`
-
-```text
-/**
-	 * Blind passthrough of the owning rule's opaque
-	 * `RuleMetadata` bag (`types/rule.ts`'s `RuleBase.metadata`). Collect-slots
-	 * copies this WITHOUT reading it — never branch on it here. Only a
-	 * dsl-sanctioned reader (`dsl/rule-metadata.ts`'s `readRuleMetadata`, from
-	 * enrich/wire/diagnostics code) may open it, e.g. for node-model
-	 * serialization or validator diagnostics.
-	 */
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal`
 
 ```text
@@ -1695,7 +1646,7 @@ The field a parsed child of this value arrives under, stamped where the value is
 // with no catalog entry (typed absence, not a bug).
 ```
 
-A subtype that is a variant arm also carries its arm facts (`armFactsOf` of
+A subtype that is a variant arm also carries its arm facts (`armOf` of
 the arm's rule), stamped where the ref is first built and copied onto the
 supertype's subtype `NodeRef`s, so consumers read `variant` / `variantOf`
 from the model instead of recovering them from the subtype's name.
@@ -2038,13 +1989,6 @@ Whether the node has entries of its own on the generated surface: a bundle entry
 ```text
 /** Validator-only facts. OPAQUE to the compiler (see {@link OpaqueFacts}) —
 	 *  never read here to drive logic or emission. */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::ruleMetadata`
-
-```text
-/** Blind passthrough of the owning rule's opaque
-	 *  `RuleMetadata` — see {@link AssembledNonterminalInit.ruleMetadata}. */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotAliasPairsCtx`
@@ -2716,21 +2660,6 @@ Whether the grammar declares this supertype, read from the rule's
 link-stamped `declared`. A declared supertype gets an ir namespace; an
 undeclared hidden choice that assembles as a supertype does not (see
 `emitters/ir.ts::module`).
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::variantSubtypes`
-
-The subtype refs when this supertype is a flattened polymorph parent — at
-least two subtypes, every one stamped as a variant of this kind — or
-`undefined` otherwise. A supertype that is a context's copy owns its
-variants through its copy base (`copyBaseOf` over the grammar's `splitFrom`,
-the helper link uses when it gives a copy's variants to the base): python's
-`_suite_class_definition`, a copy of `_suite`, holds arms stamped as variants
-of `_suite`. The model attribute emitters read instead of re-checking the
-subtype facts (sub-factory mounting through a slot, route emission).
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::defaultVariantSubtype`
-
-The variant subtype stamped as the default, when this supertype is variant-bearing and names one. Whether a variant-bearing supertype is callable without naming an arm is exactly whether this is defined.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::transitiveParseKinds`
 
@@ -5144,10 +5073,6 @@ Whether some text, the empty text included, is accepted by both patterns. It sea
 
 The shortest text a pattern's DFA accepts (`shortestAccepted`), returned only when exactly one string has that length. Otherwise nothing. It counts the accepted strings of that length by walking the DFA one length step at a time: each edge multiplies by its character set's size, and the count is capped at two. Because the automaton is deterministic, distinct paths are distinct strings. `\n+` and `\r?\n` give a newline; `[\r\n]+` and `\s+` give nothing. A separator kind that is a pattern takes its text from here (`node-map.ts::separatorTextOfArm`).
 
-### `packages/codegen/src/compiler/model/node-map.ts::ArmFacts`
-
-The facts about a choice arm.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledEnum`
 
 A node that is an enum over its values.
@@ -5253,10 +5178,6 @@ A declaration whose arm is a candidate's arm and that names a spacing site is us
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::unit`
 
 Whether the node is a unit, read from its classification.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::optionDefaultSubtype`
-
-The subtype a supertype's option defaults to, when it names one.
 
 ### `packages/codegen/src/compiler/model/leaf-pattern.ts::regexLiteral`
 
@@ -6492,3 +6413,60 @@ The parse of a pattern, or `undefined` when it uses syntax the parser does not r
 ### `packages/codegen/src/compiler/model/pattern-ambiguity.ts::usesUnboundedLoop`
 
 Whether a pattern repeats anything without bound, read from the text alone, so it answers for a pattern the automaton cannot read.
+
+### `packages/codegen/src/compiler/model/node-map.ts::armOf`
+
+The arm facts of a value built from an arm, worked out once from the arm's bag where the model hydrates the value: its label (named by the arm or, for a literal arm, by its token), the label's owner read through the collapse renames, where the label came from (`definedBy`, `override` unless enrich stamped it), and the default and flattened flags. An arm with no bag has none.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::VariantChildrenSource`
+
+What the variant-children derivation reads from a grammar: its link-time rules and the split and collapse provenance.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::collapseRenamesOf`
+
+The collapse renames of a grammar, keyed by the owner as written.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::variantChildrenOfGrammar`
+
+The variant children of every parent in a grammar, with owners read through its collapse and split provenance. Assembly and the variant probe both call it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::OwnerRenamesCtx`
+
+The collapse renames, keyed by the kind each rename produced, that `registerOwnerRenames` records.
+
+### `packages/codegen/src/compiler/model/node-map.ts::registerOwnerRenames`
+
+Records the collapse renames for the rules a grammar assembles from, so each value's arm source can map its owner.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::variantOwner`
+
+The kind whose variants this supertype lists: itself, or the rule it copies.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ArmFacts`
+
+The facts an arm's bag gives its value: `variant`, `variantOf`, `definedBy`, `default` and `flattened`. `NodeRef` and `SubtypeRef` carry them as their own fields.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::variantSubtypes`
+
+The supertype's subtype refs when they are the variants of its owner: at least two, each labelled and owned by `variantOwner`; `undefined` otherwise.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::defaultVariantSubtype`
+
+The variant subtype its author flagged `default`, or `undefined`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::optionDefaultSubtype`
+
+The variant subtype named by `optionDefaultArm`, or `undefined`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::tokenForm`
+
+Whether the node's rule is a token form of another node, stamped from its bag when the node is built.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::tokenForm`
+
+Whether the alias's rule is a token form, stamped from its bag when the alias is built.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledPolymorph::defaultArms`
+
+The arms of the polymorph their author flagged `default`, read once from their bags.
+

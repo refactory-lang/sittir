@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { grammarBindingsPatches } from '../grammar-bindings.ts';
 
 const SYM = (name: string, extra: Record<string, unknown> = {}) => ({ type: 'SYMBOL', name, ...extra });
-const LIFT = (name: string) => SYM(name, { metadata: { symbolSource: 'group-lift' } });
+const LIFT = (name: string) => SYM(name, { annotations: { symbolSource: 'group-lift' } });
 const REPEAT = (content: unknown) => ({ type: 'REPEAT', content });
 const REPEAT1 = (content: unknown) => ({ type: 'REPEAT1', content });
 const SEQ = (...members: unknown[]) => ({ type: 'SEQ', members });

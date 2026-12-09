@@ -109,7 +109,7 @@ const PIN_S2 = {
           ]
         }
       },
-      "metadata": {
+      "annotations": {
         "fieldSource": "enriched"
       }
     },
@@ -149,6 +149,7 @@ const PIN_S2_CHOICE = {
           "type": "SYMBOL",
           "name": "owner_a",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "a",
             "variantOf": "_items"
           }
@@ -157,6 +158,7 @@ const PIN_S2_CHOICE = {
           "type": "SYMBOL",
           "name": "word",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "word",
             "variantOf": "_items"
           }
@@ -209,7 +211,7 @@ const PIN_S3 = {
               "name": "_stmt_outer"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -226,6 +228,7 @@ const PIN_S3 = {
           "type": "SYMBOL",
           "name": "method",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "fn",
             "variantOf": "_stmt"
           }
@@ -234,6 +237,7 @@ const PIN_S3 = {
           "type": "SYMBOL",
           "name": "konst",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "konst",
             "variantOf": "_stmt"
           }
@@ -254,7 +258,7 @@ const PIN_S3 = {
             "type": "SYMBOL",
             "name": "word"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -303,7 +307,7 @@ const PIN_S4 = {
               "name": "_stmt_outer"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -320,6 +324,7 @@ const PIN_S4 = {
           "type": "SYMBOL",
           "name": "method",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "fn",
             "variantOf": "_stmt"
           }
@@ -328,6 +333,7 @@ const PIN_S4 = {
           "type": "SYMBOL",
           "name": "assoc",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "konst",
             "variantOf": "_stmt"
           }
@@ -348,7 +354,7 @@ const PIN_S4 = {
             "type": "SYMBOL",
             "name": "word"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -368,7 +374,7 @@ const PIN_S4 = {
             "type": "SYMBOL",
             "name": "word"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -514,7 +520,7 @@ describe('a copy path names its copies by the spelling of the path', () => {
 			type: 'SEQ',
 			members: [
 				{ type: 'STRING', value: '{' },
-				{ type: 'FIELD', name: 'elements', metadata: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: { type: 'CHOICE' } } },
+				{ type: 'FIELD', name: 'elements', annotations: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: { type: 'CHOICE' } } },
 				{ type: 'STRING', value: '}' }
 			]
 		});

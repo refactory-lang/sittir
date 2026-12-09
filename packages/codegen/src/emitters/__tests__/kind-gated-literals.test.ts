@@ -128,7 +128,7 @@ describe('emitRule — a choice between an optional slot and fixed text', () => 
 			type: CHOICE,
 			nonterminal: true,
 			fieldName: 'semi_before',
-			members: [{ type: SYMBOL, name: '_space', nonterminal: true, annotations: { spacing: { at: 'seam', token: 'semi', side: 'before' }, arm: 'space', default: true } }]
+			members: [{ type: SYMBOL, name: '_space', nonterminal: true, spacing: { at: 'seam', token: 'semi', side: 'before' }, arm: 'space', default: true }]
 		} as unknown as RenderRule;
 		const body = emitRule(choice({ type: SYMBOL, name: 'block', id: 'body', fieldName: 'body', multiplicity: 'optional' } as unknown as RenderRule, seq(semiBefore, str(';'))), ctx);
 		expect(body).toEqual([{ kind: 'if', arms: [{ test: 'body', body: [{ kind: 'slot', name: 'body' }] }], fallback: [{ kind: 'seam', field: 'semi_before' }, { kind: 'text', text: ';' }] }]);

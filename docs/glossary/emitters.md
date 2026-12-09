@@ -6769,8 +6769,7 @@ the validator maps byte-identical to the factory-map output.
 
 ### `packages/codegen/src/emitters/factory-map.ts::collectVariantAdoptedBranches`
 
-Variant-adopted branches are kinds that went through Link's push-down
-(`pushAmbientScaffoldIntoVariantChildren`): they classify as `branch` but still
+Variant-adopted branches are kinds that classify as `branch` but still
 carry the variant-child kinds on `variantChildKinds`. They must land in
 `polymorphVariants` so that `.from()`-dispatch and the validator's deep-read
 path both know which kinds participate in `variant()` adoption.
@@ -10502,7 +10501,7 @@ The text leaf kinds a bare string reaches through an envelope that adds no text 
 
 The storage kind of the slot value an author marked `arm.default`, or
 `undefined`. The fact rides the value bag next to `variant`/`variantOf`
-(`armFactsOf`); this is its only reader. Two flagged arms on one slot is an
+(`armOf`); this is its only reader. Two flagged arms on one slot is an
 authoring error and throws here rather than emitting an arbitrary winner.
 
 With no default of its own, a slot takes the default of a supertype it holds, when exactly one such supertype

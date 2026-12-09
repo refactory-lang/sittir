@@ -10,7 +10,6 @@ import type { AnyRule, PhaseName, Rule, RenderRule, SimplifiedRule, RuleId, Symb
 import type { AssembledNode, AssembledNonterminal } from './model/node-map.ts';
 import type { LineEndings } from './model/line-endings.ts';
 import type { SCCAnalysis } from './scc.ts';
-import type { VariantChild } from './variant-structural.ts';
 import type { AliasStorage } from './alias-envelopes.ts';
 import type { OpaqueFacts } from './opaque-facts.ts';
 
@@ -32,6 +31,7 @@ export type RulePathSegment =
 export interface KindProvenance {
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly collapsedFrom?: Readonly<Record<string, string>>;
 	readonly variantOf?: Readonly<Record<string, string>>;
 }
 
@@ -177,6 +177,7 @@ export interface RawGrammar {
 	readonly derivationRecords?: DerivationRecords;
 	readonly renamedFrom?: Readonly<Record<string, string>>;
 	readonly splitFrom?: Readonly<Record<string, string>>;
+	readonly collapsedFrom?: Readonly<Record<string, string>>;
 }
 
 export interface StageEvaluation<G = RawGrammar> {
@@ -244,7 +245,6 @@ export interface LinkedGrammar {
 	readonly parentAliasedKinds?: ReadonlySet<string>;
 	readonly visibleAliasTargets?: ReadonlyMap<string, readonly string[]>;
 	readonly displayLexemes?: ReadonlyMap<string, readonly string[]>;
-	readonly variantChildren?: ReadonlyMap<string, readonly VariantChild[]>;
 	readonly contentAliasedFrom?: ReadonlyMap<string, string>;
 	readonly contentAliasedTo?: ReadonlyMap<string, readonly string[]>;
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
@@ -263,6 +263,8 @@ export interface NormalizedGrammar {
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
+	readonly references: SymbolRef[];
+	readonly linkedRules: Record<string, Rule<'link'>>;
 	readonly externals?: readonly RuleListEntry[];
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;
@@ -273,7 +275,6 @@ export interface NormalizedGrammar {
 	readonly parentAliasedKinds?: ReadonlySet<string>;
 	readonly visibleAliasTargets?: ReadonlyMap<string, readonly string[]>;
 	readonly displayLexemes?: ReadonlyMap<string, readonly string[]>;
-	readonly variantChildren?: ReadonlyMap<string, readonly VariantChild[]>;
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
@@ -290,7 +291,6 @@ export interface SimplifiedGrammar {
 	readonly parentAliasedKinds?: ReadonlySet<string>;
 	readonly visibleAliasTargets?: ReadonlyMap<string, readonly string[]>;
 	readonly displayLexemes?: ReadonlyMap<string, readonly string[]>;
-	readonly variantChildren?: ReadonlyMap<string, readonly VariantChild[]>;
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly rules: Record<string, SimplifiedRule>;
@@ -302,6 +302,8 @@ export interface SimplifiedGrammar {
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
+	readonly references: SymbolRef[];
+	readonly linkedRules: Record<string, Rule<'link'>>;
 	readonly externals?: readonly RuleListEntry[];
 	readonly extras?: readonly RuleListEntry[];
 	readonly nodelessExtrasRun?: RegExp;

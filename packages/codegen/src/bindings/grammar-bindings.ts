@@ -19,7 +19,7 @@ import type { GrammarDiagnostic } from '../types/diagnostics.ts';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import type { EvaluatedGrammar, RawGrammar } from '../compiler/types.ts';
 import { isEnrichGroupLiftSymbol } from '../dsl/transform/transform-path.ts';
-import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/rule-metadata.ts';
+import { groupLiftNames, isGroupLiftReference, isVisibleGroupAlias } from '../dsl/annotations.ts';
 import { type BindingFacts, type LiteralText, type SlotFact, type ModelSlot, type RefinedClaim, type SlotModel, WILDCARD, isNamedSlot, literalClaimOf } from './facts.ts';
 import { type GrammarRoutes, type SlotRoute, formsOf, modelNode, namesEvery, slotFor, slotTargets, readsByKind } from './routes.ts';
 import { boundKindName } from './names.ts';

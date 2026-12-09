@@ -1,4 +1,5 @@
 import { RuleWalker } from '../rule-walker.ts';
+import { readAnnotations } from '../annotations.ts';
 import type { AnyRule } from '../../types/rule.ts';
 import { upstreamConflictSets, upstreamSymbolNames } from './wire.ts';
 import { liftRenames, type LiftName } from './lift-names.ts';
@@ -26,7 +27,7 @@ function variantEdgesOf(rules: Readonly<Record<string, AnyRule>>): Map<string, s
 	const edges = new Map<string, string>();
 	for (const rule of Object.values(rules)) {
 		walker.fold(rule, edges, (acc, node) => {
-			if (node.type === 'SYMBOL' && typeof node.annotations?.variantOf === 'string') acc.set(node.name, node.annotations.variantOf);
+			if (node.type === 'SYMBOL' && typeof readAnnotations(node)?.variantOf === 'string') acc.set(node.name, readAnnotations(node)!.variantOf!);
 			return acc;
 		});
 	}

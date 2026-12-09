@@ -1,10 +1,25 @@
 import { CHOICE, SEQ } from '../types/rule-types.ts'; // @rule-type-consts
+import { mergeOwnAnnotations } from './annotations.ts';
 import type { AnyRule, PhaseName, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations, SeqRule } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
 import { rebasedRuleId, reownedRuleId } from '../compiler/rule-catalog.ts';
 
-const STAMPED_ATTRS = ['fieldName', 'multiplicity', 'separator', 'optionalElement', 'tokenized', 'immediate'] as const;
+type NormalizedAttr = Exclude<keyof RuleBase<'normalize'>, keyof RuleBase<'link'>>;
+const NORMALIZED_ATTRS = {
+	fieldName: true,
+	multiplicity: true,
+	separator: true,
+	optionalElement: true,
+	coOptional: true,
+	tokenized: true,
+	immediate: true,
+	staticSeamBefore: false,
+	inAbsentBranch: false,
+	prec: false
+} as const satisfies Record<NormalizedAttr, boolean>;
+type StampedAttr = { [K in NormalizedAttr]: (typeof NORMALIZED_ATTRS)[K] extends true ? K : never }[NormalizedAttr];
+const STAMPED_ATTRS: readonly StampedAttr[] = (Object.keys(NORMALIZED_ATTRS) as NormalizedAttr[]).filter((attr): attr is StampedAttr => NORMALIZED_ATTRS[attr]);
 const SEQ_IDENTITY_KEYS: ReadonlySet<string> = new Set(['type', 'members', 'id', 'absorbedIds']);
 const withoutIdentityKeys = (key: string, value: unknown): unknown => (key === 'id' || key === 'absorbedIds' ? undefined : value);
 
@@ -136,14 +151,14 @@ export function structuralKey(rule: AnyRule): string {
 }
 
 export function withKindFacts<R extends AnyRule>(result: R, source: AnyRule): R {
-	const { hidden, inlinedFrom, annotations } = source;
-	const patch: { hidden?: boolean; inlinedFrom?: string; annotations?: RuleAnnotations } = {};
+	const { hidden, inlinedFrom } = source;
+	const { coOptional } = source as StampedAttrs;
+	const patch: { hidden?: boolean; inlinedFrom?: string; annotations?: RuleAnnotations; coOptional?: StampedAttrs['coOptional'] } = {};
 	if (hidden !== undefined && result.hidden !== hidden) patch.hidden = hidden;
 	if (inlinedFrom !== undefined && result.inlinedFrom === undefined) patch.inlinedFrom = inlinedFrom;
-	if (annotations !== undefined && result.annotations !== annotations) {
-		const merged = { ...result.annotations, ...annotations };
-		if (JSON.stringify(merged) !== JSON.stringify(result.annotations)) patch.annotations = merged;
-	}
+	if (coOptional !== undefined && (result as StampedAttrs).coOptional === undefined) patch.coOptional = coOptional;
+	const merged = mergeOwnAnnotations(result.annotations, source.annotations);
+	if (merged !== undefined && JSON.stringify(merged) !== JSON.stringify(result.annotations)) patch.annotations = merged;
 	return Object.keys(patch).length === 0 ? result : { ...result, ...patch };
 }
 
@@ -168,7 +183,7 @@ export interface SharedArmAttrs {
 
 const MULTIPLICITY_RANK: Record<Multiplicity, number> = { single: 0, optional: 1, array: 2, nonEmptyArray: 3 };
 
-type StampedAttrs = Pick<RuleBase<'normalize'>, (typeof STAMPED_ATTRS)[number] | 'nonterminal'>;
+type StampedAttrs = Pick<RuleBase<'normalize'>, StampedAttr | 'nonterminal'>;
 
 function armsOf(rule: AnyRule): readonly AnyRule[] {
 	if (rule.type === CHOICE) return rule.members;

@@ -143,11 +143,11 @@ describe('the migrated rename-grammar cases', () => {
 	it('leaves a metadata string that happens to spell a kind', () => {
 		const ctx = ctxOf({
 			program: SYM('block'),
-			block: { type: 'SYMBOL', name: 'statement', metadata: { symbolSource: 'statement' } },
+			block: { type: 'SYMBOL', name: 'statement', annotations: { symbolSource: 'statement' } },
 			statement: BLANK
 		});
 		applyRenames([{ from: 'statement', to: 'statement_x' }], ctx, SCOPE);
-		expect(ctx.rules.block).toEqual({ type: 'SYMBOL', name: 'statement_x', metadata: { symbolSource: 'statement' } });
+		expect(ctx.rules.block).toEqual({ type: 'SYMBOL', name: 'statement_x', annotations: { symbolSource: 'statement' } });
 	});
 });
 

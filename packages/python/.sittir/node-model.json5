@@ -3,15 +3,15 @@
 	"root": "module",
 	"polymorphVariants": {
 		"_simple_pattern": {"definedBy":"override","childKind":{"class_pattern":"class_pattern","splat_pattern":"splat_pattern","union_pattern":"union_pattern","case_list_pattern":"case_list_pattern","case_tuple_pattern":"case_tuple_pattern","dict_pattern":"dict_pattern","string":"string","concatenated_string":"concatenated_string","true":"true","false":"false","none":"none","integer":"integer","float":"float","simple_pattern_negative":"negative","complex_pattern":"complex_pattern","qualified_identifier":"dotted_name","wildcard_pattern":"wildcard_pattern"}},
-		"case_pattern": {"definedBy":"override","childKind":{"case_as_pattern":"case_as_pattern","keyword_pattern":"keyword_pattern","simple_pattern":"simple_pattern"}},
+		"case_pattern": {"definedBy":"enrich","childKind":{"case_as_pattern":"case_as_pattern","keyword_pattern":"keyword_pattern","simple_pattern":"simple_pattern"}},
 		"except_clause": {"definedBy":"override","childKind":{"except_clause_exception":"exception"}},
 		"except_clause_exception": {"definedBy":"override","childKind":{"except_clause_exception_as":"as","except_clause_exception_list":"list"}},
 		"expression_statement": {"definedBy":"override","childKind":{"expression":"expression","expression_statement_tuple":"tuple","assignment":"assignment","augmented_assignment":"augmented_assignment","yield":"yield"}},
-		"future_import_statement": {"definedBy":"override","childKind":{"import_list":"import_list","parenthesized_import_list":"parenthesized_import_list"}},
-		"import_from_statement": {"definedBy":"override","childKind":{"wildcard_import":"wildcard_import","import_list":"import_list","parenthesized_import_list":"parenthesized_import_list"}},
-		"print_statement": {"definedBy":"override","childKind":{"print_statement_chevron":"chevron","print_statement_plain":"plain"}},
-		"type": {"definedBy":"override","childKind":{"expression":"expression","splat_type":"splat_type","generic_type":"generic_type","union_type":"union_type","constrained_type":"constrained_type","qualified_identifier":"member_type"}},
-		"yield": {"definedBy":"override","childKind":{"yield_from_clause":"from_clause"}}
+		"future_import_statement": {"definedBy":"enrich","childKind":{"import_list":"import_list","parenthesized_import_list":"parenthesized_import_list"}},
+		"import_from_statement": {"definedBy":"enrich","childKind":{"wildcard_import":"wildcard_import","import_list":"import_list","parenthesized_import_list":"parenthesized_import_list"}},
+		"print_statement": {"definedBy":"enrich","childKind":{"print_statement_chevron":"chevron","print_statement_plain":"plain"}},
+		"type": {"definedBy":"enrich","childKind":{"expression":"expression","splat_type":"splat_type","generic_type":"generic_type","union_type":"union_type","constrained_type":"constrained_type","qualified_identifier":"member_type"}},
+		"yield": {"definedBy":"enrich","childKind":{"yield_from_clause":"from_clause"}}
 	},
 	"fieldAliasMap": {
 		"_simple_pattern.content": {"rest_pattern":"splat_pattern_list","map_rest_pattern":"splat_pattern_dictionary"},

@@ -12,22 +12,20 @@ const annotationsOf = (rule: unknown) => (rule as { annotations?: Record<string,
 
 describe('a patch through a hoisted group', () => {
 	it.each(['PREC', 'PREC_LEFT', 'PREC_RIGHT', 'PREC_DYNAMIC'])(
-		"keeps a %s wrapper's annotations and metadata through flat and path patches",
+		"keeps a %s wrapper's annotations through flat and path patches",
 		(type) => {
 			const original = {
 				type,
 				value: 2,
 				content: hoistedGroup(S('pub'), sym('scope')),
-				annotations: { hoisted: true, variantOf: 'owner' },
-				metadata: { fieldSource: 'override' }
+				annotations: { hoisted: true, variantOf: 'owner', fieldSource: 'override' }
 			};
 			for (const patches of [{ 1: field('scope_path') }, { _: field('item') }]) {
 				const { result } = applyTransformForTest('_group', original, patches);
 				expect(result).toMatchObject({
 					type,
 					value: 2,
-					annotations: original.annotations,
-					metadata: original.metadata
+					annotations: original.annotations
 				});
 			}
 		}

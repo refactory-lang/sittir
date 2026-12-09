@@ -18,7 +18,7 @@ import {
 import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import type { FactoryShape } from './shared.ts';
 import type { PolymorphVariantDescriptor, PolymorphVariantMap } from '../polymorph-variant.ts';
-import type { VariantChild } from '../compiler/variant-structural.ts';
+import type { VariantChild } from '../compiler/model/variant-children.ts';
 
 export type { FactoryShape } from './shared.ts';
 

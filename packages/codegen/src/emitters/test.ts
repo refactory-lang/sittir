@@ -152,10 +152,10 @@ export function emitTests(config: EmitTestsConfig): string {
 		};
 		const listTest = (list: AssembledList | AssembledAlias<AssembledList>): void => emit((into) => emitSeparatedListTest(into, list, kind, key, kindEntries, nodeMap));
 		const patternTest = (leaf: AssembledPattern | AssembledAlias<AssembledPattern>): void => {
-			if (leaf.annotations?.tokenForm !== true) emitLeafTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (!leaf.tokenForm) emitLeafTest(target, leaf, kind, key, kindEntries, nodeMap);
 		};
 		const textTest = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): void => {
-			if (isBuilderTextLeaf(leaf) && leaf.annotations?.tokenForm !== true) emitKeywordTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (isBuilderTextLeaf(leaf) && !leaf.tokenForm) emitKeywordTest(target, leaf, kind, key, kindEntries, nodeMap);
 		};
 		switch (node.modelType) {
 			case 'alias':

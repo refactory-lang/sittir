@@ -36,8 +36,8 @@ import { isNarrowPlaceholder, type NarrowPlaceholder } from '../primitives/narro
 import { isRenamePlaceholder, type RenamePlaceholder } from '../primitives/rename.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import type { GroupPlaceholder } from '../primitives/group.ts';
-import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withoutEmptyChoices } from '../annotations.ts';
-import type { RuleAnnotations } from '../../types/rule.ts';
+import { clearedEmptyChoices, clearedEmptyChoicesWithin, emptyChoicesAt, emptyChoicesWithin, withAnnotations, withEmptyChoices, withHoistedAnnotation, withOwnAnnotations, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
+import type { RuleAnnotationsShape } from '../annotations.ts';
 import {
 	wireRenameLift,
 	wireWithPatchSites,
@@ -98,18 +98,17 @@ import {
 	isSymbolType,
 	isSymbolLike
 } from '../../types/runtime-shapes.ts';
-import type { RuntimeRule, FieldLike } from '../../types/runtime-shapes.ts';
-import { makeRuleMetadata } from '../rule-metadata.ts';
+import { type RuntimeRule, type FieldLike } from '../../types/runtime-shapes.ts';
 import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, isParserHiddenName, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
 
 function withVariantAnnotation(rule: unknown, variantName: string, parentKind: string, isDefault: boolean): RuntimeRule {
-	return withAuthoredLabel(rule as RuntimeRule, { variant: variantName, variantOf: parentKind, ...(isDefault ? { default: true } : {}) }, wireAutomaticVariants());
+	return withAuthoredLabel(rule as RuntimeRule, { variant: variantName, variantOf: parentKind, ...(isDefault ? { default: true } : {}) });
 }
 
 function isDefaultArm(arm: unknown): boolean {
-	const node = arm as { type?: string; content?: { annotations?: RuleAnnotations }; annotations?: RuleAnnotations } | undefined;
+	const node = arm as { type?: string; content?: { annotations?: RuleAnnotationsShape }; annotations?: RuleAnnotationsShape } | undefined;
 	const annotations = node?.type === 'ALIAS' ? node.content?.annotations : node?.annotations;
 	return annotations?.default === true;
 }
@@ -333,7 +332,7 @@ function clearSiblingDefaults(rule: RuntimeRule, segments: readonly PathSegment[
 
 function dropDefault(rule: RuntimeRule): RuntimeRule {
 	const strip = (node: RuntimeRule): RuntimeRule => {
-		const { default: _drop, ...rest } = (((node as { annotations?: RuleAnnotations }).annotations) ?? {}) as RuleAnnotations & { default?: true };
+		const { default: _drop, ...rest } = (((node as { annotations?: RuleAnnotationsShape }).annotations) ?? {}) as RuleAnnotationsShape & { default?: true };
 		return { ...node, annotations: rest } as RuntimeRule;
 	};
 	const node = rule as { type?: string; content?: RuntimeRule };
@@ -648,7 +647,7 @@ function hoistWithinArms(
 }
 
 function withoutVariantOf(rule: RuntimeRule, owner: string): RuntimeRule {
-	const node = rule as RuntimeRule & { annotations?: RuleAnnotations & { variantOf?: string }; members?: RuntimeRule[]; content?: RuntimeRule };
+	const node = rule as RuntimeRule & { annotations?: RuleAnnotationsShape & { variantOf?: string }; members?: RuntimeRule[]; content?: RuntimeRule };
 	const { variantOf, ...kept } = node.annotations ?? {};
 	return {
 		...node,
@@ -1189,7 +1188,7 @@ function resolveAt(patch: PatchValue, member: RuntimeRule, key: string, enclosin
 		refuseFlippedSite(aliasEdit, key);
 		recordSiteAlias(aliasEdit, since);
 	}
-	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member, wireAutomaticVariants()) : resolved);
+	return wireNoteInlineWrite(wireIsInsideCopy() && replacesMember(patch) ? carriedLabel(resolved, member) : resolved);
 }
 
 function replacesMember(patch: PatchValue): boolean {
@@ -1302,7 +1301,7 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 		return resolveFieldPlaceholder(patch, originalMember, enclosing);
 	}
 	if (isFieldLike(patch)) {
-		return { ...patch, metadata: makeRuleMetadata({ fieldSource: 'override' }) } as unknown as RuntimeRule;
+		return withOwnAnnotations(patch, { fieldSource: 'override' }) as unknown as RuntimeRule;
 	}
 	if (isArmDefault(patch)) {
 		return withAnnotations(originalMember, { default: true });
@@ -1321,10 +1320,10 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 	}
 	if (isVariantPlaceholder(patch)) {
 		if (textToken !== undefined) {
-			const { annotations } = originalMember as RuntimeRule & { annotations?: RuleAnnotations };
+			const { annotations } = originalMember as RuntimeRule & { annotations?: RuleAnnotationsShape };
 			const body = wireTextTokenBody(textToken) as RuntimeRule;
-			const own = withoutEmptyChoices(annotations);
-			const { annotations: _annotations, ...bare } = body as RuntimeRule & { annotations?: RuleAnnotations };
+			const own = withoutEmptyChoices(withoutSourceKeys(annotations));
+			const { annotations: _annotations, ...bare } = body as RuntimeRule & { annotations?: RuleAnnotationsShape };
 			const faced = annotations === undefined ? body : withEmptyChoices((own === undefined ? bare : { ...bare, annotations: own }) as RuntimeRule, emptyChoicesAt(body));
 			return resolvePatch(patch, withEmptyChoices(faced, emptyChoicesAt(originalMember)), key, enclosing);
 		}
@@ -1347,10 +1346,8 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 		if (variantBranchIsUnmaterializable(originalMember)) {
 			reportVariantNamesNoKind(patch.name, parentKind, key, originalMember);
 			if (isFieldLike(originalMember)) return annotated(originalMember);
-			return annotated({
-				...(deField(originalMember) as object),
-				metadata: makeRuleMetadata({ fieldSource: 'override' })
-			});
+			const unfielded = deField(originalMember) as { annotations?: object };
+			return annotated({ ...unfielded, annotations: { ...unfielded.annotations, fieldSource: 'override' } });
 		}
 		return annotated(registerAliasedVariant(name, name, originalMember, (body) => wrapInPrec(body, enclosing)));
 	}
@@ -1420,7 +1417,7 @@ function unifyChoiceArmFieldNames(content: unknown, unifiedName: string): unknow
 	const newMembers = members.map((m) => {
 		if (isFieldLike(m) && m.name !== unifiedName) {
 			anyChanged = true;
-			return { ...m, name: unifiedName, metadata: makeRuleMetadata({ fieldSource: 'override' }) };
+			return withOwnAnnotations({ ...m, name: unifiedName }, { fieldSource: 'override' });
 		}
 		return m;
 	});
@@ -1467,7 +1464,7 @@ function relabelUniformFieldSet(content: unknown, newName: string): unknown | nu
 	const rewrite = (n: unknown): unknown => {
 		if (!n || typeof n !== 'object') return n;
 		if (isFieldLike(n)) {
-			return { ...n, name: newName, metadata: makeRuleMetadata({ fieldSource: 'override' }) };
+			return withOwnAnnotations({ ...n, name: newName }, { fieldSource: 'override' });
 		}
 		if (isEnrichGroupLiftSymbol(n as RuntimeRule)) return n;
 		const r = n as { members?: unknown[]; content?: unknown };
@@ -1487,9 +1484,9 @@ function resolveFieldPlaceholder(
 	enclosing?: readonly RuntimeRule[]
 ): RuntimeRule {
 	let content: unknown = originalMember;
-	let carried: RuleAnnotations | undefined;
+	let carried: RuleAnnotationsShape | undefined;
 	if (isFieldLike(content)) {
-		carried = (content as { annotations?: RuleAnnotations }).annotations;
+		carried = withoutSourceKeys((content as { annotations?: RuleAnnotationsShape }).annotations);
 		const overrideName = patch.name;
 		const existingName = (content as { name?: string }).name ?? '(unknown)';
 		const isEnrichShaped = isEnrichShapedFieldWrapper(content);
@@ -1510,7 +1507,7 @@ function resolveFieldPlaceholder(
 			const renamedField = {
 				...nested.found,
 				name: overrideName,
-				metadata: makeRuleMetadata({ fieldSource: 'override' })
+				annotations: { ...(nested.found as { annotations?: object }).annotations, fieldSource: 'override' }
 			};
 			const reconstructed = nested.reconstruct(renamedField) as RuntimeRule;
 			return reconstructed;
@@ -1528,7 +1525,7 @@ function resolveFieldPlaceholder(
 	if (maybeSymbolized !== content) {
 		content = maybeSymbolized;
 	}
-	content = withoutAutomaticVariants(content, wireAutomaticVariants());
+	content = withoutAutomaticVariants(content);
 	const native = (globalThis as { field?: (n: string, c: unknown) => unknown }).field;
 	if (typeof native !== 'function') {
 		throw new Error(
@@ -1536,7 +1533,7 @@ function resolveFieldPlaceholder(
 		);
 	}
 	const result = native(patch.name, content) as object;
-	const renamed = { ...result, metadata: makeRuleMetadata({ fieldSource: 'override' }) } as unknown as RuntimeRule;
+	const renamed = withOwnAnnotations(result, { fieldSource: 'override' }) as unknown as RuntimeRule;
 	return carried === undefined ? renamed : withAnnotations(renamed, carried);
 }
 

@@ -47,7 +47,8 @@ import {
 	isOptional,
 	isField
 } from '../types/rule.ts';
-import { GLOBAL_WORDSET, normalizeEnumMembers, makeRuleMetadata, reservedWordsetsOf } from '../dsl/rule-metadata.ts';
+import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
+import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, findOwnKindEntry, seatedOf, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type {
@@ -68,10 +69,10 @@ import { compileWordMatcher, matchesWordShape } from '../util/word-matcher.ts';
 import { dfaAccepts, patternDfa } from './model/pattern-automaton.ts';
 import { admittedLineEndings } from './model/line-endings.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
-import { polymorphVisibleName } from '../dsl/arm-names.ts';
 import { mappedName } from '../dsl/bind.ts';
-import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
-import { deriveVariantChildren, isAliasMintedRef, ownedVariants, stampLabelProvenance } from './variant-structural.ts';
+import { copyBaseOf, wordLabelled, type CopyBase } from '../dsl/automatic-variants.ts';
+import { isAliasMintedRef } from './variant-structural.ts';
+import { aliasedAnnotations, makeAnnotations, mergeAnnotations, mergeOwnAnnotations } from '../dsl/annotations.ts';
 import {
 	composeTokenText,
 	deriveComplexAliasTargetHidden,
@@ -236,8 +237,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 
 	classifyHiddenRules(rules, linkCtx);
 
-	stampLabelProvenance(rules, raw.automaticVariants);
-	applyOverridePolymorphs(rules);
 	const complexAliasTargetHidden = deriveComplexAliasTargetHidden(rawRules);
 	const topLevelAliasBodies = collectTopLevelAliasBodies(
 		rules,
@@ -268,7 +267,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 
 	stampLinkMintedVisibility(rules, linkCtx);
 	stampCopyRefs(rules, linkCtx.copyBase);
-	const variantChildren = deriveVariantChildren(rules, linkCtx.copyBase);
 	const refineForms = new Map<string, readonly LinkedRefineForm[]>();
 	const refineDefaults = new Map<string, string>();
 	for (const [kind, forms] of raw.refineForms ?? []) {
@@ -325,7 +323,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		reserved: raw.reserved,
 		fixedNameLiterals: raw.fixedNameLiterals,
 		fileTypes: raw.fileTypes,
-		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, variantOf: ownedVariants(variantChildren, references, linkCtx.copyBase) },
+		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, collapsedFrom: raw.collapsedFrom },
 		references,
 		displayUnions,
 		topLevelAliasBodies,
@@ -336,7 +334,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		refineDefaults: refineDefaults.size > 0 ? refineDefaults : undefined,
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
-		variantChildren: variantChildren.size > 0 ? variantChildren : undefined,
 		splicedNames: splicedRuleNames(rules),
 		generatedIdTables
 	};
@@ -538,9 +535,8 @@ export function canonicalizeRuleLiterals(
 								literal: rule.value,
 								inline: isParserHiddenKind(entry.kind, kindEntries),
 								kindId: parsedAs?.id ?? storageKindIdOf(entry),
-								metadata: makeRuleMetadata({ symbolSource: 'link' }),
-								...(rule.aliasedTo === undefined ? {} : { aliasedTo: rule.aliasedTo }),
-								...(rule.annotations === undefined ? {} : { annotations: rule.annotations })
+								annotations: mergeAnnotations(rule.annotations, { symbolSource: 'link' }),
+								...(rule.aliasedTo === undefined ? {} : { aliasedTo: rule.aliasedTo })
 							} satisfies SymbolRule<'link'>,
 							rule.id
 						),
@@ -827,18 +823,13 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 		targets.set(to, from);
 	}
 	const rename = (name: string): string => renames.get(name) ?? name;
-	const renameKey = (key: string): string => key.split('\u0000').map(rename).join('\u0000');
-	const renameOwner = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
-		const owner = rule.annotations?.variantOf;
-		return owner !== undefined && renames.has(owner) ? { ...rule, annotations: { ...rule.annotations, variantOf: rename(owner) } } : rule;
-	};
 	const renameRef = (ref: Rule<'evaluate'>): Rule<'evaluate'> => {
-		const rule = renameOwner(ref);
+		const rule = ref;
 		if (rule.type === SYMBOL) return renames.has(rule.name) ? { ...rule, name: rename(rule.name) } : rule;
 		if (rule.type === ALIAS && rule.named && rule.content.type === SYMBOL) {
 			const content = rule.content.name;
 			if (targets.has(rename(content)) && rule.value === rename(content)) {
-				const annotations = rule.annotations === undefined ? rule.content.annotations : { ...rule.content.annotations, ...rule.annotations };
+				const annotations = mergeOwnAnnotations(rule.content.annotations, rule.annotations);
 				return { ...rule.content, name: rename(content), ...(annotations === undefined ? {} : { annotations }) };
 			}
 		}
@@ -881,6 +872,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			raw.renamedFrom === undefined
 				? undefined
 				: Object.fromEntries(Object.entries(raw.renamedFrom).map(([to, from]) => [rename(to), from])),
+		collapsedFrom: Object.fromEntries(targets),
 		splitFrom:
 			raw.splitFrom === undefined
 				? undefined
@@ -919,7 +911,6 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			raw.automaticVariants === undefined
 				? undefined
 				: {
-						keys: new Set([...raw.automaticVariants.keys].map(renameKey)),
 						supertypeOwners: new Set([...raw.automaticVariants.supertypeOwners].map(rename))
 					}
 	};
@@ -943,6 +934,13 @@ function spliceTextLeaves(raw: RawGrammar, ctx: KindCatalogCtx): RawGrammar {
 	return { ...raw, rules };
 }
 
+function withLastDeclaredWordsets(ref: Rule<'evaluate'>, arms: readonly Rule<'evaluate'>[], declared: readonly string[]): Rule<'evaluate'> {
+	const indexOf = (arm: Rule<'evaluate'>): number => Math.max(...(arm.reservedWordsets ?? [GLOBAL_WORDSET]).map((name) => declared.indexOf(name)));
+	if (arms.every((arm) => arm.reservedWordsets === undefined)) return ref;
+	const winner = arms.reduce((best, arm) => (indexOf(arm) > indexOf(best) ? arm : best));
+	return winner.reservedWordsets === undefined ? ref : { ...ref, reservedWordsets: winner.reservedWordsets };
+}
+
 function withRelaxedKeywords(ref: Rule<'evaluate'>, sources: readonly Rule<'evaluate'>[]): Rule<'evaluate'> {
 	const texts = [...new Set(sources.flatMap((source) => (source.type === SYMBOL ? (source.relaxedKeywords ?? []) : [])))];
 	return texts.length === 0 ? ref : ({ ...ref, relaxedKeywords: texts } as Rule<'evaluate'>);
@@ -956,7 +954,7 @@ function stampWordRefs(rules: Record<string, Rule<'evaluate'>>, word: string | n
 	const within = (rule: Rule<'evaluate'>, wordsets: readonly string[]): Rule<'evaluate'> =>
 		under(visibilityWalker.map(rule, (child) => under(child, wordsets)), wordsets);
 	const enclosing = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
-		const wordsets = reservedWordsetsOf(rule.metadata);
+		const wordsets = rule.reservedWordsets;
 		return wordsets === undefined ? rule : within(rule, wordsets);
 	};
 	return Object.fromEntries(
@@ -982,7 +980,8 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			return undefined;
 		}
 		relaxes = true;
-		return { type: SYMBOL, name: raw.word, inline: false, relaxedKeywords: [literal], ...(rule.metadata === undefined ? {} : { metadata: rule.metadata }) } as SymbolRule<'evaluate'>;
+		const carried = mergeAnnotations(rule.content.annotations, rule.annotations);
+		return { type: SYMBOL, name: raw.word, inline: false, relaxedKeywords: [literal], ...(rule.reservedWordsets === undefined ? {} : { reservedWordsets: rule.reservedWordsets }), ...(carried === undefined ? {} : { annotations: carried }) } as SymbolRule<'evaluate'>;
 	};
 	const dedupeWordArms = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== CHOICE) return rule;
@@ -997,12 +996,13 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		}
 		const kept = new Map<string, Rule<'evaluate'>>();
 		for (const [key, arms] of armsByKey) {
-			kept.set(key, arms.find((arm) => arm.annotations?.variant === raw.word) ?? arms.find((arm) => arm.annotations !== undefined) ?? arms[0]!);
+			kept.set(key, arms.find((arm) => !(arm.type === SYMBOL && arm.relaxedKeywords !== undefined)) ?? arms[0]!);
 		}
 		const members = rule.members.flatMap((member) => {
 			const key = wordArmKey(member);
 			if (key === undefined) return [member];
-			return kept.get(key) === member ? [withRelaxedKeywords(member, armsByKey.get(key)!)] : [];
+			const arms = armsByKey.get(key)!;
+			return kept.get(key) === member ? [withRelaxedKeywords(withLastDeclaredWordsets(wordLabelled(member, arms, raw.word!), arms, Object.keys(raw.reserved ?? {})), arms)] : [];
 		});
 		if (members.length === rule.members.length) return rule;
 		return members.length === 1 ? peelWrapper({ ...rule, members }) : { ...rule, members };
@@ -1046,8 +1046,8 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 	const toWord = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== SYMBOL || !dissolved.has(rule.name)) return rule;
 		const body = rules[rule.name]!;
-		const metadata = rule.metadata ?? body.metadata;
-		return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false, ...(metadata === undefined ? {} : { metadata }) }, [rule, body]);
+		const reservedWordsets = rule.reservedWordsets ?? body.reservedWordsets;
+		return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false, ...(reservedWordsets === undefined ? {} : { reservedWordsets }) }, [rule, body]);
 	};
 	const kept: Record<string, Rule<'evaluate'>> = {};
 	for (const [name, rule] of Object.entries(rules)) {
@@ -1129,7 +1129,7 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): void {
 		if (body === undefined) return r;
 		const { hidden: _sourceKindHidden, ...spliced } = body;
 		const annotations =
-			r.annotations === undefined ? spliced.annotations : { ...spliced.annotations, ...r.annotations };
+			mergeOwnAnnotations(spliced.annotations, r.annotations);
 		return rebaseRuleIds(
 			{ ...spliced, inlinedFrom: r.name, ...(annotations === undefined ? {} : { annotations }) } as Rule<'link'>,
 			r.id ?? body.id
@@ -1267,7 +1267,7 @@ function mintDisplayUnionRules(
 					literal: member.storage,
 					inline: isParserHiddenKind(literalEntry.kind, kindEntries),
 					kindId: storageKindIdOf(literalEntry),
-					metadata: makeRuleMetadata({ symbolSource: 'link' })
+					annotations: { symbolSource: 'link' }
 				} as SymbolRule<'link'>,
 				literalEntry
 			);
@@ -1496,184 +1496,6 @@ function dereferenceTopLevelAliasBody(
 	if (!target) return rule;
 	seen.add(refName);
 	return { ...dereferenceTopLevelAliasBody(target, ctx, resolvedRules, seen), inlinedFrom: refName };
-}
-
-export interface VariantChoiceLocation {
-	choice: ChoiceRule<'link'>;
-	prefix: Rule<'link'>[];
-	suffix: Rule<'link'>[];
-}
-
-export function applyOverridePolymorphs(rules: Record<string, Rule<'link'>>): void {
-	const structural = deriveVariantChildren(rules);
-	const parentToChildren = new Map<string, string[]>();
-	for (const [parentKind, variantChildren] of structural) {
-		const names = variantChildren.map((c) => c.name);
-		if (names.length > 0) parentToChildren.set(parentKind, names);
-	}
-
-	for (const [parentKind, children] of parentToChildren) {
-		const rule = rules[parentKind];
-		if (!rule) continue;
-
-		const found = findVariantChoice(rule);
-		if (!found) continue;
-
-		const variantChildSymbolNames = new Set(children.map((c) => polymorphVisibleName(parentKind, c)));
-		const symbolInNames = (r: Rule<'link'>): boolean => {
-			let inner = r;
-			if (inner.type === OPTIONAL) inner = inner.content;
-			if (inner.type === ALIAS) return variantChildSymbolNames.has(inner.value);
-			return inner.type === SYMBOL && variantChildSymbolNames.has(inner.name);
-		};
-		const symbolInRule = (r: Rule<'link'>): boolean => {
-			if (symbolInNames(r)) return true;
-			const inner = r;
-			if (inner.type === CHOICE) return inner.members.some(symbolInNames);
-			if (inner.type === SEQ)
-				return inner.members.some((m) => symbolInNames(m) || (m.type === CHOICE && m.members.some(symbolInNames)));
-			return false;
-		};
-		const anyChildMemberInFoundChoice = found.choice.members.some(symbolInRule);
-		if (!anyChildMemberInFoundChoice) {
-			pushAmbientScaffoldIntoVariantChildren(rules, parentKind, children);
-			continue;
-		}
-	}
-}
-
-function pushAmbientScaffoldIntoVariantChildren(
-	rules: Record<string, Rule<'link'>>,
-	parentKind: string,
-	children: readonly string[]
-): void {
-	const variantChildVisibleNames = new Set(children.map((c) => `${parentKind}_${c}`));
-	const parentRule = rules[parentKind];
-	if (!parentRule) return;
-
-	const rewritten = rewriteSeqWithVariantAliasChoice(parentRule, rules, variantChildVisibleNames);
-	if (rewritten !== parentRule) rules[parentKind] = rewritten;
-}
-
-function rewriteSeqWithVariantAliasChoice(
-	rule: Rule<'link'>,
-	rules: Record<string, Rule<'link'>>,
-	variantChildVisibleNames: Set<string>
-): Rule<'link'> {
-	switch (rule.type) {
-		case SEQ: {
-			const choiceIdx = rule.members.findIndex((m) => isAllAliasChoice(m, variantChildVisibleNames));
-			if (choiceIdx !== -1) {
-				return applyVariantScaffoldPushDown(rule, choiceIdx, rules);
-			}
-			const members = rule.members.map((m) => rewriteSeqWithVariantAliasChoice(m, rules, variantChildVisibleNames));
-			return { ...rule, members };
-		}
-		case CHOICE: {
-			const members = rule.members.map((m) => rewriteSeqWithVariantAliasChoice(m, rules, variantChildVisibleNames));
-			return { ...rule, members };
-		}
-		case OPTIONAL:
-		case REPEAT:
-		case REPEAT1:
-		case FIELD:
-		case TOKEN: {
-			const content = rewriteSeqWithVariantAliasChoice(
-				(rule as { content: Rule<'link'> }).content,
-				rules,
-				variantChildVisibleNames
-			);
-			return { ...(rule as object), content } as Rule<'link'>;
-		}
-		default:
-			return rule;
-	}
-}
-
-function isAllAliasChoice(rule: Rule<'link'>, variantChildVisibleNames: Set<string>): boolean {
-	if (rule.type !== CHOICE || rule.members.length === 0) return false;
-	return rule.members.every((m) => {
-		const core = m;
-		if (core.type === ALIAS) return variantChildVisibleNames.has(core.value);
-		if (core.type === SYMBOL) return variantChildVisibleNames.has(core.name);
-		return false;
-	});
-}
-
-function applyVariantScaffoldPushDown(
-	seq: SeqRule<'link'>,
-	choiceIdx: number,
-	rules: Record<string, Rule<'link'>>
-): Rule<'link'> {
-	const prefix = seq.members.slice(0, choiceIdx).filter((m) => m.type === STRING) as StringRule<'link'>[];
-	const suffix = seq.members.slice(choiceIdx + 1).filter((m) => m.type === STRING) as StringRule<'link'>[];
-	if (prefix.length === 0 && suffix.length === 0) return seq;
-	const choice = seq.members[choiceIdx] as ChoiceRule<'link'>;
-	for (const member of choice.members) {
-		const core = member;
-		let visibleName: string | null = null;
-		if (core.type === ALIAS) {
-			visibleName = core.value;
-		} else if (core.type === SYMBOL) {
-			visibleName = core.name;
-		}
-		if (!visibleName) continue;
-		const hiddenName = `_${visibleName}`;
-		const body = rules[hiddenName] ?? rules[visibleName];
-		if (!body) continue;
-		const wrapped: Rule<'link'> = {
-			type: SEQ,
-			members: [...prefix, body, ...suffix]
-		};
-		if (hiddenName in rules) rules[hiddenName] = wrapped;
-		if (visibleName in rules) rules[visibleName] = wrapped;
-	}
-	const remaining = seq.members.filter((m, i) => i === choiceIdx || m.type !== STRING);
-	if (remaining.length === 1) return remaining[0]!;
-	return { type: SEQ, members: remaining };
-}
-
-export function findVariantChoice(rule: Rule<'link'>): VariantChoiceLocation | null {
-	if (isChoice(rule)) {
-		return { choice: rule, prefix: [], suffix: [] };
-	}
-	if (rule.type === SEQ) {
-		const choiceIdx = rule.members.findIndex((m) => m.type === CHOICE);
-		if (choiceIdx !== -1) {
-			const more = rule.members.findIndex((m, i) => i !== choiceIdx && m.type === CHOICE);
-			if (more !== -1) return null;
-			return {
-				choice: rule.members[choiceIdx] as ChoiceRule<'link'>,
-				prefix: rule.members.slice(0, choiceIdx),
-				suffix: rule.members.slice(choiceIdx + 1)
-			};
-		}
-
-		const innerSeqIdx = rule.members.findIndex(
-			(m) => m.type === SEQ && (m as SeqRule<'link'>).members.some((mm) => mm.type === CHOICE)
-		);
-		if (innerSeqIdx === -1) return null;
-		const outerChoiceCount = rule.members.filter((m) => m.type === CHOICE).length;
-		if (outerChoiceCount > 0) return null;
-		const innerSeq = rule.members[innerSeqIdx] as SeqRule<'link'>;
-		const innerChoiceIdx = innerSeq.members.findIndex((m) => m.type === CHOICE);
-		if (innerChoiceIdx === -1) return null;
-		const innerChoiceCount = innerSeq.members.filter((m) => m.type === CHOICE).length;
-		const otherSeqChoiceCount = rule.members
-			.filter((m, i) => i !== innerSeqIdx && m.type === SEQ)
-			.reduce((acc, m) => acc + (m as SeqRule<'link'>).members.filter((mm) => mm.type === CHOICE).length, 0);
-		if (innerChoiceCount !== 1 || otherSeqChoiceCount > 0) return null;
-		const outerPrefix = rule.members.slice(0, innerSeqIdx);
-		const outerSuffix = rule.members.slice(innerSeqIdx + 1);
-		const innerPrefix = innerSeq.members.slice(0, innerChoiceIdx);
-		const innerSuffix = innerSeq.members.slice(innerChoiceIdx + 1);
-		return {
-			choice: innerSeq.members[innerChoiceIdx] as ChoiceRule<'link'>,
-			prefix: [...outerPrefix, ...innerPrefix],
-			suffix: [...innerSuffix, ...outerSuffix]
-		};
-	}
-	return null;
 }
 
 const TOKEN_NAMES: Record<string, string> = {
@@ -2026,7 +1848,7 @@ function collectSubtypeRefs(rule: Rule<'link'>, ctx: LinkCtx): SymbolRule<'link'
 				if (current.content.type === SYMBOL) {
 					const storageName = current.content.name;
 					const parseName = typeof current.value === 'string' && current.value.length > 0 ? current.value : undefined;
-					const annotations = current.annotations ?? current.content.annotations;
+					const annotations = aliasedAnnotations(current.annotations, current.content.annotations);
 					subtypes.push({
 						type: SYMBOL,
 						name: storageName,
@@ -2444,7 +2266,7 @@ function liftRule(
 	synName: string,
 	_discriminator: string
 ): { liftedBody: Rule<'link'>; replacement: Rule<'link'> } {
-	const synSym = { ...sym(synName), metadata: makeRuleMetadata({ symbolSource: 'group-lift' }) };
+	const synSym = { ...sym(synName), annotations: makeAnnotations({ symbolSource: 'group-lift' }) };
 	switch (target.type) {
 		case OPTIONAL:
 			return {

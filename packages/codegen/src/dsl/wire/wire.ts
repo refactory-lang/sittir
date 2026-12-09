@@ -201,7 +201,7 @@ export const WIRE_ENTRY_ROLES = {
 	flattenedParents: 'undone',
 	aliasTargets: 'outside',
 	editedMints: 'outside',
-	automaticVariants: { keys: 'undone', supertypeOwners: 'outside' } satisfies WireEntryRoles<AutomaticVariants>,
+	automaticVariants: { supertypeOwners: 'outside' } satisfies WireEntryRoles<AutomaticVariants>,
 	baseRuleBodies: 'outside',
 	upstreamRuleBodies: 'outside',
 	upstreamMints: 'outside',
@@ -719,7 +719,7 @@ function freshCopyBody(context: WireContext, request: WireCopyRequest, name: str
 		return undefined;
 	}
 	const copied = request.base === true ? baseCopyBody(context, request, name, owner) : request.part === '.' ? source : copyPartOf(source, request, owner);
-	return copied === undefined ? undefined : (withoutAutomaticVariants(copied, context.automaticVariants) as RuntimeRule);
+	return copied === undefined ? undefined : (withoutAutomaticVariants(copied) as RuntimeRule);
 }
 
 function baseCopyBody(context: WireContext, request: WireCopyRequest, name: string, owner: string): RuntimeRule | undefined {

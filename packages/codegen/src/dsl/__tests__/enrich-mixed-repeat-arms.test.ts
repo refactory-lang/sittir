@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { enrich, type EnrichAuthoredConfig } from '../enrich.ts';
-import { readRuleMetadata } from '../rule-metadata.ts';
+import { readAnnotations } from '../annotations.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { evaluatePackage } from '../evaluate-package.ts';
@@ -55,7 +55,7 @@ function nodes(rule: Node | undefined, out: Node[] = []): Node[] {
 
 const liftRefs = (rule: Node | undefined): string[] =>
 	nodes(rule)
-		.filter((n) => n.type === 'SYMBOL' && readRuleMetadata(n.metadata as never)?.symbolSource === 'group-lift')
+		.filter((n) => n.type === 'SYMBOL' && readAnnotations(n)?.symbolSource === 'group-lift')
 		.map((n) => n.name!);
 
 const fieldNames = (rule: Node | undefined): string[] => nodes(rule).filter((n) => n.type === 'FIELD').map((n) => n.name!);

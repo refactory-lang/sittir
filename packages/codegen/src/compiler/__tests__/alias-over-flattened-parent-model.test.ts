@@ -29,7 +29,7 @@ describe('an alias over a flattened parent, through the model', () => {
 		expect(raw.supertypes).toContain('parent');
 		expect(parent).toBeInstanceOf(AssembledSupertype);
 		expect(JSON.stringify(raw.rules)).not.toContain('"value":"shown"');
-		const variants = (parent as unknown as { subtypes: readonly { variant: string }[] }).subtypes.map((s) => s.variant);
+		const variants = (parent as AssembledSupertype).subtypes.map((s) => s.variant);
 		expect(variants).toEqual(['eq', 'type']);
 	});
 });

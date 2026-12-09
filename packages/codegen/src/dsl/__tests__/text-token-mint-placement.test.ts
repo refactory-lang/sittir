@@ -26,7 +26,7 @@ describe('the text-token mint runs in enrich', () => {
 		expect(rules.format_specifier_text).toMatchObject({ type: 'TOKEN', immediate: true, content: { type: 'PATTERN' } });
 		const reference = rules.format_specifier!.members![1]!.content!.content!.members![0]!;
 		expect(reference.name).toBe('format_specifier_text');
-		expect(reference.annotations).toEqual({ variantOf: 'format_specifier' });
+		expect(reference.annotations).toBeUndefined();
 	});
 
 	it('a variant() on a minted reference lifts the token under the authored variant name', () => {

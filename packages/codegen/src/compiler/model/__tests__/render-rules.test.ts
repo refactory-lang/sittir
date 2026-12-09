@@ -84,10 +84,10 @@ describe('spaceRenderRules', () => {
 		});
 		expect(spacingLabelOf(spaced.after!.spacing)).toBe('comma_separator_space_after');
 		const choice = (out.rules.list as unknown as { separator: { value: { members: unknown[] } } }).separator.value.members[0] as {
-			members: { name: string; annotations: object }[];
+			members: { name: string; spacing: object; arm: string; default?: true }[];
 		};
 		expect(choice.members.map((m) => m.name)).toEqual(['_tight', '_space', '_newline', '_blankline']);
-		expect(choice.members[1]!.annotations).toEqual({ spacing: { at: 'separator', token: 'comma', side: 'before' }, arm: 'space', default: true });
+		expect(choice.members[1]).toMatchObject({ spacing: { at: 'separator', token: 'comma', side: 'before' }, arm: 'space', default: true });
 	});
 
 	it('defaults a gap to tight when the layout supertype has no space member', () => {

@@ -4,7 +4,7 @@ import { isPreference } from '../primitives/preference.ts';
 import { formatPreferencePath, parsePreferencePath } from '../primitives/preference-path.ts';
 import { fieldNames, fieldThrough, isRecord, subtypeNames, supertypesOf, transparentReach, type GrammarRecord } from '../rule-patterns.ts';
 import { LABELS_KEY } from '../wire/options-block.ts';
-import { groupLiftNames } from '../rule-metadata.ts';
+import { groupLiftNames } from '../annotations.ts';
 import { REPARSE_HOST_PRIORITY } from '../wire/reparse-hosts.ts';
 
 export interface LeadWithin {

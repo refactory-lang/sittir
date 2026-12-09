@@ -4,7 +4,7 @@ import { transform as transformRule } from '../transform/transform.ts';
 import { withWireContext } from '../wire/wire.ts';
 import type { Rule } from '../../types/rule.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { makeRuleMetadata, readRuleMetadata } from '../rule-metadata.ts';
+import { readAnnotations } from '../annotations.ts';
 import { field } from '../primitives/field.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 
@@ -316,29 +316,29 @@ describe('transform() — object form with path keys', () => {
 			type: 'FIELD',
 			name: 'any'
 		});
-		expect(readRuleMetadata(r.members[0].metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(r.members[0])?.fieldSource).toBe('override');
 		expect(r.members[1]).toMatchObject({
 			type: 'FIELD',
 			name: 'any'
 		});
-		expect(readRuleMetadata(r.members[1].metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(r.members[1])?.fieldSource).toBe('override');
 	});
 
 	it('a wildcard field(name) on an enrich-fielded repeat renames the slot', () => {
 		const rule = {
 			...fld('elements', { type: 'REPEAT1', content: choice(sym('a'), sym('b')) }),
-			metadata: makeRuleMetadata({ fieldSource: 'enriched' })
+			annotations: { fieldSource: 'enriched' }
 		};
 		const result = transform(rule, { _: field('modifier') }) as any;
 		expect(result).toMatchObject({ type: 'FIELD', name: 'modifier', content: { type: 'REPEAT1' } });
-		expect(readRuleMetadata(result.metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(result)?.fieldSource).toBe('override');
 	});
 
 	it("a field(name) over an existing field renames it and keeps the field's annotations", () => {
 		const rule = seq({ ...fld('pattern', sym('match_pattern')), annotations: { flattened: true } }, str('=>'));
 		const result = transform(rule, { '0': field('match') }) as any;
 		expect(result.members[0]).toMatchObject({ type: 'FIELD', name: 'match', content: { type: 'SYMBOL', name: 'match_pattern' }, annotations: { flattened: true } });
-		expect(readRuleMetadata(result.members[0].metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(result.members[0])?.fieldSource).toBe('override');
 	});
 
 	it('reaches into nested structure via path', () => {
@@ -377,7 +377,7 @@ describe('transform() — object form (flat positional, backward-compat)', () =>
 			type: 'FIELD',
 			name: 'first'
 		});
-		expect(readRuleMetadata(r.members[0].metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(r.members[0])?.fieldSource).toBe('override');
 	});
 
 	it('unwraps an enrich-shaped field on the original member before re-wrapping', async () => {
@@ -401,7 +401,7 @@ describe('transform() — object form (flat positional, backward-compat)', () =>
 				type: 'FIELD',
 				name: 'expr',
 				content: sym('expr'),
-				metadata: makeRuleMetadata({ fieldSource: 'enriched' })
+				annotations: { fieldSource: 'enriched' }
 			} as Rule<'evaluate'>,
 			sym('rhs')
 		);
@@ -414,7 +414,7 @@ describe('transform() — object form (flat positional, backward-compat)', () =>
 			// Inner content is the original symbol, NOT a nested field.
 			content: { type: 'SYMBOL', name: 'expr' }
 		});
-		expect(readRuleMetadata(r.members[0].metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(r.members[0])?.fieldSource).toBe('override');
 		// Belt-and-suspenders: the inner content must not itself be a field.
 		expect(r.members[0].content.type).not.toBe('FIELD');
 	});
@@ -548,7 +548,7 @@ describe('applyPath() — kind-match + negative index', () => {
 	});
 
 	it('a kind-match or a field name searches an enrich group lift as part of its owner, as positional descent does', () => {
-		const lift = { type: 'SYMBOL', name: '_list_optional1', metadata: { symbolSource: 'group-lift' } };
+		const lift = { type: 'SYMBOL', name: '_list_optional1', annotations: { symbolSource: 'group-lift' } };
 		const element = choice(sym('_pattern'), sym('parameter'));
 		const rule = seq(str('|'), blankChoice(lift), str('|'));
 		const beside = (member: any): any => choice(member, sym('marked'));
@@ -564,7 +564,7 @@ describe('applyPath() — kind-match + negative index', () => {
 	});
 
 	it('edits a group lift once per entry, however many references reach it', () => {
-		const lift = { type: 'SYMBOL', name: '_list_element', metadata: { symbolSource: 'group-lift' } };
+		const lift = { type: 'SYMBOL', name: '_list_element', annotations: { symbolSource: 'group-lift' } };
 		const rule = seq(lift, { type: 'REPEAT', content: seq(str(','), lift) });
 		const body = choice(sym('identifier'), seq(str('&'), sym('identifier')));
 		const bang = (member: any): any => seq(member, str('!'));
@@ -594,28 +594,28 @@ describe('applyPath() — kind-match + negative index', () => {
 });
 
 describe('applyPath() — a patch preserves the wrappers it descends through', () => {
-	const overrideMeta = () => makeRuleMetadata({ fieldSource: 'override' });
+	const overrideMeta = () => ({ fieldSource: 'override' as const });
 
 	it('keeps a field wrapper metadata when descending by index', () => {
 		const rule = fld('trait_clause', seq(sym('a'), sym('b')));
-		rule.metadata = overrideMeta();
+		rule.annotations = overrideMeta();
 
 		const result = applyPath(rule, parsePath('0/1'), sym('patched')) as any;
 
 		expect(result.type).toBe('FIELD');
 		expect(result.name).toBe('trait_clause');
 		expect(result.content.members[1]).toEqual({ type: 'SYMBOL', name: 'patched' });
-		expect(readRuleMetadata(result.metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(result)?.fieldSource).toBe('override');
 	});
 
 	it('keeps a field wrapper metadata when descending by field name', () => {
 		const rule = fld('trait_clause', sym('original'));
-		rule.metadata = overrideMeta();
+		rule.annotations = overrideMeta();
 
 		const result = applyPath(rule, parsePath('trait_clause:'), sym('patched')) as any;
 
 		expect(result.content).toEqual({ type: 'SYMBOL', name: 'patched' });
-		expect(readRuleMetadata(result.metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(result)?.fieldSource).toBe('override');
 	});
 
 	it('keeps a wrapper properties when a kind-match walks through it', () => {
@@ -623,25 +623,25 @@ describe('applyPath() — a patch preserves the wrappers it descends through', (
 		// `applyKindMatchToSymbol`), so the walk reaches a wrapper
 		// rebuild through the unnamed wrappers only.
 		const rule = seq(blankChoice(sym('target')), sym('tail'));
-		rule.members[0].metadata = overrideMeta();
+		rule.members[0].annotations = overrideMeta();
 
 		const result = applyPath(rule, parsePath('(target)'), sym('patched')) as any;
 
 		const wrapper = result.members[0];
 		expect(wrapper.type).toBe('CHOICE');
 		expect(wrapper.members).toEqual([{ type: 'SYMBOL', name: 'patched' }, { type: 'BLANK' }]);
-		expect(readRuleMetadata(wrapper.metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(wrapper)?.fieldSource).toBe('override');
 	});
 
 	it('keeps an optional properties when descending through it', () => {
 		const rule = blankChoice(seq(sym('a'), sym('b')));
-		rule.metadata = overrideMeta();
+		rule.annotations = overrideMeta();
 
 		const result = applyPath(rule, parsePath('0/0'), sym('patched')) as any;
 
 		expect(result.type).toBe('CHOICE');
 		expect(result.members[0].members[0]).toEqual({ type: 'SYMBOL', name: 'patched' });
-		expect(readRuleMetadata(result.metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(result)?.fieldSource).toBe('override');
 	});
 
 	it('keeps a delimited repeat separator/leading/trailing', () => {
@@ -651,7 +651,7 @@ describe('applyPath() — a patch preserves the wrappers it descends through', (
 			separator: str(','),
 			leading: false,
 			trailing: true,
-			metadata: overrideMeta()
+			annotations: overrideMeta()
 		};
 
 		const result = applyPath(rule, parsePath('0/1'), sym('patched')) as any;
@@ -661,7 +661,7 @@ describe('applyPath() — a patch preserves the wrappers it descends through', (
 		expect(result.separator).toEqual({ type: 'STRING', value: ',' });
 		expect(result.leading).toBe(false);
 		expect(result.trailing).toBe(true);
-		expect(readRuleMetadata(result.metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(result)?.fieldSource).toBe('override');
 	});
 
 	it('does not carry over an own key whose value is undefined', () => {
@@ -679,12 +679,12 @@ describe('applyPath() — a patch preserves the wrappers it descends through', (
 		});
 		try {
 			const rule = fld('name', sym('original'));
-			rule.metadata = overrideMeta();
+			rule.annotations = overrideMeta();
 
 			const result = applyPath(rule, parsePath('0'), sym('patched')) as any;
 
 			expect(result.builtByRuntime).toBe(true);
-			expect(readRuleMetadata(result.metadata)?.fieldSource).toBe('override');
+			expect(readAnnotations(result)?.fieldSource).toBe('override');
 		} finally {
 			restoreFakeDsl();
 		}
@@ -699,7 +699,7 @@ describe('applyPath() — a patch preserves the wrappers it descends through', (
 		});
 		try {
 			const rule = optional(sym('original'));
-			rule.metadata = overrideMeta();
+			rule.annotations = overrideMeta();
 
 			const result = applyPath(rule, parsePath('0'), sym('patched')) as any;
 

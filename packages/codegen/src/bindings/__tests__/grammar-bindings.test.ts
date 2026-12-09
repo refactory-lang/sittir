@@ -495,7 +495,7 @@ describe('deriveGrammarBindings', () => {
 			block_x: {
 				type: 'FIELD',
 				name: 'statements',
-				metadata: { fieldSource: 'enriched' },
+				annotations: { fieldSource: 'enriched' },
 				content: { type: 'REPEAT', content: { type: 'CHOICE', members: [symbol('fn_x'), symbol('deco_x')] } }
 			},
 			deco_x: { type: 'SEQ', members: [symbol('identifier'), { type: 'FIELD', name: 'definition', content: symbol('fn_x') }] },
@@ -549,7 +549,7 @@ describe('deriveGrammarBindings', () => {
 		const shown = { type: 'ALIAS', named: true, value: 'arg_z', content: symbol('_arg_z') };
 		const rules = {
 			...base.rules,
-			call_z: { type: 'SEQ', members: [{ type: 'STRING', value: '(' }, { type: 'SYMBOL', name: 'call_z_elements', metadata: { symbolSource: 'group-lift' } }, { type: 'STRING', value: ')' }] },
+			call_z: { type: 'SEQ', members: [{ type: 'STRING', value: '(' }, { type: 'SYMBOL', name: 'call_z_elements', annotations: { symbolSource: 'group-lift' } }, { type: 'STRING', value: ')' }] },
 			call_z_elements: { type: 'REPEAT', content: shown },
 			list_z: { type: 'SEQ', members: [{ type: 'STRING', value: '[' }, { type: 'REPEAT', content: shown }, { type: 'STRING', value: ']' }] },
 			_arg_z: { type: 'SEQ', members: [{ type: 'STRING', value: '#' }, symbol('identifier')] }
@@ -564,7 +564,7 @@ describe('deriveGrammarBindings', () => {
 		const rules = {
 			...base.rules,
 			class_w: { type: 'SEQ', members: [{ type: 'STRING', value: 'class' }, { type: 'FIELD', name: 'body', content: symbol('block_w') }] },
-			block_w: { type: 'FIELD', name: 'statements', metadata: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: symbol('_stmt_w') } },
+			block_w: { type: 'FIELD', name: 'statements', annotations: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: symbol('_stmt_w') } },
 			_stmt_w: { type: 'CHOICE', members: [{ type: 'ALIAS', named: true, value: 'simple_w', content: symbol('_simple_w') }, symbol('identifier')] },
 			_simple_w: { type: 'SEQ', members: [{ type: 'FIELD', name: 'items', content: { type: 'REPEAT', content: symbol('assign_w') } }, { type: 'STRING', value: ';' }] },
 			assign_w: { type: 'SEQ', members: [symbol('identifier'), { type: 'STRING', value: '=' }, symbol('identifier')] }
@@ -998,7 +998,7 @@ describe('the printed layer', () => {
 		);
 		const raw = await evaluate(layerPath({ dir: pkg }, 'top'), NO_FILE_TYPES);
 		const [, enriched, shown] = (raw.rules.cls as unknown as { readonly members: readonly { readonly content?: unknown }[] }).members;
-		expect(enriched).toMatchObject({ type: 'FIELD', metadata: { fieldSource: 'enriched' } });
+		expect(enriched).toMatchObject({ type: 'FIELD', annotations: { fieldSource: 'enriched' } });
 		expect(enriched!.content).toMatchObject({ type: 'CHOICE', members: [{ type: 'ALIAS', value: 'method_declaration' }, { type: 'ALIAS', value: 'constructor_declaration' }] });
 		expect(shown).toMatchObject({ type: 'ALIAS', value: 'method_declaration', content: { type: 'SYMBOL', name: 'meth' } });
 		expect(raw.bindingEffects).toContainEqual({ kind: 'alias', from: 'meth', to: 'method_declaration', scope: 'cls' });

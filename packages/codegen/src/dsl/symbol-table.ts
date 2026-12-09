@@ -384,7 +384,7 @@ interface GrammarJsonRule {
 	readonly named?: boolean;
 	readonly content?: GrammarJsonRule;
 	readonly members?: readonly GrammarJsonRule[];
-	readonly metadata?: { readonly symbolSource?: string };
+	readonly annotations?: { readonly symbolSource?: string };
 }
 
 export function collectLexicalRanks(grammarJson: unknown): ReadonlyMap<string, number> {
@@ -406,7 +406,7 @@ export function collectLexicalRanks(grammarJson: unknown): ReadonlyMap<string, n
 			if (
 				node.type === 'SYMBOL' &&
 				typeof node.name === 'string' &&
-				node.metadata?.symbolSource === 'group-lift' &&
+				node.annotations?.symbolSource === 'group-lift' &&
 				!mintSources.has(node.name)
 			) {
 				mintSources.set(node.name, { owner, arm: ++arm });

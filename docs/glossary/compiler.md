@@ -2048,119 +2048,6 @@ ordinary union.
 // view with a cast.
 ```
 
-### `packages/codegen/src/compiler/link.ts::pushAmbientScaffoldIntoVariantChildren`
-
-```text
-/**
- * Push the literals immediately flanking each variant choice INTO each
- * variant child's hidden-rule body. The parent rule is rewritten to drop
- * those literals at the corresponding position, so the render template
- * emitted by the walker collapses from `$PUB($$$CHILDREN)` to
- * `$PUB$$$CHILDREN` — ambient structure now lives inside each variant
- * child's own template.
- *
- * Canonical case: rust's `visibility_modifier` ends up with variant
- * aliases buried in `optional(seq('(', choice(a1, a2, a3, a4), ')'))`.
- * Each `_${parent}_${child}` hidden rule's body is rewritten from
- * `$.<original>` to `seq('(', $.<original>, ')')` so the variant-child
- * template emits its own parens. The `seq('(', CHOICE, ')')` in the
- * parent rule collapses to just `CHOICE` (single-member seq collapses
- * later by simplifyRule).
- *
- * Falls back to a no-op when the rule's variant-choice position is not
- * wrapped in any literal-flanking seq (e.g. the variant aliases are
- * direct members of a top-level choice — nothing to push down).
- *
- * @param rules - The mutable rule map; modified in place for both the
- *   parent rule and each `_${parent}_${child}` hidden rule.
- * @param parentKind - The override-polymorph parent kind name.
- * @param children - Registered variant-child short names for `parentKind`.
- */
-```
-
-#### body
-
-```text
-// Rewrite the parent rule: find seq members that contain a choice of
-// aliases matching the registered variant children, extract the
-// literal prefix/suffix inside that seq, and strip them. For each
-// matched alias, rewrite its `_${parent}_${child}` hidden-rule body
-// to wrap with the same prefix/suffix.
-```
-
-### `packages/codegen/src/compiler/link.ts::rewriteSeqWithVariantAliasChoice`
-
-```text
-/**
- * Walk a rule tree looking for a seq whose members include a choice
- * whose every member (unwrapped through variant/alias) is an alias
- * targeting a registered variant-child visible name. When found,
- * extract the surrounding literal string members of that seq, push
- * them into each alias's hidden-rule body, and return the parent seq
- * with those literals stripped. Non-matching subtrees are returned
- * unchanged.
- */
-```
-
-#### body
-
-```text
-// Does this seq directly contain the alias-choice?
-```
-
-### `packages/codegen/src/compiler/link.ts::isAllAliasChoice`
-
-```text
-/**
- * Is `rule` a choice whose every member (after unwrapping variant
- * wrappers) is a reference to one of the registered variant-child
- * visible names? Link's `resolveRule` keeps `alias($._hidden, $.visible)`
- * as the ALIAS wrapper (a bare-symbol alias content is never reduced to a
- * plain symbol) — the `core.type === ALIAS` arm checks `core.value` (the
- * alias name) for this shape; the `core.type === SYMBOL` arm checking
- * `core.name` covers an unaliased bare reference to the variant-child kind.
- */
-```
-
-### `packages/codegen/src/compiler/link.ts::applyVariantScaffoldPushDown`
-
-```text
-/**
- * Given a seq containing the variant-alias choice at `choiceIdx`, extract
- * the flanking string-literal members of the seq and push them into each
- * alias's `_${parent}_${child}` hidden-rule body. Return the seq with the
- * literals removed (single-member seq collapses to its inner content).
- */
-```
-
-```text
-// nothing to push
-```
-
-#### body
-
-```text
-// ALIAS wrapper: `core.value` is the alias name (the visible variant-child
-// kind). The SYMBOL arm below covers an unaliased bare reference.
-```
-
-#### body
-
-```text
-// `collectAliasTargets` at Link entry seeds both `rules[hiddenName]`
-// (the hidden rule) and `rules[visibleName]` (the alias target)
-// with separate references to the same source content. Wrap once
-// and assign to both so the visible kind's emitted template —
-// which is what render consults — picks up the pushed scaffold.
-```
-
-#### body
-
-```text
-// Strip the literals we just pushed down, keep everything else (the
-// choice itself plus any non-string members).
-```
-
 ### `packages/codegen/src/compiler/link.ts::charFallback`
 
 ```text
@@ -3595,62 +3482,6 @@ the text a SEQ collapses to is spaced by the grammar's word shape, not `\w`.
  */
 ```
 
-### `packages/codegen/src/compiler/variant-structural.ts::VariantChild`
-
-One variant of a parent: the kind the arm names, the variant name it is
-addressed by, and `definedBy` — `'enrich'` when the arm's label is automatic
-(its key is in the automatic-variant record), `'override'` when an authored
-label (`variant()`, `alias()`, a group) placed it (the label's stamp, `stampLabelProvenance`). All three are
-resolved once in the derivation and read unchanged by every consumer.
-
-### `packages/codegen/src/compiler/variant-structural.ts::provenanceOf`
-
-`'enrich'` when the arm's key (`automaticVariantKey`) is in the automatic-variant record link was handed (`RawGrammar.automaticVariants`), else `'override'`. The record is the only source for whether a label is automatic; `stampLabelProvenance` is its one reader.
-
-### `packages/codegen/src/compiler/variant-structural.ts::withProvenance`
-
-A label's annotations with `definedBy` set.
-
-### `packages/codegen/src/compiler/variant-structural.ts::stampedArm`
-
-One node with its label's provenance stamped. A named alias's key comes from its content's label, so the alias stamps the label on itself and on its content, replacing what the content's own key gave it; any other labelled node is stamped once.
-
-### `packages/codegen/src/compiler/variant-structural.ts::stampLabelProvenance`
-
-Stamps every variant label in the rules with its provenance (`RuleAnnotations.definedBy`, by `provenanceOf`), descending a supertype's subtypes as well as every container. Link runs it once, before anything derives variant children, so every later reader takes the stamp. The stamp is annotation data: it rides through normalize and assemble onto each labelled ref (`armFactsOf`) for overlays to read, and no compiler decision depends on it.
-
-### `packages/codegen/src/compiler/variant-structural.ts::provenanceStamped`
-
-A label's stamped provenance. A label without one was minted after `stampLabelProvenance` ran, and reading it throws.
-
-### `packages/codegen/src/compiler/variant-structural.ts::deriveVariantChildren`
-
-`{parent -> VariantChild[]}` for every rule in `rules` that has at least one
-variant, by `variantChildrenOf`, with `definedBy` read from each label's stamp.
-
-### `packages/codegen/src/compiler/variant-structural.ts::ownedVariants`
-
-`{variant -> owner}` for every variant its owner owns: the variant's one reference in the grammar is the owner's arm stamped `variantOf` that owner. A variant referenced anywhere else is a kind of its own that the arm only names (rust `pointer_type`'s `mutable_specifier`), and gets no entry. `undefined` when no variant is owned. The owned variant of a supertype is a form of it: a node of the variant stands where a node of the supertype would.
-
-### `packages/codegen/src/compiler/variant-structural.ts::variantChildrenOf`
-
-The variants of `parentKind` in `rule`, in tree-walk order and listed once
-each. The walk descends every container and wrapper, and a flattened
-parent's supertype subtypes (link keeps the arm annotations on each subtype
-ref), stopping at the first node that is itself a variant arm.
-
-### `packages/codegen/src/compiler/variant-structural.ts::variantArmOf`
-
-The variant a node declares for `parentKind`: a symbol carrying the
-annotations (the child kind is the symbol's name), or a named alias whose own
-annotations — or its content symbol's — carry them (the child kind is the
-alias's visible value). Annotations for a different parent do not count.
-`definedBy` is the label's stamp (`provenanceStamped`).
-
-### `packages/codegen/src/compiler/variant-structural.ts::annotationsOf`
-
-The rule's annotation payload, when it has one.
-
 ### `packages/codegen/src/compiler/flatten.ts::flatten`
 
 ```text
@@ -4068,18 +3899,6 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
  */
 ```
 
-### `packages/codegen/src/compiler/link.ts::prefix`
-
-```text
-/** Members of the outer seq that appear before the choice. */
-```
-
-### `packages/codegen/src/compiler/link.ts::suffix`
-
-```text
-/** Members of the outer seq that appear after the choice. */
-```
-
 ### `packages/codegen/src/compiler/link.ts::fieldName`
 
 ```text
@@ -4427,17 +4246,6 @@ grammar no wire ran over; then no label is automatic.
 	 */
 ```
 
-
-### `packages/codegen/src/compiler/types.ts::LinkedGrammar::variantChildren`
-
-```text
-/** `{parent -> childTargetName[]}` for every variant-adoption parent, stamped
- *  once at the end of link from the final link rules
- *  (`deriveStructuralVariantChildren`). Assemble's `variantChildrenByParent`
- *  consumes this table; it is carried
- *  unchanged onto `NormalizedGrammar` and `SimplifiedGrammar`. Absent when
- *  no kind adopts variants. */
-```
 
 ### `packages/codegen/src/compiler/types.ts::LinkedGrammar::contentAliasedFrom`
 
@@ -5229,10 +5037,9 @@ stamped it. `VariantChild.definedBy` (`definedByOf`, reading the
 automatic-variant record) tells which path stamped a given arm, so a consumer can still single out an
 author-declared variant without re-deriving it.
 
-Link reads the derivation twice (`applyOverridePolymorphs`, and the final
-`LinkedGrammar.variantChildren` table that normalize and assemble consume),
-so the answer is computed from the rule tree at each point rather than
-carried through a side channel.
+Assembly reads the derivation once, over the link-time rules
+(`variantChildrenOfGrammar`), so the answer is computed from the rule tree
+rather than carried through a side channel.
 
 ### `packages/codegen/src/compiler/opaque-facts.ts::OPAQUE_FACTS`
 
@@ -5784,15 +5591,6 @@ wire has no protected names and prunes nothing.
 #### body
 
 ```text
-// Apply wire-produced variant alias push-down (ambient scaffolding into
-// variant children). `applyOverridePolymorphs` discovers its own
-// (parent, children) pairs structurally from `rules`
-// (`deriveStructuralVariantChildren`).
-```
-
-#### body
-
-```text
 // Occurrence identity for alias-bodied mints: a ref to a rule whose
 // entire body is `alias($.source, $.display)` is, in grammar truth, an
 // occurrence of `source` — the parser keeps `source`'s symbol as the
@@ -5948,71 +5746,6 @@ parser rule; only the sittir-side rule the model reads changes.
 // bypasses the evaluate pipeline). The predicate is now derived on-demand
 // from `raw.rules` via `deriveComplexAliasTargetHidden` (structural
 // derivation, not a cached set). See project_pr_e_spec_premises_false.
-```
-
-### `packages/codegen/src/compiler/link.ts::VariantChoiceLocation`
-
-```text
-// ---------------------------------------------------------------------------
-// promotePolymorph — wrap heterogeneous-field choices in PolymorphRule
-// ---------------------------------------------------------------------------
-//
-```
-
-### `packages/codegen/src/compiler/link.ts::applyOverridePolymorphs`
-
-Pushes a variant-adoption choice's ambient scaffold down into its variant
-children. The (parent, children) pairs come from `deriveVariantChildren` over
-the rules as they stand mid-link (past wire's alias injection and
-`resolveRule`), after `stampLabelProvenance`. The only
-structural mutation is `pushAmbientScaffoldIntoVariantChildren`, for a parent
-whose choice holds none of the children's own members (typescript's
-`public_field_definition`); every other parent is left as it is.
-
-### `packages/codegen/src/compiler/link.ts::findVariantChoice`
-
-#### body
-
-```text
-// Matches bare choices and seq-wrapped choices.
-```
-
-#### body
-
-```text
-// More than one choice in the seq is ambiguous — bail.
-```
-
-#### body
-
-```text
-// No direct choice — check if exactly one member is a seq that contains
-// exactly one choice (the variant choice nested in an inner seq, e.g. function_type).
-// Guard: there must be zero choices at the outer level AND exactly one in the
-// inner seq; if more than one choice total, bail (ambiguous).
-```
-
-#### body
-
-```text
-// Make sure there is no other member that is also a seq with a choice in it,
-// and no choices at all elsewhere in the outer seq.
-```
-
-```text
-// would have been caught above, defensive
-```
-
-#### body
-
-```text
-// Ensure there is only ONE choice total across outer + inner levels.
-```
-
-#### body
-
-```text
-// Merge outer prefix/suffix with the inner seq's non-choice members.
 ```
 
 ### `packages/codegen/src/compiler/link.ts::TOKEN_NAMES`
@@ -7434,10 +7167,6 @@ The choice a flatten factoring builds from its arms' varying parts: the variants
 
 A rule's attributes without its id and absorbed ids. A factored seq takes these from the choice it replaces, so the choice's identity stays with the choice factored inside the seq.
 
-### `packages/codegen/src/compiler/flatten.ts::withoutSelfVariant`
-
-A seq that is kind K's root drops `variantOf: K` and the `definedBy` that goes with it, because a kind is not a variant of itself. The label reaches the root when arms labelled as K's variants factor into one seq. Other annotations, such as `hoisted`, stay. A SYMBOL or ALIAS root keeps its label, because `variantChildrenOf` reads it as a real variant child.
-
 ### `packages/codegen/src/compiler/flatten.ts::hasLiteralBesideTextArm`
 
 Whether an unfielded choice has exactly two arms, one a bare literal and the other a seq holding both fixed text and a slot: `choice(seq('return', $.expression), 'break')`. The slot being present or absent tells those two forms apart, so the literal is fixed text and not a value of the slot. Two literals, a third arm, a field on the choice or a repeated or optional choice leave the slot's presence unable to name the form, so the choice is not stamped and stays subject to the `slot-choice-text-lost` refusal.
@@ -7627,3 +7356,67 @@ The decision for each copy shown under its source's name (`model/copy-folds.ts::
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
 The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported), the copies shown under their source's name fold where they narrow it (`model/copy-folds.ts::stampCopyFolds`), and its reserved wordsets are stamped (`stampReservedWordsets`) on the folded map. `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::VariantChild`
+
+One variant of a parent: the kind that carries it (`kind`), its label (`name`) and which step made the label (`definedBy`: `enrich` for an automatic label, `override` for an authored one).
+
+### `packages/codegen/src/compiler/model/variant-children.ts::OwnerOf`
+
+The owner a label names, after the collapse renames: the name a rule had when its label was written, mapped to the name it has now.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::variantChildrenOf`
+
+The variants of `parentKind` in `rule`, in tree-walk order and listed once each. The walk descends every container and wrapper and a flattened parent's subtypes; an arm counts when its label names `parentKind` as its owner (through `ownerOf`). Assembly calls it on the link-time rules: the rule passes carry the labels and never read them.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::deriveVariantChildren`
+
+`{parent -> variants}` for every parent with at least one variant, from every rule, keyed by the parent's copy base so a copied rule contributes to the rule it copies. Assembly reads it for the variant parents, the user-facing kinds and the owner of each variant.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::ownedVariants`
+
+`{variant kind -> owner}` for each variant kind whose owner is the only rule that references it, once, from the rule references. A kind several rules reference is shared and has no owner.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::provenanceStamped`
+
+Which step made a label: the label's own `definedBy`, or `override` when it carries none.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::variantArmOf`
+
+The variant an arm is, or `null`: a symbol or a named alias whose label names `parentKind` as its owner.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::annotationsOf`
+
+An arm's bag when it holds any fact beyond the provenance keys, else `undefined`.
+
+### `packages/codegen/src/compiler/diagnostics/variant-owner.ts::AbsentVariantOwner`
+
+A variant label whose owner is not in the node map: the label and the owner it names.
+
+### `packages/codegen/src/compiler/diagnostics/variant-owner.ts::absentVariantOwner`
+
+The absent owner a value's label names, or `undefined` when the value has no label or its owner is present. Assembly throws on it when the owner is neither external, spliced nor inline.
+
+### `packages/codegen/src/compiler/types.ts::KindProvenance::collapsedFrom`
+
+`{collapsed name -> original name}` for each hidden rule that link collapsed into the tree name tree-sitter shows for it. Assembly maps a label's owner through it.
+
+### `packages/codegen/src/compiler/types.ts::RawGrammar::collapsedFrom`
+
+The collapse renames link made, carried to the linked grammar's provenance.
+
+### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::linkedRules`
+
+The link-time rules, bag intact. Assembly derives the variant parents and children from them, since later passes reshape the arms a label sits on.
+
+### `packages/codegen/src/compiler/types.ts::NormalizedGrammar::references`
+
+The rule references link collected, carried to assembly for the owner of each variant.
+
+### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::linkedRules`
+
+The link-time rules, as on the normalized grammar.
+
+### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::references`
+
+The rule references, as on the normalized grammar.

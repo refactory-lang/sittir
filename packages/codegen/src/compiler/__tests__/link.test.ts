@@ -12,14 +12,15 @@ import {
 	TOKEN,
 } from '../../types/rule-types.ts'; // @rule-type-consts
 // PR-P Task 2: TERMINAL removed from import — TerminalRule deleted from Rule union.
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { describe, it, expect } from 'vitest';
-import { stampLabelProvenance } from '../variant-structural.ts';
-import { link, enrichPositions, computeParentSets, applyOverridePolymorphs, liftSeparators, LinkCtx, canonicalizeRuleLiterals, reportKindIdStampMisses, type KindIdStampMisses } from '../link.ts';
+import { deriveVariantChildren } from '../model/variant-children.ts';
+import { link, enrichPositions, computeParentSets, liftSeparators, LinkCtx, canonicalizeRuleLiterals, reportKindIdStampMisses, type KindIdStampMisses } from '../link.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import type { Rule, SymbolRef, SymbolRule, StringRule, PatternRule } from '../../types/rule.ts';
 import type { RawGrammar } from '../types.ts';
-import { makeRuleMetadata, readRuleMetadata } from '../../dsl/rule-metadata.ts';
+import { readAnnotations } from '../../dsl/annotations.ts';
 import { DiagnosticSink, type CompilerDiagnostic } from '../../types/diagnostics.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import { loadGeneratedIdTables } from '../generated-metadata.ts';
@@ -313,7 +314,7 @@ describe('Link — field provenance', () => {
 						type: FIELD,
 						name: 'body',
 						content: { type: 'SYMBOL', name: 'block' },
-						metadata: makeRuleMetadata({ fieldSource: 'override' })
+						annotations: makeAnnotations({ fieldSource: 'override' })
 					}
 				]
 			},
@@ -321,7 +322,7 @@ describe('Link — field provenance', () => {
 		});
 		const linked = linkPredicted(raw);
 		const item = linked.rules['item'] as any;
-		expect(readRuleMetadata(item.members[0].metadata)?.fieldSource).toBe('override');
+		expect(readAnnotations(item.members[0])?.fieldSource).toBe('override');
 	});
 });
 
@@ -574,158 +575,6 @@ describe('Link — variant tagging + polymorph promotion', () => {
 		// hidden/supertype-rule classification: a visible choice with
 		// heterogeneous fields stays a choice.
 		expect(assignment.type).toBe('CHOICE');
-	});
-
-	it('applyOverridePolymorphs pushes ambient scaffold into variant-child hidden rules when they live deep in the parent rule', () => {
-		// visibility_modifier-shaped case: variant arms buried in
-		// `optional(seq('(', inner_choice, ')'))`. `findVariantChoice`
-		// only sees the outermost (tagVariants-wrapped) choice whose
-		// members do NOT reference the registered `${parent}_${child}`
-		// symbols → push-down path runs. Each `${parent}_${child}`
-		// variant rule gets flanking `(` / `)` wrapped around its body;
-		// the parent rule's enclosing seq drops those literals so the
-		// walker emits `$PUB$$$CHILDREN`. Parent stays as a choice
-		// (assemble suppresses T065 polymorph promotion via
-		// `variantParents`).
-		//
-		// Called directly to isolate the push-down behavior from Link's
-		// other passes (tagVariants, hidden-rule classification) that
-		// would otherwise restructure this fixture.
-		const rules: Record<string, Rule<'link'>> = {
-			visibility_modifier: {
-				type: CHOICE,
-				members: [
-					{ type: SYMBOL, name: 'crate', annotations: { variant: 'crate', variantOf: 'visibility_modifier' } },
-					{
-							type: SEQ,
-							annotations: { variant: 'form1', variantOf: 'visibility_modifier' },
-							members: [
-								{
-									type: FIELD,
-									name: 'pub',
-									content: { type: SYMBOL, name: '_kw_pub' }
-								},
-								{
-									type: OPTIONAL,
-									content: {
-										type: SEQ,
-										members: [
-											{ type: STRING, value: '(' },
-											{
-												type: CHOICE,
-												members: [
-													{
-														type: SYMBOL,
-														name: 'visibility_modifier_pub_self',
-														annotations: { variant: 'pub_self', variantOf: 'visibility_modifier' }
-													},
-													{
-														type: SYMBOL,
-														name: 'visibility_modifier_pub_super',
-														annotations: { variant: 'pub_super', variantOf: 'visibility_modifier' }
-													}
-												]
-											},
-											{ type: STRING, value: ')' }
-										]
-									}
-								}
-							]
-					}
-				]
-			},
-			visibility_modifier_pub_self: { type: SYMBOL, name: 'self' },
-			visibility_modifier_pub_super: { type: SYMBOL, name: 'super' }
-		};
-		// The variant children come from the arms' variant annotations
-		// (`deriveVariantChildren`), so the inner choice's two annotated
-		// symbols are found without an explicit pairs argument.
-		stampLabelProvenance(rules, undefined);
-		applyOverridePolymorphs(rules);
-		// Parent rule stays as a choice (not replaced by flat polymorph).
-		expect(rules['visibility_modifier']!.type).toBe('CHOICE');
-		// Each variant-child hidden rule now has its body wrapped in the
-		// ambient `(` / `)` literals that used to flank the inner choice.
-		const selfBody = rules['visibility_modifier_pub_self']!;
-		expect(selfBody.type).toBe('SEQ');
-		if (selfBody.type !== SEQ) throw new Error('unreachable');
-		expect(selfBody.members.map((m) => (m.type === 'STRING' ? m.value : m.type))).toEqual(['(', 'SYMBOL', ')']);
-		const superBody = rules['visibility_modifier_pub_super']!;
-		expect(superBody.type).toBe('SEQ');
-	});
-
-	it('applyOverridePolymorphs leaves rule as choice when registered variant children match found choice (de-polymorph)', () => {
-		// DE-POLYMORPH (2026-06-01): applyOverridePolymorphs no longer rewrites
-		// the parent rule into a PolymorphRule. The rule stays as the
-		// wire-produced choice so it flows through as a plain BRANCH with
-		// faithful order-preserving rendering. variant() metadata is still
-		// retained for factory submethod sugar.
-		//
-		// R12/decision-7 V2 Task 2: (parent, children) pairs are discovered
-		// STRUCTURALLY now (`deriveStructuralVariantChildren`), not from a
-		// `polymorphVariants` pairs argument — this fixture's choice arms
-		// must be genuinely alias-minted (named ALIAS nodes targeting
-		// `assignment_eq`/`assignment_type`, whose bodies live ONLY under
-		// the hidden `_assignment_eq`/`_assignment_type` names, matching
-		// real wire-injected shape) rather than bare SYMBOL refs to
-		// independently-authored top-level rules — the latter would fail
-		// `isAliasMintedRef` (the same coincidental-collision exclusion
-		// documented in variant-structural.ts) and never be discovered.
-		const raw = makeRaw({
-			assignment: {
-				type: CHOICE,
-				members: [
-					{
-						type: ALIAS,
-						named: true,
-						value: 'assignment_eq',
-						content: { type: SYMBOL, name: '_assignment_eq' }
-					},
-					{
-						type: ALIAS,
-						named: true,
-						value: 'assignment_type',
-						content: { type: SYMBOL, name: '_assignment_type' }
-					}
-				]
-			},
-			_assignment_eq: {
-				type: SEQ,
-				members: [
-					{
-						type: FIELD,
-						name: 'left',
-						content: { type: SYMBOL, name: 'expr' }
-					},
-					{ type: STRING, value: '=' },
-					{
-						type: FIELD,
-						name: 'right',
-						content: { type: SYMBOL, name: 'expr' }
-					}
-				]
-			},
-			_assignment_type: {
-				type: SEQ,
-				members: [
-					{
-						type: FIELD,
-						name: 'left',
-						content: { type: SYMBOL, name: 'expr' }
-					},
-					{ type: STRING, value: ':' },
-					{
-						type: FIELD,
-						name: 'typ',
-						content: { type: SYMBOL, name: 'expr' }
-					}
-				]
-			},
-			expr: { type: PATTERN, value: '.*' }
-		});
-		const linked = linkPredicted(raw);
-		// Rule stays as choice (not replaced with polymorph) after de-polymorph.
-		expect(linked.rules['assignment']!.type).toBe('CHOICE');
 	});
 
 	it('homogeneous-field choices stay as raw choice (not polymorph)', () => {
@@ -1366,8 +1215,8 @@ describe('reportKindIdStampMisses — VAPORIZED classification', () => {
 	}, FULL_PIPELINE_TIMEOUT);
 });
 
-describe('link — variantChildren is stamped on the linked grammar', () => {
-	it('variant-annotated arms surface as variantChildren (the stamp normalize/assemble consume)', () => {
+describe('link — the linked rules keep the variant labels assembly derives its variant children from', () => {
+	it('variant-annotated arms surface as variant children of their parent', () => {
 		const arm = (visible: string, hidden: string, variant: string): Rule<'evaluate'> =>
 			({
 				type: ALIAS,
@@ -1392,8 +1241,7 @@ describe('link — variantChildren is stamped on the linked grammar', () => {
 			_list_body: { type: STRING, value: ',' } as Rule<'evaluate'>
 		});
 		const linked = linkPredicted(raw);
-		expect(linked.variantChildren).toBeDefined();
-		expect(linked.variantChildren?.get('array_expression')).toEqual([
+		expect(deriveVariantChildren(linked.rules as never).get('array_expression')).toEqual([
 			{ kind: 'array_expression_semi', name: 'semi', definedBy: 'override' },
 			{ kind: 'array_expression_list', name: 'list', definedBy: 'override' }
 		]);

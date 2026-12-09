@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { match, narrow } from '../primitives/narrow.ts';
-import { makeRuleMetadata } from '../rule-metadata.ts';
 import { transform } from '../transform/transform.ts';
 import { refusalOf, verbCtxOf, type VerbCtx } from '../verbs/copy.ts';
 import type { LeadMatch, NarrowingOrigin } from '../verbs/effects.ts';
@@ -8,7 +7,7 @@ import { applyNarrow, applyNarrows, NO_POSITIONS, type NarrowDirection, type Nar
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
-const groupRef = (name: string) => ({ ...sym(name), metadata: makeRuleMetadata({ symbolSource: 'group-lift' }) });
+const groupRef = (name: string) => ({ ...sym(name), annotations: { symbolSource: 'group-lift' } });
 const str = (value: string) => ({ type: 'STRING', value });
 const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
 const seq = (...members: unknown[]) => ({ type: 'SEQ', members });
@@ -115,7 +114,7 @@ describe('narrow through a supertype', () => {
 			supertypes: ['_super', '_inner'],
 			inline: []
 		});
-	const stamped = <T extends object>(node: T) => ({ ...node, metadata: { placement: { ownerKind: 'owner', entry: "narrow 'owner' at 'x:'", supertype: '_super' } } });
+	const stamped = <T extends object>(node: T) => ({ ...node, annotations: { placement: { ownerKind: 'owner', entry: "narrow 'owner' at 'x:'", supertype: '_super' } } });
 	const untouched = (ctx: VerbCtx) => {
 		expect(ctx.rules._super).toEqual(SUPER);
 		expect(ctx.rules._inner).toEqual(choice(sym('c'), sym('d')));

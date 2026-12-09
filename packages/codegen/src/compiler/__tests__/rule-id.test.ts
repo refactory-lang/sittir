@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { readAnnotations } from '../../dsl/annotations.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { buildRuleCatalog, createRuleId, isRuleIdUnder, memberRuleId, ruleIdPath } from '../rule-catalog.ts';
 import { collapseRenamedRules } from '../link.ts';
@@ -57,13 +58,14 @@ describe('rule ids', () => {
 		expect(collapsed.ruleCatalog.rootsByKind.get('non_special_token')).toBe('rule:_non_special_token:root');
 	});
 
-	it('a kind the catalog renames owns its variants under its new name', async () => {
+	it('a kind the catalog renames keeps its variants\' owner as written, and records the rename', async () => {
 		const raw = rust;
 		const collapsed = collapseRenamedRules(raw, {
 			kindEntries: collectGeneratedKindEntries(stampVisibleExternals(await loadGeneratedIdTables('rust'), raw))
 		});
 		const arms = (collapsed.rules['non_special_token'] as { members: readonly Rule<'evaluate'>[] }).members;
-		expect(arms.map((arm) => arm.annotations?.variantOf)).toEqual(Array(9).fill('non_special_token'));
+		expect(arms.map((arm) => readAnnotations(arm)?.variantOf)).toEqual(Array(9).fill('_non_special_token'));
+		expect(collapsed.collapsedFrom?.non_special_token).toBe('_non_special_token');
 	});
 
 	it('a synthesized kind the catalog renames is recorded under its new name', async () => {
