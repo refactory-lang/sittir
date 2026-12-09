@@ -757,6 +757,7 @@ export interface OwnerRenamesCtx {
 
 export function registerOwnerRenames(rules: object, ctx: OwnerRenamesCtx): void {
 	if (ctx.renamedTo.size > 0) OWNER_RENAMES.set(rules, ctx.renamedTo);
+	else OWNER_RENAMES.delete(rules);
 }
 
 const SUPERTYPE_KINDS = new WeakMap<object, ReadonlySet<string>>();

@@ -1,5 +1,5 @@
 import { CHOICE } from '../types/rule-types.ts'; // @rule-type-consts
-import { withoutSourceKeys } from './annotations.ts';
+import { mergeOwnAnnotations } from './annotations.ts';
 import type { AnyRule, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
@@ -103,15 +103,12 @@ export function structuralKey(rule: AnyRule): string {
 export function withKindFacts<R extends AnyRule>(result: R, source: AnyRule): R {
 	const { hidden, inlinedFrom } = source;
 	const { coOptional } = source as StampedAttrs;
-	const annotations = withoutSourceKeys(source.annotations);
 	const patch: { hidden?: boolean; inlinedFrom?: string; annotations?: RuleAnnotations; coOptional?: StampedAttrs['coOptional'] } = {};
 	if (hidden !== undefined && result.hidden !== hidden) patch.hidden = hidden;
 	if (inlinedFrom !== undefined && result.inlinedFrom === undefined) patch.inlinedFrom = inlinedFrom;
 	if (coOptional !== undefined && (result as StampedAttrs).coOptional === undefined) patch.coOptional = coOptional;
-	if (annotations !== undefined && result.annotations !== annotations) {
-		const merged = { ...result.annotations, ...annotations };
-		if (JSON.stringify(merged) !== JSON.stringify(result.annotations)) patch.annotations = merged;
-	}
+	const merged = mergeOwnAnnotations(result.annotations, source.annotations);
+	if (merged !== undefined && JSON.stringify(merged) !== JSON.stringify(result.annotations)) patch.annotations = merged;
 	return Object.keys(patch).length === 0 ? result : { ...result, ...patch };
 }
 
