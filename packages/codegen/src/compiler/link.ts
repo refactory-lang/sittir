@@ -48,6 +48,7 @@ import {
 	isField
 } from '../types/rule.ts';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
+import { isGroupBody, type CycleRole } from '../dsl/rule-transforms.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
@@ -189,7 +190,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const rawRules: Record<string, Rule<'evaluate'>> = Object.fromEntries(
 		Object.entries(raw.rules).filter(([name]) => name in rules)
 	);
-	const cyclicTargets = inlineReferences(rules);
+	const cycles = inlineReferences(rules);
 
 	for (const name of Object.keys(rules)) {
 		rules[name] = liftSeparators(rules[name]!, linkCtx);
@@ -335,7 +336,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
 		splicedNames: splicedRuleNames(rules),
-		cycleSeats: cycleSeatsOf(rules, cyclicTargets),
+		cycleSeats: cycleSeatsOf(rules, cycles),
 		generatedIdTables
 	};
 }
@@ -1122,8 +1123,9 @@ function splicedRuleNames(rules: Readonly<Record<string, Rule<'link'>>>): Readon
 	return out;
 }
 
-function inlineReferences(rules: Record<string, Rule<'link'>>): ReadonlySet<string> {
-	const cyclic = cyclicInlineTargets(rules);
+function inlineReferences(rules: Record<string, Rule<'link'>>): readonly InlineCycle[] {
+	const cycles = inlineCycles(rules);
+	const cyclic = new Set(cycles.flatMap((cycle) => cycle.members));
 	const inlineOne = (r: Rule<'link'>): Rule<'link'> => {
 		if (r.type !== SYMBOL || r.inline !== true || cyclic.has(r.name)) return r;
 		const body = rules[r.name];
@@ -1151,47 +1153,24 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): ReadonlySet<stri
 			return changed;
 		}
 	});
-	return cyclic;
+	return cycles;
 }
 
-function cycleSeatsOf(rules: Record<string, Rule<'link'>>, cyclic: ReadonlySet<string>): ReadonlyMap<string, boolean> {
-	const inlineEdges = new Map<string, Set<string>>();
-	const optionalTargets = new Set<string>();
-	for (const [name, rule] of Object.entries(rules)) {
-		const out = new Set<string>();
-		aliasedRefWalker.find(rule, (r) => {
-			if (r.type === SYMBOL && r.inline === true) out.add(r.name);
-			const content = optionalContentOf(r);
-			if (content?.type === SYMBOL && content.inline === true) optionalTargets.add(content.name);
-			return false;
-		});
-		inlineEdges.set(name, out);
-	}
-	const reaches = (from: string, to: string): boolean => {
-		const seen = new Set<string>();
-		const stack = [...(inlineEdges.get(from) ?? [])];
-		while (stack.length > 0) {
-			const n = stack.pop()!;
-			if (n === to) return true;
-			if (seen.has(n)) continue;
-			seen.add(n);
-			for (const m of inlineEdges.get(n) ?? []) stack.push(m);
-		}
-		return false;
-	};
-	const picked = new Set<string>();
-	const placed = new Set<string>();
-	for (const name of Object.keys(rules)) {
-		if (!cyclic.has(name) || placed.has(name)) continue;
-		const cycle = [...cyclic].filter((other) => other === name || (reaches(name, other) && reaches(other, name)));
-		for (const member of cycle) placed.add(member);
-		const first = Object.keys(rules).find((member) => cycle.includes(member) && optionalTargets.has(member) && rules[member]?.type !== SUPERTYPE);
-		if (first !== undefined) picked.add(first);
-	}
-	return new Map([...cyclic].map((name) => [name, picked.has(name)]));
+interface InlineCycle {
+	readonly members: readonly string[];
+	readonly optionalTargets: ReadonlySet<string>;
 }
 
-function cyclicInlineTargets(rules: Record<string, Rule<'link'>>): ReadonlySet<string> {
+function cycleSeatsOf(rules: Record<string, Rule<'link'>>, cycles: readonly InlineCycle[]): ReadonlyMap<string, CycleRole> {
+	const seats = new Map<string, CycleRole>();
+	for (const { members, optionalTargets } of cycles) {
+		const picked = members.find((member) => optionalTargets.has(member) && rules[member]?.type !== SUPERTYPE && isGroupBody(rules[member]!));
+		for (const member of members) seats.set(member, picked === undefined ? 'hold' : member === picked ? 'seat' : 'fold');
+	}
+	return seats;
+}
+
+function inlineCycles(rules: Record<string, Rule<'link'>>): readonly InlineCycle[] {
 	const edges = new Map<string, Set<string>>();
 	for (const [name, rule] of Object.entries(rules)) {
 		const out = new Set<string>();
@@ -1201,22 +1180,37 @@ function cyclicInlineTargets(rules: Record<string, Rule<'link'>>): ReadonlySet<s
 		});
 		edges.set(name, out);
 	}
-	const cyclic = new Set<string>();
-	for (const start of edges.keys()) {
+	const reaches = (from: string, to: string): boolean => {
 		const seen = new Set<string>();
-		const stack = [...(edges.get(start) ?? [])];
+		const stack = [...(edges.get(from) ?? [])];
 		while (stack.length > 0) {
 			const n = stack.pop()!;
-			if (n === start) {
-				cyclic.add(start);
-				break;
-			}
+			if (n === to) return true;
 			if (seen.has(n)) continue;
 			seen.add(n);
 			for (const m of edges.get(n) ?? []) stack.push(m);
 		}
+		return false;
+	};
+	const names = Object.keys(rules);
+	const cyclic = new Set(names.filter((name) => reaches(name, name)));
+	const placed = new Set<string>();
+	const cycles: InlineCycle[] = [];
+	for (const name of names) {
+		if (!cyclic.has(name) || placed.has(name)) continue;
+		const members = names.filter((other) => cyclic.has(other) && (other === name || (reaches(name, other) && reaches(other, name))));
+		for (const member of members) placed.add(member);
+		const optionalTargets = new Set<string>();
+		for (const member of members) {
+			aliasedRefWalker.find(rules[member]!, (r) => {
+				const content = optionalContentOf(r);
+				if (content?.type === SYMBOL && content.inline === true && members.includes(content.name)) optionalTargets.add(content.name);
+				return false;
+			});
+		}
+		cycles.push({ members, optionalTargets });
 	}
-	return cyclic;
+	return cycles;
 }
 
 function collectDisplayUnions(rules: Record<string, Rule<'link'>>, ctx: StampKindIdsCtx): DisplayUnions {

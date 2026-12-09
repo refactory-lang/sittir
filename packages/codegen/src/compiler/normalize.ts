@@ -32,6 +32,8 @@ import { DedupedCollector } from './model/node-map.ts';
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { attributeBuilder } from '../dsl/builders.ts';
 import {
+	type CycleRole,
+	isHeldCycleMember,
 	type InlineRefsCtx,
 	resolveGroupOrMultiInlineTarget,
 	combineMultiplicity,
@@ -250,17 +252,21 @@ export function supertypeKindsOf(grammar: Pick<SimplifiedGrammar, 'rules'>): Rea
 	return new Set(Object.keys(grammar.rules).filter((kind) => grammar.rules[kind]?.type === SUPERTYPE));
 }
 
+function heldCycleMembers(cycleSeats: ReadonlyMap<string, CycleRole>): string[] {
+	return [...cycleSeats].flatMap(([name, role]) => (isHeldCycleMember(role) ? [name] : []));
+}
+
 export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): SimplifiedGrammar {
 	const inlineKinds: ReadonlySet<string> = ctx?.inlineKinds ?? new Set();
 
-	const preserveKinds = new Set([...deriveComplexAliasTargetHidden(linked.rules), ...linked.cycleSeats.keys()]);
+	const preserveKinds = new Set([...deriveComplexAliasTargetHidden(linked.rules), ...heldCycleMembers(linked.cycleSeats)]);
 	const rules = applyNormalizationPasses(linked.rules, ctx, preserveKinds.size > 0 ? preserveKinds : undefined);
 	const normalizedRules = flattenRules(rules, linked.wordMatcher);
 	runToFixpoint({
 		name: 'normalize.inlineHiddenSeqRefs',
 		cap: 8,
 		step: () => {
-			const keepRef = new Set([...computeKeepRef(normalizedRules), ...linked.cycleSeats.keys()]);
+			const keepRef = new Set([...computeKeepRef(normalizedRules), ...heldCycleMembers(linked.cycleSeats)]);
 			return inlineHiddenSeqRefs(normalizedRules, ctx, keepRef);
 		}
 	});

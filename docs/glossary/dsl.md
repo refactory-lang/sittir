@@ -2003,7 +2003,7 @@ more members stay a ChoiceRule (enum-shaped). No annotations are attached.
  *  - Hidden MULTI helpers (body unwraps to a `repeat` / `repeat1`):
  *    inline the whole target rule so the wrapper survives and the
  *    walker marks the child slot as multi-valued.
- * A cycle member is never inlined. All other hidden rules stay as-is — they are distinct structural
+ * A cycle member that seats or holds is never inlined. All other hidden rules stay as-is — they are distinct structural
  * nodes or dispatch points.
  */
 ```
@@ -6792,7 +6792,7 @@ Whether a kind is hidden on the generated surface, from the two parser symbol fl
 
 ### `packages/codegen/src/dsl/symbol-table.ts::seatedOf`
 
-A kind seats on its parent when its rule is `hoisted`, or is the member picked for an inline cycle it sits in (`cycleSeat`, from `LinkedGrammar.cycleSeats`; the pick is authoritative for a cycle member), and its content lands
+A kind seats on its parent when its rule is `hoisted`, or is the member picked for an inline cycle it sits in (`cycleRole` `seat`, from `LinkedGrammar.cycleSeats`; the role is authoritative for a cycle member), and its content lands
 in a node its parent emits. A kind the parser declares a supertype (`supertype` on its
 kind entry) has no node: its subtypes reach the parent's slot directly,
 the way any supertype's do, so there is nothing to seat. Typescript

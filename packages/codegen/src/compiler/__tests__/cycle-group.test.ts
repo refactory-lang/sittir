@@ -74,6 +74,17 @@ const repeatedExit = grammarFile(
   }`
 );
 
+const choiceArmExit = grammarFile(
+	'choice-arm-exit',
+	`inline: $ => [$._a, $._b],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq($.id, $._b)),
+    _b: $ => seq('@', field('inner', $._a)),
+    id: $ => /[a-z]+/
+  }`
+);
+
 const repeatMember = grammarFile(
 	'repeat-member',
 	`inline: $ => [$._a, $._b],
@@ -109,8 +120,8 @@ const scannerForward = grammarFile(
 describe('a hidden rule whose reference sits in a cycle keeps its group', () => {
 	it('enrich inserts the clause rule: one member is stamped, kept and seated', async () => {
 		const { linked, normalized, nodeMap } = await compile(recursiveChain, true);
-		expect(linked.cycleSeats.get('__chain_optional1')).toBe(true);
-		expect(linked.cycleSeats.get('_chain')).toBe(false);
+		expect(linked.cycleSeats.get('__chain_optional1')).toBe('seat');
+		expect(linked.cycleSeats.get('_chain')).toBe('fold');
 		expect(normalized.rules['__chain_optional1']).toBeDefined();
 		expect(nodeMap.nodes.get('__chain_optional1')?.seated).toBe(true);
 		expect(nodeMap.nodes.get('_chain')?.seated).toBe(false);
@@ -119,7 +130,7 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 	it('the same shape written by hand with no enrich seats one member too, through the production entry point', async () => {
 		const { linked, normalized, nodeMap } = await compile(recursiveByHand);
 		expect(JSON.stringify(linked.rules['__chain_tail']!.annotations ?? null)).not.toContain('hoisted');
-		expect(linked.cycleSeats.get('__chain_tail')).toBe(true);
+		expect(linked.cycleSeats.get('__chain_tail')).toBe('seat');
 		expect(normalized.rules['__chain_tail']).toBeDefined();
 		expect(nodeMap.nodes.get('__chain_tail')?.seated).toBe(true);
 		expect(nodeMap.nodes.get('_chain')?.seated).toBe(false);
@@ -131,14 +142,21 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 		expect(nodeMap.nodes.has('__chain_tail')).toBe(false);
 	}, 120_000);
 
-	it('a cycle whose way out is a repeat has no optional slot to seat', async () => {
-		const { linked } = await compile(repeatedExit);
-		expect([...linked.cycleSeats]).toEqual([['_a', false], ['_b', false]]);
+	it('a cycle whose way out is a repeat holds every member and seats none', async () => {
+		const { linked, nodeMap } = await compile(repeatedExit);
+		expect([...linked.cycleSeats]).toEqual([['_a', 'hold'], ['_b', 'hold']]);
+		expect([...nodeMap.nodes.values()].filter((node) => node.seated)).toEqual([]);
+	}, 120_000);
+
+	it('a cycle whose way out is a choice arm holds every member and seats none', async () => {
+		const { linked, nodeMap } = await compile(choiceArmExit);
+		expect([...linked.cycleSeats]).toEqual([['_a', 'hold'], ['_b', 'hold']]);
+		expect([...nodeMap.nodes.values()].filter((node) => node.seated)).toEqual([]);
 	}, 120_000);
 
 	it('a stamped repeat member keeps its reference in its parent', async () => {
 		const { linked, normalized, nodeMap } = await compile(repeatMember);
-		expect(linked.cycleSeats.get('_b')).toBe(true);
+		expect(linked.cycleSeats.get('_b')).toBe('seat');
 		expect(JSON.stringify(normalized.rules['_a'])).toContain('"name":"_b"');
 		expect(nodeMap.nodes.get('_b')?.seated).toBe(true);
 	}, 120_000);
@@ -146,15 +164,15 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 	it('an inferred supertype in a cycle stays a supertype with its subtype closure', async () => {
 		const { linked, nodeMap } = await compile(supertypeCycle);
 		expect(linked.rules['_a']!.type).toBe('SUPERTYPE');
-		expect(linked.cycleSeats.get('_a')).toBe(false);
+		expect(linked.cycleSeats.get('_a')).toBe('hold');
 		expect(nodeMap.nodes.get('_a')?.modelType).toBe('supertype');
 	}, 120_000);
 
 	it('the seat is picked after classification: a supertype first in the cycle does not take it', async () => {
 		const { linked } = await compile(pickAfterSupertype);
 		expect(linked.rules['_a']!.type).toBe('SUPERTYPE');
-		expect(linked.cycleSeats.get('_a')).toBe(false);
-		expect([...linked.cycleSeats.values()].filter(Boolean)).toHaveLength(1);
+		expect(linked.cycleSeats.get('_a')).toBe('fold');
+		expect([...linked.cycleSeats.values()].filter((role) => role === 'seat')).toHaveLength(1);
 	}, 120_000);
 });
 
