@@ -85,6 +85,7 @@ import {
 	isKindChoice,
 	isNamedArmChoice,
 	optionalContentOf,
+	optionalReferenceOf,
 	separatedListBodyInfo,
 	separatorOf,
 	inlinesAtReference,
@@ -1158,17 +1159,52 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): readonly InlineC
 
 interface InlineCycle {
 	readonly members: readonly string[];
-	readonly optionalTargets: ReadonlySet<string>;
+	readonly inlineEdges: ReadonlyMap<string, ReadonlySet<string>>;
+	readonly optionalEdges: ReadonlyMap<string, ReadonlySet<string>>;
+}
+
+function loopThrough(nodes: readonly string[], edges: ReadonlyMap<string, ReadonlySet<string>>): readonly string[] | undefined {
+	const live = new Set(nodes);
+	const done = new Set<string>();
+	const path: string[] = [];
+	const visit = (node: string): readonly string[] | undefined => {
+		const at = path.indexOf(node);
+		if (at >= 0) return path.slice(at);
+		if (done.has(node)) return undefined;
+		path.push(node);
+		for (const next of edges.get(node) ?? []) {
+			if (!live.has(next)) continue;
+			const found = visit(next);
+			if (found !== undefined) return found;
+		}
+		path.pop();
+		done.add(node);
+		return undefined;
+	};
+	for (const node of nodes) {
+		const found = visit(node);
+		if (found !== undefined) return found;
+	}
+	return undefined;
 }
 
 function cycleSeatsOf(rules: Record<string, Rule<'link'>>, cycles: readonly InlineCycle[]): ReadonlyMap<string, CycleRole> {
-	const seats = new Map<string, CycleRole>();
-	for (const { members, optionalTargets } of cycles) {
-		if (members.some((member) => rules[member] === undefined)) continue;
-		const picked = members.find((member) => optionalTargets.has(member) && rules[member] !== undefined && rules[member].type !== SUPERTYPE && isGroupBody(rules[member]));
-		for (const member of members) seats.set(member, picked === undefined ? 'hold' : member === picked ? 'seat' : 'fold');
+	const roles = new Map<string, CycleRole>();
+	for (const { members, inlineEdges, optionalEdges } of cycles) {
+		const live = members.filter((member) => rules[member] !== undefined);
+		if (loopThrough(live, inlineEdges) === undefined) continue;
+		for (const member of live) roles.set(member, 'fold');
+		let open = live;
+		for (let loop = loopThrough(open, inlineEdges); loop !== undefined; loop = loopThrough(open, inlineEdges)) {
+			const reachedByOptional = (member: string): boolean => loop.some((host) => optionalEdges.get(host)?.has(member) === true);
+			const seat = loop.slice().sort((x, y) => live.indexOf(x) - live.indexOf(y)).find((member) => reachedByOptional(member) && rules[member]!.type !== SUPERTYPE && isGroupBody(rules[member]!));
+			for (const member of loop) if (seat === undefined) roles.set(member, 'hold');
+			if (seat !== undefined) roles.set(seat, 'seat');
+			const cut = seat === undefined ? loop : [seat];
+			open = open.filter((member) => !cut.includes(member));
+		}
 	}
-	return seats;
+	return roles;
 }
 
 function inlineCycles(rules: Record<string, Rule<'link'>>): readonly InlineCycle[] {
@@ -1201,15 +1237,19 @@ function inlineCycles(rules: Record<string, Rule<'link'>>): readonly InlineCycle
 		if (!cyclic.has(name) || placed.has(name)) continue;
 		const members = names.filter((other) => cyclic.has(other) && (other === name || (reaches(name, other) && reaches(other, name))));
 		for (const member of members) placed.add(member);
-		const optionalTargets = new Set<string>();
+		const inCycle = new Set(members);
+		const inlineEdges = new Map(members.map((member) => [member, new Set([...(edges.get(member) ?? [])].filter((next) => inCycle.has(next)))]));
+		const optionalEdges = new Map<string, Set<string>>();
 		for (const member of members) {
+			const targets = new Set<string>();
 			aliasedRefWalker.find(rules[member]!, (r) => {
-				const content = optionalContentOf(r);
-				if (content?.type === SYMBOL && content.inline === true && members.includes(content.name)) optionalTargets.add(content.name);
+				const content = optionalReferenceOf(r);
+				if (content?.type === SYMBOL && content.inline === true && inCycle.has(content.name)) targets.add(content.name);
 				return false;
 			});
+			optionalEdges.set(member, targets);
 		}
-		cycles.push({ members, optionalTargets });
+		cycles.push({ members, inlineEdges, optionalEdges });
 	}
 	return cycles;
 }

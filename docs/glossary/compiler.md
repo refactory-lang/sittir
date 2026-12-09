@@ -1986,8 +1986,7 @@ An external is never inlined: a ref to an external keeps its symbol even when th
 /** The inline cycles of the rule map, found once before classification: the
  *  groups of rules that reach one another through `inline === true` SYMBOL
  *  edges (a rule reaching itself is a cycle of one). Each carries its members
- *  in rule order and the members an optional reaches from inside the same
- *  cycle. A cycle's members are never substituted in place, so
+ *  in rule order, the inline edges between them and the optional references between them. A cycle's members are never substituted in place, so
  *  `inlineReferences`'s fixed point exists for every other rule. */
 ```
 
@@ -1995,7 +1994,11 @@ The cycles are the one source of the cycle fact: `cycleSeatsOf` gives each membe
 
 ### `packages/codegen/src/compiler/link.ts::cycleSeatsOf`
 
-Gives every member of every cycle its `CycleRole`. A cycle picks one member to `seat`: the first, in rule order and after supertype classification, that is a group (`isGroupBody`) and is reached by an optional from inside its own cycle, the slot enrich's clause hoist reads. The other members `fold`. A cycle with no such member `hold`s every member. A cycle with a member a render overlay removed is broken and keeps no role.
+Gives every live member of every cycle its `CycleRole`. Each loop is a cycle: while a loop is left (`loopThrough`), the first member in rule order that is a group (`isGroupBody`), not a supertype, and reached by an optional (`optionalReferenceOf`) from a member of that loop `seat`s and cuts every loop through it. A loop with no such member `hold`s every member. The members of the cycle that neither seat nor hold `fold`. A cycle a render overlay broke by removing a member keeps only the roles of the loops that remain.
+
+### `packages/codegen/src/compiler/link.ts::loopThrough`
+
+The members of one loop among the given nodes and edges, found by depth-first search in the given order, or `undefined` when none is left.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::CycleRole`
 

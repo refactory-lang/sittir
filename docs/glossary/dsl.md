@@ -1508,6 +1508,10 @@ What link makes of a hidden choice rule: `'enum'` (every member a literal),
 `'named-arms'` (a named-arm choice, left a polymorph), or `'supertype'`
 (every member, nested choices flattened, supertype-compatible).
 
+### `packages/codegen/src/dsl/rule-patterns.ts::optionalReferenceOf`
+
+The symbol an optional holds, seen through precedence and field wrappers: `optional(x)`, `optional(field(f, x))` and `field(f, optional(x))` all give `x`. It is built on `optionalContentOf`, the predicate enrich's clause hoist reads, so the cycle pick sees an optional slot as enrich does.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::hiddenChoiceClass`
 
 The one hidden-choice classification, used by link's

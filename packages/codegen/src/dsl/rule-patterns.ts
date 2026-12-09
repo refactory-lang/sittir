@@ -352,6 +352,17 @@ export function unwrapPrec(rule: unknown): unknown {
 	return peelPrecs(rule).core;
 }
 
+export function optionalReferenceOf<R extends RuleLike>(rule: R): R | undefined {
+	let node = optionalContentOf(rule);
+	while (node !== undefined) {
+		const core = unwrapPrec(node) as R;
+		if (isSymbolType(core.type)) return core;
+		if (!isFieldType(core.type)) return undefined;
+		node = (core as unknown as { content?: R }).content;
+	}
+	return undefined;
+}
+
 export function unwrapPrecAndOptional(rule: AnyRule): AnyRule {
 	let node = unwrapPrec(rule);
 	for (;;) {

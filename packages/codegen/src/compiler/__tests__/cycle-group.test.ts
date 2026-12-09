@@ -96,6 +96,42 @@ const twoSlotRepeat = grammarFile(
   }`
 );
 
+const wrapperOrder = (name: string, optionalSlot: string): string =>
+	grammarFile(
+		name,
+		`inline: $ => [$._a, $._b],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq($.id, ${optionalSlot})),
+    _b: $ => seq('@', field('inner', $._a)),
+    id: $ => /[a-z]+/
+  }`
+	);
+
+const twoLoops = grammarFile(
+	'two-loops',
+	`inline: $ => [$._a, $._b, $._c],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq($.id, optional($._b), optional($._c))),
+    _b: $ => seq('@', field('left', $._a)),
+    _c: $ => seq('#', field('right', $._a)),
+    id: $ => /[a-z]+/
+  }`
+);
+
+const loopWithAndWithoutExit = grammarFile(
+	'loop-with-and-without-exit',
+	`inline: $ => [$._a, $._b, $._c],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq($.id, optional($._b)), seq($.id, $._c)),
+    _b: $ => seq('@', field('left', $._a)),
+    _c: $ => seq('#', field('right', $._a)),
+    id: $ => /[a-z]+/
+  }`
+);
+
 const repeatMember = grammarFile(
 	'repeat-member',
 	`inline: $ => [$._a, $._b],
@@ -175,6 +211,25 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 		const raw = await evaluate(recursiveByHand, NO_FILE_TYPES);
 		const { linked } = diagnosePredicted({ ...raw, renderAs: { __chain_tail: { type: 'BLANK' } } } as typeof raw);
 		expect(linked.cycleSeats.size).toBe(0);
+	}, 120_000);
+
+	it('an optional through a field wrapper picks the same member in either order', async () => {
+		const fieldOutside = await compile(wrapperOrder('field-outside', "field('tail', optional($._b))"));
+		const fieldInside = await compile(wrapperOrder('field-inside', "optional(field('tail', $._b))"));
+		expect(fieldOutside.linked.cycleSeats.get('_b')).toBe('seat');
+		expect([...fieldInside.linked.cycleSeats]).toEqual([...fieldOutside.linked.cycleSeats]);
+	}, 120_000);
+
+	it('two loops sharing a member each get a seat, and the shared member folds', async () => {
+		const { linked, nodeMap } = await compile(twoLoops);
+		expect([...linked.cycleSeats].sort()).toEqual([['_a', 'fold'], ['_b', 'seat'], ['_c', 'seat']]);
+		expect(nodeMap.nodes.get('_b')?.seated).toBe(true);
+		expect(nodeMap.nodes.get('_c')?.seated).toBe(true);
+	}, 120_000);
+
+	it('a loop with no optional way out holds its members beside a loop that seats', async () => {
+		const { linked } = await compile(loopWithAndWithoutExit);
+		expect([...linked.cycleSeats].sort()).toEqual([['_a', 'hold'], ['_b', 'seat'], ['_c', 'hold']]);
 	}, 120_000);
 
 	it('a stamped repeat member keeps its reference in its parent', async () => {
