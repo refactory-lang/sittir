@@ -429,7 +429,7 @@ rule.metadata;
 
 ### Task 9: Measure whether read and render need the seated group
 
-**Status:** done 2026-12-08. The report is `docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`: every hoisted group is a node the parser makes, and inlining the hidden ones moves nothing. The user ruled "Settled: keep hoisting" (spec §6), so Phase 3 has no code task.
+**Status:** done 2026-12-08. The report is `docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`: every hoisted group is a node the parser makes, and inlining the hidden ones moves nothing. The user ruled "Settled: keep hoisting" and "Hoisting is determine structurally" (spec §6): groups stay seated, and seating follows structure, not the `hoisted` flag.
 
 - [x] **Step 1: List each hoisted group per stable grammar.** For each, give its kind, whether `.sittir/src/grammar.json` holds it as a visible rule (tree-sitter makes it a node) or a hidden one, and whether the parser issues it a kind id.
 - [x] **Step 2: Build a scratch variant** in a throwaway worktree off the Phase 2 head. In it, normalize inlines every hidden hoisted group as tree-sitter does. Run `validate:native` and `validate history --diff` against the base run.
@@ -440,6 +440,16 @@ rule.metadata;
 
   Nothing is committed but the report under `docs/superpowers/probes/`. The phase's code tasks are written from the user's ruling on it.
 
+
+### Task 9b: Seating follows structure; the `hoisted` flag decides nothing
+
+**Executor:** sittir-implement, from `master` after Phase 2 merges, as one PR.
+
+**Status:** not started.
+
+- [ ] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. A reader that decides model structure goes in Step 2. Any other use is named, with what would replace it.
+- [ ] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption.
+- [ ] **Step 3: The flag itself.** If no reader is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs.
 ---
 
 ## Phase 4 — the overlay files
