@@ -934,6 +934,13 @@ function spliceTextLeaves(raw: RawGrammar, ctx: KindCatalogCtx): RawGrammar {
 	return { ...raw, rules };
 }
 
+function withLastDeclaredWordsets(ref: Rule<'evaluate'>, arms: readonly Rule<'evaluate'>[], declared: readonly string[]): Rule<'evaluate'> {
+	const indexOf = (arm: Rule<'evaluate'>): number => Math.max(...(arm.reservedWordsets ?? [GLOBAL_WORDSET]).map((name) => declared.indexOf(name)));
+	if (arms.every((arm) => arm.reservedWordsets === undefined)) return ref;
+	const winner = arms.reduce((best, arm) => (indexOf(arm) > indexOf(best) ? arm : best));
+	return winner.reservedWordsets === undefined ? ref : { ...ref, reservedWordsets: winner.reservedWordsets };
+}
+
 function withRelaxedKeywords(ref: Rule<'evaluate'>, sources: readonly Rule<'evaluate'>[]): Rule<'evaluate'> {
 	const texts = [...new Set(sources.flatMap((source) => (source.type === SYMBOL ? (source.relaxedKeywords ?? []) : [])))];
 	return texts.length === 0 ? ref : ({ ...ref, relaxedKeywords: texts } as Rule<'evaluate'>);
@@ -995,7 +1002,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			const key = wordArmKey(member);
 			if (key === undefined) return [member];
 			const arms = armsByKey.get(key)!;
-			return kept.get(key) === member ? [withRelaxedKeywords(wordLabelled(member, arms, raw.word!), arms)] : [];
+			return kept.get(key) === member ? [withRelaxedKeywords(withLastDeclaredWordsets(wordLabelled(member, arms, raw.word!), arms, Object.keys(raw.reserved ?? {})), arms)] : [];
 		});
 		if (members.length === rule.members.length) return rule;
 		return members.length === 1 ? peelWrapper({ ...rule, members }) : { ...rule, members };

@@ -1254,9 +1254,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 		return this.rule.annotations;
 	}
 
-	get tokenForm(): boolean {
-		return tokenFormOf(this.annotations);
-	}
+	readonly tokenForm: boolean;
 
 	constructor(
 		kind: string,
@@ -1285,6 +1283,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			factoryName: this.factoryName,
 			irKey: this.irKey
 		} = kindIdentityOf(kind, { ...opts, annotations: rule.annotations }));
+		this.tokenForm = tokenFormOf(rule.annotations);
 	}
 
 	get surfaceHidden(): boolean {
@@ -2282,8 +2281,11 @@ export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph
 		return body.type === CHOICE ? body.members : [];
 	}
 
-	armIsDefault(arm: SimplifiedRule): boolean {
-		return readBag(arm.annotations)?.default === true;
+	#defaultArms: ReadonlySet<SimplifiedRule> | undefined;
+
+	get defaultArms(): ReadonlySet<SimplifiedRule> {
+		this.#defaultArms ??= new Set(this.arms.filter((arm) => readBag(arm.annotations)?.default === true));
+		return this.#defaultArms;
 	}
 }
 
@@ -2842,6 +2844,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	factoryName: string | undefined;
 	irKey: string;
 	readonly annotations: RuleAnnotations | undefined;
+	readonly tokenForm: boolean;
 	typeKey: string | undefined = undefined;
 	readonly metadata: OpaqueFacts = opaqueFacts({});
 	userFacing: boolean = true;
@@ -2856,12 +2859,9 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 
 	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
 		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, annotations: this.annotations } = identity);
+		this.tokenForm = tokenFormOf(this.annotations);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
-	}
-
-	get tokenForm(): boolean {
-		return tokenFormOf(this.annotations);
 	}
 
 	get storageNode(): T {

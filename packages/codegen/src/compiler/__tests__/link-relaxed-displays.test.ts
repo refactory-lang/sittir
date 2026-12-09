@@ -176,4 +176,11 @@ describe('link word arms', () => {
 		const direct = labelled(alias('identifier', str('while')), 'keyword', 'override');
 		expect(survivor([direct], {})).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['while'], annotations: { variant: 'keyword', variantOf: 'member', definedBy: 'override' } });
 	});
+
+	it('keeps the reserved wordset declared last among its duplicates, as the parser does, in either arm order', () => {
+		const under = (name: string): Rule<'evaluate'> => ({ ...sym('identifier'), reservedWordsets: [name] }) as Rule<'evaluate'>;
+		for (const members of [[under('global'), under('properties')], [under('properties'), under('global')]]) {
+			expect(survivor(members, {})).toMatchObject({ type: 'SYMBOL', name: 'identifier', reservedWordsets: ['properties'] });
+		}
+	});
 });

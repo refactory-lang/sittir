@@ -6107,13 +6107,13 @@ The variant subtype named by `optionDefaultArm`, or `undefined`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::tokenForm`
 
-Whether the node's rule is a token form of another node, read once from its bag.
+Whether the node's rule is a token form of another node, stamped from its bag when the node is built.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::tokenForm`
 
-Whether the alias's rule is a token form, read once from its bag.
+Whether the alias's rule is a token form, stamped from its bag when the alias is built.
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledPolymorph::armIsDefault`
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledPolymorph::defaultArms`
 
-Whether an arm of the polymorph is the one its author flagged `default`.
+The arms of the polymorph their author flagged `default`, read once from their bags.
 
