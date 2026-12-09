@@ -1,3 +1,4 @@
+import { GENERATED_HEADER_TEXT, asciiJson, isAscii, unicodeEscape } from '../../../../util/generated-source.ts';
 import { loadPinnedBuild } from '../../../../bootstrap/pinned.ts';
 import { readPin } from '../../../../bootstrap/bootstrap.ts';
 import type {
@@ -36,6 +37,19 @@ type TypeNode = string | Built<B['genericType']> | Built<B['literalType']> | Bui
 class Unfit extends Error {}
 
 export class PinnedGap extends Unfit {}
+
+const ESCAPES: Readonly<Record<string, string>> = { '\\': '\\', "'": "'", '\n': 'n', '\r': 'r', '\t': 't' };
+
+export function stringOf(t: B, text: string): Built<B['stringSingle']> {
+	const parts: (string | Built<B['escapeSequence']>)[] = [];
+	for (const part of text.split(/([\\'\n\r\t\u0080-\uffff])/)) if (part !== '') parts.push(Object.hasOwn(ESCAPES, part) ? t.escapeSequence(ESCAPES[part]!) : isAscii(part) ? part : t.escapeSequence(unicodeEscape(part)));
+	return t.stringSingle(...parts);
+}
+
+export function regexOf(t: B, pattern: { readonly source: string; readonly flags: string }): Built<B['regex']> | Built<B['parenthesizedExpression']['sequence']> {
+	if (isAscii(pattern.source)) return t.regex({ pattern: pattern.source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
+	return t.parenthesizedExpression.sequence(t.newExpression({ function: 'RegExp', arguments: t.arguments(stringOf(t, pattern.source), stringOf(t, pattern.flags)) }));
+}
 
 export const pinnedGapsOf = <T extends object>(builders: T, pin: string): T => {
 	const wrap = (value: object, name: string): object =>
@@ -94,12 +108,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const dot = (object: Primary, property: string) => t.memberExpression({ object, operator: '.', property });
 	const call = (callee: Primary, ...args: Argument[]) => t.callExpressionCall({ function: callee, arguments: t.arguments(...args) });
 	const builderRef = (builder: string) => builder.split('.').reduce<Built<B['identifier']> | Built<B['memberExpression']>>((object, property) => dot(object, property), id('b'));
-	const ESCAPES: Readonly<Record<string, string>> = { '\\': '\\', "'": "'", '\n': 'n', '\r': 'r', '\t': 't' };
-	const str = (text: string) => {
-		const parts: (string | Built<B['escapeSequence']>)[] = [];
-		for (const part of text.split(/([\\'\n\r\t])/)) if (part !== '') parts.push(Object.hasOwn(ESCAPES, part) ? t.escapeSequence(ESCAPES[part]!) : part);
-		return t.stringSingle(...parts);
-	};
+	const str = (text: string) => stringOf(t, text);
 	const num = (value: number) => t.number.decimal(String(value));
 	const key = (name: string) => (/^[A-Za-z_$][\w$]*$/.test(name) ? name : str(name));
 	const obj = (entries: readonly (readonly [string, Expression])[]) => t.object(...entries.map(([name, value]) => t.pair({ key: key(name), value })));
@@ -392,12 +401,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const builtSlotsOf = (arm: PortableBuildArm): readonly PortableSlotRoute[] => [...arm.slots, ...(arm.content === undefined ? [] : [arm.content])];
-	const regexOf = (pattern: NonNullable<PortableSeat['pattern']>) => t.regex({ pattern: pattern.source, ...(pattern.flags === '' ? {} : { flags: pattern.flags }) });
 	const spelledFit = (arm: PortableBuildArm, route: PortableSlotRoute, text: Primary): Operand | boolean => {
 		const tokens = route === arm.content ? [] : [...new Set(route.seats.flatMap((seat) => Object.keys(seat.tokens ?? {})))].sort();
 		const spelling = route === arm.content ? route.seats : route.seats.filter((seat) => seat.leaf !== undefined || seat.text === true);
 		if (spelling.some((seat) => seat.pattern === undefined)) return true;
-		return or([...(tokens.length === 0 ? [] : [call(dot(t.array(...tokens.map(str)), 'includes'), text)]), ...spelling.flatMap((seat) => (seat.pattern === undefined ? [] : [call(dot(regexOf(seat.pattern), 'test'), text)]))]) ?? false;
+		return or([...(tokens.length === 0 ? [] : [call(dot(t.array(...tokens.map(str)), 'includes'), text)]), ...spelling.flatMap((seat) => (seat.pattern === undefined ? [] : [call(dot(regexOf(t, seat.pattern), 'test'), text)]))]) ?? false;
 	};
 	const notText = (value: Operand) => binary(t.unaryExpression({ operator: 'typeof', argument: value }), '!==', str('string'));
 	const givenText = (path: string, value: Primary): Expression => (textInputs.has(path) ? ternary(typeIs(value, 'string'), value, dot(value, '$value')) : dot(value, '$value'));
@@ -492,7 +500,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		if (typeof value === 'string') return str(value);
 		if (typeof value === 'number') return num(value);
 		if (typeof value === 'boolean') return value ? t.true : t.false;
-		if (Array.isArray(value) || (value !== undefined && (value === null || typeof value !== 'object'))) return fail(`a spelling item holding ${JSON.stringify(value)}`);
+		if (Array.isArray(value) || (value !== undefined && (value === null || typeof value !== 'object'))) return fail(`a spelling item holding ${asciiJson(value)}`);
 		const entries = value === undefined ? [] : Object.entries(value);
 		const named = new Set(entries.map(([key]) => key));
 		const added = [...holes.keys()].map((at) => at.split('.')).filter((at) => at.length > keys.length && keys.every((key, i) => at[i] === key) && !named.has(at[keys.length]!)).map((at) => at[keys.length]!);
@@ -614,7 +622,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const choices: { readonly seat: PortableSeat; readonly condition?: Operand }[] = [];
 		for (const seat of leaves) {
 			if (seat.pattern === undefined) return [...choices, { seat }];
-			choices.push({ seat, condition: call(dot(regexOf(seat.pattern), 'test'), value) });
+			choices.push({ seat, condition: call(dot(regexOf(t, seat.pattern), 'test'), value) });
 		}
 		return leaves.length === 0 ? choices : [...choices, { seat: leaves[0]! }];
 	};
@@ -1403,7 +1411,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const clauseOf = (names: readonly string[]) => t.importClause(t.namedImports(...names.map((name) => t.importSpecifier.name({ name }))));
 	const typeImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ typeKeyword: 'type', importClause: clauseOf(names), source: str(source) });
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
-	const header = t.comment.line(' Auto-generated by @sittir/codegen — do not edit');
+	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
 	const exported = t.exportStatementDefaultDeclaration({ content: constant('portableBuild', surface(root)) });
 	const program = t.program({
 		statements:

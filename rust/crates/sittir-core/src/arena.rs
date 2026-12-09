@@ -32,6 +32,7 @@ mod view;
 pub mod side;
 pub mod site;
 pub mod source;
+pub mod text_ref;
 mod small;
 mod write;
 
@@ -57,7 +58,8 @@ pub use prepared::{PrepPlace, Prepared, PreparedNode, PreparedSlot};
 pub use view::{built_leaf_place, checked_record, linked_leaf_place, held_changed, leaf_place, place_of, record_of, row_of, source_root, ParsedRow, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
 pub use write::{LayoutField, Link, Linked, RecordSink, WriteCell, captured_cell, coordinate_cell, leaf_cell, write_list, write_record, write_slot};
 pub use run_nodes::{NodeSite, RunNodes, RunTable};
-pub use side::{read_entry_starts, replaced_list_of_source, read_spans, replaced_list, Replaced, Row, RowFields, SideRecord, SideSlot, Sides};
+pub use text_ref::TextRef;
+pub use side::{read_entry_starts, read_source, replaced_list_of_read, read_spans, replaced_list, Replaced, Row, RowFields, SideRecord, SideSlot, Sides};
 
 /// A native node type's view over its records: a struct's is its
 /// `…Record<'a>`, a choice's an enum over its variants' views, chosen by the
@@ -576,9 +578,19 @@ impl ArenaRead for Arena {
     }
 }
 
+/// What a chunk of a built arena holds, by its number: chunk 0 holds no
+/// memory, and an address in it names a unit.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ChunkKind {
+    Units,
+    Words,
+    TextRefs,
+    Strings,
+}
+
 /// One chunk of an engine's built arena: words, with the counts of the
-/// entries placed in them, or UTF-8 bytes, with the count of the cells that
-/// name an entry in them.
+/// entries placed in them; `TextRefs`, with one count of the chunk; or UTF-8
+/// bytes, with the count of the cells that name an entry in them.
 #[derive(Debug)]
 enum ArenaChunk {
     /// `parsed` for a chunk a read took for its records.
@@ -590,6 +602,11 @@ enum ArenaChunk {
         #[cfg_attr(not(feature = "napi-bindings"), allow(dead_code, reason = "only the addon answers a read's sources chunk"))]
         parsed: bool,
     },
+    /// The engine's `TextRefs`, which every read and build writes into: its
+    /// words, and its meta, a string chunk's: its count and the words
+    /// written; `strings` the string chunks its `TextRefs`' entries lie in,
+    /// each of which it holds one count of.
+    TextRefs { refs: NewChunk<u32>, strings: Vec<u32> },
 }
 
 impl ArenaChunk {
@@ -597,6 +614,7 @@ impl ArenaChunk {
         match self {
             ArenaChunk::Words { mem, counts, .. } => mem.byte_len() + counts.byte_len(),
             ArenaChunk::Bytes { mem, cells, .. } => mem.byte_len() + cells.byte_len(),
+            ArenaChunk::TextRefs { refs, .. } => refs.mem.byte_len() + refs.meta.byte_len(),
         }
     }
 }
@@ -607,7 +625,7 @@ pub const MAX_BUILT_CHUNKS: u32 = 1 << 16;
 
 /// A chunk a built arena made: its number, its memory and its meta
 /// (`count`).
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct NewChunk<T: ChunkUnit> {
     pub chunk: u32,
     pub mem: Arc<ChunkMem<T>>,
@@ -648,6 +666,8 @@ pub struct ArenaChunks {
     sources: Option<(u32, u32)>,
     /// The words chunk open for reads' records, and its words used.
     reads: Option<(u32, u32)>,
+    /// The `TextRef` chunk open for every read and build.
+    text_refs: Option<u32>,
     /// The bytes the chunks take, their counts included: what `put` adds,
     /// less what sealing a words chunk saves (`alloc_words`) and what
     /// `drop_chunk` takes off (`allocated_bytes`).
@@ -662,7 +682,7 @@ impl ArenaChunks {
     /// shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(kind_bits: u32, shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], kind_bits, shape, released: false, open: [None; 2], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, bytes: 0, javascript_opens_builder_chunks: false }
+        Self { chunks: vec![None], kind_bits, shape, released: false, open: [None; 2], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, bytes: 0, javascript_opens_builder_chunks: false }
     }
 
     /// A new words chunk of `len` words, zeroed: its number, its memory and
@@ -759,6 +779,16 @@ impl ArenaChunks {
         matches!(self.chunks.get(chunk as usize), Some(Some(ArenaChunk::Bytes { parsed: true, .. }))).then(|| self.strings_chunk(chunk)).flatten()
     }
 
+    /// The `TextRef` chunk `chunk`: its memory and its meta, shared as
+    /// `parsed_mem` shares a words chunk; none for any other chunk.
+    #[cfg(feature = "napi-bindings")]
+    pub(crate) fn text_refs_mem(&self, chunk: u32) -> Option<NewChunk<u32>> {
+        match self.chunks.get(chunk as usize) {
+            Some(Some(ArenaChunk::TextRefs { refs, .. })) => Some(refs.clone()),
+            _ => None,
+        }
+    }
+
     /// A new string chunk of `len` bytes, zeroed, as `strings_chunk` answers
     /// it.
     fn alloc_bytes(&mut self, len: u32) -> Result<NewChunk<u8>, ArenaError> {
@@ -804,6 +834,76 @@ impl ArenaChunks {
             return None;
         }
         self.open[1].and_then(|chunk| self.strings_chunk(chunk)).filter(|open| open.mem.len() - count::strings_written(&open.meta) as usize >= least as usize)
+    }
+
+    /// Writes `text` into the open `TextRef` chunk, or a new one when it has
+    /// no room, and answers its address; the chunk holds one count of the
+    /// string chunk `text`'s entry lies in from its first `TextRef` there. The
+    /// chunk's own count is its holders' to take (`hold_text_refs`).
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::OutOfBounds` for an entry no string chunk holds, and
+    /// what a new chunk's number refuses.
+    pub(crate) fn write_text_ref(&mut self, text: &TextRef) -> Result<Address, ArenaError> {
+        let entry = text.entry();
+        if self.strings_of(entry.chunk()).is_none() {
+            return Err(ArenaError::OutOfBounds { chunk: entry.chunk(), word: entry.word(), len: 1 });
+        }
+        let words = text.words();
+        let chunk = match self.text_refs.filter(|&open| self.text_refs_room(open) >= words) {
+            Some(open) => open,
+            None => self.alloc_text_refs()?,
+        };
+        let Some(Some(ArenaChunk::TextRefs { refs, strings })) = self.chunks.get_mut(chunk as usize) else {
+            return Err(ArenaError::OutOfBounds { chunk, word: 0, len: words });
+        };
+        // SAFETY: the arena's mutable borrow is held, so no other slice of
+        // the chunk or its meta is live, and a native call runs no JavaScript.
+        let (out, meta) = unsafe { (refs.mem.slice_mut(), refs.meta.slice_mut()) };
+        let word = count::read_u32(meta, count::STRINGS_WRITTEN);
+        text.write(&mut out[word as usize..(word + words) as usize]);
+        count::write_u32(meta, count::STRINGS_WRITTEN, word + words);
+        let first = !strings.contains(&entry.chunk());
+        if first {
+            strings.push(entry.chunk());
+            self.hold_text(entry)?;
+        }
+        Address::new(chunk, word).ok_or(ArenaError::Full)
+    }
+
+    fn text_refs_room(&self, chunk: u32) -> u32 {
+        match self.chunks.get(chunk as usize) {
+            Some(Some(ArenaChunk::TextRefs { refs, .. })) => {
+                // SAFETY: as `count::strings_written`.
+                let written = count::read_u32(unsafe { refs.meta.slice() }, count::STRINGS_WRITTEN);
+                u32::try_from(refs.mem.len()).map_or(0, |len| len.saturating_sub(written))
+            }
+            _ => 0,
+        }
+    }
+
+    fn alloc_text_refs(&mut self) -> Result<u32, ArenaError> {
+        let chunk = self.number(CHUNK_WORDS)?;
+        let refs = NewChunk { chunk, mem: ChunkMem::zeroed(CHUNK_WORDS as usize), meta: ChunkMem::zeroed(count::CELLS_META_BYTES), sealed: None };
+        self.put(chunk, ArenaChunk::TextRefs { refs, strings: Vec::new() });
+        self.text_refs = Some(chunk);
+        Ok(chunk)
+    }
+
+    /// One more holder counts the `TextRef` chunk `chunk`.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::OutOfBounds` for a chunk that holds no `TextRefs`.
+    pub(crate) fn hold_text_refs(&mut self, chunk: u32) -> Result<(), ArenaError> {
+        let Some(Some(ArenaChunk::TextRefs { refs, .. })) = self.chunks.get(chunk as usize) else {
+            return Err(ArenaError::OutOfBounds { chunk, word: 0, len: 1 });
+        };
+        // SAFETY: as `write_text_ref`.
+        let meta = unsafe { refs.meta.slice_mut() };
+        count::write_u32(meta, 0, count::read_u32(meta, 0) + 1);
+        Ok(())
     }
 
     /// Marks this arena as one whose builder chunks JavaScript opens, as the
@@ -884,7 +984,7 @@ impl ArenaChunks {
             .flatten()
             .map(|chunk| match chunk {
                 ArenaChunk::Words { counts, parsed: false, .. } => counts.live() as usize,
-                ArenaChunk::Words { parsed: true, .. } | ArenaChunk::Bytes { .. } => 0,
+                ArenaChunk::Words { parsed: true, .. } | ArenaChunk::Bytes { .. } | ArenaChunk::TextRefs { .. } => 0,
             })
             .sum()
     }
@@ -898,6 +998,7 @@ impl ArenaChunks {
             .map(|chunk| match chunk {
                 ArenaChunk::Words { counts, .. } => counts.byte_len(),
                 ArenaChunk::Bytes { cells, .. } => cells.byte_len(),
+                ArenaChunk::TextRefs { refs, .. } => refs.meta.byte_len(),
             })
             .sum()
     }
@@ -929,6 +1030,27 @@ impl ArenaRead for ArenaChunks {
             // SAFETY: as `chunk`.
             Some(ArenaChunk::Bytes { mem, .. }) => Some(unsafe { mem.slice() }),
             _ => None,
+        }
+    }
+
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
+        match self.chunks.get(n as usize)? {
+            Some(ArenaChunk::TextRefs { refs, .. }) => {
+                // SAFETY: as `chunk`.
+                let (words, meta) = unsafe { (refs.mem.slice(), refs.meta.slice()) };
+                words.get(..count::read_u32(meta, count::STRINGS_WRITTEN) as usize)
+            }
+            _ => None,
+        }
+    }
+
+    fn chunk_kind(&self, n: u32) -> Option<ChunkKind> {
+        match self.chunks.get(n as usize)? {
+            _ if n == 0 => Some(ChunkKind::Units),
+            Some(ArenaChunk::Words { .. }) => Some(ChunkKind::Words),
+            Some(ArenaChunk::TextRefs { .. }) => Some(ChunkKind::TextRefs),
+            Some(ArenaChunk::Bytes { .. }) => Some(ChunkKind::Strings),
+            None => None,
         }
     }
 
@@ -1126,5 +1248,112 @@ mod tests {
         let arena = Arena::new();
         assert!(arena.text(StringRef { chunk: 4, byte: 0, len: 1 }).is_err());
         assert!(arena.text(StringRef { chunk: 0, byte: u32::MAX, len: 2 }).is_err());
+    }
+
+    mod resolving {
+        use super::super::{Address, ArenaChunks, ArenaError, ArenaRead, ParsedWriter, TextRef};
+        use crate::types::KindId;
+
+        const KIND: KindId = KindId(1);
+
+        /// An arena holding a read of each of `sources`, its own side record
+        /// held, whose `TextRefs` are `refs`, each `(source, offset, length)` a
+        /// slice of that source and `(source, u32::MAX, _)` the whole of it:
+        /// the arena, and the address of each `TextRef`.
+        fn read(sources: &[&str], refs: &[(usize, u32, u32)]) -> (ArenaChunks, Vec<Address>) {
+            let mut arena = ArenaChunks::new(9, |_| None);
+            let entries: Vec<Address> = sources.iter().map(|text| arena.write_source(&super::super::source::Source { text, breaks_lf: true }).expect("a source")).collect();
+            let mut written = Vec::new();
+            for (n, &entry) in entries.iter().enumerate() {
+                let mut writer = ParsedWriter::new(&mut arena);
+                let read = writer.open_read(entry).expect("its side record");
+                for &(source, offset, len) in refs.iter().filter(|(source, ..)| *source == n) {
+                    let text = if offset == u32::MAX { TextRef::Whole { kind: KIND, entry: entries[source] } } else { TextRef::Slice { kind: KIND, entry: entries[source], offset, len } };
+                    written.push(writer.text_ref(&text).expect("a TextRef"));
+                }
+                writer.chunks_mut().hold(read).expect("a holder of the read");
+                writer.finish(entry, None).expect("the read's end");
+            }
+            (arena, written)
+        }
+
+        #[test]
+        fn a_text_ref_resolves_to_its_bytes_of_its_entry_ascii_non_ascii_and_astral() {
+            let source = "fn é() { \"日本🎉\" }";
+            let (arena, at) = read(&[source], &[(0, 0, 2), (0, 3, 2), (0, 11, 6), (0, 17, 4), (0, u32::MAX, 0)]);
+            let texts: Vec<&str> = at.iter().map(|&at| arena.resolve_text(at).expect("resolved")).collect();
+            assert_eq!(texts, ["fn", "é", "日本", "🎉", source]);
+            assert_eq!(arena.entry_text(arena.text_ref_at(at[0]).expect("a TextRef").entry()), Ok(source));
+        }
+
+        #[test]
+        fn an_empty_source_and_a_zero_width_span_resolve_to_nothing() {
+            let (arena, at) = read(&["", "abc"], &[(0, u32::MAX, 0), (0, 0, 0), (1, 2, 0)]);
+            assert_eq!(at.iter().map(|&at| arena.resolve_text(at)).collect::<Vec<_>>(), [Ok(""), Ok(""), Ok("")]);
+        }
+
+        #[test]
+        fn an_extended_slice_resolves_a_70000_byte_block_comment() {
+            let comment = format!("/*{}*/", "x".repeat(69_996));
+            let source = format!("fn f() {{}}\n{comment}\n");
+            let (arena, at) = read(&[&source], &[(0, 10, 70_000)]);
+            assert_eq!(arena.text_ref_at(at[0]).map(|text| text.words()), Ok(4), "a slice past 65,533 bytes takes the extended form");
+            assert_eq!(arena.resolve_text(at[0]), Ok(comment.as_str()));
+        }
+
+        #[test]
+        fn an_offset_past_its_entry_and_a_span_splitting_a_character_are_refused() {
+            let (arena, at) = read(&["fn é() {}"], &[(0, 8, 4), (0, 4, 1), (0, u32::MAX - 1, 2)]);
+            for at in at {
+                assert!(matches!(arena.resolve_text(at), Err(ArenaError::Malformed { what: "TextRef slice", .. })), "{at:?}");
+            }
+        }
+
+        /// `text-resolution.json`, the fixture the TypeScript resolver is
+        /// pinned to: the reads its sources and `TextRefs` make, the address of
+        /// each source's entry and each `TextRef`, and the `TextRef` chunk's
+        /// written words, each `TextRef`'s text, or null for one refused.
+        #[test]
+        fn the_shared_resolution_fixture_is_written_and_resolved_as_it_holds() {
+            let fixture: serde_json::Value = serde_json::from_str(include_str!("arena/text-resolution.json")).expect("the fixture parses");
+            let number = |value: &serde_json::Value| u32::try_from(value.as_u64().expect("a number")).expect("a u32");
+            let sources: Vec<&str> = fixture["sources"].as_array().expect("sources").iter().map(|text| text.as_str().expect("a text")).collect();
+            let refs = fixture["refs"].as_array().expect("refs");
+            let spec: Vec<(usize, u32, u32)> = refs.iter().map(|text| (number(&text["source"]) as usize, text.get("offset").map_or(u32::MAX, number), text.get("length").map_or(0, number))).collect();
+            let (arena, at) = read(&sources, &spec);
+            let chunk = at[0].chunk();
+            let words = arena.text_ref_chunk(chunk).expect("the TextRef chunk");
+            let actual = serde_json::json!({
+                "entries": at.iter().map(|&at| arena.text_ref_at(at).expect("a TextRef").entry().0).collect::<Vec<_>>(),
+                "at": at.iter().map(|at| at.0).collect::<Vec<_>>(),
+                "words": words,
+                "texts": at.iter().map(|&at| arena.resolve_text(at).ok()).collect::<Vec<_>>(),
+            });
+            let expected = serde_json::json!({
+                "entries": refs.iter().map(|text| text["entry"].clone()).collect::<Vec<_>>(),
+                "at": refs.iter().map(|text| text["at"].clone()).collect::<Vec<_>>(),
+                "words": fixture["words"].clone(),
+                "texts": refs.iter().map(|text| text["text"].clone()).collect::<Vec<_>>(),
+            });
+            assert_eq!(actual, expected, "{actual}");
+        }
+
+        #[test]
+        #[cfg(feature = "read-debug-checks")]
+        fn an_interior_address_is_refused_under_read_debug_checks() {
+            let (arena, at) = read(&["fn f() {}"], &[(0, 3, 1), (0, 0, 2), (0, u32::MAX, 0)]);
+            for interior in [Address(at[0].0 + 1), Address(at[0].0 + 2), Address(at[1].0 + 2), Address(at[2].0 + 1)] {
+                assert!(matches!(arena.text_ref_at(interior), Err(ArenaError::Malformed { what: "TextRef address", .. })), "{interior:?}");
+            }
+            assert!(matches!(arena.resolve_text(Address(at[1].0 + 1)), Err(ArenaError::Malformed { what: "TextRef address", .. })));
+            assert_eq!(at.iter().map(|&at| arena.resolve_text(at).expect("a TextRef starts there")).collect::<Vec<_>>(), ["f", "fn", "fn f() {}"]);
+        }
+
+        #[test]
+        fn an_address_past_the_written_words_is_refused() {
+            let (arena, at) = read(&["fn f() {}"], &[(0, 3, 1), (0, 0, 2)]);
+            assert!(matches!(arena.text_ref_at(Address(at[1].0 + 3)), Err(ArenaError::OutOfBounds { .. })), "past the written words");
+            assert!(matches!(arena.text_ref_at(Address::new(0, 1).expect("an address")), Err(ArenaError::OutOfBounds { .. })), "a unit's chunk holds no TextRefs");
+        }
     }
 }

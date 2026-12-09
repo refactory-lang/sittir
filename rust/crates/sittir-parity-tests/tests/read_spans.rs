@@ -1,12 +1,14 @@
-//! A read names the addresses its records lie in, on its own side record: one range for each
-//! run of chunks its writer wrote in turn. A range holds no record of
-//! another read or of a build, whatever numbers the read's chunks took.
+//! A read's identity is its read side record: every record of the read
+//! names it, and it names the read's source entry, which names no read. It
+//! names the addresses the read's records lie in: one range for each run of
+//! chunks its writer wrote in turn. A range holds no record of another read
+//! or of a build, whatever numbers the read's chunks took.
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
 use std::ops::Range;
 
-use sittir_core::arena::{read_spans, Address};
+use sittir_core::arena::{read_entry_starts, read_spans, Address, ArenaRead as _, RunNodes};
 use sittir_core::engine::Engine;
 use sittir_core::nodes::Nodes;
 use sittir_core::trivia_store::Place;
@@ -42,7 +44,7 @@ fn records(engine: &Engine<RustGrammar>, root: Address) -> Vec<Address> {
 
 fn spans(engine: &Engine<RustGrammar>, root: Address) -> Vec<Range<Address>> {
     let built = engine.written().built();
-    read_spans(&*built, sittir_core::arena::RunNodes::source_of(&*built, root).expect("the root's source")).expect("the read's spans")
+    read_spans(&*built, RunNodes::read_of(&*built, root).expect("the root's read")).expect("the read's spans")
 }
 
 fn parse(engine: &mut Engine<RustGrammar>, source: &str) -> Address {
@@ -97,4 +99,75 @@ fn reads_between_builds_each_name_their_own_records_and_no_other() {
             assert!(!spans.iter().any(|span| span.contains(&inside)), "read {n}'s spans hold no build's chunk");
         }
     }
+}
+
+#[test]
+fn every_record_of_a_read_names_its_read_side_record_which_names_its_source_entry() {
+    let mut engine = engine();
+    let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
+    let root = parse.root.expect("a root");
+    let found = records(&engine, root);
+    let built = engine.written().built();
+    assert!(found.len() > 2, "{found:?}");
+    for at in found {
+        assert_eq!(RunNodes::read_of(&*built, at), Ok(parse.read), "the record at {at:?}");
+        assert_eq!(RunNodes::source_of(&*built, at), Ok(parse.source), "the record at {at:?}");
+    }
+}
+
+#[test]
+fn a_source_entry_is_its_length_its_flags_and_its_bytes_and_names_no_read() {
+    let mut engine = engine();
+    let source = "fn f() {}\n";
+    let parse = engine.parse_records::<AnyNode>(source).expect("a parse");
+    let built = engine.written().built();
+    let chunk = built.string_chunk(parse.source.chunk()).expect("the entry's chunk");
+    let at = parse.source.word() as usize;
+    assert_eq!(chunk[at..at + 4], u32::try_from(source.len()).expect("a length").to_le_bytes());
+    assert_eq!(&chunk[at + 8..at + 8 + source.len()], source.as_bytes(), "the bytes follow the length and the flags");
+}
+
+#[test]
+fn a_read_side_record_lies_in_its_reads_first_span_and_names_its_spans_and_starts() {
+    let mut engine = engine();
+    let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
+    let built = engine.written().built();
+    let spans = read_spans(&*built, parse.read).expect("the read's spans");
+    assert!(spans.first().is_some_and(|span| span.contains(&parse.read)), "{spans:?} {:?}", parse.read);
+    assert!(read_entry_starts(&*built, parse.read).expect("the read's starts").is_some_and(|starts| !starts.is_empty()), "the read keeps its comment's start");
+}
+
+#[test]
+fn two_reads_of_one_text_are_two_reads_and_one_outlives_the_others_release() {
+    use sittir_core::arena::count::Held;
+    let mut engine = engine();
+    let source = "fn f() {\n    // c\n    g(1);\n}\n";
+    let (one, two) = (engine.parse_records::<AnyNode>(source).expect("a parse"), engine.parse_records::<AnyNode>(source).expect("a parse"));
+    assert_ne!(one.read, two.read);
+    let (first, second) = (one.root.expect("a root"), two.root.expect("a root"));
+    let (kept, starts) = {
+        let built = engine.written().built();
+        (read_spans(&*built, two.read).expect("its spans"), read_entry_starts(&*built, two.read).expect("its starts").map(<[u32]>::to_vec))
+    };
+    engine.written().release(Held::Record(first), true).expect("the first root's release");
+    let built = engine.written().built();
+    assert!(records(&engine, second).iter().all(|&at| RunNodes::read_of(&*built, at) == Ok(two.read)), "the second read's records name the second read");
+    assert_eq!(read_spans(&*built, two.read), Ok(kept));
+    assert_eq!(read_entry_starts(&*built, two.read).expect("its starts").map(<[u32]>::to_vec), starts);
+}
+
+#[test]
+fn releasing_a_read_releases_its_source_entry_through_its_read_side_record() {
+    use sittir_core::arena::count::Held;
+    let mut engine = engine();
+    let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
+    {
+        let built = engine.written().built();
+        assert!(built.chunk(parse.read.chunk()).is_some(), "the read side record's chunk is live with the read");
+        assert!(built.string_chunk(parse.source.chunk()).is_some(), "the entry's chunk is live with the read");
+    }
+    engine.written().release(Held::Record(parse.root.expect("a root")), true).expect("the root's release");
+    let built = engine.written().built();
+    assert!(built.chunk(parse.read.chunk()).is_none(), "the read side record's chunk is freed with the read's records");
+    assert!(built.string_chunk(parse.source.chunk()).is_none(), "the entry's chunk is freed once the read side record gives back its count");
 }

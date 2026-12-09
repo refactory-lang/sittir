@@ -34,6 +34,8 @@ pub mod field {
     pub const SIDES_WORDS: u32 = 5;
     pub const SOURCE: u32 = super::mask::SOURCE;
     pub const SOURCE_WORDS: u32 = 1;
+    pub const READ: u32 = super::mask::READ;
+    pub const READ_WORDS: u32 = 1;
     pub const CHANGED_LEADING: u32 = super::mask::CHANGED_LEADING;
     pub const CHANGED_TRAILING: u32 = super::mask::CHANGED_TRAILING;
     pub const DELIMITER: u32 = super::mask::DELIMITER;
@@ -80,6 +82,7 @@ pub(crate) mod mask {
     pub const RUN: u32 = 1 << 14;
     pub const SPANS: u32 = 1 << 15;
     pub const STARTS: u32 = 1 << 16;
+    pub const READ: u32 = 1 << 17;
     pub const HELD_BY_ERROR: u32 = 1 << 18;
     pub const LEADING: u32 = 1 << 19;
     pub const TRAILING: u32 = 1 << 20;
@@ -87,10 +90,12 @@ pub(crate) mod mask {
     pub const SITES: u32 = 1 << 22;
     pub const NEXT: u32 = 1 << 23;
     pub const REPLACED: u32 = 1 << 24;
+    pub const SPANS_AND_STARTS: u32 = 1 << 25;
+    pub const TEXT_REFS: u32 = 1 << 26;
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    pub const ALL: u32 = (1 << 25) - 1;
+    pub const ALL: u32 = (1 << 27) - 1;
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -701,22 +706,28 @@ impl Replaced {
 /// What reading the record's side record, its source's entry and the
 /// read's side record refuses.
 pub fn replaced_list(arena: &dyn ArenaRead, holder: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
-    SideFacts::source_at(arena, super::borrowed::side_of(arena, holder)?)?.map_or(Ok(None), |source| replaced_list_of_source(arena, Address(source)))
+    SideFacts::read_at(arena, super::borrowed::side_of(arena, holder)?)?.map_or(Ok(None), |read| replaced_list_of_read(arena, read))
 }
 
-/// `replaced_list` of the read whose source's entry is at `source`.
+/// `replaced_list` of the read whose own side record is at `read`.
 ///
 /// # Errors
 ///
-/// What reading the source's entry and the read's side record refuses.
-pub fn replaced_list_of_source(arena: &dyn ArenaRead, source: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
-    let Some(read) = super::source::Source::source_side_of(arena, source)? else { return Ok(None) };
+/// What reading the read's side record refuses.
+pub fn replaced_list_of_read(arena: &dyn ArenaRead, read: Address) -> Result<Option<(Address, CellWord)>, ArenaError> {
     if arena.word(read)? & mask::REPLACED == 0 {
         return Ok(None);
     }
     let list = arena.word(read.offset(1).ok_or(malformed("read side record", read.0))?)?;
     Ok(Some((read, CellWord(list))))
 }
+
+/// The mask of a read's own side record (`SideRecord::of_read`).
+const READ_SIDE_MASK: u32 = mask::REPLACED | mask::SOURCE | mask::SPANS_AND_STARTS;
+
+/// The words of a read's own side record: its mask, its list of replaced
+/// ranges, its source's entry and the side record of its spans and starts.
+const READ_SIDE_WORDS: u32 = 4;
 
 /// What a side record holds.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -741,8 +752,10 @@ pub struct SideRecord {
     pub held_by_error: bool,
     /// A parsed node's navigation facts.
     pub node: Option<NodeFacts>,
-    /// The string chunk a parsed node's source is, which its bytes index.
+    /// A read's own side record: the address of its source's entry.
     pub source: Option<u32>,
+    /// A parsed node's read: the address of the read's own side record.
+    pub read: Option<Address>,
     /// The levels a parsed node's subtree opens net of those it closes.
     pub depth: i32,
     /// A parsed node's children, in document order.
@@ -767,6 +780,13 @@ pub struct SideRecord {
     /// a write replaces one. Every read writes it, one word, first after
     /// the mask.
     pub replaced: Option<CellWord>,
+    /// A read's own side record: the side record holding the read's spans
+    /// and starts, which the read's end writes; none until then
+    /// (`SideRecord::fill_spans_and_starts`).
+    pub spans_and_starts: Option<Address>,
+    /// The side record of a read's spans and starts: the `TextRef` chunks the
+    /// read wrote into, each of which it holds one count of.
+    pub text_refs: Vec<u32>,
 }
 
 /// The words of one slot entry: word, before, after, separator and the two
@@ -927,6 +947,10 @@ impl SideRecord {
             flags |= mask::SOURCE;
             words(&[source]);
         }
+        if let Some(read) = self.read {
+            flags |= mask::READ;
+            words(&[read.0]);
+        }
         if self.changed.leading {
             flags |= mask::CHANGED_LEADING;
         }
@@ -997,6 +1021,15 @@ impl SideRecord {
             words(&[u32::try_from(starts.len()).map_err(|_| ArenaError::Full)?]);
             words(starts);
         }
+        if let Some(at) = self.spans_and_starts {
+            flags |= mask::SPANS_AND_STARTS;
+            words(&[at.0]);
+        }
+        if !self.text_refs.is_empty() {
+            flags |= mask::TEXT_REFS;
+            words(&[u32::try_from(self.text_refs.len()).map_err(|_| ArenaError::Full)?]);
+            words(&self.text_refs);
+        }
         Ok(flags)
     }
 
@@ -1045,6 +1078,40 @@ impl SideRecord {
         Self::read_parts(arena, at, false, false)?.1.starts.map(|starts| starts.starts(arena)).transpose()
     }
 
+    /// A read's own side record as the read opens: its source's entry
+    /// `source`, its empty list of replaced ranges, and the word its end
+    /// fills with the side record of its spans and starts.
+    #[must_use]
+    pub fn of_read(source: Address) -> SideRecord {
+        SideRecord { replaced: Some(CellWord(0)), source: Some(source.0), spans_and_starts: Some(Address::NONE), ..SideRecord::default() }
+    }
+
+    /// Fills the read's own side record at `read` (`SideRecord::of_read`)
+    /// with the side record of its spans and starts at `at`.
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Malformed` for a side record `of_read` did not write,
+    /// and what reaching its words refuses.
+    pub fn fill_spans_and_starts(arena: &mut dyn RecordSpace, read: Address, at: Address) -> Result<(), ArenaError> {
+        let words = arena.words_mut(read, READ_SIDE_WORDS)?;
+        if words[0] != READ_SIDE_MASK || words[READ_SIDE_WORDS as usize - 1] != Address::NONE.0 {
+            return Err(malformed("read side record", words[0]));
+        }
+        words[READ_SIDE_WORDS as usize - 1] = at.0;
+        Ok(())
+    }
+
+    /// The side record of the spans and starts of the read whose own side
+    /// record is at `read`; `Address::NONE` before the read's end.
+    ///
+    /// # Errors
+    ///
+    /// What reading the read's side record refuses.
+    pub(super) fn spans_and_starts_of(arena: &dyn ArenaRead, read: Address) -> Result<Address, ArenaError> {
+        Ok(Self::read_parts(arena, read, false, false)?.0.spans_and_starts.unwrap_or(Address::NONE))
+    }
+
     fn read_parts(arena: &dyn ArenaRead, at: Address, slots: bool, entries: bool) -> Result<(SideRecord, ListsAt), ArenaError> {
         let mut record = SideRecord::default();
         let found = record.read_into(arena, at, slots, entries)?;
@@ -1090,6 +1157,7 @@ impl SideRecord {
                     record.sides = Some(Sides { tree: TreeId(tree), index: NodeIndex(index), end: NodeIndex(end), span: Span { start, end: stop } });
                 }
                 Field::Source(source) => record.source = Some(source),
+                Field::Read(read) => record.read = Some(read_address(read)?),
                 Field::Delimiter(word) => record.delimiter = Some(read_delimiter(word)?),
                 Field::SeparatorKind(kind) => record.separator_kind = Some(read_kind(kind)?),
                 Field::Flanks(word) => record.flanks = crate::layout_kinds::Flanks::of_word(word).filter(|flanks| !flanks.is_none()).ok_or(malformed("side record flanks", word))?,
@@ -1120,6 +1188,8 @@ impl SideRecord {
                 }
                 Field::Spans(spans) => found.spans = Some(spans),
                 Field::Starts(starts) => found.starts = Some(starts),
+                Field::SpansAndStarts(at) => record.spans_and_starts = Some(Address(at)),
+                Field::TextRefs(chunks) => record.text_refs = chunks.to_vec(),
             }
             Ok(())
         })?;
@@ -1136,6 +1206,7 @@ impl SideRecord {
 pub(super) struct SideFacts {
     pub at: Option<Row>,
     pub source: Option<u32>,
+    pub read: Option<Address>,
     pub delimiter: Option<Delimiter>,
     pub parent: Option<Address>,
     pub node: Option<NodeFacts>,
@@ -1167,6 +1238,17 @@ impl SideFacts {
     /// words refuses.
     pub(super) fn source_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<u32>, ArenaError> {
         Ok(Self::fixed_field(arena, at, mask::SOURCE)?.map(|[source]| source))
+    }
+
+    /// The read the side record at `at` names, read from its word alone;
+    /// none when it names none.
+    ///
+    /// # Errors
+    ///
+    /// What `SideFacts::read` refuses of its mask and its read, and what
+    /// reading its words refuses.
+    pub(super) fn read_at(arena: &dyn ArenaRead, at: Address) -> Result<Option<Address>, ArenaError> {
+        Self::fixed_field(arena, at, mask::READ)?.map(|[read]| read_address(read)).transpose()
     }
 
     /// The row of the side record at `at`, read from its words alone; none
@@ -1250,6 +1332,7 @@ impl SideFacts {
             match field {
                 Field::At(words) => facts.at = Some(read_row(words)?),
                 Field::Source(source) => facts.source = Some(source),
+                Field::Read(read) => facts.read = Some(read_address(read)?),
                 Field::Delimiter(word) => facts.delimiter = Some(read_delimiter(word)?),
                 Field::Parent(word) => facts.parent = Some(read_parent(word)?),
                 Field::Node(word, alias) => facts.node = Some(read_node(word, alias)?),
@@ -1312,13 +1395,14 @@ fn read_mask(fields: &mut Fields<'_>) -> Result<u32, ArenaError> {
 
 /// The fields before a side record's slots, each of a fixed number of
 /// words, in the order it holds them: each one's mask bit and its words.
-const FIXED: [(u32, u32); 9] = [
+const FIXED: [(u32, u32); 10] = [
     (mask::REPLACED, 1),
     (mask::AT, field::AT_WORDS),
     (mask::EDGES, field::EDGES_WORDS),
     (mask::SPAN, field::SPAN_WORDS),
     (mask::SIDES, field::SIDES_WORDS),
     (mask::SOURCE, 1),
+    (mask::READ, 1),
     (mask::DELIMITER, 1),
     (mask::SEPARATOR_KIND, 1),
     (mask::FLANKS, 1),
@@ -1333,6 +1417,7 @@ enum Field<'a> {
     Span([u32; field::SPAN_WORDS as usize]),
     Sides([u32; field::SIDES_WORDS as usize]),
     Source(u32),
+    Read(u32),
     Delimiter(u32),
     SeparatorKind(u32),
     Flanks(u32),
@@ -1343,6 +1428,8 @@ enum Field<'a> {
     Run(RunAt),
     Spans(SpansAt),
     Starts(StartsAt),
+    SpansAndStarts(u32),
+    TextRefs(&'a [u32]),
 }
 
 /// Hands `visit` each field the mask `flags` names, in the order the side
@@ -1368,6 +1455,10 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
     if has(mask::SOURCE) {
         let [source] = fields.array()?;
         visit(Field::Source(source))?;
+    }
+    if has(mask::READ) {
+        let [read] = fields.array()?;
+        visit(Field::Read(read))?;
     }
     if has(mask::DELIMITER) {
         let [delimiter] = fields.array()?;
@@ -1425,6 +1516,17 @@ fn each_field<'a>(fields: &mut Fields<'a>, at: Address, flags: u32, mut visit: i
         fields.take(len)?;
         visit(Field::Starts(StartsAt { record: at, start, end: fields.offset }))?;
     }
+    if has(mask::SPANS_AND_STARTS) {
+        let [written] = fields.array()?;
+        visit(Field::SpansAndStarts(written))?;
+    }
+    if has(mask::TEXT_REFS) {
+        let [len] = fields.array()?;
+        if len == 0 {
+            return Err(malformed("side record TextRef chunks", len));
+        }
+        visit(Field::TextRefs(fields.take(len)?))?;
+    }
     Ok(())
 }
 
@@ -1433,6 +1535,13 @@ fn read_row([kind, start, end]: [u32; field::AT_WORDS as usize]) -> Result<Row, 
         return Err(malformed("side record span end", end));
     }
     Ok(Row { kind: read_kind(kind)?, span: Span { start, end } })
+}
+
+fn read_address(word: u32) -> Result<Address, ArenaError> {
+    if word == Address::NONE.0 {
+        return Err(malformed("side record read", word));
+    }
+    Ok(Address(word))
 }
 
 fn read_parent(word: u32) -> Result<Address, ArenaError> {
@@ -1511,27 +1620,38 @@ impl StartsAt {
     }
 }
 
-/// The entry starts of the read whose source's entry is at `source`: the
-/// read's own side record holds them (`Source::source_side_of`,
-/// `SideRecord::starts`); none for a read that kept none.
+/// The entry of the source the read whose own side record is at `read` was
+/// read from.
 ///
 /// # Errors
 ///
-/// What reading the source's entry and that side record refuses.
-pub fn read_entry_starts(arena: &dyn ArenaRead, source: Address) -> Result<Option<&[u32]>, ArenaError> {
-    super::source::Source::source_side_of(arena, source)?.map_or(Ok(None), |read| SideRecord::starts_at(arena, read))
+/// What reading the read's side record refuses, and `ArenaError::Malformed`
+/// for a side record that names no source.
+pub fn read_source(arena: &dyn ArenaRead, read: Address) -> Result<Address, ArenaError> {
+    SideFacts::source_at(arena, read)?.map(Address).ok_or(malformed("read side record source", read.0))
 }
 
-/// The spans of the read whose source's entry is at `source`: the
-/// addresses the read's records lie in, which the read's own side record
-/// holds (`Source::source_side_of`, `SideRecord::spans`); none for a read
-/// that names no side record.
+/// The entry starts of the read whose own side record is at `read`: the
+/// side record of its spans and starts holds them
+/// (`SideRecord::spans_and_starts`, `SideRecord::starts`); none for a read
+/// that kept none.
 ///
 /// # Errors
 ///
-/// What reading the source's entry and that side record refuses.
-pub fn read_spans(arena: &dyn ArenaRead, source: Address) -> Result<Vec<std::ops::Range<Address>>, ArenaError> {
-    super::source::Source::source_side_of(arena, source)?.map_or(Ok(Vec::new()), |read| SideRecord::spans_at(arena, read))
+/// What reading the read's side records refuses.
+pub fn read_entry_starts(arena: &dyn ArenaRead, read: Address) -> Result<Option<&[u32]>, ArenaError> {
+    SideRecord::starts_at(arena, SideRecord::spans_and_starts_of(arena, read)?)
+}
+
+/// The spans of the read whose own side record is at `read`: the addresses
+/// the read's records lie in, which the side record of its spans and starts
+/// holds (`SideRecord::spans_and_starts`, `SideRecord::spans`).
+///
+/// # Errors
+///
+/// What reading the read's side records refuses.
+pub fn read_spans(arena: &dyn ArenaRead, read: Address) -> Result<Vec<std::ops::Range<Address>>, ArenaError> {
+    SideRecord::spans_at(arena, SideRecord::spans_and_starts_of(arena, read)?)
 }
 
 thread_local! {
@@ -1650,6 +1770,7 @@ mod tests {
             held_by_error: true,
             node: Some(NodeFacts { kind: KindId(39), field: Some(FieldId(9)), alias: Some(KindId(40)), named: true, extra: false, missing: false, holds_error: true, abuts_next: false }),
             source: Some(3),
+            read: Some(Address(55)),
             depth: -2,
             run: vec![
                 RunEntry::Row { facts: plain(5), span: Span { start: 3, end: 4 }, inner: 0 },
@@ -1662,6 +1783,8 @@ mod tests {
             starts: Some(vec![0, 4, 11]),
             rows: RowFields::default(),
             replaced: Some(CellWord(0)),
+            spans_and_starts: Some(Address(66)),
+            text_refs: vec![4, 9],
         }
     }
 
@@ -1673,6 +1796,22 @@ mod tests {
         assert_eq!(SideRecord::read(&arena, at), Ok(SideRecord { spans: Vec::new(), starts: None, ..record.clone() }), "a read leaves the spans and the starts where they lie");
         assert_eq!(SideRecord::spans_at(&arena, at), Ok(record.spans));
         assert_eq!(SideRecord::starts_at(&arena, at), Ok(record.starts.as_deref()));
+    }
+
+    #[test]
+    fn a_read_s_own_side_record_takes_its_spans_and_starts_once_at_its_end() {
+        let mut arena = Arena::new();
+        let read = SideRecord::of_read(Address(12)).write_in(&mut arena).expect("written");
+        assert_eq!(SideRecord::spans_and_starts_of(&arena, read), Ok(Address::NONE));
+        assert_eq!((read_spans(&arena, read), read_entry_starts(&arena, read)), (Ok(Vec::new()), Ok(None)), "none before the read's end");
+        let written = SideRecord { spans: vec![Address(4)..Address(9)], starts: Some(vec![3]), ..SideRecord::default() }.write_in(&mut arena).expect("written");
+        SideRecord::fill_spans_and_starts(&mut arena, read, written).expect("filled");
+        assert_eq!(read_spans(&arena, read), Ok(vec![Address(4)..Address(9)]));
+        assert_eq!(read_entry_starts(&arena, read), Ok(Some(&[3][..])));
+        assert_eq!(read_source(&arena, read), Ok(Address(12)));
+        assert!(SideRecord::fill_spans_and_starts(&mut arena, read, written).is_err(), "a read's end fills it once");
+        let other = SideRecord { source: Some(12), ..SideRecord::default() }.write_in(&mut arena).expect("written");
+        assert!(SideRecord::fill_spans_and_starts(&mut arena, other, written).is_err(), "only a read's own side record takes them");
     }
 
     #[test]
@@ -1753,7 +1892,7 @@ mod tests {
     }
 
     fn facts_of(record: &SideRecord, run: Option<RunAt>) -> SideFacts {
-        SideFacts { at: record.at, source: record.source, delimiter: record.delimiter, parent: record.parent, node: record.node, held_by_error: record.held_by_error, depth: record.depth, run }
+        SideFacts { at: record.at, source: record.source, read: record.read, delimiter: record.delimiter, parent: record.parent, node: record.node, held_by_error: record.held_by_error, depth: record.depth, run }
     }
 
     #[test]
@@ -1769,6 +1908,7 @@ mod tests {
             record.span.expect("a span").start.row,
             record.sides.expect("sides").tree.0,
             record.source.expect("a source"),
+            record.read.expect("a read").0,
             u32::from(record.delimiter.expect("a delimiter").0),
             u32::from(record.separator_kind.expect("a separator").0),
             record.flanks.word(),
@@ -1790,6 +1930,7 @@ mod tests {
         assert_eq!(SideFacts::read(&arena, over), Ok(facts_of(&whole, run)), "a side record of rows reads as the side record under it");
         for at in [under, over] {
             assert_eq!(SideFacts::source_at(&arena, at), Ok(whole.source));
+            assert_eq!(SideFacts::read_at(&arena, at), Ok(whole.read));
             assert_eq!(SideFacts::row_at(&arena, at), Ok(whole.at));
         }
         let bare = SideRecord { source: Some(9), depth: 4, ..SideRecord::default() }.write(&mut |words| arena.push(words)).expect("room");
@@ -1797,7 +1938,7 @@ mod tests {
         let alone = arena.push(&RowFields { trailing: Some(CellWord(0)), ..RowFields::default() }.words().expect("its words")).expect("room");
         assert_eq!(SideFacts::read(&arena, alone), Ok(SideFacts::default()), "a side record of rows naming none holds no facts");
         assert_eq!(SideFacts::read(&arena, Address::NONE), Ok(SideFacts::default()));
-        for words in [vec![mask::NODE, packed::RECORD], vec![mask::AT, 4, 8, 3], vec![mask::PARENT, 0], vec![mask::DEPTH, 0], vec![mask::LEADING | mask::SOURCE, 0, 3], vec![mask::NEXT, 0], vec![1 << 31]] {
+        for words in [vec![mask::NODE, packed::RECORD], vec![mask::AT, 4, 8, 3], vec![mask::PARENT, 0], vec![mask::DEPTH, 0], vec![mask::LEADING | mask::SOURCE, 0, 3], vec![mask::NEXT, 0], vec![mask::READ, 0], vec![1 << 31]] {
             let at = arena.push(&words).expect("room");
             assert!(matches!(SideFacts::read(&arena, at), Err(ArenaError::Malformed { .. })), "{words:?}");
             assert_eq!(SideFacts::read(&arena, at).is_err(), SideRecord::read_facts(&arena, at).is_err(), "{words:?}: both reads refuse it");
@@ -1835,11 +1976,14 @@ mod tests {
             SideRecord { node: whole.node, ..SideRecord::default() },
             SideRecord { node: Some(plain(0)), ..SideRecord::default() },
             SideRecord { source: whole.source, ..SideRecord::default() },
+            SideRecord { read: whole.read, ..SideRecord::default() },
             SideRecord { depth: 3, ..SideRecord::default() },
             SideRecord { run: whole.run, ..SideRecord::default() },
             SideRecord { spans: whole.spans, ..SideRecord::default() },
             SideRecord { starts: whole.starts, ..SideRecord::default() },
             SideRecord { starts: Some(Vec::new()), ..SideRecord::default() },
+            SideRecord { spans_and_starts: whole.spans_and_starts, ..SideRecord::default() },
+            SideRecord::of_read(Address(12)),
         ];
         let mut arena = Arena::new();
         for record in alone {
@@ -1880,8 +2024,8 @@ mod tests {
             ..SideRecord::default()
         };
         let row = every.at;
-        let read = SideRecord { at: row, sides: every.sides, source: Some(3), delimiter: Some(Delimiter::TRAILING), ..SideRecord::default() };
-        for (n, record) in [every, SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() }, SideRecord { at: row, ..SideRecord::default() }, read].into_iter().enumerate() {
+        let parsed = SideRecord { at: row, sides: every.sides, read: Some(Address::new(3, 9).expect("an address")), delimiter: Some(Delimiter::TRAILING), ..SideRecord::default() };
+        for (n, record) in [every, SideRecord { delimiter: Some(Delimiter::NONE), ..SideRecord::default() }, SideRecord { at: row, ..SideRecord::default() }, parsed, SideRecord::of_read(Address(3))].into_iter().enumerate() {
             let mut arena = Arena::new();
             let at = record.write(&mut |words| arena.push(words)).expect("room");
             let expected = words_of(n);

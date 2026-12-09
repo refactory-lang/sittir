@@ -379,16 +379,18 @@ The representation is settled. It is an approved architectural decision, not a c
 - There are no dedicated source chunks, no source-group directories and no text references relative to a holder.
 - Whole strings and substrings resolve by one mechanism, which isn't split into parsed and built: either storage can reference either form.
 - Reuse across sources transfers or shares the TextRef and retains its backing string. It copies no bytes and keeps no originating holder alive just to resolve text.
+- Retention is per chunk (the user's review, 2026-12-08: "Clarify chunk-level retention"). A live TextRef chunk keeps every string chunk its TextRefs name, a released read's source included. What it keeps is string chunks, never a holder.
 
 **Structure.**
 
 - Cells stay one word wherever possible.
 - Grammatical identity, occurrence identity, placement, trivia and replacement ranges stay separate from text resolution.
 - Link records go wherever a TextRef is sufficient. A link stays only where identity or occurrence semantics need it.
+  - `$equals` between a placed leaf and the read's node it came from is not such a need (the user, 2026-12-08: "i'm not worried about equals.. if the semantics change, that's fine"). A placement that keeps a link only so that `$equals` holds names the TextRef instead. Occurrence still decides: a leaf whose sides (trivia) or changed edges the placement keeps holds them where the placement needs them.
 - Redundant navigation rows go, and parsed and built record layouts, offsets, codecs and traversal converge (Phases 4 and 5).
 - A composite's source span uses the same text-reference form without repeating its kind. Brainstorm's call: the slice form with the blank kind, since the record's header holds the kind.
 - Source-as-template rendering, immutable original source coordinates and replacement ranges are kept. Ancestor edited flags are not reintroduced.
-- The first `$text()` of a slice of 13 or more characters copies it (Q2, 2026-12-07) still holds.
+- The first `$text()` of a slice of 13 or more characters always copies it (Q2, 2026-12-07, without its fallback: the user, 2026-12-08, "Drop the fallback"), so a kept text holds about its own bytes. A first-text row above the object storage's is a material regression the implementation fixes; the first ask never goes back to returning the slice.
 
 **Implementation.** Phases 3 to 6 implement this representation directly. Each change runs the normal correctness, ownership, rendering and parity tests. The integrated implementation is measured with the established local benchmark workflow (the paired runner, on ARM64), not each representation decision on its own. A material regression is fixed in the implementation, and doesn't reopen the representation.
 

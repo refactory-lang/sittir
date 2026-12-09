@@ -1,3 +1,4 @@
+import { asciiJson } from '../../util/generated-source.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import {
@@ -97,7 +98,7 @@ export function spelledFormsClash(forms: readonly SpelledTriviaForm[]): string |
 			for (const open of a.opens) {
 				const other = b.opens.find((text) => open === '' || text === '' || open.startsWith(text) || text.startsWith(open));
 				if (other !== undefined) {
-					return `'${a.kind}' (${JSON.stringify(open)}) and '${b.kind}' (${JSON.stringify(other)}) are not told apart by how they open`;
+					return `'${a.kind}' (${asciiJson(open)}) and '${b.kind}' (${asciiJson(other)}) are not told apart by how they open`;
 				}
 			}
 		}

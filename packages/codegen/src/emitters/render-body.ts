@@ -1,3 +1,4 @@
+import { rustStringLiteral } from '../util/string-literal.ts';
 import { NO_KINDS, SEPARATING_KINDS, TIGHT_KINDS, breakingKindsOfText, layoutKindsOfText } from '../compiler/model/layout-kinds.ts';
 import { isDepthText, DEDENT_TEXT, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
 import type { JoinArm } from '../compiler/model/join-seams/index.ts';
@@ -606,20 +607,6 @@ export function duplicateSlots(body: Body): string[] {
 	return [...slotMultiplicity(body)].filter(([, count]) => count > 1).map(([name]) => name);
 }
 
-export function rustStringLiteral(value: string): string {
-	let out = '"';
-	for (const ch of value) {
-		const code = ch.codePointAt(0)!;
-		if (ch === '"' || ch === '\\') out += `\\${ch}`;
-		else if (ch === '\n') out += '\\n';
-		else if (ch === '\t') out += '\\t';
-		else if (ch === '\r') out += '\\r';
-		else if (code < 0x20 || code === 0x7f || code >= 0xfdd0) out += `\\u{${code.toString(16).toUpperCase()}}`;
-		else out += ch;
-	}
-	return out + '"';
-}
-
 export type ViewKind = 'single' | 'optional' | 'list' | 'text';
 
 export interface Flanks {
@@ -852,7 +839,7 @@ function printStatements(
 				const render =
 					unit === undefined
 						? `${field}.render(w)?;`
-						: `::sittir_core::layout::BodyLayout::render_unit(node.layout(), ${JSON.stringify(unit)}, ::sittir_core::types::ItemIndex(0), w, |w| ${field}.render(w))?;`;
+						: `::sittir_core::layout::BodyLayout::render_unit(node.layout(), ${rustStringLiteral(unit)}, ::sittir_core::types::ItemIndex(0), w, |w| ${field}.render(w))?;`;
 				const join = node.join === undefined ? [] : [printer.optional?.(node.name) === true ? `if ${field}.is_present() { w.join_arm(${joinArmConst(node.join)}); }` : `w.join_arm(${joinArmConst(node.join)});`];
 				lines.push(...[...join, ...armSeamLines(field, arms, 'before'), render, ...armSeamLines(field, arms, 'after')].map((line) => `${pad}${line}`));
 				break;

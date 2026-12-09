@@ -426,6 +426,12 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// for a backer over records, whose nodes are named by their ids.
     fn handle_tree(&self) -> Option<TreeId>;
 
+    /// Whether `other` is over the same source as this backer: the same
+    /// tree, or the same read of one arena (`SourceTable::same_source`). Two
+    /// reads of one text are two sources, and two backers of one source are
+    /// one, whatever objects they are.
+    fn same_source_as(&self, other: &Self) -> bool;
+
     /// The engine's options when the source was read.
     fn options(&self) -> &ResolvedOptions;
 
@@ -496,10 +502,11 @@ pub trait Backing<G: EngineGrammar>: Sized {
     #[cfg(feature = "arena")]
     fn reads(&self) -> Option<&dyn crate::arena::ArenaRead>;
 
-    /// The entry of the source this backer's records were read from, in the
-    /// arena `reads` answers; none for a backer over no records.
+    /// The read's own side record of the read this backer's records were
+    /// left by, in the arena `reads` answers: the read's identity. None for
+    /// a backer over no records.
     #[cfg(feature = "arena")]
-    fn source_entry(&self) -> Option<crate::arena::Address>;
+    fn read_side(&self) -> Option<crate::arena::Address>;
 
     /// Where the engine's store keeps the written sides of the node at
     /// `index`; none for a backer that keeps its written sides itself.
@@ -1040,6 +1047,10 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
         Some(self.tree_id)
     }
 
+    fn same_source_as(&self, other: &Self) -> bool {
+        self.tree_id == other.tree_id
+    }
+
     fn options(&self) -> &ResolvedOptions {
         &self.options
     }
@@ -1109,7 +1120,7 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
     }
 
     #[cfg(feature = "arena")]
-    fn source_entry(&self) -> Option<crate::arena::Address> {
+    fn read_side(&self) -> Option<crate::arena::Address> {
         None
     }
 
@@ -1186,9 +1197,10 @@ pub struct Records<'a, G: EngineGrammar> {
     /// The source's entry starts, read on the call's first frame
     /// (`Backing::entry_starts`); none where they could not be read.
     entry_starts: PerCall<std::cell::OnceCell<Option<std::borrow::Cow<'a, [u32]>>>>,
-    /// The entry of the source the records were read from, which names its
-    /// read's entry starts.
-    source: crate::arena::Address,
+    /// The read's own side record, which names the read's source, its entry
+    /// starts and its list of replaced ranges, and which each of its records
+    /// names.
+    read: crate::arena::Address,
     text: &'a str,
     breaks_lf: bool,
     caches: ReadCaches,
@@ -1207,7 +1219,7 @@ pub struct Records<'a, G: EngineGrammar> {
 #[cfg(feature = "arena")]
 impl<'a, G: EngineGrammar> Records<'a, G> {
     fn read_starts(&self) -> Option<std::borrow::Cow<'a, [u32]>> {
-        let stored = crate::arena::read_entry_starts(self.built, self.source).ok()??;
+        let stored = crate::arena::read_entry_starts(self.built, self.read).ok()??;
         let written = self.written_sites()?;
         if written.is_empty() {
             return Some(std::borrow::Cow::Borrowed(stored));
@@ -1269,6 +1281,10 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         None
     }
 
+    fn same_source_as(&self, other: &Self) -> bool {
+        std::ptr::addr_eq(self.built, other.built) && self.read == other.read
+    }
+
     fn options(&self) -> &ResolvedOptions {
         self.options
     }
@@ -1278,7 +1294,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn replaced_list(&self) -> crate::arena::CellWord {
-        *self.replaced.get_or_init(|| self.store.list_of_source(self.source, self.built).unwrap_or(crate::arena::CellWord(0)))
+        *self.replaced.get_or_init(|| self.store.list_of_read(self.read, self.built).unwrap_or(crate::arena::CellWord(0)))
     }
 
     fn work(&self) -> &crate::layout::LayoutWorkCounter {
@@ -1349,7 +1365,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn holds(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        matches!(at, crate::slot::NodeIdOrCoordinate::NodeId { id, .. } if crate::arena::RunNodes::source_of(self.built, crate::arena::Address(id.address())).is_ok_and(|source| source == self.source))
+        matches!(at, crate::slot::NodeIdOrCoordinate::NodeId { id, .. } if crate::arena::RunNodes::read_of(self.built, crate::arena::Address(id.address())).is_ok_and(|read| read == self.read))
     }
 
     fn is_source_root(&self, nodes: &mut Navigation<'_>, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -1373,8 +1389,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
         Some(self.built)
     }
 
-    fn source_entry(&self) -> Option<crate::arena::Address> {
-        Some(self.source)
+    fn read_side(&self) -> Option<crate::arena::Address> {
+        Some(self.read)
     }
 
     fn place(&self, index: NodeIndex) -> Option<crate::trivia_store::Place> {
@@ -1474,19 +1490,19 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// `ArenaError::Malformed` for a record that names no source and for a
     /// record an `ERROR` holds.
     pub fn over(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
-        let records = Self::of_source(engine, built, crate::arena::RunNodes::source_of(built, record)?)?;
+        let records = Self::of_read(engine, built, crate::arena::RunNodes::read_of(built, record)?)?;
         crate::arena::RunNodes::holding(built, records.text, record, &records.table, records.shape)?;
         Ok(records)
     }
 
-    /// The records a read left in `built` of the source whose entry is at
-    /// `source`, as one call reads them through `engine`, no node named yet.
+    /// The records the read whose own side record is at `read` left in
+    /// `built`, as one call reads them through `engine`, no node named yet.
     ///
     /// # Errors
     ///
-    /// What reading the source's entry refuses.
-    pub fn of_source(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, source: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
-        let crate::arena::source::Source { text, breaks_lf } = crate::arena::source::Source::read(built, source)?;
+    /// What reading the read's side record and its source's entry refuses.
+    pub fn of_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
+        let crate::arena::source::Source { text, breaks_lf } = crate::arena::source::Source::read(built, crate::arena::read_source(built, read)?)?;
         Ok(Self {
             grammar: engine.grammar,
             built,
@@ -1494,7 +1510,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             shape: G::read_shape(),
             asked: PerCall::default(),
             entry_starts: PerCall::default(),
-            source,
+            read,
             text,
             breaks_lf,
             caches: ReadCaches::default(),
@@ -1523,14 +1539,14 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     ///
     /// # Errors
     ///
-    /// A name of another source, whose bytes this call's text does not hold,
+    /// A name of another read, whose nodes this call does not read,
     /// a name no record of the source holds a node of, and a child past its
     /// parent's last.
     pub fn address_index(&self, nodes: &mut Navigation<'_>, address: crate::query::NamedAddress) -> Result<NodeIndex, String> {
         use crate::query::NamedAddress;
         let index = |name: crate::types::NodeId| {
-            if crate::arena::RunNodes::source_of(self.built, crate::arena::Address(name.address())).map_err(|e| e.to_string())? != self.source {
-                return Err(format!("{name:?} names a node of another source than the one this call reads"));
+            if crate::arena::RunNodes::read_of(self.built, crate::arena::Address(name.address())).map_err(|e| e.to_string())? != self.read {
+                return Err(format!("{name:?} names a node of another read than the one this call reads"));
             }
             self.index_named(name).ok_or_else(|| format!("{name:?} names no node its source's records hold"))
         };
@@ -2186,12 +2202,12 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
 
     /// The index of the node this tree's read left `entry`'s record for,
     /// while that node renders as its source (`renders_as_source`). A record
-    /// another read left keeps its own source.
+    /// another read left, of the same text or not, keeps its own source.
     #[cfg(feature = "arena")]
     fn read_index(&mut self, entry: &TriviaEntry<G::Trivia>) -> Option<NodeIndex> {
         let TriviaEntry::Record(record) = entry else { return None };
         let tree = self.tree;
-        let ours = tree.reads().and_then(|arena| crate::arena::RunNodes::source_of(arena, record.record.at).ok()).is_some_and(|source| tree.source_entry() == Some(source));
+        let ours = tree.reads().and_then(|arena| crate::arena::RunNodes::read_of(arena, record.record.at).ok()).is_some_and(|read| tree.read_side() == Some(read));
         if !ours {
             return None;
         }
@@ -2217,7 +2233,7 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             return Some(SideEntry::Source { kind, span, entry: TriviaEntry::new(SlotValue::Node(G::Trivia::from_text(text))) });
         }
         let TriviaEntry::Record(mut record) = entry else { return None };
-        record.as_source = Some(crate::trivia::SourceEntry { span, source: self.tree.source_entry()?, edges: None });
+        record.as_source = Some(crate::trivia::SourceEntry { span, read: self.tree.read_side()?, edges: None });
         Some(SideEntry::Source { kind, span, entry: TriviaEntry::Record(record) })
     }
 
@@ -3148,9 +3164,13 @@ impl<G: EngineGrammar> Engine<G> {
         let mut built = self.written.built_mut();
         let entry = built.write_source(&crate::arena::source::Source { text: source, breaks_lf: !source.contains('\r') }).map_err(|refusal| refusal.to_string())?;
         let mut writer = crate::arena::ParsedWriter::new(&mut built);
+        let read = match writer.open_read(entry) {
+            Ok(read) => read,
+            Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
+        };
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
         let root = if root.is_error() {
-            let root = match crate::arena::hydrate_error(&mut tree.walk(), source, Some(entry), grammar.surface_kinds(), &mut writer) {
+            let root = match crate::arena::hydrate_error(&mut tree.walk(), source, Some(read), grammar.surface_kinds(), &mut writer) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -3159,7 +3179,7 @@ impl<G: EngineGrammar> Engine<G> {
         } else {
             let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
-            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(entry), grammar.surface_kinds(), &mut writer, &mut placed, &mut apart) {
+            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), &mut writer, &mut placed, &mut apart) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
@@ -3172,7 +3192,7 @@ impl<G: EngineGrammar> Engine<G> {
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         };
-        Ok(ParsedRecords { root, source: entry, errors })
+        Ok(ParsedRecords { root, source: entry, read, errors })
     }
 
     /// Parses `source` twice, as a tree and as the records a read of it
@@ -3213,13 +3233,15 @@ impl<G: EngineGrammar> Engine<G> {
 }
 
 /// What an arena parse leaves: the root's record, none for a root its
-/// reader writes none for, the source's entry, and the parse's `ERROR` and
+/// reader writes none for, the source's entry, the read's own side record,
+/// which every record of the read names, and the parse's `ERROR` and
 /// `MISSING` regions.
 #[cfg(feature = "arena")]
 #[derive(Debug)]
 pub struct ParsedRecords {
     pub root: Option<crate::arena::Address>,
     pub source: crate::arena::Address,
+    pub read: crate::arena::Address,
     pub errors: Vec<ErrorRegion>,
 }
 
@@ -3437,13 +3459,13 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
                 return self.made.get(place);
             }
         }
-        let source = crate::arena::RunNodes::source_of(self.built, crate::arena::Address(record)).ok()?;
-        let found = self.at.borrow().get(&source).copied();
+        let read = crate::arena::RunNodes::read_of(self.built, crate::arena::Address(record)).ok()?;
+        let found = self.at.borrow().get(&read).copied();
         let place = if let Some(place) = found {
             place
         } else {
-            let place = self.made.push(Records::of_source(self.engine, self.built, source).ok()?);
-            self.at.borrow_mut().insert(source, place);
+            let place = self.made.push(Records::of_read(self.engine, self.built, read).ok()?);
+            self.at.borrow_mut().insert(read, place);
             place
         };
         self.last.set(Some((record, place)));
@@ -3519,6 +3541,13 @@ impl<'t, G: EngineGrammar, B: Backing<G>> ReadSources<'t, G, B> {
 /// The sources as the render context's source table: what a node is named by
 /// finds its source, which owns the text its spans index into.
 impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
+    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        match (self.holding(one), self.holding(other)) {
+            (Some(one), Some(other)) => one.same_source_as(other),
+            _ => false,
+        }
+    }
+
     #[cfg(feature = "arena")]
     fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         self.trees.render_record_entry(record, held, options, self, w)

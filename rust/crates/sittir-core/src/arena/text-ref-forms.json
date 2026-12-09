@@ -1,0 +1,21 @@
+{
+	"whole": 65535,
+	"extended": 65534,
+	"forms": [
+		{ "name": "a whole string", "kind": 1, "entry": 65540, "words": [131071, 65540] },
+		{ "name": "a slice", "kind": 1, "entry": 65540, "offset": 450, "length": 12, "words": [65548, 65540, 450] },
+		{ "name": "captured text", "kind": 0, "entry": 65540, "offset": 22, "length": 95, "words": [95, 65540, 22] },
+		{ "name": "an ERROR slice", "kind": 65535, "entry": 65540, "offset": 0, "length": 12, "words": [4294901772, 65540, 0] },
+		{ "name": "an empty slice", "kind": 1, "entry": 65540, "offset": 7, "length": 0, "words": [65536, 65540, 7] },
+		{ "name": "the longest slice", "kind": 1, "entry": 65540, "offset": 0, "length": 65533, "words": [131069, 65540, 0] },
+		{ "name": "the shortest extended slice", "kind": 1, "entry": 65540, "offset": 0, "length": 65534, "words": [131070, 65540, 0, 65534] },
+		{ "name": "an extended slice at the length field's last value", "kind": 1, "entry": 65540, "offset": 3, "length": 65535, "words": [131070, 65540, 3, 65535] }
+	],
+	"refused": [
+		{ "name": "a whole string without its entry", "words": [131071] },
+		{ "name": "a slice without its offset", "words": [65548, 65540] },
+		{ "name": "an extended slice without its length", "words": [131070, 65540, 0] },
+		{ "name": "an extended slice a slice would hold", "words": [131070, 65540, 0, 12] },
+		{ "name": "a TextRef naming no entry", "words": [65548, 0, 450] }
+	]
+}
