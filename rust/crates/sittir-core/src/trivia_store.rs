@@ -507,15 +507,15 @@ impl<T> TriviaStore<T> {
         Ok(crate::arena::replaced_list(arena, holder)?.map_or(crate::arena::CellWord(0), |(_, list)| list))
     }
 
-    /// `list_of` the read whose source's entry is at `source`.
+    /// `list_of` the read whose own side record is at `read`.
     ///
     /// # Errors
     ///
-    /// What reading the source's entry and the read's side record refuses.
+    /// What reading the read's side record refuses.
     #[cfg(feature = "arena")]
-    pub fn list_of_source(&self, source: Address, arena: &dyn ArenaRead) -> Result<crate::arena::CellWord, ArenaError> {
+    pub fn list_of_read(&self, read: Address, arena: &dyn ArenaRead) -> Result<crate::arena::CellWord, ArenaError> {
         self.list_reads.fetch_add(1, Ordering::Relaxed);
-        Ok(crate::arena::replaced_list_of_source(arena, source)?.map_or(crate::arena::CellWord(0), |(_, list)| list))
+        Ok(crate::arena::replaced_list_of_read(arena, read)?.map_or(crate::arena::CellWord(0), |(_, list)| list))
     }
 
     /// `list_of` the record the node at `place` is kept in; the empty list

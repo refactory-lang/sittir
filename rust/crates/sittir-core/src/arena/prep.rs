@@ -61,8 +61,8 @@ pub struct RecordPrep<'r, T> {
     store: &'r TriviaStore<T>,
     bits: u32,
     /// The list of replaced ranges of the read last asked about, by its
-    /// source's entry (`RecordPrep::replaced`).
-    replaced: std::cell::Cell<Option<(u32, super::CellWord)>>,
+    /// own side record (`RecordPrep::replaced`).
+    replaced: std::cell::Cell<Option<(Address, super::CellWord)>>,
 }
 
 impl<'r, T> RecordPrep<'r, T> {
@@ -71,19 +71,19 @@ impl<'r, T> RecordPrep<'r, T> {
         Self { prepared, reads, built, sources, store, bits, replaced: std::cell::Cell::new(None) }
     }
 
-    /// The list of replaced ranges of the read whose source's entry is at
-    /// `source` (`TriviaStore::list_of_source`), read once a render for each
+    /// The list of replaced ranges of the read whose own side record is at
+    /// `read` (`TriviaStore::list_of_read`), read once a render for each
     /// read it prepares a record of; the empty list for a record of no
     /// read's.
-    fn replaced(&self, source: Option<u32>) -> Result<super::CellWord, ArenaError> {
-        let Some(source) = source else { return Ok(super::CellWord(0)) };
-        if let Some((read, list)) = self.replaced.get() {
-            if read == source {
+    fn replaced(&self, read: Option<Address>) -> Result<super::CellWord, ArenaError> {
+        let Some(read) = read else { return Ok(super::CellWord(0)) };
+        if let Some((known, list)) = self.replaced.get() {
+            if known == read {
                 return Ok(list);
             }
         }
-        let list = self.store.list_of_source(Address(source), self.built)?;
-        self.replaced.set(Some((source, list)));
+        let list = self.store.list_of_read(read, self.built)?;
+        self.replaced.set(Some((read, list)));
         Ok(list)
     }
 
@@ -252,7 +252,7 @@ impl RecordKey {
     /// rows when `place` is the record's.
     fn stored_sides<T: Clone + crate::trivia::FromTriviaText>(&self, prep: &RecordPrep<'_, T>, place: Place, side: &super::SideRecord) -> Result<Option<NodeTrivia<T>>, ArenaError> {
         match self.at {
-            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows, prep.replaced(side.source)?, prep.built),
+            Some(at) if place.as_record() == Some(at) => prep.store.sides_under(place, self.header, &side.rows, prep.replaced(side.read)?, prep.built),
             _ => prep.store.sides(place, prep.built),
         }
     }
@@ -332,8 +332,8 @@ fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> R
             let at = row.at(None);
             if prep.sources.renders_as_source(at) {
                 let span = at.span(prep.sources).ok_or(malformed("record source", record.record.at.0))?;
-                let source = super::RunNodes::source_of(view.arena(), record.record.at)?;
-                record.as_source = Some(crate::trivia::SourceEntry { span, source, edges: None });
+                let read = super::RunNodes::read_of(view.arena(), record.record.at)?;
+                record.as_source = Some(crate::trivia::SourceEntry { span, read, edges: None });
             }
         }
     }
@@ -403,7 +403,7 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         let units = |id: crate::types::NodeId| -> Result<Vec<UnitSides<T>>, ArenaError> {
             let key_of = |word: u32| (self.keys)(word).ok_or(malformed("slot word", word));
             let holder = Address(id.address());
-            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.replaced(side.source)?, prep.built)? } else { prep.store.units(holder, prep.built)? };
+            let units = if self.key.at == Some(holder) { prep.store.units_in(holder, &side.rows, prep.replaced(side.read)?, prep.built)? } else { prep.store.units(holder, prep.built)? };
             units.into_iter().map(|(word, item, trivia)| Ok(UnitSides { slot: key_of(word)?.to_owned(), item, trivia })).collect()
         };
         let (mut trivia, units) = match (self.at(prep)?, self.key.place) {

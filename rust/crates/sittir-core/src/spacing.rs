@@ -423,7 +423,7 @@ fn spans_hold(span: crate::types::Span, other: crate::types::Span) -> bool {
 /// the rest.
 struct MeasuringTable<'a> {
     sources: &'a dyn crate::render::SourceTable,
-    source: Option<&'a str>,
+    first: Option<crate::slot::NodeIdOrCoordinate<'a>>,
     nodes: Vec<(crate::slot::NodeIdOrCoordinate<'a>, crate::types::Span)>,
     starts: Vec<usize>,
     given: Vec<std::cell::Cell<bool>>,
@@ -434,10 +434,7 @@ impl MeasuringTable<'_> {
     /// The indexes of `nodes` within `span` of `at`'s source, its own
     /// included.
     fn within(&self, at: crate::slot::NodeIdOrCoordinate<'_>, span: crate::types::Span) -> impl Iterator<Item = usize> + '_ {
-        let same_source = match (self.sources.source_of(at), self.source) {
-            (Some(one), Some(other)) => std::ptr::eq(one, other),
-            _ => false,
-        };
+        let same_source = self.first.is_some_and(|first| self.sources.same_source(at, first));
         let from = if same_source { self.starts.partition_point(|&node| self.nodes[node].1.start < span.start) } else { self.starts.len() };
         self.starts[from..].iter().copied().take_while(move |&node| self.nodes[node].1.start <= span.end).filter(move |&node| spans_hold(span, self.nodes[node].1))
     }
@@ -501,6 +498,10 @@ impl crate::trivia::FramedTrivia for Counted {
 impl crate::render::SourceTable for MeasuringTable<'_> {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&str> {
         self.sources.source_of(at)
+    }
+
+    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        self.sources.same_source(one, other)
     }
 
     fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -987,10 +988,10 @@ impl<'a, W: std::fmt::Write + ?Sized> SpacingWriter<'a, W> {
         let (Some(sources), Some(options), Some(table)) = (self.sources, self.options, self.table) else { return Ok(levels) };
         let mut starts: Vec<usize> = (0..nodes.len()).collect();
         starts.sort_by_key(|&node| nodes[node].1.start);
-        let source = nodes.first().and_then(|&(node, _)| sources.source_of(node));
+        let first = nodes.first().map(|&(node, _)| node);
         let given = nodes.iter().map(|_| std::cell::Cell::new(false)).collect();
         let left = std::cell::Cell::new(nodes.len());
-        let measuring = MeasuringTable { sources, source, nodes, starts, given, left };
+        let measuring = MeasuringTable { sources, first, nodes, starts, given, left };
         let mut text = String::new();
         let mut w = SpacingWriter::new(&mut text, self.word).with_table(table).with_indent(self.indent).with_sources(&measuring).with_options(options);
         match crate::render::RenderSink::render_through_template(&mut w, from.at()) {

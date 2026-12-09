@@ -389,6 +389,49 @@ fn a_read_s_record_answers_its_sides_by_its_address_as_a_built_record_does() {
     assert_eq!(entry_sources(&side_of(at, side)), assigned);
 }
 
+/// Trees that hand each record they name its own backer, as a `Trees` may.
+struct BackerPerRecord<'a>(Vec<(u32, sittir_core::engine::Records<'a, sittir_rust::RustGrammar>)>);
+
+impl<'a> sittir_core::engine::Trees<sittir_rust::RustGrammar, sittir_core::engine::Records<'a, sittir_rust::RustGrammar>> for BackerPerRecord<'a> {
+    fn tree(&self, _: sittir_core::types::TreeId) -> Option<&sittir_core::engine::Records<'a, sittir_rust::RustGrammar>> {
+        None
+    }
+
+    fn holding(&self, at: sittir_core::slot::NodeIdOrCoordinate<'_>) -> Option<&sittir_core::engine::Records<'a, sittir_rust::RustGrammar>> {
+        let sittir_core::slot::NodeIdOrCoordinate::NodeId { id, .. } = at else { return None };
+        self.0.iter().find(|(record, _)| *record == id.address()).map(|(_, backer)| backer)
+    }
+}
+
+#[test]
+fn two_backers_of_one_read_hold_one_source_and_a_second_read_of_its_text_another() {
+    use sittir_core::engine::{ReadSources, Records};
+    use sittir_core::render::SourceTable;
+    use sittir_core::slot::NodeIdOrCoordinate;
+    use sittir_core::types::NodeId;
+    let source = "fn f() {\n    g(1 + 2);\n}\n";
+    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    let first = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
+    let second = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a second parse of the text");
+    let (root, again) = (first.root.expect("a root"), second.root.expect("a root"));
+    let built = engine.written().built();
+    let whole = Records::over(&engine, &built, root).expect("the records from the root's");
+    let mut below = None;
+    whole.nodes().walk(NodeIndex::ROOT, &mut |step, kid| {
+        if step == Step::Meet && below.is_none() {
+            below = whole.name_at(kid.index).and_then(NodeId::as_record).filter(|&at| at != root.0);
+        }
+        Visit::Enter
+    });
+    let below = below.expect("a record below the root");
+    let backer = |read| Records::of_read(&engine, &built, read).expect("a backer of the read");
+    let trees = BackerPerRecord(vec![(root.0, backer(first.read)), (below, backer(first.read)), (again.0, backer(second.read))]);
+    let sources = ReadSources::over(&trees);
+    let node = |at: u32| NodeIdOrCoordinate::of(NodeId::record(at));
+    assert!(sources.same_source(node(root.0), node(below)), "two backers of one read hold one source");
+    assert!(!sources.same_source(node(root.0), node(again.0)), "a second read of the same text is another source");
+}
+
 #[test]
 fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
     use sittir_core::arena::NodeSite;
@@ -522,10 +565,10 @@ fn a_record_kept_past_its_root_s_release_keeps_its_read_s_entry_starts_until_its
     assert_eq!(engine.written().built().allocated_bytes(), before, "the starts go with the last record of the read");
 }
 
-/// A plan call reads the nodes of one source: a name of another read is
+/// A plan call reads the nodes of one read: a name of another read is
 /// refused, whichever comes first, and never read against the first's text.
 #[test]
-fn a_plan_call_refuses_a_name_of_another_source() {
+fn a_plan_call_refuses_a_name_of_another_read() {
     use sittir_core::query::{NamedAddress, Plan, PlanSpec};
     use sittir_core::types::{ChildPosition, NodeId};
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
@@ -537,6 +580,6 @@ fn a_plan_call_refuses_a_name_of_another_source() {
     let child = NamedAddress::Child { parent: NodeId::record(second.0), index: ChildPosition::new(0) };
     for names in [[own(first), own(second)], [own(second), own(first)], [own(first), child]] {
         let refused = engine.plan_holds_of(&names, &plan).expect_err("a name of another source");
-        assert!(refused.contains("another source"), "{refused}");
+        assert!(refused.contains("another read"), "{refused}");
     }
 }

@@ -286,7 +286,19 @@ impl<'t> RunNodes<'t> {
     /// What reading the record refuses, and `ArenaError::Malformed` for a
     /// record that names no source.
     pub fn source_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
-        SideFacts::source_at(arena, super::side_of(arena, at)?)?.map(Address).ok_or(malformed("parsed record source", at))
+        super::read_source(arena, Self::read_of(arena, at)?)
+    }
+
+    /// The read's own side record the parsed record at `at` names: the
+    /// read's identity, which its errors, sides, replaced ranges and release
+    /// are keyed by.
+    ///
+    /// # Errors
+    ///
+    /// What reading the record refuses, and `ArenaError::Malformed` for a
+    /// record that names no read.
+    pub fn read_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
+        SideFacts::read_at(arena, super::side_of(arena, at)?)?.ok_or(malformed("parsed record read", at))
     }
 
 }
@@ -351,8 +363,8 @@ impl<'a> Walk<'a> {
         }
         if self.table.spans.is_none() {
             let at = holder_of(of);
-            let source = self.side(at)?.source.map(Address).ok_or(malformed("parsed record source", at))?;
-            self.table.spans = Some(super::read_spans(self.arena, source)?);
+            let read = self.side(at)?.read.ok_or(malformed("parsed record read", at))?;
+            self.table.spans = Some(super::read_spans(self.arena, read)?);
         }
         let records = self.records_under(of)?;
         let spans = self.table.spans.as_deref().unwrap_or_default();

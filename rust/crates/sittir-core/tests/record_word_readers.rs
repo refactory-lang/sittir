@@ -1,10 +1,10 @@
 //! Each fact a record's words hold is read and written by the one function
 //! that owns it (`ArenaRead::header_kind`, `side_of`, `rewrite_layout`,
-//! `CellWord` and the cell decoders, the cell walkers). No source file
-//! outside the owners indexes a record's header by a literal or shifts or
-//! masks a cell word by its tag bits; a call of an owner's decoder is not a
-//! hand read. The scan reads code tokens outside `#[cfg(test)]` modules
-//! (`common::code_tokens`).
+//! `CellWord` and the cell decoders, the cell walkers, the `TextRef` codec).
+//! No source file outside the owners indexes a record's header by a literal
+//! or shifts or masks a cell word by its tag bits; a call of an owner's
+//! decoder is not a hand read. The scan reads code tokens outside
+//! `#[cfg(test)]` modules (`common::code_tokens`).
 
 mod common;
 
@@ -13,8 +13,8 @@ use std::path::Path;
 use common::{code_tokens, Token};
 
 /// The files that own a record's words: the header's readers and writer,
-/// the cell word and its walker, and the side record.
-const OWNERS: &[&str] = &["arena/borrowed.rs", "arena/cell.rs", "arena/side.rs"];
+/// the cell word and its walker, the side record, and a `TextRef`.
+const OWNERS: &[&str] = &["arena/borrowed.rs", "arena/cell.rs", "arena/side.rs", "arena/text_ref.rs"];
 
 /// What a file outside the owners must not do, as the token run it is
 /// written with.

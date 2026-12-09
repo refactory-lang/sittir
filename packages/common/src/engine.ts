@@ -20,7 +20,7 @@ import { coordinateOf, holdParsedTree, indexOf, rootEdges, toNodeData, type Kind
 import { mintTreeToken, registerTree, treeOf } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { readOwnEntries, readOwnUnits, type ArenaRecords, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { readOwnEntries, readOwnUnits, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import type { TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf } from './built-ref.ts';
 import { nodeStorageOf } from './engine-scope.ts';
@@ -213,8 +213,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	onFreed?(freed: (chunks: readonly number[]) => void): void;
 	/** Parses `source` and keeps no tree, adopting its style as the engine's options under `options.adoptStyle`: as JSON `{ root, source, errors }`, the address of the root's record in the built arena, null when its reader writes none, the address of the source's entry, and its error regions. Present when the addon carries the record codec. */
 	parseRecords?(source: string, options?: ParseOptions): string;
-	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `bytes` for a chunk of its sources; null for a chunk no read wrote. Present when the addon carries the record codec. */
-	readWords?(chunk: number): { data: WritableWords; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | null;
+	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `bytes` for a chunk of its sources, `refs` for a TextRef chunk; null for a chunk no read wrote. Present when the addon carries the record codec. */
+	readWords?(chunk: number): ParsedChunk | null;
 	/** `renderAt` for the node a read left in the built arena that the key `node` names, from the arena alone. Present when the addon carries the record codec. */
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options?: object, templates?: boolean): string;
 	/** `descendants` for a node a read left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`. Present when the addon carries the record codec. */
