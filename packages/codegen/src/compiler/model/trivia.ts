@@ -1,5 +1,4 @@
 import type { NodeMap } from '../types.ts';
-import { defaultVariantSubtypeOf } from '../../dsl/arm-facts.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import {
 	storageNodeOf,
@@ -81,7 +80,7 @@ export function continuationTriviaKinds(nodeMap: NodeMap): string[] {
 	const direct = [...kinds].filter((kind) => continuesLine(nodeMap, kind));
 	const byDefault = [...kinds].flatMap((kind) => {
 		const nodeStorage = storageNodeOf(nodeMap.nodes.get(kind));
-		const arm = nodeStorage instanceof AssembledSupertype ? defaultVariantSubtypeOf(nodeStorage) : undefined;
+		const arm = nodeStorage instanceof AssembledSupertype ? nodeStorage.defaultVariantSubtype : undefined;
 		return nodeStorage instanceof AssembledSupertype && arm !== undefined && continuesLine(nodeMap, storageKindOfRef(arm.node))
 			? nodeStorage.subtypeNames
 			: [];

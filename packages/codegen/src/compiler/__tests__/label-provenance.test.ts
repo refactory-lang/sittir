@@ -1,5 +1,4 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { armFactsOf } from '../../dsl/arm-facts.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { grammarPackage } from '../../grammars.ts';
 import { compileGrammar } from '../compile.ts';
@@ -14,7 +13,7 @@ function labelledRefsOf(nodeMap: NodeMap, owner: string): readonly { readonly va
 			...(storage instanceof AbstractAssembledCompound ? storage.slots.flatMap((slot) => slot.values) : []),
 			...(storage instanceof AssembledSupertype ? storage.subtypes : [])
 		];
-		for (const value of values) if (armFactsOf(value).variantOf === owner) out.push(armFactsOf(value));
+		for (const value of values) if (value.variantOf === owner) out.push(value);
 	}
 	return out;
 }

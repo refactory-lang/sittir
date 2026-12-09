@@ -1,5 +1,4 @@
 import { CHOICE, PATTERN, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
-import { defaultVariantSubtypeOf } from '../dsl/arm-facts.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { RenderRule } from '../types/rule.ts';
 import { escapeRegexLiteral } from '../util/word-matcher.ts';
@@ -363,7 +362,7 @@ export function numericLeafKinds(nodeMap: NodeMap): readonly string[] {
 	for (const node of nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AssembledSupertype)) continue;
-		const chosen = defaultVariantSubtypeOf(nodeStorage);
+		const chosen = nodeStorage.defaultVariantSubtype;
 		if (chosen !== undefined) defaults.add(storageKindOfRef(chosen.node));
 	}
 	const found = [...numberSignatures(nodeMap)].filter(([, signature]) => signature === 'decimal' || signature === 'float').map(([kind]) => kind);

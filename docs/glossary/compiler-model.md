@@ -1687,7 +1687,7 @@ member arm reached through an enum reference takes that enum's token seams
 // with no catalog entry (typed absence, not a bug).
 ```
 
-A subtype that is a variant arm also carries its arm facts (`armFactsOf` of
+A subtype that is a variant arm also carries its arm facts (`armOf` of
 the arm's rule), stamped where the ref is first built and copied onto the
 supertype's subtype `NodeRef`s, so consumers read `variant` / `variantOf`
 from the model instead of recovering them from the subtype's name.
@@ -6061,13 +6061,9 @@ The parse of a pattern, or `undefined` when it uses syntax the parser does not r
 
 Whether a pattern repeats anything without bound, read from the text alone, so it answers for a pattern the automaton cannot read.
 
-### `packages/codegen/src/compiler/model/node-map.ts::ArmSource`
-
-What assembly keeps of an arm so the surface can work out its facts: the arm's opaque bag, the display of its literal kind, the supertype kinds and the collapse renames. Spreads of a value keep it, so one object serves every copy.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::armOf`
 
-The `arm` of a value built from an arm: its bag and what the facts need beyond it, or nothing when the arm has no bag.
+The arm facts of a value built from an arm, worked out once from the arm's bag where the model hydrates the value: its label (named by the arm or, for a literal arm, by its token), the label's owner read through the collapse renames, where the label came from (`definedBy`, `override` unless enrich stamped it), and the default and flattened flags. An arm with no bag has none.
 
 ### `packages/codegen/src/compiler/model/variant-children.ts::VariantChildrenSource`
 
@@ -6093,6 +6089,31 @@ Records the collapse renames for the rules a grammar assembles from, so each val
 
 The kind whose variants this supertype lists: itself, or the rule it copies.
 
-### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::arm`
+### `packages/codegen/src/compiler/model/node-map.ts::ArmFacts`
 
-The arm this value came from (`ArmSource`); its variant facts are `armFactsOf(value)`.
+The facts an arm's bag gives its value: `variant`, `variantOf`, `definedBy`, `default` and `flattened`. `NodeRef` and `SubtypeRef` carry them as their own fields.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::variantSubtypes`
+
+The supertype's subtype refs when they are the variants of its owner: at least two, each labelled and owned by `variantOwner`; `undefined` otherwise.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::defaultVariantSubtype`
+
+The variant subtype its author flagged `default`, or `undefined`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::optionDefaultSubtype`
+
+The variant subtype named by `optionDefaultArm`, or `undefined`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::tokenForm`
+
+Whether the node's rule is a token form of another node, read once from its bag.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::tokenForm`
+
+Whether the alias's rule is a token form, read once from its bag.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledPolymorph::armIsDefault`
+
+Whether an arm of the polymorph is the one its author flagged `default`.
+

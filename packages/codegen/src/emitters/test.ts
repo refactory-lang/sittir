@@ -1,5 +1,4 @@
 import type { AssembledAlias, AssembledKeyword, AssembledPunctuation, AuthoredCompound } from '../compiler/model/node-map.ts';
-import { readBag } from '../dsl/annotations.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
 import { SEQ, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
@@ -149,10 +148,10 @@ export function emitTests(config: EmitTestsConfig): string {
 		};
 		const listTest = (list: AssembledList | AssembledAlias<AssembledList>): void => emit((into) => emitSeparatedListTest(into, list, kind, key, kindEntries, nodeMap));
 		const patternTest = (leaf: AssembledPattern | AssembledAlias<AssembledPattern>): void => {
-			if (readBag(leaf.annotations)?.tokenForm !== true) emitLeafTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (!leaf.tokenForm) emitLeafTest(target, leaf, kind, key, kindEntries, nodeMap);
 		};
 		const textTest = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): void => {
-			if (isBuilderTextLeaf(leaf) && readBag(leaf.annotations)?.tokenForm !== true) emitKeywordTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (isBuilderTextLeaf(leaf) && !leaf.tokenForm) emitKeywordTest(target, leaf, kind, key, kindEntries, nodeMap);
 		};
 		switch (node.modelType) {
 			case 'alias':

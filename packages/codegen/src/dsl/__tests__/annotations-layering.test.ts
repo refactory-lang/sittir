@@ -9,7 +9,7 @@ const TOOLS_SRC = join(HERE, '..', '..', '..', '..', 'tools', 'src'); // package
 
 // Restricted real-shape identifiers. `makeRuleMetadata` (write) is NOT
 // listed — it is the unrestricted construct seam (see module header).
-const READER_MODULES = ['annotations', 'arm-facts'];
+const READER_MODULES = ['annotations'];
 const RESTRICTED_NAMES = READER_MODULES.flatMap((module) =>
 	[...readFileSync(join(CODEGEN_SRC, 'dsl', `${module}.ts`), 'utf8').matchAll(/^export (?:async )?(?:function|const|interface|type|class) (\w+)/gm)]
 		.map((match) => match[1]!)
@@ -20,7 +20,7 @@ const RESTRICTED_NAMES = READER_MODULES.flatMap((module) =>
  *  import the restricted real-shape accessors: enrich, wire (incl. transform
  *  machinery — the DSL's override-patch resolver). `.test.ts` files are
  *  exempted separately above, so they don't need an entry here. */
-const SANCTIONED_CODEGEN_DIRS = ['dsl/', 'compiler/diagnostics/', 'compiler/assemble.ts', 'compiler/model/', 'emitters/'];
+const SANCTIONED_CODEGEN_DIRS = ['dsl/', 'compiler/diagnostics/', 'compiler/assemble.ts', 'compiler/model/'];
 
 /** Diagnostics-emission surface under packages/tools/src — validator +
  *  probe + discover modules read facts to REPORT, never to drive codegen. */
@@ -58,7 +58,7 @@ function walk(dir: string, out: string[]): void {
 }
 
 function importsRestrictedNames(source: string): string[] {
-	const modulePath = String.raw`['"][^'"]*(?:annotations|arm-facts)\.ts['"]`;
+	const modulePath = String.raw`['"][^'"]*annotations\.ts['"]`;
 	const named = new RegExp(String.raw`(?:import|export)\s+(?:type\s+)?\{([^}]*)\}\s+from\s+${modulePath}`, 'g');
 	const namespace = new RegExp(String.raw`(?:import|export)\s+(?:type\s+)?\*\s+(?:as\s+\w+\s+)?from\s+${modulePath}|import\s+(?:type\s+)?\*\s+as\s+\w+\s+from\s+${modulePath}`);
 	const hits: string[] = [];
@@ -97,7 +97,7 @@ describe('dsl/annotations.ts layering gate', () => {
 
 			// The module's own definition file is exempt (it doesn't import
 			// itself, but guard anyway for robustness).
-			if (relPath === 'dsl/annotations.ts' || relPath === 'dsl/arm-facts.ts') continue;
+			if (relPath === 'dsl/annotations.ts') continue;
 			// Test files are legitimate diagnostics-adjacent readers.
 			if (relPath.endsWith('.test.ts') || relPath.endsWith('.test-d.ts')) continue;
 
@@ -119,7 +119,7 @@ describe('dsl/annotations.ts layering gate', () => {
 		const reader = RESTRICTED_NAMES[0]!;
 		expect(importsRestrictedNames(`import { ${reader} as inspect } from '../dsl/annotations.ts';`)).toEqual([reader]);
 		expect(importsRestrictedNames(`import * as bag from '../dsl/annotations.ts';`)).toEqual(['*']);
-		expect(importsRestrictedNames(`export { ${reader} } from '../dsl/arm-facts.ts';`).length + importsRestrictedNames(`export { ${reader} } from '../dsl/annotations.ts';`).length).toBeGreaterThan(0);
+		expect(importsRestrictedNames(`export { ${reader} } from '../dsl/annotations.ts';`)).toEqual([reader]);
 		expect(importsRestrictedNames("import { makeAnnotations } from '../dsl/annotations.ts';")).toEqual([]);
 	});
 });

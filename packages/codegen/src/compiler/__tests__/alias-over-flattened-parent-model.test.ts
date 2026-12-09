@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { armFactsOf } from '../../dsl/arm-facts.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { normalizeGrammar } from './../normalize.ts';
@@ -30,7 +29,7 @@ describe('an alias over a flattened parent, through the model', () => {
 		expect(raw.supertypes).toContain('parent');
 		expect(parent).toBeInstanceOf(AssembledSupertype);
 		expect(JSON.stringify(raw.rules)).not.toContain('"value":"shown"');
-		const variants = (parent as unknown as { subtypes: readonly { arm?: never }[] }).subtypes.map((s) => armFactsOf(s as never).variant);
+		const variants = (parent as AssembledSupertype).subtypes.map((s) => s.variant);
 		expect(variants).toEqual(['eq', 'type']);
 	});
 });

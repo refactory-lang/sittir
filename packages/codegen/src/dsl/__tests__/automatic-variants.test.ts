@@ -10,7 +10,6 @@ import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { variantChildrenOf } from '../../compiler/model/variant-children.ts';
 import { readBag, makeAnnotations, type RuleAnnotationsShape } from '../annotations.ts';
-import { armFactsOf } from '../arm-facts.ts';
 import { armOf } from '../../compiler/model/node-map.ts';
 import type { Rule, RuleAnnotations } from '../../types/rule.ts';
 import { withoutSourceKeys, type RuntimeRule } from '../../types/runtime-shapes.ts';
@@ -242,17 +241,17 @@ describe('automatic variants', () => {
 	});
 
 	it('names a literal arm from its resolved token kind, by the supertype member rule under a supertype owner', () => {
-		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'logic_and' }, { kindEntries: [] }))).toEqual({ variant: 'and', variantOf: 'logic', definedBy: 'override' });
+		expect((armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'logic_and' }, { kindEntries: [] }))).toEqual({ variant: 'and', variantOf: 'logic', definedBy: 'override' });
 		const tokens = {
 			kindEntries: [
 				{ kind: 'or_keyword', id: 1, literalText: 'or', anon: true, keyword: true },
 				{ kind: 'pipe_pipe', id: 2, literalText: '||', anon: true }
 			]
 		} as never;
-		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'or_keyword' }, tokens))).toEqual({ variant: 'or', variantOf: 'logic', definedBy: 'override' });
-		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'pipe_pipe' }, tokens))).toEqual({ variant: 'pipe_pipe', variantOf: 'logic', definedBy: 'override' });
+		expect((armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'or_keyword' }, tokens))).toEqual({ variant: 'or', variantOf: 'logic', definedBy: 'override' });
+		expect((armOf({ annotations: makeAnnotations({ variantOf: 'logic' }), resolvedKind: 'pipe_pipe' }, tokens))).toEqual({ variant: 'pipe_pipe', variantOf: 'logic', definedBy: 'override' });
 		const supertypeOwner = { kindEntries: [], simplifiedRules: { _literal: { type: SUPERTYPE } } } as never;
-		expect(armFactsOf(armOf({ annotations: makeAnnotations({ variantOf: '_literal' }), resolvedKind: 'true_literal' }, supertypeOwner))).toEqual({ variant: 'true', variantOf: '_literal', definedBy: 'override' });
+		expect((armOf({ annotations: makeAnnotations({ variantOf: '_literal' }), resolvedKind: 'true_literal' }, supertypeOwner))).toEqual({ variant: 'true', variantOf: '_literal', definedBy: 'override' });
 	});
 
 	it('keeps an authored variant() that spells the automatic name when a patch fields the slot', () => {

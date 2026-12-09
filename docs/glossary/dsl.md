@@ -2406,7 +2406,7 @@ The underscore-less address of a kind: strips every leading underscore,
 unconditionally — the one way this module removes a hidden prefix.
 `display-name.ts`'s `displayOfParserName` applies it only
 to a hidden-prefixed parser name; `automatic-variants.ts`'s `armDisplayOf`
-and `node-map.ts`'s `armFactsOf` apply it directly to a SYMBOL's own name or
+and `node-map.ts`'s `armOf` apply it directly to a SYMBOL's own name or
 a literal arm's resolved kind to get the name an arm label is built from.
 
 ### `packages/codegen/src/dsl/arm-names.ts::prefixNamedSuffix`
@@ -2466,7 +2466,7 @@ The one arm-naming rule: a supertype owner names its members by
 own tokens or trailing category word); any other owner by
 `prefixNamedSuffix(owner, display) ?? display` (the owner-prefix suffix, or
 the bare display when the display isn't so prefixed). `automatic-variants.ts`'s
-`labelOf` and `node-map.ts`'s `armFactsOf` both route through this one
+`labelOf` and `node-map.ts`'s `armOf` both route through this one
 function so an arm's enrich-stamped name and its structurally-derived name
 can never diverge.
 
@@ -9262,26 +9262,6 @@ Whether a symbol reference is one enrich lifted out of a group (its `symbolSourc
 ### `packages/codegen/src/dsl/annotations.ts::groupLiftNames`
 
 The names of the symbols enrich lifted out of groups under a rule, read from the references stamped as group-lift.
-
-### `packages/codegen/src/dsl/arm-facts.ts::ArmFacts`
-
-The variant facts of one arm: its label (`variant`), the owner it names (`variantOf`), which step made it (`definedBy`), whether it is the default arm (`default`) and whether its parent is flattened (`flattened`).
-
-### `packages/codegen/src/dsl/arm-facts.ts::armFactsOf`
-
-The facts of the arm a value came from, worked out once per arm from its bag and memoized on the arm source. An arm with no label but a literal kind under a labelled owner takes its name from the literal's display. Every emitter and the node-model record read a value's variant facts through it.
-
-### `packages/codegen/src/dsl/arm-facts.ts::variantSubtypesOf`
-
-A supertype's subtypes when there are at least two and every one is a variant of the supertype's own variant owner; otherwise `undefined`.
-
-### `packages/codegen/src/dsl/arm-facts.ts::defaultVariantSubtypeOf`
-
-The variant subtype flagged as the default, when the supertype is variant-bearing and names one.
-
-### `packages/codegen/src/dsl/arm-facts.ts::optionDefaultSubtypeOf`
-
-The variant subtype whose label is the supertype's option default, when it names one.
 
 ### `packages/codegen/src/dsl/annotations.ts::RuleAnnotationsShape`
 

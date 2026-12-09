@@ -13,7 +13,8 @@ import type {
 	SymbolRule,
 	Multiplicity,
 	RuleId,
-	RuleAnnotations
+	RuleAnnotations,
+	LabelProvenance
 } from '../../types/rule.ts';
 import { isBlank, isEnumChoiceRule, collectFixedLiteral } from '../../dsl/rule-patterns.ts';
 import {
@@ -32,7 +33,8 @@ import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import { undisplayedKindAddress } from '../../dsl/arm-names.ts';
+import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
+import { readBag } from '../../dsl/annotations.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
@@ -211,7 +213,15 @@ export function textStoragesOf(storage: ValueStorage): readonly TextValueStorage
 	return [];
 }
 
-export interface NodeRef<T extends AssembledNode = AssembledNode> {
+export interface ArmFacts {
+	readonly variant?: string;
+	readonly variantOf?: string;
+	readonly definedBy?: LabelProvenance;
+	readonly default?: true;
+	readonly flattened?: true;
+}
+
+export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFacts {
 	readonly node?: T | UnresolvedRef;
 	readonly storageKindId?: number;
 	storage?: ValueStorage;
@@ -227,7 +237,6 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 	readonly parseKind?: UnresolvedRef;
 	readonly parseKindId?: number;
 	readonly parseName?: string;
-	readonly arm?: ArmSource;
 	readonly multiplicity: Multiplicity;
 	readonly separator?: string;
 	readonly separatorKindId?: number;
@@ -244,8 +253,7 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 
 export type NodeOrTerminal = NodeRef;
 
-export interface SubtypeRef {
-	readonly arm?: ArmSource;
+export interface SubtypeRef extends ArmFacts {
 	readonly name: string;
 	readonly storageKindId?: number;
 	readonly relaxedKeywords?: readonly string[];
@@ -741,13 +749,6 @@ function findKindEntryById(lookup: {
 	return lookup.entries.find((entry) => entry.id === lookup.id);
 }
 
-export interface ArmSource {
-	readonly annotations: RuleAnnotations;
-	readonly literalDisplay?: string;
-	readonly supertypes: ReadonlySet<string>;
-	readonly ownerRenames?: ReadonlyMap<string, string>;
-}
-
 const OWNER_RENAMES = new WeakMap<object, ReadonlyMap<string, string>>();
 
 export interface OwnerRenamesCtx {
@@ -779,16 +780,20 @@ function literalArmDisplayOf(resolvedKind: string, ctx: DeriveCtx): string {
 export function armOf(
 	arm: { readonly annotations?: RuleAnnotations; readonly resolvedKind?: string },
 	ctx: DeriveCtx
-): { readonly arm?: ArmSource } {
-	const { annotations, resolvedKind } = arm;
-	if (annotations === undefined) return {};
+): ArmFacts {
+	const bag = arm.annotations === undefined ? undefined : readBag(arm.annotations);
+	if (bag === undefined) return {};
+	const renames = ctx.simplifiedRules === undefined ? undefined : OWNER_RENAMES.get(ctx.simplifiedRules);
+	const variantOf = bag.variantOf === undefined ? undefined : (renames?.get(bag.variantOf) ?? bag.variantOf);
+	const literalName =
+		variantOf === undefined || arm.resolvedKind === undefined
+			? undefined
+			: armNameOf(variantOf, literalArmDisplayOf(arm.resolvedKind, ctx), supertypeKindsOf(ctx.simplifiedRules).has(variantOf));
+	const variant = bag.variant ?? literalName;
 	return {
-		arm: {
-			annotations,
-			...(resolvedKind === undefined ? {} : { literalDisplay: literalArmDisplayOf(resolvedKind, ctx) }),
-			supertypes: supertypeKindsOf(ctx.simplifiedRules),
-			...(ctx.simplifiedRules === undefined || !OWNER_RENAMES.has(ctx.simplifiedRules) ? {} : { ownerRenames: OWNER_RENAMES.get(ctx.simplifiedRules)! })
-		}
+		...(variant === undefined ? {} : { variant, variantOf, definedBy: bag.definedBy ?? ('override' as const) }),
+		...(bag.default === true ? { default: true as const } : {}),
+		...(bag.flattened === true ? { flattened: true as const } : {})
 	};
 }
 
@@ -1168,6 +1173,10 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 	};
 }
 
+function tokenFormOf(annotations: RuleAnnotations | undefined): boolean {
+	return readBag(annotations)?.tokenForm === true;
+}
+
 export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	static [Symbol.hasInstance]<V>(value: unknown extends V ? V : [Extract<V, { readonly modelType: 'alias' }>] extends [never] ? V : never): boolean {
 		return Function.prototype[Symbol.hasInstance].call(this, value);
@@ -1242,6 +1251,10 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 
 	get annotations(): RuleAnnotations | undefined {
 		return this.rule.annotations;
+	}
+
+	get tokenForm(): boolean {
+		return tokenFormOf(this.annotations);
 	}
 
 	constructor(
@@ -2267,6 +2280,10 @@ export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph
 		const body = this.simplifiedRule;
 		return body.type === CHOICE ? body.members : [];
 	}
+
+	armIsDefault(arm: SimplifiedRule): boolean {
+		return readBag(arm.annotations)?.default === true;
+	}
 }
 
 export class AssembledSupertypeEnvelope extends AssembledEnvelope<RenderRule, 'supertypeEnvelope'> {
@@ -2652,6 +2669,19 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		return this.#subtypes;
 	}
 
+	get variantSubtypes(): readonly NodeBackedRef[] | undefined {
+		const refs = this.#subtypes.filter(isNodeRef);
+		return refs.length >= 2 && refs.every((ref) => ref.variantOf === this.variantOwner && ref.variant !== undefined) ? refs : undefined;
+	}
+
+	get defaultVariantSubtype(): NodeBackedRef | undefined {
+		return this.variantSubtypes?.find((ref) => ref.default === true);
+	}
+
+	get optionDefaultSubtype(): NodeBackedRef | undefined {
+		return this.optionDefaultArm === undefined ? undefined : this.variantSubtypes?.find((ref) => ref.variant === this.optionDefaultArm);
+	}
+
 	get declared(): boolean {
 		return this.rule.type === SUPERTYPE && this.rule.declared === true;
 	}
@@ -2827,6 +2857,10 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, annotations: this.annotations } = identity);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
+	}
+
+	get tokenForm(): boolean {
+		return tokenFormOf(this.annotations);
 	}
 
 	get storageNode(): T {

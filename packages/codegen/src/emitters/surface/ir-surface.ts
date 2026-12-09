@@ -1,7 +1,4 @@
 import { isBlankVariantName } from '../../dsl/primitives/variant.ts';
-import { defaultVariantSubtypeOf } from '../../dsl/arm-facts.ts';
-import { armFactsOf } from '../../dsl/arm-facts.ts';
-import { readBag } from '../../dsl/annotations.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import { splicedEnvelopesOf } from './spliced-envelopes.ts';
@@ -122,7 +119,7 @@ export function hasFlatEntry(
 	node: AssembledNode,
 	kindEntries: ReturnType<typeof collectKindEntries>
 ): boolean {
-	return isFlatLeafOrKeyword(kind, node, kindEntries) && readBag(node.annotations)?.tokenForm !== true;
+	return isFlatLeafOrKeyword(kind, node, kindEntries) && !node.tokenForm;
 }
 
 function flatLeafKindByKey(nodeMap: NodeMap, kindEntries: KindEntries): ReadonlyMap<string, string> {
@@ -156,7 +153,7 @@ function deriveFlattenedVariantParents(
 		for (const ref of node.subtypes.filter(isNodeRef)) {
 			const childKind = storageKindOfRef(ref.node);
 			const child = nodeMap.nodes.get(childKind);
-			const { variant, variantOf, default: isDefault } = armFactsOf(ref);
+			const { variant, variantOf, default: isDefault } = ref;
 			if (variantOf !== kind || variant === undefined || child === undefined) return null;
 			const nestedParentKey = keyByParent.get(childKind);
 			const childStorage = storageNodeOf(child);
@@ -239,7 +236,7 @@ export function variantAliasWires(
 export function isNamespaceArm(sub: SubFactory): boolean {
 	if (sub.arm.via !== 'node' || sub.arm.path.length !== 0) return false;
 	const child = storageNodeOf(sub.arm.child);
-	return child instanceof AssembledSupertype && defaultVariantSubtypeOf(child) === undefined;
+	return child instanceof AssembledSupertype && child.defaultVariantSubtype === undefined;
 }
 
 export interface FormRoute {

@@ -10674,7 +10674,7 @@ The text leaf kinds a bare string reaches through an envelope that adds no text 
 
 The storage kind of the slot value an author marked `arm.default`, or
 `undefined`. The fact rides the value bag next to `variant`/`variantOf`
-(`armFactsOf`); this is its only reader. Two flagged arms on one slot is an
+(`armOf`); this is its only reader. Two flagged arms on one slot is an
 authoring error and throws here rather than emitting an arbitrary winner.
 
 With no default of its own, a slot takes the default of a supertype it holds, when exactly one such supertype

@@ -1,6 +1,4 @@
 import type { AssembledAlias, AssembledEnum, AuthoredCompound, FullForm, StorageNode } from '../compiler/model/node-map.ts';
-import { defaultVariantSubtypeOf } from '../dsl/arm-facts.ts';
-import { armFactsOf } from '../dsl/arm-facts.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 
 import { seatOf, type Seat } from './surface/sub-factories.ts';
@@ -322,7 +320,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				...base,
 				modelType: 'supertype',
 				subtypes: [...node.subtypeNames].sort(),
-				...(defaultVariantSubtypeOf(node) === undefined ? {} : { defaultSubtype: storageKindOfRef(defaultVariantSubtypeOf(node)!.node) })
+				...(node.defaultVariantSubtype === undefined ? {} : { defaultSubtype: storageKindOfRef(node.defaultVariantSubtype!.node) })
 			};
 		case 'pattern':
 			return {
@@ -443,7 +441,7 @@ function serializeValue(v: NodeOrTerminal, seat: Seat | undefined): SerializedVa
 		if (v.parseKind?.name !== undefined) out.parseKind = v.parseKind.name;
 		if (isUnresolvedRef(v.node)) out.unresolved = true;
 		if (seat !== undefined) out.seat = seat;
-		if (armFactsOf(v).default === true) out.default = true;
+		if (v.default === true) out.default = true;
 		if (v.relaxedKeywords !== undefined) out.relaxedKeywords = v.relaxedKeywords;
 		if (v.reservedWordsets !== undefined) out.reservedWordsets = v.reservedWordsets;
 		return out;

@@ -1,4 +1,3 @@
-import { armFactsOf } from '../../dsl/arm-facts.ts';
 import type { NodeOrTerminal } from '../model/node-map.ts';
 
 export interface AbsentVariantOwner {
@@ -7,6 +6,6 @@ export interface AbsentVariantOwner {
 }
 
 export function absentVariantOwner(value: NodeOrTerminal, isPresent: (owner: string) => boolean): AbsentVariantOwner | undefined {
-	const { variant, variantOf } = armFactsOf(value);
+	const { variant, variantOf } = value;
 	return variantOf !== undefined && !isPresent(variantOf) ? { variant, variantOf } : undefined;
 }
