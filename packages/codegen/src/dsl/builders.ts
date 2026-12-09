@@ -38,7 +38,7 @@ import type {
 	SymbolRule,
 	TokenRule,
 } from '../types/rule.ts';
-import { guaranteesOne, sym } from '../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity, sym } from '../types/rule.ts';
 import { isSpliceableBareMember, withoutBlankMembers } from './rule-patterns.ts';
 import { combineMultiplicity, type LeafMultiplicity } from './rule-transforms.ts';
 import { absorbIds, withAttrsFrom, withId } from './rule-attrs.ts';
@@ -277,7 +277,7 @@ function repeatCombine(input: {
 	const { contentMult, native } = input;
 	if (contentMult === 'optional') return native;
 	const combined = combineMultiplicity(contentMult, native);
-	return combined === 'array' || combined === 'nonEmptyArray' ? combined : native;
+	return isRepeatedMultiplicity(combined) ? combined : native;
 }
 
 function buildRepeatLike(input: { content: Built; native: 'array' | 'nonEmptyArray' }): Built {

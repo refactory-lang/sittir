@@ -4,7 +4,7 @@ import { admitsWhitespaceMember, SPACE_MEMBER } from '../../dsl/whitespace.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../types.ts';
 import { findAnonEntryForLiteralText, findEntryForLiteralText, modelKindOfEntry, type KindEntryLike } from '../../dsl/symbol-table.ts';
-import { aliasTargetOf, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '../../types/rule.ts';
+import { aliasTargetOf, guaranteesOne, isRepeatedMultiplicity, type Multiplicity, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '../../types/rule.ts';
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
@@ -140,7 +140,7 @@ type Bag = {
 	readonly value?: unknown;
 	readonly fieldName?: string;
 	readonly nonterminal?: boolean;
-	readonly multiplicity?: string;
+	readonly multiplicity?: Multiplicity;
 	readonly tokenized?: boolean;
 	readonly immediate?: boolean;
 	readonly literal?: string;
@@ -162,8 +162,7 @@ type Bag = {
 const bag = (rule: RenderRule): Bag => rule as unknown as Bag;
 
 function isRepeated(rule: RenderRule): boolean {
-	const m = bag(rule).multiplicity;
-	return m === 'array' || m === 'nonEmptyArray';
+	return isRepeatedMultiplicity(bag(rule).multiplicity);
 }
 
 function admitsNoExtras(
@@ -965,7 +964,7 @@ export function tightKindEdgesOf(rules: Readonly<Record<string, RenderRule>>, co
 	const owns = (kind: string): boolean => ownsKindEdges(kind, nodeMap) || nodeMap.nodes.get(kind)?.grammarRoot === true;
 	const nullable = (rule: RenderRule, seen: ReadonlySet<string>): boolean => {
 		const r = bag(rule);
-		if (r.multiplicity === 'optional' || r.multiplicity === 'array') return true;
+		if (!guaranteesOne(r.multiplicity)) return true;
 		if (r.type === SYMBOL && r.name !== undefined)
 			return !owns(r.name) && rules[r.name] !== undefined && !seen.has(r.name) && nullable(rules[r.name]!, new Set([...seen, r.name]));
 		if (r.type === SEQ) return (r.members ?? []).every((member) => nullable(member, seen));

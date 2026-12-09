@@ -21,6 +21,7 @@
 import { buildNodeMap, storageNodeOf } from '../codegen-surface.ts';
 import type { AssembledNode, AssembledNodeMap as NodeMap } from '../codegen-surface.ts';
 import { stableGrammars } from '@sittir/codegen/grammars';
+import { isRepeatedMultiplicity, type Multiplicity } from '@sittir/common/multiplicity';
 
 export interface SeparatedListsOptions {
 	grammar: string;
@@ -86,16 +87,12 @@ interface AnyRule {
 	value?: unknown;
 	name?: unknown;
 	members?: AnyRule[];
-	multiplicity?: string;
+	multiplicity?: Multiplicity;
 	separator?: { value?: AnyRule; trailing?: FlankMode; leading?: FlankMode };
 }
 
 function ruleType(rule: AnyRule | undefined): string {
 	return String(rule?.type ?? '').toUpperCase();
-}
-
-function isListMultiplicity(rule: AnyRule | undefined): boolean {
-	return rule?.multiplicity === 'array' || rule?.multiplicity === 'nonEmptyArray';
 }
 
 /** Human-readable spelling of a separator rule: literal text, or a structural
@@ -198,7 +195,7 @@ export function computeSeparatedListsCensus(grammar: string, nm: NodeMap): Separ
 		const rule = storageNodeOf(node).diagnosticRule as AnyRule;
 		const modelType = String((node as { modelType?: string }).modelType ?? '?');
 
-		if (isListMultiplicity(rule) && rule?.separator) {
+		if (isRepeatedMultiplicity(rule?.multiplicity) && rule?.separator) {
 			const sepValue = rule.separator.value;
 			const nonterminal = isNonterminalSeparatorRule(sepValue);
 			const leading = rule.separator.leading ?? 'none';
@@ -234,7 +231,7 @@ export function computeSeparatedListsCensus(grammar: string, nm: NodeMap): Separ
 		}
 
 		for (const slot of slotsOf(node)) {
-			const arrayValues = slot.values.filter((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
+			const arrayValues = slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
 			if (arrayValues.length === 0) continue;
 			const separators = [...new Set(arrayValues.map((v) => v.separator).filter((s) => s !== undefined))];
 			if (separators.length === 0) continue;

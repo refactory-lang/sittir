@@ -724,7 +724,7 @@ export function resolveGroupOrMultiInlineTarget(ref: { readonly name: string }, 
 	if (!target) return null;
 	const targetMultiplicity = (target as { multiplicity?: 'optional' | 'array' | 'nonEmptyArray' }).multiplicity;
 	const isMulti =
-		extractRepeatShape(target) !== null || targetMultiplicity === 'array' || targetMultiplicity === 'nonEmptyArray';
+		extractRepeatShape(target) !== null || isRepeatedMultiplicity(targetMultiplicity);
 	return target.annotations?.hoisted === true || isMulti ? target : null;
 }
 

@@ -2876,18 +2876,6 @@ that may be absent. A choice is immediate when every arm is.
  *  established (nullable edges, unparsed pattern tails, unresolved refs). */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::isNullableMultiplicity`
-
-```text
-/** A rule whose flattened multiplicity is `optional` or `array` may render
- *  nothing, so it has no fixed edge: the edge walkers treat it the way the
- *  wrapper phases treated an OPTIONAL/REPEAT node — no left-immediacy, edge
- *  class `varies`, no edge char set (except as a nullable SEQ member, which
- *  contributes and falls through). */
-```
-
-The join-seams grammar view (`join-seams/grammar-view.ts`) keeps its own nullable rule set for the FIRST walk over the render rules.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::EdgeClassCtx`
 
 ```text

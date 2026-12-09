@@ -81,6 +81,7 @@ import {
 	type IfArm
 } from './render-body.ts';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../types/rule.ts';
 
 export interface EmitTemplatesConfig {
 	grammar: string;
@@ -403,7 +404,7 @@ function requiredSlotsOf(rule: RenderRule): ReadonlySet<string> {
 	const walk = (r: RenderRule): void => {
 		if (isSeamChoice(r)) return;
 		const multiplicity = (r as { multiplicity?: Multiplicity }).multiplicity;
-		if (multiplicity !== undefined && multiplicity !== 'single') return;
+		if (!isSingle(multiplicity)) return;
 		const named = (r as { fieldName?: string }).fieldName;
 		if (named !== undefined) names.add(named);
 		if (r.type === SEQ) for (const member of r.members) walk(member);
@@ -421,7 +422,7 @@ export function positionedDroppedLiterals(rule: RenderRule, body: Body, node: Ab
 	for (const slot of node.slots) for (const value of slot.values) if (isTerminalValue(value)) present.add(value.value);
 	const single = (name: string): boolean => {
 		const slot = node.slots.find((candidate) => candidate.name === name);
-		return slot !== undefined && slot.values.length > 0 && slot.values.every((value) => value.multiplicity === 'single');
+		return slot !== undefined && slot.values.length > 0 && slot.values.every((value) => isSingle(value.multiplicity));
 	};
 	const admitted = (name: string): readonly string[] =>
 		(node.slots.find((candidate) => candidate.name === name)?.values ?? []).flatMap((value) => storageKindOfValue(value) ?? []);
@@ -467,7 +468,7 @@ export function positionedDroppedLiterals(rule: RenderRule, body: Body, node: Ab
 	const delimited = (r: RenderRule): void => {
 		const multiplicity = (r as { multiplicity?: Multiplicity }).multiplicity;
 		const separator = (r as { separator?: RuleSeparator }).separator;
-		if (separator === undefined || (multiplicity !== 'array' && multiplicity !== 'nonEmptyArray')) return;
+		if (separator === undefined || !isRepeatedMultiplicity(multiplicity)) return;
 		const token = separatorToString(r);
 		const slot = slotWrittenAt(r, { owned: ownedSlotsOf(node.slots) });
 		if (token === undefined || slot === undefined || !bodyHasSlot(body, slot.name)) return;
@@ -491,7 +492,7 @@ export function positionedDroppedLiterals(rule: RenderRule, body: Body, node: Ab
 				return;
 			}
 			const multiplicity = (member as { multiplicity?: Multiplicity }).multiplicity;
-			if (multiplicity !== undefined && multiplicity !== 'single') return;
+			if (!isSingle(multiplicity)) return;
 			if (member.nonterminal === true || member.value.trim() === '' || member.value === INDENT_TEXT || member.value === DEDENT_TEXT || present.has(member.value)) return;
 			const before = i > 0 ? leafSlotOf(members[i - 1]!) : undefined;
 			const after = i + 1 < members.length ? leafSlotOf(members[i + 1]!) : undefined;
@@ -542,7 +543,7 @@ function renderRuleEdge(
 		const c = side === 'starts' ? rule.value[0] : rule.value[rule.value.length - 1];
 		return c === undefined ? 'empty' : ctx.isWordChar(c) ? 'word' : 'not-word';
 	}
-	if (mult !== undefined && mult !== 'single') return 'varies';
+	if (!isSingle(mult)) return 'varies';
 	switch (rule.type) {
 		case PATTERN:
 			return side === 'starts' ? patternLeadingEdgeClass(rule.value, ctx) : patternTrailingEdgeClass(rule.value, ctx);
@@ -726,7 +727,7 @@ function emitRuleShape(rule: RenderRule, ctx: EmitCtx): Body {
 			if (multiplicity === 'optional') {
 				return EMPTY;
 			}
-			if (multiplicity === 'array' || multiplicity === 'nonEmptyArray') {
+			if (isRepeatedMultiplicity(multiplicity)) {
 				const counted = lookupSlot(rule, ctx);
 				if (counted !== undefined && resolveFieldStorageInfo(counted, ctx.nodeMap).kind === 'count') return emitSlotReference(rule, counted, ctx);
 			}
@@ -952,7 +953,7 @@ function hasFlankSignal(rule: RenderRule, slot?: AssembledNonterminal): boolean 
 	const sep = (rule as { separator?: RuleBase<'normalize'>['separator'] }).separator;
 	if (sep?.trailing !== undefined || sep?.leading !== undefined) return true;
 	if (slot === undefined) return false;
-	const multiVal = slot.values.find((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
+	const multiVal = slot.values.find((v) => isRepeatedMultiplicity(v.multiplicity));
 	if (
 		multiVal &&
 		((multiVal as { trailing?: boolean }).trailing === true || (multiVal as { leading?: boolean }).leading === true)
@@ -1055,7 +1056,7 @@ function emitSlotReference(rule: RenderRule, slot: AssembledNonterminal, ctx: Em
 	const storage = resolveFieldStorageInfo(slot, ctx.nodeMap);
 	if (storage.kind === 'count') return repeat(slotName, literalBody(storage.texts[0]!, ctx.lexedTop !== undefined));
 	const mult = (rule as { multiplicity?: string }).multiplicity;
-	if (mult === 'array' || mult === 'nonEmptyArray' || isMultiple(slot)) {
+	if (isRepeatedMultiplicity(mult) || isMultiple(slot)) {
 		return emitListSlot(slotName, rule, slot, ctx);
 	}
 	if (mult === 'optional' || (!isRequired(slot) && ctx.requiredInArm?.has(slotName) !== true)) {
@@ -1117,7 +1118,7 @@ function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx)
 				};
 				const helperBody = emitRule(helperRenderRule, helperCtx);
 				const multiplicity = (rule as { multiplicity?: Multiplicity }).multiplicity;
-				if (multiplicity === 'array' || multiplicity === 'nonEmptyArray') {
+				if (isRepeatedMultiplicity(multiplicity)) {
 					const listName = slot
 						? (slot.storageName.replace(/^_+/, '') || 'children')
 						: (pickConditionalKey(helperRenderRule, helperCtx) ??
@@ -1153,7 +1154,7 @@ function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx)
 			const target = ctx.rules[rule.name]!;
 			const helperBody = emitRule(target, ctx);
 			const multiplicity = (rule as { multiplicity?: Multiplicity }).multiplicity;
-			if (multiplicity === 'array' || multiplicity === 'nonEmptyArray') {
+			if (isRepeatedMultiplicity(multiplicity)) {
 				const listName = slot
 					? (slot.storageName.replace(/^_+/, '') || 'children')
 					: (pickConditionalKey(target, ctx) ?? (rule.name.replace(/^_+/, '') || 'children'));
@@ -1181,7 +1182,7 @@ function warnMultiSlotMultiplicityGroup(rule: Extract<RenderRule, { type: 'SEQ' 
 		if (!k) continue;
 		keys.add(k);
 		const memberMult = (m as { multiplicity?: Multiplicity }).multiplicity;
-		if (memberMult !== 'optional' && memberMult !== 'array') hasUnitMandatoryKey = true;
+		if (guaranteesOne(memberMult)) hasUnitMandatoryKey = true;
 	}
 	if (keys.size <= 1) return;
 	if (hasUnitMandatoryKey) return;
@@ -1207,7 +1208,7 @@ function pickConditionalKey(content: RenderRule, ctx: EmitCtx): string | undefin
 			const key = pickConditionalKey(m, ctx);
 			if (!key) continue;
 			const memberMult = (m as { multiplicity?: Multiplicity }).multiplicity;
-			if (memberMult !== 'optional' && memberMult !== 'array') return key;
+			if (guaranteesOne(memberMult)) return key;
 			fallback ??= key;
 		}
 		return fallback;
@@ -1698,7 +1699,7 @@ function assertSlotPreservation(node: AssembledNode, body: Body): void {
 	const seen = new Set<string>();
 	for (const slot of slots) {
 		if (kindsOf(slot).length === 0) continue;
-		if (slot.values.length > 0 && slot.values.every((v) => v.multiplicity !== 'single')) continue;
+		if (slot.values.length > 0 && slot.values.every((v) => !isSingle(v.multiplicity))) continue;
 		const slotKinds = kindsOf(slot);
 		if (slotKinds.length > 0 && slotKinds.every((k) => mentions(body, k))) continue;
 		if (slot.isUnnamed && slotKinds.length > 0 && slot.values.every((v) => !isNodeRef(v) || surfaceHiddenOfRef(v.node)))

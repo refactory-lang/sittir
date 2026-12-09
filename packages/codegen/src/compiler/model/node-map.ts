@@ -51,6 +51,7 @@ import {
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
+import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../../types/rule.ts';
 
 const renderRuleWalker = new RuleWalker<RenderRule>();
 const anyRuleWalker = new RuleWalker<AnyRule>();
@@ -77,7 +78,7 @@ function ruleEdgeTerminals(rule: AnyRule, ctx: EdgeCtx): EdgeTerminal[] {
 		rule.type === SEQ
 			? seqEdgeTerminals(ctx.edge === 'end' ? [...children].reverse() : children, ctx)
 			: children.flatMap((child) => ruleEdgeTerminals(child, ctx));
-	const optional = 'multiplicity' in rule && (rule.multiplicity === 'optional' || rule.multiplicity === 'array');
+	const optional = 'multiplicity' in rule && !guaranteesOne(rule.multiplicity);
 	return optional || children.length === 0 ? [...terminals, 'empty'] : terminals;
 }
 
@@ -334,7 +335,7 @@ export function isUnresolvedRef(v: NodeRef['node']): v is UnresolvedRef {
 }
 
 function everyValuePresent(values: readonly NodeOrTerminal[]): boolean {
-	return values.length > 0 && values.every((v) => v.multiplicity === 'single' || v.multiplicity === 'nonEmptyArray');
+	return values.length > 0 && values.every((v) => guaranteesOne(v.multiplicity));
 }
 
 export function isRequired(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
@@ -353,11 +354,11 @@ export function foldedRequired(
 }
 
 export function isMultiple(slot: { values: readonly NodeOrTerminal[] }): boolean {
-	return slot.values.some((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
+	return slot.values.some((v) => isRepeatedMultiplicity(v.multiplicity));
 }
 
 export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
-	const multis = slot.values.filter((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
+	const multis = slot.values.filter((v) => isRepeatedMultiplicity(v.multiplicity));
 	return multis.length > 0 && (slot.required === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
 }
 
@@ -448,7 +449,7 @@ export function slotPropertyName(slot: {
 	readonly values?: readonly { readonly multiplicity?: string }[];
 }): string {
 	const key = snakeToCamel(slot.name);
-	return (slot.values ?? []).some((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray') ? pluralize(key) : key;
+	return (slot.values ?? []).some((v) => isRepeatedMultiplicity(v.multiplicity)) ? pluralize(key) : key;
 }
 
 export function pluralize(name: string): string {
@@ -553,7 +554,7 @@ export function mergeDelimiterMode(
 	return a === b ? a : 'optional';
 }
 
-const isListValue = (v: NodeOrTerminal): boolean => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray';
+const isListValue = (v: NodeOrTerminal): boolean => isRepeatedMultiplicity(v.multiplicity);
 
 function valueKind(v: NodeOrTerminal): string | undefined {
 	return isNodeRef(v) ? storageKindOfRef(v.node) : undefined;
@@ -563,7 +564,7 @@ function sequenceValues([rest, last]: readonly [AssembledNonterminal, AssembledN
 	const settled = rest.values.map(({ final: _final, ...v }) => v as NodeOrTerminal);
 	const finalSeat =
 		rest.values.every((v) => isListValue(v) && v.final !== true) &&
-		last.values.every((v) => v.multiplicity === 'single' && isNodeRef(v)) &&
+		last.values.every((v) => isSingle(v.multiplicity) && isNodeRef(v)) &&
 		last.values.some((v) => !rest.values.some((r) => valueKind(r) === valueKind(v)));
 	return dedupeValues([...settled, ...(finalSeat ? last.values.map((v) => ({ ...v, final: true as const })) : last.values)]);
 }
@@ -809,7 +810,7 @@ export function stampListFactsOnValues(values: NodeOrTerminal[], ctx: ListSlotFa
 	const { separator, separatorKindId, optionalElement } = ctx;
 	if (!separator && optionalElement !== true) return values;
 	return values.map((v) => {
-		if (v.multiplicity !== 'array' && v.multiplicity !== 'nonEmptyArray') return v;
+		if (!isRepeatedMultiplicity(v.multiplicity)) return v;
 		return {
 			...v,
 			...(separator ? { separator } : {}),
@@ -1493,7 +1494,7 @@ export class AssembledNonterminal {
 		return storageKeyOf(this.storageName);
 	}
 	get separator(): string | undefined {
-		return this.values.find((value) => (value.multiplicity === 'array' || value.multiplicity === 'nonEmptyArray') && value.separator !== undefined)?.separator;
+		return this.values.find((value) => isRepeatedMultiplicity(value.multiplicity) && value.separator !== undefined)?.separator;
 	}
 
 	constructor(init: AssembledNonterminalInit) {
@@ -1745,7 +1746,7 @@ function expandSlotWithVisibleAliasSources(slot: AssembledNonterminal, ctx: Kind
 	if (!sources || sources.length === 0) return slot;
 
 	const dominantMult = slot.values.reduce<Multiplicity>((acc, v) => {
-		if (v.multiplicity === 'nonEmptyArray' || v.multiplicity === 'array') return v.multiplicity;
+		if (isRepeatedMultiplicity(v.multiplicity)) return v.multiplicity;
 		if (acc === 'single' && v.multiplicity === 'optional') return 'optional';
 		return acc;
 	}, 'single');
@@ -1989,7 +1990,7 @@ interface GapWalkCtx {
 function slotEmptiness(root: RenderRule, owned: OwnedSlotsCtx): EmptinessCtx<RenderRule> {
 	return {
 		settled(rule) {
-			if (rule.multiplicity === 'optional' || rule.multiplicity === 'array' || rule.optionalElement === true) return true;
+			if (!guaranteesOne(rule.multiplicity) || rule.optionalElement === true) return true;
 			const slot = slotWrittenAt(rule, owned);
 			if (slot !== undefined && (rule !== root || isRequired(slot))) return false;
 			return renderRuleWalker.childrenOf(rule).length === 0 ? true : undefined;
@@ -2248,8 +2249,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 			const inner =
 				gap.conditional ||
 				rule.type === CHOICE ||
-				rule.multiplicity === 'optional' ||
-				rule.multiplicity === 'array' ||
+				!guaranteesOne(rule.multiplicity) ||
 				rule.optionalElement === true;
 			for (const child of renderRuleWalker.childrenOf(rule)) walk(child, { conditional: inner });
 		};
@@ -2466,7 +2466,7 @@ export function compoundModelTypeFor(
 	if (isAliasEnvelopeKind(kind, ctx)) return 'supertypeEnvelope';
 	if (body.type === SYMBOL) return 'envelope';
 	if (body.type === SEQ && body.members.length === 0) return 'envelope';
-	if (body.type === CHOICE && (body.multiplicity === 'array' || body.multiplicity === 'nonEmptyArray'))
+	if (body.type === CHOICE && isRepeatedMultiplicity(body.multiplicity))
 		return 'envelope';
 	if (body.type === CHOICE && body.members.length > 0 && body.members.every(isLeafShapedMember)) {
 		if (body.fieldName !== undefined && ctx.variantParents?.has(kind) !== true) return 'branch';
@@ -3054,9 +3054,6 @@ export interface NodesCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
 }
 
-export const isNullableMultiplicity = (rule: RenderRule): boolean =>
-	rule.multiplicity === 'optional' || rule.multiplicity === 'array';
-
 export interface AdmitsOnlyTightCtx {
 	readonly tight?: ReadonlyMap<RuleId, ReadonlySet<SeamRole>>;
 }
@@ -3171,7 +3168,7 @@ function coreLeftmostImmediate(rule: RenderRule | undefined, ctx: LeftmostWalkCt
 
 export function leftmostTerminalImmediate(rule: RenderRule | undefined, ctx: LeftmostWalkCtx): boolean {
 	if (!rule) return false;
-	if (isNullableMultiplicity(rule)) return false;
+	if (!guaranteesOne(rule.multiplicity)) return false;
 	return coreLeftmostImmediate(rule, ctx);
 }
 
@@ -3403,7 +3400,7 @@ function ruleEdgeClass(
 	visiting: Set<string>
 ): SeamEdgeClass {
 	if (!rule) return 'varies';
-	if (isNullableMultiplicity(rule)) return 'varies';
+	if (!guaranteesOne(rule.multiplicity)) return 'varies';
 	switch (rule.type) {
 		case 'STRING': {
 			const c = side === 'starts' ? rule.value[0] : rule.value[rule.value.length - 1];
@@ -3474,7 +3471,7 @@ function ruleEdgeCharSet(
 	nullableMember = false
 ): ReadonlySet<string> | undefined {
 	if (!rule) return undefined;
-	if (!nullableMember && isNullableMultiplicity(rule)) return undefined;
+	if (!nullableMember && !guaranteesOne(rule.multiplicity)) return undefined;
 	switch (rule.type) {
 		case 'STRING': {
 			const c = side === 'starts' ? rule.value[0] : rule.value[rule.value.length - 1];
@@ -3484,7 +3481,7 @@ function ruleEdgeCharSet(
 			const members = side === 'starts' ? rule.members : [...rule.members].reverse();
 			const union = new Set<string>();
 			for (const m of members) {
-				const nullable = isNullableMultiplicity(m);
+				const nullable = !guaranteesOne(m.multiplicity);
 				const s = ruleEdgeCharSet(m, side, ctx, new Set(visiting), nullable);
 				if (s === undefined) return undefined;
 				for (const c of s) union.add(c);

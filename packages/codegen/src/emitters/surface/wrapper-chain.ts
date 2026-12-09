@@ -1,5 +1,6 @@
 import type { NodeMap } from '../../compiler/types.ts';
 import type { RenderRule } from '../../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity } from '../../types/rule.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import {
 	storageNodeOf,
@@ -69,7 +70,7 @@ function visit(rule: RenderRule, certain: boolean, walk: Walk): void {
 		walk.slotSeen = true;
 		return;
 	}
-	const here = certain && rule.multiplicity !== 'optional' && rule.multiplicity !== 'array';
+	const here = certain && guaranteesOne(rule.multiplicity);
 	const members = (rule as { readonly members?: readonly RenderRule[] }).members;
 	const content = (rule as { readonly content?: RenderRule }).content;
 	switch (rule.type) {
@@ -148,7 +149,7 @@ function holdsOnlyLeaf(nodeMap: NodeMap, slot: AssembledNonterminal): boolean {
 }
 
 function holdsList(slot: AssembledNonterminal): boolean {
-	return slot.values.some((value) => value.multiplicity === 'array' || value.multiplicity === 'nonEmptyArray');
+	return slot.values.some((value) => isRepeatedMultiplicity(value.multiplicity));
 }
 
 function canBeEmpty(slot: AssembledNonterminal): boolean {

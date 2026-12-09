@@ -18,7 +18,7 @@ import {
 } from '../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import type { Rule, RuleBase, SeqRule } from '../types/rule.ts';
-import { isChoice } from '../types/rule.ts';
+import { isChoice, isRepeatedMultiplicity } from '../types/rule.ts';
 import {
 	deriveComplexAliasTargetHidden,
 	isEnumChoiceRule,
@@ -136,7 +136,7 @@ function spliceFoldableRefs(rule: Rule<'link'>, foldable: ReadonlySet<string>, i
 			if (!foldable.has(rule.name)) return rule;
 			if ((rule as { inline?: boolean }).inline !== true) return rule;
 			const mult = (rule as { multiplicity?: LeafMultiplicity }).multiplicity;
-			if (mult === 'array' || mult === 'nonEmptyArray') return rule;
+			if (isRepeatedMultiplicity(mult)) return rule;
 			if ((rule as { fieldName?: string }).fieldName !== undefined) return rule;
 			const body = resolveGroupOrMultiInlineTarget(rule, ictx);
 			if (!body) return rule;

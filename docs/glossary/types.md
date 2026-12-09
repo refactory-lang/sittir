@@ -320,21 +320,6 @@ The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's
 	 */
 ```
 
-### `packages/codegen/src/types/rule.ts::Multiplicity`
-
-```text
-/**
- * Per-rule cardinality + optionality tag. Mirrors NodeOrTerminal.multiplicity
- * (see compiler/node-map.ts) — same values, same semantic. When a rule is
- * pushed-down from a wrapper, this attribute records what the wrapper meant.
- *
- * - `'optional'`      → T | undefined            (from `optional(X)`)
- * - `'single'`        → T                        (default — no wrapper)
- * - `'array'`         → readonly T[]              (from `repeat(X)`)
- * - `'nonEmptyArray'` → NonEmptyArray<T>          (from `repeat1(X)`)
- */
-```
-
 ### `packages/codegen/src/types/rule.ts::PhaseName`
 
 ```text
@@ -1637,14 +1622,6 @@ The fields simplify stripped from under the rule because each held one fixed wor
 ### `packages/codegen/src/types/rule.ts::Placement`
 
 The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
-
-### `packages/codegen/src/types/rule.ts::isRepeatedMultiplicity`
-
-Whether a multiplicity repeats: `array` or `nonEmptyArray`. `optional` and `single` hold at most one, so a seq that carries one of them is not a list. An optional group pushes `optional` onto each of its members, and collect-slots' nested-seq check must still see a fielded seq among them as a seq, not a list. It is the one test of a repeating multiplicity; `combineMultiplicity`, the fuse of adjacent same-shape members, and `buildSlot`'s multi-slot test read it too.
-
-### `packages/codegen/src/types/rule.ts::guaranteesOne`
-
-Whether a multiplicity guarantees at least one: a single member (`undefined` or `single`) or a non-empty repetition. `optional` and `array` may hold none. It is the one test of "required": `buildSeq` stamps a member of an optional group required with it, collect-slots gives a part of a co-optional seq the seq's requirement only when the part guarantees one, and `combineMultiplicity` keeps `nonEmptyArray` only when both sides do.
 
 ### `packages/codegen/src/types/rule-annotations-brand.ts::RuleAnnotations`
 
