@@ -426,6 +426,12 @@ pub trait Backing<G: EngineGrammar>: Sized {
     /// for a backer over records, whose nodes are named by their ids.
     fn handle_tree(&self) -> Option<TreeId>;
 
+    /// Whether `other` is over the same source as this backer: the same
+    /// tree, or the same read of one arena (`SourceTable::same_source`). Two
+    /// reads of one text are two sources, and two backers of one source are
+    /// one, whatever objects they are.
+    fn same_source_as(&self, other: &Self) -> bool;
+
     /// The engine's options when the source was read.
     fn options(&self) -> &ResolvedOptions;
 
@@ -1041,6 +1047,10 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
         Some(self.tree_id)
     }
 
+    fn same_source_as(&self, other: &Self) -> bool {
+        self.tree_id == other.tree_id
+    }
+
     fn options(&self) -> &ResolvedOptions {
         &self.options
     }
@@ -1269,6 +1279,10 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
 
     fn handle_tree(&self) -> Option<TreeId> {
         None
+    }
+
+    fn same_source_as(&self, other: &Self) -> bool {
+        std::ptr::addr_eq(self.built, other.built) && self.read == other.read
     }
 
     fn options(&self) -> &ResolvedOptions {
@@ -3160,7 +3174,7 @@ impl<G: EngineGrammar> Engine<G> {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
-            writer.finish(root).map_err(|refusal| refusal.to_string())?;
+            writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         } else {
             let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
@@ -3175,7 +3189,7 @@ impl<G: EngineGrammar> Engine<G> {
             if let Err(refusal) = self.place_extras(&mut writer, placed, apart) {
                 return Err(Self::given_back(refusal.to_string(), writer.abandon(entry)));
             }
-            writer.finish(root).map_err(|refusal| refusal.to_string())?;
+            writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         };
         Ok(ParsedRecords { root, source: entry, read, errors })
@@ -3529,7 +3543,7 @@ impl<'t, G: EngineGrammar, B: Backing<G>> ReadSources<'t, G, B> {
 impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
     fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         match (self.holding(one), self.holding(other)) {
-            (Some(one), Some(other)) => std::ptr::eq(one, other),
+            (Some(one), Some(other)) => one.same_source_as(other),
             _ => false,
         }
     }

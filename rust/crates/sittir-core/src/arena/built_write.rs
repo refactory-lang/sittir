@@ -117,23 +117,28 @@ impl<'a> ParsedWriter<'a> {
         self.starts = starts;
     }
 
-    /// Ends the read whose root's record is `root`: it writes the side
-    /// record of the read's spans, starts and `TextRef` chunks, which the
-    /// read's own side record names (`SideRecord::fill_spans_and_starts`),
-    /// and each side record that names the read's own side record holds a
-    /// count of it in place of the writer's, so the read's source, spans,
-    /// starts, `TextRefs` and replaced ranges live as long as one of its
-    /// records does; the root's one count is its handle's.
+    /// Ends the read of the source's entry `source` whose root's record is
+    /// `root`: it writes the side record of the read's spans, starts and
+    /// `TextRef` chunks, which the read's own side record names
+    /// (`SideRecord::fill_spans_and_starts`), and each side record that
+    /// names the read's own side record holds a count of it in place of the
+    /// writer's, so the read's source, spans, starts, `TextRefs` and
+    /// replaced ranges live as long as one of its records does; the root's
+    /// one count is its handle's. A read whose end the arena refuses is
+    /// given back as `abandon` gives back a refused one.
     ///
     /// # Errors
     ///
     /// What writing the side record and reaching the read's side record's
-    /// or the root's count refuses.
-    pub fn finish(mut self, root: Option<Address>) -> Result<(), ArenaError> {
+    /// or the root's count refuses, and what giving a refused read back
+    /// refuses.
+    pub fn finish(mut self, source: Address, root: Option<Address>) -> Result<(), ArenaError> {
         if let Some(read) = self.read {
-            let ends = super::SideRecord { spans: self.spans(), starts: self.starts.take(), text_refs: std::mem::take(&mut self.text_refs), ..super::SideRecord::default() };
-            let written = ends.write_in(&mut self)?;
-            super::SideRecord::fill_spans_and_starts(&mut self, read, written)?;
+            let mut ends = super::SideRecord { spans: self.spans(), starts: self.starts.take(), text_refs: std::mem::take(&mut self.text_refs), ..super::SideRecord::default() };
+            if let Err(refusal) = ends.write_in(&mut self).and_then(|written| super::SideRecord::fill_spans_and_starts(&mut self, read, written)) {
+                self.text_refs = std::mem::take(&mut ends.text_refs);
+                return self.abandon(source).and(Err(refusal));
+            }
             self.chunks.hold_more(read, self.naming)?;
             self.chunks.release(super::count::Held::Side(read), false)?;
         }

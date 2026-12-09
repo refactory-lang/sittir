@@ -1143,7 +1143,7 @@ mod tests {
         let len = u32::try_from(text.len()).expect("a length");
         let written = (0..refs).map(|n| writer.text_ref(&slice(source, n % len)).expect("a TextRef")).collect();
         writer.chunks_mut().hold(read).expect("a holder of the read");
-        writer.finish(None).expect("the read's end");
+        writer.finish(source, None).expect("the read's end");
         (source, read, written)
     }
 
@@ -1210,7 +1210,7 @@ mod tests {
         let side = SideRecord { read: Some(read), ..SideRecord::default() }.write_in(&mut writer).expect("the root's side record");
         writer.names_read();
         let root = writer.push(&[with_kind(LEAF, BITS).expect("a kind"), side.0]).expect("the root's record");
-        writer.finish(Some(root)).expect("the read's end");
+        writer.finish(source, Some(root)).expect("the read's end");
         let link = BuiltWriter::new(&mut arena).link(LEAF, crate::types::NodeId::record(root.0), crate::types::Span { start: 0, end: 5 }).expect("a link retaining the root");
         arena.release(Held::Record(root), true).expect("the root's handle");
         assert!(!arena.freed(written.chunk()), "the link retains the root, whose side record counts its read");
@@ -1228,6 +1228,21 @@ mod tests {
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         writer.abandon(source).expect("abandoned");
         assert!(arena.freed(written.chunk()) && arena.freed(source.chunk()));
+    }
+
+    #[test]
+    fn a_read_whose_end_finds_no_chunk_gives_back_what_it_placed() {
+        use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS, MAX_BUILT_CHUNKS};
+        let mut arena = ArenaChunks::new(BITS, shape);
+        let source = arena.write_source(&crate::arena::source::Source { text: "alpha", breaks_lf: true }).expect("a source");
+        let mut writer = ParsedWriter::new(&mut arena);
+        let read = writer.open_read(source).expect("its side record");
+        let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
+        let (_, used) = writer.chunks_mut().reads.expect("the read's open records chunk");
+        writer.alloc(CHUNK_WORDS - used).expect("the rest of the read's records chunk");
+        writer.chunks_mut().chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);
+        assert_eq!(writer.finish(source, None), Err(ArenaError::Full), "no chunk number is left for the read's end");
+        assert!(arena.freed(read.chunk()) && arena.freed(written.chunk()) && arena.freed(source.chunk()), "the read's records, its TextRef chunk and its source are given back");
     }
 
     #[test]

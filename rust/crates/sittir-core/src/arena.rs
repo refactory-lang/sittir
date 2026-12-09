@@ -1272,7 +1272,7 @@ mod tests {
                     written.push(writer.text_ref(&text).expect("a TextRef"));
                 }
                 writer.chunks_mut().hold(read).expect("a holder of the read");
-                writer.finish(None).expect("the read's end");
+                writer.finish(entry, None).expect("the read's end");
             }
             (arena, written)
         }
