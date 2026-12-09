@@ -1630,14 +1630,6 @@ The escape text of the string, when it has one.
 
 The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
 
-### `packages/codegen/src/types/runtime-shapes.ts::annotationsWithoutSources`
-
-The annotation bag of a node without its provenance keys (`fieldSource`, `symbolSource`, `aliasSource`, `placement`), or `undefined` when nothing else remains. Used where a bag is carried onto a different node and the provenance of the source node must not follow.
-
-### `packages/codegen/src/types/runtime-shapes.ts::withoutSourceKeys`
-
-The bag with the provenance keys removed, keeping every other key.
-
 ### `packages/codegen/src/types/rule-annotations-brand.ts::RuleAnnotations`
 
 The opaque bag of the facts the DSL records on a rule. A rule pass carries it and never reads it; the only key a pass can read is `hoisted`, until the hoisted groups leave the bag. The shape is `RuleAnnotationsShape`, read through `readAnnotations` and written through `makeAnnotations`.

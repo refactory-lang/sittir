@@ -1,5 +1,5 @@
 import { CHOICE } from '../types/rule-types.ts'; // @rule-type-consts
-import { withoutSourceKeys } from '../types/runtime-shapes.ts';
+import { withoutSourceKeys } from './annotations.ts';
 import type { AnyRule, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';

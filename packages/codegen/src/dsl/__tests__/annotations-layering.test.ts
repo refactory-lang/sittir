@@ -10,10 +10,13 @@ const TOOLS_SRC = join(HERE, '..', '..', '..', '..', 'tools', 'src'); // package
 // Restricted real-shape identifiers. `makeRuleMetadata` (write) is NOT
 // listed — it is the unrestricted construct seam (see module header).
 const READER_MODULES = ['annotations'];
+
+/** Exports that take or return a rule, or an opaque bag, and never a readable one. */
+const RULE_WRITERS = ['mergeAnnotations', 'mergeOwnAnnotations', 'aliasedAnnotations', 'makeAnnotations', 'withAnnotations', 'withOwnAnnotations', 'withEmptyChoices', 'withHoistedAnnotation', 'withoutDefinedBy'];
 const RESTRICTED_NAMES = READER_MODULES.flatMap((module) =>
 	[...readFileSync(join(CODEGEN_SRC, 'dsl', `${module}.ts`), 'utf8').matchAll(/^export (?:async )?(?:function|const|interface|type|class) (\w+)/gm)]
 		.map((match) => match[1]!)
-		.filter((name) => name !== 'mergeAnnotations' && name !== 'makeAnnotations' && !name.startsWith('with'))
+		.filter((name) => !RULE_WRITERS.includes(name))
 );
 
 /** Directories/files (relative to `packages/codegen/src`) sanctioned to

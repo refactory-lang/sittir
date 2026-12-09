@@ -11,10 +11,10 @@ import {
 	SYMBOL,
 	TOKEN
 } from '../types/rule-types.ts'; // @rule-type-consts
-import { isPrecWrapperType, isTokenWrapperType, withoutSourceKeys, type RuntimeRule } from '../types/runtime-shapes.ts';
+import { isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
-import { emptyChoicesAt, emptyChoicesWithin, isVisibleGroupAlias, withEmptyChoices, withoutEmptyChoices } from './annotations.ts';
+import { emptyChoicesAt, emptyChoicesWithin, isVisibleGroupAlias, withEmptyChoices, withoutEmptyChoices, withoutSourceKeys } from './annotations.ts';
 import { absorbIds, withId } from './rule-attrs.ts';
 import { unwrapPrec, choiceArmsOf, isInlineTokenBody, isParserHiddenName, isTerminalRootRule, rulesEqual, terminalContentOf, type SymbolSource } from './rule-patterns.ts';
 

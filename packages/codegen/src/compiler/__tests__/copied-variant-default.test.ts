@@ -5,7 +5,7 @@ import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { compileGrammar } from '../compile.ts';
 import { AssembledSupertype, storageKindOfRef, storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { withoutSourceKeys } from '../../types/runtime-shapes.ts';
+import { withoutSourceKeys } from '../../dsl/annotations.ts';
 
 const UPSTREAM = {
 	extras: '$.outer, $.other',

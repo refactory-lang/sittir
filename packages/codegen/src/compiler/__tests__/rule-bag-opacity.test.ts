@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Rule } from '../../types/rule.ts';
 import type { RuleAnnotations } from '../../types/rule-annotations-brand.ts';
-import { makeAnnotations, readAnnotations } from '../../dsl/annotations.ts';
+import { makeAnnotations, mergeAnnotations, mergeOwnAnnotations, readAnnotations } from '../../dsl/annotations.ts';
 
 declare const rule: Rule<'link'>;
 declare const annotations: RuleAnnotations;
@@ -15,6 +15,10 @@ const readsTheBagDirectly = (): void => {
 	void rule.annotations?.coOptional;
 	// @ts-expect-error the provenance keys are not readable from a rule pass
 	void rule.annotations?.fieldSource;
+	// @ts-expect-error a merged bag stays opaque
+	void mergeAnnotations(annotations, undefined)?.variant;
+	// @ts-expect-error a bag merged over another stays opaque
+	void mergeOwnAnnotations(annotations, annotations)?.variantOf;
 	// @ts-expect-error a rule has one bag
 	void rule.metadata;
 };

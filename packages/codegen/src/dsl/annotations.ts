@@ -81,11 +81,35 @@ export function readAnnotations(rule: unknown): RuleAnnotationsShape | undefined
 	return (rule as { readonly annotations?: RuleAnnotationsShape } | null | undefined)?.annotations;
 }
 
-export function mergeAnnotations(a: RuleAnnotationsShape | undefined, b: RuleAnnotationsShape | undefined): RuleAnnotationsShape | undefined {
-	if (a === undefined || b === undefined) return a ?? b;
-	if (b.variant === undefined && b.definedBy === undefined) return { ...a, ...b };
-	const { variant: _variant, variantOf: _variantOf, definedBy: _definedBy, ...rest } = a;
-	return { ...rest, ...b };
+type Bag = RuleAnnotations | RuleAnnotationsShape | undefined;
+
+export function mergeAnnotations(a: Bag, b: Bag): RuleAnnotations | undefined {
+	const [left, right] = [a as RuleAnnotationsShape | undefined, b as RuleAnnotationsShape | undefined];
+	if (left === undefined || right === undefined) return (left ?? right) as RuleAnnotations | undefined;
+	if (right.variant === undefined && right.definedBy === undefined) return { ...left, ...right } as RuleAnnotations;
+	const { variant: _variant, variantOf: _variantOf, definedBy: _definedBy, ...rest } = left;
+	return { ...rest, ...right } as RuleAnnotations;
+}
+
+const SOURCE_KEYS: ReadonlySet<string> = new Set(['fieldSource', 'symbolSource', 'aliasSource', 'placement']);
+
+export function withoutSourceKeys(annotations: Bag): RuleAnnotations | undefined {
+	if (annotations === undefined) return undefined;
+	const kept = Object.entries(annotations).filter(([key]) => !SOURCE_KEYS.has(key));
+	return kept.length === 0 ? undefined : (Object.fromEntries(kept) as RuleAnnotations);
+}
+
+export function annotationsWithoutSources(annotations: Bag): RuleAnnotations | undefined {
+	if (annotations === undefined) return undefined;
+	return Object.keys(annotations).some((key) => !SOURCE_KEYS.has(key)) ? (annotations as RuleAnnotations) : undefined;
+}
+
+export function mergeOwnAnnotations(base: Bag, from: Bag): RuleAnnotations | undefined {
+	return mergeAnnotations(base, withoutSourceKeys(from));
+}
+
+export function aliasedAnnotations(outer: Bag, inner: Bag): RuleAnnotations | undefined {
+	return annotationsWithoutSources(outer) ?? (inner as RuleAnnotations | undefined);
 }
 
 export function withOwnAnnotations<R extends object>(rule: R, extra: RuleAnnotationsShape): R {

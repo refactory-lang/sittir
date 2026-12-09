@@ -9,10 +9,10 @@ import { getEnrichAutomaticVariants, isSupertypeOwner, relabelledArm } from '../
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import type { RawGrammar } from '../../compiler/types.ts';
 import { variantChildrenOf } from '../../compiler/model/variant-children.ts';
-import { readBag, makeAnnotations, type RuleAnnotationsShape } from '../annotations.ts';
+import { readBag, makeAnnotations, withoutSourceKeys, type RuleAnnotationsShape } from '../annotations.ts';
 import { armOf } from '../../compiler/model/node-map.ts';
 import type { Rule, RuleAnnotations } from '../../types/rule.ts';
-import { withoutSourceKeys, type RuntimeRule } from '../../types/runtime-shapes.ts';
+import type { RuntimeRule } from '../../types/runtime-shapes.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 type Arm = { readonly type?: string; readonly annotations?: RuleAnnotations; readonly content?: Arm; readonly members?: readonly Arm[] };

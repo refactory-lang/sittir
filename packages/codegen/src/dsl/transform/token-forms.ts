@@ -1,6 +1,6 @@
-import { isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType, withoutSourceKeys, type RuntimeRule } from '../../types/runtime-shapes.ts';
+import { isChoiceType, isPrecWrapper, isRepeatType, isSeqType, isTokenWrapperType, type RuntimeRule } from '../../types/runtime-shapes.ts';
 import type { RuleAnnotations } from '../../types/rule.ts';
-import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices } from '../annotations.ts';
+import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoices, withoutEmptyChoices, withoutSourceKeys } from '../annotations.ts';
 import { droppedEmptyChoices, isBlank, isBlankArm, isEmptyChoice, matchesEmpty, optionalContentOf, peelPrecs } from '../rule-patterns.ts';
 
 export type TokenChoiceClass = 'presence' | 'spelling' | 'forms';

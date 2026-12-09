@@ -32,7 +32,7 @@ import type {
 	SymbolRule,
 	StringRule
 } from '../types/rule.ts';
-import { annotationsWithoutSources, isPrecWrapper, withoutSourceKeys } from '../types/runtime-shapes.ts';
+import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import { aliasTargetOf, storageNameOf } from '../types/rule.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import {
@@ -72,7 +72,7 @@ import { rootRuleName } from '../util/reachable-rules.ts';
 import { mappedName } from '../dsl/bind.ts';
 import { carriedLabel, copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { isAliasMintedRef } from './variant-structural.ts';
-import { makeAnnotations, mergeAnnotations } from '../dsl/annotations.ts';
+import { aliasedAnnotations, makeAnnotations, mergeAnnotations, mergeOwnAnnotations } from '../dsl/annotations.ts';
 import {
 	composeTokenText,
 	deriveComplexAliasTargetHidden,
@@ -829,8 +829,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 		if (rule.type === ALIAS && rule.named && rule.content.type === SYMBOL) {
 			const content = rule.content.name;
 			if (targets.has(rename(content)) && rule.value === rename(content)) {
-				const own = annotationsWithoutSources(rule.annotations);
-				const annotations = own === undefined ? rule.content.annotations : mergeAnnotations(rule.content.annotations, own);
+				const annotations = mergeOwnAnnotations(rule.content.annotations, rule.annotations);
 				return { ...rule.content, name: rename(content), ...(annotations === undefined ? {} : { annotations }) };
 			}
 		}
@@ -1121,7 +1120,7 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): void {
 		if (body === undefined) return r;
 		const { hidden: _sourceKindHidden, ...spliced } = body;
 		const annotations =
-			annotationsWithoutSources(r.annotations) === undefined ? spliced.annotations : mergeAnnotations(spliced.annotations, withoutSourceKeys(r.annotations));
+			mergeOwnAnnotations(spliced.annotations, r.annotations);
 		return rebaseRuleIds(
 			{ ...spliced, inlinedFrom: r.name, ...(annotations === undefined ? {} : { annotations }) } as Rule<'link'>,
 			r.id ?? body.id
@@ -1841,7 +1840,7 @@ function collectSubtypeRefs(rule: Rule<'link'>, ctx: LinkCtx): SymbolRule<'link'
 				if (current.content.type === SYMBOL) {
 					const storageName = current.content.name;
 					const parseName = typeof current.value === 'string' && current.value.length > 0 ? current.value : undefined;
-					const annotations = annotationsWithoutSources(current.annotations) ?? current.content.annotations;
+					const annotations = aliasedAnnotations(current.annotations, current.content.annotations);
 					subtypes.push({
 						type: SYMBOL,
 						name: storageName,

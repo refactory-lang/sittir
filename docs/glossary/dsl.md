@@ -9241,8 +9241,23 @@ The rule's annotation bag, or `undefined` when it has none. The one read of the 
 
 ### `packages/codegen/src/dsl/annotations.ts::mergeAnnotations`
 
-The annotation bag of `base` with the keys of `extra` laid over it, keeping every key of both. The one write that combines two bags.
+The annotation bag of `a` with the keys of `b` laid over it, an opaque bag out. A label (`variant`, `variantOf`, `definedBy`) comes whole from the side that supplies one, so an authored label never keeps the provenance of the label it replaces. The one write that combines two bags.
 
+### `packages/codegen/src/dsl/annotations.ts::withoutSourceKeys`
+
+The bag with the provenance keys (`fieldSource`, `symbolSource`, `aliasSource`, `placement`) removed, keeping every other key; `undefined` when nothing else remains.
+
+### `packages/codegen/src/dsl/annotations.ts::annotationsWithoutSources`
+
+The bag itself when it holds any key besides the provenance keys, else `undefined`.
+
+### `packages/codegen/src/dsl/annotations.ts::mergeOwnAnnotations`
+
+`base` with the facts `from` carries laid over it, without `from`'s provenance keys. Used where a bag is carried onto a different node and the source node's provenance must not follow.
+
+### `packages/codegen/src/dsl/annotations.ts::aliasedAnnotations`
+
+The annotations a collapsed alias gives its content: the alias's own when it holds any besides provenance, else the content's.
 ### `packages/codegen/src/dsl/annotations.ts::withOwnAnnotations`
 
 A rule carrying `annotations` merged over its own bag, with every other field kept.
@@ -9273,7 +9288,7 @@ The bag for a shape. Writing is unrestricted: any pass may record a fact; readin
 
 ### `packages/codegen/src/dsl/annotations.ts::readBag`
 
-The shape a bag holds, for a reader that already has the bag (an arm source) and not the rule.
+The shape a bag holds, for a reader that already has the bag and not the rule.
 
 ### `packages/codegen/src/dsl/annotations.ts::withoutDefinedBy`
 
