@@ -300,7 +300,7 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
 
 ### Task 9: A fold is one kind with one builder
 
-**Status:** not started; its wait is over, since the loose-options work merged as #1341 (`a8e5c581a`), 2026-12-01. Executor: sittir-implement. The spec's "A fold is one kind with one builder" and its two rulings ("A fold is declared", "A fold's placement is checked at run time only in the `'runtime'` admit mode") are the authority. The census and the estimates below were read on master; each "not checked" is a question for the step that reaches it.
+**Status:** not started; its wait is over, since the loose-options work merged as #1341 (`a8e5c581a`), 2026-12-01. Executor: sittir-design. The spec's "A fold is one kind with one builder" and its two rulings ("A fold is declared", "A fold's placement is checked at run time only in the `'runtime'` admit mode") are the authority. The census and the estimates below were read on master; each "not checked" is a question for the step that reaches it.
 
 **The folds** (the bindings derivation's `aliases`, with each kind's `render-bodies.json` compared and join stamps taken together):
 
@@ -361,12 +361,27 @@ The spec's ruling: rust's struct base (`P { x: 1, ..base }`), its struct pattern
   - `pnpm run regen:all` and the generated diff: the three grammars' `grammar.bindings.ts`, python's parser for the two unfolds, and the per-kind tables; any other moved file is a finding;
   - `pnpm run validate:history` against master, numbers compared; the rust `qualified_identifier` edge row, and any row it moves, goes to brainstorm before the commit;
   - the suite, the workspace type-check and the type tests.
-- [ ] **Step 7: Open the PR** with `Owner: sittir-implement`, the validator's time before and after, and these API rows:
+- [ ] **Step 7: Open the PR** with `Owner: sittir-design`, the validator's time before and after, and these API rows:
   - new builders: rust and typescript `qualifiedIdentifier`; python `lambdaExpression`, `bareTuplePattern`, `mapRestPattern`, `restPattern`;
   - internal, leaving the public build namespace: rust `scopedIdentifier`, `scopedTypeIdentifier`, `scopedTypeIdentifierInExpressionPosition`; typescript `nestedIdentifier`, `nestedTypeIdentifier`; python `lambda`, `lambdaWithinForInClause`, `patternList`, `casePatternList`, `dictionarySplatPattern`, `splatPatternDictionary`, `listSplatPattern`, `splatPatternList`;
   - python `$type` of parsed nodes: `dotted_name` and `member_type` in place of `qualified_identifier`, `block` and `suite_inline` in place of `block_statement`;
   - the node-type unions that follow, and the new `merge` verb;
   - Go's embedded field: the low-level slot type narrows `pointer_type` to the field's three type names, `pointerType` returns the type of its input, and the refusal of a slice there moves from every mode to the `'runtime'` admit mode.
+
+### Task 10: Modifiers are steps, in any order
+
+**Status:** not started. Executor: sittir-design. It lands as its own PR, after design's renames PR merges: that PR's O5 renames `$flags` and the code named for flags, so this task is written against `$modifiers`. Its guard chains go on the generated `is` tree, so it also follows Task 6, which removes the runtime tree. It builds the spec's decision 10 and the bindings spec §3.3's "Builders and guards follow the path"; the vocabulary plan's O3 names it for python's `except*`. The marker is ruled (the user, 2026-12-09: "Marker naming the fact"): `ModifierOf<'<fact>'>`.
+
+**Files:**
+- Modify: the vocabulary's declaration of each value kept in the path that is not `RefinedBy` a shared value (`ModifierOf`); `packages/codegen/src/bindings/pinned-vocabulary.ts`, which reads it as it reads `RefinedBy`
+- Modify: `packages/codegen/src/emitters/overlays/portable/` (each kind's modifier list, and the chains on the generated build and `is` trees); `packages/types/src/portable.ts` (the chain types)
+- Test: the portable overlay's emitter tests, `packages/tools/src/__tests__/portable-generated-build.test.ts`, `packages/types/tests/vocabulary-consumers.test-d.ts`
+
+- [ ] **Step 1: Mark and list, test first.** Each kept value gets `ModifierOf`, and codegen reads the marks into each kind's list. Expected: python's `declaration.member.method` lists the receiver's `class` and `static` and its yes/no modifiers; typescript's lists `static`, the access level (`public`, with `internal` and `restricted` beneath it, `protected`, `private` and `private_name`) and its yes/no modifiers; `signature`, a kind, is in no list; rust's `declaration.function` lists `public.restricted` as one unit. Which kinds each grammar's lists reach is not checked.
+- [ ] **Step 2: Generated chains, test first.** Expected: on a typescript corpus file, `is.declaration.member.method.private.static(x)` and `is.declaration.member.method.static.private(x)` agree on every method; `build.declaration.member.method.private.static({ name: 'm', body: … })` renders `private static m() {}` and reads back with `$path: 'declaration.member.method.static.private'`; `build.declaration.member.method.async.override(…)` reads back with `async` and `override` in `$modifiers`; rust's `build.declaration.function.public.restricted({ scope: …, … })` renders `pub(in …)`, and `.restricted` is offered only right after `.public`. The generated modules hold no modifier table and call no shared step helper, a plain `build.<path>(…)`'s generated code is byte-identical, and each grammar's generated size is reported against decision 10's estimate.
+- [ ] **Step 3: Chain types, test first,** as `@ts-expect-error` cases: after `.static`, a typescript accessor field's chain has no `.abstract` (TS1243's group); `build.declaration.parameter.optional({ value: … })` fails to compile (TS1015's `present('value')`); python's `except*` step requires `exception`; a chain generic over the map shows no group. Type-check time is measured against the baseline and reported.
+- [ ] **Step 4: Three-way verification:** Steps 2 and 3's probes; `pnpm run validate:history` compared with numbers, where no row should move; the full suite, with any new failure isolated; `pnpm run type-check:tests` and the workspace `pnpm run type-check`; and a glossary entry for each new export.
+- [ ] **Step 5: Open the PR** with `Owner: sittir-design` and these API rows: `build.<kind path>` and `is.<kind path>` gain a step per modifier, given in any order; the vocabulary's `ModifierOf` marker; and the chain types `@sittir/types` exports, with their names for the user.
 
 ## Follow-ups
 
