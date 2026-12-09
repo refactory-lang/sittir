@@ -89,7 +89,7 @@ describe('coOptional stamp', () => {
 		expect(slots['more']).toEqual({ required: false, branched: true });
 	});
 
-	it('keeps a required slot in its branch when the slot is a choice whose arms share a named prefix', () => {
+	it('keeps a required slot in its branch when a factored choice holds it in each arm', () => {
 		const tag = { type: 'ALIAS', content: str('#'), named: true, value: 'tag' };
 		const nodeMap = synthetic({
 			pair: {
@@ -100,7 +100,7 @@ describe('coOptional stamp', () => {
 						type: 'SEQ',
 						members: [
 							str('='),
-							field('value', { type: 'CHOICE', members: [{ type: 'SEQ', members: [tag, sym('digits')] }, { type: 'SEQ', members: [tag, sym('sign')] }] }),
+							{ type: 'CHOICE', members: [{ type: 'SEQ', members: [tag, field('value', sym('digits'))] }, { type: 'SEQ', members: [tag, field('value', sym('sign'))] }] },
 							field('other', sym('digits'))
 						]
 					})
