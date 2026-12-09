@@ -1315,7 +1315,7 @@ Hands the engine one release of the entry at `at` in form `held` (`NativeEngineL
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::cross`
 
-Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`). The arena calls it before it holds, adopts or checks a count, and before it reuses a leaf's `TextRef` (`textRef`, `placeEntry`), while a release it handed over may still wait, and only then. So a record that release leaves unheld, a child of a released root among them, is refused at once, and a `TextRef` is not reused from a chunk that release frees, nor a pool entry from a string chunk it empties: the chunk is freed when the release crosses, so a leaf built after it writes them anew.
+Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`). The arena calls it before it holds, adopts or checks a count, and before it reuses a leaf's `TextRef` (`textRef`, `placeTextRef`), while a release it handed over may still wait, and only then. So a record that release leaves unheld, a child of a released root among them, is refused at once, and a `TextRef` is not reused from a chunk that release frees, nor a pool entry from a string chunk it empties: the chunk is freed when the release crosses, so a leaf built after it writes them anew.
 
 ### `packages/common/src/built-arena.ts::Arena::textOf`
 
@@ -1462,6 +1462,18 @@ Counts the engine's dispose as a release (`releaseCount`). The engine's `dispose
 ### `packages/common/src/built-arena.ts::Arena::drop`
 
 Drops one count of the entry at `at`, which `held` names the form of (`#dropCount`). The release it queues moves the release count (`releaseCount`) unless `movesCount` is false. Only `#writeOver` passes false, for a side record it blanked, whose release can free nothing a view names.
+
+### `packages/common/src/built-arena.ts::Arena::placeTextRef`
+
+The built text a leaf placed under a built record names: the leaf's own `$textRef` while it still names a live `TextRef`, else the whole `TextRef` of the leaf's kind and text (`textRef`), which becomes the leaf's `$textRef`. So a leaf placed twice names one `TextRef`, and a leaf whose `TextRef` chunk was freed is written anew. It crosses the releases waiting first (`ArenaRecords.cross`).
+
+### `packages/common/src/built-arena.ts::Arena::textRefAt`
+
+The built text of the `TextRef` at an address, a builder's or native's: its address, its text and the words of its `TextRef` chunk. It is kept per `TextRef` chunk, so asking again while the `TextRef` lives answers the same object. An address in no `TextRef` chunk is refused: a built cell names no `TextRef` there.
+
+### `packages/common/src/built-arena.ts::Arena::textOfBuilt`
+
+The text of a built text: the text it carries, else the text its `TextRef` names (`textOf`).
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
@@ -1955,7 +1967,7 @@ What a leaf builder returns in either storage: a frozen literal of the leaf's ki
 
 ### `packages/common/src/leaf-literal.ts::leafText`
 
-The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view in arena storage alike. A literal answers its own text (`LEAF_TEXT`). A view answers its interned entry's text (`Arena::entryText`). When the arena's release count (`Arena::releaseCount`) differs from the view's (`RELEASE_COUNT`), it first asks `refuseReleasedLeaf`, which finds its holder live and restamps the count. The read makes that count test itself, so a read with no release since makes no call before the entry's text. The miss reads the entry's text on its own branch rather than rejoining the read after the call. `refuseReleasedLeaf` is an imported function, so V8 compiles the call even when no miss has run yet. A read that rejoined after it would have to check the leaf's, the arena's and the entry's shapes again on every read with no release since. Literals and views share the one function so that a read site meeting both calls one `$text`.
+The `$text` of a built leaf, a literal (`leafLiteral`) and a placed leaf's view in arena storage alike. A literal answers its own text (`LEAF_TEXT`). A view answers the text of its TextRef (`Arena::textOfBuilt`). When the arena's release count (`Arena::releaseCount`) differs from the view's (`RELEASE_COUNT`), it first asks `refuseReleasedLeaf`, which finds its holder live and restamps the count. The read makes that count test itself, so a read with no release since makes no call before its text. The miss reads the text on its own branch rather than rejoining the read after the call. `refuseReleasedLeaf` is an imported function, so V8 compiles the call even when no miss has run yet. A read that rejoined after it would have to check the leaf's, the arena's and the built text's shapes again on every read with no release since. Literals and views share the one function so that a read site meeting both calls one `$text`.
 
 ### `packages/common/src/leaf-literal.ts::viewOfLiteral`
 
@@ -2012,6 +2024,10 @@ A `$with` object as a shared setter function receives it: the node it belongs to
 ### `packages/common/src/handle.ts::callSetter`
 
 Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the node's dispatcher (`[WITH]`).
+
+### `packages/common/src/handle.ts::LeafMaker`
+
+A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's words and the arena's release count, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).
 
 ### `packages/common/src/record-cell.ts::TextRefFormat`
 

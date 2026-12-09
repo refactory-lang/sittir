@@ -1032,7 +1032,7 @@ export function buildAttributeTargetSpecifier(text: string): LeafLiteral<T.Attri
 
 function leafAttributeTargetSpecifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -1040,7 +1040,7 @@ function leafAttributeTargetSpecifier(
 	const node = {
 		$type: TSKindId.AttributeTargetSpecifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -18385,7 +18385,7 @@ export function buildInterpolationFormatClause(text: string): LeafLiteral<T.Inte
 
 function leafInterpolationFormatClause(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -18393,7 +18393,7 @@ function leafInterpolationFormatClause(
 	const node = {
 		$type: TSKindId.InterpolationFormatClause as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -21408,7 +21408,7 @@ export function buildCharacterLiteralContent(text: string): LeafLiteral<T.Charac
 
 function leafCharacterLiteralContent(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -21416,7 +21416,7 @@ function leafCharacterLiteralContent(
 	const node = {
 		$type: TSKindId.CharacterLiteralContent as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -21553,7 +21553,7 @@ export function buildStringLiteralContent(text: string): LeafLiteral<T.StringLit
 
 function leafStringLiteralContent(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -21561,7 +21561,7 @@ function leafStringLiteralContent(
 	const node = {
 		$type: TSKindId.StringLiteralContent as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -21592,7 +21592,7 @@ export function buildStringLiteralEncoding(text: string): LeafLiteral<T.StringLi
 
 function leafStringLiteralEncoding(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -21600,7 +21600,7 @@ function leafStringLiteralEncoding(
 	const node = {
 		$type: TSKindId.StringLiteralEncoding as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -21931,7 +21931,7 @@ export function buildRawStringLiteralText(text: string): LeafLiteral<T.RawString
 
 function leafRawStringLiteralText(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -21939,7 +21939,7 @@ function leafRawStringLiteralText(
 	const node = {
 		$type: TSKindId.RawStringLiteralText as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -21972,7 +21972,7 @@ export function buildIdentifier<const W extends string>(
 
 function leafIdentifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -21980,7 +21980,7 @@ function leafIdentifier(
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -22188,7 +22188,7 @@ export function buildPreprocIfText2(text: string): LeafLiteral<T.PreprocIfText2.
 
 function leafPreprocIfText2(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -22196,7 +22196,7 @@ function leafPreprocIfText2(
 	const node = {
 		$type: TSKindId.PreprocIfText2 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -24358,7 +24358,7 @@ export function buildPreprocArg(text: string): LeafLiteral<T.PreprocArg.Bound['$
 
 function leafPreprocArg(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -24366,7 +24366,7 @@ function leafPreprocArg(
 	const node = {
 		$type: TSKindId.PreprocArg as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -25705,7 +25705,7 @@ export function buildIntegerLiteralArm1(
 
 function leafIntegerLiteralArm1(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -25713,7 +25713,7 @@ function leafIntegerLiteralArm1(
 	const node = {
 		$type: TSKindId.IntegerLiteralArm1 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -25751,7 +25751,7 @@ export function buildIntegerLiteralArm2(
 
 function leafIntegerLiteralArm2(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -25759,7 +25759,7 @@ function leafIntegerLiteralArm2(
 	const node = {
 		$type: TSKindId.IntegerLiteralArm2 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -25797,7 +25797,7 @@ export function buildIntegerLiteralArm3(
 
 function leafIntegerLiteralArm3(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -25805,7 +25805,7 @@ function leafIntegerLiteralArm3(
 	const node = {
 		$type: TSKindId.IntegerLiteralArm3 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -26825,7 +26825,7 @@ export function buildEscapeSequenceArm1(text: string): LeafLiteral<T.EscapeSeque
 
 function leafEscapeSequenceArm1(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -26833,7 +26833,7 @@ function leafEscapeSequenceArm1(
 	const node = {
 		$type: TSKindId.EscapeSequenceArm1 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -26865,7 +26865,7 @@ export function buildEscapeSequenceArm2(text: string): LeafLiteral<T.EscapeSeque
 
 function leafEscapeSequenceArm2(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -26873,7 +26873,7 @@ function leafEscapeSequenceArm2(
 	const node = {
 		$type: TSKindId.EscapeSequenceArm2 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -26905,7 +26905,7 @@ export function buildEscapeSequenceArm3(text: string): LeafLiteral<T.EscapeSeque
 
 function leafEscapeSequenceArm3(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -26913,7 +26913,7 @@ function leafEscapeSequenceArm3(
 	const node = {
 		$type: TSKindId.EscapeSequenceArm3 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -26945,7 +26945,7 @@ export function buildEscapeSequenceArm4(text: string): LeafLiteral<T.EscapeSeque
 
 function leafEscapeSequenceArm4(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -26953,7 +26953,7 @@ function leafEscapeSequenceArm4(
 	const node = {
 		$type: TSKindId.EscapeSequenceArm4 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -30440,7 +30440,7 @@ export function buildTypeParameterConstraintClass(
 
 function leafTypeParameterConstraintClass(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -30448,7 +30448,7 @@ function leafTypeParameterConstraintClass(
 	const node = {
 		$type: TSKindId.TypeParameterConstraintClass as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31537,7 +31537,7 @@ export function buildInterpolationRegularStart(text: string): LeafLiteral<T.Inte
 
 function leafInterpolationRegularStart(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31545,7 +31545,7 @@ function leafInterpolationRegularStart(
 	const node = {
 		$type: TSKindId.InterpolationRegularStart as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31580,7 +31580,7 @@ export function buildInterpolationVerbatimStart(
 
 function leafInterpolationVerbatimStart(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31588,7 +31588,7 @@ function leafInterpolationVerbatimStart(
 	const node = {
 		$type: TSKindId.InterpolationVerbatimStart as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31621,7 +31621,7 @@ export function buildInterpolationRawStart(text: string): LeafLiteral<T.Interpol
 
 function leafInterpolationRawStart(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31629,7 +31629,7 @@ function leafInterpolationRawStart(
 	const node = {
 		$type: TSKindId.InterpolationRawStart as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31662,7 +31662,7 @@ export function buildInterpolationStartQuote(text: string): LeafLiteral<T.Interp
 
 function leafInterpolationStartQuote(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31670,7 +31670,7 @@ function leafInterpolationStartQuote(
 	const node = {
 		$type: TSKindId.InterpolationStartQuote as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31703,7 +31703,7 @@ export function buildInterpolationEndQuote(text: string): LeafLiteral<T.Interpol
 
 function leafInterpolationEndQuote(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31711,7 +31711,7 @@ function leafInterpolationEndQuote(
 	const node = {
 		$type: TSKindId.InterpolationEndQuote as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31744,7 +31744,7 @@ export function buildInterpolationOpenBrace(text: string): LeafLiteral<T.Interpo
 
 function leafInterpolationOpenBrace(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31752,7 +31752,7 @@ function leafInterpolationOpenBrace(
 	const node = {
 		$type: TSKindId.InterpolationOpenBrace as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31785,7 +31785,7 @@ export function buildInterpolationCloseBrace(text: string): LeafLiteral<T.Interp
 
 function leafInterpolationCloseBrace(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31793,7 +31793,7 @@ function leafInterpolationCloseBrace(
 	const node = {
 		$type: TSKindId.InterpolationCloseBrace as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31823,7 +31823,7 @@ export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bo
 
 function leafStringContent(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31831,7 +31831,7 @@ function leafStringContent(
 	const node = {
 		$type: TSKindId.StringContent as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31861,7 +31861,7 @@ export function buildRawStringStart(text: string): LeafLiteral<T.RawStringStart.
 
 function leafRawStringStart(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31869,7 +31869,7 @@ function leafRawStringStart(
 	const node = {
 		$type: TSKindId.RawStringStart as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31899,7 +31899,7 @@ export function buildRawStringEnd(text: string): LeafLiteral<T.RawStringEnd.Boun
 
 function leafRawStringEnd(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31907,7 +31907,7 @@ function leafRawStringEnd(
 	const node = {
 		$type: TSKindId.RawStringEnd as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -31937,7 +31937,7 @@ export function buildRawStringContent(text: string): LeafLiteral<T.RawStringCont
 
 function leafRawStringContent(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -31945,7 +31945,7 @@ function leafRawStringContent(
 	const node = {
 		$type: TSKindId.RawStringContent as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,

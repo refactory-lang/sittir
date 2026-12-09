@@ -11006,7 +11006,7 @@ export function buildFormatSpecifierText(text: string): LeafLiteral<T.FormatSpec
 
 function leafFormatSpecifierText(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -11014,7 +11014,7 @@ function leafFormatSpecifierText(
 	const node = {
 		$type: TSKindId.FormatSpecifierText as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -11044,7 +11044,7 @@ export function buildTypeConversion(text: string): LeafLiteral<T.TypeConversion.
 
 function leafTypeConversion(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -11052,7 +11052,7 @@ function leafTypeConversion(
 	const node = {
 		$type: TSKindId.TypeConversion as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -11085,7 +11085,7 @@ export function buildIdentifier<const W extends string>(
 
 function leafIdentifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -11093,7 +11093,7 @@ function leafIdentifier(
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -15064,7 +15064,7 @@ export function buildIntegerDecimalImaginary(text: string): LeafLiteral<T.Intege
 
 function leafIntegerDecimalImaginary(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -15072,7 +15072,7 @@ function leafIntegerDecimalImaginary(
 	const node = {
 		$type: TSKindId.IntegerDecimalImaginary as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -15110,7 +15110,7 @@ export function buildIntegerDecimalPlain(
 
 function leafIntegerDecimalPlain(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -15118,7 +15118,7 @@ function leafIntegerDecimalPlain(
 	const node = {
 		$type: TSKindId.IntegerDecimalPlain as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -16479,7 +16479,7 @@ export function buildLineContinuationNewline(text: string): LeafLiteral<T.LineCo
 
 function leafLineContinuationNewline(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -16487,7 +16487,7 @@ function leafLineContinuationNewline(
 	const node = {
 		$type: TSKindId.LineContinuationNewline as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -18323,7 +18323,7 @@ export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.
 
 function leafStringFragment(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -18331,7 +18331,7 @@ function leafStringFragment(
 	const node = {
 		$type: TSKindId.StringFragment as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -18363,7 +18363,7 @@ export function buildEscapeInterpolation(text: string): LeafLiteral<T.EscapeInte
 
 function leafEscapeInterpolation(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -18371,7 +18371,7 @@ function leafEscapeInterpolation(
 	const node = {
 		$type: TSKindId.EscapeInterpolation as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,

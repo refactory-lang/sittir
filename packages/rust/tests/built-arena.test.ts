@@ -218,7 +218,7 @@ describe('a built arena', () => {
 		expect([arena.textOf(shared.at), arena.textOf(other.at)]).toEqual(['shared', 'shared']);
 		expect(arena.textOf(arena.textRef(4, 'héllo 🌍').at)).toBe('héllo 🌍');
 		expect(arena.textOf(arena.textRef(4, '').at)).toBe('');
-		expect(arena.entryAt(shared.at)).toBe(shared);
+		expect(arena.textRefAt(shared.at)).toBe(shared);
 	});
 
 	it('answers a text interned before its chunk filled with its one entry, from a later chunk too', () => {

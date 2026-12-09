@@ -173,11 +173,11 @@ const LEAF_TRIVIA: Readonly<Record<TriviaSide, string>> = { leading: 'leafLeadin
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, entry: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number): object {`,
+		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
-		'    $entry: entry,',
+		'    $textRef: textRef,',
 		'    $site: site,',
 		'    $words: words,',
 		'    [RELEASE_COUNT]: releaseCount,',

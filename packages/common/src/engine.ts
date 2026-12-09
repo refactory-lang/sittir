@@ -725,7 +725,7 @@ export function createNativeEngine<
 					);
 				}
 				const kind = (node as AnyUntypedNode).$type as number;
-				const text = (): number => built.arena.placeEntry(node as object, kind, built.text).at;
+				const text = (): number => built.arena.placeTextRef(node as object, kind, built.text).at;
 				return createRenderHandle(
 					() => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeaf.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, perCall)),
 					(path, create) => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeafToFile.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, path, create, perCall)),

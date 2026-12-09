@@ -167,7 +167,7 @@ export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$
 
 function leafIdentifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -175,7 +175,7 @@ function leafIdentifier(
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -207,7 +207,7 @@ export function buildImmediateIdentifier(text: string): LeafLiteral<T.ImmediateI
 
 function leafImmediateIdentifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -215,7 +215,7 @@ function leafImmediateIdentifier(
 	const node = {
 		$type: TSKindId.ImmediateIdentifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -510,7 +510,7 @@ export function buildStringContentText(text: string): LeafLiteral<T.StringConten
 
 function leafStringContentText(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -518,7 +518,7 @@ function leafStringContentText(
 	const node = {
 		$type: TSKindId.StringContentText as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,

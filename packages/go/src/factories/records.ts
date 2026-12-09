@@ -244,7 +244,7 @@ export function buildSourceFileText(text: string): LeafLiteral<T.SourceFileText.
 
 function leafSourceFileText(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -252,7 +252,7 @@ function leafSourceFileText(
 	const node = {
 		$type: TSKindId.SourceFileText as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -8676,7 +8676,7 @@ export function buildIdentifier<const W extends string>(
 
 function leafIdentifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8684,7 +8684,7 @@ function leafIdentifier(
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -8818,7 +8818,7 @@ export function buildRawStringLiteralContent(text: string): LeafLiteral<T.RawStr
 
 function leafRawStringLiteralContent(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8826,7 +8826,7 @@ function leafRawStringLiteralContent(
 	const node = {
 		$type: TSKindId.RawStringLiteralContent as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -8861,7 +8861,7 @@ export function buildInterpretedStringLiteralContent(
 
 function leafInterpretedStringLiteralContent(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8869,7 +8869,7 @@ function leafInterpretedStringLiteralContent(
 	const node = {
 		$type: TSKindId.InterpretedStringLiteralContent as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -9229,7 +9229,7 @@ export function buildIntLiteralArm1(text: string | number | bigint): LeafLiteral
 
 function leafIntLiteralArm1(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -9237,7 +9237,7 @@ function leafIntLiteralArm1(
 	const node = {
 		$type: TSKindId.IntLiteralArm1 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -9273,7 +9273,7 @@ export function buildIntLiteralArm3(text: string | number | bigint): LeafLiteral
 
 function leafIntLiteralArm3(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -9281,7 +9281,7 @@ function leafIntLiteralArm3(
 	const node = {
 		$type: TSKindId.IntLiteralArm3 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -9315,7 +9315,7 @@ export function buildIntLiteralArm4(text: string | number | bigint): LeafLiteral
 
 function leafIntLiteralArm4(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -9323,7 +9323,7 @@ function leafIntLiteralArm4(
 	const node = {
 		$type: TSKindId.IntLiteralArm4 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -9357,7 +9357,7 @@ export function buildIntLiteralArm5(text: string | number | bigint): LeafLiteral
 
 function leafIntLiteralArm5(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -9365,7 +9365,7 @@ function leafIntLiteralArm5(
 	const node = {
 		$type: TSKindId.IntLiteralArm5 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -9528,7 +9528,7 @@ export function buildFloatLiteralArm2(text: string | number): LeafLiteral<T.Floa
 
 function leafFloatLiteralArm2(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -9536,7 +9536,7 @@ function leafFloatLiteralArm2(
 	const node = {
 		$type: TSKindId.FloatLiteralArm2 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -13252,7 +13252,7 @@ export function buildImportSpecListArm(text: string): LeafLiteral<T.ImportSpecLi
 
 function leafImportSpecListArm(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -13260,7 +13260,7 @@ function leafImportSpecListArm(
 	const node = {
 		$type: TSKindId.ImportSpecListArm as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,

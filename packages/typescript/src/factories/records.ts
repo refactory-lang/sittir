@@ -8563,7 +8563,7 @@ export function buildUnescapedDoubleStringFragment(
 
 function leafUnescapedDoubleStringFragment(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8571,7 +8571,7 @@ function leafUnescapedDoubleStringFragment(
 	const node = {
 		$type: TSKindId.UnescapedDoubleStringFragment as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -8606,7 +8606,7 @@ export function buildUnescapedSingleStringFragment(
 
 function leafUnescapedSingleStringFragment(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8614,7 +8614,7 @@ function leafUnescapedSingleStringFragment(
 	const node = {
 		$type: TSKindId.UnescapedSingleStringFragment as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -8891,7 +8891,7 @@ export function buildRegexPattern(text: string): LeafLiteral<T.RegexPattern.Boun
 
 function leafRegexPattern(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8899,7 +8899,7 @@ function leafRegexPattern(
 	const node = {
 		$type: TSKindId.RegexPattern as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -8929,7 +8929,7 @@ export function buildRegexFlags(text: string): LeafLiteral<T.RegexFlags.Bound['$
 
 function leafRegexFlags(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8937,7 +8937,7 @@ function leafRegexFlags(
 	const node = {
 		$type: TSKindId.RegexFlags as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -8967,7 +8967,7 @@ export function buildIdentifier(text: string): LeafLiteral<T.Identifier.Bound['$
 
 function leafIdentifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -8975,7 +8975,7 @@ function leafIdentifier(
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -22431,7 +22431,7 @@ export function buildNumberDecimal(text: string | number | bigint): LeafLiteral<
 
 function leafNumberDecimal(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -22439,7 +22439,7 @@ function leafNumberDecimal(
 	const node = {
 		$type: TSKindId.NumberDecimal as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -32146,7 +32146,7 @@ export function buildHtmlComment(text: string): LeafLiteral<T.HtmlComment.Bound[
 
 function leafHtmlComment(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -32154,7 +32154,7 @@ function leafHtmlComment(
 	const node = {
 		$type: TSKindId.HtmlComment as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -32182,7 +32182,7 @@ export function buildJsxText(text: string): LeafLiteral<T.JsxText.Bound['$type']
 
 function leafJsxText(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -32190,7 +32190,7 @@ function leafJsxText(
 	const node = {
 		$type: TSKindId.JsxText as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -32220,7 +32220,7 @@ export function buildTemplateChars(text: string): LeafLiteral<T.TemplateChars.Bo
 
 function leafTemplateChars(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -32228,7 +32228,7 @@ function leafTemplateChars(
 	const node = {
 		$type: TSKindId.TemplateChars as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -33022,7 +33022,7 @@ export function buildTernaryQmark(text: string): LeafLiteral<T.TernaryQmark.Boun
 
 function leafTernaryQmark(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -33030,7 +33030,7 @@ function leafTernaryQmark(
 	const node = {
 		$type: TSKindId.TernaryQmark as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -33058,7 +33058,7 @@ export function buildErrorRecovery(text: string): LeafLiteral<T.ErrorRecovery.Bo
 
 function leafErrorRecovery(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -33066,7 +33066,7 @@ function leafErrorRecovery(
 	const node = {
 		$type: TSKindId.ErrorRecovery as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,

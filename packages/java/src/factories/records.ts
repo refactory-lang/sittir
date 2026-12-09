@@ -180,7 +180,7 @@ export function buildHexIntegerLiteral(
 
 function leafHexIntegerLiteral(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -188,7 +188,7 @@ function leafHexIntegerLiteral(
 	const node = {
 		$type: TSKindId.HexIntegerLiteral as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -736,7 +736,7 @@ export function buildStringFragment(text: string): LeafLiteral<T.StringFragment.
 
 function leafStringFragment(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -744,7 +744,7 @@ function leafStringFragment(
 	const node = {
 		$type: TSKindId.StringFragment as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -777,7 +777,7 @@ export function buildMultilineStringFragment(text: string): LeafLiteral<T.Multil
 
 function leafMultilineStringFragment(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -785,7 +785,7 @@ function leafMultilineStringFragment(
 	const node = {
 		$type: TSKindId.MultilineStringFragment as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -13880,7 +13880,7 @@ export function buildIdentifier<const W extends string>(
 
 function leafIdentifier(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -13888,7 +13888,7 @@ function leafIdentifier(
 	const node = {
 		$type: TSKindId.Identifier as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -14043,7 +14043,7 @@ export function buildDecimalIntegerLiteralArm1(text: string): LeafLiteral<T.Deci
 
 function leafDecimalIntegerLiteralArm1(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -14051,7 +14051,7 @@ function leafDecimalIntegerLiteralArm1(
 	const node = {
 		$type: TSKindId.DecimalIntegerLiteralArm1 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -14090,7 +14090,7 @@ export function buildDecimalIntegerLiteralArm2(
 
 function leafDecimalIntegerLiteralArm2(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -14098,7 +14098,7 @@ function leafDecimalIntegerLiteralArm2(
 	const node = {
 		$type: TSKindId.DecimalIntegerLiteralArm2 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -14792,7 +14792,7 @@ export function buildDecimalFloatingPointLiteralArm4Arm1(
 
 function leafDecimalFloatingPointLiteralArm4Arm1(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -14800,7 +14800,7 @@ function leafDecimalFloatingPointLiteralArm4Arm1(
 	const node = {
 		$type: TSKindId.DecimalFloatingPointLiteralArm4Arm1 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -14835,7 +14835,7 @@ export function buildDecimalFloatingPointLiteralArm4Arm2(
 
 function leafDecimalFloatingPointLiteralArm4Arm2(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -14843,7 +14843,7 @@ function leafDecimalFloatingPointLiteralArm4Arm2(
 	const node = {
 		$type: TSKindId.DecimalFloatingPointLiteralArm4Arm2 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -14882,7 +14882,7 @@ export function buildHexFloatingPointLiteralArm1(
 
 function leafHexFloatingPointLiteralArm1(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -14890,7 +14890,7 @@ function leafHexFloatingPointLiteralArm1(
 	const node = {
 		$type: TSKindId.HexFloatingPointLiteralArm1 as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
@@ -17680,7 +17680,7 @@ export function buildTextBlockWhiteSpace(text: string): LeafLiteral<T.TextBlockW
 
 function leafTextBlockWhiteSpace(
 	tree: TreeHandle,
-	entry: BuiltText,
+	textRef: BuiltText,
 	site: LeafSite | undefined,
 	words: ChunkWords | undefined,
 	releaseCount: number
@@ -17688,7 +17688,7 @@ function leafTextBlockWhiteSpace(
 	const node = {
 		$type: TSKindId.TextBlockWhiteSpace as const,
 		$tree: tree,
-		$entry: entry,
+		$textRef: textRef,
 		$site: site,
 		$words: words,
 		[RELEASE_COUNT]: releaseCount,
