@@ -148,6 +148,39 @@ describe('coOptional stamp', () => {
 		expect(nested[0]?.canProceed).toBe(false);
 	});
 
+	it('leaves an ungrouped optional branch of single members unrefused', () => {
+		const { diagnostics } = diagnosePredicted(
+			predictedRawGrammarOf({
+				number: {
+					type: 'SEQ',
+					members: [
+						field('integer', sym('digits')),
+						optional({ type: 'SEQ', members: [str('e'), field('exponent_sign', optional(sym('sign'))), field('exponent', sym('digits'))] })
+					]
+				},
+				digits: { type: 'PATTERN', value: '[0-9]+' },
+				sign: { type: 'PATTERN', value: '[+-]' }
+			})
+		);
+		expect(diagnostics.filter((d) => d.code === 'unclassifiable-shape')).toEqual([]);
+	});
+
+	it.each([
+		['inside an optional branch', (value: unknown) => optional({ type: 'SEQ', members: [str('='), value, field('other', sym('digits'))] })],
+		['outside one', (value: unknown) => ({ type: 'SEQ', members: [str('='), value, field('other', sym('digits'))] })]
+	])('refuses a field over a seq of two named members %s, rather than dropping the field', (_where, around) => {
+		const { diagnostics } = diagnosePredicted(
+			predictedRawGrammarOf({
+				pair: { type: 'SEQ', members: [field('key', sym('word')), around(field('value', { type: 'SEQ', members: [sym('word'), sym('digits')] }))] },
+				word: { type: 'PATTERN', value: '[a-z]+' },
+				digits: { type: 'PATTERN', value: '[0-9]+' }
+			})
+		);
+		const nested = diagnostics.filter((d) => d.code === 'unclassifiable-shape' && d.message.includes('nested-seq: field(value)'));
+		expect(nested).toHaveLength(1);
+		expect(nested[0]?.canProceed).toBe(false);
+	});
+
 	describe('float kinds', () => {
 		let typescript: NodeMap;
 		let python: NodeMap;

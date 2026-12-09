@@ -1638,6 +1638,10 @@ The fields simplify stripped from under the rule because each held one fixed wor
 
 The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
 
+### `packages/codegen/src/types/rule.ts::isRepeatedMultiplicity`
+
+Whether a multiplicity repeats: `array` or `nonEmptyArray`. `optional` and `single` hold at most one, so a seq that carries one of them is not a list. An optional group pushes `optional` onto each of its members, and collect-slots' nested-seq check must still see a fielded seq among them as a seq, not a list. It is the one test of a repeating multiplicity; `combineMultiplicity`, the fuse of adjacent same-shape members, and `buildSlot`'s multi-slot test read it too.
+
 ### `packages/codegen/src/types/rule-annotations-brand.ts::RuleAnnotations`
 
 The opaque bag of the facts the DSL records on a rule. A rule pass carries it and never reads it; the only key a pass can read is `hoisted`, until the hoisted groups leave the bag. The shape is `RuleAnnotationsShape`, read through `readAnnotations` and written through `makeAnnotations`.

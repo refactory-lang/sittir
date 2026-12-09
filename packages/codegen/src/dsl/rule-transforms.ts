@@ -14,6 +14,7 @@ import {
 import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
 import { isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
+import { isRepeatedMultiplicity } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import { emptyChoicesAt, emptyChoicesWithin, isVisibleGroupAlias, withEmptyChoices, withoutEmptyChoices, withoutSourceKeys } from './annotations.ts';
 import { absorbIds, withId } from './rule-attrs.ts';
@@ -580,9 +581,8 @@ export function unaliasOverloadedDisplays<R extends AnyRule>(rules: Record<strin
 export function combineMultiplicity(outerIn: LeafMultiplicity, innerIn: LeafMultiplicity): LeafMultiplicity {
 	const outer = outerIn ?? 'single';
 	const inner = innerIn ?? 'single';
-	const isCollection = (m: LeafMultiplicity): boolean => m === 'array' || m === 'nonEmptyArray';
 	const guaranteesOne = (m: LeafMultiplicity): boolean => m === 'single' || m === 'nonEmptyArray';
-	if (isCollection(outer) || isCollection(inner)) {
+	if (isRepeatedMultiplicity(outer) || isRepeatedMultiplicity(inner)) {
 		return guaranteesOne(outer) && guaranteesOne(inner) ? 'nonEmptyArray' : 'array';
 	}
 	if (outer === 'optional' || inner === 'optional') return 'optional';
@@ -742,7 +742,6 @@ function reapplyInlinedLeafAttrs(ref: AnyRule, inlined: AnyRule): AnyRule {
 }
 
 type Mult = 'optional' | 'array' | 'nonEmptyArray' | undefined;
-const isArrayMult = (m: Mult): boolean => m === 'array' || m === 'nonEmptyArray';
 function sameSlotShape(a: AnyRule, b: AnyRule): boolean {
 	if (a.type !== b.type || (a as { fieldName?: string }).fieldName !== (b as { fieldName?: string }).fieldName) return false;
 	switch (a.type) {
@@ -766,17 +765,17 @@ function sameSlotShape(a: AnyRule, b: AnyRule): boolean {
 function tryFusePair(head: AnyRule, next: AnyRule | undefined): AnyRule | null {
 	if (!next) return null;
 	const headMult = (head as { multiplicity?: Mult }).multiplicity;
-	if (isArrayMult(headMult)) return null;
+	if (isRepeatedMultiplicity(headMult)) return null;
 
 	const nextMult = (next as { multiplicity?: Mult }).multiplicity;
-	if (isArrayMult(nextMult) && sameSlotShape(head, next)) {
+	if (isRepeatedMultiplicity(nextMult) && sameSlotShape(head, next)) {
 		return absorbIds(next, head);
 	}
 
 	if (next.type === CHOICE && next.members.length === 2) {
 		const sepArm = next.members.find((m) => m.type === STRING);
 		const repArm = next.members.find(
-			(m) => isArrayMult((m as { multiplicity?: Mult }).multiplicity) && sameSlotShape(head, m)
+			(m) => isRepeatedMultiplicity((m as { multiplicity?: Mult }).multiplicity) && sameSlotShape(head, m)
 		);
 		if (sepArm && repArm) {
 			const repSep = (repArm as { separator?: RuleBase<'normalize'>['separator'] }).separator;

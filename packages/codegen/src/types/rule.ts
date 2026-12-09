@@ -23,6 +23,10 @@ export type RuleId = string;
 
 export type Multiplicity = 'optional' | 'single' | 'array' | 'nonEmptyArray';
 
+export function isRepeatedMultiplicity(multiplicity: Multiplicity | undefined): boolean {
+	return multiplicity === 'array' || multiplicity === 'nonEmptyArray';
+}
+
 export type PhaseName = 'evaluate' | 'link' | 'normalize' | 'simplify';
 
 export type NormalizedPhase = 'normalize' | 'simplify';

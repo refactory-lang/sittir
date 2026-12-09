@@ -1475,7 +1475,9 @@ tokenized STRING or PATTERN is the token itself and keeps its own lookup.
  *
  * Two shapes resist that one-level classification and are the recursion
  * exceptions, each recorded via `recordUnclassifiableShape`: a nested `SEQ`
- * member that is not itself a list (no multiplicity/separator of its own),
+ * member that is not itself a group (no multiplicity or separator of its
+ * own), or that carries a field and is not a list (neither repeated nor
+ * separated: distributing it would drop the field's name),
  * resolved by recursing into `collectSlots`; and a structural `CHOICE`
  * whose arm partition has structured arms (`structuredArms` or
  * `structuredNamedArms`), resolved by the choice-arm partition /
@@ -1486,9 +1488,11 @@ tokenized STRING or PATTERN is the token itself and keeps its own lookup.
 #### body
 
 ```text
-// A nested seq is not itself a list-slot unless it carries its own
-// multiplicity or separator (a real repeated/separated group). Without
-// one, its members aren't distinguishable from the owning seq's own
+// A nested seq is a group when it carries a multiplicity or a separator of
+// its own; an optional group's members carry the `optional` it pushes down.
+// A seq that is no group, or that carries a field without being a list
+// (`isRepeatedMultiplicity` or a separator), is unclassifiable: distributing
+// a fielded one drops the field's name. Its members aren't distinguishable from the owning seq's own
 // members by shape alone — record the shape as unclassifiable and resolve
 // it by recursing into collectSlots, which distributes it exactly like
 // the outer seq.
@@ -5111,8 +5115,8 @@ rather than carried through a side channel.
  *
  * Two shapes resist that one-level classification and are the recursion
  * exceptions (each recorded as an `unclassifiable-shape` diagnostic — a
- * ratchet, never rising): a nested `seq` with no multiplicity/separator of
- * its own recurses via `collectSlots`, distributing exactly like the outer
+ * ratchet, never rising): a nested `seq` with no multiplicity or separator of
+ * its own, or a fielded one that is not a list, recurses via `collectSlots`, distributing exactly like the outer
  * seq; a structural `choice` (arms carrying distinct fields or ambient
  * structure) recurses via the choice-arm partition / union-routing path,
  * merging same-named slots across arms.
