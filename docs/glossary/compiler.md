@@ -1994,11 +1994,19 @@ The cycles are the one source of the cycle fact: `cycleSeatsOf` gives each membe
 
 ### `packages/codegen/src/compiler/link.ts::cycleSeatsOf`
 
-Gives every live member of every cycle its `CycleRole`. Each loop is a cycle: while a loop is left (`loopThrough`), the first member in rule order that is a group (`isGroupBody`), not a supertype, and reached by an optional (`optionalReferenceOf`) from a member of that loop `seat`s and cuts every loop through it. A loop with no such member `hold`s every member. The members of the cycle that neither seat nor hold `fold`. A cycle a render overlay broke by removing a member keeps only the roles of the loops that remain.
+Gives every member of every cycle that lies on a remaining cycle its `CycleRole`, cutting cycles that share members together on the rules after overlays. Every simple cycle (`simpleCycles`) of the live members is found. A cycle with no seatable member (a group, not a supertype, reached by an optional from a member of that cycle, `optionalReferenceOf`) `hold`s its members, and a held member cuts every cycle through it. The fewest seats that cut every remaining cycle `seat` (`subsetsOfSize`, in rising size, in rule declaration order, so equally small sets are broken by declaration order). The other members on a cycle `fold`. A member an overlay took out of every cycle has no role.
 
-### `packages/codegen/src/compiler/link.ts::loopThrough`
+### `packages/codegen/src/compiler/loops.ts::simpleCycles`
 
-The members of one loop among the given nodes and edges, found by depth-first search in the given order, or `undefined` when none is left.
+Every simple cycle among the given nodes and edges, each as its members in path order, found from each node over the nodes declared after it.
+
+### `packages/codegen/src/compiler/loops.ts::subsetsOfSize`
+
+The subsets of the given size in lexicographic order of position.
+
+### `packages/codegen/src/compiler/link.ts::inlineListCycleNames`
+
+The `inline:` entries that reach themselves through other `inline:` entries (a self-reference included). The parser refuses a self-reference (`cannot be inlined because it contains a reference to itself`) and aborts on a cycle between entries, so link records the blocking `inline-array-cycle` diagnostic and holds the entries, which keeps simplify from expanding them.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::CycleRole`
 

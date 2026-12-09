@@ -493,7 +493,7 @@ export function collectGrammarDiagnostics(input: {
 
 export const EXPECT_DIAGNOSTICS_STALE = 'expect-diagnostics-stale';
 
-export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable']);
+export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable', 'inline-array-cycle']);
 
 export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
 
@@ -505,6 +505,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'kind-key-collision',
 	'groups-config-invalid',
 	'refine-config-invalid',
+	'inline-array-cycle',
 	'rule-cause-missing',
 	'rule-cause-mismatch',
 	'render-only-not-external',

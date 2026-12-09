@@ -33,8 +33,7 @@ const recursiveChain = grammarFile(
 
 const recursiveByHand = grammarFile(
 	'recursive-by-hand',
-	`inline: $ => [$._chain, $.__chain_tail],
-  rules: {
+	`rules: {
     source: $ => $._chain,
     _chain: $ => choice($.id, seq($.id, optional($.__chain_tail))),
     __chain_tail: $ => seq('@', field('inner', $._chain)),
@@ -44,8 +43,7 @@ const recursiveByHand = grammarFile(
 
 const acyclicByHand = grammarFile(
 	'acyclic-by-hand',
-	`inline: $ => [$.__chain_tail],
-  rules: {
+	`rules: {
     source: $ => seq($.id, optional($.__chain_tail)),
     __chain_tail: $ => seq('@', field('inner', $.id)),
     id: $ => /[a-z]+/
@@ -54,8 +52,7 @@ const acyclicByHand = grammarFile(
 
 const supertypeCycle = grammarFile(
 	'supertype-cycle',
-	`inline: $ => [$._a, $._b],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, $._b),
     _b: $ => seq('@', field('inner', $._a)),
@@ -65,8 +62,7 @@ const supertypeCycle = grammarFile(
 
 const repeatedExit = grammarFile(
 	'repeated-exit',
-	`inline: $ => [$._a, $._b],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, seq($.id, repeat($._b))),
     _b: $ => seq('@', field('inner', $._a)),
@@ -76,8 +72,7 @@ const repeatedExit = grammarFile(
 
 const choiceArmExit = grammarFile(
 	'choice-arm-exit',
-	`inline: $ => [$._a, $._b],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, seq($.id, $._b)),
     _b: $ => seq('@', field('inner', $._a)),
@@ -87,8 +82,7 @@ const choiceArmExit = grammarFile(
 
 const twoSlotRepeat = grammarFile(
 	'two-slot-repeat',
-	`inline: $ => [$._a, $._b],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, seq($.id, repeat($._b))),
     _b: $ => seq('@', field('left', $._a), '#', field('right', $.id)),
@@ -99,8 +93,7 @@ const twoSlotRepeat = grammarFile(
 const wrapperOrder = (name: string, optionalSlot: string): string =>
 	grammarFile(
 		name,
-		`inline: $ => [$._a, $._b],
-  rules: {
+		`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, seq($.id, ${optionalSlot})),
     _b: $ => seq('@', field('inner', $._a)),
@@ -110,8 +103,7 @@ const wrapperOrder = (name: string, optionalSlot: string): string =>
 
 const twoLoops = grammarFile(
 	'two-loops',
-	`inline: $ => [$._a, $._b, $._c],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, seq($.id, optional($._b), optional($._c))),
     _b: $ => seq('@', field('left', $._a)),
@@ -122,8 +114,7 @@ const twoLoops = grammarFile(
 
 const loopWithAndWithoutExit = grammarFile(
 	'loop-with-and-without-exit',
-	`inline: $ => [$._a, $._b, $._c],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, seq($.id, optional($._b)), seq($.id, $._c)),
     _b: $ => seq('@', field('left', $._a)),
@@ -132,10 +123,56 @@ const loopWithAndWithoutExit = grammarFile(
   }`
 );
 
+const requiredAndOptional = (name: string, arms: readonly string[]): string =>
+	grammarFile(
+		name,
+		`rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, ${arms.join(', ')}),
+    _b: $ => seq('@', field('left', $._a)),
+    _c: $ => seq('#', field('right', $._a)),
+    id: $ => /[a-z]+/
+  }`
+	);
+
+const allOptional = (name: string, order: readonly string[]): string => {
+	const bodies: Record<string, string> = {
+		_a: "$ => seq($.id, optional($._b), optional($._c))",
+		_b: "$ => seq('@', optional(field('left', $._a)))",
+		_c: "$ => seq('#', optional(field('right', $._a)))"
+	};
+	return grammarFile(name, `rules: {
+    source: $ => $._a,
+    ${order.map((rule) => `${rule}: ${bodies[rule]}`).join(',\n    ')},
+    id: $ => /[a-z]+/
+  }`);
+};
+
+const partialBlank = grammarFile(
+	'partial-blank',
+	`rules: {
+    source: $ => seq($._a, $._c),
+    _a: $ => seq($.id, optional($._b), optional($._x)),
+    _b: $ => seq('@', field('left', $._a)),
+    _x: $ => $._c,
+    _c: $ => seq('#', field('right', $._a)),
+    id: $ => /[a-z]+/
+  }`
+);
+
+const selfInline = grammarFile(
+	'self-inline',
+	`inline: $ => [$._a],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq('@', field('inner', $._a))),
+    id: $ => /[a-z]+/
+  }`
+);
+
 const repeatMember = grammarFile(
 	'repeat-member',
-	`inline: $ => [$._a, $._b],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, seq($.id, optional($._b))),
     _b: $ => repeat1(seq('@', field('inner', $._a))),
@@ -145,8 +182,7 @@ const repeatMember = grammarFile(
 
 const pickAfterSupertype = grammarFile(
 	'pick-after-supertype',
-	`inline: $ => [$._a, $._b, $._c],
-  rules: {
+	`rules: {
     source: $ => $._a,
     _a: $ => choice($.id, $._b),
     _b: $ => seq('x', optional($._c)),
@@ -227,9 +263,38 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 		expect(nodeMap.nodes.get('_c')?.seated).toBe(true);
 	}, 120_000);
 
-	it('a loop with no optional way out holds its members beside a loop that seats', async () => {
+	it('a loop with no optional way out holds its members, and the hold cuts the optional loop through the same member', async () => {
 		const { linked } = await compile(loopWithAndWithoutExit);
-		expect([...linked.cycleSeats].sort()).toEqual([['_a', 'hold'], ['_b', 'seat'], ['_c', 'hold']]);
+		expect([...linked.cycleSeats].sort()).toEqual([['_a', 'hold'], ['_b', 'fold'], ['_c', 'hold']]);
+	}, 120_000);
+
+	it('a required loop and an optional loop through one member give the same roles in either arm order', async () => {
+		const optionalFirst = await compile(requiredAndOptional('optional-first', ['seq($.id, optional($._b))', 'seq($.id, $._c)']));
+		const requiredFirst = await compile(requiredAndOptional('required-first', ['seq($.id, $._c)', 'seq($.id, optional($._b))']));
+		const expected = [['_a', 'hold'], ['_b', 'fold'], ['_c', 'hold']];
+		expect([...optionalFirst.linked.cycleSeats].sort()).toEqual(expected);
+		expect([...requiredFirst.linked.cycleSeats].sort()).toEqual(expected);
+	}, 120_000);
+
+	it('loops that share members seat the fewest members that cut them all, in either declaration order', async () => {
+		const expected = [['_a', 'seat'], ['_b', 'fold'], ['_c', 'fold']];
+		for (const order of [['_a', '_b', '_c'], ['_b', '_c', '_a'], ['_c', '_b', '_a']]) {
+			const { linked } = await compile(allOptional(`all-optional-${order.join('')}`, order));
+			expect([...linked.cycleSeats].sort()).toEqual(expected);
+		}
+	}, 120_000);
+
+	it('a member a blank overlay takes out of every cycle keeps no role', async () => {
+		const raw = await evaluate(partialBlank, NO_FILE_TYPES);
+		const { linked } = diagnosePredicted({ ...raw, renderAs: { _x: { type: 'BLANK' } } } as typeof raw);
+		expect([...linked.cycleSeats].sort()).toEqual([['_a', 'fold'], ['_b', 'seat']]);
+		expect(linked.cycleSeats.has('_c')).toBe(false);
+	}, 120_000);
+
+	it('an inline: entry that reaches itself is refused with a named diagnostic, as the parser refuses it', async () => {
+		const { linked, diagnostics } = await compile(selfInline);
+		expect(linked.cycleSeats.get('_a')).toBe('hold');
+		expect(diagnostics.map((record) => record.code)).toContain('inline-array-cycle');
 	}, 120_000);
 
 	it('a stamped repeat member keeps its reference in its parent', async () => {

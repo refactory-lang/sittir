@@ -49,6 +49,7 @@ import {
 } from '../types/rule.ts';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
 import { isGroupBody, type CycleRole } from '../dsl/rule-transforms.ts';
+import { simpleCycles, subsetsOfSize } from './loops.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
@@ -199,6 +200,14 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 
 	stripResolvedRoleRules(rules);
 	createSyntheticExternalRules(rules, ruleListParts(raw.externals).names);
+	const inlineListCycle = inlineListCycleNames(rules, linkCtx);
+	if (inlineListCycle.length > 0) {
+		linkCtx.diagnostics.fail({
+			code: 'inline-array-cycle',
+			message: `${inlineListCycle.length} inline: entry(ies) reach themselves through the inline: list; the parser cannot inline them`,
+			details: { kinds: [...inlineListCycle].sort() }
+		});
+	}
 	const visibleInlineNames = raw.inline.filter((name) => !isParserHiddenKind(name, kindEntries));
 	if (visibleInlineNames.length > 0) {
 		linkCtx.diagnostics.warn({
@@ -337,7 +346,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
 		splicedNames: splicedRuleNames(rules),
-		cycleSeats: cycleSeatsOf(rules, cycles),
+		cycleSeats: new Map([...inlineListCycle.map((name): [string, CycleRole] => [name, 'hold']), ...cycleSeatsOf(rules, cycles)]),
 		generatedIdTables
 	};
 }
@@ -1163,45 +1172,41 @@ interface InlineCycle {
 	readonly optionalEdges: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
-function loopThrough(nodes: readonly string[], edges: ReadonlyMap<string, ReadonlySet<string>>): readonly string[] | undefined {
-	const live = new Set(nodes);
-	const done = new Set<string>();
-	const path: string[] = [];
-	const visit = (node: string): readonly string[] | undefined => {
-		const at = path.indexOf(node);
-		if (at >= 0) return path.slice(at);
-		if (done.has(node)) return undefined;
-		path.push(node);
-		for (const next of edges.get(node) ?? []) {
-			if (!live.has(next)) continue;
-			const found = visit(next);
-			if (found !== undefined) return found;
-		}
-		path.pop();
-		done.add(node);
-		return undefined;
-	};
-	for (const node of nodes) {
-		const found = visit(node);
-		if (found !== undefined) return found;
-	}
-	return undefined;
+function inlineListCycleNames(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): readonly string[] {
+	const listed = new Set(ctx.inline);
+	const edges = new Map(
+		[...listed].flatMap((name) => {
+			const rule = rules[name];
+			if (rule === undefined) return [];
+			const out = new Set<string>();
+			aliasedRefWalker.find(rule, (r) => {
+				if (r.type === SYMBOL && listed.has(r.name)) out.add(r.name);
+				return false;
+			});
+			return [[name, out] as const];
+		})
+	);
+	return [...edges.keys()].filter((name) => simpleCycles([...edges.keys()], edges).some((loop) => loop.includes(name)));
 }
 
 function cycleSeatsOf(rules: Record<string, Rule<'link'>>, cycles: readonly InlineCycle[]): ReadonlyMap<string, CycleRole> {
 	const roles = new Map<string, CycleRole>();
 	for (const { members, inlineEdges, optionalEdges } of cycles) {
 		const live = members.filter((member) => rules[member] !== undefined);
-		if (loopThrough(live, inlineEdges) === undefined) continue;
-		for (const member of live) roles.set(member, 'fold');
-		let open = live;
-		for (let loop = loopThrough(open, inlineEdges); loop !== undefined; loop = loopThrough(open, inlineEdges)) {
-			const reachedByOptional = (member: string): boolean => loop.some((host) => optionalEdges.get(host)?.has(member) === true);
-			const seat = loop.slice().sort((x, y) => live.indexOf(x) - live.indexOf(y)).find((member) => reachedByOptional(member) && rules[member]!.type !== SUPERTYPE && isGroupBody(rules[member]!));
-			for (const member of loop) if (seat === undefined) roles.set(member, 'hold');
-			if (seat !== undefined) roles.set(seat, 'seat');
-			const cut = seat === undefined ? loop : [seat];
-			open = open.filter((member) => !cut.includes(member));
+		const liveEdges = new Map(live.map((member) => [member, new Set([...(inlineEdges.get(member) ?? [])].filter((next) => live.includes(next)))]));
+		const loops = simpleCycles(live, liveEdges);
+		for (const loop of loops) for (const member of loop) roles.set(member, 'fold');
+		const seatable = (loop: readonly string[]): string[] =>
+			loop.filter((member) => loop.some((host) => optionalEdges.get(host)?.has(member) === true) && rules[member]!.type !== SUPERTYPE && isGroupBody(rules[member]!));
+		const held = new Set(loops.filter((loop) => seatable(loop).length === 0).flat());
+		for (const member of held) roles.set(member, 'hold');
+		const open = loops.filter((loop) => !loop.some((member) => held.has(member)));
+		const pool = live.filter((member) => open.some((loop) => seatable(loop).includes(member)));
+		for (let size = 1; open.length > 0 && size <= pool.length; size++) {
+			const seats = [...subsetsOfSize(pool, size)].find((chosen) => open.every((loop) => loop.some((member) => chosen.includes(member))));
+			if (seats === undefined) continue;
+			for (const member of seats) roles.set(member, 'seat');
+			break;
 		}
 	}
 	return roles;
