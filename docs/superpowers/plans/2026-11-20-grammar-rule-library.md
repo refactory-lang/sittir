@@ -259,6 +259,14 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
 
 **Files:** `packages/rust/grammar.sittir.ts` (the three holders); `packages/rust/bindings.scm` (the 12 claims); `packages/tools/src/__tests__/reauthor-witness.test.ts`; the build tests beside rust's portable ones; rust's generated outputs.
 
+- [ ] **Before Step 1: a field over a seq of two or more named members, inside an optional group of two or more members, is dropped with no diagnostic.** It is a generator defect, so it comes first (brainstorm's call, 2026-12-09).
+  - **The case.** `seq(field('key', word), optional(seq('=', field('value', seq(word, digits)), field('other', digits))))` assembles with no `value` slot: `word` and `digits` become unnamed slots, and nothing reports it. A choice whose arms share a named non-literal prefix, `field('value', choice(seq(tag, digits), seq(tag, sign)))`, factors to the same seq and is dropped the same way. Master drops both, so it predates this branch.
+  - **Outside an optional group** the same field is refused: `unclassifiable-shape` from collect-slots ("is not a leaf or a choice of leaves (nested-seq: …)", `canProceed: false`). Not checked: where the optional group's path passes it by.
+  - **The fix** keeps the slot, or refuses with that same `unclassifiable-shape`. A silent drop never stays: a missing fact fails with a diagnostic (working standard 3).
+  - **Census (2026-12-09): none.** No grammar has the shape, on master or on this branch: rust, typescript, python, regex, scm, go, java or csharp.
+    - The census evaluates each grammar and finds every field with such content directly in an optional group, nested seqs flattened. It fires on the synthetic case above.
+    - **Its limit:** it doesn't follow a hidden rule's `SYMBOL` into a group, so a field that reaches a group that way isn't counted.
+  - **Red first:** a synthetic test beside `co-optional-stamp.test.ts` that asserts the `value` slot or the diagnostic, and fails before the fix.
 - [ ] **Step 1: Probes and census, before any code.** Record in the ledger:
   - Through the interpreter, in object and arena storage:
     - `declaration.function` with `$flags: ['unsafe']` and `extern` `"C"`: where `extern "C"` lands against `unsafe`. Neither design nor brainstorm checked it.
