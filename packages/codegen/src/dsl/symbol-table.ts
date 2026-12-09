@@ -703,8 +703,8 @@ export function surfaceHiddenOf(entry: KindEntryLike | undefined, kind: string):
 	);
 }
 
-export function seatedOf(annotations: RuleAnnotations | undefined, entry: KindEntryLike | undefined, inCycle: boolean): boolean {
-	return (inCycle || annotations?.hoisted === true) && entry?.supertype !== true;
+export function seatedOf(annotations: RuleAnnotations | undefined, entry: KindEntryLike | undefined, cycleSeat: boolean | undefined): boolean {
+	return (cycleSeat ?? annotations?.hoisted === true) && entry?.supertype !== true;
 }
 
 export function supertypeArmsOf(supertypes: Iterable<string>, rules: Readonly<Record<string, AnyRule | undefined>>): ReadonlySet<string> {

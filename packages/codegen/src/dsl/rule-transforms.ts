@@ -647,7 +647,7 @@ export function pushAttrsToLeaves(
 export interface InlineRefsCtx {
 	readonly rules: Readonly<Record<string, AnyRule>>;
 	readonly inlineKinds?: ReadonlySet<string>;
-	readonly cyclicInlineTargets?: ReadonlySet<string>;
+	readonly cycleSeats?: ReadonlyMap<string, boolean>;
 }
 
 const EMPTY_INLINE_KINDS: ReadonlySet<string> = new Set();
@@ -662,6 +662,7 @@ export function inlineRefs<R extends AnyRule>(
 	const recurse = (r: AnyRule, v: ReadonlySet<string>): AnyRule => inlineRefs(r, ctx, v);
 	switch (rule.type) {
 		case SYMBOL: {
+			if (ctx.cycleSeats?.has(rule.name) === true) return rule;
 			if (inlineKinds.has(rule.name) && rule.aliasedTo === undefined) {
 				if (visited.has(rule.name)) return rule;
 				const target = rules[rule.name];
@@ -704,12 +705,13 @@ export function inlineRefs<R extends AnyRule>(
 }
 
 export function resolveGroupOrMultiInlineTarget(ref: { readonly name: string }, ctx: InlineRefsCtx): AnyRule | null {
+	if (ctx.cycleSeats?.has(ref.name) === true) return null;
 	const target = ctx.rules[ref.name];
 	if (!target) return null;
 	const targetMultiplicity = (target as { multiplicity?: 'optional' | 'array' | 'nonEmptyArray' }).multiplicity;
 	const isMulti =
 		extractRepeatShape(target) !== null || targetMultiplicity === 'array' || targetMultiplicity === 'nonEmptyArray';
-	return isMulti || ctx.cyclicInlineTargets?.has(ref.name) !== true ? target : null;
+	return isMulti || target.type === SEQ ? target : null;
 }
 
 function reapplyInlinedLeafAttrs(ref: AnyRule, inlined: AnyRule): AnyRule {

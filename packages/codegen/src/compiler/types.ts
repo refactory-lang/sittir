@@ -246,8 +246,7 @@ export interface LinkedGrammar {
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly wordMatcher?: RegExp;
 	readonly splicedNames: ReadonlySet<string>;
-	readonly cyclicInlineTargets: ReadonlySet<string>;
-	readonly seatedCycleTargets: ReadonlySet<string>;
+	readonly cycleSeats: ReadonlyMap<string, boolean>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 
@@ -277,7 +276,7 @@ export interface NormalizedGrammar {
 	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
-	readonly cyclicInlineTargets?: ReadonlySet<string>;
+	readonly cycleSeats?: ReadonlyMap<string, boolean>;
 }
 
 export interface SimplifiedGrammar {
@@ -310,7 +309,7 @@ export interface SimplifiedGrammar {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	readonly splicedNames: ReadonlySet<string>;
-	readonly seatedCycleTargets: ReadonlySet<string>;
+	readonly cycleSeats: ReadonlyMap<string, boolean>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 

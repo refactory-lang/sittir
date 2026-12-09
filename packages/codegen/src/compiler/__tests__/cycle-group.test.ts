@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { evaluate } from '../../dsl/evaluate.ts';
 import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
-import { assembleUnsurfaced, linkPredicted } from '../../__tests__/helpers/linked.ts';
-import { normalizeGrammar } from '../normalize.ts';
+import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
+import { AbstractAssembledCompound, storageNodeOf } from '../model/node-map.ts';
 import { NO_FILE_TYPES } from '../upstream-file-types.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'cycle-group-'));
@@ -15,6 +15,11 @@ const grammarFile = (name: string, body: string): string => {
 	const path = join(dir, `${name}.js`);
 	writeFileSync(path, `module.exports = grammar({ name: 'chain', ${body} });`);
 	return path;
+};
+
+const compile = async (path: string, enrich = false) => {
+	const raw = enrich ? await evaluateSittirGrammar(path, 'chain') : await evaluate(path, NO_FILE_TYPES);
+	return diagnosePredicted(raw);
 };
 
 const recursiveChain = grammarFile(
@@ -58,7 +63,6 @@ const supertypeCycle = grammarFile(
   }`
 );
 
-
 const repeatedExit = grammarFile(
 	'repeated-exit',
 	`inline: $ => [$._a, $._b],
@@ -70,47 +74,96 @@ const repeatedExit = grammarFile(
   }`
 );
 
+const repeatMember = grammarFile(
+	'repeat-member',
+	`inline: $ => [$._a, $._b],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq($.id, optional($._b))),
+    _b: $ => repeat1(seq('@', field('inner', $._a))),
+    id: $ => /[a-z]+/
+  }`
+);
+
+const pickAfterSupertype = grammarFile(
+	'pick-after-supertype',
+	`inline: $ => [$._a, $._b, $._c],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, $._b),
+    _b: $ => seq('x', optional($._c)),
+    _c: $ => seq('y', field('inner', optional($._a))),
+    id: $ => /[a-z]+/
+  }`
+);
+
+const scannerForward = grammarFile(
+	'scanner-forward',
+	`externals: $ => [$._ext],
+  rules: {
+    source: $ => seq('go', field('payload', $._token_face)),
+    _token_face: $ => $._ext
+  }`
+);
+
 describe('a hidden rule whose reference sits in a cycle keeps its group', () => {
-	it('enrich inserts the clause rule: link stamps it, normalize keeps it, assembly seats it', async () => {
-		const raw = await evaluateSittirGrammar(recursiveChain, 'chain');
-		const linked = linkPredicted(raw);
-		expect(linked.seatedCycleTargets.has('__chain_optional1')).toBe(true);
-		const normalized = normalizeGrammar(linked);
+	it('enrich inserts the clause rule: one member is stamped, kept and seated', async () => {
+		const { linked, normalized, nodeMap } = await compile(recursiveChain, true);
+		expect(linked.cycleSeats.get('__chain_optional1')).toBe(true);
+		expect(linked.cycleSeats.get('_chain')).toBe(false);
 		expect(normalized.rules['__chain_optional1']).toBeDefined();
-		const nodes = assembleUnsurfaced(raw).nodeMap.nodes;
-		expect(nodes.get('__chain_optional1')?.seated).toBe(true);
-		expect(nodes.get('_chain')?.seated).toBe(false);
+		expect(nodeMap.nodes.get('__chain_optional1')?.seated).toBe(true);
+		expect(nodeMap.nodes.get('_chain')?.seated).toBe(false);
 	}, 120_000);
 
-	it('the same shape written by hand with no enrich seats too', async () => {
-		const raw = await evaluate(recursiveByHand, NO_FILE_TYPES);
-		const linked = linkPredicted(raw);
+	it('the same shape written by hand with no enrich seats one member too, through the production entry point', async () => {
+		const { linked, normalized, nodeMap } = await compile(recursiveByHand);
 		expect(JSON.stringify(linked.rules['__chain_tail']!.annotations ?? null)).not.toContain('hoisted');
-		expect(linked.seatedCycleTargets.has('__chain_tail')).toBe(true);
-		expect(normalizeGrammar(linked).rules['__chain_tail']).toBeDefined();
-		const nodes = assembleUnsurfaced(raw).nodeMap.nodes;
-		expect(nodes.get('__chain_tail')?.seated).toBe(true);
-		expect(nodes.get('_chain')?.seated).toBe(false);
+		expect(linked.cycleSeats.get('__chain_tail')).toBe(true);
+		expect(normalized.rules['__chain_tail']).toBeDefined();
+		expect(nodeMap.nodes.get('__chain_tail')?.seated).toBe(true);
+		expect(nodeMap.nodes.get('_chain')?.seated).toBe(false);
 	}, 120_000);
 
 	it('a hidden rule referenced out of a cycle inlines and does not seat', async () => {
-		const raw = await evaluate(acyclicByHand, NO_FILE_TYPES);
-		const linked = linkPredicted(raw);
-		expect(linked.cyclicInlineTargets.size).toBe(0);
-		expect(assembleUnsurfaced(raw).nodeMap.nodes.has('__chain_tail')).toBe(false);
+		const { linked, nodeMap } = await compile(acyclicByHand);
+		expect(linked.cycleSeats.size).toBe(0);
+		expect(nodeMap.nodes.has('__chain_tail')).toBe(false);
 	}, 120_000);
 
 	it('a cycle whose way out is a repeat has no optional slot to seat', async () => {
-		const linked = linkPredicted(await evaluate(repeatedExit, NO_FILE_TYPES));
-		expect([...linked.cyclicInlineTargets].sort()).toEqual(['_a', '_b']);
-		expect(linked.seatedCycleTargets.size).toBe(0);
+		const { linked } = await compile(repeatedExit);
+		expect([...linked.cycleSeats]).toEqual([['_a', false], ['_b', false]]);
+	}, 120_000);
+
+	it('a stamped repeat member keeps its reference in its parent', async () => {
+		const { linked, normalized, nodeMap } = await compile(repeatMember);
+		expect(linked.cycleSeats.get('_b')).toBe(true);
+		expect(JSON.stringify(normalized.rules['_a'])).toContain('"name":"_b"');
+		expect(nodeMap.nodes.get('_b')?.seated).toBe(true);
 	}, 120_000);
 
 	it('an inferred supertype in a cycle stays a supertype with its subtype closure', async () => {
-		const raw = await evaluate(supertypeCycle, NO_FILE_TYPES);
-		const linked = linkPredicted(raw);
+		const { linked, nodeMap } = await compile(supertypeCycle);
 		expect(linked.rules['_a']!.type).toBe('SUPERTYPE');
-		expect(linked.seatedCycleTargets.has('_a')).toBe(false);
-		expect(assembleUnsurfaced(raw).nodeMap.nodes.get('_a')?.modelType).toBe('supertype');
+		expect(linked.cycleSeats.get('_a')).toBe(false);
+		expect(nodeMap.nodes.get('_a')?.modelType).toBe('supertype');
+	}, 120_000);
+
+	it('the seat is picked after classification: a supertype first in the cycle does not take it', async () => {
+		const { linked } = await compile(pickAfterSupertype);
+		expect(linked.rules['_a']!.type).toBe('SUPERTYPE');
+		expect(linked.cycleSeats.get('_a')).toBe(false);
+		expect([...linked.cycleSeats.values()].filter(Boolean)).toHaveLength(1);
+	}, 120_000);
+});
+
+describe('a hidden rule forwarding to one symbol keeps its slot', () => {
+	it('a field forwarded onto a scanner external keeps the external as its slot value', async () => {
+		const { nodeMap } = await compile(scannerForward);
+		const source = storageNodeOf(nodeMap.nodes.get('source')!);
+		const payload = source instanceof AbstractAssembledCompound ? source.slots.find((slot) => slot.name === 'payload') : undefined;
+		expect(payload).toBeDefined();
+		expect(JSON.stringify(payload)).toContain('_ext');
 	}, 120_000);
 });

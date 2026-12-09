@@ -18,8 +18,7 @@ function makeLinked(rules: Record<string, Rule<'link'>>, overrides?: Partial<Lin
 		word: null,
 		references: [],
 		splicedNames: new Set(),
-		cyclicInlineTargets: new Set(),
-		seatedCycleTargets: new Set(),
+		cycleSeats: new Map(),
 		generatedIdTables: kindIdTablesOf([]),
 		lineEndings: admittedLineEndings({ name: 'test', rules }, null),
 		...overrides

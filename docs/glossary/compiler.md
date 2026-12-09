@@ -1967,7 +1967,7 @@ Deletes hidden rules that nothing references after inlining, except alias bodies
  *  catch. */
 ```
 
-It returns the cyclic targets it withheld; link stamps them on `LinkedGrammar.cyclicInlineTargets` (never inlined afterwards) and stamps one member per cycle on `LinkedGrammar.seatedCycleTargets` (`seatedCycleMembers`): the first member, in rule order, whose inline reference is the content of an optional, the slot enrich's clause hoist reads (`optionalContentOf`). A cycle whose way out is a repeat or a choice arm has no such member and seats nothing. Normalize and assembly read the stamps, so a hidden rule whose reference sits in an inline cycle keeps its group and seats, whoever made the cycle.
+It returns the cyclic targets it withheld; link stamps them on `LinkedGrammar.cycleSeats` (`cycleSeatsOf`), a map from each cycle member to whether it seats. Every member is never inlined afterwards. One member per cycle seats: the first, in rule order and after supertype classification, whose inline reference is the content of an optional, the slot enrich's clause hoist reads (`optionalContentOf`). A cycle whose way out is a repeat or a choice arm has no such member and seats nothing. Normalize and assembly read the stamps, so a hidden rule whose reference sits in an inline cycle keeps its group and seats, whoever made the cycle.
 
 The ref's own annotations survive the splice, merged over the body's: a fact stamped on the occurrence (`hoisted` on a variant deposit whose body is a single hidden symbol, `variant`/`variantOf` on an arm) describes the occurrence, not the rule being inlined, and dropping it would silently change how the host classifies.
 
@@ -1985,7 +1985,7 @@ An external is never inlined: a ref to an external keeps its symbol even when th
  *  fixed point is guaranteed to exist for every other rule. */
 ```
 
-The set is the one source of the cycle fact: link keeps these references, and normalize's single-use inlining, its hidden-sequence folding and simplify's `inlineRefs` skip these rules (`preserveKinds`, `keepRef`, `InlineRefsCtx.cyclicInlineTargets`). Assembly seats the `seatedCycleTargets` subset (`seatedOf`'s `inCycle`), which leaves out a rule link classified a supertype: it has no node to seat, so its subtype closure stands.
+The set is the one source of the cycle fact: link keeps these references, and normalize's single-use inlining, its hidden-sequence folding and simplify's `inlineRefs` skip these rules (`preserveKinds`, `keepRef`, `InlineRefsCtx.cycleSeats`). Assembly seats the members mapped to `true` (`seatedOf`'s `cycleSeat`); for a cycle member the pick is authoritative and the `hoisted` mark counts only outside cycles. A rule link classified a supertype is never picked: it has no node to seat, so its subtype closure stands.
 
 ### `packages/codegen/src/compiler/link.ts::aliasedSymbolWithin`
 
@@ -2670,7 +2670,7 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
  */
 ```
 
-A rule in `preserveKinds` is never inlined. `normalizeGrammar` fills it with the hidden complex-alias targets and `LinkedGrammar.cyclicInlineTargets`, so a group in an inline cycle keeps its reference and its node. No rule's annotations decide it.
+A rule in `preserveKinds` is never inlined. `normalizeGrammar` fills it with the hidden complex-alias targets and the keys of `LinkedGrammar.cycleSeats`, so a group in an inline cycle keeps its reference and its node. No rule's annotations decide it.
 
 #### body
 

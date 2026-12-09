@@ -190,7 +190,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		Object.entries(raw.rules).filter(([name]) => name in rules)
 	);
 	const cyclicTargets = inlineReferences(rules);
-	const seatedCycleTargets = seatedCycleMembers(rules, cyclicTargets);
 
 	for (const name of Object.keys(rules)) {
 		rules[name] = liftSeparators(rules[name]!, linkCtx);
@@ -336,8 +335,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
 		splicedNames: splicedRuleNames(rules),
-		cyclicInlineTargets: cyclicTargets,
-		seatedCycleTargets: new Set([...seatedCycleTargets].filter((name) => rules[name]?.type !== SUPERTYPE)),
+		cycleSeats: cycleSeatsOf(rules, cyclicTargets),
 		generatedIdTables
 	};
 }
@@ -1156,7 +1154,7 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): ReadonlySet<stri
 	return cyclic;
 }
 
-function seatedCycleMembers(rules: Record<string, Rule<'link'>>, cyclic: ReadonlySet<string>): ReadonlySet<string> {
+function cycleSeatsOf(rules: Record<string, Rule<'link'>>, cyclic: ReadonlySet<string>): ReadonlyMap<string, boolean> {
 	const inlineEdges = new Map<string, Set<string>>();
 	const optionalTargets = new Set<string>();
 	for (const [name, rule] of Object.entries(rules)) {
@@ -1181,16 +1179,16 @@ function seatedCycleMembers(rules: Record<string, Rule<'link'>>, cyclic: Readonl
 		}
 		return false;
 	};
-	const seated = new Set<string>();
+	const picked = new Set<string>();
 	const placed = new Set<string>();
 	for (const name of Object.keys(rules)) {
 		if (!cyclic.has(name) || placed.has(name)) continue;
 		const cycle = [...cyclic].filter((other) => other === name || (reaches(name, other) && reaches(other, name)));
 		for (const member of cycle) placed.add(member);
-		const first = Object.keys(rules).find((member) => cycle.includes(member) && optionalTargets.has(member));
-		if (first !== undefined) seated.add(first);
+		const first = Object.keys(rules).find((member) => cycle.includes(member) && optionalTargets.has(member) && rules[member]?.type !== SUPERTYPE);
+		if (first !== undefined) picked.add(first);
 	}
-	return seated;
+	return new Map([...cyclic].map((name) => [name, picked.has(name)]));
 }
 
 function cyclicInlineTargets(rules: Record<string, Rule<'link'>>): ReadonlySet<string> {

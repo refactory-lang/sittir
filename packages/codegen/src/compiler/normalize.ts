@@ -253,14 +253,14 @@ export function supertypeKindsOf(grammar: Pick<SimplifiedGrammar, 'rules'>): Rea
 export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): SimplifiedGrammar {
 	const inlineKinds: ReadonlySet<string> = ctx?.inlineKinds ?? new Set();
 
-	const preserveKinds = new Set([...deriveComplexAliasTargetHidden(linked.rules), ...linked.cyclicInlineTargets]);
+	const preserveKinds = new Set([...deriveComplexAliasTargetHidden(linked.rules), ...linked.cycleSeats.keys()]);
 	const rules = applyNormalizationPasses(linked.rules, ctx, preserveKinds.size > 0 ? preserveKinds : undefined);
 	const normalizedRules = flattenRules(rules, linked.wordMatcher);
 	runToFixpoint({
 		name: 'normalize.inlineHiddenSeqRefs',
 		cap: 8,
 		step: () => {
-			const keepRef = new Set([...computeKeepRef(normalizedRules), ...linked.cyclicInlineTargets]);
+			const keepRef = new Set([...computeKeepRef(normalizedRules), ...linked.cycleSeats.keys()]);
 			return inlineHiddenSeqRefs(normalizedRules, ctx, keepRef);
 		}
 	});
@@ -291,7 +291,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		displayLexemes: linked.displayLexemes,
 		refineForms: linked.refineForms,
 		refineDefaults: linked.refineDefaults,
-		cyclicInlineTargets: linked.cyclicInlineTargets
+		cycleSeats: linked.cycleSeats
 	};
 	const simplifiedRules = computeSimplifiedRules(
 		new SimplifyCtx({
@@ -367,7 +367,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
 		splicedNames: linked.splicedNames,
-		seatedCycleTargets: linked.seatedCycleTargets,
+		cycleSeats: linked.cycleSeats,
 		generatedIdTables: linked.generatedIdTables
 	};
 }
