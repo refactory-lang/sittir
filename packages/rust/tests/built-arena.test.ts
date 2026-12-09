@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { Arena, builtCell, cellFormatOf, chunkOf, decodeBuiltCell, unitCell, wordOf } from '@sittir/common/engine';
+import { Arena, builtCell, cellFormatOf, chunkOf, decodeCell, unitCell, wordOf } from '@sittir/common/engine';
 import { builtRecordOf, childSlot, handleDispose, leafLiteral, positionWords, storeCell, storeList, storeListOptions } from '@sittir/common/utils';
 import { patchCell, sideEntryOf } from '../../common/src/built-arena.ts';
 import type { RecordHandle } from '../../common/src/handle.ts';
 import { packSite, siteOf } from '../../common/src/built-ref.ts';
 import { PLAIN_KINDS } from '../../common/src/node-data.ts';
 import { sideUnderRows } from '../../common/src/record-cell.ts';
+import { decodeTextRef } from '../../common/src/text-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
 
 const backend = getActiveBackend();
@@ -36,13 +37,14 @@ function chunksOf() {
 	let made = 0;
 	return {
 		words: (length: number) => ({ chunk: ++made, data: new Uint32Array(length), meta: new Uint8Array(metaBytes(length)), freed: [] }),
-		bytes: (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 1024)), meta: new Uint8Array(8), freed: [] })
+		bytes: (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 1024)), meta: new Uint8Array(8), freed: [] }),
+		textRefs: (least: number) => ({ chunk: ++made, data: new Uint32Array(Math.max(least, 256)), meta: new Uint8Array(8), freed: [] })
 	};
 }
 
 const engineHandle = (current: object = {}): never => ({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} }) as never;
 
-const arenaOf = (views: Views = NO_VIEWS, chunks: Pick<Records, 'words' | 'bytes'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
+const arenaOf = (views: Views = NO_VIEWS, chunks: Pick<Records, 'words' | 'bytes' | 'textRefs'> = chunksOf(), read: Records['read'] = NO_READS.read): Arena =>
 	new Arena(
 		{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunks, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read },
 		(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
@@ -87,7 +89,7 @@ describe('a built arena', () => {
 		storeCell(arena, record, 2, child);
 		const at = builtRecordOf(arena.view(record), arena)!;
 		expect(at).toBe(record.at);
-		const cell = decodeBuiltCell(arena, arena.words(at, 7)[wordOf(at, format!) + 2]!);
+		const cell = decodeCell(arena, arena.words(at, 7)[wordOf(at, format!) + 2]!);
 		expect(cell.form === 'child' && cell.at).toBe(builtRecordOf(child, arena));
 	});
 
@@ -204,41 +206,43 @@ describe('a built arena', () => {
 		expect(arena.chunks().words.map((chunk) => chunk.length)).toEqual(before);
 	});
 
-	it('interns a leaf entry per kind and text, and reads its kind and text back by address', () => {
+	it('interns a pool entry per text and a whole TextRef per kind and entry, and reads its kind and text back by address', () => {
 		const arena = arenaOf();
-		const shared = arena.entry(4, 'shared');
-		expect(arena.entry(4, 'shared')).toBe(shared);
-		expect(arena.entry(5, 'shared')).not.toBe(shared);
-		expect(arena.entryAt(shared.at)).toMatchObject({ kind: 4, len: 6 });
-		expect(arena.entryText(arena.entryAt(shared.at).entry)).toBe('shared');
-		const wide = arena.entry(4, 'héllo 🌍');
-		expect(arena.entryAt(wide.at).len).toBe(new TextEncoder().encode('héllo 🌍').length);
-		expect(arena.entryText(arena.entryAt(wide.at).entry)).toBe('héllo 🌍');
-		expect(arena.entryText(arena.entryAt(arena.entry(4, '').at).entry)).toBe('');
+		const fieldsOf = (at: number) => decodeTextRef(arena.textRefs(at)!, wordOf(at, format!), format!);
+		const shared = arena.textRef(4, 'shared');
+		expect(arena.textRef(4, 'shared')).toBe(shared);
+		const other = arena.textRef(5, 'shared');
+		expect(other).not.toBe(shared);
+		expect(fieldsOf(shared.at)).toEqual({ kind: 4, entry: arena.entry('shared'), offset: 0, length: undefined });
+		expect(fieldsOf(other.at)).toEqual({ kind: 5, entry: arena.entry('shared'), offset: 0, length: undefined });
+		expect([arena.textOf(shared.at), arena.textOf(other.at)]).toEqual(['shared', 'shared']);
+		expect(arena.textOf(arena.textRef(4, 'héllo 🌍').at)).toBe('héllo 🌍');
+		expect(arena.textOf(arena.textRef(4, '').at)).toBe('');
+		expect(arena.entryAt(shared.at)).toBe(shared);
 	});
 
 	it('answers a text interned before its chunk filled with its one entry, from a later chunk too', () => {
 		let made = 40;
 		const bytes = (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 32)), meta: new Uint8Array(8), freed: [] });
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes });
-		const first = arena.entry(4, 'name');
-		const later = ['aaaaaaaa', 'bbbbbbbb', 'cccccccc', 'dddddddd'].map((text) => arena.entry(4, text));
-		expect(new Set(later.map((entry) => chunkOf(entry.at, format!))).size).toBeGreaterThan(1);
-		expect(arena.entry(4, 'name')).toBe(first);
-		expect(arena.entryText(arena.entryAt(first.at).entry)).toBe('name');
+		const first = arena.entry('name');
+		const later = ['aaaaaaaa', 'bbbbbbbb', 'cccccccc', 'dddddddd'].map((text) => arena.entry(text));
+		expect(new Set(later.map((entry) => chunkOf(entry, format!))).size).toBeGreaterThan(1);
+		expect(arena.entry('name')).toBe(first);
+		expect(arena.textOf(arena.textRef(4, 'name').at)).toBe('name');
 	});
 
-	it("writes a leaf entry at its string chunk's written mark, past the bytes another writer put there", () => {
+	it("writes a pool entry at its string chunk's written mark, past the bytes another writer put there", () => {
 		const data = new Uint8Array(64).fill(0xaa, 0, 8);
 		const meta = new Uint8Array(8);
 		const marks = new Uint32Array(meta.buffer);
 		marks[1] = 8;
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes: () => ({ chunk: 9, data, meta, freed: [] }) });
-		const entry = arena.entry(4, 'name');
-		expect([chunkOf(entry.at, format!), wordOf(entry.at, format!)]).toEqual([9, 8]);
+		const entry = arena.entry('name');
+		expect([chunkOf(entry, format!), wordOf(entry, format!)]).toEqual([9, 8]);
 		expect(Array.from(data.subarray(0, 8))).toEqual(Array.from({ length: 8 }, () => 0xaa));
 		expect(marks[1]).toBe(16);
-		expect(arena.entryText(arena.entryAt(entry.at).entry)).toBe('name');
+		expect(arena.textOf(arena.textRef(4, 'name').at)).toBe('name');
 	});
 
 	it('writes a text past a chunk of its own in place at the open chunk when that one has the room', () => {
@@ -246,11 +250,11 @@ describe('a built arena', () => {
 		let made = 30;
 		const bytes = (least: number) => ({ chunk: ++made, data: new Uint8Array(Math.max(least, 2 * limit + 64)), meta: new Uint8Array(8), freed: [] });
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes });
-		arena.entry(4, 'a');
+		arena.entry('a');
 		const wide = 'x'.repeat(limit + 8);
-		const entry = arena.entry(4, wide);
-		expect([chunkOf(entry.at, format!), wordOf(entry.at, format!)]).toEqual([31, 8]);
-		expect(arena.entryText(arena.entryAt(entry.at).entry)).toBe(wide);
+		const entry = arena.entry(wide);
+		expect([chunkOf(entry, format!), wordOf(entry, format!)]).toEqual([31, 8]);
+		expect(arena.textOf(arena.textRef(4, wide).at)).toBe(wide);
 	});
 
 	it('asks for a string chunk with the room an entry needs, and appends to it while it has room', () => {
@@ -258,7 +262,7 @@ describe('a built arena', () => {
 		const asked: number[] = [];
 		const bytes = (least: number) => (asked.push(least), { chunk: ++made, data: new Uint8Array(32), meta: new Uint8Array(8), freed: [] });
 		const arena = arenaOf(NO_VIEWS, { ...chunksOf(), bytes });
-		const placed = ['aaaa', 'bbbbbbbb', 'c'.repeat(16)].map((text) => arena.entry(4, text).at);
+		const placed = ['aaaa', 'bbbbbbbb', 'c'.repeat(16)].map((text) => arena.entry(text));
 		expect(asked).toEqual([8, 20]);
 		expect(placed.map((at) => [chunkOf(at, format!), wordOf(at, format!)])).toEqual([
 			[21, 0],
@@ -292,23 +296,23 @@ describe('a built arena', () => {
 		storeList(arena, record, 4, ['a', 'b']);
 		const words = record.data;
 		expect(words[record.base + 2]).toBe(unitCell(12, format!));
-		expect(decodeBuiltCell(arena, words[record.base + 2]!)).toEqual({ form: 'unit', kind: 12, row: undefined });
-		const text = decodeBuiltCell(arena, words[record.base + 3]!);
-		expect(text.form === 'builtText' && arena.entryText(arena.entryAt(text.offset).entry)).toBe('x');
+		expect(decodeCell(arena, words[record.base + 2]!)).toEqual({ form: 'unit', kind: 12 });
+		const text = decodeCell(arena, words[record.base + 3]!);
+		expect(text.form === 'text' && arena.textOf(text.text)).toBe('x');
 		const run = words[record.base + 4]! >>> 2;
 		const items = arena.words(run, 3);
 		const start = wordOf(run, format!);
 		expect(items[start]).toBe(2);
-		const second = decodeBuiltCell(arena, items[start + 2]!);
-		expect(second.form === 'builtText' && arena.entryText(arena.entryAt(second.offset).entry)).toBe('b');
+		const second = decodeCell(arena, items[start + 2]!);
+		expect(second.form === 'text' && arena.textOf(second.text)).toBe('b');
 	});
 
 	it('reads the edges a cell marks its site changed from the cell word', () => {
 		const arena = arenaOf();
 		const child = builtRecordOf(arena.view(arena.draft(4, 2)), arena)!;
-		expect(decodeBuiltCell(arena, builtCell(child, 1))).toMatchObject({ form: 'child', at: child, changed: { leading: true, trailing: false } });
-		expect(decodeBuiltCell(arena, builtCell(child, 3))).toMatchObject({ changed: { leading: true, trailing: true } });
-		expect(() => decodeBuiltCell(arena, unitCell(12, format!) | 1)).toThrow(/marks changed edges/);
+		expect(decodeCell(arena, builtCell(child, 1))).toMatchObject({ form: 'child', at: child, changed: { leading: true, trailing: false } });
+		expect(decodeCell(arena, builtCell(child, 3))).toMatchObject({ changed: { leading: true, trailing: true } });
+		expect(() => decodeCell(arena, unitCell(12, format!) | 1)).toThrow(/marks changed edges/);
 	});
 
 	it('places a leaf literal as a cell naming its kind and its interned text, and writes it no record', () => {
@@ -317,10 +321,10 @@ describe('a built arena', () => {
 		expect(builtRecordOf(leaf, arena)).toBeUndefined();
 		const record = arena.draft(9, 7);
 		storeCell(arena, record, 2, leaf);
-		const cell = decodeBuiltCell(arena, record.data[record.base + 2]!);
-		expect(cell.form).toBe('builtLeaf');
-		if (cell.form !== 'builtLeaf') return;
-		expect([cell.kind, arena.entryText(arena.entryAt(cell.offset).entry), cell.changed]).toEqual([4, 'name', { leading: false, trailing: false }]);
+		const cell = decodeCell(arena, record.data[record.base + 2]!);
+		expect(cell.form).toBe('leaf');
+		if (cell.form !== 'leaf') return;
+		expect([cell.kind, arena.textOf(cell.text), cell.changed]).toEqual([4, 'name', { leading: false, trailing: false }]);
 	});
 
 	it('packs a leaf site into a number, and keeps a site too wide to pack as its triple', () => {

@@ -313,19 +313,19 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
             quote!(#common #(#members)*),
             quote! {
                 match cell {
-                    ::sittir_core::arena::Cell::NamedLeaf { kind, span, id } if #accepts => {
+                    ::sittir_core::arena::Cell::NamedLeaf { kind, text, id } if #accepts => {
                         let place = ::sittir_core::arena::leaf_place(ctx, id, site)?;
                         ::core::result::Result::Ok(Self {
                             __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), ::sittir_core::slot::ChangedEdges::default(), ::core::option::Option::None),
-                            #text: ctx.source_text(span)?,
+                            #text: ctx.text(text)?,
                             #(#inits)*
                         })
                     }
-                    ::sittir_core::arena::Cell::BuiltLeaf { kind, text, changed } if #accepts => {
+                    ::sittir_core::arena::Cell::Leaf { kind, text, changed } if #accepts => {
                         let place = ::sittir_core::arena::built_leaf_place(site)?;
                         ::core::result::Result::Ok(Self {
                             __layout: ::sittir_core::arena::RecordLayout::new(ctx, place, site, ::sittir_core::options::Edges::default(), changed, ::core::option::Option::None),
-                            #text: ctx.string(text)?,
+                            #text: ctx.text(text)?,
                             #(#inits)*
                         })
                     }
@@ -873,24 +873,24 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole", word = 2, width = 2, forms = 4, built = 2)]
+                #[slot(capture = "whole", word = 2, width = 1, forms = 4, built = 2)]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix", word = 4, width = 2, forms = 4, built = 3)]
+                #[slot(capture = "suffix", word = 4, width = 1, forms = 4, built = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 6, width = 2, forms = 4, built = 4)]
+                #[slot(word = 6, width = 1, forms = 4, built = 4)]
                 pub verbatim: Option<String>,
             }
         })
         .expect("expands");
-        assert!(has(&out, r#"whole: ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, width: 2u32, run: ::core::option::Option::None, forms: 4u8, built: 2u32, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)?,"#));
+        assert!(has(&out, r#"whole: ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, width: 1u32, run: ::core::option::Option::None, forms: 4u8, built: 2u32, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)?,"#));
         assert!(has(&out, "::sittir_core::arena::Cell::Absent => ::core::option::Option::None, cell => ::core::option::Option::Some(ctx.cell_text(cell)?),"));
         assert!(!has(&out, "__words: &'a [u32]"));
     }
 
     #[test]
-    fn a_text_leaf_s_view_reads_a_parsed_leaf_from_its_source_and_a_built_one_from_its_string() {
+    fn a_text_leaf_s_view_reads_a_parsed_or_a_built_leaf_through_its_text_ref() {
         let out = expand(&parse_quote! {
             #[node(kind = kind::IDENTIFIER, text, words = 2, built_words = 2, fields = IdentifierFields, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
             pub struct IdentifierNode {
@@ -903,13 +903,13 @@ mod tests {
             }
         })
         .expect("expands");
-        assert!(has(&out, "::sittir_core::arena::Cell::NamedLeaf { kind, span, id } if (kind == kind::IDENTIFIER) =>"));
+        assert!(has(&out, "::sittir_core::arena::Cell::NamedLeaf { kind, text, id } if (kind == kind::IDENTIFIER) =>"));
         assert!(has(&out, "let place = ::sittir_core::arena::leaf_place(ctx, id, site)?;"));
-        assert!(has(&out, "text: ctx.source_text(span)?,"));
+        assert!(has(&out, "::sittir_core::arena::Cell::Leaf { kind, text, changed } if (kind == kind::IDENTIFIER) =>"));
         assert!(has(&out, "let place = ::sittir_core::arena::built_leaf_place(site)?;"));
         assert!(has(&out, "::sittir_core::arena::Cell::ReadLeaf { kind, at: record, name, span, changed } if (kind == kind::IDENTIFIER) =>"));
         assert!(has(&out, "text: ctx.linked(name)?.source_text(span)?,"));
-        assert!(has(&out, "text: ctx.string(text)?,"));
+        assert!(has(&out, "text: ctx.text(text)?,"));
         assert!(has(&out, "fn text(&self) -> &str { self.text }"));
     }
 

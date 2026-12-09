@@ -7,7 +7,7 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, builtUnitCell, chunkOf, decodeLinkedLeaf, decodeListCell, decodeParsedCell, packedSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, packedSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -20,12 +20,18 @@ import { forEachTriviaList, mapTriviaEntries, type TriviaSides } from './trivia.
 import { Source } from './source.ts';
 import { sourceOf } from './source-stamp.ts';
 
-/** A leaf entry of a built arena: its packed address in a string chunk, 0 before its leaf is first placed, its kind once placed, its text, and the chunk it lies in. */
+/** A built leaf's text as its arena holds it: the packed address of its whole TextRef, 0 before its leaf is first placed, its text, and the words of the TextRef chunk it lies in. */
 export interface BuiltText {
 	readonly at: number;
-	readonly kind?: number;
 	readonly text: string | undefined;
-	readonly data?: Uint8Array;
+	readonly data?: ChunkWords;
+}
+
+/** A TextRef the arena knows: its kind, the pool entry it names, and its built text. */
+interface KnownText {
+	readonly kind: number;
+	readonly entry: number;
+	readonly built: BuiltText;
 }
 
 export type WritableWords = Uint32Array;
@@ -68,6 +74,7 @@ export interface ArenaRecords extends Required<Pick<TreeHandle, 'snapshotLayouts
 	readonly kinds: KindView;
 	words(length: number): ArenaChunk<WritableWords>;
 	bytes(least: number): ArenaChunk<Uint8Array>;
+	textRefs(least: number): ArenaChunk<WritableWords>;
 	bump(at: number): void;
 	release(at: number, held: number): void;
 	cross(): void;
@@ -98,7 +105,6 @@ export interface ParsedRecords {
 }
 
 const FIRST_CHUNK_WORDS = 1 << 10;
-const ENTRY_HEAD_BYTES = 4;
 const STRINGS_WRITTEN_WORD = 1;
 const DEFERRED_PRUNE = 256;
 
@@ -313,6 +319,7 @@ export class Arena {
 	readonly #views: BuiltViews;
 	readonly #words: Chunks<WritableWords>;
 	readonly #bytes: Chunks<Uint8Array>;
+	readonly #refs: Chunks<WritableWords>;
 	readonly #heads: (Uint32Array | undefined)[] = [];
 	readonly #tables: (CountTable | undefined)[] = [];
 	readonly #cells: (Uint32Array | undefined)[] = [];
@@ -327,8 +334,11 @@ export class Arena {
 	readonly #parsedChunks: (WritableWords | Uint8Array | undefined)[] = [];
 	readonly #roots = new Map<number, number>();
 	readonly #errors = new Map<number, readonly unknown[]>();
-	readonly #entries: (Map<string, BuiltText> | undefined)[] = [];
-	readonly #entryAt: (Map<number, BuiltText> | undefined)[] = [];
+	readonly #pool = new Map<string, number>();
+	readonly #poolTexts: (string[] | undefined)[] = [];
+	readonly #builtTexts: (Map<number, BuiltText> | undefined)[] = [];
+	readonly #entryAt: (Map<number, KnownText> | undefined)[] = [];
+	readonly #counted: (Set<number> | undefined)[] = [];
 	readonly #sourceTexts: (Map<number, SourceText> | undefined)[] = [];
 	readonly #textRefChunks: (TextRefChunk | undefined)[] = [];
 	readonly #unitSpan: ArenaRecords['unitSpan'];
@@ -348,7 +358,7 @@ export class Arena {
 	#pruneAt = DEFERRED_PRUNE;
 	#scopes = 0;
 
-	constructor({ format, owner, kinds, words, bytes, bump, release, cross, onFreed, read, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty }: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
+	constructor({ format, owner, kinds, words, bytes, textRefs, bump, release, cross, onFreed, read, parse, unitSpan, query, snapshotLayouts, slotLayouts, slotSeparator, isEmpty }: ArenaRecords, wrap: Wrap, handle: TreeEngineHandle, views: BuiltViews) {
 		this.format = format;
 		this.#wordMask = wordMaskOf(format);
 		this.#releasedBit = format.released;
@@ -402,6 +412,11 @@ export class Arena {
 			format,
 			(chunk, meta) => Object.assign(this.#tables[chunk]!, countViews(meta, this.#words.chunks[chunk]!.length))
 		);
+		const marks: Marks = {
+			at: (chunk) => this.#cells[chunk]?.[STRINGS_WRITTEN_WORD] ?? 0,
+			set: (chunk, at) => void (this.#cells[chunk]![STRINGS_WRITTEN_WORD] = at),
+			reset: () => undefined
+		};
 		this.#bytes = new Chunks(
 			bytes,
 			(chunk, data, meta) => {
@@ -410,25 +425,29 @@ export class Arena {
 			},
 			freed,
 			RELEASED_BYTES,
-			{
-				marks: {
-					at: (chunk) => this.#cells[chunk]?.[STRINGS_WRITTEN_WORD] ?? 0,
-					set: (chunk, at) => void (this.#cells[chunk]![STRINGS_WRITTEN_WORD] = at),
-					reset: () => undefined
-				}
-			},
+			{ marks },
 			format
 		);
+		this.#refs = new Chunks(textRefs, (chunk, data, meta) => void this.#keepTextRefs(chunk, { refs: data, meta }), freed, RELEASED_WORDS, { marks }, format);
+	}
+
+	#keepTextRefs(chunk: number, read: TextRefChunk): TextRefChunk {
+		this.#cells[chunk] = new Uint32Array(read.meta.buffer, read.meta.byteOffset, STRINGS_WRITTEN_WORD + 1);
+		return (this.#textRefChunks[chunk] = read);
 	}
 
 	#sweep(chunks: readonly number[]): void {
 		for (const chunk of chunks) {
-			for (const entry of this.#entryAt[chunk]?.values() ?? []) {
-				const texts = entry.kind === undefined ? undefined : this.#entries[entry.kind];
-				if (entry.text !== undefined && texts?.get(entry.text) === entry) texts.delete(entry.text);
+			for (const { kind, entry, built } of this.#entryAt[chunk]?.values() ?? []) {
+				const texts = this.#builtTexts[kind];
+				if (texts?.get(entry) === built) texts.delete(entry);
 			}
+			for (const text of this.#poolTexts[chunk] ?? []) if (this.#pool.get(text) !== undefined && chunkOf(this.#pool.get(text)!, this.format) === chunk) this.#pool.delete(text);
+			this.#poolTexts[chunk] = undefined;
+			this.#counted[chunk] = undefined;
 			this.#words.forget(chunk);
 			this.#bytes.forget(chunk);
+			this.#refs.forget(chunk);
 			this.#tables[chunk] = undefined;
 			const read = this.#parsedChunks[chunk];
 			if (read !== undefined) this.#parsedChunks[chunk] = read instanceof Uint8Array ? RELEASED_BYTES : RELEASED_WORDS;
@@ -733,17 +752,17 @@ export class Arena {
 		return this.#commits.length > 0 && this.#commits.some((mark) => mark.kept.has(held));
 	}
 
-	/** Holds once more what the cell `cell` names: a record or run, or a leaf entry's string chunk. */
+	/** Holds once more what the cell `cell` names: a record or run, or the TextRef chunk of a leaf or captured text. */
 	holdCell(cell: number): void {
 		if (cell === 0) return;
 		const at = cell >>> 2;
 		const chunk = chunkOf(at, this.format);
 		if (chunk === 0) return;
-		if (this.#bytes.chunks[chunk] === undefined) this.hold(at);
+		if (this.textRefs(at) === undefined) this.hold(at);
 		else this.holdText(at);
 	}
 
-	/** Takes one more count of the string chunk the leaf entry at `at` lies in. */
+	/** Takes one more count of the TextRef chunk the TextRef at `at` lies in, or of the string chunk an entry at `at` lies in. */
 	holdText(at: number): void {
 		this.#crossReleases();
 		const cells = this.#cells[chunkOf(at, this.format)];
@@ -757,7 +776,7 @@ export class Arena {
 		const at = cell >>> 2;
 		const chunk = chunkOf(at, this.format);
 		if (chunk === 0) return;
-		if (this.#bytes.chunks[chunk] !== undefined) {
+		if (this.textRefs(at) !== undefined) {
 			const cells = this.#cells[chunk];
 			if (cells === undefined || cells.length === 0) throw new Error(releasedRecord(at));
 			if (cells[0]! > 1) cells[0] = cells[0]! - 1;
@@ -968,27 +987,48 @@ export class Arena {
 		return place.at;
 	}
 
-	/** The leaf entry of `kind` holding `text`, interned: each call with equal kind and text answers the same entry. */
-	entry(kind: number, text: string): BuiltText {
-		this.#crossReleases();
-		const texts = (this.#entries[kind] ??= new Map());
-		const known = texts.get(text);
-		if (known !== undefined && this.#live(known)) return known;
+	/** The pool entry of `text` in a string chunk builders append to, interned by its text alone: its length in bytes, a word, then its UTF-8 bytes, padded to a word. */
+	entry(text: string): number {
+		const known = this.#pool.get(text);
+		if (known !== undefined && this.#bytes.has(chunkOf(known, this.format))) return known;
+		const head = this.format.sourceEntry.headBytes;
 		const tail = this.#bytes.tail();
-		const inPlace = tail === undefined ? undefined : encodedInto(text, tail.data, tail.word + ENTRY_HEAD_BYTES);
+		const inPlace = tail === undefined ? undefined : encodedInto(text, tail.data, tail.word + head);
 		const bytes = inPlace === undefined ? encoder.encode(text) : undefined;
 		const length = inPlace ?? bytes!.length;
-		const { kindBits } = this.format;
-		if (length >= 2 ** (32 - kindBits)) throw new Error(`a built leaf's text of ${length} bytes is past what a leaf entry's length holds`);
-		const size = (ENTRY_HEAD_BYTES + length + 3) & ~3;
+		const size = (head + length + 3) & ~3;
 		const target = bytes === undefined ? this.#bytes.claimTail(size) : this.#bytes.alloc(size);
-		if (bytes !== undefined) target.data.set(bytes, target.word + ENTRY_HEAD_BYTES);
-		const heads = this.#heads[target.chunk]!;
-		heads[target.word >>> 2] = (withKind(kind, kindBits) | (length * 2 ** kindBits)) >>> 0;
-		const entry: BuiltText = { at: addressOf(target.chunk, target.word, this.format), kind, text, data: target.data };
-		texts.set(text, entry);
-		(this.#entryAt[target.chunk] ??= new Map()).set(entry.at, entry);
-		return entry;
+		if (bytes !== undefined) target.data.set(bytes, target.word + head);
+		this.#heads[target.chunk]![target.word >>> 2] = length;
+		const at = addressOf(target.chunk, target.word, this.format);
+		this.#pool.set(text, at);
+		(this.#poolTexts[target.chunk] ??= []).push(text);
+		return at;
+	}
+
+	/** The whole TextRef of `kind` naming the pool entry of `text`, interned: each call with an equal kind and text answers the same one. A TextRef chunk counts the string chunk of the entries its TextRefs name once, at the first. */
+	textRef(kind: number, text: string): BuiltText {
+		const { lengthBits, whole } = this.format.textRef;
+		const most = 2 ** (32 - lengthBits) - 1;
+		if (checkedKindId(kind) > most) throw new RangeError(`a TextRef's head holds a kind up to ${most}, not ${kind}`);
+		this.#crossReleases();
+		const entry = this.entry(text);
+		const texts = (this.#builtTexts[kind] ??= new Map());
+		const known = texts.get(entry);
+		if (known !== undefined && this.#live(known)) return known;
+		const target = this.#refs.alloc(2);
+		target.data[target.word] = (kind * 2 ** lengthBits + whole) >>> 0;
+		target.data[target.word + 1] = entry;
+		const strings = chunkOf(entry, this.format);
+		const counted = (this.#counted[target.chunk] ??= new Set());
+		if (!counted.has(strings)) {
+			counted.add(strings);
+			this.holdText(entry);
+		}
+		const built: BuiltText = { at: addressOf(target.chunk, target.word, this.format), text, data: target.data };
+		texts.set(entry, built);
+		(this.#entryAt[target.chunk] ??= new Map()).set(built.at, { kind, entry, built });
+		return built;
 	}
 
 	refuseOtherLanguage(literal: LeafLiteral): void {
@@ -997,41 +1037,65 @@ export class Arena {
 		if (from !== undefined && !sameLanguage(from, own)) throw new Error(`a ${own.language.name} built record takes only ${own.language.name} leaves, not a ${from.language.name} one of kind ${literal.$type}`);
 	}
 
-	/** The entry of `leaf`, of kind `kind`, interned at its first placement: a leaf placed before keeps its entry. */
+	/** The built text of `leaf`, of kind `kind`, interned at its first placement: a leaf placed before keeps its own. */
 	placeEntry(leaf: object, kind: number, entry: BuiltText): BuiltText {
 		this.#crossReleases();
 		if (entry.at !== 0 && this.#live(entry)) return entry;
-		const placed = this.entry(kind, entry.text ?? '');
+		const placed = this.textRef(kind, entry.text ?? '');
 		(leaf as { $entry: BuiltText }).$entry = placed;
 		return placed;
 	}
 
 	#live(entry: BuiltText): boolean {
-		return this.#bytes.current(chunkOf(entry.at, this.format), entry.data);
+		const held = this.#textRefChunks[chunkOf(entry.at, this.format)];
+		return held !== undefined && held.refs === entry.data && held.refs.length !== 0;
 	}
 
-	/** The leaf entry at `at`: its kind, its text's length in bytes, and the entry. */
-	entryAt(at: number): { readonly kind: number; readonly len: number; readonly entry: BuiltText } {
+	/** The built text of the TextRef at `at`, a builder's or native's: its address, its text, and its chunk's words. */
+	entryAt(at: number): BuiltText {
 		const chunk = chunkOf(at, this.format);
-		const byte = wordOf(at, this.format);
-		if (this.#bytes.released(chunk)) throw new Error(releasedRecord(at));
-		if (byte % ENTRY_HEAD_BYTES !== 0 || !this.#bytes.holds(chunk, byte, ENTRY_HEAD_BYTES)) throw new Error(`a built cell names no leaf entry at ${at}`);
-		const head = this.#heads[chunk]![byte >>> 2]!;
-		const { kindBits } = this.format;
-		const kind = kindField(head, kindBits);
-		const len = Math.floor(head / 2 ** kindBits);
 		const known = this.#entryAt[chunk]?.get(at);
-		if (known !== undefined && this.#live(known)) return { kind, len, entry: known };
-		if (!this.#bytes.holds(chunk, byte + ENTRY_HEAD_BYTES, len)) throw new Error(`a built leaf entry at ${at} runs past its arena's bytes (${len} bytes)`);
-		const data = this.#bytes.chunks[chunk]!;
-		const entry: BuiltText = { at, kind, text: decoder.decode(data.subarray(byte + ENTRY_HEAD_BYTES, byte + ENTRY_HEAD_BYTES + len)), data };
-		(this.#entryAt[chunk] ??= new Map()).set(at, entry);
-		return { kind, len, entry };
+		if (known !== undefined && this.#live(known.built)) return known.built;
+		const refs = this.textRefs(at);
+		if (refs === undefined) throw new Error(`a built cell names no TextRef at ${at}`);
+		const { kind, entry } = decodeTextRef(refs, wordOf(at, this.format), this.format);
+		const built: BuiltText = { at, text: this.textOf(at), data: refs };
+		(this.#entryAt[chunk] ??= new Map()).set(at, { kind, entry, built });
+		return built;
 	}
 
-	/** The text of the leaf entry `entry`. */
+	/** The text of the built text `entry`. */
 	entryText(entry: BuiltText): string {
-		return entry.text ?? this.entryAt(entry.at).entry.text ?? '';
+		return entry.text ?? this.textOf(entry.at);
+	}
+
+	/** The words of the TextRef chunk `address` lies in, a read's, native's or a builder's; `undefined` for a chunk of any other kind. */
+	textRefs(address: number): ChunkWords | undefined {
+		const chunk = chunkOf(address, this.format);
+		if (chunk === 0 || this.#words.has(chunk)) return undefined;
+		const held = this.#textRefChunks[chunk];
+		if (held !== undefined) {
+			if (held.refs.length === 0) throw new Error(releasedRecord(address));
+			return held.refs;
+		}
+		if (this.#bytes.has(chunk) || this.#parsedChunk(chunk) !== undefined) return undefined;
+		return this.#textRefChunks[chunk]?.refs;
+	}
+
+	/** The byte span of its read's source the TextRef at `textRef`, a slice, names. */
+	textRefSpan(textRef: number): ByteSpan {
+		const { refs } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
+		const { offset, length } = decodeTextRef(refs, wordOf(textRef, this.format), this.format);
+		if (length === undefined) throw new Error(`the TextRef at ${textRef} names a whole entry, which is no span of a read's source`);
+		return { start: offset, end: offset + length };
+	}
+
+	/** Whether the cell at `word` and `item` of the read's record at `holder` names the record's own node, as its side record says. */
+	namesOwnNode(holder: number, word: number, item: number): boolean {
+		const side = sideUnderRows(this, this.words(holder, 2)[wordOf(holder, this.format) + 1]!);
+		if (side === 0) return false;
+		const site = decodeSideAtSite(this.words(side, 1), wordOf(side, this.format), this.format);
+		return site !== undefined && site[0] === word && site[1] === item;
 	}
 
 	/** The link record naming the node a read left in the cell at `site` of its record at `holder` (no site for the content sharing the record's own row), a node of `kind` with no record of its own, spanning `span`, with one count for the cell that names it. */
@@ -1052,7 +1116,7 @@ export class Arena {
 		return this.#chunk(at, length);
 	}
 
-	/** The entries of the row whose list cell is `cell`, as their wires: a layout member its kind id, a comment record or `ERROR` its kind and address, a leaf entry its kind and text. */
+	/** The entries of the row whose list cell is `cell`, as their wires: a layout member its kind id, a comment record or `ERROR` its kind and address, a TextRef its kind and text. */
 	#rowEntries(cell: number): WireNode[] {
 		const { run, len } = decodeListCell(this, cell);
 		if (len === 0) return [];
@@ -1060,11 +1124,11 @@ export class Arena {
 		const start = wordOf(run, this.format);
 		const entries: WireNode[] = [];
 		for (let n = 0; n < len; n++) {
-			const entry = decodeBuiltCell(this, cells[start + n]!);
+			const entry = decodeCell(this, cells[start + n]!);
 			if (entry.form === 'unit' && entry.kind !== BLANK_KIND_ID) entries.push(entry.kind);
 			else if (entry.form === 'child') entries.push({ $type: entry.kind, $record: entry.at } as WireNode);
-			else if (entry.form === 'builtLeaf') entries.push({ $type: entry.kind, $text: this.entryAt(entry.offset).entry.text } as WireNode);
-			else if (entry.form === 'builtText') entries.push({ $type: BLANK_KIND_ID, $text: this.entryAt(entry.offset).entry.text } as WireNode);
+			else if (entry.form === 'leaf') entries.push({ $type: entry.kind, $text: this.textOf(entry.text) } as WireNode);
+			else if (entry.form === 'text') entries.push({ $type: BLANK_KIND_ID, $text: this.textOf(entry.text) } as WireNode);
 			else throw new Error(`a side's row holds a ${entry.form} cell, which no write gives a side`);
 		}
 		return entries;
@@ -1125,7 +1189,7 @@ export class Arena {
 		const [word, item] = unpackedSite(site, this.format.nodeId);
 		const cell = this.#parsedCellAt(node, this.#cellPlace(this.kindAt(node), word), item);
 		if (cell?.form === 'unit') return this.#unitSpan(key);
-		if (cell?.form === 'parsedLeaf') return cell.span;
+		if (cell?.form === 'leaf') return this.textRefSpan(cell.text);
 		throw new Error(`the site at word ${word}, item ${item} of the record at ${node} names no leaf or unit`);
 	}
 
@@ -1185,7 +1249,7 @@ export class Arena {
 		this.#setRow(holder, siteKey(word, item, side, this.format)!, this.#keptEntries(entries).map((entry) => entry.cell));
 	}
 
-	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a leaf entry, which holds its string chunk once more. Refuses any other entry, and a node named by no record a read left, before it takes any count; an entry refused while it takes them (a record already released, a text no leaf entry's length holds) gives back every count taken before it. */
+	/** `entries` as the side holds them: a layout member as its unit, a record, built or a read's, as itself, the count its handle holds moved to the side or one more taken, a node a read left named by its record as that record, held once more, and a kind with text as a whole TextRef, which holds its TextRef chunk once more. Refuses any other entry, and a node named by no record a read left, before it takes any count; an entry refused while it takes them (a record already released, a kind no TextRef's head holds) gives back every count taken before it. */
 	#keptEntries(entries: readonly WireNode[], take: (at: number) => boolean = (at) => this.adopt(at)): KeptEntry[] {
 		const forms = entries.map((entry) => keptForm(entry, this));
 		const kept: KeptEntry[] = [];
@@ -1205,7 +1269,7 @@ export class Arena {
 			this.hold(form.at);
 			return { cell: builtCell(form.at), counted: true };
 		}
-		const entry = this.entry(form.kind === BLANK_KIND_ID ? 0 : form.kind, form.text);
+		const entry = this.textRef(form.kind, form.text);
 		this.holdText(entry.at);
 		return { cell: builtCell(entry.at), counted: true };
 	}
@@ -1466,13 +1530,13 @@ export class Arena {
 	}
 
 	/** The cell `place` names in the read's record at `at`, at `item` of a list; none past the list's items. */
-	#parsedCellAt(at: number, place: Extract<BuiltPlaceRow, { readonly length: 6 }>, item: number): ReturnType<typeof decodeParsedCell> | undefined {
-		const [word, , width, forms, run] = place;
-		const start = wordOf(at, this.format);
-		if (run === 0) return item === 0 ? decodeParsedCell(this, at, this.words(at, word + width), start + word, forms) : undefined;
-		const list = decodeListCell(this, this.words(at, word + 1)[start + word]!);
+	#parsedCellAt(at: number, place: Extract<BuiltPlaceRow, { readonly length: 6 }>, item: number): RecordCell | undefined {
+		const [word, , , , run] = place;
+		const cell = this.words(at, word + 1)[wordOf(at, this.format) + word]!;
+		if (run === 0) return item === 0 ? decodeCell(this, cell) : undefined;
+		const list = decodeListCell(this, cell);
 		if (item >= list.len) return undefined;
-		return decodeParsedCell(this, at, this.words(list.run, list.len * run), wordOf(list.run, this.format) + item * run, forms);
+		return decodeCell(this, this.words(list.run, list.len)[wordOf(list.run, this.format) + item]!);
 	}
 
 	/** Whether a read wrote the record at `at`, as against a builder. */
@@ -1505,7 +1569,7 @@ export class Arena {
 		this.#words.vacate(chunk);
 		this.#bytes.vacate(chunk);
 		if ('refs' in read) {
-			this.#textRefChunks[chunk] = read;
+			this.#keepTextRefs(chunk, read);
 			return undefined;
 		}
 		if ('bytes' in read) return (this.#parsedChunks[chunk] = read.bytes);
@@ -1558,7 +1622,7 @@ export class Arena {
 	leafAt(kind: number, at: number, holder: number, word: number, item: number, words: ChunkWords): object {
 		const maker = this.#views.leaves[kind];
 		if (maker === undefined) throw new Error(`no builder writes leaves of kind ${kind}, so the arena has no leaf handle for one`);
-		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at).entry, packSite(holder, word, item), words, this.#releaseCount));
+		return keepExemplar(this.#exemplars, maker(this.tree, this.entryAt(at), packSite(holder, word, item), words, this.#releaseCount));
 	}
 
 	textNode(entry: { readonly $type: number; readonly $text: string }): object {
@@ -1619,9 +1683,9 @@ export class Arena {
 		if (parsed) return this.#parsedCellAt(at, place, item)?.form === 'unit';
 		const [, built, , , run] = place;
 		const cell = this.words(at, built + 1)[wordOf(at, this.format) + built]!;
-		if (run === 0) return item === 0 && decodeBuiltCell(this, cell).form === 'unit';
+		if (run === 0) return item === 0 && decodeCell(this, cell).form === 'unit';
 		const list = decodeListCell(this, cell);
-		return item < list.len && decodeBuiltCell(this, this.words(list.run, list.len)[wordOf(list.run, this.format) + item]!).form === 'unit';
+		return item < list.len && decodeCell(this, this.words(list.run, list.len)[wordOf(list.run, this.format) + item]!).form === 'unit';
 	}
 
 	/** The handle of the compound record at `at`. */
@@ -1645,7 +1709,7 @@ export class Arena {
 		const chunk = chunkOf(source, this.format);
 		const known = this.#sourceTexts[chunk]?.get(source);
 		if (known !== undefined) return known;
-		const bytes = this.#parsedBytes(chunk);
+		const bytes = this.#poolBytes(chunk);
 		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(node));
 		const text: SourceText = { at: source, raw: undefined, text: undefined, table: undefined, length: 0 };
 		(this.#sourceTexts[chunk] ??= new Map()).set(source, text);
@@ -1661,7 +1725,7 @@ export class Arena {
 	}
 
 	#wholeText(source: SourceText, node: number): string {
-		const bytes = this.#parsedBytes(chunkOf(source.at, this.format));
+		const bytes = this.#poolBytes(chunkOf(source.at, this.format));
 		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(node));
 		const at = wordOf(source.at, this.format);
 		const start = at + this.format.sourceEntry.headBytes;
@@ -1691,7 +1755,12 @@ export class Arena {
 		const read = chunk === 0 ? undefined : this.#read(chunk);
 		if (read === undefined || !('refs' in read)) throw new Error(`chunk ${chunk} holds no TextRefs, so no TextRef starts at ${textRef}`);
 		this.#sweepIfFreed(chunk);
-		return (this.#textRefChunks[chunk] = read);
+		return this.#keepTextRefs(chunk, read);
+	}
+
+	/** The bytes of the string chunk `chunk`, a builder's or a read's. */
+	#poolBytes(chunk: number): Uint8Array | undefined {
+		return this.#bytes.has(chunk) ? this.#bytes.chunks[chunk] : this.#parsedBytes(chunk);
 	}
 
 	/** The address of the source entry the read's record at `at` was read from, through its read's own side record (`readOf`), `words` the chunk that holds the record when its caller already has it. */
@@ -1960,7 +2029,7 @@ function keptForm(entry: WireNode, arena: Arena): KeptForm {
 		return { form: 'record', at: value.$node, adopt: false };
 	}
 	if (typeof value.$type === 'number' && typeof value.$text === 'string') return { form: 'text', kind: value.$type, text: value.$text };
-	throw new Error('a record writer does not write a trivia value written as no record, layout member or leaf entry');
+	throw new Error('a record writer does not write a trivia value written as no record, layout member or text');
 }
 
 interface EditableRows {
@@ -2061,7 +2130,7 @@ export function builtRecordOf(value: object, arena: Arena): number | undefined {
 	return own === arena && at !== undefined && !own.parsed(at) ? at : undefined;
 }
 
-/** The built cell naming `at`, a record or a leaf entry, with the edges `changed` its site marks. */
+/** The built cell naming `at`, a record or a TextRef, with the edges `changed` its site marks. */
 export function builtCell(at: number, changed = 0): number {
 	if (at >= 2 ** 30) throw new Error(`a built cell holds addresses below 2^30, not ${at}`);
 	return at * 4 + changed;
@@ -2074,37 +2143,6 @@ export function unitCell(kind: number, format: CellFormat): number {
 	return kind * 4;
 }
 
-/**
- * The built cell `word` decoded: absent for 0; a unit for an address in chunk 0; in a word chunk, a record, or through a
- * link record a parsed node's record or, with none, the parsed node itself; in a string chunk, a leaf entry, captured
- * text for the blank kind.
- *
- * @throws For words no builder writes.
- */
-export function decodeBuiltCell(arena: Arena, word: number): RecordCell {
-	if (word === 0) return { form: 'absent' };
-	const edges = word & 3;
-	const changed = { leading: (edges & 1) !== 0, trailing: (edges & 2) !== 0 };
-	const at = word >>> 2;
-	const chunk = chunkOf(at, arena.format);
-	if (chunk === 0) {
-		if (edges !== 0) throw new Error(`a unit cell ${word} marks changed edges`);
-		return builtUnitCell(at, arena.format);
-	}
-	const { linkFlag } = arena.format;
-	if (arena.holdsRecords(chunk)) {
-		const words = arena.words(at, 1);
-		const start = wordOf(at, arena.format);
-		const { kind, flags } = headerOf(words[start]!, arena.format);
-		if (flags === 0) return { form: 'child', kind, at, changed };
-		if (flags !== linkFlag) throw new Error(`a built record header holds flags ${flags}, which no builder writes`);
-		return decodeLinkedLeaf(arena, at, kind, changed);
-	}
-	const { kind, len } = arena.entryAt(at);
-	if (kind === 0) return { form: 'builtText', offset: at, len };
-	return { form: 'builtLeaf', kind, offset: at, len, changed };
-}
-
 /** Writes the cell at `cell` of the drafted `record`, holding `value`. */
 export function storeCell(arena: Arena, record: BuiltDraft, cell: number, value: unknown): void {
 	record.data[record.base + cell] = cellOf(arena, value);
@@ -2114,7 +2152,7 @@ function cellOf(arena: Arena, value: unknown): number {
 	if (value === undefined || value === null) return 0;
 	if (typeof value === 'number') return unitCell(value, arena.format);
 	if (typeof value === 'string') {
-		const entry = arena.entry(0, value);
+		const entry = arena.textRef(BLANK_KIND_ID, value);
 		arena.holdText(entry.at);
 		return builtCell(entry.at);
 	}
@@ -2122,7 +2160,7 @@ function cellOf(arena: Arena, value: unknown): number {
 	const ref = arenaRefOf(value);
 	if (isLeafLiteral(value)) {
 		arena.refuseOtherLanguage(value);
-		const entry = arena.entry(value.$type, value[LEAF_TEXT]);
+		const entry = arena.textRef(value.$type, value[LEAF_TEXT]);
 		arena.holdText(entry.at);
 		return builtCell(entry.at);
 	}

@@ -10,9 +10,6 @@ use super::memory::{ChunkMem, ChunkUnit};
 use super::{Address, ArenaError, ArenaChunks, CHUNK_WORDS};
 use crate::types::{KindId, Span};
 
-/// The bytes of a leaf entry's head, its kind and its text's length.
-const ENTRY_HEAD_BYTES: u32 = 4;
-
 /// The chunk entries of one form are appended to.
 struct Open<T: ChunkUnit> {
     chunk: u32,
@@ -43,6 +40,8 @@ pub struct ParsedWriter<'a> {
     starts: Option<Vec<u32>>,
     /// The `TextRef` chunks the read wrote into, each of which it counts once.
     text_refs: Vec<u32>,
+    /// The pool entry of the read's source, its `TextRef`s' entry.
+    source: Option<Address>,
 }
 
 /// Where a read's writer took the words of a record.
@@ -56,7 +55,7 @@ enum Taken {
 impl<'a> ParsedWriter<'a> {
     /// A writer appending to the chunk `chunks` has open for reads.
     pub fn new(chunks: &'a mut ArenaChunks) -> Self {
-        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), starts: None, text_refs: Vec::new() }
+        Self { chunks, spans: Vec::new(), open: None, naming: 0, read: None, unwritten: Vec::new(), starts: None, text_refs: Vec::new(), source: None }
     }
 
     /// The addresses the writer's records lie in, one range for each run of
@@ -74,15 +73,16 @@ impl<'a> ParsedWriter<'a> {
 
     /// Writes the read's own side record, naming the source's entry
     /// `source`, before any record of the read (`SideRecord::of_read`), and
-    /// answers its address. It takes the count `write_source` took of the
-    /// entry.
+    /// answers its address. It takes the count `ArenaChunks::intern` took of
+    /// the entry.
     ///
     /// # Errors
     ///
     /// What the arena refuses the side record's words for.
-    pub fn open_read(&mut self, source: Address) -> Result<Address, ArenaError> {
-        let read = super::SideRecord::of_read(source).write_in(self)?;
+    pub fn open_read(&mut self, source: Address, breaks_lf: bool) -> Result<Address, ArenaError> {
+        let read = super::SideRecord::of_read(source, breaks_lf).write_in(self)?;
         self.read = Some(read);
+        self.source = Some(source);
         Ok(read)
     }
 
@@ -106,10 +106,23 @@ impl<'a> ParsedWriter<'a> {
         }
         let at = self.chunks.write_text_ref(text)?;
         if self.text_refs.last() != Some(&at.chunk()) {
-            self.chunks.hold_text_refs(at.chunk())?;
+            self.chunks.hold_text(at)?;
             self.text_refs.push(at.chunk());
         }
         Ok(at)
+    }
+
+    /// The read's `TextRef` of `kind` naming the bytes `span` of its source,
+    /// a slice of its source's entry (`text_ref`).
+    ///
+    /// # Errors
+    ///
+    /// `ArenaError::Unwritable` for a writer with no read open and a span
+    /// that ends before it starts, and what `text_ref` refuses.
+    pub fn read_text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
+        let entry = self.source.ok_or(ArenaError::Unwritable("a TextRef no read counts"))?;
+        let len = span.end.checked_sub(span.start).ok_or(ArenaError::Unwritable("a span that ends before it starts"))?;
+        self.text_ref(&super::TextRef::Slice { kind, entry, offset: span.start, len })
     }
 
     /// The read's entry starts, which its end writes beside its spans.
@@ -126,8 +139,8 @@ impl<'a> ParsedWriter<'a> {
     /// source, spans, starts, `TextRefs` and replaced ranges live as long as
     /// one of its records does. A read whose end is refused before any count
     /// leaves the writer is given back as `abandon` gives back a refused one,
-    /// and a writer that opened no read gives back the count `write_source`
-    /// took of `source`, as `abandon` does.
+    /// and a writer that opened no read gives back the count
+    /// `ArenaChunks::intern` took of `source`, as `abandon` does.
     ///
     /// # Errors
     ///
@@ -418,38 +431,21 @@ impl<'a> BuiltWriter<'a> {
         if !super::ArenaRead::read_entry(&*self.chunks, holder) {
             return Err(ArenaError::Unwritable("a link to a node no read left"));
         }
-        if crate::read::DEBUG_READ_CHECKS && name.site().is_some() && super::cell::held_row(&*self.chunks, name)? != (kind, span) {
+        if crate::read::DEBUG_READ_CHECKS && name.site().is_some() && super::cell::held_node(&*self.chunks, name)? != (kind, span) {
             return Err(ArenaError::Unwritable("a link whose kind or span is not its holder's cell's"));
         }
         self.chunks.hold(holder)?;
         self.place(&words, 1)
     }
 
-    /// The leaf entry of `kind` holding `text`, `[kind | len << bits]` then
-    /// its UTF-8 bytes, held by the one cell naming it.
+    /// The whole `TextRef` of `kind` naming the pool entry of `text`
+    /// (`ArenaChunks::built_text_ref`), held by the one cell naming it.
     ///
     /// # Errors
     ///
-    /// `ArenaError::Full` for text past what an entry's length holds, and what
-    /// the store refuses a new chunk for.
-    pub fn entry(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
-        let bits = self.chunks.kind_bits;
-        let len = u32::try_from(text.len()).ok().filter(|&len| len < 1 << (32 - bits)).ok_or(ArenaError::Full)?;
-        let size = (ENTRY_HEAD_BYTES + len).next_multiple_of(4);
-        let head = with_kind(kind, bits)? | len << bits;
-        if self.chunks.open_strings_with_room(size).is_none() {
-            self.chunks.refuse_native_open()?;
-        }
-        let open = self.chunks.open_strings(size)?;
-        let byte = self.chunks.reserve_strings(open.chunk, size)?;
-        // SAFETY: as `place`.
-        let out = unsafe { open.mem.slice_mut() };
-        let start = byte as usize;
-        out[start..start + ENTRY_HEAD_BYTES as usize].copy_from_slice(&head.to_ne_bytes());
-        out[start + ENTRY_HEAD_BYTES as usize..start + (ENTRY_HEAD_BYTES + len) as usize].copy_from_slice(text.as_bytes());
-        let at = Address::new(open.chunk, byte).ok_or(ArenaError::Full)?;
-        self.chunks.hold_text(at)?;
-        Ok(at)
+    /// What `ArenaChunks::built_text_ref` refuses.
+    pub fn text_ref(&mut self, kind: KindId, text: &str) -> Result<Address, ArenaError> {
+        self.chunks.built_text_ref(kind, text)
     }
 }
 
@@ -458,6 +454,7 @@ mod tests {
     use super::*;
     use crate::arena::cell::Cell;
     use crate::arena::count::{strings_written, STRINGS_WRITTEN};
+    use crate::arena::source::HEAD_BYTES;
     use crate::arena::{ArenaRead, FIRST_STRING_BYTES, STRING_CHUNK_BYTES};
     use crate::slot::ChangedEdges;
 
@@ -476,15 +473,15 @@ mod tests {
         chunks.strings_of(chunk).expect("a string chunk").0.len()
     }
 
-    fn write_as_javascript(chunks: &ArenaChunks, chunk: u32, kind: KindId, text: &str) -> Address {
+    fn write_as_javascript(chunks: &ArenaChunks, chunk: u32, text: &str) -> Address {
         let byte = written(chunks, chunk);
         let len = u32::try_from(text.len()).expect("a short text");
-        let size = (ENTRY_HEAD_BYTES + len).next_multiple_of(4);
+        let size = (HEAD_BYTES + len).next_multiple_of(4);
         let (mem, meta) = chunks.strings_of(chunk).expect("a string chunk");
         // SAFETY: the test holds the only references to the chunk.
         let (mem, meta) = unsafe { (mem.slice_mut(), meta.slice_mut()) };
         let start = byte as usize;
-        mem[start..start + 4].copy_from_slice(&(with_kind(kind, BITS).expect("a kind") | len << BITS).to_ne_bytes());
+        mem[start..start + 4].copy_from_slice(&len.to_le_bytes());
         mem[start + 4..start + 4 + text.len()].copy_from_slice(text.as_bytes());
         meta[STRINGS_WRITTEN..STRINGS_WRITTEN + 4].copy_from_slice(&(byte + size).to_ne_bytes());
         Address::new(chunk, byte).expect("an address")
@@ -492,9 +489,9 @@ mod tests {
 
     fn text_at(chunks: &ArenaChunks, at: Address) -> (KindId, String) {
         let cell = CellWord::of(at, ChangedEdges::default()).expect("a cell word");
-        match Cell::decode_built(cell, chunks, BITS).expect("a leaf entry") {
-            Cell::BuiltLeaf { kind, text, .. } => (kind, chunks.text(text).expect("its text").to_owned()),
-            other => panic!("not a leaf entry: {other:?}"),
+        match Cell::decode(cell, chunks, BITS).expect("a leaf's TextRef") {
+            Cell::Leaf { kind, text, .. } => (kind, chunks.resolve_text(text).expect("its text").to_owned()),
+            other => panic!("not a leaf: {other:?}"),
         }
     }
 
@@ -503,9 +500,9 @@ mod tests {
         let mut chunks = store();
         let first = chunks.open_strings(8).expect("a chunk").chunk;
         assert_eq!(length(&chunks, first), FIRST_STRING_BYTES as usize);
-        write_as_javascript(&chunks, first, NAME, "abcd");
+        write_as_javascript(&chunks, first, "abcd");
         assert_eq!(chunks.open_strings(8).expect("the open chunk").chunk, first);
-        write_as_javascript(&chunks, first, NAME, &"x".repeat(FIRST_STRING_BYTES as usize - 16));
+        write_as_javascript(&chunks, first, &"x".repeat(FIRST_STRING_BYTES as usize - 16));
         assert_eq!(written(&chunks, first), FIRST_STRING_BYTES - 4);
         let next = chunks.open_strings(8).expect("the next chunk").chunk;
         assert_ne!(next, first);
@@ -516,44 +513,36 @@ mod tests {
     }
 
     #[test]
-    fn a_native_entry_lands_past_what_javascript_wrote_and_javascript_appends_past_it() {
+    fn a_native_built_leaf_takes_no_room_in_the_string_chunk_javascript_appends_to() {
         let mut chunks = store();
         let open = chunks.open_strings(8).expect("a chunk").chunk;
-        let javascript = write_as_javascript(&chunks, open, NAME, "js");
-        chunks.hold_text(javascript).expect("held");
-        let native = BuiltWriter::new(&mut chunks).entry(NAME, "native").expect("written");
-        assert_eq!(native, Address::new(open, 8).expect("an address"));
-        assert_eq!(chunks.open_strings(8).expect("the open chunk").chunk, open);
-        let after = write_as_javascript(&chunks, open, NAME, "after");
-        assert_eq!(after, Address::new(open, 20).expect("an address"));
-        assert_eq!(text_at(&chunks, javascript), (NAME, "js".to_owned()));
+        let javascript = write_as_javascript(&chunks, open, "js");
+        let native = BuiltWriter::new(&mut chunks).text_ref(NAME, "native").expect("written");
         assert_eq!(text_at(&chunks, native), (NAME, "native".to_owned()));
-        assert_eq!(text_at(&chunks, after), (NAME, "after".to_owned()));
+        assert_ne!(chunks.text_ref_at(native).expect("its TextRef").entry().chunk(), open);
+        let after = write_as_javascript(&chunks, open, "after");
+        assert_eq!(after, Address::new(open, 8).expect("an address"), "JavaScript appends right past its own entry");
+        assert_eq!(chunks.entry_text(javascript), Ok("js"));
+        assert_eq!(chunks.entry_text(after), Ok("after"));
     }
 
     #[test]
-    fn on_an_arena_whose_builder_chunks_javascript_opens_the_native_writer_writes_in_an_open_chunk_and_refuses_to_open_one() {
+    fn on_an_arena_whose_builder_chunks_javascript_opens_the_native_writer_writes_its_leaves_and_refuses_to_open_a_words_chunk() {
         let mut chunks = store();
         chunks.open_builder_chunks_in_javascript();
         let refusal = Err(ArenaError::Unwritable("a native write opens no builder chunk on an arena whose builder chunks JavaScript opens"));
-        assert_eq!(BuiltWriter::new(&mut chunks).entry(NAME, "native"), refusal, "no string chunk is open");
         assert_eq!(BuiltWriter::new(&mut chunks).place(&[1, 2], 1), refusal, "the writer has no words chunk open");
-        let open = chunks.open_strings(8).expect("a chunk JavaScript asks for").chunk;
-        let native = BuiltWriter::new(&mut chunks).entry(NAME, "native").expect("written in the open chunk");
-        assert_eq!(native.chunk(), open);
-        write_as_javascript(&chunks, open, NAME, &"x".repeat(FIRST_STRING_BYTES as usize - 16));
-        assert_eq!(written(&chunks, open), FIRST_STRING_BYTES, "JavaScript filled it");
-        assert_eq!(BuiltWriter::new(&mut chunks).entry(NAME, "full"), refusal, "the open chunk is full");
-        assert_eq!(chunks.open_strings(8).map(|made| made.chunk == open), Ok(false), "JavaScript's own request opens the next");
+        let native = BuiltWriter::new(&mut chunks).text_ref(NAME, "native").expect("written in chunks of the pool's own");
+        assert_eq!(text_at(&chunks, native), (NAME, "native".to_owned()));
     }
 
     #[test]
     fn on_an_arena_rust_alone_writes_the_native_writer_opens_the_chunks_it_writes_in() {
         let mut chunks = store();
-        let entry = BuiltWriter::new(&mut chunks).entry(NAME, "native").expect("written in a chunk it opened");
-        assert_eq!(text_at(&chunks, entry), (NAME, "native".to_owned()));
+        let leaf = BuiltWriter::new(&mut chunks).text_ref(NAME, "native").expect("written in a chunk it opened");
+        assert_eq!(text_at(&chunks, leaf), (NAME, "native".to_owned()));
         let record = BuiltWriter::new(&mut chunks).place(&[1, 2], 1).expect("placed in a chunk it opened");
-        assert_ne!(record.chunk(), entry.chunk());
+        assert_ne!(record.chunk(), leaf.chunk());
     }
 
     fn past(at: Address, words: u32) -> Address {

@@ -15,10 +15,6 @@ export function formsOf(stored: number): number {
 	return forms;
 }
 
-export function parsedWidth(forms: number): number {
-	return (forms & FORM.text) !== 0 ? 2 : 1;
-}
-
 export type RecordForm =
 	| { readonly tag: 'bit' }
 	| { readonly tag: 'cell'; readonly forms: number; readonly width: number; readonly run?: number };
@@ -48,7 +44,7 @@ export interface RecordLayout {
 export function slotRecordForm(presence: boolean, stored: number, multiple: boolean): RecordForm {
 	if (presence) return { tag: 'bit' };
 	const forms = formsOf(stored);
-	return multiple ? { tag: 'cell', forms, width: 1, run: parsedWidth(forms) } : { tag: 'cell', forms, width: parsedWidth(forms) };
+	return multiple ? { tag: 'cell', forms, width: 1, run: 1 } : { tag: 'cell', forms, width: 1 };
 }
 
 export function firstBuiltCell(layout: RecordLayout): number {

@@ -59,6 +59,12 @@ impl TextRef {
         }
     }
 
+    /// The kind of the `TextRef` whose head is `head`.
+    #[must_use]
+    pub const fn kind_of(head: u32) -> KindId {
+        KindId((head >> LENGTH_BITS) as u16)
+    }
+
     /// The words of the `TextRef` whose head is `head`.
     #[must_use]
     pub const fn words_of(head: u32) -> u32 {
@@ -98,7 +104,7 @@ impl TextRef {
             #[allow(clippy::cast_possible_truncation, reason = "a TextRef read is at most 4 words")]
             return Err(ArenaError::OutOfBounds { chunk: 0, word: words.len() as u32, len: wanted - words.len() as u32 });
         };
-        let kind = KindId((first >> LENGTH_BITS) as u16);
+        let kind = TextRef::kind_of(first);
         let entry = Address(words[1]).record()?;
         match length_field(first) {
             WHOLE => Ok(TextRef::Whole { kind, entry }),

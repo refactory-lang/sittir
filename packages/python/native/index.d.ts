@@ -156,7 +156,7 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
 /**
  * r" Releases each entry `batch` names, as pairs of its address,
  * r" a builder's or a read's, and its form: a record (`held` 0), a
- * r" run (1), a side record (2) or a leaf entry (3), with
+ * r" run (1), a side record (2) or a `TextRef` or pool entry (3), with
  * r" `HELD_DROPPED` set beside it when the caller already dropped
  * r" the entry's count to zero. Any other entry gives back one
  * r" count. An entry whose count reaches zero releases what it
@@ -223,6 +223,16 @@ export declare function arenaSnapshotLayouts(engine: object, node: number, holde
 export declare function arenaStoredLayout(engine: object, node: number): { slots: number }
 
 /**
+ * r" The `TextRef` chunk builders append their leaves' whole
+ * r" `TextRef`s to, with at least `least` words past those written
+ * r" into it: the open one while it has the room, else a new one.
+ * r" Answered as `arenaWords` answers a chunk of words; its meta
+ * r" holds the chunk's count, then the words written, where the
+ * r" next `TextRef` goes.
+ */
+export declare function arenaTextRefs(engine: object, least: number): { chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
+
+/**
  * r" A new chunk of `length` words of the built arena this
  * r" engine's builders write, zeroed: `{ chunk, data, meta,
  * r" freed, sealed }`, its number, a `Uint32Array` over its
@@ -260,18 +270,6 @@ export declare const CELL_FORM_NODE: number
 export declare const CELL_FORM_TEXT: number
 
 export declare const CELL_FORM_UNIT: number
-
-/**
- * r" The low two bits of a parsed cell, which name its form
- * r" (`arena::cell::parsed_tag`).
- */
-export declare const CELL_TAG_BUILT: number
-
-export declare const CELL_TAG_LEAF: number
-
-export declare const CELL_TAG_MISSING: number
-
-export declare const CELL_TAG_TEXT: number
 
 /** A child's position under its parent as JavaScript holds it: a whole number. */
 export type ChildPosition = number
@@ -354,8 +352,8 @@ export declare const HELD_DROPPED: number
 
 /**
  * r" The tags `arenaRelease` reads (`count::held`): a record, a
- * r" run, a side record, a leaf entry, a read's list of replaced
- * r" ranges.
+ * r" run, a side record, a `TextRef` or pool entry, a read's list
+ * r" of replaced ranges.
  */
 export declare const HELD_RECORD: number
 
@@ -375,8 +373,8 @@ export declare const HELD_TEXT: number
 export declare function isEmpty(treeId: TreeId, index: NodeIndex): boolean
 
 /**
- * r" The bits a record header's or a leaf entry's kind field takes
- * r" in the built arena (`EngineGrammar::KIND_BITS`).
+ * r" The bits a record header's kind field takes in the built arena
+ * r" (`EngineGrammar::KIND_BITS`).
  */
 export declare const KIND_BITS: number
 
@@ -565,25 +563,25 @@ export declare function render(engine: object, node: import('@sittir/types').Wir
 export declare function renderAt(engine: object, treeId: number, index: number, leading: boolean, trailing: boolean, options?: object | undefined | null, templates?: boolean | undefined | null): string
 
 /**
- * r" The lone built leaf of `kind` whose leaf entry the built
- * r" arena `owner` holds at `entry`, rendered as a render root whose
+ * r" The lone built leaf of `kind` whose `TextRef` the built
+ * r" arena `owner` holds at `text`, rendered as a render root whose
  * r" `leading` and `trailing` edges have no neighbour, under
  * r" `options` over this engine's, with `sides`, the sides the
  * r" leaf holds (`{ leading?, trailing?, inner? }`), each the cells
  * r" its entries are kept as in `owner`'s arena, whose counts the
  * r" caller holds through the call: a root has no site in the
  * r" store. Refuses a kind no node of the grammar is written as,
- * r" an entry of another kind or outside the arena's strings, a
- * r" side by any other name, a cell that is no side's entry, and a
+ * r" a `TextRef` of another kind or naming no text the arena's pool
+ * r" holds, a side by any other name, a cell that is no side's entry, and a
  * r" leaf whose render refuses.
  */
-export declare function renderBuiltLeaf(engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null): string
+export declare function renderBuiltLeaf(engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null): string
 
 /**
  * r" `render_built_leaf`'s text written to `path`
  * r" (`save_rendered`), answering whether it wrote.
  */
-export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
+export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
 
 /**
  * `render`'s text written to `path` (`save_rendered`), answering
@@ -599,6 +597,12 @@ export declare const RUN_ROW_WORDS: number
  * r" one's mask bit and its words (`arena::side::field`).
  */
 export declare const SIDE_FIELD_AT: number
+
+/**
+ * r" The side field naming the site of the cell that names its
+ * r" record's own node (`arena::side::field`).
+ */
+export declare const SIDE_FIELD_AT_SITE: number
 
 export declare const SIDE_FIELD_CHANGED_LEADING: number
 
@@ -678,6 +682,8 @@ export declare const SIDE_SITE_SIDE_BITS: number
 export declare const SIDE_TRAILING: number
 
 export declare const SIDE_WORDS_AT: number
+
+export declare const SIDE_WORDS_AT_SITE: number
 
 export declare const SIDE_WORDS_EDGES: number
 

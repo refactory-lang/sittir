@@ -6,11 +6,11 @@ import { arenaRefOf } from './built-ref.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import { treeOf } from './tree-token.ts';
 import { treeArena, treeNativeSlots, treeSlotTable, treeStructureTable } from './engine-scope.ts';
-import { decodeBuiltCell, type Arena, type SourceText } from './built-arena.ts';
+import { type Arena, type SourceText } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
+	decodeCell,
 	decodeListCell,
-	decodeParsedCell,
 	decodeSideDelimiter,
 	decodeSideRow,
 	decodeSideSeparatorKind,
@@ -184,18 +184,15 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 	switch (cell.form) {
 		case 'absent':
 			return undefined;
-		case 'parsedLeaf':
-			return parsedLeaf(arena, holder.$at, cell.kind, cell.span, cell.row === 1 ? undefined : [word, item], positionWords(holder), arena.releaseCount);
-		case 'parsedText':
-			return arena.readText(holder.$at, cell.span);
+		case 'leaf':
+			if (!arena.parsed(holder.$at)) return arena.leafAt(cell.kind, cell.text, holder.$at, word, item, positionWords(holder));
+			return parsedLeaf(arena, holder.$at, cell.kind, arena.textRefSpan(cell.text), arena.namesOwnNode(holder.$at, word, item) ? undefined : [word, item], positionWords(holder), arena.releaseCount);
+		case 'text':
+			return arena.textOf(cell.text);
 		case 'child':
 			return arena.node(cell.at);
 		case 'unit':
 			return cell.kind;
-		case 'builtLeaf':
-			return arena.leafAt(cell.kind, cell.offset, holder.$at, word, item, positionWords(holder));
-		case 'builtText':
-			return arena.entryText(arena.entryAt(cell.offset).entry);
 		case 'linkedLeaf':
 			return arena.linkedLeaf(cell);
 	}
@@ -203,11 +200,11 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 
 /** The value of the one-cell slot whose parsed cell is at `word`, `width` words holding `forms`, and whose built cell is `built`, of the record `holder` is at, as read data. */
 export function recordSlot(holder: RecordPosition, word: number, width: number, forms: number, built: number): unknown {
-	return cellData(holder, slotCell(holder, word, width, forms, built), word, 0);
+	return cellData(holder, slotCell(holder, word, built), word, 0);
 }
 
 export function recordPresent(holder: RecordPosition, word: number, width: number, forms: number, built: number): boolean {
-	return slotCell(holder, word, width, forms, built).form !== 'absent';
+	return slotCell(holder, word, built).form !== 'absent';
 }
 
 function builtLayout(holder: RecordPosition): Arena | undefined {
@@ -215,14 +212,10 @@ function builtLayout(holder: RecordPosition): Arena | undefined {
 	return arena === undefined || arena.parsed(holder.$at) ? undefined : arena;
 }
 
-function slotCell(holder: RecordPosition, word: number, width: number, forms: number, built: number): RecordCell {
-	const arena = builtLayout(holder);
-	if (arena !== undefined) {
-		const { words, start } = holderWords(holder, built + 1);
-		return decodeBuiltCell(arena, words[start + built]!);
-	}
-	const { words, start, records } = holderWords(holder, word + width);
-	return decodeParsedCell(records, holder.$at, words.subarray(0, start + word + width), start + word, forms);
+function slotCell(holder: RecordPosition, word: number, built: number): RecordCell {
+	const at = builtLayout(holder) === undefined ? word : built;
+	const { words, start, records } = holderWords(holder, at + 1);
+	return decodeCell(records, words[start + at]!);
 }
 
 /** The list one word of a holder names: the built cell `built` of a built record, else the parsed cell at `word`. */
@@ -245,15 +238,10 @@ export function recordSlots(holder: RecordPosition, word: number, width: number,
 		const value = recordSlot(holder, word, width, forms, built);
 		return value === undefined ? [] : [mapped(value)];
 	}
-	const arena = builtLayout(holder);
 	const list = listOf(holder, word, built);
 	if (list.len === 0) return [];
-	if (arena !== undefined) {
-		const items = wordsAt(arena, list.run, list.len);
-		return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeBuiltCell(arena, items.words[items.start + n]!), word, n)));
-	}
-	const items = wordsAt(list.records, list.run, list.len * run);
-	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeParsedCell(list.records, holder.$at, items.words, items.start + n * run, forms), word, n)));
+	const items = wordsAt(list.records, list.run, list.len);
+	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeCell(list.records, items.words[items.start + n]!), word, n)));
 }
 
 /** The number of items the list slot whose parsed cell is at `word` and whose built cell is `built` of the record `holder` is at holds. */

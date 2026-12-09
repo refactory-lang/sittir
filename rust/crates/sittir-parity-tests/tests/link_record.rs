@@ -4,7 +4,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
-use sittir_core::arena::{coordinate_cell, header_of, Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, RecordSink};
+use sittir_core::arena::{coordinate_cell, header_of, text_span, Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::record::PARSED_KIND_BITS;
@@ -24,7 +24,7 @@ fn records_under(arena: &dyn ArenaRead, root: Address) -> Vec<Address> {
     records
 }
 
-/// Each parsed cell of the record at `holder`, by word and item.
+/// Each cell of the record at `holder`, by word and item.
 fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, holder: Address, bits: u32) -> Vec<(u32, u32, Cell)> {
     let kind = header_of(arena.words(holder, 1).expect("a header")[0], PARSED_KIND_BITS).0;
     let Some(shape) = N::shape(kind) else { return Vec::new() };
@@ -32,12 +32,12 @@ fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, holder: Address, bits: u32) -
     let mut cells = Vec::new();
     for &cell in shape.cells {
         match cell.run {
-            None => cells.push((cell.word, 0, Cell::decode_parsed(&words[cell.word as usize..(cell.word + cell.width) as usize], cell, holder, arena, bits).expect("a cell"))),
+            None => cells.push((cell.word, 0, Cell::decode(CellWord(words[cell.word as usize]), arena, bits).expect("a cell"))),
             Some(_) if words[cell.word as usize] == 0 => {}
             Some(width) => {
                 let items = ListCell::of_word(CellWord(words[cell.word as usize]), arena).expect("a list").items(arena, width).expect("items");
                 for (item, value) in (0..).zip(items) {
-                    cells.push((cell.word, item, Cell::decode_parsed(value, cell, holder, arena, bits).expect("an item")));
+                    cells.push((cell.word, item, Cell::decode(CellWord(value[0]), arena, bits).expect("an item")));
                 }
             }
         }
@@ -45,12 +45,17 @@ fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, holder: Address, bits: u32) -
     cells
 }
 
+/// The byte span a read's leaf's `TextRef` at `text` names in its source.
+fn leaf_span(arena: &dyn ArenaRead, text: Address) -> Span {
+    text_span(arena.text_ref_at(text).expect("a TextRef")).expect("a read's slice")
+}
+
 /// The kind and span of the node `name` names, from its holder's cell at
 /// its site.
 fn recovered<N: RecordCells>(arena: &dyn ArenaRead, name: NodeId, bits: u32) -> (KindId, Span) {
     let [word, item] = name.site().expect("a leaf's site");
     match cells_of::<N>(arena, Address(name.address()), bits).into_iter().find(|&(at, index, _)| at == word && index == item) {
-        Some((_, _, Cell::ParsedLeaf { kind, span, .. })) => (kind, span),
+        Some((_, _, Cell::Leaf { kind, text, .. })) => (kind, leaf_span(arena, text)),
         other => panic!("{name:?} names {other:?}"),
     }
 }
@@ -72,7 +77,8 @@ fn linked_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
                 .into_iter()
                 .flat_map(|holder| cells_of::<N>(&*built, holder, bits).into_iter().map(move |(word, item, cell)| (holder, word, item, cell)))
                 .filter_map(|(holder, word, item, cell)| match cell {
-                    Cell::ParsedLeaf { kind, span, .. } => {
+                    Cell::Leaf { kind, text, .. } => {
+                        let span = leaf_span(&*built, text);
                         let name = NodeId::leaf(holder.0, word, item);
                         Some((NodeCoordinate { kind: Some(kind), ..NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span) }.named(Some(name)), recovered::<N>(&*built, name, bits)))
                     }
@@ -86,7 +92,7 @@ fn linked_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
             let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
             let word = coordinate_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &coordinate).expect("a link");
             let arena: &ArenaChunks = &chunks;
-            let Cell::ReadLeaf { kind, name: linked_name, span, .. } = Cell::decode_built(word, arena, bits).expect("a link record") else { panic!("{coordinate:?} links no leaf") };
+            let Cell::ReadLeaf { kind, name: linked_name, span, .. } = Cell::decode(word, arena, bits).expect("a link record") else { panic!("{coordinate:?} links no leaf") };
             linked += 1;
             let wrote = (coordinate.kind.expect("a kind"), coordinate.span, coordinate.name().expect("a name"));
             if (kind, span, linked_name) != wrote || (held_kind, held_span) != (kind, span) {

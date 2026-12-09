@@ -1485,7 +1485,7 @@ function viewProgram(data: RecordPosition, tree: TreeHandle): T.Program.Parsed {
 }
 
 function viewEscapeSequence$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSequence.Parsed {
 	const node = {
@@ -1510,7 +1510,7 @@ function viewEscapeSequence(data: RecordPosition, tree: TreeHandle): T.EscapeSeq
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.EscapeSequence.Parsed;
 }
 
@@ -1677,7 +1677,7 @@ function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Pa
 }
 
 function viewComment$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 	const node = {
@@ -1700,7 +1700,7 @@ function viewComment(data: RecordPosition, tree: TreeHandle): T.Comment.Parsed {
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.Comment.Parsed;
 }
 

@@ -47,6 +47,7 @@ const arenaOf = (): Arena =>
 			kinds: PLAIN_KINDS,
 			words: never,
 			bytes: never,
+			textRefs: never,
 			bump: () => undefined,
 			release: () => [],
 			cross: () => undefined,

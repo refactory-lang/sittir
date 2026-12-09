@@ -27,6 +27,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
+use sittir_core::arena::site::CellSite;
 use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
@@ -268,16 +269,17 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                 Some(_) if held[0] == 0 => Vec::new(),
                 Some(width) => ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").collect(),
             };
-            for value in values {
-                let facts = match Cell::decode_parsed(value, *cell, holder, arena, bits).expect("a cell") {
+            for (item, value) in (0..).zip(values) {
+                let site = CellSite { word: cell.word, item };
+                let facts = match Cell::decode(CellWord(value[0]), arena, bits).expect("a cell") {
                     Cell::Child { at, .. } => side_of(arena, at).node,
-                    Cell::ParsedLeaf { row, .. } | Cell::Unit { row: Some(row), .. } if row.0 >= 2 => {
-                        let looked = rows.iter().find_map(|(word, entry)| match entry {
-                            RunEntry::Row { facts, .. } if *word == row.0 - 2 => Some(*facts),
+                    held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if side.at_site != Some(site) => {
+                        let looked = rows.iter().find_map(|(_, entry)| match entry {
+                            RunEntry::Row { facts, site: Some(described), .. } if *described == site => Some(*facts),
                             _ => None,
                         });
-                        if looked.is_none() {
-                            found.push(format!("{name}: a {}: its slot {} names row {} and the run holds no facts for it (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key, row.0));
+                        if looked.is_none() && matches!(held, Cell::Leaf { .. }) {
+                            found.push(format!("{name}: a {}: its slot {} holds a leaf at item {item} and the run holds no row for its site (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key));
                         }
                         looked
                     }

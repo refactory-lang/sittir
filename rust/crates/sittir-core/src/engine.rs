@@ -1194,6 +1194,9 @@ pub struct Records<'a, G: EngineGrammar> {
     /// name it was asked by: what names a row with no read of its holder's
     /// cells.
     asked: PerCall<Option<(NodeIndex, crate::types::NodeId)>>,
+    /// Where the call's lookups of a node by its name last stood in the runs
+    /// of the holders they asked about (`node_site`).
+    sites: PerCall<crate::arena::site::SiteRows>,
     /// The source's entry starts, read on the call's first frame
     /// (`Backing::entry_starts`); none where they could not be read.
     entry_starts: PerCall<std::cell::OnceCell<Option<std::borrow::Cow<'a, [u32]>>>>,
@@ -1255,7 +1258,8 @@ impl<'a, G: EngineGrammar> Records<'a, G> {
     /// list of replaced ranges (`TriviaStore::written`).
     fn written_sites(&self) -> Option<Vec<(crate::arena::NodeSite, TriviaSide)>> {
         let (shape, bits, _) = self.shape;
-        Some(crate::trivia_store::TriviaStore::<G::Trivia>::written(self.replaced_list(), self.built).ok()?.into_iter().filter_map(|(name, side)| Some((crate::arena::site::node_site(self.built, shape, bits, name).ok()?, side))).collect())
+        let written = crate::trivia_store::TriviaStore::<G::Trivia>::written(self.replaced_list(), self.built).ok()?;
+        Some(self.sites.with(|sites| written.into_iter().filter_map(|(name, side)| Some((crate::arena::site::node_site(self.built, shape, bits, name, sites).ok()?, side))).collect()))
     }
 }
 
@@ -1454,7 +1458,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
 
     fn named(&self, name: crate::types::NodeId) -> Option<crate::arena::NodeSite> {
         let (shape, bits, _) = self.shape;
-        crate::arena::site::node_site(self.built, shape, bits, name).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_)))
+        self.sites.with(|sites| crate::arena::site::node_site(self.built, shape, bits, name, sites)).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_)))
     }
 
     fn cover_side<'t>(&'t self, _: &mut Navigation<'t>, _: NodeIndex, _: TriviaSide) -> Option<&'t crate::trivia_table::Table> {
@@ -1473,8 +1477,7 @@ impl<G: EngineGrammar> crate::read::NodeNames for Records<'_, G> {
         if let Some((_, name)) = self.asked.with(|asked| *asked).filter(|&(at, _)| at == index && matches!(site, crate::arena::NodeSite::Row { .. })) {
             return Some(name);
         }
-        let (shape, bits, _) = self.shape;
-        crate::arena::site::site_name_in_place(self.built, shape, bits, site).ok().flatten()
+        crate::arena::site::site_name_in_place(self.built, site).ok().flatten()
     }
 }
 
@@ -1502,13 +1505,15 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     ///
     /// What reading the read's side record and its source's entry refuses.
     pub fn of_read(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, read: crate::arena::Address) -> Result<Self, crate::arena::ArenaError> {
-        let crate::arena::source::Source { text, breaks_lf } = crate::arena::source::Source::read(built, crate::arena::read_source(built, read)?)?;
+        let text = crate::arena::source::text(built, crate::arena::read_source(built, read)?)?;
+        let breaks_lf = crate::arena::read_breaks_lf(built, read)?;
         Ok(Self {
             grammar: engine.grammar,
             built,
             table: crate::arena::RunTable::default(),
             shape: G::read_shape(),
             asked: PerCall::default(),
+            sites: PerCall::default(),
             entry_starts: PerCall::default(),
             read,
             text,
@@ -1531,7 +1536,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
                 None
             }
         }
-        let root = crate::arena::CellAt { cell: crate::arena::Cell::Unit { kind, row: None }, node: None, site: None };
+        let root = crate::arena::CellAt { cell: crate::arena::Cell::Unit { kind }, node: None, site: None };
         G::render_record(self.grammar, root, None, self.built, &self.store, &crate::prepare::RenderContext::new(self.options, &NoSources)).ok()
     }
 
@@ -3162,9 +3167,9 @@ impl<G: EngineGrammar> Engine<G> {
         let errors = error_regions(&mut TreeNodes::new(&tree, source, &work));
         let grammar = self.grammar;
         let mut built = self.written.built_mut();
-        let entry = built.write_source(&crate::arena::source::Source { text: source, breaks_lf: !source.contains('\r') }).map_err(|refusal| refusal.to_string())?;
+        let entry = built.intern(source).map_err(|refusal| refusal.to_string())?;
         let mut writer = crate::arena::ParsedWriter::new(&mut built);
-        let read = match writer.open_read(entry) {
+        let read = match writer.open_read(entry, !source.contains('\r')) {
             Ok(read) => read,
             Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
         };
@@ -3414,8 +3419,8 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
         if self.built.read_record(record.at) && G::shape(record.kind).is_none() {
             let unread = || -> Result<&str, crate::arena::ArenaError> {
                 let span = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, record.at)?)?.at.ok_or(crate::arena::ArenaError::Malformed { what: "parsed record row", word: record.at.0 })?.span;
-                let source = crate::arena::source::Source::read(self.built, crate::arena::RunNodes::source_of(self.built, record.at)?)?;
-                source.text.get(span.range()).ok_or(crate::arena::ArenaError::Malformed { what: "cell span end", word: span.end })
+                let source = crate::arena::source::text(self.built, crate::arena::RunNodes::source_of(self.built, record.at)?)?;
+                source.get(span.range()).ok_or(crate::arena::ArenaError::Malformed { what: "cell span end", word: span.end })
             };
             let text = unread().map_err(crate::render::RenderError::Record)?;
             return crate::trivia::TriviaText::write(record.kind, text, w);

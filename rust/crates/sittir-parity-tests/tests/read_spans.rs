@@ -8,7 +8,7 @@
 use sittir_core::engine::Backing as _;
 use std::ops::Range;
 
-use sittir_core::arena::{read_entry_starts, read_spans, Address, ArenaRead as _, RunNodes};
+use sittir_core::arena::{read_breaks_lf, read_entry_starts, read_spans, Address, ArenaRead as _, RunNodes, MAX_CHUNKS};
 use sittir_core::engine::Engine;
 use sittir_core::nodes::Nodes;
 use sittir_core::trivia_store::Place;
@@ -51,15 +51,20 @@ fn parse(engine: &mut Engine<RustGrammar>, source: &str) -> Address {
     engine.parse_records::<AnyNode>(source).expect("a parse").root.expect("a root")
 }
 
+/// A read's spans hold its records, one for each run of the chunks it wrote
+/// them in numbered in turn: its `TextRef` chunk, which its first `TextRef`
+/// opens, takes a number between two of them as a build's chunk does.
 #[test]
-fn a_read_whose_chunks_took_numbers_in_turn_is_one_span_holding_its_records() {
+fn a_read_s_spans_hold_its_records_one_for_each_run_of_its_chunks_numbered_in_turn() {
     let mut engine = engine();
     let root = parse(&mut engine, &joined(150));
     let found = records(&engine, root);
     let spans = spans(&engine, root);
-    assert_eq!(spans.len(), 1, "{spans:?}");
-    assert!(found.iter().map(|at| at.chunk()).collect::<std::collections::BTreeSet<_>>().len() > 1, "the read took more than one chunk");
-    assert!(found.iter().all(|at| spans[0].contains(at)), "every record lies in the span");
+    let built = engine.written().built();
+    let chunks: Vec<u32> = (1..MAX_CHUNKS).filter(|&n| built.parsed_chunk(n) && built.chunk(n).is_some()).collect();
+    assert!(chunks.len() > 1, "the read took more than one chunk");
+    assert_eq!(spans.len(), 1 + chunks.windows(2).filter(|pair| pair[1] != pair[0] + 1).count(), "{spans:?} over the chunks {chunks:?}");
+    assert!(found.iter().all(|at| spans.iter().any(|span| span.contains(at))), "every record lies in a span");
 }
 
 #[test]
@@ -116,7 +121,7 @@ fn every_record_of_a_read_names_its_read_side_record_which_names_its_source_entr
 }
 
 #[test]
-fn a_source_entry_is_its_length_its_flags_and_its_bytes_and_names_no_read() {
+fn a_source_entry_is_its_length_and_its_bytes_and_names_no_read() {
     let mut engine = engine();
     let source = "fn f() {}\n";
     let parse = engine.parse_records::<AnyNode>(source).expect("a parse");
@@ -124,7 +129,8 @@ fn a_source_entry_is_its_length_its_flags_and_its_bytes_and_names_no_read() {
     let chunk = built.string_chunk(parse.source.chunk()).expect("the entry's chunk");
     let at = parse.source.word() as usize;
     assert_eq!(chunk[at..at + 4], u32::try_from(source.len()).expect("a length").to_le_bytes());
-    assert_eq!(&chunk[at + 8..at + 8 + source.len()], source.as_bytes(), "the bytes follow the length and the flags");
+    assert_eq!(&chunk[at + 4..at + 4 + source.len()], source.as_bytes(), "the bytes follow the length");
+    assert_eq!(read_breaks_lf(&*built, parse.read), Ok(true), "the read's own side record says the source breaks its lines with LF alone");
 }
 
 #[test]

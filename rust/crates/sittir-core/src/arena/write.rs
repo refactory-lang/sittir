@@ -4,7 +4,7 @@
 //! A parsed tree's records are written by direct hydration (`hydrate`); this
 //! writer writes built records from native nodes, as the record fuzz and the
 //! render parity tests build them, in the form the engine's builders write:
-//! one word a cell (`Cell::decode_built`).
+//! one word a cell (`Cell::decode`).
 //!
 //! The derive writes each node type's `WriteCell` through these helpers.
 
@@ -66,8 +66,8 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
     /// record by its kind and address, a coordinate naming a node a read
     /// left a record of as that record, and a value by the cell it is
     /// written as, which the side holds as a holder holds its child's: a
-    /// unit as a layout member, a leaf entry as text and a record as a
-    /// record.
+    /// unit as a layout member, a leaf's `TextRef` as text and a record as
+    /// a record.
     ///
     /// # Errors
     ///
@@ -182,19 +182,19 @@ impl<T: Clone + HeapBytes, C: WriteCell<T>, const ADJACENT: bool> WriteCell<T> f
     }
 }
 
-/// Bare text is a captured string's cell, an entry of the blank kind. An
+/// Bare text is a captured string's cell, a `TextRef` of the blank kind. An
 /// `ERROR` node keeps its kind, as a built leaf.
 impl<T: Clone + HeapBytes> WriteCell<T> for VerbatimNode {
     fn write_cell(&self, sink: &mut RecordSink<'_, T>) -> Result<CellWord, ArenaError> {
-        CellWord::of(sink.writer.entry(self.kind, &self.text)?, ChangedEdges::default())
+        CellWord::of(sink.writer.text_ref(self.kind, &self.text)?, ChangedEdges::default())
     }
 }
 
-/// Detached trivia text is a leaf entry of its kind, as a verbatim node is:
+/// Detached trivia text is a `TextRef` of its kind, as a verbatim node is:
 /// its snapshot span and its adjacency are not kept.
 impl<T: Clone + HeapBytes> WriteCell<T> for TriviaText {
     fn write_cell(&self, sink: &mut RecordSink<'_, T>) -> Result<CellWord, ArenaError> {
-        CellWord::of(sink.writer.entry(self.kind, &self.text)?, ChangedEdges::default())
+        CellWord::of(sink.writer.text_ref(self.kind, &self.text)?, ChangedEdges::default())
     }
 }
 
@@ -235,7 +235,7 @@ fn bare_leaf<T>(layout: &NodeLayout<T>) -> bool {
         && layout.unit_rows.is_empty()
 }
 
-/// The cell of a built leaf of `kind` holding `text`: its leaf entry and its
+/// The cell of a built leaf of `kind` holding `text`: its `TextRef` and its
 /// changed edges; its trivia goes to its holder, which keeps it at the
 /// leaf's site (`keep_leaf_site`).
 ///
@@ -250,7 +250,7 @@ pub fn leaf_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, kind: KindI
         Some(layout) if bare_leaf(layout) => (layout.changed, layout.trivia.clone()),
         Some(_) => return Err(ArenaError::Unwritable("a built leaf's layout past its trivia and changed edges")),
     };
-    let at = sink.writer.entry(kind, text)?;
+    let at = sink.writer.text_ref(kind, text)?;
     sink.leaf = trivia;
     CellWord::of(at, changed)
 }
@@ -343,7 +343,7 @@ pub fn write_list<'i, T: Clone + HeapBytes, C: WriteCell<T> + 'i>(sink: &mut Rec
         .collect::<Result<Vec<_>, ArenaError>>()?;
     let bits = sink.writer.kind_bits();
     for (item, &cell) in (crate::types::NodeId::SITE_ITEMS..).zip(cells.get(crate::types::NodeId::SITE_ITEMS as usize..).unwrap_or_default()) {
-        if matches!(Cell::decode_built(CellWord(cell), &sink.writer, bits)?, Cell::BuiltLeaf { .. }) {
+        if matches!(Cell::decode(CellWord(cell), &sink.writer, bits)?, Cell::Leaf { .. }) {
             return Err(ArenaError::LeafItemPastNames { item });
         }
     }
@@ -358,13 +358,13 @@ fn keep_leaf_site<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, slot: &str
     }
 }
 
-/// A captured interior string's cell: an entry of the blank kind.
+/// A captured interior string's cell: a `TextRef` of the blank kind.
 ///
 /// # Errors
 ///
 /// What the arena refuses.
 pub fn captured_cell<T: Clone + HeapBytes>(sink: &mut RecordSink<'_, T>, text: &str) -> Result<CellWord, ArenaError> {
-    CellWord::of(sink.writer.entry(KindId::BLANK, text)?, ChangedEdges::default())
+    CellWord::of(sink.writer.text_ref(KindId::BLANK, text)?, ChangedEdges::default())
 }
 
 impl SideRecord {
@@ -475,7 +475,7 @@ mod tests {
     }
 
     fn decode(chunks: &ArenaChunks, cell: CellWord) -> Cell {
-        Cell::decode_built(cell, chunks, BITS).expect("a cell the writer writes")
+        Cell::decode(cell, chunks, BITS).expect("a cell the writer writes")
     }
 
     /// A leaf, written as the derive writes a text node's cell.
@@ -552,6 +552,25 @@ mod tests {
         (chunks.header_kind(at, BITS).expect("a kind"), side, words[2], decode(chunks, CellWord(words[3])), items)
     }
 
+    /// A read's record of `PAIR` whose cell at word 3 names a leaf of `NAME`
+    /// over bytes 70 to 73 of its source, the row of its run describing that
+    /// cell; answers the leaf's name.
+    fn read_pair(chunks: &mut ArenaChunks) -> crate::types::NodeId {
+        use crate::arena::RecordSpace;
+        let facts = crate::arena::side::NodeFacts { kind: NAME, field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
+        let source = chunks.intern(&format!("{}abc{}", " ".repeat(70), " ".repeat(17))).expect("a source");
+        let mut read = crate::arena::ParsedWriter::new(chunks);
+        read.open_read(source, true).expect("a read");
+        let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
+        let row = crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0, site: Some(crate::arena::site::CellSite { word: 3, item: 0 }) };
+        let side = SideRecord { at: Some(crate::arena::side::Row { kind: PAIR, span: Span { start: 0, end: 90 } }), run: vec![row], ..SideRecord::default() }
+            .write(&mut |words| read.push(words))
+            .expect("a side record");
+        let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;
+        let holder = read.push(&[crate::arena::with_kind(PAIR, BITS).expect("a kind"), side.0, 0, cell]).expect("a read's record");
+        crate::types::NodeId::leaf(holder.0, 3, 0)
+    }
+
     fn unlinked(_: &NodeCoordinate) -> Result<Linked, ArenaError> {
         panic!("no coordinate is linked here")
     }
@@ -604,8 +623,8 @@ mod tests {
         let (kind, side, open, left, items) = pair_record(&chunks, cell);
         assert_eq!((kind, open), (PAIR, 1));
         assert_eq!(side.slots, vec![SideSlot { word: 6, space_after: Some(KindId(2)), ..SideSlot::default() }], "the setting is in its slot's entry");
-        let Cell::BuiltLeaf { kind: NAME, text, .. } = left else { panic!("a built leaf, not {left:?}") };
-        assert_eq!(chunks.text(text), Ok("x"));
+        let Cell::Leaf { kind: NAME, text, .. } = left else { panic!("a built leaf, not {left:?}") };
+        assert_eq!(chunks.resolve_text(text), Ok("x"));
         assert_eq!(store.side(Place::site(Site { holder: record, word: 3, item: ItemIndex(0) }), TriviaSide::Trailing, &chunks).expect("read"), Some(vec![entry("// x")]), "a leaf has no record: its sides are kept at its site");
         assert_eq!(items, Vec::<Cell>::new());
     }
@@ -634,12 +653,7 @@ mod tests {
         let mut link = |coord: &NodeCoordinate| Ok(if coord.index == NodeIndex(5) { Linked::Record(of_tree) } else { Linked::Leaf("y".to_owned()) });
         let changed = ChangedEdges { leading: true, trailing: false };
         let moved = |index| at(index, index + 1).with_changed(changed);
-        let facts = crate::arena::side::NodeFacts { kind: NAME, field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
-        let side = SideRecord { at: Some(crate::arena::side::Row { kind: PAIR, span: Span { start: 0, end: 90 } }), run: vec![crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0 }], ..SideRecord::default() }
-            .write(&mut |words| crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), words))
-            .expect("a side record");
-        let holder = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[crate::arena::with_kind(PAIR, BITS).expect("a kind"), side.0, 0, 2 << 2 | crate::arena::parsed_tag::LEAF]).expect("a read's record");
-        let name = crate::types::NodeId::leaf(holder.0, 3, 0);
+        let name = read_pair(&mut chunks);
         let node = pair(None, SlotValue::Coord(moved(7).named(Some(name))), Vec::new());
         let cell = node.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut link)).expect("written");
         let (_, _, _, left, _) = pair_record(&chunks, cell);
@@ -664,12 +678,7 @@ mod tests {
     #[cfg(feature = "read-debug-checks")]
     fn a_link_whose_span_is_not_its_holder_s_is_refused_under_read_debug_checks() {
         let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
-        let facts = crate::arena::side::NodeFacts { kind: NAME, field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
-        let side = SideRecord { at: Some(crate::arena::side::Row { kind: PAIR, span: Span { start: 0, end: 90 } }), run: vec![crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0 }], ..SideRecord::default() }
-            .write(&mut |words| crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), words))
-            .expect("a side record");
-        let holder = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut chunks), &[crate::arena::with_kind(PAIR, BITS).expect("a kind"), side.0, 0, 2 << 2 | crate::arena::parsed_tag::LEAF]).expect("a read's record");
-        let name = crate::types::NodeId::leaf(holder.0, 3, 0);
+        let name = read_pair(&mut chunks);
         let held = pair(None, SlotValue::Coord(at(7, 8).named(Some(name))), Vec::new());
         assert!(held.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).is_ok());
         let moved = pair(None, SlotValue::Coord(at(6, 8).named(Some(name))), Vec::new());
@@ -693,7 +702,7 @@ mod tests {
         assert_eq!(held, changed(true, false), "a child's are its holder's cell's");
         let (_, side, _, left, _) = pair_record(&chunks, inner);
         assert_eq!(side.changed, ChangedEdges::default(), "and never its own record's");
-        let Cell::BuiltLeaf { changed: held, .. } = left else { panic!("a built leaf, not {left:?}") };
+        let Cell::Leaf { changed: held, .. } = left else { panic!("a built leaf, not {left:?}") };
         assert_eq!(held, changed(false, true), "a leaf's are its holder's cell's too");
     }
 
@@ -704,7 +713,7 @@ mod tests {
         let snapshot = Some(Box::new(NodeLayout { span: Some(span), ..NodeLayout::default() }));
         let cell = pair(None, name("x", snapshot), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).expect("written");
         let (_, _, _, left, _) = pair_record(&chunks, cell);
-        assert!(matches!(left, Cell::BuiltLeaf { kind: NAME, changed, .. } if changed == ChangedEdges::default()), "{left:?}");
+        assert!(matches!(left, Cell::Leaf { kind: NAME, changed, .. } if changed == ChangedEdges::default()), "{left:?}");
         let edged = Some(Box::new(NodeLayout { edges: Some(Edges::default()), ..NodeLayout::default() }));
         let refused = pair(None, name("x", edged), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked));
         assert_eq!(refused, Err(ArenaError::Unwritable("a built leaf's layout past its trivia and changed edges")));
@@ -726,10 +735,10 @@ mod tests {
             let bare = VerbatimNode { text: "a b".to_owned(), kind: KindId::BLANK }.write_cell(&mut sink).expect("written");
             (bare, VerbatimNode { text: "@@".to_owned(), kind: KindId::ERROR }.write_cell(&mut sink).expect("written"))
         };
-        let Cell::BuiltText { text } = decode(&chunks, bare) else { panic!("captured text") };
-        assert_eq!(chunks.text(text), Ok("a b"));
-        let Cell::BuiltLeaf { kind: KindId::ERROR, text, changed } = decode(&chunks, error) else { panic!("an ERROR leaf") };
-        assert_eq!((chunks.text(text), changed), (Ok("@@"), ChangedEdges::default()));
+        let Cell::Text { text } = decode(&chunks, bare) else { panic!("captured text") };
+        assert_eq!(chunks.resolve_text(text), Ok("a b"));
+        let Cell::Leaf { kind: KindId::ERROR, text, changed } = decode(&chunks, error) else { panic!("an ERROR leaf") };
+        assert_eq!((chunks.resolve_text(text), changed), (Ok("@@"), ChangedEdges::default()));
     }
 
     #[test]

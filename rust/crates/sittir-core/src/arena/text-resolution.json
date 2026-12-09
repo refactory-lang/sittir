@@ -6,11 +6,11 @@
 		{ "source": 0, "offset": 11, "length": 6, "entry": 16384, "at": 49158, "text": "日本" },
 		{ "source": 0, "offset": 17, "length": 4, "entry": 16384, "at": 49161, "text": "🎉" },
 		{ "source": 0, "entry": 16384, "at": 49164, "text": "fn é() { \"日本🎉\" }" },
-		{ "source": 1, "entry": 16416, "at": 49166, "text": "" },
-		{ "source": 2, "offset": 2, "length": 0, "entry": 16424, "at": 49168, "text": "" },
-		{ "source": 2, "offset": 2, "length": 5, "entry": 16424, "at": 49171, "text": null },
-		{ "source": 3, "entry": 16436, "at": 49174, "text": "\ufeffabc" },
-		{ "source": 3, "offset": 3, "length": 1, "entry": 16436, "at": 49176, "text": "a" }
+		{ "source": 1, "entry": 16412, "at": 49166, "text": "" },
+		{ "source": 2, "offset": 2, "length": 0, "entry": 16416, "at": 49168, "text": "" },
+		{ "source": 2, "offset": 2, "length": 5, "entry": 16416, "at": 49171, "text": null },
+		{ "source": 3, "entry": 16424, "at": 49174, "text": "\ufeffabc" },
+		{ "source": 3, "offset": 3, "length": 1, "entry": 16424, "at": 49176, "text": "a" }
 	],
-	"words": [65538, 16384, 0, 65538, 16384, 3, 65542, 16384, 11, 65540, 16384, 17, 131071, 16384, 131071, 16416, 65536, 16424, 2, 65541, 16424, 2, 131071, 16436, 65537, 16436, 3]
+	"words": [65538, 16384, 0, 65538, 16384, 3, 65542, 16384, 11, 65540, 16384, 17, 131071, 16384, 131071, 16412, 65536, 16416, 2, 65541, 16416, 2, 131071, 16424, 65537, 16424, 3]
 }

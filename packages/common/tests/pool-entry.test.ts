@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { recordOf } from '@sittir/common/utils';
+import rust from '../../rust/src/index.ts';
+
+type ReadArena = {
+	readOf(at: number): number;
+	sourceOf(at: number): number;
+};
+
+const arenaOf = (root: unknown): ReadArena => (root as { $tree: { arena: ReadArena } }).$tree.arena;
+
+const MALFORMED = 'fn f() {} @@ fn g() {}';
+const REGIONS = [{ start: 10, end: 12 }];
+
+const regionsOf = (root: any) => root.$errors.map((region: { span: unknown }) => region.span);
+
+describe('two reads of one text share its pool entry and nothing else', () => {
+	it('names one source entry for both reads, and a read of its own for each', async () => {
+		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
+		const one = rs.parse(MALFORMED);
+		const other = rs.parse(MALFORMED);
+		const arena = arenaOf(one);
+		expect(arena.sourceOf(recordOf(one)!)).toBe(arena.sourceOf(recordOf(other)!));
+		expect(arena.readOf(recordOf(one)!)).not.toBe(arena.readOf(recordOf(other)!));
+	});
+
+	it.each([
+		['the edited read', 0],
+		['the untouched read', 1]
+	] as const)("leaves the survivor's errors, trivia and rendering as they were when %s is released first", async (_, released) => {
+		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
+		const reads = [rs.parse(MALFORMED), rs.parse(MALFORMED)];
+		reads[0].statements()[0].$trivia.leading(rs.build.lineComment(' one'));
+		reads[1].statements()[1].$trivia.leading(rs.build.lineComment(' other'));
+		const rendered = ['// one\nfn f() {} @@ fn g() {}', 'fn f() {} @@ // other\nfn g() {}'];
+		expect(reads.map((read) => read.$render().toString()), 'an edit on one read never shows in the other').toEqual(rendered);
+		reads[released][Symbol.dispose]();
+		const survivor = reads[1 - released];
+		expect(regionsOf(survivor)).toEqual(REGIONS);
+		expect(survivor.$render().toString()).toBe(rendered[1 - released]);
+	});
+});

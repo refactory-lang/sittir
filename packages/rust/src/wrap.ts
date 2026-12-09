@@ -24178,7 +24178,7 @@ function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockCommen
 }
 
 function viewShebang$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewShebang(data: RecordPosition, tree: TreeHandle): T.Shebang.Parsed {
 	const node = {
@@ -24203,12 +24203,12 @@ function viewShebang(data: RecordPosition, tree: TreeHandle): T.Shebang.Parsed {
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.Shebang.Parsed;
 }
 
 function viewMetavariable$name(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewMetavariable(data: RecordPosition, tree: TreeHandle): T.Metavariable.Parsed {
 	const node = {
@@ -24233,7 +24233,7 @@ function viewMetavariable(data: RecordPosition, tree: TreeHandle): T.Metavariabl
 	};
 	node.$with = { name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.Metavariable.Parsed;
 }
 
@@ -25629,7 +25629,7 @@ function viewTupleExpressionElements(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewIntegerLiteralDecimal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewIntegerLiteralDecimal$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -25648,7 +25648,7 @@ function viewIntegerLiteralDecimal$suffix(this: RecordHandle) {
 		| 'f32'
 		| 'f64'
 		| undefined
-	>(this, 4, 2, 4, 3);
+	>(this, 3, 1, 4, 3);
 }
 function viewIntegerLiteralDecimal(data: RecordPosition, tree: TreeHandle): T.IntegerLiteralDecimal.Parsed {
 	const node = {
@@ -25674,12 +25674,12 @@ function viewIntegerLiteralDecimal(data: RecordPosition, tree: TreeHandle): T.In
 	};
 	node.$with = { content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 6, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.IntegerLiteralDecimal.Parsed;
 }
 
 function viewIntegerLiteralHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewIntegerLiteralHex$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -25698,7 +25698,7 @@ function viewIntegerLiteralHex$suffix(this: RecordHandle) {
 		| 'f32'
 		| 'f64'
 		| undefined
-	>(this, 4, 2, 4, 3);
+	>(this, 3, 1, 4, 3);
 }
 function viewIntegerLiteralHex(data: RecordPosition, tree: TreeHandle): T.IntegerLiteralHex.Parsed {
 	const node = {
@@ -25724,12 +25724,12 @@ function viewIntegerLiteralHex(data: RecordPosition, tree: TreeHandle): T.Intege
 	};
 	node.$with = { content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 6, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.IntegerLiteralHex.Parsed;
 }
 
 function viewIntegerLiteralBinary$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewIntegerLiteralBinary$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -25748,7 +25748,7 @@ function viewIntegerLiteralBinary$suffix(this: RecordHandle) {
 		| 'f32'
 		| 'f64'
 		| undefined
-	>(this, 4, 2, 4, 3);
+	>(this, 3, 1, 4, 3);
 }
 function viewIntegerLiteralBinary(data: RecordPosition, tree: TreeHandle): T.IntegerLiteralBinary.Parsed {
 	const node = {
@@ -25774,12 +25774,12 @@ function viewIntegerLiteralBinary(data: RecordPosition, tree: TreeHandle): T.Int
 	};
 	node.$with = { content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 6, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.IntegerLiteralBinary.Parsed;
 }
 
 function viewIntegerLiteralOctal$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewIntegerLiteralOctal$suffix(this: RecordHandle) {
 	return viewSlot<
@@ -25798,7 +25798,7 @@ function viewIntegerLiteralOctal$suffix(this: RecordHandle) {
 		| 'f32'
 		| 'f64'
 		| undefined
-	>(this, 4, 2, 4, 3);
+	>(this, 3, 1, 4, 3);
 }
 function viewIntegerLiteralOctal(data: RecordPosition, tree: TreeHandle): T.IntegerLiteralOctal.Parsed {
 	const node = {
@@ -25824,7 +25824,7 @@ function viewIntegerLiteralOctal(data: RecordPosition, tree: TreeHandle): T.Inte
 	};
 	node.$with = { content: $with$content, suffix: $with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 6, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.IntegerLiteralOctal.Parsed;
 }
 
@@ -25832,7 +25832,7 @@ function viewCharLiteralPlain$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralPlain$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3, 2, 4, 3);
+	return viewSlot<string>(this, 3, 1, 4, 3);
 }
 function viewCharLiteralPlain(data: RecordPosition, tree: TreeHandle): T.CharLiteralPlain.Parsed {
 	const node = {
@@ -25858,7 +25858,7 @@ function viewCharLiteralPlain(data: RecordPosition, tree: TreeHandle): T.CharLit
 	};
 	node.$with = { byte: $with$byte, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 5, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.CharLiteralPlain.Parsed;
 }
 
@@ -25866,7 +25866,7 @@ function viewCharLiteralEscapedSimple$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedSimple$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3, 2, 4, 3);
+	return viewSlot<string>(this, 3, 1, 4, 3);
 }
 function viewCharLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T.CharLiteralEscapedSimple.Parsed {
 	const node = {
@@ -25892,7 +25892,7 @@ function viewCharLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T
 	};
 	node.$with = { byte: $with$byte, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 5, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.CharLiteralEscapedSimple.Parsed;
 }
 
@@ -25900,7 +25900,7 @@ function viewCharLiteralEscapedUnicodeFixed$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedUnicodeFixed$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3, 2, 4, 3);
+	return viewSlot<string>(this, 3, 1, 4, 3);
 }
 function viewCharLiteralEscapedUnicodeFixed(
 	data: RecordPosition,
@@ -25929,7 +25929,7 @@ function viewCharLiteralEscapedUnicodeFixed(
 	};
 	node.$with = { byte: $with$byte, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 5, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.CharLiteralEscapedUnicodeFixed.Parsed;
 }
 
@@ -25937,7 +25937,7 @@ function viewCharLiteralEscapedUnicodeBraced$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedUnicodeBraced$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3, 2, 4, 3);
+	return viewSlot<string>(this, 3, 1, 4, 3);
 }
 function viewCharLiteralEscapedUnicodeBraced(
 	data: RecordPosition,
@@ -25966,7 +25966,7 @@ function viewCharLiteralEscapedUnicodeBraced(
 	};
 	node.$with = { byte: $with$byte, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 5, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.CharLiteralEscapedUnicodeBraced.Parsed;
 }
 
@@ -25974,7 +25974,7 @@ function viewCharLiteralEscapedHex$byte(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewCharLiteralEscapedHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 3, 2, 4, 3);
+	return viewSlot<string>(this, 3, 1, 4, 3);
 }
 function viewCharLiteralEscapedHex(data: RecordPosition, tree: TreeHandle): T.CharLiteralEscapedHex.Parsed {
 	const node = {
@@ -26000,12 +26000,12 @@ function viewCharLiteralEscapedHex(data: RecordPosition, tree: TreeHandle): T.Ch
 	};
 	node.$with = { byte: $with$byte, content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 5, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.CharLiteralEscapedHex.Parsed;
 }
 
 function viewEscapeSequenceSimple$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceSimple.Parsed {
 	const node = {
@@ -26030,12 +26030,12 @@ function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.Esc
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.EscapeSequenceSimple.Parsed;
 }
 
 function viewEscapeSequenceUnicodeFixed$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeFixed.Parsed {
 	const node = {
@@ -26060,12 +26060,12 @@ function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle):
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
 }
 
 function viewEscapeSequenceUnicodeBraced$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewEscapeSequenceUnicodeBraced(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeBraced.Parsed {
 	const node = {
@@ -26090,12 +26090,12 @@ function viewEscapeSequenceUnicodeBraced(data: RecordPosition, tree: TreeHandle)
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.EscapeSequenceUnicodeBraced.Parsed;
 }
 
 function viewEscapeSequenceHex$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceHex.Parsed {
 	const node = {
@@ -26120,7 +26120,7 @@ function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.Escape
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.EscapeSequenceHex.Parsed;
 }
 
@@ -28747,10 +28747,10 @@ function viewArrayExpressionList(data: RecordPosition, tree: TreeHandle): T.Arra
 }
 
 function viewRawStringLiteralStart$prefix(this: RecordHandle) {
-	return viewSlot<'r' | 'br' | 'cr'>(this, 2, 2, 4, 2);
+	return viewSlot<'r' | 'br' | 'cr'>(this, 2, 1, 4, 2);
 }
 function viewRawStringLiteralStart$hashes(this: RecordHandle) {
-	return viewSlot<string>(this, 4, 2, 4, 3);
+	return viewSlot<string>(this, 3, 1, 4, 3);
 }
 function viewRawStringLiteralStart(data: RecordPosition, tree: TreeHandle): T.RawStringLiteralStart.Parsed {
 	const node = {
@@ -28776,12 +28776,12 @@ function viewRawStringLiteralStart(data: RecordPosition, tree: TreeHandle): T.Ra
 	};
 	node.$with = { prefix: $with$prefix, hashes: $with$hashes, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 6, 2, 4, 4);
+	node.$verbatim = viewSlot<string | undefined>(node, 4, 1, 4, 4);
 	return node as unknown as T.RawStringLiteralStart.Parsed;
 }
 
 function viewRawStringLiteralEnd$hashes(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewRawStringLiteralEnd(data: RecordPosition, tree: TreeHandle): T.RawStringLiteralEnd.Parsed {
 	const node = {
@@ -28806,7 +28806,7 @@ function viewRawStringLiteralEnd(data: RecordPosition, tree: TreeHandle): T.RawS
 	};
 	node.$with = { hashes: $with$hashes, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.RawStringLiteralEnd.Parsed;
 }
 

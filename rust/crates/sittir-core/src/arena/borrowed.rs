@@ -1,4 +1,4 @@
-use super::{word_range, Address, ArenaError, StringRef, MAX_CHUNKS};
+use super::{word_range, Address, ArenaError, MAX_CHUNKS};
 use crate::record::HEADER_WORDS;
 use crate::types::KindId;
 
@@ -28,32 +28,58 @@ pub trait ArenaRead {
         None
     }
 
-    /// The `TextRef` that starts at `at`.
+    /// The written words of the `TextRef` chunk `at` lies in, and the word
+    /// of them a `TextRef` starts at.
     ///
     /// # Errors
     ///
     /// `ArenaError::OutOfBounds` for an address in no `TextRef` chunk or past
-    /// its written words, and what `TextRef::read` refuses. Under
-    /// `read-debug-checks`, `ArenaError::Malformed` for an address inside a
-    /// `TextRef`, by walking the chunk from its first `TextRef`.
-    fn text_ref_at(&self, at: Address) -> Result<super::TextRef, ArenaError> {
-        let out = ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 };
-        let words = self.text_ref_chunk(at.chunk()).ok_or_else(|| out.clone())?;
+    /// its written words. Under `read-debug-checks`, `ArenaError::Malformed`
+    /// for an address inside a `TextRef`, by walking the chunk from its
+    /// first `TextRef`.
+    fn text_ref_start(&self, at: Address) -> Result<(&[u32], usize), ArenaError> {
+        let out = || ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 };
+        let words = self.text_ref_chunk(at.chunk()).ok_or_else(out)?;
         let word = at.word() as usize;
-        let head = *words.get(word).ok_or_else(|| out.clone())?;
+        if word >= words.len() {
+            return Err(out());
+        }
         if crate::read::DEBUG_READ_CHECKS && !starts_a_text_ref(words, word) {
             return Err(ArenaError::Malformed { what: "TextRef address", word: at.0 });
         }
-        super::TextRef::read(words.get(word..word + super::TextRef::words_of(head) as usize).ok_or(out)?)
+        Ok((words, word))
+    }
+
+    /// The `TextRef` that starts at `at`.
+    ///
+    /// # Errors
+    ///
+    /// What `text_ref_start` refuses, `ArenaError::OutOfBounds` for a
+    /// `TextRef` past the chunk's written words, and what `TextRef::read`
+    /// refuses.
+    fn text_ref_at(&self, at: Address) -> Result<super::TextRef, ArenaError> {
+        let (words, word) = self.text_ref_start(at)?;
+        let len = super::TextRef::words_of(words[word]);
+        super::TextRef::read(words.get(word..word + len as usize).ok_or(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len })?)
+    }
+
+    /// The kind of the `TextRef` that starts at `at`, read from its head.
+    ///
+    /// # Errors
+    ///
+    /// What `text_ref_start` refuses.
+    fn text_ref_kind(&self, at: Address) -> Result<KindId, ArenaError> {
+        let (words, word) = self.text_ref_start(at)?;
+        Ok(super::TextRef::kind_of(words[word]))
     }
 
     /// The text of the pool entry at `entry`, read through its head.
     ///
     /// # Errors
     ///
-    /// What reading the entry refuses (`source::Source::read`).
+    /// What reading the entry refuses (`source::text`).
     fn entry_text(&self, entry: Address) -> Result<&str, ArenaError> {
-        Ok(super::source::Source::read(self, entry)?.text)
+        super::source::text(self, entry)
     }
 
     /// The text the `TextRef` at `at` names: its entry's whole text, or the
@@ -74,13 +100,15 @@ pub trait ArenaRead {
     }
 
     /// What chunk `n` holds; none for a number no chunk has. An arena that
-    /// writes no `TextRef` chunk tells words from strings by which reader
-    /// answers the chunk.
+    /// stamps no chunk's kind tells words, `TextRef`s and strings apart by
+    /// which reader answers the chunk.
     fn chunk_kind(&self, n: u32) -> Option<super::ChunkKind> {
         if n == 0 {
             Some(super::ChunkKind::Units)
         } else if self.chunk(n).is_some() {
             Some(super::ChunkKind::Words)
+        } else if self.text_ref_chunk(n).is_some() {
+            Some(super::ChunkKind::TextRefs)
         } else {
             self.string_chunk(n).map(|_| super::ChunkKind::Strings)
         }
@@ -140,15 +168,6 @@ pub trait ArenaRead {
     /// record's, which names a node of another tree.
     fn header_kind(&self, at: Address, bits: u32) -> Result<KindId, ArenaError> {
         kind_in(self.words(at.record()?, HEADER_WORDS)?, bits)
-    }
-
-    /// A string reference checked for bounds and UTF-8 on this read.
-    fn text(&self, at: StringRef) -> Result<&str, ArenaError> {
-        let refused = || ArenaError::BadString(at);
-        let bytes = self.string_chunk(at.chunk).ok_or_else(refused)?;
-        let end = at.byte.checked_add(at.len).ok_or_else(refused)?;
-        let slice = bytes.get(at.byte as usize..end as usize).ok_or_else(refused)?;
-        std::str::from_utf8(slice).map_err(|_| refused())
     }
 }
 

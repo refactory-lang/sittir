@@ -3268,7 +3268,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		86: 2
 	}),
 	places: Object.freeze({
-		37: [[2, 2, 2, 4, 0, '_content']],
+		37: [[2, 2, 1, 4, 0, '_content']],
 		51: [[2, 2, 1, 1, 0, '_content']],
 		52: [[2, 2, 1, 1, 1, '_terms']],
 		53: [[2, 2, 1, 1, 1, '_term_group']],

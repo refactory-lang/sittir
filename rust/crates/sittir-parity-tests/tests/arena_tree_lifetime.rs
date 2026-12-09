@@ -6,8 +6,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::source::Source;
-use sittir_core::arena::{HydrateNode, RunNodes, RunTable, LINK_WORDS};
+use sittir_core::arena::{read_breaks_lf, source, HydrateNode, RunNodes, RunTable, LINK_WORDS};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::{Nodes, Step, Visit};
 use sittir_core::options::ResolvedOptions;
@@ -21,12 +20,12 @@ use sittir_parity_tests::{fixture_sources, parsed};
 fn nodes_left<G: EngineGrammar + Copy, N: HydrateNode>(name: &str, engine: &mut Engine<G>, source: &str, beside: Option<&sittir_core::engine::ParsedTree<G>>) -> u32 {
     let parse = engine.parse_records::<N>(source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"));
     let built = engine.written().built();
-    let entry = Source::read(&*built, parse.source).unwrap_or_else(|refusal| panic!("{name} {source:?}: its source entry: {refusal}"));
-    assert_eq!(entry.text, source, "{name}: the source reads back from its entry");
-    assert_eq!(entry.breaks_lf, !source.contains('\r'), "{name} {source:?}");
+    let text = source::text(&*built, parse.source).unwrap_or_else(|refusal| panic!("{name} {source:?}: its source entry: {refusal}"));
+    assert_eq!(text, source, "{name}: the source reads back from its entry");
+    assert_eq!(read_breaks_lf(&*built, parse.read), Ok(!source.contains('\r')), "{name} {source:?}");
     let Some(root) = parse.root else { return 0 };
     let table = RunTable::default();
-    let mut nodes = RunNodes::holding(&*built, entry.text, root, &table, <G as EngineGrammar>::read_shape()).unwrap_or_else(|refusal| panic!("{name} {source:?}: its root: {refusal}"));
+    let mut nodes = RunNodes::holding(&*built, text, root, &table, <G as EngineGrammar>::read_shape()).unwrap_or_else(|refusal| panic!("{name} {source:?}: its root: {refusal}"));
     let mut met = 0;
     nodes.walk(NodeIndex::ROOT, &mut |step, _| {
         met += u32::from(step == Step::Meet);
@@ -433,6 +432,18 @@ fn two_backers_of_one_read_hold_one_source_and_a_second_read_of_its_text_another
 }
 
 #[test]
+fn two_reads_of_one_source_share_its_entry() {
+    let source = "fn f() {\n    g(1 + 2);\n}\n";
+    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
+    let first = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse");
+    let second = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a second parse of the text");
+    let other = engine.parse_records::<sittir_rust::render::AnyNode>("fn g() {}\n").expect("a parse of another text");
+    assert_ne!(first.read, second.read, "two reads");
+    assert_eq!(first.source, second.source, "one pool entry for one text");
+    assert_ne!(first.source, other.source, "another text, another entry");
+}
+
+#[test]
 fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
     use sittir_core::arena::NodeSite;
     use sittir_core::engine::{SourceRecords, Trees};
@@ -492,9 +503,9 @@ fn sites_and_rows_agree<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateN
             Visit::Enter
         });
         for holder in records {
-            let sites = row_sites(&*built, holder, G::shape, G::KIND_BITS).unwrap_or_else(|refusal| panic!("{name} {source:?}: the sites of the record at {}: {refusal}", holder.0));
+            let sites = row_sites(&*built, holder).unwrap_or_else(|refusal| panic!("{name} {source:?}: the sites of the record at {}: {refusal}", holder.0));
             for (row, site) in sites {
-                assert_eq!(site_row(&*built, holder, G::shape, G::KIND_BITS, site), Ok(row), "{name} {source:?}: {site:?} of the record at {}", holder.0);
+                assert_eq!(site_row(&*built, holder, site), Ok(row), "{name} {source:?}: {site:?} of the record at {}", holder.0);
                 let named = if row == 1 { NodeSite::Record(holder) } else { NodeSite::Row { holder, word: row - 2 } };
                 assert!(tree.index_at(named).is_some(), "{name} {source:?}: row {row} of the record at {} is a node of its run", holder.0);
                 kept += 1;

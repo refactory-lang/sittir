@@ -28763,16 +28763,16 @@ fn prepare_identifier<N: IdentifierPrepare + ?Sized>(node: &mut N, overlay: &mut
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::SHEBANG, interior = "^#!(?<content>[\\r\\f\\t\\v ]*(?:[^\\[\\n][^\\x0A]*)?)\n$", affixes = ("#!", "\n"), words = 6, built_words = 4, fields = ShebangFields, prepare = ShebangPrepare, view = ShebangNodeRecord, prepare_fn = prepare_shebang)]
+#[node(kind = kind::SHEBANG, interior = "^#!(?<content>[\\r\\f\\t\\v ]*(?:[^\\[\\n][^\\x0A]*)?)\n$", affixes = ("#!", "\n"), words = 4, built_words = 4, fields = ShebangFields, prepare = ShebangPrepare, view = ShebangNodeRecord, prepare_fn = prepare_shebang)]
 pub struct ShebangNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(word = 3, width = 1, forms = 4, built = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
 }
 
@@ -28990,16 +28990,16 @@ impl ::sittir_core::render::Render for CrateNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::METAVARIABLE, interior = "^\\$(?<name>[a-zA-Z_][0-9A-Z_a-z]*)$", affixes = ("$", ""), words = 6, built_words = 4, fields = MetavariableFields, prepare = MetavariablePrepare, view = MetavariableNodeRecord, prepare_fn = prepare_metavariable)]
+#[node(kind = kind::METAVARIABLE, interior = "^\\$(?<name>[a-zA-Z_][0-9A-Z_a-z]*)$", affixes = ("$", ""), words = 4, built_words = 4, fields = MetavariableFields, prepare = MetavariablePrepare, view = MetavariableNodeRecord, prepare_fn = prepare_metavariable)]
 pub struct MetavariableNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(word = 3, width = 1, forms = 4, built = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_name")]
-    #[slot(capture = "name", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "name", word = 2, width = 1, forms = 4, built = 2)]
     pub name: String,
 }
 
@@ -31591,19 +31591,19 @@ impl ::sittir_core::render::Render for ImplItemUnsafeMarkerNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_LITERAL_DECIMAL, interior = "^(?<content>(?:[0-9][0-9_]*))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 8, built_words = 5, fields = IntegerLiteralDecimalFields, prepare = IntegerLiteralDecimalPrepare, view = IntegerLiteralDecimalNodeRecord, prepare_fn = prepare_integer_literal_decimal)]
+#[node(kind = kind::INTEGER_LITERAL_DECIMAL, interior = "^(?<content>(?:[0-9][0-9_]*))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 5, built_words = 5, fields = IntegerLiteralDecimalFields, prepare = IntegerLiteralDecimalPrepare, view = IntegerLiteralDecimalNodeRecord, prepare_fn = prepare_integer_literal_decimal)]
 pub struct IntegerLiteralDecimalNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
     #[wire(key = "_suffix")]
-    #[slot(capture = "suffix", word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "suffix", word = 3, width = 1, forms = 4, built = 3)]
     pub suffix: Option<String>,
 }
 
@@ -31668,19 +31668,19 @@ fn prepare_integer_literal_decimal<N: IntegerLiteralDecimalPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_LITERAL_HEX, interior = "^(?<content>(?:0x[0-9a-fA-F_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 8, built_words = 5, fields = IntegerLiteralHexFields, prepare = IntegerLiteralHexPrepare, view = IntegerLiteralHexNodeRecord, prepare_fn = prepare_integer_literal_hex)]
+#[node(kind = kind::INTEGER_LITERAL_HEX, interior = "^(?<content>(?:0x[0-9a-fA-F_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 5, built_words = 5, fields = IntegerLiteralHexFields, prepare = IntegerLiteralHexPrepare, view = IntegerLiteralHexNodeRecord, prepare_fn = prepare_integer_literal_hex)]
 pub struct IntegerLiteralHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
     #[wire(key = "_suffix")]
-    #[slot(capture = "suffix", word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "suffix", word = 3, width = 1, forms = 4, built = 3)]
     pub suffix: Option<String>,
 }
 
@@ -31745,19 +31745,19 @@ fn prepare_integer_literal_hex<N: IntegerLiteralHexPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_LITERAL_BINARY, interior = "^(?<content>(?:0b[01_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 8, built_words = 5, fields = IntegerLiteralBinaryFields, prepare = IntegerLiteralBinaryPrepare, view = IntegerLiteralBinaryNodeRecord, prepare_fn = prepare_integer_literal_binary)]
+#[node(kind = kind::INTEGER_LITERAL_BINARY, interior = "^(?<content>(?:0b[01_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 5, built_words = 5, fields = IntegerLiteralBinaryFields, prepare = IntegerLiteralBinaryPrepare, view = IntegerLiteralBinaryNodeRecord, prepare_fn = prepare_integer_literal_binary)]
 pub struct IntegerLiteralBinaryNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
     #[wire(key = "_suffix")]
-    #[slot(capture = "suffix", word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "suffix", word = 3, width = 1, forms = 4, built = 3)]
     pub suffix: Option<String>,
 }
 
@@ -31822,19 +31822,19 @@ fn prepare_integer_literal_binary<N: IntegerLiteralBinaryPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::INTEGER_LITERAL_OCTAL, interior = "^(?<content>(?:0o[0-7_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 8, built_words = 5, fields = IntegerLiteralOctalFields, prepare = IntegerLiteralOctalPrepare, view = IntegerLiteralOctalNodeRecord, prepare_fn = prepare_integer_literal_octal)]
+#[node(kind = kind::INTEGER_LITERAL_OCTAL, interior = "^(?<content>(?:0o[0-7_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$", words = 5, built_words = 5, fields = IntegerLiteralOctalFields, prepare = IntegerLiteralOctalPrepare, view = IntegerLiteralOctalNodeRecord, prepare_fn = prepare_integer_literal_octal)]
 pub struct IntegerLiteralOctalNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
     #[wire(key = "_suffix")]
-    #[slot(capture = "suffix", word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "suffix", word = 3, width = 1, forms = 4, built = 3)]
     pub suffix: Option<String>,
 }
 
@@ -31899,19 +31899,19 @@ fn prepare_integer_literal_octal<N: IntegerLiteralOctalPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHAR_LITERAL_PLAIN, interior = "^(?<byte>b)?'(?<content>(?:[^\\\\']))'$", words = 7, built_words = 5, fields = CharLiteralPlainFields, prepare = CharLiteralPlainPrepare, view = CharLiteralPlainNodeRecord, prepare_fn = prepare_char_literal_plain)]
+#[node(kind = kind::CHAR_LITERAL_PLAIN, interior = "^(?<byte>b)?'(?<content>(?:[^\\\\']))'$", words = 5, built_words = 5, fields = CharLiteralPlainFields, prepare = CharLiteralPlainPrepare, view = CharLiteralPlainNodeRecord, prepare_fn = prepare_char_literal_plain)]
 pub struct CharLiteralPlainNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 5, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
     #[slot(capture = "byte", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "content", word = 3, width = 1, forms = 4, built = 3)]
     pub content: String,
 }
 
@@ -32047,19 +32047,19 @@ fn prepare_char_literal_empty<N: CharLiteralEmptyPrepare + ?Sized>(node: &mut N,
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHAR_LITERAL_ESCAPED_SIMPLE, interior = "^(?<byte>b)?'(?<content>\\\\(?:[^xu]))'$", words = 7, built_words = 5, fields = CharLiteralEscapedSimpleFields, prepare = CharLiteralEscapedSimplePrepare, view = CharLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_char_literal_escaped_simple)]
+#[node(kind = kind::CHAR_LITERAL_ESCAPED_SIMPLE, interior = "^(?<byte>b)?'(?<content>\\\\(?:[^xu]))'$", words = 5, built_words = 5, fields = CharLiteralEscapedSimpleFields, prepare = CharLiteralEscapedSimplePrepare, view = CharLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_char_literal_escaped_simple)]
 pub struct CharLiteralEscapedSimpleNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 5, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
     #[slot(capture = "byte", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "content", word = 3, width = 1, forms = 4, built = 3)]
     pub content: String,
 }
 
@@ -32124,19 +32124,19 @@ fn prepare_char_literal_escaped_simple<N: CharLiteralEscapedSimplePrepare + ?Siz
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, interior = "^(?<byte>b)?'(?<content>\\\\(?:u[0-9a-fA-F]{4}))'$", words = 7, built_words = 5, fields = CharLiteralEscapedUnicodeFixedFields, prepare = CharLiteralEscapedUnicodeFixedPrepare, view = CharLiteralEscapedUnicodeFixedNodeRecord, prepare_fn = prepare_char_literal_escaped_unicode_fixed)]
+#[node(kind = kind::CHAR_LITERAL_ESCAPED_UNICODE_FIXED, interior = "^(?<byte>b)?'(?<content>\\\\(?:u[0-9a-fA-F]{4}))'$", words = 5, built_words = 5, fields = CharLiteralEscapedUnicodeFixedFields, prepare = CharLiteralEscapedUnicodeFixedPrepare, view = CharLiteralEscapedUnicodeFixedNodeRecord, prepare_fn = prepare_char_literal_escaped_unicode_fixed)]
 pub struct CharLiteralEscapedUnicodeFixedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 5, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
     #[slot(capture = "byte", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "content", word = 3, width = 1, forms = 4, built = 3)]
     pub content: String,
 }
 
@@ -32201,19 +32201,19 @@ fn prepare_char_literal_escaped_unicode_fixed<N: CharLiteralEscapedUnicodeFixedP
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, interior = "^(?<byte>b)?'(?<content>\\\\(?:u\\{[0-9a-fA-F]+\\}))'$", words = 7, built_words = 5, fields = CharLiteralEscapedUnicodeBracedFields, prepare = CharLiteralEscapedUnicodeBracedPrepare, view = CharLiteralEscapedUnicodeBracedNodeRecord, prepare_fn = prepare_char_literal_escaped_unicode_braced)]
+#[node(kind = kind::CHAR_LITERAL_ESCAPED_UNICODE_BRACED, interior = "^(?<byte>b)?'(?<content>\\\\(?:u\\{[0-9a-fA-F]+\\}))'$", words = 5, built_words = 5, fields = CharLiteralEscapedUnicodeBracedFields, prepare = CharLiteralEscapedUnicodeBracedPrepare, view = CharLiteralEscapedUnicodeBracedNodeRecord, prepare_fn = prepare_char_literal_escaped_unicode_braced)]
 pub struct CharLiteralEscapedUnicodeBracedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 5, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
     #[slot(capture = "byte", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "content", word = 3, width = 1, forms = 4, built = 3)]
     pub content: String,
 }
 
@@ -32278,19 +32278,19 @@ fn prepare_char_literal_escaped_unicode_braced<N: CharLiteralEscapedUnicodeBrace
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::CHAR_LITERAL_ESCAPED_HEX, interior = "^(?<byte>b)?'(?<content>\\\\(?:x[0-9a-fA-F]{2}))'$", words = 7, built_words = 5, fields = CharLiteralEscapedHexFields, prepare = CharLiteralEscapedHexPrepare, view = CharLiteralEscapedHexNodeRecord, prepare_fn = prepare_char_literal_escaped_hex)]
+#[node(kind = kind::CHAR_LITERAL_ESCAPED_HEX, interior = "^(?<byte>b)?'(?<content>\\\\(?:x[0-9a-fA-F]{2}))'$", words = 5, built_words = 5, fields = CharLiteralEscapedHexFields, prepare = CharLiteralEscapedHexPrepare, view = CharLiteralEscapedHexNodeRecord, prepare_fn = prepare_char_literal_escaped_hex)]
 pub struct CharLiteralEscapedHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 5, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_byte")]
     #[slot(capture = "byte", word = 2, bit = 0)]
     pub byte: bool,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "content", word = 3, width = 1, forms = 4, built = 3)]
     pub content: String,
 }
 
@@ -32355,16 +32355,16 @@ fn prepare_char_literal_escaped_hex<N: CharLiteralEscapedHexPrepare + ?Sized>(no
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_SIMPLE, interior = "^\\\\(?<content>(?:[^xu]))$", affixes = ("\\", ""), words = 6, built_words = 4, fields = EscapeSequenceSimpleFields, prepare = EscapeSequenceSimplePrepare, view = EscapeSequenceSimpleNodeRecord, prepare_fn = prepare_escape_sequence_simple)]
+#[node(kind = kind::ESCAPE_SEQUENCE_SIMPLE, interior = "^\\\\(?<content>(?:[^xu]))$", affixes = ("\\", ""), words = 4, built_words = 4, fields = EscapeSequenceSimpleFields, prepare = EscapeSequenceSimplePrepare, view = EscapeSequenceSimpleNodeRecord, prepare_fn = prepare_escape_sequence_simple)]
 pub struct EscapeSequenceSimpleNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(word = 3, width = 1, forms = 4, built = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
 }
 
@@ -32429,16 +32429,16 @@ fn prepare_escape_sequence_simple<N: EscapeSequenceSimplePrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_FIXED, interior = "^\\\\(?<content>(?:u[0-9a-fA-F]{4}))$", affixes = ("\\", ""), words = 6, built_words = 4, fields = EscapeSequenceUnicodeFixedFields, prepare = EscapeSequenceUnicodeFixedPrepare, view = EscapeSequenceUnicodeFixedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_fixed)]
+#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_FIXED, interior = "^\\\\(?<content>(?:u[0-9a-fA-F]{4}))$", affixes = ("\\", ""), words = 4, built_words = 4, fields = EscapeSequenceUnicodeFixedFields, prepare = EscapeSequenceUnicodeFixedPrepare, view = EscapeSequenceUnicodeFixedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_fixed)]
 pub struct EscapeSequenceUnicodeFixedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(word = 3, width = 1, forms = 4, built = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
 }
 
@@ -32503,16 +32503,16 @@ fn prepare_escape_sequence_unicode_fixed<N: EscapeSequenceUnicodeFixedPrepare + 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_BRACED, interior = "^\\\\(?<content>(?:u\\{[0-9a-fA-F]+\\}))$", affixes = ("\\", ""), words = 6, built_words = 4, fields = EscapeSequenceUnicodeBracedFields, prepare = EscapeSequenceUnicodeBracedPrepare, view = EscapeSequenceUnicodeBracedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_braced)]
+#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_BRACED, interior = "^\\\\(?<content>(?:u\\{[0-9a-fA-F]+\\}))$", affixes = ("\\", ""), words = 4, built_words = 4, fields = EscapeSequenceUnicodeBracedFields, prepare = EscapeSequenceUnicodeBracedPrepare, view = EscapeSequenceUnicodeBracedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_braced)]
 pub struct EscapeSequenceUnicodeBracedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(word = 3, width = 1, forms = 4, built = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
 }
 
@@ -32577,16 +32577,16 @@ fn prepare_escape_sequence_unicode_braced<N: EscapeSequenceUnicodeBracedPrepare 
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_HEX, interior = "^\\\\(?<content>(?:x[0-9a-fA-F]{2}))$", affixes = ("\\", ""), words = 6, built_words = 4, fields = EscapeSequenceHexFields, prepare = EscapeSequenceHexPrepare, view = EscapeSequenceHexNodeRecord, prepare_fn = prepare_escape_sequence_hex)]
+#[node(kind = kind::ESCAPE_SEQUENCE_HEX, interior = "^\\\\(?<content>(?:x[0-9a-fA-F]{2}))$", affixes = ("\\", ""), words = 4, built_words = 4, fields = EscapeSequenceHexFields, prepare = EscapeSequenceHexPrepare, view = EscapeSequenceHexNodeRecord, prepare_fn = prepare_escape_sequence_hex)]
 pub struct EscapeSequenceHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(word = 3, width = 1, forms = 4, built = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "content", word = 2, width = 1, forms = 4, built = 2)]
     pub content: String,
 }
 
@@ -38413,19 +38413,19 @@ impl ::sittir_core::render::Render for InnerDocCommentMarkerNode {
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_RAW_STRING_LITERAL_START, interior = "^(?<prefix>br|cr|r)(?<hashes>(?:#{0,255}))\"$", words = 8, built_words = 5, fields = RawStringLiteralStartFields, prepare = RawStringLiteralStartPrepare, view = RawStringLiteralStartNodeRecord, prepare_fn = prepare_raw_string_literal_start, facet = hashes)]
+#[node(kind = kind::_RAW_STRING_LITERAL_START, interior = "^(?<prefix>br|cr|r)(?<hashes>(?:#{0,255}))\"$", words = 5, built_words = 5, fields = RawStringLiteralStartFields, prepare = RawStringLiteralStartPrepare, view = RawStringLiteralStartNodeRecord, prepare_fn = prepare_raw_string_literal_start, facet = hashes)]
 pub struct RawStringLiteralStartNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6, width = 2, forms = 4, built = 4)]
+    #[slot(word = 4, width = 1, forms = 4, built = 4)]
     pub verbatim: Option<String>,
     #[wire(key = "_prefix")]
-    #[slot(capture = "prefix", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "prefix", word = 2, width = 1, forms = 4, built = 2)]
     pub prefix: String,
     #[wire(key = "_hashes")]
-    #[slot(capture = "hashes", word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(capture = "hashes", word = 3, width = 1, forms = 4, built = 3)]
     pub hashes: Option<String>,
 }
 
@@ -38509,16 +38509,16 @@ impl ::sittir_core::delimiters::DelimiterToken for RawStringLiteralStartNodeReco
 }
 
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
-#[node(kind = kind::_RAW_STRING_LITERAL_END, interior = "^\"(?<hashes>(?:#{0,255}))$", words = 6, built_words = 4, fields = RawStringLiteralEndFields, prepare = RawStringLiteralEndPrepare, view = RawStringLiteralEndNodeRecord, prepare_fn = prepare_raw_string_literal_end, facet = hashes)]
+#[node(kind = kind::_RAW_STRING_LITERAL_END, interior = "^\"(?<hashes>(?:#{0,255}))$", words = 4, built_words = 4, fields = RawStringLiteralEndFields, prepare = RawStringLiteralEndPrepare, view = RawStringLiteralEndNodeRecord, prepare_fn = prepare_raw_string_literal_end, facet = hashes)]
 pub struct RawStringLiteralEndNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4, width = 2, forms = 4, built = 3)]
+    #[slot(word = 3, width = 1, forms = 4, built = 3)]
     pub verbatim: Option<String>,
     #[wire(key = "_hashes")]
-    #[slot(capture = "hashes", word = 2, width = 2, forms = 4, built = 2)]
+    #[slot(capture = "hashes", word = 2, width = 1, forms = 4, built = 2)]
     pub hashes: Option<String>,
 }
 

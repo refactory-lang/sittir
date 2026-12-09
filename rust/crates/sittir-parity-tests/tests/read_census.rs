@@ -25,7 +25,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::Write as _;
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
-use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, MAX_CHUNKS};
+use sittir_core::arena::site::{site_row, CellSite};
+use sittir_core::arena::{header_of, text_span, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, MAX_CHUNKS};
 use sittir_core::engine::{Backing, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
 use sittir_core::options::ResolvedOptions;
@@ -389,12 +390,14 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         }
         if let Some(root) = parsed.root {
             let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
+            let text_refs = SideRecord::read(arena, read).expect("the read's own side record").spans_and_starts.map_or_else(Vec::new, |at| SideRecord::read(arena, at).expect("the read's spans and starts").text_refs);
             let spans_and_starts = SideRecord {
                 spans: sittir_core::arena::read_spans(arena, read).expect("the read's spans"),
                 starts: sittir_core::arena::read_entry_starts(arena, read).expect("the read's starts").map(<[u32]>::to_vec),
+                text_refs,
                 ..SideRecord::default()
             };
-            tally.read_sides.add((encoded(&SideRecord::of_read(parsed.source)).len() + encoded(&spans_and_starts).len()) as u64);
+            tally.read_sides.add((encoded(&SideRecord::of_read(parsed.source, sittir_core::arena::read_breaks_lf(arena, parsed.read).expect("the read's line breaks"))).len() + encoded(&spans_and_starts).len()) as u64);
             let mut seen = HashSet::new();
             let mut pending = vec![root];
             tally.textref.named_reads.clear();
@@ -494,7 +497,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             let words = &record[cell.word as usize..(cell.word + cell.width) as usize];
             match cell.run {
                 None => {
-                    count_cell(words, cell, (at, holder_start), arena, bits, grammar, tally, pending, "", &mut named, &mut own);
+                    count_cell(words, cell, CellSite { word: cell.word, item: 0 }, (at, holder_start), arena, bits, grammar, tally, pending, "", &mut named, &mut own);
                 }
                 Some(item_width) => {
                     tally.list_cells.add(1);
@@ -504,8 +507,8 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                         note_allocation(tally, 1 + u64::from(list.len) * u64::from(item_width));
                     }
                     let mut items = Vec::new();
-                    for item in list.items(arena, item_width).expect("list items") {
-                        match count_cell(item, cell, (at, holder_start), arena, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
+                    for (n, item) in (0..).zip(list.items(arena, item_width).expect("list items")) {
+                        match count_cell(item, cell, CellSite { word: cell.word, item: n }, (at, holder_start), arena, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
                             Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
                             Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
                             None => {}
@@ -568,7 +571,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                     tally.cell_rows_not_a_row += 1;
                 }
             }
-            RunEntry::Row { facts, span, inner } => {
+            RunEntry::Row { facts, span, inner, .. } => {
                 if let Some(&(cell_kind, naming, slot)) = named.get(&entry) {
                     tally.cell_rows_named += 1;
                     if !cell_holds_row_kind(cell_kind, facts) {
@@ -682,17 +685,24 @@ enum Item {
 }
 
 #[allow(clippy::too_many_arguments, reason = "a cell fills the tally, the pending records and the named rows of its record")]
-fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
+fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, site: CellSite, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
     let width = words.len() as u64;
-    let cell = Cell::decode_parsed(words, shape, holder, arena, bits).expect("a parsed cell");
+    let cell = Cell::decode(CellWord(words[0]), arena, bits).expect("a parsed cell");
+    let row = match cell {
+        Cell::Leaf { .. } | Cell::Unit { .. } => site_row(arena, holder, site).ok(),
+        _ => None,
+    };
     let item = match cell {
-        Cell::ParsedLeaf { row, .. } | Cell::Unit { row: Some(row), .. } if row.0 >= 2 => Some(Item::Row(row.0 as usize - 2)),
+        Cell::Leaf { .. } | Cell::Unit { .. } => row.filter(|&row| row >= 2).map(|row| Item::Row(row as usize - 2)),
         Cell::Child { at, .. } => Some(Item::Record(at)),
         _ => None,
     };
+    let span_of = |text| text_span(arena.text_ref_at(text).expect("a TextRef")).expect("a read's slice");
     let form = match cell {
         Cell::Absent => "absent",
-        Cell::ParsedLeaf { kind, row, span } => {
+        Cell::Leaf { kind, text, .. } => {
+            let span = span_of(text);
+            let row = row.expect("a leaf's row");
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(width);
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
@@ -700,15 +710,16 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
             dump_cell(tally, "leaf", (holder, holder_kind, holder_start), shape.key, kind, (span.start, span.end));
             *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
-            tally.largest_row = tally.largest_row.max(row.0);
-            if row.0 >= 2 {
-                named.insert(row.0 as usize - 2, (kind, Naming::Leaf, shape.key));
-            } else if row.0 == 1 {
+            tally.largest_row = tally.largest_row.max(row);
+            if row >= 2 {
+                named.insert(row as usize - 2, (kind, Naming::Leaf, shape.key));
+            } else if row == 1 {
                 own.push((kind, Naming::Leaf));
             }
             "leaf"
         }
-        Cell::ParsedText { span } => {
+        Cell::Text { text } => {
+            let span = span_of(text);
             tally.longest_text = tally.longest_text.max(span.end - span.start);
             *tally.textref.text_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
@@ -722,17 +733,17 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             pending.push(at);
             "child"
         }
-        Cell::Unit { kind, row } => {
+        Cell::Unit { kind } => {
             tally.unit_cells.entry(kind_name(grammar, kind)).or_default().add(width);
             if row.is_none() {
                 tally.units_row_less.add(width);
             }
             if let Some(row) = row {
-                tally.largest_row = tally.largest_row.max(row.0);
+                tally.largest_row = tally.largest_row.max(row);
             }
-            if let Some(row) = row.filter(|row| row.0 >= 2) {
-                named.insert(row.0 as usize - 2, (kind, Naming::Unit, shape.key));
-            } else if row.is_some_and(|row| row.0 == 1) {
+            if let Some(row) = row.filter(|&row| row >= 2) {
+                named.insert(row as usize - 2, (kind, Naming::Unit, shape.key));
+            } else if row == Some(1) {
                 own.push((kind, Naming::Unit));
             }
             "unit"

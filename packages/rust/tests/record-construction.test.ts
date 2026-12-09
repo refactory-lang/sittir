@@ -129,13 +129,13 @@ describe('record construction', () => {
 		}
 	});
 
-	it('writes a leaf text anew whose string chunk the releases waiting to cross leave unheld', async () => {
+	it("writes a leaf's TextRef anew once the releases waiting to cross free the sealed TextRef chunk that held it", async () => {
 		using engine = await rust.createEngine({ nodeStorage: 'arena' });
 		const b = engine.build;
 		const before = engine.diagnostics.arenaMemory!()!.live;
-		const chunkOf = (leaf: object): Uint8Array => {
+		const chunkOf = (leaf: object): ArrayLike<number> => {
 			const data = builtLeafOf(leaf)?.text.data;
-			if (data === undefined) throw new Error('a built leaf holds its text in a string chunk');
+			if (data === undefined) throw new Error('a placed built leaf holds its TextRef in a TextRef chunk');
 			return data;
 		};
 		const statement = (name: string) => {
@@ -144,7 +144,7 @@ describe('record construction', () => {
 		};
 		const first = statement('only');
 		const sealed = [first];
-		while (sealed.at(-1)!.chunk === first.chunk) sealed.push(statement(`filler_${sealed.length}_${'x'.repeat(96)}`));
+		while (sealed.at(-1)!.chunk === first.chunk) sealed.push(statement(`filler_${sealed.length}`));
 		const open = sealed.pop()!;
 		for (const { root } of sealed) engine.release(root);
 		const again = statement('only');

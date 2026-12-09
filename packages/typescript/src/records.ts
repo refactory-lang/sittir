@@ -13,10 +13,10 @@ export const records = {
 		statements: { word: 3, width: 1, run: 1, forms: 3, built: 3 }
 	},
 	HashBangLineNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	NamespaceExportNode: { words: 3, builtWords: 3, module_export_name: { word: 2, width: 1, forms: 3, built: 2 } },
 	ExportClauseNode: { words: 3, builtWords: 3, export_specifiers: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -323,10 +323,10 @@ export const records = {
 	UnescapedDoubleStringFragmentNode: { words: 2, builtWords: 2 },
 	UnescapedSingleStringFragmentNode: { words: 2, builtWords: 2 },
 	EscapeSequenceNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	TemplateStringNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	TemplateSubstitutionNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
@@ -340,10 +340,10 @@ export const records = {
 	RegexFlagsNode: { words: 2, builtWords: 2 },
 	IdentifierNode: { words: 2, builtWords: 2 },
 	PrivatePropertyIdentifierNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	ArgumentsNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	DecoratorNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -730,97 +730,97 @@ export const records = {
 	},
 	ObjectTypeContentNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	CommentLineNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	CommentBlockNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	LiteralTypeNegativeNumberNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 1, built: 2 } },
 	NumberHexNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		radix_prefix: { word: 2, width: 2, forms: 4, built: 2 },
-		content: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		radix_prefix: { word: 2, width: 1, forms: 4, built: 2 },
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	NumberFloatPointNode: {
-		words: 14,
+		words: 8,
 		builtWords: 8,
-		integer: { word: 2, width: 2, forms: 4, built: 2 },
-		fraction: { word: 4, width: 2, forms: 4, built: 3 },
-		marker: { word: 6, width: 2, forms: 4, built: 4 },
-		exponent_sign: { word: 8, width: 2, forms: 4, built: 5 },
-		exponent: { word: 10, width: 2, forms: 4, built: 6 },
-		verbatim: { word: 12, width: 2, forms: 4, built: 7 }
+		integer: { word: 2, width: 1, forms: 4, built: 2 },
+		fraction: { word: 3, width: 1, forms: 4, built: 3 },
+		marker: { word: 4, width: 1, forms: 4, built: 4 },
+		exponent_sign: { word: 5, width: 1, forms: 4, built: 5 },
+		exponent: { word: 6, width: 1, forms: 4, built: 6 },
+		verbatim: { word: 7, width: 1, forms: 4, built: 7 }
 	},
 	NumberFloatLeadingPointNode: {
-		words: 12,
+		words: 7,
 		builtWords: 7,
-		fraction: { word: 2, width: 2, forms: 4, built: 2 },
-		marker: { word: 4, width: 2, forms: 4, built: 3 },
-		exponent_sign: { word: 6, width: 2, forms: 4, built: 4 },
-		exponent: { word: 8, width: 2, forms: 4, built: 5 },
-		verbatim: { word: 10, width: 2, forms: 4, built: 6 }
+		fraction: { word: 2, width: 1, forms: 4, built: 2 },
+		marker: { word: 3, width: 1, forms: 4, built: 3 },
+		exponent_sign: { word: 4, width: 1, forms: 4, built: 4 },
+		exponent: { word: 5, width: 1, forms: 4, built: 5 },
+		verbatim: { word: 6, width: 1, forms: 4, built: 6 }
 	},
 	NumberFloatScientificNode: {
-		words: 12,
+		words: 7,
 		builtWords: 7,
-		integer: { word: 2, width: 2, forms: 4, built: 2 },
-		marker: { word: 4, width: 2, forms: 4, built: 3 },
-		exponent_sign: { word: 6, width: 2, forms: 4, built: 4 },
-		exponent: { word: 8, width: 2, forms: 4, built: 5 },
-		verbatim: { word: 10, width: 2, forms: 4, built: 6 }
+		integer: { word: 2, width: 1, forms: 4, built: 2 },
+		marker: { word: 3, width: 1, forms: 4, built: 3 },
+		exponent_sign: { word: 4, width: 1, forms: 4, built: 4 },
+		exponent: { word: 5, width: 1, forms: 4, built: 5 },
+		verbatim: { word: 6, width: 1, forms: 4, built: 6 }
 	},
 	NumberLegacyOctalNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	NumberDecimalNode: { words: 2, builtWords: 2 },
 	NumberBinaryNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		radix_prefix: { word: 2, width: 2, forms: 4, built: 2 },
-		content: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		radix_prefix: { word: 2, width: 1, forms: 4, built: 2 },
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	NumberOctalNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		radix_prefix: { word: 2, width: 2, forms: 4, built: 2 },
-		content: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		radix_prefix: { word: 2, width: 1, forms: 4, built: 2 },
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	NumberBigintHexNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	NumberBigintBinaryNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	NumberBigintOctalNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	NumberBigintDecimalNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	BinaryExpressionInNode: {
 		words: 4,

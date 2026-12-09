@@ -182,16 +182,16 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
         arena.words(at, record.built_words.max(HEADER_WORDS))?;
         side.read_over(arena, super::borrowed::side_of(arena, at)?)?;
         super::cell::built_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
-            match Cell::decode_built(word, arena, bits)? {
+            match Cell::decode(word, arena, bits)? {
                 Cell::Child { at: child, .. } if arena.read_record(child) => linked.push(NodeId::record(child.0)),
                 Cell::Child { kind, at: child, .. } => pending.push(Step::Enter(child, kind)),
                 Cell::ReadLeaf { name, .. } => linked.push(name),
-                Cell::BuiltLeaf { kind, text, .. } => {
+                Cell::Leaf { kind, text, .. } => {
                     shape(kind).ok_or(malformed("built leaf kind", u32::from(kind.0)))?;
-                    arena.text(text)?;
+                    arena.resolve_text(text)?;
                 }
-                Cell::BuiltText { text } => {
-                    arena.text(text)?;
+                Cell::Text { text } => {
+                    arena.resolve_text(text)?;
                 }
                 _ => {}
             }
@@ -207,7 +207,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
 mod tests {
     use super::*;
     use crate::arena::built_image::{built_cell, BuiltImage};
-    use crate::arena::{ArenaChunks, BuiltWriter, StringRef, CHUNK_WORDS, MAX_BUILT_CHUNKS};
+    use crate::arena::{ArenaChunks, BuiltWriter, TextRef, CHUNK_WORDS, MAX_BUILT_CHUNKS};
     use crate::record::form;
     use crate::slot::ChangedEdges;
 
@@ -256,11 +256,15 @@ mod tests {
     #[test]
     fn a_built_leaf_cell_is_admitted_by_its_kind_and_its_text() {
         let mut image = BuiltImage::new(BITS);
-        let leaves = [image.entry(LEAF, "x"), image.entry(KindId(40), "x"), image.entry_claiming(LEAF, 64, "x")];
-        let [admitted, unknown, past] = leaves.map(|leaf| pair(&mut image, leaf));
+        let entry = image.entry("x");
+        let texts = [TextRef::Whole { kind: LEAF, entry }, TextRef::Whole { kind: KindId(40), entry }, TextRef::Slice { kind: LEAF, entry, offset: 0, len: 64 }];
+        let [admitted, unknown, past] = texts.map(|text| {
+            let leaf = image.text_ref(&text);
+            pair(&mut image, leaf)
+        });
         assert_eq!(admit(&image, admitted, shape, BITS), Ok(Vec::new()));
         assert_eq!(admit(&image, unknown, shape, BITS), Err(ArenaError::Malformed { what: "built leaf kind", word: 40 }));
-        assert!(matches!(admit(&image, past, shape, BITS), Err(ArenaError::BadString(StringRef { len: 64, .. }))));
+        assert!(matches!(admit(&image, past, shape, BITS), Err(ArenaError::Malformed { what: "TextRef slice", .. })));
     }
 
     #[test]

@@ -134,22 +134,31 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
 }
 
 /// Whether each leaf and unit cell of the record at `at` in `arena` names a
-/// node of `runs` by its holder's run (`RunNodes::row_index`): a leaf one of
-/// the cell's span.
+/// node of `runs` by the row of its holder's run that records its site
+/// (`RunNodes::row_index`): a leaf one of its `TextRef`'s span, a unit one
+/// only where a row records its site.
 fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<bool, super::ArenaError> {
-    let cells = parsed_cells::<N>(arena, at, bits)?;
+    let cells = super::view::parsed_cells(arena, at, N::shape, bits)?;
     let own = runs.index_of(at)?;
-    for cell in cells {
+    let mut rows = super::side::HolderRows::new(arena, at);
+    for (shape, item, cell) in cells {
+        let site = super::site::CellSite { word: shape.word, item };
         let named = match cell {
-            Cell::ParsedLeaf { kind, span, row } => {
-                let index = runs.row_index(at, row.0)?;
-                let kid = runs.kid(index);
-                kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
-            }
-            Cell::Unit { kind, row: Some(row) } => {
-                let index = runs.row_index(at, row.0)?;
-                (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
-            }
+            Cell::Leaf { kind, text, .. } => match (rows.site(site)?, super::text_span(arena.text_ref_at(text)?)) {
+                (Some((row, ..)), Some(span)) => {
+                    let index = runs.row_index(at, row.0)?;
+                    let kid = runs.kid(index);
+                    kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
+                }
+                _ => false,
+            },
+            Cell::Unit { kind } if kind != KindId::BLANK => match rows.site(site)? {
+                Some((row, ..)) => {
+                    let index = runs.row_index(at, row.0)?;
+                    (!runs.missing(index) || runs.kid(index).display == kind) && (index == own || runs.parent(index).is_some())
+                }
+                None => true,
+            },
             _ => true,
         };
         if !named {
@@ -157,12 +166,6 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
         }
     }
     Ok(true)
-}
-
-/// The cells of the parsed record at `at` in `arena`, as its kind's shape
-/// lays them out: each slot's, a list slot's each item's.
-fn parsed_cells<N: RecordCells>(arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<Vec<Cell>, super::ArenaError> {
-    Ok(super::view::parsed_cells(arena, at, N::shape, bits)?.into_iter().map(|(_, _, cell)| cell).collect())
 }
 
 /// A grammar's render of a record: its generated `render_record`. Its

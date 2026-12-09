@@ -442,7 +442,7 @@ fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
         let store = over.engine.written().clone();
         let mut built = over.engine.written().built_mut();
         let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
-        match Cell::decode_built(word, &*built, sittir_rust::RustGrammar::KIND_BITS) {
+        match Cell::decode(word, &*built, sittir_rust::RustGrammar::KIND_BITS) {
             Ok(Cell::Child { at, .. }) => at,
             other => panic!("a built root: {other:?}"),
         }

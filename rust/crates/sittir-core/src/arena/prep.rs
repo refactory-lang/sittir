@@ -229,7 +229,7 @@ impl RecordKey {
                 let place = place_of(view, record)?;
                 Ok(Self { node: view.node(), at: Some(record), side_at, header: super::header_word(words), place })
             }
-            Cell::BuiltLeaf { kind, .. } if claims(kind) => Ok(Self { node: None, at: None, side_at: Address::NONE, header: 0, place: super::built_leaf_place(at.site)? }),
+            Cell::Leaf { kind, .. } if claims(kind) => Ok(Self { node: None, at: None, side_at: Address::NONE, header: 0, place: super::built_leaf_place(at.site)? }),
             Cell::ReadLeaf { kind, at: record, name, .. } if claims(kind) => {
                 Ok(Self { node: None, at: Some(record), side_at: Address::NONE, header: 0, place: super::linked_leaf_place(view, record, name, at.site)? })
             }
@@ -541,12 +541,12 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
         let item = |cell: Cell, item: u32| -> Result<Option<Item>, ArenaError> {
             let site = Site { holder: place, word, item: ItemIndex(item) };
             let unit = match cell {
-                Cell::Unit { kind, row: None } if view.node().is_some() && kind != KindId::BLANK => Some(kind),
+                Cell::Unit { kind } if view.node().is_some() && kind != KindId::BLANK => Some(kind),
                 _ => None,
             };
             let cell = match cell {
                 Cell::Absent => match prep.prepared.node(place).and_then(|node| node.slot(word)).and_then(|slot| slot.unit) {
-                    Some(kind) if self.shape.run.is_none() => Cell::Unit { kind, row: None },
+                    Some(kind) if self.shape.run.is_none() => Cell::Unit { kind },
                     _ => return Ok(None),
                 },
                 cell => cell,

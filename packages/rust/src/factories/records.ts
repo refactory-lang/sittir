@@ -18692,7 +18692,7 @@ function buildIntegerLiteralDecimal$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerLiteralDecimal as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'suffix', _suffix));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'suffix', _suffix));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralDecimal.Bound;
 	});
@@ -18844,7 +18844,7 @@ function buildIntegerLiteralHex$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerLiteralHex as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'suffix', _suffix));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'suffix', _suffix));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralHex.Bound;
 	});
@@ -18991,7 +18991,7 @@ function buildIntegerLiteralBinary$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerLiteralBinary as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'suffix', _suffix));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'suffix', _suffix));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralBinary.Bound;
 	});
@@ -19143,7 +19143,7 @@ function buildIntegerLiteralOctal$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerLiteralOctal as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'suffix', _suffix));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'suffix', _suffix));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLiteralOctal.Bound;
 	});
@@ -28000,7 +28000,7 @@ function buildRawStringLiteralStart$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RawStringLiteralStart as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'prefix', _prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'hashes', _hashes));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'hashes', _hashes));
 		const node = arena.view(record);
 		return node as unknown as T.RawStringLiteralStart.Bound;
 	});
@@ -31084,53 +31084,53 @@ export const builtViews: BuiltViews = Object.freeze({
 		480: 2
 	}),
 	places: Object.freeze({
-		123: [[2, 2, 2, 4, 0, '_content']],
-		127: [[2, 2, 2, 4, 0, '_name']],
+		123: [[2, 2, 1, 4, 0, '_content']],
+		127: [[2, 2, 1, 4, 0, '_name']],
 		141: [
-			[2, 2, 2, 4, 0, '_content'],
-			[4, 3, 2, 4, 0, '_suffix']
+			[2, 2, 1, 4, 0, '_content'],
+			[3, 3, 1, 4, 0, '_suffix']
 		],
 		142: [
-			[2, 2, 2, 4, 0, '_content'],
-			[4, 3, 2, 4, 0, '_suffix']
+			[2, 2, 1, 4, 0, '_content'],
+			[3, 3, 1, 4, 0, '_suffix']
 		],
 		143: [
-			[2, 2, 2, 4, 0, '_content'],
-			[4, 3, 2, 4, 0, '_suffix']
+			[2, 2, 1, 4, 0, '_content'],
+			[3, 3, 1, 4, 0, '_suffix']
 		],
 		144: [
-			[2, 2, 2, 4, 0, '_content'],
-			[4, 3, 2, 4, 0, '_suffix']
+			[2, 2, 1, 4, 0, '_content'],
+			[3, 3, 1, 4, 0, '_suffix']
 		],
 		145: [
 			[2, 0],
-			[3, 3, 2, 4, 0, '_content']
+			[3, 3, 1, 4, 0, '_content']
 		],
 		147: [
 			[2, 0],
-			[3, 3, 2, 4, 0, '_content']
+			[3, 3, 1, 4, 0, '_content']
 		],
 		148: [
 			[2, 0],
-			[3, 3, 2, 4, 0, '_content']
+			[3, 3, 1, 4, 0, '_content']
 		],
 		149: [
 			[2, 0],
-			[3, 3, 2, 4, 0, '_content']
+			[3, 3, 1, 4, 0, '_content']
 		],
 		150: [
 			[2, 0],
-			[3, 3, 2, 4, 0, '_content']
+			[3, 3, 1, 4, 0, '_content']
 		],
-		151: [[2, 2, 2, 4, 0, '_content']],
-		152: [[2, 2, 2, 4, 0, '_content']],
-		153: [[2, 2, 2, 4, 0, '_content']],
-		154: [[2, 2, 2, 4, 0, '_content']],
+		151: [[2, 2, 1, 4, 0, '_content']],
+		152: [[2, 2, 1, 4, 0, '_content']],
+		153: [[2, 2, 1, 4, 0, '_content']],
+		154: [[2, 2, 1, 4, 0, '_content']],
 		159: [
-			[2, 2, 2, 4, 0, '_prefix'],
-			[4, 3, 2, 4, 0, '_hashes']
+			[2, 2, 1, 4, 0, '_prefix'],
+			[3, 3, 1, 4, 0, '_hashes']
 		],
-		161: [[2, 2, 2, 4, 0, '_hashes']],
+		161: [[2, 2, 1, 4, 0, '_hashes']],
 		176: [
 			[2, 2, 1, 1, 0, '_shebang'],
 			[3, 3, 1, 3, 1, '_statements']

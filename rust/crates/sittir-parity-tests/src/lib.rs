@@ -780,7 +780,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
             let store = self.engine.written().clone();
             let mut built = self.engine.written().built_mut();
             let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
-            match Cell::decode_built(word, &*built, G::KIND_BITS) {
+            match Cell::decode(word, &*built, G::KIND_BITS) {
                 Ok(Cell::Child { at, .. }) => at,
                 other => panic!("a built root: {other:?}"),
             }

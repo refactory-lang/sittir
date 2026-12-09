@@ -1,13 +1,12 @@
-//! Every cell a read writes is one word, as a built record's is, but a
-//! slot that can hold captured text, whose cell keeps its start in a second
-//! word; a list's run holds one word per item.
+//! Every cell a read writes is one word, as a built record's is, captured
+//! text's included; a list's run holds one word per item.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::{header_of, Address, ArenaRead, HydrateNode, RecordCells, RecordGrammar};
 use sittir_core::engine::Engine;
 use sittir_core::options::ResolvedOptions;
-use sittir_core::record::{form, PARSED_KIND_BITS};
+use sittir_core::record::PARSED_KIND_BITS;
 use sittir_parity_tests::read_fixtures;
 
 /// The records under `root`, its own first.
@@ -23,8 +22,8 @@ fn records_under(arena: &dyn ArenaRead, root: Address) -> Vec<Address> {
 }
 
 /// Each slot of a record a read of `name`'s fixtures writes whose cell is
-/// not the width its forms give it: its kind, its key, its width and its
-/// run's item width; and the records read.
+/// not one word: its kind, its key, its width and its run's item width; and
+/// the records read.
 fn wider_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> (Vec<String>, usize) {
     let mut wider = Vec::new();
     let mut read = 0;
@@ -38,7 +37,6 @@ fn wider_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str
             let Some(shape) = N::shape(kind) else { continue };
             for cell in shape.cells {
                 let expected = match cell.run {
-                    None if cell.forms & form::TEXT != 0 => (2, None),
                     None => (1, None),
                     Some(_) => (1, Some(1)),
                 };
@@ -64,6 +62,6 @@ fn every_parsed_cell_is_one_word() {
     ];
     for (name, (wider, read)) in checked {
         assert!(read > 0, "{name}: its fixtures leave records");
-        assert!(wider.is_empty(), "{name}: cells wider than one word, or two for captured text:\n  {}", wider.join("\n  "));
+        assert!(wider.is_empty(), "{name}: cells wider than one word:\n  {}", wider.join("\n  "));
     }
 }

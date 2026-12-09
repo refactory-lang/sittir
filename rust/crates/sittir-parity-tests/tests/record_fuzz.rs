@@ -39,20 +39,22 @@ const MUTATIONS: u32 = 400;
 struct Image {
     words: Vec<Option<Vec<u32>>>,
     bytes: Vec<Option<Vec<u8>>>,
+    text_refs: Vec<Option<Vec<u32>>>,
 }
 
 impl Image {
     fn of(arena: &ArenaChunks) -> Self {
-        let (mut words, mut bytes) = (vec![None], vec![None]);
+        let (mut words, mut bytes, mut text_refs) = (vec![None], vec![None], vec![None]);
         for n in 1.. {
-            let (chunk, string) = (arena.chunk(n), arena.string_chunk(n));
-            if chunk.is_none() && string.is_none() {
+            let (chunk, string, refs) = (arena.chunk(n), arena.string_chunk(n), arena.text_ref_chunk(n));
+            if chunk.is_none() && string.is_none() && refs.is_none() {
                 break;
             }
             words.push(chunk.map(<[u32]>::to_vec));
             bytes.push(string.map(<[u8]>::to_vec));
+            text_refs.push(refs.map(<[u32]>::to_vec));
         }
-        Self { words, bytes }
+        Self { words, bytes, text_refs }
     }
 
     fn word_mut(&mut self, at: Address) -> &mut u32 {
@@ -67,6 +69,10 @@ impl ArenaRead for Image {
 
     fn string_chunk(&self, n: u32) -> Option<&[u8]> {
         self.bytes.get(n as usize)?.as_deref()
+    }
+
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
+        self.text_refs.get(n as usize)?.as_deref()
     }
 }
 
@@ -85,7 +91,7 @@ impl<T: Clone + sittir_core::heap::HeapBytes> Built<T> {
         let store = TriviaStore::new();
         let mut link = |_: &sittir_core::slot::NodeCoordinate| -> Result<Linked, sittir_core::arena::ArenaError> { Err(sittir_core::arena::ArenaError::Unwritable("a coordinate in a snapshot")) };
         let word = node.write_cell(&mut RecordSink::built(&mut arena, &store, &mut link)).ok()?;
-        let cell = Cell::decode_built(word, &arena, G::KIND_BITS).ok()?;
+        let cell = Cell::decode(word, &arena, G::KIND_BITS).ok()?;
         matches!(cell, Cell::Child { .. }).then(|| Self { image: Image::of(&arena), bits: G::KIND_BITS, store, root: CellAt { cell, node: None, site: None } })
     }
 
@@ -214,7 +220,7 @@ fn a_child_cell_naming_a_record_that_holds_it_is_refused() {
     let calls: Vec<(Address, Address)> = built
         .addresses()
         .into_iter()
-        .filter_map(|cell| match built.image.word(cell).ok().map(|word| Cell::decode_built(CellWord(word), &built.image, built.bits)) {
+        .filter_map(|cell| match built.image.word(cell).ok().map(|word| Cell::decode(CellWord(word), &built.image, built.bits)) {
             Some(Ok(Cell::Child { kind: CALL_EXPRESSION, at, .. })) => Some((cell, at)),
             _ => None,
         })

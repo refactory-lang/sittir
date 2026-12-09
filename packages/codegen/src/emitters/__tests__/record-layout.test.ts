@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FORM, RECORD_HEADER_WORDS, STORED, recordArgs, recordLayoutOf, slotRecordForm } from '../record-layout.ts';
 
 describe('recordLayoutOf', () => {
-	it('places the presence bits in words after the header, then each cell in field order, as wide as its forms, with one built word', () => {
+	it('places the presence bits in words after the header, then each cell in field order, one word each, with one built word', () => {
 		const layout = recordLayoutOf([
 			{ field: 'pattern', form: slotRecordForm(false, STORED.record, false) },
 			{ field: 'mutable', form: slotRecordForm(true, 0, false) },
@@ -13,9 +13,9 @@ describe('recordLayoutOf', () => {
 			{ field: 'pattern', word: RECORD_HEADER_WORDS + 1, forms: FORM.node, width: 1, built: RECORD_HEADER_WORDS + 1 },
 			{ field: 'mutable', word: RECORD_HEADER_WORDS, bit: 0 },
 			{ field: 'items', word: RECORD_HEADER_WORDS + 2, forms: FORM.node | FORM.unit, width: 1, run: 1, built: RECORD_HEADER_WORDS + 2 },
-			{ field: 'text', word: RECORD_HEADER_WORDS + 3, forms: FORM.text, width: 2, built: RECORD_HEADER_WORDS + 3 }
+			{ field: 'text', word: RECORD_HEADER_WORDS + 3, forms: FORM.text, width: 1, built: RECORD_HEADER_WORDS + 3 }
 		]);
-		expect(layout.words).toBe(RECORD_HEADER_WORDS + 5);
+		expect(layout.words).toBe(RECORD_HEADER_WORDS + 4);
 		expect(layout.builtWords).toBe(RECORD_HEADER_WORDS + 4);
 	});
 
@@ -39,10 +39,10 @@ describe('recordLayoutOf', () => {
 		expect(slotRecordForm(false, STORED.record, true)).toEqual({ tag: 'cell', forms: FORM.node, width: 1, run: 1 });
 	});
 
-	it('takes one word for a cell of any forms, two where captured text can be held, and a blank arm adds no width', () => {
+	it('takes one word for a cell of any forms, captured text included, and a blank arm adds no width', () => {
 		expect(slotRecordForm(false, STORED.unit | STORED.blank, false)).toEqual({ tag: 'cell', forms: FORM.unit | FORM.blank, width: 1 });
 		expect(slotRecordForm(false, STORED.record | STORED.leaf | STORED.unit, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.unit, width: 1 });
-		expect(slotRecordForm(false, STORED.leaf | STORED.text, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.text, width: 2 });
+		expect(slotRecordForm(false, STORED.leaf | STORED.text, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.text, width: 1 });
 	});
 });
 

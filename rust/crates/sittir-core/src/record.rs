@@ -4,43 +4,43 @@
 //! asserts, per slot, that the slot's type is stored as the forms stamped
 //! for it in a cell of the stamped width, and computes nothing else.
 //!
-//! A derived interior node accepts a two-word text cell for each capture and
-//! for the verbatim text a spelling outside its interior reads as:
+//! A derived interior node accepts a one-word text cell for each capture
+//! and for the verbatim text a spelling outside its interior reads as:
 //!
 #![cfg_attr(not(feature = "napi-bindings"), doc = "```")]
 #![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
-//! #[node(kind = KIND, interior = "(?<value>.*)", words = 6, built_words = 4)]
+//! #[node(kind = KIND, interior = "(?<value>.*)", words = 4, built_words = 4)]
 //! struct Example {
 //!     #[wire(key = "$_layout")]
 //!     #[layout]
 //!     layout: Option<Box<sittir_core::layout::NodeLayout<sittir_core::trivia::TriviaText>>>,
 //!     #[wire(key = "$verbatim")]
-//!     #[slot(word = 4, width = 2, forms = 4, built = 3)]
+//!     #[slot(word = 3, width = 1, forms = 4, built = 3)]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
-//!     #[slot(capture = "value", word = 2, width = 2, forms = 4, built = 2)]
+//!     #[slot(capture = "value", word = 2, width = 1, forms = 4, built = 2)]
 //!     value: String,
 //! }
 //! ```
 //!
-//! The same derive refuses the field one word short of its form:
+//! The same derive refuses a field stamped two words wide, which no cell is:
 //!
 #![cfg_attr(not(feature = "napi-bindings"), doc = "```compile_fail")]
 #![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
-//! #[node(kind = KIND, interior = "(?<value>.*)", words = 6, built_words = 4)]
+//! #[node(kind = KIND, interior = "(?<value>.*)", words = 5, built_words = 4)]
 //! struct Example {
 //!     #[wire(key = "$_layout")]
 //!     #[layout]
 //!     layout: Option<Box<sittir_core::layout::NodeLayout<sittir_core::trivia::TriviaText>>>,
 //!     #[wire(key = "$verbatim")]
-//!     #[slot(word = 4, width = 2, forms = 4, built = 3)]
+//!     #[slot(word = 4, width = 1, forms = 4, built = 3)]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
-//!     #[slot(capture = "value", word = 2, width = 1, forms = 4, built = 2)]
+//!     #[slot(capture = "value", word = 2, width = 2, forms = 4, built = 2)]
 //!     value: String,
 //! }
 //! ```
@@ -51,16 +51,16 @@
 #![cfg_attr(feature = "napi-bindings", doc = "```ignore")]
 //! # const KIND: sittir_core::types::KindId = sittir_core::types::KindId(1);
 //! #[derive(sittir_core::Node)]
-//! #[node(kind = KIND, interior = "(?<value>.*)", words = 6, built_words = 4)]
+//! #[node(kind = KIND, interior = "(?<value>.*)", words = 4, built_words = 4)]
 //! struct Example {
 //!     #[wire(key = "$_layout")]
 //!     #[layout]
 //!     layout: Option<Box<sittir_core::layout::NodeLayout<sittir_core::trivia::TriviaText>>>,
 //!     #[wire(key = "$verbatim")]
-//!     #[slot(word = 4, width = 2, forms = 4, built = 3)]
+//!     #[slot(word = 3, width = 1, forms = 4, built = 3)]
 //!     verbatim: Option<String>,
 //!     #[wire(key = "_value")]
-//!     #[slot(capture = "value", word = 1, width = 2, forms = 4, built = 2)]
+//!     #[slot(capture = "value", word = 1, width = 1, forms = 4, built = 2)]
 //!     value: String,
 //! }
 //! ```
@@ -91,17 +91,15 @@ pub mod stored {
 }
 
 /// The forms a parsed cell holds, as a slot's `forms` stamp spells them. A
-/// cell is one word, its low two bits naming its form
-/// (`arena::cell::parsed_tag`), but in a slot that can hold captured text,
-/// whose cell keeps its start in a second word (`parsed_width`).
+/// cell is one word in every slot, the form a built cell takes
+/// (`arena::Cell::decode`).
 pub mod form {
-    /// A parsed node: a leaf, which names its row, or a child with a
+    /// A parsed node: a leaf, which names its `TextRef`, or a child with a
     /// record, the built cell naming it.
     pub const NODE: u8 = 1;
-    /// A unit: the built cell of its kind, the blank arm's included, or the
-    /// row of a unit that is or holds `MISSING`.
+    /// A unit: the built cell of its kind, the blank arm's included.
     pub const UNIT: u8 = 2;
-    /// A captured string: its length, then its start.
+    /// A captured string: its `TextRef`, of the blank kind.
     pub const TEXT: u8 = 4;
     /// Not a form: the slot admits a choice's blank arm, which a read takes
     /// for no child, so it never holds absent.
@@ -127,13 +125,6 @@ pub const fn forms_of(stored: u8) -> u8 {
         forms |= form::UNIT | form::BLANK;
     }
     forms
-}
-
-/// The words a cell of `forms` takes: two in a slot that can hold captured
-/// text, one in every other.
-#[must_use]
-pub const fn parsed_width(forms: u8) -> u32 {
-    if forms & form::TEXT != 0 { 2 } else { 1 }
 }
 
 /// What a node type's values are stored as (`stored`). The derive writes
@@ -192,14 +183,15 @@ impl<T: RecordCell> RecordCell for NonEmptyVec<T> {
     const LIST: bool = true;
 }
 
-/// Whether `T` is held in a cell of `forms` and `width` words, or for a
-/// list in one word naming a run of `run`-word item cells.
+/// Whether `T` is held in a one-word cell of `forms`, `width` words
+/// stamped, or for a list in one naming a run of `run`-word item cells:
+/// every cell is one word.
 #[must_use]
 pub const fn fits_cell<T: RecordCell>(forms: u8, width: u32, run: u32) -> bool {
     if T::PRESENCE || forms != forms_of(T::STORED) {
         return false;
     }
-    if T::LIST { width == 1 && run == parsed_width(forms) } else { run == 0 && width == parsed_width(forms) }
+    if T::LIST { width == 1 && run == 1 } else { run == 0 && width == 1 }
 }
 
 /// Whether `T` is a presence, which a stamped bit holds.
@@ -237,19 +229,18 @@ mod tests {
     }
 
     #[test]
-    fn a_slot_of_more_than_one_form_takes_one_word_unless_it_can_hold_text() {
+    fn a_slot_of_more_than_one_form_takes_one_word() {
         let forms = forms_of(Choice::STORED);
         assert_eq!(forms, form::NODE | form::UNIT | form::BLANK);
         assert!(fits_cell::<SlotValue<Choice>>(forms, 1, 0));
         assert!(!fits_cell::<SlotValue<Choice>>(forms, 4, 0));
-        assert_eq!(parsed_width(form::NODE | form::TEXT), 2);
     }
 
     #[test]
-    fn text_takes_two_words() {
-        assert!(fits_cell::<String>(form::TEXT, 2, 0));
-        assert!(fits_cell::<Option<String>>(form::TEXT, 2, 0));
-        assert!(!fits_cell::<String>(form::TEXT, 1, 0));
+    fn text_takes_one_word() {
+        assert!(fits_cell::<String>(form::TEXT, 1, 0));
+        assert!(fits_cell::<Option<String>>(form::TEXT, 1, 0));
+        assert!(!fits_cell::<String>(form::TEXT, 2, 0));
     }
 
     #[test]

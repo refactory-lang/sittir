@@ -21465,7 +21465,7 @@ function buildNumberHex$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberHex as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberHex.Bound;
 	});
@@ -21682,10 +21682,10 @@ function buildNumberFloatPoint$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberFloatPoint as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'integer', _integer));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'fraction', _fraction));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 5, 8, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 6, 10, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fraction', _fraction));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.NumberFloatPoint.Bound;
 	});
@@ -21904,9 +21904,9 @@ function buildNumberFloatLeadingPoint$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberFloatLeadingPoint as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'fraction', _fraction));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 5, 8, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.NumberFloatLeadingPoint.Bound;
 	});
@@ -22099,9 +22099,9 @@ function buildNumberFloatScientific$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberFloatScientific as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'integer', _integer));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 5, 8, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.NumberFloatScientific.Bound;
 	});
@@ -22391,7 +22391,7 @@ function buildNumberBinary$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberBinary as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberBinary.Bound;
 	});
@@ -22515,7 +22515,7 @@ function buildNumberOctal$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberOctal as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberOctal.Bound;
 	});
@@ -35100,47 +35100,47 @@ export const builtViews: BuiltViews = Object.freeze({
 		503: 2
 	}),
 	places: Object.freeze({
-		2: [[2, 2, 2, 4, 0, '_content']],
-		101: [[2, 2, 2, 4, 0, '_content']],
-		109: [[2, 2, 2, 4, 0, '_content']],
-		138: [[2, 2, 2, 4, 0, '_content']],
-		139: [[2, 2, 2, 4, 0, '_content']],
+		2: [[2, 2, 1, 4, 0, '_content']],
+		101: [[2, 2, 1, 4, 0, '_content']],
+		109: [[2, 2, 1, 4, 0, '_content']],
+		138: [[2, 2, 1, 4, 0, '_content']],
+		139: [[2, 2, 1, 4, 0, '_content']],
 		140: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content']
 		],
 		141: [
-			[2, 2, 2, 4, 0, '_integer'],
-			[4, 3, 2, 4, 0, '_fraction'],
-			[6, 4, 2, 4, 0, '_marker'],
-			[8, 5, 2, 4, 0, '_exponent_sign'],
-			[10, 6, 2, 4, 0, '_exponent']
+			[2, 2, 1, 4, 0, '_integer'],
+			[3, 3, 1, 4, 0, '_fraction'],
+			[4, 4, 1, 4, 0, '_marker'],
+			[5, 5, 1, 4, 0, '_exponent_sign'],
+			[6, 6, 1, 4, 0, '_exponent']
 		],
 		142: [
-			[2, 2, 2, 4, 0, '_fraction'],
-			[4, 3, 2, 4, 0, '_marker'],
-			[6, 4, 2, 4, 0, '_exponent_sign'],
-			[8, 5, 2, 4, 0, '_exponent']
+			[2, 2, 1, 4, 0, '_fraction'],
+			[3, 3, 1, 4, 0, '_marker'],
+			[4, 4, 1, 4, 0, '_exponent_sign'],
+			[5, 5, 1, 4, 0, '_exponent']
 		],
 		143: [
-			[2, 2, 2, 4, 0, '_integer'],
-			[4, 3, 2, 4, 0, '_marker'],
-			[6, 4, 2, 4, 0, '_exponent_sign'],
-			[8, 5, 2, 4, 0, '_exponent']
+			[2, 2, 1, 4, 0, '_integer'],
+			[3, 3, 1, 4, 0, '_marker'],
+			[4, 4, 1, 4, 0, '_exponent_sign'],
+			[5, 5, 1, 4, 0, '_exponent']
 		],
-		144: [[2, 2, 2, 4, 0, '_content']],
+		144: [[2, 2, 1, 4, 0, '_content']],
 		146: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content']
 		],
 		147: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content']
 		],
-		148: [[2, 2, 2, 4, 0, '_content']],
-		149: [[2, 2, 2, 4, 0, '_content']],
-		150: [[2, 2, 2, 4, 0, '_content']],
-		151: [[2, 2, 2, 4, 0, '_content']],
+		148: [[2, 2, 1, 4, 0, '_content']],
+		149: [[2, 2, 1, 4, 0, '_content']],
+		150: [[2, 2, 1, 4, 0, '_content']],
+		151: [[2, 2, 1, 4, 0, '_content']],
 		190: [
 			[2, 2, 1, 1, 0, '_shebang'],
 			[3, 3, 1, 3, 1, '_statements']

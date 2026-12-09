@@ -69,6 +69,7 @@ type Shaped = Record<
 	| 'engineStamp'
 	| 'arenaWords'
 	| 'arenaBytes'
+	| 'arenaTextRefs'
 	| 'arenaMemory'
 	| 'text',
 	unknown
@@ -82,6 +83,7 @@ type Shapes<M extends Shaped> = {
 	readonly engineStamp: Ret<M['engineStamp']>;
 	readonly arenaWords: Ret<M['arenaWords']>;
 	readonly arenaBytes: Ret<M['arenaBytes']>;
+	readonly arenaTextRefs: Ret<M['arenaTextRefs']>;
 	readonly arenaMemory: Ret<M['arenaMemory']>;
 	readonly span: SpanOf<M['text']>;
 	readonly buildProfile: ProfileOf<M['SittirEngine']>;
@@ -96,6 +98,7 @@ type DeclaredShapes = {
 	readonly engineStamp: ReturnType<Declared['engineStamp']>;
 	readonly arenaWords: ReturnType<NonNullable<NativeEngineLike['arenaWords']>>;
 	readonly arenaBytes: ReturnType<NonNullable<NativeEngineLike['arenaBytes']>>;
+	readonly arenaTextRefs: ReturnType<NonNullable<NativeEngineLike['arenaTextRefs']>>;
 	readonly arenaMemory: ReturnType<NonNullable<NativeEngineLike['arenaMemory']>>;
 	readonly span: ByteSpan;
 	readonly buildProfile: EngineDiagnostics['buildProfile'];

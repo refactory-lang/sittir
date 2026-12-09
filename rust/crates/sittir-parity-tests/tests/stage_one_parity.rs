@@ -3,6 +3,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
+use sittir_core::arena::site::{site_row, CellSite};
 use sittir_core::arena::{header_of, Address, ArenaRead, BodySlot, Cell, CellWord, EdgePart, HydrateNode, ListCell, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, ParsedTree, Records};
 use sittir_core::layout::SlotLayout;
@@ -39,7 +40,7 @@ fn record_of(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
     panic!("no record of kind {kind:?}");
 }
 
-fn cells_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, at: Address) -> Vec<Cell> {
+fn cells_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, at: Address) -> Vec<(CellSite, Cell)> {
     let kind = header_of(arena.words(at, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
     let shape = N::shape(kind).expect("a record shape");
     let words = arena.words(at, shape.words).expect("a record");
@@ -47,10 +48,10 @@ fn cells_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, at: Address
     for cell in shape.cells {
         let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
         match cell.run {
-            None => cells.push(Cell::decode_parsed(held, *cell, at, arena, G::KIND_BITS).expect("a cell")),
+            None => cells.push((CellSite { word: cell.word, item: 0 }, Cell::decode(CellWord(held[0]), arena, G::KIND_BITS).expect("a cell"))),
             Some(width) if held[0] != 0 => {
-                for item in ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items") {
-                    cells.push(Cell::decode_parsed(item, *cell, at, arena, G::KIND_BITS).expect("an item"));
+                for (item, value) in (0..).zip(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items")) {
+                    cells.push((CellSite { word: cell.word, item }, Cell::decode(CellWord(value[0]), arena, G::KIND_BITS).expect("an item")));
                 }
             }
             Some(_) => {}
@@ -65,7 +66,7 @@ fn a_read_writes_no_fixed_token_row() {
     use sittir_typescript::TypeScriptGrammar as Grammar;
     let arguments = read::<Grammar, AnyNode, _>(Grammar, options::defaults, "f(a, b)\n", |arena, root| {
         let at = record_of(arena, root, kind::ARGUMENTS);
-        let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).iter().filter_map(|cell| if let Cell::ParsedLeaf { row, .. } = cell { Some(row.0) } else { None }).collect();
+        let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site).expect("a leaf's row")).collect();
         (side_of(arena, at).run.len(), named)
     });
     assert_eq!(arguments, (2, vec![2, 6]));
@@ -75,7 +76,8 @@ fn a_read_writes_no_fixed_token_row() {
 fn a_read_holds_a_unit_by_its_kind() {
     fn units<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, holder: KindId) -> Vec<Option<u32>> {
         read::<G, N, _>(grammar, options, source, |arena, root| {
-            cells_of::<G, N>(arena, record_of(arena, root, holder)).iter().filter_map(|cell| if let Cell::Unit { row, .. } = cell { Some(row.map(|row| row.0)) } else { None }).collect()
+            let at = record_of(arena, root, holder);
+            cells_of::<G, N>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Unit { .. })).map(|(site, _)| site_row(arena, at, site).ok()).collect()
         })
     }
     assert_eq!(units::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "fn f(x: u8) {}\n", sittir_rust::render::kind_ids::PARAMETER), [None]);
@@ -428,8 +430,8 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
             let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the unit's cell");
             let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
             let value = match cell.run {
-                None => Cell::decode_parsed(held, cell, site.holder, arena, G::KIND_BITS),
-                Some(width) => Cell::decode_parsed(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the unit's item"), cell, site.holder, arena, G::KIND_BITS),
+                None => Cell::decode(CellWord(held[0]), arena, G::KIND_BITS),
+                Some(width) => Cell::decode(CellWord(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the unit's item")[0]), arena, G::KIND_BITS),
             };
             (value.expect("a cell").kind().expect("a unit's kind"), None)
         }

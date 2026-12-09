@@ -84,11 +84,11 @@ pub(super) fn strings_written(cells: &ChunkMem<u8>) -> u32 {
 
 #[cfg(test)]
 impl ArenaChunks {
-    /// The cells naming an entry of the string chunk `chunk`; none for a
-    /// chunk that holds no strings.
+    /// The count of the string or `TextRef` chunk `chunk`; none for a chunk
+    /// that holds neither.
     pub(crate) fn text_count(&self, chunk: u32) -> Option<u32> {
         // SAFETY: as `strings_written`.
-        self.strings_of(chunk).map(|(_, cells)| read_u32(unsafe { cells.slice() }, 0))
+        self.text_meta(chunk).map(|cells| read_u32(unsafe { cells.slice() }, 0))
     }
 }
 
@@ -257,7 +257,8 @@ pub enum Held {
     Run(Address),
     /// A side record, which a record's second word names.
     Side(Address),
-    /// A leaf entry, which a cell names: one count of its string chunk.
+    /// A `TextRef`, which a cell names, or a pool entry, which a `TextRef`
+    /// names: one count of its chunk.
     Text(Address),
     /// A read's list of replaced ranges, which its side record names: its
     /// entries are no cells, and each holds its row.
@@ -307,29 +308,28 @@ impl ArenaChunks {
         self.table(at.chunk())?.place(at.word(), count)
     }
 
-    /// One more cell naming an entry of the string chunk `at` lies in.
+    /// One more count of the string or `TextRef` chunk `at` lies in, the
+    /// count `drop_chunk_count` drops: a cell naming a `TextRef` there, a
+    /// `TextRef` chunk naming an entry there, or an entry's caller.
     ///
     /// # Errors
     ///
-    /// `ArenaError::OutOfBounds` for a chunk that holds no strings.
+    /// `ArenaError::OutOfBounds` for a chunk that holds neither.
     pub(crate) fn hold_text(&mut self, at: Address) -> Result<(), ArenaError> {
-        self.hold_texts(at, 1)
-    }
-
-    /// `more` cells more naming an entry of the string chunk `at` lies in.
-    ///
-    /// # Errors
-    ///
-    /// As `hold_text`.
-    pub(crate) fn hold_texts(&mut self, at: Address, more: u32) -> Result<(), ArenaError> {
-        let Some(Some(ArenaChunk::Bytes { cells, .. })) = self.chunks.get(at.chunk() as usize) else {
-            return Err(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 });
-        };
+        let cells = self.text_meta(at.chunk()).ok_or(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: 1 })?;
         // SAFETY: the meta is reached through the arena's mutable borrow,
         // inside one native call, and no other slice of it is live.
         let bytes = unsafe { cells.slice_mut() };
-        write_u32(bytes, 0, read_u32(bytes, 0) + more);
+        write_u32(bytes, 0, read_u32(bytes, 0) + 1);
         Ok(())
+    }
+
+    /// The meta of the string or `TextRef` chunk `chunk`, its count first.
+    fn text_meta(&self, chunk: u32) -> Option<&ChunkMem<u8>> {
+        match self.chunks.get(chunk as usize) {
+            Some(Some(ArenaChunk::Bytes { cells, .. } | ArenaChunk::TextRefs { refs: NewChunk { meta: cells, .. } })) => Some(cells),
+            _ => None,
+        }
     }
 
     /// The memory and the meta of the string chunk `chunk`.
@@ -338,23 +338,6 @@ impl ArenaChunks {
             Some(Some(ArenaChunk::Bytes { mem, cells, .. })) => Some((&**mem, &**cells)),
             _ => None,
         }
-    }
-
-    /// Reserves `size` bytes of the string chunk `chunk` past those builders
-    /// wrote into it, and answers the byte they start at.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::OutOfBounds` for a chunk that holds no strings, and
-    /// `ArenaError::Full` for bytes past its end.
-    pub(super) fn reserve_strings(&mut self, chunk: u32, size: u32) -> Result<u32, ArenaError> {
-        let (mem, cells) = self.strings_of(chunk).ok_or(ArenaError::OutOfBounds { chunk, word: 0, len: size })?;
-        // SAFETY: as `hold_text`.
-        let bytes = unsafe { cells.slice_mut() };
-        let byte = read_u32(bytes, STRINGS_WRITTEN);
-        let end = byte.checked_add(size).filter(|&end| end as usize <= mem.len()).ok_or(ArenaError::Full)?;
-        write_u32(bytes, STRINGS_WRITTEN, end);
-        Ok(byte)
     }
 
     /// `more` counts more of the entry at `at`, whose count byte saturated.
@@ -601,14 +584,9 @@ impl ArenaChunks {
 
     /// Drops one count of the string or `TextRef` chunk `chunk`, whose meta
     /// keeps one count for the chunk. A chunk left with none is freed
-    /// (`seal_check`); a `TextRef` chunk then drops its count of each string
-    /// chunk it holds.
+    /// (`seal_check`).
     fn drop_chunk_count(&mut self, chunk: u32) -> Result<(), ArenaError> {
-        let (cells, strings) = match self.chunks.get_mut(chunk as usize) {
-            Some(Some(ArenaChunk::Bytes { cells, .. })) => (&*cells, None),
-            Some(Some(ArenaChunk::TextRefs { refs, strings })) => (&refs.meta, Some(strings)),
-            _ => return Err(ArenaError::OutOfBounds { chunk, word: 0, len: 1 }),
-        };
+        let cells = self.text_meta(chunk).ok_or(ArenaError::OutOfBounds { chunk, word: 0, len: 1 })?;
         // SAFETY: as `CountTable::bytes`.
         let bytes = unsafe { cells.slice_mut() };
         let count = read_u32(bytes, 0);
@@ -619,9 +597,24 @@ impl ArenaChunks {
         if count > 1 {
             return Ok(());
         }
-        let held = strings.map(std::mem::take).unwrap_or_default();
-        self.seal_check(chunk);
-        held.into_iter().try_for_each(|strings| self.drop_chunk_count(strings))
+        self.seal_check(chunk)
+    }
+
+    /// The string chunks the `TextRef`s written into chunk `chunk` name,
+    /// each once, walked from its first `TextRef` to its written mark.
+    fn named_strings(&self, chunk: u32) -> Result<Vec<u32>, ArenaError> {
+        let words = ArenaRead::text_ref_chunk(self, chunk).ok_or(ArenaError::OutOfBounds { chunk, word: 0, len: 1 })?;
+        let mut named = Vec::new();
+        let mut at = 0;
+        while let Some(rest) = words.get(at..).filter(|rest| !rest.is_empty()) {
+            let text = super::TextRef::read(rest)?;
+            let strings = text.entry().chunk();
+            if !named.contains(&strings) {
+                named.push(strings);
+            }
+            at += text.words() as usize;
+        }
+        Ok(named)
     }
 
     /// Gives back the count each item of the run at `at` holds, the run
@@ -720,7 +713,7 @@ impl ArenaChunks {
         }
         table.set_live(live - 1);
         if live == 1 {
-            self.seal_check(at.chunk());
+            self.seal_check(at.chunk())?;
         }
         Ok(())
     }
@@ -785,33 +778,41 @@ impl ArenaChunks {
     }
 
     /// Frees chunk `chunk` when it is sealed and holds nothing live.
-    pub(super) fn seal_check(&mut self, chunk: u32) {
+    pub(super) fn seal_check(&mut self, chunk: u32) -> Result<(), ArenaError> {
         if self.open.contains(&Some(chunk)) {
-            return;
+            return Ok(());
         }
-        let dead = match self.chunks.get_mut(chunk as usize) {
-            Some(Some(ArenaChunk::Words { counts, .. })) => counts.live() == 0,
-            Some(Some(ArenaChunk::Bytes { cells, .. } | ArenaChunk::TextRefs { refs: NewChunk { meta: cells, .. }, .. })) => {
+        let (dead, text_refs) = match self.chunks.get_mut(chunk as usize) {
+            Some(Some(ArenaChunk::Words { counts, .. })) => (counts.live() == 0, false),
+            Some(Some(ArenaChunk::Bytes { cells, .. })) => {
                 // SAFETY: as `CountTable::bytes`.
-                read_u32(unsafe { cells.slice() }, 0) == 0
+                (read_u32(unsafe { cells.slice() }, 0) == 0, false)
             }
-            _ => false,
+            Some(Some(ArenaChunk::TextRefs { refs })) => {
+                // SAFETY: as `CountTable::bytes`.
+                (read_u32(unsafe { refs.meta.slice() }, 0) == 0, true)
+            }
+            _ => (false, false),
         };
-        if dead {
-            self.drop_chunk(chunk);
-            if self.sources.is_some_and(|(open, _)| open == chunk) {
-                self.sources = None;
-            }
-            if self.reads.is_some_and(|(open, _)| open == chunk) {
-                self.reads = None;
-            }
-            if self.text_refs == Some(chunk) {
-                self.text_refs = None;
-            }
-            self.overflow.retain(|&at, _| Address(at).chunk() != chunk);
-            self.free.push_back(chunk);
-            self.freed.push(chunk);
+        if !dead {
+            return Ok(());
         }
+        let named = if text_refs { self.named_strings(chunk)? } else { Vec::new() };
+        self.drop_chunk(chunk);
+        if self.sources.is_some_and(|(open, _)| open == chunk) {
+            self.sources = None;
+        }
+        if self.reads.is_some_and(|(open, _)| open == chunk) {
+            self.reads = None;
+        }
+        if self.text_refs.as_ref().is_some_and(|(open, _)| *open == chunk) {
+            self.text_refs = None;
+        }
+        self.forget_pool(chunk);
+        self.overflow.retain(|&at, _| Address(at).chunk() != chunk);
+        self.free.push_back(chunk);
+        self.freed.push(chunk);
+        named.into_iter().try_for_each(|strings| self.drop_chunk_count(strings))
     }
 }
 
@@ -996,7 +997,7 @@ mod tests {
         let mut built = Builder::new();
         let side = built.leaf();
         built.arena.adopt(side).expect("the side holds it");
-        let text = crate::arena::BuiltWriter::new(&mut built.arena).entry(LEAF, "// a").expect("a leaf entry");
+        let text = crate::arena::BuiltWriter::new(&mut built.arena).text_ref(LEAF, "// a").expect("a leaf's TextRef");
         let read = crate::arena::RecordSpace::push(&mut crate::arena::ParsedWriter::new(&mut built.arena), &[with_kind(LEAF, BITS).expect("a kind"), 0]).expect("a read's record");
         built.arena.adopt(read).expect("the side holds it");
         let row = built.place(&[3, side.0 << 2, text.0 << 2, read.0 << 2], 1);
@@ -1005,7 +1006,7 @@ mod tests {
         let root = built.place(&[with_kind(LEAF, BITS).expect("a kind"), rows.0], OWNED | 1);
         built.release(root, true).expect("released");
         assert!(built.arena.released(root) && built.arena.released(side), "a record a side names");
-        assert_eq!(built.arena.text_count(text.chunk()), Some(0), "a leaf entry a side names gives back its string count");
+        assert_eq!(built.arena.text_count(text.chunk()), None, "a leaf a side names gives back its count of its TextRef chunk, which frees");
         assert_eq!(built.arena.count_of(read), Ok(1), "a read's record a side names gives back the side's count");
     }
 
@@ -1086,7 +1087,6 @@ mod tests {
 
     #[test]
     fn the_bytes_the_chunks_take_are_kept_as_reads_and_builds_take_seal_and_free_them() {
-        use crate::arena::source::Source;
         use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS, STRING_CHUNK_BYTES};
         fn kept(arena: &ArenaChunks, after: &str) {
             assert_eq!(arena.allocated_bytes(), arena.chunks.iter().flatten().map(ArenaChunk::byte_len).sum::<usize>(), "after {after}");
@@ -1099,9 +1099,9 @@ mod tests {
         kept(&built.arena, "a read's record");
         ParsedWriter::new(&mut built.arena).alloc(CHUNK_WORDS + 1).expect("a read's record wider than a chunk");
         kept(&built.arena, "a read's record wider than a chunk");
-        built.arena.write_source(&Source { text: "fn f() {}\n", breaks_lf: true }).expect("a read's source");
+        built.arena.intern("fn f() {}\n").expect("a read's source");
         kept(&built.arena, "a read's source");
-        built.arena.write_source(&Source { text: &"x".repeat(STRING_CHUNK_BYTES as usize), breaks_lf: true }).expect("a source wider than a chunk");
+        built.arena.intern(&"x".repeat(STRING_CHUNK_BYTES as usize)).expect("a source wider than a chunk");
         kept(&built.arena, "a source wider than a chunk");
         let unsealed = built.arena.chunks[first as usize].as_ref().map(ArenaChunk::byte_len);
         built.arena.alloc_words(1024).expect("a second chunk seals the first");
@@ -1137,9 +1137,9 @@ mod tests {
     /// entry, its own side record and its `TextRefs`.
     fn read_with_text_refs(arena: &mut ArenaChunks, text: &str, refs: u32) -> (Address, Address, Vec<Address>) {
         use crate::arena::ParsedWriter;
-        let source = arena.write_source(&crate::arena::source::Source { text, breaks_lf: true }).expect("a source");
+        let source = arena.intern(text).expect("a source");
         let mut writer = ParsedWriter::new(arena);
-        let read = writer.open_read(source).expect("its side record");
+        let read = writer.open_read(source, true).expect("its side record");
         let len = u32::try_from(text.len()).expect("a length");
         let written = (0..refs).map(|n| writer.text_ref(&slice(source, n % len)).expect("a TextRef")).collect();
         writer.chunks_mut().hold(read).expect("a holder of the read");
@@ -1176,6 +1176,36 @@ mod tests {
     }
 
     #[test]
+    fn a_freed_text_ref_chunk_drops_one_count_of_each_string_chunk_its_text_refs_name() {
+        use crate::arena::text_ref::{TextRef, MOST_SLICE_BYTES};
+        use crate::arena::ParsedWriter;
+        let mut arena = ArenaChunks::new(BITS, shape);
+        let long = "a".repeat(MOST_SLICE_BYTES as usize + 8);
+        let source = arena.intern(&long).expect("a source");
+        let short = arena.intern("alpha").expect("another text, its count its caller's");
+        let mut writer = ParsedWriter::new(&mut arena);
+        let read = writer.open_read(source, true).expect("its side record");
+        let refs = [
+            TextRef::Whole { kind: LEAF, entry: short },
+            TextRef::Slice { kind: LEAF, entry: short, offset: 1, len: 2 },
+            TextRef::Slice { kind: LEAF, entry: short, offset: 5, len: 0 },
+            TextRef::Slice { kind: LEAF, entry: source, offset: 3, len: MOST_SLICE_BYTES + 1 },
+            TextRef::Whole { kind: LEAF, entry: source },
+        ];
+        let written: Vec<Address> = refs.iter().map(|text| writer.text_ref(text).expect("a TextRef")).collect();
+        writer.chunks_mut().hold(read).expect("a holder of the read");
+        writer.finish(source, None).expect("the read's end");
+        assert!(written.iter().all(|at| at.chunk() == written[0].chunk()), "one TextRef chunk");
+        assert_eq!(arena.text_ref_at(written[3]), Ok(refs[3]), "an extended slice");
+        arena.release(Held::Side(read), false).expect("the read's release");
+        assert!(arena.freed(written[0].chunk()) && arena.freed(source.chunk()), "the walk drops the long text's one count");
+        assert!(!arena.freed(short.chunk()), "and one count of the short text's chunk, though three TextRefs name it");
+        arena.release(Held::Text(short), false).expect("the short text's caller's count");
+        assert!(arena.freed(short.chunk()));
+        assert_ne!(arena.intern("alpha"), Ok(short), "the pool dropped the entry with its chunk");
+    }
+
+    #[test]
     fn a_text_ref_chunk_frees_when_its_last_holder_is_released_and_then_its_entries_chunks() {
         let mut arena = ArenaChunks::new(BITS, shape);
         let (source, read, written) = read_with_text_refs(&mut arena, "alpha", 1);
@@ -1203,9 +1233,9 @@ mod tests {
     fn a_retained_holder_keeps_its_reads_text_ref_chunk_after_the_roots_release() {
         use crate::arena::{BuiltWriter, ParsedWriter, RecordSpace, SideRecord};
         let mut arena = ArenaChunks::new(BITS, shape);
-        let source = arena.write_source(&crate::arena::source::Source { text: "alpha", breaks_lf: true }).expect("a source");
+        let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(source).expect("its side record");
+        let read = writer.open_read(source, true).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         let side = SideRecord { read: Some(read), ..SideRecord::default() }.write_in(&mut writer).expect("the root's side record");
         writer.names_read();
@@ -1222,9 +1252,9 @@ mod tests {
     fn an_abandoned_read_gives_back_its_text_ref_chunk_counts() {
         use crate::arena::ParsedWriter;
         let mut arena = ArenaChunks::new(BITS, shape);
-        let source = arena.write_source(&crate::arena::source::Source { text: "alpha", breaks_lf: true }).expect("a source");
+        let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        writer.open_read(source).expect("its side record");
+        writer.open_read(source, true).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         writer.abandon(source).expect("abandoned");
         assert!(arena.freed(written.chunk()) && arena.freed(source.chunk()));
@@ -1234,18 +1264,18 @@ mod tests {
     fn a_writer_finished_with_no_read_open_gives_back_its_source() {
         use crate::arena::ParsedWriter;
         let mut arena = ArenaChunks::new(BITS, shape);
-        let source = arena.write_source(&crate::arena::source::Source { text: "alpha", breaks_lf: true }).expect("a source");
+        let source = arena.intern("alpha").expect("a source");
         ParsedWriter::new(&mut arena).finish(source, None).expect("an end with no read");
-        assert!(arena.freed(source.chunk()), "the count write_source took is given back");
+        assert!(arena.freed(source.chunk()), "the count intern took is given back");
     }
 
     #[test]
     fn a_read_whose_end_finds_no_chunk_gives_back_what_it_placed() {
         use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS, MAX_BUILT_CHUNKS};
         let mut arena = ArenaChunks::new(BITS, shape);
-        let source = arena.write_source(&crate::arena::source::Source { text: "alpha", breaks_lf: true }).expect("a source");
+        let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
-        let read = writer.open_read(source).expect("its side record");
+        let read = writer.open_read(source, true).expect("its side record");
         let written = writer.text_ref(&slice(source, 0)).expect("a TextRef");
         let (_, used) = writer.chunks_mut().reads.expect("the read's open records chunk");
         writer.alloc(CHUNK_WORDS - used).expect("the rest of the read's records chunk");
@@ -1258,10 +1288,10 @@ mod tests {
     fn a_chunk_number_past_the_limit_is_refused() {
         use crate::arena::{ParsedWriter, MAX_BUILT_CHUNKS};
         let mut arena = ArenaChunks::new(BITS, shape);
-        let source = arena.write_source(&crate::arena::source::Source { text: "alpha", breaks_lf: true }).expect("a source");
+        let source = arena.intern("alpha").expect("a source");
         let mut writer = ParsedWriter::new(&mut arena);
         assert_eq!(writer.text_ref(&slice(source, 0)), Err(ArenaError::Unwritable("a TextRef no read counts")), "no read is open");
-        writer.open_read(source).expect("its side record");
+        writer.open_read(source, true).expect("its side record");
         writer.chunks_mut().chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);
         assert_eq!(writer.text_ref(&slice(source, 0)), Err(ArenaError::Full), "no chunk number is left for a TextRef chunk");
     }

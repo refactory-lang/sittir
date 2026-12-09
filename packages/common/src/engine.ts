@@ -201,6 +201,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaWords?(length: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } };
 	/** A new zeroed chunk of `length` bytes of the engine's built arena's strings, over its native memory, its number, and its meta, its cell count. Present when the addon carries the record codec. */
 	arenaBytes?(least: number): { chunk: number; data: Uint8Array; meta: Uint8Array; freed: number[] };
+	/** The chunk of the engine's built arena that builders append their leaves' whole TextRefs to, with at least `least` words of room, over its native memory, its number, and its meta, its count then the words written. Present when the addon carries the record codec. */
+	arenaTextRefs?(least: number): { chunk: number; data: WritableWords; meta: Uint8Array; freed: number[] };
 	/** `more` counts more of the built entry at `address`, whose count saturated. Present when the addon carries the record codec. */
 	arenaBump?(address: number, more: number): void;
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
@@ -239,7 +241,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	renderBuiltLeaf?(
 		owner: object,
 		kind: number,
-		entry: number,
+		text: number,
 		sides: TriviaSides<number> | null,
 		leading: boolean,
 		trailing: boolean,
@@ -251,7 +253,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	renderBuiltLeafToFile?(
 		owner: object,
 		kind: number,
-		entry: number,
+		text: number,
 		sides: TriviaSides<number> | null,
 		leading: boolean,
 		trailing: boolean,
@@ -353,6 +355,7 @@ const ENGINE_FUNCTIONS = [
 	'renderBuiltLeafToFile',
 	'arenaWords',
 	'arenaBytes',
+	'arenaTextRefs',
 	'arenaBump',
 	'parseRecords',
 	'readWords',
@@ -722,10 +725,10 @@ export function createNativeEngine<
 					);
 				}
 				const kind = (node as AnyUntypedNode).$type as number;
-				const entry = (): number => built.arena.placeEntry(node as object, kind, built.text).at;
+				const text = (): number => built.arena.placeEntry(node as object, kind, built.text).at;
 				return createRenderHandle(
-					() => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeaf.call(engine, built.arena.owner, kind, entry(), sides, changed.leading, changed.trailing, perCall)),
-					(path, create) => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeafToFile.call(engine, built.arena.owner, kind, entry(), sides, changed.leading, changed.trailing, path, create, perCall)),
+					() => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeaf.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, perCall)),
+					(path, create) => built.arena.withKeptSides(leafWireSides(node as object), (sides) => renderBuiltLeafToFile.call(engine, built.arena.owner, kind, text(), sides, changed.leading, changed.trailing, path, create, perCall)),
 					writeText
 				);
 			}
@@ -812,7 +815,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaBytes, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
+	const { arenaWords, arenaBytes, arenaTextRefs, holdSaturated, arenaRelease, crossReleases, onFreed, parseRecords, readWords, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, readUnitSpan, arenaSlotLayouts, arenaSlotSeparator, arenaIsEmpty } = engine;
 	if (
 		holdSaturated === undefined ||
 		arenaRelease === undefined ||
@@ -820,6 +823,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		onFreed === undefined ||
 		arenaWords === undefined ||
 		arenaBytes === undefined ||
+		arenaTextRefs === undefined ||
 		parseRecords === undefined ||
 		readWords === undefined ||
 		arenaDescendants === undefined ||
@@ -837,6 +841,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		kinds,
 		words: (length) => arenaWords.call(engine, length),
 		bytes: (least) => arenaBytes.call(engine, least),
+		textRefs: (least) => arenaTextRefs.call(engine, least),
 		bump: (at) => holdSaturated.call(engine, at),
 		release: (at, held) => arenaRelease.call(engine, at, held),
 		cross: () => crossReleases.call(engine),

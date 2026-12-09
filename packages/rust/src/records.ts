@@ -561,16 +561,16 @@ export const records = {
 	BlockCommentNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
 	IdentifierNode: { words: 2, builtWords: 2 },
 	ShebangNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	MetavariableNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		name: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		name: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	MacroRulesNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	EnumVariantListElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
@@ -613,92 +613,92 @@ export const records = {
 	ArrayExpressionListElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	TupleExpressionElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	IntegerLiteralDecimalNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		suffix: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		suffix: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	IntegerLiteralHexNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		suffix: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		suffix: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	IntegerLiteralBinaryNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		suffix: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		suffix: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	IntegerLiteralOctalNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		suffix: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		suffix: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	CharLiteralPlainNode: {
-		words: 7,
+		words: 5,
 		builtWords: 5,
 		byte: { word: 2, bit: 0 },
-		content: { word: 3, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 5, width: 2, forms: 4, built: 4 }
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	CharLiteralEmptyNode: { words: 2, builtWords: 2 },
 	CharLiteralEscapedSimpleNode: {
-		words: 7,
+		words: 5,
 		builtWords: 5,
 		byte: { word: 2, bit: 0 },
-		content: { word: 3, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 5, width: 2, forms: 4, built: 4 }
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	CharLiteralEscapedUnicodeFixedNode: {
-		words: 7,
+		words: 5,
 		builtWords: 5,
 		byte: { word: 2, bit: 0 },
-		content: { word: 3, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 5, width: 2, forms: 4, built: 4 }
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	CharLiteralEscapedUnicodeBracedNode: {
-		words: 7,
+		words: 5,
 		builtWords: 5,
 		byte: { word: 2, bit: 0 },
-		content: { word: 3, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 5, width: 2, forms: 4, built: 4 }
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	CharLiteralEscapedHexNode: {
-		words: 7,
+		words: 5,
 		builtWords: 5,
 		byte: { word: 2, bit: 0 },
-		content: { word: 3, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 5, width: 2, forms: 4, built: 4 }
+		content: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	EscapeSequenceSimpleNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	EscapeSequenceUnicodeFixedNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	EscapeSequenceUnicodeBracedNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	EscapeSequenceHexNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		content: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		content: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	AttributeInputNode: {
 		words: 4,
@@ -992,17 +992,17 @@ export const records = {
 	StringContentNode: { words: 2, builtWords: 2 },
 	RawStringLiteralContentNode: { words: 2, builtWords: 2 },
 	RawStringLiteralStartNode: {
-		words: 8,
+		words: 5,
 		builtWords: 5,
-		prefix: { word: 2, width: 2, forms: 4, built: 2 },
-		hashes: { word: 4, width: 2, forms: 4, built: 3 },
-		verbatim: { word: 6, width: 2, forms: 4, built: 4 }
+		prefix: { word: 2, width: 1, forms: 4, built: 2 },
+		hashes: { word: 3, width: 1, forms: 4, built: 3 },
+		verbatim: { word: 4, width: 1, forms: 4, built: 4 }
 	},
 	RawStringLiteralEndNode: {
-		words: 6,
+		words: 4,
 		builtWords: 4,
-		hashes: { word: 2, width: 2, forms: 4, built: 2 },
-		verbatim: { word: 4, width: 2, forms: 4, built: 3 }
+		hashes: { word: 2, width: 1, forms: 4, built: 2 },
+		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
 	},
 	DocCommentNode: { words: 2, builtWords: 2 },
 	BlockCommentContentNode: { words: 2, builtWords: 2 },

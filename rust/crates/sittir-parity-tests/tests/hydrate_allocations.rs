@@ -57,5 +57,5 @@ fn allocations(functions: usize) -> u64 {
 fn a_parse_allocates_no_working_vector_per_record() {
     let (small, large) = (allocations(20), allocations(80));
     let per_function = (large - small) / 60;
-    assert!(per_function <= 17, "{per_function} allocations a function (20 functions: {small}, 80: {large}); a ceiling that only goes down");
+    assert!(per_function <= 15, "{per_function} allocations a function (20 functions: {small}, 80: {large}); a ceiling that only goes down");
 }

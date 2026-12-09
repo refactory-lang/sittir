@@ -20,13 +20,14 @@ function addon() {
 function arenaEngine() {
 	const native = nativeEngineOf(addon());
 	const format = cellFormatOf(addon());
-	const { arenaRender, renderBuiltLeaf, arenaWords, arenaBytes } = native;
+	const { arenaRender, renderBuiltLeaf, arenaWords, arenaBytes, arenaTextRefs } = native;
 	if (
 		format === undefined ||
 		arenaRender === undefined ||
 		renderBuiltLeaf === undefined ||
 		arenaWords === undefined ||
-		arenaBytes === undefined
+		arenaBytes === undefined ||
+		arenaTextRefs === undefined
 	)
 		throw new Error('the native addon was built without the arena feature');
 	return {
@@ -36,20 +37,28 @@ function arenaEngine() {
 			chunk.data.set(values);
 			return chunk;
 		},
-		entry: (kind: number, text: string) => {
+		entry: (text: string) => {
 			const encoded = new TextEncoder().encode(text);
 			const size = (4 + encoded.length + 3) & ~3;
 			const chunk = arenaBytes(size);
 			const marks = new Uint32Array(chunk.meta.buffer, chunk.meta.byteOffset, 2);
 			const at = marks[1]!;
-			new DataView(chunk.data.buffer, chunk.data.byteOffset).setUint32(at, (kind + encoded.length * 2 ** format.kindBits) >>> 0, true);
+			new DataView(chunk.data.buffer, chunk.data.byteOffset).setUint32(at, encoded.length, true);
 			chunk.data.set(encoded, at + 4);
 			marks[1] = at + size;
 			return addressOf(chunk.chunk, at, format);
 		},
+		textRef: (kind: number, entry: number) => {
+			const chunk = arenaTextRefs(2);
+			const marks = new Uint32Array(chunk.meta.buffer, chunk.meta.byteOffset, 2);
+			const at = marks[1]!;
+			chunk.data.set([(kind * 2 ** format.textRef.lengthBits + format.textRef.whole) >>> 0, entry], at);
+			marks[1] = at + 2;
+			return addressOf(chunk.chunk, at, format);
+		},
 		arenaWords,
 		arenaRender: (address: number) => arenaRender(native.handle, address, false, false),
-		renderBuiltLeaf: (kind: number, entry: number) => renderBuiltLeaf(native.handle, kind, entry, null, false, false),
+		renderBuiltLeaf: (kind: number, text: number) => renderBuiltLeaf(native.handle, kind, text, null, false, false),
 		dispose: () => native.dispose()
 	};
 }
@@ -78,9 +87,9 @@ describe('a built arena rendered natively', () => {
 		expect(() => native.arenaRender(native.at(chunk, 9))).toThrow(/record kind 0 is not one a record writer writes/);
 	});
 
-	it('admits a lone leaf by its kind and its entry', () => {
+	it('admits a lone leaf by its kind and its TextRef', () => {
 		const native = arenaEngine();
-		const x = native.entry(TSKindId.Identifier, 'x');
+		const x = native.textRef(TSKindId.Identifier, native.entry('x'));
 		expect(native.renderBuiltLeaf(TSKindId.Identifier, x)).toBe('x');
 		expect(() => native.renderBuiltLeaf(60000, x)).toThrow(/built leaf kind 60000/);
 		expect(() => native.renderBuiltLeaf(TSKindId.Identifier, x + 64)).toThrow();
@@ -88,11 +97,11 @@ describe('a built arena rendered natively', () => {
 
 	it('answers the string chunk an entry was written into while it has room, its written mark past that entry', () => {
 		const native = arenaEngine();
-		const first = native.entry(TSKindId.Identifier, 'first');
-		const second = native.entry(TSKindId.Identifier, 'second');
+		const first = native.entry('first');
+		const second = native.entry('second');
 		expect(second).toBe(first + 12);
-		expect(native.renderBuiltLeaf(TSKindId.Identifier, first)).toBe('first');
-		expect(native.renderBuiltLeaf(TSKindId.Identifier, second)).toBe('second');
+		expect(native.renderBuiltLeaf(TSKindId.Identifier, native.textRef(TSKindId.Identifier, first))).toBe('first');
+		expect(native.renderBuiltLeaf(TSKindId.Identifier, native.textRef(TSKindId.Identifier, second))).toBe('second');
 	});
 
 	it('refuses words that are no record it admits', () => {

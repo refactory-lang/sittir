@@ -2502,7 +2502,7 @@ function viewUnicodePropertyValueExpression(
 }
 
 function viewIdentityEscape$content(this: RecordHandle) {
-	return viewSlot<string>(this, 2, 2, 4, 2);
+	return viewSlot<string>(this, 2, 1, 4, 2);
 }
 function viewIdentityEscape(data: RecordPosition, tree: TreeHandle): T.IdentityEscape.Parsed {
 	const node = {
@@ -2527,7 +2527,7 @@ function viewIdentityEscape(data: RecordPosition, tree: TreeHandle): T.IdentityE
 	};
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	node.$verbatim = viewSlot<string | undefined>(node, 4, 2, 4, 3);
+	node.$verbatim = viewSlot<string | undefined>(node, 3, 1, 4, 3);
 	return node as unknown as T.IdentityEscape.Parsed;
 }
 

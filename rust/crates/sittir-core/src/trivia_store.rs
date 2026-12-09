@@ -239,9 +239,9 @@ fn row_bytes<K, V: HeapBytes>(value: &V) -> usize {
 /// One entry of a side as the engine's store keeps it, in order, in 8
 /// bytes: a built record, a read's among them, by its kind and address; a
 /// layout member by its kind, as it carries nothing else; and an entry that
-/// holds text by its kind and the leaf entry of the built arena's string
-/// pool holding the text. A side holds a count of each leaf entry it names
-/// and of each record a value of it was written as.
+/// holds text by its kind and the `TextRef` naming the text, of its kind or
+/// the blank kind. A side holds a count of each `TextRef` it names and of
+/// each record a value of it was written as.
 #[cfg(feature = "arena")]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CompactEntry {
@@ -259,7 +259,7 @@ impl HeapBytes for CompactEntry {
 
 #[cfg(feature = "arena")]
 impl CompactEntry {
-    /// The entry of the built arena it names, a record or a leaf entry;
+    /// The entry of the built arena it names, a record or a `TextRef`;
     /// none for a layout member.
     #[must_use]
     pub fn at(self) -> Option<Address> {
@@ -271,7 +271,7 @@ impl CompactEntry {
 
     /// The entry the built cell `cell` names in `arena`, whose kind fields
     /// take `bits` bits: a record by its kind and address, a unit as a
-    /// layout member, a leaf entry as text.
+    /// layout member, a leaf's or captured text's `TextRef` as text.
     ///
     /// # Errors
     ///
@@ -279,12 +279,12 @@ impl CompactEntry {
     /// cell of any other form.
     pub fn of_cell(cell: crate::arena::CellWord, arena: &dyn ArenaRead, bits: u32) -> Result<CompactEntry, ArenaError> {
         use crate::arena::Cell;
-        match Cell::decode_built(cell, arena, bits)? {
-            Cell::Unit { kind, .. } if kind != KindId::BLANK => Ok(CompactEntry::Layout { kind }),
+        match Cell::decode(cell, arena, bits)? {
+            Cell::Unit { kind } if kind != KindId::BLANK => Ok(CompactEntry::Layout { kind }),
             Cell::Child { kind, at, .. } => Ok(CompactEntry::Record { kind, at }),
-            Cell::BuiltLeaf { kind, .. } => Ok(CompactEntry::Text { kind, at: cell.address() }),
-            Cell::BuiltText { .. } => Ok(CompactEntry::Text { kind: KindId::BLANK, at: cell.address() }),
-            _ => Err(ArenaError::Unwritable("a trivia value written as no record, layout member or leaf entry")),
+            Cell::Leaf { kind, .. } => Ok(CompactEntry::Text { kind, at: cell.address() }),
+            Cell::Text { .. } => Ok(CompactEntry::Text { kind: KindId::BLANK, at: cell.address() }),
+            _ => Err(ArenaError::Unwritable("a trivia value written as no record, layout member or text")),
         }
     }
 
@@ -301,14 +301,14 @@ impl CompactEntry {
     }
 }
 
-/// The text of the leaf entry of `kind` at `at` in `arena`, whose kind
+/// The text of the `TextRef` of `kind` at `at` in `arena`, whose kind
 /// fields take `bits` bits.
 #[cfg(feature = "arena")]
 fn leaf_text(arena: &dyn ArenaRead, at: Address, kind: KindId, bits: u32) -> Result<&str, ArenaError> {
     use crate::arena::{Cell, CellWord};
-    match Cell::decode_built(CellWord::of(at, crate::slot::ChangedEdges::default())?, arena, bits)? {
-        Cell::BuiltLeaf { kind: found, text, .. } if found == kind => arena.text(text),
-        Cell::BuiltText { text } if kind == KindId::BLANK => arena.text(text),
+    match Cell::decode(CellWord::of(at, crate::slot::ChangedEdges::default())?, arena, bits)? {
+        Cell::Leaf { kind: found, text, .. } if found == kind => arena.resolve_text(text),
+        Cell::Text { text } if kind == KindId::BLANK => arena.resolve_text(text),
         _ => Err(ArenaError::Malformed { what: "trivia text entry", word: at.0 }),
     }
 }
@@ -338,8 +338,8 @@ pub struct TriviaStore<T> {
     /// entry this store answers renders from.
     #[cfg(feature = "arena")]
     built: Arc<RwLock<crate::arena::ArenaChunks>>,
-    /// The bits the built arena's kind fields take, by which a text entry's
-    /// leaf entry is read.
+    /// The bits the built arena's kind fields take, by which a side's cells
+    /// are decoded.
     #[cfg(feature = "arena")]
     kind_bits: u32,
     /// How the grammar lays a record of each kind out, the one the built
@@ -633,7 +633,7 @@ impl<T: Clone> TriviaStore<T> {
     ///
     /// # Errors
     ///
-    /// What reading the node's rows or a text entry's leaf entry refuses.
+    /// What reading the node's rows or a text entry's `TextRef` refuses.
     #[cfg(feature = "arena")]
     pub fn side(&self, place: Place, side: TriviaSide, arena: &dyn ArenaRead) -> Result<Option<Vec<TriviaEntry<T>>>, ArenaError>
     where
@@ -919,7 +919,7 @@ impl<T: Clone> TriviaStore<T> {
         let mut known = crate::arena::site::RowSites::default();
         let mut named = Vec::with_capacity(sides.len());
         for (site, side, kept) in sides {
-            let name = crate::arena::site::site_name(&*writer, self.shape, self.kind_bits, site, &mut known)?.ok_or(ArenaError::Unwritable("a placed side on a row no cell of its holder names"))?;
+            let name = crate::arena::site::site_name(&*writer, site, &mut known)?.ok_or(ArenaError::Unwritable("a placed side on a row no cell of its holder names"))?;
             if Self::keeps(Place::Node(name), side) {
                 named.push((name, side, kept));
             } else if !kept.is_empty() {
@@ -1124,7 +1124,7 @@ impl<T: Clone> TriviaStore<T> {
         records.into_iter().try_for_each(|at| built.adopt(at))
     }
 
-    /// Takes one more count in `chunks` of each record and leaf entry
+    /// Takes one more count in `chunks` of each record and `TextRef`
     /// `kept` names.
     #[cfg(feature = "arena")]
     fn hold_kept_in(chunks: &mut crate::arena::ArenaChunks, kept: &[CompactEntry]) -> Result<(), ArenaError> {
@@ -1678,7 +1678,7 @@ mod tests {
         let kept = kept_row(&store, place, TriviaSide::Leading).expect("written");
         assert!(
             matches!(kept[..], [CompactEntry::Record { kind: KindId(2), at }, CompactEntry::Layout { kind: NEWLINE }, CompactEntry::Text { kind: KindId(1), .. }] if at == named),
-            "a record by its kind and address, a member by its kind, text by its kind and its leaf entry: {kept:?}"
+            "a record by its kind and address, a member by its kind, text by its kind and its TextRef: {kept:?}"
         );
         let read = read_side(&store, place, TriviaSide::Leading);
         assert_eq!(read, Some(vec![TriviaEntry::Record(RecordEntry { record, store: Some(store), as_source: None }), member(), text("// x")]));
@@ -1714,14 +1714,14 @@ mod tests {
 
     #[cfg(feature = "arena")]
     #[test]
-    fn a_text_entry_holds_its_string_chunk_until_its_side_is_replaced() {
+    fn a_text_entry_holds_its_text_ref_chunk_until_its_side_is_replaced() {
         let store = TriviaStore::<Probe>::new();
         let place = Place::record(built_record(&store));
         write_held(&store, place, TriviaSide::Leading, &[text("// a"), text("// b")]).expect("kept");
         let chunk = text_chunk(&store, place, TriviaSide::Leading);
         assert_eq!(store.built().text_count(chunk), Some(2));
         write_held(&store, place, TriviaSide::Leading, &[member()]).expect("kept");
-        assert_eq!(store.built().text_count(chunk), Some(0), "the replaced side gives its counts back");
+        assert_eq!(store.built().text_count(chunk), None, "the replaced side gives its counts back, and the chunk no other count holds frees");
     }
 
     #[cfg(feature = "arena")]

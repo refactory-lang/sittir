@@ -1,14 +1,16 @@
 //! A built arena image a test writes, in the form JavaScript's builders
-//! write one: word and string chunks numbered from one count from 1, records
-//! and link records in word chunks, leaf entries in string chunks.
+//! write one: word, `TextRef` and string chunks numbered from 1, records and
+//! link records in word chunks, `TextRef`s in `TextRef` chunks, pool
+//! entries in string chunks.
 
 use super::cell::{flag, with_kind, CellWord, ListCell, LINK_WORDS};
-use super::{Address, ArenaRead, CHUNK_WORDS};
+use super::{Address, ArenaRead, ChunkKind, TextRef, CHUNK_WORDS};
 use crate::slot::ChangedEdges;
 use crate::types::{KindId, Span};
 
 enum ImageChunk {
     Words(Vec<u32>),
+    TextRefs(Vec<u32>),
     Bytes(Vec<u8>),
 }
 
@@ -54,16 +56,10 @@ impl BuiltImage {
         at
     }
 
-    /// A leaf entry of `kind` holding `text`, `KindId::BLANK` for a text
-    /// slot's.
-    pub(crate) fn entry(&mut self, kind: KindId, text: &str) -> Address {
-        self.entry_claiming(kind, u32::try_from(text.len()).expect("a text length"), text)
-    }
-
-    /// A leaf entry of `kind` whose header claims `len` bytes, holding
-    /// `text`.
-    pub(crate) fn entry_claiming(&mut self, kind: KindId, len: u32, text: &str) -> Address {
-        let mut bytes = self.header(kind, len).to_ne_bytes().to_vec();
+    /// The pool entry of `text`: its length word, then its bytes padded to
+    /// a word.
+    pub(crate) fn entry(&mut self, text: &str) -> Address {
+        let mut bytes = u32::try_from(text.len()).expect("a text length").to_le_bytes().to_vec();
         bytes.extend_from_slice(text.as_bytes());
         bytes.resize(bytes.len().next_multiple_of(4), 0);
         let n = self.chunks.len() - 1;
@@ -73,6 +69,21 @@ impl BuiltImage {
             return at;
         }
         self.chunks.push(Some(ImageChunk::Bytes(bytes)));
+        Self::address(self.chunks.len() - 1, 0)
+    }
+
+    /// `text` at the end of the last `TextRef` chunk, or in a chunk of its
+    /// own when the last chunk holds no `TextRef`s.
+    pub(crate) fn text_ref(&mut self, text: &TextRef) -> Address {
+        let mut words = vec![0; text.words() as usize];
+        text.write(&mut words);
+        let n = self.chunks.len() - 1;
+        if let Some(Some(ImageChunk::TextRefs(last))) = self.chunks.last_mut() {
+            let at = Self::address(n, last.len());
+            last.extend_from_slice(&words);
+            return at;
+        }
+        self.chunks.push(Some(ImageChunk::TextRefs(words)));
         Self::address(self.chunks.len() - 1, 0)
     }
 
@@ -142,6 +153,23 @@ impl ArenaRead for BuiltImage {
         match self.chunks.get(n as usize)? {
             Some(ImageChunk::Bytes(bytes)) => Some(bytes),
             _ => None,
+        }
+    }
+
+    fn text_ref_chunk(&self, n: u32) -> Option<&[u32]> {
+        match self.chunks.get(n as usize)? {
+            Some(ImageChunk::TextRefs(words)) => Some(words),
+            _ => None,
+        }
+    }
+
+    fn chunk_kind(&self, n: u32) -> Option<ChunkKind> {
+        match self.chunks.get(n as usize)? {
+            _ if n == 0 => Some(ChunkKind::Units),
+            Some(ImageChunk::Words(_)) => Some(ChunkKind::Words),
+            Some(ImageChunk::TextRefs(_)) => Some(ChunkKind::TextRefs),
+            Some(ImageChunk::Bytes(_)) => Some(ChunkKind::Strings),
+            None => None,
         }
     }
 }

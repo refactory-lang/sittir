@@ -756,16 +756,6 @@ macro_rules! napi_engine {
         }
 
         $crate::records_codec! {
-            /// The low two bits of a parsed cell, which name its form
-            /// (`arena::cell::parsed_tag`).
-            #[::napi_derive::napi]
-            pub const CELL_TAG_BUILT: u32 = $crate::arena::cell::parsed_tag::BUILT;
-            #[::napi_derive::napi]
-            pub const CELL_TAG_LEAF: u32 = $crate::arena::cell::parsed_tag::LEAF;
-            #[::napi_derive::napi]
-            pub const CELL_TAG_MISSING: u32 = $crate::arena::cell::parsed_tag::MISSING;
-            #[::napi_derive::napi]
-            pub const CELL_TAG_TEXT: u32 = $crate::arena::cell::parsed_tag::TEXT;
             /// The forms a slot's `forms` stamp names (`record::form`).
             #[::napi_derive::napi]
             pub const CELL_FORM_NODE: u32 = $crate::record::form::NODE as u32;
@@ -790,8 +780,8 @@ macro_rules! napi_engine {
             /// (`arena::text_ref::EXTENDED`).
             #[::napi_derive::napi]
             pub const TEXT_REF_EXTENDED: u32 = $crate::arena::text_ref::EXTENDED as u32;
-            /// The bits a record header's or a leaf entry's kind field takes
-            /// in the built arena (`EngineGrammar::KIND_BITS`).
+            /// The bits a record header's kind field takes in the built arena
+            /// (`EngineGrammar::KIND_BITS`).
             #[::napi_derive::napi]
             pub const KIND_BITS: u32 = <$grammar as $crate::engine::EngineGrammar>::KIND_BITS;
             /// The flag above a link record's kind field (`arena::cell::flag`).
@@ -847,8 +837,8 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const COUNT_SATURATED: u32 = $crate::arena::count::SATURATED as u32;
             /// The tags `arenaRelease` reads (`count::held`): a record, a
-            /// run, a side record, a leaf entry, a read's list of replaced
-            /// ranges.
+            /// run, a side record, a `TextRef` or pool entry, a read's list
+            /// of replaced ranges.
             #[::napi_derive::napi]
             pub const HELD_RECORD: u32 = $crate::arena::count::held::RECORD;
             #[::napi_derive::napi]
@@ -975,6 +965,12 @@ macro_rules! napi_engine {
             pub const NODE_RECORD: u32 = $crate::arena::side::field::NODE_RECORD;
             #[::napi_derive::napi]
             pub const RUN_ROW_WORDS: u32 = $crate::arena::side::RUN_ROW_WORDS;
+            /// The side field naming the site of the cell that names its
+            /// record's own node (`arena::side::field`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_AT_SITE: u32 = $crate::arena::side::field::AT_SITE;
+            #[::napi_derive::napi]
+            pub const SIDE_WORDS_AT_SITE: u32 = $crate::arena::side::field::AT_SITE_WORDS;
             /// A source entry's head bytes (`arena::source`).
             #[::napi_derive::napi]
             pub const SOURCE_HEAD_BYTES: u32 = $crate::arena::source::HEAD_BYTES;
@@ -1230,24 +1226,24 @@ macro_rules! napi_engine {
                 $crate::napi_engine::save_rendered(&path, &rendered.0, create)
             }
 
-            /// The lone built leaf of `kind` whose leaf entry the built
-            /// arena `owner` holds at `entry`, rendered as a render root whose
+            /// The lone built leaf of `kind` whose `TextRef` the built
+            /// arena `owner` holds at `text`, rendered as a render root whose
             /// `leading` and `trailing` edges have no neighbour, under
             /// `options` over this engine's, with `sides`, the sides the
             /// leaf holds (`{ leading?, trailing?, inner? }`), each the cells
             /// its entries are kept as in `owner`'s arena, whose counts the
             /// caller holds through the call: a root has no site in the
             /// store. Refuses a kind no node of the grammar is written as,
-            /// an entry of another kind or outside the arena's strings, a
-            /// side by any other name, a cell that is no side's entry, and a
+            /// a `TextRef` of another kind or naming no text the arena's pool
+            /// holds, a side by any other name, a cell that is no side's entry, and a
             /// leaf whose render refuses.
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
-            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null", ts_return_type = "string")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, options?: object | undefined | null", ts_return_type = "string")]
             pub fn render_built_leaf(
                 engine: &::napi::bindgen_prelude::External<EngineCell>,
                 owner: &::napi::bindgen_prelude::External<EngineCell>,
                 kind: u32,
-                entry: u32,
+                text: u32,
                 sides: Option<::std::collections::HashMap<String, Vec<u32>>>,
                 leading: bool,
                 trailing: bool,
@@ -1263,7 +1259,7 @@ macro_rules! napi_engine {
                     let chunks = owner.written().built();
                     chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string())).and_then(|built| {
                         let changed = $crate::slot::ChangedEdges { leading, trailing };
-                        ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_built_leaf(built, kind, $crate::arena::Address(entry), &root, changed, &table, $crate::napi_engine::admit_entry::<$grammar>)))
+                        ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_built_leaf(built, kind, $crate::arena::Address(text), &root, changed, &table, $crate::napi_engine::admit_entry::<$grammar>)))
                             .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "render_built_leaf panicked")))?
                             .map_err(|e| ::napi::Error::from_reason(format!("render_built_leaf failed: {e}")))
                     })
@@ -1274,12 +1270,12 @@ macro_rules! napi_engine {
             /// `render_built_leaf`'s text written to `path`
             /// (`save_rendered`), answering whether it wrote.
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
-            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, kind: number, entry: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null")]
             pub fn render_built_leaf_to_file(
                 engine: &::napi::bindgen_prelude::External<EngineCell>,
                 owner: &::napi::bindgen_prelude::External<EngineCell>,
                 kind: u32,
-                entry: u32,
+                text: u32,
                 sides: Option<::std::collections::HashMap<String, Vec<u32>>>,
                 leading: bool,
                 trailing: bool,
@@ -1287,7 +1283,7 @@ macro_rules! napi_engine {
                 create: bool,
                 options: Option<$options>,
             ) -> ::napi::Result<bool> {
-                let rendered = render_built_leaf(engine, owner, kind, entry, sides, leading, trailing, options)?;
+                let rendered = render_built_leaf(engine, owner, kind, text, sides, leading, trailing, options)?;
                 $crate::napi_engine::save_rendered(&path, &rendered.0, create)
             }
 
@@ -1306,7 +1302,7 @@ macro_rules! napi_engine {
             pub fn arena_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, length: f64) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let length: u32 = $crate::napi_engine::checked_whole(length, "length")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), false, length)
+                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Words, length)
             }
 
             /// The chunk of the built arena's strings that builders append
@@ -1319,7 +1315,20 @@ macro_rules! napi_engine {
             pub fn arena_bytes(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), true, least)
+                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Strings, least)
+            }
+
+            /// The `TextRef` chunk builders append their leaves' whole
+            /// `TextRef`s to, with at least `least` words past those written
+            /// into it: the open one while it has the room, else a new one.
+            /// Answered as `arenaWords` answers a chunk of words; its meta
+            /// holds the chunk's count, then the words written, where the
+            /// next `TextRef` goes.
+            #[::napi_derive::napi(ts_return_type = "{ chunk: number; data: Uint32Array; meta: Uint8Array; freed: number[] }")]
+            pub fn arena_text_refs(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
+                let engine = engine_of(engine)?;
+                let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
+                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::TextRefs, least)
             }
 
             /// Takes `more` counts more of the built entry at `address`,
@@ -1336,7 +1345,7 @@ macro_rules! napi_engine {
 
             /// Releases each entry `batch` names, as pairs of its address,
             /// a builder's or a read's, and its form: a record (`held` 0), a
-            /// run (1), a side record (2) or a leaf entry (3), with
+            /// run (1), a side record (2) or a `TextRef` or pool entry (3), with
             /// `HELD_DROPPED` set beside it when the caller already dropped
             /// the entry's count to zero. Any other entry gives back one
             /// count. An entry whose count reaches zero releases what it
@@ -1876,9 +1885,11 @@ impl napi::bindgen_prelude::TypeName for Made {
     }
 }
 
-/// A chunk of the built arena `store` holds: when `bytes`, the string chunk
+/// A chunk of the built arena `store` holds, of `kind`: the string chunk
 /// builders append text to with at least `length` bytes of room
-/// (`ArenaChunks::open_strings`), else a new chunk of `length` words.
+/// (`ArenaChunks::open_strings`), the `TextRef` chunk they append to with
+/// at least `length` words of room (`ArenaChunks::open_text_refs`), or a new
+/// chunk of `length` words.
 /// Answers `{ chunk, data, meta, freed, sealed }`: its number, the typed
 /// arrays over it and its meta, held weakly in the store's buffers and
 /// reported to V8, the chunks freed since JavaScript was last told, and the
@@ -1886,18 +1897,28 @@ impl napi::bindgen_prelude::TypeName for Made {
 ///
 /// # Errors
 ///
-/// What `ArenaChunks` refuses, and what `Buffers::view` does.
+/// What `ArenaChunks` refuses, a chunk of units, which no builder opens,
+/// and what `Buffers::view` does.
 #[cfg(feature = "arena")]
-pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, bytes: bool, length: u32) -> napi::Result<Made> {
+pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, kind: crate::arena::ChunkKind, length: u32) -> napi::Result<Made> {
+    use crate::arena::ChunkKind;
     use napi::JsValue;
     let refused = |e: crate::arena::ArenaError| napi::Error::from_reason(e.to_string());
     let mut buffers = store.buffers();
-    let (chunk, data, meta, sealed) = if bytes {
-        let made = store.built_mut().open_strings(length).map_err(refused)?;
-        (made.chunk, buffers.view::<u8>(env, true, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
-    } else {
-        let made = store.built_mut().alloc_words(length).map_err(refused)?;
-        (made.chunk, buffers.view::<u32>(env, false, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
+    let (chunk, data, meta, sealed) = match kind {
+        ChunkKind::Strings => {
+            let made = store.built_mut().open_strings(length).map_err(refused)?;
+            (made.chunk, buffers.view::<u8>(env, true, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
+        }
+        ChunkKind::TextRefs => {
+            let made = store.built_mut().open_text_refs(length).map_err(refused)?;
+            (made.chunk, buffers.view::<u32>(env, false, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
+        }
+        ChunkKind::Words => {
+            let made = store.built_mut().alloc_words(length).map_err(refused)?;
+            (made.chunk, buffers.view::<u32>(env, false, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
+        }
+        ChunkKind::Units => return Err(napi::Error::from_reason("no builder opens chunk 0, which holds no memory")),
     };
     let data = data.ok_or_else(|| napi::Error::from_reason("a built chunk made no buffer"))?;
     let meta = external_view::<u8>(env, meta)?;

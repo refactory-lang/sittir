@@ -13797,8 +13797,8 @@ function buildIntegerHexLong$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerHexLong as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'marker', _marker));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerHexLong.Bound;
 	});
@@ -13948,7 +13948,7 @@ function buildIntegerHexPlain$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerHexPlain as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerHexPlain.Bound;
 	});
@@ -14085,8 +14085,8 @@ function buildIntegerOctalLong$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerOctalLong as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'marker', _marker));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerOctalLong.Bound;
 	});
@@ -14238,7 +14238,7 @@ function buildIntegerOctalPlain$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerOctalPlain as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerOctalPlain.Bound;
 	});
@@ -14377,8 +14377,8 @@ function buildIntegerBinaryLong$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerBinaryLong as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'marker', _marker));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerBinaryLong.Bound;
 	});
@@ -14530,7 +14530,7 @@ function buildIntegerBinaryPlain$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerBinaryPlain as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerBinaryPlain.Bound;
 	});
@@ -14656,7 +14656,7 @@ function buildIntegerLegacyOctalLong$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerLegacyOctalLong as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'marker', _marker));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerLegacyOctalLong.Bound;
 	});
@@ -14850,7 +14850,7 @@ function buildIntegerDecimalLong$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntegerDecimalLong as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'marker', _marker));
 		const node = arena.view(record);
 		return node as unknown as T.IntegerDecimalLong.Bound;
 	});
@@ -15176,11 +15176,11 @@ function buildFloatPoint$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FloatPoint as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'integer', _integer));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'fraction', _fraction));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 5, 8, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 6, 10, carriedSlot(source, 'exponent', _exponent));
-		patchCell(arena, record, 7, 12, carriedSlot(source, 'imaginary', _imaginary));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fraction', _fraction));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'imaginary', _imaginary));
 		const node = arena.view(record);
 		return node as unknown as T.FloatPoint.Bound;
 	});
@@ -15475,11 +15475,11 @@ function buildFloatLeadingPoint$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FloatLeadingPoint as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'integer', _integer));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'fraction', _fraction));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 5, 8, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 6, 10, carriedSlot(source, 'exponent', _exponent));
-		patchCell(arena, record, 7, 12, carriedSlot(source, 'imaginary', _imaginary));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'fraction', _fraction));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 7, 7, carriedSlot(source, 'imaginary', _imaginary));
 		const node = arena.view(record);
 		return node as unknown as T.FloatLeadingPoint.Bound;
 	});
@@ -15732,10 +15732,10 @@ function buildFloatScientific$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FloatScientific as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'integer', _integer));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 4, 6, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 5, 8, carriedSlot(source, 'exponent', _exponent));
-		patchCell(arena, record, 6, 10, carriedSlot(source, 'imaginary', _imaginary));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'imaginary', _imaginary));
 		const node = arena.view(record);
 		return node as unknown as T.FloatScientific.Bound;
 	});
@@ -18109,7 +18109,7 @@ function buildStringStart$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StringStart as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'prefix', _prefix));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'quote', _quote));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'quote', _quote));
 		const node = arena.view(record);
 		return node as unknown as T.StringStart.Bound;
 	});
@@ -18312,7 +18312,7 @@ function buildStringEnd$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StringEnd as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 3, 4, carriedSlot(source, 'quote', _quote));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'quote', _quote));
 		const node = arena.view(record);
 		return node as unknown as T.StringEnd.Bound;
 	});
@@ -20672,80 +20672,80 @@ export const builtViews: BuiltViews = Object.freeze({
 		362: 2
 	}),
 	places: Object.freeze({
-		71: [[2, 2, 2, 4, 0, '_content']],
+		71: [[2, 2, 1, 4, 0, '_content']],
 		90: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content'],
-			[6, 4, 2, 4, 0, '_marker']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content'],
+			[4, 4, 1, 4, 0, '_marker']
 		],
 		91: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content']
 		],
 		92: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content'],
-			[6, 4, 2, 4, 0, '_marker']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content'],
+			[4, 4, 1, 4, 0, '_marker']
 		],
 		93: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content']
 		],
 		94: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content'],
-			[6, 4, 2, 4, 0, '_marker']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content'],
+			[4, 4, 1, 4, 0, '_marker']
 		],
 		95: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content']
 		],
 		96: [
-			[2, 2, 2, 4, 0, '_content'],
-			[4, 3, 2, 4, 0, '_marker']
+			[2, 2, 1, 4, 0, '_content'],
+			[3, 3, 1, 4, 0, '_marker']
 		],
-		97: [[2, 2, 2, 4, 0, '_content']],
+		97: [[2, 2, 1, 4, 0, '_content']],
 		98: [
-			[2, 2, 2, 4, 0, '_content'],
-			[4, 3, 2, 4, 0, '_marker']
+			[2, 2, 1, 4, 0, '_content'],
+			[3, 3, 1, 4, 0, '_marker']
 		],
 		101: [
-			[2, 2, 2, 4, 0, '_integer'],
-			[4, 3, 2, 4, 0, '_fraction'],
-			[6, 4, 2, 4, 0, '_marker'],
-			[8, 5, 2, 4, 0, '_exponent_sign'],
-			[10, 6, 2, 4, 0, '_exponent'],
-			[12, 7, 2, 4, 0, '_imaginary']
+			[2, 2, 1, 4, 0, '_integer'],
+			[3, 3, 1, 4, 0, '_fraction'],
+			[4, 4, 1, 4, 0, '_marker'],
+			[5, 5, 1, 4, 0, '_exponent_sign'],
+			[6, 6, 1, 4, 0, '_exponent'],
+			[7, 7, 1, 4, 0, '_imaginary']
 		],
 		102: [
-			[2, 2, 2, 4, 0, '_integer'],
-			[4, 3, 2, 4, 0, '_fraction'],
-			[6, 4, 2, 4, 0, '_marker'],
-			[8, 5, 2, 4, 0, '_exponent_sign'],
-			[10, 6, 2, 4, 0, '_exponent'],
-			[12, 7, 2, 4, 0, '_imaginary']
+			[2, 2, 1, 4, 0, '_integer'],
+			[3, 3, 1, 4, 0, '_fraction'],
+			[4, 4, 1, 4, 0, '_marker'],
+			[5, 5, 1, 4, 0, '_exponent_sign'],
+			[6, 6, 1, 4, 0, '_exponent'],
+			[7, 7, 1, 4, 0, '_imaginary']
 		],
 		103: [
-			[2, 2, 2, 4, 0, '_integer'],
-			[4, 3, 2, 4, 0, '_marker'],
-			[6, 4, 2, 4, 0, '_exponent_sign'],
-			[8, 5, 2, 4, 0, '_exponent'],
-			[10, 6, 2, 4, 0, '_imaginary']
+			[2, 2, 1, 4, 0, '_integer'],
+			[3, 3, 1, 4, 0, '_marker'],
+			[4, 4, 1, 4, 0, '_exponent_sign'],
+			[5, 5, 1, 4, 0, '_exponent'],
+			[6, 6, 1, 4, 0, '_imaginary']
 		],
-		104: [[2, 2, 2, 4, 0, '_content']],
-		105: [[2, 2, 2, 4, 0, '_content']],
-		106: [[2, 2, 2, 4, 0, '_content']],
-		107: [[2, 2, 2, 4, 0, '_content']],
-		108: [[2, 2, 2, 4, 0, '_content']],
-		109: [[2, 2, 2, 4, 0, '_content']],
-		110: [[2, 2, 2, 4, 0, '_content']],
+		104: [[2, 2, 1, 4, 0, '_content']],
+		105: [[2, 2, 1, 4, 0, '_content']],
+		106: [[2, 2, 1, 4, 0, '_content']],
+		107: [[2, 2, 1, 4, 0, '_content']],
+		108: [[2, 2, 1, 4, 0, '_content']],
+		109: [[2, 2, 1, 4, 0, '_content']],
+		110: [[2, 2, 1, 4, 0, '_content']],
 		124: [
-			[2, 2, 2, 4, 0, '_prefix'],
-			[4, 3, 2, 4, 0, '_quote']
+			[2, 2, 1, 4, 0, '_prefix'],
+			[3, 3, 1, 4, 0, '_quote']
 		],
 		127: [
-			[2, 2, 2, 4, 0, '_content'],
-			[4, 3, 2, 4, 0, '_quote']
+			[2, 2, 1, 4, 0, '_content'],
+			[3, 3, 1, 4, 0, '_quote']
 		],
 		133: [[2, 2, 1, 1, 1, '_statements']],
 		135: [[2, 2, 1, 1, 0, '_statements']],

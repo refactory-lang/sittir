@@ -7,7 +7,7 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
 use sittir_core::arena::side::{run_entries_decoded, RunEntry, SideRecord};
-use sittir_core::arena::{coordinate_cell, prepare_root, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, ListCell, RecordCells, RecordShape, RecordSink};
+use sittir_core::arena::{coordinate_cell, prepare_root, text_span, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, CellWord, ListCell, RecordCells, RecordShape, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::render::ThroughTemplates;
@@ -305,7 +305,7 @@ fn coordinate(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
 /// `holder`, as a built record links it.
 fn held(built: &ArenaChunks, holder: Address, word: u32, item: u32, value: Cell) -> NodeCoordinate {
     match value {
-        Cell::ParsedLeaf { kind, span, .. } => coordinate(kind, span, NodeId::leaf(holder.0, word, item)),
+        Cell::Leaf { kind, text, .. } => coordinate(kind, text_span(built.text_ref_at(text).expect("a TextRef")).expect("a read's slice"), NodeId::leaf(holder.0, word, item)),
         Cell::Child { kind, at, .. } => {
             let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
             coordinate(kind, side.at.expect("a parsed record's row").span, NodeId::record(at.0))
@@ -334,7 +334,7 @@ fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list
             continue;
         }
         let arena: &ArenaChunks = chunks;
-        let parsed = Cell::decode_parsed(&arena.words(at, shape.words).expect("a record")[cell.word as usize..(cell.word + cell.width) as usize], cell, at, arena, sittir_rust::RustGrammar::KIND_BITS).expect("a cell");
+        let parsed = Cell::decode(CellWord(arena.words(at, shape.words).expect("a record")[cell.word as usize]), arena, sittir_rust::RustGrammar::KIND_BITS).expect("a cell");
         if !matches!(parsed, Cell::Absent) {
             let linked_at = held(chunks, at, cell.word, 0, parsed);
             words[cell.built as usize] = linked(chunks, store, &linked_at);
@@ -364,7 +364,7 @@ fn lists_of(built: &ArenaChunks, root: Address, items: usize) -> Vec<(Address, V
             }
             let list = ListCell::of_word(sittir_core::arena::CellWord(word), built).expect("a list");
             if list.len as usize == items {
-                let held = list.items(built, width).expect("items").map(|item| Cell::decode_parsed(item, cell, at, built, sittir_rust::RustGrammar::KIND_BITS).expect("an item")).collect();
+                let held = list.items(built, width).expect("items").map(|item| Cell::decode(CellWord(item[0]), built, sittir_rust::RustGrammar::KIND_BITS).expect("an item")).collect();
                 lists.push((at, held));
             }
         }

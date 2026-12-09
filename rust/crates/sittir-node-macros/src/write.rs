@@ -358,13 +358,13 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole", word = 2, width = 2, forms = 4, built = 2)]
+                #[slot(capture = "whole", word = 2, width = 1, forms = 4, built = 2)]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix", word = 4, width = 2, forms = 4, built = 3)]
+                #[slot(capture = "suffix", word = 4, width = 1, forms = 4, built = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 6, width = 2, forms = 4, built = 4)]
+                #[slot(word = 6, width = 1, forms = 4, built = 4)]
                 pub verbatim: Option<String>,
             }
         })
