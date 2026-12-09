@@ -99,4 +99,24 @@ describe('link word arms', () => {
 			expect(content).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['for'], annotations: { variant: 'identifier', default: true } });
 		}
 	});
+
+	it('carries the label and default of a relaxation-site arm onto the bare word reference that is kept', () => {
+		const bare = sym('identifier');
+		const helper = { ...sym('_keyword_identifier'), annotations: makeAnnotations({ variant: 'identifier', variantOf: 'member', default: true, definedBy: 'override' }) } as Rule<'evaluate'>;
+		for (const members of [[bare, helper], [helper, bare]]) {
+			const linked = link(
+				makeRaw(
+					{
+						member: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: { type: 'CHOICE', members } }, str('(')] } as Rule<'evaluate'>,
+						_keyword_identifier: alias('identifier', str('for')),
+						identifier: { type: 'PATTERN', value: '[a-z]+' } as Rule<'evaluate'>
+					},
+					{ word: 'identifier', reserved: { global: [str('for')] } as never }
+				),
+				{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '('), identifier: aliasEntry(10, 'identifier') } } }
+			);
+			const content = (linked.rules['member'] as unknown as { members: { content: unknown }[] }).members[0]!.content;
+			expect(content).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['for'], annotations: { variant: 'identifier', variantOf: 'member', default: true } });
+		}
+	});
 });

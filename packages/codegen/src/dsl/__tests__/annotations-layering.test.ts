@@ -58,21 +58,18 @@ function walk(dir: string, out: string[]): void {
 }
 
 function importsRestrictedNames(source: string): string[] {
-	// Only look at import statements naming the module (by relative path
-	// ending in `dsl/rule-metadata.ts` or `rule-metadata.ts` from within
-	// dsl/), then check whether the named-import list contains a restricted
-	// identifier. Deliberately simple (no full TS parse) — precise enough
-	// for a closed, small identifier set, and greppable by a human auditing
-	// a failure.
-	const importLineRe = /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"][^'"]*(?:annotations|arm-facts)\.ts['"]/g;
+	const modulePath = String.raw`['"][^'"]*(?:annotations|arm-facts)\.ts['"]`;
+	const named = new RegExp(String.raw`(?:import|export)\s+(?:type\s+)?\{([^}]*)\}\s+from\s+${modulePath}`, 'g');
+	const namespace = new RegExp(String.raw`(?:import|export)\s+(?:type\s+)?\*\s+(?:as\s+\w+\s+)?from\s+${modulePath}|import\s+(?:type\s+)?\*\s+as\s+\w+\s+from\s+${modulePath}`);
 	const hits: string[] = [];
 	let m: RegExpExecArray | null;
-	while ((m = importLineRe.exec(source)) !== null) {
-		const names = m[1]!.split(',').map((s) => s.replace(/^type\s+/, '').trim());
+	while ((m = named.exec(source)) !== null) {
+		const names = m[1]!.split(',').map((s) => s.replace(/^\s*type\s+/, '').trim().split(/\s+as\s+/)[0]!.trim());
 		for (const n of names) {
 			if (RESTRICTED_NAMES.includes(n)) hits.push(n);
 		}
 	}
+	if (namespace.test(source)) hits.push('*');
 	return hits;
 }
 
@@ -117,4 +114,12 @@ describe('dsl/annotations.ts layering gate', () => {
 		expect(violations).toEqual([]);
 	});
 
+
+	it('sees a renamed import, a namespace import and a re-export of a reader', () => {
+		const reader = RESTRICTED_NAMES[0]!;
+		expect(importsRestrictedNames(`import { ${reader} as inspect } from '../dsl/annotations.ts';`)).toEqual([reader]);
+		expect(importsRestrictedNames(`import * as bag from '../dsl/annotations.ts';`)).toEqual(['*']);
+		expect(importsRestrictedNames(`export { ${reader} } from '../dsl/arm-facts.ts';`).length + importsRestrictedNames(`export { ${reader} } from '../dsl/annotations.ts';`).length).toBeGreaterThan(0);
+		expect(importsRestrictedNames("import { makeAnnotations } from '../dsl/annotations.ts';")).toEqual([]);
+	});
 });

@@ -70,7 +70,7 @@ import { dfaAccepts, patternDfa } from './model/pattern-automaton.ts';
 import { admittedLineEndings } from './model/line-endings.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
 import { mappedName } from '../dsl/bind.ts';
-import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
+import { carriedLabel, copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { isAliasMintedRef } from './variant-structural.ts';
 import { makeAnnotations, mergeAnnotations } from '../dsl/annotations.ts';
 import {
@@ -830,7 +830,7 @@ function renameRules(raw: RawGrammar, renames: ReadonlyMap<string, string>): Raw
 			const content = rule.content.name;
 			if (targets.has(rename(content)) && rule.value === rename(content)) {
 				const own = annotationsWithoutSources(rule.annotations);
-				const annotations = own === undefined ? rule.content.annotations : { ...rule.content.annotations, ...own };
+				const annotations = own === undefined ? rule.content.annotations : mergeAnnotations(rule.content.annotations, own);
 				return { ...rule.content, name: rename(content), ...(annotations === undefined ? {} : { annotations }) };
 			}
 		}
@@ -994,7 +994,8 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		const members = rule.members.flatMap((member) => {
 			const key = wordArmKey(member);
 			if (key === undefined) return [member];
-			return kept.get(key) === member ? [withRelaxedKeywords(member, armsByKey.get(key)!)] : [];
+			const arms = armsByKey.get(key)!;
+			return kept.get(key) === member ? [withRelaxedKeywords(arms.reduce((site, other) => (other === member ? site : carriedLabel(site, other)), member), arms)] : [];
 		});
 		if (members.length === rule.members.length) return rule;
 		return members.length === 1 ? peelWrapper({ ...rule, members }) : { ...rule, members };
