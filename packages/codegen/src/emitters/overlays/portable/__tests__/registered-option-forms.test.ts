@@ -3,7 +3,7 @@ import { CHOICE, FIELD, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '../../../..
 import { buildNodeMap } from '../../../../__tests__/helpers/synth-node-map.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
-import { collectSitePreferences } from '../../../../compiler/model/site-preferences.ts';
+import { collectSitePreferences, registerOptions } from '../../../../compiler/model/site-preferences.ts';
 import { preference } from '../../../../dsl/primitives/preference.ts';
 import { collectKindEntries } from '../../../kind-discriminant.ts';
 import { buildNodeModel } from '../../../node-model.ts';
@@ -29,7 +29,9 @@ const CLAIMS = ['(exporting) @statement.export', '(exporting body: (func) @decla
 const portableOf = async () => {
 	const { nodeMap, generatedIdTables } = buildNodeMap(RULES);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
-	collectSitePreferences({ nodeMap, kindEntries, options: { valued: { 'terminator:': preference(';') } } as never });
+	const config = { nodeMap, kindEntries, options: { valued: { 'terminator:': preference(';') } } as never };
+	registerOptions(config);
+	collectSitePreferences(config);
 	const model = slotModelOf(buildNodeModel(nodeMap, generatedIdTables), { rules: RULES, supertypes: [] });
 	const input = { grammar: 'g', bindings: await readBindings(CLAIMS.join('\n')), model, textTokens: new Set<string>(), layoutSlots: [], vocabulary: EMPTY_VOCABULARY };
 	return { model, portable: emitPortable(input, nodeMap, kindEntries, new Map()) };

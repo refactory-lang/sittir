@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { diagnoseGrammar } from '../compile.ts';
+import { surfaceDiagnosis } from '../../emitters/surface/diagnostics.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 
@@ -42,8 +43,7 @@ describe('the generation gate and expectDiagnostics', () => {
 	}, 60_000);
 
 	it('blocks an expectDiagnostics entry that matches no diagnostic the compiler raises', async () => {
-		const diagnosis = await diagnose(["expectDiagnostics: { 'unclassifiable-shape': ['pair'] }", ['storagename-collision']]);
-		expect(diagnosis.passed).toBe(false);
+		const diagnosis = surfaceDiagnosis(await diagnose(["expectDiagnostics: { 'unclassifiable-shape': ['pair'] }", ['storagename-collision']]));
 		expect(diagnosis.blocked).toEqual([
 			expect.objectContaining({ code: 'expect-diagnostics-stale', ownerKind: 'pair', details: { code: 'unclassifiable-shape' } })
 		]);

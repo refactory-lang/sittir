@@ -15208,11 +15208,15 @@ The `AdmittedSlot` of one model slot: its property name, its storage key, and th
 
 ### `packages/codegen/src/emitters/factories.ts::narrowingLines`
 
-The builder lines that refuse a value outside a folded copy's narrowing. For each reference in the admitted slots that carries `compiler/model/node-map.ts::NodeRef::narrowing`, one `rejectOutsideNarrowing` call per narrowed slot names the source's kind id, the accessor of the source's slot, the admitted kind ids and the expected text (`a PointerType whose type is GenericType / Identifier / QualifiedType`). The lines are not gated on a handle, so they run in every structure-verification mode and in both storages.
+The builder lines that refuse a value outside a folded copy's narrowing: one statement per check `narrowingChecks` gives for each slot the admitted storage holds, applied to the storage expression. The lines are not gated on a handle, so they run in every structure-verification mode and in both storages.
 
 ### `packages/codegen/src/emitters/factories.ts::holdsNarrowing`
 
 Whether any slot of the grammar holds a reference that carries a narrowing, so the factories import `rejectOutsideNarrowing`.
+
+### `packages/codegen/src/emitters/factories.ts::narrowingChecks`
+
+The checks that refuse a value outside a folded copy's narrowing, one per narrowed slot of each reference in `slot` that carries `compiler/model/node-map.ts::NodeRef::narrowing`. Each check takes the expression of the value and returns a `rejectOutsideNarrowing` call naming the owner's slot (`Owner.slot`), the source's kind id, the accessor of the source's slot, the admitted kind ids and the expected text (`a PointerType whose type is GenericType / Identifier / QualifiedType`); the call returns its value, so checks nest around one expression. The builders' lines (`narrowingLines`) and the parsed `$with` setters (`wrap.ts::inlineSetters`) both read it, so a build and a set refuse the same values, ungated, in every structure-verification mode and in both storages. A slot with no narrowed reference gets no check and costs nothing.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

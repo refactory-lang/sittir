@@ -58,6 +58,43 @@ describe('a copy shown under its source name', () => {
 		expect(copyFoldDiagnostics(nodeMap, 'demo').map(({ code, ownerKind }) => [code, ownerKind])).toEqual([['shown-copy-not-narrowing', '_pair_holder']]);
 	});
 
+	describe('two copies of one source in one slot', () => {
+		const foldsOf = async (pair: string, holder: string) => {
+			const upstream = {
+				extras: '/\\s/',
+				rules: `source: ($) => repeat(choice($.holder, $.other)), holder: ($) => seq('h', $.pair), pair: ($) => ${pair}, num: () => /[0-9]+/, other: ($) => seq('o', $.pair, $.num)`
+			};
+			const { nodeMap } = assemblePredicted(await evaluateTempGrammar(upstream, `rules: { holder: ($) => ${holder} }`));
+			hydrateSlotRefs(nodeMap);
+			stampCopyFolds(nodeMap);
+			const held = storageNodeOf(nodeMap.nodes.get('holder'));
+			if (!(held instanceof AbstractAssembledCompound)) throw new Error('holder is not a compound');
+			const refs = held.slots.find((each) => each.name === 'pair')!.values.flatMap((value) => (isNodeRef(value) && value.node !== undefined ? [{ kind: storageKindOfRef(value.node), narrowing: value.narrowing }] : []));
+			return { folds: [...(nodeMap.copyFolds?.values() ?? [])], refs };
+		};
+
+		it('keeps one reference to the source, narrowed to what either copy admits', async () => {
+			const { folds, refs } = await foldsOf(
+				"seq('(', field('left', choice($.word, $.other, $.num)), ')')",
+				"seq('h', field('pair', choice($._wordy, $._othery))), _wordy: ($) => replace(copy($.pair), 'left:', $.word), _othery: ($) => seq('!', replace(copy($.pair), 'left:', $.other))"
+			);
+			expect(folds.filter((fold) => 'narrowing' in fold)).toHaveLength(2);
+			expect(refs).toEqual([{ kind: 'pair', narrowing: [{ slot: 'left', kinds: ['other', 'word'] }] }]);
+		});
+
+		it('refuses both copies when their narrowings name different slots of the source', async () => {
+			const { folds, refs } = await foldsOf(
+				"seq('(', field('left', choice($.word, $.other)), field('right', choice($.word, $.num)), ')')",
+				"seq('h', field('pair', choice($._lefty, $._righty))), _lefty: ($) => replace(copy($.pair), 'left:', $.word), _righty: ($) => seq('!', replace(copy($.pair), 'right:', $.num))"
+			);
+			expect(folds.map((fold) => ('refused' in fold ? fold.refused : 'folded'))).toEqual([
+				'it shares holder.pair with another copy of pair, and their narrowings name different slots of pair',
+				'it shares holder.pair with another copy of pair, and their narrowings name different slots of pair'
+			]);
+			expect(refs.map(({ kind }) => kind).every((kind) => kind !== 'pair')).toBe(true);
+		});
+	});
+
 	it(
 		'is no fold when it is given a name of its own',
 		async () => {

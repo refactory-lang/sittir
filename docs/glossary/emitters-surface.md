@@ -747,7 +747,7 @@ The wrapper's slot that `rule` writes: the slot its field names, else the slot i
 
 ### `packages/codegen/src/emitters/surface/wrapper-chain.ts::isTrailingSeparator`
 
-Whether `rule` is an optional trailing separator: an optional member that writes an option (a slot bound to a preference). The wrapper walk passes over one written right after the wrapper's one slot, as a list's optional trailing separator is passed over: the separator stays on the wrapper, a set through the wrapper keeps it, and a new build's options decide it. Typescript's `setter_parameters` holds its one parameter and an optional trailing comma this way, so the setters read their `SetterParameter` through it. An option anywhere else in the wrapper still stops the chain.
+Whether `rule` is an optional trailing separator: an optional member that writes an option (a slot bound to a preference) whose every value is a fixed punctuation token (`compiler/model/node-map.ts::AssembledPunctuation`). An optional keyword option there (`async`) is no separator: a rebuild through the value would take the option's blank default and drop the keyword, so it stops the chain. The wrapper walk passes over one written right after the wrapper's one slot, as a list's optional trailing separator is passed over: the separator stays on the wrapper, a set through the wrapper keeps it, and a new build's options decide it. Typescript's `setter_parameters` holds its one parameter and an optional trailing comma this way, so the setters read their `SetterParameter` through it. An option anywhere else in the wrapper still stops the chain.
 
 ### `packages/codegen/src/emitters/surface/surface.ts::SurfaceFacts`
 

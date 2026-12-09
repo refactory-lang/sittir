@@ -2963,10 +2963,10 @@ export function objectSwitchCase$with$statements(this: WithMembers, ...args: unk
 }
 
 export function buildSwitchDefault<
-	A extends Admit<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>[]>
+	A extends Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
 >(...children: A & RefuseUndeclared<A>): T.SwitchDefault.Bound;
 export function buildSwitchDefault(
-	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>[]>
+	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
 ): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
@@ -3000,8 +3000,11 @@ function buildSwitchDefault$with(node: Held, setter: string, args: readonly unkn
 		case 'statements':
 			return applySetter(
 				args,
-				(...vs: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>[]) =>
-					rebuilt(node, handle, () => buildSwitchDefault(...restItems('statements', vs)))
+				(
+					...vs: Admit<
+						Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>
+					>[]
+				) => rebuilt(node, handle, () => buildSwitchDefault(...restItems('statements', vs)))
 			);
 	}
 	throw new Error(`switch_default has no $with.${setter}`);

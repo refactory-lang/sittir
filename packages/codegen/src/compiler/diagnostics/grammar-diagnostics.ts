@@ -8,7 +8,7 @@ import { emitShapeFailure, type EmitShapeFailure } from './emit-diagnostics.ts';
 import { buildInlinableKinds } from '../inline-sets.ts';
 import type { ParseKindCollisionDiagnostic } from '../../types/parsekind-collisions.ts';
 import { storageNodeOf, isTerminalNode, optionalFlankSlots, type AssembleWarning, type NamingEvent } from '../model/node-map.ts';
-import { undeclaredSeparatorSites, type SitePreferencesConfig } from '../model/site-preferences.ts';
+import { registerOptions, undeclaredSeparatorSites, type SitePreferencesConfig } from '../model/site-preferences.ts';
 import { makeSlotGroupingCollector } from '../simplify.ts';
 import { diagnoseRepeatedSeqGrouping, type SlotGroupingDiagnostic } from './slot-grouping.ts';
 import { isLiteralOnlyRule } from '../../dsl/rule-transforms.ts';
@@ -491,6 +491,8 @@ export function collectGrammarDiagnostics(input: {
 	return { diagnostics: [...parseKindMapped, ...assembleWarningMapped, ...slotGroupingMapped] };
 }
 
+export const EXPECT_DIAGNOSTICS_STALE = 'expect-diagnostics-stale';
+
 export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable']);
 
 export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
@@ -526,7 +528,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'empty-choice',
 	'flagged-pattern',
 	'compile-phase-failed',
-	'expect-diagnostics-stale',
+	EXPECT_DIAGNOSTICS_STALE,
 	'storagename-collision',
 	...REFUSED_PORTABLE_CODES,
 	...Object.keys(ENRICH_SHAPES)
@@ -560,7 +562,7 @@ export function staleExpectEntries(
 			.filter((kind) => !spellings(kind).some((spelling) => seen.has(`${code}\0${spelling}`)))
 			.map((kind) => ({
 				scope: 'grammar' as const,
-				code: 'expect-diagnostics-stale',
+				code: EXPECT_DIAGNOSTICS_STALE,
 				severity: 'error' as const,
 				grammar: raw.name,
 				ownerKind: kind,
@@ -661,6 +663,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 		)
 	);
 	const nodeMap = guardPhase('assemble', rawGrammar.name, carried, () => assemble(AssembleCtx.from(normalized, compilerDiagnostics)));
+	registerOptions({ nodeMap, kindEntries, options: rawGrammar.options });
 	const slotGroupingDiagnostics = slotGroupingCollector.all;
 	const contentAliasDiagnostics = diagnoseContentAliasInjectivity({
 		grammar: rawGrammar.name,

@@ -468,7 +468,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.debugger'>
 				| V.Text<TypeScriptMap, 'statement.empty'>
 				| V.Read<TypeScriptMap, 'statement.if'>
-				| V.Read<TypeScriptMap, 'statement.import.alias'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -39825,7 +39824,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.debugger': 'debugger';
 				readonly 'statement.empty': 'empty';
 				readonly 'statement.if': 'if';
-				readonly 'statement.import.alias': 'alias';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';

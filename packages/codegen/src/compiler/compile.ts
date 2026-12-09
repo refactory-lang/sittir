@@ -8,7 +8,7 @@ import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
 import { dynamicPrecedenceRecords } from './diagnostics/dynamic-precedence.ts';
 import { placementRecords } from './diagnostics/placement.ts';
-import { blockedRecords, CompilePhaseFailed, type AssembledDiagnosis, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, staleExpectEntries, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
+import { blockedRecords, CompilePhaseFailed, type AssembledDiagnosis, expectationsInEitherSpelling, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError, SURFACED_COMPILER_CODES } from './diagnostics/grammar-diagnostics.ts';
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { DiagnosticSink, EmitHaltedError, type GrammarDiagnostic } from '../types/diagnostics.ts';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar } from './types.ts';
@@ -161,10 +161,9 @@ export function diagnoseGrammar(cfg: DiagnoseGrammarConfig): GrammarDiagnosis {
 				});
 	const patchSiteDiagnostics =
 		stages === undefined ? [] : diagnosePatchSites({ grammar, sites: labelPatchSites(evaluated.patchSites ?? [], diagnosticRecords) });
-	const raised = [...evaluateDiagnostics, ...patchSiteDiagnostics, ...collected.diagnostics];
-	const grammarDiagnostics = [...raised, ...staleExpectEntries(evaluated, raised)];
+	const grammarDiagnostics = [...evaluateDiagnostics, ...patchSiteDiagnostics, ...collected.diagnostics];
 	const blocked = blockedRecords(grammarDiagnostics, expectations, allowDiagnostics);
-	const surfacedCompilerAt = raised.length - collected.surfacedCompilerCount;
+	const surfacedCompilerAt = grammarDiagnostics.length - collected.surfacedCompilerCount;
 	const assembled = { evaluated, collected, surfacedCompilerAt };
 	if (blocked.length > 0) return { passed: false, stages, grammarDiagnostics, blocked, assembled };
 	return { passed: true, stages, grammarDiagnostics, blocked, assembled, diagnosticRecords };

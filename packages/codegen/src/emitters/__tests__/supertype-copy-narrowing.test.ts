@@ -28,7 +28,7 @@ describe('a hidden supertype copy', async () => {
 	});
 
 	it('prints as its source narrowed, under the prefix the module names types by', () => {
-		expect(narrowedTypeText('_case_clause_statement', nodeMap, 'T.')).toBe('Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>');
+		expect(narrowedTypeText('_case_clause_statement', nodeMap, 'T.')).toBe('Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>');
 		expect(narrowedTypeText('_method_definition_class_body_member_method', nodeMap, '')).toBe('(MethodDefinition | ConstructorDeclaration)');
 		expect(narrowedTypeText('statement', nodeMap, '')).toBeUndefined();
 	});

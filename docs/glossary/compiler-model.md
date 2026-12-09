@@ -3181,13 +3181,17 @@ address may span sites of different arm spaces without failing on the ones it
 does not fit. An address that names sites and is admitted by none of them is
 refused — the arm is wrong, not merely inapplicable.
 
-`requireHit` is false only for `undeclaredSeparatorSites`, which the
-grammar-diagnostics pass calls before any render rules exist: its site set
-lacks the spacing sites, so an address naming none of its sites is skipped
-rather than refused, since it may name a spacing site. Every other caller
-refuses an address that names no site.
+`requireHit` is false for `registerOptions` and `undeclaredSeparatorSites`,
+which run before any render rules exist: their site set lacks the spacing
+sites, so an address naming none of its sites is skipped rather than
+refused, since it may name a spacing site. Every other caller refuses an
+address that names no site.
 
-Registering a site as a choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
+It registers nothing: it returns the sites with their arms and, beside
+them, the candidates the declarations resolve to with their arms and modes,
+which `registerOptions` stamps. An address that names both a candidate and
+a spacing site is refused (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`),
+every such address in one halt.
 
 ### `packages/codegen/src/compiler/model/supertype-members.ts::buildSupertypeMembersMap`
 
@@ -3247,12 +3251,19 @@ separator as a required input. The grammar reports it as a blocking
 the same resolution. A declared arm no site admits is a build error
 (`withDeclaredArms`).
 
+It registers no option. A choice slot was registered at compile time
+(`registerOptions`); the choice site returned for it carries the arm the
+emitter's resolution gives, which equals the registration's because a
+declaration naming both a candidate and a spacing site is refused.
+
 ### `packages/codegen/src/compiler/model/site-preferences.ts::resolveSitePreferences`
 
 Every site with its resolved default, before undeclared separator sites
-are set apart: the one resolution `collectSitePreferences` and
-`undeclaredSeparatorSites` both read. `requireHit` is passed through to
-`withDeclaredArms`.
+are set apart, and the option registrations the declarations resolve to:
+the one resolution `registerOptions`, `collectSitePreferences` and
+`undeclaredSeparatorSites` read. `requireHit` is passed through to
+`withDeclaredArms`. Spacing sites are among the sites only when the config
+carries render rules.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::undeclaredSeparatorSites`
 
@@ -4370,8 +4381,10 @@ The arms of a choice site with the kind each resolves to, shared by slot choices
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::stampResolvedDefaults`
 
-Writes each resolved site's arm back onto the model: a choice slot's
-`optionDefaultArm`, a list's `resolvedDelimiterArm` and `resolvedSeparatorArm`.
+Writes each resolved list site's arm back onto the model: a list's
+`resolvedDelimiterArm` and `resolvedSeparatorArm`. A choice slot's
+`optionDefaultArm` is the compile-time registration's (`registerOptions`)
+and is not written here.
 
 The factory reads the stamp rather than the options block, so the arm it
 bakes in and the arm the renderer resolves have one source. Resolution runs
@@ -5223,6 +5236,20 @@ The configuration of the site preferences.
 
 The arms of a list's separator site: for each separator token arm, its catalog kind (`separatorArmKind`) as value and kind, plus the token arm itself as `separatorArm` (`PreferenceArm`).
 
+### `packages/codegen/src/compiler/model/site-preferences.ts::registerOptions`
+
+Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
+
+It resolves over the sites that exist before render rules: the choice candidates, the list delimiter sites and the separator sites. Spacing sites need the render rules, which the emitter builds from the join seams and the whitespace texts, so an address naming only spacing sites is skipped here (`requireHit` false). The emitter's own resolution sees every site and registers nothing; a declaration that names both a candidate and a spacing site is refused there (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`), which is the one case where the two resolutions could rank declarations differently.
+
+Everything after assemble reads this stamp: the grammar diagnostics, the copy-fold check (`copy-folds.ts::stampCopyFolds`), the render rules' literal-slot seams (`render-rules.ts::literalSlotOf`), the surface and every emitter.
+
+### `packages/codegen/src/compiler/model/site-preferences.ts::OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`
+
+The code of the emit-time refusal of an `options:` declaration or label whose address names both a choice candidate and a spacing site. The candidate's registration was resolved at compile time without the spacing sites (`registerOptions`); the emitter's resolution ranks declarations by how many sites each names, spacing sites included, so a declaration that names both could rank differently in the two and leave the registration and the emitter's choice site with different arms. One record per such declaration, all in one halt, owned by the candidate's kind; the fix is two declarations, one naming only the option and one the spacing site.
+
+A declaration whose arm is a candidate's arm and that names a spacing site is usually refused earlier, by the render rules (`option-arm-invalid`), since a candidate's arm is never a layout. It reaches this refusal only when more specific declarations take every spacing site it names.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::unit`
 
 Whether the node is a unit, read from its classification.
@@ -6003,7 +6030,7 @@ Decides, once and after slot refs are hydrated, whether each copy shown under it
 
 A copy folds only when it and its source are compounds, no supertype lists the copy, it has the source's slots in order, its layout is the source's (the render rules match once each slot's content is replaced by its name and multiplicity), no slot is an option where the source slot is not, and each slot admits only kinds the source slot admits. Kinds are compared as concrete kinds; a held copy that folds counts as its source, and one that narrows its own source refuses the fold.
 
-A fold moves each holder's reference to the source, carrying the copy's `SlotNarrowing`s and clearing the slot's storage facts so they re-derive. It renames each rule symbol naming the copy to the source, drops the copy from the display unions (an entry left holding only its display goes), and removes the copy from the node map and its indexes. The parser keeps the copy; the read decides its id as the source's (`emitters/kind-id-rust.ts::decidedKindOf`). Every decision is stamped in `NodeMap::copyFolds`, and a second call does nothing.
+A fold moves each holder's reference to the source, carrying the copy's `SlotNarrowing`s and clearing the slot's storage facts so they re-derive. A slot is one reference per source, so folded copies of one source in one slot share one narrowing: the source unnarrowed when the slot also holds the source or a copy narrows nothing; else, when the copies narrow the same slots of the source and differ in at most one, their narrowing with that slot's kinds united (dropped when the union is everything the source slot admits). Copies whose narrowings name different slots, or differ in more than one, have no shared narrowing: each is refused (`it shares <holder>.<slot> with another copy of <source>, and ...`), and the decisions run again with those refusals fixed until no new one appears, since a refused copy can change what another copy's fold admits. It renames each rule symbol naming the copy to the source, drops the copy from the display unions (an entry left holding only its display goes), and removes the copy from the node map and its indexes. The parser keeps the copy; the read decides its id as the source's (`emitters/kind-id-rust.ts::decidedKindOf`). Every decision is stamped in `NodeMap::copyFolds`, and a second call does nothing.
 
 ### `packages/codegen/src/compiler/model/copy-folds.ts::CopyFold`
 

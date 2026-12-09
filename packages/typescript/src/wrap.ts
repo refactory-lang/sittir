@@ -20275,7 +20275,7 @@ function viewSwitchCase$labels(this: RecordHandle) {
 	return viewSlot<T.Expression | T.SequenceExpression>(this, 2, 1, 3, 2);
 }
 function viewSwitchCase$statements(this: RecordHandle) {
-	return viewSlots<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>(
+	return viewSlots<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>>(
 		this,
 		3,
 		1,
@@ -20311,7 +20311,7 @@ function viewSwitchCase(data: RecordPosition, tree: TreeHandle): T.SwitchCase.Pa
 }
 
 function viewSwitchDefault$statements(this: RecordHandle) {
-	return viewSlots<Exclude<T.Statement, T.ExportStatement | T.ImportStatement | T.UsingDeclaration>>(
+	return viewSlots<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>>(
 		this,
 		2,
 		1,

@@ -3,8 +3,15 @@ import { describe, expect, it } from 'vitest';
 import type { RenderRule } from '../../../types/rule.ts';
 import { AssembledBranch, AssembledNonterminal, type AssembledNode, type NodeOrTerminal } from '../node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTablesFixture, withParseName } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { collectSitePreferences } from '../site-preferences.ts';
+import { collectSitePreferences, registerOptions, undeclaredSeparatorSites } from '../site-preferences.ts';
 import { preference } from '../../../dsl/primitives/preference.ts';
+import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../../__tests__/helpers/linked.ts';
+import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
+import { computeNodeSCC } from '../../scc.ts';
+import { resolveRenderRules, whitespaceTextOf } from '../render-rules.ts';
+import { NO_JOINS } from '../join-seams/index.ts';
+import { collectKindEntries } from '../../../emitters/kind-discriminant.ts';
+import { stampStaticSpacing } from '../../../emitters/templates.ts';
 
 const rule = { type: 'SEQ', members: [] } as unknown as RenderRule;
 
@@ -20,11 +27,12 @@ function hexNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	return { nodeMap: makeNodeMapWith(nodes), prefix, content, hex: nodes.get('hex') as AssembledBranch };
 }
 
-describe('collectSitePreferences — spelling sites', () => {
+describe('registerOptions — spelling sites', () => {
 	it('a declared spelling stamps its slot with the default arm and leaves no native site', () => {
 		const { nodeMap, prefix } = withGeneratedIdTablesFixture(hexNodeMap);
-		const sites = collectSitePreferences({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0X') } } as never });
-		expect(sites).toEqual([]);
+		const config = { nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0X') } } as never };
+		registerOptions(config);
+		expect(collectSitePreferences(config)).toEqual([]);
 		expect(prefix.registeredOption).toBe('spelling');
 		expect(prefix.optionDefaultArm).toBe('0X');
 	});
@@ -32,7 +40,7 @@ describe('collectSitePreferences — spelling sites', () => {
 	it('a registered slot leaves the config slots, so the other slot is the sole slot', () => {
 		const { nodeMap, hex, content } = withGeneratedIdTablesFixture(hexNodeMap);
 		expect(hex.soleSlot).toBeUndefined();
-		collectSitePreferences({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0x') } } as never });
+		registerOptions({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0x') } } as never });
 		expect(hex.configSlots).toEqual([content]);
 		expect(hex.soleSlot).toBe(content);
 		expect(hex.slots).toHaveLength(2);
@@ -41,8 +49,21 @@ describe('collectSitePreferences — spelling sites', () => {
 	it('an arm the slot does not admit is refused', () => {
 		const { nodeMap } = withGeneratedIdTablesFixture(hexNodeMap);
 		expect(() =>
-			collectSitePreferences({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0q') } } as never })
+			registerOptions({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0q') } } as never })
 		).toThrow(/which no site it names admits \(0x, 0X\)/);
+	});
+
+	it('emit reads the registration and stamps none of its own', () => {
+		const { nodeMap, prefix } = withGeneratedIdTablesFixture(hexNodeMap);
+		collectSitePreferences({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0X') } } as never });
+		expect(prefix.registeredOption).toBeUndefined();
+		expect(prefix.optionDefaultArm).toBeUndefined();
+	});
+
+	it('the undeclared separator check registers nothing', () => {
+		const { nodeMap, prefix } = withGeneratedIdTablesFixture(hexNodeMap);
+		undeclaredSeparatorSites({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0X') } } as never });
+		expect(prefix.registeredOption).toBeUndefined();
 	});
 
 	it('a plain choice site registers its slot as choice-mode, not spelling', () => {
@@ -64,8 +85,38 @@ describe('collectSitePreferences — spelling sites', () => {
 			['statement', new AssembledBranch('statement', rule, rule, { kindEntries, slots: [terminator] })]
 		]);
 		const nodeMap = makeNodeMapWith(nodes);
-		collectSitePreferences({ nodeMap, kindEntries, options: { statement: { 'terminator:': preference(';') } } as never });
+		registerOptions({ nodeMap, kindEntries, options: { statement: { 'terminator:': preference(';') } } as never });
 		expect(terminator.registeredOption).toBe('choice');
 		expect(terminator.optionDefaultArm).toBe(';');
+	});
+});
+
+describe('collectSitePreferences — a declaration naming an option and a spacing site', () => {
+	const RULES = [
+		'source: ($) => repeat(choice($.a, $.b))',
+		"a: ($) => seq($.identifier, field('end', choice($.semi, $.bang)))",
+		"b: ($) => seq($.identifier, field('end', choice('.', '?')))",
+		"semi: () => ';'",
+		"bang: () => '!'",
+		'identifier: () => /[a-z]+/'
+	];
+	const collectWith = async (options: string) => {
+		const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: RULES.join(', ') }, options);
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+		nodeMap.scc = computeNodeSCC(nodeMap);
+		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+		const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };
+		const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
+		return () => collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
+	};
+
+	it('is refused, since the option is registered before spacing sites exist', async () => {
+		const collect = await collectWith("options: { _: { 'end:': preference('semi') }, b: { 'end:/before': preference('tight'), 'end:/after': preference('space') } }");
+		expect(collect).toThrow(/'_\/end:' names both the option a\.end and the spacing site b end_/);
+	});
+
+	it('is accepted when it names the option alone', async () => {
+		const collect = await collectWith("options: { a: { 'end:': preference('semi') } }");
+		expect(collect).not.toThrow();
 	});
 });

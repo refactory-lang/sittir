@@ -110,15 +110,18 @@ const USING_ASSIGNMENT_WITNESSES = [
 ] as const;
 const USING_IN_CASE = 'ECMAScript CaseClause and DefaultClause: the clause\'s own StatementList holds no `using` or `await using` declaration (ContainsUsing, an early error), while a block inside the clause may hold one (tsc TS1547, TS1548)';
 const MODULE_ITEM_IN_CASE = 'ECMAScript CaseClause and DefaultClause: the clause\'s StatementList holds StatementListItems, and an import or an export is a ModuleItem, never one (tsc TS1184, TS1232)';
+const IMPORT_ALIAS_IN_CASE = 'TypeScript ImportEqualsDeclaration: an import alias stands only at the top level of a module or namespace, never in a case or default clause (tsc TS1232)';
 const SWITCH_CASE_WITNESSES = [
 	{ text: 'switch (x) { case 1: using d = f(); }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'using_declaration' }], kind: 'switch_case', production: USING_IN_CASE },
 	{ text: 'switch (x) { case 1: export const y = 1; }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'export_statement' }], kind: 'switch_case', production: MODULE_ITEM_IN_CASE },
-	{ text: "switch (x) { case 1: import y from 'z'; }\n", form: ['case', { symbol: '_expressions' }, ':', { symbol: 'import_statement' }], kind: 'switch_case', production: MODULE_ITEM_IN_CASE }
+	{ text: "switch (x) { case 1: import y from 'z'; }\n", form: ['case', { symbol: '_expressions' }, ':', { symbol: 'import_statement' }], kind: 'switch_case', production: MODULE_ITEM_IN_CASE },
+	{ text: 'switch (x) { case 1: import y = N.x; }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'import_alias' }], kind: 'switch_case', production: IMPORT_ALIAS_IN_CASE }
 ] as const;
 const SWITCH_DEFAULT_WITNESSES = [
 	{ text: 'switch (x) { default: await using d = f(); }\n', form: ['default', ':', { symbol: 'using_declaration' }], kind: 'switch_default', production: USING_IN_CASE },
 	{ text: 'switch (x) { default: export const y = 1; }\n', form: ['default', ':', { symbol: 'export_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE },
-	{ text: "switch (x) { default: import y from 'z'; }\n", form: ['default', ':', { symbol: 'import_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE }
+	{ text: "switch (x) { default: import y from 'z'; }\n", form: ['default', ':', { symbol: 'import_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE },
+	{ text: 'switch (x) { default: import y = N.x; }\n', form: ['default', ':', { symbol: 'import_alias' }], kind: 'switch_default', production: IMPORT_ALIAS_IN_CASE }
 ] as const;
 const moduleItems = () => [match('export_statement'), match('import_statement')];
 const SINGLE_STATEMENT_BODY = 'ECMAScript IfStatement and IterationStatement: the body is a Statement, never a lexical or `using` declaration, an import or an export; TypeScript also allows no type alias, interface, namespace, ambient or import-alias declaration there (tsc TS1156, TS1235, TS1184, TS1232)';
@@ -795,7 +798,10 @@ export default grammar(enrich(base), wire({
 		),
 		switch_case: reauthored('accepts-invalid-syntax', SWITCH_CASE_WITNESSES, ($, original) => edit(original, { '3/body:/0': $._case_clause_statement })),
 		switch_default: reauthored('accepts-invalid-syntax', SWITCH_DEFAULT_WITNESSES, ($, original) => edit(original, { '2/body:/0': $._case_clause_statement })),
-		_case_clause_statement: vocabulary(($) => edit(copy('statement', { name: '_case_clause_statement' }), { 4: $._declaration_without_using, '.': narrow.except(...moduleItems()) })),
+		_case_clause_statement: vocabulary(($) => edit(copy('statement', { name: '_case_clause_statement' }), { 4: $._case_clause_declaration, '.': narrow.except(...moduleItems()) })),
+		_case_clause_declaration: vocabulary(() =>
+			edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration'), match('import_alias')) })
+		),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
 		if_statement: reauthored('accepts-invalid-syntax', IF_BODY_WITNESSES, ($, original) => edit(original, { '2/consequence:': $._if_consequence })),
 		else_clause: reauthored('accepts-invalid-syntax', ELSE_BODY_WITNESSES, ($, original) => edit(original, { 1: field('body', $._single_statement) })),

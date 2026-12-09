@@ -2236,21 +2236,23 @@ function admittedSlot(slot: AssembledNonterminal): AdmittedSlot {
 	return { name: slot.propertyName, storage: slot.storageKey, holds: [slot] };
 }
 
+export function narrowingChecks(node: AssembledNode, slot: AssembledNonterminal, kindEntries: readonly KindEnumEntry[]): ((value: string) => string)[] {
+	return slot.values.flatMap((value) => {
+		if (value.narrowing === undefined || value.node === undefined || isUnresolvedRef(value.node)) return [];
+		const source = value.node;
+		const sourceSlots = storageNodeOf(source).slots;
+		const sourceId = kindIdRef(findKindEntry(kindEntries, source.kind)!);
+		return value.narrowing.map(({ slot: name, kinds }) => {
+			const accessor = sourceSlots.find((each) => each.name === name)!.propertyName;
+			const entries = kinds.map((kind) => findKindEntry(kindEntries, kind)!);
+			const expected = `a ${source.typeName} whose ${name} is ${entries.map((entry) => entry.member).join(' / ')}`;
+			return (input: string) => `rejectOutsideNarrowing(${input}, '${node.typeName}.${slot.name}', ${sourceId}, '${accessor}', [${entries.map(kindIdRef).join(', ')}], ${asciiJson(expected)})`;
+		});
+	});
+}
+
 function narrowingLines(node: AssembledNode, admitted: AdmittedSlot, kindEntries: readonly KindEnumEntry[]): string[] {
-	return admitted.holds.flatMap((slot) =>
-		slot.values.flatMap((value) => {
-			if (value.narrowing === undefined || value.node === undefined || isUnresolvedRef(value.node)) return [];
-			const source = value.node;
-			const sourceSlots = storageNodeOf(source).slots;
-			const sourceId = kindIdRef(findKindEntry(kindEntries, source.kind)!);
-			return value.narrowing.map(({ slot: name, kinds }) => {
-				const accessor = sourceSlots.find((each) => each.name === name)!.propertyName;
-				const entries = kinds.map((kind) => findKindEntry(kindEntries, kind)!);
-				const expected = `a ${source.typeName} whose ${name} is ${entries.map((entry) => entry.member).join(' / ')}`;
-				return `  rejectOutsideNarrowing(${admitted.storage}, '${node.typeName}.${slot.name}', ${sourceId}, '${accessor}', [${entries.map(kindIdRef).join(', ')}], ${asciiJson(expected)});`;
-			});
-		})
-	);
+	return admitted.holds.flatMap((slot) => narrowingChecks(node, slot, kindEntries).map((check) => `  ${check(admitted.storage)};`));
 }
 
 function holdsNarrowing(nodeMap: NodeMap): boolean {

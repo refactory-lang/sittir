@@ -402,7 +402,8 @@ One blocking `separator-default-undeclared` record per list separator site
 no `options:` entry gives a default (`undeclaredSeparatorSites`, the
 resolution the emitter reads), owned by the list kind and naming its arms.
 The resolving form is an `options:` entry at the site's address; floored,
-the separator is a required construction input.
+the separator is a required construction input. It registers no option; the
+model's registration is `model/site-preferences.ts::registerOptions`.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::reservedMemberDiagnostics`
 
@@ -423,7 +424,8 @@ The front half's result kept with the grammar it diagnosed (`evaluated`, which s
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::collectGrammarDiagnosticsForGrammar`
 
 The front half of a compile over one evaluated stage: link, normalize and assemble, and the grammar diagnostics
-they report. It needs no parser tables and reads no generate output: the inline list comes from the evaluated
+they report. Right after assemble it registers the grammar's options on the model
+(`model/site-preferences.ts::registerOptions`), so every diagnostic and every later pass reads one registration. It needs no parser tables and reads no generate output: the inline list comes from the evaluated
 grammar itself (`RawGrammar.inline`). Links the evaluated grammar first; link collapses renamed rules itself and
 returns the id tables it stamped (`LinkedGrammar.generatedIdTables`). The pass then collapses the evaluated grammar
 the same way (`collapseRenamedRules`) and uses that grammar for the rest, returning it as `raw`, so the diagnostics,
@@ -858,11 +860,15 @@ The `missing-parser-tables` record: a generated grammar's package has no parser.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::staleExpectEntries`
 
-One blocking `expect-diagnostics-stale` record per `expectDiagnostics` entry (a code and a kind) that no raised record matches, in the authored spelling or the bound one. An entry floors a record only by matching it, so an entry that matches nothing floors nothing today and would hide the diagnostic if it came back. `diagnoseGrammar` runs it once the full record set of a compile is known, after the stage, patch-site and collected records; the code is unexpectable.
+One blocking `expect-diagnostics-stale` record per `expectDiagnostics` entry (a code and a kind) that no raised record matches, in the authored spelling or the bound one. An entry floors a record only by matching it, so an entry that matches nothing floors nothing today and would hide the diagnostic if it came back. The surface runs it (`emitters/surface/diagnostics.ts::placedAt`) once the full record set of a compile is known: the stage, patch-site and collected records with the surface's own records (`render-as-entry-missing`, interior backtracking) spliced in, so an expectation of a code only the surface raises is met, not stale. The code is unexpectable (`EXPECT_DIAGNOSTICS_STALE`).
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::REFUSED_PORTABLE_CODES`
 
 The pick diagnostic codes that stop generation: `portable-presence-unflagged` and `portable-preset-stepless`. Each names a table entry that no read or build can apply, so `generate.ts::generate` raises it as an error with `canProceed: false`; every other pick diagnostic is a warning. `UNEXPECTABLE_CODES` holds them too, so no grammar's `expectDiagnostics` can silence one for good. A one-run `allowDiagnostics` still lets a run through, as for every refused code, and that run's table holds the entry no read or build can apply.
+
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::EXPECT_DIAGNOSTICS_STALE`
+
+The code `staleExpectEntries` raises for an `expectDiagnostics` entry no record matches. It is unexpectable (`UNEXPECTABLE_CODES`): an expectation cannot floor the record that says an expectation is stale. The surface computes these records over the full list (`emitters/surface/diagnostics.ts::placedAt`) and drops any of this code already in the list first, so placing a list twice raises each once.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::PROVOKING_CODES::accepts-invalid-syntax`
 

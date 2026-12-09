@@ -118,6 +118,7 @@ export function stampCopyFolds(nodeMap: NodeMap): void {
 	const shown = shownCopiesOf(nodeMap);
 	const decided = new Map<string, CopyFold>();
 	const deciding = new Set<string>();
+	const forced = new Map<string, string>();
 
 	const admitted = (slot: AssembledNonterminal): { readonly kinds: ReadonlySet<string>; readonly nested?: string } => {
 		const kinds = new Set<string>();
@@ -163,7 +164,9 @@ export function stampCopyFolds(nodeMap: NodeMap): void {
 		const known = decided.get(kind);
 		if (known !== undefined) return known;
 		const copy = shown.get(kind)!;
-		const fold: CopyFold = deciding.has(kind)
+		const fold: CopyFold = forced.has(kind)
+			? { copy: kind, source: copy.source.kind, refused: forced.get(kind)! }
+			: deciding.has(kind)
 			? { copy: kind, source: copy.source.kind, refused: 'it holds itself' }
 			: (() => {
 					deciding.add(kind);
@@ -175,27 +178,81 @@ export function stampCopyFolds(nodeMap: NodeMap): void {
 		return fold;
 	}
 
-	for (const kind of shown.keys()) decide(kind);
-	nodeMap.copyFolds = decided;
-	foldInto(nodeMap, shown, decided);
+	const mergedNarrowing = (alternatives: readonly (readonly SlotNarrowing[])[], source: string): readonly SlotNarrowing[] | string => {
+		if (alternatives.some((narrowing) => narrowing.length === 0)) return [];
+		const [first] = alternatives as [readonly SlotNarrowing[]];
+		const slotsOf = (narrowing: readonly SlotNarrowing[]): string => narrowing.map((each) => each.slot).join();
+		if (alternatives.some((narrowing) => slotsOf(narrowing) !== slotsOf(first))) return `their narrowings name different slots of ${source}`;
+		const differing = first.filter((each, at) => alternatives.some((narrowing) => narrowing[at]!.kinds.join() !== each.kinds.join()));
+		if (differing.length > 1) return `their narrowings differ in more than one slot of ${source}`;
+		const sourceSlots = compoundOf(nodeMap.nodes.get(source)!)!.slots;
+		return first.flatMap((each, at) => {
+			if (!differing.includes(each)) return [each];
+			const kinds = [...new Set(alternatives.flatMap((narrowing) => narrowing[at]!.kinds))].sort();
+			return kinds.length < admitted(sourceSlots.find((slot) => slot.name === each.slot)!).kinds.size ? [{ slot: each.slot, kinds }] : [];
+		});
+	};
+
+	const slotFolds = (): { readonly folds: SlotFolds; readonly refused: ReadonlyMap<string, string> } => {
+		const folds: SlotFolds = new Map();
+		const refused = new Map<string, string>();
+		const seen = new Set<AbstractAssembledCompound>();
+		for (const node of nodeMap.nodes.values()) {
+			const holder = compoundOf(node);
+			if (holder === undefined || seen.has(holder)) continue;
+			seen.add(holder);
+			for (const slot of holder.slots) {
+				const copies = new Map<string, FoldedCopy[]>();
+				const present = new Set<string>();
+				for (const value of slot.values) {
+					const stored = storageKindOfValue(value);
+					if (stored === undefined) continue;
+					const fold = decided.get(stored);
+					if (isFoldedCopy(fold)) copies.set(fold.source, [...(copies.get(fold.source) ?? []), fold]);
+					else present.add(stored);
+				}
+				for (const [source, folded] of copies) {
+					const merged = present.has(source) ? [] : mergedNarrowing(folded.map((fold) => fold.narrowing), source);
+					if (typeof merged === 'string') for (const fold of folded) refused.set(fold.copy, `it shares ${holder.kind}.${slot.name} with another copy of ${source}, and ${merged}`);
+					else (folds.get(slot) ?? folds.set(slot, new Map()).get(slot)!).set(source, merged);
+				}
+			}
+		}
+		return { folds, refused };
+	};
+
+	for (;;) {
+		decided.clear();
+		for (const kind of shown.keys()) decide(kind);
+		const { folds, refused } = slotFolds();
+		const fresh = [...refused].filter(([kind]) => !forced.has(kind));
+		if (fresh.length === 0) {
+			nodeMap.copyFolds = decided;
+			foldInto(nodeMap, shown, decided, folds);
+			return;
+		}
+		for (const [kind, reason] of fresh) forced.set(kind, reason);
+	}
 }
 
-function foldInto(nodeMap: NodeMap, shown: ReadonlyMap<string, ShownCopy>, decided: ReadonlyMap<string, CopyFold>): void {
+type SlotFolds = Map<AssembledNonterminal, Map<string, readonly SlotNarrowing[]>>;
+
+function foldInto(nodeMap: NodeMap, shown: ReadonlyMap<string, ShownCopy>, decided: ReadonlyMap<string, CopyFold>, folds: SlotFolds): void {
 	const sources = new Map<string, AssembledNode>();
 	for (const fold of decided.values()) if (isFoldedCopy(fold)) sources.set(fold.copy, shown.get(fold.copy)!.source);
 	if (sources.size === 0) return;
-	foldSlotRefs(nodeMap, sources, decided);
+	foldSlotRefs(nodeMap, sources, folds);
 	foldRuleSymbols(nodeMap, sources);
 	foldDisplayUnions(nodeMap, sources);
 	for (const copy of sources.keys()) removeKind(nodeMap, copy);
 }
 
-function foldSlotRefs(nodeMap: NodeMap, sources: ReadonlyMap<string, AssembledNode>, decided: ReadonlyMap<string, CopyFold>): void {
+function foldSlotRefs(nodeMap: NodeMap, sources: ReadonlyMap<string, AssembledNode>, folds: SlotFolds): void {
 	const refs = [...slotRefs(nodeMap)];
 	for (const [slot, ref] of refs) {
 		const source = sources.get(ref.node!.kind);
 		if (source === undefined) continue;
-		const fold = decided.get(ref.node!.kind) as FoldedCopy;
+		const narrowing = folds.get(slot)!.get(source.kind)!;
 		const values = slot.values as NodeRef[];
 		if (values.some((value) => value !== ref && storageKindOfValue(value) === source.kind)) values.splice(values.indexOf(ref), 1);
 		else {
@@ -204,7 +261,7 @@ function foldSlotRefs(nodeMap: NodeMap, sources: ReadonlyMap<string, AssembledNo
 			folded.storageKindId = source.kindId;
 			delete folded.copyOf;
 			delete folded.storage;
-			if (fold.narrowing.length > 0) folded.narrowing = fold.narrowing;
+			if (narrowing.length > 0) folded.narrowing = narrowing;
 		}
 		slot.storageInfo = undefined;
 	}

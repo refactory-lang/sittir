@@ -1,5 +1,5 @@
 import type { NodeMap } from '../types.ts';
-import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
+import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { findEntryForLiteralText, type KindEntryLike } from '../../dsl/symbol-table.ts';
 import { STRING } from '../../types/rule-types.ts'; // @rule-type-consts
 import type { SeamOrigin } from '../../types/rule.ts';
@@ -30,6 +30,7 @@ import { displayNameOf, displayNameOfEntry, displayOfParserName, displayedKinds 
 
 const UNDECLARED_ARM = '';
 export const BLANK_ARM = 'blank';
+export const OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE = 'option-declaration-candidate-and-spacing-site';
 
 export function admitsArm(site: { readonly arms: readonly PreferenceArm[] }, arm: string): boolean {
 	return site.arms.some((candidate) => candidate.value === arm);
@@ -81,15 +82,30 @@ export interface SitePreferencesConfig {
 	readonly options?: OptionsConfig;
 }
 
+interface OptionRegistration {
+	readonly site: SiteCandidate;
+	readonly arm: string;
+	readonly mode: 'spelling' | 'choice';
+}
+
+interface ResolvedPreferences {
+	readonly sites: SitePreference[];
+	readonly registrations: readonly OptionRegistration[];
+}
+
+export function registerOptions(config: SitePreferencesConfig): void {
+	for (const { site, arm, mode } of resolveSitePreferences(config, false).registrations) registerSlot(config.nodeMap, site, arm, mode);
+}
+
 export function collectSitePreferences(config: SitePreferencesConfig): SitePreference[] {
-	const sites = resolveSitePreferences(config, true).filter((site) => !isUndeclaredSeparator(site));
+	const sites = resolveSitePreferences(config, true).sites.filter((site) => !isUndeclaredSeparator(site));
 	stampResolvedDefaults(sites, config.nodeMap);
 	stampDelimiterFacets(config.nodeMap);
 	return sites;
 }
 
 export function undeclaredSeparatorSites(config: SitePreferencesConfig): SitePreference[] {
-	return resolveSitePreferences(config, false).filter(isUndeclaredSeparator);
+	return resolveSitePreferences(config, false).sites.filter(isUndeclaredSeparator);
 }
 
 function ownsLayout(node: AssembledNode | undefined): boolean {
@@ -104,7 +120,7 @@ function isUndeclaredSeparator(site: SitePreference): boolean {
 	return site.source === 'separator' && site.defaultArm === UNDECLARED_ARM;
 }
 
-function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boolean): SitePreference[] {
+function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boolean): ResolvedPreferences {
 	const out: SitePreference[] = [];
 	const candidates: SiteCandidate[] = [];
 	for (const [kind, node] of ownLayouts(config.nodeMap)) {
@@ -175,15 +191,10 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 
 function stampResolvedDefaults(sites: readonly SitePreference[], nodeMap: NodeMap): void {
 	for (const site of sites) {
-		const node = nodeMap.nodes.get(site.kind);
-		const nodeStorage = storageNodeOf(node);
-		if (nodeStorage instanceof AssembledList) {
-			if (site.source === 'delimiter') nodeStorage.resolvedDelimiterArm = site.defaultArm;
-			else if (site.source === 'separator') nodeStorage.resolvedSeparatorArm = site.defaultArm;
-		}
-		if (site.source !== 'choice' || !(nodeStorage instanceof AbstractAssembledCompound)) continue;
-		const slot = nodeStorage.slots.find((candidate) => candidate.name === site.slot);
-		if (slot !== undefined) slot.optionDefaultArm = site.defaultArm;
+		const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
+		if (!(nodeStorage instanceof AssembledList)) continue;
+		if (site.source === 'delimiter') nodeStorage.resolvedDelimiterArm = site.defaultArm;
+		else if (site.source === 'separator') nodeStorage.resolvedSeparatorArm = site.defaultArm;
 	}
 }
 
@@ -192,11 +203,11 @@ function withDeclaredArms(
 	candidates: readonly SiteCandidate[],
 	config: SitePreferencesConfig,
 	requireHit: boolean
-): SitePreference[] {
-	if (config.options === undefined) return [...sites];
+): ResolvedPreferences {
+	if (config.options === undefined) return { sites: [...sites], registrations: [] };
 	const kinds = displayedKinds(config.nodeMap);
 	const { declarations, labels } = readOptionsBlock(config.options, kinds);
-	if (declarations.length === 0) return [...sites];
+	if (declarations.length === 0) return { sites: [...sites], registrations: [] };
 
 	const addressed = addressSites(
 		[...sites.map((site, siteIndex) => ({ ...site, siteIndex })), ...candidates],
@@ -206,6 +217,7 @@ function withDeclaredArms(
 	const membersOf = supertypeMembersByDisplayName(config.nodeMap);
 
 	const armOfLabel = new Map(declarations.map((declaration) => [declaration.path, declaration.arm]));
+	const mixed: EmitShapeFailure[] = [];
 	for (const { address, arm } of [
 		...declarations.map((declaration) => ({ address: declaration.path, arm: declaration.arm })),
 		...labels.map((label) => ({ address: label.address, arm: armOfLabel.get(label.label)! }))
@@ -216,15 +228,20 @@ function withDeclaredArms(
 				`options: '${address}' is '${arm}', which no site it names admits (${[...new Set(hits.flatMap((site) => site.arms.map((a) => a.value)))].join(', ')})`
 			 });
 		}
+		const candidate = hits.find((site) => site.siteIndex === undefined);
+		const spacing = hits.find((site) => 'source' in site && site.source === 'spacing');
+		if (candidate !== undefined && spacing !== undefined) mixed.push(candidateAndSpacingSite(address, candidate, spacing, config.nodeMap));
 	}
+	if (mixed.length > 0) throw emitShapeFailures(mixed);
 
 	const out = [...sites];
+	const registrations: OptionRegistration[] = [];
 	for (const [index, { arm, origin }] of resolveLabels(declarations, labels, addressed, membersOf, requireHit)) {
 		const site = addressed[index]!;
 		if (!admitsArm(site, arm)) continue;
 		if (site.siteIndex === undefined) {
 			const isSpelling = site.arms.every((candidate) => candidate.kind === undefined);
-			registerSlot(config.nodeMap, site, arm, isSpelling ? 'spelling' : 'choice');
+			registrations.push({ site, arm, mode: isSpelling ? 'spelling' : 'choice' });
 			if (isSpelling) continue;
 			const { kind, slot, address, label, arms, path } = site;
 			out.push({ kind, slot, address, label, arms, path, defaultArm: arm, source: 'choice', origin });
@@ -232,7 +249,18 @@ function withDeclaredArms(
 		}
 		out[site.siteIndex] = { ...sites[site.siteIndex]!, defaultArm: arm, origin };
 	}
-	return out;
+	return { sites: out, registrations };
+}
+
+function candidateAndSpacingSite(address: string, candidate: SiteCandidate, spacing: Pick<SitePreference, 'kind' | 'address'>, nodeMap: NodeMap): EmitShapeFailure {
+	const choice = `${displayNameOf(candidate.kind, nodeMap)}${candidate.slot === '' ? '' : `.${candidate.slot}`}`;
+	return {
+		code: OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE,
+		ownerKind: candidate.kind,
+		message: `options: '${address}' names both the option ${choice} and the spacing site ${displayNameOf(spacing.kind, nodeMap)} ${spacing.address}; an option is registered before spacing sites exist, so one declaration may not name both`,
+		proposal: `Write a declaration that names only ${choice}, and another for the spacing site.`,
+		details: { address, option: choice, spacingSite: spacing.address }
+	};
 }
 
 function registerSlot(nodeMap: NodeMap, site: SiteCandidate, arm: string, mode: 'spelling' | 'choice'): void {

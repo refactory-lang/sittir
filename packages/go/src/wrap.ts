@@ -3,6 +3,7 @@
 import {
 	restItems,
 	admitSlot,
+	rejectOutsideNarrowing,
 	markEdited as $edited,
 	RECEIVER,
 	carryParsedTree,
@@ -9928,7 +9929,17 @@ function wrapFieldDeclarationArm$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.FieldDeclarationArm['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapFieldDeclarationArm(
-						{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclarationArm, 'type', v) },
+						{
+							...$edited(data),
+							_type: rejectOutsideNarrowing(
+								admitSlot(handle, TSKindId.FieldDeclarationArm, 'type', v),
+								'FieldDeclarationArm.type',
+								TSKindId.PointerType,
+								'type',
+								[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
+								'a PointerType whose type is GenericType / Identifier / QualifiedType'
+							)
+						},
 						tree
 					)
 				)

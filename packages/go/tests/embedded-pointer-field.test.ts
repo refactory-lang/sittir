@@ -31,4 +31,12 @@ describe.each(engines)('an embedded pointer field (%s)', (_, engine) => {
 		const ir = engine.build;
 		expect(() => ir.fieldDeclarationArm(ir.pointerType(ir.sliceType(ir.identifier('int'))))).toThrow(/PointerType whose type is/);
 	});
+
+	it('refuses setting a parsed embedded field to a pointer to anything but a type name', () => {
+		const ir = engine.build;
+		const parsed = engine.parse('package p\n\ntype S struct {\n\t*T\n}\n');
+		const [arm] = [...parsed.$query().$descendants.ofType(engine.kinds.FieldDeclarationArm)];
+		expect(() => arm!.$with.type(ir.pointerType(ir.sliceType(ir.identifier('int'))))).toThrow(/PointerType whose type is/);
+		expect(tokens(engine.render(arm!.$with.type(ir.pointerType(ir.identifier('U')))))).toBe('*U');
+	});
 });

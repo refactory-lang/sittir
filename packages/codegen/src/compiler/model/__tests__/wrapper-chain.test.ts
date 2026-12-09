@@ -156,6 +156,18 @@ describe('a holder slot keeps the wrapper', () => {
 		).toEqual([]);
 	});
 
+	it('when the option right after its slot spells a keyword, not punctuation', () => {
+		expect(
+			chainsOf(
+				{
+					holder: seq(str('run'), field('task', sym('call'))),
+					call: seq(str('('), field('target', sym('expr')), optional(field('modifier', str('async'))), str(')'))
+				},
+				['call.modifier']
+			)
+		).toEqual([]);
+	});
+
 	it('when the wrapper spells an option anywhere but right after its slot', () => {
 		expect(
 			chainsOf(

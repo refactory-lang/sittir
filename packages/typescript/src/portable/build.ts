@@ -883,7 +883,7 @@ const attribute_call$286_typeArguments$item = (value: attribute_call$286_typeArg
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -909,7 +909,7 @@ const attribute_call$286_typeArguments$item = (value: attribute_call$286_typeArg
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -2158,9 +2158,6 @@ type clause_case_switch$229_statements$Item =
 	| BuildInput<TypeScriptMap, 'statement.if'>
 	| TailInput<TypeScriptMap, 'statement.if', 'if'>
 	| TypeScriptMap['nodes']['statement.if']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TailInput<TypeScriptMap, 'statement.import.alias', 'alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| BuildInput<TypeScriptMap, 'statement.labeled'>
 	| TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -2242,7 +2239,7 @@ const clause_case_switch$229_statements = (value: clause_case_switch$229_stateme
 				value,
 				[
 					206, 207, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 245, 248, 250, 302,
-					312, 313, 314, 315, 317, 319, 321, 324
+					312, 313, 314, 315, 319, 321, 324
 				]
 			)
 		)
@@ -2607,9 +2604,6 @@ const clause_case_switch$229_statements = (value: clause_case_switch$229_stateme
 		case 'if':
 		case 'statement.if':
 			return statement_if$212(value);
-		case 'alias':
-		case 'statement.import.alias':
-			return statement_import_alias$317(value);
 		case 'labeled':
 		case 'statement.labeled':
 			return statement_labeled$227(value);
@@ -3036,9 +3030,6 @@ type clause_case_switch$230_statements$Item =
 	| BuildInput<TypeScriptMap, 'statement.if'>
 	| TailInput<TypeScriptMap, 'statement.if', 'if'>
 	| TypeScriptMap['nodes']['statement.if']
-	| BuildInput<TypeScriptMap, 'statement.import.alias'>
-	| TailInput<TypeScriptMap, 'statement.import.alias', 'alias'>
-	| TypeScriptMap['nodes']['statement.import.alias']
 	| BuildInput<TypeScriptMap, 'statement.labeled'>
 	| TailInput<TypeScriptMap, 'statement.labeled', 'labeled'>
 	| TypeScriptMap['nodes']['statement.labeled']
@@ -3120,7 +3111,7 @@ const clause_case_switch$230_statements = (value: clause_case_switch$230_stateme
 				value,
 				[
 					206, 207, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 245, 248, 250, 302,
-					312, 313, 314, 315, 317, 319, 321, 324
+					312, 313, 314, 315, 319, 321, 324
 				]
 			)
 		)
@@ -3485,9 +3476,6 @@ const clause_case_switch$230_statements = (value: clause_case_switch$230_stateme
 		case 'if':
 		case 'statement.if':
 			return statement_if$212(value);
-		case 'alias':
-		case 'statement.import.alias':
-			return statement_import_alias$317(value);
 		case 'labeled':
 		case 'statement.labeled':
 			return statement_labeled$227(value);
@@ -3685,7 +3673,7 @@ const clause_default$373_type = (value: clause_default$373_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -3711,7 +3699,7 @@ const clause_default$373_type = (value: clause_default$373_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -4179,7 +4167,7 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -4205,7 +4193,7 @@ const clause_implements$311_types = (value: clause_implements$311_types$Item) =>
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -4677,7 +4665,7 @@ const clause_mapped_type$360_alias = (value: clause_mapped_type$360_alias$Item) 
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -4703,7 +4691,7 @@ const clause_mapped_type$360_alias = (value: clause_mapped_type$360_alias$Item) 
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -4984,7 +4972,7 @@ const clause_mapped_type$360_type = (value: clause_mapped_type$360_type$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -5010,7 +4998,7 @@ const clause_mapped_type$360_type = (value: clause_mapped_type$360_type$Item) =>
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -5271,7 +5259,7 @@ const declaration_ambient$312_body = (value: declaration_ambient$312_body$Item) 
 			return unbuilt('declaration.ambient.body', value);
 	}
 };
-type declaration_member_constructor$478_parameters$item$Item =
+type declaration_member_constructor$479_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -5287,8 +5275,8 @@ type declaration_member_constructor$478_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor$478_parameters$item = (
-	value: declaration_member_constructor$478_parameters$item$Item
+const declaration_member_constructor$479_parameters$item = (
+	value: declaration_member_constructor$479_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.parameters', value);
@@ -5344,7 +5332,7 @@ const declaration_member_constructor$478_parameters$item = (
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$478_statements$item$Item =
+type declaration_member_constructor$479_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -5740,8 +5728,8 @@ type declaration_member_constructor$478_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor$478_statements$item = (
-	value: declaration_member_constructor$478_statements$item$Item
+const declaration_member_constructor$479_statements$item = (
+	value: declaration_member_constructor$479_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -6286,7 +6274,7 @@ const declaration_member_constructor$478_statements$item = (
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor_private$478_parameters$item$Item =
+type declaration_member_constructor_private$479_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -6302,8 +6290,8 @@ type declaration_member_constructor_private$478_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor_private$478_parameters$item = (
-	value: declaration_member_constructor_private$478_parameters$item$Item
+const declaration_member_constructor_private$479_parameters$item = (
+	value: declaration_member_constructor_private$479_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.private.parameters', value);
@@ -6362,7 +6350,7 @@ const declaration_member_constructor_private$478_parameters$item = (
 			return unbuilt('declaration.member.constructor.private.parameters', value);
 	}
 };
-type declaration_member_constructor_private$478_statements$item$Item =
+type declaration_member_constructor_private$479_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -6758,8 +6746,8 @@ type declaration_member_constructor_private$478_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_private$478_statements$item = (
-	value: declaration_member_constructor_private$478_statements$item$Item
+const declaration_member_constructor_private$479_statements$item = (
+	value: declaration_member_constructor_private$479_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -7304,7 +7292,7 @@ const declaration_member_constructor_private$478_statements$item = (
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
-type declaration_member_constructor_protected$478_parameters$item$Item =
+type declaration_member_constructor_protected$479_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -7320,8 +7308,8 @@ type declaration_member_constructor_protected$478_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor_protected$478_parameters$item = (
-	value: declaration_member_constructor_protected$478_parameters$item$Item
+const declaration_member_constructor_protected$479_parameters$item = (
+	value: declaration_member_constructor_protected$479_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.protected.parameters', value);
@@ -7380,7 +7368,7 @@ const declaration_member_constructor_protected$478_parameters$item = (
 			return unbuilt('declaration.member.constructor.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$478_statements$item$Item =
+type declaration_member_constructor_protected$479_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -7776,8 +7764,8 @@ type declaration_member_constructor_protected$478_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_protected$478_statements$item = (
-	value: declaration_member_constructor_protected$478_statements$item$Item
+const declaration_member_constructor_protected$479_statements$item = (
+	value: declaration_member_constructor_protected$479_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -8322,7 +8310,7 @@ const declaration_member_constructor_protected$478_statements$item = (
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
-type declaration_member_constructor_public$478_parameters$item$Item =
+type declaration_member_constructor_public$479_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter'>
 	| TailInput<TypeScriptMap, 'declaration.parameter', 'parameter'>
 	| TypeScriptMap['nodes']['declaration.parameter']
@@ -8338,8 +8326,8 @@ type declaration_member_constructor_public$478_parameters$item$Item =
 	| BuildInput<TypeScriptMap, 'declaration.parameter.receiver'>
 	| TailInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 	| TypeScriptMap['nodes']['declaration.parameter.receiver'];
-const declaration_member_constructor_public$478_parameters$item = (
-	value: declaration_member_constructor_public$478_parameters$item$Item
+const declaration_member_constructor_public$479_parameters$item = (
+	value: declaration_member_constructor_public$479_parameters$item$Item
 ) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.public.parameters', value);
@@ -8398,7 +8386,7 @@ const declaration_member_constructor_public$478_parameters$item = (
 			return unbuilt('declaration.member.constructor.public.parameters', value);
 	}
 };
-type declaration_member_constructor_public$478_statements$item$Item =
+type declaration_member_constructor_public$479_statements$item$Item =
 	| ';'
 	| 'import.meta'
 	| 'new.target'
@@ -8794,8 +8782,8 @@ type declaration_member_constructor_public$478_statements$item$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_member_constructor_public$478_statements$item = (
-	value: declaration_member_constructor_public$478_statements$item$Item
+const declaration_member_constructor_public$479_statements$item = (
+	value: declaration_member_constructor_public$479_statements$item$Item
 ) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -11476,7 +11464,7 @@ const declaration_member_signature_construct$375_type = (
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -11502,7 +11490,7 @@ const declaration_member_signature_construct$375_type = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -11778,7 +11766,7 @@ const declaration_member_signature_index$412_indexType = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -11807,7 +11795,7 @@ const declaration_member_signature_index$412_indexType = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -12109,7 +12097,7 @@ const declaration_member_signature_index$412_type = (value: declaration_member_s
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -12153,7 +12141,7 @@ const declaration_member_signature_index$412_type = (value: declaration_member_s
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -12455,7 +12443,7 @@ const declaration_member_signature_index_mapped$413_type = (
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -12502,7 +12490,7 @@ const declaration_member_signature_index_mapped$413_type = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -15691,7 +15679,7 @@ const declaration_module_property$399_type = (value: declaration_module_property
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -15717,7 +15705,7 @@ const declaration_module_property$399_type = (value: declaration_module_property
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -16732,7 +16720,7 @@ const declaration_parameter$327_type = (value: declaration_parameter$327_type$It
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -16758,7 +16746,7 @@ const declaration_parameter$327_type = (value: declaration_parameter$327_type$It
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -17778,7 +17766,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -17804,7 +17792,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_type$It
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -18819,7 +18807,7 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -18845,7 +18833,7 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -19865,7 +19853,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -19891,7 +19879,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -20906,7 +20894,7 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -20932,7 +20920,7 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -21952,7 +21940,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -21978,7 +21966,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -22993,7 +22981,7 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -23019,7 +23007,7 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -24039,7 +24027,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -24065,7 +24053,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -24209,7 +24197,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			return unbuilt('declaration.parameter.public.type', value);
 	}
 };
-type declaration_parameter_receiver$482_decorators$Item =
+type declaration_parameter_receiver$483_decorators$Item =
 	| Text<TypeScriptMap, 'identifier'>
 	| BuildInput<TypeScriptMap, 'attribute.call'>
 	| TailInput<TypeScriptMap, 'attribute.call', 'call'>
@@ -24222,7 +24210,7 @@ type declaration_parameter_receiver$482_decorators$Item =
 	| TypeScriptMap['nodes']['attribute.parenthesized']
 	| BuildInput<TypeScriptMap, 'identifier'>
 	| TypeScriptMap['nodes']['identifier'];
-const declaration_parameter_receiver$482_decorators = (value: declaration_parameter_receiver$482_decorators$Item) => {
+const declaration_parameter_receiver$483_decorators = (value: declaration_parameter_receiver$483_decorators$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}0-9:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\})(?:(?:[^\x00-\x1F\x09-\x0D\x20\p{Zs}:;`"'@#.,|^&<=>+\-*/\\%?!~()[\]{}\uFEFF\u2060\u200B\u2028\u2029]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}))*)$/u.test(
@@ -24255,7 +24243,7 @@ const declaration_parameter_receiver$482_decorators = (value: declaration_parame
 			return unbuilt('declaration.parameter.receiver.decorators', value);
 	}
 };
-type declaration_parameter_receiver$482_default$Item =
+type declaration_parameter_receiver$483_default$Item =
 	| 'import.meta'
 	| 'new.target'
 	| 'super'
@@ -24544,7 +24532,7 @@ type declaration_parameter_receiver$482_default$Item =
 			readonly $path: 'literal.number';
 			readonly $value: number | bigint;
 	  };
-const declaration_parameter_receiver$482_default = (value: declaration_parameter_receiver$482_default$Item) => {
+const declaration_parameter_receiver$483_default = (value: declaration_parameter_receiver$483_default$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -24898,7 +24886,7 @@ const declaration_parameter_receiver$482_default = (value: declaration_parameter
 			return unbuilt('declaration.parameter.receiver.default', value);
 	}
 };
-type declaration_parameter_receiver$482_type$Item =
+type declaration_parameter_receiver$483_type$Item =
 	| '*'
 	| 'any'
 	| 'boolean'
@@ -24985,7 +24973,7 @@ type declaration_parameter_receiver$482_type$Item =
 	| BuildInput<TypeScriptMap, 'type.union'>
 	| TailInput<TypeScriptMap, 'type.union', 'union'>
 	| TypeScriptMap['nodes']['type.union'];
-const declaration_parameter_receiver$482_type = (value: declaration_parameter_receiver$482_type$Item) => {
+const declaration_parameter_receiver$483_type = (value: declaration_parameter_receiver$483_type$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case '*':
@@ -25007,7 +24995,7 @@ const declaration_parameter_receiver$482_type = (value: declaration_parameter_re
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -25033,7 +25021,7 @@ const declaration_parameter_receiver$482_type = (value: declaration_parameter_re
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -25331,7 +25319,7 @@ const declaration_type_parameter$372_bounds = (value: declaration_type_parameter
 			case 'symbol':
 				return b.constraint(43);
 			case 'this':
-				return b.constraint(514);
+				return b.constraint(515);
 			case 'unique symbol':
 				return b.constraint(124);
 			case 'unknown':
@@ -25357,7 +25345,7 @@ const declaration_type_parameter$372_bounds = (value: declaration_type_parameter
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -25708,7 +25696,7 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -25734,7 +25722,7 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -26080,7 +26068,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -26106,7 +26094,7 @@ const declaration_variable$441_type = (value: declaration_variable$441_type$Item
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -27030,7 +27018,7 @@ const declaration_variable$442_type = (value: declaration_variable$442_type$Item
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -27056,7 +27044,7 @@ const declaration_variable$442_type = (value: declaration_variable$442_type$Item
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -27552,7 +27540,7 @@ const declaration_variable_pattern$441_type = (value: declaration_variable_patte
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -27578,7 +27566,7 @@ const declaration_variable_pattern$441_type = (value: declaration_variable_patte
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -29357,7 +29345,7 @@ const element_template_substitution$346_type = (value: element_template_substitu
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -29383,7 +29371,7 @@ const element_template_substitution$346_type = (value: element_template_substitu
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 348, 349, 350, 357, 358, 359, 361, 363, 364,
-					365, 366, 368, 377, 378, 380, 381, 514
+					365, 366, 368, 377, 378, 380, 381, 515
 				]
 			)
 		)
@@ -29588,7 +29576,7 @@ const element_tuple_member$339_type = (value: element_tuple_member$339_type$Item
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -29614,7 +29602,7 @@ const element_tuple_member$339_type = (value: element_tuple_member$339_type$Item
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -29895,7 +29883,7 @@ const element_tuple_member_optional$340_type = (value: element_tuple_member_opti
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -29921,7 +29909,7 @@ const element_tuple_member_optional$340_type = (value: element_tuple_member_opti
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -76273,7 +76261,7 @@ const expression_call$424_typeArguments$item = (value: expression_call$424_typeA
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -76299,7 +76287,7 @@ const expression_call$424_typeArguments$item = (value: expression_call$424_typeA
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -78493,7 +78481,7 @@ const expression_call$426_typeArguments$item = (value: expression_call$426_typeA
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -78519,7 +78507,7 @@ const expression_call$426_typeArguments$item = (value: expression_call$426_typeA
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -79703,7 +79691,7 @@ const expression_call_construct$256_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -79729,7 +79717,7 @@ const expression_call_construct$256_typeArguments$item = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -80263,7 +80251,7 @@ const expression_call_construct_bare$256_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -80292,7 +80280,7 @@ const expression_call_construct_bare$256_typeArguments$item = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -81495,7 +81483,7 @@ const expression_cast_assertion$305_type = (value: expression_cast_assertion$305
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -81521,7 +81509,7 @@ const expression_cast_assertion$305_type = (value: expression_cast_assertion$305
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -82421,7 +82409,7 @@ const expression_cast_assertion_angle_bracket$304_type = (
 			case 'symbol':
 				return b.typeArguments(b.types(43));
 			case 'this':
-				return b.typeArguments(b.types(514));
+				return b.typeArguments(b.types(515));
 			case 'unique symbol':
 				return b.typeArguments(b.types(124));
 			case 'unknown':
@@ -82450,7 +82438,7 @@ const expression_cast_assertion_angle_bracket$304_type = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -82705,7 +82693,7 @@ const expression_cast_assertion_angle_bracket$304_type$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -82734,7 +82722,7 @@ const expression_cast_assertion_angle_bracket$304_type$item = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -84273,7 +84261,7 @@ const expression_cast_satisfies$306_type = (value: expression_cast_satisfies$306
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -84299,7 +84287,7 @@ const expression_cast_satisfies$306_type = (value: expression_cast_satisfies$306
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -85154,7 +85142,7 @@ const expression_collection_object$237_properties = (value: expression_collectio
 		return unnumbered('expression.collection.object.properties', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 266, 292, 293, 463, 464, 465])) return value;
+		if (seated(value, [1, 266, 292, 293, 464, 465, 466])) return value;
 		return unseated('expression.collection.object.properties', value);
 	}
 	switch (value.$path) {
@@ -87896,7 +87884,7 @@ const expression_instantiation$307_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -87922,7 +87910,7 @@ const expression_instantiation$307_typeArguments$item = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -88772,7 +88760,7 @@ const expression_instantiation$356_typeArguments$item = (
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -88798,7 +88786,7 @@ const expression_instantiation$356_typeArguments$item = (
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -90349,7 +90337,7 @@ const expression_parenthesized$419_type = (value: expression_parenthesized$419_t
 			case 'symbol':
 				return b.typeAnnotation(43);
 			case 'this':
-				return b.typeAnnotation(514);
+				return b.typeAnnotation(515);
 			case 'unique symbol':
 				return b.typeAnnotation(124);
 			case 'unknown':
@@ -90375,7 +90363,7 @@ const expression_parenthesized$419_type = (value: expression_parenthesized$419_t
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -120441,7 +120429,7 @@ const type_array$377_type = (value: type_array$377_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -120467,7 +120455,7 @@ const type_array$377_type = (value: type_array$377_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 514
+					366, 368, 377, 378, 380, 381, 515
 				]
 			)
 		)
@@ -120634,7 +120622,7 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -120660,7 +120648,7 @@ const type_conditional$349_alternative = (value: type_conditional$349_alternativ
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -120913,7 +120901,7 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -120939,7 +120927,7 @@ const type_conditional$349_consequence = (value: type_conditional$349_consequenc
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -121192,7 +121180,7 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -121218,7 +121206,7 @@ const type_conditional$349_left = (value: type_conditional$349_left$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -121471,7 +121459,7 @@ const type_conditional$349_right = (value: type_conditional$349_right$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -121497,7 +121485,7 @@ const type_conditional$349_right = (value: type_conditional$349_right$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -121785,7 +121773,7 @@ const type_generic$350_typeArguments$item = (value: type_generic$350_typeArgumen
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -121811,7 +121799,7 @@ const type_generic$350_typeArguments$item = (value: type_generic$350_typeArgumen
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -122183,7 +122171,7 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -122209,7 +122197,7 @@ const type_index_query$358_type = (value: type_index_query$358_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 514
+					366, 368, 377, 378, 380, 381, 515
 				]
 			)
 		)
@@ -122404,7 +122392,7 @@ const type_infer$348_type = (value: type_infer$348_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -122430,7 +122418,7 @@ const type_infer$348_type = (value: type_infer$348_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -122683,7 +122671,7 @@ const type_intersection$381_left = (value: type_intersection$381_left$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -122709,7 +122697,7 @@ const type_intersection$381_left = (value: type_intersection$381_left$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -122962,7 +122950,7 @@ const type_intersection$381_right = (value: type_intersection$381_right$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -122988,7 +122976,7 @@ const type_intersection$381_right = (value: type_intersection$381_right$Item) =>
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -123398,7 +123386,7 @@ const type_lookup$359_indexType = (value: type_lookup$359_indexType$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -123424,7 +123412,7 @@ const type_lookup$359_indexType = (value: type_lookup$359_indexType$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -123662,7 +123650,7 @@ const type_lookup$359_type = (value: type_lookup$359_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -123688,7 +123676,7 @@ const type_lookup$359_type = (value: type_lookup$359_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 514
+					366, 368, 377, 378, 380, 381, 515
 				]
 			)
 		)
@@ -123840,7 +123828,7 @@ const type_nullable$364_type = (value: type_nullable$364_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -123866,7 +123854,7 @@ const type_nullable$364_type = (value: type_nullable$364_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 345, 347, 349, 350, 357, 358, 359, 361, 363, 364, 365,
-					366, 368, 377, 378, 380, 381, 514
+					366, 368, 377, 378, 380, 381, 515
 				]
 			)
 		)
@@ -124023,7 +124011,7 @@ const type_object$368_members$item = (value: type_object$368_members$item$Item) 
 		return unnumbered('type.object.members', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [190, 300, 369, 370, 375, 376, 412, 413, 421, 422, 423, 434, 435, 466, 467, 468])) return value;
+		if (seated(value, [190, 300, 369, 370, 375, 376, 412, 413, 421, 422, 423, 434, 435, 467, 468, 469])) return value;
 		return unseated('type.object.members', value);
 	}
 	switch (value.$path) {
@@ -124256,7 +124244,7 @@ const type_optional$341_type = (value: type_optional$341_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -124282,7 +124270,7 @@ const type_optional$341_type = (value: type_optional$341_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -124535,7 +124523,7 @@ const type_parenthesized$365_type = (value: type_parenthesized$365_type$Item) =>
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -124561,7 +124549,7 @@ const type_parenthesized$365_type = (value: type_parenthesized$365_type$Item) =>
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -124888,7 +124876,7 @@ const type_predicate$351_type = (value: type_predicate$351_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -124914,7 +124902,7 @@ const type_predicate$351_type = (value: type_predicate$351_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -125263,7 +125251,7 @@ const type_readonly$379_type = (value: type_readonly$379_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -125289,7 +125277,7 @@ const type_readonly$379_type = (value: type_readonly$379_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -125542,7 +125530,7 @@ const type_rest$342_type = (value: type_rest$342_type$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -125568,7 +125556,7 @@ const type_rest$342_type = (value: type_rest$342_type$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -125864,7 +125852,7 @@ const type_tuple$378_tupleTypeMembers$item = (value: type_tuple$378_tupleTypeMem
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -125890,7 +125878,7 @@ const type_tuple$378_tupleTypeMembers$item = (value: type_tuple$378_tupleTypeMem
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 339, 340, 341, 342, 344, 345, 347, 348,
-					349, 350, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					349, 350, 357, 358, 359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -126154,7 +126142,7 @@ const type_union$380_left = (value: type_union$380_left$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -126180,7 +126168,7 @@ const type_union$380_left = (value: type_union$380_left$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -126433,7 +126421,7 @@ const type_union$380_right = (value: type_union$380_right$Item) => {
 			case 'symbol':
 				return 43;
 			case 'this':
-				return 514;
+				return 515;
 			case 'unique symbol':
 				return 124;
 			case 'unknown':
@@ -126459,7 +126447,7 @@ const type_union$380_right = (value: type_union$380_right$Item) => {
 				value,
 				[
 					1, 39, 40, 41, 42, 43, 45, 68, 78, 124, 125, 126, 318, 334, 335, 338, 344, 345, 347, 348, 349, 350, 357, 358,
-					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 514
+					359, 361, 363, 364, 365, 366, 368, 377, 378, 379, 380, 381, 382, 515
 				]
 			)
 		)
@@ -126832,7 +126820,7 @@ const declaration_ambient$312 = (
 	if (unroutedSlot !== undefined) return unrouted('declaration.ambient', unroutedSlot);
 	return b.ambientDeclaration(declaration_ambient$312_body(input.body));
 };
-const declaration_member_constructor$478 = (
+const declaration_member_constructor$479 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor', 'constructor'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -126847,20 +126835,20 @@ const declaration_member_constructor$478 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor$478_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor$478_parameters$item)
+							declaration_member_constructor$479_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor$479_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor$478_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor$478_statements$item)
+						declaration_member_constructor$479_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor$479_statements$item)
 					)
 	});
 };
-const declaration_member_constructor_private$478 = (
+const declaration_member_constructor_private$479 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.private', 'constructor.private'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -126875,21 +126863,21 @@ const declaration_member_constructor_private$478 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_private$478_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_private$478_parameters$item)
+							declaration_member_constructor_private$479_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_private$479_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_private$478_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_private$478_statements$item)
+						declaration_member_constructor_private$479_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_private$479_statements$item)
 					),
 		accessibilityModifier: 34
 	});
 };
-const declaration_member_constructor_protected$478 = (
+const declaration_member_constructor_protected$479 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.protected', 'constructor.protected'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -126904,21 +126892,21 @@ const declaration_member_constructor_protected$478 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_protected$478_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_protected$478_parameters$item)
+							declaration_member_constructor_protected$479_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_protected$479_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_protected$478_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_protected$478_statements$item)
+						declaration_member_constructor_protected$479_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_protected$479_statements$item)
 					),
 		accessibilityModifier: 35
 	});
 };
-const declaration_member_constructor_public$478 = (
+const declaration_member_constructor_public$479 = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.public', 'constructor.public'>
 ): ReturnType<typeof b.constructorDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'parameters', 'statements']);
@@ -126933,16 +126921,16 @@ const declaration_member_constructor_public$478 = (
 				? b.formalParameters()
 				: b.formalParameters(
 						b.formalParametersElements(
-							declaration_member_constructor_public$478_parameters$item(parameters$first),
-							...parameters$rest.map(declaration_member_constructor_public$478_parameters$item)
+							declaration_member_constructor_public$479_parameters$item(parameters$first),
+							...parameters$rest.map(declaration_member_constructor_public$479_parameters$item)
 						)
 					),
 		body:
 			statements$first === undefined
 				? b.statementBlock()
 				: b.statementBlock(
-						declaration_member_constructor_public$478_statements$item(statements$first),
-						...statements$rest.map(declaration_member_constructor_public$478_statements$item)
+						declaration_member_constructor_public$479_statements$item(statements$first),
+						...statements$rest.map(declaration_member_constructor_public$479_statements$item)
 					),
 		accessibilityModifier: 33
 	});
@@ -127222,15 +127210,15 @@ const declaration_parameter_public$328 = (
 		readonly: (input.$flags ?? []).includes('readonly')
 	});
 };
-const declaration_parameter_receiver$482 = (
+const declaration_parameter_receiver$483 = (
 	input: PathInput<TypeScriptMap, 'declaration.parameter.receiver', 'receiver'>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	const unroutedSlot = unroutedIn(input, ['decorators', 'default', 'type']);
 	if (unroutedSlot !== undefined) return unrouted('declaration.parameter.receiver', unroutedSlot);
 	return b.receiverParameterDeclaration({
-		decorators: (input.decorators ?? []).map(declaration_parameter_receiver$482_decorators),
-		type: input.type === undefined ? undefined : declaration_parameter_receiver$482_type(input.type),
-		value: input.default === undefined ? undefined : declaration_parameter_receiver$482_default(input.default),
+		decorators: (input.decorators ?? []).map(declaration_parameter_receiver$483_decorators),
+		type: input.type === undefined ? undefined : declaration_parameter_receiver$483_type(input.type),
+		value: input.default === undefined ? undefined : declaration_parameter_receiver$483_default(input.default),
 		override: (input.$flags ?? []).includes('override'),
 		readonly: (input.$flags ?? []).includes('readonly')
 	});
@@ -129491,10 +129479,10 @@ const type_readonly$379 = (
 	if (unroutedSlot !== undefined) return unrouted('type.readonly', unroutedSlot);
 	return b.readonlyType(type_readonly$379_type(input.type));
 };
-const type_receiver$514 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
+const type_receiver$515 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
 	const unroutedSlot = unroutedIn(input, []);
 	if (unroutedSlot !== undefined) return unrouted('type.receiver', unroutedSlot);
-	return 514;
+	return 515;
 };
 const type_rest$342 = (input: PathInput<TypeScriptMap, 'type.rest', 'rest'>): ReturnType<typeof b.restType> => {
 	const unroutedSlot = unroutedIn(input, ['type']);
@@ -129600,25 +129588,25 @@ const declaration_ambient = (input: PathInput<TypeScriptMap, 'declaration.ambien
 };
 const declaration_member_constructor = (input: PathInput<TypeScriptMap, 'declaration.member.constructor'>) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor', 'decorators');
-	return declaration_member_constructor$478(input);
+	return declaration_member_constructor$479(input);
 };
 const declaration_member_constructor_private = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.private'>
 ) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor.private', 'decorators');
-	return declaration_member_constructor_private$478(input);
+	return declaration_member_constructor_private$479(input);
 };
 const declaration_member_constructor_protected = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.protected'>
 ) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor.protected', 'decorators');
-	return declaration_member_constructor_protected$478(input);
+	return declaration_member_constructor_protected$479(input);
 };
 const declaration_member_constructor_public = (
 	input: PathInput<TypeScriptMap, 'declaration.member.constructor.public'>
 ) => {
 	if (input.decorators !== undefined) return unrouted('declaration.member.constructor.public', 'decorators');
-	return declaration_member_constructor_public$478(input);
+	return declaration_member_constructor_public$479(input);
 };
 const declaration_member_enum_member = (input: PathInput<TypeScriptMap, 'declaration.member.enum_member'>) => {
 	if (input.name !== undefined && input.value === undefined) return declaration_member_enum_member$387(input);
@@ -129650,7 +129638,7 @@ const declaration_module_property = (input: PathInput<TypeScriptMap, 'declaratio
 	return declaration_module_property$399(input);
 };
 const declaration_parameter_receiver = (input: PathInput<TypeScriptMap, 'declaration.parameter.receiver'>) => {
-	return declaration_parameter_receiver$482(input);
+	return declaration_parameter_receiver$483(input);
 };
 const declaration_type_enum = (input: PathInput<TypeScriptMap, 'declaration.type.enum'>) => {
 	return declaration_type_enum$321(input);
@@ -130236,7 +130224,7 @@ const type_readonly = (input: PathInput<TypeScriptMap, 'type.readonly'>) => {
 	return type_readonly$379(input);
 };
 const type_receiver = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	return type_receiver$514(input);
+	return type_receiver$515(input);
 };
 const type_rest = (input: PathInput<TypeScriptMap, 'type.rest'>) => {
 	return type_rest$342(input);

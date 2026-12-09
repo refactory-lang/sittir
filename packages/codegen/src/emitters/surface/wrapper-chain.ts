@@ -9,12 +9,14 @@ import {
 	AssembledLexedPattern,
 	AssembledList,
 	AssembledPolymorph,
+	AssembledPunctuation,
 	isMultiple,
 	isNodeRef,
 	isNonEmpty,
 	isRequired,
 	kindsOf,
 	slotWrittenAt,
+	storageKindOfValue,
 	valueParseKindsOf,
 	type AssembledNode,
 	type OwnedSlotsCtx,
@@ -49,7 +51,16 @@ function isTheSlot(rule: RenderRule, walk: Walk): boolean {
 }
 
 function isTrailingSeparator(rule: RenderRule, walk: Walk): boolean {
-	return rule.multiplicity === 'optional' && writtenSlotOf(rule, walk)?.registeredOption !== undefined;
+	const slot = writtenSlotOf(rule, walk);
+	return (
+		rule.multiplicity === 'optional' &&
+		slot?.registeredOption !== undefined &&
+		slot.values.every((value) => {
+			const kind = storageKindOfValue(value);
+			const node = kind === undefined ? undefined : walk.nodeMap.nodes.get(kind);
+			return node !== undefined && storageNodeOf(node) instanceof AssembledPunctuation;
+		})
+	);
 }
 
 function visit(rule: RenderRule, certain: boolean, walk: Walk): void {
