@@ -61,7 +61,7 @@ describe('a case pattern over aliased hidden storage', () => {
 		const built = pyStrict.build.casePattern(
 			pyStrict.build.simplePattern(
 				pyStrict.build.classPattern({
-					name: pyStrict.build.dottedName({
+					type: pyStrict.build.dottedName({
 						qualifier: pyStrict.build.dottedName({ name: pyStrict.build.identifier('a') }),
 						name: pyStrict.build.identifier('test')
 					})

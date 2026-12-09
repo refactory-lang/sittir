@@ -405,11 +405,15 @@ describe("a construction pattern, whose braces and parentheses are two kinds of 
 		});
 	});
 
-	it("python: a class pattern stays pattern.struct and keeps its positional and keyword fields", async () => {
+	it("python: a class pattern reads pattern.expression.call.construct, its positional patterns as arguments and its keyword patterns as fields, and builds back", async () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableRuntime(engine);
-		const structure = [...structuresIn(runtime.read(engine.parse('match p:\n    case C(1, x=2):\n        pass\n')))].find((candidate) => candidate.$path === 'pattern.struct')! as PortableStructure & { readonly fields: readonly { readonly $path: string }[] };
-		expect(structure.fields.map((field) => field.$path)).toEqual(['literal.number.integer', 'pattern.struct.field']);
+		const structure = [...structuresIn(runtime.read(engine.parse('match p:\n    case C(1, x=2):\n        pass\n')))].find((candidate) => candidate.$path === path)! as PortableStructure & {
+			readonly arguments: readonly { readonly $path: string }[];
+			readonly fields: readonly { readonly $path: string }[];
+		};
+		expect(structure.arguments.map((argument) => argument.$path)).toEqual(['literal.number.integer']);
+		expect(structure.fields.map((field) => field.$path)).toEqual(['pattern.struct.field']);
 		expect(engine.render(runtime.build(structure) as never).toString()).toBe('C(1, x=2)');
 	});
 });

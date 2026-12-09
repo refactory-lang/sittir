@@ -1,5 +1,5 @@
 {
-	"python": { "portable-emit-unfit-slot": 46, "portable-emit-unplaced-arm": 6, "portable-value-unshaped": 1, "vocabulary-disagreement": 2 },
+	"python": { "portable-emit-unfit-slot": 46, "portable-emit-unplaced-arm": 6, "portable-value-unshaped": 1 },
 	"rust": { "portable-emit-unfit-slot": 133, "portable-emit-unplaced-arm": 34, "portable-emit-unplaced-path": 4, "portable-integer-partial": 3 },
 	"typescript": { "accessor-class-clash": 1, "portable-emit-unfit-slot": 74, "portable-emit-unplaced-arm": 154, "portable-emit-unplaced-path": 5, "read-render-parse-folded-mismatch": 3, "regex-pattern-rewritten": 1 }
 }
