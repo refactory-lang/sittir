@@ -859,7 +859,7 @@ The user, 2026-12-09:
 - On `__new__`, `__init_subclass__` and `__class_getitem__`: "Keep them as written".
 - On a def under a compound statement in a class body: "Leave them functions".
 - On §3.3's test "a fact that picks one of several values is a refinement axis": a method's receiver is such an axis on the method, and python's spelling of it is claimed in python's `bindings.scm` ("language-specific convention-based lowering so it is part of the bindings.scm vs. future universal lowering work").
-- On typescript's `static m()`, whose `this` is the class it is called on: "`.static`", chosen over `.class`.
+- On typescript's `static m()`: "`.static`", chosen over `.class`, because a JavaScript static has no receiver of its own (the bindings spec §3.3, "A method's receiver is an axis", records the reason the user accepted).
 
 The grounds the user accepted for the implicit receiver are two. One portable method builds correctly in typescript and in python. And Python's bound-method signature has no `self` or `cls`: `inspect.signature(A().m)` is `(a)`, as is a classmethod's `inspect.signature(A.c)`. It is the user's exception to the compiler-AST yardstick, since Python's `ast` keeps `self` in `FunctionDef.args`.
 
