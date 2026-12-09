@@ -3,7 +3,7 @@ import { admitsWhitespaceMember, SPACE_MEMBER } from '../../dsl/whitespace.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../types.ts';
 import { findAnonEntryForLiteralText, findEntryForKindName, findEntryForLiteralText, modelKindOfEntry, type KindEntryLike } from '../../dsl/symbol-table.ts';
-import { aliasTargetOf, type RenderRule, type Rule, type RuleAnnotations, type RuleId, type SeamOrigin } from '../../types/rule.ts';
+import { aliasTargetOf, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '../../types/rule.ts';
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
@@ -140,7 +140,11 @@ type Bag = {
 	readonly subtypes?: readonly RenderRule[];
 	readonly content?: RenderRule;
 	readonly separator?: { readonly value: RenderRule };
-	readonly annotations?: RuleAnnotations;
+	readonly spacing?: SpacingAddress;
+	readonly arm?: string;
+	readonly edgeLiterals?: readonly string[];
+	readonly default?: true;
+	readonly origin?: SeamOrigin;
 };
 
 const bag = (rule: RenderRule): Bag => rule as unknown as Bag;
@@ -357,16 +361,14 @@ function whitespaceChoice(part: SpacingPart, arms: readonly Layout[], symbols: S
 		type: CHOICE,
 		nonterminal: true,
 		fieldName: part.fieldName,
-		...(part.edgeLiterals === undefined ? {} : { annotations: { edgeLiterals: part.edgeLiterals } }),
+		...(part.edgeLiterals === undefined ? {} : { edgeLiterals: part.edgeLiterals }),
 		members: arms.map((arm) => ({
 			type: SYMBOL,
 			name: symbols[arm]!,
 			nonterminal: true,
-			annotations: {
-				spacing: part.spacing,
-				arm,
-				...(arm === part.defaultArm ? { default: true as const, ...(part.origin === undefined ? {} : { origin: part.origin }) } : {})
-			}
+			spacing: part.spacing,
+			arm,
+			...(arm === part.defaultArm ? { default: true as const, ...(part.origin === undefined ? {} : { origin: part.origin }) } : {})
 		}))
 	} as unknown as RenderRule;
 }
@@ -379,7 +381,7 @@ export function isWhitespaceChoice(rule: RenderRule): boolean {
 		r.members.length > 0 &&
 		r.members.every((m) => {
 			const b = bag(m);
-			return b.type === SYMBOL && b.name !== undefined && b.annotations?.spacing !== undefined;
+			return b.type === SYMBOL && b.name !== undefined && b.spacing !== undefined;
 		})
 	);
 }
@@ -387,7 +389,7 @@ export function isWhitespaceChoice(rule: RenderRule): boolean {
 const isSpacingChoice = isWhitespaceChoice;
 
 function armOf(member: Bag): Layout {
-	const arm = member.annotations?.arm;
+	const arm = member.arm;
 	if (arm === undefined) throw new Error(`render rules: whitespace choice member '${member.name}' carries no arm`);
 	return arm as Layout;
 }
@@ -395,16 +397,16 @@ function armOf(member: Bag): Layout {
 function partOf(choice: RenderRule): SpacingPart {
 	const r = bag(choice);
 	const members = r.members!.map(bag);
-	const defaultMember = members.find((m) => m.annotations?.default === true);
+	const defaultMember = members.find((m) => m.default === true);
 	if (r.fieldName === undefined || defaultMember?.name === undefined) {
 		throw new Error('render rules: a spacing choice names its field and marks its default arm');
 	}
-	const edgeLiterals = r.annotations?.edgeLiterals;
+	const edgeLiterals = r.edgeLiterals;
 	return {
 		fieldName: r.fieldName,
-		spacing: members[0]!.annotations!.spacing!,
+		spacing: members[0]!.spacing!,
 		defaultArm: armOf(defaultMember),
-		...(defaultMember.annotations?.origin === 'word-default' ? { origin: defaultMember.annotations.origin } : {}),
+		...(defaultMember.origin === 'word-default' ? { origin: defaultMember.origin } : {}),
 		...(edgeLiterals === undefined ? {} : { edgeLiterals }),
 		arms: members.map(armOf)
 	};
@@ -502,18 +504,18 @@ function isAnyWhitespaceChoice(rule: RenderRule): boolean {
 }
 
 export function isSeamChoice(rule: RenderRule): boolean {
-	return isAnyWhitespaceChoice(rule) && bag(bag(rule).members![0]!).annotations?.spacing?.at === 'seam';
+	return isAnyWhitespaceChoice(rule) && bag(bag(rule).members![0]!).spacing?.at === 'seam';
 }
 
 export function seamChoiceDefault(
 	rule: RenderRule
 ): { readonly label: string; readonly origin: SeamOrigin | undefined; readonly arm: Layout } | undefined {
-	const spacing = bag(bag(rule).members![0]!).annotations?.spacing;
+	const spacing = bag(bag(rule).members![0]!).spacing;
 	if (spacing === undefined) return undefined;
 	const label = spacingLabelOf(spacing);
 	for (const member of bag(rule).members ?? []) {
 		const m = bag(member);
-		if (m.annotations?.default === true) return { label, origin: m.annotations.origin, arm: armOf(m) };
+		if (m.default === true) return { label, origin: m.origin, arm: armOf(m) };
 	}
 	return undefined;
 }

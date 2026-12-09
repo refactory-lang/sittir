@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { makeAnnotations } from '../../../dsl/annotations.ts';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
 import type { Rule } from '../../../types/rule.ts';
 import type { RawGrammar, RefineForm } from '../../types.ts';
 import { assemblePredicted } from '../../../__tests__/helpers/linked.ts';
 import { subFactoriesOf } from '../../../emitters/surface/sub-factories.ts';
 
-const label = (variantOf: string, variant: string) => ({ annotations: { variant, variantOf } });
+const label = (variantOf: string, variant: string) => ({ annotations: makeAnnotations({ variant, variantOf }) });
 
 function rawWith(rules: Record<string, Rule<'evaluate'>>, refined: string, forms: RefineForm[]): RawGrammar {
 	return {

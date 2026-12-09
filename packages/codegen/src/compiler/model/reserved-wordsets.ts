@@ -4,6 +4,8 @@ import { reservedWordsAdmittedIn, type GeneratedKindEntry } from '../../dsl/symb
 import { storageNodeOf, storageKindOfRef, aliasesByStorage, isNodeRef, AssembledSupertype, type AssembledNonterminal, type NodeOrTerminal } from './node-map.ts';
 import { expandAndDedupeContentTypes, slotKindNames } from './slot-kinds.ts';
 
+export const GLOBAL_WORDSET = 'global';
+
 export function wordLeafKinds(nodeMap: NodeMap): readonly string[] {
 	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word) : undefined;
 	return word === undefined ? [] : [word.kind, ...(aliasesByStorage(nodeMap).get(word.kindId!) ?? []).map((alias) => alias.kind)];

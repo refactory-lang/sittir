@@ -41,17 +41,7 @@ interface GrammarJson {
 	rules: Record<string, unknown>;
 }
 
-/**
- * (debt PR-P1) `FIELD.source` is gone from the emitted `grammar.json`
- * shape too — tree-sitter round-trips whatever `grammar.sittir.ts` produced,
- * and sittir's field-rule provenance now lives in `metadata.fieldSource`
- * (opaque to the compiler; this diagnostics tool is a sanctioned reader of
- * the real shape via `dsl/rule-metadata.ts`'s `readRuleMetadata`). Grammar
- * JSON's `metadata` here is the same plain object that `makeRuleMetadata`
- * constructs, round-tripped through JSON — `readRuleMetadata` still works
- * on it since the brand is type-level only (erased at runtime).
- */
-function isField(node: unknown): node is { type: string; name: string; content: unknown; metadata?: unknown } {
+function isField(node: unknown): node is { type: string; name: string; content: unknown; annotations?: unknown } {
 	return !!node && typeof node === 'object' && (node as { type?: unknown }).type === 'FIELD';
 }
 
@@ -71,7 +61,7 @@ function collectFieldsInSubtree(node: unknown, out: Set<string>): void {
 }
 
 function walkRule(
-	readRuleMetadata: CodegenSurface['ruleMetadata']['readRuleMetadata'],
+	readAnnotations: CodegenSurface['annotations']['readAnnotations'],
 	kind: string,
 	node: unknown,
 	path: string[],
@@ -85,28 +75,28 @@ function walkRule(
 			kind,
 			path: path.join('/') || '(root)',
 			name: node.name,
-			source: readRuleMetadata(node.metadata)?.fieldSource ?? 'grammar',
+			source: readAnnotations(node)?.fieldSource ?? 'grammar',
 			redundantNested: innerFieldNames.has(node.name)
 		});
 	}
 	const n = node as { content?: unknown; members?: unknown[] };
 	if (n.content !== undefined) {
-		walkRule(readRuleMetadata, kind, n.content, [...path, 'content'], rows);
+		walkRule(readAnnotations, kind, n.content, [...path, 'content'], rows);
 	}
 	if (Array.isArray(n.members)) {
-		n.members.forEach((m, i) => walkRule(readRuleMetadata, kind, m, [...path, String(i)], rows));
+		n.members.forEach((m, i) => walkRule(readAnnotations, kind, m, [...path, String(i)], rows));
 	}
 }
 
 export async function run(opts: FieldProvenanceOptions): Promise<number> {
 	const gjPath = join(sittirDirOf({ dir: grammarPackageDir(opts.grammar) }), 'src', 'grammar.json');
 	const gj = JSON.parse(readFileSync(gjPath, 'utf-8')) as GrammarJson;
-	const { readRuleMetadata } = await load('ruleMetadata');
+	const { readAnnotations } = await load('annotations');
 
 	const rows: FieldRow[] = [];
 	for (const [kind, rule] of Object.entries(gj.rules)) {
 		if (opts.kind && kind !== opts.kind) continue;
-		walkRule(readRuleMetadata, kind, rule, [], rows);
+		walkRule(readAnnotations, kind, rule, [], rows);
 	}
 
 	let filtered = rows;

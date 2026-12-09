@@ -201,7 +201,7 @@ export const WIRE_ENTRY_ROLES = {
 	flattenedParents: 'undone',
 	aliasTargets: 'outside',
 	editedMints: 'outside',
-	automaticVariants: { keys: 'undone', supertypeOwners: 'outside' } satisfies WireEntryRoles<AutomaticVariants>,
+	automaticVariants: { supertypeOwners: 'outside' } satisfies WireEntryRoles<AutomaticVariants>,
 	baseRuleBodies: 'outside',
 	upstreamRuleBodies: 'outside',
 	upstreamMints: 'outside',

@@ -10,8 +10,6 @@ import {
 } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, ChoiceRule, RuleBase, RuleId, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
-import type { RuleMetadata } from '../types/rule-metadata-brand.ts';
-import { reservedWordsetsOf, withReservedWordsets } from '../dsl/rule-metadata.ts';
 import { sharedArmAttrs } from '../dsl/rule-attrs.ts';
 import {
 	AssembledNonterminal,
@@ -220,16 +218,15 @@ function slotMultiplicity(rule: AnyRule, inherited: Multiplicity): Multiplicity 
 }
 
 function stampedWordsets(rule: SimplifiedRule, out: Set<string>): void {
-	for (const id of reservedWordsetsOf(rule.metadata) ?? []) out.add(id);
+	for (const id of rule.reservedWordsets ?? []) out.add(id);
 	const bag = rule as { members?: readonly SimplifiedRule[]; content?: SimplifiedRule };
 	for (const child of bag.members ?? (bag.content === undefined ? [] : [bag.content])) stampedWordsets(child, out);
 }
 
-function withSlotReservedWordsets(rule: SimplifiedRule): RuleMetadata | undefined {
+function slotReservedWordsets(rule: SimplifiedRule): readonly string[] | undefined {
 	const found = new Set<string>();
 	stampedWordsets(rule, found);
-	if (found.size === 0) return rule.metadata;
-	return withReservedWordsets(rule.metadata, [...found].sort());
+	return found.size === 0 ? undefined : [...found].sort();
 }
 
 function buildSlot(
@@ -301,8 +298,8 @@ function buildSlot(
 		trailingDelimiter,
 		leadingDelimiter,
 		sourceRuleIds,
-		ruleMetadata: withSlotReservedWordsets(rule),
-		...((rule.annotations?.coOptional) === undefined ? {} : { coOptional: { required: rule.annotations.coOptional.required } })
+		reservedWordsets: slotReservedWordsets(rule),
+		...(rule.coOptional === undefined ? {} : { coOptional: { required: rule.coOptional.required } })
 	});
 }
 

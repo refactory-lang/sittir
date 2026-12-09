@@ -275,6 +275,8 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		fixedNameLiterals: linked.fixedNameLiterals,
 		fileTypes: linked.fileTypes,
 		provenance: linked.provenance,
+		references: linked.references,
+		linkedRules: linked.rules,
 		externals: linked.externals,
 		extras: linked.extras,
 		nodelessExtrasRun: linked.nodelessExtrasRun,
@@ -287,7 +289,6 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		parentAliasedKinds: linked.parentAliasedKinds,
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
-		variantChildren: linked.variantChildren,
 		refineForms: linked.refineForms,
 		refineDefaults: linked.refineDefaults
 	};
@@ -347,6 +348,8 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		fixedNameLiterals: linked.fixedNameLiterals,
 		fileTypes: linked.fileTypes,
 		provenance: linked.provenance,
+		references: linked.references,
+		linkedRules: linked.rules,
 		externals: linked.externals,
 		extras: linked.extras,
 		nodelessExtrasRun: linked.nodelessExtrasRun,
@@ -362,7 +365,6 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		parentAliasedKinds: linked.parentAliasedKinds,
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
-		variantChildren: linked.variantChildren,
 		splicedNames: linked.splicedNames,
 		generatedIdTables: linked.generatedIdTables
 	};

@@ -182,11 +182,6 @@ the original value — so a flattened parent's variants surface as ordinary
 arms of whatever slot holds it; a mounted labelled value with no such child
 is pushed as itself.
 
-### `packages/codegen/src/emitters/surface/sub-factories.ts::isLabelled`
-
-Whether a value carries a stamped `variant` name at all — the one
-predicate that decides whether a slot value is a sub-factory arm.
-
 ### `packages/codegen/src/emitters/surface/sub-factories.ts::kindOfValue`
 
 The kind a value resolves to for identity comparisons: a node ref's

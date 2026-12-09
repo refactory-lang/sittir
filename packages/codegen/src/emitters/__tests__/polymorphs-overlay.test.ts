@@ -1,4 +1,5 @@
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -110,8 +111,8 @@ function polymorphNodeMap(): NodeMapWithIdTables {
 					content: {
 						type: CHOICE,
 						members: [
-							{ type: STRING, value: 'and', annotations: { variant: 'and', variantOf: 'logic' } },
-							{ type: STRING, value: 'or', annotations: { variant: 'or', variantOf: 'logic' } }
+							{ type: STRING, value: 'and', annotations: makeAnnotations({ variant: 'and', variantOf: 'logic' }) },
+							{ type: STRING, value: 'or', annotations: makeAnnotations({ variant: 'or', variantOf: 'logic' }) }
 						]
 					}
 				},
@@ -133,8 +134,8 @@ function polymorphNodeMap(): NodeMapWithIdTables {
 						content: {
 							type: CHOICE,
 							members: [
-								{ type: STRING, value: 'plus', annotations: { variant: 'plus', variantOf: 'annotated' } },
-								{ type: STRING, value: 'minus', annotations: { variant: 'minus', variantOf: 'annotated' } }
+								{ type: STRING, value: 'plus', annotations: makeAnnotations({ variant: 'plus', variantOf: 'annotated' }) },
+								{ type: STRING, value: 'minus', annotations: makeAnnotations({ variant: 'minus', variantOf: 'annotated' }) }
 							]
 						}
 					}
@@ -158,8 +159,8 @@ function parameterlessArmNodeMap(): NodeMapWithIdTables {
 					content: {
 						type: CHOICE,
 						members: [
-							{ type: SYMBOL, name: 'kw_self', annotations: { variant: 'kw_self', variantOf: 'pair' } },
-							{ type: SYMBOL, name: 'kw_super', annotations: { variant: 'kw_super', variantOf: 'pair' } }
+							{ type: SYMBOL, name: 'kw_self', annotations: makeAnnotations({ variant: 'kw_self', variantOf: 'pair' }) },
+							{ type: SYMBOL, name: 'kw_super', annotations: makeAnnotations({ variant: 'kw_super', variantOf: 'pair' }) }
 						]
 					}
 				}
@@ -176,8 +177,8 @@ function ambiguousNodeMap(): NodeMapWithIdTables {
 		twice: {
 			type: CHOICE,
 			members: [
-				{ type: SYMBOL, name: 'first', annotations: { variant: 'same', variantOf: 'twice' } },
-				{ type: SYMBOL, name: 'second', annotations: { variant: 'same', variantOf: 'twice' } }
+				{ type: SYMBOL, name: 'first', annotations: makeAnnotations({ variant: 'same', variantOf: 'twice' }) },
+				{ type: SYMBOL, name: 'second', annotations: makeAnnotations({ variant: 'same', variantOf: 'twice' }) }
 			]
 		},
 		first: { type: PATTERN, value: '[a-z]+' },
@@ -360,8 +361,8 @@ describe('a mount route carries the seats of its own parent', () => {
 						content: {
 							type: CHOICE,
 							members: [
-								{ type: SYMBOL, name: 'clause_block', annotations: { variant: 'block', variantOf: 'clause' } },
-								{ type: SYMBOL, name: 'literal', annotations: { variant: 'literal', variantOf: 'clause' } }
+								{ type: SYMBOL, name: 'clause_block', annotations: makeAnnotations({ variant: 'block', variantOf: 'clause' }) },
+								{ type: SYMBOL, name: 'literal', annotations: makeAnnotations({ variant: 'literal', variantOf: 'clause' }) }
 							]
 						}
 					}
@@ -398,7 +399,7 @@ describe('a visible wrapper declared flattened seats on its parent', () => {
 						type: FIELD,
 						name: 'match',
 						content: { type: SYMBOL, name: 'wrapper' },
-						annotations: { flattened: true }
+						annotations: makeAnnotations({ flattened: true })
 					},
 					{ type: STRING, value: '=>' },
 					{ type: FIELD, name: 'value', content: { type: PATTERN, value: '[a-z]+' } }

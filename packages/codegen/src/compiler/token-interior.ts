@@ -1,6 +1,5 @@
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, TOKEN } from '../types/rule-types.ts'; // @rule-type-consts
 import type { Rule } from '../types/rule.ts';
-import { makeRuleMetadata } from '../dsl/rule-metadata.ts';
 import { composeTokenText, isBlank, optionalContentOf, withOptionalContent } from '../dsl/rule-patterns.ts';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
 import { createRuleId } from './rule-catalog.ts';
@@ -110,7 +109,7 @@ function fieldOf(name: string, content: LinkRule, id: LinkRule['id']): LinkRule 
 		type: FIELD,
 		name,
 		content,
-		metadata: makeRuleMetadata({ fieldSource: 'grammar' }),
+		annotations: { fieldSource: 'grammar' },
 		...(id !== undefined ? { id } : {})
 	} as LinkRule;
 }

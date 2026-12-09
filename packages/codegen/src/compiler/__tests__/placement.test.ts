@@ -11,7 +11,7 @@ const field = (name: string, content: unknown) => ({ type: 'FIELD', name, conten
 const alias = (content: unknown, value: string) => ({ type: 'ALIAS', content, named: true, value });
 const token = (content: unknown) => ({ type: 'TOKEN', content });
 const immediate = (content: unknown) => ({ type: 'IMMEDIATE_TOKEN', content });
-const placed = <T extends object>(node: T) => ({ ...node, metadata: { placement: { ownerKind: 'owner', entry: "narrow 'owner' at 'x:'", supertype: '_s' } } });
+const placed = <T extends object>(node: T) => ({ ...node, annotations: { placement: { ownerKind: 'owner', entry: "narrow 'owner' at 'x:'", supertype: '_s' } } });
 
 type Fixture = Pick<RawGrammar, 'name' | 'rules' | 'extras' | 'inline'>;
 const grammar = (rules: Record<string, unknown>, lists: { extras?: unknown[]; inline?: string[] } = {}): Fixture =>

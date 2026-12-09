@@ -1,4 +1,5 @@
 import { CHOICE } from '../types/rule-types.ts'; // @rule-type-consts
+import { mergeOwnAnnotations } from './annotations.ts';
 import type { AnyRule, Rule, RuleBase, Multiplicity, RuleId, RuleAnnotations } from '../types/rule.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { separatorFactsEqual } from './rule-patterns.ts';
@@ -6,7 +7,7 @@ import { rebasedRuleId, reownedRuleId } from '../compiler/rule-catalog.ts';
 
 export function withAttrsFrom<R extends AnyRule>(original: AnyRule, result: R): R {
 	const src = original as StampedAttrs & { id?: string };
-	const { fieldName, multiplicity, separator, optionalElement, id, tokenized, immediate } = src;
+	const { fieldName, multiplicity, separator, optionalElement, coOptional, id, tokenized, immediate } = src;
 	const patch: Record<string, unknown> = {};
 	if (fieldName !== undefined && !Object.prototype.hasOwnProperty.call(result, 'fieldName'))
 		patch['fieldName'] = fieldName;
@@ -16,6 +17,8 @@ export function withAttrsFrom<R extends AnyRule>(original: AnyRule, result: R): 
 		patch['separator'] = separator;
 	if (optionalElement !== undefined && !Object.prototype.hasOwnProperty.call(result, 'optionalElement'))
 		patch['optionalElement'] = optionalElement;
+	if (coOptional !== undefined && !Object.prototype.hasOwnProperty.call(result, 'coOptional'))
+		patch['coOptional'] = coOptional;
 	if (tokenized !== undefined && !Object.prototype.hasOwnProperty.call(result, 'tokenized'))
 		patch['tokenized'] = tokenized;
 	if (immediate !== undefined && !Object.prototype.hasOwnProperty.call(result, 'immediate'))
@@ -98,14 +101,14 @@ export function structuralKey(rule: AnyRule): string {
 }
 
 export function withKindFacts<R extends AnyRule>(result: R, source: AnyRule): R {
-	const { hidden, inlinedFrom, annotations } = source;
-	const patch: { hidden?: boolean; inlinedFrom?: string; annotations?: RuleAnnotations } = {};
+	const { hidden, inlinedFrom } = source;
+	const { coOptional } = source as StampedAttrs;
+	const patch: { hidden?: boolean; inlinedFrom?: string; annotations?: RuleAnnotations; coOptional?: StampedAttrs['coOptional'] } = {};
 	if (hidden !== undefined && result.hidden !== hidden) patch.hidden = hidden;
 	if (inlinedFrom !== undefined && result.inlinedFrom === undefined) patch.inlinedFrom = inlinedFrom;
-	if (annotations !== undefined && result.annotations !== annotations) {
-		const merged = { ...result.annotations, ...annotations };
-		if (JSON.stringify(merged) !== JSON.stringify(result.annotations)) patch.annotations = merged;
-	}
+	if (coOptional !== undefined && (result as StampedAttrs).coOptional === undefined) patch.coOptional = coOptional;
+	const merged = mergeOwnAnnotations(result.annotations, source.annotations);
+	if (merged !== undefined && JSON.stringify(merged) !== JSON.stringify(result.annotations)) patch.annotations = merged;
 	return Object.keys(patch).length === 0 ? result : { ...result, ...patch };
 }
 
@@ -121,7 +124,7 @@ const MULTIPLICITY_RANK: Record<Multiplicity, number> = { single: 0, optional: 1
 
 type StampedAttrs = Pick<
 	RuleBase<'normalize'>,
-	'fieldName' | 'multiplicity' | 'nonterminal' | 'separator' | 'optionalElement' | 'tokenized' | 'immediate'
+	'fieldName' | 'multiplicity' | 'nonterminal' | 'separator' | 'optionalElement' | 'coOptional' | 'tokenized' | 'immediate'
 >;
 
 function armsOf(rule: AnyRule): readonly AnyRule[] {

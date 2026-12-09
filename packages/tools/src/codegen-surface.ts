@@ -61,7 +61,7 @@ const MODULES = {
 	workspaceCheck: '../../codegen/src/scripts/workspace-check.ts',
 	treeSitterCli: '../../codegen/src/transpile/tree-sitter-cli.ts',
 	indexSnapshot: '../../codegen/src/scripts/index-snapshot.ts',
-	variantStructural: '../../codegen/src/compiler/variant-structural.ts',
+	variantChildren: '../../codegen/src/compiler/model/variant-children.ts',
 	generate: '../../codegen/src/generate.ts',
 	generatedMetadata: '../../codegen/src/compiler/generated-metadata.ts',
 	symbolTable: '../../codegen/src/dsl/symbol-table.ts',
@@ -69,7 +69,7 @@ const MODULES = {
 	preferencePath: '../../codegen/src/dsl/primitives/preference-path.ts',
 	optionsBlock: '../../codegen/src/dsl/wire/options-block.ts',
 	kindDiscriminant: '../../codegen/src/emitters/kind-discriminant.ts',
-	ruleMetadata: '../../codegen/src/dsl/rule-metadata.ts',
+	annotations: '../../codegen/src/dsl/annotations.ts',
 	rulePatterns: '../../codegen/src/dsl/rule-patterns.ts',
 	types: '../../codegen/src/emitters/types.ts',
 	templates: '../../codegen/src/emitters/templates.ts',
@@ -122,7 +122,7 @@ export interface CodegenSurface {
 	workspaceCheck: typeof import('../../codegen/src/scripts/workspace-check.ts');
 	treeSitterCli: typeof import('../../codegen/src/transpile/tree-sitter-cli.ts');
 	indexSnapshot: typeof import('../../codegen/src/scripts/index-snapshot.ts');
-	variantStructural: typeof import('../../codegen/src/compiler/variant-structural.ts');
+	variantChildren: typeof import('../../codegen/src/compiler/model/variant-children.ts');
 	generate: typeof import('../../codegen/src/generate.ts');
 	generatedMetadata: typeof import('../../codegen/src/compiler/generated-metadata.ts');
 	symbolTable: typeof import('../../codegen/src/dsl/symbol-table.ts');
@@ -130,7 +130,7 @@ export interface CodegenSurface {
 	preferencePath: typeof import('../../codegen/src/dsl/primitives/preference-path.ts');
 	optionsBlock: typeof import('../../codegen/src/dsl/wire/options-block.ts');
 	kindDiscriminant: typeof import('../../codegen/src/emitters/kind-discriminant.ts');
-	ruleMetadata: typeof import('../../codegen/src/dsl/rule-metadata.ts');
+	annotations: typeof import('../../codegen/src/dsl/annotations.ts');
 	rulePatterns: typeof import('../../codegen/src/dsl/rule-patterns.ts');
 	types: typeof import('../../codegen/src/emitters/types.ts');
 	templates: typeof import('../../codegen/src/emitters/templates.ts');

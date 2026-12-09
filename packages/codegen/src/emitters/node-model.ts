@@ -320,7 +320,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				...base,
 				modelType: 'supertype',
 				subtypes: [...node.subtypeNames].sort(),
-				...(node.defaultVariantSubtype === undefined ? {} : { defaultSubtype: storageKindOfRef(node.defaultVariantSubtype.node) })
+				...(node.defaultVariantSubtype === undefined ? {} : { defaultSubtype: storageKindOfRef(node.defaultVariantSubtype!.node) })
 			};
 		case 'pattern':
 			return {

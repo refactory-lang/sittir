@@ -1,5 +1,6 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
-import type { VariantChild } from './variant-structural.ts';
+import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
+import { copyBaseOf } from '../dsl/automatic-variants.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf } from './model/node-map.ts';
 import { opaqueFacts } from './opaque-facts.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
@@ -49,7 +50,8 @@ import type {
 	SubtypeRef,
 	UnresolvedRef
 } from './model/node-map.ts';
-import { armFactsOf, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
+import { armOf, registerOwnerRenames, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
+import { absentVariantOwner } from './diagnostics/variant-owner.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledPattern,
@@ -148,10 +150,12 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const nodes = ctx.nodes;
 	const kindEntries = ctx.kindEntries;
 	const supertypeArms = supertypeArmsOf(supertypeKindsOf(normalized), normalized.normalizedRules);
-	const facts: KindFacts = { kindEntries, supertypeArms, provenance: normalized.provenance };
+	const copyBase = copyBaseOf(normalized.provenance?.splitFrom);
+	registerOwnerRenames(normalized.rules, { renamedTo: collapseRenamesOf(normalized) });
+	const variantChildrenByParent: ReadonlyMap<string, readonly VariantChild[]> = variantChildrenOfGrammar(normalized);
+	const facts: KindFacts = { kindEntries, supertypeArms, provenance: { ...normalized.provenance, variantOf: ownedVariants(variantChildrenByParent, normalized.references, copyBase) } };
 	const assembleDiagnostics = ctx.assembleDiagnostics;
 	const droppedKinds = new Set<string>();
-	const variantChildrenByParent = normalized.variantChildren ?? new Map<string, readonly VariantChild[]>();
 	const variantParents = new Set(variantChildrenByParent.keys());
 	const nodeByKindId = new Map<number, AssembledNode>();
 
@@ -453,8 +457,8 @@ function resolveSupertypeSubtypes(
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
 		return display !== undefined
-			? { name: display, storageKindId: s.aliasedToId, ...armFactsOf(s, compoundCtx) }
-			: { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFactsOf(s, compoundCtx) };
+			? { name: display, storageKindId: s.aliasedToId, ...armOf(s, compoundCtx) }
+			: { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armOf(s, compoundCtx) };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE
@@ -810,9 +814,10 @@ interface HydrateValuesCtx {
 function hydrateValues(values: readonly NodeOrTerminal[], ctx: HydrateValuesCtx): void {
 	const { parentKind, siteLabel, grammar } = ctx;
 	for (const v of values) {
-		if (v.variantOf !== undefined && !ctx.nodes.has(v.variantOf) && !isAbsentByDesign(v.variantOf, ctx)) {
+		const absent = absentVariantOwner(v, (owner) => ctx.nodes.has(owner) || isAbsentByDesign(owner, ctx));
+		if (absent !== undefined) {
 			throw new Error(
-				`hydrateSlotRefs: kind '${parentKind}' ${siteLabel} labels variant '${v.variant}' of '${v.variantOf}', which is absent from ` +
+				`hydrateSlotRefs: kind '${parentKind}' ${siteLabel} labels variant '${absent.variant}' of '${absent.variantOf}', which is absent from ` +
 					`the ${grammar ?? ''} node map, is not external, was not spliced, and is not in the grammar's inline: array`
 			);
 		}

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { deriveVariantChildren, stampLabelProvenance, variantChildrenOf } from '../variant-structural.ts';
-import { armNameOf } from '../../dsl/arm-names.ts';
-import type { Rule } from '../../types/rule.ts';
+import { deriveVariantChildren, variantChildrenOf, variantChildrenOfGrammar } from '../variant-children.ts';
+import { armNameOf } from '../../../dsl/arm-names.ts';
+import { makeAnnotations } from '../../../dsl/annotations.ts';
+import type { Rule } from '../../../types/rule.ts';
 
-const variantOf = (parent: string, variant: string) => ({ annotations: { variant, variantOf: parent, definedBy: 'override' } });
+const variantOf = (parent: string, variant: string) => ({ annotations: makeAnnotations({ variant, variantOf: parent }) });
 
 const sym = (name: string, extra?: Record<string, unknown>): Rule<'link'> =>
 	({ type: 'SYMBOL', name, ...extra }) as unknown as Rule<'link'>;
@@ -107,34 +108,44 @@ describe('deriveVariantChildren', () => {
 	});
 });
 
-describe('stampLabelProvenance', () => {
-	const bare = (parent: string, variant: string) => ({ annotations: { variant, variantOf: parent } });
+describe("a label's provenance", () => {
+	const automatic = (parent: string, variant: string) => ({ annotations: makeAnnotations({ variant, variantOf: parent, definedBy: 'enrich' }) });
+	const authored = (parent: string, variant: string) => ({ annotations: makeAnnotations({ variant, variantOf: parent }) });
 
-	it('stamps a label in the automatic record as enrich and any other label as override', () => {
+	it('is enrich for a label enrich stamped and override for any other label', () => {
 		const rules: Record<string, Rule<'link'>> = {
-			string: choice(sym('string_double', bare('string', 'double')), sym('string_single', bare('string', 'single')))
+			string: choice(sym('string_double', automatic('string', 'double')), sym('string_single', authored('string', 'single')))
 		};
-		stampLabelProvenance(rules, { keys: new Set(['string\u0000double\u0000string_double']), supertypeOwners: new Set() });
 		expect(variantChildrenOf('string', rules.string!).map((child) => [child.name, child.definedBy])).toEqual([
 			['double', 'enrich'],
 			['single', 'override']
 		]);
 	});
 
-	it('stamps an aliased arm and its content from the alias key, and a supertype subtype', () => {
+	it('is read from the alias or its content, and from a supertype subtype', () => {
 		const rules: Record<string, Rule<'link'>> = {
-			visibility_modifier: choice(alias('visibility_modifier_pub', sym('_pub', bare('visibility_modifier', 'pub')))),
-			reference_expression: supertype('reference_expression', sym('reference_expression_bare', bare('reference_expression', 'bare')))
+			visibility_modifier: choice(alias('visibility_modifier_pub', sym('_pub', automatic('visibility_modifier', 'pub')))),
+			reference_expression: supertype('reference_expression', sym('reference_expression_bare', automatic('reference_expression', 'bare')))
 		};
-		stampLabelProvenance(rules, {
-			keys: new Set(['visibility_modifier\u0000pub\u0000visibility_modifier_pub\u0000_pub', 'reference_expression\u0000bare\u0000reference_expression_bare']),
-			supertypeOwners: new Set()
-		});
 		expect(variantChildrenOf('visibility_modifier', rules.visibility_modifier!)).toEqual([{ kind: 'visibility_modifier_pub', name: 'pub', definedBy: 'enrich' }]);
 		expect(variantChildrenOf('reference_expression', rules.reference_expression!)).toEqual([{ kind: 'reference_expression_bare', name: 'bare', definedBy: 'enrich' }]);
 	});
 
-	it('refuses to read a label that was never stamped', () => {
-		expect(() => variantChildrenOf('string', choice(sym('string_double', bare('string', 'double'))))).toThrow(/'double' label of 'string' has no provenance stamp/);
+	it('follows the owner a collapse renamed', () => {
+		const rule = choice(sym('visibility_pub', authored('_visibility', 'pub')));
+		expect(variantChildrenOf('visibility', rule, (owner) => (owner === '_visibility' ? 'visibility' : owner))).toEqual([{ kind: 'visibility_pub', name: 'pub', definedBy: 'override' }]);
+	});
+});
+
+describe('variantChildrenOfGrammar', () => {
+	const rules = {
+		_collapsed: choice(alias('_collapsed_literal', sym('x'), variantOf('original', 'literal')))
+	} as unknown as Record<string, Rule<'link'>>;
+
+	it('reads the owner through the collapse provenance and the copy base alike', () => {
+		const children = variantChildrenOfGrammar({ linkedRules: rules, provenance: { collapsedFrom: { _collapsed: 'original' } } });
+		expect([...children.keys()]).toEqual(['_collapsed']);
+		expect(children.get('_collapsed')?.map((c) => c.name)).toEqual(['literal']);
+		expect(variantChildrenOfGrammar({ linkedRules: rules }).size).toBe(0);
 	});
 });

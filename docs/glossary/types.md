@@ -320,17 +320,6 @@ The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's
 	 */
 ```
 
-### `packages/codegen/src/types/rule-metadata-brand.ts::RuleMetadata`
-
-```text
-/**
- * Opaque provenance bag. Exposes NO readable properties to compiler code —
- * any attempt to read a fact off it directly (`rule.metadata.source`) is a
- * compile error. The only way to construct or read the real shape is through
- * `dsl/rule-metadata.ts`'s `makeRuleMetadata` / `readRuleMetadata`.
- */
-```
-
 ### `packages/codegen/src/types/rule.ts::Multiplicity`
 
 ```text
@@ -388,68 +377,6 @@ The one symbol reference constructor: `{ type: SYMBOL, name }`, as tree-sitter's
  * modules pin the precise view (`Rule<'link'>`, `RenderRule`, …).
  */
 ```
-
-### `packages/codegen/src/types/rule.ts::RuleAnnotations`
-
-`default` marks the arm a bare value means on a slot whose arms would otherwise
-admit the same input; it is stamped by `arm.default` and read once, by the from
-emitter.
-
-`arm` is the whitespace arm a `whitespaceChoice` member stands for, stamped
-as the member is built; `partOf` and `seamChoiceDefault` read it back rather
-than recover the arm from the member's symbol.
-
-`spacing` is the address of the site a `whitespaceChoice` member belongs to
-(`SpacingAddress`), stamped on every member as it is built. `isWhitespaceChoice`
-recognises a whitespace choice by it, and `partOf`, `isSeamChoice` and
-`seamChoiceDefault` read it back rather than parse a label.
-
-`origin` names where a seam choice's resolved default arm came from, stamped by
-`render-rules.ts::whitespaceChoice` alongside `default: true`. It never selects
-an arm or changes a rendered value: it is read back by the template emitter's
-seam census (`render-rules.ts::originOfSeamChoice`) and by
-`render-options-rs.ts::seamStrength`, which turns it into the site's strength,
-how firmly the default holds against the mark meeting it at the same gap.
-It rides in `RuleAnnotations` because that is the existing channel a
-`whitespaceChoice` member already carries per-arm facts on, not because it is
-meant to influence rendering. Its type, `SeamOrigin` (`'preference'` |
-`'literal-default'` | `'word-default'` | `'cascade'` | `'fallback'`), is defined right above `RuleAnnotations` in
-this file — the lower layer, so `compiler/model/site-addresses.ts` and
-`compiler/model/render-rules.ts` both import it rather than each declaring
-their own copy (`site-addresses.ts`'s `PreferenceOrigin` is
-`Exclude<SeamOrigin, 'fallback' | 'word-default'>`, the subset `resolveLabels`
-itself ever produces).
-
-`coOptional` marks a member of an optional sequence that holds two or more
-slot-bearing members: `required` is whether the member was required inside the
-sequence before the optional was pushed onto it. `buildSeq` stamps it where the
-push happens, because the push replaces the member's own multiplicity and the
-fact cannot be read back afterwards. `collectSlots` carries it to the slot
-(`SlotCoOptional`).
-
-```text
-/**
- * Declarative facts an author attached to a rule, carried through the phases
- * for downstream consumers to act on. Distinct from `metadata`, which is
- * descriptive only and never decides behavior: an annotation is authored
- * input that IS allowed to decide emitted output, which is why it needs a
- * channel of its own rather than riding along in metadata.
- *
- * `variant` is the name an author gave a polymorph arm; `variantOf` is the
- * kind that arm was declared under. The pair describes an edge, so a
- * consumer reaching the same arm from a different parent can tell the name
- * was not declared for it.
- */
-```
-
-`origin` admits `'cascade'` beside the declared origins and the fallback.
-`edgeLiterals` is set on a kind edge's whitespace choice only, naming the
-literal tokens the kind opens or closes with (a single token or every arm of
-a choice of tokens), so the edge can answer to their grammar-wide face.
-
-`definedBy` is a variant label's provenance (`LabelProvenance`): `'enrich'` for a label enrich stamped automatically, `'override'` for an authored one. Link stamps it (`variant-structural.ts::stampLabelProvenance`); it is annotation data for overlays.
-
-`emptyChoices` records the empty `choice()`s the rewrite that built this node erased because the layer phase reads one as blank (`dsl/rule-patterns.ts::isBlank`): the shared-optional factoring, the token-form hoist, the sibling variant hoist, the non-empty core an `alias()` or `variant()` carves, the inline-token mint, and the blank that replaces an unreachable enrich mint. The node is the records' carrier: `compiler/diagnostics/empty-choice.ts::emptyChoicesOf` reports each record at the carrier's position in the final rules, so the record moves, is copied and is renamed with the node, an edit or redefinition that replaces the node drops it, and any other edit keeps it. Each entry is the erased choice's identity (`dsl/annotations.ts::emptyChoiceIdentity`), stamped once where the rewrite first erases it, on the empty choice itself as its one record, so a copy of the choice keeps it; it tells the records on one carrier apart and is never followed as a position. A pass that consumes an annotated node into another carries its entries unchanged to the node it builds (`dsl/annotations.ts::emptyChoicesAt`: the token-form split, the carve, the sibling variant hoist), and a merge keeps every entry. A real grammar never carries it, since any empty choice is refused.
 
 ### `packages/codegen/src/types/rule.ts::LabelProvenance`
 
@@ -561,24 +488,6 @@ every phase from link on; both are set by the token-interior pass, not by the DS
  *  absorbed id itself, so no second derivation over another rule view is
  *  needed to find them.
  */
-```
-
-### `packages/codegen/src/types/rule.ts::RuleBase::metadata`
-
-```text
-/**
-	 * Inert, OPAQUE provenance bag (`RuleMetadata`). NEVER
-	 * drives compiler behavior beyond path-descent lookup keying
-	 * (`feedback_metadata_not_behavior`): structural facts decide
-	 * folding/slotting. The real shape (`source` / `inlinedFrom` / the
-	 * relocated `fieldSource` / `symbolSource` facts — see item 2 of debt)
-	 * and its construct/read accessors live in `dsl/rule-metadata.ts`,
-	 * importable only by enrich, wire (incl. its transform machinery), and
-	 * diagnostics-emission code. `types/` cannot import `dsl/` (layering:
-	 * dsl → types ← compiler), so only the opaque brand type lives here —
-	 * see `types/rule-metadata-brand.ts` for why the brand and the real
-	 * shape are split across two files.
-	 */
 ```
 
 ### `packages/codegen/src/types/rule.ts::RuleBase::splicedBody`
@@ -938,15 +847,6 @@ grammars' regenerated `wrap.ts` byte-for-byte against pre-refactor HEAD.
 	 */
 ```
 
-### `packages/codegen/src/types/runtime-shapes.ts::metadata`
-
-```text
-/** Opaque: `dsl/primitives/field.ts` stamps a field's provenance as
-	 *  `metadata.fieldSource` (via `dsl/rule-metadata.ts`'s `makeRuleMetadata`). Untyped
-	 *  here since `types/` cannot import the opaque brand's dsl-owned
-	 *  constructor; writers cast through `unknown`. */
-```
-
 ### `packages/codegen/src/types/rule.ts::isLinkSymbol`
 
 ```text
@@ -1161,28 +1061,6 @@ narrowing guard.
  * dedicated follow-up:
  * `docs/superpowers/plans/2026-06-05-rule-type-consts-codemod.md`. Do NOT add
  * new imports of these constants — use `rule.type` literals/guards.
- */
-```
-
-### `packages/codegen/src/types/rule-metadata-brand.ts::RULE_METADATA_BRAND`
-
-```text
-/**
- * types/rule-metadata-brand.ts — the OPAQUE type for `RuleBase.metadata`.
- *
- * Layering note (debt): `types/` cannot import from `dsl/` (dsl → types ←
- * compiler is the acyclic dependency shape; see docs/compiler-phase-glossary.md
- * "Rule IR"). But `RuleBase.metadata` (types/rule.ts) needs a TYPE here so
- * every phase-gated Rule shape can carry it, while the real provenance shape and
- * its construct/read accessors must live in `dsl/rule-metadata.ts` (only dsl-side
- * code — enrich, wire, diagnostics — is a sanctioned reader of the real shape).
- *
- * This file holds ONLY the brand: a nominal type with no structural properties.
- * `dsl/rule-metadata.ts` imports this brand type and casts through it internally
- * to implement `makeRuleMetadata` / `readRuleMetadata`. Nothing in `types/` or
- * `compiler/` may cast through the brand directly — that would defeat the
- * opacity contract (`feedback_metadata_not_behavior` / decision 3 in
- * docs/superpowers/specs/2026-07-02-rule-type-model-ssot-research.md).
  */
 ```
 
@@ -1747,3 +1625,11 @@ The escape text of the string, when it has one.
 ### `packages/codegen/src/types/rule.ts::StringRule::singleLine`
 
 `true` when the string is confined to one line.
+
+### `packages/codegen/src/types/rule.ts::Placement`
+
+The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`) and the outermost supertype. It is kept in the rule's annotation bag, so it travels with the node and reaches `grammar.json`.
+
+### `packages/codegen/src/types/rule-annotations-brand.ts::RuleAnnotations`
+
+The opaque bag of the facts the DSL records on a rule. A rule pass carries it and never reads it; the only key a pass can read is `hoisted`, until the hoisted groups leave the bag. The shape is `RuleAnnotationsShape`, read through `readAnnotations` and written through `makeAnnotations`.

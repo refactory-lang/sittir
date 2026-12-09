@@ -17,7 +17,7 @@
                 "type": "SYMBOL",
                 "name": "hash_bang_line"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -36,7 +36,7 @@
               "name": "statement"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -108,11 +108,11 @@
               "content": {
                 "type": "SYMBOL",
                 "name": "export_specifiers",
-                "metadata": {
+                "annotations": {
                   "symbolSource": "group-lift"
                 }
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -149,7 +149,7 @@
                   }
                 ]
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -175,7 +175,7 @@
                 {
                   "type": "SYMBOL",
                   "name": "_export_specifier_optional1",
-                  "metadata": {
+                  "annotations": {
                     "symbolSource": "group-lift"
                   }
                 },
@@ -196,7 +196,8 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_module_export_name"
+            "variantOf": "_module_export_name",
+            "definedBy": "enrich"
           }
         },
         {
@@ -204,14 +205,16 @@
           "name": "string",
           "annotations": {
             "variant": "string",
-            "variantOf": "_module_export_name"
+            "variantOf": "_module_export_name",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "default",
           "annotations": {
-            "variantOf": "_module_export_name"
+            "variantOf": "_module_export_name",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -227,7 +230,8 @@
               "name": "function_declaration",
               "annotations": {
                 "variant": "function",
-                "variantOf": "declaration"
+                "variantOf": "declaration",
+                "definedBy": "enrich"
               }
             },
             {
@@ -235,7 +239,8 @@
               "name": "generator_function_declaration",
               "annotations": {
                 "variant": "generator_function",
-                "variantOf": "declaration"
+                "variantOf": "declaration",
+                "definedBy": "enrich"
               }
             },
             {
@@ -243,7 +248,8 @@
               "name": "class_declaration",
               "annotations": {
                 "variant": "class",
-                "variantOf": "declaration"
+                "variantOf": "declaration",
+                "definedBy": "enrich"
               }
             },
             {
@@ -251,7 +257,8 @@
               "name": "lexical_declaration",
               "annotations": {
                 "variant": "lexical",
-                "variantOf": "declaration"
+                "variantOf": "declaration",
+                "definedBy": "enrich"
               }
             },
             {
@@ -259,7 +266,8 @@
               "name": "variable_declaration",
               "annotations": {
                 "variant": "variable",
-                "variantOf": "declaration"
+                "variantOf": "declaration",
+                "definedBy": "enrich"
               }
             },
             {
@@ -267,7 +275,8 @@
               "name": "using_declaration",
               "annotations": {
                 "variant": "using",
-                "variantOf": "declaration"
+                "variantOf": "declaration",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -277,7 +286,8 @@
           "name": "function_signature",
           "annotations": {
             "variant": "function_signature",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         },
         {
@@ -285,7 +295,8 @@
           "name": "abstract_class_declaration",
           "annotations": {
             "variant": "abstract_class",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         },
         {
@@ -293,7 +304,8 @@
           "name": "module",
           "annotations": {
             "variant": "module",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         },
         {
@@ -304,7 +316,8 @@
             "name": "internal_module",
             "annotations": {
               "variant": "internal_module",
-              "variantOf": "declaration"
+              "variantOf": "declaration",
+              "definedBy": "enrich"
             }
           }
         },
@@ -313,7 +326,8 @@
           "name": "type_alias_declaration",
           "annotations": {
             "variant": "type_alias",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         },
         {
@@ -321,7 +335,8 @@
           "name": "enum_declaration",
           "annotations": {
             "variant": "enum",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         },
         {
@@ -329,7 +344,8 @@
           "name": "interface_declaration",
           "annotations": {
             "variant": "interface",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         },
         {
@@ -337,7 +353,8 @@
           "name": "import_alias",
           "annotations": {
             "variant": "import_alias",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         },
         {
@@ -345,7 +362,8 @@
           "name": "ambient_declaration",
           "annotations": {
             "variant": "ambient",
-            "variantOf": "declaration"
+            "variantOf": "declaration",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -388,7 +406,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -401,10 +419,8 @@
               {
                 "type": "SYMBOL",
                 "name": "import_statement_clause_from",
-                "metadata": {
-                  "symbolSource": "group-lift"
-                },
                 "annotations": {
+                  "symbolSource": "group-lift",
                   "variant": "clause_from",
                   "variantOf": "import_statement"
                 }
@@ -420,13 +436,13 @@
                   "type": "SYMBOL",
                   "name": "string"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -440,7 +456,7 @@
                 "type": "SYMBOL",
                 "name": "import_attribute"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -456,7 +472,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -470,9 +486,7 @@
           "name": "namespace_import",
           "annotations": {
             "variant": "namespace_import",
-            "variantOf": "import_clause"
-          },
-          "metadata": {
+            "variantOf": "import_clause",
             "fieldSource": "override"
           }
         },
@@ -481,19 +495,15 @@
           "name": "named_imports",
           "annotations": {
             "variant": "named_imports",
-            "variantOf": "import_clause"
-          },
-          "metadata": {
+            "variantOf": "import_clause",
             "fieldSource": "override"
           }
         },
         {
           "type": "SYMBOL",
           "name": "import_clause_default_import",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "default_import",
             "variantOf": "import_clause"
           }
@@ -535,7 +545,7 @@
             "type": "SYMBOL",
             "name": "identifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -554,7 +564,7 @@
             {
               "type": "SYMBOL",
               "name": "import_specifiers",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -609,7 +619,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -620,7 +630,7 @@
             "type": "SYMBOL",
             "name": "object"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -634,7 +644,8 @@
           "name": "export_statement",
           "annotations": {
             "variant": "export",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -642,7 +653,8 @@
           "name": "import_statement",
           "annotations": {
             "variant": "import",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -650,7 +662,8 @@
           "name": "debugger_statement",
           "annotations": {
             "variant": "debugger",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -658,7 +671,8 @@
           "name": "expression_statement",
           "annotations": {
             "variant": "expression",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -666,7 +680,8 @@
           "name": "declaration",
           "annotations": {
             "variant": "declaration",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -674,7 +689,8 @@
           "name": "statement_block",
           "annotations": {
             "variant": "block",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -682,7 +698,8 @@
           "name": "if_statement",
           "annotations": {
             "variant": "if",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -690,7 +707,8 @@
           "name": "switch_statement",
           "annotations": {
             "variant": "switch",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -698,7 +716,8 @@
           "name": "for_statement",
           "annotations": {
             "variant": "for",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -706,7 +725,8 @@
           "name": "for_in_statement",
           "annotations": {
             "variant": "for_in",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -714,7 +734,8 @@
           "name": "while_statement",
           "annotations": {
             "variant": "while",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -722,7 +743,8 @@
           "name": "do_statement",
           "annotations": {
             "variant": "do",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -730,7 +752,8 @@
           "name": "try_statement",
           "annotations": {
             "variant": "try",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -738,7 +761,8 @@
           "name": "with_statement",
           "annotations": {
             "variant": "with",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -746,7 +770,8 @@
           "name": "break_statement",
           "annotations": {
             "variant": "break",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -754,7 +779,8 @@
           "name": "continue_statement",
           "annotations": {
             "variant": "continue",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -762,7 +788,8 @@
           "name": "return_statement",
           "annotations": {
             "variant": "return",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -770,7 +797,8 @@
           "name": "throw_statement",
           "annotations": {
             "variant": "throw",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -778,7 +806,8 @@
           "name": "empty_statement",
           "annotations": {
             "variant": "empty",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -786,7 +815,8 @@
           "name": "labeled_statement",
           "annotations": {
             "variant": "labeled",
-            "variantOf": "statement"
+            "variantOf": "statement",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -801,7 +831,7 @@
             "type": "SYMBOL",
             "name": "_expressions"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -812,7 +842,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -835,7 +865,7 @@
                 "type": "SYMBOL",
                 "name": "variable_declarator"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -855,7 +885,7 @@
                       "type": "SYMBOL",
                       "name": "variable_declarator"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   }
@@ -871,7 +901,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -898,7 +928,7 @@
                 "type": "SYMBOL",
                 "name": "variable_declarator"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -918,7 +948,7 @@
                       "type": "SYMBOL",
                       "name": "variable_declarator"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   }
@@ -934,7 +964,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -956,7 +986,7 @@
               {
                 "type": "SYMBOL",
                 "name": "using_declaration_arm",
-                "metadata": {
+                "annotations": {
                   "symbolSource": "group-lift"
                 }
               }
@@ -973,7 +1003,7 @@
                 "type": "SYMBOL",
                 "name": "variable_declarator"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -993,7 +1023,7 @@
                       "type": "SYMBOL",
                       "name": "variable_declarator"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "enriched"
                     }
                   }
@@ -1014,10 +1044,8 @@
         {
           "type": "SYMBOL",
           "name": "variable_declarator_plain",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "plain",
             "variantOf": "variable_declarator"
           }
@@ -1028,10 +1056,8 @@
           "content": {
             "type": "SYMBOL",
             "name": "variable_declarator_definite",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "definite",
               "variantOf": "variable_declarator"
             }
@@ -1059,7 +1085,7 @@
                 "name": "statement"
               }
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           },
@@ -1087,7 +1113,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -1108,7 +1134,7 @@
             "type": "SYMBOL",
             "name": "statement"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -1208,7 +1234,7 @@
                     "type": "SYMBOL",
                     "name": "_for_initializer"
                   },
-                  "metadata": {
+                  "annotations": {
                     "fieldSource": "override"
                   }
                 },
@@ -1218,7 +1244,8 @@
                 }
               ],
               "annotations": {
-                "variantOf": "for_statement"
+                "variantOf": "for_statement",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1238,7 +1265,8 @@
                 }
               ],
               "annotations": {
-                "variantOf": "for_statement"
+                "variantOf": "for_statement",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1249,7 +1277,8 @@
                 "name": "empty_statement"
               },
               "annotations": {
-                "variantOf": "for_statement"
+                "variantOf": "for_statement",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -1327,7 +1356,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_await"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -1343,7 +1372,7 @@
             "type": "SYMBOL",
             "name": "_for_header"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -1464,7 +1493,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -1496,7 +1525,7 @@
                 "type": "SYMBOL",
                 "name": "catch_clause"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -1578,7 +1607,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -1614,7 +1643,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -1634,7 +1663,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -1662,7 +1691,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -1673,7 +1702,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -1693,7 +1722,7 @@
             "type": "SYMBOL",
             "name": "_expressions"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -1704,7 +1733,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -2008,7 +2037,7 @@
               ]
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -2047,7 +2076,7 @@
               "name": "statement"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -2074,7 +2103,7 @@
               "name": "statement"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -2093,7 +2122,7 @@
             {
               "type": "SYMBOL",
               "name": "catch_clause_group",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -2158,7 +2187,8 @@
           "name": "expression",
           "annotations": {
             "variant": "expression",
-            "variantOf": "_expressions"
+            "variantOf": "_expressions",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2166,7 +2196,8 @@
           "name": "sequence_expression",
           "annotations": {
             "variant": "sequence_expression",
-            "variantOf": "_expressions"
+            "variantOf": "_expressions",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -2179,7 +2210,8 @@
           "name": "as_expression",
           "annotations": {
             "variant": "as",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2187,7 +2219,8 @@
           "name": "satisfies_expression",
           "annotations": {
             "variant": "satisfies",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2195,7 +2228,8 @@
           "name": "instantiation_expression",
           "annotations": {
             "variant": "instantiation",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2203,7 +2237,8 @@
           "name": "type_assertion",
           "annotations": {
             "variant": "type_assertion",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2211,7 +2246,8 @@
           "name": "primary_expression",
           "annotations": {
             "variant": "primary",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2219,7 +2255,8 @@
           "name": "assignment_expression",
           "annotations": {
             "variant": "assignment",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2227,7 +2264,8 @@
           "name": "augmented_assignment_expression",
           "annotations": {
             "variant": "augmented_assignment",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2235,7 +2273,8 @@
           "name": "await_expression",
           "annotations": {
             "variant": "await",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2243,7 +2282,8 @@
           "name": "unary_expression",
           "annotations": {
             "variant": "unary",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2251,7 +2291,8 @@
           "name": "binary_expression",
           "annotations": {
             "variant": "binary",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2259,7 +2300,8 @@
           "name": "ternary_expression",
           "annotations": {
             "variant": "ternary",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2267,7 +2309,8 @@
           "name": "update_expression",
           "annotations": {
             "variant": "update",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2275,7 +2318,8 @@
           "name": "new_expression",
           "annotations": {
             "variant": "new",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2283,7 +2327,8 @@
           "name": "yield_expression",
           "annotations": {
             "variant": "yield",
-            "variantOf": "expression"
+            "variantOf": "expression",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -2299,7 +2344,8 @@
               "name": "subscript_expression",
               "annotations": {
                 "variant": "subscript",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2307,7 +2353,8 @@
               "name": "member_expression",
               "annotations": {
                 "variant": "member",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2315,7 +2362,8 @@
               "name": "parenthesized_expression",
               "annotations": {
                 "variant": "parenthesized",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2323,7 +2371,8 @@
               "name": "_identifier",
               "annotations": {
                 "variant": "identifier",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2556,7 +2605,8 @@
               "name": "this",
               "annotations": {
                 "variant": "this",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2564,7 +2614,8 @@
               "name": "super",
               "annotations": {
                 "variant": "super",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2572,7 +2623,8 @@
               "name": "number",
               "annotations": {
                 "variant": "number",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2580,7 +2632,8 @@
               "name": "string",
               "annotations": {
                 "variant": "string",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2588,7 +2641,8 @@
               "name": "template_string",
               "annotations": {
                 "variant": "template_string",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2596,7 +2650,8 @@
               "name": "regex",
               "annotations": {
                 "variant": "regex",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2604,7 +2659,8 @@
               "name": "true",
               "annotations": {
                 "variant": "true",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2612,7 +2668,8 @@
               "name": "false",
               "annotations": {
                 "variant": "false",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2620,7 +2677,8 @@
               "name": "null",
               "annotations": {
                 "variant": "null",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2628,7 +2686,8 @@
               "name": "object",
               "annotations": {
                 "variant": "object",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2636,7 +2695,8 @@
               "name": "array",
               "annotations": {
                 "variant": "array",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2644,7 +2704,8 @@
               "name": "function_expression",
               "annotations": {
                 "variant": "function",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2652,7 +2713,8 @@
               "name": "arrow_function",
               "annotations": {
                 "variant": "arrow_function",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2660,7 +2722,8 @@
               "name": "generator_function",
               "annotations": {
                 "variant": "generator_function",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2668,7 +2731,8 @@
               "name": "class",
               "annotations": {
                 "variant": "class",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2676,7 +2740,8 @@
               "name": "meta_property",
               "annotations": {
                 "variant": "meta_property",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2684,7 +2749,8 @@
               "name": "call_expression",
               "annotations": {
                 "variant": "call",
-                "variantOf": "primary_expression"
+                "variantOf": "primary_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -2703,7 +2769,8 @@
           "name": "non_null_expression",
           "annotations": {
             "variant": "non_null",
-            "variantOf": "primary_expression"
+            "variantOf": "primary_expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -2755,7 +2822,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -3280,7 +3347,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -3809,7 +3876,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -4167,7 +4234,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -4254,7 +4321,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -4272,7 +4339,8 @@
           "name": "jsx_element",
           "annotations": {
             "variant": "jsx_element",
-            "variantOf": "_jsx_element"
+            "variantOf": "_jsx_element",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4280,7 +4348,8 @@
           "name": "jsx_self_closing_element",
           "annotations": {
             "variant": "jsx_self_closing_element",
-            "variantOf": "_jsx_element"
+            "variantOf": "_jsx_element",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4306,7 +4375,7 @@
               "name": "_jsx_child"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -4359,7 +4428,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -4377,7 +4446,8 @@
           "name": "jsx_text",
           "annotations": {
             "variant": "jsx_text",
-            "variantOf": "_jsx_child"
+            "variantOf": "_jsx_child",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4385,7 +4455,8 @@
           "name": "html_character_reference",
           "annotations": {
             "variant": "html_character_reference",
-            "variantOf": "_jsx_child"
+            "variantOf": "_jsx_child",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4393,7 +4464,8 @@
           "name": "_jsx_element",
           "annotations": {
             "variant": "jsx_element",
-            "variantOf": "_jsx_child"
+            "variantOf": "_jsx_child",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4401,7 +4473,8 @@
           "name": "jsx_expression",
           "annotations": {
             "variant": "jsx_expression",
-            "variantOf": "_jsx_child"
+            "variantOf": "_jsx_child",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4435,7 +4508,8 @@
           "name": "jsx_identifier",
           "annotations": {
             "variant": "jsx_identifier",
-            "variantOf": "_jsx_identifier"
+            "variantOf": "_jsx_identifier",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4443,7 +4517,8 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_jsx_identifier"
+            "variantOf": "_jsx_identifier",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4475,7 +4550,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -4490,7 +4565,7 @@
               "type": "SYMBOL",
               "name": "identifier"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -4507,7 +4582,7 @@
             "type": "SYMBOL",
             "name": "_jsx_identifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -4522,7 +4597,7 @@
             "type": "SYMBOL",
             "name": "_jsx_identifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -4536,7 +4611,8 @@
           "name": "_jsx_identifier",
           "annotations": {
             "variant": "jsx_identifier",
-            "variantOf": "_jsx_element_name"
+            "variantOf": "_jsx_element_name",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4546,7 +4622,8 @@
             "name": "nested_identifier",
             "annotations": {
               "variant": "nested_identifier",
-              "variantOf": "_jsx_element_name"
+              "variantOf": "_jsx_element_name",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -4557,7 +4634,8 @@
           "name": "jsx_namespace_name",
           "annotations": {
             "variant": "jsx_namespace_name",
-            "variantOf": "_jsx_element_name"
+            "variantOf": "_jsx_element_name",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4616,7 +4694,8 @@
           "name": "jsx_identifier",
           "annotations": {
             "variant": "jsx_identifier",
-            "variantOf": "_jsx_attribute_name"
+            "variantOf": "_jsx_attribute_name",
+            "definedBy": "enrich"
           }
         },
         {
@@ -4626,7 +4705,8 @@
             "name": "identifier",
             "annotations": {
               "variant": "identifier",
-              "variantOf": "_jsx_attribute_name"
+              "variantOf": "_jsx_attribute_name",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -4637,7 +4717,8 @@
           "name": "jsx_namespace_name",
           "annotations": {
             "variant": "jsx_namespace_name",
-            "variantOf": "_jsx_attribute_name"
+            "variantOf": "_jsx_attribute_name",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -4655,7 +4736,7 @@
             {
               "type": "SYMBOL",
               "name": "_jsx_attribute_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -4751,7 +4832,7 @@
                   "type": "SYMBOL",
                   "name": "class_heritage"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -4826,7 +4907,7 @@
                   "type": "SYMBOL",
                   "name": "class_heritage"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -4863,7 +4944,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -4876,10 +4957,8 @@
         {
           "type": "SYMBOL",
           "name": "class_heritage_extends_clause",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "extends_clause",
             "variantOf": "class_heritage"
           }
@@ -4889,9 +4968,7 @@
           "name": "implements_clause",
           "annotations": {
             "variant": "implements_clause",
-            "variantOf": "class_heritage"
-          },
-          "metadata": {
+            "variantOf": "class_heritage",
             "fieldSource": "override"
           }
         }
@@ -4913,7 +4990,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_async"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -4973,7 +5050,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_async"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -5026,7 +5103,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -5049,7 +5126,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_async"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -5069,7 +5146,7 @@
               "type": "SYMBOL",
               "name": "_kw_generator"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -5120,7 +5197,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_async"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -5140,7 +5217,7 @@
               "type": "SYMBOL",
               "name": "_kw_generator"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -5184,7 +5261,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -5204,7 +5281,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_async"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -5229,7 +5306,8 @@
               "name": "call_signature",
               "annotations": {
                 "variant": "call_signature",
-                "variantOf": "arrow_function"
+                "variantOf": "arrow_function",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -5323,7 +5401,8 @@
           "name": "required_parameter",
           "annotations": {
             "variant": "required",
-            "variantOf": "_formal_parameter"
+            "variantOf": "_formal_parameter",
+            "definedBy": "enrich"
           }
         },
         {
@@ -5331,7 +5410,8 @@
           "name": "optional_parameter",
           "annotations": {
             "variant": "optional",
-            "variantOf": "_formal_parameter"
+            "variantOf": "_formal_parameter",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -5349,10 +5429,8 @@
           "content": {
             "type": "SYMBOL",
             "name": "call_expression_call",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "call",
               "variantOf": "call_expression"
             }
@@ -5364,10 +5442,8 @@
           "content": {
             "type": "SYMBOL",
             "name": "call_expression_template_call",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "template_call",
               "variantOf": "call_expression"
             }
@@ -5379,10 +5455,8 @@
           "content": {
             "type": "SYMBOL",
             "name": "call_expression_member",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "member",
               "variantOf": "call_expression"
             }
@@ -5407,7 +5481,7 @@
               "type": "SYMBOL",
               "name": "primary_expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -5463,7 +5537,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           }
@@ -5514,13 +5588,13 @@
                     "type": "SYMBOL",
                     "name": "optional_chain"
                   },
-                  "metadata": {
+                  "annotations": {
                     "fieldSource": "override"
                   }
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -5991,7 +6065,8 @@
               "name": "member_expression",
               "annotations": {
                 "variant": "member_expression",
-                "variantOf": "_lhs_expression"
+                "variantOf": "_lhs_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -5999,7 +6074,8 @@
               "name": "subscript_expression",
               "annotations": {
                 "variant": "subscript_expression",
-                "variantOf": "_lhs_expression"
+                "variantOf": "_lhs_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -6007,7 +6083,8 @@
               "name": "_identifier",
               "annotations": {
                 "variant": "identifier",
-                "variantOf": "_lhs_expression"
+                "variantOf": "_lhs_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -6240,7 +6317,8 @@
               "name": "_destructuring_pattern",
               "annotations": {
                 "variant": "destructuring_pattern",
-                "variantOf": "_lhs_expression"
+                "variantOf": "_lhs_expression",
+                "definedBy": "enrich"
               }
             },
             {
@@ -6259,7 +6337,8 @@
           "name": "non_null_expression",
           "annotations": {
             "variant": "non_null_expression",
-            "variantOf": "_lhs_expression"
+            "variantOf": "_lhs_expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -6300,7 +6379,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -6315,7 +6394,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -6333,7 +6412,8 @@
               "name": "member_expression",
               "annotations": {
                 "variant": "member",
-                "variantOf": "_augmented_assignment_lhs"
+                "variantOf": "_augmented_assignment_lhs",
+                "definedBy": "enrich"
               }
             },
             {
@@ -6341,7 +6421,8 @@
               "name": "subscript_expression",
               "annotations": {
                 "variant": "subscript",
-                "variantOf": "_augmented_assignment_lhs"
+                "variantOf": "_augmented_assignment_lhs",
+                "definedBy": "enrich"
               }
             },
             {
@@ -6574,7 +6655,8 @@
               "name": "identifier",
               "annotations": {
                 "variant": "identifier",
-                "variantOf": "_augmented_assignment_lhs"
+                "variantOf": "_augmented_assignment_lhs",
+                "definedBy": "enrich"
               }
             },
             {
@@ -6582,7 +6664,8 @@
               "name": "parenthesized_expression",
               "annotations": {
                 "variant": "parenthesized",
-                "variantOf": "_augmented_assignment_lhs"
+                "variantOf": "_augmented_assignment_lhs",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -6592,7 +6675,8 @@
           "name": "non_null_expression",
           "annotations": {
             "variant": "non_null",
-            "variantOf": "_augmented_assignment_lhs"
+            "variantOf": "_augmented_assignment_lhs",
+            "definedBy": "enrich"
           }
         },
         {
@@ -6725,7 +6809,8 @@
           "name": "object_pattern",
           "annotations": {
             "variant": "object",
-            "variantOf": "_destructuring_pattern"
+            "variantOf": "_destructuring_pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -6733,7 +6818,8 @@
           "name": "array_pattern",
           "annotations": {
             "variant": "array",
-            "variantOf": "_destructuring_pattern"
+            "variantOf": "_destructuring_pattern",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -6752,7 +6838,7 @@
             "type": "SYMBOL",
             "name": "expression"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -6822,10 +6908,8 @@
           "content": {
             "type": "SYMBOL",
             "name": "binary_expression_in",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "in",
               "variantOf": "binary_expression"
             }
@@ -6896,10 +6980,8 @@
           {
             "type": "SYMBOL",
             "name": "update_expression_postfix",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "postfix",
               "variantOf": "update_expression",
               "default": true
@@ -6908,10 +6990,8 @@
           {
             "type": "SYMBOL",
             "name": "update_expression_prefix",
-            "metadata": {
-              "symbolSource": "group-lift"
-            },
             "annotations": {
+              "symbolSource": "group-lift",
               "variant": "prefix",
               "variantOf": "update_expression"
             }
@@ -6932,7 +7012,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           },
@@ -6952,7 +7032,7 @@
                     "type": "SYMBOL",
                     "name": "expression"
                   },
-                  "metadata": {
+                  "annotations": {
                     "fieldSource": "enriched"
                   }
                 }
@@ -7052,10 +7132,8 @@
         {
           "type": "SYMBOL",
           "name": "comment_line",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "line",
             "variantOf": "comment",
             "default": true
@@ -7064,10 +7142,8 @@
         {
           "type": "SYMBOL",
           "name": "comment_block",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "block",
             "variantOf": "comment"
           }
@@ -7109,7 +7185,7 @@
               ]
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -7139,7 +7215,7 @@
             "type": "SYMBOL",
             "name": "_expressions"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -7276,10 +7352,8 @@
         {
           "type": "SYMBOL",
           "name": "number_hex",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "hex",
             "variantOf": "number"
           }
@@ -7287,10 +7361,8 @@
         {
           "type": "SYMBOL",
           "name": "number_float_point",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "float_point",
             "variantOf": "number"
           }
@@ -7298,10 +7370,8 @@
         {
           "type": "SYMBOL",
           "name": "number_float_leading_point",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "float_leading_point",
             "variantOf": "number"
           }
@@ -7309,10 +7379,8 @@
         {
           "type": "SYMBOL",
           "name": "number_float_scientific",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "float_scientific",
             "variantOf": "number"
           }
@@ -7320,10 +7388,8 @@
         {
           "type": "SYMBOL",
           "name": "number_legacy_octal",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "legacy_octal",
             "variantOf": "number"
           }
@@ -7331,10 +7397,8 @@
         {
           "type": "SYMBOL",
           "name": "number_decimal",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "decimal",
             "variantOf": "number",
             "default": true
@@ -7343,10 +7407,8 @@
         {
           "type": "SYMBOL",
           "name": "number_binary",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "binary",
             "variantOf": "number"
           }
@@ -7354,10 +7416,8 @@
         {
           "type": "SYMBOL",
           "name": "number_octal",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "octal",
             "variantOf": "number"
           }
@@ -7365,10 +7425,8 @@
         {
           "type": "SYMBOL",
           "name": "number_bigint",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "bigint",
             "variantOf": "number"
           }
@@ -7383,7 +7441,8 @@
           "name": "undefined",
           "annotations": {
             "variant": "undefined",
-            "variantOf": "_identifier"
+            "variantOf": "_identifier",
+            "definedBy": "enrich"
           }
         },
         {
@@ -7391,7 +7450,8 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_identifier"
+            "variantOf": "_identifier",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -7444,10 +7504,8 @@
         {
           "type": "SYMBOL",
           "name": "meta_property_new_target",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "new_target",
             "variantOf": "meta_property"
           }
@@ -7455,10 +7513,8 @@
         {
           "type": "SYMBOL",
           "name": "meta_property_import_meta",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "import_meta",
             "variantOf": "meta_property"
           }
@@ -7566,7 +7622,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -7607,7 +7663,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -7639,7 +7695,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -7654,7 +7710,7 @@
               "type": "SYMBOL",
               "name": "identifier"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -7726,12 +7782,12 @@
             "content": {
               "type": "SYMBOL",
               "name": "_class_body_member",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -7765,7 +7821,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_static"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -7815,7 +7871,7 @@
                   {
                     "type": "SYMBOL",
                     "name": "formal_parameters_elements",
-                    "metadata": {
+                    "annotations": {
                       "symbolSource": "group-lift"
                     }
                   },
@@ -7830,7 +7886,7 @@
                   }
                 ]
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -7872,7 +7928,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -7899,12 +7955,13 @@
               "name": "_lhs_expression",
               "annotations": {
                 "variant": "lhs",
-                "variantOf": "pattern"
+                "variantOf": "pattern",
+                "definedBy": "enrich"
               }
             },
             "named": true,
             "value": "lhs_expression",
-            "metadata": {
+            "annotations": {
               "aliasSource": "visible-group"
             }
           },
@@ -7913,7 +7970,8 @@
             "name": "rest_pattern",
             "annotations": {
               "variant": "rest",
-              "variantOf": "pattern"
+              "variantOf": "pattern",
+              "definedBy": "enrich"
             }
           }
         ]
@@ -8046,7 +8104,8 @@
             "name": "identifier",
             "annotations": {
               "variant": "identifier",
-              "variantOf": "_property_name"
+              "variantOf": "_property_name",
+              "definedBy": "enrich"
             }
           },
           {
@@ -8279,7 +8338,8 @@
             "name": "private_property_identifier",
             "annotations": {
               "variant": "private_property_identifier",
-              "variantOf": "_property_name"
+              "variantOf": "_property_name",
+              "definedBy": "enrich"
             }
           },
           {
@@ -8287,7 +8347,8 @@
             "name": "string",
             "annotations": {
               "variant": "string",
-              "variantOf": "_property_name"
+              "variantOf": "_property_name",
+              "definedBy": "enrich"
             }
           },
           {
@@ -8295,7 +8356,8 @@
             "name": "number",
             "annotations": {
               "variant": "number",
-              "variantOf": "_property_name"
+              "variantOf": "_property_name",
+              "definedBy": "enrich"
             }
           },
           {
@@ -8303,7 +8365,8 @@
             "name": "computed_property_name",
             "annotations": {
               "variant": "computed_property_name",
-              "variantOf": "_property_name"
+              "variantOf": "_property_name",
+              "definedBy": "enrich"
             }
           },
           {
@@ -8333,7 +8396,7 @@
             "type": "SYMBOL",
             "name": "expression"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -8353,7 +8416,8 @@
             "name": "_automatic_semicolon",
             "annotations": {
               "variant": "automatic_semicolon",
-              "variantOf": "_semicolon"
+              "variantOf": "_semicolon",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -8363,7 +8427,8 @@
           "type": "STRING",
           "value": ";",
           "annotations": {
-            "variantOf": "_semicolon"
+            "variantOf": "_semicolon",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -8402,12 +8467,11 @@
             {
               "type": "SYMBOL",
               "name": "__jsx_start_opening_element_optional1",
-              "metadata": {
-                "symbolSource": "group-lift"
-              },
               "annotations": {
+                "symbolSource": "group-lift",
                 "variant": "optional1",
-                "variantOf": "_jsx_start_opening_element"
+                "variantOf": "_jsx_start_opening_element",
+                "definedBy": "enrich"
               }
             },
             {
@@ -8425,7 +8489,8 @@
           "name": "identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "_import_identifier"
+            "variantOf": "_import_identifier",
+            "definedBy": "enrich"
           }
         },
         {
@@ -8452,7 +8517,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           },
@@ -8534,7 +8599,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_async"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -8580,7 +8645,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -8613,7 +8678,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -8636,7 +8701,7 @@
               "type": "SYMBOL",
               "name": "type_arguments"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           },
@@ -8647,7 +8712,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           }
@@ -8667,7 +8732,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           },
@@ -8691,7 +8756,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -8711,7 +8776,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "enriched"
             }
           },
@@ -8726,7 +8791,7 @@
               "type": "SYMBOL",
               "name": "type"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -8746,7 +8811,7 @@
               "type": "SYMBOL",
               "name": "expression"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -8771,7 +8836,7 @@
             "type": "SYMBOL",
             "name": "identifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -8823,7 +8888,7 @@
                 "named": true,
                 "value": "extends_clause_single"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -8848,7 +8913,7 @@
                       "named": true,
                       "value": "extends_clause_single"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   }
@@ -8909,7 +8974,7 @@
                 "type": "SYMBOL",
                 "name": "type"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -8929,7 +8994,7 @@
                       "type": "SYMBOL",
                       "name": "type"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "enriched"
                     }
                   }
@@ -8955,9 +9020,7 @@
               "name": "declaration",
               "annotations": {
                 "variant": "declaration",
-                "variantOf": "ambient_declaration"
-              },
-              "metadata": {
+                "variantOf": "ambient_declaration",
                 "fieldSource": "override"
               }
             },
@@ -8972,10 +9035,8 @@
             {
               "type": "SYMBOL",
               "name": "ambient_declaration_module",
-              "metadata": {
-                "symbolSource": "group-lift"
-              },
               "annotations": {
+                "symbolSource": "group-lift",
                 "variant": "module",
                 "variantOf": "ambient_declaration"
               }
@@ -9008,7 +9069,7 @@
               "type": "SYMBOL",
               "name": "_kw_abstract"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -9050,7 +9111,7 @@
                   "type": "SYMBOL",
                   "name": "class_heritage"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -9161,7 +9222,7 @@
             "type": "SYMBOL",
             "name": "identifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -9190,7 +9251,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -9201,7 +9262,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -9234,7 +9295,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -9294,7 +9355,7 @@
                 "type": "SYMBOL",
                 "name": "extends_type_clause"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -9409,7 +9470,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_const"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -9456,11 +9517,11 @@
               "content": {
                 "type": "SYMBOL",
                 "name": "enum_body_elements",
-                "metadata": {
+                "annotations": {
                   "symbolSource": "group-lift"
                 }
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -9542,7 +9603,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -9555,21 +9616,24 @@
           "type": "STRING",
           "value": "public",
           "annotations": {
-            "variantOf": "accessibility_modifier"
+            "variantOf": "accessibility_modifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "private",
           "annotations": {
-            "variantOf": "accessibility_modifier"
+            "variantOf": "accessibility_modifier",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "protected",
           "annotations": {
-            "variantOf": "accessibility_modifier"
+            "variantOf": "accessibility_modifier",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -9629,7 +9693,7 @@
             "type": "SYMBOL",
             "name": "_kw_optional"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -9699,7 +9763,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -9718,7 +9782,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_readonly"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -9743,7 +9807,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -9763,7 +9827,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -9783,7 +9847,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -9803,7 +9867,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -9823,7 +9887,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -9948,7 +10012,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -9980,7 +10044,8 @@
           "name": "primary_type",
           "annotations": {
             "variant": "primary",
-            "variantOf": "type"
+            "variantOf": "type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -9988,7 +10053,8 @@
           "name": "function_type",
           "annotations": {
             "variant": "function",
-            "variantOf": "type"
+            "variantOf": "type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -9996,7 +10062,8 @@
           "name": "readonly_type",
           "annotations": {
             "variant": "readonly",
-            "variantOf": "type"
+            "variantOf": "type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10004,7 +10071,8 @@
           "name": "constructor_type",
           "annotations": {
             "variant": "constructor",
-            "variantOf": "type"
+            "variantOf": "type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10012,7 +10080,8 @@
           "name": "infer_type",
           "annotations": {
             "variant": "infer",
-            "variantOf": "type"
+            "variantOf": "type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10025,7 +10094,8 @@
               "name": "_type_query_member_expression_in_type_annotation",
               "annotations": {
                 "variant": "query_member_expression_in_annotation",
-                "variantOf": "type"
+                "variantOf": "type",
+                "definedBy": "enrich"
               }
             },
             "named": true,
@@ -10042,7 +10112,8 @@
               "name": "_type_query_call_expression_in_type_annotation",
               "annotations": {
                 "variant": "query_call_expression_in_annotation",
-                "variantOf": "type"
+                "variantOf": "type",
+                "definedBy": "enrich"
               }
             },
             "named": true,
@@ -10116,7 +10187,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -10140,7 +10211,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -10154,7 +10225,8 @@
           "name": "tuple_parameter",
           "annotations": {
             "variant": "parameter",
-            "variantOf": "_tuple_type_member"
+            "variantOf": "_tuple_type_member",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10162,7 +10234,8 @@
           "name": "optional_tuple_parameter",
           "annotations": {
             "variant": "optional_parameter",
-            "variantOf": "_tuple_type_member"
+            "variantOf": "_tuple_type_member",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10170,7 +10243,8 @@
           "name": "optional_type",
           "annotations": {
             "variant": "optional",
-            "variantOf": "_tuple_type_member"
+            "variantOf": "_tuple_type_member",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10178,7 +10252,8 @@
           "name": "rest_type",
           "annotations": {
             "variant": "rest",
-            "variantOf": "_tuple_type_member"
+            "variantOf": "_tuple_type_member",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10186,7 +10261,8 @@
           "name": "type",
           "annotations": {
             "variant": "type",
-            "variantOf": "_tuple_type_member"
+            "variantOf": "_tuple_type_member",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -10207,7 +10283,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_abstract"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -10267,7 +10343,8 @@
           "name": "parenthesized_type",
           "annotations": {
             "variant": "parenthesized",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10275,7 +10352,8 @@
           "name": "predefined_type",
           "annotations": {
             "variant": "predefined",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10283,7 +10361,8 @@
           "name": "_type_identifier",
           "annotations": {
             "variant": "identifier",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10293,7 +10372,8 @@
             "name": "nested_type_identifier",
             "annotations": {
               "variant": "nested_identifier",
-              "variantOf": "primary_type"
+              "variantOf": "primary_type",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -10304,7 +10384,8 @@
           "name": "generic_type",
           "annotations": {
             "variant": "generic",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10312,7 +10393,8 @@
           "name": "object_type",
           "annotations": {
             "variant": "object",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10320,7 +10402,8 @@
           "name": "array_type",
           "annotations": {
             "variant": "array",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10328,7 +10411,8 @@
           "name": "tuple_type",
           "annotations": {
             "variant": "tuple",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10336,7 +10420,8 @@
           "name": "flow_maybe_type",
           "annotations": {
             "variant": "flow_maybe",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10344,7 +10429,8 @@
           "name": "type_query",
           "annotations": {
             "variant": "query",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10352,7 +10438,8 @@
           "name": "index_type_query",
           "annotations": {
             "variant": "index_query",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10362,7 +10449,8 @@
             "name": "this",
             "annotations": {
               "variant": "this",
-              "variantOf": "primary_type"
+              "variantOf": "primary_type",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -10373,7 +10461,8 @@
           "name": "existential_type",
           "annotations": {
             "variant": "existential",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10381,7 +10470,8 @@
           "name": "literal_type",
           "annotations": {
             "variant": "literal",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10389,7 +10479,8 @@
           "name": "lookup_type",
           "annotations": {
             "variant": "lookup",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10397,7 +10488,8 @@
           "name": "conditional_type",
           "annotations": {
             "variant": "conditional",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10405,7 +10497,8 @@
           "name": "template_literal_type",
           "annotations": {
             "variant": "template_literal",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10413,7 +10506,8 @@
           "name": "intersection_type",
           "annotations": {
             "variant": "intersection",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -10421,14 +10515,16 @@
           "name": "union_type",
           "annotations": {
             "variant": "union",
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "const",
           "annotations": {
-            "variantOf": "primary_type"
+            "variantOf": "primary_type",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -10459,7 +10555,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -10500,7 +10596,7 @@
               ]
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -10530,7 +10626,7 @@
               "type": "SYMBOL",
               "name": "_type_identifier"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -10540,7 +10636,7 @@
               {
                 "type": "SYMBOL",
                 "name": "_infer_type_optional1",
-                "metadata": {
+                "annotations": {
                   "symbolSource": "group-lift"
                 }
               },
@@ -10754,14 +10850,16 @@
               "type": "STRING",
               "value": ".",
               "annotations": {
-                "variantOf": "_type_query_member_expression"
+                "variantOf": "_type_query_member_expression",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "?.",
               "annotations": {
-                "variantOf": "_type_query_member_expression"
+                "variantOf": "_type_query_member_expression",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -10847,7 +10945,7 @@
                 "named": true,
                 "value": "optional_chain_marker"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -10897,7 +10995,7 @@
             "type": "SYMBOL",
             "name": "import"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -10908,7 +11006,7 @@
             "type": "SYMBOL",
             "name": "arguments"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -11024,7 +11122,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -11045,7 +11143,7 @@
             "type": "SYMBOL",
             "name": "primary_type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -11061,7 +11159,7 @@
             "type": "SYMBOL",
             "name": "primary_type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -11076,7 +11174,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -11115,7 +11213,7 @@
             {
               "type": "SYMBOL",
               "name": "_mapped_type_clause_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -11142,7 +11240,8 @@
           "name": "number",
           "annotations": {
             "variant": "number",
-            "variantOf": "literal_type"
+            "variantOf": "literal_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11150,7 +11249,8 @@
           "name": "string",
           "annotations": {
             "variant": "string",
-            "variantOf": "literal_type"
+            "variantOf": "literal_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11158,7 +11258,8 @@
           "name": "true",
           "annotations": {
             "variant": "true",
-            "variantOf": "literal_type"
+            "variantOf": "literal_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11166,7 +11267,8 @@
           "name": "false",
           "annotations": {
             "variant": "false",
-            "variantOf": "literal_type"
+            "variantOf": "literal_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11174,7 +11276,8 @@
           "name": "null",
           "annotations": {
             "variant": "null",
-            "variantOf": "literal_type"
+            "variantOf": "literal_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11182,7 +11285,8 @@
           "name": "undefined",
           "annotations": {
             "variant": "undefined",
-            "variantOf": "literal_type"
+            "variantOf": "literal_type",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -11208,7 +11312,7 @@
               "type": "SYMBOL",
               "name": "number"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -11236,7 +11340,7 @@
               "type": "SYMBOL",
               "name": "primary_type"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -11257,7 +11361,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -11274,35 +11378,40 @@
           "type": "STRING",
           "value": "any",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "number",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "boolean",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "string",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "symbol",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
@@ -11320,7 +11429,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "predefined_type"
+              "variantOf": "predefined_type",
+              "definedBy": "enrich"
             }
           },
           "named": false,
@@ -11330,35 +11440,40 @@
           "type": "STRING",
           "value": "void",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "unknown",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "string",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "never",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "object",
           "annotations": {
-            "variantOf": "predefined_type"
+            "variantOf": "predefined_type",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -11373,7 +11488,7 @@
         {
           "type": "SYMBOL",
           "name": "types",
-          "metadata": {
+          "annotations": {
             "symbolSource": "group-lift"
           }
         },
@@ -11402,7 +11517,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -11421,7 +11536,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -11441,7 +11556,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -11464,7 +11579,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -11483,7 +11598,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_static"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -11502,7 +11617,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -11521,7 +11636,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_readonly"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -11548,7 +11663,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_optional"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -11588,11 +11703,11 @@
           "content": {
             "type": "SYMBOL",
             "name": "type_parameters_elements",
-            "metadata": {
+            "annotations": {
               "symbolSource": "group-lift"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -11615,7 +11730,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_const"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -11663,7 +11778,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -11683,7 +11798,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -11699,14 +11814,16 @@
               "type": "STRING",
               "value": "extends",
               "annotations": {
-                "variantOf": "constraint"
+                "variantOf": "constraint",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": ":",
               "annotations": {
-                "variantOf": "constraint"
+                "variantOf": "constraint",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -11718,7 +11835,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -11737,7 +11854,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_abstract"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -11823,7 +11940,7 @@
             "type": "SYMBOL",
             "name": "primary_type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -11853,11 +11970,11 @@
               "content": {
                 "type": "SYMBOL",
                 "name": "tuple_type_members",
-                "metadata": {
+                "annotations": {
                   "symbolSource": "group-lift"
                 }
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -11886,7 +12003,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -11908,7 +12025,7 @@
                   "type": "SYMBOL",
                   "name": "type"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -11928,7 +12045,7 @@
               "type": "SYMBOL",
               "name": "type"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -11951,7 +12068,7 @@
                   "type": "SYMBOL",
                   "name": "type"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -11971,7 +12088,7 @@
               "type": "SYMBOL",
               "name": "type"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -12082,7 +12199,7 @@
             "type": "SYMBOL",
             "name": "export_specifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -12102,7 +12219,7 @@
                   "type": "SYMBOL",
                   "name": "export_specifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               }
@@ -12156,7 +12273,7 @@
             "type": "SYMBOL",
             "name": "import_specifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -12176,7 +12293,7 @@
                   "type": "SYMBOL",
                   "name": "import_specifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               }
@@ -12217,10 +12334,8 @@
         {
           "type": "SYMBOL",
           "name": "class_body_member_method_sig",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "method_sig",
             "variantOf": "_class_body_member"
           }
@@ -12230,16 +12345,15 @@
           "name": "class_static_block",
           "annotations": {
             "variant": "static_block",
-            "variantOf": "_class_body_member"
+            "variantOf": "_class_body_member",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "SYMBOL",
           "name": "class_body_member_declaration",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "declaration",
             "variantOf": "_class_body_member"
           }
@@ -12251,7 +12365,8 @@
             "name": "_empty_member",
             "annotations": {
               "variant": "empty",
-              "variantOf": "_class_body_member"
+              "variantOf": "_class_body_member",
+              "definedBy": "enrich"
             }
           },
           "named": true,
@@ -12269,7 +12384,7 @@
             "type": "SYMBOL",
             "name": "_formal_parameter"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -12289,7 +12404,7 @@
                   "type": "SYMBOL",
                   "name": "_formal_parameter"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               }
@@ -12333,12 +12448,11 @@
         {
           "type": "SYMBOL",
           "name": "enum_body_element_name",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "name",
-            "variantOf": "_enum_body_element"
+            "variantOf": "_enum_body_element",
+            "definedBy": "enrich"
           }
         },
         {
@@ -12346,7 +12460,8 @@
           "name": "enum_assignment",
           "annotations": {
             "variant": "assignment",
-            "variantOf": "_enum_body_element"
+            "variantOf": "_enum_body_element",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -12360,11 +12475,11 @@
           "content": {
             "type": "SYMBOL",
             "name": "_enum_body_element",
-            "metadata": {
+            "annotations": {
               "symbolSource": "group-lift"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -12383,11 +12498,11 @@
                 "content": {
                   "type": "SYMBOL",
                   "name": "_enum_body_element",
-                  "metadata": {
+                  "annotations": {
                     "symbolSource": "group-lift"
                   }
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               }
@@ -12425,7 +12540,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -12464,7 +12579,7 @@
             "type": "SYMBOL",
             "name": "type"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -12484,7 +12599,7 @@
                   "type": "SYMBOL",
                   "name": "type"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               }
@@ -12518,7 +12633,7 @@
             "type": "SYMBOL",
             "name": "type_parameter"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -12538,7 +12653,7 @@
                   "type": "SYMBOL",
                   "name": "type_parameter"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               }
@@ -12597,7 +12712,7 @@
             "type": "SYMBOL",
             "name": "_kw_readonly"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -12616,7 +12731,7 @@
             "type": "SYMBOL",
             "name": "_tuple_type_member"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -12636,7 +12751,7 @@
                   "type": "SYMBOL",
                   "name": "_tuple_type_member"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               }
@@ -12675,7 +12790,8 @@
               "name": "namespace_import",
               "annotations": {
                 "variant": "namespace_import",
-                "variantOf": "import_clause_group"
+                "variantOf": "import_clause_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -12683,7 +12799,8 @@
               "name": "named_imports",
               "annotations": {
                 "variant": "named_imports",
-                "variantOf": "import_clause_group"
+                "variantOf": "import_clause_group",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -12765,14 +12882,16 @@
           "type": "STRING",
           "value": "let",
           "annotations": {
-            "variantOf": "_kind"
+            "variantOf": "_kind",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "const",
           "annotations": {
-            "variantOf": "_kind"
+            "variantOf": "_kind",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -12784,14 +12903,16 @@
           "type": "STRING",
           "value": "in",
           "annotations": {
-            "variantOf": "__for_header_operator"
+            "variantOf": "__for_header_operator",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "STRING",
           "value": "of",
           "annotations": {
-            "variantOf": "__for_header_operator"
+            "variantOf": "__for_header_operator",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -12812,7 +12933,7 @@
         "named": true,
         "value": "formal_parameters"
       },
-      "metadata": {
+      "annotations": {
         "fieldSource": "override"
       }
     },
@@ -12859,7 +12980,7 @@
             "type": "SYMBOL",
             "name": "statement_block"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -12886,7 +13007,7 @@
               "type": "SYMBOL",
               "name": "identifier"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -12901,7 +13022,7 @@
               "type": "SYMBOL",
               "name": "type"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -12915,7 +13036,7 @@
                   "type": "SYMBOL",
                   "name": "_semicolon"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -12940,14 +13061,16 @@
                   "type": "STRING",
                   "value": ",",
                   "annotations": {
-                    "variantOf": "object_type_content"
+                    "variantOf": "object_type_content",
+                    "definedBy": "enrich"
                   }
                 },
                 {
                   "type": "STRING",
                   "value": ";",
                   "annotations": {
-                    "variantOf": "object_type_content"
+                    "variantOf": "object_type_content",
+                    "definedBy": "enrich"
                   }
                 }
               ]
@@ -12989,7 +13112,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -13005,14 +13128,16 @@
                     "type": "STRING",
                     "value": ",",
                     "annotations": {
-                      "variantOf": "object_type_content"
+                      "variantOf": "object_type_content",
+                      "definedBy": "enrich"
                     }
                   },
                   {
                     "type": "STRING",
                     "value": ";",
                     "annotations": {
-                      "variantOf": "object_type_content"
+                      "variantOf": "object_type_content",
+                      "definedBy": "enrich"
                     }
                   },
                   {
@@ -13022,7 +13147,8 @@
                       "name": "_automatic_semicolon",
                       "annotations": {
                         "variant": "automatic_semicolon",
-                        "variantOf": "object_type_content"
+                        "variantOf": "object_type_content",
+                        "definedBy": "enrich"
                       }
                     },
                     "named": true,
@@ -13062,7 +13188,7 @@
                     }
                   ]
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               }
@@ -13079,14 +13205,16 @@
                   "type": "STRING",
                   "value": ",",
                   "annotations": {
-                    "variantOf": "object_type_content"
+                    "variantOf": "object_type_content",
+                    "definedBy": "enrich"
                   }
                 },
                 {
                   "type": "STRING",
                   "value": ";",
                   "annotations": {
-                    "variantOf": "object_type_content"
+                    "variantOf": "object_type_content",
+                    "definedBy": "enrich"
                   }
                 },
                 {
@@ -13096,7 +13224,8 @@
                     "name": "_automatic_semicolon",
                     "annotations": {
                       "variant": "automatic_semicolon",
-                      "variantOf": "object_type_content"
+                      "variantOf": "object_type_content",
+                      "definedBy": "enrich"
                     }
                   },
                   "named": true,
@@ -13183,7 +13312,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -13265,7 +13394,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -13288,7 +13417,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -13314,7 +13443,7 @@
                         }
                       ]
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   },
@@ -13345,7 +13474,7 @@
                             }
                           ]
                         },
-                        "metadata": {
+                        "annotations": {
                           "fieldSource": "override"
                         }
                       },
@@ -13356,7 +13485,7 @@
                           "type": "PATTERN",
                           "value": "\\d(_?\\d)*"
                         },
-                        "metadata": {
+                        "annotations": {
                           "fieldSource": "override"
                         }
                       }
@@ -13392,7 +13521,7 @@
               "type": "PATTERN",
               "value": "\\d(_?\\d)*"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -13418,7 +13547,7 @@
                         }
                       ]
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   },
@@ -13449,7 +13578,7 @@
                             }
                           ]
                         },
-                        "metadata": {
+                        "annotations": {
                           "fieldSource": "override"
                         }
                       },
@@ -13460,7 +13589,7 @@
                           "type": "PATTERN",
                           "value": "\\d(_?\\d)*"
                         },
-                        "metadata": {
+                        "annotations": {
                           "fieldSource": "override"
                         }
                       }
@@ -13547,7 +13676,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -13570,7 +13699,7 @@
                     }
                   ]
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -13601,7 +13730,7 @@
                         }
                       ]
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   },
@@ -13612,7 +13741,7 @@
                       "type": "PATTERN",
                       "value": "\\d(_?\\d)*"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   }
@@ -13679,7 +13808,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -13715,7 +13844,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -13736,10 +13865,8 @@
         {
           "type": "SYMBOL",
           "name": "number_bigint_hex",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "hex",
             "variantOf": "number_bigint"
           }
@@ -13747,10 +13874,8 @@
         {
           "type": "SYMBOL",
           "name": "number_bigint_binary",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "binary",
             "variantOf": "number_bigint"
           }
@@ -13758,10 +13883,8 @@
         {
           "type": "SYMBOL",
           "name": "number_bigint_octal",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "octal",
             "variantOf": "number_bigint"
           }
@@ -13769,10 +13892,8 @@
         {
           "type": "SYMBOL",
           "name": "number_bigint_decimal",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "decimal",
             "variantOf": "number_bigint",
             "default": true
@@ -13997,7 +14118,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14033,7 +14155,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14069,7 +14192,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14105,7 +14229,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14141,7 +14266,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14177,7 +14303,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14213,7 +14340,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14249,7 +14377,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14285,7 +14414,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14321,7 +14451,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14357,7 +14488,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14393,7 +14525,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14429,7 +14562,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14465,7 +14599,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14501,7 +14636,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14537,7 +14673,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14573,7 +14710,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14609,7 +14747,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14645,7 +14784,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14681,7 +14821,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14717,7 +14858,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14753,7 +14895,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14789,7 +14932,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         },
@@ -14825,7 +14969,8 @@
               }
             ],
             "annotations": {
-              "variantOf": "binary_expression"
+              "variantOf": "binary_expression",
+              "definedBy": "enrich"
             }
           }
         }
@@ -14871,7 +15016,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -14908,7 +15053,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -14944,7 +15089,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -14964,7 +15109,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -14982,7 +15127,7 @@
             {
               "type": "SYMBOL",
               "name": "_index_signature_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -15305,7 +15450,7 @@
             {
               "type": "SYMBOL",
               "name": "_index_signature_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -15325,7 +15470,7 @@
             "type": "SYMBOL",
             "name": "mapped_type_clause"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -15404,6 +15549,7 @@
         ],
         "annotations": {
           "variantOf": "yield_expression",
+          "definedBy": "enrich",
           "hoisted": true
         }
       }
@@ -15438,7 +15584,7 @@
                   }
                 ]
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -15455,7 +15601,8 @@
             "name": "_import_identifier"
           },
           "annotations": {
-            "variantOf": "import_specifier"
+            "variantOf": "import_specifier",
+            "definedBy": "enrich"
           }
         }
       ],
@@ -15485,7 +15632,7 @@
                   }
                 ]
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -15558,7 +15705,7 @@
                 "type": "SYMBOL",
                 "name": "expression"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -15604,7 +15751,8 @@
           "name": "sequence_expression",
           "annotations": {
             "variant": "sequence_expression",
-            "variantOf": "parenthesized_expression"
+            "variantOf": "parenthesized_expression",
+            "definedBy": "enrich"
           }
         },
         {
@@ -15658,7 +15806,7 @@
             "type": "SYMBOL",
             "name": "expression"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -15669,7 +15817,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -15700,7 +15848,7 @@
             "type": "SYMBOL",
             "name": "identifier"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -15711,7 +15859,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -15831,7 +15979,7 @@
               "type": "SYMBOL",
               "name": "_kw_optional_chain"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -15896,7 +16044,7 @@
               ]
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -15943,7 +16091,7 @@
               ]
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -16293,7 +16441,7 @@
             "type": "SYMBOL",
             "name": "extends_clause"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -16327,12 +16475,11 @@
             {
               "type": "SYMBOL",
               "name": "import_clause_group",
-              "metadata": {
-                "symbolSource": "group-lift"
-              },
               "annotations": {
+                "symbolSource": "group-lift",
                 "variant": "import_clause_group",
-                "variantOf": "import_clause_default_import"
+                "variantOf": "import_clause_default_import",
+                "definedBy": "enrich"
               }
             },
             {
@@ -16367,7 +16514,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -16407,7 +16554,7 @@
             "type": "SYMBOL",
             "name": "_semicolon"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -16428,7 +16575,7 @@
               "type": "SYMBOL",
               "name": "decorator"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -16445,7 +16592,8 @@
               "name": "declaration",
               "annotations": {
                 "variant": "declaration",
-                "variantOf": "export_statement_default_declaration"
+                "variantOf": "export_statement_default_declaration",
+                "definedBy": "enrich"
               }
             },
             {
@@ -16534,7 +16682,8 @@
               "name": "declaration",
               "annotations": {
                 "variant": "declaration",
-                "variantOf": "export_statement_default_declaration_default_kw"
+                "variantOf": "export_statement_default_declaration_default_kw",
+                "definedBy": "enrich"
               }
             },
             {
@@ -16562,7 +16711,7 @@
             "type": "SYMBOL",
             "name": "expression"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -16649,7 +16798,7 @@
               "type": "SYMBOL",
               "name": "_kw_definite"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -16728,7 +16877,7 @@
                 },
                 "named": true,
                 "value": "lhs_expression",
-                "metadata": {
+                "annotations": {
                   "aliasSource": "visible-group"
                 }
               },
@@ -16739,7 +16888,8 @@
             ]
           },
           "annotations": {
-            "variantOf": "for_in_statement"
+            "variantOf": "for_in_statement",
+            "definedBy": "enrich"
           }
         },
         {
@@ -16917,7 +17067,7 @@
                   }
                 ]
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             }
@@ -16974,7 +17124,7 @@
                   {
                     "type": "SYMBOL",
                     "name": "using_declaration_arm",
-                    "metadata": {
+                    "annotations": {
                       "symbolSource": "group-lift"
                     }
                   }
@@ -17027,7 +17177,7 @@
                   }
                 ]
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             }
@@ -17071,7 +17221,7 @@
             "type": "SYMBOL",
             "name": "_kind"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -17085,7 +17235,7 @@
                 "type": "SYMBOL",
                 "name": "variable_declarator"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -17105,7 +17255,7 @@
                       "type": "SYMBOL",
                       "name": "variable_declarator"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   }
@@ -17136,7 +17286,7 @@
                 "type": "SYMBOL",
                 "name": "variable_declarator"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -17156,7 +17306,7 @@
                       "type": "SYMBOL",
                       "name": "variable_declarator"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   }
@@ -17189,7 +17339,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -17203,7 +17353,7 @@
                 "type": "SYMBOL",
                 "name": "variable_declarator"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -17223,7 +17373,7 @@
                       "type": "SYMBOL",
                       "name": "variable_declarator"
                     },
-                    "metadata": {
+                    "annotations": {
                       "fieldSource": "override"
                     }
                   }
@@ -17284,7 +17434,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -17325,7 +17475,7 @@
             "named": true,
             "value": "formal_parameters_elements"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -17350,7 +17500,7 @@
             "named": true,
             "value": "setter_parameter"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -17367,7 +17517,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_trailing_comma"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -17445,7 +17595,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -17464,7 +17614,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_readonly"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -17499,12 +17649,13 @@
         "name": "_lhs_expression",
         "annotations": {
           "variant": "lhs",
-          "variantOf": "pattern"
+          "variantOf": "pattern",
+          "definedBy": "enrich"
         }
       },
       "named": true,
       "value": "lhs_expression",
-      "metadata": {
+      "annotations": {
         "aliasSource": "visible-group"
       }
     },
@@ -17540,7 +17691,7 @@
                   "type": "SYMBOL",
                   "name": "accessibility_modifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17559,7 +17710,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_static"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17578,7 +17729,7 @@
                   "type": "SYMBOL",
                   "name": "override_modifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -17597,7 +17748,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_readonly"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17616,7 +17767,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_async"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17635,7 +17786,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_accessor_kind_star"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -17662,7 +17813,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_optional"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -17705,7 +17856,7 @@
                   "type": "SYMBOL",
                   "name": "accessibility_modifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17724,7 +17875,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_static"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17743,7 +17894,7 @@
                   "type": "SYMBOL",
                   "name": "override_modifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -17765,7 +17916,7 @@
               "type": "SYMBOL",
               "name": "_kw_accessor_kind_get"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -17814,7 +17965,7 @@
                   "type": "SYMBOL",
                   "name": "accessibility_modifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17833,7 +17984,7 @@
                   "type": "SYMBOL",
                   "name": "_kw_static"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -17852,7 +18003,7 @@
                   "type": "SYMBOL",
                   "name": "override_modifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "override"
                 }
               },
@@ -17874,7 +18025,7 @@
               "type": "SYMBOL",
               "name": "_kw_accessor_kind_set"
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -17920,7 +18071,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -17939,7 +18090,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_static"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -17958,7 +18109,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -17977,7 +18128,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_readonly"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -17996,7 +18147,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_async"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18015,7 +18166,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_accessor_kind_star"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18042,7 +18193,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_optional"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18073,7 +18224,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18092,7 +18243,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_static"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18111,7 +18262,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18133,7 +18284,7 @@
             "type": "SYMBOL",
             "name": "_kw_accessor_kind_get"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -18170,7 +18321,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18189,7 +18340,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_static"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18208,7 +18359,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18230,7 +18381,7 @@
             "type": "SYMBOL",
             "name": "_kw_accessor_kind_set"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -18267,7 +18418,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18290,7 +18441,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18309,7 +18460,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_accessor_kind_star"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18336,7 +18487,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_optional"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18367,7 +18518,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18390,7 +18541,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18406,7 +18557,7 @@
             "type": "SYMBOL",
             "name": "_kw_accessor_kind_get"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -18443,7 +18594,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -18466,7 +18617,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18482,7 +18633,7 @@
             "type": "SYMBOL",
             "name": "_kw_accessor_kind_set"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -18536,7 +18687,7 @@
                         "type": "SYMBOL",
                         "name": "_kw_declare"
                       },
-                      "metadata": {
+                      "annotations": {
                         "fieldSource": "enriched"
                       }
                     },
@@ -18550,7 +18701,7 @@
                             "type": "SYMBOL",
                             "name": "accessibility_modifier"
                           },
-                          "metadata": {
+                          "annotations": {
                             "fieldSource": "override"
                           }
                         },
@@ -18561,7 +18712,8 @@
                     }
                   ],
                   "annotations": {
-                    "variantOf": "public_field_definition"
+                    "variantOf": "public_field_definition",
+                    "definedBy": "enrich"
                   }
                 },
                 {
@@ -18574,7 +18726,7 @@
                         "type": "SYMBOL",
                         "name": "accessibility_modifier"
                       },
-                      "metadata": {
+                      "annotations": {
                         "fieldSource": "override"
                       }
                     },
@@ -18588,7 +18740,7 @@
                             "type": "SYMBOL",
                             "name": "_kw_declare"
                           },
-                          "metadata": {
+                          "annotations": {
                             "fieldSource": "enriched"
                           }
                         },
@@ -18599,7 +18751,8 @@
                     }
                   ],
                   "annotations": {
-                    "variantOf": "public_field_definition"
+                    "variantOf": "public_field_definition",
+                    "definedBy": "enrich"
                   }
                 }
               ]
@@ -18628,7 +18781,7 @@
                             "type": "SYMBOL",
                             "name": "_kw_static"
                           },
-                          "metadata": {
+                          "annotations": {
                             "fieldSource": "enriched"
                           }
                         },
@@ -18639,7 +18792,7 @@
                             "type": "SYMBOL",
                             "name": "_kw_abstract"
                           },
-                          "metadata": {
+                          "annotations": {
                             "fieldSource": "enriched"
                           }
                         }
@@ -18660,7 +18813,7 @@
                         "type": "SYMBOL",
                         "name": "override_modifier"
                       },
-                      "metadata": {
+                      "annotations": {
                         "fieldSource": "override"
                       }
                     },
@@ -18679,7 +18832,7 @@
                         "type": "SYMBOL",
                         "name": "_kw_readonly"
                       },
-                      "metadata": {
+                      "annotations": {
                         "fieldSource": "enriched"
                       }
                     },
@@ -18690,7 +18843,8 @@
                 }
               ],
               "annotations": {
-                "variantOf": "public_field_definition_plain"
+                "variantOf": "public_field_definition_plain",
+                "definedBy": "enrich"
               }
             },
             {
@@ -18706,7 +18860,7 @@
                         "type": "SYMBOL",
                         "name": "_kw_readonly"
                       },
-                      "metadata": {
+                      "annotations": {
                         "fieldSource": "enriched"
                       }
                     },
@@ -18725,7 +18879,7 @@
                         "type": "SYMBOL",
                         "name": "_kw_abstract"
                       },
-                      "metadata": {
+                      "annotations": {
                         "fieldSource": "enriched"
                       }
                     },
@@ -18736,7 +18890,8 @@
                 }
               ],
               "annotations": {
-                "variantOf": "public_field_definition"
+                "variantOf": "public_field_definition",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -18768,7 +18923,7 @@
                   }
                 ]
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18834,7 +18989,7 @@
                 "type": "SYMBOL",
                 "name": "accessibility_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -18856,7 +19011,7 @@
                     "type": "SYMBOL",
                     "name": "_kw_static"
                   },
-                  "metadata": {
+                  "annotations": {
                     "fieldSource": "override"
                   }
                 },
@@ -18875,7 +19030,7 @@
                     "type": "SYMBOL",
                     "name": "_kw_abstract"
                   },
-                  "metadata": {
+                  "annotations": {
                     "fieldSource": "override"
                   }
                 },
@@ -18894,7 +19049,7 @@
                     "type": "SYMBOL",
                     "name": "override_modifier"
                   },
-                  "metadata": {
+                  "annotations": {
                     "fieldSource": "override"
                   }
                 },
@@ -18910,7 +19065,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_accessor"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             }
@@ -19061,7 +19216,7 @@
                   "type": "SYMBOL",
                   "name": "accessibility_modifier"
                 },
-                "metadata": {
+                "annotations": {
                   "fieldSource": "enriched"
                 }
               },
@@ -19285,7 +19440,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -19304,7 +19459,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_readonly"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -19320,7 +19475,7 @@
             "type": "SYMBOL",
             "name": "this"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -19399,7 +19554,7 @@
                 "type": "SYMBOL",
                 "name": "override_modifier"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -19418,7 +19573,7 @@
                 "type": "SYMBOL",
                 "name": "_kw_readonly"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },
@@ -19434,7 +19589,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -19455,7 +19610,7 @@
             "named": true,
             "value": "receiver_parameter_declaration"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -19465,7 +19620,7 @@
             {
               "type": "SYMBOL",
               "name": "formal_parameters_elements_receiver_group",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -19492,11 +19647,11 @@
               "content": {
                 "type": "SYMBOL",
                 "name": "formal_parameters_elements",
-                "metadata": {
+                "annotations": {
                   "symbolSource": "group-lift"
                 }
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "enriched"
               }
             },

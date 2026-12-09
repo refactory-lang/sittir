@@ -20,8 +20,8 @@ describe('variants authored on the arms of a token-form arm with no form alterna
 		const rules = raw.rules as unknown as Record<string, Rule>;
 		const hex = rules.integer_hex!;
 		expect(hex.members?.map((arm) => [arm.name, arm.annotations])).toEqual([
-			['integer_hex_long', { variant: 'long', variantOf: 'integer_hex' }],
-			['integer_hex_plain', { variant: 'plain', variantOf: 'integer_hex', default: true }]
+			['integer_hex_long', { symbolSource: 'group-lift', variant: 'long', variantOf: 'integer_hex' }],
+			['integer_hex_plain', { symbolSource: 'group-lift', variant: 'plain', variantOf: 'integer_hex', default: true }]
 		]);
 		const tail = (kind: string) => rules[kind]!.content!.members!.at(-1)!;
 		expect(tail('integer_hex_long')).toMatchObject({ type: 'PATTERN', value: '[Ll]' });

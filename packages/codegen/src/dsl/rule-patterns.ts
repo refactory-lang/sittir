@@ -48,6 +48,11 @@ import type {
 import { assertNever } from '../polymorph-variant.ts';
 import { RuleWalker } from './rule-walker.ts';
 
+export function normalizeEnumMembers(members: readonly StringRule[]): StringRule | ChoiceRule {
+	if (members.length === 1) return members[0]!;
+	return { type: CHOICE, members: members as StringRule[] } satisfies ChoiceRule;
+}
+
 export function classifyByType(
 	ruleType: Rule<'evaluate'>['type'],
 	anyChildNonterminal: boolean
@@ -377,8 +382,8 @@ function flattenSeqMembers(members: unknown[]): unknown[] {
 }
 
 export function isEnrichedField(rule: unknown): boolean {
-	const r = rule as { type?: unknown; metadata?: { fieldSource?: string } } | null | undefined;
-	return typeof r?.type === 'string' && isFieldType(r.type) && r.metadata?.fieldSource === 'enriched';
+	const r = rule as { type?: unknown; annotations?: { fieldSource?: string } } | null | undefined;
+	return typeof r?.type === 'string' && isFieldType(r.type) && r.annotations?.fieldSource === 'enriched';
 }
 
 export function throughEnrichedField(rule: unknown): unknown {
@@ -1008,7 +1013,7 @@ function stripRuleAnnotations(rule: unknown): unknown {
 	if (rule === null || typeof rule !== 'object') return rule;
 	const out: Record<string, unknown> = {};
 	for (const [key, value] of Object.entries(rule)) {
-		if (key === 'annotations' || key === 'metadata' || key === 'id') continue;
+		if (key === 'annotations' || key === 'id') continue;
 		out[key] = stripRuleAnnotations(value);
 	}
 	return out;

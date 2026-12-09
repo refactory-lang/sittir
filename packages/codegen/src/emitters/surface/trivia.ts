@@ -110,7 +110,7 @@ export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibli
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledPolymorph)) return [];
 	return nodeStorage.arms.flatMap((ref) => {
-		if (ref.type !== SYMBOL || ref.annotations?.default === true) return [];
+		if (ref.type !== SYMBOL || nodeStorage.defaultArms.has(ref)) return [];
 		const arm = nodeMap.nodes.get(ref.name);
 		const builderPath = arm === undefined ? undefined : surfaceOf(arm).builderPath;
 		if (arm === undefined || builderPath === undefined) throw emitShapeFailure({ code: 'trivia-arm-without-builder', message: `trivia: '${node.kind}' arm '${ref.name}' has no builder` });

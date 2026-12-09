@@ -6,7 +6,7 @@
 		"block_comment": {"definedBy":"override","childKind":{"block_comment_doc_outer":"doc_outer","block_comment_doc_inner":"doc_inner","block_comment_regular":"regular"}},
 		"expression_statement": {"definedBy":"override","childKind":{"expression_statement_with_semi":"with_semi"}},
 		"line_comment": {"definedBy":"override","childKind":{"line_comment_extra_slashes":"extra_slashes","line_comment_doc_outer":"doc_outer","line_comment_doc_inner":"doc_inner","line_comment_regular":"regular"}},
-		"non_special_token": {"definedBy":"override","childKind":{"_literal":"literal","identifier":"identifier","mutable_specifier":"mutable_specifier","self":"self","super":"super","crate":"crate","primitive_type":"primitive_type","token_tree_punctuation":"tree_punctuation","_token_keywords":"keywords"}},
+		"non_special_token": {"definedBy":"enrich","childKind":{"_literal":"literal","identifier":"identifier","mutable_specifier":"mutable_specifier","self":"self","super":"super","crate":"crate","primitive_type":"primitive_type","token_tree_punctuation":"tree_punctuation","_token_keywords":"keywords"}},
 		"visibility_modifier": {"definedBy":"override","childKind":{"crate_visibility_modifier":"crate","visibility_modifier_pub":"pub"}},
 		"visibility_modifier_pub": {"definedBy":"override","childKind":{"visibility_modifier_pub_scope":"scope"}},
 		"visibility_modifier_pub_scope": {"definedBy":"override","childKind":{"self_module":"self","super":"super","crate":"crate","visibility_modifier_pub_scope_in_path":"in_path"}}

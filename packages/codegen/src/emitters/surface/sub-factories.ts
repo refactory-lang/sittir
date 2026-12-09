@@ -82,10 +82,11 @@ function textStorageOf(value: NodeOrTerminal, nodeMap: NodeMap): TextValueStorag
 	return storage !== undefined && isTextStorage(storage) ? storage : undefined;
 }
 
-type LabelledValue = NodeOrTerminal & { readonly variant: string };
+type LabelledValue = NodeOrTerminal & { readonly variant: string; readonly variantOf?: string };
 
-function isLabelled(value: NodeOrTerminal): value is LabelledValue {
-	return value.variant !== undefined && !isBlankVariantName(value.variant);
+function labelledOf(value: NodeOrTerminal): LabelledValue | undefined {
+	const { variant, variantOf } = value;
+	return variant === undefined || isBlankVariantName(variant) ? undefined : { ...value, variant, ...(variantOf === undefined ? {} : { variantOf }) };
 }
 
 function kindOfValue(value: NodeOrTerminal): string | undefined {
@@ -110,13 +111,17 @@ function armValuesOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly Lab
 		const child = isNodeRef(value) ? nodeMap.nodes.get(sourceKindOfRef(value)) : undefined;
 		const childStorage = storageNodeOf(child);
 		const variants = childStorage instanceof AssembledSupertype ? childStorage.variantSubtypes : undefined;
-		const mounts = isLabelled(value) ? !isInlinedMember(value, nodeMap) && seatsInlinedLabel(slot, value, nodeMap) : variants !== undefined && slot.isUnnamed;
+		const labelled = labelledOf(value);
+		const mounts = labelled !== undefined ? !isInlinedMember(labelled, nodeMap) && seatsInlinedLabel(slot, labelled, nodeMap) : variants !== undefined && slot.isUnnamed;
 		if (!mounts) continue;
 		if (variants === undefined) {
-			if (isLabelled(value)) out.push(value);
+			if (labelled !== undefined) out.push(labelled);
 			continue;
 		}
-		for (const ref of variants) if (isLabelled(ref)) out.push({ ...ref, multiplicity: value.multiplicity });
+		for (const ref of variants) {
+			const arm = labelledOf(ref);
+			if (arm !== undefined) out.push({ ...arm, multiplicity: value.multiplicity });
+		}
 	}
 	return out;
 }

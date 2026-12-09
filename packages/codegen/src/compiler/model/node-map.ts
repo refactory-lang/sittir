@@ -1,4 +1,4 @@
-import type { VariantChild } from '../variant-structural.ts';
+import type { VariantChild } from './variant-children.ts';
 import type { ExternalRole } from '../../types/ir.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type {
@@ -27,14 +27,14 @@ import {
 } from '../../types/rule.ts';
 import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runtime-shapes.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
-import type { RuleMetadata } from '../../types/rule-metadata-brand.ts';
-import { GLOBAL_WORDSET, reservedWordsetsOf } from '../../dsl/rule-metadata.ts';
+import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
+import { readBag } from '../../dsl/annotations.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
@@ -213,7 +213,15 @@ export function textStoragesOf(storage: ValueStorage): readonly TextValueStorage
 	return [];
 }
 
-export interface NodeRef<T extends AssembledNode = AssembledNode> {
+export interface ArmFacts {
+	readonly variant?: string;
+	readonly variantOf?: string;
+	readonly definedBy?: LabelProvenance;
+	readonly default?: true;
+	readonly flattened?: true;
+}
+
+export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFacts {
 	readonly node?: T | UnresolvedRef;
 	readonly storageKindId?: number;
 	storage?: ValueStorage;
@@ -229,11 +237,6 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> {
 	readonly parseKind?: UnresolvedRef;
 	readonly parseKindId?: number;
 	readonly parseName?: string;
-	readonly variant?: string;
-	readonly variantOf?: string;
-	readonly definedBy?: LabelProvenance;
-	readonly default?: true;
-	readonly flattened?: true;
 	readonly multiplicity: Multiplicity;
 	readonly separator?: string;
 	readonly separatorKindId?: number;
@@ -746,12 +749,26 @@ function findKindEntryById(lookup: {
 	return lookup.entries.find((entry) => entry.id === lookup.id);
 }
 
-export interface ArmFacts {
-	readonly variant?: string;
-	readonly variantOf?: string;
-	readonly definedBy?: LabelProvenance;
-	readonly default?: true;
-	readonly flattened?: true;
+const OWNER_RENAMES = new WeakMap<object, ReadonlyMap<string, string>>();
+
+export interface OwnerRenamesCtx {
+	readonly renamedTo: ReadonlyMap<string, string>;
+}
+
+export function registerOwnerRenames(rules: object, ctx: OwnerRenamesCtx): void {
+	if (ctx.renamedTo.size > 0) OWNER_RENAMES.set(rules, ctx.renamedTo);
+	else OWNER_RENAMES.delete(rules);
+}
+
+const SUPERTYPE_KINDS = new WeakMap<object, ReadonlySet<string>>();
+
+function supertypeKindsOf(rules: NonNullable<DeriveCtx['simplifiedRules']> | undefined): ReadonlySet<string> {
+	if (rules === undefined) return new Set();
+	const known = SUPERTYPE_KINDS.get(rules);
+	if (known !== undefined) return known;
+	const kinds = new Set(Object.entries(rules).filter(([, rule]) => rule.type === SUPERTYPE).map(([kind]) => kind));
+	SUPERTYPE_KINDS.set(rules, kinds);
+	return kinds;
 }
 
 function literalArmDisplayOf(resolvedKind: string, ctx: DeriveCtx): string {
@@ -761,26 +778,23 @@ function literalArmDisplayOf(resolvedKind: string, ctx: DeriveCtx): string {
 		: undisplayedKindAddress(resolvedKind);
 }
 
-export function armFactsOf(
+export function armOf(
 	arm: { readonly annotations?: RuleAnnotations; readonly resolvedKind?: string },
 	ctx: DeriveCtx
 ): ArmFacts {
-	const { annotations, resolvedKind } = arm;
-	if (annotations === undefined) return {};
+	const bag = arm.annotations === undefined ? undefined : readBag(arm.annotations);
+	if (bag === undefined) return {};
+	const renames = ctx.simplifiedRules === undefined ? undefined : OWNER_RENAMES.get(ctx.simplifiedRules);
+	const variantOf = bag.variantOf === undefined ? undefined : (renames?.get(bag.variantOf) ?? bag.variantOf);
 	const literalName =
-		annotations.variantOf === undefined || resolvedKind === undefined
+		variantOf === undefined || arm.resolvedKind === undefined
 			? undefined
-			: armNameOf(
-					annotations.variantOf,
-					literalArmDisplayOf(resolvedKind, ctx),
-					ctx.simplifiedRules?.[annotations.variantOf]?.type === SUPERTYPE
-				);
-	const variant = annotations.variant ?? literalName;
+			: armNameOf(variantOf, literalArmDisplayOf(arm.resolvedKind, ctx), supertypeKindsOf(ctx.simplifiedRules).has(variantOf));
+	const variant = bag.variant ?? literalName;
 	return {
-		...(variant === undefined ? {} : { variant, variantOf: annotations.variantOf }),
-		...(variant === undefined || annotations.definedBy === undefined ? {} : { definedBy: annotations.definedBy }),
-		...(annotations.default === true ? { default: true as const } : {}),
-		...(annotations.flattened === true ? { flattened: true as const } : {})
+		...(variant === undefined ? {} : { variant, variantOf, definedBy: bag.definedBy ?? ('override' as const) }),
+		...(bag.default === true ? { default: true as const } : {}),
+		...(bag.flattened === true ? { flattened: true as const } : {})
 	};
 }
 
@@ -813,7 +827,7 @@ export function deriveValuesForRule(
 	const inner: DeriveCtx = rule.tokenized === true && ctx.lexical !== true ? { ...ctx, lexical: true } : ctx;
 	switch (rule.type) {
 		case SYMBOL: {
-			const armFacts = armFactsOf(
+			const armFacts = armOf(
 				{ annotations: rule.annotations, resolvedKind: rule.literal === undefined ? undefined : rule.name },
 				ctx
 			);
@@ -825,7 +839,7 @@ export function deriveValuesForRule(
 							storageKindId: rule.kindId ?? rule.aliasedToId,
 							parseKind: { kind: 'unresolved-ref', name: rule.aliasedTo },
 							parseKindId: rule.aliasedToId,
-							...armFactsOf({ annotations: rule.annotations, resolvedKind: rule.aliasedTo }, ctx),
+							...armOf({ annotations: rule.annotations, resolvedKind: rule.aliasedTo }, ctx),
 							multiplicity
 						}
 					];
@@ -891,7 +905,7 @@ export function deriveValuesForRule(
 		case SUPERTYPE:
 			return rule.subtypes.map((subRef) => {
 				const name = subRef.name;
-				const armFacts = armFactsOf(subRef, ctx);
+				const armFacts = armOf(subRef, ctx);
 				const display = aliasEnvelopeValueOf(subRef, ctx, multiplicity);
 				if (display !== undefined) return { ...display, ...armFacts };
 				if (subRef.kindId !== undefined) {
@@ -917,7 +931,7 @@ export function deriveValuesForRule(
 		case STRING:
 		case PATTERN: {
 			if (rule.type === PATTERN && rule.fieldName !== undefined) {
-				return [{ pattern: rule.value, ...armFactsOf(rule, ctx), multiplicity }];
+				return [{ pattern: rule.value, ...armOf(rule, ctx), multiplicity }];
 			}
 			if (rule.resolvedKindId !== undefined) {
 				const entry = findKindEntryById({ entries: ctx.kindEntries, id: rule.resolvedKindId });
@@ -930,7 +944,7 @@ export function deriveValuesForRule(
 						resolvedKindId: rule.resolvedKindId,
 						parseKind: rk !== undefined ? { kind: 'unresolved-ref', name: rk } : undefined,
 						parseKindId: entry?.parseId ?? rule.resolvedKindId,
-						...armFactsOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
+						...armOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
 						multiplicity
 					}
 				];
@@ -945,7 +959,7 @@ export function deriveValuesForRule(
 					resolvedKindId: entry?.id,
 					parseKind: rk !== undefined ? { kind: 'unresolved-ref', name: rk } : undefined,
 					parseKindId: entry?.parseId ?? entry?.id,
-					...armFactsOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
+					...armOf({ annotations: rule.annotations, resolvedKind: rk }, ctx),
 					multiplicity
 				}
 			];
@@ -967,7 +981,7 @@ export function deriveValuesForRule(
 						resolvedKindId: entry?.id,
 						parseKind: rk !== undefined ? { kind: 'unresolved-ref' as const, name: rk } : undefined,
 						parseKindId: entry?.parseId ?? entry?.id,
-						...armFactsOf({ annotations: m.annotations, resolvedKind: rk }, ctx),
+						...armOf({ annotations: m.annotations, resolvedKind: rk }, ctx),
 						multiplicity
 					};
 				});
@@ -1160,6 +1174,10 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 	};
 }
 
+function tokenFormOf(annotations: RuleAnnotations | undefined): boolean {
+	return readBag(annotations)?.tokenForm === true;
+}
+
 export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	static [Symbol.hasInstance]<V>(value: unknown extends V ? V : [Extract<V, { readonly modelType: 'alias' }>] extends [never] ? V : never): boolean {
 		return Function.prototype[Symbol.hasInstance].call(this, value);
@@ -1216,10 +1234,6 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 
 	protected readonly rule: R;
 
-	get ruleMetadata(): RuleMetadata | undefined {
-		return this.rule.metadata;
-	}
-
 	get diagnosticRule(): R {
 		return this.rule;
 	}
@@ -1239,6 +1253,8 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	get annotations(): RuleAnnotations | undefined {
 		return this.rule.annotations;
 	}
+
+	readonly tokenForm: boolean;
 
 	constructor(
 		kind: string,
@@ -1267,6 +1283,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			factoryName: this.factoryName,
 			irKey: this.irKey
 		} = kindIdentityOf(kind, { ...opts, annotations: rule.annotations }));
+		this.tokenForm = tokenFormOf(rule.annotations);
 	}
 
 	get surfaceHidden(): boolean {
@@ -1308,7 +1325,7 @@ export interface AssembledNonterminalInit {
 	readonly leadingDelimiter?: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly metadata?: OpaqueFacts;
-	readonly ruleMetadata?: RuleMetadata;
+	readonly reservedWordsets?: readonly string[];
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1347,7 +1364,7 @@ export class AssembledNonterminal {
 	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly metadata: OpaqueFacts;
-	readonly ruleMetadata?: RuleMetadata;
+	readonly declaredWordsets?: readonly string[];
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1378,7 +1395,7 @@ export class AssembledNonterminal {
 		return this.fieldName === undefined;
 	}
 	get reservedWordsets(): readonly string[] {
-		return reservedWordsetsOf(this.ruleMetadata) ?? [GLOBAL_WORDSET];
+		return this.declaredWordsets ?? [GLOBAL_WORDSET];
 	}
 	get arity(): 'one' | 'many' {
 		return isMultiple(this) ? 'many' : 'one';
@@ -1397,7 +1414,7 @@ export class AssembledNonterminal {
 		this.leadingDelimiter = init.leadingDelimiter ?? (init.hasLeadingDelimiter ? 'mandatory' : 'none');
 		this.sourceRuleIds = init.sourceRuleIds;
 		this.metadata = init.metadata ?? opaqueFacts({});
-		this.ruleMetadata = init.ruleMetadata;
+		this.declaredWordsets = init.reservedWordsets;
 		this.coOptional = init.coOptional;
 		this.arms = init.arms;
 		this.storageInfo = init.storageInfo;
@@ -1414,7 +1431,7 @@ export class AssembledNonterminal {
 			leadingDelimiter: this.leadingDelimiter,
 			sourceRuleIds: this.sourceRuleIds,
 			metadata: this.metadata,
-			ruleMetadata: this.ruleMetadata,
+			reservedWordsets: this.declaredWordsets,
 			coOptional: this.coOptional,
 			arms: this.arms,
 			storageInfo: this.storageInfo,
@@ -1437,14 +1454,6 @@ export function concreteKindsOf(kind: string, ctx: NodesCtx): string[] {
 		return [...concrete];
 	};
 	return walk(kind);
-}
-
-export function defaultConcreteKindOf(kind: string, ctx: NodesCtx): string | undefined {
-	const node = ctx.nodes.get(kind);
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AssembledSupertype)) return kind;
-	const chosen = nodeStorage.defaultVariantSubtype;
-	return chosen === undefined ? undefined : defaultConcreteKindOf(storageKindOfRef(chosen.node), ctx);
 }
 
 export function kindsOf(slot: AssembledNonterminal): readonly string[] {
@@ -2271,6 +2280,13 @@ export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph
 		const body = this.simplifiedRule;
 		return body.type === CHOICE ? body.members : [];
 	}
+
+	#defaultArms: ReadonlySet<SimplifiedRule> | undefined;
+
+	get defaultArms(): ReadonlySet<SimplifiedRule> {
+		this.#defaultArms ??= new Set(this.arms.filter((arm) => readBag(arm.annotations)?.default === true));
+		return this.#defaultArms;
+	}
 }
 
 export class AssembledSupertypeEnvelope extends AssembledEnvelope<RenderRule, 'supertypeEnvelope'> {
@@ -2630,7 +2646,7 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		return true;
 	}
 	readonly #subtypes: readonly NodeOrTerminal[];
-	readonly #variantOwner: string;
+	readonly variantOwner: string;
 	transitiveParseKinds?: readonly NodeOrTerminal[];
 	optionDefaultArm?: string;
 
@@ -2641,7 +2657,7 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		opts: KindFacts
 	) {
 		super(kind, rule, { ...opts, hidden: true, rowless: 'supertype' });
-		this.#variantOwner = copyBaseOf(opts.provenance?.splitFrom)(kind);
+		this.variantOwner = copyBaseOf(opts.provenance?.splitFrom)(kind);
 		this.#subtypes = subtypes.map(
 			({ name, storageKindId, ...armFacts }): NodeOrTerminal => ({
 				node: { kind: 'unresolved-ref', name },
@@ -2656,19 +2672,9 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		return this.#subtypes;
 	}
 
-	get declared(): boolean {
-		return this.rule.type === SUPERTYPE && this.rule.declared === true;
-	}
-
-	get subtypeNames(): readonly string[] {
-		return this.#subtypes.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
-	}
-
 	get variantSubtypes(): readonly NodeBackedRef[] | undefined {
 		const refs = this.#subtypes.filter(isNodeRef);
-		return refs.length >= 2 && refs.every((ref) => ref.variantOf === this.#variantOwner && ref.variant !== undefined)
-			? refs
-			: undefined;
+		return refs.length >= 2 && refs.every((ref) => ref.variantOf === this.variantOwner && ref.variant !== undefined) ? refs : undefined;
 	}
 
 	get defaultVariantSubtype(): NodeBackedRef | undefined {
@@ -2677,6 +2683,14 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 
 	get optionDefaultSubtype(): NodeBackedRef | undefined {
 		return this.optionDefaultArm === undefined ? undefined : this.variantSubtypes?.find((ref) => ref.variant === this.optionDefaultArm);
+	}
+
+	get declared(): boolean {
+		return this.rule.type === SUPERTYPE && this.rule.declared === true;
+	}
+
+	get subtypeNames(): readonly string[] {
+		return this.#subtypes.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
 	}
 
 	get subtypeParseNames(): Readonly<Record<string, string>> | undefined {
@@ -2830,6 +2844,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	factoryName: string | undefined;
 	irKey: string;
 	readonly annotations: RuleAnnotations | undefined;
+	readonly tokenForm: boolean;
 	typeKey: string | undefined = undefined;
 	readonly metadata: OpaqueFacts = opaqueFacts({});
 	userFacing: boolean = true;
@@ -2844,6 +2859,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 
 	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
 		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, annotations: this.annotations } = identity);
+		this.tokenForm = tokenFormOf(this.annotations);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
 	}

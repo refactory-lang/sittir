@@ -1819,36 +1819,12 @@ rebuild goes through here.
 /** The arms of a choice (`members`); `[]` otherwise. */
 ```
 
-### `packages/codegen/src/dsl/rule-metadata.ts::makeRuleMetadata`
-
-```text
-/** Construct opaque rule metadata from the real shape — the single write seam. */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::readRuleMetadata`
-
-```text
-/**
- * Read opaque rule metadata back as the real shape. Sanctioned callers only
- * (see module header) — never call from compiler logic or an emitter's
- * branching path.
- *
- * Accepts `unknown` (not just `RuleMetadata`) as input: hand-constructed test
- * fixtures and some dsl-layer boundary shapes (`FieldLike`/`RuntimeRule`,
- * types/runtime-shapes.ts) carry `metadata` typed loosely — the read seam
- * itself is still the single sanctioned place the real shape is exposed, so
- * widening the input type here doesn't loosen the opacity contract on
- * `RuleBase.metadata` (which stays `RuleMetadata`, unreadable without this
- * function regardless of caller layer).
- */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::normalizeEnumMembers`
+### `packages/codegen/src/dsl/rule-patterns.ts::normalizeEnumMembers`
 
 Normalizes a closed literal set to its canonical rule shape. A single literal
 collapses to that StringRule, so downstream phases classify it as the
 corresponding keyword or token instead of carrying a degenerate enum; two or
-more members stay a ChoiceRule (enum-shaped). No metadata is attached.
+more members stay a ChoiceRule (enum-shaped). No annotations are attached.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::combineMultiplicity`
 
@@ -2377,34 +2353,6 @@ The runtime's `token`, with `immediate`, typed for authoring (`AuthoringToken`);
  */
 ```
 
-### `packages/codegen/src/dsl/rule-metadata.ts::RuleMetadataShape`
-
-The facts the opaque metadata bag carries, one key per fact because their
-value sets differ: `fieldSource`, `symbolSource` and `aliasSource` record how
-a FIELD, a SYMBOL reference or an ALIAS arose. Every key is read only in the
-DSL phase (enrich, transform); no compiler or model phase branches on
-metadata.
-
-### `packages/codegen/src/dsl/rule-metadata.ts::fieldSource`
-
-```text
-/** Who placed a FIELD: the grammar, an override patch, or enrich. */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::symbolSource`
-
-```text
-/** How a SYMBOL reference arose: the grammar, link, or an enrich group-lift (the fact transform-path's descent keys on). */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::aliasSource`
-
-Stamped `'visible-group'` by enrich's `makeVisibleGroupAlias` on the
-content alias it mints for a promoted hidden rule. The only reader is
-`dsl/transform/transform-path.ts`'s `isEnrichContentAlias`, which keys on
-this field alone to decide whether path-descent should travel transparently
-through the alias.
-
 ### `packages/codegen/src/dsl/builders.ts::RuleBuilder`
 
 ```text
@@ -2458,7 +2406,7 @@ The underscore-less address of a kind: strips every leading underscore,
 unconditionally — the one way this module removes a hidden prefix.
 `display-name.ts`'s `displayOfParserName` applies it only
 to a hidden-prefixed parser name; `automatic-variants.ts`'s `armDisplayOf`
-and `node-map.ts`'s `armFactsOf` apply it directly to a SYMBOL's own name or
+and `node-map.ts`'s `armOf` apply it directly to a SYMBOL's own name or
 a literal arm's resolved kind to get the name an arm label is built from.
 
 ### `packages/codegen/src/dsl/arm-names.ts::prefixNamedSuffix`
@@ -2518,7 +2466,7 @@ The one arm-naming rule: a supertype owner names its members by
 own tokens or trailing category word); any other owner by
 `prefixNamedSuffix(owner, display) ?? display` (the owner-prefix suffix, or
 the bare display when the display isn't so prefixed). `automatic-variants.ts`'s
-`labelOf` and `node-map.ts`'s `armFactsOf` both route through this one
+`labelOf` and `node-map.ts`'s `armOf` both route through this one
 function so an arm's enrich-stamped name and its structurally-derived name
 can never diverge.
 
@@ -2734,6 +2682,10 @@ authored label that spells the automatic name is never taken for automatic
 and survives a later strip. `relabelledArm`'s authored branch and
 `transform/transform.ts`'s `withVariantAnnotation` (every `variant()`) go
 through it.
+
+### `packages/codegen/src/dsl/automatic-variants.ts::wordLabelled`
+
+The one word arm a choice keeps, carrying the label of its duplicates: the label that names the word when any duplicate holds it, else the first labelled arm in grammar order, else its own. A winning label replaces the kept arm's label and default, whichever order the duplicates come in. Link calls it and reads nothing.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::relabelledArm`
 
@@ -3232,47 +3184,6 @@ only coerce their inputs before delegating here.
 ### `packages/codegen/src/dsl/builders.ts::attributeChoice`
 
 `attributeBuilder.choice`. A choice with no blank member (`rule-patterns.ts::isBlank`) is built as it is, nonterminal. A blank arm makes the choice optional over its other arms (`rule-patterns.ts::withoutBlankMembers`): one arm is that arm made optional, several are their choice made optional, and none is blank (the empty choice). It goes through `buildOptional`, not the empty-match fold of `attributeBuilder.optional`, so `choice(',', blank())` keeps its `','` as `optional(',')` does in the render rules `flatten` builds through it. Every compile-side choice is built here (`compiler/flatten.ts::construct`, `compiler/simplify.ts::simplifyChoiceRule`), so a blank made after the compile boundary (an `eof()` that normalize lowers, a sequence that emptied) folds as the boundary folds an authored one (`compiler/canonical-rules.ts::canonicalChoiceRule`).
-
-### `packages/codegen/src/dsl/rule-metadata.ts::module`
-
-```text
-/**
- * dsl/rule-metadata.ts — the REAL shape behind `RuleBase.metadata`'s opaque
- * `RuleMetadata` brand (types/rule-metadata-brand.ts), plus its construct/read
- * accessors.
- *
- * Mirrors the two-seam split already established by
- * `compiler/opaque-facts.ts` for slot-level facts: WRITING is unrestricted
- * (`makeRuleMetadata` — any phase may record a provenance fact; recording is
- * not the same as branching on it), READING the real shape back
- * (`readRuleMetadata`, `RuleMetadataShape`) is restricted to:
- *   - `dsl/enrich.ts`
- *   - `dsl/wire/*.ts` (including wire's transform machinery, e.g.
- *     `dsl/transform/transform-path.ts`'s `symbolSource`/`aliasSource`
- *     descent keying)
- *   - diagnostics-emission code (e.g. `packages/tools/src/validate/*`,
- *     node-model serialization in `emitters/node-model.ts`)
- *
- * Everything else — compiler phases (`compiler/*.ts`) and emitters that drive
- * codegen DECISIONS (as opposed to serializing a diagnostic dump) — must treat
- * `RuleMetadata` as opaque: construct-and-forget or blind-carry only, never
- * call `readRuleMetadata` to branch. This is enforced by
- * `dsl/__tests__/rule-metadata-layering.test.ts` (see that file's header for
- * the mechanism).
- *
- * The compiler must neither read a provenance tag NOR reconstruct
- * authorship STRUCTURALLY. A fact a later phase decides on travels as
- * return-value dataflow or a carried record (e.g. `compiler/link.ts`'s
- * `classifyHiddenRule` / `classifyHiddenChoiceRule`, and the
- * automatic-variant record link's `definedByOf` reads), never as a tag a
- * later phase re-reads.
- *
- * Layering: `types/rule-metadata-brand.ts` (which `types/` CAN own, since it
- * has no dsl-facing dependency) declares the opaque brand type `RuleMetadata`.
- * This module imports that brand and casts through it internally — the only
- * place in the codebase allowed to do so.
- */
-```
 
 ### `packages/codegen/src/dsl/authoring-globals.d.ts::module`
 
@@ -9249,18 +9160,6 @@ Whether every site of the named field, reached through the owner's transparent h
 
 Gives each rule id a new owner.
 
-### `packages/codegen/src/dsl/rule-metadata.ts::Placement`
-
-The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`, as `verbs/narrow.ts::entryLabelOf` writes it) and the outermost supertype. It is stored in the node's metadata (`RuleMetadataShape::placement`), so it travels with the node through renames, later passes and later layers, or goes with it, and it reaches `grammar.json`.
-
-### `packages/codegen/src/dsl/rule-metadata.ts::withPlacement`
-
-The node's metadata with its `Placement` set, keeping every other key.
-
-### `packages/codegen/src/dsl/rule-metadata.ts::placementOf`
-
-The node's `Placement`, or `undefined` when no narrow placed it.
-
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 
 The field a rule reaches through another rule.
@@ -9339,3 +9238,62 @@ Predicts the parser's public symbol map (public id → its raw ids) from the gra
 ### `packages/codegen/src/dsl/symbol-table.ts::orderKindEntries`
 
 Sorts kind entries in place by id, then by kind in ordinal order, the order every reader of the kind table sees.
+
+### `packages/codegen/src/dsl/annotations.ts::readAnnotations`
+
+The rule's annotation bag, or `undefined` when it has none. The one read of the bag for every phase that may branch on a fact the DSL layer recorded.
+
+### `packages/codegen/src/dsl/annotations.ts::mergeAnnotations`
+
+The annotation bag of `a` with the keys of `b` laid over it, an opaque bag out. A label (`variant`, `variantOf`, `definedBy`) comes whole from the side that supplies one, so an authored label never keeps the provenance of the label it replaces. The one write that combines two bags.
+
+### `packages/codegen/src/dsl/annotations.ts::withoutSourceKeys`
+
+The bag with the provenance keys (`fieldSource`, `symbolSource`, `aliasSource`, `placement`) removed, keeping every other key; `undefined` when nothing else remains.
+
+### `packages/codegen/src/dsl/annotations.ts::annotationsWithoutSources`
+
+The bag itself when it holds any key besides the provenance keys, else `undefined`.
+
+### `packages/codegen/src/dsl/annotations.ts::mergeOwnAnnotations`
+
+`base` with the facts `from` carries laid over it, without `from`'s provenance keys. Used where a bag is carried onto a different node and the source node's provenance must not follow.
+
+### `packages/codegen/src/dsl/annotations.ts::aliasedAnnotations`
+
+The annotations a collapsed alias gives its content: the alias's own when it holds any besides provenance, else the content's.
+### `packages/codegen/src/dsl/annotations.ts::withOwnAnnotations`
+
+A rule carrying `annotations` merged over its own bag, with every other field kept.
+
+### `packages/codegen/src/dsl/annotations.ts::placementOf`
+
+The node's `Placement`, or `undefined` when no narrow placed it.
+
+### `packages/codegen/src/dsl/annotations.ts::isVisibleGroupAlias`
+
+Whether an alias is the content alias enrich minted for a promoted hidden rule (its `aliasSource` is `'visible-group'`).
+
+### `packages/codegen/src/dsl/annotations.ts::isGroupLiftReference`
+
+Whether a symbol reference is one enrich lifted out of a group (its `symbolSource` is the group-lift stamp).
+
+### `packages/codegen/src/dsl/annotations.ts::groupLiftNames`
+
+The names of the symbols enrich lifted out of groups under a rule, read from the references stamped as group-lift.
+
+### `packages/codegen/src/dsl/annotations.ts::RuleAnnotationsShape`
+
+The facts the opaque rule bag holds, one key per fact: how a field, a symbol reference or an alias arose, where a narrow placed a node, a variant's label and owner, which step made the label, the default arm, the flattened parent, the token form, the empty-choice records and whether a group is hoisted. Only the DSL, diagnostics, assembly and the emitters read it.
+
+### `packages/codegen/src/dsl/annotations.ts::makeAnnotations`
+
+The bag for a shape. Writing is unrestricted: any pass may record a fact; reading is not.
+
+### `packages/codegen/src/dsl/annotations.ts::readBag`
+
+The shape a bag holds, for a reader that already has the bag and not the rule.
+
+### `packages/codegen/src/dsl/annotations.ts::withoutDefinedBy`
+
+The rule without the provenance of its label, on the rule or on an alias's content. An authored label replaces an automatic one with it.
