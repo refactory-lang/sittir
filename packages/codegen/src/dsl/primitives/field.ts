@@ -4,7 +4,6 @@ import { wireMintKeyword } from '../wire/wire.ts';
 import { isStringType } from '../../types/runtime-shapes.ts';
 import { optionalContentOf, withOptionalContent } from '../rule-patterns.ts';
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
-import { makeRuleMetadata } from '../rule-metadata.ts';
 
 export function maybeKeywordSymbol(fieldName: string, content: unknown): unknown {
 	const c = content as { type?: string; value?: string };
@@ -67,13 +66,13 @@ function buildTwoArgFieldResult(native: (n: string, c: Input) => unknown, name: 
 	const initial = native(name, content) as FieldLike & { content?: unknown };
 	const inner = initial.content;
 	const symbolized = maybeKeywordSymbol(name, inner);
-	const metadata = makeRuleMetadata({ fieldSource: 'override' });
+	const annotations = { fieldSource: 'override' as const };
 	if (symbolized !== inner) {
 		const reconstructed = native(name, symbolized as Input) as FieldLike;
 		return {
 			...reconstructed,
-			metadata
+			annotations
 		};
 	}
-	return { ...initial, metadata };
+	return { ...initial, annotations };
 }

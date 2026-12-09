@@ -1,0 +1,13 @@
+/**
+ * Type-level pins: the map entries these reads fixed fit the vocabulary's contract.
+ *
+ * Compile-time only: `pnpm --filter @sittir/go type-check`.
+ */
+
+import type * as V from '@sittir/types/vocabulary';
+import type { GoMap } from '../src/portable/map.ts';
+
+type MisfitAt<K extends string> = Extract<V.Fits<GoMap>, { readonly fitsNoDefault: K }>;
+
+export const aRawStringPathFitsAWildcardImport: [MisfitAt<'clause.import.wildcard.path'>] extends [never] ? true : false = true;
+export const aGenericTypeInstantiatesATypeName: [MisfitAt<'type.generic.type'>] extends [never] ? true : false = true;

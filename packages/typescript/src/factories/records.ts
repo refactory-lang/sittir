@@ -1556,49 +1556,31 @@ function withLexicalDeclaration(node: object, setter: string, args: readonly unk
 	throw new Error(`lexical_declaration has no $with.${setter}`);
 }
 
-export function buildUsingDeclaration<
-	VariableDeclaratorsSlot extends OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>['variableDeclarators']
->(
-	config: RefusingConfig<
-		| (OmitEach<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
-		{ variableDeclarators: VariableDeclaratorsSlot }
-	>,
+export function buildUsingDeclaration<DeclaratorsSlot extends T.UsingDeclaration.Config['declarators']>(
+	config: RefusingConfig<T.UsingDeclaration.Config, { declarators: DeclaratorsSlot }>,
 	options?: T.UsingDeclaration.Options
 ): T.UsingDeclaration.Bound;
 export function buildUsingDeclaration(
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
+	config: T.UsingDeclaration.Config,
 	options?: T.UsingDeclaration.Options
 ): T.UsingDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.UsingDeclaration['_kind']>>(_pinned.kind);
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _async = strictBooleanStorage(config.async);
+	const _declarators = listStorage<NonNullable<T.UsingDeclaration['_declarators']>>(config.declarators);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
+		admitChildren(handle, 'using_declaration', { async: _async, declarators: _declarators, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UsingDeclaration as const, { _kind, _variable_declarator, _automatic_semicolon });
+	handle?.verifyStored?.(TSKindId.UsingDeclaration as const, { _async, _declarators, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UsingDeclaration as const);
-		storeCell(arena, record, 2, _kind);
-		storeList(arena, record, 3, _variable_declarator);
-		storeCell(arena, record, 4, _automatic_semicolon);
+		if (_async) storeFlag(record.data, record.base + 2, 1);
+		storeList(arena, record, 3, _declarators);
+		storeCell(arena, record, 4, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.UsingDeclaration.Bound;
 	});
@@ -1606,38 +1588,26 @@ export function buildUsingDeclaration(
 
 function buildUsingDeclaration$patch(
 	source: object,
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
+	config: T.UsingDeclaration.Config,
 	options?: T.UsingDeclaration.Options
 ): T.UsingDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.UsingDeclaration['_kind']>>(_pinned.kind);
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _async = strictBooleanStorage(config.async);
+	const _declarators = listStorage<NonNullable<T.UsingDeclaration['_declarators']>>(config.declarators);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
+		admitChildren(handle, 'using_declaration', { async: _async, declarators: _declarators, terminator: _terminator });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UsingDeclaration as const, { _kind, _variable_declarator, _automatic_semicolon });
+	handle?.verifyStored?.(TSKindId.UsingDeclaration as const, { _async, _declarators, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UsingDeclaration as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'kind', _kind));
-		patchList(arena, record, 3, 3, _variable_declarator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'automaticSemicolon', _automatic_semicolon));
+		patchFlag(record, 2, 1, _async);
+		patchList(arena, record, 3, 3, _declarators);
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.UsingDeclaration.Bound;
 	});
@@ -1645,54 +1615,65 @@ function buildUsingDeclaration$patch(
 function buildUsingDeclaration$set(
 	source: object,
 	...[slot, input]:
-		| ['variableDeclarators', Partial<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>>]
-		| ['automaticSemicolon', T.UsingDeclaration.Options]
+		| ['async', Partial<T.UsingDeclaration.Config>]
+		| ['declarators', Partial<T.UsingDeclaration.Config>]
+		| ['terminator', T.UsingDeclaration.Options]
 ): T.UsingDeclaration.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'variableDeclarators':
+			case 'async':
+			case 'declarators':
 				return buildUsingDeclaration$patch(
 					source,
-					{ ...(inputs.config as OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>), ...input },
+					{ ...(inputs.config as T.UsingDeclaration.Config), ...input },
 					inputs.options as T.UsingDeclaration.Options
 				);
-			case 'automaticSemicolon':
-				return buildUsingDeclaration$patch(
-					source,
-					inputs.config as OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
-					{ ...(inputs.options as T.UsingDeclaration.Options), ...input }
-				);
+			case 'terminator':
+				return buildUsingDeclaration$patch(source, inputs.config as T.UsingDeclaration.Config, {
+					...(inputs.options as T.UsingDeclaration.Options),
+					...input
+				});
 		}
 	}
 	switch (slot) {
-		case 'variableDeclarators': {
+		case 'async': {
 			const config = input;
-			const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-				config.variableDeclarators
-			);
+			const _async = strictBooleanStorage(config.async);
+			return setSlot(
+				source,
+				TSKindId.UsingDeclaration as const,
+				'using_declaration',
+				0,
+				'async',
+				_async
+			) as unknown as T.UsingDeclaration.Bound;
+		}
+		case 'declarators': {
+			const config = input;
+			const _declarators = listStorage<NonNullable<T.UsingDeclaration['_declarators']>>(config.declarators);
 			return setSlot(
 				source,
 				TSKindId.UsingDeclaration as const,
 				'using_declaration',
 				1,
-				'variableDeclarators',
-				_variable_declarator
+				'declarators',
+				_declarators
 			) as unknown as T.UsingDeclaration.Bound;
 		}
-		case 'automaticSemicolon': {
+		case 'terminator': {
 			const options = input;
-			const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-				options?.automaticSemicolon,
-				[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-			);
+			const _terminator = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_terminator']>>(options?.terminator, [
+				['\n', TSKindId.AutomaticSemicolon] as const,
+				[';', TSKindId.Semi] as const
+			]);
 			return setSlot(
 				source,
 				TSKindId.UsingDeclaration as const,
 				'using_declaration',
 				2,
-				'automaticSemicolon',
-				_automatic_semicolon
+				'terminator',
+				_terminator
 			) as unknown as T.UsingDeclaration.Bound;
 		}
 	}
@@ -1700,98 +1681,22 @@ function buildUsingDeclaration$set(
 function withUsingDeclaration(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'variableDeclarators':
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.UsingDeclaration.Config>['async']>) =>
+				rebuilt(node, handle, () => buildUsingDeclaration$set(node, 'async', { async: value }))
+			);
+		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildUsingDeclaration$set(node, 'variableDeclarators', {
-						variableDeclarators: restItems('variableDeclarators', values)
-					})
+					buildUsingDeclaration$set(node, 'declarators', { declarators: restItems('declarators', values) })
 				)
 			);
-		case 'automaticSemicolon':
+		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () =>
-					buildUsingDeclaration$set(node, 'automaticSemicolon', { automaticSemicolon: spelling })
-				)
+				rebuilt(node, handle, () => buildUsingDeclaration$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
 	throw new Error(`using_declaration has no $with.${setter}`);
-}
-
-export function buildUsingDeclarationPlain<
-	VariableDeclaratorsSlot extends T.UsingDeclaration.Plain.Config['variableDeclarators']
->(
-	config: RefusingConfig<T.UsingDeclaration.Plain.Config, { variableDeclarators: VariableDeclaratorsSlot }>,
-	options?: T.UsingDeclaration.Plain.Options
-): T.UsingDeclaration.Plain.Bound;
-export function buildUsingDeclarationPlain(
-	config: T.UsingDeclaration.Plain.Config,
-	options?: T.UsingDeclaration.Plain.Options
-): T.UsingDeclaration.Plain.Bound {
-	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config], ['variableDeclarators']);
-	const _kind = TSKindId.UsingKeyword as const;
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UsingDeclaration as const, { _kind, _variable_declarator, _automatic_semicolon });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.UsingDeclaration as const);
-		storeCell(arena, record, 2, _kind);
-		storeList(arena, record, 3, _variable_declarator);
-		storeCell(arena, record, 4, _automatic_semicolon);
-		const node = arena.view(record);
-		return node as unknown as T.UsingDeclaration.Plain.Bound;
-	});
-}
-
-export function buildUsingDeclarationAwait<
-	VariableDeclaratorsSlot extends T.UsingDeclaration.Await.Config['variableDeclarators']
->(
-	config: RefusingConfig<T.UsingDeclaration.Await.Config, { variableDeclarators: VariableDeclaratorsSlot }>,
-	options?: T.UsingDeclaration.Await.Options
-): T.UsingDeclaration.Await.Bound;
-export function buildUsingDeclarationAwait(
-	config: T.UsingDeclaration.Await.Config,
-	options?: T.UsingDeclaration.Await.Options
-): T.UsingDeclaration.Await.Bound {
-	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config], ['variableDeclarators']);
-	const _kind = TSKindId.UsingDeclarationArm as const;
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UsingDeclaration as const, { _kind, _variable_declarator, _automatic_semicolon });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.UsingDeclaration as const);
-		storeCell(arena, record, 2, _kind);
-		storeList(arena, record, 3, _variable_declarator);
-		storeCell(arena, record, 4, _automatic_semicolon);
-		const node = arena.view(record);
-		return node as unknown as T.UsingDeclaration.Await.Bound;
-	});
 }
 
 export function buildStatementBlock(): T.EmptyStatementBlock;
@@ -1921,8 +1826,40 @@ function withStatementBlock(node: object, setter: string, args: readonly unknown
 	throw new Error(`statement_block has no $with.${setter}`);
 }
 
-export function buildElseClause<V extends Admit<T.Statement>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
-export function buildElseClause(value: Admit<T.Statement>): T.ElseClause.Bound {
+export function buildElseClause<
+	V extends Admit<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>
+>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
+export function buildElseClause(
+	value: Admit<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>
+): T.ElseClause.Bound {
 	const _body = kindIdStorage<NonNullable<T.ElseClause['_body']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
@@ -1936,7 +1873,24 @@ export function buildElseClause(value: Admit<T.Statement>): T.ElseClause.Bound {
 	});
 }
 
-function buildElseClause$patch(source: object, value: Admit<T.Statement>): T.ElseClause.Bound {
+function buildElseClause$patch(
+	source: object,
+	value: Admit<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>
+): T.ElseClause.Bound {
 	const _body = kindIdStorage<NonNullable<T.ElseClause['_body']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
@@ -1953,8 +1907,27 @@ function withElseClause(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.Statement>>) =>
-				rebuilt(node, handle, () => buildElseClause$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							Exclude<
+								T.Statement,
+								| T.AmbientDeclaration
+								| T.ExportStatement
+								| T.ImportAlias
+								| T.ImportStatement
+								| T.InterfaceDeclaration
+								| T.InternalModule
+								| T.LexicalDeclaration
+								| T.Module
+								| T.TypeAliasDeclaration
+								| T.UsingDeclaration
+							>
+						>
+					>
+				) => rebuilt(node, handle, () => buildElseClause$patch(node, value))
 			);
 	}
 	throw new Error(`else_clause has no $with.${setter}`);
@@ -1973,7 +1946,7 @@ export function buildIfStatement<
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const _condition = config.condition;
-	const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1997,7 +1970,7 @@ export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bo
 function buildIfStatement$patch(source: object, config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const _condition = config.condition;
-	const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -2048,7 +2021,7 @@ function buildIfStatement$set(
 		}
 		case 'consequence': {
 			const config = input;
-			const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+			const _consequence = config.consequence;
 			return setSlot(
 				source,
 				TSKindId.IfStatement as const,
@@ -2080,8 +2053,26 @@ function withIfStatement(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildIfStatement$set(node, 'condition', { condition: value }))
 			);
 		case 'consequence':
-			return applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['consequence']>) =>
-				rebuilt(node, handle, () => buildIfStatement$set(node, 'consequence', { consequence: value }))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						Exclude<
+							T.Statement,
+							| T.AmbientDeclaration
+							| T.EmptyStatement
+							| T.ExportStatement
+							| T.ImportAlias
+							| T.ImportStatement
+							| T.InterfaceDeclaration
+							| T.InternalModule
+							| T.LexicalDeclaration
+							| T.Module
+							| T.TypeAliasDeclaration
+							| T.UsingDeclaration
+						>
+					>
+				) => rebuilt(node, handle, () => buildIfStatement$set(node, 'consequence', { consequence: value }))
 			);
 		case 'alternative':
 			return hoistedWith(
@@ -2448,23 +2439,42 @@ function withForStatement(node: object, setter: string, args: readonly unknown[]
 }
 
 export function buildForInStatement<
-	HeaderSlot extends T.ForInStatement.Config['header'],
+	TargetSlot extends T.ForInStatement.Config['target'],
+	IterableSlot extends T.ForInStatement.Config['iterable'],
 	BodySlot extends T.ForInStatement.Config['body']
->(config: RefusingConfig<T.ForInStatement.Config, { header: HeaderSlot; body: BodySlot }>): T.ForInStatement.Bound;
+>(
+	config: RefusingConfig<T.ForInStatement.Config, { target: TargetSlot; iterable: IterableSlot; body: BodySlot }>
+): T.ForInStatement.Bound;
 export function buildForInStatement(config: T.ForInStatement.Config): T.ForInStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInStatement, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _header = config.header;
+	const _target = config.target;
+	const _operator = kindIdStorage<NonNullable<T.ForInStatement['_operator']>>(config.operator);
+	const _iterable = rejectReservedText(
+		kindIdStorage<NonNullable<T.ForInStatement['_iterable']>>(config.iterable),
+		'ForInStatement.iterable',
+		TSKindId.Identifier,
+		_reservedWordset_global_without_export_new
+	);
 	const _body = kindIdStorage<NonNullable<T.ForInStatement['_body']>>(config.body);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'for_in_statement', { async: _async, header: _header, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'for_in_statement', {
+			async: _async,
+			target: _target,
+			operator: _operator,
+			iterable: _iterable,
+			body: _body
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInStatement as const, { _async, _header, _body });
+	handle?.verifyStored?.(TSKindId.ForInStatement as const, { _async, _target, _operator, _iterable, _body });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForInStatement as const);
 		if (_async) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _header);
-		storeCell(arena, record, 4, _body);
+		storeCell(arena, record, 3, _target);
+		storeCell(arena, record, 4, _operator);
+		storeCell(arena, record, 5, _iterable);
+		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.ForInStatement.Bound;
 	});
@@ -2473,17 +2483,33 @@ export function buildForInStatement(config: T.ForInStatement.Config): T.ForInSta
 function buildForInStatement$patch(source: object, config: T.ForInStatement.Config): T.ForInStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInStatement, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _header = config.header;
+	const _target = config.target;
+	const _operator = kindIdStorage<NonNullable<T.ForInStatement['_operator']>>(config.operator);
+	const _iterable = rejectReservedText(
+		kindIdStorage<NonNullable<T.ForInStatement['_iterable']>>(config.iterable),
+		'ForInStatement.iterable',
+		TSKindId.Identifier,
+		_reservedWordset_global_without_export_new
+	);
 	const _body = kindIdStorage<NonNullable<T.ForInStatement['_body']>>(config.body);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'for_in_statement', { async: _async, header: _header, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'for_in_statement', {
+			async: _async,
+			target: _target,
+			operator: _operator,
+			iterable: _iterable,
+			body: _body
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInStatement as const, { _async, _header, _body });
+	handle?.verifyStored?.(TSKindId.ForInStatement as const, { _async, _target, _operator, _iterable, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForInStatement as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'header', _header));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'target', _target));
+		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'iterable', _iterable));
+		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForInStatement.Bound;
 	});
@@ -2492,14 +2518,18 @@ function buildForInStatement$set(
 	source: object,
 	...[slot, input]:
 		| ['async', Partial<T.ForInStatement.Config>]
-		| ['header', Partial<T.ForInStatement.Config>]
+		| ['target', Partial<T.ForInStatement.Config>]
+		| ['operator', Partial<T.ForInStatement.Config>]
+		| ['iterable', Partial<T.ForInStatement.Config>]
 		| ['body', Partial<T.ForInStatement.Config>]
 ): T.ForInStatement.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'async':
-			case 'header':
+			case 'target':
+			case 'operator':
+			case 'iterable':
 			case 'body':
 				return buildForInStatement$patch(source, { ...(inputs.config as T.ForInStatement.Config), ...input });
 		}
@@ -2517,16 +2547,45 @@ function buildForInStatement$set(
 				_async
 			) as unknown as T.ForInStatement.Bound;
 		}
-		case 'header': {
+		case 'target': {
 			const config = input;
-			const _header = config.header;
+			const _target = config.target;
 			return setSlot(
 				source,
 				TSKindId.ForInStatement as const,
 				'for_in_statement',
 				1,
-				'header',
-				_header
+				'target',
+				_target
+			) as unknown as T.ForInStatement.Bound;
+		}
+		case 'operator': {
+			const config = input;
+			const _operator = kindIdStorage<NonNullable<T.ForInStatement['_operator']>>(config.operator);
+			return setSlot(
+				source,
+				TSKindId.ForInStatement as const,
+				'for_in_statement',
+				2,
+				'operator',
+				_operator
+			) as unknown as T.ForInStatement.Bound;
+		}
+		case 'iterable': {
+			const config = input;
+			const _iterable = rejectReservedText(
+				kindIdStorage<NonNullable<T.ForInStatement['_iterable']>>(config.iterable),
+				'ForInStatement.iterable',
+				TSKindId.Identifier,
+				_reservedWordset_global_without_export_new
+			);
+			return setSlot(
+				source,
+				TSKindId.ForInStatement as const,
+				'for_in_statement',
+				3,
+				'iterable',
+				_iterable
 			) as unknown as T.ForInStatement.Bound;
 		}
 		case 'body': {
@@ -2536,7 +2595,7 @@ function buildForInStatement$set(
 				source,
 				TSKindId.ForInStatement as const,
 				'for_in_statement',
-				2,
+				4,
 				'body',
 				_body
 			) as unknown as T.ForInStatement.Bound;
@@ -2550,9 +2609,17 @@ function withForInStatement(node: object, setter: string, args: readonly unknown
 			return applySetter(args, (value?: Admit<NonNullable<T.ForInStatement.Config>['async']>) =>
 				rebuilt(node, handle, () => buildForInStatement$set(node, 'async', { async: value }))
 			);
-		case 'header':
-			return applySetter(args, (value: Admit<T.ForHeader>) =>
-				rebuilt(node, handle, () => buildForInStatement$set(node, 'header', { header: value }))
+		case 'target':
+			return applySetter(args, (value: Admit<T.LhsExpression | T.ParenthesizedExpression | T.ForDeclaration>) =>
+				rebuilt(node, handle, () => buildForInStatement$set(node, 'target', { target: value }))
+			);
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.ForInStatement.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildForInStatement$set(node, 'operator', { operator: value }))
+			);
+		case 'iterable':
+			return applySetter(args, (value: Admit<NonNullable<T.ForInStatement.Config>['iterable']>) =>
+				rebuilt(node, handle, () => buildForInStatement$set(node, 'iterable', { iterable: value }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ForInStatement.Config>['body']>) =>
@@ -3739,25 +3806,25 @@ function withSwitchBody(node: object, setter: string, args: readonly unknown[]):
 }
 
 export function buildSwitchCase<
-	ValueSlot extends T.SwitchCase.Config['value'],
+	LabelsSlot extends T.SwitchCase.Config['labels'],
 	StatementsSlot extends T.SwitchCase.Config['statements']
->(config: RefusingConfig<T.SwitchCase.Config, { value: ValueSlot; statements: StatementsSlot }>): T.SwitchCase.Bound;
+>(config: RefusingConfig<T.SwitchCase.Config, { labels: LabelsSlot; statements: StatementsSlot }>): T.SwitchCase.Bound;
 export function buildSwitchCase(config: T.SwitchCase.Config): T.SwitchCase.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchCase, [config]);
-	const _value = rejectReservedText(
-		kindIdStorage<NonNullable<T.SwitchCase['_value']>>(config.value),
-		'SwitchCase.value',
+	const _labels = rejectReservedText(
+		kindIdStorage<NonNullable<T.SwitchCase['_labels']>>(config.labels),
+		'SwitchCase.labels',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
 	const _statements = listStorage<NonNullable<T.SwitchCase['_statements']>>(config.statements ?? [], kindIdStorage);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_case', { value: _value, statements: _statements });
+	if (handle !== undefined) admitChildren(handle, 'switch_case', { labels: _labels, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchCase as const, { _value, _statements });
+	handle?.verifyStored?.(TSKindId.SwitchCase as const, { _labels, _statements });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SwitchCase as const);
-		storeCell(arena, record, 2, _value);
+		storeCell(arena, record, 2, _labels);
 		storeList(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SwitchCase.Bound;
@@ -3766,20 +3833,20 @@ export function buildSwitchCase(config: T.SwitchCase.Config): T.SwitchCase.Bound
 
 function buildSwitchCase$patch(source: object, config: T.SwitchCase.Config): T.SwitchCase.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchCase, [config]);
-	const _value = rejectReservedText(
-		kindIdStorage<NonNullable<T.SwitchCase['_value']>>(config.value),
-		'SwitchCase.value',
+	const _labels = rejectReservedText(
+		kindIdStorage<NonNullable<T.SwitchCase['_labels']>>(config.labels),
+		'SwitchCase.labels',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
 	const _statements = listStorage<NonNullable<T.SwitchCase['_statements']>>(config.statements ?? [], kindIdStorage);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_case', { value: _value, statements: _statements });
+	if (handle !== undefined) admitChildren(handle, 'switch_case', { labels: _labels, statements: _statements });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SwitchCase as const, { _value, _statements });
+	handle?.verifyStored?.(TSKindId.SwitchCase as const, { _labels, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SwitchCase as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'labels', _labels));
 		patchList(arena, record, 3, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SwitchCase.Bound;
@@ -3787,22 +3854,22 @@ function buildSwitchCase$patch(source: object, config: T.SwitchCase.Config): T.S
 }
 function buildSwitchCase$set(
 	source: object,
-	...[slot, input]: ['value', Partial<T.SwitchCase.Config>] | ['statements', Partial<T.SwitchCase.Config>]
+	...[slot, input]: ['labels', Partial<T.SwitchCase.Config>] | ['statements', Partial<T.SwitchCase.Config>]
 ): T.SwitchCase.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'value':
+			case 'labels':
 			case 'statements':
 				return buildSwitchCase$patch(source, { ...(inputs.config as T.SwitchCase.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'value': {
+		case 'labels': {
 			const config = input;
-			const _value = rejectReservedText(
-				kindIdStorage<NonNullable<T.SwitchCase['_value']>>(config.value),
-				'SwitchCase.value',
+			const _labels = rejectReservedText(
+				kindIdStorage<NonNullable<T.SwitchCase['_labels']>>(config.labels),
+				'SwitchCase.labels',
 				TSKindId.Identifier,
 				_reservedWordset_global_without_export_new
 			);
@@ -3811,8 +3878,8 @@ function buildSwitchCase$set(
 				TSKindId.SwitchCase as const,
 				'switch_case',
 				0,
-				'value',
-				_value
+				'labels',
+				_labels
 			) as unknown as T.SwitchCase.Bound;
 		}
 		case 'statements': {
@@ -3832,9 +3899,9 @@ function buildSwitchCase$set(
 function withSwitchCase(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchCase.Config>['value']>) =>
-				rebuilt(node, handle, () => buildSwitchCase$set(node, 'value', { value: value }))
+		case 'labels':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchCase.Config>['labels']>) =>
+				rebuilt(node, handle, () => buildSwitchCase$set(node, 'labels', { labels: value }))
 			);
 		case 'statements':
 			return applySetter(
@@ -3852,10 +3919,12 @@ function withSwitchCase(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`switch_case has no $with.${setter}`);
 }
 
-export function buildSwitchDefault<A extends Admit<T.Statement[]>>(
-	...children: A & RefuseUndeclared<A>
-): T.SwitchDefault.Bound;
-export function buildSwitchDefault(...children: Admit<T.Statement[]>): T.SwitchDefault.Bound {
+export function buildSwitchDefault<
+	A extends Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
+>(...children: A & RefuseUndeclared<A>): T.SwitchDefault.Bound;
+export function buildSwitchDefault(
+	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
+): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
 	const handle = currentHandle();
@@ -3870,7 +3939,10 @@ export function buildSwitchDefault(...children: Admit<T.Statement[]>): T.SwitchD
 	});
 }
 
-function buildSwitchDefault$patch(source: object, ...children: Admit<T.Statement[]>): T.SwitchDefault.Bound {
+function buildSwitchDefault$patch(
+	source: object,
+	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
+): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
 	const handle = currentHandle();
@@ -3888,8 +3960,13 @@ function withSwitchDefault(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'statements':
-			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
-				rebuilt(node, handle, () => buildSwitchDefault$patch(node, ...restItems('statements', vs)))
+			return applySetter(
+				args,
+				(
+					...vs: Admit<
+						Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>
+					>[]
+				) => rebuilt(node, handle, () => buildSwitchDefault$patch(node, ...restItems('statements', vs)))
 			);
 	}
 	throw new Error(`switch_default has no $with.${setter}`);
@@ -9767,7 +9844,7 @@ export function buildRestPattern(
 ): T.RestPattern.Bound {
 	const _lhs_expression = rejectReservedText(
 		rejectKeywordText(
-			admitSplicedEnvelope(
+			admitSplicedEnvelope<NonNullable<T.RestPattern['_lhs_expression']>>(
 				kindIdStorage<NonNullable<T.RestPattern['_lhs_expression']>>(value),
 				[TSKindId.LhsExpression, 'content', 'lhs_expression'],
 				'RestPattern.lhsExpression'
@@ -9809,7 +9886,7 @@ function buildRestPattern$patch(
 ): T.RestPattern.Bound {
 	const _lhs_expression = rejectReservedText(
 		rejectKeywordText(
-			admitSplicedEnvelope(
+			admitSplicedEnvelope<NonNullable<T.RestPattern['_lhs_expression']>>(
 				kindIdStorage<NonNullable<T.RestPattern['_lhs_expression']>>(value),
 				[TSKindId.LhsExpression, 'content', 'lhs_expression'],
 				'RestPattern.lhsExpression'
@@ -20514,8 +20591,6 @@ function withImportClauseGroup(node: object, setter: string, args: readonly unkn
 	throw new Error(`import_clause_group has no $with.${setter}`);
 }
 
-export const buildUsingDeclarationArm: TSKindId.UsingDeclarationArm = TSKindId.UsingDeclarationArm;
-
 export function buildCatchClauseGroup<
 	ParameterSlot extends T.CatchClauseGroup.Config['parameter'],
 	TypeSlot extends T.CatchClauseGroup.Config['type']
@@ -20976,6 +21051,50 @@ function withAmbientDeclarationModule(node: object, setter: string, args: readon
 			);
 	}
 	throw new Error(`ambient_declaration_module has no $with.${setter}`);
+}
+
+export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
+	value: V & RefuseUndeclared<V>
+): T.ForBinding.Bound;
+export function buildForBinding(value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>): T.ForBinding.Bound {
+	const _name = rejectReservedText(value, 'ForBinding.name', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'for_binding', { name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ForBinding as const, { _name });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ForBinding as const);
+		storeCell(arena, record, 2, _name);
+		const node = arena.view(record);
+		return node as unknown as T.ForBinding.Bound;
+	});
+}
+
+function buildForBinding$patch(
+	source: object,
+	value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>
+): T.ForBinding.Bound {
+	const _name = rejectReservedText(value, 'ForBinding.name', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'for_binding', { name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ForBinding as const, { _name });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ForBinding as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		const node = arena.view(record);
+		return node as unknown as T.ForBinding.Bound;
+	});
+}
+function withForBinding(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
+				rebuilt(node, handle, () => buildForBinding$patch(node, value))
+			);
+	}
+	throw new Error(`for_binding has no $with.${setter}`);
 }
 
 export function buildObjectTypeContent<
@@ -23146,6 +23265,8 @@ function withBinaryExpressionDefault(node: object, setter: string, args: readonl
 	throw new Error(`binary_expression_default has no $with.${setter}`);
 }
 
+export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
+
 export const buildEmptyMember: TSKindId.EmptyMember = TSKindId.EmptyMember;
 
 export function buildClassBodyMemberMethod<
@@ -23324,7 +23445,7 @@ function withClassBodyMemberMethod(node: object, setter: string, args: readonly 
 				TSKindId.Decorator
 			);
 		case 'methodDefinition':
-			return applySetter(args, (value: Admit<T.MethodDefinitionClassBodyMemberMethod>) =>
+			return applySetter(args, (value: Admit<T.MethodDefinition | T.ConstructorDeclaration>) =>
 				rebuilt(node, handle, () =>
 					buildClassBodyMemberMethod$set(node, 'methodDefinition', { methodDefinition: value })
 				)
@@ -26629,8 +26750,10 @@ function withExportStatementDefaultDeclaration(node: object, setter: string, arg
 				TSKindId.Decorator
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKw>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclaration$set(node, 'content', { content: value }))
+			return applySetter(
+				args,
+				(value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>) =>
+					rebuilt(node, handle, () => buildExportStatementDefaultDeclaration$set(node, 'content', { content: value }))
 			);
 	}
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
@@ -26978,10 +27101,10 @@ function withExportStatementDefaultFromClauseFrom(node: object, setter: string, 
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw<
-	V extends Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	V extends Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 >(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefaultKw.Bound;
 export function buildExportStatementDefaultDeclarationDefaultKw(
-	value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -26999,7 +27122,7 @@ export function buildExportStatementDefaultDeclarationDefaultKw(
 
 function buildExportStatementDefaultDeclarationDefaultKw$patch(
 	source: object,
-	value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -27022,8 +27145,11 @@ function withExportStatementDefaultDeclarationDefaultKw(
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw$patch(node, value))
 			);
 	}
 	throw new Error(`export_statement_default_declaration_default_kw has no $with.${setter}`);
@@ -27489,438 +27615,179 @@ export const buildMetaPropertyNewTarget: TSKindId.MetaPropertyNewTarget = TSKind
 
 export const buildMetaPropertyImportMeta: TSKindId.MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
 
-export function buildForHeaderLhs<
-	LeftSlot extends T.ForHeaderLhs.Config['left'],
-	RightSlot extends T.ForHeaderLhs.Config['right']
->(config: RefusingConfig<T.ForHeaderLhs.Config, { left: LeftSlot; right: RightSlot }>): T.ForHeaderLhs.Bound;
-export function buildForHeaderLhs(config: T.ForHeaderLhs.Config): T.ForHeaderLhs.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderLhs, [config]);
-	const _left = config.left;
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderLhs['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderLhs['_right']>>(config.right),
-		'ForHeaderLhs.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
+export function buildForDeclarationVarKind<V extends Admit<T.ForBinding>>(
+	value: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildForDeclarationVarKind>;
+export function buildForDeclarationVarKind<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
+	value: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildForDeclarationVarKind>;
+export function buildForDeclarationVarKind(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ForBinding as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ForDeclarationVarKind as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'ForDeclarationVarKind: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0])
+		: _buildForDeclarationVarKind(
+				(buildForBinding as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildForDeclarationVarKind>[0]
+			);
+}
+function _buildForDeclarationVarKind(value: Admit<T.ForBinding>): T.ForDeclarationVarKind.Bound {
+	const _declarators = value;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_lhs', { left: _left, operator: _operator, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'for_declaration_var_kind', { declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderLhs as const, { _left, _operator, _right });
+	handle?.verifyStored?.(TSKindId.ForDeclarationVarKind as const, { _declarators });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForHeaderLhs as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _operator);
-		storeCell(arena, record, 4, _right);
+		const record = arena.record(TSKindId.ForDeclarationVarKind as const);
+		storeCell(arena, record, 2, _declarators);
 		const node = arena.view(record);
-		return node as unknown as T.ForHeaderLhs.Bound;
+		return node as unknown as T.ForDeclarationVarKind.Bound;
 	});
 }
 
-function buildForHeaderLhs$patch(source: object, config: T.ForHeaderLhs.Config): T.ForHeaderLhs.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderLhs, [config]);
-	const _left = config.left;
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderLhs['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderLhs['_right']>>(config.right),
-		'ForHeaderLhs.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
+function _buildForDeclarationVarKind$patch(source: object, value: Admit<T.ForBinding>): T.ForDeclarationVarKind.Bound {
+	const _declarators = value;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_lhs', { left: _left, operator: _operator, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'for_declaration_var_kind', { declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderLhs as const, { _left, _operator, _right });
+	handle?.verifyStored?.(TSKindId.ForDeclarationVarKind as const, { _declarators });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForHeaderLhs as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
+		const record = arena.copy(source, TSKindId.ForDeclarationVarKind as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'declarators', _declarators));
 		const node = arena.view(record);
-		return node as unknown as T.ForHeaderLhs.Bound;
+		return node as unknown as T.ForDeclarationVarKind.Bound;
 	});
 }
-function buildForHeaderLhs$set(
-	source: object,
-	...[slot, input]:
-		| ['left', Partial<T.ForHeaderLhs.Config>]
-		| ['operator', Partial<T.ForHeaderLhs.Config>]
-		| ['right', Partial<T.ForHeaderLhs.Config>]
-): T.ForHeaderLhs.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'left':
-			case 'operator':
-			case 'right':
-				return buildForHeaderLhs$patch(source, { ...(inputs.config as T.ForHeaderLhs.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'left': {
-			const config = input;
-			const _left = config.left;
-			return setSlot(
-				source,
-				TSKindId.ForHeaderLhs as const,
-				'for_header_lhs',
-				0,
-				'left',
-				_left
-			) as unknown as T.ForHeaderLhs.Bound;
-		}
-		case 'operator': {
-			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.ForHeaderLhs['_operator']>>(config.operator);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderLhs as const,
-				'for_header_lhs',
-				1,
-				'operator',
-				_operator
-			) as unknown as T.ForHeaderLhs.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = rejectReservedText(
-				kindIdStorage<NonNullable<T.ForHeaderLhs['_right']>>(config.right),
-				'ForHeaderLhs.right',
-				TSKindId.Identifier,
-				_reservedWordset_global_without_export_new
-			);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderLhs as const,
-				'for_header_lhs',
-				2,
-				'right',
-				_right
-			) as unknown as T.ForHeaderLhs.Bound;
-		}
-	}
-}
-function withForHeaderLhs(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForDeclarationVarKind(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.LhsExpression | T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildForHeaderLhs$set(node, 'left', { left: value }))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLhs.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderLhs$set(node, 'operator', { operator: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLhs.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderLhs$set(node, 'right', { right: value }))
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ForBinding>>) =>
+						rebuilt(node, handle, () => _buildForDeclarationVarKind$patch(node, value))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 	}
-	throw new Error(`for_header_lhs has no $with.${setter}`);
+	throw new Error(`for_declaration_var_kind has no $with.${setter}`);
 }
 
-export function buildForHeaderVarKind<
-	LeftSlot extends T.ForHeaderVarKind.Config['left'],
-	ValueSlot extends T.ForHeaderVarKind.Config['value'],
-	RightSlot extends T.ForHeaderVarKind.Config['right']
+export function buildForDeclarationLetConstKind<
+	DeclaratorsSlot extends T.ForDeclarationLetConstKind.Config['declarators']
 >(
-	config: RefusingConfig<T.ForHeaderVarKind.Config, { left: LeftSlot; value: ValueSlot; right: RightSlot }>
-): T.ForHeaderVarKind.Bound;
-export function buildForHeaderVarKind(config: T.ForHeaderVarKind.Config): T.ForHeaderVarKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderVarKind, [config]);
-	const _left = rejectReservedText(config.left, 'ForHeaderVarKind.left', TSKindId.Identifier, _reservedWordset_global);
-	const _value = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderVarKind['_value']>>(config.value),
-		'ForHeaderVarKind.value',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderVarKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderVarKind['_right']>>(config.right),
-		'ForHeaderVarKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_var_kind', { left: _left, value: _value, operator: _operator, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderVarKind as const, { _left, _value, _operator, _right });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForHeaderVarKind as const);
-		storeCell(arena, record, 2, _left);
-		storeCell(arena, record, 3, _value);
-		storeCell(arena, record, 4, _operator);
-		storeCell(arena, record, 5, _right);
-		const node = arena.view(record);
-		return node as unknown as T.ForHeaderVarKind.Bound;
-	});
-}
-
-function buildForHeaderVarKind$patch(source: object, config: T.ForHeaderVarKind.Config): T.ForHeaderVarKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderVarKind, [config]);
-	const _left = rejectReservedText(config.left, 'ForHeaderVarKind.left', TSKindId.Identifier, _reservedWordset_global);
-	const _value = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderVarKind['_value']>>(config.value),
-		'ForHeaderVarKind.value',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderVarKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderVarKind['_right']>>(config.right),
-		'ForHeaderVarKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_var_kind', { left: _left, value: _value, operator: _operator, right: _right });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderVarKind as const, { _left, _value, _operator, _right });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForHeaderVarKind as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'right', _right));
-		const node = arena.view(record);
-		return node as unknown as T.ForHeaderVarKind.Bound;
-	});
-}
-function buildForHeaderVarKind$set(
-	source: object,
-	...[slot, input]:
-		| ['left', Partial<T.ForHeaderVarKind.Config>]
-		| ['value', Partial<T.ForHeaderVarKind.Config>]
-		| ['operator', Partial<T.ForHeaderVarKind.Config>]
-		| ['right', Partial<T.ForHeaderVarKind.Config>]
-): T.ForHeaderVarKind.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'left':
-			case 'value':
-			case 'operator':
-			case 'right':
-				return buildForHeaderVarKind$patch(source, { ...(inputs.config as T.ForHeaderVarKind.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'left': {
-			const config = input;
-			const _left = rejectReservedText(
-				config.left,
-				'ForHeaderVarKind.left',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderVarKind as const,
-				'for_header_var_kind',
-				0,
-				'left',
-				_left
-			) as unknown as T.ForHeaderVarKind.Bound;
-		}
-		case 'value': {
-			const config = input;
-			const _value = rejectReservedText(
-				kindIdStorage<NonNullable<T.ForHeaderVarKind['_value']>>(config.value),
-				'ForHeaderVarKind.value',
-				TSKindId.Identifier,
-				_reservedWordset_global_without_export_new
-			);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderVarKind as const,
-				'for_header_var_kind',
-				1,
-				'value',
-				_value
-			) as unknown as T.ForHeaderVarKind.Bound;
-		}
-		case 'operator': {
-			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.ForHeaderVarKind['_operator']>>(config.operator);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderVarKind as const,
-				'for_header_var_kind',
-				2,
-				'operator',
-				_operator
-			) as unknown as T.ForHeaderVarKind.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = rejectReservedText(
-				kindIdStorage<NonNullable<T.ForHeaderVarKind['_right']>>(config.right),
-				'ForHeaderVarKind.right',
-				TSKindId.Identifier,
-				_reservedWordset_global_without_export_new
-			);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderVarKind as const,
-				'for_header_var_kind',
-				3,
-				'right',
-				_right
-			) as unknown as T.ForHeaderVarKind.Bound;
-		}
-	}
-}
-function withForHeaderVarKind(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind$set(node, 'left', { left: value }))
-			);
-		case 'value':
-			return applySetter(args, (value?: Admit<NonNullable<T.ForHeaderVarKind.Config>['value']>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind$set(node, 'value', { value: value }))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderVarKind.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind$set(node, 'operator', { operator: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderVarKind.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind$set(node, 'right', { right: value }))
-			);
-	}
-	throw new Error(`for_header_var_kind has no $with.${setter}`);
-}
-
-export function buildForHeaderLetConstKind<
-	LeftSlot extends T.ForHeaderLetConstKind.Config['left'],
-	RightSlot extends T.ForHeaderLetConstKind.Config['right']
->(
-	config: RefusingConfig<T.ForHeaderLetConstKind.Config, { left: LeftSlot; right: RightSlot }>,
-	options?: T.ForHeaderLetConstKind.Options
-): T.ForHeaderLetConstKind.Bound;
-export function buildForHeaderLetConstKind(
-	config: T.ForHeaderLetConstKind.Config,
-	options?: T.ForHeaderLetConstKind.Options
-): T.ForHeaderLetConstKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderLetConstKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_kind']>>(config.kind);
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderLetConstKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderLetConstKind['_terminator']>>(
+	config: RefusingConfig<T.ForDeclarationLetConstKind.Config, { declarators: DeclaratorsSlot }>,
+	options?: T.ForDeclarationLetConstKind.Options
+): T.ForDeclarationLetConstKind.Bound;
+export function buildForDeclarationLetConstKind(
+	config: T.ForDeclarationLetConstKind.Config,
+	options?: T.ForDeclarationLetConstKind.Options
+): T.ForDeclarationLetConstKind.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationLetConstKind, [config]);
+	const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
+	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_right']>>(config.right),
-		'ForHeaderLetConstKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_header_let_const_kind', {
+		admitChildren(handle, 'for_declaration_let_const_kind', {
 			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
+			declarators: _declarators,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderLetConstKind as const, { _kind, _left, _terminator, _operator, _right });
+	handle?.verifyStored?.(TSKindId.ForDeclarationLetConstKind as const, { _kind, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForHeaderLetConstKind as const);
+		const record = arena.record(TSKindId.ForDeclarationLetConstKind as const);
 		storeCell(arena, record, 2, _kind);
-		storeCell(arena, record, 3, _left);
+		storeCell(arena, record, 3, _declarators);
 		storeCell(arena, record, 4, _terminator);
-		storeCell(arena, record, 5, _operator);
-		storeCell(arena, record, 6, _right);
 		const node = arena.view(record);
-		return node as unknown as T.ForHeaderLetConstKind.Bound;
+		return node as unknown as T.ForDeclarationLetConstKind.Bound;
 	});
 }
 
-function buildForHeaderLetConstKind$patch(
+function buildForDeclarationLetConstKind$patch(
 	source: object,
-	config: T.ForHeaderLetConstKind.Config,
-	options?: T.ForHeaderLetConstKind.Options
-): T.ForHeaderLetConstKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderLetConstKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_kind']>>(config.kind);
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderLetConstKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderLetConstKind['_terminator']>>(
+	config: T.ForDeclarationLetConstKind.Config,
+	options?: T.ForDeclarationLetConstKind.Options
+): T.ForDeclarationLetConstKind.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationLetConstKind, [config]);
+	const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
+	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_right']>>(config.right),
-		'ForHeaderLetConstKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_header_let_const_kind', {
+		admitChildren(handle, 'for_declaration_let_const_kind', {
 			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
+			declarators: _declarators,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderLetConstKind as const, { _kind, _left, _terminator, _operator, _right });
+	handle?.verifyStored?.(TSKindId.ForDeclarationLetConstKind as const, { _kind, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForHeaderLetConstKind as const);
+		const record = arena.copy(source, TSKindId.ForDeclarationLetConstKind as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'kind', _kind));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'declarators', _declarators));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
-		return node as unknown as T.ForHeaderLetConstKind.Bound;
+		return node as unknown as T.ForDeclarationLetConstKind.Bound;
 	});
 }
-function buildForHeaderLetConstKind$set(
+function buildForDeclarationLetConstKind$set(
 	source: object,
 	...[slot, input]:
-		| ['kind', Partial<T.ForHeaderLetConstKind.Config>]
-		| ['left', Partial<T.ForHeaderLetConstKind.Config>]
-		| ['operator', Partial<T.ForHeaderLetConstKind.Config>]
-		| ['right', Partial<T.ForHeaderLetConstKind.Config>]
-		| ['terminator', T.ForHeaderLetConstKind.Options]
-): T.ForHeaderLetConstKind.Bound {
+		| ['kind', Partial<T.ForDeclarationLetConstKind.Config>]
+		| ['declarators', Partial<T.ForDeclarationLetConstKind.Config>]
+		| ['terminator', T.ForDeclarationLetConstKind.Options]
+): T.ForDeclarationLetConstKind.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'kind':
-			case 'left':
-			case 'operator':
-			case 'right':
-				return buildForHeaderLetConstKind$patch(
+			case 'declarators':
+				return buildForDeclarationLetConstKind$patch(
 					source,
-					{ ...(inputs.config as T.ForHeaderLetConstKind.Config), ...input },
-					inputs.options as T.ForHeaderLetConstKind.Options
+					{ ...(inputs.config as T.ForDeclarationLetConstKind.Config), ...input },
+					inputs.options as T.ForDeclarationLetConstKind.Options
 				);
 			case 'terminator':
-				return buildForHeaderLetConstKind$patch(source, inputs.config as T.ForHeaderLetConstKind.Config, {
-					...(inputs.options as T.ForHeaderLetConstKind.Options),
+				return buildForDeclarationLetConstKind$patch(source, inputs.config as T.ForDeclarationLetConstKind.Config, {
+					...(inputs.options as T.ForDeclarationLetConstKind.Options),
 					...input
 				});
 		}
@@ -27928,443 +27795,243 @@ function buildForHeaderLetConstKind$set(
 	switch (slot) {
 		case 'kind': {
 			const config = input;
-			const _kind = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_kind']>>(config.kind);
+			const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
 			return setSlot(
 				source,
-				TSKindId.ForHeaderLetConstKind as const,
-				'for_header_let_const_kind',
+				TSKindId.ForDeclarationLetConstKind as const,
+				'for_declaration_let_const_kind',
 				0,
 				'kind',
 				_kind
-			) as unknown as T.ForHeaderLetConstKind.Bound;
+			) as unknown as T.ForDeclarationLetConstKind.Bound;
 		}
-		case 'left': {
+		case 'declarators': {
 			const config = input;
-			const _left = rejectReservedText(
-				config.left,
-				'ForHeaderLetConstKind.left',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
+			const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
 			return setSlot(
 				source,
-				TSKindId.ForHeaderLetConstKind as const,
-				'for_header_let_const_kind',
+				TSKindId.ForDeclarationLetConstKind as const,
+				'for_declaration_let_const_kind',
 				1,
-				'left',
-				_left
-			) as unknown as T.ForHeaderLetConstKind.Bound;
-		}
-		case 'operator': {
-			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_operator']>>(config.operator);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderLetConstKind as const,
-				'for_header_let_const_kind',
-				3,
-				'operator',
-				_operator
-			) as unknown as T.ForHeaderLetConstKind.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = rejectReservedText(
-				kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_right']>>(config.right),
-				'ForHeaderLetConstKind.right',
-				TSKindId.Identifier,
-				_reservedWordset_global_without_export_new
-			);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderLetConstKind as const,
-				'for_header_let_const_kind',
-				4,
-				'right',
-				_right
-			) as unknown as T.ForHeaderLetConstKind.Bound;
+				'declarators',
+				_declarators
+			) as unknown as T.ForDeclarationLetConstKind.Bound;
 		}
 		case 'terminator': {
 			const options = input;
-			const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderLetConstKind['_terminator']>>(
+			const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
 				blankArmStored(options?.terminator),
 				[['\n', TSKindId.AutomaticSemicolon] as const]
 			);
 			return setSlot(
 				source,
-				TSKindId.ForHeaderLetConstKind as const,
-				'for_header_let_const_kind',
+				TSKindId.ForDeclarationLetConstKind as const,
+				'for_declaration_let_const_kind',
 				2,
 				'terminator',
 				_terminator
-			) as unknown as T.ForHeaderLetConstKind.Bound;
+			) as unknown as T.ForDeclarationLetConstKind.Bound;
 		}
 	}
 }
-function withForHeaderLetConstKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForDeclarationLetConstKind(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'kind':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLetConstKind.Config>['kind']>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind$set(node, 'kind', { kind: value }))
+			return applySetter(args, (value: Admit<NonNullable<T.ForDeclarationLetConstKind.Config>['kind']>) =>
+				rebuilt(node, handle, () => buildForDeclarationLetConstKind$set(node, 'kind', { kind: value }))
 			);
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind$set(node, 'left', { left: value }))
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationLetConstKind.Config>['declarators']>) =>
+						rebuilt(node, handle, () =>
+							buildForDeclarationLetConstKind$set(node, 'declarators', { declarators: value })
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind$set(node, 'terminator', { terminator: spelling }))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLetConstKind.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind$set(node, 'operator', { operator: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLetConstKind.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind$set(node, 'right', { right: value }))
+				rebuilt(node, handle, () => buildForDeclarationLetConstKind$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
-	throw new Error(`for_header_let_const_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_let_const_kind has no $with.${setter}`);
 }
 
-export function buildForHeaderUsingKind<
-	LeftSlot extends OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>['left'],
-	RightSlot extends OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>['right']
->(
-	config: RefusingConfig<
-		| (OmitEach<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>,
-		{ left: LeftSlot; right: RightSlot }
-	>,
-	options?: T.ForHeaderUsingKind.Options
-): T.ForHeaderUsingKind.Bound;
-export function buildForHeaderUsingKind(
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>,
-	options?: T.ForHeaderUsingKind.Options
-): T.ForHeaderUsingKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.ForHeaderUsingKind['_kind']>>(_pinned.kind);
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderUsingKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
+export function buildForDeclarationUsingKind<DeclaratorsSlot extends T.ForDeclarationUsingKind.Config['declarators']>(
+	config: RefusingConfig<T.ForDeclarationUsingKind.Config, { declarators: DeclaratorsSlot }>,
+	options?: T.ForDeclarationUsingKind.Options
+): T.ForDeclarationUsingKind.Bound;
+export function buildForDeclarationUsingKind(
+	config: T.ForDeclarationUsingKind.Config,
+	options?: T.ForDeclarationUsingKind.Options
+): T.ForDeclarationUsingKind.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config]);
+	const _async = strictBooleanStorage(config.async);
+	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-		'ForHeaderUsingKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_header_using_kind', {
-			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
+		admitChildren(handle, 'for_declaration_using_kind', {
+			async: _async,
+			declarators: _declarators,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderUsingKind as const, { _kind, _left, _terminator, _operator, _right });
+	handle?.verifyStored?.(TSKindId.ForDeclarationUsingKind as const, { _async, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForHeaderUsingKind as const);
-		storeCell(arena, record, 2, _kind);
-		storeCell(arena, record, 3, _left);
+		const record = arena.record(TSKindId.ForDeclarationUsingKind as const);
+		if (_async) storeFlag(record.data, record.base + 2, 1);
+		storeCell(arena, record, 3, _declarators);
 		storeCell(arena, record, 4, _terminator);
-		storeCell(arena, record, 5, _operator);
-		storeCell(arena, record, 6, _right);
 		const node = arena.view(record);
-		return node as unknown as T.ForHeaderUsingKind.Bound;
+		return node as unknown as T.ForDeclarationUsingKind.Bound;
 	});
 }
 
-function buildForHeaderUsingKind$patch(
+function buildForDeclarationUsingKind$patch(
 	source: object,
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>,
-	options?: T.ForHeaderUsingKind.Options
-): T.ForHeaderUsingKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.ForHeaderUsingKind['_kind']>>(_pinned.kind);
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderUsingKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
+	config: T.ForDeclarationUsingKind.Config,
+	options?: T.ForDeclarationUsingKind.Options
+): T.ForDeclarationUsingKind.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config]);
+	const _async = strictBooleanStorage(config.async);
+	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-		'ForHeaderUsingKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_header_using_kind', {
-			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
+		admitChildren(handle, 'for_declaration_using_kind', {
+			async: _async,
+			declarators: _declarators,
+			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderUsingKind as const, { _kind, _left, _terminator, _operator, _right });
+	handle?.verifyStored?.(TSKindId.ForDeclarationUsingKind as const, { _async, _declarators, _terminator });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ForHeaderUsingKind as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'kind', _kind));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'left', _left));
+		const record = arena.copy(source, TSKindId.ForDeclarationUsingKind as const);
+		patchFlag(record, 2, 1, _async);
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'declarators', _declarators));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
-		return node as unknown as T.ForHeaderUsingKind.Bound;
+		return node as unknown as T.ForDeclarationUsingKind.Bound;
 	});
 }
-function buildForHeaderUsingKind$set(
+function buildForDeclarationUsingKind$set(
 	source: object,
 	...[slot, input]:
-		| ['left', Partial<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>>]
-		| ['operator', Partial<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>>]
-		| ['right', Partial<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>>]
-		| ['terminator', T.ForHeaderUsingKind.Options]
-): T.ForHeaderUsingKind.Bound {
+		| ['async', Partial<T.ForDeclarationUsingKind.Config>]
+		| ['declarators', Partial<T.ForDeclarationUsingKind.Config>]
+		| ['terminator', T.ForDeclarationUsingKind.Options]
+): T.ForDeclarationUsingKind.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'left':
-			case 'operator':
-			case 'right':
-				return buildForHeaderUsingKind$patch(
+			case 'async':
+			case 'declarators':
+				return buildForDeclarationUsingKind$patch(
 					source,
-					{ ...(inputs.config as OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>), ...input },
-					inputs.options as T.ForHeaderUsingKind.Options
+					{ ...(inputs.config as T.ForDeclarationUsingKind.Config), ...input },
+					inputs.options as T.ForDeclarationUsingKind.Options
 				);
 			case 'terminator':
-				return buildForHeaderUsingKind$patch(
-					source,
-					inputs.config as OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>,
-					{ ...(inputs.options as T.ForHeaderUsingKind.Options), ...input }
-				);
+				return buildForDeclarationUsingKind$patch(source, inputs.config as T.ForDeclarationUsingKind.Config, {
+					...(inputs.options as T.ForDeclarationUsingKind.Options),
+					...input
+				});
 		}
 	}
 	switch (slot) {
-		case 'left': {
+		case 'async': {
 			const config = input;
-			const _left = rejectReservedText(
-				config.left,
-				'ForHeaderUsingKind.left',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
+			const _async = strictBooleanStorage(config.async);
 			return setSlot(
 				source,
-				TSKindId.ForHeaderUsingKind as const,
-				'for_header_using_kind',
+				TSKindId.ForDeclarationUsingKind as const,
+				'for_declaration_using_kind',
+				0,
+				'async',
+				_async
+			) as unknown as T.ForDeclarationUsingKind.Bound;
+		}
+		case 'declarators': {
+			const config = input;
+			const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
+			return setSlot(
+				source,
+				TSKindId.ForDeclarationUsingKind as const,
+				'for_declaration_using_kind',
 				1,
-				'left',
-				_left
-			) as unknown as T.ForHeaderUsingKind.Bound;
-		}
-		case 'operator': {
-			const config = input;
-			const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderUsingKind as const,
-				'for_header_using_kind',
-				3,
-				'operator',
-				_operator
-			) as unknown as T.ForHeaderUsingKind.Bound;
-		}
-		case 'right': {
-			const config = input;
-			const _right = rejectReservedText(
-				kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-				'ForHeaderUsingKind.right',
-				TSKindId.Identifier,
-				_reservedWordset_global_without_export_new
-			);
-			return setSlot(
-				source,
-				TSKindId.ForHeaderUsingKind as const,
-				'for_header_using_kind',
-				4,
-				'right',
-				_right
-			) as unknown as T.ForHeaderUsingKind.Bound;
+				'declarators',
+				_declarators
+			) as unknown as T.ForDeclarationUsingKind.Bound;
 		}
 		case 'terminator': {
 			const options = input;
-			const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
+			const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
 				blankArmStored(options?.terminator),
 				[['\n', TSKindId.AutomaticSemicolon] as const]
 			);
 			return setSlot(
 				source,
-				TSKindId.ForHeaderUsingKind as const,
-				'for_header_using_kind',
+				TSKindId.ForDeclarationUsingKind as const,
+				'for_declaration_using_kind',
 				2,
 				'terminator',
 				_terminator
-			) as unknown as T.ForHeaderUsingKind.Bound;
+			) as unknown as T.ForDeclarationUsingKind.Bound;
 		}
 	}
 }
-function withForHeaderUsingKind(node: object, setter: string, args: readonly unknown[]): unknown {
+function withForDeclarationUsingKind(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKind$set(node, 'left', { left: value }))
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.ForDeclarationUsingKind.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForDeclarationUsingKind$set(node, 'async', { async: value }))
+			);
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationUsingKind.Config>['declarators']>) =>
+						rebuilt(node, handle, () => buildForDeclarationUsingKind$set(node, 'declarators', { declarators: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKind$set(node, 'terminator', { terminator: spelling }))
-			);
-		case 'operator':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>>['operator']>) =>
-					rebuilt(node, handle, () => buildForHeaderUsingKind$set(node, 'operator', { operator: value }))
-			);
-		case 'right':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>>['right']>) =>
-					rebuilt(node, handle, () => buildForHeaderUsingKind$set(node, 'right', { right: value }))
+				rebuilt(node, handle, () => buildForDeclarationUsingKind$set(node, 'terminator', { terminator: spelling }))
 			);
 	}
-	throw new Error(`for_header_using_kind has no $with.${setter}`);
-}
-
-export function buildForHeaderUsingKindPlain<
-	LeftSlot extends T.ForHeaderUsingKind.Plain.Config['left'],
-	RightSlot extends T.ForHeaderUsingKind.Plain.Config['right']
->(
-	config: RefusingConfig<T.ForHeaderUsingKind.Plain.Config, { left: LeftSlot; right: RightSlot }>,
-	options?: T.ForHeaderUsingKind.Plain.Options
-): T.ForHeaderUsingKind.Plain.Bound;
-export function buildForHeaderUsingKindPlain(
-	config: T.ForHeaderUsingKind.Plain.Config,
-	options?: T.ForHeaderUsingKind.Plain.Options
-): T.ForHeaderUsingKind.Plain.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [config], ['left', 'operator', 'right']);
-	const _kind = TSKindId.UsingKeyword as const;
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderUsingKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-		'ForHeaderUsingKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_using_kind', {
-			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderUsingKind as const, { _kind, _left, _terminator, _operator, _right });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForHeaderUsingKind as const);
-		storeCell(arena, record, 2, _kind);
-		storeCell(arena, record, 3, _left);
-		storeCell(arena, record, 4, _terminator);
-		storeCell(arena, record, 5, _operator);
-		storeCell(arena, record, 6, _right);
-		const node = arena.view(record);
-		return node as unknown as T.ForHeaderUsingKind.Plain.Bound;
-	});
-}
-
-export function buildForHeaderUsingKindAwait<
-	LeftSlot extends T.ForHeaderUsingKind.Await.Config['left'],
-	RightSlot extends T.ForHeaderUsingKind.Await.Config['right']
->(
-	config: RefusingConfig<T.ForHeaderUsingKind.Await.Config, { left: LeftSlot; right: RightSlot }>,
-	options?: T.ForHeaderUsingKind.Await.Options
-): T.ForHeaderUsingKind.Await.Bound;
-export function buildForHeaderUsingKindAwait(
-	config: T.ForHeaderUsingKind.Await.Config,
-	options?: T.ForHeaderUsingKind.Await.Options
-): T.ForHeaderUsingKind.Await.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [config], ['left', 'operator', 'right']);
-	const _kind = TSKindId.UsingDeclarationArm as const;
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderUsingKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-		'ForHeaderUsingKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_using_kind', {
-			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
-		});
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForHeaderUsingKind as const, { _kind, _left, _terminator, _operator, _right });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ForHeaderUsingKind as const);
-		storeCell(arena, record, 2, _kind);
-		storeCell(arena, record, 3, _left);
-		storeCell(arena, record, 4, _terminator);
-		storeCell(arena, record, 5, _operator);
-		storeCell(arena, record, 6, _right);
-		const node = arena.view(record);
-		return node as unknown as T.ForHeaderUsingKind.Await.Bound;
-	});
+	throw new Error(`for_declaration_using_kind has no $with.${setter}`);
 }
 
 export function buildForInitializerLetConstKind<
@@ -28528,16 +28195,16 @@ export function buildForInitializerUsingKind(
 	config: T.ForInitializerUsingKind.Config
 ): T.ForInitializerUsingKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerUsingKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForInitializerUsingKind['_kind']>>(config.kind);
+	const _async = strictBooleanStorage(config.async);
 	const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_using_kind', { kind: _kind, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_using_kind', { async: _async, declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerUsingKind as const, { _kind, _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerUsingKind as const, { _async, _declarators });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ForInitializerUsingKind as const);
-		storeCell(arena, record, 2, _kind);
+		if (_async) storeFlag(record.data, record.base + 2, 1);
 		storeList(arena, record, 3, _declarators);
 		const node = arena.view(record);
 		return node as unknown as T.ForInitializerUsingKind.Bound;
@@ -28549,16 +28216,16 @@ function buildForInitializerUsingKind$patch(
 	config: T.ForInitializerUsingKind.Config
 ): T.ForInitializerUsingKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerUsingKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForInitializerUsingKind['_kind']>>(config.kind);
+	const _async = strictBooleanStorage(config.async);
 	const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_using_kind', { kind: _kind, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_using_kind', { async: _async, declarators: _declarators });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ForInitializerUsingKind as const, { _kind, _declarators });
+	handle?.verifyStored?.(TSKindId.ForInitializerUsingKind as const, { _async, _declarators });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForInitializerUsingKind as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'kind', _kind));
+		patchFlag(record, 2, 1, _async);
 		patchList(arena, record, 3, 3, _declarators);
 		const node = arena.view(record);
 		return node as unknown as T.ForInitializerUsingKind.Bound;
@@ -28567,13 +28234,13 @@ function buildForInitializerUsingKind$patch(
 function buildForInitializerUsingKind$set(
 	source: object,
 	...[slot, input]:
-		| ['kind', Partial<T.ForInitializerUsingKind.Config>]
+		| ['async', Partial<T.ForInitializerUsingKind.Config>]
 		| ['declarators', Partial<T.ForInitializerUsingKind.Config>]
 ): T.ForInitializerUsingKind.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'kind':
+			case 'async':
 			case 'declarators':
 				return buildForInitializerUsingKind$patch(source, {
 					...(inputs.config as T.ForInitializerUsingKind.Config),
@@ -28582,16 +28249,16 @@ function buildForInitializerUsingKind$set(
 		}
 	}
 	switch (slot) {
-		case 'kind': {
+		case 'async': {
 			const config = input;
-			const _kind = kindIdStorage<NonNullable<T.ForInitializerUsingKind['_kind']>>(config.kind);
+			const _async = strictBooleanStorage(config.async);
 			return setSlot(
 				source,
 				TSKindId.ForInitializerUsingKind as const,
 				'for_initializer_using_kind',
 				0,
-				'kind',
-				_kind
+				'async',
+				_async
 			) as unknown as T.ForInitializerUsingKind.Bound;
 		}
 		case 'declarators': {
@@ -28611,9 +28278,9 @@ function buildForInitializerUsingKind$set(
 function withForInitializerUsingKind(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'kind':
-			return applySetter(args, (value: Admit<NonNullable<T.ForInitializerUsingKind.Config>['kind']>) =>
-				rebuilt(node, handle, () => buildForInitializerUsingKind$set(node, 'kind', { kind: value }))
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.ForInitializerUsingKind.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForInitializerUsingKind$set(node, 'async', { async: value }))
 			);
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
@@ -28625,116 +28292,18 @@ function withForInitializerUsingKind(node: object, setter: string, args: readonl
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
 
-export const buildFormalParametersGetAccessorSignature: TSKindId.FormalParametersGetAccessorSignature =
-	TSKindId.FormalParametersGetAccessorSignature;
-
-export function buildFormalParametersSetAccessorSignature<
-	V extends Admit<T.FormalParametersElementsSetAccessorSignature>
->(value: V & RefuseUndeclared<V>): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature<V extends Admit<T.SetterParameter>>(
+export function buildSetterParameters<V extends Admit<T.SetterParameter>>(
 	value: V & RefuseUndeclared<V>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature<
-	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
-	PatternSlot extends T.SetterParameter.Config['pattern'],
-	TypeSlot extends T.SetterParameter.Config['type']
->(
-	config: RefusingConfig<
-		T.SetterParameter.Config,
-		{ decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }
-	>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFormalParametersSetAccessorSignature(
-			args[0] as Parameters<typeof _buildFormalParametersSetAccessorSignature>[0]
-		);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersElementsSetAccessorSignature as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersSetAccessorSignature as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildFormalParametersSetAccessorSignature(
-				args[0] as Parameters<typeof _buildFormalParametersSetAccessorSignature>[0]
-			)
-		: _buildFormalParametersSetAccessorSignature(
-				(buildFormalParametersElementsSetAccessorSignature as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildFormalParametersSetAccessorSignature
-				>[0]
-			);
-}
-function _buildFormalParametersSetAccessorSignature(
-	value: Admit<T.FormalParametersElementsSetAccessorSignature>
-): T.FormalParametersSetAccessorSignature.Bound {
-	const _elements = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_formal_parameters_set_accessor_signature', { elements: _elements });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersSetAccessorSignature as const, { _elements });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.FormalParametersSetAccessorSignature as const);
-		storeCell(arena, record, 2, _elements);
-		const node = arena.view(record);
-		return node as unknown as T.FormalParametersSetAccessorSignature.Bound;
-	});
-}
-
-function _buildFormalParametersSetAccessorSignature$patch(
-	source: object,
-	value: Admit<T.FormalParametersElementsSetAccessorSignature>
-): T.FormalParametersSetAccessorSignature.Bound {
-	const _elements = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_formal_parameters_set_accessor_signature', { elements: _elements });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersSetAccessorSignature as const, { _elements });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FormalParametersSetAccessorSignature as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'elements', _elements));
-		const node = arena.view(record);
-		return node as unknown as T.FormalParametersSetAccessorSignature.Bound;
-	});
-}
-function withFormalParametersSetAccessorSignature(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (value: Admit<T.FormalParametersElementsSetAccessorSignature>) =>
-				rebuilt(node, handle, () => _buildFormalParametersSetAccessorSignature$patch(node, value))
-			);
-	}
-	throw new Error(`_formal_parameters_set_accessor_signature has no $with.${setter}`);
-}
-
-export function buildFormalParametersElementsSetAccessorSignature<V extends Admit<T.SetterParameter>>(
-	value: V & RefuseUndeclared<V>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature<
+	options?: T.SetterParameters.Options
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters<
 	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
 	PatternSlot extends T.SetterParameter.Config['pattern'],
 	TypeSlot extends T.SetterParameter.Config['type']
 >(
 	config: RefusingConfig<T.SetterParameter.Config, { decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }>
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature<
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters<
 	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
 	PatternSlot extends T.SetterParameter.Config['pattern'],
 	TypeSlot extends T.SetterParameter.Config['type']
@@ -28743,14 +28312,11 @@ export function buildFormalParametersElementsSetAccessorSignature<
 		T.SetterParameter.Config,
 		{ decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }
 	>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature(...args: unknown[]) {
+	options?: T.SetterParameters.Options
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters(...args: unknown[]) {
 	if (args[0] === undefined) {
-		return _buildFormalParametersElementsSetAccessorSignature(
-			args[0] as unknown as Parameters<typeof _buildFormalParametersElementsSetAccessorSignature>[0],
-			args[1] as never
-		);
+		return _buildSetterParameters(args[0] as unknown as Parameters<typeof _buildSetterParameters>[0], args[1] as never);
 	}
 	const prebuilt =
 		typeof args[0] === 'object' &&
@@ -28760,145 +28326,122 @@ export function buildFormalParametersElementsSetAccessorSignature(...args: unkno
 		args.slice(1).some((arg) => arg !== undefined) &&
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersElementsSetAccessorSignature as const)
+		(args[0] as { $type?: unknown }).$type === (TSKindId.SetterParameters as const)
 	) {
-		throw new TypeError(
-			'FormalParametersElementsSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
+		throw new TypeError('SetterParameters: a built node carries its own options; pass them when the node is built');
 	}
 	return prebuilt
-		? _buildFormalParametersElementsSetAccessorSignature(
-				args[0] as Parameters<typeof _buildFormalParametersElementsSetAccessorSignature>[0],
-				args[1] as never
-			)
-		: _buildFormalParametersElementsSetAccessorSignature(
-				(buildSetterParameter as (...a: unknown[]) => unknown)(args[0]) as Parameters<
-					typeof _buildFormalParametersElementsSetAccessorSignature
-				>[0],
+		? _buildSetterParameters(args[0] as Parameters<typeof _buildSetterParameters>[0], args[1] as never)
+		: _buildSetterParameters(
+				(buildSetterParameter as (...a: unknown[]) => unknown)(args[0]) as Parameters<typeof _buildSetterParameters>[0],
 				args[1] as never
 			);
 }
-function _buildFormalParametersElementsSetAccessorSignature(
+function _buildSetterParameters(
 	value: Admit<T.SetterParameter>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): T.FormalParametersElementsSetAccessorSignature.Bound {
-	const _item = value;
-	const _trailing_comma = coerceKindEnumStorage<
-		NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']>
-	>(blankArmStored(options?.trailingComma), [[',', TSKindId.Comma] as const]);
+	options?: T.SetterParameters.Options
+): T.SetterParameters.Bound {
+	const _parameter = value;
+	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+		blankArmStored(options?.trailingComma),
+		[[',', TSKindId.Comma] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, '_formal_parameters_elements_set_accessor_signature', {
-			item: _item,
-			trailingComma: _trailing_comma
-		});
+		admitChildren(handle, 'setter_parameters', { parameter: _parameter, trailingComma: _trailing_comma });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersElementsSetAccessorSignature as const, { _item, _trailing_comma });
+	handle?.verifyStored?.(TSKindId.SetterParameters as const, { _parameter, _trailing_comma });
 	return arena.scope(() => {
-		const record = arena.record(TSKindId.FormalParametersElementsSetAccessorSignature as const);
-		storeCell(arena, record, 2, _item);
+		const record = arena.record(TSKindId.SetterParameters as const);
+		storeCell(arena, record, 2, _parameter);
 		storeCell(arena, record, 3, _trailing_comma);
 		const node = arena.view(record);
-		return node as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+		return node as unknown as T.SetterParameters.Bound;
 	});
 }
 
-function _buildFormalParametersElementsSetAccessorSignature$patch(
+function _buildSetterParameters$patch(
 	source: object,
 	value: Admit<T.SetterParameter>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): T.FormalParametersElementsSetAccessorSignature.Bound {
-	const _item = value;
-	const _trailing_comma = coerceKindEnumStorage<
-		NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']>
-	>(blankArmStored(options?.trailingComma), [[',', TSKindId.Comma] as const]);
+	options?: T.SetterParameters.Options
+): T.SetterParameters.Bound {
+	const _parameter = value;
+	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+		blankArmStored(options?.trailingComma),
+		[[',', TSKindId.Comma] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, '_formal_parameters_elements_set_accessor_signature', {
-			item: _item,
-			trailingComma: _trailing_comma
-		});
+		admitChildren(handle, 'setter_parameters', { parameter: _parameter, trailingComma: _trailing_comma });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FormalParametersElementsSetAccessorSignature as const, { _item, _trailing_comma });
+	handle?.verifyStored?.(TSKindId.SetterParameters as const, { _parameter, _trailing_comma });
 	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FormalParametersElementsSetAccessorSignature as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'item', _item));
+		const record = arena.copy(source, TSKindId.SetterParameters as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'parameter', _parameter));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'trailingComma', _trailing_comma));
 		const node = arena.view(record);
-		return node as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+		return node as unknown as T.SetterParameters.Bound;
 	});
 }
-function _buildFormalParametersElementsSetAccessorSignature$set(
+function _buildSetterParameters$set(
 	source: object,
-	...[slot, input]:
-		| ['item', Admit<T.SetterParameter>]
-		| ['trailingComma', T.FormalParametersElementsSetAccessorSignature.Options]
-): T.FormalParametersElementsSetAccessorSignature.Bound {
+	...[slot, input]: ['parameter', Admit<T.SetterParameter>] | ['trailingComma', T.SetterParameters.Options]
+): T.SetterParameters.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'item':
-				return _buildFormalParametersElementsSetAccessorSignature$patch(
-					source,
-					input,
-					inputs.options as T.FormalParametersElementsSetAccessorSignature.Options
-				);
+			case 'parameter':
+				return _buildSetterParameters$patch(source, input, inputs.options as T.SetterParameters.Options);
 			case 'trailingComma':
-				return _buildFormalParametersElementsSetAccessorSignature$patch(
-					source,
-					inputs.config['item'] as Admit<T.SetterParameter>,
-					{ ...(inputs.options as T.FormalParametersElementsSetAccessorSignature.Options), ...input }
-				);
+				return _buildSetterParameters$patch(source, inputs.config['parameter'] as Admit<T.SetterParameter>, {
+					...(inputs.options as T.SetterParameters.Options),
+					...input
+				});
 		}
 	}
 	switch (slot) {
-		case 'item': {
+		case 'parameter': {
 			const value = input;
-			const _item = value;
+			const _parameter = value;
 			return setSlot(
 				source,
-				TSKindId.FormalParametersElementsSetAccessorSignature as const,
-				'_formal_parameters_elements_set_accessor_signature',
+				TSKindId.SetterParameters as const,
+				'setter_parameters',
 				0,
-				'item',
-				_item
-			) as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+				'parameter',
+				_parameter
+			) as unknown as T.SetterParameters.Bound;
 		}
 		case 'trailingComma': {
 			const options = input;
-			const _trailing_comma = coerceKindEnumStorage<
-				NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']>
-			>(blankArmStored(options?.trailingComma), [[',', TSKindId.Comma] as const]);
+			const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+				blankArmStored(options?.trailingComma),
+				[[',', TSKindId.Comma] as const]
+			);
 			return setSlot(
 				source,
-				TSKindId.FormalParametersElementsSetAccessorSignature as const,
-				'_formal_parameters_elements_set_accessor_signature',
+				TSKindId.SetterParameters as const,
+				'setter_parameters',
 				1,
 				'trailingComma',
 				_trailing_comma
-			) as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+			) as unknown as T.SetterParameters.Bound;
 		}
 	}
 }
-function withFormalParametersElementsSetAccessorSignature(
-	node: object,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
+function withSetterParameters(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'item':
+		case 'parameter':
 			return applySetter(args, (value: Admit<T.SetterParameter>) =>
-				rebuilt(node, handle, () => _buildFormalParametersElementsSetAccessorSignature$set(node, 'item', value))
+				rebuilt(node, handle, () => _buildSetterParameters$set(node, 'parameter', value))
 			);
 		case 'trailingComma':
 			return applySetter(args, (spelling: TSKindId.Comma | null) =>
-				rebuilt(node, handle, () =>
-					_buildFormalParametersElementsSetAccessorSignature$set(node, 'trailingComma', { trailingComma: spelling })
-				)
+				rebuilt(node, handle, () => _buildSetterParameters$set(node, 'trailingComma', { trailingComma: spelling }))
 			);
 	}
-	throw new Error(`_formal_parameters_elements_set_accessor_signature has no $with.${setter}`);
+	throw new Error(`setter_parameters has no $with.${setter}`);
 }
 
 export function buildSetterParameter<
@@ -29896,13 +29439,10 @@ function withMethodDefinitionGetter(node: object, setter: string, args: readonly
 
 export function buildMethodDefinitionSetter<
 	NameSlot extends T.MethodDefinitionSetter.Config['name'],
-	ParametersSlot extends T.MethodDefinitionSetter.Config['parameters'],
+	ParameterSlot extends T.MethodDefinitionSetter.Config['parameter'],
 	BodySlot extends T.MethodDefinitionSetter.Config['body']
 >(
-	config: RefusingConfig<
-		T.MethodDefinitionSetter.Config,
-		{ name: NameSlot; parameters: ParametersSlot; body: BodySlot }
-	>
+	config: RefusingConfig<T.MethodDefinitionSetter.Config, { name: NameSlot; parameter: ParameterSlot; body: BodySlot }>
 ): T.MethodDefinitionSetter.Bound;
 export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Config): T.MethodDefinitionSetter.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDefinitionSetter, [config]);
@@ -29912,11 +29452,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const _body = orDefault(config.body, () => buildStatementBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -29925,7 +29461,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters,
+			parameter: _parameter,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
@@ -29934,7 +29470,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		_static,
 		_override,
 		_name,
-		_parameters,
+		_parameter,
 		_body
 	});
 	return arena.scope(() => {
@@ -29943,7 +29479,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_override) storeFlag(record.data, record.base + 2, 2);
 		storeCell(arena, record, 4, _name);
-		storeCell(arena, record, 5, _parameters);
+		storeCell(arena, record, 5, _parameter);
 		storeCell(arena, record, 6, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MethodDefinitionSetter.Bound;
@@ -29961,11 +29497,7 @@ function buildMethodDefinitionSetter$patch(
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const _body = orDefault(config.body, () => buildStatementBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -29974,7 +29506,7 @@ function buildMethodDefinitionSetter$patch(
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters,
+			parameter: _parameter,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
@@ -29983,7 +29515,7 @@ function buildMethodDefinitionSetter$patch(
 		_static,
 		_override,
 		_name,
-		_parameters,
+		_parameter,
 		_body
 	});
 	return arena.scope(() => {
@@ -29992,7 +29524,7 @@ function buildMethodDefinitionSetter$patch(
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
 		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MethodDefinitionSetter.Bound;
@@ -30005,7 +29537,7 @@ function buildMethodDefinitionSetter$set(
 		| ['static', Partial<T.MethodDefinitionSetter.Config>]
 		| ['override', Partial<T.MethodDefinitionSetter.Config>]
 		| ['name', Partial<T.MethodDefinitionSetter.Config>]
-		| ['parameters', Partial<T.MethodDefinitionSetter.Config>]
+		| ['parameter', Partial<T.MethodDefinitionSetter.Config>]
 		| ['body', Partial<T.MethodDefinitionSetter.Config>]
 ): T.MethodDefinitionSetter.Bound {
 	if (!patchesByCopy(source)) {
@@ -30015,7 +29547,7 @@ function buildMethodDefinitionSetter$set(
 			case 'static':
 			case 'override':
 			case 'name':
-			case 'parameters':
+			case 'parameter':
 			case 'body':
 				return buildMethodDefinitionSetter$patch(source, {
 					...(inputs.config as T.MethodDefinitionSetter.Config),
@@ -30074,20 +29606,20 @@ function buildMethodDefinitionSetter$set(
 				_name
 			) as unknown as T.MethodDefinitionSetter.Bound;
 		}
-		case 'parameters': {
+		case 'parameter': {
 			const config = input;
-			const _parameters = wrapHoisted(
-				config.parameters,
-				(v: never) => buildFormalParametersSetAccessorSignature(v),
-				TSKindId.FormalParametersSetAccessorSignature
+			const _parameter = wrapHoisted(
+				config.parameter,
+				(v: never) => buildSetterParameters(v),
+				TSKindId.SetterParameters
 			);
 			return setSlot(
 				source,
 				TSKindId.MethodDefinitionSetter as const,
 				'method_definition_setter',
 				4,
-				'parameters',
-				_parameters
+				'parameter',
+				_parameter
 			) as unknown as T.MethodDefinitionSetter.Bound;
 		}
 		case 'body': {
@@ -30127,30 +29659,24 @@ function withMethodDefinitionSetter(node: object, setter: string, args: readonly
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'name', { name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.MethodDefinitionSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'parameters', { parameters: value }))
+					applySetter(args, (value: Admit<NonNullable<T.MethodDefinitionSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildMethodDefinitionSetter$set(node, 'parameter', { parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.StatementBlock>) =>
@@ -30829,9 +30355,9 @@ function withMethodSignatureGetter(node: object, setter: string, args: readonly 
 
 export function buildMethodSignatureSetter<
 	NameSlot extends T.MethodSignatureSetter.Config['name'],
-	ParametersSlot extends T.MethodSignatureSetter.Config['parameters']
+	ParameterSlot extends T.MethodSignatureSetter.Config['parameter']
 >(
-	config: RefusingConfig<T.MethodSignatureSetter.Config, { name: NameSlot; parameters: ParametersSlot }>
+	config: RefusingConfig<T.MethodSignatureSetter.Config, { name: NameSlot; parameter: ParameterSlot }>
 ): T.MethodSignatureSetter.Bound;
 export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Config): T.MethodSignatureSetter.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodSignatureSetter, [config]);
@@ -30841,11 +30367,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_signature_setter', {
@@ -30853,7 +30375,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.MethodSignatureSetter as const, {
@@ -30861,7 +30383,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 		_static,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MethodSignatureSetter as const);
@@ -30869,7 +30391,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 		if (_static) storeFlag(record.data, record.base + 2, 1);
 		if (_override) storeFlag(record.data, record.base + 2, 2);
 		storeCell(arena, record, 4, _name);
-		storeCell(arena, record, 5, _parameters);
+		storeCell(arena, record, 5, _parameter);
 		const node = arena.view(record);
 		return node as unknown as T.MethodSignatureSetter.Bound;
 	});
@@ -30886,11 +30408,7 @@ function buildMethodSignatureSetter$patch(
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_signature_setter', {
@@ -30898,7 +30416,7 @@ function buildMethodSignatureSetter$patch(
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.MethodSignatureSetter as const, {
@@ -30906,7 +30424,7 @@ function buildMethodSignatureSetter$patch(
 		_static,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodSignatureSetter as const);
@@ -30914,7 +30432,7 @@ function buildMethodSignatureSetter$patch(
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
 		const node = arena.view(record);
 		return node as unknown as T.MethodSignatureSetter.Bound;
 	});
@@ -30926,7 +30444,7 @@ function buildMethodSignatureSetter$set(
 		| ['static', Partial<T.MethodSignatureSetter.Config>]
 		| ['override', Partial<T.MethodSignatureSetter.Config>]
 		| ['name', Partial<T.MethodSignatureSetter.Config>]
-		| ['parameters', Partial<T.MethodSignatureSetter.Config>]
+		| ['parameter', Partial<T.MethodSignatureSetter.Config>]
 ): T.MethodSignatureSetter.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -30935,7 +30453,7 @@ function buildMethodSignatureSetter$set(
 			case 'static':
 			case 'override':
 			case 'name':
-			case 'parameters':
+			case 'parameter':
 				return buildMethodSignatureSetter$patch(source, {
 					...(inputs.config as T.MethodSignatureSetter.Config),
 					...input
@@ -30993,20 +30511,20 @@ function buildMethodSignatureSetter$set(
 				_name
 			) as unknown as T.MethodSignatureSetter.Bound;
 		}
-		case 'parameters': {
+		case 'parameter': {
 			const config = input;
-			const _parameters = wrapHoisted(
-				config.parameters,
-				(v: never) => buildFormalParametersSetAccessorSignature(v),
-				TSKindId.FormalParametersSetAccessorSignature
+			const _parameter = wrapHoisted(
+				config.parameter,
+				(v: never) => buildSetterParameters(v),
+				TSKindId.SetterParameters
 			);
 			return setSlot(
 				source,
 				TSKindId.MethodSignatureSetter as const,
 				'method_signature_setter',
 				4,
-				'parameters',
-				_parameters
+				'parameter',
+				_parameter
 			) as unknown as T.MethodSignatureSetter.Bound;
 		}
 	}
@@ -31034,30 +30552,24 @@ function withMethodSignatureSetter(node: object, setter: string, args: readonly 
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'name', { name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.MethodSignatureSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'parameters', { parameters: value }))
+					applySetter(args, (value: Admit<NonNullable<T.MethodSignatureSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildMethodSignatureSetter$set(node, 'parameter', { parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`method_signature_setter has no $with.${setter}`);
@@ -31640,9 +31152,9 @@ function withAbstractMethodSignatureGetter(node: object, setter: string, args: r
 
 export function buildAbstractMethodSignatureSetter<
 	NameSlot extends T.AbstractMethodSignatureSetter.Config['name'],
-	ParametersSlot extends T.AbstractMethodSignatureSetter.Config['parameters']
+	ParameterSlot extends T.AbstractMethodSignatureSetter.Config['parameter']
 >(
-	config: RefusingConfig<T.AbstractMethodSignatureSetter.Config, { name: NameSlot; parameters: ParametersSlot }>
+	config: RefusingConfig<T.AbstractMethodSignatureSetter.Config, { name: NameSlot; parameter: ParameterSlot }>
 ): T.AbstractMethodSignatureSetter.Bound;
 export function buildAbstractMethodSignatureSetter(
 	config: T.AbstractMethodSignatureSetter.Config
@@ -31653,32 +31165,28 @@ export function buildAbstractMethodSignatureSetter(
 	>(config.accessibilityModifier);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'abstract_method_signature_setter', {
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.AbstractMethodSignatureSetter as const, {
 		_accessibility_modifier,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.AbstractMethodSignatureSetter as const);
 		storeCell(arena, record, 3, _accessibility_modifier);
 		if (_override) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 4, _name);
-		storeCell(arena, record, 5, _parameters);
+		storeCell(arena, record, 5, _parameter);
 		const node = arena.view(record);
 		return node as unknown as T.AbstractMethodSignatureSetter.Bound;
 	});
@@ -31694,32 +31202,28 @@ function buildAbstractMethodSignatureSetter$patch(
 	>(config.accessibilityModifier);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'abstract_method_signature_setter', {
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.AbstractMethodSignatureSetter as const, {
 		_accessibility_modifier,
 		_override,
 		_name,
-		_parameters
+		_parameter
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractMethodSignatureSetter as const);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractMethodSignatureSetter.Bound;
 	});
@@ -31730,7 +31234,7 @@ function buildAbstractMethodSignatureSetter$set(
 		| ['accessibilityModifier', Partial<T.AbstractMethodSignatureSetter.Config>]
 		| ['override', Partial<T.AbstractMethodSignatureSetter.Config>]
 		| ['name', Partial<T.AbstractMethodSignatureSetter.Config>]
-		| ['parameters', Partial<T.AbstractMethodSignatureSetter.Config>]
+		| ['parameter', Partial<T.AbstractMethodSignatureSetter.Config>]
 ): T.AbstractMethodSignatureSetter.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
@@ -31738,7 +31242,7 @@ function buildAbstractMethodSignatureSetter$set(
 			case 'accessibilityModifier':
 			case 'override':
 			case 'name':
-			case 'parameters':
+			case 'parameter':
 				return buildAbstractMethodSignatureSetter$patch(source, {
 					...(inputs.config as T.AbstractMethodSignatureSetter.Config),
 					...input
@@ -31784,20 +31288,20 @@ function buildAbstractMethodSignatureSetter$set(
 				_name
 			) as unknown as T.AbstractMethodSignatureSetter.Bound;
 		}
-		case 'parameters': {
+		case 'parameter': {
 			const config = input;
-			const _parameters = wrapHoisted(
-				config.parameters,
-				(v: never) => buildFormalParametersSetAccessorSignature(v),
-				TSKindId.FormalParametersSetAccessorSignature
+			const _parameter = wrapHoisted(
+				config.parameter,
+				(v: never) => buildSetterParameters(v),
+				TSKindId.SetterParameters
 			);
 			return setSlot(
 				source,
 				TSKindId.AbstractMethodSignatureSetter as const,
 				'abstract_method_signature_setter',
 				3,
-				'parameters',
-				_parameters
+				'parameter',
+				_parameter
 			) as unknown as T.AbstractMethodSignatureSetter.Bound;
 		}
 	}
@@ -31823,32 +31327,24 @@ function withAbstractMethodSignatureSetter(node: object, setter: string, args: r
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildAbstractMethodSignatureSetter$set(node, 'name', { name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () =>
-							buildAbstractMethodSignatureSetter$set(node, 'parameters', { parameters: value })
-						)
+					applySetter(args, (value: Admit<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildAbstractMethodSignatureSetter$set(node, 'parameter', { parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`abstract_method_signature_setter has no $with.${setter}`);
@@ -33997,11 +33493,11 @@ export type FluentKindMap = {
 	type_parameters_elements: T.TypeParametersElements.Bound;
 	tuple_type_members: T.TupleTypeMembers.Bound;
 	import_clause_group: T.ImportClauseGroup.Bound;
-	using_declaration_arm: T.UsingDeclarationArm;
 	catch_clause_group: T.CatchClauseGroup.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
 	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
 	ambient_declaration_module: T.AmbientDeclarationModule.Bound;
+	for_binding: T.ForBinding.Bound;
 	object_type_content: T.ObjectTypeContent.Bound;
 	comment_line: T.CommentLine.Bound;
 	comment_block: T.CommentBlock.Bound;
@@ -34020,6 +33516,7 @@ export type FluentKindMap = {
 	number_bigint_decimal: T.NumberBigintDecimal.Bound;
 	binary_expression_in: T.BinaryExpressionIn.Bound;
 	binary_expression_default: T.BinaryExpressionDefault.Bound;
+	default_case_label: T.DefaultCaseLabel;
 	empty_member: T.EmptyMember;
 	class_body_member_method: T.ClassBodyMemberMethod.Bound;
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
@@ -34056,16 +33553,13 @@ export type FluentKindMap = {
 	variable_declarator_definite: T.VariableDeclaratorDefinite.Bound;
 	meta_property_new_target: T.MetaPropertyNewTarget;
 	meta_property_import_meta: T.MetaPropertyImportMeta;
-	for_header_lhs: T.ForHeaderLhs.Bound;
-	for_header_var_kind: T.ForHeaderVarKind.Bound;
-	for_header_let_const_kind: T.ForHeaderLetConstKind.Bound;
-	for_header_using_kind: T.ForHeaderUsingKind.Bound;
+	for_declaration_var_kind: T.ForDeclarationVarKind.Bound;
+	for_declaration_let_const_kind: T.ForDeclarationLetConstKind.Bound;
+	for_declaration_using_kind: T.ForDeclarationUsingKind.Bound;
 	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
 	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
 	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
-	_formal_parameters_get_accessor_signature: T.FormalParametersGetAccessorSignature;
-	_formal_parameters_set_accessor_signature: T.FormalParametersSetAccessorSignature.Bound;
-	_formal_parameters_elements_set_accessor_signature: T.FormalParametersElementsSetAccessorSignature.Bound;
+	setter_parameters: T.SetterParameters.Bound;
 	setter_parameter: T.SetterParameter.Bound;
 	method_definition_plain: T.MethodDefinitionPlain.Bound;
 	method_definition_getter: T.MethodDefinitionGetter.Bound;
@@ -34276,11 +33770,11 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
-	using_declaration_arm: buildUsingDeclarationArm,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	ambient_declaration_module: buildAmbientDeclarationModule,
+	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
 	comment_block: buildCommentBlock,
@@ -34299,6 +33793,7 @@ export const _factoryMap = {
 	number_bigint_decimal: buildNumberBigintDecimal,
 	binary_expression_in: buildBinaryExpressionIn,
 	binary_expression_default: buildBinaryExpressionDefault,
+	default_case_label: buildDefaultCaseLabel,
 	empty_member: buildEmptyMember,
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
@@ -34335,16 +33830,13 @@ export const _factoryMap = {
 	variable_declarator_definite: buildVariableDeclaratorDefinite,
 	meta_property_new_target: buildMetaPropertyNewTarget,
 	meta_property_import_meta: buildMetaPropertyImportMeta,
-	for_header_lhs: buildForHeaderLhs,
-	for_header_var_kind: buildForHeaderVarKind,
-	for_header_let_const_kind: buildForHeaderLetConstKind,
-	for_header_using_kind: buildForHeaderUsingKind,
+	for_declaration_var_kind: buildForDeclarationVarKind,
+	for_declaration_let_const_kind: buildForDeclarationLetConstKind,
+	for_declaration_using_kind: buildForDeclarationUsingKind,
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	_formal_parameters_get_accessor_signature: buildFormalParametersGetAccessorSignature,
-	_formal_parameters_set_accessor_signature: buildFormalParametersSetAccessorSignature,
-	_formal_parameters_elements_set_accessor_signature: buildFormalParametersElementsSetAccessorSignature,
+	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
 	method_definition_getter: buildMethodDefinitionGetter,
@@ -34385,517 +33877,516 @@ export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
 		2: withHashBangLine,
 		101: withEscapeSequence,
-		109: withPrivatePropertyIdentifier,
-		138: withCommentLine,
-		139: withCommentBlock,
-		140: withNumberHex,
-		141: withNumberFloatPoint,
-		142: withNumberFloatLeadingPoint,
-		143: withNumberFloatScientific,
-		144: withNumberLegacyOctal,
-		146: withNumberBinary,
-		147: withNumberOctal,
-		148: withNumberBigintHex,
-		149: withNumberBigintBinary,
-		150: withNumberBigintOctal,
-		151: withNumberBigintDecimal,
-		190: withProgram,
-		192: withNamespaceExport,
-		193: withExportClause,
-		194: withExportSpecifier,
-		198: withImportStatement,
-		199: withImportClause,
-		201: withNamespaceImport,
-		202: withNamedImports,
-		204: withImportAttribute,
-		206: withExpressionStatement,
-		207: withVariableDeclaration,
-		208: withLexicalDeclaration,
-		209: withUsingDeclaration,
-		211: withStatementBlock,
-		212: withElseClause,
-		213: withIfStatement,
-		214: withSwitchStatement,
-		215: withForStatement,
-		216: withForInStatement,
-		218: withWhileStatement,
-		219: withDoStatement,
-		220: withTryStatement,
-		221: withWithStatement,
-		222: withBreakStatement,
-		223: withContinueStatement,
-		224: withDebuggerStatement,
-		225: withReturnStatement,
-		226: withThrowStatement,
-		228: withLabeledStatement,
-		229: withSwitchBody,
-		230: withSwitchCase,
-		231: withSwitchDefault,
-		232: withCatchClause,
-		233: withFinallyClause,
-		237: withYieldExpression,
-		238: withObject,
-		239: withObjectPattern,
-		240: withAssignmentPattern,
-		241: withObjectAssignmentPattern,
-		242: withArray,
-		243: withArrayPattern,
-		244: withNestedIdentifier,
-		245: withClass,
-		246: withClassDeclaration,
-		247: withClassHeritage,
-		248: withFunctionExpression,
-		249: withFunctionDeclaration,
-		250: withGeneratorFunction,
-		251: withGeneratorFunctionDeclaration,
-		252: withArrowFunction,
-		257: withNewExpression,
-		258: withAwaitExpression,
-		259: withMemberExpression,
-		260: withSubscriptExpression,
-		261: withLhsExpression,
-		262: withAssignmentExpression,
-		264: withAugmentedAssignmentExpression,
-		267: withSpreadElement,
-		268: withTernaryExpression,
-		270: withUnaryExpression,
-		272: withSequenceExpression,
-		274: withTemplateString,
-		275: withTemplateSubstitution,
-		276: withRegex,
-		284: withArguments,
-		285: withDecorator,
-		286: withDecoratorMemberExpression,
-		287: withDecoratorCallExpression,
-		288: withClassBody,
-		289: withFormalParameters,
-		290: withClassStaticBlock,
-		292: withRestPattern,
-		294: withPair,
-		295: withPairPattern,
-		297: withComputedPropertyName,
-		300: withNonNullExpression,
-		303: withFunctionSignature,
-		304: withDecoratorParenthesizedExpression,
-		305: withTypeAssertion,
-		306: withAsExpression,
-		307: withSatisfiesExpression,
-		308: withInstantiationExpression,
-		309: withImportRequireClause,
-		310: withExtendsClause,
-		311: withExtendsClauseSingle,
-		312: withImplementsClause,
-		313: withAmbientDeclaration,
-		314: withAbstractClassDeclaration,
-		315: withModule,
-		316: withInternalModule,
-		318: withImportAlias,
-		319: withNestedTypeIdentifier,
-		320: withInterfaceDeclaration,
-		321: withExtendsTypeClause,
-		322: withEnumDeclaration,
-		323: withEnumBody,
-		324: withEnumAssignment,
-		325: withTypeAliasDeclaration,
-		328: withRequiredParameter,
-		329: withOptionalParameter,
-		331: withOmittingTypeAnnotation,
-		332: withAddingTypeAnnotation,
-		333: withOptingTypeAnnotation,
-		334: withTypeAnnotation,
-		335: withTypeQueryMemberExpressionInTypeAnnotation,
-		336: withTypeQueryCallExpressionInTypeAnnotation,
-		337: withAsserts,
-		338: withAssertsAnnotation,
-		340: withTupleParameter,
-		341: withOptionalTupleParameter,
-		342: withOptionalType,
-		343: withRestType,
-		345: withConstructorType,
-		347: withTemplateType,
-		348: withTemplateLiteralType,
-		349: withInferType,
-		350: withConditionalType,
-		351: withGenericType,
-		352: withTypePredicate,
-		353: withTypePredicateAnnotation,
-		354: withTypeQueryMemberExpression,
-		355: withTypeQuerySubscriptExpression,
-		356: withTypeQueryCallExpression,
-		357: withTypeQueryInstantiationExpression,
-		358: withTypeQuery,
-		359: withIndexTypeQuery,
-		360: withLookupType,
-		361: withMappedTypeClause,
-		362: withLiteralType,
-		365: withFlowMaybeType,
-		366: withParenthesizedType,
-		368: withTypeArguments,
-		369: withObjectType,
-		370: withCallSignature,
-		371: withPropertySignature,
-		372: withTypeParameters,
-		373: withTypeParameter,
-		374: withDefaultType,
-		375: withConstraint,
-		376: withConstructSignature,
-		378: withArrayType,
-		379: withTupleType,
-		380: withReadonlyType,
-		381: withUnionType,
-		382: withIntersectionType,
-		383: withFunctionType,
-		384: withExportSpecifiers,
-		385: withImportSpecifiers,
-		387: withFormalParametersElements,
-		388: withEnumBodyElementName,
-		390: withEnumBodyElements,
-		391: withTypes,
-		392: withTypeParametersElements,
-		393: withTupleTypeMembers,
-		394: withImportClauseGroup,
-		396: withCatchClauseGroup,
-		397: withGetAccessorSignature,
-		400: withAmbientDeclarationGlobal,
-		401: withAmbientDeclarationModule,
+		108: withPrivatePropertyIdentifier,
+		137: withCommentLine,
+		138: withCommentBlock,
+		139: withNumberHex,
+		140: withNumberFloatPoint,
+		141: withNumberFloatLeadingPoint,
+		142: withNumberFloatScientific,
+		143: withNumberLegacyOctal,
+		145: withNumberBinary,
+		146: withNumberOctal,
+		147: withNumberBigintHex,
+		148: withNumberBigintBinary,
+		149: withNumberBigintOctal,
+		150: withNumberBigintDecimal,
+		189: withProgram,
+		191: withNamespaceExport,
+		192: withExportClause,
+		193: withExportSpecifier,
+		197: withImportStatement,
+		198: withImportClause,
+		200: withNamespaceImport,
+		201: withNamedImports,
+		203: withImportAttribute,
+		205: withExpressionStatement,
+		206: withVariableDeclaration,
+		207: withLexicalDeclaration,
+		208: withUsingDeclaration,
+		210: withStatementBlock,
+		211: withElseClause,
+		212: withIfStatement,
+		213: withSwitchStatement,
+		214: withForStatement,
+		215: withForInStatement,
+		217: withWhileStatement,
+		218: withDoStatement,
+		219: withTryStatement,
+		220: withWithStatement,
+		221: withBreakStatement,
+		222: withContinueStatement,
+		223: withDebuggerStatement,
+		224: withReturnStatement,
+		225: withThrowStatement,
+		227: withLabeledStatement,
+		228: withSwitchBody,
+		229: withSwitchCase,
+		230: withSwitchDefault,
+		231: withCatchClause,
+		232: withFinallyClause,
+		236: withYieldExpression,
+		237: withObject,
+		238: withObjectPattern,
+		239: withAssignmentPattern,
+		240: withObjectAssignmentPattern,
+		241: withArray,
+		242: withArrayPattern,
+		243: withNestedIdentifier,
+		244: withClass,
+		245: withClassDeclaration,
+		246: withClassHeritage,
+		247: withFunctionExpression,
+		248: withFunctionDeclaration,
+		249: withGeneratorFunction,
+		250: withGeneratorFunctionDeclaration,
+		251: withArrowFunction,
+		256: withNewExpression,
+		257: withAwaitExpression,
+		258: withMemberExpression,
+		259: withSubscriptExpression,
+		260: withLhsExpression,
+		261: withAssignmentExpression,
+		263: withAugmentedAssignmentExpression,
+		266: withSpreadElement,
+		267: withTernaryExpression,
+		269: withUnaryExpression,
+		271: withSequenceExpression,
+		273: withTemplateString,
+		274: withTemplateSubstitution,
+		275: withRegex,
+		283: withArguments,
+		284: withDecorator,
+		285: withDecoratorMemberExpression,
+		286: withDecoratorCallExpression,
+		287: withClassBody,
+		288: withFormalParameters,
+		289: withClassStaticBlock,
+		291: withRestPattern,
+		293: withPair,
+		294: withPairPattern,
+		296: withComputedPropertyName,
+		299: withNonNullExpression,
+		302: withFunctionSignature,
+		303: withDecoratorParenthesizedExpression,
+		304: withTypeAssertion,
+		305: withAsExpression,
+		306: withSatisfiesExpression,
+		307: withInstantiationExpression,
+		308: withImportRequireClause,
+		309: withExtendsClause,
+		310: withExtendsClauseSingle,
+		311: withImplementsClause,
+		312: withAmbientDeclaration,
+		313: withAbstractClassDeclaration,
+		314: withModule,
+		315: withInternalModule,
+		317: withImportAlias,
+		318: withNestedTypeIdentifier,
+		319: withInterfaceDeclaration,
+		320: withExtendsTypeClause,
+		321: withEnumDeclaration,
+		322: withEnumBody,
+		323: withEnumAssignment,
+		324: withTypeAliasDeclaration,
+		327: withRequiredParameter,
+		328: withOptionalParameter,
+		330: withOmittingTypeAnnotation,
+		331: withAddingTypeAnnotation,
+		332: withOptingTypeAnnotation,
+		333: withTypeAnnotation,
+		334: withTypeQueryMemberExpressionInTypeAnnotation,
+		335: withTypeQueryCallExpressionInTypeAnnotation,
+		336: withAsserts,
+		337: withAssertsAnnotation,
+		339: withTupleParameter,
+		340: withOptionalTupleParameter,
+		341: withOptionalType,
+		342: withRestType,
+		344: withConstructorType,
+		346: withTemplateType,
+		347: withTemplateLiteralType,
+		348: withInferType,
+		349: withConditionalType,
+		350: withGenericType,
+		351: withTypePredicate,
+		352: withTypePredicateAnnotation,
+		353: withTypeQueryMemberExpression,
+		354: withTypeQuerySubscriptExpression,
+		355: withTypeQueryCallExpression,
+		356: withTypeQueryInstantiationExpression,
+		357: withTypeQuery,
+		358: withIndexTypeQuery,
+		359: withLookupType,
+		360: withMappedTypeClause,
+		361: withLiteralType,
+		364: withFlowMaybeType,
+		365: withParenthesizedType,
+		367: withTypeArguments,
+		368: withObjectType,
+		369: withCallSignature,
+		370: withPropertySignature,
+		371: withTypeParameters,
+		372: withTypeParameter,
+		373: withDefaultType,
+		374: withConstraint,
+		375: withConstructSignature,
+		377: withArrayType,
+		378: withTupleType,
+		379: withReadonlyType,
+		380: withUnionType,
+		381: withIntersectionType,
+		382: withFunctionType,
+		383: withExportSpecifiers,
+		384: withImportSpecifiers,
+		386: withFormalParametersElements,
+		387: withEnumBodyElementName,
+		389: withEnumBodyElements,
+		390: withTypes,
+		391: withTypeParametersElements,
+		392: withTupleTypeMembers,
+		393: withImportClauseGroup,
+		394: withCatchClauseGroup,
+		395: withGetAccessorSignature,
+		398: withAmbientDeclarationGlobal,
+		399: withAmbientDeclarationModule,
+		401: withForBinding,
 		402: withObjectTypeContent,
 		403: withLiteralTypeNegativeNumber,
 		405: withBinaryExpressionIn,
 		406: withBinaryExpressionDefault,
-		408: withClassBodyMemberMethod,
-		409: withClassBodyMemberMethodSig,
-		410: withClassBodyMemberDeclaration,
-		411: withIndexSignatureColon,
-		412: withIndexSignatureMappedTypeClause,
-		413: withImportStatementClauseFrom,
-		414: withYieldExpressionDelegate,
-		416: withImportSpecifierName,
-		417: withImportSpecifierAs,
-		418: withParenthesizedExpressionTyped,
-		419: withParenthesizedExpressionSequence,
-		421: withExportStatementEqualsExport,
-		422: withExportStatementNamespaceExport,
-		423: withCallExpressionCall,
-		424: withCallExpressionTemplateCall,
-		425: withCallExpressionMember,
-		426: withStringDouble,
-		427: withStringSingle,
-		428: withUpdateExpressionPostfix,
-		429: withUpdateExpressionPrefix,
-		430: withArrowFunctionParameter,
-		431: withClassHeritageExtendsClause,
-		432: withImportClauseDefaultImport,
-		433: withExportStatementDefaultFrom,
-		434: withExportStatementDefaultDeclaration,
-		435: withExportStatementDefaultFromStarFrom,
-		436: withExportStatementDefaultFromNsFrom,
-		437: withExportStatementDefaultFromClauseFrom,
-		438: withExportStatementDefaultDeclarationDefaultKw,
-		439: withExportStatementDefaultDeclarationDefaultKwValue,
-		440: withVariableDeclaratorPlain,
-		441: withVariableDeclaratorDefinite,
-		444: withForHeaderLhs,
-		445: withForHeaderVarKind,
-		446: withForHeaderLetConstKind,
-		447: withForHeaderUsingKind,
+		409: withClassBodyMemberMethod,
+		410: withClassBodyMemberMethodSig,
+		411: withClassBodyMemberDeclaration,
+		412: withIndexSignatureColon,
+		413: withIndexSignatureMappedTypeClause,
+		414: withImportStatementClauseFrom,
+		415: withYieldExpressionDelegate,
+		417: withImportSpecifierName,
+		418: withImportSpecifierAs,
+		419: withParenthesizedExpressionTyped,
+		420: withParenthesizedExpressionSequence,
+		422: withExportStatementEqualsExport,
+		423: withExportStatementNamespaceExport,
+		424: withCallExpressionCall,
+		425: withCallExpressionTemplateCall,
+		426: withCallExpressionMember,
+		427: withStringDouble,
+		428: withStringSingle,
+		429: withUpdateExpressionPostfix,
+		430: withUpdateExpressionPrefix,
+		431: withArrowFunctionParameter,
+		432: withClassHeritageExtendsClause,
+		433: withImportClauseDefaultImport,
+		434: withExportStatementDefaultFrom,
+		435: withExportStatementDefaultDeclaration,
+		436: withExportStatementDefaultFromStarFrom,
+		437: withExportStatementDefaultFromNsFrom,
+		438: withExportStatementDefaultFromClauseFrom,
+		439: withExportStatementDefaultDeclarationDefaultKw,
+		440: withExportStatementDefaultDeclarationDefaultKwValue,
+		441: withVariableDeclaratorPlain,
+		442: withVariableDeclaratorDefinite,
+		445: withForDeclarationVarKind,
+		446: withForDeclarationLetConstKind,
+		447: withForDeclarationUsingKind,
 		448: withForInitializerLetConstKind,
 		449: withForInitializerVarKind,
 		450: withForInitializerUsingKind,
-		453: withFormalParametersSetAccessorSignature,
-		454: withFormalParametersElementsSetAccessorSignature,
-		455: withSetterParameter,
-		458: withMethodDefinitionPlain,
-		459: withMethodDefinitionGetter,
-		460: withMethodDefinitionSetter,
-		461: withMethodSignaturePlain,
-		462: withMethodSignatureGetter,
-		463: withMethodSignatureSetter,
-		464: withAbstractMethodSignaturePlain,
-		465: withAbstractMethodSignatureGetter,
-		466: withAbstractMethodSignatureSetter,
-		467: withPublicFieldDefinitionPlain,
-		468: withPublicFieldDefinitionAccessor,
-		469: withConstructorDeclaration,
-		473: withReceiverParameterDeclaration,
-		475: withFormalParametersElementsReceiver,
-		476: withFormalParametersElementsReceiverGroup,
-		503: withInterfaceBody
+		453: withSetterParameters,
+		454: withSetterParameter,
+		464: withMethodDefinitionPlain,
+		465: withMethodDefinitionGetter,
+		466: withMethodDefinitionSetter,
+		467: withMethodSignaturePlain,
+		468: withMethodSignatureGetter,
+		469: withMethodSignatureSetter,
+		470: withAbstractMethodSignaturePlain,
+		471: withAbstractMethodSignatureGetter,
+		472: withAbstractMethodSignatureSetter,
+		473: withPublicFieldDefinitionPlain,
+		474: withPublicFieldDefinitionAccessor,
+		479: withConstructorDeclaration,
+		483: withReceiverParameterDeclaration,
+		485: withFormalParametersElementsReceiver,
+		486: withFormalParametersElementsReceiverGroup,
+		513: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
 		101: 4,
-		109: 4,
+		108: 4,
+		137: 4,
 		138: 4,
-		139: 4,
-		140: 5,
-		141: 8,
+		139: 5,
+		140: 8,
+		141: 7,
 		142: 7,
-		143: 7,
-		144: 4,
+		143: 4,
+		145: 5,
 		146: 5,
-		147: 5,
+		147: 4,
 		148: 4,
 		149: 4,
 		150: 4,
-		151: 4,
-		190: 4,
+		189: 4,
+		191: 3,
 		192: 3,
-		193: 3,
-		194: 5,
-		198: 6,
-		199: 3,
+		193: 5,
+		197: 6,
+		198: 3,
+		200: 3,
 		201: 3,
-		202: 3,
-		204: 4,
+		203: 4,
+		205: 4,
 		206: 4,
-		207: 4,
+		207: 5,
 		208: 5,
-		209: 5,
-		211: 4,
-		212: 3,
-		213: 5,
-		214: 4,
-		215: 6,
-		216: 5,
-		218: 4,
+		210: 4,
+		211: 3,
+		212: 5,
+		213: 4,
+		214: 6,
+		215: 7,
+		217: 4,
+		218: 5,
 		219: 5,
-		220: 5,
+		220: 4,
 		221: 4,
 		222: 4,
-		223: 4,
-		224: 3,
+		223: 3,
+		224: 4,
 		225: 4,
-		226: 4,
-		228: 4,
-		229: 3,
-		230: 4,
-		231: 3,
-		232: 4,
-		233: 3,
+		227: 4,
+		228: 3,
+		229: 4,
+		230: 3,
+		231: 4,
+		232: 3,
+		236: 3,
 		237: 3,
 		238: 3,
-		239: 3,
+		239: 4,
 		240: 4,
-		241: 4,
+		241: 3,
 		242: 3,
-		243: 3,
-		244: 4,
-		245: 7,
-		246: 8,
-		247: 3,
-		248: 8,
-		249: 9,
-		250: 8,
-		251: 9,
-		252: 5,
-		257: 5,
-		258: 3,
+		243: 4,
+		244: 7,
+		245: 8,
+		246: 3,
+		247: 8,
+		248: 9,
+		249: 8,
+		250: 9,
+		251: 5,
+		256: 5,
+		257: 3,
+		258: 5,
 		259: 5,
-		260: 5,
-		261: 3,
-		262: 4,
-		264: 5,
-		267: 3,
-		268: 5,
-		270: 4,
-		272: 3,
+		260: 3,
+		261: 4,
+		263: 5,
+		266: 3,
+		267: 5,
+		269: 4,
+		271: 3,
+		273: 3,
 		274: 3,
-		275: 3,
-		276: 4,
+		275: 4,
+		283: 3,
 		284: 3,
-		285: 3,
-		286: 4,
-		287: 5,
+		285: 4,
+		286: 5,
+		287: 3,
 		288: 3,
-		289: 3,
-		290: 4,
-		292: 3,
+		289: 4,
+		291: 3,
+		293: 4,
 		294: 4,
-		295: 4,
-		297: 3,
-		300: 3,
-		303: 8,
-		304: 3,
+		296: 3,
+		299: 3,
+		302: 8,
+		303: 3,
+		304: 4,
 		305: 4,
 		306: 4,
 		307: 4,
 		308: 4,
-		309: 4,
-		310: 3,
-		311: 4,
+		309: 3,
+		310: 4,
+		311: 3,
 		312: 3,
-		313: 3,
-		314: 7,
+		313: 7,
+		314: 4,
 		315: 4,
-		316: 4,
-		318: 5,
-		319: 4,
-		320: 6,
-		321: 3,
-		322: 5,
-		323: 3,
-		324: 4,
-		325: 6,
+		317: 5,
+		318: 4,
+		319: 6,
+		320: 3,
+		321: 5,
+		322: 3,
+		323: 4,
+		324: 6,
+		327: 8,
 		328: 8,
-		329: 8,
+		330: 3,
 		331: 3,
 		332: 3,
 		333: 3,
-		334: 3,
+		334: 4,
 		335: 4,
-		336: 4,
+		336: 3,
 		337: 3,
-		338: 3,
+		339: 4,
 		340: 4,
-		341: 4,
+		341: 3,
 		342: 3,
-		343: 3,
-		345: 6,
+		344: 6,
+		346: 3,
 		347: 3,
-		348: 3,
-		349: 4,
-		350: 6,
+		348: 4,
+		349: 6,
+		350: 4,
 		351: 4,
-		352: 4,
-		353: 3,
+		352: 3,
+		353: 5,
 		354: 5,
-		355: 5,
-		356: 3,
-		357: 4,
+		355: 3,
+		356: 4,
+		357: 3,
 		358: 3,
-		359: 3,
-		360: 4,
-		361: 5,
-		362: 3,
+		359: 4,
+		360: 5,
+		361: 3,
+		364: 3,
 		365: 3,
-		366: 3,
-		368: 3,
+		367: 3,
+		368: 5,
 		369: 5,
-		370: 5,
-		371: 6,
-		372: 3,
-		373: 6,
-		374: 3,
-		375: 4,
-		376: 6,
+		370: 6,
+		371: 3,
+		372: 6,
+		373: 3,
+		374: 4,
+		375: 6,
+		377: 3,
 		378: 3,
 		379: 3,
-		380: 3,
+		380: 4,
 		381: 4,
-		382: 4,
-		383: 5,
+		382: 5,
+		383: 3,
 		384: 3,
-		385: 3,
+		386: 3,
 		387: 3,
-		388: 3,
+		389: 3,
 		390: 3,
 		391: 3,
 		392: 3,
 		393: 3,
-		394: 3,
-		396: 4,
-		397: 3,
-		400: 3,
-		401: 5,
+		394: 4,
+		395: 3,
+		398: 3,
+		399: 5,
+		401: 3,
 		402: 3,
 		403: 3,
 		405: 4,
 		406: 5,
-		408: 5,
-		409: 4,
+		409: 5,
 		410: 4,
-		411: 7,
-		412: 6,
-		413: 4,
-		414: 3,
-		416: 4,
-		417: 5,
-		418: 4,
-		419: 3,
-		421: 4,
+		411: 4,
+		412: 7,
+		413: 6,
+		414: 4,
+		415: 3,
+		417: 4,
+		418: 5,
+		419: 4,
+		420: 3,
 		422: 4,
-		423: 5,
-		424: 4,
-		425: 5,
-		426: 3,
+		423: 4,
+		424: 5,
+		425: 4,
+		426: 5,
 		427: 3,
-		428: 4,
+		428: 3,
 		429: 4,
-		430: 3,
-		431: 4,
+		430: 4,
+		431: 3,
 		432: 4,
-		433: 5,
-		434: 4,
-		435: 3,
-		436: 4,
+		433: 4,
+		434: 5,
+		435: 4,
+		436: 3,
 		437: 4,
-		438: 3,
-		439: 4,
-		440: 5,
-		441: 4,
-		444: 5,
-		445: 6,
-		446: 7,
-		447: 7,
+		438: 4,
+		439: 3,
+		440: 4,
+		441: 5,
+		442: 4,
+		445: 3,
+		446: 5,
+		447: 5,
 		448: 4,
 		449: 3,
 		450: 4,
-		453: 3,
-		454: 4,
-		455: 7,
-		458: 9,
-		459: 7,
-		460: 7,
-		461: 8,
-		462: 6,
-		463: 6,
-		464: 8,
-		465: 6,
-		466: 6,
-		467: 9,
-		468: 8,
-		469: 5,
-		473: 7,
-		475: 4,
-		476: 3,
-		503: 5
+		453: 4,
+		454: 7,
+		464: 9,
+		465: 7,
+		466: 7,
+		467: 8,
+		468: 6,
+		469: 6,
+		470: 8,
+		471: 6,
+		472: 6,
+		473: 9,
+		474: 8,
+		479: 5,
+		483: 7,
+		485: 4,
+		486: 3,
+		513: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
 		101: 2,
-		109: 2,
+		108: 2,
+		137: 2,
 		138: 2,
 		139: 2,
 		140: 2,
 		141: 2,
 		142: 2,
 		143: 2,
-		144: 2,
+		145: 2,
 		146: 2,
 		147: 2,
 		148: 2,
 		149: 2,
 		150: 2,
-		151: 2,
-		190: 2,
+		189: 2,
+		191: 2,
 		192: 2,
 		193: 2,
-		194: 2,
+		197: 2,
 		198: 2,
-		199: 2,
+		200: 2,
 		201: 2,
-		202: 2,
-		204: 2,
+		203: 2,
+		205: 2,
 		206: 2,
 		207: 2,
-		208: 2,
-		209: 2,
+		208: 3,
+		210: 2,
 		211: 2,
 		212: 2,
 		213: 2,
 		214: 2,
-		215: 2,
-		216: 3,
+		215: 3,
+		217: 2,
 		218: 2,
 		219: 2,
 		220: 2,
@@ -34904,13 +34395,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		223: 2,
 		224: 2,
 		225: 2,
-		226: 2,
+		227: 2,
 		228: 2,
 		229: 2,
 		230: 2,
 		231: 2,
 		232: 2,
-		233: 2,
+		236: 2,
 		237: 2,
 		238: 2,
 		239: 2,
@@ -34921,39 +34412,39 @@ export const builtViews: BuiltViews = Object.freeze({
 		244: 2,
 		245: 2,
 		246: 2,
-		247: 2,
+		247: 3,
 		248: 3,
 		249: 3,
 		250: 3,
 		251: 3,
-		252: 3,
+		256: 2,
 		257: 2,
 		258: 2,
-		259: 2,
-		260: 3,
+		259: 3,
+		260: 2,
 		261: 2,
-		262: 2,
-		264: 2,
+		263: 2,
+		266: 2,
 		267: 2,
-		268: 2,
-		270: 2,
-		272: 2,
+		269: 2,
+		271: 2,
+		273: 2,
 		274: 2,
 		275: 2,
-		276: 2,
+		283: 2,
 		284: 2,
 		285: 2,
 		286: 2,
 		287: 2,
 		288: 2,
 		289: 2,
-		290: 2,
-		292: 2,
+		291: 2,
+		293: 2,
 		294: 2,
-		295: 2,
-		297: 2,
-		300: 2,
-		303: 3,
+		296: 2,
+		299: 2,
+		302: 3,
+		303: 2,
 		304: 2,
 		305: 2,
 		306: 2,
@@ -34966,17 +34457,17 @@ export const builtViews: BuiltViews = Object.freeze({
 		313: 2,
 		314: 2,
 		315: 2,
-		316: 2,
+		317: 2,
 		318: 2,
 		319: 2,
 		320: 2,
-		321: 2,
-		322: 3,
+		321: 3,
+		322: 2,
 		323: 2,
 		324: 2,
-		325: 2,
+		327: 3,
 		328: 3,
-		329: 3,
+		330: 2,
 		331: 2,
 		332: 2,
 		333: 2,
@@ -34984,12 +34475,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		335: 2,
 		336: 2,
 		337: 2,
-		338: 2,
+		339: 2,
 		340: 2,
 		341: 2,
 		342: 2,
-		343: 2,
-		345: 3,
+		344: 3,
+		346: 2,
 		347: 2,
 		348: 2,
 		349: 2,
@@ -34997,26 +34488,26 @@ export const builtViews: BuiltViews = Object.freeze({
 		351: 2,
 		352: 2,
 		353: 2,
-		354: 2,
-		355: 3,
+		354: 3,
+		355: 2,
 		356: 2,
 		357: 2,
 		358: 2,
 		359: 2,
 		360: 2,
 		361: 2,
-		362: 2,
+		364: 2,
 		365: 2,
-		366: 2,
+		367: 2,
 		368: 2,
 		369: 2,
-		370: 2,
-		371: 3,
-		372: 2,
-		373: 3,
+		370: 3,
+		371: 2,
+		372: 3,
+		373: 2,
 		374: 2,
-		375: 2,
-		376: 3,
+		375: 3,
+		377: 2,
 		378: 2,
 		379: 2,
 		380: 2,
@@ -35024,34 +34515,33 @@ export const builtViews: BuiltViews = Object.freeze({
 		382: 2,
 		383: 2,
 		384: 2,
-		385: 2,
+		386: 2,
 		387: 2,
-		388: 2,
+		389: 2,
 		390: 2,
 		391: 2,
 		392: 2,
 		393: 2,
 		394: 2,
-		396: 2,
-		397: 2,
-		400: 2,
+		395: 2,
+		398: 2,
+		399: 2,
 		401: 2,
 		402: 2,
 		403: 2,
 		405: 2,
 		406: 2,
-		408: 2,
 		409: 2,
 		410: 2,
-		411: 3,
+		411: 2,
 		412: 3,
-		413: 2,
+		413: 3,
 		414: 2,
-		416: 2,
+		415: 2,
 		417: 2,
 		418: 2,
 		419: 2,
-		421: 2,
+		420: 2,
 		422: 2,
 		423: 2,
 		424: 2,
@@ -35063,8 +34553,8 @@ export const builtViews: BuiltViews = Object.freeze({
 		430: 2,
 		431: 2,
 		432: 2,
-		433: 3,
-		434: 2,
+		433: 2,
+		434: 3,
 		435: 2,
 		436: 2,
 		437: 2,
@@ -35072,217 +34562,218 @@ export const builtViews: BuiltViews = Object.freeze({
 		439: 2,
 		440: 2,
 		441: 2,
-		444: 2,
+		442: 2,
 		445: 2,
 		446: 2,
-		447: 2,
+		447: 3,
 		448: 2,
 		449: 2,
-		450: 2,
+		450: 3,
 		453: 2,
-		454: 2,
-		455: 3,
-		458: 3,
-		459: 3,
-		460: 3,
-		461: 3,
-		462: 3,
-		463: 3,
+		454: 3,
 		464: 3,
 		465: 3,
 		466: 3,
 		467: 3,
 		468: 3,
-		469: 2,
+		469: 3,
+		470: 3,
+		471: 3,
+		472: 3,
 		473: 3,
-		475: 2,
-		476: 2,
-		503: 2
+		474: 3,
+		479: 2,
+		483: 3,
+		485: 2,
+		486: 2,
+		513: 2
 	}),
 	places: Object.freeze({
 		2: [[2, 2, 1, 4, 0, '_content']],
 		101: [[2, 2, 1, 4, 0, '_content']],
-		109: [[2, 2, 1, 4, 0, '_content']],
+		108: [[2, 2, 1, 4, 0, '_content']],
+		137: [[2, 2, 1, 4, 0, '_content']],
 		138: [[2, 2, 1, 4, 0, '_content']],
-		139: [[2, 2, 1, 4, 0, '_content']],
-		140: [
+		139: [
 			[2, 2, 1, 4, 0, '_radix_prefix'],
 			[3, 3, 1, 4, 0, '_content']
 		],
-		141: [
+		140: [
 			[2, 2, 1, 4, 0, '_integer'],
 			[3, 3, 1, 4, 0, '_fraction'],
 			[4, 4, 1, 4, 0, '_marker'],
 			[5, 5, 1, 4, 0, '_exponent_sign'],
 			[6, 6, 1, 4, 0, '_exponent']
 		],
-		142: [
+		141: [
 			[2, 2, 1, 4, 0, '_fraction'],
 			[3, 3, 1, 4, 0, '_marker'],
 			[4, 4, 1, 4, 0, '_exponent_sign'],
 			[5, 5, 1, 4, 0, '_exponent']
 		],
-		143: [
+		142: [
 			[2, 2, 1, 4, 0, '_integer'],
 			[3, 3, 1, 4, 0, '_marker'],
 			[4, 4, 1, 4, 0, '_exponent_sign'],
 			[5, 5, 1, 4, 0, '_exponent']
 		],
-		144: [[2, 2, 1, 4, 0, '_content']],
+		143: [[2, 2, 1, 4, 0, '_content']],
+		145: [
+			[2, 2, 1, 4, 0, '_radix_prefix'],
+			[3, 3, 1, 4, 0, '_content']
+		],
 		146: [
 			[2, 2, 1, 4, 0, '_radix_prefix'],
 			[3, 3, 1, 4, 0, '_content']
 		],
-		147: [
-			[2, 2, 1, 4, 0, '_radix_prefix'],
-			[3, 3, 1, 4, 0, '_content']
-		],
+		147: [[2, 2, 1, 4, 0, '_content']],
 		148: [[2, 2, 1, 4, 0, '_content']],
 		149: [[2, 2, 1, 4, 0, '_content']],
 		150: [[2, 2, 1, 4, 0, '_content']],
-		151: [[2, 2, 1, 4, 0, '_content']],
-		190: [
+		189: [
 			[2, 2, 1, 1, 0, '_shebang'],
 			[3, 3, 1, 3, 1, '_statements']
 		],
-		192: [[2, 2, 1, 3, 0, '_module_export_name']],
-		193: [[2, 2, 1, 1, 0, '_export_specifiers']],
-		194: [
+		191: [[2, 2, 1, 3, 0, '_module_export_name']],
+		192: [[2, 2, 1, 1, 0, '_export_specifiers']],
+		193: [
 			[2, 2, 1, 2, 0, '_type_keyword'],
 			[3, 3, 1, 3, 0, '_name'],
 			[4, 4, 1, 3, 0, '_alias']
 		],
-		198: [
+		197: [
 			[2, 2, 1, 2, 0, '_type_keyword'],
 			[3, 3, 1, 1, 0, '_from_clause'],
 			[4, 4, 1, 1, 0, '_import_attribute'],
 			[5, 5, 1, 2, 0, '_terminator']
 		],
-		199: [[2, 2, 1, 1, 0, '_content']],
-		201: [[2, 2, 1, 1, 0, '_name']],
-		202: [[2, 2, 1, 1, 0, '_import_specifiers']],
-		204: [
+		198: [[2, 2, 1, 1, 0, '_content']],
+		200: [[2, 2, 1, 1, 0, '_name']],
+		201: [[2, 2, 1, 1, 0, '_import_specifiers']],
+		203: [
 			[2, 2, 1, 2, 0, '_attribute_kind'],
 			[3, 3, 1, 1, 0, '_object']
 		],
-		206: [
+		205: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		207: [
+		206: [
 			[2, 2, 1, 1, 1, '_declarators'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		208: [
+		207: [
 			[2, 2, 1, 2, 0, '_kind'],
 			[3, 3, 1, 1, 1, '_declarators'],
 			[4, 4, 1, 2, 0, '_terminator']
 		],
-		209: [
-			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 1, '_variable_declarator'],
-			[4, 4, 1, 2, 0, '_automatic_semicolon']
+		208: [
+			[2, 0],
+			[3, 3, 1, 1, 1, '_declarators'],
+			[4, 4, 1, 2, 0, '_terminator']
 		],
-		211: [
+		210: [
 			[2, 2, 1, 3, 1, '_statements'],
 			[3, 3, 1, 18, 0, '_terminator']
 		],
-		212: [[2, 2, 1, 3, 0, '_body']],
-		213: [
+		211: [[2, 2, 1, 3, 0, '_body']],
+		212: [
 			[2, 2, 1, 1, 0, '_condition'],
-			[3, 3, 1, 3, 0, '_consequence'],
+			[3, 3, 1, 1, 0, '_consequence'],
 			[4, 4, 1, 1, 0, '_alternative']
 		],
-		214: [
+		213: [
 			[2, 2, 1, 1, 0, '_value'],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		215: [
+		214: [
 			[2, 2, 1, 3, 0, '_initializer'],
 			[3, 3, 1, 3, 0, '_condition'],
 			[4, 4, 1, 3, 0, '_increment'],
 			[5, 5, 1, 3, 0, '_body']
 		],
-		216: [
+		215: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_header'],
-			[4, 4, 1, 3, 0, '_body']
+			[3, 3, 1, 1, 0, '_target'],
+			[4, 4, 1, 2, 0, '_operator'],
+			[5, 5, 1, 3, 0, '_iterable'],
+			[6, 6, 1, 3, 0, '_body']
 		],
-		218: [
+		217: [
 			[2, 2, 1, 1, 0, '_condition'],
 			[3, 3, 1, 3, 0, '_body']
 		],
-		219: [
+		218: [
 			[2, 2, 1, 3, 0, '_body'],
 			[3, 3, 1, 1, 0, '_condition'],
 			[4, 4, 1, 18, 0, '_terminator']
 		],
-		220: [
+		219: [
 			[2, 2, 1, 1, 0, '_body'],
 			[3, 3, 1, 1, 0, '_handlers'],
 			[4, 4, 1, 1, 0, '_finalizer']
 		],
-		221: [
+		220: [
 			[2, 2, 1, 1, 0, '_object'],
 			[3, 3, 1, 3, 0, '_body']
+		],
+		221: [
+			[2, 2, 1, 1, 0, '_label'],
+			[3, 3, 1, 2, 0, '_terminator']
 		],
 		222: [
 			[2, 2, 1, 1, 0, '_label'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		223: [
-			[2, 2, 1, 1, 0, '_label'],
+		223: [[2, 2, 1, 2, 0, '_terminator']],
+		224: [
+			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		224: [[2, 2, 1, 2, 0, '_terminator']],
 		225: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		226: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 2, 0, '_terminator']
-		],
-		228: [
+		227: [
 			[2, 2, 1, 1, 0, '_label'],
 			[3, 3, 1, 3, 0, '_body']
 		],
-		229: [[2, 2, 1, 1, 1, '_cases']],
-		230: [
-			[2, 2, 1, 3, 0, '_value'],
+		228: [[2, 2, 1, 1, 1, '_cases']],
+		229: [
+			[2, 2, 1, 3, 0, '_labels'],
 			[3, 3, 1, 3, 1, '_statements']
 		],
-		231: [[2, 2, 1, 3, 1, '_statements']],
-		232: [
+		230: [[2, 2, 1, 3, 1, '_statements']],
+		231: [
 			[2, 2, 1, 1, 0, '_catch_clause_group'],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		233: [[2, 2, 1, 1, 0, '_body']],
-		237: [[2, 2, 1, 3, 0, '_expression']],
+		232: [[2, 2, 1, 1, 0, '_body']],
+		236: [[2, 2, 1, 3, 0, '_expression']],
+		237: [[2, 2, 1, 1, 1, '_properties']],
 		238: [[2, 2, 1, 1, 1, '_properties']],
-		239: [[2, 2, 1, 1, 1, '_properties']],
+		239: [
+			[2, 2, 1, 1, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
+		],
 		240: [
 			[2, 2, 1, 1, 0, '_left'],
 			[3, 3, 1, 3, 0, '_right']
 		],
-		241: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
-		242: [[2, 2, 1, 3, 1, '_elements']],
-		243: [[2, 2, 1, 1, 1, '_elements']],
-		244: [
+		241: [[2, 2, 1, 3, 1, '_elements']],
+		242: [[2, 2, 1, 1, 1, '_elements']],
+		243: [
 			[2, 2, 1, 1, 0, '_qualifier'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		245: [
+		244: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_heritage'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		246: [
+		245: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
@@ -35290,14 +34781,23 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_body'],
 			[7, 7, 1, 18, 0, '_terminator']
 		],
-		247: [[2, 2, 1, 1, 0, '_content']],
-		248: [
+		246: [[2, 2, 1, 1, 0, '_content']],
+		247: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 1, 0, '_return_type'],
 			[7, 7, 1, 1, 0, '_body']
+		],
+		248: [
+			[2, 0],
+			[3, 3, 1, 1, 0, '_name'],
+			[4, 4, 1, 1, 0, '_type_parameters'],
+			[5, 5, 1, 1, 0, '_parameters'],
+			[6, 6, 1, 1, 0, '_return_type'],
+			[7, 7, 1, 1, 0, '_body'],
+			[8, 8, 1, 18, 0, '_terminator']
 		],
 		249: [
 			[2, 0],
@@ -35305,8 +34805,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 1, 0, '_return_type'],
-			[7, 7, 1, 1, 0, '_body'],
-			[8, 8, 1, 18, 0, '_terminator']
+			[7, 7, 1, 1, 0, '_body']
 		],
 		250: [
 			[2, 0],
@@ -35314,94 +34813,86 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_parameters'],
 			[6, 6, 1, 1, 0, '_return_type'],
-			[7, 7, 1, 1, 0, '_body']
-		],
-		251: [
-			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_parameters'],
-			[6, 6, 1, 1, 0, '_return_type'],
 			[7, 7, 1, 1, 0, '_body'],
 			[8, 8, 1, 18, 0, '_terminator']
 		],
-		252: [
+		251: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_content'],
 			[4, 4, 1, 3, 0, '_body']
 		],
-		257: [
+		256: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],
-		258: [[2, 2, 1, 3, 0, '_expression']],
-		259: [
+		257: [[2, 2, 1, 3, 0, '_expression']],
+		258: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 1, 0, '_property']
 		],
-		260: [
+		259: [
 			[3, 3, 1, 3, 0, '_object'],
 			[2, 0],
 			[4, 4, 1, 3, 0, '_index']
 		],
-		261: [[2, 2, 1, 3, 0, '_content']],
-		262: [
+		260: [[2, 2, 1, 3, 0, '_content']],
+		261: [
 			[2, 2, 1, 1, 0, '_left'],
 			[3, 3, 1, 3, 0, '_right']
 		],
-		264: [
+		263: [
 			[2, 2, 1, 1, 0, '_left'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_right']
 		],
-		267: [[2, 2, 1, 3, 0, '_expression']],
-		268: [
+		266: [[2, 2, 1, 3, 0, '_expression']],
+		267: [
 			[2, 2, 1, 3, 0, '_condition'],
 			[3, 3, 1, 3, 0, '_consequence'],
 			[4, 4, 1, 3, 0, '_alternative']
 		],
-		270: [
+		269: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_argument']
 		],
-		272: [[2, 2, 1, 3, 1, '_expression']],
-		274: [[2, 2, 1, 1, 1, '_elements']],
-		275: [[2, 2, 1, 3, 0, '_expression']],
-		276: [
+		271: [[2, 2, 1, 3, 1, '_expression']],
+		273: [[2, 2, 1, 1, 1, '_elements']],
+		274: [[2, 2, 1, 3, 0, '_expression']],
+		275: [
 			[2, 2, 1, 1, 0, '_pattern'],
 			[3, 3, 1, 1, 0, '_flags']
 		],
-		284: [[2, 2, 1, 3, 1, '_elements']],
-		285: [[2, 2, 1, 1, 0, '_expression']],
-		286: [
+		283: [[2, 2, 1, 3, 1, '_elements']],
+		284: [[2, 2, 1, 1, 0, '_expression']],
+		285: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 1, 0, '_property']
 		],
-		287: [
+		286: [
 			[2, 2, 1, 1, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],
-		288: [[2, 2, 1, 3, 1, '_members']],
-		289: [[2, 2, 1, 1, 0, '_elements']],
-		290: [
+		287: [[2, 2, 1, 3, 1, '_members']],
+		288: [[2, 2, 1, 1, 0, '_elements']],
+		289: [
 			[2, 2, 1, 18, 0, '_terminator'],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		292: [[2, 2, 1, 3, 0, '_lhs_expression']],
-		294: [
+		291: [[2, 2, 1, 3, 0, '_lhs_expression']],
+		293: [
 			[2, 2, 1, 1, 0, '_key'],
 			[3, 3, 1, 3, 0, '_value']
 		],
-		295: [
+		294: [
 			[2, 2, 1, 1, 0, '_key'],
 			[3, 3, 1, 1, 0, '_value']
 		],
-		297: [[2, 2, 1, 3, 0, '_expression']],
-		300: [[2, 2, 1, 3, 0, '_expression']],
-		303: [
+		296: [[2, 2, 1, 3, 0, '_expression']],
+		299: [[2, 2, 1, 3, 0, '_expression']],
+		302: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
@@ -35409,82 +34900,82 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_return_type'],
 			[7, 7, 1, 2, 0, '_terminator']
 		],
-		304: [[2, 2, 1, 1, 0, '_expression']],
-		305: [
+		303: [[2, 2, 1, 1, 0, '_expression']],
+		304: [
 			[2, 2, 1, 1, 0, '_type_arguments'],
 			[3, 3, 1, 3, 0, '_expression']
+		],
+		305: [
+			[2, 2, 1, 3, 0, '_expression'],
+			[3, 3, 1, 3, 0, '_type']
 		],
 		306: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 3, 0, '_type']
 		],
 		307: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 3, 0, '_type']
-		],
-		308: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
-		309: [
+		308: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_source']
 		],
-		310: [[2, 2, 1, 1, 1, '_types']],
-		311: [
+		309: [[2, 2, 1, 1, 1, '_types']],
+		310: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
-		312: [[2, 2, 1, 3, 1, '_type']],
-		313: [[2, 2, 1, 1, 0, '_content']],
-		314: [
+		311: [[2, 2, 1, 3, 1, '_type']],
+		312: [[2, 2, 1, 1, 0, '_content']],
+		313: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
 			[5, 5, 1, 1, 0, '_heritage'],
 			[6, 6, 1, 1, 0, '_body']
 		],
+		314: [
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_body']
+		],
 		315: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_body']
 		],
-		316: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_body']
-		],
-		318: [
+		317: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_value'],
 			[4, 4, 1, 2, 0, '_terminator']
 		],
-		319: [
+		318: [
 			[2, 2, 1, 1, 0, '_qualifier'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		320: [
+		319: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_extends_type_clause'],
 			[5, 5, 1, 1, 0, '_body']
 		],
-		321: [[2, 2, 1, 1, 1, '_type']],
-		322: [
+		320: [[2, 2, 1, 1, 1, '_type']],
+		321: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		323: [[2, 2, 1, 1, 0, '_elements']],
-		324: [
+		322: [[2, 2, 1, 1, 0, '_elements']],
+		323: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_value']
 		],
-		325: [
+		324: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 3, 0, '_value'],
 			[5, 5, 1, 2, 0, '_terminator']
 		],
-		328: [
+		327: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35493,7 +34984,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		329: [
+		328: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35502,98 +34993,98 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
+		330: [[2, 2, 1, 3, 0, '_type']],
 		331: [[2, 2, 1, 3, 0, '_type']],
 		332: [[2, 2, 1, 3, 0, '_type']],
 		333: [[2, 2, 1, 3, 0, '_type']],
-		334: [[2, 2, 1, 3, 0, '_type']],
-		335: [
+		334: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 1, 0, '_property']
 		],
-		336: [
+		335: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		337: [[2, 2, 1, 3, 0, '_value']],
-		338: [[2, 2, 1, 1, 0, '_asserts']],
+		336: [[2, 2, 1, 3, 0, '_value']],
+		337: [[2, 2, 1, 1, 0, '_asserts']],
+		339: [
+			[2, 2, 1, 1, 0, '_name'],
+			[3, 3, 1, 1, 0, '_type']
+		],
 		340: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		341: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type']
-		],
+		341: [[2, 2, 1, 3, 0, '_type']],
 		342: [[2, 2, 1, 3, 0, '_type']],
-		343: [[2, 2, 1, 3, 0, '_type']],
-		345: [
+		344: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 3, 0, '_type']
 		],
-		347: [[2, 2, 1, 3, 0, '_type']],
-		348: [[2, 2, 1, 1, 1, '_elements']],
-		349: [
+		346: [[2, 2, 1, 3, 0, '_type']],
+		347: [[2, 2, 1, 1, 1, '_elements']],
+		348: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_type']
 		],
-		350: [
+		349: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 3, 0, '_right'],
 			[4, 4, 1, 3, 0, '_consequence'],
 			[5, 5, 1, 3, 0, '_alternative']
 		],
-		351: [
+		350: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
-		352: [
+		351: [
 			[2, 2, 1, 3, 0, '_name'],
 			[3, 3, 1, 3, 0, '_type']
 		],
-		353: [[2, 2, 1, 1, 0, '_type_predicate']],
-		354: [
+		352: [[2, 2, 1, 1, 0, '_type_predicate']],
+		353: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 1, 0, '_property']
 		],
-		355: [
+		354: [
 			[3, 3, 1, 3, 0, '_object'],
 			[2, 0],
 			[4, 4, 1, 3, 0, '_index']
 		],
-		356: [[2, 2, 1, 1, 0, '_arguments']],
-		357: [
+		355: [[2, 2, 1, 1, 0, '_arguments']],
+		356: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments']
 		],
-		358: [[2, 2, 1, 3, 0, '_expression']],
-		359: [[2, 2, 1, 3, 0, '_type']],
-		360: [
+		357: [[2, 2, 1, 3, 0, '_expression']],
+		358: [[2, 2, 1, 3, 0, '_type']],
+		359: [
 			[2, 2, 1, 3, 0, '_type'],
 			[3, 3, 1, 3, 0, '_index_type']
 		],
-		361: [
+		360: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_type'],
 			[4, 4, 1, 3, 0, '_alias']
 		],
-		362: [[2, 2, 1, 3, 0, '_content']],
+		361: [[2, 2, 1, 3, 0, '_content']],
+		364: [[2, 2, 1, 3, 0, '_type']],
 		365: [[2, 2, 1, 3, 0, '_type']],
-		366: [[2, 2, 1, 3, 0, '_type']],
-		368: [[2, 2, 1, 1, 0, '_types']],
-		369: [
+		367: [[2, 2, 1, 1, 0, '_types']],
+		368: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']
 		],
-		370: [
+		369: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_return_type']
 		],
-		371: [
+		370: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35602,81 +35093,82 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 3],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		372: [[2, 2, 1, 1, 0, '_elements']],
-		373: [
+		371: [[2, 2, 1, 1, 0, '_elements']],
+		372: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_constraint'],
 			[5, 5, 1, 1, 0, '_default']
 		],
-		374: [[2, 2, 1, 3, 0, '_type']],
-		375: [
+		373: [[2, 2, 1, 3, 0, '_type']],
+		374: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_type']
 		],
-		376: [
+		375: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		378: [[2, 2, 1, 3, 0, '_type']],
-		379: [[2, 2, 1, 1, 0, '_tuple_type_members']],
-		380: [[2, 2, 1, 3, 0, '_type']],
+		377: [[2, 2, 1, 3, 0, '_type']],
+		378: [[2, 2, 1, 1, 0, '_tuple_type_members']],
+		379: [[2, 2, 1, 3, 0, '_type']],
+		380: [
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
+		],
 		381: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 3, 0, '_right']
 		],
 		382: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
-		383: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 3, 0, '_return_type']
+		],
+		383: [
+			[2, 2, 1, 1, 1, '_item'],
+			['side', true, false]
 		],
 		384: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		385: [
+		386: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		387: [
+		387: [[2, 2, 1, 1, 0, '_name']],
+		389: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		388: [[2, 2, 1, 1, 0, '_name']],
 		390: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		391: [
-			[2, 2, 1, 3, 1, '_item'],
-			['side', true, false]
-		],
-		392: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		393: [
+		392: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		394: [[2, 2, 1, 1, 0, '_content']],
-		396: [
+		393: [[2, 2, 1, 1, 0, '_content']],
+		394: [
 			[2, 2, 1, 1, 0, '_parameter'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		397: [[2, 2, 1, 1, 0, '_type']],
-		400: [[2, 2, 1, 1, 0, '_body']],
-		401: [
+		395: [[2, 2, 1, 1, 0, '_type']],
+		398: [[2, 2, 1, 1, 0, '_body']],
+		399: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_type'],
 			[4, 4, 1, 18, 0, '_terminator']
 		],
+		401: [[2, 2, 1, 1, 0, '_name']],
 		402: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, true]
@@ -35691,148 +35183,134 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_right']
 		],
-		408: [
+		409: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_method_definition'],
 			[4, 4, 1, 18, 0, '_terminator']
 		],
-		409: [
+		410: [
 			[2, 2, 1, 1, 0, '_method_signature'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		410: [
+		411: [
 			[2, 2, 1, 1, 0, '_member'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		411: [
+		412: [
 			[3, 3, 1, 2, 0, '_sign'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 3, 0, '_index_type'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		412: [
+		413: [
 			[3, 3, 1, 2, 0, '_sign'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_mapped_type_clause'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		413: [
+		414: [
 			[2, 2, 1, 1, 0, '_import_clause'],
 			[3, 3, 1, 1, 0, '_source']
 		],
-		414: [[2, 2, 1, 3, 0, '_expression']],
-		416: [
+		415: [[2, 2, 1, 3, 0, '_expression']],
+		417: [
 			[2, 2, 1, 2, 0, '_type_keyword'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		417: [
+		418: [
 			[2, 2, 1, 2, 0, '_type_keyword'],
 			[3, 3, 1, 3, 0, '_name'],
 			[4, 4, 1, 1, 0, '_alias']
 		],
-		418: [
+		419: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		419: [[2, 2, 1, 1, 0, '_sequence_expression']],
-		421: [
+		420: [[2, 2, 1, 1, 0, '_sequence_expression']],
+		422: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		422: [
+		423: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		423: [
+		424: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
-		],
-		424: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
 		],
 		425: [
 			[2, 2, 1, 3, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
+		],
+		426: [
+			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],
-		426: [[2, 2, 1, 1, 1, '_elements']],
 		427: [[2, 2, 1, 1, 1, '_elements']],
-		428: [
+		428: [[2, 2, 1, 1, 1, '_elements']],
+		429: [
 			[2, 2, 1, 3, 0, '_argument'],
 			[3, 3, 1, 2, 0, '_operator']
 		],
-		429: [
+		430: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_argument']
 		],
-		430: [[2, 2, 1, 1, 0, '_parameter']],
-		431: [
+		431: [[2, 2, 1, 1, 0, '_parameter']],
+		432: [
 			[2, 2, 1, 1, 0, '_extends_clause'],
 			[3, 3, 1, 1, 0, '_implements_clause']
 		],
-		432: [
+		433: [
 			[2, 2, 1, 1, 0, '_identifier'],
 			[3, 3, 1, 1, 0, '_import_clause_group']
 		],
-		433: [
+		434: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_content'],
 			[4, 4, 1, 2, 0, '_terminator']
 		],
-		434: [
+		435: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		435: [[2, 2, 1, 1, 0, '_source']],
-		436: [
+		436: [[2, 2, 1, 1, 0, '_source']],
+		437: [
 			[2, 2, 1, 1, 0, '_namespace_export'],
 			[3, 3, 1, 1, 0, '_source']
 		],
-		437: [
+		438: [
 			[2, 2, 1, 1, 0, '_export_clause'],
 			[3, 3, 1, 1, 0, '_source']
 		],
-		438: [[2, 2, 1, 1, 0, '_content']],
-		439: [
+		439: [[2, 2, 1, 1, 0, '_content']],
+		440: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 2, 0, '_automatic_semicolon']
 		],
-		440: [
+		441: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type'],
 			[4, 4, 1, 3, 0, '_value']
 		],
-		441: [
+		442: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		444: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 2, 0, '_operator'],
-			[4, 4, 1, 3, 0, '_right']
-		],
-		445: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 3, 0, '_value'],
-			[4, 4, 1, 2, 0, '_operator'],
-			[5, 5, 1, 3, 0, '_right']
-		],
+		445: [[2, 2, 1, 1, 0, '_declarators']],
 		446: [
 			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 0, '_left'],
-			[4, 4, 1, 18, 0, '_terminator'],
-			[5, 5, 1, 2, 0, '_operator'],
-			[6, 6, 1, 3, 0, '_right']
+			[3, 3, 1, 1, 0, '_declarators'],
+			[4, 4, 1, 18, 0, '_terminator']
 		],
 		447: [
-			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 0, '_left'],
-			[4, 4, 1, 18, 0, '_terminator'],
-			[5, 5, 1, 2, 0, '_operator'],
-			[6, 6, 1, 3, 0, '_right']
+			[2, 0],
+			[3, 3, 1, 1, 0, '_declarators'],
+			[4, 4, 1, 18, 0, '_terminator']
 		],
 		448: [
 			[2, 2, 1, 2, 0, '_kind'],
@@ -35840,15 +35318,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		449: [[2, 2, 1, 1, 1, '_declarators']],
 		450: [
-			[2, 2, 1, 2, 0, '_kind'],
+			[2, 0],
 			[3, 3, 1, 1, 1, '_declarators']
 		],
-		453: [[2, 2, 1, 1, 0, '_elements']],
-		454: [
-			[2, 2, 1, 1, 0, '_item'],
+		453: [
+			[2, 2, 1, 1, 0, '_parameter'],
 			[3, 3, 1, 18, 0, '_trailing_comma']
 		],
-		455: [
+		454: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35856,7 +35333,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_pattern'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		458: [
+		464: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35870,7 +35347,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_return_type'],
 			[8, 8, 1, 1, 0, '_body']
 		],
-		459: [
+		465: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35878,15 +35355,15 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		460: [
+		466: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameters'],
+			[5, 5, 1, 1, 0, '_parameter'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		461: [
+		467: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35899,21 +35376,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		462: [
+		468: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		463: [
+		469: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameters']
+			[5, 5, 1, 1, 0, '_parameter']
 		],
-		464: [
+		470: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35923,19 +35400,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		465: [
+		471: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		466: [
+		472: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameters']
+			[5, 5, 1, 1, 0, '_parameter']
 		],
-		467: [
+		473: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[2, 0],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
@@ -35948,7 +35425,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_type'],
 			[8, 8, 1, 3, 0, '_value']
 		],
-		468: [
+		474: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35958,12 +35435,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		469: [
+		479: [
 			[2, 2, 1, 2, 0, '_accessibility_modifier'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		473: [
+		483: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35971,12 +35448,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 3, 0, '_value']
 		],
-		475: [
+		485: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
 		],
-		476: [[2, 2, 1, 1, 0, '_elements']],
-		503: [
+		486: [[2, 2, 1, 1, 0, '_elements']],
+		513: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']
@@ -35986,13 +35463,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		1: leafIdentifier,
 		99: leafUnescapedDoubleStringFragment,
 		100: leafUnescapedSingleStringFragment,
-		107: leafRegexPattern,
-		108: leafRegexFlags,
-		145: leafNumberDecimal,
-		176: leafTemplateChars,
-		177: leafTernaryQmark,
-		178: leafHtmlComment,
-		179: leafJsxText,
-		181: leafErrorRecovery
+		106: leafRegexPattern,
+		107: leafRegexFlags,
+		144: leafNumberDecimal,
+		175: leafTemplateChars,
+		176: leafTernaryQmark,
+		177: leafHtmlComment,
+		178: leafJsxText,
+		180: leafErrorRecovery
 	})
 });

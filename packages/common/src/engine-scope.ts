@@ -72,30 +72,40 @@ export function stampEngineStorage(engine: object, storage: NodeStorage): void {
 }
 
 export function admitChildren(handle: EngineHandle, kind: string, slots: Readonly<Record<string, unknown>>): void {
-	for (const slot in slots) admitSlot(handle, kind, slot, slots[slot]);
+	for (const slot in slots) admitEngines(handle, kind, slot, slots[slot]);
 }
 
-function admitChild(current: EngineIdentity, own: object | undefined, kind: string, slot: string, child: unknown): void {
+function kindLabel(current: EngineIdentity, kind: string | number): string {
+	return typeof kind === 'string' ? kind : (current.trivia.kindName(kind) ?? String(kind));
+}
+
+function admitChild(current: EngineIdentity, own: object | undefined, kind: string | number, slot: string, child: unknown): void {
 	if (own !== undefined && typeof child === 'object' && child !== null && (child as { readonly $tree?: unknown }).$tree === own) return;
 	const engine = engineOf(child);
 	if (engine === undefined || engine === current) return;
 	if (!sameLanguage(engine, current)) {
-		throw new Error(`cannot build a ${current.language.name} ${kind} with a ${engine.language.name} node in its ${slot}`);
+		throw new Error(`cannot build a ${current.language.name} ${kindLabel(current, kind)} with a ${engine.language.name} node in its ${slot}`);
 	}
 	if (isLeafLiteral(child)) return;
 	const ours = engineStorages.get(current);
 	const theirs = engineStorages.get(engine);
 	if (ours !== undefined && theirs !== undefined && theirs !== ours) {
-		throw new Error(`cannot build a ${kind} with a node of an engine storing nodes as ${theirs} in its ${slot}; this engine stores them as ${ours}`);
+		throw new Error(`cannot build a ${kindLabel(current, kind)} with a node of an engine storing nodes as ${theirs} in its ${slot}; this engine stores them as ${ours}`);
 	}
 }
 
-export function admitSlot<T>(handle: EngineHandle | undefined, kind: string, slot: string, value: T): T {
-	if (handle === undefined) return value;
+export function admitEngines(handle: EngineHandle | undefined, kind: string | number, slot: string, value: unknown): void {
+	if (handle === undefined) return;
 	const current = handle.current;
 	const own = handle.arena?.tree;
 	if (!Array.isArray(value)) admitChild(current, own, kind, slot, value);
 	else for (const child of value) admitChild(current, own, kind, slot, child);
+}
+
+export function admitSlot<T>(handle: EngineHandle | undefined, kind: number, slot: string, value: T): T {
+	if (handle === undefined) return value;
+	handle.admit?.(kind, [{ [slot]: value }], [slot], true);
+	admitEngines(handle, kind, slot, value);
 	return value;
 }
 

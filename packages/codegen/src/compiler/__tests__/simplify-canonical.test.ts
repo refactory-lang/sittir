@@ -226,3 +226,12 @@ describe('simplifyRule recursion is linear, not exponential, in tree depth', () 
 		expect(elapsedMs).toBeLessThan(2000);
 	});
 });
+
+describe('a field holding one word beside a slot', () => {
+	it('is stripped, and the sequence keeps its field and the kind that spells it', () => {
+		const fieldFree = flattenRules({ x: seq(field('object', sym('expr')), str('.'), field('field', sym('kw'))), kw: str('super') }).x!;
+		const result = simplifyRule(fieldFree as Rule) as RenderRule;
+		expect(result).toMatchObject({ type: SYMBOL, name: 'expr', fieldName: 'object' });
+		expect(result.spelledFields).toEqual({ field: 'kw' });
+	});
+});

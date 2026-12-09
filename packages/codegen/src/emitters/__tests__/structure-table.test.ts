@@ -45,17 +45,17 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		const ids = (...kinds: string[]) => kinds.map((k) => node(k).kindId!).sort((a, b) => a - b);
 		expect(compoundStructureRow(node('for_in_clause') as never, nodeMap, kindEntries)).toEqual({
 			kind: 'for_in_clause',
-			required: [['_left', 'left']],
-			single: [['_left', 'ForInClause.left']],
-			nonEmpty: [['_right', 'for_in_clause.rights']],
+			required: [['_target', 'target']],
+			single: [['_target', 'ForInClause.target']],
+			nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 			nodeOnly: [
-				['_left', 'ForInClause.left', 'a built Pattern / PatternList', ids('pattern', 'pattern_list')],
-				['_right', 'ForInClause.rights', 'a built Expression / LambdaWithinForInClause', ids('expression', 'lambda_within_for_in_clause')]
+				['_target', 'ForInClause.target', 'a built Pattern / PatternList', ids('pattern', 'pattern_list')],
+				['_iterables', 'ForInClause.iterables', 'a built Expression / LambdaWithinForInClause', ids('expression', 'lambda_within_for_in_clause')]
 			],
 			booleans: [['_async', 'ForInClause.async']],
 			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],
-			config: ['async', 'left', 'rights', 'trailingComma'],
-			lists: [['rights', false, 'key']],
+			config: ['async', 'target', 'iterables', 'trailingComma'],
+			lists: [['iterables', false, 'key']],
 			options: ['trailingComma']
 		});
 		expect(compoundStructureRow(node('complex_pattern') as never, nodeMap, kindEntries)).toMatchObject({

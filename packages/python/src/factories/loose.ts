@@ -119,6 +119,7 @@ export {
 	coerceToInterpolation as buildInterpolation,
 	coerceToNotEscapeSequence as buildNotEscapeSequence,
 	coerceToFormatSpecifier as buildFormatSpecifier,
+	coerceToFormatSpecifierText as buildFormatSpecifierText,
 	coerceToTypeConversion as buildTypeConversion,
 	coerceToIdentifier as buildIdentifier,
 	coerceToTrue as buildTrue,
@@ -138,7 +139,6 @@ export {
 	coerceToSubscripts as buildSubscripts,
 	coerceToDictionaryElements as buildDictionaryElements,
 	coerceToSliceGroup as buildSliceGroup,
-	coerceToFormatSpecifierText as buildFormatSpecifierText,
 	coerceToTypeParams as buildTypeParams,
 	coerceToTypeParamsItems as buildTypeParamsItems,
 	coerceToTuplePatternElements as buildTuplePatternElements,
@@ -238,7 +238,7 @@ export const matchStatement$seated: Seat<
 export const classPattern$seated: Seat<
 	T.ClassPattern.LooseArgs,
 	ReturnType<typeof C.coerceToClassPattern>
-> = K.classPattern$fields(C.coerceToClassPattern, C.coerceToListPatternCasePatterns);
+> = K.classPattern$arguments(C.coerceToClassPattern, C.coerceToListPatternCasePatterns);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.LooseArgs,

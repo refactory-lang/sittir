@@ -20,9 +20,9 @@ export namespace Statement {
 	export interface Try<G extends GrammarMap, K extends Under<'statement.try'> = 'statement.try'> extends SubKindOf<V.Statement<G, K>> {
 		// claimed by pt
 		readonly $path: K;
-		readonly alternative?: Slot<G, K, 'alternative', V.Clause.Else<G>>;
+		readonly alternative?: Slot<G, K, 'alternative', V.Statement.Any<G>>[];
 		// p only
-		readonly finalizer?: Slot<G, K, 'finalizer', V.Clause.Finally<G>>;
+		readonly finalizer?: Slot<G, K, 'finalizer', V.Statement.Any<G>>[];
 		readonly handlers?: Slot<G, K, 'handlers', V.Clause.Any<G>>[];
 		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 	}

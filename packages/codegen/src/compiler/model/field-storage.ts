@@ -19,6 +19,7 @@ import {
 	isNodeRef,
 	isTerminalValue,
 	isTextStorage,
+	storageCollapsesMultiplicity,
 	storageKindOfRef,
 	storageNodeOf,
 	storageTargetOf,
@@ -81,7 +82,7 @@ function optionalChoiceTexts(field: AssembledNonterminal, nodeMap: NodeMap): Rea
 	return texts;
 }
 
-export function keywordPresenceKind(field: AssembledNonterminal, nodeMap: NodeMap): 'boolean' | 'bitflag' | null {
+export function keywordPresenceKind(field: AssembledNonterminal, nodeMap: NodeMap): 'boolean' | 'count' | 'bitflag' | null {
 	if (field.values.length === 0 || field.registeredOption === 'choice') return null;
 
 	if (field.values.every((v) => v.multiplicity === 'optional') && optionalChoiceTexts(field, nodeMap)?.size === 1) return 'boolean';
@@ -94,13 +95,14 @@ export function keywordPresenceKind(field: AssembledNonterminal, nodeMap: NodeMa
 		literals.push(lit);
 	}
 	const distinct = new Set(literals);
-	if (distinct.size === 1) return 'boolean';
+	if (distinct.size === 1) return 'count';
 	if (distinct.size >= 2) return 'bitflag';
 	return null;
 }
 
 export function keywordPresenceStorage(field: AssembledNonterminal, nodeMap: NodeMap): TextValueStorage | undefined {
-	if (keywordPresenceKind(field, nodeMap) !== 'boolean') return undefined;
+	const kind = keywordPresenceKind(field, nodeMap);
+	if (kind !== 'boolean' && kind !== 'count') return undefined;
 	for (const v of field.values) {
 		const storage = valueStorageOf(v, nodeMap);
 		const leaf = storage === undefined ? undefined : textStoragesOf(storage)[0];
@@ -129,6 +131,10 @@ export function keywordPresenceValues(field: AssembledNonterminal, nodeMap: Node
 export function keywordPresenceIsNonEmptyRepeat(field: AssembledNonterminal): boolean {
 	if (field.values.length === 0) return false;
 	return field.values.every((v) => v.multiplicity === 'nonEmptyArray');
+}
+
+export function countLeastOf(field: AssembledNonterminal): 0 | 1 {
+	return keywordPresenceIsNonEmptyRepeat(field) ? 1 : 0;
 }
 
 export interface EnumArm {
@@ -270,14 +276,14 @@ function classifyFieldStorageInfo(
 	owner?: AssembledNode
 ): FieldStorageInfo {
 	const keywordKind = keywordPresenceKind(field, nodeMap);
-	if (keywordKind === 'boolean') {
+	if (keywordKind === 'boolean' || keywordKind === 'count') {
 		const text = keywordPresenceValue(field, nodeMap);
 		return {
-			kind: 'boolean',
+			kind: keywordKind,
 			texts: text ? [text] : [],
 			enumKinds: [],
 			enumKindsById: new Map(),
-			collapsesMultiplicity: true
+			collapsesMultiplicity: storageCollapsesMultiplicity(keywordKind)
 		};
 	}
 	if (keywordKind === 'bitflag') {
@@ -286,7 +292,7 @@ function classifyFieldStorageInfo(
 			texts: keywordPresenceValues(field, nodeMap),
 			enumKinds: [],
 			enumKindsById: new Map(),
-			collapsesMultiplicity: true
+			collapsesMultiplicity: storageCollapsesMultiplicity('bitflag')
 		};
 	}
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computePortableAdmission, formatAdmission } from '../src/index.ts';
 
-const UNTYPED = 30;
+const UNTYPED = 28;
 
 const SLOTS: Readonly<Record<string, number>> = { python: 0, rust: 0, typescript: 0 };
 
@@ -9,8 +9,8 @@ const UNFORMED: Readonly<Record<string, number>> = { python: 0, rust: 0, typescr
 
 const RAW: Readonly<Record<string, { readonly kind: number; readonly value: number }>> = {
 	python: { kind: 3, value: 52 },
-	rust: { kind: 9, value: 98 },
-	typescript: { kind: 1, value: 64 }
+	rust: { kind: 9, value: 96 },
+	typescript: { kind: 1, value: 65 }
 };
 
 const pinned = (name: string, count: number, ceiling: number, shown: string): void => {

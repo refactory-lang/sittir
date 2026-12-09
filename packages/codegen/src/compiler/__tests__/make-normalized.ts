@@ -43,6 +43,8 @@ export function makeNormalized(
 		generatedIdTables: kindIdTablesOf([]),
 		aliasStorages: new Map(),
 		name: 'test',
+		references: [],
+		linkedRules: stamped,
 		fileTypes: [],
 		normalizedRules,
 		rules: simplifiedRules,

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
+import { hydrateSlotRefs } from '../../compiler/assemble.ts';
 import { projection, withoutIds } from './_parse-projection.ts';
 
 // Every layer that is not meant to fail must leave no layer diagnostic.
@@ -107,7 +109,7 @@ const PIN_S2 = {
           ]
         }
       },
-      "metadata": {
+      "annotations": {
         "fieldSource": "enriched"
       }
     },
@@ -147,6 +149,7 @@ const PIN_S2_CHOICE = {
           "type": "SYMBOL",
           "name": "owner_a",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "a",
             "variantOf": "_items"
           }
@@ -155,6 +158,7 @@ const PIN_S2_CHOICE = {
           "type": "SYMBOL",
           "name": "word",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "word",
             "variantOf": "_items"
           }
@@ -207,7 +211,7 @@ const PIN_S3 = {
               "name": "_stmt_outer"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -224,6 +228,7 @@ const PIN_S3 = {
           "type": "SYMBOL",
           "name": "method",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "fn",
             "variantOf": "_stmt"
           }
@@ -232,6 +237,7 @@ const PIN_S3 = {
           "type": "SYMBOL",
           "name": "konst",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "konst",
             "variantOf": "_stmt"
           }
@@ -252,7 +258,7 @@ const PIN_S3 = {
             "type": "SYMBOL",
             "name": "word"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -301,7 +307,7 @@ const PIN_S4 = {
               "name": "_stmt_outer"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -318,6 +324,7 @@ const PIN_S4 = {
           "type": "SYMBOL",
           "name": "method",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "fn",
             "variantOf": "_stmt"
           }
@@ -326,6 +333,7 @@ const PIN_S4 = {
           "type": "SYMBOL",
           "name": "assoc",
           "annotations": {
+            "definedBy": "enrich",
             "variant": "konst",
             "variantOf": "_stmt"
           }
@@ -346,7 +354,7 @@ const PIN_S4 = {
             "type": "SYMBOL",
             "name": "word"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -366,7 +374,7 @@ const PIN_S4 = {
             "type": "SYMBOL",
             "name": "word"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -381,11 +389,11 @@ const PIN_S4 = {
   }
 } as const;
 
-const S1_RULES = 'owner: ($) => $.body, body: ($) => seq(\'{\', repeat($.item), \'}\'), item: () => /x/';
+const S1_RULES = 'source: ($) => repeat(choice($.owner, $.body)), owner: ($) => $.body, body: ($) => seq(\'{\', repeat($.item), \'}\'), item: () => /x/';
 const S1_OPTIONS = `options: { body: { before: preference('space'), 'items:/end': preference('newline') }, _labels: { 'body/"{"/after': 'body/before' } }`;
-const S2_RULES = "owner: ($) => seq('(', $._items, ')'), _items: ($) => repeat1(choice($.a, $.word)), a: () => 'a'";
-const S2_CHOICE_RULES = "owner: ($) => seq('(', $._items, ')'), _items: ($) => choice($.a, $.word), a: () => 'a'";
-const S3_RULES = "outer: ($) => seq('impl', field('body', $.list)), list: ($) => seq('{', repeat($._stmt), '}'), _stmt: ($) => choice($.fn, $.konst), fn: ($) => seq('fn', $.word), konst: ($) => seq('const', $.word)";
+const S2_RULES = "source: ($) => repeat(choice($.owner, $.keep)), keep: ($) => seq('!', $._items), owner: ($) => seq('(', $._items, ')'), _items: ($) => repeat1(choice($.a, $.word)), a: () => 'a'";
+const S2_CHOICE_RULES = "source: ($) => repeat(choice($.owner, $.keep)), keep: ($) => seq('!', $._items), owner: ($) => seq('(', $._items, ')'), _items: ($) => choice($.a, $.word), a: () => 'a'";
+const S3_RULES = "source: ($) => repeat(choice($.outer, $.list)), outer: ($) => seq('impl', field('body', $.list)), list: ($) => seq('{', repeat($._stmt), '}'), _stmt: ($) => choice($.fn, $.konst), fn: ($) => seq('fn', $.word), konst: ($) => seq('const', $.word)";
 
 const pick = (rules: Record<string, unknown>, names: readonly string[]): Record<string, unknown> => Object.fromEntries(names.map((name) => [name, rules[name]]));
 
@@ -512,7 +520,7 @@ describe('a copy path names its copies by the spelling of the path', () => {
 			type: 'SEQ',
 			members: [
 				{ type: 'STRING', value: '{' },
-				{ type: 'FIELD', name: 'elements', metadata: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: { type: 'CHOICE' } } },
+				{ type: 'FIELD', name: 'elements', annotations: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: { type: 'CHOICE' } } },
 				{ type: 'STRING', value: '}' }
 			]
 		});
@@ -627,5 +635,31 @@ describe('a layer patch through a group lift that a context copy shares', () => 
 		expect(withoutIds(raw.rules[kept!])).toEqual(withoutIds(plain.rules.items));
 		expect(JSON.stringify(raw.rules.items)).toContain('"name":"head"');
 		expect([reachedFrom(raw.rules, 'outer').has('items'), reachedFrom(raw.rules, 'other').has('items')]).toEqual([false, true]);
+	}, 60_000);
+});
+
+const MINT_RULES =
+	"source: ($) => repeat($.holder), holder: ($) => seq('do', $._head), _head: ($) => choice(seq(field('kind', 'let'), field('left', choice($.a, $.word))), seq(field('kind', 'var'), field('left', $.word), ';')), a: () => 'a'";
+const OWNER_RULES = "source: ($) => repeat(choice($.owner, $.holder)), holder: ($) => seq('do', $.word), owner: ($) => seq('let', field('left', choice(seq('&', $.word), $.a))), a: () => 'a'";
+
+const armLabelsOf = (rule: unknown): unknown[] => (rule as { members: { annotations?: { variant?: string; variantOf?: string } }[] }).members.map(({ annotations }) => annotations?.variantOf);
+
+describe('a copy carries its authored labels and labels the rest at its own site', () => {
+	it('labels the arms of a part copy of a mint the model drops by the copy, so the model holds what they name', async () => {
+		const raw = await evaluateClean({ extras: '', rules: MINT_RULES }, '', {
+			bindings: "rules: { holder: ($) => seq('do', field('binding', $.binding)), binding: ($) => field('name', copy.base('head_arm1', '1/0')) }"
+		});
+		expect(raw.rules).not.toHaveProperty('head_arm1');
+		expect(armLabelsOf(raw.rules._head_arm1_1_0_binding)).toEqual(['_head_arm1_1_0_binding', '_head_arm1_1_0_binding']);
+		const { nodeMap } = assemblePredicted(raw);
+		expect(() => hydrateSlotRefs(nodeMap, { inline: new Set(raw.inline), grammar: 'demo' })).not.toThrow();
+	}, 60_000);
+
+	it('keeps an authored label as its source wrote it', async () => {
+		const raw = await evaluateClean({ extras: '', rules: OWNER_RULES }, '', {
+			bindings: "edits: { owner: { 'left:/0': variant('ref') } }, rules: { holder: ($) => seq('do', field('binding', $.binding)), binding: ($) => field('name', copy('owner', '1/0')) }"
+		});
+		const [authored] = (raw.rules._owner_1_0_binding as { members: { annotations?: unknown }[] }).members;
+		expect(authored?.annotations).toEqual({ variant: 'ref', variantOf: 'owner' });
 	}, 60_000);
 });

@@ -82,7 +82,7 @@ describe('an alias reads as its target in a language that holds it', async () =>
 	const rs = await createEngine(rust);
 	const ts = await createEngine(typescript);
 	const py = await createEngine(python);
-	const is = portable.is as unknown as { expression: Guard & { if: Guard; block: Guard }; type: Guard; statement: { block: Guard } };
+	const is = portable.is as unknown as { expression: Guard & { if: Guard; block: Guard }; type: Guard; statement: Guard & { block: Guard } };
 	const first = (view: View): Item => [...view][0]!;
 
 	it('holds for the target where the language holds the alias', () => {
@@ -109,9 +109,10 @@ describe('an alias reads as its target in a language that holds it', async () =>
 
 	it('reaches through an alias of a namespace that holds another alias', () => {
 		const number = first(descendants(py, 'x = 1\n').ofType(kinds.literal.number.integer));
-		expect(is.type(number)).toBe(true);
+		expect(is.statement(number)).toBe(true);
+		expect(is.type(number)).toBe(false);
 		const tsNumber = first(descendants(ts, 'x = 1;').ofType(kinds.literal.number));
-		expect(is.type(tsNumber)).toBe(false);
+		expect(is.statement(tsNumber)).toBe(true);
 	});
 
 	it('is a node of the kinds with no path of its own', () => {
@@ -159,11 +160,11 @@ describe('ofType selects an element by the kind it reads as', async () => {
 describe('ofType holds only for an element of the view\'s language, as the guards do', async () => {
 	const rs = await createEngine(rust);
 	const ts = await createEngine(typescript);
-	const foreign = [...descendants(ts, source('packages/common/src/portable/classify.ts'))].find((item) => kindOf(item) === rs.kinds.FunctionItem);
+	const foreign = [...descendants(ts, 'using handle = open();\n')].find((item) => kindOf(item) === rs.kinds.FunctionItem);
 	const mapped = (): View => descendants(rs, 'fn f() {}').map(() => foreign);
 
 	it('rejects a node of another language whose kind id the view\'s kind would accept', () => {
-		expect(foreign).toBeTypeOf('object');
+		expect(foreign, "no typescript node in the source has rust function_item's kind id: write the typescript kind that now shares it into the source").toBeTypeOf('object');
 		const is = rust.is as unknown as Record<string, Guard> & { portable: { declaration: { function: Guard } } };
 		expect([is.functionItem!(foreign), is.portable.declaration.function(foreign)]).toEqual([false, false]);
 		expect([...mapped().ofType(rs.kinds.FunctionItem)]).toEqual([]);

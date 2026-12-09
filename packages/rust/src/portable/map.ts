@@ -719,6 +719,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -728,9 +729,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -748,7 +747,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -756,7 +754,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -924,378 +921,6 @@ export interface RustMap extends V.GrammarMap {
 						}
 				  >;
 		};
-		readonly 'clause.else': {
-			readonly statements:
-				| V.Read<RustMap, 'attribute'>
-				| V.Read<RustMap, 'declaration.constant'>
-				| V.Read<RustMap, 'declaration.constant.private'>
-				| V.Read<RustMap, 'declaration.constant.public'>
-				| V.Read<RustMap, 'declaration.constant.public.internal'>
-				| V.Read<RustMap, 'declaration.constant.public.parent'>
-				| V.Read<RustMap, 'declaration.constant.public.restricted'>
-				| V.Read<RustMap, 'declaration.extension'>
-				| V.Read<RustMap, 'declaration.extension.conformance'>
-				| V.Read<RustMap, 'declaration.function'>
-				| V.Read<RustMap, 'declaration.function.private'>
-				| V.Read<RustMap, 'declaration.function.public'>
-				| V.Read<RustMap, 'declaration.function.public.internal'>
-				| V.Read<RustMap, 'declaration.function.public.parent'>
-				| V.Read<RustMap, 'declaration.function.public.restricted'>
-				| V.Read<RustMap, 'declaration.function.signature'>
-				| V.Read<RustMap, 'declaration.function.signature.private'>
-				| V.Read<RustMap, 'declaration.function.signature.public'>
-				| V.Read<RustMap, 'declaration.function.signature.public.internal'>
-				| V.Read<RustMap, 'declaration.function.signature.public.parent'>
-				| V.Read<RustMap, 'declaration.function.signature.public.restricted'>
-				| V.Read<RustMap, 'declaration.macro.brace'>
-				| V.Read<RustMap, 'declaration.macro.bracket'>
-				| V.Read<RustMap, 'declaration.macro.paren'>
-				| V.Read<RustMap, 'declaration.module'>
-				| V.Read<RustMap, 'declaration.module.foreign'>
-				| V.Read<RustMap, 'declaration.module.private'>
-				| V.Read<RustMap, 'declaration.module.public'>
-				| V.Read<RustMap, 'declaration.module.public.internal'>
-				| V.Read<RustMap, 'declaration.module.public.parent'>
-				| V.Read<RustMap, 'declaration.module.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.enum'>
-				| V.Read<RustMap, 'declaration.type.enum.private'>
-				| V.Read<RustMap, 'declaration.type.enum.public'>
-				| V.Read<RustMap, 'declaration.type.enum.public.internal'>
-				| V.Read<RustMap, 'declaration.type.enum.public.parent'>
-				| V.Read<RustMap, 'declaration.type.enum.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.interface.trait'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.private'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.internal'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.parent'>
-				| V.Read<RustMap, 'declaration.type.interface.trait.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct'>
-				| V.Read<RustMap, 'declaration.type.struct.private'>
-				| V.Read<RustMap, 'declaration.type.struct.public'>
-				| V.Read<RustMap, 'declaration.type.struct.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.private'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.tuple.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.struct.unit'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.private'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.parent'>
-				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.parent'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.union'>
-				| V.Read<RustMap, 'declaration.type.union.private'>
-				| V.Read<RustMap, 'declaration.type.union.public'>
-				| V.Read<RustMap, 'declaration.type.union.public.internal'>
-				| V.Read<RustMap, 'declaration.type.union.public.parent'>
-				| V.Read<RustMap, 'declaration.type.union.public.restricted'>
-				| V.Read<RustMap, 'declaration.variable'>
-				| V.Read<RustMap, 'declaration.variable.private'>
-				| V.Read<RustMap, 'declaration.variable.public'>
-				| V.Read<RustMap, 'declaration.variable.public.internal'>
-				| V.Read<RustMap, 'declaration.variable.public.parent'>
-				| V.Read<RustMap, 'declaration.variable.public.restricted'>
-				| V.Read<RustMap, 'expression.assignment'>
-				| V.Read<RustMap, 'expression.assignment.compound.add'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<RustMap, 'expression.assignment.compound.divide'>
-				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
-				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
-				| V.Read<RustMap, 'expression.await'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<RustMap, 'expression.binary.bitwise.and'>
-				| V.Read<RustMap, 'expression.binary.bitwise.or'>
-				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
-				| V.Read<RustMap, 'expression.binary.comparison.equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.less'>
-				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<RustMap, 'expression.binary.logical.and'>
-				| V.Read<RustMap, 'expression.binary.logical.or'>
-				| V.Read<RustMap, 'expression.binary.shift.left'>
-				| V.Read<RustMap, 'expression.binary.shift.right'>
-				| V.Read<RustMap, 'expression.call'>
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Read<RustMap, 'expression.call.member'>
-				| V.Read<RustMap, 'expression.call.qualified'>
-				| V.Read<RustMap, 'expression.cast.conversion'>
-				| V.Read<RustMap, 'expression.collection.list'>
-				| V.Read<RustMap, 'expression.collection.list.repeat'>
-				| V.Read<RustMap, 'expression.collection.struct'>
-				| V.Read<RustMap, 'expression.collection.tuple'>
-				| V.Read<RustMap, 'expression.instantiation'>
-				| V.Read<RustMap, 'expression.lambda'>
-				| V.Read<RustMap, 'expression.member'>
-				| V.Read<RustMap, 'expression.parenthesized'>
-				| V.Read<RustMap, 'expression.propagate'>
-				| V.Read<RustMap, 'expression.range.exclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
-				| V.Read<RustMap, 'expression.reference'>
-				| V.Read<RustMap, 'expression.subscript'>
-				| V.Read<RustMap, 'expression.unary.deref'>
-				| V.Read<RustMap, 'expression.unary.negation'>
-				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
-				| V.Read<RustMap, 'expression.yield'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'statement.block'>
-				| V.Read<RustMap, 'statement.block.async'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| V.Read<RustMap, 'statement.block.generator'>
-				| V.Read<RustMap, 'statement.block.try'>
-				| V.Read<RustMap, 'statement.block.unsafe'>
-				| V.Read<RustMap, 'statement.break'>
-				| V.Read<RustMap, 'statement.continue'>
-				| V.Text<RustMap, 'statement.empty'>
-				| V.Read<RustMap, 'statement.if'>
-				| V.Read<RustMap, 'statement.import'>
-				| V.Read<RustMap, 'statement.import.package'>
-				| V.Read<RustMap, 'statement.import.package.private'>
-				| V.Read<RustMap, 'statement.import.package.public'>
-				| V.Read<RustMap, 'statement.import.package.public.internal'>
-				| V.Read<RustMap, 'statement.import.package.public.parent'>
-				| V.Read<RustMap, 'statement.import.package.public.restricted'>
-				| V.Read<RustMap, 'statement.import.private'>
-				| V.Read<RustMap, 'statement.import.public'>
-				| V.Read<RustMap, 'statement.import.public.internal'>
-				| V.Read<RustMap, 'statement.import.public.parent'>
-				| V.Read<RustMap, 'statement.import.public.restricted'>
-				| V.Read<RustMap, 'statement.loop'>
-				| V.Read<RustMap, 'statement.loop.for_each'>
-				| V.Read<RustMap, 'statement.loop.while'>
-				| V.Read<RustMap, 'statement.match'>
-				| V.Read<RustMap, 'statement.return'>
-				| '()'
-				| ';'
-				| 'false'
-				| 'self'
-				| 'true'
-				| T.ArrayExpressionSemi.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.Attribute.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpression.Parsed
-				| T.Block.Parsed
-				| T.BreakExpression.Parsed
-				| T.CallExpression.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.CompoundAssignmentExpr.Parsed
-				| T.ConstItem.Parsed
-				| T.FieldExpression.Parsed
-				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.FunctionItem.Parsed
-				| T.FunctionSignatureItem.Parsed
-				| T.IfExpression.Parsed
-				| T.ImplItemBody.Parsed
-				| T.ImplItemSemi.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.LetDeclaration.Parsed
-				| T.MatchExpression.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RangeExpressionBounded.Parsed
-				| T.RangeExpressionLowerBounded.Parsed
-				| T.RangeExpressionUpperBounded.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.ReferenceExpressionBare.Parsed
-				| T.ReferenceExpressionMut.Parsed
-				| T.ReferenceExpressionRawConst.Parsed
-				| T.ReferenceExpressionRawMut.Parsed
-				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
-				| T.StaticItem.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryExpression.Parsed
-				| T.TypeCastExpression.Parsed
-				| T.TypeItem.Parsed
-				| T.UnaryExpression.Parsed
-				| T.UseDeclaration.Parsed
-				| T.WhileExpression.Parsed
-				| T.YieldExpression.Parsed;
-			readonly trailingExpression:
-				| V.Read<RustMap, 'expression.assignment'>
-				| V.Read<RustMap, 'expression.assignment.compound.add'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<RustMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<RustMap, 'expression.assignment.compound.divide'>
-				| V.Read<RustMap, 'expression.assignment.compound.modulo'>
-				| V.Read<RustMap, 'expression.assignment.compound.multiply'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<RustMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<RustMap, 'expression.assignment.compound.subtract'>
-				| V.Read<RustMap, 'expression.await'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.add'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<RustMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<RustMap, 'expression.binary.bitwise.and'>
-				| V.Read<RustMap, 'expression.binary.bitwise.or'>
-				| V.Read<RustMap, 'expression.binary.bitwise.xor'>
-				| V.Read<RustMap, 'expression.binary.comparison.equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater'>
-				| V.Read<RustMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.less'>
-				| V.Read<RustMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<RustMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<RustMap, 'expression.binary.logical.and'>
-				| V.Read<RustMap, 'expression.binary.logical.or'>
-				| V.Read<RustMap, 'expression.binary.shift.left'>
-				| V.Read<RustMap, 'expression.binary.shift.right'>
-				| V.Read<RustMap, 'expression.call'>
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Read<RustMap, 'expression.call.member'>
-				| V.Read<RustMap, 'expression.call.qualified'>
-				| V.Read<RustMap, 'expression.cast.conversion'>
-				| V.Read<RustMap, 'expression.collection.list'>
-				| V.Read<RustMap, 'expression.collection.list.repeat'>
-				| V.Read<RustMap, 'expression.collection.struct'>
-				| V.Read<RustMap, 'expression.collection.tuple'>
-				| V.Read<RustMap, 'expression.instantiation'>
-				| V.Read<RustMap, 'expression.lambda'>
-				| V.Read<RustMap, 'expression.member'>
-				| V.Read<RustMap, 'expression.parenthesized'>
-				| V.Read<RustMap, 'expression.propagate'>
-				| V.Read<RustMap, 'expression.range.exclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive'>
-				| V.Read<RustMap, 'expression.range.inclusive.legacy'>
-				| V.Read<RustMap, 'expression.reference'>
-				| V.Read<RustMap, 'expression.subscript'>
-				| V.Read<RustMap, 'expression.unary.deref'>
-				| V.Read<RustMap, 'expression.unary.negation'>
-				| V.Read<RustMap, 'expression.unary.not'>
-				| V.Text<RustMap, 'expression.unit'>
-				| V.Read<RustMap, 'expression.yield'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.metavariable'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Text<RustMap, 'identifier.receiver'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'statement.block'>
-				| V.Read<RustMap, 'statement.block.async'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| V.Read<RustMap, 'statement.block.generator'>
-				| V.Read<RustMap, 'statement.block.try'>
-				| V.Read<RustMap, 'statement.block.unsafe'>
-				| V.Read<RustMap, 'statement.break'>
-				| V.Read<RustMap, 'statement.continue'>
-				| V.Read<RustMap, 'statement.if'>
-				| V.Read<RustMap, 'statement.loop'>
-				| V.Read<RustMap, 'statement.loop.for_each'>
-				| V.Read<RustMap, 'statement.loop.while'>
-				| V.Read<RustMap, 'statement.match'>
-				| V.Read<RustMap, 'statement.return'>
-				| '()'
-				| 'false'
-				| 'self'
-				| 'true'
-				| T.ArrayExpressionSemi.Parsed
-				| T.AssignmentExpression.Parsed
-				| T.AwaitExpression.Parsed
-				| T.BinaryExpression.Parsed
-				| T.Block.Parsed
-				| T.BreakExpression.Parsed
-				| T.CallExpression.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.ClosureExpressionBlock.Parsed
-				| T.ClosureExpressionExpr.Parsed
-				| T.CompoundAssignmentExpr.Parsed
-				| T.FieldExpression.Parsed
-				| T.FloatLiteral.Parsed
-				| T.ForExpression.Parsed
-				| T.IfExpression.Parsed
-				| T.IndexExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.MatchExpression.Parsed
-				| T.ParenthesizedExpression.Parsed
-				| T.RangeExpressionBounded.Parsed
-				| T.RangeExpressionLowerBounded.Parsed
-				| T.RangeExpressionUpperBounded.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.ReferenceExpressionBare.Parsed
-				| T.ReferenceExpressionMut.Parsed
-				| T.ReferenceExpressionRawConst.Parsed
-				| T.ReferenceExpressionRawMut.Parsed
-				| T.ReturnExpression.Parsed
-				| T.ScopedIdentifier.Parsed
-				| T.StringLiteral.Parsed
-				| T.TryExpression.Parsed
-				| T.TypeCastExpression.Parsed
-				| T.UnaryExpression.Parsed
-				| T.WhileExpression.Parsed
-				| T.YieldExpression.Parsed;
-		};
 		readonly 'clause.import.alias': {
 			readonly name:
 				| V.Read<RustMap, 'identifier'>
@@ -1341,7 +966,15 @@ export interface RustMap extends V.GrammarMap {
 			readonly $forms: V.Form<'list'>;
 		};
 		readonly 'clause.import.wildcard': {
-			readonly useWildcardGroup: V.Unmapped<'rust:use_wildcard_group'>;
+			readonly path:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.metavariable'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| 'crate'
+				| 'self'
+				| 'super'
+				| T.ScopedIdentifier.Parsed;
 		};
 		readonly 'clause.let': {
 			readonly pattern:
@@ -1365,6 +998,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -1374,9 +1008,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -1394,7 +1026,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -1402,7 +1033,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -15143,6 +14773,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
 				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Text<RustMap, 'identifier.receiver'>
 				| V.Read<RustMap, 'literal.boolean.false'>
 				| V.Read<RustMap, 'literal.boolean.true'>
 				| V.Read<RustMap, 'literal.character'>
@@ -15159,6 +14790,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -15168,15 +14800,14 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
 				| '..'
 				| '_'
 				| 'false'
+				| 'self'
 				| 'true'
 				| T.CapturedPattern.Parsed
 				| T.CharLiteralEscapedHex.Parsed
@@ -15188,7 +14819,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -15196,7 +14826,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -15257,7 +14886,10 @@ export interface RustMap extends V.GrammarMap {
 				| T.ReferenceType.Parsed
 				| T.RemovedTraitBound.Parsed
 				| T.ScopedTypeIdentifier.Parsed;
-			readonly $forms: V.Form<'type', 'name'> | V.Form<'name', 'type'> | V.Form<'name' | 'type'>;
+			readonly $forms:
+				| V.Form<'type', never, { readonly name: 'self' }>
+				| V.Form<'name', 'type'>
+				| V.Form<'name' | 'type'>;
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly attributes: V.Read<RustMap, 'attribute'> | T.Attribute.Parsed;
@@ -15345,18 +14977,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
 				| V.Read<RustMap, 'pattern.range.exclusive'>
 				| V.Read<RustMap, 'pattern.range.inclusive'>
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -15374,15 +15004,11 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
 				| T.RangePatternBounded.Parsed
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -17980,6 +17606,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -17989,9 +17616,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -18009,7 +17634,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -18017,7 +17641,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -35359,18 +34982,16 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
 				| V.Read<RustMap, 'pattern.range.exclusive'>
 				| V.Read<RustMap, 'pattern.range.inclusive'>
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -35388,7 +35009,66 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
+				| T.NegativeLiteral.Parsed
+				| T.RangePatternBounded.Parsed
+				| T.RangePatternLowerBounded.Parsed
+				| T.RangePatternUpperBounded.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.ReferencePattern.Parsed
+				| T.ScopedIdentifier.Parsed
+				| T.StringLiteral.Parsed;
+			readonly $forms: V.Form<'name' | 'pattern'>;
+		};
+		readonly 'pattern.expression.call.construct': {
+			readonly arguments:
+				| V.Read<RustMap, 'expression.call.macro'>
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.number.negative'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
+				| V.Read<RustMap, 'pattern.generic'>
+				| V.Read<RustMap, 'pattern.list'>
+				| V.Read<RustMap, 'pattern.mutable'>
+				| V.Read<RustMap, 'pattern.or'>
+				| V.Read<RustMap, 'pattern.range.exclusive'>
+				| V.Read<RustMap, 'pattern.range.inclusive'>
+				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
+				| V.Read<RustMap, 'pattern.reference'>
+				| V.Read<RustMap, 'pattern.reference.value'>
+				| V.Text<RustMap, 'pattern.struct.rest'>
+				| V.Read<RustMap, 'pattern.tuple'>
+				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Read<RustMap, 'statement.block.const'>
+				| '..'
+				| '_'
+				| 'false'
+				| 'true'
+				| T.CapturedPattern.Parsed
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -35396,11 +35076,22 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'name' | 'pattern'>;
+			readonly fields:
+				| V.Read<RustMap, 'pattern.struct.field'>
+				| V.Text<RustMap, 'pattern.struct.rest'>
+				| '..'
+				| T.FieldPatternNamed.Parsed;
+			readonly type:
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'type.generic.turbofish'>
+				| T.ScopedIdentifier.Parsed
+				| T.ScopedTypeIdentifier.Parsed;
+			readonly $forms: V.Form<'fields' | 'type', 'arguments'> | V.Form<'arguments' | 'type', 'fields'>;
 		};
 		readonly 'pattern.generic': {
 			readonly name:
@@ -35433,6 +35124,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -35442,9 +35134,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -35462,7 +35152,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -35470,74 +35159,16 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 		};
 		readonly 'pattern.mutable': {
 			readonly pattern:
-				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.number.negative'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
-				| V.Read<RustMap, 'pattern.generic'>
-				| V.Read<RustMap, 'pattern.list'>
-				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
-				| V.Read<RustMap, 'pattern.range.exclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
-				| V.Read<RustMap, 'pattern.reference'>
-				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
-				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
-				| V.Read<RustMap, 'pattern.tuple'>
-				| V.Text<RustMap, 'pattern.wildcard'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| '..'
-				| '_'
-				| 'false'
-				| 'true'
-				| T.CapturedPattern.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
-				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
-				| T.RangePatternBounded.Parsed
-				| T.RangePatternLowerBounded.Parsed
-				| T.RangePatternUpperBounded.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
-				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
-				| T.StringLiteral.Parsed;
+				| T.CapturedPattern.Parsed;
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'pattern.or': {
@@ -35562,6 +35193,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -35571,9 +35203,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -35591,7 +35221,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -35599,7 +35228,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -35624,6 +35252,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -35633,9 +35262,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -35653,7 +35280,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -35661,7 +35287,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -35985,67 +35610,11 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'pattern.reference': {
 			readonly pattern:
-				| V.Read<RustMap, 'expression.call.macro'>
 				| V.Read<RustMap, 'identifier'>
 				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.number.negative'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
-				| V.Read<RustMap, 'pattern.generic'>
-				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
-				| V.Read<RustMap, 'pattern.range.exclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
-				| V.Read<RustMap, 'pattern.reference'>
-				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
-				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
-				| V.Read<RustMap, 'pattern.tuple'>
-				| V.Text<RustMap, 'pattern.wildcard'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| '..'
-				| '_'
-				| 'false'
-				| 'true'
-				| T.CapturedPattern.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
-				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
-				| T.RangePatternBounded.Parsed
-				| T.RangePatternLowerBounded.Parsed
-				| T.RangePatternUpperBounded.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
-				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
-				| T.StringLiteral.Parsed;
+				| T.CapturedPattern.Parsed;
 			readonly $forms: V.Form<'pattern'>;
 		};
 		readonly 'pattern.reference.value': {
@@ -36070,18 +35639,13 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
-				| V.Read<RustMap, 'pattern.range.exclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -36099,35 +35663,14 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
-				| T.RangePatternBounded.Parsed
-				| T.RangePatternLowerBounded.Parsed
-				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'pattern'>;
 		};
-		readonly 'pattern.struct': {
-			readonly fields:
-				| V.Read<RustMap, 'pattern.struct.field'>
-				| V.Text<RustMap, 'pattern.struct.rest'>
-				| '..'
-				| T.FieldPatternNamed.Parsed;
-			readonly type:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| T.ScopedTypeIdentifier.Parsed;
-			readonly $forms: V.Form<'type'>;
-		};
 		readonly 'pattern.struct.field': {
-			readonly fields: never;
 			readonly name: V.Read<RustMap, 'identifier'> | V.Text<RustMap, 'identifier'>;
 			readonly pattern:
 				| V.Read<RustMap, 'expression.call.macro'>
@@ -36150,6 +35693,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -36159,9 +35703,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -36179,7 +35721,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -36187,86 +35728,13 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
-			readonly type: never;
 			readonly $forms: V.Form<'name', 'pattern'> | V.Form<'name' | 'pattern'>;
 		};
 		readonly 'pattern.struct.rest': {
 			readonly $text: PortableTexts['pattern.struct.rest'];
-		};
-		readonly 'pattern.struct.tuple': {
-			readonly fields:
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.number.negative'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'pattern.as'>
-				| V.Read<RustMap, 'pattern.generic'>
-				| V.Read<RustMap, 'pattern.list'>
-				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
-				| V.Read<RustMap, 'pattern.range.exclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
-				| V.Read<RustMap, 'pattern.reference'>
-				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
-				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
-				| V.Read<RustMap, 'pattern.tuple'>
-				| V.Text<RustMap, 'pattern.wildcard'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| '..'
-				| '_'
-				| 'false'
-				| 'true'
-				| T.CapturedPattern.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
-				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
-				| T.RangePatternBounded.Parsed
-				| T.RangePatternLowerBounded.Parsed
-				| T.RangePatternUpperBounded.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
-				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
-				| T.StringLiteral.Parsed;
-			readonly type:
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'type.generic.turbofish'>
-				| T.ScopedIdentifier.Parsed;
-			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'pattern.tuple': {
 			readonly elements:
@@ -36291,6 +35759,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'literal.string.c.raw'>
 				| V.Read<RustMap, 'literal.string.raw'>
 				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
 				| V.Read<RustMap, 'pattern.generic'>
 				| V.Read<RustMap, 'pattern.list'>
 				| V.Read<RustMap, 'pattern.mutable'>
@@ -36300,9 +35769,7 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
 				| V.Read<RustMap, 'pattern.reference'>
 				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
 				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
 				| V.Read<RustMap, 'pattern.tuple'>
 				| V.Text<RustMap, 'pattern.wildcard'>
 				| V.Read<RustMap, 'statement.block.const'>
@@ -36322,7 +35789,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.IntegerLiteralBinary.Parsed
 				| T.IntegerLiteralHex.Parsed
 				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
 				| T.NegativeLiteral.Parsed
 				| T.OrPatternBinary.Parsed
 				| T.OrPatternPrefix.Parsed
@@ -36330,7 +35796,6 @@ export interface RustMap extends V.GrammarMap {
 				| T.RangePatternLowerBounded.Parsed
 				| T.RangePatternUpperBounded.Parsed
 				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
 				| T.ReferencePattern.Parsed
 				| T.ScopedIdentifier.Parsed
 				| T.StringLiteral.Parsed;
@@ -38719,7 +38184,11 @@ export interface RustMap extends V.GrammarMap {
 			readonly $text: PortableTexts['statement.empty'];
 		};
 		readonly 'statement.if': {
-			readonly alternative: V.Read<RustMap, 'clause.else'>;
+			readonly alternative:
+				| V.Read<RustMap, 'statement.block'>
+				| V.Read<RustMap, 'statement.if'>
+				| T.Block.Parsed
+				| T.IfExpression.Parsed;
 			readonly condition:
 				| V.Read<RustMap, 'clause.let'>
 				| V.Read<RustMap, 'clause.let.chain'>
@@ -39765,70 +39234,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.YieldExpression.Parsed;
 		};
 		readonly 'statement.loop.for_each': {
-			readonly label: V.Read<RustMap, 'identifier.label'>;
-			readonly left:
-				| V.Read<RustMap, 'expression.call.macro'>
-				| V.Read<RustMap, 'identifier'>
-				| V.Text<RustMap, 'identifier'>
-				| V.Read<RustMap, 'identifier.qualified'>
-				| V.Read<RustMap, 'literal.boolean.false'>
-				| V.Read<RustMap, 'literal.boolean.true'>
-				| V.Read<RustMap, 'literal.character'>
-				| V.Read<RustMap, 'literal.number.float'>
-				| V.Read<RustMap, 'literal.number.integer'>
-				| V.Read<RustMap, 'literal.number.integer.binary'>
-				| V.Read<RustMap, 'literal.number.integer.hex'>
-				| V.Read<RustMap, 'literal.number.integer.octal'>
-				| V.Read<RustMap, 'literal.number.negative'>
-				| V.Read<RustMap, 'literal.string'>
-				| V.Read<RustMap, 'literal.string.bytes'>
-				| V.Read<RustMap, 'literal.string.bytes.raw'>
-				| V.Read<RustMap, 'literal.string.c'>
-				| V.Read<RustMap, 'literal.string.c.raw'>
-				| V.Read<RustMap, 'literal.string.raw'>
-				| V.Read<RustMap, 'pattern.as'>
-				| V.Read<RustMap, 'pattern.generic'>
-				| V.Read<RustMap, 'pattern.list'>
-				| V.Read<RustMap, 'pattern.mutable'>
-				| V.Read<RustMap, 'pattern.or'>
-				| V.Read<RustMap, 'pattern.range.exclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive'>
-				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
-				| V.Read<RustMap, 'pattern.reference'>
-				| V.Read<RustMap, 'pattern.reference.value'>
-				| V.Read<RustMap, 'pattern.struct'>
-				| V.Text<RustMap, 'pattern.struct.rest'>
-				| V.Read<RustMap, 'pattern.struct.tuple'>
-				| V.Read<RustMap, 'pattern.tuple'>
-				| V.Text<RustMap, 'pattern.wildcard'>
-				| V.Read<RustMap, 'statement.block.const'>
-				| '..'
-				| '_'
-				| 'false'
-				| 'true'
-				| T.CapturedPattern.Parsed
-				| T.CharLiteralEscapedHex.Parsed
-				| T.CharLiteralEscapedSimple.Parsed
-				| T.CharLiteralEscapedUnicodeBraced.Parsed
-				| T.CharLiteralEscapedUnicodeFixed.Parsed
-				| T.CharLiteralPlain.Parsed
-				| T.FloatLiteral.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.IntegerLiteralOctal.Parsed
-				| T.MutPattern.Parsed
-				| T.NegativeLiteral.Parsed
-				| T.OrPatternBinary.Parsed
-				| T.OrPatternPrefix.Parsed
-				| T.RangePatternBounded.Parsed
-				| T.RangePatternLowerBounded.Parsed
-				| T.RangePatternUpperBounded.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RefPattern.Parsed
-				| T.ReferencePattern.Parsed
-				| T.ScopedIdentifier.Parsed
-				| T.StringLiteral.Parsed;
-			readonly right:
+			readonly iterable:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
 				| V.Read<RustMap, 'expression.assignment.compound.bitwise_and'>
@@ -39961,6 +39367,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
+			readonly label: V.Read<RustMap, 'identifier.label'>;
 			readonly statements:
 				| V.Read<RustMap, 'attribute'>
 				| V.Read<RustMap, 'declaration.constant'>
@@ -40198,6 +39605,65 @@ export interface RustMap extends V.GrammarMap {
 				| T.UseDeclaration.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
+			readonly target:
+				| V.Read<RustMap, 'expression.call.macro'>
+				| V.Read<RustMap, 'identifier'>
+				| V.Text<RustMap, 'identifier'>
+				| V.Read<RustMap, 'identifier.qualified'>
+				| V.Read<RustMap, 'literal.boolean.false'>
+				| V.Read<RustMap, 'literal.boolean.true'>
+				| V.Read<RustMap, 'literal.character'>
+				| V.Read<RustMap, 'literal.number.float'>
+				| V.Read<RustMap, 'literal.number.integer'>
+				| V.Read<RustMap, 'literal.number.integer.binary'>
+				| V.Read<RustMap, 'literal.number.integer.hex'>
+				| V.Read<RustMap, 'literal.number.integer.octal'>
+				| V.Read<RustMap, 'literal.number.negative'>
+				| V.Read<RustMap, 'literal.string'>
+				| V.Read<RustMap, 'literal.string.bytes'>
+				| V.Read<RustMap, 'literal.string.bytes.raw'>
+				| V.Read<RustMap, 'literal.string.c'>
+				| V.Read<RustMap, 'literal.string.c.raw'>
+				| V.Read<RustMap, 'literal.string.raw'>
+				| V.Read<RustMap, 'pattern.as'>
+				| V.Read<RustMap, 'pattern.expression.call.construct'>
+				| V.Read<RustMap, 'pattern.generic'>
+				| V.Read<RustMap, 'pattern.list'>
+				| V.Read<RustMap, 'pattern.mutable'>
+				| V.Read<RustMap, 'pattern.or'>
+				| V.Read<RustMap, 'pattern.range.exclusive'>
+				| V.Read<RustMap, 'pattern.range.inclusive'>
+				| V.Read<RustMap, 'pattern.range.inclusive.legacy'>
+				| V.Read<RustMap, 'pattern.reference'>
+				| V.Read<RustMap, 'pattern.reference.value'>
+				| V.Text<RustMap, 'pattern.struct.rest'>
+				| V.Read<RustMap, 'pattern.tuple'>
+				| V.Text<RustMap, 'pattern.wildcard'>
+				| V.Read<RustMap, 'statement.block.const'>
+				| '..'
+				| '_'
+				| 'false'
+				| 'true'
+				| T.CapturedPattern.Parsed
+				| T.CharLiteralEscapedHex.Parsed
+				| T.CharLiteralEscapedSimple.Parsed
+				| T.CharLiteralEscapedUnicodeBraced.Parsed
+				| T.CharLiteralEscapedUnicodeFixed.Parsed
+				| T.CharLiteralPlain.Parsed
+				| T.FloatLiteral.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.IntegerLiteralOctal.Parsed
+				| T.NegativeLiteral.Parsed
+				| T.OrPatternBinary.Parsed
+				| T.OrPatternPrefix.Parsed
+				| T.RangePatternBounded.Parsed
+				| T.RangePatternLowerBounded.Parsed
+				| T.RangePatternUpperBounded.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.ReferencePattern.Parsed
+				| T.ScopedIdentifier.Parsed
+				| T.StringLiteral.Parsed;
 			readonly trailingExpression:
 				| V.Read<RustMap, 'expression.assignment'>
 				| V.Read<RustMap, 'expression.assignment.compound.add'>
@@ -40331,7 +39797,7 @@ export interface RustMap extends V.GrammarMap {
 				| T.UnaryExpression.Parsed
 				| T.WhileExpression.Parsed
 				| T.YieldExpression.Parsed;
-			readonly $forms: V.Form<'left' | 'right'>;
+			readonly $forms: V.Form<'iterable' | 'target'>;
 		};
 		readonly 'statement.loop.while': {
 			readonly condition:
@@ -42042,7 +41508,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'clause.bounds.removed': TSKindId.RemovedTraitBound;
 			readonly 'clause.bounds.use': TSKindId.UseBounds;
 			readonly 'clause.case.match': TSKindId.LastMatchArm | TSKindId.MatchArmBlockEnding | TSKindId.MatchArmWithComma;
-			readonly 'clause.else': TSKindId.ElseClause;
 			readonly 'clause.import.alias': TSKindId.UseAsClause;
 			readonly 'clause.import.list': TSKindId.UseList;
 			readonly 'clause.import.list.scoped': TSKindId.ScopedUseList;
@@ -42329,6 +41794,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'modifier.visibility.public.parent': TSKindId.VisibilityModifierPub;
 			readonly 'modifier.visibility.public.restricted': TSKindId.VisibilityModifierPub;
 			readonly 'pattern.as': TSKindId.CapturedPattern;
+			readonly 'pattern.expression.call.construct': TSKindId.StructPattern | TSKindId.TupleStructPattern;
 			readonly 'pattern.generic': TSKindId.GenericPattern;
 			readonly 'pattern.list': TSKindId.SlicePattern;
 			readonly 'pattern.mutable': TSKindId.MutPattern;
@@ -42341,10 +41807,8 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'pattern.range.inclusive.legacy': TSKindId.RangePatternBounded;
 			readonly 'pattern.reference': TSKindId.RefPattern;
 			readonly 'pattern.reference.value': TSKindId.ReferencePattern;
-			readonly 'pattern.struct': TSKindId.StructPattern;
 			readonly 'pattern.struct.field': TSKindId.FieldPatternNamed | TSKindId.FieldPatternShorthand;
 			readonly 'pattern.struct.rest': TSKindId.RemainingFieldPattern;
-			readonly 'pattern.struct.tuple': TSKindId.TupleStructPattern;
 			readonly 'pattern.tuple': TSKindId.TuplePattern;
 			readonly 'pattern.wildcard': TSKindId.WildcardPattern;
 			readonly 'statement.block': TSKindId.Block;
@@ -42410,7 +41874,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'clause.bounds.removed': never;
 		readonly 'clause.bounds.use': never;
 		readonly 'clause.case.match': never;
-		readonly 'clause.else': never;
 		readonly 'clause.import.alias': never;
 		readonly 'clause.import.list': never;
 		readonly 'clause.import.list.scoped': never;
@@ -42660,6 +42123,7 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'modifier.visibility.public.parent': never;
 		readonly 'modifier.visibility.public.restricted': never;
 		readonly 'pattern.as': never;
+		readonly 'pattern.expression.call.construct': never;
 		readonly 'pattern.generic': never;
 		readonly 'pattern.list': never;
 		readonly 'pattern.mutable': never;
@@ -42670,10 +42134,8 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'pattern.range.inclusive.legacy': never;
 		readonly 'pattern.reference': never;
 		readonly 'pattern.reference.value': 'exclusive';
-		readonly 'pattern.struct': never;
 		readonly 'pattern.struct.field': 'byReference' | 'mutable';
 		readonly 'pattern.struct.rest': never;
-		readonly 'pattern.struct.tuple': never;
 		readonly 'pattern.tuple': never;
 		readonly 'pattern.wildcard': never;
 		readonly 'statement.block': never;
@@ -42741,6 +42203,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly list: 'clause.import.list';
 			readonly path: 'identifier.qualified';
 		};
+		readonly 'clause.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'clause.where': { readonly wherePredicates: 'clause.where.predicate' };
 		readonly 'declaration.constant.public.restricted': { readonly scope: 'identifier.qualified' };
 		readonly 'declaration.extension': { readonly whereClause: 'clause.where' };
@@ -43011,11 +42474,10 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: 'identifier.qualified';
 			readonly typeArguments: 'element.type_argument';
 		};
-		readonly 'pattern.struct': { readonly type: 'identifier.qualified' };
+		readonly 'pattern.mutable': { readonly pattern: 'pattern.as' };
 		readonly 'statement.block': { readonly label: 'identifier.label' };
 		readonly 'statement.break': { readonly label: 'identifier.label' };
 		readonly 'statement.continue': { readonly label: 'identifier.label' };
-		readonly 'statement.if': { readonly alternative: 'clause.else' };
 		readonly 'statement.import.package.public.restricted': { readonly scope: 'identifier.qualified' };
 		readonly 'statement.import.public.restricted': { readonly scope: 'identifier.qualified' };
 		readonly 'statement.loop': { readonly label: 'identifier.label' };
@@ -43475,6 +42937,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -43484,274 +42947,10 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
-			};
-		};
-		readonly 'clause.else': {
-			readonly statements: {
-				readonly 'declaration.constant': 'constant';
-				readonly 'declaration.constant.private': 'constant.private';
-				readonly 'declaration.constant.public': 'constant.public';
-				readonly 'declaration.constant.public.internal': 'constant.public.internal';
-				readonly 'declaration.constant.public.parent': 'constant.public.parent';
-				readonly 'declaration.constant.public.restricted': 'constant.public.restricted';
-				readonly 'declaration.extension': 'extension';
-				readonly 'declaration.extension.conformance': 'conformance';
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.private': 'function.private';
-				readonly 'declaration.function.public': 'function.public';
-				readonly 'declaration.function.public.internal': 'function.public.internal';
-				readonly 'declaration.function.public.parent': 'function.public.parent';
-				readonly 'declaration.function.public.restricted': 'function.public.restricted';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.private': 'signature.private';
-				readonly 'declaration.function.signature.public': 'signature.public';
-				readonly 'declaration.function.signature.public.internal': 'signature.public.internal';
-				readonly 'declaration.function.signature.public.parent': 'signature.public.parent';
-				readonly 'declaration.function.signature.public.restricted': 'signature.public.restricted';
-				readonly 'declaration.macro.brace': 'brace';
-				readonly 'declaration.macro.bracket': 'bracket';
-				readonly 'declaration.macro.paren': 'paren';
-				readonly 'declaration.module': 'module';
-				readonly 'declaration.module.foreign': 'foreign';
-				readonly 'declaration.module.private': 'module.private';
-				readonly 'declaration.module.public': 'module.public';
-				readonly 'declaration.module.public.internal': 'module.public.internal';
-				readonly 'declaration.module.public.parent': 'module.public.parent';
-				readonly 'declaration.module.public.restricted': 'module.public.restricted';
-				readonly 'declaration.type.enum': 'enum';
-				readonly 'declaration.type.enum.private': 'enum.private';
-				readonly 'declaration.type.enum.public': 'enum.public';
-				readonly 'declaration.type.enum.public.internal': 'enum.public.internal';
-				readonly 'declaration.type.enum.public.parent': 'enum.public.parent';
-				readonly 'declaration.type.enum.public.restricted': 'enum.public.restricted';
-				readonly 'declaration.type.interface.trait': 'trait';
-				readonly 'declaration.type.interface.trait.private': 'trait.private';
-				readonly 'declaration.type.interface.trait.public': 'trait.public';
-				readonly 'declaration.type.interface.trait.public.internal': 'trait.public.internal';
-				readonly 'declaration.type.interface.trait.public.parent': 'trait.public.parent';
-				readonly 'declaration.type.interface.trait.public.restricted': 'trait.public.restricted';
-				readonly 'declaration.type.struct': 'type.struct';
-				readonly 'declaration.type.struct.private': 'struct.private';
-				readonly 'declaration.type.struct.public': 'struct.public';
-				readonly 'declaration.type.struct.public.internal': 'struct.public.internal';
-				readonly 'declaration.type.struct.public.parent': 'struct.public.parent';
-				readonly 'declaration.type.struct.public.restricted': 'struct.public.restricted';
-				readonly 'declaration.type.struct.tuple': 'struct.tuple';
-				readonly 'declaration.type.struct.tuple.private': 'tuple.private';
-				readonly 'declaration.type.struct.tuple.public': 'tuple.public';
-				readonly 'declaration.type.struct.tuple.public.internal': 'tuple.public.internal';
-				readonly 'declaration.type.struct.tuple.public.parent': 'tuple.public.parent';
-				readonly 'declaration.type.struct.tuple.public.restricted': 'tuple.public.restricted';
-				readonly 'declaration.type.struct.unit': 'struct.unit';
-				readonly 'declaration.type.struct.unit.private': 'unit.private';
-				readonly 'declaration.type.struct.unit.public': 'unit.public';
-				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
-				readonly 'declaration.type.struct.unit.public.parent': 'unit.public.parent';
-				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.parent': 'type_alias.public.parent';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
-				readonly 'declaration.type.union': 'union';
-				readonly 'declaration.type.union.private': 'union.private';
-				readonly 'declaration.type.union.public': 'union.public';
-				readonly 'declaration.type.union.public.internal': 'union.public.internal';
-				readonly 'declaration.type.union.public.parent': 'union.public.parent';
-				readonly 'declaration.type.union.public.restricted': 'union.public.restricted';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.private': 'variable.private';
-				readonly 'declaration.variable.public': 'variable.public';
-				readonly 'declaration.variable.public.internal': 'variable.public.internal';
-				readonly 'declaration.variable.public.parent': 'variable.public.parent';
-				readonly 'declaration.variable.public.restricted': 'variable.public.restricted';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.macro': 'macro';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.call.qualified': 'call.qualified';
-				readonly 'expression.cast.conversion': 'conversion';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.repeat': 'repeat';
-				readonly 'expression.collection.struct': 'collection.struct';
-				readonly 'expression.collection.tuple': 'collection.tuple';
-				readonly 'expression.instantiation': 'instantiation';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.propagate': 'propagate';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.range.inclusive': 'inclusive';
-				readonly 'expression.range.inclusive.legacy': 'legacy';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.yield': 'yield';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.async': 'async';
-				readonly 'statement.block.const': 'const';
-				readonly 'statement.block.generator': 'generator';
-				readonly 'statement.block.try': 'try';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
-				readonly 'statement.empty': 'empty';
-				readonly 'statement.if': 'if';
-				readonly 'statement.import': 'import';
-				readonly 'statement.import.package': 'package';
-				readonly 'statement.import.package.private': 'package.private';
-				readonly 'statement.import.package.public': 'package.public';
-				readonly 'statement.import.package.public.internal': 'package.public.internal';
-				readonly 'statement.import.package.public.parent': 'package.public.parent';
-				readonly 'statement.import.package.public.restricted': 'package.public.restricted';
-				readonly 'statement.import.private': 'import.private';
-				readonly 'statement.import.public': 'import.public';
-				readonly 'statement.import.public.internal': 'import.public.internal';
-				readonly 'statement.import.public.parent': 'import.public.parent';
-				readonly 'statement.import.public.restricted': 'import.public.restricted';
-				readonly 'statement.loop': 'loop';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.match': 'match';
-				readonly 'statement.return': 'return';
-			};
-			readonly trailingExpression: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.macro': 'macro';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.call.qualified': 'call.qualified';
-				readonly 'expression.cast.conversion': 'conversion';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.repeat': 'repeat';
-				readonly 'expression.collection.struct': 'struct';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.instantiation': 'instantiation';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.propagate': 'propagate';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.range.inclusive': 'inclusive';
-				readonly 'expression.range.inclusive.legacy': 'legacy';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unit': 'unit';
-				readonly 'expression.yield': 'yield';
-				readonly 'identifier.metavariable': 'metavariable';
-				readonly 'identifier.receiver': 'receiver';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.async': 'async';
-				readonly 'statement.block.const': 'const';
-				readonly 'statement.block.generator': 'generator';
-				readonly 'statement.block.try': 'try';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.break': 'break';
-				readonly 'statement.continue': 'continue';
-				readonly 'statement.if': 'if';
-				readonly 'statement.loop': 'loop';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.match': 'match';
-				readonly 'statement.return': 'return';
 			};
 		};
 		readonly 'clause.import.alias': {
@@ -43771,6 +42970,12 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'clause.import.list.scoped': {
+			readonly path: {
+				readonly 'identifier.metavariable': 'metavariable';
+				readonly 'identifier.qualified': 'qualified';
+			};
+		};
+		readonly 'clause.import.wildcard': {
 			readonly path: {
 				readonly 'identifier.metavariable': 'metavariable';
 				readonly 'identifier.qualified': 'qualified';
@@ -43796,6 +43001,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -43805,9 +43011,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
@@ -52467,6 +51672,7 @@ export interface RustMap extends V.GrammarMap {
 			readonly name: {
 				readonly 'expression.call.macro': 'macro';
 				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.receiver': 'receiver';
 				readonly 'literal.boolean.false': 'false';
 				readonly 'literal.boolean.true': 'true';
 				readonly 'literal.character': 'character';
@@ -52483,6 +51689,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -52492,9 +51699,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
@@ -52577,18 +51783,17 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
 				readonly 'pattern.range.exclusive': 'exclusive';
 				readonly 'pattern.range.inclusive': 'inclusive';
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
@@ -54337,6 +53542,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -54346,9 +53552,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
@@ -64383,6 +63588,42 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
+				readonly 'pattern.generic': 'generic';
+				readonly 'pattern.list': 'list';
+				readonly 'pattern.mutable': 'mutable';
+				readonly 'pattern.range.exclusive': 'exclusive';
+				readonly 'pattern.range.inclusive': 'inclusive';
+				readonly 'pattern.range.inclusive.legacy': 'legacy';
+				readonly 'pattern.reference': 'reference';
+				readonly 'pattern.reference.value': 'value';
+				readonly 'pattern.struct.rest': 'rest';
+				readonly 'pattern.tuple': 'tuple';
+				readonly 'pattern.wildcard': 'wildcard';
+				readonly 'statement.block.const': 'const';
+			};
+		};
+		readonly 'pattern.expression.call.construct': {
+			readonly arguments: {
+				readonly 'expression.call.macro': 'macro';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -64392,12 +63633,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
+			readonly fields: { readonly 'pattern.struct.field': 'field'; readonly 'pattern.struct.rest': 'rest' };
+			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic.turbofish': 'turbofish' };
 		};
 		readonly 'pattern.generic': { readonly name: { readonly 'identifier.qualified': 'qualified' } };
 		readonly 'pattern.list': {
@@ -64420,6 +63662,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -64429,49 +63672,13 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
 		};
-		readonly 'pattern.mutable': {
-			readonly pattern: {
-				readonly 'expression.call.macro': 'macro';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.number.negative': 'negative';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'pattern.as': 'as';
-				readonly 'pattern.generic': 'generic';
-				readonly 'pattern.list': 'list';
-				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
-				readonly 'pattern.range.exclusive': 'exclusive';
-				readonly 'pattern.range.inclusive': 'inclusive';
-				readonly 'pattern.range.inclusive.legacy': 'legacy';
-				readonly 'pattern.reference': 'reference';
-				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
-				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
-				readonly 'pattern.wildcard': 'wildcard';
-				readonly 'statement.block.const': 'const';
-			};
-		};
+		readonly 'pattern.mutable': { readonly pattern: { readonly 'pattern.as': 'as' } };
 		readonly 'pattern.or': {
 			readonly left: {
 				readonly 'expression.call.macro': 'macro';
@@ -64492,6 +63699,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -64501,9 +63709,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
@@ -64526,6 +63733,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -64535,9 +63743,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
@@ -64703,40 +63910,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'pattern.reference': {
-			readonly pattern: {
-				readonly 'expression.call.macro': 'macro';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.number.negative': 'negative';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'pattern.as': 'as';
-				readonly 'pattern.generic': 'generic';
-				readonly 'pattern.list': 'list';
-				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
-				readonly 'pattern.range.exclusive': 'exclusive';
-				readonly 'pattern.range.inclusive': 'inclusive';
-				readonly 'pattern.range.inclusive.legacy': 'legacy';
-				readonly 'pattern.reference': 'reference';
-				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
-				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
-				readonly 'pattern.wildcard': 'wildcard';
-				readonly 'statement.block.const': 'const';
-			};
+			readonly pattern: { readonly 'pattern.as': 'as'; readonly 'pattern.mutable': 'mutable' };
 		};
 		readonly 'pattern.reference.value': {
 			readonly pattern: {
@@ -64758,25 +63932,17 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
-				readonly 'pattern.range.exclusive': 'exclusive';
-				readonly 'pattern.range.inclusive': 'inclusive';
-				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
-		};
-		readonly 'pattern.struct': {
-			readonly fields: { readonly 'pattern.struct.field': 'field'; readonly 'pattern.struct.rest': 'rest' };
-			readonly type: { readonly 'identifier.qualified': 'qualified' };
 		};
 		readonly 'pattern.struct.field': {
 			readonly pattern: {
@@ -64798,6 +63964,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -64807,49 +63974,11 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
-		};
-		readonly 'pattern.struct.tuple': {
-			readonly fields: {
-				readonly 'expression.call.macro': 'macro';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.number.negative': 'negative';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'pattern.as': 'as';
-				readonly 'pattern.generic': 'generic';
-				readonly 'pattern.list': 'list';
-				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
-				readonly 'pattern.range.exclusive': 'exclusive';
-				readonly 'pattern.range.inclusive': 'inclusive';
-				readonly 'pattern.range.inclusive.legacy': 'legacy';
-				readonly 'pattern.reference': 'reference';
-				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
-				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
-				readonly 'pattern.wildcard': 'wildcard';
-				readonly 'statement.block.const': 'const';
-			};
-			readonly type: { readonly 'identifier.qualified': 'qualified'; readonly 'type.generic.turbofish': 'turbofish' };
 		};
 		readonly 'pattern.tuple': {
 			readonly elements: {
@@ -64872,6 +64001,7 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'literal.string.c.raw': 'c.raw';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.generic': 'generic';
 				readonly 'pattern.list': 'list';
 				readonly 'pattern.mutable': 'mutable';
@@ -64881,9 +64011,8 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.reference': 'reference';
 				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
 				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
+				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 				readonly 'statement.block.const': 'const';
 			};
@@ -66554,6 +65683,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'statement.if': {
+			readonly alternative: { readonly 'statement.block': 'block'; readonly 'statement.if': 'if' };
 			readonly condition: {
 				readonly 'clause.let': 'let';
 				readonly 'clause.let.chain': 'chain';
@@ -67237,41 +66367,7 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'statement.loop.for_each': {
-			readonly left: {
-				readonly 'expression.call.macro': 'macro';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.number.integer.octal': 'octal';
-				readonly 'literal.number.negative': 'negative';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.c': 'c';
-				readonly 'literal.string.c.raw': 'c.raw';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'pattern.as': 'as';
-				readonly 'pattern.generic': 'generic';
-				readonly 'pattern.list': 'list';
-				readonly 'pattern.mutable': 'mutable';
-				readonly 'pattern.or': 'or';
-				readonly 'pattern.range.exclusive': 'exclusive';
-				readonly 'pattern.range.inclusive': 'inclusive';
-				readonly 'pattern.range.inclusive.legacy': 'legacy';
-				readonly 'pattern.reference': 'reference';
-				readonly 'pattern.reference.value': 'value';
-				readonly 'pattern.struct': 'struct';
-				readonly 'pattern.struct.rest': 'rest';
-				readonly 'pattern.struct.tuple': 'struct.tuple';
-				readonly 'pattern.wildcard': 'wildcard';
-				readonly 'statement.block.const': 'const';
-			};
-			readonly right: {
+			readonly iterable: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
 				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
@@ -67531,6 +66627,40 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'statement.loop.while': 'while';
 				readonly 'statement.match': 'match';
 				readonly 'statement.return': 'return';
+			};
+			readonly target: {
+				readonly 'expression.call.macro': 'macro';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.number.integer.octal': 'octal';
+				readonly 'literal.number.negative': 'negative';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.c': 'c';
+				readonly 'literal.string.c.raw': 'c.raw';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'pattern.as': 'as';
+				readonly 'pattern.expression.call.construct': 'construct';
+				readonly 'pattern.generic': 'generic';
+				readonly 'pattern.list': 'list';
+				readonly 'pattern.mutable': 'mutable';
+				readonly 'pattern.or': 'or';
+				readonly 'pattern.range.exclusive': 'exclusive';
+				readonly 'pattern.range.inclusive': 'inclusive';
+				readonly 'pattern.range.inclusive.legacy': 'legacy';
+				readonly 'pattern.reference': 'reference';
+				readonly 'pattern.reference.value': 'value';
+				readonly 'pattern.struct.rest': 'rest';
+				readonly 'pattern.tuple': 'tuple';
+				readonly 'pattern.wildcard': 'wildcard';
+				readonly 'statement.block.const': 'const';
 			};
 			readonly trailingExpression: {
 				readonly 'expression.assignment': 'assignment';
@@ -68592,8 +67722,5 @@ declare module '@sittir/types/vocabulary' {
 	interface UnmappedKinds {
 		readonly 'rust:impl_item_negative_clause': T.ImplItemNegativeClause.Parsed;
 		readonly 'rust:impl_item_positive_clause': T.ImplItemPositiveClause.Parsed;
-		readonly 'rust:use_wildcard_group': T.UseWildcardGroup.Parsed;
 	}
 }
-
-export type RustMapFits = V.Assert<V.Fits<RustMap>>;

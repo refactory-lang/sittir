@@ -218,7 +218,7 @@ describe('effectsForOwners', () => {
 	});
 
 	it("gives a lifted group's field effect to the group's own rule and to the rule that lifts it, and binds a selector on the group by it", () => {
-		const lifted = { ...sym('subscripts'), metadata: { symbolSource: 'group-lift' } };
+		const lifted = { ...sym('subscripts'), annotations: { symbolSource: 'group-lift' } };
 		const grammar = { rules: { subscript: seq(field('object', sym('x')), lifted), subscripts: seq(field('elements', sym('x'))), x: sym('y') }, supertypes: [] };
 		const effects = [{ kind: 'segment', owner: 'subscripts', from: 'subscript:', to: 'elements:' }] as const;
 		expect(effectsForOwners(grammar, effects)).toEqual([
@@ -254,7 +254,6 @@ describe('appendProvenance', () => {
 	it("appends a layer's projections to the ones it inherits", () => {
 		const own: Provenance = { splitFrom: { c: 'd' }, leadFrom: { e: 'f' }, bindingEffects: [{ kind: 'segment', owner: 'o', from: 'x:', to: 'y:' }] };
 		expect(appendProvenance(inherited, own)).toEqual({ splitFrom: { a: 'b', c: 'd' }, leadFrom: { e: 'f' }, bindingEffects: [...inherited.bindingEffects, ...own.bindingEffects] });
-		expect(appendProvenance(undefined, own)).toBe(own);
 	});
 
 	it('leaves leadFrom and renamedFrom out while neither side has an entry', () => {

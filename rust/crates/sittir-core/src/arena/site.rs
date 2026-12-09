@@ -101,7 +101,7 @@ pub fn site_name(arena: &dyn ArenaRead, site: super::NodeSite, known: &mut RowSi
         super::NodeSite::Record(at) => return Ok(Some(crate::types::NodeId::record(at.0))),
         super::NodeSite::Row { holder, word } => (holder, word + 2),
         super::NodeSite::Unit(site) => return Ok(Some(crate::types::NodeId::leaf(site.holder.0, site.word, site.item.0))),
-        super::NodeSite::Flag { .. } => return Ok(None),
+        super::NodeSite::Flag { .. } | super::NodeSite::Count { .. } => return Ok(None),
     };
     let sites = match known.entry(holder) {
         std::collections::hash_map::Entry::Occupied(sites) => sites.into_mut(),
@@ -171,7 +171,7 @@ pub(crate) fn site_name_in_place(arena: &dyn ArenaRead, site: super::NodeSite) -
         super::NodeSite::Record(at) => return Ok(Some(crate::types::NodeId::record(at.0))),
         super::NodeSite::Row { holder, word } => (holder, word + 2),
         super::NodeSite::Unit(site) => return Ok(Some(crate::types::NodeId::leaf(site.holder.0, site.word, site.item.0))),
-        super::NodeSite::Flag { .. } => return Ok(None),
+        super::NodeSite::Flag { .. } | super::NodeSite::Count { .. } => return Ok(None),
     };
     let found = visit_row_sites(arena, holder, |row, site| if row == named { std::ops::ControlFlow::Break(site) } else { std::ops::ControlFlow::Continue(()) })?;
     Ok(match found {

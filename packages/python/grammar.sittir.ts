@@ -16,6 +16,7 @@ import {
 	field,
 	alias,
 	variant,
+	arm,
 	preference,
 	rule,
 	prec,
@@ -63,6 +64,11 @@ const MATCH_BLOCK_WITNESSES = [
 		kind: 'match_statement',
 		production: 'CPython match_stmt: "match" subject_expr \':\' NEWLINE INDENT case_block+ DEDENT'
 	}
+] as const;
+
+const ASSERT_PRODUCTION = 'Python assert_stmt: `assert` expression [`,` expression]: an assert takes its condition and at most one message';
+const ASSERT_WITNESSES = [
+	{ text: 'assert a, b, c\n', form: ['assert', { symbol: 'expression' }, ',', { symbol: 'expression' }, ',', { symbol: 'expression' }], kind: 'assert_statement', production: ASSERT_PRODUCTION }
 ] as const;
 
 const ASSIGNMENT_PRODUCTION =
@@ -273,8 +279,6 @@ export default grammar(enrich(base), wire({
 		type_param_param_spec: { '"**"/after': preference('tight') },
 		unary_operator: { 'operator:/after': preference('tight') },
 		interpolation: {
-			before: preference('tight'),
-			after: preference('tight'),
 			'debug:/before': preference('tight'),
 			'debug:/after': preference('tight')
 		},
@@ -290,7 +294,6 @@ export default grammar(enrich(base), wire({
 		_labels: {
 			'block/statements:/separator': 'gap/separator',
 			'decorated_definition/decorator:/separator': 'gap/separator',
-			'if_statement/alternative:/separator': 'gap/separator',
 			'match_block/alternative:/separator': 'gap/separator',
 			'try_statement/except_clauses:/separator': 'gap/separator'
 		}
@@ -496,7 +499,7 @@ export default grammar(enrich(base), wire({
 			2: field('right')
 		},
 
-		relative_import: { 0: field('dots'), '1/0': field('name') },
+		relative_import: { 0: field('level'), '1/0': field('name') },
 		global_statement: { 1: field('names') },
 		nonlocal_statement: { 1: field('names') },
 		dotted_name: {
@@ -504,6 +507,14 @@ export default grammar(enrich(base), wire({
 			1: ($) => field('name', $.identifier)
 		},
 		union_pattern: { 0: field('left'), 1: ($) => seq('|', field('right', $._simple_pattern)) },
+		if_statement: [
+			{ 4: ($) => optional(field('alternative', choice($.elif_clause, $.else_clause))), 5: blank() },
+			{ '4/0/0/0': arm.default }
+		],
+		elif_clause: [
+			{ 3: ($) => seq(field('consequence', $._suite), optional(field('alternative', choice($.elif_clause, $.else_clause)))) },
+			{ '3/1/0/0/0': arm.default }
+		],
 		if_clause: { 1: field('condition') },
 		await: { 1: field('expression') },
 
@@ -531,8 +542,7 @@ export default grammar(enrich(base), wire({
 		'rule-reauthored-without-cause': [
 			'_simple_pattern',
 			'primary_expression',
-			'print_statement',
-			'string_content'
+			'print_statement'
 		]
 	},
 	rules: {
@@ -540,6 +550,10 @@ export default grammar(enrich(base), wire({
 			const [hex, octal, binary, decimal] = original.content.members;
 			return token(choice(hex, octal, binary, seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)), decimal));
 		}),
+		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>
+			seq('assert', field('condition', $.expression), optional($._assert_statement_optional1))
+		),
+		_assert_statement_optional1: vocabulary(($) => seq(',', field('message', $.expression))),
 		keyword_identifier: reauthored('accepts-invalid-syntax', ASYNC_AWAIT_WITNESSES, ($) =>
 			choice(prec(-3, choice(alias('print', $.identifier), alias('exec', $.identifier))), alias('type', $.identifier), alias('match', $.identifier))
 		),

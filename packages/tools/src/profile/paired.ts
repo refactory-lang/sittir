@@ -253,7 +253,7 @@ const worded = (kind: WorkerKind, decision: Decision): RowDecision =>
 	KINDS[kind].unit === 'ms' ? decision : decision === 'slower' ? 'larger' : decision === 'faster' ? 'smaller' : decision;
 
 export async function run(options: PairedOptions, seams: PairedSeams = {}): Promise<number> {
-	(seams.harness ?? (() => measureBuilt('paired-refs')))();
+	(seams.harness ?? (() => measureBuilt('paired-refs', [])))();
 	const overrides = Object.keys(process.env).filter((name) => name.startsWith('NAPI_RS_'));
 	if (overrides.length) throw new Error(`unset ${overrides.join(', ')}: the addon loader honours it in every worker, so no version would load its own tree's addon`);
 	const versions = options.versions.map((spec) => parseVersion(spec, seams.reference ?? resolveReference));

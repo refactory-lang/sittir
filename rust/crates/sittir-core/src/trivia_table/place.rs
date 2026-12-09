@@ -403,7 +403,7 @@ pub struct Placement {
 /// The tree a placement reads: its nodes, through the navigation
 /// interface, and its grammar's routes of a node's children
 /// (`EngineGrammar::slot_routes`), which name the children a holder keeps
-/// as fixed tokens or flags.
+/// as fixed tokens or presence slots' keywords.
 pub struct Source<'t, 'n> {
     pub nodes: &'n mut dyn Nodes<'t>,
     pub routes: &'n dyn Fn(&mut dyn Nodes<'t>, &Kid) -> Option<Routed>,
@@ -1119,7 +1119,7 @@ impl<'t> Placer<'t, '_, '_> {
     /// gaps hold.
     fn siblings(&mut self, shape: &Shape) -> Siblings {
         let mut kept: Vec<(NodeIndex, bool)> = (self.routes)(&mut *self.nodes, &shape.node).map_or_else(Vec::new, |routed| {
-            routed.children.iter().zip(&routed.routes).filter(|(_, route)| route.keeps_as_fixed_token_or_flag(routed.flags)).map(|(kid, route)| (kid.index, route.is_flag(routed.flags))).collect()
+            routed.children.iter().zip(&routed.routes).filter(|(_, route)| route.keeps_as_fixed_token_or_presence(routed.presences)).map(|(kid, route)| (kid.index, route.is_presence(routed.presences))).collect()
         });
         kept.sort_unstable();
         let kept_as = |kid: usize| kept.binary_search_by_key(&shape.kids[kid].index, |&(index, _)| index).ok().map(|at| kept[at].1);
@@ -1127,7 +1127,7 @@ impl<'t> Placer<'t, '_, '_> {
             span: Span { start: segment.first.start, end: segment.last.end },
             holder: segment.kid.is_some_and(|kid| shape.kids[kid].holder() && edge(&shape.kids[kid], segment)),
             entry: false,
-            flag: segment.kid.and_then(kept_as).unwrap_or(false),
+            presence: segment.kid.and_then(kept_as).unwrap_or(false),
             fixed: segment.kid.and_then(kept_as).is_some(),
         };
         Siblings {

@@ -16,8 +16,8 @@ import {
 	ALIAS,
 	TOKEN
 } from './rule-types.ts';
-import type { RuleMetadata } from './rule-metadata-brand.ts';
 import type { SpacingAddress } from './spacing.ts';
+import type { RuleAnnotations } from './rule-annotations-brand.ts';
 
 export type RuleId = string;
 
@@ -34,21 +34,13 @@ export type SeamOrigin = 'preference' | 'literal-default' | 'word-default' | 'ca
 
 export type LabelProvenance = 'enrich' | 'override';
 
-export type RuleAnnotations = {
-	readonly variant?: string;
-	readonly variantOf?: string;
-	readonly definedBy?: LabelProvenance;
-	readonly default?: true;
-	readonly spacing?: SpacingAddress;
-	readonly arm?: string;
-	readonly hoisted?: true;
-	readonly flattened?: true;
-	readonly origin?: SeamOrigin;
-	readonly edgeLiterals?: readonly string[];
-	readonly tokenForm?: true;
-	readonly coOptional?: { readonly required: boolean };
-	readonly emptyChoices?: readonly string[];
-};
+export interface Placement {
+	readonly ownerKind: string;
+	readonly entry: string;
+	readonly supertype: string;
+}
+
+export type { RuleAnnotations };
 
 export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 	readonly id?: RuleId;
@@ -61,17 +53,19 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 
 	readonly absorbedIds?: readonly RuleId[];
 
-	readonly metadata?: RuleMetadata;
-
 	readonly splicedBody?: boolean;
 
 	readonly variantArms?: readonly string[];
 
 	readonly annotations?: RuleAnnotations;
 
+	readonly reservedWordsets?: readonly string[];
+
 	readonly nonterminal?: boolean;
 
 	readonly lexed?: boolean;
+
+	readonly spelledFields?: Readonly<Record<string, string>>;
 } & (Phase extends NormalizedPhase
 	? {
 			readonly fieldName?: string;
@@ -80,10 +74,13 @@ export type RuleBase<Phase extends PhaseName = 'normalize'> = {
 
 			readonly optionalElement?: boolean;
 
+			readonly coOptional?: { readonly required: boolean };
+
 			readonly tokenized?: boolean;
 			readonly immediate?: boolean;
 
 			readonly staticSeamBefore?: 'glued' | 'spaced';
+			readonly inAbsentBranch?: true;
 
 			readonly prec?: {
 				readonly kind: 'left' | 'right' | 'dynamic' | undefined;
@@ -119,6 +116,11 @@ export type Rule<Phase extends PhaseName = 'normalize'> =
 
 export type RenderRule = Rule<'normalize'> & {
 	readonly __renderRule?: never;
+	readonly spacing?: SpacingAddress;
+	readonly arm?: string;
+	readonly edgeLiterals?: readonly string[];
+	readonly default?: true;
+	readonly origin?: SeamOrigin;
 };
 
 export type SimplifiedRule = Rule<'simplify'> & {
@@ -141,6 +143,7 @@ export type OptionalRule<T extends PhaseName = 'link'> = T extends WrapperPhase
 export type ChoiceRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 	readonly type: typeof CHOICE;
 	readonly members: Rule<T>[];
+	readonly literalArmIsText?: true;
 };
 
 export type DelimiterMode = 'mandatory' | 'optional';
@@ -311,7 +314,6 @@ export type SymbolRule<T extends PhaseName = 'normalize'> = RuleBase<T> & {
 	readonly aliasedToId?: number;
 	readonly copyOf?: string;
 	readonly relaxedKeywords?: readonly string[];
-	readonly reservedWordsets?: readonly string[];
 };
 
 export function aliasTargetOf(ref: SymbolRule<PhaseName>): string | undefined {

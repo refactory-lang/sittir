@@ -23,12 +23,14 @@ import {
 	isSurfaceHiddenIn,
 	storageKindOfRef,
 	type AssembledNode,
-	type TextValueStorage
+	type TextValueStorage,
+	isAuthoredSupertype,
+	isNamelessCopy
 } from '../../compiler/model/node-map.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../kind-discriminant.ts';
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
-import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, ownTextLeaf } from '../shared.ts';
+import { classifyFactoryEmission, classifyFromEmission, ownTextLeaf } from '../shared.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
 import { isValidIdent } from '../../util/identifier-shape.ts';
 
@@ -107,7 +109,7 @@ export function isFlatLeafOrKeyword(
 	kindEntries: ReturnType<typeof collectKindEntries>
 ): boolean {
 	if (!node.userFacing || node.factoryInline) return false;
-	if (isDelimiterToken(node)) return false;
+	if (isDelimiterToken(node) || isNamelessCopy(node)) return false;
 	if (!hasOneSurface(node) || (isBuilderTextLeaf(node) && node.surfaceHidden)) return false;
 	if (isDepthLeaf(node)) return false;
 	if (!node.irKey || !node.rawFactoryName || !isValidIdent(node.irKey)) return false;
@@ -119,7 +121,7 @@ export function hasFlatEntry(
 	node: AssembledNode,
 	kindEntries: ReturnType<typeof collectKindEntries>
 ): boolean {
-	return isFlatLeafOrKeyword(kind, node, kindEntries) && node.annotations?.tokenForm !== true;
+	return isFlatLeafOrKeyword(kind, node, kindEntries) && !node.tokenForm;
 }
 
 function flatLeafKindByKey(nodeMap: NodeMap, kindEntries: KindEntries): ReadonlyMap<string, string> {
@@ -153,18 +155,19 @@ function deriveFlattenedVariantParents(
 		for (const ref of node.subtypes.filter(isNodeRef)) {
 			const childKind = storageKindOfRef(ref.node);
 			const child = nodeMap.nodes.get(childKind);
-			if (ref.variantOf !== kind || ref.variant === undefined || child === undefined) return null;
+			const { variant, variantOf, default: isDefault } = ref;
+			if (variantOf !== kind || variant === undefined || child === undefined) return null;
 			const nestedParentKey = keyByParent.get(childKind);
 			const childStorage = storageNodeOf(child);
-			const facts = { ...(ref.default ? { default: true as const } : {}), ...(childStorage instanceof AssembledPunctuation && childStorage.unbuildable ? { unbuildable: true as const } : {}) };
+			const facts = { ...(isDefault ? { default: true as const } : {}), ...(childStorage instanceof AssembledPunctuation && childStorage.unbuildable ? { unbuildable: true as const } : {}) };
 			if (nestedParentKey !== undefined) {
-				routes.push({ name: lowerCamelCase(ref.variant), child, nestedParentKey, ...facts });
+				routes.push({ name: lowerCamelCase(variant), child, nestedParentKey, ...facts });
 			} else if (child.rawFactoryName !== undefined) {
-				routes.push({ name: lowerCamelCase(ref.variant), child, ...facts });
+				routes.push({ name: lowerCamelCase(variant), child, ...facts });
 			} else if (storageNodeOf(child) instanceof AssembledSupertype && pending.some(([k]) => k === childKind)) {
 				waiting = true;
 			} else if (isKindIdStored(child) && !(storageNodeOf(child) instanceof AssembledEnum)) {
-				routes.push({ name: lowerCamelCase(ref.variant), child, leaf: true, ...facts });
+				routes.push({ name: lowerCamelCase(variant), child, leaf: true, ...facts });
 			} else {
 				return null;
 			}

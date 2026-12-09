@@ -15,6 +15,7 @@ import type {
 	OptionalType,
 	RestType,
 	Identifier,
+	DefaultKeyword,
 	ParenthesizedExpression,
 	String,
 	Number,
@@ -23,7 +24,7 @@ import type {
 } from './types.js';
 export type * from './types.js';
 
-export type ModuleExportName = Identifier | String;
+export type ModuleExportName = Identifier | String | DefaultKeyword;
 
 export type FormalParameter = RequiredParameter | OptionalParameter;
 
@@ -39,6 +40,8 @@ export type DestructuringPattern = ObjectPattern | ArrayPattern;
 export type PropertyName = Identifier | PrivatePropertyIdentifier | String | Number | ComputedPropertyName;
 
 export type TupleTypeMember = TupleParameter | OptionalTupleParameter | OptionalType | RestType | Type;
+
+export type ForBindingName = Identifier | ObjectPattern | ArrayPattern;
 
 export namespace ModuleExportName {
 	export type Kind = '_module_export_name';
@@ -62,6 +65,10 @@ export namespace PropertyName {
 
 export namespace TupleTypeMember {
 	export type Kind = '_tuple_type_member';
+}
+
+export namespace ForBindingName {
+	export type Kind = '_for_binding_name';
 }
 
 export interface SubBuilderRowKind {
@@ -106,10 +113,9 @@ export interface SubBuilderRowKind {
 	'exportStatement.namespaceExport': TSKindId.ExportStatementNamespaceExport;
 	'exportStatementDefault.declaration': TSKindId.ExportStatementDefaultDeclaration;
 	'exportStatementDefault.from': TSKindId.ExportStatementDefaultFrom;
-	'forHeader.letConstKind': TSKindId.ForHeaderLetConstKind;
-	'forHeader.lhs': TSKindId.ForHeaderLhs;
-	'forHeader.usingKind': TSKindId.ForHeaderUsingKind;
-	'forHeader.varKind': TSKindId.ForHeaderVarKind;
+	'forDeclaration.letConstKind': TSKindId.ForDeclarationLetConstKind;
+	'forDeclaration.usingKind': TSKindId.ForDeclarationUsingKind;
+	'forDeclaration.varKind': TSKindId.ForDeclarationVarKind;
 	'forInitializer.letConstKind': TSKindId.ForInitializerLetConstKind;
 	'forInitializer.usingKind': TSKindId.ForInitializerUsingKind;
 	'forInitializer.varKind': TSKindId.ForInitializerVarKind;

@@ -66,9 +66,9 @@ export const records = {
 	UsingDeclarationNode: {
 		words: 5,
 		builtWords: 5,
-		kind: { word: 2, width: 1, forms: 2, built: 2 },
-		variable_declarator: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
-		automatic_semicolon: { word: 4, width: 1, forms: 2, built: 4 }
+		async_: { word: 2, bit: 0 },
+		declarators: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
+		terminator: { word: 4, width: 1, forms: 2, built: 4 }
 	},
 	StatementBlockNode: {
 		words: 4,
@@ -81,7 +81,7 @@ export const records = {
 		words: 5,
 		builtWords: 5,
 		condition: { word: 2, width: 1, forms: 1, built: 2 },
-		consequence: { word: 3, width: 1, forms: 3, built: 3 },
+		consequence: { word: 3, width: 1, forms: 1, built: 3 },
 		alternative: { word: 4, width: 1, forms: 1, built: 4 }
 	},
 	SwitchStatementNode: {
@@ -99,11 +99,13 @@ export const records = {
 		body: { word: 5, width: 1, forms: 3, built: 5 }
 	},
 	ForInStatementNode: {
-		words: 5,
-		builtWords: 5,
+		words: 7,
+		builtWords: 7,
 		async_: { word: 2, bit: 0 },
-		header: { word: 3, width: 1, forms: 1, built: 3 },
-		body: { word: 4, width: 1, forms: 3, built: 4 }
+		target: { word: 3, width: 1, forms: 1, built: 3 },
+		operator: { word: 4, width: 1, forms: 2, built: 4 },
+		iterable: { word: 5, width: 1, forms: 3, built: 5 },
+		body: { word: 6, width: 1, forms: 3, built: 6 }
 	},
 	WhileStatementNode: {
 		words: 4,
@@ -166,7 +168,7 @@ export const records = {
 	SwitchCaseNode: {
 		words: 4,
 		builtWords: 4,
-		value: { word: 2, width: 1, forms: 3, built: 2 },
+		labels: { word: 2, width: 1, forms: 3, built: 2 },
 		statements: { word: 3, width: 1, run: 1, forms: 3, built: 3 }
 	},
 	SwitchDefaultNode: { words: 3, builtWords: 3, statements: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
@@ -728,6 +730,7 @@ export const records = {
 		type_: { word: 3, width: 1, forms: 3, built: 3 },
 		terminator: { word: 4, width: 1, forms: 18, built: 4 }
 	},
+	ForBindingNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, forms: 1, built: 2 } },
 	ObjectTypeContentNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	CommentLineNode: {
 		words: 4,
@@ -1015,38 +1018,20 @@ export const records = {
 		name: { word: 2, width: 1, forms: 1, built: 2 },
 		type_: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	ForHeaderLhsNode: {
+	ForDeclarationVarKindNode: { words: 3, builtWords: 3, declarators: { word: 2, width: 1, forms: 1, built: 2 } },
+	ForDeclarationLetConstKindNode: {
 		words: 5,
 		builtWords: 5,
-		left: { word: 2, width: 1, forms: 1, built: 2 },
-		operator: { word: 3, width: 1, forms: 2, built: 3 },
-		right: { word: 4, width: 1, forms: 3, built: 4 }
-	},
-	ForHeaderVarKindNode: {
-		words: 6,
-		builtWords: 6,
-		left: { word: 2, width: 1, forms: 1, built: 2 },
-		value: { word: 3, width: 1, forms: 3, built: 3 },
-		operator: { word: 4, width: 1, forms: 2, built: 4 },
-		right: { word: 5, width: 1, forms: 3, built: 5 }
-	},
-	ForHeaderLetConstKindNode: {
-		words: 7,
-		builtWords: 7,
 		kind: { word: 2, width: 1, forms: 2, built: 2 },
-		left: { word: 3, width: 1, forms: 1, built: 3 },
-		terminator: { word: 4, width: 1, forms: 18, built: 4 },
-		operator: { word: 5, width: 1, forms: 2, built: 5 },
-		right: { word: 6, width: 1, forms: 3, built: 6 }
+		declarators: { word: 3, width: 1, forms: 1, built: 3 },
+		terminator: { word: 4, width: 1, forms: 18, built: 4 }
 	},
-	ForHeaderUsingKindNode: {
-		words: 7,
-		builtWords: 7,
-		kind: { word: 2, width: 1, forms: 2, built: 2 },
-		left: { word: 3, width: 1, forms: 1, built: 3 },
-		terminator: { word: 4, width: 1, forms: 18, built: 4 },
-		operator: { word: 5, width: 1, forms: 2, built: 5 },
-		right: { word: 6, width: 1, forms: 3, built: 6 }
+	ForDeclarationUsingKindNode: {
+		words: 5,
+		builtWords: 5,
+		async_: { word: 2, bit: 0 },
+		declarators: { word: 3, width: 1, forms: 1, built: 3 },
+		terminator: { word: 4, width: 1, forms: 18, built: 4 }
 	},
 	ForInitializerLetConstKindNode: {
 		words: 4,
@@ -1062,18 +1047,13 @@ export const records = {
 	ForInitializerUsingKindNode: {
 		words: 4,
 		builtWords: 4,
-		kind: { word: 2, width: 1, forms: 2, built: 2 },
+		async_: { word: 2, bit: 0 },
 		declarators: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
-	FormalParametersSetAccessorSignatureNode: {
-		words: 3,
-		builtWords: 3,
-		elements: { word: 2, width: 1, forms: 1, built: 2 }
-	},
-	FormalParametersElementsSetAccessorSignatureNode: {
+	SetterParametersNode: {
 		words: 4,
 		builtWords: 4,
-		item: { word: 2, width: 1, forms: 1, built: 2 },
+		parameter: { word: 2, width: 1, forms: 1, built: 2 },
 		trailing_comma: { word: 3, width: 1, forms: 18, built: 3 }
 	},
 	SetterParameterNode: {
@@ -1119,7 +1099,7 @@ export const records = {
 		static_: { word: 2, bit: 0 },
 		override_: { word: 2, bit: 1 },
 		name: { word: 4, width: 1, forms: 1, built: 4 },
-		parameters: { word: 5, width: 1, forms: 1, built: 5 },
+		parameter: { word: 5, width: 1, forms: 1, built: 5 },
 		body: { word: 6, width: 1, forms: 1, built: 6 }
 	},
 	MethodSignaturePlainNode: {
@@ -1153,7 +1133,7 @@ export const records = {
 		static_: { word: 2, bit: 0 },
 		override_: { word: 2, bit: 1 },
 		name: { word: 4, width: 1, forms: 1, built: 4 },
-		parameters: { word: 5, width: 1, forms: 1, built: 5 }
+		parameter: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	AbstractMethodSignaturePlainNode: {
 		words: 8,
@@ -1181,7 +1161,7 @@ export const records = {
 		accessibility_modifier: { word: 3, width: 1, forms: 2, built: 3 },
 		override_: { word: 2, bit: 0 },
 		name: { word: 4, width: 1, forms: 1, built: 4 },
-		parameters: { word: 5, width: 1, forms: 1, built: 5 }
+		parameter: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	PublicFieldDefinitionPlainNode: {
 		words: 9,

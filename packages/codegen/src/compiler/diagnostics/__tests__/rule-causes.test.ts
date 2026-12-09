@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { blockedRecords } from '../grammar-diagnostics.ts';
+import { blockedRecords, hiddenTerminalNonliteralDiagnostics } from '../grammar-diagnostics.ts';
+import type { RawGrammar } from '../../types.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
 import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
 import type { StageDiagnosis } from '../../stage.ts';
@@ -153,6 +154,28 @@ describe('diagnoseRuleCauses', () => {
 			enriched: enriched({ ruleNames: new Set(['a']), diagnostics: [fired('unclassifiable-shape', 'a')] })
 		});
 		expect(ds).toEqual([]);
+	});
+
+	describe('a visible rule over a hidden word and a choice of keywords, as C#\'s identifier is', () => {
+		const word = { type: 'PATTERN', value: '@?[a-z_]+' };
+		const keywords = { type: 'CHOICE', members: [{ type: 'STRING', value: 'from' }, { type: 'STRING', value: 'select' }] };
+		const rules = { identifier: { type: 'CHOICE', members: [{ type: 'SYMBOL', name: '_identifier_token' }, { type: 'SYMBOL', name: '_reserved_identifier' }] }, _identifier_token: word, _reserved_identifier: keywords };
+		const raised = hiddenTerminalNonliteralDiagnostics({ name: 'synth', rules, externals: [] } as unknown as RawGrammar);
+		const stage = enriched({ ruleNames: new Set(Object.keys(rules)), diagnostics: raised });
+
+		it('raises hidden-terminal-nonliteral on the rule, at the hidden word', () => {
+			expect(raised.map((d) => `${d.code}:${d.ownerKind}`)).toEqual(['hidden-terminal-nonliteral:identifier']);
+		});
+
+		it('is justified reauthored as alias-shape: the code provokes that cause', () => {
+			expect(diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'alias-shape' }] } }, enriched: stage })).toEqual([]);
+		});
+
+		it('is a rule-cause-mismatch naming the code when reauthored as ambiguity', () => {
+			const ds = diagnose({ ruleCauses: { identifier: { kind: 'reauthored', causes: [{ cause: 'ambiguity' }] } }, enriched: stage });
+			expect(codesOf(ds)).toEqual(['rule-cause-mismatch:identifier']);
+			expect(ds[0]!.message).toContain('hidden-terminal-nonliteral');
+		});
 	});
 
 	it('a reauthored rule with no provocation is rule-reauthored-without-cause, blocking', () => {
@@ -344,8 +367,21 @@ describe('a rule reauthored because upstream reads valid syntax as another rule'
 		expect(check({ form, read: 'subscript' })).toEqual([]);
 	});
 
-	it('is a mismatch when the upstream rule already derives the form', () => {
-		const ds = check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' });
+	it('is silent when the upstream rule derives the form and the witness names both readings, as a misread by precedence does', () => {
+		expect(check({ form: ['*', { symbol: 'identifier' }], read: 'subscript' })).toEqual([]);
+	});
+
+	it('leaves a rejected-syntax witness a mismatch when the upstream rule derives its form', () => {
+		const ds = diagnose({
+			ruleCauses: {
+				splat_type: {
+					kind: 'reauthored',
+					causes: [{ cause: 'rejects-valid-syntax', witnesses: [{ text: 'x: *y', kind: 'splat_type', form: ['*', { symbol: 'identifier' }] } as never] }]
+				}
+			},
+			enriched: enriched({ ruleNames }),
+			upstreamRules
+		});
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:splat_type']);
 		expect(ds[0]!.message).toContain("upstream 'splat_type' already derives the witness form");
 	});
@@ -634,6 +670,15 @@ describe('unverifiedRuleNames counts a vocabulary helper only when every rule re
 		const causes = { verified, helper: { kind: 'vocabulary' } };
 		expect(unverifiedRuleNames(raw(causes, references, ['root'], { _verified_copy: 'verified' }))).toEqual([]);
 		expect(unverifiedRuleNames(raw(causes, references, ['root']))).toEqual(['helper']);
+	});
+
+	it('reads a named copy that is its own rules: entry as itself on the way up, not as the rule it copies', () => {
+		const causes = { verified, _named_copy: { kind: 'vocabulary' }, helper: { kind: 'vocabulary' } };
+		const references = [
+			{ from: 'verified', to: '_named_copy' },
+			{ from: '_named_copy', to: 'helper' }
+		];
+		expect(unverifiedRuleNames(raw(causes, references, ['source'], { _named_copy: 'source' }))).toEqual([]);
 	});
 
 	it('does not count a helper reached only through helpers that verified rules reach', () => {

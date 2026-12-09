@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { portableRuntime } from '@sittir/common/engine';
+import { sharedEngine } from '@sittir/common/testing';
+import language from '../src/index.ts';
+
+const withoutSpace = (text: string): string => text.replace(/\s+/g, '');
+
+const engines = {
+	arena: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'arena' })),
+	object: await sharedEngine(() => createEngine(language, { api: 'strict', nodeStorage: 'object' }))
+};
+
+describe.each(Object.entries(engines))('a Go node that holds a type, in %s storage', (_, engine) => {
+	it.each([
+		['a function', 'func f(x int) int { return x }', 'FunctionDeclaration'],
+		['a parameter', 'func f(x int) {}', 'ParameterDeclaration'],
+		['a generic type', 'var x List[int]', 'GenericType'],
+		['a type switch', 'func f(x any) { switch y := x.(type) { case int: _ = y } }', 'TypeSwitchStatement'],
+		['a typed variable', 'var x int', 'VarSpec']
+	])('%s reads and rebuilds its text', async (_, source, kind) => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse(`package p\n${source}\n`);
+		const node = [...parsed.$query().$descendants.ofType((engine.kinds as unknown as Record<string, number>)[kind] as never)][0]!;
+		const read = runtime.read(node);
+		expect(withoutSpace(String(engine.render(runtime.build(read as never) as never)))).toBe(withoutSpace(String(node)));
+	});
+
+	it('reads a predeclared type name as an identifier', async () => {
+		const runtime = await portableRuntime(engine);
+		const parsed = engine.parse('package p\nfunc f(x int) {}\n');
+		const parameter = [...parsed.$query().$descendants.ofType(engine.kinds.ParameterDeclaration)][0]!;
+		expect((runtime.read(parameter) as { readonly type?: unknown }).type).toBe('int');
+	});
+});
+
+describe.each(Object.entries(engines))('a tilde term, in %s storage', (_, engine) => {
+	const textsOf = (source: string, kind: string): string[] => {
+		const id = (engine.kinds as unknown as Record<string, number>)[kind] as never;
+		return [...engine.parse(`package p\n${source}\n`).$query().$descendants.ofType(id)].map(String);
+	};
+
+	it.each([['~pkg.List[int]'], ['~List[int]']])('%s applies the tilde to the instantiated type', (term) => {
+		const source = `type C interface { ${term} }`;
+		expect(textsOf(source, 'NegatedType')).toEqual([term]);
+		expect(textsOf(source, 'GenericType')).toEqual([term.slice(1)]);
+	});
+
+	it.each([
+		['type C interface { ~int | ~[]byte }'],
+		['type Number interface { ~int | ~float64 }'],
+		['var x List[int]'],
+		['var x pkg.List[int]']
+	])('%s still parses', (source) => {
+		expect(engine.parse(`package p\n${source}\n`).$errors).toHaveLength(0);
+	});
+});

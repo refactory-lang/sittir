@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { readAnnotations } from '../../dsl/annotations.ts';
 import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
-import { buildRuleCatalog, createRuleId, ruleIdPath } from '../rule-catalog.ts';
+import { buildRuleCatalog, createRuleId, isRuleIdUnder, memberRuleId, ruleIdPath } from '../rule-catalog.ts';
 import { collapseRenamedRules } from '../link.ts';
 import { collectGeneratedKindEntries, stampVisibleExternals } from '../../dsl/symbol-table.ts';
 import { loadGeneratedIdTables } from '../generated-metadata.ts';
@@ -21,6 +22,16 @@ describe('rule ids', () => {
 		expect(ruleIdPath(createRuleId('a:b', { path: [{ edge: 'content' }, { edge: 'members', index: 2 }] }))).toBe(
 			'content/members.2'
 		);
+	});
+
+	it('a node that stands for several arms of a choice sits under the choice and under none of those arms', () => {
+		const choice = createRuleId('k', { path: [{ edge: 'members', index: 1 }] });
+		const arms = memberRuleId(choice, [0, 3]);
+		expect(arms).toBe('rule:k:members.1/members.0.3');
+		expect(memberRuleId(createRuleId('k', { path: [] }), [1, 2])).toBe('rule:k:members.1.2');
+		expect(isRuleIdUnder(arms, choice)).toBe(true);
+		expect(isRuleIdUnder(arms, memberRuleId(choice, [0]))).toBe(false);
+		expect(isRuleIdUnder(memberRuleId(arms, [0]), arms)).toBe(true);
 	});
 
 	it('rebaseRuleIds re-roots a body under the host id', () => {
@@ -47,13 +58,14 @@ describe('rule ids', () => {
 		expect(collapsed.ruleCatalog.rootsByKind.get('non_special_token')).toBe('rule:_non_special_token:root');
 	});
 
-	it('a kind the catalog renames owns its variants under its new name', async () => {
+	it('a kind the catalog renames keeps its variants\' owner as written, and records the rename', async () => {
 		const raw = rust;
 		const collapsed = collapseRenamedRules(raw, {
 			kindEntries: collectGeneratedKindEntries(stampVisibleExternals(await loadGeneratedIdTables('rust'), raw))
 		});
 		const arms = (collapsed.rules['non_special_token'] as { members: readonly Rule<'evaluate'>[] }).members;
-		expect(arms.map((arm) => arm.annotations?.variantOf)).toEqual(Array(9).fill('non_special_token'));
+		expect(arms.map((arm) => readAnnotations(arm)?.variantOf)).toEqual(Array(9).fill('_non_special_token'));
+		expect(collapsed.collapsedFrom?.non_special_token).toBe('_non_special_token');
 	});
 
 	it('a synthesized kind the catalog renames is recorded under its new name', async () => {

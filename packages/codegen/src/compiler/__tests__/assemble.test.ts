@@ -1,4 +1,5 @@
 import { withGeneratedIdTablesNode } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
 import {
 	CHOICE,
@@ -135,7 +136,7 @@ describe('Assemble — classifyNode', () => {
 			members: [
 				{
 					type: SEQ,
-					annotations: { variant: 'plus', variantOf: 'binary_op' },
+					annotations: makeAnnotations({ variant: 'plus', variantOf: 'binary_op' }),
 					members: [
 						{
 							type: FIELD,
@@ -152,7 +153,7 @@ describe('Assemble — classifyNode', () => {
 				},
 				{
 					type: SEQ,
-					annotations: { variant: 'minus', variantOf: 'binary_op' },
+					annotations: makeAnnotations({ variant: 'minus', variantOf: 'binary_op' }),
 					members: [
 						{
 							type: FIELD,
@@ -687,8 +688,8 @@ describe('AssembledList — construction', () => {
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledList('member_list', rule, { kindEntries }, { kindEntries,
 			separatorRule: sepChoice,
-			simplifiedRule: { type: SYMBOL, name: 'member' },
-			renderRule: { type: SYMBOL, name: 'member' }
+			simplifiedRule: rule,
+			renderRule: rule
 		}));
 
 		expect(node.elements).toHaveLength(1);
@@ -707,8 +708,8 @@ describe('AssembledList — construction', () => {
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledList('member_list', rule, { kindEntries }, { kindEntries,
 			separatorRule: undefined,
-			simplifiedRule: { type: SYMBOL, name: 'member' },
-			renderRule: { type: SYMBOL, name: 'member' }
+			simplifiedRule: rule,
+			renderRule: rule
 		}));
 
 		expect(node.separatorRule).toBeUndefined();
@@ -725,8 +726,8 @@ describe('AssembledList — construction', () => {
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledList('member_list', rule, { kindEntries }, { kindEntries,
 			separatorRule: undefined,
-			simplifiedRule: { type: SYMBOL, name: 'member' },
-			renderRule: { type: SYMBOL, name: 'member' }
+			simplifiedRule: rule,
+			renderRule: rule
 		}));
 
 		expect(node.separatorRule).toBeUndefined();
@@ -743,8 +744,8 @@ describe('AssembledList — construction', () => {
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledList('member_list', rule, { kindEntries }, { kindEntries,
 			separatorRule: undefined,
-			simplifiedRule: { type: SYMBOL, name: 'member' },
-			renderRule: { type: SYMBOL, name: 'member' }
+			simplifiedRule: rule,
+			renderRule: rule
 		}));
 
 		expect(node.elements).toHaveLength(1);
@@ -761,8 +762,8 @@ describe('AssembledList — construction', () => {
 		};
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledList('member_list', rule, { kindEntries }, { kindEntries,
 			separatorRule: undefined,
-			simplifiedRule: { type: SYMBOL, name: 'member' },
-			renderRule: { type: SYMBOL, name: 'member' }
+			simplifiedRule: rule,
+			renderRule: rule
 		}));
 
 		expect(node.elements).toHaveLength(1);
@@ -984,7 +985,7 @@ describe('Assemble — collectAnonymousNodes catalog-first naming', () => {
 				method: { type: PATTERN, value: '[A-Z]+' },
 				plain: { type: PATTERN, value: '[0-9]+' }
 			}),
-			provenance: { renamedFrom: { binding: 'let_item' }, splitFrom: { method: 'function' }, variantOf: { plain: 'number' } }
+			provenance: { renamedFrom: { binding: 'let_item' }, splitFrom: { method: 'function' } }
 		});
 
 		it('stamps the base kind a renamed kind came from', () => {
@@ -1006,7 +1007,13 @@ describe('Assemble — collectAnonymousNodes catalog-first naming', () => {
 		});
 
 		it('stamps the kind an owned variant is a form of, and nothing on other kinds', () => {
-			const nodeMap = assemble(AssembleCtx.from({ ...provenanced(), generatedIdTables: makeIdTables({}) }));
+			const labelled = makeNormalized({
+				number: { type: CHOICE, members: [{ type: SYMBOL, name: 'plain', annotations: makeAnnotations({ variant: 'plain', variantOf: 'number' }) }, { type: SYMBOL, name: 'binding' }] },
+				binding: { type: PATTERN, value: '[a-z]+' },
+				plain: { type: PATTERN, value: '[0-9]+' }
+			});
+			const owned = { ...labelled, references: [{ refType: 'symbol', from: 'number', to: 'plain' }, { refType: 'symbol', from: 'number', to: 'binding' }] as never };
+			const nodeMap = assemble(AssembleCtx.from({ ...owned, generatedIdTables: makeIdTables({}) }));
 			expect(nodeMap.nodes.get('plain')?.variantOf).toBe('number');
 			expect(nodeMap.nodes.get('binding')?.variantOf).toBeUndefined();
 		});

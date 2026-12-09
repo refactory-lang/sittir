@@ -26,12 +26,12 @@ import {
 	copy,
 	edit,
 	replace,
+	narrow,
+	match,
 	enrich,
 	wire
 } from '../codegen/src/dsl/dsl-authoring.ts';
 
-
-const USING_FORMS = { plain: { 'kind:': 'using' }, await: { 'kind:': 'await using' } } as const;
 
 const AUTO_ACCESSOR_RULING = 'An auto-accessor takes no declare, readonly or ?: its arm admits an accessibility modifier, static, abstract and override, then accessor.';
 
@@ -108,10 +108,70 @@ const USING_ASSIGNMENT = 'TypeScript using declaration: `using` opens a declarat
 const USING_ASSIGNMENT_WITNESSES = [
 	{ text: 'x = using y = 1;\n', form: ['using', { symbol: '_lhs_expression' }, '=', { symbol: 'expression' }], kind: 'assignment_expression', production: USING_ASSIGNMENT }
 ] as const;
+const USING_IN_CASE = 'ECMAScript CaseClause and DefaultClause: the clause\'s own StatementList holds no `using` or `await using` declaration (ContainsUsing, an early error), while a block inside the clause may hold one (tsc TS1547, TS1548)';
+const MODULE_ITEM_IN_CASE = 'ECMAScript CaseClause and DefaultClause: the clause\'s StatementList holds StatementListItems, and an import or an export is a ModuleItem, never one (tsc TS1184, TS1232)';
+const IMPORT_ALIAS_IN_CASE = 'TypeScript ImportEqualsDeclaration: an import alias stands only at the top level of a module or namespace, never in a case or default clause (tsc TS1232)';
+const SWITCH_CASE_WITNESSES = [
+	{ text: 'switch (x) { case 1: using d = f(); }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'using_declaration' }], kind: 'switch_case', production: USING_IN_CASE },
+	{ text: 'switch (x) { case 1: export const y = 1; }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'export_statement' }], kind: 'switch_case', production: MODULE_ITEM_IN_CASE },
+	{ text: "switch (x) { case 1: import y from 'z'; }\n", form: ['case', { symbol: '_expressions' }, ':', { symbol: 'import_statement' }], kind: 'switch_case', production: MODULE_ITEM_IN_CASE },
+	{ text: 'switch (x) { case 1: import y = N.x; }\n', form: ['case', { symbol: '_expressions' }, ':', { symbol: 'import_alias' }], kind: 'switch_case', production: IMPORT_ALIAS_IN_CASE }
+] as const;
+const SWITCH_DEFAULT_WITNESSES = [
+	{ text: 'switch (x) { default: await using d = f(); }\n', form: ['default', ':', { symbol: 'using_declaration' }], kind: 'switch_default', production: USING_IN_CASE },
+	{ text: 'switch (x) { default: export const y = 1; }\n', form: ['default', ':', { symbol: 'export_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE },
+	{ text: "switch (x) { default: import y from 'z'; }\n", form: ['default', ':', { symbol: 'import_statement' }], kind: 'switch_default', production: MODULE_ITEM_IN_CASE },
+	{ text: 'switch (x) { default: import y = N.x; }\n', form: ['default', ':', { symbol: 'import_alias' }], kind: 'switch_default', production: IMPORT_ALIAS_IN_CASE }
+] as const;
+const moduleItems = () => [match('export_statement'), match('import_statement')];
+const SINGLE_STATEMENT_BODY = 'ECMAScript IfStatement and IterationStatement: the body is a Statement, never a lexical or `using` declaration, an import or an export; TypeScript also allows no type alias, interface, namespace, ambient or import-alias declaration there (tsc TS1156, TS1235, TS1184, TS1232)';
+const WITH_BODY = 'ECMAScript WithStatement: the body is a Statement, as an if or loop body is; tsc refuses every `with` (TS1101 in strict code, TS2410)';
+const LABELLED_ITEM = 'ECMAScript LabelledItem: a label takes a Statement, or outside strict code a function declaration; TypeScript takes no declaration after a label, `var` and functions included (tsc TS1344)';
+const EXPORTED_USING = 'TypeScript ExportDeclaration: neither `export` nor `export default` takes a `using` or `await using` declaration (tsc TS1491, TS1495, TS1005)';
+const EMPTY_IF_BODY = 'TypeScript IfStatement: the consequence is never the empty statement, which ECMA-262 accepts there (tsc TS1313)';
+const ifBody = (text: string, declared: string, production = SINGLE_STATEMENT_BODY) => ({ text, form: ['if', { symbol: 'parenthesized_expression' }, { symbol: declared }], kind: 'if_statement', production });
+const labelled = (text: string, declared: string) => ({ text, form: [{ symbol: 'identifier' }, ':', { symbol: declared }], kind: 'labeled_statement', production: LABELLED_ITEM });
+const IF_BODY_WITNESSES = [
+	ifBody('if (x) const y = 1;\n', 'lexical_declaration'),
+	ifBody('if (x) using d = f();\n', 'using_declaration'),
+	ifBody('if (x) type T = number;\n', 'type_alias_declaration'),
+	ifBody('if (x) interface I {}\n', 'interface_declaration'),
+	ifBody('if (x) namespace N {}\n', 'internal_module'),
+	ifBody('if (x) module M {}\n', 'module'),
+	ifBody('if (x) declare const y: number;\n', 'ambient_declaration'),
+	ifBody('if (x) import A = B;\n', 'import_alias'),
+	ifBody('if (x) export const y = 1;\n', 'export_statement'),
+	ifBody("if (x) import y from 'z';\n", 'import_statement'),
+	ifBody('if (x);\n', 'empty_statement', EMPTY_IF_BODY),
+	{ text: 'if (x); else {}\n', form: ['if', { symbol: 'parenthesized_expression' }, { symbol: 'empty_statement' }, { symbol: 'else_clause' }], kind: 'if_statement', production: EMPTY_IF_BODY }
+] as const;
+const ELSE_BODY_WITNESSES = [{ text: 'if (x) {} else const y = 1;\n', form: ['else', { symbol: 'lexical_declaration' }], kind: 'else_clause', production: SINGLE_STATEMENT_BODY }] as const;
+const FOR_BODY_WITNESSES = [{ text: 'for (;;) const y = 1;\n', form: ['for', '(', { symbol: 'empty_statement' }, { symbol: 'empty_statement' }, ')', { symbol: 'lexical_declaration' }], kind: 'for_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const FOR_IN_BODY_WITNESSES = [{ text: 'for (const k of [1]) const y = 1;\n', form: ['for', { symbol: '_for_header' }, { symbol: 'lexical_declaration' }], kind: 'for_in_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const WHILE_BODY_WITNESSES = [{ text: 'while (x) const y = 1;\n', form: ['while', { symbol: 'parenthesized_expression' }, { symbol: 'lexical_declaration' }], kind: 'while_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const DO_BODY_WITNESSES = [{ text: 'do const y = 1; while (x);\n', form: ['do', { symbol: 'lexical_declaration' }, 'while', { symbol: 'parenthesized_expression' }], kind: 'do_statement', production: SINGLE_STATEMENT_BODY }] as const;
+const WITH_BODY_WITNESSES = [{ text: 'with (o) const y = 1;\n', form: ['with', { symbol: 'parenthesized_expression' }, { symbol: 'lexical_declaration' }], kind: 'with_statement', production: WITH_BODY }] as const;
+const LABELLED_WITNESSES = [
+	labelled('L: using d = f();\n', 'using_declaration'),
+	labelled('L: var y = 1;\n', 'variable_declaration')
+] as const;
+const EXPORTED_USING_WITNESSES = [
+	{ text: 'export using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+	{ text: 'export await using d = f();\n', form: ['export', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING },
+	{ text: 'export default using d = f();\n', form: ['export', 'default', { symbol: 'using_declaration' }], kind: 'export_statement', production: EXPORTED_USING }
+] as const;
+const singleStatement = ($: Readonly<Record<string, SymbolRule<string>>>, name: string, ...refused: ReturnType<typeof match>[]) =>
+	edit(copy('statement', { name }), { 4: $._single_statement_declaration, '.': narrow.except(...moduleItems(), ...refused) });
 const FOR_INITIALIZER_SEMICOLON = 'ECMAScript ForStatement: the two semicolons of a for header are never inserted automatically, so a declaration initializer is followed by the loop\'s own `;`';
 const FOR_INITIALIZER_WITNESSES = [
 	{ text: 'for (let i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'lexical_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON },
 	{ text: 'for (var i = 0\ni < 3;) {}\n', form: ['for', '(', { symbol: 'variable_declaration' }, { symbol: '_expressions' }, ';', ')', { symbol: 'statement' }], kind: 'for_statement', production: FOR_INITIALIZER_SEMICOLON }
+] as const;
+const FOR_IN_BINDING = 'ECMAScript ForInOfStatement: `for ( var` ForBinding `in` Expression `)` binds without an initializer; the initialized head is Annex B legacy syntax, which TypeScript rejects (tsc TS1189)';
+const FOR_OF_BINDING = 'ECMAScript ForInOfStatement: `for ( var` ForBinding `of` AssignmentExpression `)` binds without an initializer (tsc TS1190)';
+const FOR_BINDING_INITIALIZER_WITNESSES = [
+	{ text: '{ for (var x = 1 in y) {} }\n', form: ['for', '(', 'var', { symbol: 'identifier' }, '=', { symbol: 'expression' }, 'in', { symbol: '_expressions' }, ')', { symbol: 'statement' }], kind: 'for_in_statement', production: FOR_IN_BINDING },
+	{ text: '{ for (var x = 1 of y) f(); }\n', form: ['for', '(', 'var', { symbol: 'identifier' }, '=', { symbol: 'expression' }, 'of', { symbol: '_expressions' }, ')', { symbol: 'statement' }], kind: 'for_in_statement', production: FOR_OF_BINDING }
 ] as const;
 const NAMESPACE_EXPRESSION = 'TypeScript NamespaceDeclaration: `namespace` IdentifierPath `{` NamespaceBody `}` is a declaration, never an expression; in an expression `namespace` is an identifier (tsc TS1005)';
 const NAMESPACE_EXPRESSION_WITNESSES = [
@@ -193,7 +253,7 @@ export default grammar(enrich(base), wire({
 		abstract_method_signature_plain: { 'optional:/before': preference('tight') },
 		method_definition_plain: { 'optional:/before': preference('tight') },
 		public_field_definition_plain: { 'optionality:/before': preference('tight') },
-		_formal_parameters_elements_set_accessor_signature: { 'trailing_comma:': preference('blank') },
+		setter_parameters: { 'trailing_comma:': preference('blank') },
 		variable_declarator_definite: { '"!"/before': preference('tight') },
 		optional_tuple_parameter: { '"?"/before': preference('tight') },
 		optional_type: { '"?"/before': preference('tight') },
@@ -241,11 +301,6 @@ export default grammar(enrich(base), wire({
 			'_/separator/","/before': preference('tight')
 		},
 
-		// A space after the substitution's `}` changes the template text. The edge
-		// sits in every string-interior context, so no neighbour immediacy reaches it.
-		template_substitution: { after: preference('tight') },
-		template_type: { after: preference('tight') },
-
 		literal_type_negative_number: { 'operator:/after': preference('tight') },
 		unary_expression: { 'operator:/after': preference('tight') },
 		update_expression_postfix: { 'operator:/before': preference('tight') },
@@ -263,8 +318,8 @@ export default grammar(enrich(base), wire({
 		class_declaration: { 'terminator:': preference('blank') },
 		function_declaration: { 'terminator:': preference('blank') },
 		generator_function_declaration: { 'terminator:': preference('blank'), '"*"/before': preference('tight') },
-		for_header_let_const_kind: { 'terminator:': preference('blank') },
-		for_header_using_kind: { 'terminator:': preference('blank') },
+		for_declaration_let_const_kind: { 'terminator:': preference('blank') },
+		for_declaration_using_kind: { 'terminator:': preference('blank') },
 		class_body_member_method: { 'terminator:': preference('blank') },
 		class_body_member_method_sig: { 'terminator:': preference('function_signature_automatic_semicolon') },
 		constraint: { 'operator:': preference('extends') },
@@ -284,6 +339,7 @@ export default grammar(enrich(base), wire({
 		omitting_type_annotation: { '"-?:"/after': preference('space') },
 		opting_type_annotation: { '"?:"/after': preference('space') },
 		for_statement: { '"("/before': preference('space'), '";"/after': preference('space'), '")"/after': preference('space') },
+		for_in_statement: { '"("/before': preference('space') },
 		flow_maybe_type: { '"?"/after': preference('tight') },
 		formal_parameters_elements_receiver_group: { '","/after': preference('space') },
 		yield_expression_delegate: { before: preference('tight'), '"*"/after': preference('space') },
@@ -387,6 +443,7 @@ export default grammar(enrich(base), wire({
 		switch_body: {
 			1: field('cases')
 		},
+		switch_default: [{ 0: alias('default_case_label') }, { 0: field('labels') }],
 		object_type: {},
 		enum_body: {},
 
@@ -417,7 +474,6 @@ export default grammar(enrich(base), wire({
 		],
 
 		ambient_declaration: {
-			'1/0': variant('declaration'),
 			'1/1': variant('global'),
 			'1/2': variant('module')
 		},
@@ -502,8 +558,11 @@ export default grammar(enrich(base), wire({
 			'.': refine({ dot: { 'operator:': '.' }, optional: { 'operator:': '?.' } }, { default: 'dot' })
 		},
 
-		using_declaration: { '.': refine(USING_FORMS, { default: 'plain' }) },
-		for_header_using_kind: { '.': refine(USING_FORMS, { default: 'plain' }) },
+		using_declaration: {
+			0: () => seq(optional(field('await', 'await')), 'using'),
+			1: field('declarators'),
+			2: field('terminator')
+		},
 
 		property_signature: {
 			'2/0': field('override'),
@@ -629,10 +688,8 @@ export default grammar(enrich(base), wire({
 			{ '0/2': token.immediate('"'), '1/2': token.immediate("'") },
 			{ 0: variant('double'), 1: variant('single') }
 		],
-		template_string: { 2: token.immediate('`') },
-		template_literal_type: { 2: token.immediate('`') },
-		template_type: { 0: token.immediate('${'), 1: field('type') },
-		template_substitution: { 0: token.immediate('${'), 1: field('expression') },
+		template_type: { 1: field('type') },
+		template_substitution: { 1: field('expression') },
 
 		update_expression: {
 			0: variant('postfix', { default: true }),
@@ -641,7 +698,7 @@ export default grammar(enrich(base), wire({
 
 		arrow_function: { '1/0': variant('parameter') },
 
-		class_heritage: { '0': variant('extends_clause'), '1': variant('implements_clause') },
+		class_heritage: { '0': variant('extends_clause') },
 
 		extends_clause: [
 			{ '1/0': alias('extends_clause_single'), '1/1/0/1': alias('extends_clause_single') },
@@ -649,8 +706,6 @@ export default grammar(enrich(base), wire({
 		],
 
 		import_clause: {
-			'0': variant('namespace_import'),
-			'1': variant('named_imports'),
 			'2': variant('default_import')
 		},
 
@@ -663,9 +718,9 @@ export default grammar(enrich(base), wire({
 			'0/2/2': variant('clause_from'),
 			'0/3': field('terminator'),
 			1: variant('declaration'),
-			'1/2/0': { type: 'SYMBOL', name: 'declaration' },
+			'1/2/0': { type: 'SYMBOL', name: '_declaration_without_using' },
 			'1/2/1': variant('default_kw'),
-			'1/2/1/1/0': { type: 'SYMBOL', name: 'declaration' },
+			'1/2/1/1/0': { type: 'SYMBOL', name: '_declaration_without_using' },
 			'1/2/1/1/1': variant('value')
 		},
 
@@ -673,7 +728,6 @@ export default grammar(enrich(base), wire({
 		meta_property: { 0: variant('new_target'), 1: variant('import_meta') },
 
 		namespace_import: { 2: field('name') },
-		else_clause: { 1: field('body') },
 		jsx_element: { 1: field('children') },
 		class: { '4/0': field('heritage') },
 		abstract_class_declaration: { '5/0': field('heritage') },
@@ -684,16 +738,8 @@ export default grammar(enrich(base), wire({
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 		export_statement_equals_export: { 3: field('terminator') },
 
-		for_in_statement: { 2: field('header') },
 
-		_for_header: {
-			'1/0': variant('lhs'),
-			'1/1': variant('var_kind'),
-			'1/2': variant('let_const_kind'),
-			'1/2/2': field('terminator'),
-			'1/3': variant('using_kind'),
-			'1/3/2': field('terminator')
-		},
+		for_declaration: { 0: variant('var_kind'), 1: variant('let_const_kind'), 2: variant('using_kind') },
 
 		_for_initializer: { 0: variant('let_const_kind'), 1: variant('var_kind'), 2: variant('using_kind') }
 	},
@@ -710,21 +756,20 @@ export default grammar(enrich(base), wire({
 		_get_accessor_signature: vocabulary(() => edit(copy('_call_signature'), { 0: blank(), 'parameters:': replace(copy('formal_parameters'), '1', blank()) })),
 		_set_accessor_signature: vocabulary(($) =>
 			field(
-				'parameters',
-				replace(
-					copy('formal_parameters'),
-					'1',
-					field(
-						'elements',
-						edit(copy('formal_parameters_elements'), {
-							1: blank(),
-							'2/0': field('trailing_comma'),
-							'item:': alias(
-								edit(copy('required_parameter'), { 0: replace(copy('_parameter_name'), 'pattern:/0', copy('pattern', '0')), 2: blank() }),
-								$.setter_parameter
-							)
-						})
-					)
+				'parameter',
+				alias(
+					replace(
+						copy('formal_parameters'),
+						'1',
+						seq(
+							field(
+								'parameter',
+								alias(edit(copy('required_parameter'), { 0: replace(copy('_parameter_name'), 'pattern:/0', copy('pattern', '0')), 2: blank() }), $.setter_parameter)
+							),
+							optional(field('trailing_comma', ','))
+						)
+					),
+					$.setter_parameters
 				)
 			)
 		),
@@ -748,15 +793,37 @@ export default grammar(enrich(base), wire({
 		assignment_expression: reauthored('accepts-invalid-syntax', USING_ASSIGNMENT_WITNESSES, ($) =>
 			prec.right('assign', seq(field('left', choice($.parenthesized_expression, alias($._lhs_expression, $.lhs_expression))), '=', field('right', $.expression)))
 		),
-		for_statement: reauthored('accepts-invalid-syntax', FOR_INITIALIZER_WITNESSES, ($, original) =>
-			edit(original, { '2/0': seq(field('initializer', $._for_initializer), ';') })
+		for_statement: reauthored('accepts-invalid-syntax', [...FOR_INITIALIZER_WITNESSES, ...FOR_BODY_WITNESSES], ($, original) =>
+			edit(original, { '2/0': seq(field('initializer', $._for_initializer), ';'), '6/body:': $._single_statement })
 		),
+		switch_case: reauthored('accepts-invalid-syntax', SWITCH_CASE_WITNESSES, ($, original) => edit(original, { '3/body:/0': $._case_clause_statement })),
+		switch_default: reauthored('accepts-invalid-syntax', SWITCH_DEFAULT_WITNESSES, ($, original) => edit(original, { '2/body:/0': $._case_clause_statement })),
+		_case_clause_statement: vocabulary(($) => edit(copy('statement', { name: '_case_clause_statement' }), { 4: $._case_clause_declaration, '.': narrow.except(...moduleItems()) })),
+		_case_clause_declaration: vocabulary(() =>
+			edit(copy('declaration', { name: '_case_clause_declaration' }), { '.': narrow.except(match('using_declaration'), match('import_alias')) })
+		),
+		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
+		if_statement: reauthored('accepts-invalid-syntax', IF_BODY_WITNESSES, ($, original) => edit(original, { '2/consequence:': $._if_consequence })),
+		else_clause: reauthored('accepts-invalid-syntax', ELSE_BODY_WITNESSES, ($, original) => edit(original, { 1: field('body', $._single_statement) })),
+		for_in_statement: reauthored('accepts-invalid-syntax', FOR_IN_BODY_WITNESSES, ($, original) => edit(original, { '3/body:': $._single_statement })),
+		while_statement: reauthored('accepts-invalid-syntax', WHILE_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
+		do_statement: reauthored('accepts-invalid-syntax', DO_BODY_WITNESSES, ($, original) => edit(original, { '1/body:': $._single_statement })),
+		with_statement: reauthored('accepts-invalid-syntax', WITH_BODY_WITNESSES, ($, original) => edit(original, { '2/body:': $._single_statement })),
+		labeled_statement: reauthored('accepts-invalid-syntax', LABELLED_WITNESSES, ($, original) => edit(original, { '2/body:': $._statement_without_declaration })),
+		_single_statement: vocabulary(($) => singleStatement($, '_single_statement')),
+		_if_consequence: vocabulary(($) => singleStatement($, '_if_consequence', match('empty_statement'))),
+		_single_statement_declaration: vocabulary(() =>
+			edit(copy('declaration', { name: '_single_statement_declaration' }), {
+				'.': narrow.except(match('lexical_declaration'), match('using_declaration'), match('type_alias_declaration'), match('interface_declaration'), match('module'), match('internal_module'), match('ambient_declaration'), match('import_alias'))
+			})
+		),
+		_statement_without_declaration: vocabulary(() => edit(copy('statement', { name: '_statement_without_declaration' }), { '.': narrow.except(match('declaration'), ...moduleItems()) })),
 		_for_initializer: vocabulary(($) => {
 			const declarators = () => seq(field('declarators', $.variable_declarator), repeat(seq(',', field('declarators', $.variable_declarator))));
 			return choice(
 				seq(field('kind', $._kind), declarators()),
 				seq('var', declarators()),
-				seq(field('kind', choice('using', $.using_declaration_arm)), declarators())
+				seq(optional(field('await', 'await')), 'using', declarators())
 			);
 		}),
 		expression: reauthored('accepts-invalid-syntax', NAMESPACE_EXPRESSION_WITNESSES, ($, original) =>
@@ -804,18 +871,6 @@ export default grammar(enrich(base), wire({
 					)
 				)
 		),
-		// `template_substitution` sits only in string-interior contexts
-		// (template_string / template_literal_type elements), where any
-		// preceding characters are absorbed into a fragment token — no
-		// whitespace can ever precede its `${`, but upstream writes a
-		// plain string. Declaring `token.immediate` matters for
-		// RENDERING: `$` is word-class in typescript, so without the
-		// declared fact the seam check injects a hazard space after a
-		// word-ending fragment or escape (`mid\n ${`), which reparses
-		// as a spurious one-space string_fragment. The stamp makes the
-		// kind left-immediate (its leftmost terminal), so structural
-		// references render seam-free. Parser-neutral by the absorption
-		// argument above.
 		// The signature arm of an arrow function is upstream's hidden
 		// `_call_signature`, whose fields inline into the parent. Upstream
 		// typescript already declares that body as the visible kind
@@ -888,13 +943,18 @@ export default grammar(enrich(base), wire({
 		object_assignment_pattern: reauthored('accepts-invalid-syntax', OBJECT_ASSIGNMENT_PATTERN_WITNESSES, (_$, original) => withoutExportAndNewArms(original)),
 
 		export_statement: reauthored(
-			'rejects-valid-syntax',
 			[
-				{
-					text: "export type * from './x.ts';",
-					form: ['export', 'type', '*', 'from', { symbol: 'string' }, ';'],
-					kind: 'export_statement'
-				}
+				[
+					'rejects-valid-syntax',
+					[
+						{
+							text: "export type * from './x.ts';",
+							form: ['export', 'type', '*', 'from', { symbol: 'string' }, ';'],
+							kind: 'export_statement'
+						}
+					]
+				],
+				['accepts-invalid-syntax', EXPORTED_USING_WITNESSES]
 			],
 			($) =>
 				choice(
@@ -913,10 +973,10 @@ export default grammar(enrich(base), wire({
 							repeat(field('decorator', $.decorator)),
 							'export',
 							choice(
-								field('declaration', $.declaration),
+								field('declaration', $._declaration_without_using),
 								seq(
 									'default',
-									choice(field('declaration', $.declaration), seq(field('value', $.expression), $._semicolon))
+									choice(field('declaration', $._declaration_without_using), seq(field('value', $.expression), $._semicolon))
 								)
 							)
 						)
@@ -953,6 +1013,18 @@ export default grammar(enrich(base), wire({
 				{ default: 'curly' }
 			)
 		),
+
+		_for_header: reauthored('accepts-invalid-syntax', FOR_BINDING_INITIALIZER_WITNESSES, ($, original) =>
+			edit(original, { 1: choice(original.members[1].members[0], field('left', $.for_declaration)) })
+		),
+		for_declaration: vocabulary(($) =>
+			choice(
+				edit(copy.base('for_header_arm1'), { 1: $.for_binding, 2: blank() }),
+				edit(copy.base('for_header_arm2'), { 1: $.for_binding, 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') }),
+				edit(copy.base('for_header_arm3'), { 0: () => seq(optional(field('await', 'await')), 'using'), 1: $.for_binding, 2: field('terminator') }, { '2/0/0': alias('automatic_semicolon') })
+			)
+		),
+		for_binding: vocabulary(() => field('name', copy.base('for_header_arm2', { path: '1/0', name: '_for_binding_name' }))),
 
 		object_type_content: vocabulary(($) => {
 			const LEAD = () => choice(',', ';');

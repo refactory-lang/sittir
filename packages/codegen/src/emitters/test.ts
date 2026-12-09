@@ -2,11 +2,13 @@ import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias, AssembledKeyword, AssembledPunctuation, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
-import { SEQ, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, SEQ, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
+import type { Multiplicity, RenderRule } from '../types/rule.ts';
+import { isSeamChoice } from '../compiler/model/render-rules.ts';
 import { patternDfa, shortestAccepted } from '../compiler/model/pattern-automaton.ts';
 import { wrapperChainOfSlot } from './surface/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
-import { isBuilderTextLeaf } from '../compiler/model/node-map.ts';
+import { isBuilderTextLeaf, slotWrittenAt, type OwnedSlotsCtx } from '../compiler/model/node-map.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
 import {
 	AbstractAssembledCompound,
@@ -38,8 +40,8 @@ import {
 import { buildSeparatedListContentSlot } from './wrap.ts';
 import { refersTo, writesText, type Body } from './render-body.ts';
 import { builtFromText } from './built-from-text.ts';
-import { exclusiveArmsOf, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
-import { classifyFactoryEmission, leadingOptionsOf, registeredSlots } from './shared.ts';
+import { exclusiveArmsOfNode, valueStorageExpr, kindEnumTextExpr } from './factories.ts';
+import { classifyFactoryEmission, isListStorage, leadingOptionsOf, registeredSlots } from './shared.ts';
 import { seatsConfigChild, subFactoriesOf, type SubFactory } from './surface/sub-factories.ts';
 import { collectPolymorphWires, emittedArmPath, type PolymorphWires } from './overlays/polymorphs.ts';
 import { isValidIdent } from '../util/identifier-shape.ts';
@@ -74,9 +76,10 @@ function rendersText(
 	if (body === undefined) return true;
 	if (writesText(body)) return true;
 	if (!(storage instanceof AbstractAssembledCompound)) return false;
+	const minimal = minimalSlots({ kind, slots: storage.slots }, { nodeMap });
 	return storage.slots.some(
 		(slot) =>
-			isRequired(slot) &&
+			minimal.has(slot) &&
 			refersTo(body, slot.name) &&
 			slot.values.length > 0 &&
 			slot.values.every((value) => !isNodeRef(value) || rendersText(storageKindOfRef(value.node), nodeMap, bodies, layout, within))
@@ -149,10 +152,10 @@ export function emitTests(config: EmitTestsConfig): string {
 		};
 		const listTest = (list: AssembledList | AssembledAlias<AssembledList>): void => emit((into) => emitSeparatedListTest(into, list, kind, key, kindEntries, nodeMap));
 		const patternTest = (leaf: AssembledPattern | AssembledAlias<AssembledPattern>): void => {
-			if (leaf.annotations?.tokenForm !== true) emitLeafTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (!leaf.tokenForm) emitLeafTest(target, leaf, kind, key, kindEntries, nodeMap);
 		};
 		const textTest = (leaf: AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>): void => {
-			if (isBuilderTextLeaf(leaf) && leaf.annotations?.tokenForm !== true) emitKeywordTest(target, leaf, kind, key, kindEntries, nodeMap);
+			if (isBuilderTextLeaf(leaf) && !leaf.tokenForm) emitKeywordTest(target, leaf, kind, key, kindEntries, nodeMap);
 		};
 		switch (node.modelType) {
 			case 'alias':
@@ -290,6 +293,40 @@ function pushRenderTest(
 	}
 }
 
+function armSeats(rule: RenderRule, ctx: OwnedSlotsCtx): readonly AssembledNonterminal[] {
+	const { multiplicity } = rule as { multiplicity?: Multiplicity };
+	if (multiplicity === 'optional' || multiplicity === 'array' || isSeamChoice(rule)) return [];
+	if (rule.type === SEQ) return rule.members.flatMap((member) => armSeats(member as RenderRule, ctx));
+	const slot = slotWrittenAt(rule, ctx);
+	if (rule.type !== CHOICE) return slot === undefined ? [] : [slot];
+	const arms = rule.members.map((member) => armSeats(member as RenderRule, ctx));
+	if (arms.some((arm) => arm.every(isRequired))) return [];
+	return slot === undefined ? arms[0]! : [slot];
+}
+
+interface MinimalSlotsCtx {
+	readonly nodeMap: NodeMap;
+}
+
+function minimalArm(node: Pick<AbstractAssembledCompound, 'kind' | 'slots'>, ctx: MinimalSlotsCtx, holding?: string) {
+	const held = ctx.nodeMap.nodes.get(node.kind);
+	const exclusive = held === undefined ? undefined : exclusiveArmsOfNode(held);
+	if (exclusive === undefined) return undefined;
+	const required = new Set(node.slots.filter(isRequired).map((slot) => slot.propertyName));
+	const arms = holding === undefined ? exclusive.arms : exclusive.arms.filter((arm) => arm.keys.includes(holding));
+	const arm = arms.find((candidate) => candidate.needed.every((key) => key === holding || required.has(key))) ?? arms[0];
+	return arm === undefined ? undefined : { keys: exclusive.keys, arm };
+}
+
+function minimalSlots(node: Pick<AbstractAssembledCompound, 'kind' | 'slots'>, ctx: MinimalSlotsCtx): ReadonlySet<AssembledNonterminal> {
+	const rule = ctx.nodeMap.normalizedRules?.[node.kind];
+	const inRule = rule === undefined ? [] : armSeats(rule, { owned: ctx.nodeMap.slotByRuleId.get(node.kind) });
+	const chosen = minimalArm(node, ctx);
+	const outsideArms = inRule.filter((slot) => chosen?.keys.includes(slot.propertyName) !== true);
+	const inArm = node.slots.filter((slot) => chosen?.arm.needed.includes(slot.propertyName) === true);
+	return new Set([...node.slots.filter(isRequired), ...outsideArms, ...inArm]);
+}
+
 function factoryCallArgs(
 	node: AuthoredCompound | AssembledAlias<AuthoredCompound>,
 	nodeMap: NodeMap,
@@ -299,10 +336,11 @@ function factoryCallArgs(
 	options?: DummyOptions
 ): { typeConfigArg: string; renderConfigArg: string; registeredOptionsArg: string | undefined } {
 	const registeredSet = new Set(registeredSlots(storageNodeOf(node)));
-	const firstArm = exclusiveArmsOf(node, storageNodeOf(node).slots)?.arms[0];
-	const inFirstArm = (f: AssembledNonterminal): boolean => firstArm === undefined || firstArm.keys.includes(f.propertyName);
-	const seated = (f: AssembledNonterminal): boolean =>
-		isRequired(f) || firstArm?.needed.includes(f.propertyName) === true || (options?.populateOptional === true && !isMultiple(f) && inFirstArm(f));
+	const shape = { kind: node.kind, slots: storageNodeOf(node).slots };
+	const minimal = minimalSlots(shape, { nodeMap });
+	const arm = minimalArm(shape, { nodeMap })?.arm;
+	const inArm = (f: AssembledNonterminal): boolean => arm === undefined || arm.keys.includes(f.propertyName);
+	const seated = (f: AssembledNonterminal): boolean => minimal.has(f) || (options?.populateOptional === true && !isListStorage(f, nodeMap) && inArm(f));
 	const inner: DummyOptions | undefined = options?.texts === undefined ? undefined : { texts: options.texts };
 	const typeConfigParts: string[] = [];
 	for (const f of storageNodeOf(node).slots) {
@@ -449,12 +487,9 @@ function childBareCallArgs(
 	}
 }
 
-function requiredFieldParts(
-	slots: readonly AssembledNonterminal[],
-	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
-): string[] {
-	return slots.filter(isRequired).flatMap((f) => fieldDummyParts(f, nodeMap, kindEntries));
+function residualParts(parent: string, sub: SubFactory, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
+	const needed = minimalArm({ kind: parent, slots: sub.residual }, { nodeMap }, sub.slot.propertyName)?.arm.needed ?? [];
+	return sub.residual.filter((f) => isRequired(f) || needed.includes(f.propertyName)).flatMap((f) => fieldDummyParts(f, nodeMap, kindEntries));
 }
 
 function fieldDummyParts(f: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], strict = false, at: DummyAt = TOP, options?: DummyOptions): string[] {
@@ -475,6 +510,7 @@ function objectFrom(parts: readonly string[]): string {
 }
 
 function subFactoryCallArgs(
+	parent: string,
 	sub: SubFactory,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
@@ -489,7 +525,7 @@ function subFactoryCallArgs(
 			const sole = sub.residual[0];
 			return sole === undefined ? '' : dummyValue(sole, nodeMap, kindEntries);
 		}
-		return objectFrom(requiredFieldParts(sub.residual, nodeMap, kindEntries));
+		return objectFrom(residualParts(parent, sub, nodeMap, kindEntries));
 	}
 
 	const { child, path } = sub.arm;
@@ -501,25 +537,25 @@ function subFactoryCallArgs(
 		const nested = subFactoriesOf(child, nodeMap, { isEmitted }).entries.find((e) => e.name === path[0]);
 		if (nested === undefined) return undefined;
 		const nextVisiting = new Set([...visiting, child.kind]);
-		childArgs = subFactoryCallArgs(nested, nodeMap, kindEntries, isEmitted, bundledKinds, nextVisiting);
+		childArgs = subFactoryCallArgs(child.kind, nested, nodeMap, kindEntries, isEmitted, bundledKinds, nextVisiting);
 	}
 	if (childArgs === undefined) return undefined;
 	if (sub.residual.length === 0) return childArgs;
 
-	const residualParts = requiredFieldParts(sub.residual, nodeMap, kindEntries);
+	const residual = residualParts(parent, sub, nodeMap, kindEntries);
 	const mergeShaped = path.length === 0 && sub.merges;
 	if (mergeShaped) {
 		const inner = objectLiteralInner(childArgs);
 		if (inner === undefined) return undefined;
-		const parts = inner.length > 0 ? [...residualParts, inner] : residualParts;
+		const parts = inner.length > 0 ? [...residual, inner] : residual;
 		return objectFrom(parts);
 	}
-	if (storageNodeOf(child).parameterless) return objectFrom(residualParts);
+	if (storageNodeOf(child).parameterless) return objectFrom(residual);
 	if (seatsConfigChild(sub, nodeMap)) {
-		return objectFrom([...residualParts, `${sub.slot.propertyName}: ${childArgs === '' ? '{}' : childArgs}`]);
+		return objectFrom([...residual, `${sub.slot.propertyName}: ${childArgs === '' ? '{}' : childArgs}`]);
 	}
 	const tuple = childArgs === '' ? '[]' : `[${childArgs}]`;
-	return objectFrom([...residualParts, `${sub.slot.propertyName}: ${tuple}`]);
+	return objectFrom([...residual, `${sub.slot.propertyName}: ${tuple}`]);
 }
 
 function subFactoryBase(node: AssembledNode, key: string, polymorphWires: PolymorphWires): string | undefined {
@@ -552,7 +588,7 @@ function emitSubFactoryTests(
 	const cases: string[] = [];
 	for (const sub of entries) {
 		buildable(cases, unbuilt, `${kind}.${sub.name}`, (into) => {
-			const args = subFactoryCallArgs(sub, nodeMap, kindEntries, isEmitted, bundledKinds, new Set(), positional);
+			const args = subFactoryCallArgs(kind, sub, nodeMap, kindEntries, isEmitted, bundledKinds, new Set(), positional);
 			if (args === undefined) return;
 			const spelling = emittedArmPath(kind, [sub.name], polymorphWires).join('.');
 			const knownFailure = expectTestFailures?.[`${kind}.${spelling}`];
@@ -867,6 +903,7 @@ function dummyValueForField(
 		return asciiJson(storageInfo.texts[0]);
 	}
 	if (storageInfo.kind === 'boolean') return 'true';
+	if (storageInfo.kind === 'count') return '1';
 	if (storageInfo.kind === 'bitflag') return '0 as never';
 	if (storageInfo.kind === 'kindEnum') {
 		const enumKind = depth === 0 ? undefined : storageInfo.enumKinds[0];
@@ -931,9 +968,10 @@ function childInput(
 		return path?.length === 1 ? `ir.${path[0]}(${item})` : `[${item}]`;
 	}
 	const populateOptional = depth === 0 && options?.populateOptional === true;
+	const minimal = minimalSlots({ kind: node.kind, slots: storage.slots }, { nodeMap });
 	const parts = storage.slots.flatMap((f) => {
-		if (isRequired(f) || (populateOptional && !isMultiple(f))) return fieldDummyParts(f, nodeMap, kindEntries, false, at, inner);
-		return isMultiple(f) ? [`${f.propertyName}: []`] : [];
+		if (minimal.has(f) || (populateOptional && !isListStorage(f, nodeMap))) return fieldDummyParts(f, nodeMap, kindEntries, false, at, inner);
+		return isListStorage(f, nodeMap) ? [`${f.propertyName}: []`] : [];
 	});
 	return `{ ${[`$type: ${type}`, ...parts].join(', ')} }`;
 }
@@ -983,6 +1021,7 @@ function dummyValue(
 	}
 	const kw = keywordPresenceKind(field, nodeMap);
 	if (kw === 'boolean') return 'true';
+	if (kw === 'count') return '1';
 	if (kw === 'bitflag') return '0 as never';
 	if (strict) {
 		const storageInfo = resolveFieldStorageInfo(field, nodeMap);

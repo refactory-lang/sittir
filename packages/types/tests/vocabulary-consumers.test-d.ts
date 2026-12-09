@@ -215,17 +215,20 @@ export function declaredModuleAsFile(m: Declaration.Module<Core>): File<Core> {
 }
 
 // A loop family: the shared for-each is a refinement of loop, needs its subject, and holds its statements.
-export function forEach(right: Identifier.Any<Targets>, statements: Statement.Loop.ForEach<Targets>['statements']): Statement.Loop.ForEach<Targets> {
-	return { $path: 'statement.loop.for_each', right, statements };
+export function forEach(iterable: Identifier.Any<Targets>, statements: Statement.Loop.ForEach<Targets>['statements']): Statement.Loop.ForEach<Targets> {
+	return { $path: 'statement.loop.for_each', iterable, statements };
 }
-export function forEachBody(right: Identifier.Any<Targets>, body: Statement.Block<Targets>): Statement.Loop.ForEach<Targets> {
+export function forEachBody(iterable: Identifier.Any<Targets>, body: Statement.Block<Targets>): Statement.Loop.ForEach<Targets> {
 	// @ts-expect-error a loop holds its statements, not a block
-	return { $path: 'statement.loop.for_each', right, body };
+	return { $path: 'statement.loop.for_each', iterable, body };
 }
 
-// A switch holds its cases, each naming its value, and its default, which names none; a match case is no clause of a switch.
-export function switchCases(value: Clause.Case.Switch<Core>['value']): Statement.Switch<Core>['cases'] {
-	return [{ $path: 'clause.case.switch', value }, { $path: 'clause.case.default' }];
+// A switch holds its cases, each naming its labels, and its default is a case labelled by the default label; a match case is no clause of a switch.
+export function switchCases(labels: Clause.Case.Switch<Core>['labels']): Statement.Switch<Core>['cases'] {
+	return [
+		{ $path: 'clause.case.switch', labels },
+		{ $path: 'clause.case.switch', labels: [{ $path: 'clause.case.label.default' }] }
+	];
 }
 export function matchInSwitch(c: Clause.Case.Match<Core>): Statement.Switch<Core>['cases'] {
 	// @ts-expect-error a match case is no clause of a switch

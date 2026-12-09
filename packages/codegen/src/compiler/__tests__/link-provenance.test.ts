@@ -1,4 +1,5 @@
 import { CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
+import { deriveVariantChildren, ownedVariants } from '../model/variant-children.ts';
 import { describe, it, expect } from 'vitest';
 import type { Rule } from '../../types/rule.ts';
 import type { RawGrammar } from '../types.ts';
@@ -43,7 +44,7 @@ describe('link carries each kind\'s provenance', () => {
 		expect(linked.provenance).toEqual({ renamedFrom: { binding: 'let_item' }, splitFrom: { method: 'function' } });
 	});
 
-	it('stamps a variant its owner only when the owner\'s stamped arm is the variant\'s one reference', () => {
+	it('names a variant its owner only when the owner\'s arm is the variant\'s one reference', () => {
 		const arm = (name: string, variant: string): Rule<'evaluate'> => ({ type: SYMBOL, name, annotations: { variant, variantOf: 'pointer' } }) as Rule<'evaluate'>;
 		const rules: Record<string, Rule<'evaluate'>> = {
 			root: { type: SEQ, members: [{ type: SYMBOL, name: 'pointer' }, { type: SYMBOL, name: 'mutable' }] },
@@ -53,7 +54,7 @@ describe('link carries each kind\'s provenance', () => {
 		};
 		const linked = linkPredicted(raw(rules, { references: collectReferences(rules, { ruleCatalog: { byId: new Map(), rootsByKind: new Map(), classificationById: new Map() } }) }));
 
-		expect(linked.provenance?.variantOf).toEqual({ pointer_const: 'pointer' });
+		expect(ownedVariants(deriveVariantChildren(linked.rules as never), linked.references, (kind) => kind)).toEqual({ pointer_const: 'pointer' });
 	});
 
 	it('stamps a reference to a hidden copy with the visible kind the copy chain starts from', () => {

@@ -1,4 +1,4 @@
-import { isVisibleGroupAlias } from '../rule-metadata.ts';
+import { isVisibleGroupAlias } from '../annotations.ts';
 import { isParserHiddenName, isRecord } from '../rule-patterns.ts';
 
 export function foldedDisplays(bodies: ReadonlyMap<string, unknown>): ReadonlyMap<string, readonly string[]> {

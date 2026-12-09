@@ -86,7 +86,7 @@ describe('a classic for header declaration keeps the loop\'s `;` under either te
 		let: (e: typeof tsStrict) => e.build.forInitializerLetConstKind({ kind: ts.kinds.LetKeyword, declarators: [declarator(e)] }),
 		const: (e: typeof tsStrict) => e.build.forInitializerLetConstKind({ kind: ts.kinds.ConstKeyword, declarators: [declarator(e)] }),
 		var: (e: typeof tsStrict) => e.build.forInitializerVarKind(declarator(e)),
-		using: (e: typeof tsStrict) => e.build.forInitializerUsingKind({ kind: ts.kinds.UsingKeyword, declarators: [declarator(e)] })
+		using: (e: typeof tsStrict) => e.build.forInitializerUsingKind({ declarators: [declarator(e)] })
 	} as const;
 	const forWith = (e: typeof tsStrict, initializer: ReturnType<(typeof headers)[keyof typeof headers]>) =>
 		e.build.program({

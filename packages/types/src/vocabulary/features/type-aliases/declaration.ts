@@ -12,11 +12,9 @@ export namespace Declaration {
 				K,
 				'value',
 				| V.Clause.Bounds.Removed<G>
-				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
-				| V.Pattern.Rest<G>
-				| V.Type.Any<G>
+				| V.Type.AnyWithExpression<G>
 			>;
 		}
 	}

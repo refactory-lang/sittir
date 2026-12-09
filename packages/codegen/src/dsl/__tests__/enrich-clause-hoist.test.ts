@@ -14,7 +14,7 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { enrich, getEnrichVisibleSubsequenceSources, type EnrichAuthoredConfig } from '../enrich.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
-import { readRuleMetadata } from '../rule-metadata.ts';
+import { readAnnotations } from '../annotations.ts';
 
 // enrich's builders call the runtime-injected DSL constructors
 // (globalThis.field/symbol/alias); install the fakes for these raw enrich()
@@ -78,7 +78,7 @@ describe('enrich clause-hoist pass — basic optional(seq(STRING, FIELD))', () =
 		expect(optMember.content.name).toBe('_parent_optional1');
 		// (debt PR-P1) `SymbolRule.source` is deleted; the fact relocated into
 		// the opaque `metadata` bag as `symbolSource`.
-		expect(readRuleMetadata(optMember.content.metadata)?.symbolSource).toBe('group-lift');
+		expect(readAnnotations(optMember.content)?.symbolSource).toBe('group-lift');
 	});
 
 	it('slot-count preservation: parent top-level member count unchanged', () => {
@@ -152,7 +152,7 @@ describe('enrich clause-hoist pass — CHOICE[seq, BLANK] form', () => {
 		expect(nonBlank!.name).toBe('_parent_optional1');
 		// (debt PR-P1) `SymbolRule.source` is deleted; relocated to
 		// `metadata.symbolSource`.
-		expect(readRuleMetadata(nonBlank!.metadata)?.symbolSource).toBe('group-lift');
+		expect(readAnnotations(nonBlank!)?.symbolSource).toBe('group-lift');
 	});
 
 	it('CHOICE[seq, BLANK] as the sole parent member (no leading literal) also descends', () => {
@@ -635,7 +635,7 @@ describe('enrich clause-hoist pass — repeat over a multi-slot seq', () => {
 		const rules = runEnrich(mkGrammar({ term: repeatOf(sym('atom'), quantifier) })).grammar.rules;
 		const ref = (rules.term as { content: { type: string; name: string; metadata?: unknown } }).content;
 		expect(ref).toMatchObject({ type: 'SYMBOL', name: 'term_group' });
-		expect(readRuleMetadata(ref.metadata)?.symbolSource).toBe('group-lift');
+		expect(readAnnotations(ref)?.symbolSource).toBe('group-lift');
 		const group = rules.term_group as { type: string; members: unknown[] };
 		expect(group.type).toBe('SEQ');
 		expect(group.members).toHaveLength(2);

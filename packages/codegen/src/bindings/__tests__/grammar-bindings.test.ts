@@ -67,6 +67,7 @@ const node = (kind: string, extra: Partial<ModelNode> = {}): ModelNode => ({
 	unit: false,
 	layout: false,
 	seated: false,
+	anon: false,
 	slots: [],
 	subtypes: [],
 	defaultSubtype: null,
@@ -243,6 +244,7 @@ describe('deriveGrammarBindings', () => {
 			unit: false,
 			layout: false,
 			seated: false,
+			anon: false,
 			slots: [],
 			subtypes: [],
 			defaultSubtype: null,
@@ -283,6 +285,7 @@ describe('deriveGrammarBindings', () => {
 			unit: false,
 			layout: false,
 			seated: false,
+			anon: false,
 			slots: [],
 			subtypes: [],
 			defaultSubtype: null,
@@ -378,6 +381,30 @@ describe('deriveGrammarBindings', () => {
 			expect(report.residue.filter((r) => r.cause === 'claimed kinds not merged')).toEqual([]);
 		});
 
+		it('keeps the further kind apart when its form spells, as one fixed word, a member the first holds as a slot', () => {
+			const spelled: SlotRoute = { route: 'kind', name: 'callee', kind: 'super_kw', path: undefined, spelled: true };
+			const { bindings, report } = derive(sharing([]), new Map([['call', named('name', 'callee')], ['let_item', [...named('name'), spelled]]]));
+			expect(report.aliases).toEqual({});
+			expect(bindings.renames).toEqual({ call: 'call_expression' });
+			expect(report.residue).toContainEqual({ cause: 'kind kept apart by its shape', row: 'let_item → expression.call' });
+			expect(derive(sharing([]), new Map([['call', [...named('name'), spelled]], ['let_item', [...named('name'), spelled]]])).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+		});
+
+		it('keeps the further kind apart when it holds a slot its claim drops and the first holds no such slot', () => {
+			const slot = (propertyName: string): ModelSlot => ({ name: propertyName, propertyName, required: false, multiple: false, storage: 'verbatim', kinds: [], terminals: [] });
+			const model: SlotModel = new Map([
+				['call', node('call', { slots: [slot('name'), slot('callee')] })],
+				['let_item', node('let_item', { slots: [slot('name'), slot('type_arguments'), slot('callee')] })]
+			]);
+			const dropped = { route: 'dropped', owner: 'let_item', field: 'type_arguments', kind: null, after: null, anchor: null } as const;
+			const { bindings, report } = derive(sharing([dropped]), routed(['name', 'callee'], ['name', 'callee']), model);
+			expect(report.aliases).toEqual({});
+			expect(bindings.renames).toEqual({ call: 'call_expression' });
+			expect(report.residue).toContainEqual({ cause: 'kind kept apart by its shape', row: 'let_item → expression.call' });
+			const bothDrop: SlotModel = new Map([...model, ['call', node('call', { slots: [slot('name'), slot('type_arguments'), slot('callee')] })]]);
+			expect(derive(sharing([dropped, { ...dropped, owner: 'call' }]), routed(['name', 'callee'], ['name', 'callee']), bothDrop).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+		});
+
 		it('keeps a terminal and a nonterminal apart even when both supply no portable slots', () => {
 			const facts = {
 				...FACTS,
@@ -468,7 +495,7 @@ describe('deriveGrammarBindings', () => {
 			block_x: {
 				type: 'FIELD',
 				name: 'statements',
-				metadata: { fieldSource: 'enriched' },
+				annotations: { fieldSource: 'enriched' },
 				content: { type: 'REPEAT', content: { type: 'CHOICE', members: [symbol('fn_x'), symbol('deco_x')] } }
 			},
 			deco_x: { type: 'SEQ', members: [symbol('identifier'), { type: 'FIELD', name: 'definition', content: symbol('fn_x') }] },
@@ -522,7 +549,7 @@ describe('deriveGrammarBindings', () => {
 		const shown = { type: 'ALIAS', named: true, value: 'arg_z', content: symbol('_arg_z') };
 		const rules = {
 			...base.rules,
-			call_z: { type: 'SEQ', members: [{ type: 'STRING', value: '(' }, { type: 'SYMBOL', name: 'call_z_elements', metadata: { symbolSource: 'group-lift' } }, { type: 'STRING', value: ')' }] },
+			call_z: { type: 'SEQ', members: [{ type: 'STRING', value: '(' }, { type: 'SYMBOL', name: 'call_z_elements', annotations: { symbolSource: 'group-lift' } }, { type: 'STRING', value: ')' }] },
 			call_z_elements: { type: 'REPEAT', content: shown },
 			list_z: { type: 'SEQ', members: [{ type: 'STRING', value: '[' }, { type: 'REPEAT', content: shown }, { type: 'STRING', value: ']' }] },
 			_arg_z: { type: 'SEQ', members: [{ type: 'STRING', value: '#' }, symbol('identifier')] }
@@ -537,7 +564,7 @@ describe('deriveGrammarBindings', () => {
 		const rules = {
 			...base.rules,
 			class_w: { type: 'SEQ', members: [{ type: 'STRING', value: 'class' }, { type: 'FIELD', name: 'body', content: symbol('block_w') }] },
-			block_w: { type: 'FIELD', name: 'statements', metadata: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: symbol('_stmt_w') } },
+			block_w: { type: 'FIELD', name: 'statements', annotations: { fieldSource: 'enriched' }, content: { type: 'REPEAT', content: symbol('_stmt_w') } },
 			_stmt_w: { type: 'CHOICE', members: [{ type: 'ALIAS', named: true, value: 'simple_w', content: symbol('_simple_w') }, symbol('identifier')] },
 			_simple_w: { type: 'SEQ', members: [{ type: 'FIELD', name: 'items', content: { type: 'REPEAT', content: symbol('assign_w') } }, { type: 'STRING', value: ';' }] },
 			assign_w: { type: 'SEQ', members: [symbol('identifier'), { type: 'STRING', value: '=' }, symbol('identifier')] }
@@ -971,7 +998,7 @@ describe('the printed layer', () => {
 		);
 		const raw = await evaluate(layerPath({ dir: pkg }, 'top'), NO_FILE_TYPES);
 		const [, enriched, shown] = (raw.rules.cls as unknown as { readonly members: readonly { readonly content?: unknown }[] }).members;
-		expect(enriched).toMatchObject({ type: 'FIELD', metadata: { fieldSource: 'enriched' } });
+		expect(enriched).toMatchObject({ type: 'FIELD', annotations: { fieldSource: 'enriched' } });
 		expect(enriched!.content).toMatchObject({ type: 'CHOICE', members: [{ type: 'ALIAS', value: 'method_declaration' }, { type: 'ALIAS', value: 'constructor_declaration' }] });
 		expect(shown).toMatchObject({ type: 'ALIAS', value: 'method_declaration', content: { type: 'SYMBOL', name: 'meth' } });
 		expect(raw.bindingEffects).toContainEqual({ kind: 'alias', from: 'meth', to: 'method_declaration', scope: 'cls' });
@@ -1052,6 +1079,7 @@ describe('a child that shares a union slot', () => {
 					unit: false,
 					layout: false,
 					seated: false,
+					anon: false,
 					slots: [{ name: "content", propertyName: "content", required: true, multiple: false, storage: "verbatim", kinds, terminals: [] }],
 					subtypes: [],
 					defaultSubtype: null,
@@ -1133,6 +1161,7 @@ describe('a claim on a supertype owner', () => {
 		unit: false,
 		layout: false,
 		seated: false,
+		anon: false,
 		slots: [],
 		subtypes: [],
 		defaultSubtype: null,

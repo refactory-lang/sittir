@@ -3,7 +3,7 @@
 use syn::ext::IdentExt;
 use syn::parse::ParseStream;
 use syn::punctuated::Punctuated;
-use syn::{Attribute, Ident, LitInt, LitStr, Meta, Path, Token};
+use syn::{Attribute, Expr, Ident, LitInt, LitStr, Meta, Path, Token};
 
 /// `#[node(…)]` on a struct, an enum or a variant.
 #[derive(Default)]
@@ -15,7 +15,6 @@ pub struct KindAttrs {
     pub blank: bool,
     pub min_depth: Option<u32>,
     pub layout: Vec<TokenGroup>,
-    pub folded: Vec<Path>,
     /// On a struct: the display ids its kind is also shown as, which its
     /// `$type` field holds when the node shows one of them.
     pub displays: Vec<Path>,
@@ -76,7 +75,8 @@ pub struct KindAttrs {
     pub seat_through: Option<Ident>,
     /// On a choice: the function that stamps a node's kind from its grammar
     /// and display ids, which picks the variant; absent, the choice stamps
-    /// with its own displays and no relaxed keywords.
+    /// with its own displays and no relaxed keywords. On a struct: the same
+    /// function, and the struct admits only a node that stamps as its kind.
     pub stamp: Option<Path>,
     /// On a delimiter token: its derived facet's field, which its record's
     /// view reads from the overlay where prepare filled it.
@@ -90,26 +90,39 @@ pub struct KindAttrs {
 }
 
 /// One part of `edges = ([…], […])`: `token(KIND)`, `slot(name)`, or
-/// `guarded(name, KIND)`.
+/// `guarded(name, KIND)`. A slot or guarded part under an arm the render
+/// body picks by the slot's kind ends in the kinds that pick it:
+/// `slot(name, KINDS)`, `guarded(name, KIND, KINDS)`.
 pub enum EdgePartAttr {
     Token(Path),
-    Slot(Ident),
-    Guarded(Ident, Path),
+    Slot(Ident, Option<Expr>),
+    Guarded(Ident, Path, Option<Expr>),
 }
 
 fn edge_part(input: ParseStream) -> syn::Result<EdgePartAttr> {
     let name = input.call(Ident::parse_any)?;
     let content;
     syn::parenthesized!(content in input);
+    let kinds = |content: ParseStream| -> syn::Result<Option<Expr>> {
+        if content.is_empty() {
+            return Ok(None);
+        }
+        content.parse::<Token![,]>()?;
+        Ok(Some(content.parse()?))
+    };
     match name.to_string().as_str() {
         "token" => Ok(EdgePartAttr::Token(content.parse()?)),
-        "slot" => Ok(EdgePartAttr::Slot(content.call(Ident::parse_any)?)),
+        "slot" => {
+            let slot = content.call(Ident::parse_any)?;
+            Ok(EdgePartAttr::Slot(slot, kinds(&content)?))
+        }
         "guarded" => {
             let slot = content.call(Ident::parse_any)?;
             content.parse::<Token![,]>()?;
-            Ok(EdgePartAttr::Guarded(slot, content.parse()?))
+            let token = content.parse()?;
+            Ok(EdgePartAttr::Guarded(slot, token, kinds(&content)?))
         }
-        _ => Err(syn::Error::new_spanned(name, "an edge part is `token(KIND)`, `slot(name)` or `guarded(name, KIND)`")),
+        _ => Err(syn::Error::new_spanned(name, "an edge part is `token(KIND)`, `slot(name[, KINDS])` or `guarded(name, KIND[, KINDS])`")),
     }
 }
 
@@ -136,18 +149,34 @@ fn slot_names(input: ParseStream) -> syn::Result<Vec<Ident>> {
 }
 
 /// A slot's record cell, as codegen stamps it on `#[slot(…)]`: `word` and
-/// `width` (and `run`, a list's words an item), or `word` and `bit` for a
-/// presence. All absent on a slot with no stamp.
+/// `width` (and `run`, a list's words an item), or, for a presence, `word`
+/// and `bit` (a boolean slot) or `word` and `count` (a count slot, the whole
+/// word, with `least` the smallest count it takes). All absent on a slot with
+/// no stamp.
 #[derive(Default)]
 pub struct CellStamp {
     pub word: Option<u32>,
     pub width: Option<u32>,
     pub run: Option<u32>,
     pub bit: Option<u32>,
+    pub count: bool,
+    /// A count slot's smallest count: 1 for a keyword the grammar repeats at
+    /// least once, else 0.
+    pub least: u32,
     /// The forms the cell holds in a parsed record (`record::form`).
     pub forms: Option<u8>,
     /// The cell's one word in a built record.
     pub built: Option<u32>,
+}
+
+impl CellStamp {
+    /// Whether the slot is a presence slot, whose keyword its holder's record
+    /// keeps with no cell of its own: a boolean slot's bit or a count slot's
+    /// word. A bitflag slot is not one.
+    #[must_use]
+    pub fn is_presence(&self) -> bool {
+        self.bit.is_some() || self.count
+    }
 }
 
 /// `#[slot]` or `#[slot(…)]` on a field.
@@ -192,8 +221,9 @@ pub struct VariantKinds {
     pub kinds: Vec<Path>,
     /// Kinds this variant matches by display id alone, written `display(PATH)`.
     pub shown: Vec<Path>,
-    /// Raw symbols the grammar folds into a claimed kind, written
-    /// `folded(PATH)`; matched by grammar id after every exact claim.
+    /// On an enum kind's member: raw symbols the parser shows as its token,
+    /// written `folded(PATH)`; matched by grammar id. A choice reads such a
+    /// token by its stamp and takes no `folded`.
     pub folded: Vec<Path>,
     pub display: bool,
     /// Ids the codec also decodes as this variant, written `decodes(PATH, …)`;
@@ -293,7 +323,6 @@ pub fn kind_attrs(attrs: &[Attribute]) -> syn::Result<KindAttrs> {
                 "blank" => out.blank = true,
                 "min_depth" => out.min_depth = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
                 "layout" => out.layout = token_groups(meta.value()?)?,
-                "folded" => out.folded = paths(meta.value()?)?,
                 "displays" => out.displays = paths(meta.value()?)?,
                 "shown_as" => out.shown_as = paths(meta.value()?)?,
                 "content_list" => out.content_list = true,
@@ -346,6 +375,8 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
             "width" => out.cell.width = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "run" => out.cell.run = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "bit" => out.cell.bit = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
+            "count" => out.cell.count = true,
+            "least" => out.cell.least = meta.value()?.parse::<LitInt>()?.base10_parse()?,
             "forms" => out.cell.forms = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "built" => out.cell.built = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "seated" => out.seated = true,
@@ -356,6 +387,9 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
         }
         Ok(())
     })?;
+    if out.cell.least > 0 && !out.cell.count {
+        return Err(syn::Error::new_spanned(attr, "`least` bounds a count slot, so it goes with `count`"));
+    }
     Ok(Some(out))
 }
 

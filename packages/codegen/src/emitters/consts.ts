@@ -3,14 +3,13 @@ import type { NodeMap } from '../compiler/types.ts';
 import { storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 
 import { collectInteriors } from './interior.ts';
-import { innerKinds } from '../compiler/model/trivia.ts';
+import { innerKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { kindTypeName, pascalCase } from '../compiler/model/casing.ts';
 import { keywordPresenceKind, keywordPresenceValues, keywordPresenceIsNonEmptyRepeat } from '../compiler/model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 
-export interface EmitConstsConfig {
+export interface EmitConstsConfig extends InnerSideCtx {
 	grammar: string;
-	nodeMap: NodeMap;
 }
 
 export function emitConsts(config: EmitConstsConfig): string {
@@ -18,14 +17,14 @@ export function emitConsts(config: EmitConstsConfig): string {
 	const lines: string[] = [GENERATED_HEADER, ''];
 
 	emitTokenInteriors(lines, nodeMap);
-	emitInnerKinds(lines, nodeMap);
+	emitInnerKinds(lines, config);
 	emitBitflagConstEnums(lines, nodeMap);
 
 	return lines.join('\n');
 }
 
-function emitInnerKinds(lines: string[], nodeMap: NodeMap): void {
-	const kinds = [...innerKinds(nodeMap)].sort(compareOrdinal);
+function emitInnerKinds(lines: string[], ctx: InnerSideCtx): void {
+	const kinds = [...innerKinds(ctx)].sort(compareOrdinal);
 	lines.push('/** The kinds whose template renders an inner side, where an empty node of the kind holds its trivia. */');
 	lines.push(`export const INNER_SITES: ReadonlySet<string> = new Set<string>(${asciiJson(kinds)});`);
 	lines.push('');

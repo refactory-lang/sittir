@@ -24,6 +24,7 @@ import type { ParserLanguage } from '../engine-loader.ts';
 import type { ParserRecord } from '../transpile/compile-parser.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import {
+	collectFixedLiteral,
 	isParserHiddenName,
 	terminalContentOf,
 	type RuleListEntry,
@@ -94,6 +95,7 @@ function literalRuleValue(rule: unknown): string | undefined {
 	if (rule === null || typeof rule !== 'object') return undefined;
 	const record = rule as Record<string, unknown>;
 	if (record.type === 'STRING' && typeof record.value === 'string') return record.value;
+	if (record.type === 'PATTERN' && typeof record.value === 'string' && record.flags === undefined) return collectFixedLiteral({ type: PATTERN, value: record.value });
 	if (record.type === 'ALIAS' && record.named === false && typeof record.value === 'string') return record.value;
 	return undefined;
 }
@@ -382,7 +384,7 @@ interface GrammarJsonRule {
 	readonly named?: boolean;
 	readonly content?: GrammarJsonRule;
 	readonly members?: readonly GrammarJsonRule[];
-	readonly metadata?: { readonly symbolSource?: string };
+	readonly annotations?: { readonly symbolSource?: string };
 }
 
 export function collectLexicalRanks(grammarJson: unknown): ReadonlyMap<string, number> {
@@ -404,7 +406,7 @@ export function collectLexicalRanks(grammarJson: unknown): ReadonlyMap<string, n
 			if (
 				node.type === 'SYMBOL' &&
 				typeof node.name === 'string' &&
-				node.metadata?.symbolSource === 'group-lift' &&
+				node.annotations?.symbolSource === 'group-lift' &&
 				!mintSources.has(node.name)
 			) {
 				mintSources.set(node.name, { owner, arm: ++arm });
@@ -506,6 +508,7 @@ export interface GeneratedKindEntry {
 	readonly supertype?: boolean;
 	readonly terminal?: boolean;
 	readonly visibleExternal?: boolean;
+	readonly copy?: boolean;
 	readonly lexicalRank?: number;
 }
 
@@ -520,6 +523,18 @@ export function stampVisibleExternals(
 		const row = stamped.get(name);
 		if (row?.parser === undefined || row.parser.visibleExternal === true) continue;
 		stamped.set(name, { ...row, parser: { ...row.parser, visibleExternal: true } });
+	}
+	return { ...tables, kindIds: stamped };
+}
+
+export function stampCopies(tables: GeneratedIdTables, grammar: { readonly splitFrom?: Readonly<Record<string, string>> }): GeneratedIdTables {
+	const copies = new Set(Object.keys(grammar.splitFrom ?? {}));
+	if (copies.size === 0) return tables;
+	const stamped = new Map(toEntries(tables.kindIds));
+	for (const [name, row] of stamped) {
+		if (row.parser === undefined) continue;
+		const named = row.parser.aux ? name.replace(/_repeat\d+$/, '') : name;
+		if (copies.has(named)) stamped.set(name, { ...row, parser: { ...row.parser, copy: true } });
 	}
 	return { ...tables, kindIds: stamped };
 }
@@ -574,6 +589,7 @@ export function collectGeneratedKindEntries(tables: Omit<GeneratedIdTables, 'par
 			supertype: entry.parser?.supertype || undefined,
 			terminal: entry.parser?.terminal || undefined,
 			visibleExternal: entry.parser?.visibleExternal || undefined,
+			copy: entry.parser?.copy || undefined,
 			lexicalRank: entry.parser?.lexicalRank
 		}));
 }

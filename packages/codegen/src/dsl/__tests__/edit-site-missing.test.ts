@@ -91,7 +91,10 @@ describe('a field or an annotation on the blank arm of an optional is edit-site-
 
 	it('reports a variant naming the blank in a layer, and keeps the variant on the content', async () => {
 		const raw = await runOptional("edits: { opt: [{ '0': variant('present') }, { '-1': variant('absent') }] }");
-		expect(raw.layerDiagnostics).toEqual([expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '-1' }), message: expect.stringMatching(/variant\('absent'\) names a BLANK/) })]);
+		expect(raw.layerDiagnostics).toEqual([
+			expect.objectContaining({ code: 'variant-names-no-kind', message: expect.stringMatching(/variant\('present'\) at '0'/) }),
+			expect.objectContaining({ code: 'edit-site-missing', details: expect.objectContaining({ path: '-1' }), message: expect.stringMatching(/variant\('absent'\) names a BLANK/) })
+		]);
 		expect(raw.rules.opt).toEqual(expect.objectContaining({ type: 'OPTIONAL', content: expect.objectContaining({ annotations: expect.objectContaining({ variant: 'present' }) }) }));
 	}, 60_000);
 

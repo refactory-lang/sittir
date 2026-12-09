@@ -1,0 +1,23 @@
+{
+ "expect": "accept",
+ "totals": {
+  "keywords": 22,
+  "entries": 168,
+  "sites": 1889,
+  "swaps": 41558,
+  "oracleValid": 41557,
+  "oracleAsIdentifier": 41277
+ },
+ "candidates": {
+  "parser": {
+   "corpusErrors": [
+    "literals.txt :: Literals",
+    "statements.txt :: Switch statements"
+   ],
+   "sameShapeEntries": 39,
+   "swapsPassing": 39049,
+   "swapsFailing": 0,
+   "sites": {}
+  }
+ }
+}

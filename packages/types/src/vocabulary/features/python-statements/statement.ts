@@ -15,18 +15,12 @@ export namespace Statement {
 			| V.Pattern.Any<G>
 		>;
 	}
-	export interface If<G extends GrammarMap, K extends Under<'statement.if'> = 'statement.if'> {
-		readonly alternatives?: Slot<G, K, 'alternatives', V.Clause.Any<G>>[];
-		// p only
-	}
 	export namespace Loop {
 		export interface ForEach<G extends GrammarMap, K extends Under<'statement.loop.for_each'> = 'statement.loop.for_each'> {
-			readonly alternative?: Slot<G, K, 'alternative', V.Clause.Else<G>>;
-			// p only
+			readonly alternative?: Slot<G, K, 'alternative', V.Statement.Any<G>>[];
 		}
 		export interface While<G extends GrammarMap, K extends Under<'statement.loop.while'> = 'statement.loop.while'> {
-			readonly alternative?: Slot<G, K, 'alternative', V.Clause.Else<G>>;
-			// p only
+			readonly alternative?: Slot<G, K, 'alternative', V.Statement.Any<G>>[];
 		}
 	}
 }

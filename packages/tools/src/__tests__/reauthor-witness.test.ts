@@ -31,7 +31,8 @@ for (const grammar of await invoke('grammars', 'allGrammars')) {
 const SENTINELS: Readonly<Record<string, readonly [string, string]>> = {
 	typescript: ['let sittirBefore = 0;\n', 'let sittirAfter = 0;\n'],
 	python: ['sittir_before = 0\n', 'sittir_after = 0\n'],
-	rust: ['fn sittir_before() {}\n', 'fn sittir_after() {}\n']
+	rust: ['fn sittir_before() {}\n', 'fn sittir_after() {}\n'],
+	java: ['class SittirBefore {}\n', 'class SittirAfter {}\n']
 };
 
 function nodesOf(root: TSNode): TSNode[] {
@@ -39,7 +40,7 @@ function nodesOf(root: TSNode): TSNode[] {
 	const pending = [root];
 	for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
 		nodes.push(node);
-		for (const child of node.children) if (child !== null) pending.push(child);
+		pending.push(...node.children.filter((child): child is TSNode => child !== null).reverse());
 	}
 	return nodes;
 }
@@ -59,15 +60,39 @@ function subtypesOf({ language }: ParserLanguage, supertype: string): ReadonlySe
 	return found;
 }
 
-async function upstreamParse(grammar: string, text: string, symbols: readonly string[]): Promise<{ kinds: Set<string>; hasError: boolean; holds: (kind: string) => boolean }> {
+async function upstreamLanguage(grammar: string): Promise<ParserLanguage> {
 	const wasm = upstreamWasmPath(grammar);
 	if (wasm === undefined) throw new Error(`no upstream parser for ${grammar}`);
-	const upstream = await languageAt(wasm);
+	return languageAt(wasm);
+}
+
+async function upstreamParse(grammar: string, text: string, symbols: readonly string[]): Promise<{ kinds: Set<string>; hasError: boolean; holds: (kind: string) => boolean }> {
+	const upstream = await upstreamLanguage(grammar);
 	using parser = treeParser(upstream);
 	using tree = parser.parse(text);
 	const kinds = new Set(nodesOf(tree.root).map((node) => node.type));
 	const holds = (kind: string): boolean => kinds.has(kind) || symbols.some((symbol) => kinds.has(symbol) && subtypesOf(upstream, kind).has(symbol));
 	return { kinds, hasError: tree.root.hasError, holds };
+}
+
+type Reading = { readonly hasError: boolean; readonly first?: { readonly is: 'kind' | 'read'; readonly start: number; readonly end: number } };
+
+function readingOf(language: ParserLanguage, text: string, isKind: (type: string) => boolean, read: string): Reading {
+	using parser = treeParser(language);
+	using tree = parser.parse(text);
+	const first = nodesOf(tree.root).find(({ type }) => isKind(type) || type === read);
+	return { hasError: tree.root.hasError, ...(first === undefined ? {} : { first: { is: isKind(first.type) ? 'kind' : 'read', start: first.startIndex, end: first.endIndex } }) };
+}
+
+const MISREAD_HOLDS = { hasError: false, branchHasError: false, upstream: 'read', branch: 'kind', overlap: true } as const;
+
+async function misreadFacts(grammar: string, text: string, kind: string, read: string, symbols: readonly string[]) {
+	const [upstreamParser, branchParser] = [await upstreamLanguage(grammar), await loadLanguageForGrammar(grammar)];
+	const [upstreamSubtypes, branchSubtypes] = [subtypesOf(upstreamParser, kind), subtypesOf(branchParser, kind)];
+	const upstream = readingOf(upstreamParser, text, (type) => type === kind || (symbols.includes(type) && upstreamSubtypes.has(type)), read);
+	const { hasError: branchHasError, first: branch } = readingOf(branchParser, text, (type) => type === kind || branchSubtypes.has(type), read);
+	const overlap = upstream.first !== undefined && branch !== undefined && upstream.first.start < branch.end && branch.start < upstream.first.end;
+	return { hasError: upstream.hasError, branchHasError, upstream: upstream.first?.is, branch: branch?.is, overlap };
 }
 
 async function sittirRejection(grammar: string, text: string): Promise<{ hasError: boolean; confined: boolean }> {
@@ -102,14 +127,26 @@ describe('reauthoring grammar witnesses', () => {
 		expect(cases.map(({ grammar, rule }) => `${grammar}:${rule}`)).toContain('python:tuple');
 	});
 
+	it('fails a misread witness whose text upstream already reads as the witness kind', async () => {
+		expect(await misreadFacts('rust', 'fn f() { return |x| x; }\n', 'closure_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
+	});
+
+	it('fails a misread witness the grammar\'s own parser reads with an error', async () => {
+		expect(await misreadFacts('python', 'x: tuple[int, *tuple[str, ...]]\ntype a.b = int\n', 'splat_type', 'subscript', [])).not.toEqual(MISREAD_HOLDS);
+	});
+
+	it('fails a misread witness whose two first nodes are unrelated', async () => {
+		expect(await misreadFacts('rust', 'fn f() { loop { break |x| x; } let y = -1; }\n', 'unary_expression', 'binary_expression', [])).not.toEqual(MISREAD_HOLDS);
+	});
+
 	it.each(cases)('$grammar $rule: upstream accepts or rejects $text as its cause says ($kind)', async ({ grammar, rule, text, kind, symbols, cause, read }) => {
+		if (cause === 'misreads-valid-syntax') {
+			expect(await misreadFacts(grammar, text, kind, read!, symbols)).toEqual(MISREAD_HOLDS);
+			return;
+		}
 		const { kinds, hasError, holds } = await upstreamParse(grammar, text, symbols);
 		if (cause === 'rejects-valid-syntax') {
 			expect(hasError).toBe(true);
-			return;
-		}
-		if (cause === 'misreads-valid-syntax') {
-			expect({ hasError, read: kinds.has(read!), kind: holds(kind) }).toEqual({ hasError: false, read: true, kind: false });
 			return;
 		}
 		expect(hasError).toBe(false);

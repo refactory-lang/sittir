@@ -11,7 +11,8 @@
           "name": "alternation",
           "annotations": {
             "variant": "alternation",
-            "variantOf": "pattern"
+            "variantOf": "pattern",
+            "definedBy": "enrich"
           }
         },
         {
@@ -19,7 +20,8 @@
           "name": "term",
           "annotations": {
             "variant": "term",
-            "variantOf": "pattern"
+            "variantOf": "pattern",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -68,7 +70,7 @@
           }
         ]
       },
-      "metadata": {
+      "annotations": {
         "fieldSource": "enriched"
       }
     },
@@ -77,12 +79,11 @@
       "content": {
         "type": "SYMBOL",
         "name": "term_group",
-        "metadata": {
-          "symbolSource": "group-lift"
-        },
         "annotations": {
+          "symbolSource": "group-lift",
           "variant": "group",
-          "variantOf": "term"
+          "variantOf": "term",
+          "definedBy": "enrich"
         }
       }
     },
@@ -116,12 +117,13 @@
             "name": "_lookahead_assertion",
             "annotations": {
               "variant": "lookahead_assertion",
-              "variantOf": "lookaround_assertion"
+              "variantOf": "lookaround_assertion",
+              "definedBy": "enrich"
             }
           },
           "named": true,
           "value": "lookahead_assertion",
-          "metadata": {
+          "annotations": {
             "aliasSource": "visible-group"
           }
         },
@@ -132,12 +134,13 @@
             "name": "_lookbehind_assertion",
             "annotations": {
               "variant": "lookbehind_assertion",
-              "variantOf": "lookaround_assertion"
+              "variantOf": "lookaround_assertion",
+              "definedBy": "enrich"
             }
           },
           "named": true,
           "value": "lookbehind_assertion",
-          "metadata": {
+          "annotations": {
             "aliasSource": "visible-group"
           }
         }
@@ -157,14 +160,16 @@
               "type": "STRING",
               "value": "=",
               "annotations": {
-                "variantOf": "lookaround_assertion"
+                "variantOf": "lookaround_assertion",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "!",
               "annotations": {
-                "variantOf": "lookaround_assertion"
+                "variantOf": "lookaround_assertion",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -193,14 +198,16 @@
               "type": "STRING",
               "value": "=",
               "annotations": {
-                "variantOf": "lookaround_assertion"
+                "variantOf": "lookaround_assertion",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "!",
               "annotations": {
-                "variantOf": "lookaround_assertion"
+                "variantOf": "lookaround_assertion",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -263,7 +270,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -277,7 +284,7 @@
               "name": "_class_atom"
             }
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -301,7 +308,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -325,7 +332,7 @@
             "type": "SYMBOL",
             "name": "posix_class_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -374,7 +381,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           },
@@ -411,7 +418,7 @@
                 }
               ]
             },
-            "metadata": {
+            "annotations": {
               "fieldSource": "override"
             }
           }
@@ -426,7 +433,8 @@
           "name": "class_character",
           "annotations": {
             "variant": "class_character",
-            "variantOf": "_class_atom"
+            "variantOf": "_class_atom",
+            "definedBy": "enrich"
           }
         },
         {
@@ -443,7 +451,8 @@
           "name": "character_class_escape",
           "annotations": {
             "variant": "character_class_escape",
-            "variantOf": "_class_atom"
+            "variantOf": "_class_atom",
+            "definedBy": "enrich"
           }
         },
         {
@@ -451,7 +460,8 @@
           "name": "_character_escape",
           "annotations": {
             "variant": "character_escape",
-            "variantOf": "_class_atom"
+            "variantOf": "_class_atom",
+            "definedBy": "enrich"
           }
         },
         {
@@ -459,7 +469,8 @@
           "name": "posix_character_class",
           "annotations": {
             "variant": "posix_character_class",
-            "variantOf": "_class_atom"
+            "variantOf": "_class_atom",
+            "definedBy": "enrich"
           }
         },
         {
@@ -467,7 +478,8 @@
           "name": "class_range",
           "annotations": {
             "variant": "class_range",
-            "variantOf": "_class_atom"
+            "variantOf": "_class_atom",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -490,7 +502,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -510,14 +522,16 @@
               "type": "STRING",
               "value": "(?<",
               "annotations": {
-                "variantOf": "named_capturing_group"
+                "variantOf": "named_capturing_group",
+                "definedBy": "enrich"
               }
             },
             {
               "type": "STRING",
               "value": "(?P<",
               "annotations": {
-                "variantOf": "named_capturing_group"
+                "variantOf": "named_capturing_group",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -529,7 +543,7 @@
             "type": "SYMBOL",
             "name": "group_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -544,7 +558,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -568,7 +582,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -705,12 +719,11 @@
                 {
                   "type": "SYMBOL",
                   "name": "count_quantifier_arm",
-                  "metadata": {
-                    "symbolSource": "group-lift"
-                  },
                   "annotations": {
+                    "symbolSource": "group-lift",
                     "variant": "arm",
-                    "variantOf": "count_quantifier"
+                    "variantOf": "count_quantifier",
+                    "definedBy": "enrich"
                   }
                 },
                 {
@@ -726,7 +739,8 @@
                     }
                   ],
                   "annotations": {
-                    "variantOf": "count_quantifier"
+                    "variantOf": "count_quantifier",
+                    "definedBy": "enrich"
                   }
                 }
               ]
@@ -774,7 +788,7 @@
             "type": "SYMBOL",
             "name": "group_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -798,7 +812,7 @@
             "type": "SYMBOL",
             "name": "group_name"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -819,18 +833,18 @@
           "type": "SYMBOL",
           "name": "character_class_escape_text1",
           "annotations": {
-            "variantOf": "character_class_escape"
+            "variantOf": "character_class_escape",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "SYMBOL",
           "name": "character_class_escape_arm",
-          "metadata": {
-            "symbolSource": "group-lift"
-          },
           "annotations": {
+            "symbolSource": "group-lift",
             "variant": "arm",
-            "variantOf": "character_class_escape"
+            "variantOf": "character_class_escape",
+            "definedBy": "enrich"
           }
         },
         {
@@ -838,10 +852,19 @@
           "name": "unicode_character_escape",
           "annotations": {
             "variant": "unicode_character_escape",
-            "variantOf": "character_class_escape"
+            "variantOf": "character_class_escape",
+            "definedBy": "enrich"
           }
         }
       ]
+    },
+    "character_class_escape_text1": {
+      "type": "PATTERN",
+      "value": "\\\\[dDsSwW]"
+    },
+    "character_class_escape_text2": {
+      "type": "PATTERN",
+      "value": "\\\\[pP]"
     },
     "unicode_character_escape": {
       "type": "CHOICE",
@@ -850,17 +873,27 @@
           "type": "SYMBOL",
           "name": "unicode_character_escape_text1",
           "annotations": {
-            "variantOf": "unicode_character_escape"
+            "variantOf": "unicode_character_escape",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "SYMBOL",
           "name": "unicode_character_escape_text2",
           "annotations": {
-            "variantOf": "unicode_character_escape"
+            "variantOf": "unicode_character_escape",
+            "definedBy": "enrich"
           }
         }
       ]
+    },
+    "unicode_character_escape_text1": {
+      "type": "PATTERN",
+      "value": "\\\\u[0-9a-fA-F]{4}"
+    },
+    "unicode_character_escape_text2": {
+      "type": "PATTERN",
+      "value": "\\\\u\\{[0-9a-fA-F]{1,6}\\}"
     },
     "unicode_property_value_expression": {
       "type": "SEQ",
@@ -871,7 +904,7 @@
             {
               "type": "SYMBOL",
               "name": "unicode_property_value_expression_group",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -903,7 +936,8 @@
           "name": "control_escape",
           "annotations": {
             "variant": "control_escape",
-            "variantOf": "_character_escape"
+            "variantOf": "_character_escape",
+            "definedBy": "enrich"
           }
         },
         {
@@ -911,7 +945,8 @@
           "name": "control_letter_escape",
           "annotations": {
             "variant": "control_letter_escape",
-            "variantOf": "_character_escape"
+            "variantOf": "_character_escape",
+            "definedBy": "enrich"
           }
         },
         {
@@ -919,7 +954,8 @@
           "name": "identity_escape",
           "annotations": {
             "variant": "identity_escape",
-            "variantOf": "_character_escape"
+            "variantOf": "_character_escape",
+            "definedBy": "enrich"
           }
         }
       ]
@@ -931,17 +967,27 @@
           "type": "SYMBOL",
           "name": "control_escape_text1",
           "annotations": {
-            "variantOf": "control_escape"
+            "variantOf": "control_escape",
+            "definedBy": "enrich"
           }
         },
         {
           "type": "SYMBOL",
           "name": "control_escape_text2",
           "annotations": {
-            "variantOf": "control_escape"
+            "variantOf": "control_escape",
+            "definedBy": "enrich"
           }
         }
       ]
+    },
+    "control_escape_text1": {
+      "type": "PATTERN",
+      "value": "\\\\[bfnrtv0]"
+    },
+    "control_escape_text2": {
+      "type": "PATTERN",
+      "value": "\\\\x[0-9a-fA-F]{2}"
     },
     "control_letter_escape": {
       "type": "PATTERN",
@@ -989,7 +1035,7 @@
             "type": "SYMBOL",
             "name": "pattern"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         }
@@ -1009,7 +1055,8 @@
               "name": "start_assertion",
               "annotations": {
                 "variant": "start_assertion",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1017,7 +1064,8 @@
               "name": "end_assertion",
               "annotations": {
                 "variant": "end_assertion",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1025,7 +1073,8 @@
               "name": "boundary_assertion",
               "annotations": {
                 "variant": "boundary_assertion",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1033,7 +1082,8 @@
               "name": "non_boundary_assertion",
               "annotations": {
                 "variant": "non_boundary_assertion",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1041,7 +1091,8 @@
               "name": "lookaround_assertion",
               "annotations": {
                 "variant": "lookaround_assertion",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1049,7 +1100,8 @@
               "name": "pattern_character",
               "annotations": {
                 "variant": "pattern_character",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1057,7 +1109,8 @@
               "name": "character_class",
               "annotations": {
                 "variant": "character_class",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1065,7 +1118,8 @@
               "name": "posix_character_class",
               "annotations": {
                 "variant": "posix_character_class",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1073,7 +1127,8 @@
               "name": "any_character",
               "annotations": {
                 "variant": "any_character",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1081,7 +1136,8 @@
               "name": "decimal_escape",
               "annotations": {
                 "variant": "decimal_escape",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1089,7 +1145,8 @@
               "name": "character_class_escape",
               "annotations": {
                 "variant": "character_class_escape",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1097,7 +1154,8 @@
               "name": "_character_escape",
               "annotations": {
                 "variant": "character_escape",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1105,7 +1163,8 @@
               "name": "backreference_escape",
               "annotations": {
                 "variant": "backreference_escape",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1113,7 +1172,8 @@
               "name": "named_group_backreference",
               "annotations": {
                 "variant": "named_group_backreference",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1121,7 +1181,8 @@
               "name": "anonymous_capturing_group",
               "annotations": {
                 "variant": "anonymous_capturing_group",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1129,7 +1190,8 @@
               "name": "named_capturing_group",
               "annotations": {
                 "variant": "named_capturing_group",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1137,7 +1199,8 @@
               "name": "non_capturing_group",
               "annotations": {
                 "variant": "non_capturing_group",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             },
             {
@@ -1145,7 +1208,8 @@
               "name": "inline_flags_group",
               "annotations": {
                 "variant": "inline_flags_group",
-                "variantOf": "term_group"
+                "variantOf": "term_group",
+                "definedBy": "enrich"
               }
             }
           ]
@@ -1182,7 +1246,7 @@
               }
             ]
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         }
@@ -1228,7 +1292,7 @@
             {
               "type": "SYMBOL",
               "name": "count_quantifier_group",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -1260,7 +1324,7 @@
             "type": "SYMBOL",
             "name": "unicode_property_value_expression"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "enriched"
           }
         },
@@ -1293,30 +1357,6 @@
       "annotations": {
         "hoisted": true
       }
-    },
-    "character_class_escape_text1": {
-      "type": "PATTERN",
-      "value": "\\\\[dDsSwW]"
-    },
-    "character_class_escape_text2": {
-      "type": "PATTERN",
-      "value": "\\\\[pP]"
-    },
-    "unicode_character_escape_text1": {
-      "type": "PATTERN",
-      "value": "\\\\u[0-9a-fA-F]{4}"
-    },
-    "unicode_character_escape_text2": {
-      "type": "PATTERN",
-      "value": "\\\\u\\{[0-9a-fA-F]{1,6}\\}"
-    },
-    "control_escape_text1": {
-      "type": "PATTERN",
-      "value": "\\\\[bfnrtv0]"
-    },
-    "control_escape_text2": {
-      "type": "PATTERN",
-      "value": "\\\\x[0-9a-fA-F]{2}"
     },
     "_layout": {
       "type": "CHOICE",
@@ -1377,7 +1417,7 @@
             "type": "SYMBOL",
             "name": "flags"
           },
-          "metadata": {
+          "annotations": {
             "fieldSource": "override"
           }
         },
@@ -1387,7 +1427,7 @@
             {
               "type": "SYMBOL",
               "name": "_inline_flags_group_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -1422,7 +1462,7 @@
                 "type": "SYMBOL",
                 "name": "flags"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             },
@@ -1437,13 +1477,14 @@
                 "type": "SYMBOL",
                 "name": "flags"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             }
           ],
           "annotations": {
-            "variantOf": "inline_flags_group"
+            "variantOf": "inline_flags_group",
+            "definedBy": "enrich"
           }
         },
         {
@@ -1452,7 +1493,7 @@
             {
               "type": "SYMBOL",
               "name": "_inline_flags_group_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },
@@ -1491,13 +1532,14 @@
                 "type": "SYMBOL",
                 "name": "flags"
               },
-              "metadata": {
+              "annotations": {
                 "fieldSource": "override"
               }
             }
           ],
           "annotations": {
-            "variantOf": "inline_flags_group"
+            "variantOf": "inline_flags_group",
+            "definedBy": "enrich"
           }
         },
         {
@@ -1506,7 +1548,7 @@
             {
               "type": "SYMBOL",
               "name": "_inline_flags_group_optional1",
-              "metadata": {
+              "annotations": {
                 "symbolSource": "group-lift"
               }
             },

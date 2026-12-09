@@ -1,9 +1,11 @@
 import { buildNodeMap } from '../../../__tests__/helpers/synth-node-map.ts';
+import { makeAnnotations } from '../../../dsl/annotations.ts';
 import type { NodeMapWithIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
 import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '../../../types/rule-types.ts'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import type { Rule } from '../../../types/rule.ts';
 import { EmitHaltedError } from '../../../types/diagnostics.ts';
+import { AssembledSupertype, storageNodeOf } from '../node-map.ts';
 import {
 	armConfigKeys,
 	elementsSeatOf,
@@ -20,7 +22,7 @@ function nodeArmOf(entries: readonly SubFactory[], name: string): NodeArm {
 	return entry.arm;
 }
 
-const label = (variantOf: string, variant: string) => ({ annotations: { variant, variantOf } });
+const label = (variantOf: string, variant: string) => ({ annotations: makeAnnotations({ variant, variantOf }) });
 
 function commentNodeMap(): NodeMapWithIdTables {
 	return buildNodeMap({
@@ -248,6 +250,28 @@ describe('sub-factories — subFactoriesOf', () => {
 		expect(subFactoriesOf(nodeMap.nodes.get('fielded')!, nodeMap).entries).toEqual([]);
 	});
 
+	it('a fixed word member of a hidden supertype stays a labelled member and keeps its value arm where it is inlined', () => {
+		const { nodeMap } = buildNodeMap({
+			root: { type: SEQ, members: [{ type: SYMBOL, name: 'holder' }, { type: SYMBOL, name: '_name' }] },
+			holder: { type: SEQ, members: [{ type: STRING, value: 'as' }, { type: FIELD, name: 'name', content: { type: SYMBOL, name: '_name' } }] },
+			_name: {
+				type: CHOICE,
+				members: [
+					{ type: SYMBOL, name: 'identifier', ...label('_name', 'identifier') },
+					{ type: SYMBOL, name: 'number', ...label('_name', 'number') },
+					{ type: STRING, value: 'default', annotations: makeAnnotations({ variantOf: '_name' }) }
+				]
+			},
+			identifier: { type: PATTERN, value: '[a-z]+' },
+			number: { type: PATTERN, value: '[0-9]+' }
+		});
+		const supertype = storageNodeOf(nodeMap.nodes.get('_name'));
+		if (!(supertype instanceof AssembledSupertype)) throw new Error('_name is a supertype');
+		expect(supertype.variantSubtypes?.map((ref) => ref.variant)).toEqual(['identifier', 'number', 'default']);
+		const held = subFactoriesOf(nodeMap.nodes.get('holder')!, nodeMap);
+		expect(held.entries.map((entry) => [entry.name, entry.arm.via])).toEqual([['default', 'value']]);
+	});
+
 	it("a hidden copy in an unnamed slot mounts its source's labelled members", () => {
 		const shape = (name: string): Rule<'evaluate'> => ({ type: SYMBOL, name, ...label('_shape', name) });
 		const { nodeMap } = buildNodeMap(
@@ -262,6 +286,36 @@ describe('sub-factories — subFactoriesOf', () => {
 			{ supertypes: ['_shape', '_shape_copied'], splitFrom: { _shape_copied: '_shape' } }
 		);
 		expect(subFactoriesOf(nodeMap.nodes.get('copied')!, nodeMap).entries.map((e) => e.name).sort()).toEqual(['circle', 'square']);
+	});
+
+	describe('a hidden copy in an unnamed slot mounts the labelled members it holds', () => {
+		const shape = (name: string): Rule<'evaluate'> => ({ type: SYMBOL, name, ...label('_shape', name) });
+		const copiedMap = (copied: readonly Rule<'evaluate'>[]) =>
+			buildNodeMap(
+				{
+					root: { type: SEQ, members: [{ type: SYMBOL, name: 'copied' }, { type: SYMBOL, name: '_shape' }, { type: SYMBOL, name: 'triangle' }] },
+					copied: { type: SEQ, members: [{ type: STRING, value: 'c' }, { type: SYMBOL, name: '_shape_copied' }] },
+					_shape: { type: CHOICE, members: [shape('circle'), shape('square'), shape('star')] },
+					_shape_copied: { type: CHOICE, members: [...copied] },
+					circle: { type: SEQ, members: [{ type: STRING, value: 'o' }, { type: FIELD, name: 'r', content: { type: PATTERN, value: '[0-9]+' } }] },
+					square: { type: SEQ, members: [{ type: STRING, value: '#' }, { type: FIELD, name: 'side', content: { type: PATTERN, value: '[0-9]+' } }] },
+					star: { type: SEQ, members: [{ type: STRING, value: '*' }, { type: FIELD, name: 'points', content: { type: PATTERN, value: '[0-9]+' } }] },
+					triangle: { type: SEQ, members: [{ type: STRING, value: '^' }, { type: FIELD, name: 'base', content: { type: PATTERN, value: '[0-9]+' } }] }
+				},
+				{ supertypes: ['_shape', '_shape_copied'], splitFrom: { _shape_copied: '_shape' } }
+			).nodeMap;
+		const armNames = (nodeMap: NodeMapWithIdTables['nodeMap']) =>
+			subFactoriesOf(nodeMap.nodes.get('copied')!, nodeMap)
+				.entries.map((e) => e.name)
+				.sort();
+
+		it('a member the copy drops is no arm', () => {
+			expect(armNames(copiedMap([shape('circle'), shape('square')]))).toEqual(['circle', 'square']);
+		});
+
+		it('an unlabelled member the copy adds is no arm, and the labelled members stay arms', () => {
+			expect(armNames(copiedMap([shape('circle'), shape('square'), shape('star'), { type: SYMBOL, name: 'triangle' }]))).toEqual(['circle', 'square', 'star']);
+		});
 	});
 
 	it("an inline rule's labels are arms only in the host's unnamed slot", () => {
@@ -283,8 +337,8 @@ export function twoChoiceSlotsNodeMap(): NodeMapWithIdTables {
 					content: {
 						type: CHOICE,
 						members: [
-							{ type: SYMBOL, name: 'header_lhs', annotations: { variant: 'lhs', variantOf: 'header' } },
-							{ type: SYMBOL, name: 'header_kind', annotations: { variant: 'kind', variantOf: 'header' } }
+							{ type: SYMBOL, name: 'header_lhs', annotations: makeAnnotations({ variant: 'lhs', variantOf: 'header' }) },
+							{ type: SYMBOL, name: 'header_kind', annotations: makeAnnotations({ variant: 'kind', variantOf: 'header' }) }
 						]
 					}
 				},
@@ -304,7 +358,7 @@ export function twoChoiceSlotsNodeMap(): NodeMapWithIdTables {
 		header_lhs: {
 			type: SEQ,
 			members: [{ type: FIELD, name: 'left', content: { type: PATTERN, value: '[a-z]+' } }],
-			annotations: { hoisted: true, variant: 'lhs', variantOf: 'header' }
+			annotations: makeAnnotations({ hoisted: true, variant: 'lhs', variantOf: 'header' })
 		},
 		header_kind: {
 			type: SEQ,
@@ -312,7 +366,7 @@ export function twoChoiceSlotsNodeMap(): NodeMapWithIdTables {
 				{ type: FIELD, name: 'kind', content: { type: STRING, value: 'const' } },
 				{ type: FIELD, name: 'left', content: { type: PATTERN, value: '[a-z]+' } }
 			],
-			annotations: { hoisted: true, variant: 'kind', variantOf: 'header' }
+			annotations: makeAnnotations({ hoisted: true, variant: 'kind', variantOf: 'header' })
 		}
 	};
 	return buildNodeMap(rules);
@@ -570,8 +624,8 @@ describe('a hoisted token the factories do not emit mounts as a value arm', () =
 						content: {
 							type: CHOICE,
 							members: [
-								{ type: SYMBOL, name: '_pointer_const', annotations: { variant: 'const', variantOf: 'pointer' } },
-								{ type: SYMBOL, name: 'mutable', annotations: { variant: 'mutable', variantOf: 'pointer' } }
+								{ type: SYMBOL, name: '_pointer_const', annotations: makeAnnotations({ variant: 'const', variantOf: 'pointer' }) },
+								{ type: SYMBOL, name: 'mutable', annotations: makeAnnotations({ variant: 'mutable', variantOf: 'pointer' }) }
 							]
 						}
 					},

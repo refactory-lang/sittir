@@ -27,7 +27,8 @@ import { buildFactoryMap } from './factory-map.ts';
 import { printRecordLines } from '../util/record-lines.ts';
 
 import { anchoredLeafRegexLiteral } from '../compiler/model/leaf-pattern.ts';
-import { collectKindEntries } from './kind-discriminant.ts';
+import { admitsOnlyWhitespace, lineEndingsOf } from '../compiler/model/line-endings.ts';
+import { collectKindEntries, findKindEntry } from './kind-discriminant.ts';
 import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
 import { interiorOf } from './interior.ts';
 import { declaredDelimiterDefault } from './factories.ts';
@@ -91,6 +92,7 @@ interface SerializedNodeBase {
 	unbuildable?: true;
 	unit?: true;
 	layout?: true;
+	anon?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
 	variantOf?: string;
@@ -109,6 +111,7 @@ interface SerializedCompoundNode extends SerializedNodeBase {
 	fullForm?: FullForm;
 	interiorPart?: string;
 	delimiterOf?: string;
+	spelledFields?: Readonly<Record<string, string>>;
 	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
 }
 
@@ -117,6 +120,7 @@ interface SerializedLeaf extends SerializedNodeBase {
 	pattern?: string;
 	leafPattern?: string;
 	text?: string;
+	admitsOnlyWhitespace?: true;
 }
 
 interface SerializedFixedText extends SerializedNodeBase {
@@ -231,6 +235,7 @@ export function buildNodeModel(nodeMap: NodeMap, generatedIdTables: GeneratedIdT
 		if (textLeavesThrough.length > 0) serialized.textLeavesThrough = [...textLeavesThrough];
 		const shown = shownAs.get(kind);
 		if (shown !== undefined) serialized.shownAs = shown;
+		if (findKindEntry(kindEntries, kind)?.anon === true) serialized.anon = true;
 		nodes.push(serialized);
 	}
 
@@ -320,7 +325,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				...base,
 				modelType: 'supertype',
 				subtypes: [...node.subtypeNames].sort(),
-				...(node.defaultVariantSubtype === undefined ? {} : { defaultSubtype: storageKindOfRef(node.defaultVariantSubtype.node) })
+				...(node.defaultVariantSubtype === undefined ? {} : { defaultSubtype: storageKindOfRef(node.defaultVariantSubtype!.node) })
 			};
 		case 'pattern':
 			return {
@@ -328,7 +333,8 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				modelType: 'pattern',
 				pattern: node.pattern,
 				leafPattern: anchoredLeafRegexLiteral(node.kind, node.textPattern),
-				text: node.fixedLiteralText
+				text: node.fixedLiteralText,
+				...(node.pattern !== undefined && admitsOnlyWhitespace(node.pattern, lineEndingsOf(nodeMap).whitespace) ? { admitsOnlyWhitespace: true as const } : {})
 			};
 		case 'keyword':
 		case 'punctuation':
@@ -393,6 +399,7 @@ function serializeCompoundNode(
 	};
 	if (node.fullForm !== undefined) out.fullForm = node.fullForm;
 	if (node.delimiterOf !== undefined) out.delimiterOf = node.delimiterOf;
+	if (Object.keys(node.spelledFields).length > 0) out.spelledFields = node.spelledFields;
 	const preference = delimiterPreferenceOf(node);
 	if (preference !== undefined) out.preference = { name: preference.facet.propertyName, slot: preference.facet.name, open: preference.open.name, default: preference.facet.optionDefaultArm! };
 	const parts = interiorOf(node)?.slots ?? [];

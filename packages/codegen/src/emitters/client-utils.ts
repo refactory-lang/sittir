@@ -2,9 +2,9 @@ import { regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import type { QuerySlotEntry, StructureRow } from '@sittir/types';
 import type { NodeMap } from '../compiler/types.ts';
-import { innerRegions, whitespaceTrivia, type WhitespaceTrivia } from '../compiler/model/trivia.ts';
-import { wireRoutesOf, type WireRoutes } from './shared.ts';
-import { AssembledSupertype, spelledReadOf, storageKeyOf, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { innerRegions, whitespaceTrivia, type InnerSideCtx, type WhitespaceTrivia } from '../compiler/model/trivia.ts';
+import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
+import { AssembledSupertype, spelledReadOf, storageKeyOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { grammarTypeMapName } from './engine.ts';
 import { nodeSlotNumbers } from './render-module.ts';
@@ -13,9 +13,8 @@ import { layoutTriviaKindIds, listKindIds, namedUnitKindIds, rebuildWrapperKindI
 import { compareOrdinal } from '../util/ordinal.ts';
 import { keywordPresenceStorage } from '../compiler/model/field-storage.ts';
 
-export interface EmitClientUtilsConfig {
+export interface EmitClientUtilsConfig extends InnerSideCtx {
 	grammar: string;
-	nodeMap: NodeMap;
 	triviaKinds?: string[];
 	structure?: ReadonlyMap<number, StructureRow>;
 }
@@ -37,7 +36,7 @@ export function emitClientUtils(config: EmitClientUtilsConfig): string {
 			rebuildWrapperKindIds(config.nodeMap),
 			listKindIds(config.nodeMap),
 			layoutTriviaKindIds(config.nodeMap),
-			innerRegions(config.nodeMap),
+			innerRegions(config),
 			namedUnitKindIds(config.nodeMap)
 		),
 		'',
@@ -80,7 +79,8 @@ function emitTriviaFacts(
 const RECORDER_FLAG_KEY = 'is';
 
 export function queryRoutesOf(slot: AssembledNonterminal, nodeMap: NodeMap): WireRoutes {
-	return slot.fieldName === undefined ? wireRoutesOf(slot, nodeMap) : { fields: [slot.fieldName], kinds: [] };
+	const unlabelled = slot.values.filter((value) => value.parseName === undefined);
+	return { fields: valueParseLabelsOf(slot), kinds: expandToConcreteParseKinds(valueParseKindsOf({ values: unlabelled }), nodeMap) };
 }
 
 export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly QuerySlotEntry[]> {

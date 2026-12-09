@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
-import { isNode as isAnyNode, nodeText } from './utils.ts';
+import { describeValue, isNode as isAnyNode, nodeText } from './utils.ts';
 import { sidesOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';
 
@@ -35,6 +35,24 @@ export function rejectBareText<T>(value: T, where: string, expected: string): T 
 		throw new Error(
 			`${where}: a strict factory takes a built node, not a ${typeof value}; expected ${expected}, or the default engine's builder, which takes loose input`
 		);
+	}
+	return value;
+}
+
+export function rejectOutsideNarrowing<T>(value: T, where: string, kind: number, slot: string, admitted: readonly number[], expected: string): T {
+	if (Array.isArray(value)) {
+		for (const item of value) rejectOutsideNarrowing(item, where, kind, slot, admitted, expected);
+		return value;
+	}
+	if (!isRecord(value) || value.$type !== kind) return value;
+	const read = value[slot];
+	const held: unknown = typeof read === 'function' ? (read as (this: unknown) => unknown).call(value) : read;
+	for (const child of Array.isArray(held) ? held : [held]) {
+		if (child === undefined || child === null) continue;
+		const type = isRecord(child) ? child.$type : undefined;
+		if (typeof type !== 'number' || !admitted.includes(type)) {
+			throw new Error(`${where} takes ${expected}, not one whose ${slot} is a node of kind ${String(type)}`);
+		}
 	}
 	return value;
 }
@@ -143,6 +161,14 @@ export function coerceKindEnumStorage<T = unknown>(
 
 export function strictBooleanStorage(value: unknown): boolean | string | bigint {
 	return typeof value === 'string' || typeof value === 'bigint' ? value : coerceBooleanKeywordStorage(value);
+}
+
+export function countStorage(value: unknown, least: number, slot: string): number {
+	const count = value === undefined || value === null ? 0 : value;
+	if (typeof count !== 'number' || !Number.isInteger(count) || count < least || count > 0xffff_ffff) {
+		throw new Error(`${slot}: takes a whole number of at least ${least}, not ${describeValue(value)}`);
+	}
+	return count;
 }
 
 export function coerceBooleanKeywordStorage(value: unknown): boolean {

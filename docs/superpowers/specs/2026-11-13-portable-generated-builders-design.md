@@ -187,7 +187,7 @@ if (isNode(value)) return value.$type === TSKindId.Block ? b.suiteBlock(value) :
 | path | today's `$flags` type | from its arms and facts |
 |---|---|---|
 | python `declaration.member.property.getter` | `'override'` | `'async' \| 'override'` |
-| python `declaration.member.method` | per the vocabulary | `'async' \| 'static' \| 'override' \| 'privateName'` |
+| python `declaration.member.method` | per the vocabulary | `'async' \| 'override' \| 'privateName'` |
 | typescript `declaration.member.property.getter` | per the vocabulary | `'static' \| 'override' \| 'privateName' \| 'computed'` |
 
 A keyword flag is a boolean on the strict builders (`static: …includes('static')`), not a token id.

@@ -16,7 +16,7 @@ const record = (depth: number): LayerRecord => ({
 	effects: [{ kind: 'alias', from: SENTINEL, to: `${SENTINEL}_to` }],
 	records: { options: { [SENTINEL]: {} } },
 	synthesized: [],
-	automaticVariants: { keys: new Set(), supertypeOwners: new Set() },
+	automaticVariants: { supertypeOwners: new Set() },
 	stageBases: undefined,
 	enrichedUpstream: { grammar: { name: SENTINEL, rules: {} } } as never,
 	projections: { splitFrom: { [SENTINEL]: SENTINEL }, bindingEffects: [] },

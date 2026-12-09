@@ -1,11 +1,31 @@
-import { nullaryBuilt, readableEntries, readableFlags, textBuilt, type PortableCarry } from '@sittir/common/engine';
+import { nullaryBuilt, portablePathHasFacts, readableEntries, readableFlags, textBuilt, type PortableCarry } from '@sittir/common/engine';
 import type { PortableBuildArm } from '@sittir/types';
-import { type ModelNode, type ModelSlot } from '../../../bindings/facts.ts';
+import { type ModelNode, type ModelSlot, type SlotModel } from '../../../bindings/facts.ts';
 import { derive, levelSlots, type Derivation, type Scalar } from '../../../bindings/derive.ts';
-import { capturedKinds, concreteKinds, entryRoutes, guaranteedBy, modelNode, readEntriesLookup, valueTokensOf, type ReadEntry } from '../../../bindings/routes.ts';
+import { capturedKinds, concreteKinds, entryRoutes, exceptOf, guaranteedBy, modelNode, readEntriesLookup, valueTokensOf, type ReadEntry, type SlotStep } from '../../../bindings/routes.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { findKindEntry, fixedTextKinds } from '../../kind-discriminant.ts';
 import type { PortableTypedInput } from './typed.ts';
+
+export function refinedBy(model: SlotModel, entries: readonly ReadEntry[], entry: ReadEntry): (path: readonly SlotStep[]) => readonly string[] {
+	const refinements =
+		entry.claim.within.length > 0
+			? []
+			: entries
+					.filter(
+						(other) =>
+							other.vocab !== entry.vocab &&
+							portablePathHasFacts(entry.vocab, other.vocab) &&
+							other.claim.within.length === 0 &&
+							other.children.length === 1 &&
+							other.pins.length === 0 &&
+							other.absent.length === 0 &&
+							other.present.length === 0 &&
+							other.claim.predicates.length === 0
+					)
+					.map((other) => guaranteedBy(model, other));
+	return (path) => [...new Set(refinements.flatMap((sure) => sure.present(path) ?? []))];
+}
 
 export type RawReason = Exclude<PortableCarry['reason'], 'unclaimed' | 'error'>;
 
@@ -61,6 +81,9 @@ export type ViewClass = 'text' | 'claimed' | 'refined' | 'never' | 'token' | 'va
 
 export type ValueRead = 'text' | 'true' | 'false' | 'float' | 'integer' | 'bigint';
 
+export const literalValueRead = (value: boolean | number): Exclude<ValueRead, 'text' | 'bigint'> =>
+	typeof value === 'boolean' ? (value ? 'true' : 'false') : Number.isInteger(value) ? 'integer' : 'float';
+
 export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, table, covered }: PortableTypedInput): ExactReads {
 	const typed = (kind: string): boolean => findKindEntry(kindEntries, kind) !== undefined;
 	const { model } = input;
@@ -105,7 +128,7 @@ export function exactReadsOf({ routes, input, nodeMap, kindEntries, readTest, ta
 		const id = findKindEntry(kindEntries, kind)?.id;
 		const arms = (table.paths[path]?.arms ?? []).filter((arm) => arm.kind === id);
 		const literal = arms.find((arm) => arm.literal !== undefined)?.literal;
-		if (literal !== undefined) return literal.value === undefined ? undefined : literal.value ? 'true' : 'false';
+		if (literal !== undefined) return literal.value === undefined ? undefined : literalValueRead(literal.value);
 		const scalar = arms.find((arm) => arm.scalar !== undefined)?.scalar;
 		if (scalar !== undefined) return scalar;
 		return varies(kind) ? 'text' : undefined;
@@ -226,9 +249,10 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 				if (entry.vocab !== path) continue;
 				const closes = new Set(freeTextClosedBy.get(entry) ?? []);
 				const sure = guaranteedBy(model, entry);
+				const refined = refinedBy(model, list, entry);
 				for (const route of entry.slots) {
 					if (route.name !== name || route.flag === true) continue;
-					const except = new Set(route.route === 'slot' ? (route.except ?? []) : []);
+					const except = new Set(exceptOf(route));
 					const slotKinds = route.route === 'kind' ? [route.kind] : route.route === 'slot' || route.route === 'nested' ? (route.slot?.kinds ?? []).filter((k) => !except.has(k)) : [];
 					const last = route.path?.at(-1);
 					const owner = last === undefined ? undefined : modelNode(model, last.owner);
@@ -239,7 +263,9 @@ export function exactSlotsOf(input: PortableTypedInput, reads: ExactReads = exac
 					const tested = route.path === undefined ? undefined : sure.present(route.path);
 					const narrowed = tested !== undefined && tested.length > 0;
 					const read = narrowed ? tested.filter((at) => held.has(at)) : pinned === null ? slotKinds : concreteKinds(model, pinned).filter((at) => held.has(at));
-					for (const k of read) if (!closes.has(nodeOf(k)?.kind ?? k)) kinds.add(k);
+					const taken = new Set(route.path === undefined ? [] : refined(route.path));
+					const unrefined = taken.size === 0 ? read : concreteKinds(model, read).filter((at) => !taken.has(at));
+					for (const k of unrefined) if (!closes.has(nodeOf(k)?.kind ?? k)) kinds.add(k);
 					if (!narrowed && pinned === null && route.route === 'slot') for (const text of route.slot.terminals) texts.add(text);
 				}
 			}

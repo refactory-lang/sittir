@@ -19,13 +19,16 @@ pub struct WireField<'a> {
     pub key: &'a LitStr,
     /// A slot: the field holds the node's children.
     pub slot: bool,
+    /// A count slot's smallest count (`CellStamp::least`); `None` for any
+    /// other field.
+    pub count: Option<u32>,
 }
 
 impl WireField<'_> {
     /// Whether the field holds nodes the loop reads and writes: a slot that
-    /// is neither a presence flag nor captured text.
+    /// is neither a presence slot nor captured text.
     fn holds_nodes(&self) -> bool {
-        self.slot && !is_flag(self.ty) && !crate::expand::is_text(self.ty)
+        self.slot && !is_presence(self.ty) && !crate::expand::is_text(self.ty)
     }
 }
 
@@ -74,8 +77,9 @@ pub(crate) fn is_kind_key(key: &LitStr) -> bool {
     key.value() == "$type"
 }
 
-fn is_flag(ty: &Type) -> bool {
-    crate::expand::last_segment(ty).as_deref() == Some("bool")
+/// A presence slot's type: `bool` for a boolean slot, `u32` for a count slot.
+fn is_presence(ty: &Type) -> bool {
+    matches!(crate::expand::last_segment(ty).as_deref(), Some("bool" | "u32"))
 }
 
 fn gated(items: &TokenStream) -> TokenStream {
@@ -165,10 +169,14 @@ fn field_read(owner: &str, field: &WireField<'_>) -> syn::Result<TokenStream> {
             __shown
         }));
     }
+    if let Some(least) = field.count {
+        let least = Literal::u32_unsuffixed(least);
+        return Ok(quote!(unsafe { ::sittir_core::boundary::count(env, obj, #key, #owner, #least)? }));
+    }
     let read = if is_option(field.ty) {
         quote!(optional)
-    } else if is_flag(field.ty) {
-        quote!(flag)
+    } else if is_presence(field.ty) {
+        quote!(presence)
     } else {
         quote!(required)
     };

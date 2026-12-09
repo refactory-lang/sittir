@@ -1,0 +1,4 @@
+{"keywords":22,"entries":168,"sites":1889,"swaps":41558,"oracleValid":41557,"oracleAsIdentifier":41277}
+parser: corpus entries with errors 2; failing swaps 0, holder×keyword 0
+{"keywords":77,"entries":168,"sites":1889,"swaps":145453,"oracleValid":123486,"oracleAsIdentifier":115331}
+parser: corpus entries with errors 2; swaps refused 107925, read as the keyword 7858, still read as identifier 0, holder×keyword 0

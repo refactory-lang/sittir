@@ -16,13 +16,11 @@ describe('peelWrapper', () => {
 	it('unions wrapper and content facts', () => {
 		const out = peelWrapper(
 			prec(seq({ annotations: { variant: 'a' } }), {
-				annotations: { hoisted: true },
-				metadata: { symbolSource: 'group-lift' }
+				annotations: { hoisted: true, symbolSource: 'group-lift' }
 			})
 		);
 		expect(out).toMatchObject({
-			annotations: { hoisted: true, variant: 'a' },
-			metadata: { symbolSource: 'group-lift' }
+			annotations: { hoisted: true, variant: 'a', symbolSource: 'group-lift' }
 		});
 	});
 

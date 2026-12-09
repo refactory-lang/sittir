@@ -196,8 +196,8 @@ export function rebuildSpliceGenerated() {
 						arguments: rs.build.arguments(),
 					}),
 				}).$trivia.leading(rs.build.lineComment(rs.build.lineCommentRegular(" Pre-validate every edit up-front so we fail atomically (no")), rs.build.lineComment(rs.build.lineCommentRegular(" partial application)."))), rs.build.expressionStatement(rs.build.forExpression({
-					left: rs.build.identifier("e"),
-					right: rs.build.referenceExpressionBare(rs.build.identifier("edits")),
+					target: rs.build.identifier("e"),
+					iterable: rs.build.referenceExpressionBare(rs.build.identifier("edits")),
 					body: rs.build.block({
 						statements: [rs.build.expressionStatement(rs.build.ifExpression({
 							condition: rs.build.binaryExpression({
@@ -384,8 +384,8 @@ export function rebuildSpliceGenerated() {
 						arguments: rs.build.arguments(rs.build.identifier("source")),
 					}),
 				}), rs.build.expressionStatement(rs.build.forExpression({
-					left: rs.build.identifier("e"),
-					right: rs.build.identifier("edits"),
+					target: rs.build.identifier("e"),
+					iterable: rs.build.identifier("edits"),
 					body: rs.build.block({
 						statements: [rs.build.letDeclaration({
 							name: rs.build.identifier("start"),

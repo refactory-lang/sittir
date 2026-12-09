@@ -32,6 +32,7 @@ const POINTER: Layout = { size: 8, align: 8, niche: { offset: 0, width: 8, avail
 const LEAVES: ReadonlyMap<string, Layout> = new Map([
 	['bool', { size: 1, align: 1, niche: { offset: 0, width: 1, available: 254n } }],
 	['u16', { size: 2, align: 2, niche: undefined }],
+	['u32', { size: 4, align: 4, niche: undefined }],
 	['Box', POINTER],
 	['Vec', BUFFER],
 	['NonEmptyVec', BUFFER],

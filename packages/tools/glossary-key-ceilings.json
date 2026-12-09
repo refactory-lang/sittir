@@ -1,10 +1,10 @@
 {
-	"ambiguous": 42,
+	"ambiguous": 40,
 	"no-declaration": 0,
 	"wrong-owner": 0,
 	"dot-separated": 21,
 	"placeholder": 0,
 	"out-of-scope-file": 0,
 	"file-missing": 0,
-	"undocumented": 2827
+	"undocumented": 2815
 }

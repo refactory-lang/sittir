@@ -8,17 +8,10 @@ import {
 	type AssembledNode,
 	type SeparatedListElementRule
 } from '../../compiler/model/node-map.ts';
-import type { SimplifiedRule, RenderRule } from '../../types/rule.ts';
+import type { RenderRule } from '../../types/rule.ts';
 import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { builtTypeSurfaceOf } from '../factories.ts';
 import type { KindEnumEntry } from '../kind-discriminant.ts';
-
-// A bare SYMBOL rule is structurally identical across compiler phases, but
-// `simplifiedRule`/`renderRule` are nominally branded (SimplifiedRule/RenderRule
-// each carry a distinct `__brand?: never` marker) — one single-typed constant
-// can't satisfy both, so each gets its own phase-typed declaration.
-const MEMBER_ELEMENT_SIMPLIFIED_RULE: SimplifiedRule = { type: SYMBOL, name: 'member' };
-const MEMBER_ELEMENT_RENDER_RULE: RenderRule = { type: SYMBOL, name: 'member' };
 
 function makeMemberNodeMap(rule: SeparatedListElementRule, opts: { separatorRule: RenderRule | undefined }, kindEntries: readonly GeneratedKindEntry[]) {
 	const nodes = new Map<string, AssembledNode>();
@@ -26,8 +19,8 @@ function makeMemberNodeMap(rule: SeparatedListElementRule, opts: { separatorRule
 		'member_list',
 		new AssembledList('member_list', rule, { kindEntries }, { kindEntries,
 			separatorRule: opts.separatorRule,
-			simplifiedRule: MEMBER_ELEMENT_SIMPLIFIED_RULE,
-			renderRule: MEMBER_ELEMENT_RENDER_RULE
+			simplifiedRule: rule,
+			renderRule: rule
 		})
 	);
 	nodes.set('member', new AssembledPattern('member', { type: PATTERN, value: '[a-z]+' }, { kindEntries }));
@@ -52,8 +45,10 @@ function looseRow(nodeMap: ReturnType<typeof makeMemberNodeMap>): string {
 	return surface.looseArgs;
 }
 
-const TAKES_ITS_ROW =
-	'export const coerceToMemberList: Seat<T.MemberList.LooseArgs, ReturnType<typeof F.buildMemberList>> = (...input: T.MemberList.LooseArgs)';
+const TAKES_ITS_ROW = [
+	'export function coerceToMemberList<const A extends T.MemberList.LooseArgs>(...args: RefusingInput<A, T.MemberList.LooseArgs>): ReturnType<typeof F.buildMemberList>;',
+	'export function coerceToMemberList(...input: T.MemberList.LooseArgs)'
+].join('\n');
 
 describe('from emitter — separatedList', () => {
 	it('coerceToMemberList returns a sole node of its own kind, with its options set through $with, and otherwise spreads the resolved elements after the options', () => {
@@ -65,7 +60,7 @@ describe('from emitter — separatedList', () => {
 		};
 		const emitted = emit(withIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: undefined }, kindEntries), ID_TABLES).nodeMap);
 
-		expect(emitted).toContain('export const coerceToMemberList: Seat<');
+		expect(emitted).toContain('export function coerceToMemberList<const A extends T.MemberList.LooseArgs>(');
 		expect(emitted).toContain(
 			'if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.MemberList)) return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildMemberList>;'
 		);

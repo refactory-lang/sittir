@@ -178,12 +178,12 @@ export function rebuildFormatLoose() {
 					value: "s",
 				})],
 			}), ts.build.forInStatement({
-				header: ts.build.forHeaderLetConstKind({
+				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					left: "item",
-					operator: ts.kinds.OfKeyword,
-					right: "sorted",
+					declarators: "item",
 				}),
+				operator: ts.kinds.OfKeyword,
+				iterable: "sorted",
 				body: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,
 				}, ts.build.lexicalDeclaration({
@@ -436,18 +436,18 @@ export function rebuildFormatLoose() {
 					value: ts.build.object(),
 				})],
 			}), ts.build.forInStatement({
-				header: ts.build.forHeaderLetConstKind({
+				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					left: ts.build.arrayPattern("key", "sub"),
-					operator: ts.kinds.OfKeyword,
-					right: ts.build.callExpressionCall({
-						function: ts.build.memberExpression({
-							object: "Object",
-							operator: ts.kinds.Dot,
-							property: "entries",
-						}),
-						arguments: "kinds",
+					declarators: ts.build.arrayPattern("key", "sub"),
+				}),
+				operator: ts.kinds.OfKeyword,
+				iterable: ts.build.callExpressionCall({
+					function: ts.build.memberExpression({
+						object: "Object",
+						operator: ts.kinds.Dot,
+						property: "entries",
 					}),
+					arguments: "kinds",
 				}),
 				body: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,

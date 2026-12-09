@@ -24,7 +24,7 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 **Status:**
 - Drafted 2026-12-07 by sittir-design, and amended the same day for the user's rulings on provenance, bindings, one bag and naming.
 - Phase 1 (Tasks 1–6) is done on its own PR against master, with no dependency on the rule-library branch. Task 4 was rewritten because naming stays on the model; Tasks 1–3, 5 and 6 stood. Phase 2 is built on master now, as Phase 1 was (brainstorm, 2026-12-08: the rule-library branch is days from merging); whichever of the two lands second rebases over the other.
-- Phase 2 is Tasks 7–8.
+- Phase 2 is Tasks 7–8, one PR on `feat/metadata-rule-bag`. Task 7 is done. Task 8 is carried whole in this PR, as the user chose on 2026-12-08: 8a (one bag, `annotations`) is done, and 8b's first part (`coOptional` and the render keys become fields) is done, both with byte-identical generated output. 8b is done as well: the rule bag is an opaque brand the rule passes carry unread, and assembly reads it through the arm facts. The generated moves are the `definedBy: "enrich"` labels in `grammar.json` and nine polymorph parents in `node-model.json5`; `parser.c`, factories, types and the crates are byte-identical. Task 8 is ready for review.
 - Phase 3 is Task 9: a measurement whose result goes to the user. Its code tasks are written from that ruling.
 - Phase 4 is Tasks 10–11.
 - Phase 5, the bindings compiler, is Task 12.
@@ -367,8 +367,8 @@ Built on master, not after the rule-library branch (brainstorm, 2026-12-08). The
 - Modify: `dsl/rule-metadata.ts`. `reservedWordsets`, `reservedWordsetsOf` and `withReservedWordsets` go. `GLOBAL_WORDSET` moves to `compiler/model/reserved-wordsets.ts`, and `normalizeEnumMembers` to `dsl/rule-patterns.ts`.
 - Modify: the writers and the four readers: link, flatten, collect-slots and node-map.
 
-- [ ] **Step 1: Classify the branch's new rule fields** (above), and write the result into this task.
-- [ ] **Step 2: Extend the gate, and see it fail**
+- [ ] **Step 1: Classify the branch's new rule fields** (above), and write the result into this task. Deferred: the rule-library branch has not merged, so its three fields are classified in a follow-up commit after it does.
+- [x] **Step 2: Extend the gate, and see it fail**
 
 Run: `pnpm exec vitest run packages/codegen/src/dsl/__tests__/rule-metadata-layering.test.ts`
 Expected: FAIL. It lists:
@@ -376,9 +376,9 @@ Expected: FAIL. It lists:
 - `compiler/diagnostics`, for `placementOf`. Diagnostics is a sanctioned reader and joins the allowed set.
 
 The bindings readers of the group-lift helpers (`grammar-bindings.ts`, `input.ts`) stay on the allowlist until Phase 5.
-- [ ] **Step 3: Move `reservedWordsets` to the fields.** The allowed set becomes `dsl/**`, `compiler/diagnostics/**`, `emitters/**`, the tests and the bindings allowlist.
-- [ ] **Step 4: Run the gate and the suite, then regen.** Expected: byte-identical, since the reserved wordsets aren't written to `grammar.json`.
-- [ ] **Step 5: Commit**
+- [x] **Step 3: Move `reservedWordsets` to the fields.** The allowed set becomes `dsl/**`, `compiler/diagnostics/**`, `emitters/**`, the tests and the bindings allowlist.
+- [x] **Step 4: Run the gate and the suite, then regen.** Expected: byte-identical, since the reserved wordsets aren't written to `grammar.json`.
+- [x] **Step 5: Commit**
 
 ### Task 8: One bag: `annotations`
 
@@ -429,15 +429,28 @@ rule.metadata;
 
 ### Task 9: Measure whether read and render need the seated group
 
-- [ ] **Step 1: List each hoisted group per stable grammar.** For each, give its kind, whether `.sittir/src/grammar.json` holds it as a visible rule (tree-sitter makes it a node) or a hidden one, and whether the parser issues it a kind id.
-- [ ] **Step 2: Build a scratch variant** in a throwaway worktree off the Phase 2 head. In it, normalize inlines every hidden hoisted group as tree-sitter does. Run `validate:native` and `validate history --diff` against the base run.
-- [ ] **Step 3: Report to brainstorm** for the user. The report gives:
+**Status:** done 2026-12-08. The report is `docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`: every hoisted group is a node the parser makes, and inlining the hidden ones moves nothing. The user ruled "Settled: keep hoisting", and that hoisting is informed by structure and by whether enrich inserted the rule to disambiguate a choice (spec §6).
+
+- [x] **Step 1: List each hoisted group per stable grammar.** For each, give its kind, whether `.sittir/src/grammar.json` holds it as a visible rule (tree-sitter makes it a node) or a hidden one, and whether the parser issues it a kind id.
+- [x] **Step 2: Build a scratch variant** in a throwaway worktree off the Phase 2 head. In it, normalize inlines every hidden hoisted group as tree-sitter does. Run `validate:native` and `validate history --diff` against the base run.
+- [x] **Step 3: Report to brainstorm** for the user. The report gives:
   - per grammar, the groups;
   - the read-render-parse rows that move and the first failing case of each;
   - the generated API declarations that disappear.
 
   Nothing is committed but the report under `docs/superpowers/probes/`. The phase's code tasks are written from the user's ruling on it.
 
+
+### Task 9b: Hoisting from structure and enrich's provenance, not a flag a rule pass reads
+
+**Executor:** sittir-implement, from `master` after Phase 2 merges, as one PR.
+
+**Status:** not started.
+
+- [ ] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or a cycle (a hidden rule whose reference sits in a cycle keeps a group, whoever made the cycle). The DSL layer's own readers may stay. A rule-pass or model use that is neither is named for a ruling.
+- [ ] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption. Also dump the rules link writes for each grammar before and after, and compare them — Expected: identical. The rules link writes do not change shape (the user, 2026-12-08: "I just hope that doesn't change the way the linked rule is written"). A difference stops the task for review, even where generated files come out the same.
+- [ ] **Step 2b: Cycles.** Find the cycle fact once, where link already finds it for the reference it keeps, and stamp it. Normalize keeps a group whose reference sits in a cycle, and assembly seats it, both from that stamp. Test: enrich, then link, normalize and assemble on a recursive hidden `_chain` with an optional clause referring back to it, so `__chain_optional1` seats as on master; and the same shape written by hand in the grammar, with no enrich, also seats.
+- [ ] **Step 3: The flag itself.** If no reader of `hoisted` is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs.
 ---
 
 ## Phase 4 — the overlay files

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { storedSlotRead } from '@sittir/common/utils';
 import { PACKAGES_DIR } from '../src/grammars.ts';
 import python from '../../python/src/index.ts';
 import regex from '../../regex/src/index.ts';
@@ -18,6 +19,7 @@ type Slot = {
 	storage?: string;
 	optionDefault?: number;
 	values?: readonly { kind: string; name?: string; parseKind?: string; value?: string }[];
+	chain?: { storage: readonly string[]; slots: readonly string[] };
 };
 type ModelNode = {
 	kind: string;
@@ -235,7 +237,7 @@ function probe(engine: Engine, coercers: Coercers, root: ModelNode, nodes: Model
 								const ahead = path.slice(path.indexOf(hop)).map((later) => engine.kinds[pascal(later.child.kind)]);
 								return ahead.includes((node as { $type?: unknown }).$type) ? [node] : [];
 							}
-							const holder = node[hop.slot.accessor]?.();
+							const holder = hop.slot.chain?.storage[0] === hop.child.kind ? storedSlotRead(node, hop.slot.accessor, `_${hop.slot.name}`) : node[hop.slot.accessor]?.();
 							return (Array.isArray(holder) ? holder : [holder]).filter((c): c is Built => c !== undefined && c !== null);
 						})
 					);

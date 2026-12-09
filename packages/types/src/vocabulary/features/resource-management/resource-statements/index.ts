@@ -1,4 +1,4 @@
-export type * from './clause.ts';
+export type * from './element.ts';
 export type * from './statement.ts';
 
 import type { ResourceManagement } from '../index.ts';

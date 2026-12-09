@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
 	NO_REPARSE_HOSTS,
@@ -74,7 +74,6 @@ import {
 } from '../grammar-internals.ts';
 import { resolvedModelNodes, type NodeModelEntry } from '@sittir/codegen/bindings';
 import { NODE_MODEL_FILE, PORTABLE_TABLE_FILE, REPO_ROOT, UPSTREAM_WASM, grammarPackageDir, grammarRequire, isGrammar, nodeModelPath, sittirDirOf, upstreamPackage } from '@sittir/codegen/grammars';
-import { CORPUS_ROOT, localCorpusPath, upstreamCorpusDir } from '../corpus/layout.ts';
 import type {
 	CodegenSurface,
 	ParserLanguage,
@@ -105,66 +104,12 @@ function createNamedSlotModel(name: string, key: string, arity: SlotArity): Slot
 	return { name, key, storageKey: `_${name}`, arity, metadata: opaqueFacts({ origin: 'field' satisfies SlotOrigin }) };
 }
 
-export interface CorpusEntry {
-	name: string;
-	source: string;
-}
+export { loadCorpusEntries, parseCorpus, type CorpusEntry } from '@sittir/codegen/corpus';
 
 export type TSNode = TS.Node;
 
-const CORPUS_HEADER =
-	/^(={3,})([^=\r\n][^\r\n]*)?\r?\n((?:(?:[^=\r\n]|\s+:)[^\r\n]*\r?\n)+)===+([^=\r\n][^\r\n]*)?\r?\n/gm;
-const CORPUS_DIVIDER = /^(-{3,})([^-\r\n][^\r\n]*)?\r?\n/gm;
 
-export function parseCorpus(content: string, grammar?: string): CorpusEntry[] {
-	const headers = [...content.matchAll(CORPUS_HEADER)];
-	const firstSuffix = headers[0]?.[2];
-	const tests = headers.filter((h) => h[2] === firstSuffix && h[4] === firstSuffix);
-	const entries: CorpusEntry[] = [];
-	tests.forEach((header, index) => {
-		const bodyStart = header.index + header[0].length;
-		const bodyEnd = tests[index + 1]?.index ?? content.length;
-		const body = content.slice(bodyStart, bodyEnd);
-		const divider = [...body.matchAll(CORPUS_DIVIDER)]
-			.filter((d) => d[2] === firstSuffix)
-			.reduce<RegExpExecArray | RegExpMatchArray | undefined>(
-				(best, d) => (best === undefined || d[1]!.length >= best[1]!.length ? d : best),
-				undefined
-			);
-		if (divider === undefined) return;
-		const [nameLine = '', ...markers] = header[3]!.split(/\r?\n/).filter((line) => line.length > 0);
-		const attributes = markers.map((line) => line.trim().match(/^:([a-z-]+)(?:\((.+?)\))?$/)).filter((m) => m !== null);
-		const declaredLanguage = attributes.find((m) => m[1] === 'language')?.[2];
-		if (grammar !== undefined && declaredLanguage !== undefined && declaredLanguage !== grammar) return;
-		const expected = body.slice(divider.index! + divider[0].length);
-		if (attributes.some((m) => m[1] === 'error') || /\((ERROR|MISSING)\b/.test(expected)) return;
-		let source = body.slice(0, divider.index);
-		if (source.endsWith('\n')) source = source.slice(0, -1);
-		if (source.endsWith('\r')) source = source.slice(0, -1);
-		if (source.trim().length === 0) return;
-		entries.push({ name: nameLine.trim(), source });
-	});
-	return entries;
-}
 
-export function loadCorpusEntries(grammar: string): CorpusEntry[] {
-	const upstreamDir = upstreamCorpusDir(grammar);
-	const files = existsSync(upstreamDir)
-		? readdirSync(upstreamDir)
-				.filter((f) => f.endsWith('.txt'))
-				.sort()
-				.map((f) => join(upstreamDir, f))
-		: [];
-	const local = localCorpusPath(grammar);
-	if (existsSync(local)) files.push(local);
-	const entries = files.flatMap((file) => parseCorpus(readFileSync(file, 'utf-8'), grammar));
-	if (entries.length === 0) {
-		throw new Error(
-			`corpus: grammar '${grammar}' has no corpus entries under ${join(CORPUS_ROOT, grammar)}; run \`sittir tool fetch-corpus --grammar ${grammar}\``
-		);
-	}
-	return entries;
-}
 
 export { languageAt, languageOf, treeParser };
 export type { ParsedTree, ParserLanguage, TreeParser } from '../codegen-surface.ts';
@@ -551,6 +496,7 @@ export interface LoadedNodeModel {
 	readonly delimiterTokens: ReadonlySet<string>;
 	readonly delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>>;
 	readonly flagTokens: Record<string, FlagTokens>;
+	readonly admitsOnlyWhitespace: ReadonlySet<string>;
 	/** Whether a node is a relaxed keyword or a fixed name of the word, which reads as its display kind. */
 	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
 }
@@ -639,6 +585,7 @@ interface ParsedModelNode {
 	defaultDelimiter?: string;
 	separatorCandidates?: readonly string[];
 	leafPattern?: string;
+	admitsOnlyWhitespace?: true;
 	fullForm?: ModelFullForm;
 	delimiterOf?: string;
 	preference?: { readonly name: string; readonly slot: string; readonly open: string; readonly default: string };
@@ -694,6 +641,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	delimiterTokens: new Set(),
 	delimiterFacets: {},
 	flagTokens: {},
+	admitsOnlyWhitespace: new Set(),
 	relaxes: () => false
 };
 
@@ -802,6 +750,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const delimiterTokens = new Set<string>();
 	const delimiterFacets: Record<string, Readonly<Record<string, DelimiterFacet>>> = {};
 	const flagTokens: Record<string, FlagTokens> = {};
+	const admitsOnlyWhitespace = new Set<string>();
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	for (const node of nodes) {
 		if (node.irKey !== undefined) irKeys[node.kind] = node.irKey;
@@ -812,6 +761,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		if (node.renamedFrom !== undefined) renamedFrom[node.kind] = node.renamedFrom;
 		if (node.splitFrom !== undefined) splitFrom[node.kind] = node.splitFrom;
 		if (node.leafPattern !== undefined) leafPatterns[node.kind] = regexOfLiteral(node.leafPattern);
+		if (node.admitsOnlyWhitespace === true) admitsOnlyWhitespace.add(node.kind);
 		if (node.seated === true) hoistedKinds.add(node.kind);
 		if (node.unit === true) unitKinds.add(node.kind);
 		for (const seat of node.elementSeats ?? []) seatAt(node.kind, '*', seat);
@@ -913,6 +863,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterTokens,
 		delimiterFacets,
 		flagTokens,
+		admitsOnlyWhitespace,
 		relaxes: relaxesOf({ fixedNameLiterals: model.fixedNameLiterals, nodes })
 	};
 }
@@ -1240,6 +1191,7 @@ export interface NodeToConfigOpts {
 	readonly _fieldName?: string;
 	readonly _depth?: number;
 	readonly _path?: string;
+	readonly _built?: unknown[];
 	readonly kindNameFromId?: (id: number) => string | undefined;
 	readonly surface?: IrSurface;
 }
@@ -1649,16 +1601,31 @@ function buildWithFactory(
 	const shape = opts.factoryShapes?.[kind] ?? 'config';
 	if (shape === 'constant') return entry;
 	const factory = entry as (...args: unknown[]) => unknown;
-	if (shape === 'text') {
-		const leaf = (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts));
-		if (!isLeafLiteral(leaf)) return writeSides(referenceData, leaf, opts);
-		leafSources.set(leaf, referenceData);
-		return leaf;
+	const children: unknown[] = [];
+	const tracked = { ...opts, _built: children };
+	let built: unknown;
+	try {
+		if (shape === 'text') {
+			built = (irStrictFor(kind, undefined, opts) ?? factory)(readNodeText(referenceData, opts));
+			if (isLeafLiteral(built)) leafSources.set(built, referenceData);
+			else writeSides(referenceData, built, tracked);
+		} else {
+			const config = nodeToConfig(referenceData, tracked);
+			built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
+			writePlacedLeafSides(referenceData, built, tracked);
+			writeSides(referenceData, built, tracked);
+		}
+	} catch (error) {
+		for (const node of [built, ...children]) disposeBuilt(node);
+		throw error;
 	}
-	const config = nodeToConfig(referenceData, opts);
-	const built = (irStrictFor(kind, config, opts) ?? factory)(...factoryArgs(kind, shape, config, referenceData, opts));
-	writePlacedLeafSides(referenceData, built, opts);
-	return writeSides(referenceData, built, opts);
+	if (built === null || built === undefined) for (const node of children) disposeBuilt(node);
+	else opts._built?.push(built, ...children);
+	return built;
+}
+
+export function disposeBuilt(node: unknown): void {
+	(node as Partial<Disposable> | null | undefined)?.[Symbol.dispose]?.();
 }
 
 function isTextKind(value: unknown, opts: NodeToConfigOpts): boolean {
@@ -1717,11 +1684,10 @@ function groupSides(source: ReadNodeLike, opts: NodeToConfigOpts): NodeTrivia | 
 	return carried &&(mapTriviaEntries(carried, (entries) => entries.map((entry) => resolveChild(entry, childOpts(opts)))) as NodeTrivia);
 }
 
-function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): unknown {
-	if (built === null || typeof built !== 'object') return built;
+function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts): void {
+	if (built === null || typeof built !== 'object') return;
 	const trivia = groupSides(source, opts);
 	if (trivia !== undefined) writeTrivia(built, trivia);
-	return built;
 }
 
 function directFactoryValue(

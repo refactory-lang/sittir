@@ -110,39 +110,113 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between _initializer, binary_expression_in on 'in' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _for_header, primary_expression on 'in' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "_initializer",
-          "binary_expression_in"
+          "_for_header",
+          "primary_expression"
         ]
       },
       "step": "upstream-declared",
       "sourceChains": [
         [
-          "_initializer"
+          "_for_header"
         ],
         [
-          "binary_expression_in",
-          "binary_expression"
+          "primary_expression"
         ]
       ],
       "conflict": {
         "symbolSequence": [
           "'for'",
           "'('",
-          "'var'",
-          "identifier",
-          "'='",
-          "expression"
+          "parenthesized_expression"
         ],
         "lookahead": "'in'",
         "interpretations": [
-          "binary_expression_in",
-          "_initializer"
+          "primary_expression",
+          "_for_header"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between _lhs_expression, _for_header_arm2_for_declaration on 'of' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_lhs_expression",
+          "_for_header_arm2_for_declaration"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_lhs_expression"
+        ],
+        [
+          "_for_header_arm2_for_declaration"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'('",
+          "'let'"
+        ],
+        "lookahead": "'of'",
+        "interpretations": [
+          "_lhs_expression",
+          "_for_header_arm2_for_declaration",
+          "_for_header_arm2_for_declaration"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between _lhs_expression, _for_header_arm3_for_declaration on 'of' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_lhs_expression",
+          "_for_header_arm3_for_declaration"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_lhs_expression"
+        ],
+        [
+          "_for_header_arm3_for_declaration"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'('",
+          "'using'"
+        ],
+        "lookahead": "'of'",
+        "interpretations": [
+          "_lhs_expression",
+          "_for_header_arm3_for_declaration",
+          "_for_header_arm3_for_declaration"
         ]
       }
     }
@@ -180,86 +254,6 @@
         "interpretations": [
           "_lhs_expression",
           "export_statement_equals_export"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between _lhs_expression, for_header_let_const_kind on 'of' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_lhs_expression",
-          "for_header_let_const_kind"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_lhs_expression"
-        ],
-        [
-          "for_header_let_const_kind",
-          "_for_header"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'for'",
-          "'('",
-          "'let'"
-        ],
-        "lookahead": "'of'",
-        "interpretations": [
-          "_lhs_expression",
-          "for_header_let_const_kind",
-          "for_header_let_const_kind"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between _lhs_expression, for_header_using_kind on 'of' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_lhs_expression",
-          "for_header_using_kind"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_lhs_expression"
-        ],
-        [
-          "for_header_using_kind",
-          "_for_header"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'for'",
-          "'('",
-          "'using'"
-        ],
-        "lookahead": "'of'",
-        "interpretations": [
-          "_lhs_expression",
-          "for_header_using_kind",
-          "for_header_using_kind"
         ]
       }
     }
@@ -1351,6 +1345,86 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between primary_expression, _for_header_arm2_for_declaration on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_for_header_arm2_for_declaration"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_for_header_arm2_for_declaration"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'await'",
+          "'('",
+          "'let'"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "primary_expression",
+          "_for_header_arm2_for_declaration",
+          "_for_header_arm2_for_declaration"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
+    "message": "conflict between primary_expression, _for_header_arm3_for_declaration on '[' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "primary_expression",
+          "_for_header_arm3_for_declaration"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "primary_expression"
+        ],
+        [
+          "_for_header_arm3_for_declaration"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'for'",
+          "'await'",
+          "'('",
+          "'using'"
+        ],
+        "lookahead": "'['",
+        "interpretations": [
+          "primary_expression",
+          "_for_header_arm3_for_declaration",
+          "_for_header_arm3_for_declaration"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between primary_expression, _lhs_expression, literal_type on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -1601,7 +1675,7 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, _parameter_name_set_accessor_signature on '(' resolved by AddConflict (default)",
+    "message": "conflict between primary_expression, _parameter_name_set_accessor_signature on '(' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
@@ -1611,13 +1685,14 @@
           "_parameter_name_set_accessor_signature"
         ]
       },
-      "step": "default",
+      "step": "upstream-declared",
       "sourceChains": [
         [
           "primary_expression"
         ],
         [
-          "_parameter_name_set_accessor_signature"
+          "_parameter_name_set_accessor_signature",
+          "_parameter_name"
         ]
       ],
       "conflict": {
@@ -1836,95 +1911,15 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
-    "message": "conflict between primary_expression, for_header_let_const_kind on '[' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between primary_expression, for_initializer_using_kind, _for_header_arm3_for_declaration on '[' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "primary_expression",
-          "for_header_let_const_kind"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "for_header_let_const_kind",
-          "_for_header"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'for'",
-          "'await'",
-          "'('",
-          "'let'"
-        ],
-        "lookahead": "'['",
-        "interpretations": [
-          "primary_expression",
-          "for_header_let_const_kind",
-          "for_header_let_const_kind"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between primary_expression, for_header_lhs on 'in' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "for_header_lhs"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "for_header_lhs",
-          "_for_header"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'for'",
-          "'('",
-          "parenthesized_expression"
-        ],
-        "lookahead": "'in'",
-        "interpretations": [
-          "primary_expression",
-          "for_header_lhs"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between primary_expression, for_header_using_kind, for_initializer_using_kind on '[' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "for_header_using_kind",
-          "for_initializer_using_kind"
+          "for_initializer_using_kind",
+          "_for_header_arm3_for_declaration"
         ]
       },
       "step": "default",
@@ -1933,12 +1928,11 @@
           "primary_expression"
         ],
         [
-          "for_header_using_kind",
-          "_for_header"
-        ],
-        [
           "for_initializer_using_kind",
           "_for_initializer"
+        ],
+        [
+          "_for_header_arm3_for_declaration"
         ]
       ],
       "conflict": {
@@ -1952,49 +1946,8 @@
           "primary_expression",
           "for_initializer_using_kind",
           "for_initializer_using_kind",
-          "for_header_using_kind",
-          "for_header_using_kind"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between primary_expression, for_header_using_kind on '[' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "for_header_using_kind"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "for_header_using_kind",
-          "_for_header"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'for'",
-          "'await'",
-          "'('",
-          "'using'"
-        ],
-        "lookahead": "'['",
-        "interpretations": [
-          "primary_expression",
-          "for_header_using_kind",
-          "for_header_using_kind"
+          "_for_header_arm3_for_declaration",
+          "_for_header_arm3_for_declaration"
         ]
       }
     }
@@ -2305,43 +2258,6 @@
         "interpretations": [
           "primary_expression",
           "primary_type"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "typescript",
-    "message": "conflict between primary_expression, using_declaration_arm on '[' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_expression",
-          "using_declaration_arm"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "primary_expression"
-        ],
-        [
-          "using_declaration_arm"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'await'",
-          "'using'"
-        ],
-        "lookahead": "'['",
-        "interpretations": [
-          "primary_expression",
-          "using_declaration_arm"
         ]
       }
     }
@@ -2770,6 +2686,20 @@
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "typescript",
+    "message": "upstream declares the conflict binary_expression, _initializer, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "binary_expression",
+        "_initializer"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "upstream declares the conflict primary_expression, literal_type, rest_pattern, which the reshaped grammar never reports",
     "canProceed": true,
     "details": {
@@ -2845,12 +2775,12 @@
     "severity": "error",
     "grammar": "typescript",
     "ownerKind": "public_field_definition_plain",
-    "message": "[collect-slots] kind 'public_field_definition_plain': member rule:public_field_definition_plain:root is not a leaf or a choice of leaves (choice-with-structured-arms: choice[2]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
+    "message": "[collect-slots] kind 'public_field_definition_plain': member rule:public_field_definition_plain:members.2 is not a leaf or a choice of leaves (choice-with-structured-arms: choice[2]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
     "canProceed": false,
     "details": {
       "bucket": "choice-with-structured-arms",
       "shape": "choice[2]",
-      "ruleId": "rule:public_field_definition_plain:root"
+      "ruleId": "rule:public_field_definition_plain:members.2"
     }
   },
   {
@@ -2859,12 +2789,38 @@
     "severity": "error",
     "grammar": "typescript",
     "ownerKind": "public_field_definition_plain",
-    "message": "[collect-slots] kind 'public_field_definition_plain': member rule:public_field_definition_plain:root is not a leaf or a choice of leaves (nested-arms: choice[2]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
+    "message": "[collect-slots] kind 'public_field_definition_plain': member rule:public_field_definition_plain:members.2 is not a leaf or a choice of leaves (nested-arms: choice[2]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
     "canProceed": false,
     "details": {
       "bucket": "nested-arms",
       "shape": "choice[2]",
-      "ruleId": "rule:public_field_definition_plain:root"
+      "ruleId": "rule:public_field_definition_plain:members.2"
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "typescript",
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "accessor 'declarators' holds list (variable_declaration, lexical_declaration, using_declaration, for_initializer_let_const_kind, for_initializer_var_kind, for_initializer_using_kind); single (for_declaration_var_kind, for_declaration_let_const_kind, for_declaration_using_kind); rename the choice side, or name the slot for what it holds",
+    "details": {
+      "name": "declarators",
+      "classes": {
+        "list": [
+          "variable_declaration",
+          "lexical_declaration",
+          "using_declaration",
+          "for_initializer_let_const_kind",
+          "for_initializer_var_kind",
+          "for_initializer_using_kind"
+        ],
+        "single": [
+          "for_declaration_var_kind",
+          "for_declaration_let_const_kind",
+          "for_declaration_using_kind"
+        ]
+      }
     }
   },
   {
@@ -2873,7 +2829,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "identifier.qualified.qualifier: type.import is a path the slot's type admits that arm 244's seats don't place, though another arm of identifier.qualified does"
+    "message": "identifier.qualified.qualifier: type.import is a path the slot's type admits that arm 243's seats don't place, though another arm of identifier.qualified does"
   },
   {
     "scope": "grammar",
@@ -2881,7 +2837,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2889,7 +2845,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.add is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.add is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2897,7 +2853,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.and is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.and is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2905,7 +2861,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.bitwise_and is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.bitwise_and is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2913,7 +2869,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.bitwise_or is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.bitwise_or is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2921,7 +2877,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.bitwise_xor is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.bitwise_xor is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2929,7 +2885,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.coalesce is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.coalesce is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2937,7 +2893,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.divide is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.divide is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2945,7 +2901,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.exponent is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.exponent is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2953,7 +2909,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.modulo is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.modulo is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2961,7 +2917,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.multiply is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.multiply is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2969,7 +2925,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.or is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.or is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2977,7 +2933,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.shift_left is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.shift_left is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2985,7 +2941,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.shift_right is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.shift_right is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -2993,7 +2949,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.shift_right_unsigned is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.shift_right_unsigned is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3001,7 +2957,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.assignment.compound.subtract is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.assignment.compound.subtract is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3009,7 +2965,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.await is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.await is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3017,7 +2973,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.arithmetic.add is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.arithmetic.add is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3025,7 +2981,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.arithmetic.divide is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.arithmetic.divide is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3033,7 +2989,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.arithmetic.exponent is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.arithmetic.exponent is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3041,7 +2997,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.arithmetic.modulo is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.arithmetic.modulo is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3049,7 +3005,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.arithmetic.multiply is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.arithmetic.multiply is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3057,7 +3013,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.arithmetic.subtract is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.arithmetic.subtract is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3065,7 +3021,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.bitwise.and is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.bitwise.and is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3073,7 +3029,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.bitwise.or is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.bitwise.or is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3081,7 +3037,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.bitwise.xor is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.bitwise.xor is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3089,7 +3045,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.coalesce is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.coalesce is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3097,7 +3053,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.equal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.equal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3105,7 +3061,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.greater is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.greater is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3113,7 +3069,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.greater_equal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.greater_equal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3121,7 +3077,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.less is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.less is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3129,7 +3085,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.less_equal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.less_equal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3137,7 +3093,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.loose_equal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.loose_equal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3145,7 +3101,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.loose_not_equal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.loose_not_equal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3153,7 +3109,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.comparison.not_equal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.comparison.not_equal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3161,7 +3117,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.logical.and is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.logical.and is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3169,7 +3125,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.logical.or is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.logical.or is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3177,7 +3133,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.membership.in is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.membership.in is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3185,7 +3141,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.membership.instanceof is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.membership.instanceof is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3193,7 +3149,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.shift.left is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.shift.left is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3201,7 +3157,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.shift.right is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.shift.right is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3209,7 +3165,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.binary.shift.right_unsigned is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.binary.shift.right_unsigned is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3217,7 +3173,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.call is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.call is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3225,7 +3181,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.call.construct is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.call.construct is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3233,7 +3189,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.call.construct.bare is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.call.construct.bare is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3241,7 +3197,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.call.member is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.call.member is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3249,7 +3205,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.call.template is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.call.template is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3257,7 +3213,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.cast.assertion is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.cast.assertion is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3265,7 +3221,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.cast.assertion.angle_bracket is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.cast.assertion.angle_bracket is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3273,7 +3229,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.cast.non_null is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.cast.non_null is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3281,7 +3237,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.cast.satisfies is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.cast.satisfies is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3289,7 +3245,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.class is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.class is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3297,7 +3253,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.collection.list is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.collection.list is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3305,7 +3261,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.collection.object is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.collection.object is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3313,7 +3269,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.conditional is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.conditional is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3321,7 +3277,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.function is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.function is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3329,7 +3285,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.instantiation is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.instantiation is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3337,7 +3293,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.lambda is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.lambda is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3345,7 +3301,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.member is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.member is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3353,7 +3309,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.parenthesized is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.parenthesized is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3361,7 +3317,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.subscript is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.subscript is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3369,7 +3325,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.unary.bitwise_not is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.unary.bitwise_not is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3377,7 +3333,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.unary.delete is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.unary.delete is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3385,7 +3341,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.unary.negation is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.unary.negation is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3393,7 +3349,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.unary.not is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.unary.not is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3401,7 +3357,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.unary.plus is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.unary.plus is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3409,7 +3365,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.unary.typeof is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.unary.typeof is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3417,7 +3373,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.unary.void is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.unary.void is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3425,7 +3381,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.update.decrement is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.update.decrement is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3433,7 +3389,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.update.increment is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.update.increment is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3441,7 +3397,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.yield is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.yield is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3449,7 +3405,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: expression.yield.delegate is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: expression.yield.delegate is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3457,7 +3413,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.boolean.false is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.boolean.false is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3465,7 +3421,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.boolean.true is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.boolean.true is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3473,7 +3429,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.null is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.null is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3481,7 +3437,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.null.undefined is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.null.undefined is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3489,7 +3445,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.float is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.float is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3497,7 +3453,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.float.leading_point is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.float.leading_point is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3505,7 +3461,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.float.scientific is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.float.scientific is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3513,7 +3469,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3521,7 +3477,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer.big is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer.big is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3529,7 +3485,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer.big.binary is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer.big.binary is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3537,7 +3493,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer.big.hex is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer.big.hex is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3545,7 +3501,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer.big.octal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer.big.octal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3553,7 +3509,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer.binary is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer.binary is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3561,7 +3517,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer.hex is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer.hex is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3569,7 +3525,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.number.integer.octal is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.number.integer.octal is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3577,7 +3533,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.regex is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.regex is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3585,7 +3541,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.string is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.string is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3593,7 +3549,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: literal.string.interpolated is a path the slot's type admits that arm 357's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: literal.string.interpolated is a path the slot's type admits that arm 356's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3601,7 +3557,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3609,7 +3565,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.add is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.add is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3617,7 +3573,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.and is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.and is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3625,7 +3581,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.bitwise_and is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.bitwise_and is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3633,7 +3589,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.bitwise_or is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.bitwise_or is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3641,7 +3597,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.bitwise_xor is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.bitwise_xor is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3649,7 +3605,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.coalesce is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.coalesce is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3657,7 +3613,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.divide is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.divide is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3665,7 +3621,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.exponent is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.exponent is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3673,7 +3629,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.modulo is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.modulo is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3681,7 +3637,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.multiply is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.multiply is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3689,7 +3645,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.or is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.or is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3697,7 +3653,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.shift_left is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.shift_left is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3705,7 +3661,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.shift_right is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.shift_right is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3713,7 +3669,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.shift_right_unsigned is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.shift_right_unsigned is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3721,7 +3677,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.assignment.compound.subtract is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.assignment.compound.subtract is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3729,7 +3685,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.await is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.await is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3737,7 +3693,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.arithmetic.add is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.arithmetic.add is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3745,7 +3701,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.arithmetic.divide is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.arithmetic.divide is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3753,7 +3709,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.arithmetic.exponent is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.arithmetic.exponent is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3761,7 +3717,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.arithmetic.modulo is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.arithmetic.modulo is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3769,7 +3725,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.arithmetic.multiply is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.arithmetic.multiply is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3777,7 +3733,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.arithmetic.subtract is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.arithmetic.subtract is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3785,7 +3741,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.bitwise.and is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.bitwise.and is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3793,7 +3749,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.bitwise.or is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.bitwise.or is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3801,7 +3757,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.bitwise.xor is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.bitwise.xor is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3809,7 +3765,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.coalesce is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.coalesce is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3817,7 +3773,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.equal is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.equal is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3825,7 +3781,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.greater is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.greater is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3833,7 +3789,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.greater_equal is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.greater_equal is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3841,7 +3797,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.less is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.less is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3849,7 +3805,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.less_equal is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.less_equal is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3857,7 +3813,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.loose_equal is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.loose_equal is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3865,7 +3821,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.loose_not_equal is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.loose_not_equal is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3873,7 +3829,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.comparison.not_equal is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.comparison.not_equal is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3881,7 +3837,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.logical.and is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.logical.and is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3889,7 +3845,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.logical.or is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.logical.or is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3897,7 +3853,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.membership.in is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.membership.in is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3905,7 +3861,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.membership.instanceof is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.membership.instanceof is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3913,7 +3869,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.shift.left is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.shift.left is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3921,7 +3877,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.shift.right is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.shift.right is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3929,7 +3885,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.binary.shift.right_unsigned is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.binary.shift.right_unsigned is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3937,7 +3893,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.instantiation.function: identifier.qualified is a path the slot's type admits that arm 308's seats don't place, though another arm of expression.instantiation does"
+    "message": "expression.instantiation.function: identifier.qualified is a path the slot's type admits that arm 307's seats don't place, though another arm of expression.instantiation does"
   },
   {
     "scope": "grammar",
@@ -3945,7 +3901,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.member is a path the slot's type admits that arm 423's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.member is a path the slot's type admits that arm 424's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3953,7 +3909,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.call.construct is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.call.construct is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3961,7 +3917,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.call.construct.bare is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.call.construct.bare is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3969,7 +3925,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.cast.assertion is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.cast.assertion is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3977,7 +3933,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.cast.assertion.angle_bracket is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.cast.assertion.angle_bracket is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3985,7 +3941,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.cast.satisfies is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.cast.satisfies is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -3993,7 +3949,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.conditional is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.conditional is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4001,7 +3957,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.instantiation is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.instantiation is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4009,7 +3965,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.unary.bitwise_not is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.unary.bitwise_not is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4017,7 +3973,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.unary.delete is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.unary.delete is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4025,7 +3981,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.unary.negation is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.unary.negation is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4033,7 +3989,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.unary.not is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.unary.not is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4041,7 +3997,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.unary.plus is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.unary.plus is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4049,7 +4005,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.unary.typeof is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.unary.typeof is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4057,7 +4013,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.unary.void is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.unary.void is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4065,7 +4021,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.update.decrement is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.update.decrement is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4073,7 +4029,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.update.increment is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.update.increment is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4081,7 +4037,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.yield is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.yield is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4089,7 +4045,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.yield.delegate is a path the slot's type admits that arm 425's seats don't place, though another arm of expression.call does"
+    "message": "expression.call.function: expression.yield.delegate is a path the slot's type admits that arm 426's seats don't place, though another arm of expression.call does"
   },
   {
     "scope": "grammar",
@@ -4102,34 +4058,10 @@
   {
     "scope": "grammar",
     "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
+    "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.list has no arm that fits name's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.object has no arm that fits name's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.list has no arm that fits name's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unplaced-path",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.object has no arm that fits name's seats"
+    "message": "clause.catch: name's step at catchClauseGroup is flattened, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4137,7 +4069,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.catch: name's step at catchClauseGroup is not a plain slot"
+    "message": "clause.export.specifier.typeof: arm 193 fills one slot twice"
   },
   {
     "scope": "grammar",
@@ -4145,15 +4077,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.export.specifier.typeof: arm 194 fills one slot twice"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.import.names: arm 199 builds specifiers through more than one form"
+    "message": "clause.import.names: arm 198 builds specifiers through more than one form"
   },
   {
     "scope": "grammar",
@@ -4161,7 +4085,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.specifier.name: literal.string is a path the slot's type admits that arm 416's seats don't place, though another arm of clause.import.specifier does"
+    "message": "clause.import.specifier.name: literal.string is a path the slot's type admits that arm 417's seats don't place, though another arm of clause.import.specifier does"
   },
   {
     "scope": "grammar",
@@ -4169,7 +4093,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.specifier.typeof: arm 416 fills one slot twice"
+    "message": "clause.import.specifier.typeof: arm 417 fills one slot twice"
   },
   {
     "scope": "grammar",
@@ -4177,7 +4101,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function: arm 251 builds parameters through more than one form"
+    "message": "declaration.function: arm 250 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4185,7 +4109,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.function.signature: arm 303 builds parameters through more than one form"
+    "message": "declaration.function.signature: arm 302 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4289,7 +4213,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 458 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4297,7 +4221,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 458 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4305,7 +4229,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.protected: arm 458 builds parameters through more than one form"
+    "message": "declaration.member.method.protected: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4313,7 +4237,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 458 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 464 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4321,7 +4245,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 461 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4329,7 +4253,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract: arm 464 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4337,7 +4261,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.private: arm 464 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract.private: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4345,7 +4269,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.protected: arm 464 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract.protected: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4353,7 +4277,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.public: arm 464 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.abstract.public: arm 470 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4361,7 +4285,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 461 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4369,7 +4293,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.protected: arm 461 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.protected: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4377,7 +4301,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 461 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 467 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4617,7 +4541,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.signature.call: arm 370 builds parameters through more than one form"
+    "message": "declaration.member.signature.call: arm 369 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4625,7 +4549,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type.class: arm 314 builds implements through more than one form"
+    "message": "declaration.type.class: arm 313 builds implements through more than one form"
   },
   {
     "scope": "grammar",
@@ -4633,15 +4557,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type.interface: a preset at body.opening below a holder with no builder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type_parameter: bounds is a list with no list container seat"
+    "message": "declaration.type.interface: arm 319 fills one slot twice"
   },
   {
     "scope": "grammar",
@@ -4657,14 +4573,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.import: arm 197 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "expression.call.member: a preset at function that is not one keyword or text"
   },
   {
@@ -4673,7 +4581,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.class: arm 245 builds implements through more than one form"
+    "message": "expression.class: arm 244 builds implements through more than one form"
   },
   {
     "scope": "grammar",
@@ -4681,7 +4589,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.function: arm 250 builds parameters through more than one form"
+    "message": "expression.function: arm 249 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4689,7 +4597,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.lambda: arm 252 builds parameters through more than one form"
+    "message": "expression.lambda: arm 251 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4705,15 +4613,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.meta: arm 443 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.yield.delegate: expression's step at expression is not a plain slot"
+    "message": "expression.yield.delegate: expression's step at expression is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4729,54 +4629,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "identifier.receiver: arm 279 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier.super: arm 280 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility: arm 34 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility.private: arm 35 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility.protected: arm 36 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.visibility.public: arm 34 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "pattern.object.pair: flag computed's preset is not one keyword"
   },
   {
@@ -4785,7 +4637,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.empty: arm 227 builds through its holder"
+    "message": "statement.export: arm 434 builds exportClause through more than one form"
   },
   {
     "scope": "grammar",
@@ -4793,7 +4645,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export: arm 433 builds exportClause through more than one form"
+    "message": "statement.export.all: source's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4801,7 +4653,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export.all: source's step at content is not a plain slot"
+    "message": "statement.export.default: declaration's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4809,7 +4661,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.export.default: declaration's step at content is not a plain slot"
+    "message": "statement.import: source's step at fromClause is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -4817,7 +4669,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import: source's step at fromClause is not a plain slot"
+    "message": "statement.import.typeof: arm 197 fills one slot twice"
   },
   {
     "scope": "grammar",
@@ -4825,7 +4677,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.typeof: arm 198 fills one slot twice"
+    "message": "type.function: arm 382 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -4833,118 +4685,6 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.try: handlers is a list with no list container seat"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.existential: arm 364 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.function: arm 383 builds parameters through more than one form"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.function.constructor: arm 345 builds parameters through more than one form"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive: arm 40 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.boolean: arm 42 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.floating.float64: arm 41 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.never: arm 127 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.object: arm 46 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.string: arm 43 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.symbol: arm 44 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.unchecked: arm 40 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.unknown: arm 126 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.void: arm 78 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "typescript",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.receiver: arm 505 builds through its holder"
+    "message": "type.function.constructor: arm 344 builds parameters through more than one form"
   }
 ]

@@ -14,11 +14,11 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::FieldStorageKind`
 
-How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`bitflag` (keyword presence collapsed), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
+How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`count`/`bitflag` (keyword presence collapsed: whether the keyword is there, how many times it occurs, which of several occur), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storesNodes`
 
-Whether a slot's storage can hold a node: every storage kind but `boolean`, `bitflag` and `kindEnum`, which hold a flag, a set of flags or a kind id. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
+Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::concreteKindsOf`
 
@@ -27,14 +27,6 @@ a supertype, otherwise the union over its subtypes, transitively. Shared with
 the node emitters, which need the same closure to decide what a slot's
 element type can hold — one derivation, so the sites addressed against a
 generated enum and the enum's own variants cannot disagree.
-
-### `packages/codegen/src/compiler/model/node-map.ts::defaultConcreteKindOf`
-
-The concrete kind a kind stands for by default: itself when it is not a
-supertype, otherwise its default variant subtype's, followed down the chain
-(python `integer` → `integer_decimal` → `integer_decimal_plain`). Undefined
-when a supertype on the way has no default. The same chain a namespace call
-takes, shared by the loose resolver's kind tags.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isNodeRef`
 
@@ -52,8 +44,9 @@ takes, shared by the loose resolver's kind tags.
 
 ```text
 /**
- * True when EVERY value in the slot is guaranteed to be present:
- * `single` or `nonEmptyArray`.
+ * True when the slot is guaranteed to be present: every value is `single`
+ * or `nonEmptyArray`, or the fold that built the slot stamped it `required`
+ * (`foldedRequired`).
  *
  * Plain `array` slots are optional at the native node and render surface: a
  * repeated field with zero occurrences is emitted as a missing slot, not
@@ -79,9 +72,10 @@ takes, shared by the loose resolver's kind tags.
 
 ```text
 /**
- * True when EVERY multi-valued value is `nonEmptyArray` (and there is at
- * least one multi-valued value). A mixed `array` + `nonEmptyArray` slot
- * returns `false` — the `array` form allows empty.
+ * True for a list slot (at least one multi-valued value) that cannot be
+ * empty: every multi-valued value is `nonEmptyArray`, or a fold stamped the
+ * slot `required`. Otherwise a mixed `array` + `nonEmptyArray` slot returns
+ * `false`, since the `array` form allows empty.
  */
 ```
 
@@ -123,7 +117,7 @@ takes, shared by the loose resolver's kind tags.
 ### `packages/codegen/src/compiler/model/node-map.ts::_deriveSlotsInternal`
 
 The fields-side walk over the simplified rule, as `computeSimplifiedRules` produced it; the exported surface is
-`deriveSlots`. It does not re-flatten: collect-slots reports a shape it has no model for as `unclassifiable-shape`.
+`deriveSlots`. It does not re-flatten: collect-slots reports a shape it has no model for as `unclassifiable-shape`. Each collection of slots, the first and the one re-derived with union routing off, folds same-named fields (`mergeSlotsByName`) and then same-named, same-kind slots of exclusive arms (`mergeExclusiveSlots`).
 
 #### body
 
@@ -227,20 +221,6 @@ address (`undisplayedKindAddress(resolvedKind)`), so `'||'` stays
 `pipe_pipe`. The text is read from the stamped row, never recovered by
 stripping `_keyword` from the name. A keyword arm whose text equals another
 arm's name reaches the same ambiguous-name diagnostic as any other clash.
-
-### `packages/codegen/src/compiler/model/node-map.ts::armFactsOf`
-
-The per-arm annotations a slot value carries: the declared `variant`/`variantOf`
-pair, its provenance (`definedBy`, carried for overlays and read by no compiler pass), `default`, and `flattened`. A `variantOf`-only literal arm has no display of
-its own, so it is named from the resolved catalog kind it carries
-(`resolvedKind`): `armNameOf(variantOf, literalArmDisplayOf(resolvedKind, ctx),
-<owner is a SUPERTYPE>)`, where the owner's classification is read from the
-derive context's simplified rules, so a literal arm of a supertype owner is
-named by the supertype member rule like the owner's other arms. With no owner
-or resolved kind it gets no name. One derivation spread into every SYMBOL
-branch of `deriveValuesForRule` and into supertype subtype refs, so an arm fact
-added to the model reaches every value shape and every subtype without further
-edits.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::deriveValuesForRule`
 
@@ -464,20 +444,6 @@ A required slot that holds fixed text (`holdsFixedText`) needs no argument: its 
 	 */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::ruleMetadata`
-
-```text
-/**
-	 * (debt: source-homonym resolution, decision 6) Blind opaque passthrough
-	 * of the owning rule's `RuleMetadata` bag — mirrors
-	 * `AssembledNonterminal.ruleMetadata`. Never read/branched on here or by any compiler consumer;
-	 * only a dsl-sanctioned reader (`dsl/rule-metadata.ts`'s
-	 * `readRuleMetadata`, from enrich/wire/diagnostics code) may open it —
-	 * e.g. node-model serialization or validator diagnostics surfacing a
-	 * link-classified ('promoted') kind as an override candidate.
-	 */
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::hidden`
 
 Whether the kind is not a named node, as the grammar says at construction: a
@@ -628,20 +594,7 @@ Distinct from `hidden`, which means "has no factory".
 
 ### `packages/codegen/src/compiler/model/node-map.ts::valueParseLabelsOf`
 
-```text
-/**
- * Distinct per-value field-LABEL routing keys from a slot's `values[]`
- * (union-slot design §5) — the subset of `parseNames` that came from a
- * degenerate arm's `parseName`, not from a plain CST `parseKind`. For a
- * label-routed value, `storageName != parseName` by construction (the wire
- * key IS the tree-sitter field name, e.g. `_declaration`) — a supertype
- * expansion of the label (treating it as a kind to expand, e.g. `declaration`
- * as the supertype) would replace the literal wire key with its subtype kinds
- * and never match. Consumers that expand `parseNames` through the supertype
- * tree (`shared.ts::wireRoutesOf`) keep these UNEXPANDED, as field routes.
- * Empty for a slot no field label routes into.
- */
-```
+The distinct field labels (`NodeRef::parseName`) of a slot's values: the fields its children arrive under. A label stays unexpanded, because it is a field name and not a kind: expanding it through the supertype tree would replace the field with subtype kinds that never match. `queryRoutesOf` takes a slot's fields from it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::aliasTargetToSourceMapOf`
 
@@ -746,31 +699,9 @@ Distinct from `hidden`, which means "has no factory".
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldParseKindDuplicateSingularSlots`
 
-```text
-/**
- * Fold singular slots whose every parseKind is already covered by a sibling
- * ARRAY slot into that array slot, then drop the singular slot.
- *
- * Background: `alias($.last_match_arm, $.match_arm)` causes `deriveValuesForRule`
- * to produce a `symbol{name:'last_match_arm', aliasedTo:'match_arm'}` value —
- * `name` is always the storage kind. `projectSlotNaming` derives
- * `storageName='last_match_arm'` (from `name` directly), creating a SEPARATE
- * singular slot with `parseKind='match_arm'` — colliding
- * with the existing array `match_arm` slot. At parse time every node appears as
- * `match_arm`; there is no `last_match_arm` kind in the CST. The array slot already
- * covers all of them. The singular slot is spurious and causes the native reader to
- * route ALL match_arm nodes into the singular slot ("received N values; got array").
- *
- * The fix: if a singular (arity='one') unnamed slot's EVERY value has a `parseKind`
- * that is ALSO present in a sibling array (arity='many') unnamed slot, merge the
- * singular slot's values into the array slot and drop the singular slot. Uses
- * `parseKind` as the routing key — the single source of truth for CST dispatch.
- */
-```
+Folds a singular unnamed slot into the repeated unnamed slot of the same name when the repeated slot already reads every parse kind the singular slot holds. The singular slot is dropped and its `sourceRuleIds` move to the repeated slot, so `slotByRuleId` still resolves each occurrence.
 
-```text
-// --- Concrete classes per model type ---
-```
+Slots with different names never fold, because a slot's name is its identity: `seq(repeat(match_arm), optional(alias(last_match_arm, match_arm)))` keeps both `match_arm` and `last_match_arm`. A position that means something different from the repeated slot gets its own name in the grammar layer, as C's `_Generic` controlling expression does.
 
 #### body
 
@@ -1132,7 +1063,7 @@ The resolved subtype list: hidden names are expanded to their concrete kinds. Th
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::separator`
 
-The separator string of the list's repeat rule, if any: `undefined` for a nonterminal separator (`separatorRule` makes the same distinction) or one that is not a fixed literal. A list's `rule` is always its raw REPEAT or REPEAT1 rule, since that is what classifies it as a list. `render-module.ts`'s `collectMetaData` reads it as a list's separator when no slot value carries a stamped one. Other compounds have no node-wide separator.
+The text between the list's items: its elements slot's separator (`canonicalSeparatedListField`, `AssembledNonterminal.separator`), which the slot takes from the list rule's separator. `undefined` for a nonterminal separator (`separatorRule` makes the same distinction) or one that is not a fixed literal. A list's `rule` is always its raw REPEAT or REPEAT1 rule, since that is what classifies it as a list. Other compounds have no node-wide separator.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::slots`
 
@@ -1157,7 +1088,7 @@ The separator string of the list's repeat rule, if any: `undefined` for a nonter
 	 * `AssembledList` alike. Stored as an array, derived in the
 	 * constructor (deriveSlots → collision resolution → name dedup).
 	 * The one name-keyed consumer (templates.ts
-	 * `ownerSlotsFor`) derives its own local index from this array.
+	 * `ownerSlotNames`) derives its own local set from this array.
 	 */
 ```
 
@@ -1330,19 +1261,6 @@ literals are lexeme fragments and take no kind.
 ```text
 /** Validator-only facts. OPAQUE to the compiler (see {@link OpaqueFacts}) —
 	 *  never read here to drive logic or emission; defaults to empty. */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::ruleMetadata`
-
-```text
-/**
-	 * Blind passthrough of the owning rule's opaque
-	 * `RuleMetadata` bag (`types/rule.ts`'s `RuleBase.metadata`). Collect-slots
-	 * copies this WITHOUT reading it — never branch on it here. Only a
-	 * dsl-sanctioned reader (`dsl/rule-metadata.ts`'s `readRuleMetadata`, from
-	 * enrich/wire/diagnostics code) may open it, e.g. for node-model
-	 * serialization or validator diagnostics.
-	 */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal`
@@ -1699,15 +1617,7 @@ member arm reached through an enum reference takes that enum's token seams
 
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::parseName`
 
-```text
-// Field-label routing key (union-slot design §5): set when this value
-// came from a DEGENERATE fielded arm of a union-routed choice
-// (`partitionChoiceArms`'s `degenerateNamedArms`) — tree-sitter labels
-// this child by FIELD NAME, not by kind, so `parseKind` alone would route
-// it wrong. Absent for plain union-member (by-kind) values. `parseNames`
-// projects `parseName ?? parseKind?.name` per value, so the union slot's
-// routing keys become `fieldLabels ∪ kinds`.
-```
+The field a parsed child of this value arrives under, stamped where the value is made: `buildSlot` stamps a fielded occurrence's field on every value it derives, and a sanctioned union's arm stamps its own field on its values (`DeriveCtx::stampArmFieldNamesAsParseName`). A value without one arrives untagged and is read by its kind. `queryRoutesOf` takes a slot's routes from it, so a slot's `fieldName` names the slot and does not route it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::optionalElement`
 
@@ -1736,7 +1646,7 @@ member arm reached through an enum reference takes that enum's token seams
 // with no catalog entry (typed absence, not a bug).
 ```
 
-A subtype that is a variant arm also carries its arm facts (`armFactsOf` of
+A subtype that is a variant arm also carries its arm facts (`armOf` of
 the arm's rule), stamped where the ref is first built and copied onto the
 supertype's subtype `NodeRef`s, so consumers read `variant` / `variantOf`
 from the model instead of recovering them from the subtype's name.
@@ -2081,13 +1991,6 @@ Whether the node has entries of its own on the generated surface: a bundle entry
 	 *  never read here to drive logic or emission. */
 ```
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::ruleMetadata`
-
-```text
-/** Blind passthrough of the owning rule's opaque
-	 *  `RuleMetadata` — see {@link AssembledNonterminalInit.ruleMetadata}. */
-```
-
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotAliasPairsCtx`
 
 ```text
@@ -2161,7 +2064,7 @@ for them.
 ```text
 /** The smallest context a kind-level lookup needs: the assembled node map
  *  by kind. `NodeMap` satisfies it structurally; richer contexts
- *  (`LeftImmediateCtx`) extend it. */
+ *  (`SlotArmsCtx`) extend it. */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storageTargetOf`
@@ -2758,21 +2661,6 @@ link-stamped `declared`. A declared supertype gets an ir namespace; an
 undeclared hidden choice that assembles as a supertype does not (see
 `emitters/ir.ts::module`).
 
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::variantSubtypes`
-
-The subtype refs when this supertype is a flattened polymorph parent — at
-least two subtypes, every one stamped as a variant of this kind — or
-`undefined` otherwise. A supertype that is a context's copy owns its
-variants through its copy base (`copyBaseOf` over the grammar's `splitFrom`,
-the helper link uses when it gives a copy's variants to the base): python's
-`_suite_class_definition`, a copy of `_suite`, holds arms stamped as variants
-of `_suite`. The model attribute emitters read instead of re-checking the
-subtype facts (sub-factory mounting through a slot, route emission).
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::defaultVariantSubtype`
-
-The variant subtype stamped as the default, when this supertype is variant-bearing and names one. Whether a variant-bearing supertype is callable without naming an arm is exactly whether this is defined.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::transitiveParseKinds`
 
 ```text
@@ -2888,9 +2776,10 @@ all read it.
 
 ```text
 /**
-	 * Leading/trailing flank state — a direct passthrough of
-	 * `RuleBase.separator`'s own `leading`/`trailing` (`DelimiterMode`,
-	 * types/rule.ts): `'mandatory'`/`'optional'` when link.ts's
+	 * Leading/trailing flank state — the elements slot's
+	 * (`canonicalSeparatedListField`) `leadingDelimiter`/`trailingDelimiter`,
+	 * which the slot takes from `RuleBase.separator`'s own `leading`/`trailing`
+	 * (`DelimiterMode`, types/rule.ts): `'mandatory'`/`'optional'` when link.ts's
 	 * `liftSeq` absorbed a bare vs.
 	 * `optional(sepLit)`-wrapped flank member into the repeat, `'none'` when
 	 * the field is absent (no flank at all). `'mandatory'` and `'none'` are
@@ -2898,7 +2787,7 @@ all read it.
 	 * runtime capture or a factory option — both are compile-time known);
 	 * they differ only at render time, where `'mandatory'` must always emit
 	 * the separator and `'none'` must never emit it — see
-	 * `render-module.ts`'s `leadingExpr`/`trailingExpr` construction.
+	 * `render-module.ts`'s `delimiterExpr`.
 	 * `isSeparatedListShape` (assemble.ts) only routes a rule here for a
 	 * literal separator when at least one flank is genuinely `'optional'`
 	 * (a nonterminal separator routes here regardless of flank state) — a
@@ -2946,35 +2835,6 @@ renders the separator whatever the `delimiter` option says, for a built list
 and for a parsed one cut down to one element alike. With more elements the
 option decides. Nothing else reads the fact, and the factory accepts one
 element without the option.
-
-### `packages/codegen/src/compiler/model/node-map.ts::LeftImmediateCtx`
-
-```text
-/**
- * Duck-typed against `NodeMap` rather than importing it — `NodeMap` (in
- * `compiler/types.ts`) references `AssembledNode`, defined in THIS module,
- * so a direct import would be circular (same pattern as `SlotAliasPairsCtx`).
- */
-```
-
-### `packages/codegen/src/compiler/model/node-map.ts::isLeftImmediateKind`
-
-```text
-/**
- * Grammar-declared LEFT-immediacy of a kind: true when every leftmost
- * terminal of the kind's rule forbids preceding whitespace
- * (`token.immediate`), making every reference to the kind seam-free on its
- * left in every context — the structural counterpart of
- * `AssembledLeaf.immediate`. Walks the normalized (render-view) rule
- * leftmost-first: an `immediate` attribute anywhere on the leftmost path
- * decides true; a CHOICE requires every arm; a nullable leftmost item
- * (optional/array multiplicity) decides false because the true left edge
- * then varies per instance; an unresolvable reference decides false. A
- * conservative false never costs
- * correctness — only a runtime seam check that static resolution could
- * have skipped.
- */
-```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::startsImmediateWhenPresent`
 
@@ -3031,8 +2891,9 @@ The join-seams grammar view (`join-seams/grammar-view.ts`) keeps its own nullabl
 ### `packages/codegen/src/compiler/model/node-map.ts::EdgeClassCtx`
 
 ```text
-/** Duck-typed against `NodeMap` (same circularity rationale as
- *  `LeftImmediateCtx`), plus the word predicate the classes are relative to. */
+/** Duck-typed against `NodeMap`, which `compiler/types.ts` defines over
+ *  this module's `AssembledNode`, so importing it here would be circular;
+ *  plus the word predicate the classes are relative to. */
 ```
 
 ### `packages/codegen/src/compiler/model/node-map.ts::REGEX_CONTROL_ESCAPES`
@@ -3249,13 +3110,17 @@ address may span sites of different arm spaces without failing on the ones it
 does not fit. An address that names sites and is admitted by none of them is
 refused — the arm is wrong, not merely inapplicable.
 
-`requireHit` is false only for `undeclaredSeparatorSites`, which the
-grammar-diagnostics pass calls before any render rules exist: its site set
-lacks the spacing sites, so an address naming none of its sites is skipped
-rather than refused, since it may name a spacing site. Every other caller
-refuses an address that names no site.
+`requireHit` is false for `registerOptions` and `undeclaredSeparatorSites`,
+which run before any render rules exist: their site set lacks the spacing
+sites, so an address naming none of its sites is skipped rather than
+refused, since it may name a spacing site. Every other caller refuses an
+address that names no site.
 
-Registering a site as a choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
+It registers nothing: it returns the sites with their arms and, beside
+them, the candidates the declarations resolve to with their arms and modes,
+which `registerOptions` stamps. An address that names both a candidate and
+a spacing site is refused (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`),
+every such address in one halt.
 
 ### `packages/codegen/src/compiler/model/supertype-members.ts::buildSupertypeMembersMap`
 
@@ -3315,12 +3180,19 @@ separator as a required input. The grammar reports it as a blocking
 the same resolution. A declared arm no site admits is a build error
 (`withDeclaredArms`).
 
+It registers no option. A choice slot was registered at compile time
+(`registerOptions`); the choice site returned for it carries the arm the
+emitter's resolution gives, which equals the registration's because a
+declaration naming both a candidate and a spacing site is refused.
+
 ### `packages/codegen/src/compiler/model/site-preferences.ts::resolveSitePreferences`
 
 Every site with its resolved default, before undeclared separator sites
-are set apart: the one resolution `collectSitePreferences` and
-`undeclaredSeparatorSites` both read. `requireHit` is passed through to
-`withDeclaredArms`.
+are set apart, and the option registrations the declarations resolve to:
+the one resolution `registerOptions`, `collectSitePreferences` and
+`undeclaredSeparatorSites` read. `requireHit` is passed through to
+`withDeclaredArms`. Spacing sites are among the sites only when the config
+carries render rules.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::undeclaredSeparatorSites`
 
@@ -3340,9 +3212,9 @@ Where a site preference comes from: `declared` (a labelled slot arm),
 literal separator tokens). The options emitter groups by it: `delimiter`
 and `separator` sites are per-kind keys with no top-level label.
 
-### `packages/codegen/src/compiler/model/site-preferences.ts::separatorArmKinds`
+### `packages/codegen/src/compiler/model/site-preferences.ts::separatorArmKind`
 
-The catalog kinds of a list's separator token arms (`AssembledList.separatorTokenArms`): a string arm's token kind, a symbol arm's display name. A token with no catalog kind is a build error naming the list.
+The catalog kind of one of a list's separator token arms (`AssembledList.separatorTokenArms`): a string arm's token kind, or a symbol arm's display name. A token with no catalog kind is a build error naming the list.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::SitePreferencesConfig::renderRules`
 
@@ -3432,8 +3304,13 @@ with `inline: true`, since an inlined body prints into the referencing
 kind's node, which holds no field for it. Finishes by validating the
 declared defaults over every site of the result. Then every compound kind
 that owns its edges (`ownsKindEdges`) gets its kind edge seams
-(`withKindEdges`). A grammar with no layout kinds gets the spaced rules
-back untouched.
+(`withKindEdges`), except on a side `tightKindEdgesOf` finds tight; a
+seated unit whose after side is tight gets no unit edge either. Each
+kind's tight sides (`tightEdgeSides`) are computed once and carried in
+the result as `tightSides`: `withKindEdges` reads a kind's own, and the
+kind flag table reads the grammar root's, which keeps its edges on those
+sides. A grammar
+with no layout kinds gets the spaced rules back untouched.
 
 #### token interior
 
@@ -3458,8 +3335,12 @@ list kind whose array is flanked), the edges go around the wrapper, which
 must stay a three-member seq to be read as flanks. The bracket that opens a kind is that rule's
 first member, so no seq boundary holds the seam before it; these two
 choices are where it lives, and naming them by the kind reaches keyword
-edges (`else_clause_before`) as well. A rule that is not a seq holds no
-literal of its own and is returned unchanged.
+edges (`else_clause_before`) as well. A side where the kind meets its
+neighbour tight (`tightEdgeSides`) gets no edge choice and records no
+arms, except on the grammar root: the file's start and end are gaps of
+their own, so the root keeps both edge choices to classify and write its
+source flanks, and its tight sides become flanks only (its entry in `tightSides`). A rule that is not a seq holds no literal of its own and
+is returned unchanged.
 
 The kind's edge terminal cascades onto the edge: when the seq opens (or
 closes) with a literal token, or with a choice whose every arm is a token,
@@ -3515,8 +3396,8 @@ the seated sites from them and `seatedUnitKinds` finds the units they hold.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::slotOf`
 
-The slot a repeat's rule id maps to. A spaced separator outside any slot
-fails codegen.
+The name of the slot a repeat writes (`slotWrittenAt`). A spaced separator
+outside any slot fails codegen.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::renderedElementKinds`
 
@@ -3579,7 +3460,14 @@ the group, first for a `_before`, last for an `_after`, so an optional
 clause such as `optional(seq('=', value))` carries `eq_before` and renders
 it only when the clause does. The default arm is still the parent
 boundary's stamp. A boundary `admitsNoSeam` answers yes for gets no seam,
-on the members or on their choice arms.
+on the members or on their choice arms, and its right member is stamped
+glued (`gluedBefore`), so the emitter never falls back to spacing two
+literals there. A boundary where the right member is tight only after the
+left one (`tightAfter`) gets the same stamp when the left member is
+required; when the left member is optional, the right token's before seam
+goes in the absent branch (`inAbsentBranch`), rendering only when the left
+member is absent; a left member of any other multiplicity fails generation
+(`tight-boundary-shape`).
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::edgeMember`
 
@@ -3821,8 +3709,11 @@ The user-facing address of a site: `<kind>.<slot>_<side>` for a flank,
 
 ```text
 /** Whether a repeat forbids whitespace between its elements. A separated
- *  repeat admits it unless the rule itself is tokenized or immediate or
- *  its separator token is immediate: the elements are separate nodes
+ *  repeat admits it unless the rule itself is tokenized or its elements
+ *  admit only a tight join (`elementsAdmitOnlyTight`: immediate, or proven
+ *  tight before each element by the join-seams derivation; a seam proven
+ *  tight only before the whole list does not glue its elements), or its
+ *  separator token admits only one (`admitsOnlyTight`): the elements are separate nodes
  *  whatever kinds they may be, so a choice element that may be a token
  *  (a typescript enum member may be a `number`) does not glue the list.
  *  An unseparated repeat is glued when the rule or anything beneath its
@@ -4419,8 +4310,10 @@ The arms of a choice site with the kind each resolves to, shared by slot choices
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::stampResolvedDefaults`
 
-Writes each resolved site's arm back onto the model: a choice slot's
-`optionDefaultArm`, a list's `resolvedDelimiterArm` and `resolvedSeparatorArm`.
+Writes each resolved list site's arm back onto the model: a list's
+`resolvedDelimiterArm` and `resolvedSeparatorArm`. A choice slot's
+`optionDefaultArm` is the compile-time registration's (`registerOptions`)
+and is not written here.
 
 The factory reads the stamp rather than the options block, so the arm it
 bakes in and the arm the renderer resolves have one source. Resolution runs
@@ -4472,9 +4365,9 @@ Where an inner comment can sit in an empty node of this kind: one `InnerGap` per
 - A kind has gaps only when its render rule can realise with no slot value (`realizesEmpty` over `slotEmptiness`). A filled required slot, a required choice between slots, or a repeat1 gives every comment a named neighbour, so leading or trailing always holds it.
 - A trivia-interior kind (`triviaInterior`) has no gaps: it is lexically one unit.
 - A literal token is a text rule or a non-slot symbol of a fixed-text kind (`nonterminal: false`). A grammar that exposes a zero-width scanner token as a named kind (python's `indent` / `dedent`) keeps it as that symbol instead of inlining its text, and it counts in `precedingTokens` as the inlined text did, so exposing it does not remove the kind's empty form.
-- A gap whose closing token is immediate is not a gap: tree-sitter lexes no extra before an immediate token. The same holds for the slotless `interior` gap's second token.
+- A gap whose closing token admits only a tight join is not a gap: tree-sitter lexes no extra there. The token is authored immediate, or the join seams in the caller's context prove it tight (`admitsOnlyTight`), so the answer depends on the run's seams and the gaps are asked for with that context. The same holds for the slotless `interior` gap's second token.
 - Tokens under an optional or repeat member, or inside a choice, are conditional and not counted: they are absent from an empty node.
-- A slot is found by its source rule ids, never at the rule root.
+- A slot is found where a rule writes it (`slotWrittenAt`), never at the rule root.
 - When several slots share a span, only the first in render order keys it, and the gap's `slots` lists all of them (by storage key, `storageKeyOf`). A slot outside the span, such as typescript's automatic-semicolon terminator after `}`, is not in it. The root gap's `slots` are every slot with no token before it, plus its repeat slot.
 - A kind with several gaps still has one inner side (`innerSite`).
 - A gap before the kind's first token or after its last is not inner: tree-sitter gives an extra outside a node's own tokens to the parent. A kind with no unconditional token is the exception only when it is the grammar root (`grammarRoot`), since only the root can hold an extra there (rust `source_file`, python `module`, typescript `program`). Its one gap is its first repeat slot in render order, or the root's own rule when that is the repeat slot (scm `program`), because `inner` carries the comments of an empty repeat: a comment-only file is a root whose statements are empty. An optional single slot before it (`shebang`, `hash_bang_line`) never owns the gap.
@@ -4504,11 +4397,7 @@ How this kind's text can begin, read from its own rule by `ruleEdgeTerminals`. S
 
 ### `packages/codegen/src/compiler/model/node-map.ts::slotEmptiness`
 
-The emptiness reader `innerGaps` passes to the shared law (`realizesEmpty`): whether a render rule can realise with no slot value. Optional, repeat and optional-element rules can; a slot occurrence cannot; a rule with no children (a token, a non-slot symbol) can. The root is a slot occurrence only when its slot is required, because a kind's sole slot also carries the root's id while the root is the whole body around it.
-
-### `packages/codegen/src/compiler/model/node-map.ts::SlotEmptinessCtx`
-
-The slots of the kind whose emptiness `slotEmptiness` reads, by source rule id.
+The emptiness reader `innerGaps` passes to the shared law (`realizesEmpty`): whether a render rule can realise with no slot value. Optional, repeat and optional-element rules can; a slot occurrence (a rule that writes a slot, `slotWrittenAt`) cannot; a rule with no children (a token, a non-slot symbol) can. A root that writes a slot, which is never a sequence, is a slot occurrence only when its slot is required, because a kind's sole slot also carries the root's id while the root is the whole body around it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::GapWalkCtx`
 
@@ -4566,11 +4455,11 @@ The kinds a predicate holds for that are not reached through the end edge (`line
 
 ### `packages/codegen/src/compiler/model/trivia.ts::emptyForms`
 
-The kinds a builder can make with nothing in them, keyed by kind: every compound with a factory and an inner side (`innerKinds`). Having an inner gap already means the kind realizes empty, so no emitter checks emptiness again. Each gets an `Empty<TypeName>` form, and it throws when another kind already names that type. The result is cached per node map because five emitters read it.
+The kinds a builder can make with nothing in them, keyed by kind: every compound with a factory and an inner side (`innerKinds`). Having an inner gap already means the kind realizes empty, so no emitter checks emptiness again. Each gets an `Empty<TypeName>` form, and it throws when another kind already names that type. The result is cached per node map and tight seams (`InnerSideCtx`) because five emitters read it.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::innerKinds`
 
-The kinds whose template renders an inner side (`innerSite`), cached per node map. The emitted `INNER_SITES` and `emptyForms` read it, so the surface, the facts and the render agree on which kinds take `inner`.
+The kinds whose template renders an inner side (`innerSite`), cached per node map and tight seams (`InnerSideCtx`), since a run with join seams can close a gap a run without them keeps. The emitted `INNER_SITES` and `emptyForms` read it, so the surface, the facts and the render agree on which kinds take `inner`.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::EmptyForm`
 
@@ -4618,9 +4507,11 @@ Whether a choice arm starts immediate: the choice does (a `token.immediate(choic
 ### `packages/codegen/src/compiler/model/render-rules.ts::isImmediateWhenPresent`
 
 Whether the boundary before a seq member is immediate: the member, when it is
-present, starts with an immediate token (`startsImmediateWhenPresent`). Such a
-boundary is not a site: `withTokenSeams` writes neither the left token's after
-face nor the member's before face there. When a nullable member is absent, the
+present, starts with an immediate token or with a rule the join-seams
+derivation proves tight (`startsImmediateWhenPresent` over the config's
+`tight` ids, `admitsOnlyTight`). Such a boundary is not a site:
+`withTokenSeams` writes neither the left token's after face nor the member's
+before face there, and stamps the member glued (`gluedBefore`). When a nullable member is absent, the
 member after it keeps its own before face, so the absent case is never left
 without a seam of its own.
 
@@ -4773,7 +4664,7 @@ The one derivation of a text leaf's whole-text guard: the kind's `textPattern` w
 // otherwise this function wouldn't have been called).
 ```
 
-An escaped character outside a class is copied whole, so an escaped `[` (a literal bracket in a composed token pattern) does not open a class. Inside a class it also drops the escape from a character that is literal there (`+ . * ? ( ) { } | $ /`), keeping `\\`, `\]`, `\^` and `\-` and every escape that changes meaning.
+An escaped character outside a class is copied whole, so an escaped `[` (a literal bracket in a composed token pattern) does not open a class. Inside a class it also drops the escape from a character that is literal there (`+ . * ? ( ) { } | $ / "`), keeping `\\`, `\]`, `\^` and `\-` and every escape that changes meaning.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::CodeRange`
 
@@ -5034,6 +4925,10 @@ name, re-attaching exactly the leading underscores the raw kind carries
 name's own leading underscores are dropped first so they never double up, and a
 member name with no lower-case letter is already screaming and passes through.
 
+### `packages/codegen/src/compiler/model/casing.ts::distinctNamer`
+
+A namer for one generated Rust namespace. Each call returns the name it is given, or, when that name is already taken in this namer, the name with the lowest free ordinal from 2 (`Inline`, `Inline2`, `Inline3`). Casing can collapse distinct tokens to one identifier, such as `inline` and `__inline`, or `u'` and `U'`. A namespace with no such collapse keeps every name unchanged, so its output does not move.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::slotFilledWhenOmitted`
 
 Whether a slot needs no value from the caller. An optional slot, and a required slot holding fixed text, always qualify. A required slot qualifies when it holds exactly one value, that value is a reference to a kind that has a factory, and that kind can itself be built with no argument (`argumentOptional`). A required array slot, or a slot with several alternatives (a reference beside a literal), never qualifies: a node-reference-plus-terminal choice has no single default to build. Nothing recurses through a forwarded target on its own; the target's own `argumentOptional` is the only question asked of it. `argumentOptional` and `emptyDefaultOf` both read this one predicate, so "this slot is filled when omitted" has one derivation.
@@ -5060,6 +4955,10 @@ The trivia kinds that are a line continuation. A kind is one when its default ar
 ### `packages/codegen/src/compiler/model/trivia.ts::innerRegions`
 
 The slots inside each kind's inner gap, keyed by kind id: the `slots` of its `innerSite`, sorted by kind id. Emitted as `TriviaFacts.innerRegions` (`emitTriviaFacts`). A built node is empty when nothing that owns sides is stored there (`storesNothingIn`), the stored counterpart of the parsed rule that no child holds sides. So a slot outside the gap, such as a terminator after the closing brace, never makes a node non-empty. `inner-region-parity.test.ts` holds the two rules to the same answer over every corpus.
+
+### `packages/codegen/src/compiler/model/trivia.ts::InnerSideCtx`
+
+What the inner-side facts read (`innerKinds`, `innerRegions`, `emptyForms`, and through them `triviaPositionsOf`, `withEmptyOverload`, `seatFunction` and `seatDeclaration`): the node map and the run's tight join seams (`AdmitsOnlyTightCtx`), which `innerGaps` reads to decide whether a closing token leaves room for an inner comment. Each emitter's config extends it and `emitAll` sets `tight` from the join facts once, so every emitter answers the inner side from the same seams; the kind-id emitter gets the same map from `generate`. Without `tight` only authored immediates count as tight.
 
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::endsWithLineBreak`
 
@@ -5170,9 +5069,9 @@ The characters that label some edge of the automaton, as one set.
 
 Whether some text, the empty text included, is accepted by both patterns. It searches the pairs of states the two automata reach on a shared character.
 
-### `packages/codegen/src/compiler/model/node-map.ts::ArmFacts`
+### `packages/codegen/src/compiler/model/pattern-automaton.ts::uniqueShortestAccepted`
 
-The facts about a choice arm.
+The shortest text a pattern's DFA accepts (`shortestAccepted`), returned only when exactly one string has that length. Otherwise nothing. It counts the accepted strings of that length by walking the DFA one length step at a time: each edge multiplies by its character set's size, and the count is capped at two. Because the automaton is deterministic, distinct paths are distinct strings. `\n+` and `\r?\n` give a newline; `[\r\n]+` and `\s+` give nothing. A separator kind that is a pattern takes its text from here (`node-map.ts::separatorTextOfArm`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledEnum`
 
@@ -5196,7 +5095,7 @@ The classes of the edges between kinds.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::LeftmostWalkCtx`
 
-The context of a walk that finds the leftmost node.
+The context of a walk that finds the leftmost node: the normalized rules a symbol resolves through, the symbols on the current path, and, from `AdmitsOnlyTightCtx`, `tight`, the rule ids the join-seams derivation proves tight. A rule holding one of those ids starts tight the way an immediate token does (`admitsOnlyTight`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::ListSlotFactsCtx`
 
@@ -5204,7 +5103,7 @@ The context in which a list slot's facts are read.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::copyOf`
 
-The copy a node reference points at, when it is a copy.
+On a reference to a hidden copy, the kind the copy was made from: the copy's source, followed through any source that is itself a hidden copy (`copyBaseOf`). Absent on a reference to any other kind. Carried from the linked rule's `SymbolRule::copyOf`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::RenderTemplateSlot`
 
@@ -5216,7 +5115,7 @@ The surface a render template exposes.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::separatorCandidateTexts`
 
-The candidate texts a separator may take.
+Each separator arm of a list with the text it writes (`separatorTextOfArm`), keyed by the arm's kind name, or by the value for a string arm. The render module's separator match and boundary rows read it, and so does the kind-literal table in `types.ts`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SeparatorTextCtx`
 
@@ -5252,19 +5151,33 @@ A separator that is spaced by its render rule.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::PreferenceArm`
 
-One arm of a site preference.
+One arm of a site preference. A separator site's arm carries `separatorArm`, the list's separator token arm it stands for. The arm's text is not stamped here: the diagnostics pass builds these sites before `stampIrSurface` stamps `renderAs` texts. At emit, `render-options-rs.ts::planRenderOptions` gets the default arm's text from `separatorArm` through `node-map.ts::separatorTextOfArm`.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::SitePreferencesConfig`
 
 The configuration of the site preferences.
 
+### `packages/codegen/src/compiler/model/site-preferences.ts::separatorArms`
+
+The arms of a list's separator site: for each separator token arm, its catalog kind (`separatorArmKind`) as value and kind, plus the token arm itself as `separatorArm` (`PreferenceArm`).
+
+### `packages/codegen/src/compiler/model/site-preferences.ts::registerOptions`
+
+Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
+
+It resolves over the sites that exist before render rules: the choice candidates, the list delimiter sites and the separator sites. Spacing sites need the render rules, which the emitter builds from the join seams and the whitespace texts, so an address naming only spacing sites is skipped here (`requireHit` false). The emitter's own resolution sees every site and registers nothing; a declaration that names both a candidate and a spacing site is refused there (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`), which is the one case where the two resolutions could rank declarations differently.
+
+Everything after assemble reads this stamp: the grammar diagnostics, the copy-fold check (`copy-folds.ts::stampCopyFolds`), the render rules' literal-slot seams (`render-rules.ts::literalSlotOf`), the surface and every emitter.
+
+### `packages/codegen/src/compiler/model/site-preferences.ts::OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`
+
+The code of the emit-time refusal of an `options:` declaration or label whose address names both a choice candidate and a spacing site. The candidate's registration was resolved at compile time without the spacing sites (`registerOptions`); the emitter's resolution ranks declarations by how many sites each names, spacing sites included, so a declaration that names both could rank differently in the two and leave the registration and the emitter's choice site with different arms. One record per such declaration, all in one halt, owned by the candidate's kind; the fix is two declarations, one naming only the option and one the spacing site.
+
+A declaration whose arm is a candidate's arm and that names a spacing site is usually refused earlier, by the render rules (`option-arm-invalid`), since a candidate's arm is never a layout. It reaches this refusal only when more specific declarations take every spacing site it names.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::unit`
 
 Whether the node is a unit, read from its classification.
-
-### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::optionDefaultSubtype`
-
-The subtype a supertype's option defaults to, when it names one.
 
 ### `packages/codegen/src/compiler/model/leaf-pattern.ts::regexLiteral`
 
@@ -5400,7 +5313,7 @@ Whether a node is a lexed pattern marked as a delimiter's token (`delimiterOf` i
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isLexedRule`
 
-Whether a render rule is read as one lexed text: its `tokenized` or `lexed` flag is set.
+Whether a rule is read as one lexed text: its `tokenized` or `lexed` flag is set. It takes any rule that carries the two flags, so the classifier's text walk (`isAllTextShape`, `isCountedLiteral`) asks it of a rule from any phase.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isLexicalToken`
 
@@ -5479,6 +5392,62 @@ The token the gate is keyed on.
 The fixed text of a literal leaf whatever its field: a non-optional string
 or a symbol carrying `literal`.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::separator`
+
+The text between the slot's items: the separator stamped on the first repeated value (`array` or `nonEmptyArray`) that carries one. `undefined` for a slot that is not a separated list. The render module's list views (`listDelimitersOf`), the template's list seam (`emitListSlot`) and a list kind's own `AssembledList.separator` read it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::trailingDelimiter`
+
+Whether the list's separator also comes after its last item: the elements slot's (`canonicalSeparatedListField`) `trailingDelimiter`. The trailing side of `leadingDelimiter`, which says what each mode means.
+
+### `packages/codegen/src/compiler/model/node-map.ts::mergedSlot`
+
+One slot from two of the same name: the values sequenced and deduplicated by kind, the delimiter flags joined, the source rule ids and the arm stamps merged (`mergeArmsHeld`). The named one of the two is the merged slot's identity, whichever comes first. `mergeSlotsByName` folds same-named fields with it, and `mergeExclusiveSlots` folds same-named slots of exclusive arms.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ruleChildren`
+
+The rules directly under a simplified rule: a SEQ's or CHOICE's members, a wrapper's content, nothing for a leaf.
+
+### `packages/codegen/src/compiler/model/node-map.ts::slotKindsKey`
+
+A slot's kinds as one comparable key: the storage kind of each value, deduplicated and sorted.
+
+### `packages/codegen/src/compiler/model/node-map.ts::mergeExclusiveSlots`
+
+Folds slots that share a storage name and hold the same kinds (`slotKindsKey`), and that come from different arms of one choice, into one slot, the way a field of one name across arms is one slot: a node takes one arm, so the two never stand side by side. Two slots sit in different arms when the deepest rule holding both (by `ruleIdsUnder`) is a CHOICE that is neither slot's own rule. When a SEQ is the deepest rule holding both, the slots stand in sequence. Two slots with identical source rule ids are copies of one occurrence that fan-out placed in each branch, and they fold too: since a rule id names one source occurrence, no walk can tell the copies' branches apart. A named slot and an unnamed one fold under the named one (`mergedSlot`), and each value keeps the field it is read under. It runs on every collection of slots in `_deriveSlotsInternal`, before the union-slot collision check. Union slots of one name with different kinds, or in sequence, still collide there, and union routing stays disabled for that rule.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ruleIdsUnder`
+
+For each rule in a simplified rule's tree, the rule ids it or any rule under it carries. The tree is indexed once, so `mergeExclusiveSlots` can ask whether a rule holds a slot (one of the slot's source rule ids) without walking its subtree each time.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SlotMergeCtx`
+
+What `mergeExclusiveSlots` reads besides the slots: the rule whose slots are being derived, which places each slot in its arm.
+
+### `packages/codegen/src/compiler/model/node-map.ts::foldedRequired`
+
+The `required` stamp for a slot folded from two parts. Positions in sequence are all written, so one required part makes the slot required. Arms of a choice are exclusive, so every arm must require it. The stamp is set only when the folded values no longer say so themselves, as for java's `array_creation_expression_arm1.dimensions` (`repeat1` beside an optional position) and rust's `match_block_arms.arms` (`repeat` beside a required last arm).
+
+### `packages/codegen/src/compiler/model/node-map.ts::everyValuePresent`
+
+Whether a slot's values alone guarantee it is present: at least one value, and each is `single` or `nonEmptyArray`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::required`
+
+Set by `foldedRequired` when a slot folded from several positions is always present although its values, read one by one, do not say so. `isRequired` and `isNonEmpty` read it. `relaxToOptional` clears it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminalInit::required`
+
+The slot's `required` stamp (`AssembledNonterminal.required`), passed through `with`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SlotFoldCtx`
+
+What a slot fold reads besides its parts: whether they stand in sequence or are arms of a choice, which decides `foldedRequired`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SlotFoldCtx::inSequence`
+
+True when the folded parts are positions of one sequence, so all are written. False when they are arms of a choice, so a node takes one.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotCoOptional`
 
 The slot's part in an optional branch that binds several slots and has no group
@@ -5492,7 +5461,65 @@ diagnostic (`nested-optional-branch`), which blocks.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SlotArms`
 
-Which arms of one required choice hold a slot, and whether each arm requires it. `choice` is the rule id of the choice whose arms the slot came from; `held` lists, per arm index, whether the slot is required inside that arm. A slot every arm holds carries an entry for each arm. Only a choice whose arms hold different slots is stamped, so a choice whose arms hold the same slots leaves its slots without one. The stamp is set where the arms merge and read by the factory emitter, which types the builder's config as one config per arm.
+Which arms of one required choice hold a slot, and whether each arm requires it. `choice` is the rule id of the choice whose arms the slot came from; `armCount` is how many arms that choice has, counting an arm that holds no slot (a method's bodiless `;`), which admits a build that fills none; `held` lists, per arm index, whether the slot is required inside that arm. A slot every arm holds carries an entry for each arm. Only a choice whose arms hold different slots is stamped, so a choice whose arms hold the same slots leaves its slots without one. The stamp is set where the arms merge, carried through every fold of same-named slots (`mergeArmsHeld`), and read by the factory emitter, which types the builder's config as one config per arm.
+
+### `packages/codegen/src/compiler/model/node-map.ts::mergeArmsHeld`
+
+Joins the arm stamps of two same-named slots that merge into one, whether `mergeChoiceArms` merges them across a choice's arms or `mergedSlot` folds them: the merged slot holds every arm either held, an arm held by both keeping the first's requiredness. A slot with no stamp takes the other's.
+
+### `packages/codegen/src/compiler/model/node-map.ts::separatorTextOfArm`
+
+The text sittir writes for one separator arm of a list. A string arm writes its value. A fixed-text kind writes its literal (`fixedTextOfKind`). A pattern kind writes the one shortest text its pattern admits (`pattern-automaton.ts::uniqueShortestAccepted`, read from the pattern's DFA), so Go's statement terminator `\n+` writes a newline. Any other separator kind halts emit with `separator-without-text`, naming the kind and its owner. This is the only derivation of a separator's text. `separatorCandidateTexts` maps a list's arms through it, and `planRenderOptions` runs the separator site's default arm (`site-preferences.ts::PreferenceArm`) through it. It is called at emit, after `stampIrSurface` has stamped `renderAs` texts: TypeScript's `_automatic_semicolon` has its text (`'\n'`) only from `renderAs`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::admitsOnlyTight`
+
+Whether a rule admits only a tight join before it: it is an immediate token, or one of its own ids (`ownRuleIds`, so a lowered literal answers for the rules it absorbed) is in `tight`, the ids the join-seams derivation proves tight, with either role (`SeamRole`). The leftmost walks (`LeftmostWalkCtx`) and `admitsNoExtras` read it, so a derived tight seam and an authored `token.immediate` decide a boundary the same way. The gaps between a list's elements read `elementsAdmitOnlyTight` instead, since a list rule also holds the id of the seam before the whole list.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AdmitsOnlyTightCtx`
+
+The context `admitsOnlyTight` and `elementsAdmitOnlyTight` read: `tight`, each rule id the join-seams derivation proves tight with its roles (`SeamRole`), absent when the caller has no join facts. `LeftmostWalkCtx` and `SlotArmsCtx` extend it, so the leftmost walks and the per-slot arms pass their own context, and `admitsNoExtras` passes just the map.
+
+### `packages/codegen/src/compiler/model/node-map.ts::elementsAdmitOnlyTight`
+
+Whether each element of a list rule admits only a tight join before it: the rule is immediate, or one of its own ids is proven tight with the `element` role (`SeamRole`). A list's render rule holds the repeat's id beside its element's ids, so `admitsOnlyTight`, which reads either role, would also answer for the seam before the whole list. Python's `string_content`, a prec around a repeat, is one rule holding the ids of the prec, the repeat and the element, and only the element's id is proven tight with the `element` role. A list whose start alone is proven tight keeps the gaps between its elements. `admitsNoExtras` reads it for the list rule itself, and `tightSlotArmsOf` for a list slot's position.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SlotArmsCtx`
+
+The context `tightSlotArmsOf` reads: the node map's nodes, which a supertype member is expanded through (`concreteKindsOf`); the normalized rules, in which a slot's positions and a child kind's leftmost walk are read; the node map's `slotByRuleId`, whose owner entry says which rules write the slot (`slotWrittenAt`); and, from `AdmitsOnlyTightCtx`, `tight`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::tightSlotArmsOf`
+
+For a slot of an owner kind, which arms of its per-slot child enum start tight (`TightSlotArms`), so that the arm writes a tight seam before its value (`emitPerSlotChildEnum`). The gap before a slot's value has an address in the owner and one in the child, and it is tight when either is:
+
+- the slot's position in the owner's normalized rule: for a list slot its elements (`elementsAdmitOnlyTight`), for a holder the position itself (`admitsOnlyTight`);
+- the arm's member of that position (`admitsOnlyTight`): the symbol referencing the child kind or a supertype holding it, or, for a literal, the string with its text or the symbol of its kind;
+- for a kind arm, the child kind's own leftmost token: a lexical token that is `immediate`, or a leftmost walk of the kind's rule that reads the derived tight facts (`leftmostTerminalImmediate`).
+
+A verbatim arm has only the slot's position. A slot's positions are the outermost rules of the owner that write it (`slotWrittenAt`), so a sequence whose id the slot also holds is looked through to the list or holder inside it, the rule the template emitter writes the slot at. An arm is judged at the positions whose rule references it (at every position when none does). One arm writes every position, so an arm tight at all of them starts tight, one tight at none does not, and one tight at some and free at others fails codegen (`slot-tight-positions-disagree`) naming the slot, the arm and both sets of positions. Kind-level edge facts (`tightKindEdgesOf`, `tightSides`) are not read: they decide only whether a kind's edge site survives, and a kind tight before it in one list may be spaced in another.
+
+### `packages/codegen/src/compiler/model/node-map.ts::TightSlotArms`
+
+What `tightSlotArmsOf` answers for one slot, per kind of arm: `kind` for an arm holding a node or a fixed-text kind, `literal` for a literal the slot stores (its kind, text and hidden enum kind, as `NodeLiteral` carries them), and `verbatim` for the arm holding text with no kind. Each is asked lazily, so a slot fails on disagreeing positions only for an arm it has.
+
+### `packages/codegen/src/compiler/model/node-map.ts::slotWrittenAt`
+
+The slot a rule of an owner kind writes: the slot its own id maps to among the owner's slots (`OwnedSlotsCtx`). A sequence writes no slot of its own, since its members write theirs, even when its id is among a slot's `sourceRuleIds`; neither does a rule with no id. This is the one answer to which slot a rule holds, so the template emitter writes a slot reference where it says (`lookupSlot`) and every other reader that maps a rule to a slot asks it rather than looking a rule id up itself: the render rules, the choice partitions, the per-slot arms, a minimal build, a wrapper chain, the inner gaps and the emptiness they read, the slots beside each other, and the dropped-literal check.
+
+### `packages/codegen/src/compiler/model/node-map.ts::OwnedSlotsCtx`
+
+What `slotWrittenAt` reads: the owner kind's slots by source rule id (`ownedSlotsOf`), or nothing when there is no owner. The map is scoped to its owner because kinds that share a hidden rule's body hold the same rule ids in slots of their own.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ownedSlotsOf`
+
+A kind's slots by source rule id: each of a slot's `sourceRuleIds` maps to that slot, and when two slots hold one id the later one keeps it. Assemble stores it per kind as `NodeMap.slotByRuleId`; a model fact computed from a node's own slots (`innerGaps`, `slotsBesideEachOther`) and an emitter holding only a node build it here, so every reader of `slotWrittenAt` reads one map built one way.
+
+### `packages/codegen/src/compiler/model/node-map.ts::storageCollapsesMultiplicity`
+
+Whether a storage kind holds a repeated slot as one value: `boolean` (present or not), `count` (how many) and `bitflag` (which ones). The classifier stamps `FieldStorageInfo.collapsesMultiplicity` from it, and the readers of a written node-model record ask it of the record's storage name (`isWrittenListStorage`), so a repeated slot is a list on both sides exactly when its storage doesn't collapse it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::spelledFields`
+
+The fields the compound's form spells as one fixed word, by the kind that spells each: `dsl/rule-attrs.ts::spelledFieldsWithin` of its simplified rule. The node model writes it when there are any, and the bindings read it as `ModelNode.spelledFields`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias`
 
@@ -5582,6 +5609,10 @@ The id of a kind's catalog row.
 
 `coerceTo<TypeName>`, when the kind has a factory.
 
+### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::narrowing`
+
+The slots a folded copy narrows (`copy-folds.ts::SlotNarrowing`), on a reference `copy-folds.ts::stampCopyFolds` moved from the copy to its source. The holder's builder refuses a source node whose slot holds a kind outside them (`emitters/factories.ts::narrowingLines`).
+
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 
 Whether a render rule has a seam at the first or last edge of its arms.
@@ -5597,6 +5628,22 @@ The choices a seam on this side of a rule would sit beside: walking through wrap
 ### `packages/codegen/src/compiler/model/render-rules.ts::mixedSeamChoices`
 
 The kind and side of every seam boundary whose neighbour is a choice with some arms holding a list that admits no extras and some not. `admitsNoSeam` answers such a choice for all its arms, so the other arm would lose its seam and could fuse with its neighbour's tokens, and neither answer is right for both. No grammar has this shape, and a test over every grammar fails if one gains it. Normalized rules hold no blank arm, because an optional is a multiplicity on the member, so every arm of a choice counts.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::TightKindEdges`
+
+Per side, each kind with the positions where it meets its neighbour with no seam: `before` keys a kind whose first token is on the right of a tight boundary, `after` a kind whose last token is on the left of one. A position is `<owner>:<member id>`, or `<owner>:<id> repeated` for the gap between iterations of a list that admits no extras.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::tightKindEdgesOf`
+
+Every tight boundary of the render rules, by the kinds on each side of it. A boundary between two members of a `SEQ` is tight when it admits no seam or the right member is tight after the left one (`tightAfter`); the gap between iterations of a list in `noExtrasLists` is tight too. The kinds that end the left side and start the right side are found through nullable members and through symbols that own no kind edges, then a fixpoint carries each kind's tight positions down to the kinds that start or end it. `withKindEdges` drops a kind's edge on a side when the kind has any tight position on that side.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::gluedBefore`
+
+The member `rule` stamped `staticSeamBefore: 'glued'`. `withTokenSeams` stamps the member after a boundary that admits no seam, or that is tight after the required member before it, so the template emitter reads the gap from the stamp before any character test and no boundary between two literals falls through to the spaced default.
+
+### `packages/codegen/src/compiler/model/render-rules.ts::tightEdgeSides`
+
+The sides on which `kind` meets its neighbours tight: before, when its rule starts immediate or `tightKindEdgesOf` lists it there; after, when `tightKindEdgesOf` does. `withKindEdges` drops the edge site on those sides for every kind but the grammar root, whose edges are the render's flanks; `seamRenderRules` computes them once per kind and carries them as `tightSides`, where `withKindEdges` and the kind flag table read them. They decide only a kind's edge sites; the gap before a slot's value is decided at its own position (`tightSlotArmsOf`).
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorValueClassOf`
 
@@ -5658,13 +5705,233 @@ Returns the `LineEndings` a node map carries. It throws when the node map carrie
 
 Derives a grammar's admitted line endings from its layout, its whitespace and its extras. A declared newline arm is admitted when no lexed pattern swallows it and, when a parser probe is given, the parser reads it back the same as the preferred newline; with no admitted arm the preferred newline stands in. A `null` parser skips the probe.
 
+### `packages/codegen/src/compiler/model/line-endings.ts::admitsOnlyWhitespace`
+
+Whether every text a pattern admits is the grammar's whitespace: every character on its DFA's edges lies in the whitespace set (`LineEndings.whitespace`, from the extras). The pattern is the rule tree-sitter sees. The node model stamps such a pattern leaf `admitsOnlyWhitespace` (`emitters/node-model.ts`). The validator's comparison then reads two runs of that token as one: Go's statement terminator `\n+` holds a blank line as `"\n\n"`, while a built list writes `"\n"`. A grammar with no whitespace extras admits no such pattern. Only Go's `source_file_text` and C#'s `preproc_if_text2` are stamped today.
+
 ### `packages/codegen/src/compiler/model/join-seams/closure.ts::ConcreteSeam::sightings`
 
 The sightings the closure records for one concrete seam pair, as a readonly list of `ConcreteSighting` values, one per place the pair is observed.
 
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::ConcreteSighting`
+
+One place a concrete seam pair is observed: the scope and continuation it is seen from, and the lex state it is entered in (`NO_ENTRY` when it is not seen at a scope's entry). It is a `JoinedLead`, so its cost and witness are those of its head and tail: the head a witness or a lead whose witness comes first, the tail the lead that follows it. `sightingsOf` records every sighting of a pair and most are never built into an instance, so a sighting keeps its witness's parts and no closure: a large grammar records millions of them.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::ConcreteSighting::constructor`
+
+Takes the sighting's place (`scope`, `cont`, `entry`) and passes the rest to `JoinedLead`: its `cost`, the walk whose witness store builds the witness, the `head`, an optional `tail`, and the `join` (`prepend` unless given). The cost is the caller's, computed from the parts' costs when the sighting is offered.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::JoinedLead::witness`
+
+Builds the witness from the head's and the tail's on the first call and returns the same witness on every later one. A sighting is built into an instance several times (alternative contexts, respellings), and a seed's witness is read by every lead whose steps end in it; building again would add a new copy of the witness to the store each time.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::JoinedLead`
+
+A lead whose witness joins two witnesses: a head's (a witness, or a lead's) and, when there is one, a tail lead's. `join` puts them together: `prepend` puts the tail's witness after the head's, `insertBeforeLast` puts it before the head's last item. With no tail the head's witness is the whole witness. It says nothing about any one seam; "join" here is two witnesses becoming one. The cost is given, not computed, because the caller has already summed the parts' costs to choose among leads. A sighting, a step's seed built from a head and a tail, and a context lead are each one.
+
+### `packages/codegen/src/compiler/model/join-seams/closure.ts::StepLead`
+
+A lead read from a solved step table: the table and the slot of its step, nothing else. Its cost is the step's; its witness is the table's `witness(slot)`, which follows each step's via (the slot of the step it continues) down to a seed and prepends the steps' bases. Leads are made only from a table already solved, so reading the cost when asked gives what reading it at creation would. A lead keeps no witness: each `witness()` call builds one, and the `JoinedLead` that holds the lead keeps the result.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::ArmTest`
+
+One test of a partition tree: a slot, or a choice of slots, whose presence opens the arm, or one slot restricted to the kinds an arm admits there. It becomes an `IfArm`: `test` and `or` for presence, `test` and `kinds` for a kind test.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::PartitionTree`
+
+How a node's slots select one arm of a choice. A leaf is a group of arm indices that render the same body. An inner node holds an `ArmTest` and the trees for the arms on its present and absent sides.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::ChoicePartition`
+
+The stamped lowering of a choice whose arms share a slot, or whose arms share none but one of them would otherwise be told apart by a slot it does not require: a list that may be empty, or a slot only optional on the node (C#'s interpolated string, whose arms each hold their own start and contents, would be tested on its contents and render nothing from a start alone). `flat`: every arm is a run of slots in an order they all agree with, so each slot is written once; only arms that share a slot take it. `chain`: a `PartitionTree` selects one arm, and `required` names, by member index, the slots each arm requires (its group's, so arms of one group render alike), which the emitter writes ungated inside that arm. `refused`: neither presence nor kind tells two arms apart, and it holds the `shared-slot-choice` failure; arms that share no slot and can't be split keep the unpartitioned lowering instead.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::ChoicePartitionInput`
+
+What `choicePartitionsOf` reads: the assembled nodes, the normalized rules, and the owner-scoped `slotByRuleId`.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::choicePartitionsOf`
+
+Stamps a `ChoicePartition` for each choice that no slot of its kind claims and whose arms share a slot, per owner kind. It reads rules before seams are added, so arm groups compare the rules with each reference resolved to its slot name. Assemble records a `refused` partition's failure as a blocking diagnostic that no `expectDiagnostics` entry can floor. A choice a slot claims is judged by `slotChoiceTextFailuresOf` instead.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::partitionOfChoice`
+
+The partition of one choice, or `undefined` when no two arms hold one slot. A later arm that holds at least one slot, every slot a keyword (one slot, not a list, every kind of which is a fixed-text leaf: a flag, or a unit holding one of several fixed words), writes no fixed text an earlier arm does not also write, and admits no set of slots that earlier arm refuses is the source's other order of that arm: it takes no part in the partition, so a build renders the earliest such arm, and a choice that drops one is always partitioned so the dropped arm never renders. Arms made only of slots whose orders parse are `flat`. Otherwise arms with the same shape form one group, which holds the slots and kinds of each and requires only the parts all of them require. A part is a slot, or a choice of slots of which a node holds one, that every node of the arm holds. The kinds at a slot are its symbols' concrete kinds, and a slot that also takes text is never tested by kind.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::partitionTree`
+
+Splits arm groups into tests a node passes for exactly one group. In turn it tests a required part that only one remaining group holds, by presence and then restricted to that group's kinds at the slot. When no such part exists, it splits on a part some groups require and the rest don't hold, a group that holds it optionally going to both sides. When nothing separates the groups it returns them, and the choice is refused.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::slotNameInBody`
+
+The name a slot takes in a render body: its storage name without leading underscores, or `children` when that leaves nothing. The partition and `emitSlotReference` both name a slot through it.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::flatOrderParses`
+
+Whether a flat order is safe: each arm's slots, in that order, must be a subsequence of some arm's own order, so writing the slots in that order still parses as one of the arms.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::slotChoiceTextFailure`
+
+The `slot-choice-text-lost` failure of a choice one slot claims, or `undefined` when its render keeps every arm's fixed text. A single-literal arm is slot content. An arm holding a symbol, or several fixed tokens, has fixed text. Arms that write the same text need nothing. Otherwise the slot must hold one value, every arm must admit at least one concrete kind, and no kind may be admitted by two arms that write different text, because the render tells arms apart by testing that one value's kind. A many slot fails because a token belonging to each item cannot be gated once on the whole list. A bare literal arm admits no kind, so a choice that keeps one in its slot beside an arm with text fails. One lone literal beside one arm with text never reaches this check: it is stamped `literalArmIsText`, the slot does not claim the choice, and C#'s `yield break` is written when `expression` is absent. When every arm with text is fixed tokens alone in a one-value slot, as layerless Go's `channel_type` is, the message says only what is known: the template would write the value whole, and nothing shows a read joins those tokens into it.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::fixedTextsOf`
+
+The fixed text a rule writes, in order, through seqs and choices. A string that is slot content (`nonterminal`) and a seam choice write none.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::symbolNamesOf`
+
+The names of the symbols a rule references through seqs and choices, skipping seam choices. Names may repeat.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::slotChoiceTextFailuresOf`
+
+The `slotChoiceTextFailure` of every slot-claimed choice, by owner kind. Assemble stamps the result on the node map and does not record it as a compile diagnostic, so a grammar with such a choice still compiles and its model can be read. `emitStages` halts on the stamp, unless the run's `allowDiagnostics` names `slot-choice-text-lost`. No `expectDiagnostics` entry can floor it.
+
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::joinsOutsideLists`
 
 The join facts a render reads: `joinsNext` and `joinsPrevious` without the rule ids of the lists that admit no extras. A space inside such a list is content, so the join guard must not write one there even when two items' characters would lex as one token. Python's `f"a {{{b}"` holds `{{` then `{b}`, and a separating space would change the string's value. The pairs, kinds and seam ids are unchanged, and the facts come back as given when no lists are stamped. The unreached-seam check keeps reading the full facts, since a seam inside such a list is still held by its rule.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::JoinInputs`
+
+The parts of a `JoinSeamInput` other than the parser that the derivation reads: the external roles and bodies, the word matcher, the whitespace, the line-ended kinds, the corpus sources and the token rules. `joinInputsHash` hashes them into the stamp beside the parser record, so a change to any of them re-derives the facts. The derivation's own code is not in the stamp; the fresh-derive test catches a code change that moves the facts.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::tokenRulesOf`
+
+The grammar rule each terminal symbol id stands for, read from the generated kind entries: a `SYMBOL` rule for a token that is a grammar rule or an external, a `STRING` rule for a literal with text. `GrammarView.symbolDfa` reads a token's pattern through it, and `GrammarView.nodeTypesOf` maps a rule name back to its ids.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::tightSeamsOf`
+
+The tight and disagreeing records of every witnessed seam. A seam with no inseparable witness records nothing. One whose witnesses are all inseparable gets one record for the whole seam, without `after`. Otherwise each member before the seam that an inseparable witness names (`after`, or none) is weighed alone: tight when no spaced witness at the same member, or one that names no member, contradicts it; disagreeing, with both witnesses, when one does.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::corpusSourcesOf`
+
+The corpus sources the derivation's witnesses read for `grammar` (`loadCorpusEntries`). A grammar with no corpus directory (`corpusDir`) gets none, and generation says so in one warning naming the grammar and the path, so a wrong path is visible. The empty corpus is still an input in the join stamp, so adding a corpus re-derives the facts. The validators keep throwing on a grammar with no corpus entries.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::WitnessKind`
+
+Where a seam witness came from: `built`, an instance the builder made from the grammar, or `corpus`, a corpus source the parser read. Tight and disagreeing records carry it, so a reader can tell a fact proven on built text from one that rests on the corpus alone.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::TightSeamRecord`
+
+A seam that admits no space: a space inserted there lexes into a token beside it, or is a parse error (`reason`), shown on the witness's `previous` and `next` texts. Without `after` the record holds for the whole seam, and the render drops the seam's site. With `after` it holds only when the token before the seam comes from that member of the same owner (`owner:members.i`): the render makes the boundary between the two members tight (`JoinFacts.tightAfter`), and keeps the site where another member comes before. A seam with no spaced witness at all gets one record without `after`.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::SpacedWitness`
+
+One witness that a seam takes a space: the tokens beside it, whether the spaced text parsed to the same tree (`same`) or another (`differs`), where the witness came from, and the member before the seam when the witness aligned to its owner (`after`). A disagreeing record holds one beside the tight witness it contradicts.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::DisagreeingSeamRecord`
+
+A seam, or a seam after one member (`tight.after`), with both a tight witness and a spaced one whose `after` is the same or unknown. Both are recorded instead of one being picked; nothing tight is derived from it, so the seam keeps its site.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::BlockedJoinCheck`
+
+One evidence gap: a seam and a joined character pair (`pair`, the previous token's last character and the next token's first) that only unbuildable checks reach, behind an arm or pair they leave unproven. `states` lists every parse state a check was tried in, `reasons` why each could not be built. A seam and pair that some buildable check decides records nothing, however many of its other checks failed. The join seam ratchet counts these records.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::SpaceRead`
+
+What a token's pattern says about a space at a seam (`GrammarView.readsSpace`): `space`, the pattern accepts some text that goes on with the space after the given prefix; `other`, it accepts none, or the symbol is a nonterminal, the end of input or an external with a layout role; `unknown`, the token comes from the external scanner and has no pattern to ask. One predicate serves both sides of a seam: the next token with an empty prefix, the previous token with its own text as the prefix.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::nodeTypesOf`
+
+The names a parse tree can give a token of grammar rule `name`: the rule name, then the parser's node type for each token id the generated kind entries stamp for that rule (`tokenRules`). tree-sitter renames a token that is aliased the same way at every use, so the tree shows the alias where the rule is named: C#'s `interpolation_start_quote` is `"`, typescript's `_template_chars` is `string_fragment`. The corpus witnesses index seams by these names; matching on the rule name alone never reaches such a token's seams.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::auxTokensOf`
+
+The parser's auxiliary token ids for a token rule's body: the `<owner>_token<n>` symbols named after the body's first owner (`tokenBodyOwners`), since tree-sitter extracts a body several rules share once, under the first rule's name. Empty when the body has none.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::readsSpace`
+
+What `symbol`'s pattern says about a space after `prefix` (`SpaceRead`), memoized per symbol and prefix: `other` for a nonterminal, the end of input (`END_SYMBOL`) or an external with a layout role; `unknown` when `symbolDfa` has no pattern for the symbol, as for a scanner token; otherwise `space` when the pattern accepts some text that starts with `prefix` and `SEAM_SPACE`, and `other` when it accepts none.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::LexEvent`
+
+One token the parser lexed, read from its debug log: the byte span from where lexing began (`offset`, before any skipped whitespace) to the token's end (`end`), the parse state it was lexed in, and the symbol name the log prints.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::absorbedAt`
+
+Whether the space inserted at `seam` ended up inside a token: when a leaf of the reparse covers the seam, the reason (into the next token when the leaf starts at the seam, into the previous one otherwise); undefined when none does. Any covering leaf counts as content, whatever kind of token it is.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::unwrapped`
+
+A rule with its single-content wrappers (precedence, token) taken off, stopping at a repeat, a field or an alias: the shapes `memberBefore` aligns tree children on.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::matchesMember`
+
+Whether `child` of an owner node can be the parse of one member of the owner's rule: a field by the child's field name, a string by an anonymous child with that text, a symbol by the child's grammar type or type, an alias by its type, and a choice or repeat when one of its arms matches.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::nullableMember`
+
+Whether a member of an owner's rule can match no child at all, so the alignment in `memberBefore` may pass over it.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::ownerNode`
+
+The nearest ancestor of `next` whose grammar type is the owner the seam key names, or null when there is none. A corpus witness counts for a seam only when that owner is above the leaf; an owner the tree never shows (a hidden rule) is exempt, since no node can be found for it.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::memberBefore`
+
+The member of the seam's owner that holds the token before the seam, as `owner:members.i`. It finds the owner node above `next` and walks its children against the owner rule's `SEQ` members in order: a field by name, a literal by text, a symbol or alias by type, passing over nullable members, a repeat taking a run of children. The result is the member holding `previous`, when `next` starts the member the seam key names and the previous member comes before it. A seam key that is not a member of a `SEQ` root, or children that do not align, give undefined: the witness then counts for the whole seam.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::parsesAsBuilt`
+
+Whether a built instance's tight text parsed as it was built: no error, and the two leaves that meet at the seam carry the `previous` and `next` texts.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::lexStatesOf`
+
+The parse states the log shows a token lexed in: those of the events ending at `end`, narrowed to the ones that began at `offset` and to `symbol` when either is given.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::spaceIsPadding`
+
+Whether the space inserted at `seam` was skipped as layout: the log shows the next token lexed from the seam, so the lexer passed over the space before it. When no event begins there, a hidden token took the space.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::SEAM_SPACE`
+
+The one character a witness inserts at a seam to test whether the seam takes a space, and the character `GrammarView.readsSpace` asks a token's pattern about. The built and the corpus witnesses insert the same text, so their verdicts compare.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::SPACE_IS_PARSE_ERROR`
+
+The reason a tight record gives when the text with `SEAM_SPACE` inserted at the seam fails to parse there (`errorNear` the seam).
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::SPACE_IN_HIDDEN_TOKEN`
+
+The reason a tight record gives when the inserted space was neither skipped as layout nor taken into a visible leaf: the next token was not lexed from right after it (`spaceIsPadding`), so a hidden token took it.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::SpacedVerdict`
+
+What a space inserted at a seam did to the parse: the `same` tree, a tree that `differs`, or `inseparable`, when the space lexed into a token or was a parse error at the seam.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::SeamWitness`
+
+One witness for a seam, built or from the corpus: the seam key, the token texts beside it, the verdict with its reason, the member before the seam when the witness aligned to its owner (`after`), and where it came from. `tightSeamsOf` turns the witnesses into the tight and disagreeing records.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::MergeWitness`
+
+A seam a corpus source spelled with spaces or tabs between its tokens, tested by removing the gap: a `SeamWitness` plus the lex state and symbol of the token before the gap, so a removal that changes the parse becomes a join check for that pair.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::CorpusWitnesses`
+
+The corpus witnesses of one derivation: `spaced`, seams found with the tokens touching and tested by inserting a space; `merged`, seams found with a gap and tested by removing it.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::corpusWitnesses`
+
+Reads each error-free corpus source as a witness for seams the built instances cannot reach. A leaf that touches the leaf before it is matched to a spaced seam (`spaceSeams`: its tokens can read a space, or a scanner token can't be asked) when the leaf's names index the seam (`firstNames`), the leaf was lexed in one of the seam's states, a token ending at the leaf's start forms one of the seam's pairs, and the seam's owner is above the leaf (`ownerNode`). A space is then inserted and `spacedOutcome` gives the verdict. A leaf with spaces or tabs before it is matched to any seam the same way, and each matched pair is tested by removing the gap (`mergedOutcome`). A seam is witnessed once for each member before it and verdict; a removal once for each pair and the two characters it joins.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::spacedOutcome`
+
+Inserts `SEAM_SPACE` at `at` and reparses. `inseparable` when a leaf covers the space (`absorbedAt`), when the reparse has an error at the seam, or when the next token was not lexed from right after the space (a hidden token took it); no outcome when the only error lies elsewhere; otherwise `same` or `differs` by comparing the trees.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::mergedOutcome`
+
+Removes the gap from `from` to `to` and reparses: `differs` when that is a parse error or changes the tree, `same` otherwise.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::byFirstName`
+
+An index from leaf names to the seams whose first token can carry that name (`firstNames`). A leaf looks up both its type and its grammar type, since an alias gives a token a type its rule name does not show.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::Outcome`
+
+A spaced or merge test's verdict with its reason.
+
+### `packages/codegen/src/compiler/model/join-seams/parser-tables.ts::END_SYMBOL`
+
+The symbol id tree-sitter gives the end of input (`ts_builtin_sym_end`), always 0. It is a terminal with no text, so no space can lex into it (`GrammarView.readsSpace` answers `other`).
 
 ### `packages/codegen/src/compiler/model/reserved-wordsets.ts::wordLeafKinds`
 
@@ -5677,6 +5944,38 @@ Every keyword some slot value relaxes into the word.
 ### `packages/codegen/src/compiler/model/reserved-wordsets.ts::relaxedWordTexts`
 
 The texts a keyword token read as the word may have: the relaxed keywords of the slots and the names the grammar fixes on the word.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::stampCopyFolds`
+
+Decides, once and after slot refs are hydrated, whether each copy shown under its source's name folds into its source, and applies the folds. A copy is shown under its source's name when a slot holds a reference to it whose parse kind is the source's (`node-map.ts::NodeRef::copyOf`); a supertype copy and a copy whose kind id implies its text are left to `node-map.ts::isNamelessCopy`.
+
+A copy folds only when it and its source are compounds, no supertype lists the copy, it has the source's slots in order, its layout is the source's (the render rules match once each slot's content is replaced by its name and multiplicity), no slot is an option where the source slot is not, and each slot admits only kinds the source slot admits. Kinds are compared as concrete kinds; a held copy that folds counts as its source, and one that narrows its own source refuses the fold.
+
+A fold moves each holder's reference to the source, carrying the copy's `SlotNarrowing`s and clearing the slot's storage facts so they re-derive. A slot is one reference per source, so folded copies of one source in one slot share one narrowing: the source unnarrowed when the slot also holds the source or a copy narrows nothing; else, when the copies narrow the same slots of the source and differ in at most one, their narrowing with that slot's kinds united (dropped when the union is everything the source slot admits). Copies whose narrowings name different slots, or differ in more than one, have no shared narrowing: each is refused (`it shares <holder>.<slot> with another copy of <source>, and ...`), and the decisions run again with those refusals fixed until no new one appears, since a refused copy can change what another copy's fold admits. It renames each rule symbol naming the copy to the source, drops the copy from the display unions (an entry left holding only its display goes), and removes the copy from the node map and its indexes. The parser keeps the copy; the read decides its id as the source's (`emitters/kind-id-rust.ts::decidedKindOf`). Every decision is stamped in `NodeMap::copyFolds`, and a second call does nothing.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::CopyFold`
+
+The decision `stampCopyFolds` stamps for a copy shown under its source's name, keyed by the copy's kind in `NodeMap::copyFolds`: a `FoldedCopy` or a `RefusedCopy`.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::FoldedCopy`
+
+A copy that folds into its source: the `copy` kind and its parser id `copyId`, the `source` kind, and the slots the copy narrows (`SlotNarrowing`), empty when each of its slots admits what the source slot admits. The copy is gone from the node map; `emitters/kind-id-rust.ts::copyFoldsOf` reads `copyId` for the decided kind.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::RefusedCopy`
+
+A copy shown under its source's name that stays its own kind, with the first fold condition it fails (`refused`). `copyFoldDiagnostics` reports each one.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::SlotNarrowing`
+
+One slot a folded copy narrows: the source slot's name, and the concrete kinds the copy's slot admits, sorted, fewer than the source slot admits. A holder's reference to the source carries the list (`node-map.ts::NodeRef::narrowing`), and its builder refuses a value outside it (`emitters/factories.ts::narrowingLines`).
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::isFoldedCopy`
+
+Whether a copy's decision folds it into its source.
+
+### `packages/codegen/src/compiler/model/copy-folds.ts::copyFoldDiagnostics`
+
+A `shown-copy-not-narrowing` warning for each copy shown under its source's name that does not fold (`RefusedCopy`), naming the condition it fails and the fix: a visible name of its own (`alias(copy(…), $.<name>)`). The diagnostic ceilings count these warnings, and the count may only fall.
 
 ### `packages/codegen/src/compiler/model/slot-kinds.ts::expandAndDedupeContentTypes`
 
@@ -5847,36 +6146,7 @@ The supertype expansion `from.ts` documents under the same name, shared so the f
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceKind`
 
-```text
-/**
- * Classify a field's keyword-presence intent from its slot `values` +
- * per-value multiplicity. Returns `'boolean'` for `optional(single-literal)`
- * (or the degenerate `repeat(single-literal)`), `'bitflag'` for
- * `repeat(choice-of-literals)`, and `null` when the field isn't a
- * keyword-presence pattern.
- *
- * Shape criteria:
- *
- * - **`'boolean'`** — EITHER:
- *   - exactly one `values` entry, resolves to a single literal, multiplicity
- *     is `'optional'`; OR
- *   - every entry resolves to a literal AND every entry's multiplicity is
- *     `'array'` / `'nonEmptyArray'` AND the set of distinct literals has
- *     size exactly 1 (degenerate repeat-of-one-literal).
- *
- * - **`'bitflag'`** — every entry resolves to a literal AND every entry's
- *   multiplicity is `'array'` / `'nonEmptyArray'` AND the set of distinct
- *   literal values has size >= 2.
- *
- * - **`null`** otherwise — any non-literal NodeRef (a symbol pointing at
- *   a structural kind) disqualifies, as does mixed or required-single
- *   multiplicity.
- *
- * Keyword presence is a boolean (is this keyword present?) or a set (which
- * of these keywords are present?) that the grammar models as node-producing
- * fields; the rows above give each its own type.
- */
-```
+Classifies a slot's keyword presence from its values and their multiplicity. `'boolean'`: every value is optional and together they spell one literal (is the keyword there?). `'count'`: every value is a repeat (`array` or `nonEmptyArray`) of one and the same literal (how many times does it occur?). `'bitflag'`: every value is a repeat of a literal and they spell two or more (which of them occur?). `null` otherwise: a value that is not a literal, a required or mixed multiplicity, or a slot registered as a choice option. Boolean and count slots are presence slots: a keyword with no cell, held as a bit or a word.
 
 #### body
 
@@ -6120,6 +6390,10 @@ The storage of a keyword-presence field, when it has one.
 
 The keyword texts of an optional choice field: every value of the field must store text, and the result is the set of those texts. A field with a value that stores no text yields undefined.
 
+### `packages/codegen/src/compiler/model/field-storage.ts::countLeastOf`
+
+A count slot's least count: 1 when its keyword repeats at least once (`keywordPresenceIsNonEmptyRepeat`), else 0. The factories' `countStorage` call and the native slot attribute's `least` (`slotAttr`) both take it from here, so a build and the native decode of a snapshot refuse the same counts.
+
 ### `packages/codegen/src/compiler/model/pattern-automaton.ts::NfaState`
 
 One state of the pattern's Thompson-style automaton before it is made deterministic: its edges, each a character set and a target, and its empty moves.
@@ -6139,3 +6413,60 @@ The parse of a pattern, or `undefined` when it uses syntax the parser does not r
 ### `packages/codegen/src/compiler/model/pattern-ambiguity.ts::usesUnboundedLoop`
 
 Whether a pattern repeats anything without bound, read from the text alone, so it answers for a pattern the automaton cannot read.
+
+### `packages/codegen/src/compiler/model/node-map.ts::armOf`
+
+The arm facts of a value built from an arm, worked out once from the arm's bag where the model hydrates the value: its label (named by the arm or, for a literal arm, by its token), the label's owner read through the collapse renames, where the label came from (`definedBy`, `override` unless enrich stamped it), and the default and flattened flags. An arm with no bag has none.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::VariantChildrenSource`
+
+What the variant-children derivation reads from a grammar: its link-time rules and the split and collapse provenance.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::collapseRenamesOf`
+
+The collapse renames of a grammar, keyed by the owner as written.
+
+### `packages/codegen/src/compiler/model/variant-children.ts::variantChildrenOfGrammar`
+
+The variant children of every parent in a grammar, with owners read through its collapse and split provenance. Assembly and the variant probe both call it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::OwnerRenamesCtx`
+
+The collapse renames, keyed by the kind each rename produced, that `registerOwnerRenames` records.
+
+### `packages/codegen/src/compiler/model/node-map.ts::registerOwnerRenames`
+
+Records the collapse renames for the rules a grammar assembles from, so each value's arm source can map its owner.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::variantOwner`
+
+The kind whose variants this supertype lists: itself, or the rule it copies.
+
+### `packages/codegen/src/compiler/model/node-map.ts::ArmFacts`
+
+The facts an arm's bag gives its value: `variant`, `variantOf`, `definedBy`, `default` and `flattened`. `NodeRef` and `SubtypeRef` carry them as their own fields.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::variantSubtypes`
+
+The supertype's subtype refs when they are the variants of its owner: at least two, each labelled and owned by `variantOwner`; `undefined` otherwise.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::defaultVariantSubtype`
+
+The variant subtype its author flagged `default`, or `undefined`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::optionDefaultSubtype`
+
+The variant subtype named by `optionDefaultArm`, or `undefined`.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::tokenForm`
+
+Whether the node's rule is a token form of another node, stamped from its bag when the node is built.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::tokenForm`
+
+Whether the alias's rule is a token form, stamped from its bag when the alias is built.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledPolymorph::defaultArms`
+
+The arms of the polymorph their author flagged `default`, read once from their bags.
+

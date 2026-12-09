@@ -89,6 +89,32 @@ describe('coOptional stamp', () => {
 		expect(slots['more']).toEqual({ required: false, branched: true });
 	});
 
+	it('keeps a required slot in its branch when the slot is a choice whose arms share a named prefix', () => {
+		const tag = { type: 'ALIAS', content: str('#'), named: true, value: 'tag' };
+		const nodeMap = synthetic({
+			pair: {
+				type: 'SEQ',
+				members: [
+					field('key', sym('word')),
+					optional({
+						type: 'SEQ',
+						members: [
+							str('='),
+							field('value', { type: 'CHOICE', members: [{ type: 'SEQ', members: [tag, sym('digits')] }, { type: 'SEQ', members: [tag, sym('sign')] }] }),
+							field('other', sym('digits'))
+						]
+					})
+				]
+			},
+			word: { type: 'PATTERN', value: '[a-z]+' },
+			digits: { type: 'PATTERN', value: '[0-9]+' },
+			sign: { type: 'PATTERN', value: '[+-]' }
+		});
+		const slots = stamps(nodeMap, 'pair');
+		expect(slots['value']).toEqual({ required: true, branched: true });
+		expect(slots['other']).toEqual({ required: true, branched: true });
+	});
+
 	it('leaves a lone optional member unstamped', () => {
 		const nodeMap = synthetic({
 			number: { type: 'SEQ', members: [field('integer', sym('digits')), optional({ type: 'SEQ', members: [str('e'), field('exponent', sym('digits'))] })] },

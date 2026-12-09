@@ -108,7 +108,7 @@ Materialises `wordCharClass` over the 128 ASCII code points; it owns no regex pr
  */
 ```
 
-Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it.
+Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it, and the token-form split (`distributeTokenForms`) matches one arm against another arm's fixed text with it. It takes any rule with a string `type`, the shape both pipelines share. A choice with a blank arm and an `optional` write one source (`alternationSource`): enrich sees an optional as the blank-armed choice tree-sitter's DSL builds, link sees sittir's `OPTIONAL`, and both must pin the same word matcher.
 
 #### body
 
@@ -166,6 +166,10 @@ A literal's text as a RegExp source that matches exactly that text: every RegExp
  * not part of the pin-and-carry chain described here.)
  */
 ```
+
+### `packages/codegen/src/util/word-matcher.ts::alternationSource`
+
+The regex source of a choice: its arms' sources as one non-capturing alternation, followed by `?` when the choice may match nothing, so `optional(x)` and `choice(x, blank())` write the same source. `null` when any arm has none.
 
 ### `packages/codegen/src/util/identifier-shape.ts::ASCII_IDENTIFIER_RE`
 
@@ -266,6 +270,18 @@ Writes `text` to `path`, creating its directory. The text goes to a scratch file
 ### `packages/codegen/src/util/string-literal.ts::rustStringLiteral`
 
 A string as a Rust string literal: quoted, with backslash, double quote and control characters escaped. A control character with no short escape, and every character past ASCII, becomes a `\u{...}` escape, so the literal is ASCII and holds the same text. Every emitter of a Rust string literal writes it here.
+
+### `packages/codegen/src/util/pattern-pieces.ts::patternParts`
+
+Splits a pattern into literal runs and named groups. Escapes of punctuation and the control escapes `\n \r \t \f \v \0` are literal text; any class escape, class, quantifier, alternation or unnamed group at the top level means the pattern is not literal text around named groups, and nothing is returned. The token-interior pass reads a named-group pattern through it (`compiler/token-interior.ts::namedGroupParts`), and `patternLiteral` reads a pattern's one string through it.
+
+### `packages/codegen/src/util/pattern-pieces.ts::patternLiteral`
+
+The one string a pattern's language holds, when `patternParts` reads it as a single literal run (`\n` is a newline, `\/\/` is `//`); nothing for any other pattern. A rule whose body is such a pattern is a literal kind with that text (`dsl/symbol-table.ts::literalRuleValue`).
+
+### `packages/codegen/src/util/pattern-pieces.ts::PatternPart`
+
+One part of a pattern `patternParts` reads: a literal run (`lit`) or a named group with its name and inner pattern.
 
 ### `packages/codegen/src/util/generated-source.ts::GENERATED_HEADER_TEXT`
 

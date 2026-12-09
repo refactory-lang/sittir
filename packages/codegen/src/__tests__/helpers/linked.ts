@@ -3,7 +3,8 @@ import { normalizeGrammar } from '../../compiler/normalize.ts';
 import { assemble, AssembleCtx, type AssembledNodeMap } from '../../compiler/assemble.ts';
 import { deriveSurface } from '../../emitters/surface/surface.ts';
 import { collectGrammarDiagnosticsForGrammar } from '../../compiler/diagnostics/grammar-diagnostics.ts';
-import { predictedIdTablesOf, predictedKindsOf, type GeneratedIdEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
+import { collectGeneratedKindEntries, predictedIdTablesOf, predictedKindsOf, type GeneratedIdEntry, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
+import { registerOptions } from '../../compiler/model/site-preferences.ts';
 import { buildRuleCatalog } from '../../compiler/rule-catalog.ts';
 import type { LinkedGrammar, RawGrammar } from '../../compiler/types.ts';
 import type { NodeMapWithIdTables } from './node-map-fixtures.ts';
@@ -33,7 +34,9 @@ export function assembleUnsurfaced(
 	generatedIdTables?: GeneratedIdTables
 ): NodeMapWithIdTables & { readonly nodeMap: AssembledNodeMap } {
 	const normalized = normalizeGrammar(linkPredicted(raw, { generatedIdTables }));
-	return { nodeMap: assemble(AssembleCtx.from(normalized)), generatedIdTables: normalized.generatedIdTables };
+	const nodeMap = assemble(AssembleCtx.from(normalized));
+	registerOptions({ nodeMap, kindEntries: collectGeneratedKindEntries(normalized.generatedIdTables), options: raw.options });
+	return { nodeMap, generatedIdTables: normalized.generatedIdTables };
 }
 
 export function assemblePredicted(
