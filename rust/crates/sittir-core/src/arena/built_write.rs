@@ -120,30 +120,45 @@ impl<'a> ParsedWriter<'a> {
     /// Ends the read of the source's entry `source` whose root's record is
     /// `root`: it writes the side record of the read's spans, starts and
     /// `TextRef` chunks, which the read's own side record names
-    /// (`SideRecord::fill_spans_and_starts`), and each side record that
-    /// names the read's own side record holds a count of it in place of the
-    /// writer's, so the read's source, spans, starts, `TextRefs` and
-    /// replaced ranges live as long as one of its records does; the root's
-    /// one count is its handle's. A read whose end the arena refuses is
-    /// given back as `abandon` gives back a refused one.
+    /// (`SideRecord::fill_spans_and_starts`), the root's one count becomes
+    /// its handle's, and each side record that names the read's own side
+    /// record holds a count of it in place of the writer's, so the read's
+    /// source, spans, starts, `TextRefs` and replaced ranges live as long as
+    /// one of its records does. A read whose end is refused before any count
+    /// leaves the writer is given back as `abandon` gives back a refused one.
     ///
     /// # Errors
     ///
-    /// What writing the side record and reaching the read's side record's
-    /// or the root's count refuses, and what giving a refused read back
-    /// refuses.
+    /// What writing the side record, filling the read's side record's word
+    /// and handing the root to its handle refuse, each once the read is
+    /// given back, and what giving it back refuses; then what reaching the
+    /// read's side record's and the unwritten records' counts refuses, which
+    /// only a count table the writer did not leave as it wrote can.
     pub fn finish(mut self, source: Address, root: Option<Address>) -> Result<(), ArenaError> {
+        if let Err(refusal) = self.end(root) {
+            return self.abandon(source).and(Err(refusal));
+        }
         if let Some(read) = self.read {
-            let mut ends = super::SideRecord { spans: self.spans(), starts: self.starts.take(), text_refs: std::mem::take(&mut self.text_refs), ..super::SideRecord::default() };
-            if let Err(refusal) = ends.write_in(&mut self).and_then(|written| super::SideRecord::fill_spans_and_starts(&mut self, read, written)) {
-                self.text_refs = std::mem::take(&mut ends.text_refs);
-                return self.abandon(source).and(Err(refusal));
-            }
             self.chunks.hold_more(read, self.naming)?;
             self.chunks.release(super::count::Held::Side(read), false)?;
         }
         for record in self.unwritten {
             self.chunks.release(super::count::Held::Record(record), false)?;
+        }
+        Ok(())
+    }
+
+    /// What `finish` does that may be refused while every count the read
+    /// took is still the writer's: the side record of the read's spans,
+    /// starts and `TextRef` chunks, written and named by the read's own side
+    /// record, then the root's one count handed to its handle, which is
+    /// refused before it changes the count.
+    fn end(&mut self, root: Option<Address>) -> Result<(), ArenaError> {
+        if let Some(read) = self.read {
+            let mut ends = super::SideRecord { spans: self.spans(), starts: self.starts.take(), text_refs: std::mem::take(&mut self.text_refs), ..super::SideRecord::default() };
+            let written = ends.write_in(self).and_then(|written| super::SideRecord::fill_spans_and_starts(self, read, written));
+            self.text_refs = std::mem::take(&mut ends.text_refs);
+            written?;
         }
         root.map_or(Ok(()), |root| self.chunks.hand_to_handle(root))
     }
