@@ -260,7 +260,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		name: 'normalize.inlineHiddenSeqRefs',
 		cap: 8,
 		step: () => {
-			const keepRef = computeKeepRef(normalizedRules);
+			const keepRef = new Set([...computeKeepRef(normalizedRules), ...linked.cyclicInlineTargets]);
 			return inlineHiddenSeqRefs(normalizedRules, ctx, keepRef);
 		}
 	});

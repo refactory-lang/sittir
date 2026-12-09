@@ -47,12 +47,25 @@ const acyclicByHand = grammarFile(
   }`
 );
 
+const supertypeCycle = grammarFile(
+	'supertype-cycle',
+	`inline: $ => [$._a, $._b],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, $._b),
+    _b: $ => seq('@', field('inner', $._a)),
+    id: $ => /[a-z]+/
+  }`
+);
+
+
 describe('a hidden rule whose reference sits in a cycle keeps its group', () => {
 	it('enrich inserts the clause rule: link stamps it, normalize keeps it, assembly seats it', async () => {
 		const raw = await evaluateSittirGrammar(recursiveChain, 'chain');
 		const linked = linkPredicted(raw);
 		expect(linked.cyclicInlineTargets.has('__chain_optional1')).toBe(true);
-		expect(normalizeGrammar(linked).rules['__chain_optional1']).toBeDefined();
+		const normalized = normalizeGrammar(linked);
+		expect(normalized.rules['__chain_optional1']).toBeDefined();
 		expect(assembleUnsurfaced(raw).nodeMap.nodes.get('__chain_optional1')?.seated).toBe(true);
 	}, 120_000);
 
@@ -70,5 +83,13 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 		const linked = linkPredicted(raw);
 		expect(linked.cyclicInlineTargets.size).toBe(0);
 		expect(assembleUnsurfaced(raw).nodeMap.nodes.has('__chain_tail')).toBe(false);
+	}, 120_000);
+
+	it('an inferred supertype in a cycle stays a supertype with its subtype closure', async () => {
+		const raw = await evaluate(supertypeCycle, NO_FILE_TYPES);
+		const linked = linkPredicted(raw);
+		expect(linked.rules['_a']!.type).toBe('SUPERTYPE');
+		expect(linked.cyclicInlineTargets.has('_a')).toBe(false);
+		expect(assembleUnsurfaced(raw).nodeMap.nodes.get('_a')?.modelType).toBe('supertype');
 	}, 120_000);
 });

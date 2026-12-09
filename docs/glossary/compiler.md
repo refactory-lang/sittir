@@ -1985,7 +1985,7 @@ An external is never inlined: a ref to an external keeps its symbol even when th
  *  fixed point is guaranteed to exist for every other rule. */
 ```
 
-The set is the one source of the cycle fact: link keeps these references, normalize's single-use inlining skips these rules (`preserveKinds`), and assembly seats them (`seatedOf`'s `inCycle`).
+The set is the one source of the cycle fact: link keeps these references, normalize's single-use inlining and its hidden-sequence folding skip these rules (`preserveKinds`, `keepRef`), and assembly seats them (`seatedOf`'s `inCycle`). The stamp on `LinkedGrammar` leaves out a rule link classified a supertype: it has no node to seat, so its subtype closure stands.
 
 ### `packages/codegen/src/compiler/link.ts::aliasedSymbolWithin`
 

@@ -335,7 +335,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
 		splicedNames: splicedRuleNames(rules),
-		cyclicInlineTargets: cyclicTargets,
+		cyclicInlineTargets: new Set([...cyclicTargets].filter((name) => rules[name]?.type !== SUPERTYPE)),
 		generatedIdTables
 	};
 }
