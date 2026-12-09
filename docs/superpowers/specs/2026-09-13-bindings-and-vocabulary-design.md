@@ -56,6 +56,7 @@ The maintainer's rulings this spec carries, quoted. A proposal starts from them 
   - A getter is `declaration.member.accessor.getter` and a setter `declaration.member.accessor.setter`, replacing `declaration.member.property.getter` and `.setter`. Accessor is the compilers' word: tsc's `GetAccessorDeclaration` and `SetAccessorDeclaration`, Roslyn's `AccessorDeclarationSyntax`. C#'s accessors take these paths when its vocabulary is written.
   - A setter holds `parameter`, one node, not a list. A typescript setter takes exactly one parameter, and python's `self` is implicit, so `@x.setter def x(self, value)` reads `parameter: value`.
   - The low-level setter slot is `parameter()` too (the node-surface hoist spec, §7).
+  - `self` is implicit in accessors only (the user, 2026-12-09: "Accessors only"). A getter and a setter leave it out. Every other python method keeps `self` or `cls` first in `parameters`, as python's `ast` keeps it, and as the semantic-names ruling's nesting by the compiler's AST would have it; accessors are the exception.
 
 ## 1. Two APIs, and the map between them
 
