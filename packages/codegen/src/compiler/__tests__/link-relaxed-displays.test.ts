@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { link } from '../link.ts';
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { canonicalRuleTree } from '../canonical-rules.ts';
 import type { Rule } from '../../types/rule.ts';
 import type { RawGrammar } from '../types.ts';
@@ -78,5 +79,24 @@ describe('link word arms', () => {
 		expect(fieldContent('member')).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['for', 'while'], reservedWordsets: ['properties'] });
 		expect(fieldContent('plain')).toMatchObject({ type: 'SYMBOL', name: 'identifier', reservedWordsets: ['global'] });
 		expect(fieldContent('plain')).not.toHaveProperty('relaxedKeywords');
+	});
+
+	it('keeps the arm that is the word, with its label and default, whichever order the arms come in', () => {
+		const labelled = { ...sym('identifier'), annotations: makeAnnotations({ variant: 'identifier', variantOf: 'member', default: true, definedBy: 'override' }) } as Rule<'evaluate'>;
+		const other = { ...alias('identifier', str('for')), annotations: makeAnnotations({ variant: 'other', variantOf: 'member', definedBy: 'override' }) } as Rule<'evaluate'>;
+		for (const members of [[other, labelled], [labelled, other]]) {
+			const linked = link(
+				makeRaw(
+					{
+						member: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: { type: 'CHOICE', members } }, str('(')] } as Rule<'evaluate'>,
+						identifier: { type: 'PATTERN', value: '[a-z]+' } as Rule<'evaluate'>
+					},
+					{ word: 'identifier', reserved: { global: [str('for')] } as never }
+				),
+				{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '('), identifier: aliasEntry(10, 'identifier') } } }
+			);
+			const content = (linked.rules['member'] as unknown as { members: { content: unknown }[] }).members[0]!.content;
+			expect(content).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['for'], annotations: { variant: 'identifier', default: true } });
+		}
 	});
 });

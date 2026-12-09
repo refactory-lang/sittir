@@ -2041,119 +2041,6 @@ ordinary union.
 // view with a cast.
 ```
 
-### `packages/codegen/src/compiler/link.ts::pushAmbientScaffoldIntoVariantChildren`
-
-```text
-/**
- * Push the literals immediately flanking each variant choice INTO each
- * variant child's hidden-rule body. The parent rule is rewritten to drop
- * those literals at the corresponding position, so the render template
- * emitted by the walker collapses from `$PUB($$$CHILDREN)` to
- * `$PUB$$$CHILDREN` — ambient structure now lives inside each variant
- * child's own template.
- *
- * Canonical case: rust's `visibility_modifier` ends up with variant
- * aliases buried in `optional(seq('(', choice(a1, a2, a3, a4), ')'))`.
- * Each `_${parent}_${child}` hidden rule's body is rewritten from
- * `$.<original>` to `seq('(', $.<original>, ')')` so the variant-child
- * template emits its own parens. The `seq('(', CHOICE, ')')` in the
- * parent rule collapses to just `CHOICE` (single-member seq collapses
- * later by simplifyRule).
- *
- * Falls back to a no-op when the rule's variant-choice position is not
- * wrapped in any literal-flanking seq (e.g. the variant aliases are
- * direct members of a top-level choice — nothing to push down).
- *
- * @param rules - The mutable rule map; modified in place for both the
- *   parent rule and each `_${parent}_${child}` hidden rule.
- * @param parentKind - The override-polymorph parent kind name.
- * @param children - Registered variant-child short names for `parentKind`.
- */
-```
-
-#### body
-
-```text
-// Rewrite the parent rule: find seq members that contain a choice of
-// aliases matching the registered variant children, extract the
-// literal prefix/suffix inside that seq, and strip them. For each
-// matched alias, rewrite its `_${parent}_${child}` hidden-rule body
-// to wrap with the same prefix/suffix.
-```
-
-### `packages/codegen/src/compiler/link.ts::rewriteSeqWithVariantAliasChoice`
-
-```text
-/**
- * Walk a rule tree looking for a seq whose members include a choice
- * whose every member (unwrapped through variant/alias) is an alias
- * targeting a registered variant-child visible name. When found,
- * extract the surrounding literal string members of that seq, push
- * them into each alias's hidden-rule body, and return the parent seq
- * with those literals stripped. Non-matching subtrees are returned
- * unchanged.
- */
-```
-
-#### body
-
-```text
-// Does this seq directly contain the alias-choice?
-```
-
-### `packages/codegen/src/compiler/link.ts::isAllAliasChoice`
-
-```text
-/**
- * Is `rule` a choice whose every member (after unwrapping variant
- * wrappers) is a reference to one of the registered variant-child
- * visible names? Link's `resolveRule` keeps `alias($._hidden, $.visible)`
- * as the ALIAS wrapper (a bare-symbol alias content is never reduced to a
- * plain symbol) — the `core.type === ALIAS` arm checks `core.value` (the
- * alias name) for this shape; the `core.type === SYMBOL` arm checking
- * `core.name` covers an unaliased bare reference to the variant-child kind.
- */
-```
-
-### `packages/codegen/src/compiler/link.ts::applyVariantScaffoldPushDown`
-
-```text
-/**
- * Given a seq containing the variant-alias choice at `choiceIdx`, extract
- * the flanking string-literal members of the seq and push them into each
- * alias's `_${parent}_${child}` hidden-rule body. Return the seq with the
- * literals removed (single-member seq collapses to its inner content).
- */
-```
-
-```text
-// nothing to push
-```
-
-#### body
-
-```text
-// ALIAS wrapper: `core.value` is the alias name (the visible variant-child
-// kind). The SYMBOL arm below covers an unaliased bare reference.
-```
-
-#### body
-
-```text
-// `collectAliasTargets` at Link entry seeds both `rules[hiddenName]`
-// (the hidden rule) and `rules[visibleName]` (the alias target)
-// with separate references to the same source content. Wrap once
-// and assign to both so the visible kind's emitted template —
-// which is what render consults — picks up the pushed scaffold.
-```
-
-#### body
-
-```text
-// Strip the literals we just pushed down, keep everything else (the
-// choice itself plus any non-string members).
-```
-
 ### `packages/codegen/src/compiler/link.ts::charFallback`
 
 ```text
@@ -4003,18 +3890,6 @@ parser.c's `#define TOKEN_COUNT`: symbol ids below it are the parser's tokens (t
  */
 ```
 
-### `packages/codegen/src/compiler/link.ts::prefix`
-
-```text
-/** Members of the outer seq that appear before the choice. */
-```
-
-### `packages/codegen/src/compiler/link.ts::suffix`
-
-```text
-/** Members of the outer seq that appear after the choice. */
-```
-
 ### `packages/codegen/src/compiler/link.ts::fieldName`
 
 ```text
@@ -5146,10 +5021,9 @@ stamped it. `VariantChild.definedBy` (`definedByOf`, reading the
 automatic-variant record) tells which path stamped a given arm, so a consumer can still single out an
 author-declared variant without re-deriving it.
 
-Link reads the derivation twice (`applyOverridePolymorphs`, and the final
-`LinkedGrammar.variantChildren` table that normalize and assemble consume),
-so the answer is computed from the rule tree at each point rather than
-carried through a side channel.
+Assembly reads the derivation once, over the link-time rules
+(`variantChildrenOfGrammar`), so the answer is computed from the rule tree
+rather than carried through a side channel.
 
 ### `packages/codegen/src/compiler/opaque-facts.ts::OPAQUE_FACTS`
 
@@ -5701,15 +5575,6 @@ wire has no protected names and prunes nothing.
 #### body
 
 ```text
-// Apply wire-produced variant alias push-down (ambient scaffolding into
-// variant children). `applyOverridePolymorphs` discovers its own
-// (parent, children) pairs structurally from `rules`
-// (`deriveStructuralVariantChildren`).
-```
-
-#### body
-
-```text
 // Occurrence identity for alias-bodied mints: a ref to a rule whose
 // entire body is `alias($.source, $.display)` is, in grammar truth, an
 // occurrence of `source` — the parser keeps `source`'s symbol as the
@@ -5865,71 +5730,6 @@ parser rule; only the sittir-side rule the model reads changes.
 // bypasses the evaluate pipeline). The predicate is now derived on-demand
 // from `raw.rules` via `deriveComplexAliasTargetHidden` (structural
 // derivation, not a cached set). See project_pr_e_spec_premises_false.
-```
-
-### `packages/codegen/src/compiler/link.ts::VariantChoiceLocation`
-
-```text
-// ---------------------------------------------------------------------------
-// promotePolymorph — wrap heterogeneous-field choices in PolymorphRule
-// ---------------------------------------------------------------------------
-//
-```
-
-### `packages/codegen/src/compiler/link.ts::applyOverridePolymorphs`
-
-Pushes a variant-adoption choice's ambient scaffold down into its variant
-children. The (parent, children) pairs come from `deriveVariantChildren` over
-the rules as they stand mid-link (past wire's alias injection and
-`resolveRule`), after `stampLabelProvenance`. The only
-structural mutation is `pushAmbientScaffoldIntoVariantChildren`, for a parent
-whose choice holds none of the children's own members (typescript's
-`public_field_definition`); every other parent is left as it is.
-
-### `packages/codegen/src/compiler/link.ts::findVariantChoice`
-
-#### body
-
-```text
-// Matches bare choices and seq-wrapped choices.
-```
-
-#### body
-
-```text
-// More than one choice in the seq is ambiguous — bail.
-```
-
-#### body
-
-```text
-// No direct choice — check if exactly one member is a seq that contains
-// exactly one choice (the variant choice nested in an inner seq, e.g. function_type).
-// Guard: there must be zero choices at the outer level AND exactly one in the
-// inner seq; if more than one choice total, bail (ambiguous).
-```
-
-#### body
-
-```text
-// Make sure there is no other member that is also a seq with a choice in it,
-// and no choices at all elsewhere in the outer seq.
-```
-
-```text
-// would have been caught above, defensive
-```
-
-#### body
-
-```text
-// Ensure there is only ONE choice total across outer + inner levels.
-```
-
-#### body
-
-```text
-// Merge outer prefix/suffix with the inner seq's non-choice members.
 ```
 
 ### `packages/codegen/src/compiler/link.ts::TOKEN_NAMES`

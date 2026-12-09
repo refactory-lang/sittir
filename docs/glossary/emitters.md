@@ -6866,8 +6866,7 @@ the validator maps byte-identical to the factory-map output.
 
 ### `packages/codegen/src/emitters/factory-map.ts::collectVariantAdoptedBranches`
 
-Variant-adopted branches are kinds that went through Link's push-down
-(`pushAmbientScaffoldIntoVariantChildren`): they classify as `branch` but still
+Variant-adopted branches are kinds that classify as `branch` but still
 carry the variant-child kinds on `variantChildKinds`. They must land in
 `polymorphVariants` so that `.from()`-dispatch and the validator's deep-read
 path both know which kinds participate in `variant()` adoption.

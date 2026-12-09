@@ -69,7 +69,6 @@ import { compileWordMatcher, matchesWordShape } from '../util/word-matcher.ts';
 import { dfaAccepts, patternDfa } from './model/pattern-automaton.ts';
 import { admittedLineEndings } from './model/line-endings.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
-import { undisplayedKindAddress } from '../dsl/arm-names.ts';
 import { mappedName } from '../dsl/bind.ts';
 import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { isAliasMintedRef } from './variant-structural.ts';
@@ -238,7 +237,6 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 
 	classifyHiddenRules(rules, linkCtx);
 
-	applyOverridePolymorphs(rules);
 	const complexAliasTargetHidden = deriveComplexAliasTargetHidden(rawRules);
 	const topLevelAliasBodies = collectTopLevelAliasBodies(
 		rules,
@@ -991,7 +989,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 		}
 		const kept = new Map<string, Rule<'evaluate'>>();
 		for (const [key, arms] of armsByKey) {
-			kept.set(key, arms.find((arm) => annotationsWithoutSources(arm.annotations) !== undefined) ?? arms[0]!);
+			kept.set(key, arms.find((arm) => !(arm.type === SYMBOL && arm.relaxedKeywords !== undefined)) ?? arms[0]!);
 		}
 		const members = rule.members.flatMap((member) => {
 			const key = wordArmKey(member);
@@ -1489,176 +1487,6 @@ function dereferenceTopLevelAliasBody(
 	if (!target) return rule;
 	seen.add(refName);
 	return { ...dereferenceTopLevelAliasBody(target, ctx, resolvedRules, seen), inlinedFrom: refName };
-}
-
-export interface VariantChoiceLocation {
-	choice: ChoiceRule<'link'>;
-	prefix: Rule<'link'>[];
-	suffix: Rule<'link'>[];
-}
-
-const variantNameOf = (parentKind: string) => {
-	const prefix = `${undisplayedKindAddress(parentKind)}_`;
-	return (name: string): boolean => name.startsWith(prefix);
-};
-
-export function applyOverridePolymorphs(rules: Record<string, Rule<'link'>>): void {
-	for (const [parentKind, rule] of Object.entries(rules)) {
-
-		const found = findVariantChoice(rule);
-		if (!found) continue;
-
-		const isVariantName = variantNameOf(parentKind);
-		const symbolInNames = (r: Rule<'link'>): boolean => {
-			let inner = r;
-			if (inner.type === OPTIONAL) inner = inner.content;
-			if (inner.type === ALIAS) return isVariantName(inner.value);
-			return inner.type === SYMBOL && isVariantName(inner.name);
-		};
-		const symbolInRule = (r: Rule<'link'>): boolean => {
-			if (symbolInNames(r)) return true;
-			const inner = r;
-			if (inner.type === CHOICE) return inner.members.some(symbolInNames);
-			if (inner.type === SEQ)
-				return inner.members.some((m) => symbolInNames(m) || (m.type === CHOICE && m.members.some(symbolInNames)));
-			return false;
-		};
-		const anyChildMemberInFoundChoice = found.choice.members.some(symbolInRule);
-		if (!anyChildMemberInFoundChoice) {
-			pushAmbientScaffoldIntoVariantChildren(rules, parentKind);
-			continue;
-		}
-	}
-}
-
-function pushAmbientScaffoldIntoVariantChildren(rules: Record<string, Rule<'link'>>, parentKind: string): void {
-	const variantChildVisibleNames = (name: string): boolean => name.startsWith(`${parentKind}_`);
-	const parentRule = rules[parentKind];
-	if (!parentRule) return;
-
-	const rewritten = rewriteSeqWithVariantAliasChoice(parentRule, rules, variantChildVisibleNames);
-	if (rewritten !== parentRule) rules[parentKind] = rewritten;
-}
-
-function rewriteSeqWithVariantAliasChoice(
-	rule: Rule<'link'>,
-	rules: Record<string, Rule<'link'>>,
-	variantChildVisibleNames: (name: string) => boolean
-): Rule<'link'> {
-	switch (rule.type) {
-		case SEQ: {
-			const choiceIdx = rule.members.findIndex((m) => isAllAliasChoice(m, variantChildVisibleNames));
-			if (choiceIdx !== -1) {
-				return applyVariantScaffoldPushDown(rule, choiceIdx, rules);
-			}
-			const members = rule.members.map((m) => rewriteSeqWithVariantAliasChoice(m, rules, variantChildVisibleNames));
-			return { ...rule, members };
-		}
-		case CHOICE: {
-			const members = rule.members.map((m) => rewriteSeqWithVariantAliasChoice(m, rules, variantChildVisibleNames));
-			return { ...rule, members };
-		}
-		case OPTIONAL:
-		case REPEAT:
-		case REPEAT1:
-		case FIELD:
-		case TOKEN: {
-			const content = rewriteSeqWithVariantAliasChoice(
-				(rule as { content: Rule<'link'> }).content,
-				rules,
-				variantChildVisibleNames
-			);
-			return { ...(rule as object), content } as Rule<'link'>;
-		}
-		default:
-			return rule;
-	}
-}
-
-function isAllAliasChoice(rule: Rule<'link'>, variantChildVisibleNames: (name: string) => boolean): boolean {
-	if (rule.type !== CHOICE || rule.members.length === 0) return false;
-	return rule.members.every((m) => {
-		const core = m;
-		if (core.type === ALIAS) return variantChildVisibleNames(core.value);
-		if (core.type === SYMBOL) return variantChildVisibleNames(core.name);
-		return false;
-	});
-}
-
-function applyVariantScaffoldPushDown(
-	seq: SeqRule<'link'>,
-	choiceIdx: number,
-	rules: Record<string, Rule<'link'>>
-): Rule<'link'> {
-	const prefix = seq.members.slice(0, choiceIdx).filter((m) => m.type === STRING) as StringRule<'link'>[];
-	const suffix = seq.members.slice(choiceIdx + 1).filter((m) => m.type === STRING) as StringRule<'link'>[];
-	if (prefix.length === 0 && suffix.length === 0) return seq;
-	const choice = seq.members[choiceIdx] as ChoiceRule<'link'>;
-	for (const member of choice.members) {
-		const core = member;
-		let visibleName: string | null = null;
-		if (core.type === ALIAS) {
-			visibleName = core.value;
-		} else if (core.type === SYMBOL) {
-			visibleName = core.name;
-		}
-		if (!visibleName) continue;
-		const hiddenName = `_${visibleName}`;
-		const body = rules[hiddenName] ?? rules[visibleName];
-		if (!body) continue;
-		const wrapped: Rule<'link'> = {
-			type: SEQ,
-			members: [...prefix, body, ...suffix]
-		};
-		if (hiddenName in rules) rules[hiddenName] = wrapped;
-		if (visibleName in rules) rules[visibleName] = wrapped;
-	}
-	const remaining = seq.members.filter((m, i) => i === choiceIdx || m.type !== STRING);
-	if (remaining.length === 1) return remaining[0]!;
-	return { type: SEQ, members: remaining };
-}
-
-export function findVariantChoice(rule: Rule<'link'>): VariantChoiceLocation | null {
-	if (isChoice(rule)) {
-		return { choice: rule, prefix: [], suffix: [] };
-	}
-	if (rule.type === SEQ) {
-		const choiceIdx = rule.members.findIndex((m) => m.type === CHOICE);
-		if (choiceIdx !== -1) {
-			const more = rule.members.findIndex((m, i) => i !== choiceIdx && m.type === CHOICE);
-			if (more !== -1) return null;
-			return {
-				choice: rule.members[choiceIdx] as ChoiceRule<'link'>,
-				prefix: rule.members.slice(0, choiceIdx),
-				suffix: rule.members.slice(choiceIdx + 1)
-			};
-		}
-
-		const innerSeqIdx = rule.members.findIndex(
-			(m) => m.type === SEQ && (m as SeqRule<'link'>).members.some((mm) => mm.type === CHOICE)
-		);
-		if (innerSeqIdx === -1) return null;
-		const outerChoiceCount = rule.members.filter((m) => m.type === CHOICE).length;
-		if (outerChoiceCount > 0) return null;
-		const innerSeq = rule.members[innerSeqIdx] as SeqRule<'link'>;
-		const innerChoiceIdx = innerSeq.members.findIndex((m) => m.type === CHOICE);
-		if (innerChoiceIdx === -1) return null;
-		const innerChoiceCount = innerSeq.members.filter((m) => m.type === CHOICE).length;
-		const otherSeqChoiceCount = rule.members
-			.filter((m, i) => i !== innerSeqIdx && m.type === SEQ)
-			.reduce((acc, m) => acc + (m as SeqRule<'link'>).members.filter((mm) => mm.type === CHOICE).length, 0);
-		if (innerChoiceCount !== 1 || otherSeqChoiceCount > 0) return null;
-		const outerPrefix = rule.members.slice(0, innerSeqIdx);
-		const outerSuffix = rule.members.slice(innerSeqIdx + 1);
-		const innerPrefix = innerSeq.members.slice(0, innerChoiceIdx);
-		const innerSuffix = innerSeq.members.slice(innerChoiceIdx + 1);
-		return {
-			choice: innerSeq.members[innerChoiceIdx] as ChoiceRule<'link'>,
-			prefix: [...outerPrefix, ...innerPrefix],
-			suffix: [...innerSuffix, ...outerSuffix]
-		};
-	}
-	return null;
 }
 
 const TOKEN_NAMES: Record<string, string> = {
