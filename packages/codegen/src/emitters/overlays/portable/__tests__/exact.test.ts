@@ -84,6 +84,12 @@ describe('exactSlotsOf', () => {
 		expect([...set.kinds, ...set.unmapped, ...set.raw.map((arm) => arm.kind)]).toEqual([]);
 	});
 
+	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
+		const typescript = await exactOf('typescript');
+		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.list', 'pattern.object']);
+	}, 180_000);
+
 	it('puts a raw arm whose reasons are all decided per value in the per-value group', () => {
 		expect(rawGroupOf(['preset', 'scalar'])).toBe('value');
 		expect(rawGroupOf(['opaque', 'unread'])).toBe('kind');

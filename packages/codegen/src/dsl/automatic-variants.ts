@@ -1,5 +1,6 @@
-import { annotationsOf, withAnnotations } from './annotations.ts';
-import type { Rule, RuleAnnotations } from '../types/rule.ts';
+import { annotationsOf, withAnnotations, withoutDefinedBy } from './annotations.ts';
+import type { Rule } from '../types/rule.ts';
+import type { RuleAnnotationsShape } from './annotations.ts';
 import { armNameOf, undisplayedKindAddress } from './arm-names.ts';
 import { collectSymbolRefs } from '../util/reachable-rules.ts';
 import { isChoiceType } from '../types/runtime-shapes.ts';
@@ -19,9 +20,10 @@ import {
 export const ENRICH_AUTOMATIC_VARIANTS_KEY = '__enrichedAutomaticVariants__' as const;
 
 export interface AutomaticVariants {
-	readonly keys: Set<string>;
 	readonly supertypeOwners: ReadonlySet<string>;
 }
+
+let stampedLabels = 0;
 
 export type CopyBase = (owner: string) => string;
 
@@ -40,7 +42,7 @@ interface ArmShape {
 	readonly named?: boolean;
 	readonly content?: ArmShape;
 	readonly members?: readonly ArmShape[];
-	readonly annotations?: RuleAnnotations;
+	readonly annotations?: RuleAnnotationsShape;
 }
 
 const SLOT_BOUNDARIES = new Set(['FIELD', 'TOKEN', 'IMMEDIATE_TOKEN', 'ALIAS', 'PATTERN', 'STRING', 'SYMBOL']);
@@ -78,14 +80,13 @@ export function automaticVariantKey(arm: unknown): string | undefined {
 	return `${annotations.variantOf}\u0000${annotations.variant ?? ''}\u0000${refOf(shape)}`;
 }
 
-function labelOf(owner: string, display: string | undefined, ownerIsSupertype: boolean): RuleAnnotations {
+function labelOf(owner: string, display: string | undefined, ownerIsSupertype: boolean): RuleAnnotationsShape {
 	return display === undefined ? { variantOf: owner } : { variant: armNameOf(owner, display, ownerIsSupertype), variantOf: owner };
 }
 
-function withAutomaticLabel(core: ArmShape, label: RuleAnnotations, automatic: AutomaticVariants): ArmShape {
-	const out = withAnnotations(core, label);
-	automatic.keys.add(automaticVariantKey(out)!);
-	return out;
+function withAutomaticLabel(core: ArmShape, label: RuleAnnotationsShape): ArmShape {
+	stampedLabels++;
+	return withAnnotations(core, { ...label, definedBy: 'enrich' });
 }
 
 function isElementChoiceRef(node: ArmShape, elementChoices: ReadonlySet<string>): boolean {
@@ -115,7 +116,7 @@ export function isSupertypeOwner(
 	if (supertypeNames.has(owner)) return true;
 	if (!isParserHiddenName(owner) || inlineNames.has(owner)) return false;
 	const rule = rules[owner];
-	return hiddenChoiceClass(rule, (name) => rules[name], isNamedArmChoice(rule)) === 'supertype';
+	return (rule as ArmShape | undefined)?.annotations?.hoisted !== true && hiddenChoiceClass(rule, (name) => rules[name], isNamedArmChoice(rule)) === 'supertype';
 }
 
 function referencingRules(rules: Readonly<Record<string, unknown>>): ReadonlyMap<string, readonly string[]> {
@@ -151,7 +152,7 @@ function stampRuleVariants(
 	symbols: SymbolSource
 ): unknown {
 	const ownerIsSupertype = automatic.supertypeOwners.has(owner);
-	const label = (core: ArmShape): ArmShape => withAutomaticLabel(core, labelOf(owner, armDisplayOf(core), ownerIsSupertype), automatic);
+	const label = (core: ArmShape): ArmShape => withAutomaticLabel(core, labelOf(owner, armDisplayOf(core), ownerIsSupertype));
 	const stamp = (member: ArmShape): ArmShape => {
 		const core = coreOf(member);
 		if (annotationsOf(core)?.variantOf !== undefined || isDisplayedLiteral(core)) return member;
@@ -198,44 +199,42 @@ export function stampAutomaticVariants(
 	);
 	const automatic: AutomaticVariants =
 		into === undefined
-			? { keys: new Set(), supertypeOwners }
-			: { keys: into.keys, supertypeOwners: new Set([...into.supertypeOwners, ...supertypeOwners]) };
+			? { supertypeOwners }
+			: { supertypeOwners: new Set([...into.supertypeOwners, ...supertypeOwners]) };
 	const hostsOf = referencingRules(rules);
 	for (const owner of Object.keys(rules)) {
 		const rule = rules[owner];
 		if (rule === undefined || (owners !== undefined && !owners.has(owner))) continue;
-		const stamped = automatic.keys.size;
+		const stamped = stampedLabels;
 		const labelOwner = splicedHostOf(baseOf(owner), rules, hostsOf, automatic.supertypeOwners);
 		rules[owner] = stampRuleVariants(labelOwner, rule, (name) => rules[name], automatic, elementChoices, symbols) as Rule;
-		if (into !== undefined && automatic.keys.size > stamped && supertypeOwners.has(labelOwner)) (into.supertypeOwners as Set<string>).add(labelOwner);
+		if (into !== undefined && stampedLabels > stamped && supertypeOwners.has(labelOwner)) (into.supertypeOwners as Set<string>).add(labelOwner);
 	}
 	return automatic;
 }
 
 function isAutomaticVariants(value: unknown): value is AutomaticVariants {
 	const record = value as Partial<AutomaticVariants> | undefined;
-	return record?.keys instanceof Set && record.supertypeOwners instanceof Set;
+	return record?.supertypeOwners instanceof Set;
 }
 
 export function getEnrichAutomaticVariants(grammar: unknown): AutomaticVariants | undefined {
 	if (!grammar || typeof grammar !== 'object' || !(ENRICH_AUTOMATIC_VARIANTS_KEY in grammar)) return undefined;
 	const value = (grammar as Record<string, unknown>)[ENRICH_AUTOMATIC_VARIANTS_KEY];
-	if (!isAutomaticVariants(value)) throw new Error('enrich: the automatic-variant sidecar is malformed; expected { keys: Set, supertypeOwners: Set }');
+	if (!isAutomaticVariants(value)) throw new Error('enrich: the automatic-variant sidecar is malformed; expected { supertypeOwners: Set }');
 	return value;
 }
 
 export function seedAutomaticVariants(grammar: unknown): AutomaticVariants {
 	const enriched = getEnrichAutomaticVariants(grammar);
 	return enriched === undefined
-		? { keys: new Set(), supertypeOwners: new Set() }
-		: { keys: new Set(enriched.keys), supertypeOwners: new Set(enriched.supertypeOwners) };
+		? { supertypeOwners: new Set() }
+		: { supertypeOwners: new Set(enriched.supertypeOwners) };
 }
 
-export function withoutAutomaticVariants(rule: unknown, automatic: AutomaticVariants): unknown {
-	if (automatic.keys.size === 0) return rule;
+export function withoutAutomaticVariants(rule: unknown): unknown {
 	const strip = (node: ArmShape): ArmShape => {
-		const key = automaticVariantKey(node);
-		const own = key !== undefined && automatic.keys.has(key) ? withoutLabel(node) : node;
+		const own = annotationsOf(node)?.variantOf !== undefined && annotationsOf(node)?.definedBy === 'enrich' ? withoutLabel(node) : node;
 		if (own.type !== undefined && SLOT_BOUNDARIES.has(own.type)) return own;
 		if (own.members !== undefined) {
 			const members = own.members.map(strip);
@@ -252,9 +251,9 @@ export function withoutAutomaticVariants(rule: unknown, automatic: AutomaticVari
 
 export function withoutLabel<T>(rule: T): T {
 	const arm = rule as ArmShape;
-	const drop = (annotations: RuleAnnotations | undefined): RuleAnnotations | undefined => {
+	const drop = (annotations: RuleAnnotationsShape | undefined): RuleAnnotationsShape | undefined => {
 		if (annotations === undefined) return undefined;
-		const { variant: _variant, variantOf: _variantOf, ...rest } = annotations;
+		const { variant: _variant, variantOf: _variantOf, definedBy: _definedBy, ...rest } = annotations;
 		return Object.keys(rest).length === 0 ? undefined : rest;
 	};
 	const rebuild = (node: ArmShape): ArmShape => {
@@ -265,25 +264,31 @@ export function withoutLabel<T>(rule: T): T {
 	return (arm.type === 'ALIAS' && arm.content !== undefined ? { ...arm, content: rebuild(arm.content) } : rebuild(arm)) as T;
 }
 
-export function withAuthoredLabel<T>(site: T, label: RuleAnnotations, automatic: AutomaticVariants): T {
-	const out = withAnnotations(site, label);
-	const key = automaticVariantKey(out);
-	if (key !== undefined) automatic.keys.delete(key);
-	return out;
+export function withAuthoredLabel<T>(site: T, label: RuleAnnotationsShape): T {
+	return withoutDefinedBy(withAnnotations(site, label));
 }
 
-export function carriedLabel<T>(site: T, original: unknown, automatic: AutomaticVariants): T {
+export function carriedLabel<T>(site: T, original: unknown): T {
 	const core = coreOf(original as ArmShape);
 	const annotations = annotationsOf(core);
 	if (annotations?.variantOf === undefined || annotationsOf(coreOf(site as ArmShape))?.variantOf !== undefined) return site;
 	const { variant, variantOf, default: isDefault } = annotations;
-	const label: RuleAnnotations = { variantOf, ...(variant === undefined ? {} : { variant }), ...(isDefault === true ? { default: true } : {}) };
-	const automaticLabel = automatic.keys.has(automaticVariantKey(core) ?? '');
-	const out = throughPrec(site as ArmShape, (siteCore) => withAnnotations(siteCore, label)) as T;
-	const key = automaticVariantKey(coreOf(out as ArmShape));
-	if (key !== undefined && automaticLabel) automatic.keys.add(key);
-	else if (key !== undefined) automatic.keys.delete(key);
-	return out;
+	const label: RuleAnnotationsShape = { variantOf, ...(variant === undefined ? {} : { variant }), ...(isDefault === true ? { default: true } : {}) };
+	const automaticLabel = annotations.definedBy === 'enrich';
+	return throughPrec(site as ArmShape, (siteCore) => (automaticLabel ? withAnnotations(siteCore, { ...label, definedBy: 'enrich' }) : withoutDefinedBy(withAnnotations(siteCore, label)))) as T;
+}
+
+export function wordLabelled<T>(kept: T, arms: readonly unknown[], word: string): T {
+	const labelOf = (arm: unknown): RuleAnnotationsShape | undefined => annotationsOf(coreOf(arm as ArmShape));
+	const labelled = arms.filter((arm) => labelOf(arm)?.variantOf !== undefined);
+	const winner = labelled.find((arm) => labelOf(arm)?.variant === word) ?? labelled[0];
+	if (winner === undefined || coreOf(winner as ArmShape) === coreOf(kept as ArmShape)) return kept;
+	const bare = throughPrec(withoutLabel(kept) as ArmShape, (core) => {
+		const { default: _default, ...rest } = core.annotations ?? {};
+		const { annotations: _annotations, ...node } = core;
+		return (Object.keys(rest).length === 0 ? node : { ...node, annotations: rest }) as ArmShape;
+	});
+	return carriedLabel(bare as T, winner);
 }
 
 export function relabelledArm(site: unknown, original: unknown, automatic: AutomaticVariants): unknown {
@@ -291,11 +296,10 @@ export function relabelledArm(site: unknown, original: unknown, automatic: Autom
 	const annotations = annotationsOf(core);
 	const owner = annotations?.variantOf;
 	if (owner === undefined) return site;
-	const key = automaticVariantKey(core);
-	if (key === undefined || !automatic.keys.has(key)) {
+	if (annotations?.definedBy !== 'enrich') {
 		const { variant, default: isDefault } = annotations!;
-		return withAuthoredLabel(site, { variantOf: owner, ...(variant === undefined ? {} : { variant }), ...(isDefault === true ? { default: true } : {}) }, automatic);
+		return withAuthoredLabel(site, { variantOf: owner, ...(variant === undefined ? {} : { variant }), ...(isDefault === true ? { default: true } : {}) });
 	}
 	const ownerIsSupertype = automatic.supertypeOwners.has(owner);
-	return throughPrec(site as ArmShape, (siteCore) => withAutomaticLabel(siteCore, labelOf(owner, armDisplayOf(siteCore), ownerIsSupertype), automatic));
+	return throughPrec(site as ArmShape, (siteCore) => withAutomaticLabel(siteCore, labelOf(owner, armDisplayOf(siteCore), ownerIsSupertype)));
 }

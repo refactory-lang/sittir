@@ -779,6 +779,17 @@ macro_rules! napi_engine {
             /// (`arena::cell::BLANK_UNIT`).
             #[::napi_derive::napi]
             pub const CELL_BLANK_UNIT: u32 = $crate::arena::cell::BLANK_UNIT;
+            /// The bits of a `TextRef` head's length field, below its kind
+            /// (`arena::text_ref::LENGTH_BITS`).
+            #[::napi_derive::napi]
+            pub const TEXT_REF_LENGTH_BITS: u32 = $crate::arena::text_ref::LENGTH_BITS;
+            /// A whole string's `TextRef` length field (`arena::text_ref::WHOLE`).
+            #[::napi_derive::napi]
+            pub const TEXT_REF_WHOLE: u32 = $crate::arena::text_ref::WHOLE as u32;
+            /// An extended slice's `TextRef` length field
+            /// (`arena::text_ref::EXTENDED`).
+            #[::napi_derive::napi]
+            pub const TEXT_REF_EXTENDED: u32 = $crate::arena::text_ref::EXTENDED as u32;
             /// The bits a record header's or a leaf entry's kind field takes
             /// in the built arena (`EngineGrammar::KIND_BITS`).
             #[::napi_derive::napi]
@@ -888,6 +899,10 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_WORDS_SOURCE: u32 = $crate::arena::side::field::SOURCE_WORDS;
             #[::napi_derive::napi]
+            pub const SIDE_FIELD_READ: u32 = $crate::arena::side::field::READ;
+            #[::napi_derive::napi]
+            pub const SIDE_WORDS_READ: u32 = $crate::arena::side::field::READ_WORDS;
+            #[::napi_derive::napi]
             pub const SIDE_FIELD_CHANGED_LEADING: u32 = $crate::arena::side::field::CHANGED_LEADING;
             #[::napi_derive::napi]
             pub const SIDE_FIELD_CHANGED_TRAILING: u32 = $crate::arena::side::field::CHANGED_TRAILING;
@@ -960,12 +975,9 @@ macro_rules! napi_engine {
             pub const NODE_RECORD: u32 = $crate::arena::side::field::NODE_RECORD;
             #[::napi_derive::napi]
             pub const RUN_ROW_WORDS: u32 = $crate::arena::side::RUN_ROW_WORDS;
-            /// A source entry's head bytes, and where in it the address of
-            /// the read's own side record starts (`arena::source`).
+            /// A source entry's head bytes (`arena::source`).
             #[::napi_derive::napi]
             pub const SOURCE_HEAD_BYTES: u32 = $crate::arena::source::HEAD_BYTES;
-            #[::napi_derive::napi]
-            pub const SOURCE_SIDE_BYTE: u32 = $crate::arena::source::SIDE_BYTE;
 
             /// Whether the records a read of `source` leaves answer its nodes
             /// as the tree a parse of it gives does (`Engine::backer_parity`):
@@ -1168,7 +1180,7 @@ macro_rules! napi_engine {
             /// keeps no copy of such a word. Freeing the chunk, or disposing
             /// the engine, detaches both. Refuses an engine already disposed
             /// and a runtime that does not allow external array buffers.
-            #[::napi_derive::napi(ts_return_type = "{ data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | null")]
+            #[::napi_derive::napi(ts_return_type = "{ data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | null")]
             pub fn read_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, chunk: f64) -> ::napi::Result<Option<$crate::napi_engine::Made>> {
                 let engine = engine_of(engine)?;
                 let chunk: u32 = $crate::napi_engine::checked_whole(chunk, "chunk")?;
@@ -1203,6 +1215,7 @@ macro_rules! napi_engine {
                 Ok(::serde_json::json!({
                     "root": parsed.root.map(|at| at.0),
                     "source": parsed.source.0,
+                    "read": parsed.read.0,
                     "errors": parsed.errors,
                 })
                 .to_string())
@@ -2089,6 +2102,10 @@ where
         self.table(at).source_of(at)
     }
 
+    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
+        std::ptr::addr_eq(self.table(one), self.table(other)) && self.table(one).same_source(one, other)
+    }
+
     fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         self.table(at).breaks_spelled_lf(at)
     }
@@ -2201,8 +2218,9 @@ where
 
 /// The buffers JavaScript reads chunk `chunk` of `store`'s built arena
 /// through, when a read wrote the chunk: `{ data, meta }` for a words chunk
-/// of its records, `{ bytes, meta }` for a string chunk of its sources, the
-/// meta held weakly, so freeing the chunk detaches it.
+/// of its records, `{ bytes, meta }` for a string chunk of its sources,
+/// `{ refs, meta }` for a `TextRef` chunk, the meta held weakly, so freeing
+/// the chunk detaches it.
 ///
 /// # Errors
 ///
@@ -2218,6 +2236,9 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     } else if let Some(read) = built.parsed_string_mem(chunk) {
         let Some(data) = buffers.view::<u8>(env, true, chunk, || Some(read.mem))? else { return Ok(None) };
         ("bytes", data, read.meta)
+    } else if let Some(read) = built.text_refs_mem(chunk) {
+        let Some(data) = buffers.view::<u32>(env, false, chunk, || Some(read.mem))? else { return Ok(None) };
+        ("refs", data, read.meta)
     } else {
         return Ok(None);
     };

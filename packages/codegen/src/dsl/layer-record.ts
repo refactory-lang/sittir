@@ -65,7 +65,7 @@ export interface LayerRecord {
 	readonly automaticVariants: AutomaticVariants;
 	readonly stageBases: StageBases | undefined;
 	readonly enrichedUpstream: GrammarResult;
-	readonly projections: Provenance | undefined;
+	readonly projections: Provenance;
 	readonly derivationRecords: DerivationRecords;
 	readonly diagnostics: readonly GrammarDiagnostic[];
 }

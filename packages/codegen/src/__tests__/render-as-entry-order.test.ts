@@ -58,6 +58,21 @@ describe('the render-as-entry records', () => {
 		expect(records.at(-1)).toBe(TAIL);
 	}, 60_000);
 
+	it('meet an expectation of their code, which is not stale', async () => {
+		const compilation = await compilationOf("expectDiagnostics: { 'render-as-entry-missing': ['tok_open', 'tok_close'] }");
+		const { compilation: surfaced, blocked } = surfaceCompilation(compilation);
+		expect(blocked).toEqual([]);
+		expect(surfaced.grammarDiagnostics.filter((d) => d.code === 'render-as-entry-missing')).toHaveLength(2);
+		expect(surfaced.grammarDiagnostics.some((d) => d.code === 'expect-diagnostics-stale')).toBe(false);
+	}, 60_000);
+
+	it('leave an expectation of a code nothing raises stale', async () => {
+		const compilation = await compilationOf("expectDiagnostics: { 'render-as-entry-missing': ['tok_open', 'tok_close', 'word'] }");
+		const { compilation: surfaced, blocked } = surfaceCompilation(compilation);
+		expect(blocked.map((d) => [d.code, d.ownerKind])).toEqual([['expect-diagnostics-stale', 'word']]);
+		expect(surfaced.grammarDiagnostics.at(-1)).toMatchObject({ code: 'expect-diagnostics-stale', ownerKind: 'word' });
+	}, 60_000);
+
 	it('are allowed by their code, which leaves them in the list and unblocking', async () => {
 		const compilation = await compilationOf('');
 		const { compilation: surfaced, blocked } = surfaceCompilation(compilation, new Set(['render-as-entry-missing']));

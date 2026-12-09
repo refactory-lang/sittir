@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "4b8a018ec2aaff775aa440ab053923bccc899a856adc8d338cf1f9862c01fb32";
+export const hash = "d11072400a81505dd06df9b66884ee63f3e4bbe01aaaaf0246d1b317885fb2b9";
 
 export const renames = {
 	module: "file",
@@ -23,15 +23,12 @@ export const renames = {
 	import_from_statement: "from_import_statement",
 	with_statement: "resource_statement",
 	pass_statement: "empty_statement",
-	elif_clause: "else_if_clause",
 	except_clause: "catch_clause",
 	case_clause: "match_case_clause",
-	with_clause: "resource_clause",
-	with_item: "item_resource_clause",
+	with_item: "resource_element",
 	for_in_clause: "for_comprehension_clause",
 	if_clause: "if_comprehension_clause",
 	relative_import: "relative_import_clause",
-	import_prefix: "prefix_relative_import_clause",
 	aliased_import: "alias_import_clause",
 	wildcard_import: "wildcard_import_clause",
 	keyword_argument: "named_argument",
@@ -66,7 +63,7 @@ export const renames = {
 	type_conversion: "conversion_interpolation_expression",
 	union_pattern: "or_pattern",
 	dict_pattern: "map_pattern",
-	class_pattern: "struct_pattern",
+	class_pattern: "construct_pattern",
 	keyword_pattern: "field_struct_pattern",
 	splat_type: "rest_type",
 	string: "string_literal",
@@ -105,12 +102,14 @@ export default grammar(
 			attribute: { "2": field("property") },
 			case_pattern_list: { "0/0": field("elements"), "1/0/0": field("elements"), "2/0": field("elements") },
 			class_definition: [{ "3": field("bases") }, { "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)), "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)) }],
-			class_pattern: { "0": field("type"), "2": field("fields") },
+			class_pattern: { "0": field("type") },
 			conditional_expression: { "0": field("consequence") },
 			default_parameter: { "2": field("default") },
 			dictionary_splat_pattern: [{ "1": field("pattern") }, { ".": merge("map_rest_pattern", ["dictionary_splat_pattern", "splat_pattern_dictionary"]) }],
 			expression_list: { "0": field("elements"), "1/1/0/0/1": field("elements") },
 			expression_statement_tuple: { "0": field("elements"), "1/0/1": field("elements") },
+			for_in_clause: { "2": field("target"), "4": field("iterables") },
+			for_statement: { "2": field("target"), "4": field("iterable") },
 			keyword_pattern: { "2": field("pattern") },
 			list: { "1/0": field("elements") },
 			list_pattern: { "1/0": field("elements") },
@@ -126,10 +125,9 @@ export default grammar(
 			splat_pattern_dictionary: { "1": field("pattern") },
 			splat_pattern_list: { "1": field("pattern") },
 			subscript: { "0": field("object"), "2": field("index"), "2/0": field("elements"), "2/1/0/1": field("elements") },
-			try_statement: { "3": field("handlers"), "4/0": field("alternative"), "5/0": field("finalizer") },
+			try_statement: { "3": field("handlers") },
 			typed_default_parameter: { "4": field("default") },
-			with_clause_bare: { "0": field("items"), "1/0/1": field("items") },
-			with_clause_paren: { "1": field("items") },
+			with_statement: { "2": field("resources") },
 			lambda_within_for_in_clause: { ".": merge("lambda_expression", ["lambda_within_for_in_clause", "lambda"]) }
 		}
 	})

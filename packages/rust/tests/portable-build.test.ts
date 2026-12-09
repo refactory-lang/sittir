@@ -21,16 +21,19 @@ describe('the portable build through the strict table', () => {
 		expect(method).not.toHaveProperty('body');
 		expect(render(runtime.build(method as never))).toBe('fn m(&self) {\n    a;\n}');
 	});
-	it("reads an if's and an else's blocks as their statements and the expressions they end with, and an else's bare if as its one statement, which builds bare", () => {
+	it("reads an if's block as its statements and the expression they end with, its else as the block or the if it holds, and builds each back", () => {
 		const ifOf = (source: string): unknown =>
 			(runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly { readonly statements: readonly unknown[] }[] }).statements[0]!.statements[0];
 		const valued = ifOf('fn f() { if c { a; 1 } else { b; 2 } }');
 		const one = (value: number) => ({ $path: 'literal.number.integer', $value: value });
-		expect(valued).toEqual({ $path: 'statement.if', condition: 'c', statements: ['a'], trailingExpression: one(1), alternative: { $path: 'clause.else', statements: ['b'], trailingExpression: one(2) } });
+		expect(valued).toEqual({ $path: 'statement.if', condition: 'c', statements: ['a'], trailingExpression: one(1), alternative: [{ $path: 'statement.block', statements: ['b'], trailingExpression: one(2) }] });
 		expect(render(runtime.build(valued as never))).toBe('if c {\n    a;\n    1\n} else {\n    b;\n    2\n}');
 		const elseIf = ifOf('fn f() { if c {} else if d {} }');
-		expect(elseIf).toEqual(ifOf('fn f() { if c {} else { if d {} } }'));
+		expect(elseIf).toMatchObject({ $path: 'statement.if', condition: 'c', alternative: [{ $path: 'statement.if', condition: 'd' }] });
 		expect(render(runtime.build(elseIf as never))).toBe('if c {} else if d {}');
+		const blockIf = ifOf('fn f() { if c {} else { if d {} } }');
+		expect(blockIf).toMatchObject({ $path: 'statement.if', condition: 'c', alternative: [{ $path: 'statement.block', statements: [{ $path: 'statement.if', condition: 'd' }] }] });
+		expect(render(runtime.build(blockIf as never))).toBe('if c {} else {\n    if d {}\n}');
 	});
 
 	it("reads a loop's block as its statements and the expression they end with, and builds the block from them", () => {

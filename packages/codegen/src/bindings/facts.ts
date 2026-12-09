@@ -68,7 +68,7 @@ export interface ClaimFact {
 	readonly flag?: string;
 	readonly template?: TemplateFact;
 	readonly match?: LeadMatch;
-	readonly value?: boolean;
+	readonly value?: boolean | number;
 	readonly token?: string;
 }
 
@@ -104,6 +104,8 @@ type SlotRouteFact =
 			readonly parent: string;
 			readonly multiple: boolean;
 			readonly via: readonly SlotSelector[];
+			readonly holds?: readonly string[];
+			readonly follows?: string;
 	  } & SlotSelector);
 
 export type NamedSlotFact = Exclude<SlotFact, { readonly route: 'dropped' }>;
@@ -196,6 +198,7 @@ export interface ModelNode {
 	readonly unit: boolean;
 	readonly layout: boolean;
 	readonly seated: boolean;
+	readonly anon: boolean;
 	readonly slots: readonly ModelSlot[];
 	readonly subtypes: readonly string[];
 	readonly defaultSubtype: string | null;
@@ -210,6 +213,7 @@ export interface ModelNode {
 	readonly textLeavesThrough: readonly string[];
 	readonly shownAs: readonly string[];
 	readonly spells: readonly string[];
+	readonly spelledFields?: Readonly<Record<string, string>>;
 	readonly list?: ModelList;
 	readonly templateLayout?: unknown;
 }

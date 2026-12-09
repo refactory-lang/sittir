@@ -1508,11 +1508,15 @@ What link makes of a hidden choice rule: `'enum'` (every member a literal),
 `'named-arms'` (a named-arm choice, left a polymorph), or `'supertype'`
 (every member, nested choices flattened, supertype-compatible).
 
+### `packages/codegen/src/dsl/rule-patterns.ts::optionalReferenceOf`
+
+The symbol an optional holds, seen through precedence and field wrappers: `optional(x)`, `optional(field(f, x))` and `field(f, optional(x))` all give `x`. It is built on `optionalContentOf`, the predicate enrich's clause hoist reads, so the cycle pick sees an optional slot as enrich does.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::hiddenChoiceClass`
 
 The one hidden-choice classification, used by link's
 `classifyHiddenChoiceRule` and by the automatic stamp's `isSupertypeOwner`.
-No class for a hoisted rule or a rule whose root is not a CHOICE (a
+No class for a rule whose root is not a CHOICE (a
 `PREC`-wrapped choice included). Otherwise `'enum'` when every top-level
 member is a literal (`isEnumMember`), `'named-arms'` when `namedArms` says so,
 `'supertype'` when every member of the flattened choice
@@ -1523,7 +1527,7 @@ sees the resolved rule, where it is gone, so both must classify the core alike
 (scm's `_group_expression`). `storageBodyOf` resolves a named alias's storage rule for the
 literal test; `namedArms` is supplied because link reads that fact from the
 raw rules. A declared supertype is link's own override and not part of this
-test.
+test. The automatic stamp's `isSupertypeOwner` withholds the class from a hoisted rule, which is the DSL layer reading its own stamp.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ChoiceShape`
 
@@ -1702,6 +1706,8 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
+The result also keeps the original's `spelledFields`, joined with its own, through `absorbIds`, as every rewrite that builds a rule from other rules does.
+
 #### body
 
 ```text
@@ -1724,6 +1730,8 @@ literal text of a keyword-shaped rule body (STRING, TOKEN- or prec-wrapped).
  */
 ```
 
+
+It also joins each absorbed rule's own `spelledFields` onto the host (`withSpelledFields`). Every rewrite that builds a rule from other rules absorbs them, since their ids must survive it: a collapse or splice through `withAttrsFrom`, choice factoring through `absorbAlignedIds` and `factoredSeqOf`. So every such rewrite keeps the fields its rules spell.
 ### `packages/codegen/src/dsl/rule-attrs.ts::withKindFacts`
 
 ```text
@@ -1819,36 +1827,12 @@ rebuild goes through here.
 /** The arms of a choice (`members`); `[]` otherwise. */
 ```
 
-### `packages/codegen/src/dsl/rule-metadata.ts::makeRuleMetadata`
-
-```text
-/** Construct opaque rule metadata from the real shape — the single write seam. */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::readRuleMetadata`
-
-```text
-/**
- * Read opaque rule metadata back as the real shape. Sanctioned callers only
- * (see module header) — never call from compiler logic or an emitter's
- * branching path.
- *
- * Accepts `unknown` (not just `RuleMetadata`) as input: hand-constructed test
- * fixtures and some dsl-layer boundary shapes (`FieldLike`/`RuntimeRule`,
- * types/runtime-shapes.ts) carry `metadata` typed loosely — the read seam
- * itself is still the single sanctioned place the real shape is exposed, so
- * widening the input type here doesn't loosen the opacity contract on
- * `RuleBase.metadata` (which stays `RuleMetadata`, unreadable without this
- * function regardless of caller layer).
- */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::normalizeEnumMembers`
+### `packages/codegen/src/dsl/rule-patterns.ts::normalizeEnumMembers`
 
 Normalizes a closed literal set to its canonical rule shape. A single literal
 collapses to that StringRule, so downstream phases classify it as the
 corresponding keyword or token instead of carrying a degenerate enum; two or
-more members stay a ChoiceRule (enum-shaped). No metadata is attached.
+more members stay a ChoiceRule (enum-shaped). No annotations are attached.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::combineMultiplicity`
 
@@ -2017,14 +2001,17 @@ more members stay a ChoiceRule (enum-shaped). No metadata is attached.
 /**
  * Return the rule to inline for a hidden symbol target, or `null` if the
  * target should not be inlined. Takes the referring symbol and the
- * `InlineRefsCtx` (rules + `hoistedKinds`) and resolves the target itself.
+ * `InlineRefsCtx` (rules + `cycleSeats`) and resolves the target itself.
  * Two target shapes are inlined:
- *  - Hoisted hidden rules (`ctx.hoistedKinds`): inline the body (the
+ *  - A hidden rule whose body is a sequence and whose reference is not in an
+ *    inline cycle (not in `ctx.cycleSeats`): inline the body (the
  *    seq-with-fields) so the referrer's field walker sees the fields directly.
+ *    No rule's annotations decide it. A rule forwarding to one symbol, an
+ *    external's placeholder included, is not a group and keeps its slot.
  *  - Hidden MULTI helpers (body unwraps to a `repeat` / `repeat1`):
  *    inline the whole target rule so the wrapper survives and the
  *    walker marks the child slot as multi-valued.
- * All other hidden rules stay as-is — they are distinct structural
+ * A cycle member that seats or holds is never inlined. All other hidden rules stay as-is — they are distinct structural
  * nodes or dispatch points.
  */
 ```
@@ -2377,34 +2364,6 @@ The runtime's `token`, with `immediate`, typed for authoring (`AuthoringToken`);
  */
 ```
 
-### `packages/codegen/src/dsl/rule-metadata.ts::RuleMetadataShape`
-
-The facts the opaque metadata bag carries, one key per fact because their
-value sets differ: `fieldSource`, `symbolSource` and `aliasSource` record how
-a FIELD, a SYMBOL reference or an ALIAS arose. Every key is read only in the
-DSL phase (enrich, transform); no compiler or model phase branches on
-metadata.
-
-### `packages/codegen/src/dsl/rule-metadata.ts::fieldSource`
-
-```text
-/** Who placed a FIELD: the grammar, an override patch, or enrich. */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::symbolSource`
-
-```text
-/** How a SYMBOL reference arose: the grammar, link, or an enrich group-lift (the fact transform-path's descent keys on). */
-```
-
-### `packages/codegen/src/dsl/rule-metadata.ts::aliasSource`
-
-Stamped `'visible-group'` by enrich's `makeVisibleGroupAlias` on the
-content alias it mints for a promoted hidden rule. The only reader is
-`dsl/transform/transform-path.ts`'s `isEnrichContentAlias`, which keys on
-this field alone to decide whether path-descent should travel transparently
-through the alias.
-
 ### `packages/codegen/src/dsl/builders.ts::RuleBuilder`
 
 ```text
@@ -2458,7 +2417,7 @@ The underscore-less address of a kind: strips every leading underscore,
 unconditionally — the one way this module removes a hidden prefix.
 `display-name.ts`'s `displayOfParserName` applies it only
 to a hidden-prefixed parser name; `automatic-variants.ts`'s `armDisplayOf`
-and `node-map.ts`'s `armFactsOf` apply it directly to a SYMBOL's own name or
+and `node-map.ts`'s `armOf` apply it directly to a SYMBOL's own name or
 a literal arm's resolved kind to get the name an arm label is built from.
 
 ### `packages/codegen/src/dsl/arm-names.ts::prefixNamedSuffix`
@@ -2518,7 +2477,7 @@ The one arm-naming rule: a supertype owner names its members by
 own tokens or trailing category word); any other owner by
 `prefixNamedSuffix(owner, display) ?? display` (the owner-prefix suffix, or
 the bare display when the display isn't so prefixed). `automatic-variants.ts`'s
-`labelOf` and `node-map.ts`'s `armFactsOf` both route through this one
+`labelOf` and `node-map.ts`'s `armOf` both route through this one
 function so an arm's enrich-stamped name and its structurally-derived name
 can never diverge.
 
@@ -2734,6 +2693,10 @@ authored label that spells the automatic name is never taken for automatic
 and survives a later strip. `relabelledArm`'s authored branch and
 `transform/transform.ts`'s `withVariantAnnotation` (every `variant()`) go
 through it.
+
+### `packages/codegen/src/dsl/automatic-variants.ts::wordLabelled`
+
+The one word arm a choice keeps, carrying the label of its duplicates: the label that names the word when any duplicate holds it, else the first labelled arm in grammar order, else its own. A winning label replaces the kept arm's label and default, whichever order the duplicates come in. Link calls it and reads nothing.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::relabelledArm`
 
@@ -3233,47 +3196,6 @@ only coerce their inputs before delegating here.
 
 `attributeBuilder.choice`. A choice with no blank member (`rule-patterns.ts::isBlank`) is built as it is, nonterminal. A blank arm makes the choice optional over its other arms (`rule-patterns.ts::withoutBlankMembers`): one arm is that arm made optional, several are their choice made optional, and none is blank (the empty choice). It goes through `buildOptional`, not the empty-match fold of `attributeBuilder.optional`, so `choice(',', blank())` keeps its `','` as `optional(',')` does in the render rules `flatten` builds through it. Every compile-side choice is built here (`compiler/flatten.ts::construct`, `compiler/simplify.ts::simplifyChoiceRule`), so a blank made after the compile boundary (an `eof()` that normalize lowers, a sequence that emptied) folds as the boundary folds an authored one (`compiler/canonical-rules.ts::canonicalChoiceRule`).
 
-### `packages/codegen/src/dsl/rule-metadata.ts::module`
-
-```text
-/**
- * dsl/rule-metadata.ts — the REAL shape behind `RuleBase.metadata`'s opaque
- * `RuleMetadata` brand (types/rule-metadata-brand.ts), plus its construct/read
- * accessors.
- *
- * Mirrors the two-seam split already established by
- * `compiler/opaque-facts.ts` for slot-level facts: WRITING is unrestricted
- * (`makeRuleMetadata` — any phase may record a provenance fact; recording is
- * not the same as branching on it), READING the real shape back
- * (`readRuleMetadata`, `RuleMetadataShape`) is restricted to:
- *   - `dsl/enrich.ts`
- *   - `dsl/wire/*.ts` (including wire's transform machinery, e.g.
- *     `dsl/transform/transform-path.ts`'s `symbolSource`/`aliasSource`
- *     descent keying)
- *   - diagnostics-emission code (e.g. `packages/tools/src/validate/*`,
- *     node-model serialization in `emitters/node-model.ts`)
- *
- * Everything else — compiler phases (`compiler/*.ts`) and emitters that drive
- * codegen DECISIONS (as opposed to serializing a diagnostic dump) — must treat
- * `RuleMetadata` as opaque: construct-and-forget or blind-carry only, never
- * call `readRuleMetadata` to branch. This is enforced by
- * `dsl/__tests__/rule-metadata-layering.test.ts` (see that file's header for
- * the mechanism).
- *
- * The compiler must neither read a provenance tag NOR reconstruct
- * authorship STRUCTURALLY. A fact a later phase decides on travels as
- * return-value dataflow or a carried record (e.g. `compiler/link.ts`'s
- * `classifyHiddenRule` / `classifyHiddenChoiceRule`, and the
- * automatic-variant record link's `definedByOf` reads), never as a tag a
- * later phase re-reads.
- *
- * Layering: `types/rule-metadata-brand.ts` (which `types/` CAN own, since it
- * has no dsl-facing dependency) declares the opaque brand type `RuleMetadata`.
- * This module imports that brand and casts through it internally — the only
- * place in the codebase allowed to do so.
- */
-```
-
 ### `packages/codegen/src/dsl/authoring-globals.d.ts::module`
 
 ```text
@@ -3750,6 +3672,8 @@ non-token body.
  * exactly the same token sequence.
  */
 ```
+
+A `PATTERN` is fixed when its language is exactly one string (`util/pattern-pieces.ts::patternLiteral`): go's newline terminator `/\n/` writes `\n`, rust's `/\/\//` writes `//`. The symbol catalog reads a pattern's literal text through this function (`symbol-table.ts::literalRuleValue`), so the two readings are one derivation.
 
 The SEQ join inserts a space only where the lexer needs one: when the last character of the left part and the first of the right are both word characters under `wordCharClass`. A punctuation pair joins tight (`seq('(', ')')` is `()`, not `( )`), a word pair keeps its space (`raw const`), and a `tokenized` context means the parts are one lexeme, so no seam exists at all. The joiner is the same question the render sink answers at write time; there is no fixed joiner string.
 
@@ -4285,16 +4209,9 @@ The list a lead can split: a head-form separated list (`separatedListBodyInfo`) 
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::armsDifferOnlyByLiteralChoice`
 
-```text
-/**
- * Two choice arms that differ ONLY at literal-choice positions must stay
- * one kind with an enum slot — splitting them would mint a form whose
- * sole difference is a cardinality-1 (determined) enum.
- * `mintStructuredChoiceArm`'s callers decline such arms. Returns true
- * when the arms are structurally identical except for at least one
- * literal-choice position whose texts differ.
- */
-```
+Two choice arms that differ only at a literal-choice position stay one kind with an enum slot: splitting them would mint a form whose sole difference is a determined enum, so the clause hoist (`enrich.ts::applyClauseHoist`) declines to hoist such an arm. True when the arms are structurally identical except for exactly one literal-choice position whose texts differ.
+
+A literal-choice position is a string, a choice of them, or a symbol with no node of its own (hidden or inlined, asked of the `SymbolSource`) whose rule, or enrich's minted keyword rule of that name (`kwRules`), holds one literal (`symbolLiteralOf`). A field edit that names a fixed token turns its string into such a keyword rule, so the arms it tells apart read the same before and after the edit, and the layer stays enrich's fixpoint. A visible rule that holds a literal is a kind of its own and compares by name.
 
 #### body
 
@@ -5141,6 +5058,8 @@ minted group.
  */
 ```
 
+Each arm, through precedence, must be an alias or a symbol that is not a text token, so every arm is one node. It refuses string arms, text-token symbols and nested choices, which `isSupertypeLike` admits (a nested choice when its arms are named aliases): rust's `_primitive_type`, a choice of `u8`, `i8` and the other primitive names, is supertype-like but not a hidden pure union.
+
 ### `packages/codegen/src/dsl/automatic-groups.ts::peelTransparentElementWrappers`
 
 ```text
@@ -5217,6 +5136,8 @@ scope. A body whose elements are all fielded is left alone.
  */
 ```
 
+When the grammar labelled only the repeated elements (java's `provides A with B, C`), the head takes that label and the repeat is left as written, so the parser labels every element and link folds them into one list. The head is then fielded, so a second enrich leaves it alone.
+
 The mint declines when the element is a choice one of whose arms already
 carries a field (`hasFieldedArm`): a uniform `element` field over that
 choice would erase the arm's own label, which routes that arm at read
@@ -5228,7 +5149,7 @@ enum_assignment)`) is the shape this covers.
 
 ### `packages/codegen/src/dsl/enrich.ts::separatedListTail`
 
-The one list-element predicate: whether the member at `i` heads a separated list. That is, the next member (through prec wrappers) is a repeat whose content `separatorOf` reads as `seq(SEP, element)` with no trailing separator, the element has the head's shape (`sameElementShape`), and the head is neither fielded inside nor able to match empty. It returns the repeat, its content and the prec wrappers on each, which `fieldSeparatedListElements` rebuilds. A list's head and its tail elements are one slot, so they are fielded together or not at all. The per-member field passes (`applySymbolToField`, `tryPromoteInRepeatSeq`, `tryPromoteInRepeatMember`, `applyChoiceArmFieldWrap`) leave a member for which this holds to `fieldSeparatedListElements`, which fields the head and every tail element with one name. A pass that fielded the head alone would leave an unfielded tail that list fusion, which compares field names, cannot join to it (go `statements`).
+The one list-element predicate: whether the member at `i` heads a separated list. That is, the next member (through prec wrappers) is a repeat whose content `separatorOf` reads as `seq(SEP, element)` with no trailing separator, the element has the head's shape (`sameElementShape`), and the head is neither fielded inside nor able to match empty. An unfielded head also matches a repeat element the grammar labelled, compared through that label, and `elementField` then holds its name. It returns the repeat, its content and the prec wrappers on each, which `fieldSeparatedListElements` rebuilds. A list's head and its tail elements are one slot, so they are fielded together or not at all. The per-member field passes (`applySymbolToField`, `tryPromoteInRepeatSeq`, `tryPromoteInRepeatMember`, `applyChoiceArmFieldWrap`) leave a member for which this holds to `fieldSeparatedListElements`, which fields the head and every tail element with one name. A pass that fielded the head alone would leave an unfielded tail that list fusion, which compares field names, cannot join to it (go `statements`).
 
 ### `packages/codegen/src/dsl/enrich.ts::SeparatedListTail`
 
@@ -6267,7 +6188,7 @@ The identity of a token body, compared the way tree-sitter compares tokens: the 
 
 Names every inline text token of a non-terminal rule. A text token is an unnamed PATTERN, or a TOKEN / IMMEDIATE_TOKEN whose content (after peeling PREC) is not a STRING: the shapes tree-sitter otherwise extracts as an anonymous auxiliary token (`<rule>_token<n>`), which the reader cannot tell apart from the text around it. Sites with the same body (`tokenBodyKey`) share one minted rule, as tree-sitter shares one auxiliary token among them.
 
-Names come from `ctx.namingRules`, which defaults to `rules` itself. Enrich passes the upstream rules, so a site named after the rule that held it upstream keeps that name after enrich lifts it into a hoisted arm (rust `line_comment_text1`, not the lifted arm's name). A body is named after the first rule in naming order that holds it, with any leading underscores dropped: `<owner>_text`, or `<owner>_text1..n` in site order when that owner holds more than one body. A body enrich produced that has no upstream site is named after its owner in `rules`. Only the names still referenced are minted.
+Names come from `ctx.namingRules`, which defaults to `rules` itself. Enrich passes the upstream rules, so a site named after the rule that held it upstream keeps that name after enrich lifts it into a hoisted arm (rust `line_comment_text1`, not the lifted arm's name). A body is named after the first rule in naming order that holds it, with any leading underscores dropped: `<owner>_text`, or `<owner>_text1..n` in site order when that owner holds more than one body. A body enrich produced that has no upstream site is named after its owner in `rules`. Only the names still referenced are minted. Each minted rule sits right after the rule it is named after, so it keeps the place its inline token had: tree-sitter breaks a same-length tie by rule order, which is how C's `#if` beats `preproc_directive`. Moving a token moves the generated kind ids after it.
 
 The minted rule is one site's body without its site annotations: the first body visited, or the first that holds no empty choice (`annotations.ts::emptyChoicesWithin`) when the first does. Each site becomes a reference to it that keeps the site's annotations (`variantOf` and the like belong to the arm, not to the token) and carries the records of the site's root; when the site is not the one whose body was minted, the reference also carries every empty choice within that body, even when the two spell one key (`tokenBodyKey` reads no record), so the choice is refused in the rule that wrote it for as long as that rule holds the reference. A site whose body was minted keeps its records on their carriers inside the minted rule. `owners` lists the rules that reference each minted name. The walk does not descend into a named ALIAS (the alias already names its content) or into a token (a token is one site). A rule whose root is a terminal is skipped, since it is already a named token. `ctx.symbol` builds the reference in the calling runtime's own shape. A minted name the grammar already uses is an error. Two owners whose names agree once their leading underscores are dropped give their bodies one name: with `selects`, two accepted bodies that differ as `selects` returns them are an error naming both owners, since one minted rule cannot hold both tokens, unless `sameForms` says they split into the same forms, in which case one of them is minted as above; without it, every site of that name references the one body minted.
 
@@ -6344,6 +6265,10 @@ family's display.
 The content under a chain of named aliases.
 ```
 
+### `packages/codegen/src/dsl/rule-transforms.ts::tokenBodyOwners`
+
+Token rules grouped by body (`tokenBodyKey`), in the order given: for each body, the rules that write it. tree-sitter's `extract_tokens` gives a token body several rules share one hidden `<first owner>_token<n>` symbol and makes those rules nonterminals, so the first owner in a list names the auxiliary tokens of every rule in it. The catalog coverage check and `GrammarView.auxTokensOf` both read it.
+
 ### `packages/codegen/src/dsl/rule-transforms.ts::unaliasWordDisplays`
 
 Rewrites each alias to a word display (`wordDisplaysOf`) to the word itself, a keyword arm to `alias('<keyword>', <word>)`, so the parser issues the word at those sites. Only a choice holding a site it rewrote drops an equal arm.
@@ -6398,7 +6323,7 @@ Whether an origin records a rule enrich minted, as opposed to an authored hidden
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isSupertypeLike`
 
-Whether a hidden rule's body is a choice of kinds: symbols, strings and named aliases, through precedence. A member that is itself a choice counts when every one of its arms is a named alias, so the body reads the same before and after the alias-distribution stage splits `alias(choice(...), name)` into a choice of aliases. A nested choice of anything else is not supertype-like.
+Whether a hidden rule's body is a choice of kinds: symbols, strings and named aliases, through precedence. A member that is itself a choice counts when every one of its arms is a named alias, so the body reads the same before and after the alias-distribution stage splits `alias(choice(...), name)` into a choice of aliases. A nested choice of anything else is not supertype-like. It is wider than `isHiddenPureUnionRule`, which admits only arms that are each one node. Beyond those it admits string arms, symbols that are text tokens and nested choices of named aliases, so typescript's `_semicolon`, `_automatic_semicolon` or `;`, is supertype-like but not a hidden pure union. It refuses an alias arm with no name, which `isHiddenPureUnionRule` admits.
 
 ### `packages/codegen/src/dsl/enrich-ctx.ts::EnrichCtx`
 
@@ -6486,14 +6411,7 @@ The catalog row for tree-sitter's builtin ERROR symbol (`ts_builtin_sym_error`),
 
 ### `packages/codegen/src/dsl/symbol-table.ts::literalRuleValue`
 
-```text
-/**
- * The literal text a grammar-JSON rule node stands for, when the node is
- * itself a bare `STRING` or an unnamed `ALIAS` wrapping one — the two rule
- * shapes tree-sitter treats as a literal for aliasing purposes. Returns
- * `undefined` for every other rule shape.
- */
-```
+The literal text a grammar-JSON rule node stands for: a bare `STRING`, an unnamed `ALIAS` wrapping one, or a `PATTERN` without flags whose language is exactly one string, such as go's newline terminator `/\n/`. A pattern's text is `rule-patterns.ts::collectFixedLiteral`'s, the reading every fixed-text consumer shares; the flags test stays here because only grammar JSON carries a pattern's flags. Returns `undefined` for every other rule shape.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::walkGrammarNode`
 
@@ -6878,7 +6796,7 @@ Whether a kind is hidden on the generated surface, from the two parser symbol fl
 
 ### `packages/codegen/src/dsl/symbol-table.ts::seatedOf`
 
-A kind seats on its parent when its rule is `hoisted` and its content lands
+A kind seats on its parent when its rule is `hoisted`, or is the member picked for an inline cycle it sits in (`cycleRole` `seat`, from `LinkedGrammar.cycleSeats`; the role is authoritative for a cycle member), and its content lands
 in a node its parent emits. A kind the parser declares a supertype (`supertype` on its
 kind entry) has no node: its subtypes reach the parent's slot directly,
 the way any supertype's do, so there is nothing to seat. Typescript
@@ -6886,9 +6804,8 @@ the way any supertype's do, so there is nothing to seat. Typescript
 `export_statement`'s variants, both supertypes to the parser, so link
 classifies it a supertype and its node claims its arms.
 
-Link reads it to decide whether a hidden rule is left as a hoisted form
-(`classifyHiddenRule`), assemble to classify the kind before the node exists,
-and the node for `seated`, so all three read the same fact.
+Assemble reads it to classify the kind before the node exists, and the node for
+`seated`, so both read the same fact.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::supertypeArmsOf`
 
@@ -6932,7 +6849,8 @@ One catalog row. Beyond the id tables, it carries:
 - `aux`: parser.c declares the symbol as `aux_sym_…`, an auxiliary symbol the grammar never named (a repeat helper or, when `terminal`, an anonymous auxiliary token), read by `compiler/diagnostics/catalog-coverage.ts::auxTokenKinds`;
 - `supertype`: the symbol is a tree-sitter supertype (`collectSymbolFlags`), read by `surfaceHiddenOf` and `parserSupertypeOf`;
 - `terminal`: the symbol's id is below parser.c's `TOKEN_COUNT` (`collectTokenCount`), so the parser issues it as a token;
-- `visibleExternal`: the row is declared in the grammar's `visibleExternals` (`stampVisibleExternals`).
+- `visibleExternal`: the row is declared in the grammar's `visibleExternals` (`stampVisibleExternals`);
+- `copy`: the row names a copy in the grammar's `splitFrom`, or tree-sitter's repeat helper of one (`stampCopies`), read by `emitters/kind-discriminant.ts::isHiddenCopyEntry`.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::symbolNameIsNotable`
 
@@ -7142,7 +7060,7 @@ layer's inherited records pass through `rewriteInherited`, and its own merge ove
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerRecord`
 
-The one record a completed layer hands the layer above, on its result's start rule: its `depth` (1 for `grammar.sittir.ts`, one more per layer above), the `upstream` grammar (`GrammarJson`) its derivation records stay keyed to, whether the layer is `generated`, its `fixpoint` (`LayerFixpoint`: enrich's checked run over the layer's result with its three sidecars, which the layer above takes as its base, and the check's diagnostics), run once when first asked, the conflict `resolutions` (the file the first layer gave), the dead enrich mints, the text tokens, the lift names, the effect log, the records (`mergedRecords`), where each layer's render bodies go among the rules (`SynthesizedRules`), the top layer's automatic-variant record (`automatic-variants.ts::AutomaticVariants`), the stage bases (`StageBases`), the projections (`verbs/effects.ts::Provenance`, for a layer that inherits a record), the conflict-derivation records (`wire/derivation-records.ts::DerivationRecords`) and the diagnostics the passes recorded (`layer-not-enrich-fixpoint`, `edit-site-missing`), which `evaluate` hands the compile gate. JSON never carries it.
+The one record a completed layer hands the layer above, on its result's start rule: its `depth` (1 for `grammar.sittir.ts`, one more per layer above), the `upstream` grammar (`GrammarJson`) its derivation records stay keyed to, whether the layer is `generated`, its `fixpoint` (`LayerFixpoint`: enrich's checked run over the layer's result with its three sidecars, which the layer above takes as its base, and the check's diagnostics), run once when first asked, the conflict `resolutions` (the file the first layer gave), the dead enrich mints, the text tokens, the lift names, the effect log, the records (`mergedRecords`), where each layer's render bodies go among the rules (`SynthesizedRules`), the top layer's automatic-variant record (`automatic-variants.ts::AutomaticVariants`), the stage bases (`StageBases`), the projections (`verbs/effects.ts::Provenance`; on layer 1 only its own copies' `splitFrom`, with no binding effects), the conflict-derivation records (`wire/derivation-records.ts::DerivationRecords`) and the diagnostics the passes recorded (`layer-not-enrich-fixpoint`, `edit-site-missing`), which `evaluate` hands the compile gate. JSON never carries it.
 
 ### `packages/codegen/src/dsl/layer-record.ts::SynthesizedRules`
 
@@ -7422,7 +7340,7 @@ The conflict sets the `conflicts` callback returns. The first layer's are its se
 
 ### `packages/codegen/src/dsl/layer.ts::completeLayer`
 
-Completion, in order. The layer's lists, its conflict sets among them, are renamed by its renames (`verbs/rename.ts::renamedLists`, as `LAYER_LIST_RENAMES` says), and so are the enrich text tokens. Automatic variants are stamped over the layer's grammar view, with the supertype and inline lists the verbs' copies joined. Enrich mints that nothing reaches (`wire/dead-mints.ts::deadEnrichMints`) are blanked, and `inline` and `supertypes` leave them out. The dead set covers every way a mint dies without tracking any one of them: a lift renamed onto an authored variant, a lift whose owner the grammar re-authors, a lift left behind by a body rewrite. Each dead rule's entry is reassigned to the runtime's own `blank()` and no rule object is changed; the blank carries, as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), the empty choices the blanking erases (`blankedEmptyChoices`), so a body another rule shares is untouched, and reassigning an existing key keeps the key order, which fixes parser symbol ids. tree-sitter's generate drops the unreachable blank rule, `transpile/prune-grammar-json.ts::pruneOrphanedPlaceholderRules` removes it from grammar.json, and the canonical prune removes it from sittir's grammar. The record's dead mints, the layer's own and the inherited ones this layer still does not reach, become `orphanedSyntheticGroups`: one reachability (`reachableRuleNames`) decides both, so a name a lower layer left dead and this layer reaches again is live, and every record it owns is raised. Reachability starts from the extras, externals and `word` as the layer renamed them, a list the layer leaves out being its base's, so a rule a renamed extra reaches is live. The layer's result (`layerResult`), its bodies and lists as the runtime takes them, is checked against enrich (`enrichFixpoint`) with the display families every effect so far declares, the inherited ones and the layer's own. The check is the record's `fixpoint`, run at most once. Every layer is checked where it is produced: an authored layer runs it at completion and records its diagnostic, while a generated layer (`LayerConfig`'s `generated`) runs it only when asked, by the layer above taking its base or by its producer (`dsl/evaluate.ts::generatedLayerDiagnostics`). The layer's result is taken here, so a later run checks the layer as it completed. No layer checks its base again. The record is built: depth, upstream, whether the layer is generated, the fixpoint check, resolutions, dead mints, text tokens, lift names, effects, the records (`layer-record.ts::mergedRecords`: the ones its base's record carries, rewritten through the effects (`rewriteInherited`), under the layer's own (`ownRecordsOf`), which take the `groups:` entries that nothing in the final rules references (`wire/wire.ts::unmatchedGroupPatterns`)), where the layer's render bodies go (`layer-record.ts::synthesizedOf`, after the rules the runtime holds once the layer's bodies join its base's), wire's automatic-variant record, the stage bases, the projections, derivation records and diagnostics. A layer that inherits a record projects its effects (`provenanceOf`, over the rules before dead mints are blanked) after the ones it inherits (`appendProvenance`); layer 1 records its effects and projects nothing. The record rides on the start rule's body (`withLayerRecord`), normalized for it.
+Completion, in order. The layer's lists, its conflict sets among them, are renamed by its renames (`verbs/rename.ts::renamedLists`, as `LAYER_LIST_RENAMES` says), and so are the enrich text tokens. Reachability (`reachableRuleNames`) is decided next, and the layer's projections drop the split of every copy it reaches whose source is a rule it no longer reaches (`withoutDeadSources`), so that copy is its own base (`automatic-variants.ts::copyBaseOf`). Automatic variants are then stamped over the layer's grammar view, with the supertype and inline lists the verbs' copies joined and each copy labelled through its base, so a label never names a rule the grammar drops. Enrich mints that nothing reaches (`wire/dead-mints.ts::deadEnrichMints`) are blanked, and `inline` and `supertypes` leave them out. The dead set covers every way a mint dies without tracking any one of them: a lift renamed onto an authored variant, a lift whose owner the grammar re-authors, a lift left behind by a body rewrite. Each dead rule's entry is reassigned to the runtime's own `blank()` and no rule object is changed; the blank carries, as its `emptyChoices` annotation (`annotations.ts::withEmptyChoices`), the empty choices the blanking erases (`blankedEmptyChoices`), so a body another rule shares is untouched, and reassigning an existing key keeps the key order, which fixes parser symbol ids. tree-sitter's generate drops the unreachable blank rule, `transpile/prune-grammar-json.ts::pruneOrphanedPlaceholderRules` removes it from grammar.json, and the canonical prune removes it from sittir's grammar. The record's dead mints, the layer's own and the inherited ones this layer still does not reach, become `orphanedSyntheticGroups`: one reachability (`reachableRuleNames`) decides both, so a name a lower layer left dead and this layer reaches again is live, and every record it owns is raised. Reachability starts from the extras, externals and `word` as the layer renamed them, a list the layer leaves out being its base's, so a rule a renamed extra reaches is live. The layer's result (`layerResult`), its bodies and lists as the runtime takes them, is checked against enrich (`enrichFixpoint`) with the display families every effect so far declares, the inherited ones and the layer's own. The check is the record's `fixpoint`, run at most once. Every layer is checked where it is produced: an authored layer runs it at completion and records its diagnostic, while a generated layer (`LayerConfig`'s `generated`) runs it only when asked, by the layer above taking its base or by its producer (`dsl/evaluate.ts::generatedLayerDiagnostics`). The layer's result is taken here, so a later run checks the layer as it completed. No layer checks its base again. The record is built: depth, upstream, whether the layer is generated, the fixpoint check, resolutions, dead mints, text tokens, lift names, effects, the records (`layer-record.ts::mergedRecords`: the ones its base's record carries, rewritten through the effects (`rewriteInherited`), under the layer's own (`ownRecordsOf`), which take the `groups:` entries that nothing in the final rules references (`wire/wire.ts::unmatchedGroupPatterns`)), where the layer's render bodies go (`layer-record.ts::synthesizedOf`, after the rules the runtime holds once the layer's bodies join its base's), wire's automatic-variant record, the stage bases, the projections, derivation records and diagnostics. A layer that inherits a record projects its effects (`provenanceOf`, over the rules before dead mints are blanked) after the ones it inherits (`appendProvenance`); layer 1 projects only its own copies' `splitFrom`, with no binding effects. The record rides on the start rule's body (`withLayerRecord`), normalized for it.
 
 Each other body is returned as its callback returned it unless the pass replaced it: an object body as the pass left it, a dead mint as `blank()`, a kind a rename vacated as the blank the rename left (`verbs/rename.ts::vacatedNames`), and a string or RegExp as written, for the runtime to normalize, because the runtimes normalize a RegExp differently (sittir's `PATTERN` drops its flags). The rules the verbs created follow every body wire evaluated, in creation order, so the runtime appends them last.
 
@@ -7574,7 +7492,7 @@ The field name a degenerate arm carries, read through the same unwrapping as `is
 
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::partitionChoiceArms`
 
-Partitions a choice's arms. Each arm is classified in priority order: field-named (degenerate, else structured named), then nested choice or multi-member seq (structured), then single-nonterminal reference (union), then bare literal. A single-member seq classifies as its sole member.
+Partitions a choice's arms. Each arm is classified in priority order: field-named (degenerate, else structured named), then nested choice or multi-member seq (structured), then an arm the stage admits to a union slot (`ArmStage.isUnionArm`: a single nonterminal reference, and at the simplify stage also a visible fixed-text kind), then bare literal. A single-member seq classifies as its sole member.
 
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::unionRoutingGateB`
 
@@ -7651,6 +7569,10 @@ Mints a bare `field(name, ref)` arm of an element choice as its own visible kind
 ### `packages/codegen/src/dsl/choice-arm-partition.ts::ArmStage::isFieldedSlot`
 
 Whether a choice arm is a slot inside a field.
+
+### `packages/codegen/src/dsl/choice-arm-partition.ts::ArmStage::isUnionArm`
+
+Whether an unlabelled arm can join a choice's union slot. At the DSL stage it is `isSlotNode`. At the simplify stage it is also true for a reference to a visible fixed-text kind: a SYMBOL stamped `nonterminal: false` (flatten's stamp for a reference to a literal rule), not stamped hidden, and carrying a stamped kind id. Such a fixed word tells forms apart (C#'s `discard`, `_`, beside `parenthesized_variable_designation`), so the low level carries it as a kind in the slot rather than dropping it to fixed text, where an arm holding it and an arm without it would hold the same slots. A STRING arm, a hidden fixed-text kind and one with no kind id stay literal arms. `isSlotNode` itself is unchanged, so every other reader of a slot node is unaffected.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::isNonterminalRuleType`
 
@@ -8765,6 +8687,18 @@ Reads the word matcher an evaluated grammar carries under `ENRICH_WORD_MATCHER_K
 
 The key under which an evaluated grammar carries its word matcher: `'__enrichedWordMatcher__'`.
 
+### `packages/codegen/src/dsl/enrich.ts::isEligibleFieldReferent`
+
+Whether a `repeat` of a lone reference to `name`, in a rule that references it once, gets a field named for the referent: the referent is a declared supertype, or a hidden rule `isHiddenPureUnionRule` accepts, one whose every arm is already a node. It uses that test rather than the wider `isSupertypeLike` because the field holds one node per item, and this path does not promote the referent's literal arms into `_kw_` symbols as `promoteLiteralChoiceArms` does for a repeat's inline choice. `isSupertypeLike` also accepts arms that are token text, such as rust's `_primitive_type` (`u8`, `i8`, …) and typescript's `_semicolon` (`_automatic_semicolon` or `;`), and would admit each of those as a referent whose items are not nodes.
+
+### `packages/codegen/src/dsl/enrich.ts::authoredFieldAt`
+
+The field name an authored `field()` patch gives at exactly this index path, or `undefined` when no patch addresses it.
+
+### `packages/codegen/src/dsl/enrich.ts::oneFieldArmsOf`
+
+The seq arms of a rule's choices that the clause hoist must not mint, by rule key. A choice is one list slot only when every arm, a blank aside, holds one and the same field, whether that field is already on the rule or an authored patch will put it there. An arm holds one field when every position in it, through precedence, repeat, optional, seq and nested choice wrappers, is inside a field, and the only field name anywhere in it is that one. A position with no field, such as fixed text between two fields, disqualifies it because a list would lose that text. A second field nested inside the first disqualifies it because that field would land on the parent. Reading both is what keeps the layer an enrich fixpoint: the check re-runs enrich over the patched rule, with no authored sites. Any other arm in the choice, including an unfielded one or one holding a second field, leaves all of its arms to mint as usual. An arm key that also occurs in a choice that does not qualify is not held.
+
 ### `packages/codegen/src/dsl/layer.ts::LayerConfig::contexts`
 
 The contexts the layer declares (`ContextsConfig`).
@@ -8928,6 +8862,10 @@ The `wire/wire.ts::EnrichedUpstream` a layer hands wire: the snapshot's rule bod
 ### `packages/codegen/src/dsl/layer.ts::blankedEmptyChoices`
 
 The empty choices within each unreachable enrich mint a layer blanks (`annotations.ts::emptyChoicesWithin`), by mint name, for the blank that replaces the mint to carry. A copy of the mint the layer's wire makes reports the choices the copy holds under the copy's own name, so a copy, whole or partial, never hides the mint's. A mint is left out when no rule that is not itself a blanked mint still refers to it, directly or through other blanked mints (`rule-patterns.ts::symbolNames`): then the rewrite that dropped the reference, an edit or a redefinition, discarded the content too. A mint that rule still holds is dead only because that rule is unreachable, and the empty choice the grammar wrote there stands. The reference walk runs only when some blanked mint holds an empty choice, so a grammar without one pays only for walking the blanked bodies.
+
+### `packages/codegen/src/dsl/layer.ts::withoutDeadSources`
+
+The projections without the split of a copy the layer reaches whose source is a rule of the layer that it no longer reaches. That copy becomes its own base (`automatic-variants.ts::copyBaseOf`), for the labels the layer stamps and for every later reader of `splitFrom`, so nothing names a rule the grammar drops. A copy the layer does not reach keeps its split, since nothing reads it, and so does a source the layer's rules do not hold, a name a rename moved.
 
 ### `packages/codegen/src/dsl/layer-record.ts::LayerFixpoint::checked`
 
@@ -9175,7 +9113,7 @@ The base a copy of an automatic variant is taken from.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::copyBaseOf`
 
-The base an automatic variant's copy is taken from.
+The base an automatic variant's copy is taken from: a hidden copy's split source, followed to the first rule that is not a hidden copy. A copy whose source the grammar drops has no split (`layer.ts::withoutDeadSources`), so it is its own base.
 
 ### `packages/codegen/src/dsl/bind.ts::AbsentField`
 
@@ -9249,17 +9187,45 @@ Whether every site of the named field, reached through the owner's transparent h
 
 Gives each rule id a new owner.
 
-### `packages/codegen/src/dsl/rule-metadata.ts::Placement`
+### `packages/codegen/src/dsl/rule-attrs.ts::factoredSeqOf`
 
-The fact that a narrow placed this string or alias at a site through a supertype: the kind the narrow is reported on (`ownerKind`), the entry's name (`entry`, as `verbs/narrow.ts::entryLabelOf` writes it) and the outermost supertype. It is stored in the node's metadata (`RuleMetadataShape::placement`), so it travels with the node through renames, later passes and later layers, or goes with it, and it reaches `grammar.json`.
+The seq factored out of a choice of seqs: the factored members, holding the arm seqs' ids. When every arm is a copy of one seq (all carry the same id, as `fanOutSeqChoices` leaves them), it is that seq again, with all its attrs. Otherwise it has no id of its own and absorbs each arm's ids, because it stands for the arms' shared parts rather than any one source seq, and it carries the facts the arms share (`sharedSeqFacts`). A factoring checks `armsCanFactor` first, so no arm's fact is lost. Normalize's `factorChoiceBranches` and flatten's `factorChoiceArms` and `factorSharedLiterals` build their seq with it, at either phase.
 
-### `packages/codegen/src/dsl/rule-metadata.ts::withPlacement`
+### `packages/codegen/src/dsl/rule-attrs.ts::sharedSeqFacts`
 
-The node's metadata with its `Placement` set, keeping every other key.
+The facts every seq arm of a factoring shares, or `undefined` when an arm differs on one. A fact is anything on a seq other than its `type`, `members`, `id` and `absorbedIds`, so the comparison needs no list of them: field, multiplicity, separator, annotations, metadata, `inlinedFrom` and the rest. A missing fact counts as a value, so an arm with a field and an arm without one differ. A bare atom arm is compared by its own value of each fact a seq arm holds: rust's `return` arm carries the same `variantOf` as the `return x` arm, so the two agree (`factEqual`).
 
-### `packages/codegen/src/dsl/rule-metadata.ts::placementOf`
+### `packages/codegen/src/dsl/rule-attrs.ts::armsCanFactor`
 
-The node's `Placement`, or `undefined` when no narrow placed it.
+Whether factoring these arms keeps every fact they carry. The arms must agree (`sharedSeqFacts`). Arms that each repeat do not factor, because `(a x)* | (a y)*` is not `(a (x|y))*`; copies of one source seq do (`armsAreCopies`), since factoring them restores that seq. Optional arms factor, because `(a x)? | (a y)?` is `(a (x|y))?`. The stamped attributes compare the arms with the choice: the six position attributes (`fieldName`, `multiplicity`, `separator`, `optionalElement`, `tokenized`, `immediate`) and `coOptional`, because those are what `withAttrsFrom` copies from the choice to the seq. The position attributes leave the inner choice; `coOptional` and the choice's other facts stay on it (`nonPositionFactsOf`). Normalize's `factorChoiceBranches` and flatten's `factorChoiceArms`, `factorSharedLiterals` and `foldPermutationArms` check it before rebuilding. A choice that fails it stays a choice.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::factEqual`
+
+Whether two rules hold the same value of one fact, ignoring rule ids inside it. A separator compares by `separatorFactsEqual`, the canonical comparison of a separator's token and flags. Any other fact compares by its JSON without `id` and `absorbedIds`. A fact missing from both counts as equal.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::armsAreCopies`
+
+Whether these arms are copies of one seq: every arm carries the same rule id, as `fanOutSeqChoices` leaves them. Factoring copies restores the source seq, so `factoredSeqOf` returns that seq with all its facts, and `armsCanFactor` lets repeated copies through.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::nonPositionFactsOf`
+
+A rule's identity and facts without its structure and the six position attributes. This is what a factored inner choice keeps of its source choice, or the `optional` that takes its place when one arm body is left. `inlinedFrom` has to survive here because `buildSlot` names the slot from it. The position attributes go to the seq around it instead (`withAttrsFrom`). `coOptional` stays, though `withAttrsFrom` copies it to the seq as well: a slot the inner choice supplies needs it to stay required in its optional branch. At a kind's root the factoring runs through `factoredAtRoot`, which has already taken `hidden` and `annotations` off, so those stay on the root alone.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::factoredAtRoot`
+
+Runs a factoring over a kind's root so each root fact ends up on one node. `hidden` and `annotations` belong to the kind: the factoring runs without them and they go back on whatever replaces the root, so a factored root's inner choice does not read as `hoisted`. `inlinedFrom` stays on what the choice became, the inner choice or the `optional` a one-body factoring leaves, because `fanOutSeqChoices` leaves a nested choice at the root with its own id and `inlinedFrom`, and `buildSlot` names the slot from it. When a node with the root's id and `inlinedFrom` remains below the result, the result does not take a copy. When none does, as when identical arms collapse, the result keeps `inlinedFrom`, so the fact is never lost. A root the factoring leaves unchanged is returned as it was.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::ownRuleIds`
+
+A rule's own id followed by the ids it absorbed (`absorbedIds`): every id that names this rule, without looking into its content. `absorbIds` gives a host the own ids of the rules it replaces, and the render reads them to match a join fact keyed by an id the rule absorbed.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::withSpelledFields`
+
+`rule` with `fields` (field name → kind) added to its `spelledFields`, or `rule` itself when it already holds them all. Simplify stamps there the fields of the one-word members it strips from a sequence (`compiler/simplify.ts::simplifySeqRule`), and `absorbIds` carries each absorbed rule's `spelledFields` onto the rule that takes its place, as it does `fixedTokens`, so the field outlives the stripping and every merge. `spelledFieldsWithin` reads them.
+
+### `packages/codegen/src/dsl/rule-attrs.ts::spelledFieldsWithin`
+
+The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. A rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
 
 ### `packages/codegen/src/dsl/rule-metadata.ts::foldOf`
 
@@ -9276,6 +9242,14 @@ Whether a rule, under its PREC wrappers, is a PATTERN, a STRING or a token: a ru
 ### `packages/codegen/src/dsl/rule-patterns.ts::unwrapPrecAndOptional`
 
 Strips `PREC*` and optional wrappers down to the node that decides an arm's slot topology.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::symbolLiteralOf`
+
+The literal a symbol's rule holds: enrich's minted keyword rule of that name (`kwRules`) first, else the grammar's rule, read through `resolveRuleLiteral`; null when the body is not a literal. The permutation keys (`permutationAtomKey`) and the literal-split test (`armsDifferOnlyByLiteralChoice`) both read a symbol's literal through it; the split test asks it only of a symbol with no node of its own.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::mintAddsNodeLevel`
+
+Whether minting a kind over a hidden rule would put a new node level in every position the rule appears in: the grammar declares it a supertype, or its body is a dispatch union (`isSupertypeLike`). Such a rule splices away at parse time, and the one tree node there is its arm's. Enrich's arm mint (`enrich.ts::mintStructuredChoiceArm`) and a `variant()` on a bare hidden symbol arm (`transform/transform.ts::resolvePatch`) both decline on it. The declared half is a stamped grammar fact, not a second test of the shape.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::PrecedenceEntry`
 
@@ -9340,6 +9314,73 @@ Whether a kind parses under its own name, with no alias entry for it.
 
 Predicts the parser's public symbol map (public id → its raw ids) from the grammar, mirroring how tree-sitter 0.27.1 builds it. Symbols that share a default alias are shown as an unaliased symbol with the alias's name and kind if one exists, else as the lowest in tree-sitter's symbol order: externals, then terminals, then non-terminals, each by index. A terminal with no default alias is shown as the first symbol with the same name and kind. The whole map is mirrored; only the union folds are stamped onto kind entries.
 
+### `packages/codegen/src/dsl/symbol-table.ts::stampCopies`
+
+Stamps `copy` on the kind rows the grammar's copies name: each copy in `splitFrom`, and each of tree-sitter's repeat helpers of a copy (an `aux` row named `<copy>_repeat<n>`). `compiler/link.ts::link` applies it after `stampVisibleExternals`. A row stamped `copy` that the parser also marks `hidden` names a copy no node carries (`emitters/kind-discriminant.ts::isHiddenCopyEntry`).
+
 ### `packages/codegen/src/dsl/symbol-table.ts::orderKindEntries`
 
 Sorts kind entries in place by id, then by kind in ordinal order, the order every reader of the kind table sees.
+
+### `packages/codegen/src/dsl/annotations.ts::readAnnotations`
+
+The rule's annotation bag, or `undefined` when it has none. The one read of the bag for every phase that may branch on a fact the DSL layer recorded.
+
+### `packages/codegen/src/dsl/annotations.ts::mergeAnnotations`
+
+The annotation bag of `a` with the keys of `b` laid over it, an opaque bag out. A label (`variant`, `variantOf`, `definedBy`) comes whole from the side that supplies one, so an authored label never keeps the provenance of the label it replaces. The one write that combines two bags.
+
+### `packages/codegen/src/dsl/annotations.ts::withoutSourceKeys`
+
+The bag with the provenance keys (`fieldSource`, `symbolSource`, `aliasSource`, `placement`) removed, keeping every other key; `undefined` when nothing else remains.
+
+### `packages/codegen/src/dsl/annotations.ts::annotationsWithoutSources`
+
+The bag itself when it holds any key besides the provenance keys, else `undefined`.
+
+### `packages/codegen/src/dsl/annotations.ts::mergeOwnAnnotations`
+
+`base` with the facts `from` carries laid over it, without `from`'s provenance keys. Used where a bag is carried onto a different node and the source node's provenance must not follow.
+
+### `packages/codegen/src/dsl/annotations.ts::aliasedAnnotations`
+
+The annotations a collapsed alias gives its content: the alias's own when it holds any besides provenance, else the content's.
+### `packages/codegen/src/dsl/annotations.ts::withOwnAnnotations`
+
+A rule carrying `annotations` merged over its own bag, with every other field kept.
+
+### `packages/codegen/src/dsl/annotations.ts::placementOf`
+
+The node's `Placement`, or `undefined` when no narrow placed it.
+
+### `packages/codegen/src/dsl/annotations.ts::isVisibleGroupAlias`
+
+Whether an alias is the content alias enrich minted for a promoted hidden rule (its `aliasSource` is `'visible-group'`).
+
+### `packages/codegen/src/dsl/annotations.ts::isGroupLiftReference`
+
+Whether a symbol reference is one enrich lifted out of a group (its `symbolSource` is the group-lift stamp).
+
+### `packages/codegen/src/dsl/annotations.ts::groupLiftNames`
+
+The names of the symbols enrich lifted out of groups under a rule, read from the references stamped as group-lift.
+
+### `packages/codegen/src/dsl/annotations.ts::RuleAnnotationsShape`
+
+The facts the opaque rule bag holds, one key per fact: how a field, a symbol reference or an alias arose, where a narrow placed a node, a variant's label and owner, which step made the label, the default arm, the flattened parent, the token form, the empty-choice records and whether a group is hoisted. Only the DSL, diagnostics, assembly and the emitters read it.
+
+### `packages/codegen/src/dsl/annotations.ts::makeAnnotations`
+
+The bag for a shape. Writing is unrestricted: any pass may record a fact; reading is not.
+
+### `packages/codegen/src/dsl/annotations.ts::readBag`
+
+The shape a bag holds, for a reader that already has the bag and not the rule.
+
+### `packages/codegen/src/dsl/annotations.ts::withoutDefinedBy`
+
+The rule without the provenance of its label, on the rule or on an alias's content. An authored label replaces an automatic one with it.
+
+### `packages/codegen/src/dsl/annotations.ts::withoutSelfVariant`
+
+A rule writer: returns the rule without a label naming `kind` as its own variant (`variantOf: kind` and the `definedBy` that goes with it), because a kind is not a variant of itself. Other annotations, such as `hoisted`, stay. Simplify's `flattenRules` calls it on each seq root, where the label arrives when arms labelled as that kind's variants factor into one seq. A SYMBOL or ALIAS root keeps its label, because `variantChildrenOf` reads it as a real variant child. It reads the bag inside the DSL layer and returns a rule, so the layering gate lists it with the writers, and the rule pass that calls it reads no bag.

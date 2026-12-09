@@ -336,6 +336,7 @@ export declare namespace Expression.Binary.Membership.Instanceof {
 	type Parent = V.Expression.Binary<TypeScriptMap, 'expression.binary.membership.instanceof'>;
 	interface Restated {
 		readonly operator: Fit<Child['operator'], Parent['operator']>;
+		readonly right: Fit<Child['right'], Parent['right']>;
 	}
 }
 

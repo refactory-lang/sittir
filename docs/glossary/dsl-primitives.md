@@ -237,6 +237,19 @@ and a test checks the text against upstream's own parser (it must error).
 TypeScript's `export type * from` is the case: upstream allows `type` only
 before an export clause.
 
+`reauthored('misreads-valid-syntax', witnesses, body)` names valid source the
+upstream parser reads as the wrong tree (`MisreadWitness`): `kind` is the rule
+the text must read as, and `read` the other rule upstream reads it as. The form
+may be one upstream derives, when precedence alone picks the other tree: rust's
+`break -1` reads upstream as `(break) - 1`, where the language reads
+`break (-1)`. Python's `*tuple[int]` in a subscript is the case of a form
+upstream does not derive. A misread may also nest the same two kinds the other
+way round: Go's `~pkg.List[int]` reads upstream as an instantiation of
+`~pkg.List`, where the language applies `~` to `pkg.List[int]`, so the witness
+names `negated_type` as `kind` and `generic_type` as `read`, and the witness
+test asks which of the two each parser reads outermost, and that the two
+outermost nodes overlap in the text.
+
 `reauthored('accepts-invalid-syntax', witnesses, body)` is the fifth cause, the
 mirror of the fourth: the upstream parser accepts a form the language's grammar
 productions exclude, and the body drops it (`InvalidSyntaxWitness`). Only
@@ -255,6 +268,15 @@ more cause pairs (`CausePair`), and the gate judges each cause on its own. The
 one-cause forms record the same declaration with one cause (`DeclaredCause`).
 TypeScript's `public_field_definition` declares `'rejects-valid-syntax'` for the
 auto-accessor forms it adds and `'ruled-narrowing'` for the ones it drops.
+
+Every form takes options after the body (`ReauthoredOptions`). `fields` declares
+each upstream field the body keeps under another field: the upstream path of
+the field, as an `edits:` entry addresses it, maps to the field that now holds
+its content. Wire records each one as a `field` patch site of the rule, the
+record a `field()` edit at that path makes, so whatever reads a rename from the
+patch sites reads this one too. Java's `instanceof_expression` declares
+`{ '3/1': 'right' }`: upstream's `pattern` (a record pattern) is one of the
+contents of `right`.
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::OtherKindWitness`
 
@@ -371,7 +393,7 @@ Refuses to show a copy's reference as `shown` when the reference already has a d
 
 ### `packages/codegen/src/dsl/primitives/copy.ts::copy`
 
-`copy(source, path?)`: the context's copy of `source`, or of the part `path` selects, made or reused (`wire/wire.ts::wireCopy`), and its reference. A whole copy takes `copyReference`; a part, which is not the source's kind, is the bare copy (`bareReference`). It runs only during the layer pass: in a `rules:` callback, a replacing function or a helper. Called anywhere else it throws `edit-entry-invalid`. A refused copy leaves the source's own reference. `copy.base(source, path?)` is the same with the source's base body (`dsl-authoring.ts::AuthoringCopy::base`).
+`copy(source, options?)`: the context's copy of `source`, or of the part a path selects, made or reused (`wire/wire.ts::wireCopy`), and its reference. `options` is the path alone, or `CopyOptions` with a path and a name. A whole copy takes `copyReference`; a part, which is not the source's kind, is the bare copy (`bareReference`). It runs only during the layer pass: in a `rules:` callback, a replacing function or a helper. Called anywhere else it throws `edit-entry-invalid`. A refused copy leaves the source's own reference. `copy.base(source, options?)` is the same with the source's base body (`dsl-authoring.ts::AuthoringCopy::base`).
 
 ### `packages/codegen/src/dsl/primitives/copy.ts::namedCopy`
 
@@ -400,6 +422,10 @@ The rule walker the display check descends with (`referenceDisplays`).
 ### `packages/codegen/src/dsl/primitives/copy.ts::bareReference`
 
 A copy referenced by its own name, `$._copy`, showing no display: the reference of a copy of a hidden rule or a supertype, and of every part copy. The copy effect is stamped with no display, and the reference is noted as the copy's.
+
+### `packages/codegen/src/dsl/primitives/copy.ts::CopyOptions`
+
+What `copy` copies and what the copy is called. `path` selects the part, `.` (the default) for the whole rule. `name` is the copy's name, in place of the one its source, part and context make (`verbs/copy.ts::copyNameOf`). A copy named for the `rules:` entry that makes it is that entry's rule, so a rule defined as a narrowed copy of another has one name and joins its source's supertype and inline lists as itself (`wire/wire.ts::isOwnCopyReference`).
 
 ### `packages/codegen/src/dsl/primitives/refine.ts::module`
 
@@ -800,7 +826,7 @@ One cause of a `reauthored` declaration as recorded: the cause, and its witnesse
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::RuleCauseDeclaration`
 
-What `reauthored` or `vocabulary` tags a rule function with (`ruleCauseOf`): a re-authoring with its causes (`DeclaredCause`), or a vocabulary rule with the rule it serves, if it names one (`serves`). The cause list is typed as it can arrive: a grammar file's types do not gate it, so the list may be empty, and the rule-cause gate refuses an empty one (`rule-cause-missing`). `reauthored` records the list dense: a hole in the declared list declares nothing and is skipped, so a list of holes records as empty.
+What `reauthored` or `vocabulary` tags a rule function with (`ruleCauseOf`): a re-authoring with its causes (`DeclaredCause`) and, when it declares them, the fields its upstream paths moved to (`fields`), or a vocabulary rule with the rule it serves, if it names one (`serves`). The cause list is typed as it can arrive: a grammar file's types do not gate it, so the list may be empty, and the rule-cause gate refuses an empty one (`rule-cause-missing`). `reauthored` records the list dense: a hole in the declared list declares nothing and is skipped, so a list of holes records as empty.
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::declaredCause`
 
@@ -809,6 +835,10 @@ The recorded form of a cause pair (`CausePair`).
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::VocabularyOptions`
 
 The options of `vocabulary(options, body)`: `serves` names the reauthored rule the helper exists for. The helper is then explained by that rule's witnesses, when the rule is witness-verified and the helper's body reaches it (`compiler/diagnostics/rule-causes.ts::servingVerdicts`), and stays verified whatever else reaches it.
+
+### `packages/codegen/src/dsl/primitives/rule-cause.ts::ReauthoredOptions`
+
+The options of `reauthored(..., body, options)`: `fields` maps the upstream path of each field the body keeps under another name to that name. Wire records each entry as the rule's `field` patch site at that path (`wire.ts::declaredRuleCauses`).
 
 ### `packages/codegen/src/dsl/primitives/narrow.ts::NarrowPlaceholder`
 

@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "31984bf8869a81e465241261db338c38e45e156c2a1400ea03a845106a08290b";
+export const hash = "88d12671c7c580b840bb5f9d1f9581a9f66e3a4ee9d4116af6948a9e83a6c542";
 
 export const renames = {
 	program: "file",
@@ -20,7 +20,6 @@ export const renames = {
 	property_signature: "signature_field_declaration",
 	public_field_definition_plain: "field_declaration",
 	public_field_definition_accessor: "property_declaration",
-	lexical_declaration: "variable_declaration",
 	variable_declaration: "function_scoped_reassignable_variable_declaration",
 	required_parameter: "parameter_declaration",
 	type_parameter: "type_parameter_declaration",
@@ -40,7 +39,6 @@ export const renames = {
 	do_statement: "do_while_loop_statement",
 	with_statement: "scope_statement",
 	switch_case: "switch_case_clause",
-	switch_default: "default_case_clause",
 	extends_type_clause: "type_extends_clause",
 	import_clause: "names_import_clause",
 	import_require_clause: "require_import_clause",
@@ -121,6 +119,10 @@ export default grammar(
 		generated: true,
 		edits: {
 			_call_signature_get_accessor_signature: { "2": field("type") },
+			_for_header: { "1/0": field("target"), "1/1": field("target"), "3": field("iterable") },
+			_for_header_arm1_for_declaration: { "1": field("declarators") },
+			_for_header_arm2_for_declaration: { "1": field("declarators") },
+			_for_header_arm3_for_declaration: { "0/0/0": field("async"), "0/1": field("disposable"), "1": field("declarators") },
 			_number: { "1": field("value") },
 			_parameter_name: { "4": field("name") },
 			abstract_class_declaration: { "1": field("abstract") },
@@ -131,6 +133,7 @@ export default grammar(
 			export_statement_default_from: { "1": field("type_only") },
 			export_statement_equals_export: { "2": field("value") },
 			for_in_statement: { "1/0": field("async") },
+			for_initializer_using_kind: { "0/0": field("async"), "1": field("disposable") },
 			generator_function: { "2": field("generator") },
 			generator_function_declaration: { "2": field("generator") },
 			index_signature_mapped_type_clause: { "2": field("mapped_type_clause") },
@@ -144,11 +147,12 @@ export default grammar(
 			parenthesized_expression_typed: { "1/0": field("expression") },
 			program: { "0/0": field("shebang") },
 			satisfies_expression: { "2": field("type") },
-			switch_case: { "3": field("statements") },
+			switch_case: { "1": field("labels"), "3": field("statements") },
 			switch_default: { "2": field("statements") },
 			try_statement: { "2/0": field("handlers") },
 			tuple_type: { "1/0": field("tuple_type_members") },
 			type_parameter: { "3": field("default") },
+			using_declaration: { "0/0/0": field("async"), "0/1": field("disposable") },
 			variable_declarator_definite: { "1": field("definite") },
 			formal_parameters_elements: { ".": lead("formal_parameter", "receiver", match("required_parameter", { "pattern": [match("this")] }, "receiver_parameter_declaration")) },
 			class_body_member_method: { "(method_definition)/(method_definition_plain)": ($, member) => choice(member, prec.dynamic(1, alias(edit(copy("method_definition_plain"), { "name:": alias("constructor", $.identifier), "static:": blank(), "override:": blank(), "readonly:": blank(), "async:": blank(), "generator:": blank(), "optional:": blank(), "(_call_signature)": edit(copy("_call_signature"), { "type_parameters:": blank(), "return_type:": blank() }) }), $.constructor_declaration))) },

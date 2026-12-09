@@ -13,3 +13,16 @@ export type IsBooleanKeyword<T> = T extends { readonly __booleanKeyword__?: unkn
 
 /** @internal — extract the keyword text out of a BooleanKeyword brand. */
 export type BooleanKeywordText<T> = T extends { readonly __booleanKeyword__?: infer V } ? V : never;
+
+/**
+ * CountedKeyword<TText> — brands number storage for a keyword the grammar
+ * repeats: how many times it occurs. UntypedNode stores `number`; the brand
+ * keeps the keyword's literal text and tells ConfigOf / LooseConfigOf that
+ * the number is a count, not a bare kind id.
+ */
+export type CountedKeyword<TText extends string = never> = number & {
+	readonly __countedKeyword__?: TText;
+};
+
+/** @internal — true when T carries the CountedKeyword brand key. */
+export type IsCountedKeyword<T> = T extends { readonly __countedKeyword__?: unknown } ? true : false;

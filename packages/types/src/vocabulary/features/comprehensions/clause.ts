@@ -11,16 +11,16 @@ export namespace Clause {
 			// claimed by p
 			readonly $path: K;
 			readonly trailingComma?: Flag;
-			readonly left: Slot<G, K, 'left', V.Pattern.Any<G>>;
-			readonly rights: Slot<
+			readonly iterables: Slot<
 				G,
 				K,
-				'rights',
+				'iterables',
 				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
 				| V.Pattern.Any<G>
 			>[];
+			readonly target: Slot<G, K, 'target', V.Pattern.Any<G>>;
 		}
 		export interface If<G extends GrammarMap, K extends Under<'clause.comprehension.if'> = 'clause.comprehension.if'> extends SubKindOf<V.Clause.Comprehension<G, K>> {
 			// claimed by p

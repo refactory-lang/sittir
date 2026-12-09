@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "889ff9253faf75e2a6233e5028499d802af3a3e37ff935e2bf6b0f5270f064ac";
+export const hash = "e04d8055b90947460ccb56c86fe9636855831c19dde6d31dfb956aabc6115393";
 
 export const renames = {
 	source_file: "file",
@@ -89,6 +89,7 @@ export const renames = {
 	try_block: "try_block_statement",
 	gen_block: "generator_block_statement",
 	generic_function: "instantiation_expression",
+	struct_pattern: "construct_pattern",
 	field_pattern: "field_struct_pattern",
 	remaining_field_pattern: "rest_struct_pattern",
 	slice_pattern: "list_pattern",
@@ -126,7 +127,7 @@ export default grammar(
 			field_initializer: { "0": field("attributes"), "1": field("name") },
 			field_pattern_named: { "0/0": field("by_reference") },
 			field_pattern_shorthand: { "0/0": field("by_reference") },
-			for_expression: { "2": field("left"), "4": field("right") },
+			for_expression: { "2": field("target"), "4": field("iterable") },
 			last_match_arm: { "3": field("body") },
 			let_declaration: { "2": field("name") },
 			macro_invocation: { "0": field("function") },
@@ -148,7 +149,7 @@ export default grammar(
 			struct_item_brace: { "4/0/0": field("where_clause") },
 			struct_item_tuple: { "4/1/0": field("where_clause") },
 			try_expression: { "0": field("argument") },
-			tuple_struct_pattern: { "2/0": field("fields") },
+			tuple_struct_pattern: { "2/0": field("arguments") },
 			tuple_type: { "1": field("types") },
 			type_cast_expression: { "0": field("expression") },
 			type_item: { "6": field("value") },
@@ -156,7 +157,6 @@ export default grammar(
 			unary_expression: { "1": field("argument") },
 			use_as_clause: { "0": field("name"), "2": field("rename") },
 			use_list: { "1/0": field("use_clauses") },
-			use_wildcard: { "0/0": field("use_wildcard_group") },
 			where_clause: { "1/0": field("where_predicates") },
 			parameters_elements: { ".": lead("attributed_parameter", "receiver", match("attributed_parameter", [match("self_parameter"), match("parameter", { "name": [match("self")] }, "receiver_parameter_declaration")])) },
 			trait_item: { "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_signature_item)": alias("signature_method_declaration"), "body:/(declaration_list as trait_interface_declaration_body)/declarations:/(function_item)": alias("method_declaration") },

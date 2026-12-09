@@ -1,7 +1,8 @@
+import { flatOrderParses, flatSlotOrder, slotNameInBody, type ChoicePartition, type PartitionTree } from '../compiler/model/choice-partition.ts';
 import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { CHOICE, DEDENT, EOF, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
-import { isBuilderTextLeaf, seamNeedsSpace, wordCharPredicate } from '../compiler/model/node-map.ts';
+import { isBuilderTextLeaf, ownedSlotsOf, seamNeedsSpace, slotWrittenAt, wordCharPredicate } from '../compiler/model/node-map.ts';
 import { isNonterminalRuleType, collectFixedLiteral, ruleListParts } from '../dsl/rule-patterns.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import {
@@ -18,18 +19,18 @@ import {
 	storageKindOfValue,
 	fixedTextOfKind,
 	isNodeRef,
-	isSurfaceHiddenIn,
 	surfaceHiddenOfRef,
 	isUnresolvedRef,
 	isFixedTextLeaf
 } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledNode, AssembledNonterminal, NodeOrTerminal, SeamEdgeClass, StorageNode } from '../compiler/model/node-map.ts';
-import type { Rule, RuleBase, RenderRule, Multiplicity, SeamOrigin } from '../types/rule.ts';
+import type { Rule, RuleBase, RenderRule, Multiplicity, SeamOrigin, RuleSeparator } from '../types/rule.ts';
 import type { DiagnosticSink } from '../types/diagnostics.ts';
 import type { DroppedTokens, MisplacedToken } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { DEDENT_TEXT, INDENT_TEXT, type Layout } from '../dsl/primitives/spacing.ts';
 import type { CodegenEmitter } from './emitter.ts';
-import { classifyTemplateEmission } from './shared.ts';
+import { classifyTemplateEmission, listDelimitersOf, type ListDelimiters } from './shared.ts';
+import { resolveFieldStorageInfo } from '../compiler/model/field-storage.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import { ruleJoinArm, type JoinFacts } from '../compiler/model/join-seams/index.ts';
 import {
@@ -59,15 +60,12 @@ import {
 	concat,
 	edgeChar,
 	equalBodies,
-	equalNodes,
 	gate,
+	repeat,
 	gateOptionalSlotSeams,
 	gateKeywordSlotSeams,
 	isExpression,
-	isPlainText,
 	mentions,
-	opensAsTag,
-	refersTo,
 	dropSlotSeams,
 	duplicateSlots,
 	literalBody,
@@ -77,7 +75,10 @@ import {
 	weight,
 	writesTokenSeam,
 	withJoinArm,
-	type Body
+	armTests,
+	type Body,
+	type BodyNode,
+	type IfArm
 } from './render-body.ts';
 import { codegenSwitch } from '../compiler/codegen-switches.ts';
 
@@ -132,10 +133,11 @@ export interface EmitCtx {
 	readonly joinPairClassCombos?: ReadonlySet<string>;
 	readonly joinPairLeftChars?: ReadonlySet<string>;
 	readonly joinPairRightChars?: ReadonlySet<string>;
-	readonly ownerSlots?: Readonly<Record<string, AssembledNonterminal>>;
+	readonly ownerKind?: string;
 	readonly lexedTop?: RenderRule;
 	readonly currentKind?: string;
 	readonly diagnostics?: DiagnosticSink;
+	readonly requiredInArm?: ReadonlySet<string>;
 }
 
 export function stringifyRule(rule: RenderRule): string {
@@ -302,8 +304,9 @@ export class TemplateEmitter implements CodegenEmitter<EmittedTemplates> {
 }
 
 function templateTexts(body: Body, out: Set<string>): Set<string> {
-	for (const node of body as readonly { kind: string; text?: string; arms?: readonly { body: Body }[]; fallback?: Body }[]) {
+	for (const node of body as readonly { kind: string; text?: string; arms?: readonly { body: Body }[]; fallback?: Body; body?: Body }[]) {
 		if (node.kind === 'text' && node.text !== undefined) out.add(node.text);
+		if (node.body !== undefined) templateTexts(node.body, out);
 		for (const arm of node.arms ?? []) templateTexts(arm.body, out);
 		if (node.fallback !== undefined) templateTexts(node.fallback, out);
 	}
@@ -319,8 +322,10 @@ function writtenBy(body: Body, takes: (test: string, kinds: readonly string[] | 
 	for (const n of body) {
 		if (n.kind === 'slot') out.push({ slot: true, value: n.name });
 		else if (n.kind === 'text' || n.kind === 'tokenSeam') out.push({ slot: false, value: n.text });
-		else if (n.kind === 'if') {
-			const arm = n.arms.find((candidate) => takes(candidate.test, candidate.kinds));
+		else if (n.kind === 'repeat') {
+			if (takes(n.test, undefined)) writtenBy(n.body, takes, out);
+		} else if (n.kind === 'if') {
+			const arm = n.arms.find((candidate) => armTests(candidate).some((test) => takes(test, candidate.kinds)));
 			if (arm !== undefined) writtenBy(arm.body, takes, out);
 			else if (n.fallback !== undefined) writtenBy(n.fallback, takes, out);
 		}
@@ -332,6 +337,7 @@ const ASSIGNMENT_BUDGET = 4096;
 
 function gateKindsOf(body: Body, test: string, out: (readonly string[])[] = []): (readonly string[])[] {
 	for (const n of body) {
+		if (n.kind === 'repeat') gateKindsOf(n.body, test, out);
 		if (n.kind !== 'if') continue;
 		for (const arm of n.arms) {
 			if (arm.test === test && arm.kinds !== undefined) out.push(arm.kinds);
@@ -344,9 +350,13 @@ function gateKindsOf(body: Body, test: string, out: (readonly string[])[] = []):
 
 function testsOf(body: Body, out: string[] = []): string[] {
 	for (const n of body) {
+		if (n.kind === 'repeat') {
+			out.push(n.test);
+			testsOf(n.body, out);
+		}
 		if (n.kind !== 'if') continue;
 		for (const arm of n.arms) {
-			out.push(arm.test);
+			out.push(...armTests(arm));
 			testsOf(arm.body, out);
 		}
 		if (n.fallback !== undefined) testsOf(n.fallback, out);
@@ -355,7 +365,7 @@ function testsOf(body: Body, out: string[] = []): string[] {
 }
 
 function bodyHasSlot(body: Body, name: string): boolean {
-	return body.some((n) => (n.kind === 'slot' && n.name === name) || (n.kind === 'if' && (n.arms.some((arm) => bodyHasSlot(arm.body, name)) || (n.fallback !== undefined && bodyHasSlot(n.fallback, name)))));
+	return body.some((n) => (n.kind === 'slot' && n.name === name) || (n.kind === 'repeat' && n.test === name) || (n.kind === 'if' && (n.arms.some((arm) => bodyHasSlot(arm.body, name)) || (n.fallback !== undefined && bodyHasSlot(n.fallback, name)))));
 }
 
 function leafSlotOf(rule: RenderRule): string | undefined {
@@ -454,8 +464,21 @@ export function positionedDroppedLiterals(rule: RenderRule, body: Body, node: Ab
 		});
 	};
 	const out: MisplacedToken[] = [];
+	const delimited = (r: RenderRule): void => {
+		const multiplicity = (r as { multiplicity?: Multiplicity }).multiplicity;
+		const separator = (r as { separator?: RuleSeparator }).separator;
+		if (separator === undefined || (multiplicity !== 'array' && multiplicity !== 'nonEmptyArray')) return;
+		const token = separatorToString(r);
+		const slot = slotWrittenAt(r, { owned: ownedSlotsOf(node.slots) });
+		if (token === undefined || slot === undefined || !bodyHasSlot(body, slot.name)) return;
+		const written = listDelimitersOf(slot, node);
+		const writes = (mode: ListDelimiters['leadingDelimiter']): boolean => mode === 'mandatory' && written.separator === token;
+		if (separator.leading === 'mandatory' && !writes(written.leadingDelimiter)) out.push({ token, side: 'before', slot: slot.name });
+		if (separator.trailing === 'mandatory' && !writes(written.trailingDelimiter)) out.push({ token, side: 'after', slot: slot.name });
+	};
 	const walk = (r: RenderRule, outer: readonly RenderRule[] = []): void => {
 		if (r.tokenized === true) return;
+		delimited(r);
 		if (r.type === CHOICE) {
 			for (const member of r.members) walk(member, outer);
 			return;
@@ -556,10 +579,9 @@ function renderRuleEdge(
 	}
 }
 
-function ownerSlotsFor(node: AssembledNode): Readonly<Record<string, AssembledNonterminal>> | undefined {
-	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
-	return Object.fromEntries(nodeStorage.slots.map((slot) => [slot.name, slot]));
+function ownerSlotNames(ctx: EmitCtx): ReadonlySet<string> | undefined {
+	const owner = storageNodeOf(ctx.ownerKind === undefined ? undefined : ctx.nodeMap.nodes.get(ctx.ownerKind));
+	return owner instanceof AbstractAssembledCompound ? new Set(owner.slots.map((slot) => slot.name)) : undefined;
 }
 
 function emitAliasTemplate(node: AssembledAlias<StorageNode>, ctx: EmitCtx): Body | undefined {
@@ -573,6 +595,13 @@ function emitAliasTemplate(node: AssembledAlias<StorageNode>, ctx: EmitCtx): Bod
 		default:
 			return emitBranchTemplate(node as AssembledAlias<SlotBearingCompound>, ctx);
 	}
+}
+
+function noSlotError(rule: RenderRule, ctx: EmitCtx): Error {
+	return new Error(
+		`emitRule: ${rule.type} in kind '${ctx.ownerKind ?? '(unknown)'}' has no slot: its rule id ` +
+			`(${rule.id ?? 'none'}) is not among the sourceRuleIds of any of that kind's slots.`
+	);
 }
 
 function emitOne(node: AssembledNode, ctx: EmitCtx): Body | undefined {
@@ -607,7 +636,7 @@ export function emitBranchTemplate(node: SlotBearingCompound | AssembledAlias<Sl
 	const top = ctx.rules[nodeStorage.kind] ?? nodeStorage.renderRule;
 	const ctxWithSlots: EmitCtx = {
 		...ctx,
-		ownerSlots: ownerSlotsFor(node),
+		ownerKind: node.kind,
 		...(nodeStorage instanceof AssembledLexedPattern ? { lexedTop: top } : {})
 	};
 	return emitRule(top, ctxWithSlots);
@@ -645,19 +674,35 @@ function classifySeqBoundary(
 	return STATIC_SPACED;
 }
 
-function withinTrailingGate(body: Body, tail: Body): Body {
+function trailingGate(body: Body): Extract<BodyNode, { kind: 'if' }> | undefined {
 	const last = body.at(-1);
-	if (last?.kind !== 'if' || last.fallback !== undefined || last.arms.length !== 1) return concat(body, tail);
-	const arm = last.arms[0]!;
-	return [...body.slice(0, -1), { ...last, arms: [{ ...arm, body: concat(arm.body, tail) }] }];
+	return last?.kind === 'if' && last.fallback === undefined && last.arms.length === 1 ? last : undefined;
+}
+
+function tailUnlessSeamed(body: Body, tail: Body): Body {
+	if (body.at(-1)?.kind === 'tokenSeam') return EMPTY;
+	const gate = trailingGate(body);
+	if (gate === undefined) return tail;
+	const arm = gate.arms[0]!;
+	const present = tailUnlessSeamed(arm.body, tail);
+	const absent = tailUnlessSeamed(body.slice(0, -1), tail);
+	if (equalBodies(present, absent)) return present;
+	return [{ ...gate, arms: [{ ...arm, body: present }], ...(absent.length === 0 ? {} : { fallback: absent }) }];
+}
+
+function withinTrailingGate(body: Body, tail: Body): Body {
+	const written = (part: Body): Body => concat(part, tailUnlessSeamed(part, tail));
+	const gate = trailingGate(body);
+	if (gate === undefined) return written(body);
+	return [...body.slice(0, -1), { ...gate, arms: [{ ...gate.arms[0]!, body: written(gate.arms[0]!.body) }] }];
 }
 
 function joinStaticSeam(body: Body, segment: Body, spaced: boolean, seams: Body = EMPTY): Body {
 	if (spaced) return concat(body, seams.length > 0 ? seams : SPACE, segment);
-	if (seams.length === 0 && isExpression(segment) && segment[0]!.kind !== 'tokenSeam') {
-		return concat(withinTrailingGate(body, ADJACENT), segment);
-	}
-	return concat(body, seams, segment);
+	if (seams.length > 0) return concat(body, seams, segment);
+	if (body.at(-1)?.kind === 'text' && segment[0]?.kind === 'text') return concat(body, ADJACENT, segment);
+	if (isExpression(segment) && segment[0]!.kind !== 'tokenSeam') return concat(withinTrailingGate(body, ADJACENT), segment);
+	return concat(body, segment);
 }
 
 export function emitRule(rule: RenderRule, ctx: EmitCtx): Body {
@@ -677,8 +722,13 @@ function emitRuleShape(rule: RenderRule, ctx: EmitCtx): Body {
 				const slot = lookupSlot(rule, ctx);
 				if (slot !== undefined) return emitSlotReference(rule, slot, ctx);
 			}
-			if ((rule as { multiplicity?: Multiplicity }).multiplicity === 'optional') {
+			const multiplicity = (rule as { multiplicity?: Multiplicity }).multiplicity;
+			if (multiplicity === 'optional') {
 				return EMPTY;
+			}
+			if (multiplicity === 'array' || multiplicity === 'nonEmptyArray') {
+				const counted = lookupSlot(rule, ctx);
+				if (counted !== undefined && resolveFieldStorageInfo(counted, ctx.nodeMap).kind === 'count') return emitSlotReference(rule, counted, ctx);
 			}
 			return literalBody(rule.value, ctx.lexedTop !== undefined);
 		}
@@ -686,18 +736,7 @@ function emitRuleShape(rule: RenderRule, ctx: EmitCtx): Body {
 		case PATTERN: {
 			const slot = lookupSlot(rule, ctx);
 			if (slot !== undefined) return emitSlotReference(rule, slot, ctx);
-			const patternFieldName = (rule as { fieldName?: string }).fieldName;
-			if (patternFieldName !== undefined) return emitFieldNameSlot(patternFieldName, rule, ctx);
-			const ownerSlotNames = ctx.ownerSlots ? Object.keys(ctx.ownerSlots) : [];
-			if (ownerSlotNames.length === 1) {
-				return emitSlotReference(rule, ctx.ownerSlots![ownerSlotNames[0]!]!, ctx);
-			}
-			throw new Error(
-				`emitRule: PATTERN with no field name and no lookupSlot hit for kind '${ctx.currentKind ?? '(unknown)'}' — ` +
-					`owner has ${ownerSlotNames.length} registered slot(s) [${ownerSlotNames.join(', ')}], not exactly ` +
-					`one, so there is no unambiguous slot to read. Extend lookupSlot's fallbacks for this shape instead ` +
-					`of reaching for a hardcoded placeholder name.`
-			);
+			throw noSlotError(rule, ctx);
 		}
 
 		case SEQ: {
@@ -706,6 +745,17 @@ function emitRuleShape(rule: RenderRule, ctx: EmitCtx): Body {
 			const partIndices: number[] = [];
 			rule.members.forEach((m, i) => {
 				const part = isSeamChoice(m) ? seam(seamPartOf(m).fieldName) : emitRule(m, ctx);
+				if (m.inAbsentBranch === true) {
+					const gated = parts.at(-1);
+					const [only] = gated ?? [];
+					if (gated?.length !== 1 || only?.kind !== 'if' || only.fallback !== undefined)
+						throw emitShapeFailure({
+							code: 'tight-boundary-shape',
+							message: `emitRule: ${ctx.ownerKind ?? '(unknown)'} (${rule.id ?? 'no id'}): the seam ${seamPartOf(m).fieldName} is written only when the member before it is absent, but that member renders no single presence gate`
+						});
+					parts[parts.length - 1] = [{ ...only, fallback: part }];
+					return;
+				}
 				if (part.length === 0) return;
 				parts.push(part);
 				partRules.push(m);
@@ -876,40 +926,7 @@ function emitRuleShape(rule: RenderRule, ctx: EmitCtx): Body {
 }
 
 function lookupSlot(rule: RenderRule, ctx: EmitCtx): AssembledNonterminal | undefined {
-	if (rule.id) {
-		const byId = ctx.nodeMap.slotByRuleId.get(rule.id);
-		if (byId) return byId;
-	}
-	let recovered: AssembledNonterminal | undefined;
-	if (ctx.ownerSlots) {
-		const boundaryFieldName = (rule as { fieldName?: string }).fieldName;
-		if (boundaryFieldName !== undefined) {
-			const byFieldName = ctx.ownerSlots[boundaryFieldName];
-			if (byFieldName) {
-				recovered = byFieldName;
-			}
-		}
-		if (
-			recovered === undefined &&
-			rule.type === SYMBOL &&
-			(rule as { fieldName?: string }).fieldName === undefined &&
-			!isSurfaceHiddenIn(rule.name, ctx.nodeMap)
-		) {
-			const exactName = rule.name;
-			const byExactName = ctx.ownerSlots[exactName];
-			if (byExactName) {
-				recovered = byExactName;
-			}
-		}
-		if (recovered === undefined && rule.type === SYMBOL && rule.aliasedTo !== undefined) {
-			const aliasSourceName = rule.name.replace(/^_+/, '');
-			const byAliasSource = ctx.ownerSlots[aliasSourceName];
-			if (byAliasSource) {
-				recovered = byAliasSource;
-			}
-		}
-	}
-	return recovered;
+	return slotWrittenAt(rule, { owned: ctx.ownerKind === undefined ? undefined : ctx.nodeMap.slotByRuleId.get(ctx.ownerKind) });
 }
 
 function separatorTokenOf(rule: RenderRule): RenderRule | undefined {
@@ -1008,16 +1025,7 @@ function emitListSlot(slotName: string, rule: RenderRule, slot?: AssembledNonter
 		slot !== undefined &&
 		slot.values.length > 0 &&
 		slot.values.every((v) => isTerminalValue(v) && v.immediate === true);
-	const ruleSep = separatorToString(rule);
-	const slotValueSep: string | undefined =
-		ruleSep === undefined && slot !== undefined
-			? slot.values.find(
-					(v): v is NodeOrTerminal & { separator: string } =>
-						(v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray') &&
-						typeof (v as { separator?: string }).separator === 'string'
-				)?.separator
-			: undefined;
-	const sep = allImmediate ? '' : (ruleSep ?? slotValueSep ?? '');
+	const sep = allImmediate ? '' : (separatorToString(rule) ?? slot?.separator ?? '');
 	if (
 		!hasFlankSignal(rule, slot) &&
 		!allImmediate &&
@@ -1041,27 +1049,16 @@ function emitScalarSlot(slotName: string): Body {
 }
 
 function emitSlotReference(rule: RenderRule, slot: AssembledNonterminal, ctx: EmitCtx): Body {
-	const slotName = slot.storageName.replace(/^_+/, '') || 'children';
+	const slotName = slotNameInBody(slot);
 	if (ctx.emittedSlotNames.has(slotName)) return EMPTY;
 	ctx.emittedSlotNames.add(slotName);
+	const storage = resolveFieldStorageInfo(slot, ctx.nodeMap);
+	if (storage.kind === 'count') return repeat(slotName, literalBody(storage.texts[0]!, ctx.lexedTop !== undefined));
 	const mult = (rule as { multiplicity?: string }).multiplicity;
 	if (mult === 'array' || mult === 'nonEmptyArray' || isMultiple(slot)) {
 		return emitListSlot(slotName, rule, slot, ctx);
 	}
-	if (mult === 'optional' || !isRequired(slot)) {
-		return gate(slotName, emitScalarSlot(slotName));
-	}
-	return emitScalarSlot(slotName);
-}
-
-function emitFieldNameSlot(slotName: string, rule: RenderRule, ctx: EmitCtx): Body {
-	if (ctx.emittedSlotNames.has(slotName)) return EMPTY;
-	ctx.emittedSlotNames.add(slotName);
-	const mult = (rule as { multiplicity?: string }).multiplicity;
-	if (mult === 'array' || mult === 'nonEmptyArray') {
-		return emitListSlot(slotName, rule);
-	}
-	if (mult === 'optional') {
+	if (mult === 'optional' || (!isRequired(slot) && ctx.requiredInArm?.has(slotName) !== true)) {
 		return gate(slotName, emitScalarSlot(slotName));
 	}
 	return emitScalarSlot(slotName);
@@ -1097,7 +1094,7 @@ function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx)
 		if (slot) {
 			return emitSlotReference(rule, slot, ctx);
 		}
-		return emitFieldNameSlot(symbolFieldName, rule, ctx);
+		throw noSlotError(rule, ctx);
 	}
 
 	const slot = lookupSlot(rule, ctx);
@@ -1116,7 +1113,7 @@ function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx)
 				const helperRenderRule = ctx.rules[rule.name] ?? (targetNode as { renderRule: RenderRule }).renderRule;
 				const helperCtx: EmitCtx = {
 					...ctx,
-					ownerSlots: ownerSlotsFor(targetNode)
+					ownerKind: targetNode.kind
 				};
 				const helperBody = emitRule(helperRenderRule, helperCtx);
 				const multiplicity = (rule as { multiplicity?: Multiplicity }).multiplicity;
@@ -1131,7 +1128,7 @@ function emitSymbol(rule: Extract<RenderRule, { type: 'SYMBOL' }>, ctx: EmitCtx)
 					const symbolFieldKey = symbolFieldName;
 					const addressableFieldKey =
 						symbolFieldKey !== undefined &&
-						(ctx.ownerSlots === undefined || ctx.ownerSlots[symbolFieldKey] !== undefined)
+						(ownerSlotNames(ctx)?.has(symbolFieldKey) ?? true)
 							? symbolFieldKey
 							: undefined;
 					const condKey =
@@ -1202,7 +1199,7 @@ function pickConditionalKey(content: RenderRule, ctx: EmitCtx): string | undefin
 	const contentFieldName = (content as { fieldName?: string }).fieldName;
 	if (contentFieldName !== undefined) {
 		const key = contentFieldName;
-		if (ctx.ownerSlots === undefined || ctx.ownerSlots[key] !== undefined) return key;
+		if (ownerSlotNames(ctx)?.has(key) ?? true) return key;
 	}
 	if (content.type === SEQ) {
 		let fallback: string | undefined;
@@ -1229,26 +1226,9 @@ function pickConditionalKey(content: RenderRule, ctx: EmitCtx): string | undefin
 	return undefined;
 }
 
-function commonTrailingTail(bodies: readonly Body[]): Body {
-	if (bodies.length < 2) return EMPTY;
-	const first = bodies[0]!;
-	let n = first.length;
-	for (let i = 1; i < bodies.length; i++) {
-		const b = bodies[i]!;
-		let k = 0;
-		while (k < n && k < b.length && equalNodes(first[first.length - 1 - k]!, b[b.length - 1 - k]!)) k++;
-		n = k;
-		if (n === 0) return EMPTY;
-	}
-	const suffix = first.slice(first.length - n);
-	const p = suffix.findIndex(opensAsTag);
-	return p === -1 ? EMPTY : suffix.slice(p);
-}
-
 function scanArmBody(body: Body): {
 	key: string | undefined;
 	needsGate: boolean;
-	discriminatorKey: string | undefined;
 } {
 	let depth0Ref: string | undefined;
 	let firstGated: string | undefined;
@@ -1281,6 +1261,10 @@ function scanArmBody(body: Body): {
 					for (const arm of node.arms) walk(arm.body, depth + 1);
 					if (node.fallback !== undefined) walk(node.fallback, depth + 1);
 					break;
+				case 'repeat':
+					firstGated ??= node.test;
+					walk(node.body, depth + 1);
+					break;
 				default: {
 					const _exhaustive: never = node;
 					throw new Error(`scanArmBody: unhandled node ${(_exhaustive as Body[number]).kind}`);
@@ -1289,7 +1273,7 @@ function scanArmBody(body: Body): {
 		}
 	};
 	walk(body, 0);
-	return { key: depth0Ref ?? firstGated, needsGate: depth0Payload, discriminatorKey: firstGated };
+	return { key: depth0Ref ?? firstGated, needsGate: depth0Payload };
 }
 
 function restoreEmittedSlotNames(ctx: EmitCtx, snapshot: ReadonlySet<string>): void {
@@ -1363,14 +1347,7 @@ const withoutSlotJoins = (body: Body): Body => body.map((n) => (n.kind === 'slot
 const isLiteralOnly = (body: Body): boolean =>
 	body.every((n) => n.kind === 'text' || n.kind === 'space' || n.kind === 'seam' || n.kind === 'adjacent');
 
-/** The arms of a choice that share one slot and differ only by the literal
- *  they put beside it, folded into the slot once and each literal gated on
- *  the kinds its arm admits. `for (init; cond; inc)`: the initializer's
- *  expression arm ends in `;` and its declaration arms do not, so the `;` is
- *  written when the initializer is an expression. Nothing else about the
- *  choice qualifies: an arm without a slot, an arm with two, or arms whose
- *  text before the slot differs leave the choice to the other resolutions. */
-function emitKindGatedLiterals(
+export function emitKindGatedLiterals(
 	rule: Extract<RenderRule, { type: 'CHOICE' }>,
 	fieldName: string | undefined,
 	ctx: EmitCtx
@@ -1382,14 +1359,7 @@ function emitKindGatedLiterals(
 		if (trace) process.stderr.write(`[gated] ${ctx.currentKind} field=${fieldName}: ${why}\n`);
 		return undefined;
 	};
-	interface Arm {
-		/** The body up to and through the slot; `undefined` for an arm that is
-		 *  a literal kind alone, which the slot renders as itself. */
-		prefix: Body | undefined;
-		residual: Body;
-		kinds: readonly string[];
-	}
-	const arms: Arm[] = [];
+	const arms: KindGatedArm[] = [];
 	let key: string | undefined;
 	const beforeSlots = new Set(ctx.emittedSlotNames);
 	for (const member of rule.members) {
@@ -1425,28 +1395,126 @@ function emitKindGatedLiterals(
 	if (!arms.some((arm) => arm.prefix !== undefined)) return bail('no arm keeps text before the slot');
 	const prefix = (arms.find((a) => a.prefix !== undefined && a.residual.length > 0) ?? arms.find((a) => a.prefix !== undefined)!).prefix!;
 	if (!arms.every((a) => a.prefix === undefined || equalBodies(withoutSlotJoins(a.prefix), withoutSlotJoins(prefix))))
-		return bail(`prefixes differ: ${JSON.stringify(arms.map((a) => a.prefix)).slice(0, 300)}`);
+		return leadGatedLiterals(arms, key, prefix, ctx) ?? bail(`prefixes differ: ${JSON.stringify(arms.map((a) => a.prefix)).slice(0, 300)}`);
 	if (arms.some((a) => a.prefix === undefined) && prefix.some((n) => n.kind !== 'slot'))
-		return bail(`a lone literal arm cannot share leading text: ${JSON.stringify(prefix).slice(0, 160)}`);
-	const gated: { kinds: string[]; body: Body }[] = [];
-	for (const arm of arms) {
-		if (arm.residual.length === 0) continue;
-		const same = gated.find((g) => equalBodies(g.body, arm.residual));
-		if (same) {
-			for (const k of arm.kinds) if (!same.kinds.includes(k)) same.kinds.push(k);
-		} else {
-			gated.push({ kinds: [...arm.kinds], body: arm.residual });
-		}
-	}
+		return leadGatedLiterals(arms, key, prefix, ctx) ?? bail(`a lone literal arm cannot share leading text: ${JSON.stringify(prefix).slice(0, 160)}`);
+	const gated = kindGates(
+		arms.map((arm) => ({ body: arm.residual, kinds: arm.kinds })),
+		key
+	);
 	if (gated.length === 0) return bail('no arm has a residual literal');
 	ctx.emittedSlotNames.add(key);
-	return concat(
-		prefix,
-		branches(
-			gated.map((g) => ({ test: key!, kinds: g.kinds, body: g.body })),
-			undefined
-		)
+	return concat(prefix, branches(gated, undefined));
+}
+
+function selfGatedBody(body: Body, key: string): Body | undefined {
+	const [only] = body;
+	if (body.length !== 1 || only?.kind !== 'if' || only.fallback !== undefined || only.arms.length !== 1) return undefined;
+	const [arm] = only.arms;
+	return arm!.test === key && arm!.kinds === undefined && arm!.or === undefined ? arm!.body : undefined;
+}
+
+interface KindGatedArm {
+	prefix: Body | undefined;
+	residual: Body;
+	kinds: readonly string[];
+}
+
+function kindGates(bodies: readonly { body: Body; kinds: readonly string[] }[], key: string): IfArm[] {
+	const gated: { kinds: string[]; body: Body }[] = [];
+	for (const { body, kinds } of bodies) {
+		if (body.length === 0) continue;
+		const same = gated.find((g) => equalBodies(g.body, body));
+		if (same) {
+			for (const k of kinds) if (!same.kinds.includes(k)) same.kinds.push(k);
+		} else {
+			gated.push({ kinds: [...kinds], body });
+		}
+	}
+	return gated.map((g) => ({ test: key, kinds: g.kinds, body: g.body }));
+}
+
+function leadGatedLiterals(arms: readonly KindGatedArm[], key: string, prefix: Body, ctx: EmitCtx): Body | undefined {
+	const parts = arms.map((arm) => ({ lead: arm.prefix?.slice(0, -1) ?? EMPTY, residual: arm.residual, kinds: arm.kinds }));
+	if (!parts.every((part) => isLiteralOnly(part.lead))) return undefined;
+	const concrete = parts.map((part) => new Set(part.kinds.flatMap((kind) => concreteKindsOf(kind, ctx.nodeMap))));
+	if (concrete.some((kinds) => kinds.size === 0)) return undefined;
+	for (const [i, a] of parts.entries()) {
+		for (const [j, b] of parts.entries()) {
+			if (j <= i || (equalBodies(a.lead, b.lead) && equalBodies(a.residual, b.residual))) continue;
+			if ([...concrete[i]!].some((kind) => concrete[j]!.has(kind))) return undefined;
+		}
+	}
+	const leads = kindGates(
+		parts.map((part) => ({ body: part.lead, kinds: part.kinds })),
+		key
 	);
+	const residuals = kindGates(
+		parts.map((part) => ({ body: part.residual, kinds: part.kinds })),
+		key
+	);
+	if (leads.length === 0 && residuals.length === 0) return undefined;
+	ctx.emittedSlotNames.add(key);
+	return concat(leads.length === 0 ? EMPTY : branches(leads, undefined), prefix.slice(-1), residuals.length === 0 ? EMPTY : branches(residuals, undefined));
+}
+
+function armRequires(partition: Extract<ChoicePartition, { form: 'chain' }>, indices: readonly number[], ctx: EmitCtx): readonly string[] | undefined {
+	const node = ctx.ownerKind === undefined ? undefined : ctx.nodeMap.nodes.get(ctx.ownerKind);
+	const slots = node !== undefined && 'slots' in node ? node.slots : [];
+	const own = (partition.required[indices[0]!] ?? []).filter((name) => {
+		const slot = slots.find((each) => slotNameInBody(each) === name);
+		return slot !== undefined && !isRequired(slot);
+	});
+	return own.length === 0 ? undefined : own;
+}
+
+function bodyOfPartition(
+	tree: PartitionTree,
+	bodies: readonly Body[],
+	rule: RenderRule,
+	partition: Extract<ChoicePartition, { form: 'chain' }>,
+	ctx: EmitCtx
+): { readonly body: Body; readonly requires?: readonly string[] } {
+	if ('group' in tree) {
+		const [first, ...rest] = tree.group.map((index) => bodies[index]!);
+		if (rest.some((body) => !equalBodies(first!, body))) throw new Error(`emitRule: arms ${tree.group.join(', ')} of a choice in kind '${ctx.ownerKind ?? '(unknown)'}' (${rule.id ?? 'no id'}) share a partition group but render differently.`);
+		const requires = armRequires(partition, tree.group, ctx);
+		return requires === undefined ? { body: first! } : { body: first!, requires };
+	}
+	const present = bodyOfPartition(tree.present, bodies, rule, partition, ctx);
+	const absent = bodyOfPartition(tree.absent, bodies, rule, partition, ctx);
+	const [test, ...or] = tree.test.slots;
+	const tested: IfArm =
+		tree.test.kinds !== undefined
+			? { test: test!, kinds: tree.test.kinds, body: present.body }
+			: or.length === 0
+				? { test: test!, body: present.body }
+				: { test: test!, or, body: present.body };
+	const arm: IfArm = present.requires === undefined ? tested : { ...tested, requires: present.requires };
+	const only = absent.requires === undefined && absent.body.length === 1 && absent.body[0]!.kind === 'if' ? absent.body[0] : undefined;
+	const [arms, fallback, fallbackRequires] = only === undefined ? [[arm], absent.body, absent.requires] : [[arm, ...only.arms], only.fallback, only.fallbackRequires];
+	return { body: [{ kind: 'if', arms, fallback, ...(fallbackRequires === undefined ? {} : { fallbackRequires }) }] };
+}
+
+function emitPartitioned(rule: Extract<RenderRule, { type: 'CHOICE' }>, partition: ChoicePartition, ctx: EmitCtx): Body {
+	if (partition.form === 'refused') throw emitShapeFailure(partition.failure);
+	const claimed = new Set<string>();
+	const bodies = rule.members.map((arm, index) => {
+		const beforeSlots = new Set(ctx.emittedSlotNames);
+		const body = emitRule(arm as RenderRule, partition.form === 'chain' ? { ...ctx, requiredInArm: new Set(partition.required[index]) } : ctx);
+		for (const name of ctx.emittedSlotNames) if (!beforeSlots.has(name)) claimed.add(name);
+		restoreEmittedSlotNames(ctx, beforeSlots);
+		return body;
+	});
+	if (partition.form === 'flat') {
+		const flat = flatSlotBody(bodies.filter((body) => body.length !== 0));
+		if (flat === undefined) throw new Error(`emitRule: the flat choice in kind '${ctx.ownerKind ?? '(unknown)'}' (${rule.id ?? 'no id'}) has arms whose slots render differently.`);
+		for (const name of flat.slots) ctx.emittedSlotNames.add(name);
+		return flat.body;
+	}
+	const lowered = bodyOfPartition(partition.tree, bodies, rule, partition, ctx).body;
+	for (const name of claimed) ctx.emittedSlotNames.add(name);
+	return lowered;
 }
 
 function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx): Body {
@@ -1463,7 +1531,7 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 			choiceRuleId !== undefined &&
 			slot.sourceRuleIds.includes(choiceRuleId);
 		if (unionBacked) {
-			const unionName = slot.storageName.replace(/^_+/, '') || 'children';
+			const unionName = slotNameInBody(slot);
 			const blockByKey = new Map<string, Body>();
 			const arraySlotDeltaByKey = new Map<string, string[]>();
 			for (const arm of rule.members) {
@@ -1473,7 +1541,7 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 				restoreEmittedSlotNames(ctx, beforeSlots);
 				if (body.length === 0) continue;
 				const { key, needsGate } = scanArmBody(body);
-				if (key === undefined || key === unionName || ctx.ownerSlots?.[key] === undefined) continue;
+				if (key === undefined || key === unionName || ownerSlotNames(ctx)?.has(key) !== true) continue;
 				const block = needsGate ? gate(key, body) : body;
 				const prev = blockByKey.get(key);
 				if (prev === undefined || weight(block) > weight(prev)) {
@@ -1490,15 +1558,16 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 	}
 	const choiceFieldName = (rule as { fieldName?: string }).fieldName;
 	if (choiceFieldName !== undefined) {
-		return emitFieldNameSlot(choiceFieldName, rule, ctx);
+		throw noSlotError(rule, ctx);
 	}
 	if (rule.id === '__synthetic_exclusive_choice__') {
 		return concat(...rule.members.map((m) => emitRule(m, ctx)));
 	}
+	const partition = rule.id === undefined || ctx.ownerKind === undefined ? undefined : ctx.nodeMap.choicePartitions?.get(ctx.ownerKind)?.get(rule.id);
+	if (partition !== undefined) return emitPartitioned(rule, partition, ctx);
 	{
 		interface ArmInfo {
 			key: string;
-			discriminatorKey: string | undefined;
 			body: Body;
 			needsGate: boolean;
 			delta: string[];
@@ -1513,9 +1582,9 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 			const delta = [...ctx.emittedSlotNames].filter((s) => !beforeSlots.has(s));
 			restoreEmittedSlotNames(ctx, beforeSlots);
 			if (body.length === 0) continue;
-			const { key, needsGate, discriminatorKey } = scanArmBody(body);
-			if (key === undefined || ctx.ownerSlots?.[key] === undefined) {
-				if (isPlainText(body)) {
+			const { key, needsGate } = scanArmBody(body);
+			if (key === undefined || ownerSlotNames(ctx)?.has(key) !== true) {
+				if (isLiteralOnly(body)) {
 					if (literalFallback === undefined) literalFallback = body;
 					else if (!equalBodies(literalFallback, body)) literalFallbackAmbiguous = true;
 					continue;
@@ -1523,118 +1592,27 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 				ungateableArm = true;
 				break;
 			}
-			armInfos.push({ key, discriminatorKey, body, needsGate, delta });
+			armInfos.push({ key, body, needsGate, delta });
 		}
 		if (process.env.SITTIR_DEBUG_FLATCHOICE) {
 			process.stderr.write(
 				`[flatchoice] id=${String((rule as { id?: string }).id)} ungateable=${ungateableArm} litFallback=${JSON.stringify(literalFallback)} arms=${armInfos.length} bodies=${JSON.stringify(armInfos.map((i) => i.body))}\n`
 			);
 		}
-		if (!ungateableArm && literalFallback === undefined && armInfos.length >= 2) {
-			const unitLists = armInfos.map((i) => selfGatedSlotUnits(i.body));
-			if (unitLists.every((u) => u !== null)) {
-				const nameCounts = new Map<string, number>();
-				for (const units of unitLists as SlotUnit[][]) {
-					for (const u of new Set(units.map((x) => x.name))) nameCounts.set(u, (nameCounts.get(u) ?? 0) + 1);
-				}
-				if ([...nameCounts.values()].some((c) => c >= 2)) {
-					const lists = unitLists as SlotUnit[][];
-					const flatOrder: string[] = [];
-					const seen = new Set<string>();
-					for (const units of lists) {
-						for (const u of units) {
-							if (seen.has(u.name)) continue;
-							seen.add(u.name);
-							flatOrder.push(u.name);
-						}
-					}
-					const armOrders = lists.map((units) => units.map((u) => u.name));
-					const isSubseq = (needle: string[], hay: string[]): boolean => {
-						let i = 0;
-						for (const h of hay) if (i < needle.length && needle[i] === h) i++;
-						return i === needle.length;
-					};
-					const allProjectionsParseable = armOrders.every((arm) => {
-						const armSet = new Set(arm);
-						const projected = flatOrder.filter((n) => armSet.has(n));
-						return armOrders.some((other) => isSubseq(projected, other));
-					});
-					if (allProjectionsParseable) {
-						const parts: Body[] = [];
-						const emitted = new Set<string>();
-						for (const units of lists) {
-							for (const u of units) {
-								if (emitted.has(u.name)) continue;
-								emitted.add(u.name);
-								parts.push(u.body);
-							}
-						}
-						for (const n of emitted) ctx.emittedSlotNames.add(n);
-						return concat(...parts);
-					}
-				}
-			}
-		}
-		let hoistedTail: Body = EMPTY;
 		if (!ungateableArm) {
-			const countByKey = new Map<string, number>();
-			for (const info of armInfos) countByKey.set(info.key, (countByKey.get(info.key) ?? 0) + 1);
-			const sharedTailKey =
-				armInfos.length >= 2 && countByKey.size === 1 && literalFallback === undefined ? armInfos[0]!.key : undefined;
-			for (const info of armInfos) {
-				if (
-					(countByKey.get(info.key) ?? 0) > 1 &&
-					info.discriminatorKey !== undefined &&
-					info.discriminatorKey !== info.key &&
-					ctx.ownerSlots?.[info.discriminatorKey] !== undefined
-				) {
-					info.key = info.discriminatorKey;
-				}
+			const blocks = armInfos.map((info) => ({
+				key: info.key,
+				block: info.needsGate ? gate(info.key, info.body) : info.body,
+				raw: info.needsGate ? info.body : selfGatedBody(info.body, info.key)
+			}));
+			const claimed = (body: Body): Body => {
+				for (const info of armInfos) for (const s of info.delta) ctx.emittedSlotNames.add(s);
+				return body;
+			};
+			if (literalFallback !== undefined && !literalFallbackAmbiguous && blocks.length >= 1 && blocks.every((b) => b.raw !== undefined)) {
+				return claimed(branches(blocks.map((b) => ({ test: b.key, body: b.raw! })), literalFallback));
 			}
-			if (sharedTailKey !== undefined) {
-				const tail = commonTrailingTail(armInfos.map((i) => i.body));
-				if (tail.length !== 0 && refersTo(tail, sharedTailKey)) {
-					hoistedTail = tail;
-					for (const info of armInfos) {
-						info.body = info.body.slice(0, info.body.length - tail.length);
-					}
-				}
-			}
-		}
-		const blockByKey = new Map<string, Body>();
-		const rawBodyByKey = new Map<string, Body | undefined>();
-		const arraySlotDeltaByKey = new Map<string, string[]>();
-		for (const info of armInfos) {
-			if (info.body.length === 0) continue;
-			const block = info.needsGate ? gate(info.key, info.body) : info.body;
-			const prev = blockByKey.get(info.key);
-			if (prev === undefined || weight(block) > weight(prev)) {
-				blockByKey.set(info.key, block);
-				rawBodyByKey.set(info.key, info.needsGate ? info.body : undefined);
-				arraySlotDeltaByKey.set(info.key, info.delta);
-			}
-		}
-		const rawBodies = [...rawBodyByKey.values()];
-		if (
-			!ungateableArm &&
-			literalFallback !== undefined &&
-			!literalFallbackAmbiguous &&
-			blockByKey.size >= 1 &&
-			rawBodies.every((v) => v !== undefined)
-		) {
-			for (const delta of arraySlotDeltaByKey.values()) {
-				for (const s of delta) ctx.emittedSlotNames.add(s);
-			}
-			return branches(
-				[...blockByKey.keys()].map((key) => ({ test: key, body: rawBodyByKey.get(key)! })),
-				literalFallback
-			);
-		}
-		if (!ungateableArm && (blockByKey.size >= 2 || (hoistedTail.length !== 0 && blockByKey.size >= 1))) {
-			for (const delta of arraySlotDeltaByKey.values()) {
-				for (const s of delta) ctx.emittedSlotNames.add(s);
-			}
-			return concat(...blockByKey.values(), hoistedTail);
+			if (blocks.length >= 2) return claimed(concat(...blocks.map((b) => b.block)));
 		}
 	}
 	for (const member of rule.members) {
@@ -1644,29 +1622,56 @@ function emitChoice(rule: Extract<RenderRule, { type: 'CHOICE' }>, ctx: EmitCtx)
 	return EMPTY;
 }
 
+export function flatSlotBody(armBodies: readonly Body[]): { readonly body: Body; readonly slots: readonly string[] } | undefined {
+	const lists = armBodies.map(selfGatedSlotUnits);
+	if (!lists.every((units): units is SlotUnit[] => units !== null)) return undefined;
+	const unitOf = new Map<string, Body>();
+	const armsHolding = new Map<string, number>();
+	for (const units of lists) {
+		for (const unit of units) {
+			const seen = unitOf.get(unit.name);
+			if (seen !== undefined && !equalBodies(seen, unit.body)) return undefined;
+			unitOf.set(unit.name, unit.body);
+		}
+		for (const name of new Set(units.map((unit) => unit.name))) armsHolding.set(name, (armsHolding.get(name) ?? 0) + 1);
+	}
+	if (![...armsHolding.values()].some((count) => count >= 2)) return undefined;
+	const armOrders = lists.map((units) => units.map((unit) => unit.name));
+	const order = flatSlotOrder(armOrders);
+	return flatOrderParses(armOrders, order) ? { body: concat(...order.map((name) => unitOf.get(name)!)), slots: order } : undefined;
+}
+
 interface SlotUnit {
 	readonly name: string;
 	readonly body: Body;
 }
 
+function unitSlotOf(node: BodyNode | undefined): string | undefined {
+	if (node?.kind === 'slot') return node.name;
+	if (node?.kind !== 'if' || node.arms.length !== 1 || node.fallback !== undefined) return undefined;
+	const arm = node.arms[0]!;
+	const only = arm.body.length === 1 ? arm.body[0] : undefined;
+	return only?.kind === 'slot' && only.name === arm.test && arm.or === undefined && arm.kinds === undefined ? arm.test : undefined;
+}
+
 function selfGatedSlotUnits(body: Body): SlotUnit[] | null {
-	const units: SlotUnit[] = [];
-	for (const node of body) {
-		if (node.kind === 'slot') {
-			units.push({ name: node.name, body: gate(node.name, slotRef(node.name)) });
+	const units: { name: string; body: BodyNode[] }[] = [];
+	let before: BodyNode[] = [];
+	for (let i = 0; i < body.length; i++) {
+		const node = body[i]!;
+		if (node.kind === 'seam') {
+			const prev = units[units.length - 1];
+			if (before.length === 0 && prev !== undefined && node.field === `${prev.name}_after`) prev.body.push(node);
+			else if (node.field === `${unitSlotOf(body[i + 1]) ?? ''}_before`) before.push(node);
+			else return null;
 			continue;
 		}
-		if (node.kind === 'if' && node.arms.length === 1 && node.fallback === undefined) {
-			const arm = node.arms[0]!;
-			const only = arm.body.length === 1 ? arm.body[0] : undefined;
-			if (only?.kind === 'slot' && only.name === arm.test) {
-				units.push({ name: arm.test, body: [node] });
-				continue;
-			}
-		}
-		return null;
+		const name = unitSlotOf(node);
+		if (name === undefined) return null;
+		units.push({ name, body: [...before, ...(node.kind === 'slot' ? gate(name, slotRef(name)) : [node])] });
+		before = [];
 	}
-	return units.length > 0 ? units : null;
+	return units.length > 0 && before.length === 0 ? units : null;
 }
 
 export function assertNoDuplicateSlots(node: AssembledNode, body: Body): void {

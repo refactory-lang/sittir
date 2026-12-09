@@ -6,7 +6,7 @@ export const PINNED_TYPES_TSCONFIG = join('packages', 'codegen', 'tsconfig.pinne
 
 const EMITTER_PACKAGE = join('packages', 'codegen');
 
-const EMITTER_INPUTS = [join('packages', 'types', 'src', 'portable-build.ts')];
+const EMITTER_INPUTS = [join('packages', 'types', 'src', 'portable-build.ts'), join('packages', 'common', 'src', 'arms.ts')];
 
 const MODULE_REFERENCE = /^\s*(?:import\b|export\b[^\n;]*\bfrom\b|\/\/\/\s*<reference\b)/m;
 
@@ -54,7 +54,7 @@ export function pinnedTypeEscapes(explained: string, { cwd, checkout, pinned }: 
 	const standsAlone = (file: string): boolean => existsSync(file) && !MODULE_REFERENCE.test(readFileSync(file, 'utf8'));
 	const ownerOf = packageOwner();
 	const unpinned = (file: string): boolean => (ownerOf(file)?.name.startsWith('@sittir/') ?? false) && !within(pin, file);
-	const local = (file: string, reason: string): boolean => (ownerOf(file)?.dir === emitter || (inputs.has(file) && standsAlone(file))) && LOCAL_REASONS.some((pattern) => pattern.test(reason));
+	const local = (file: string, reason: string): boolean => (inputs.has(file) && standsAlone(file)) || (ownerOf(file)?.dir === emitter && LOCAL_REASONS.some((pattern) => pattern.test(reason)));
 	const escapes = new Map<string, PinnedTypeEscape>();
 	let file: string | undefined;
 	for (const line of explained.split('\n')) {

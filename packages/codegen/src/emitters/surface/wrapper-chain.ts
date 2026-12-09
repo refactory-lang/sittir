@@ -9,13 +9,17 @@ import {
 	AssembledLexedPattern,
 	AssembledList,
 	AssembledPolymorph,
+	AssembledPunctuation,
 	isMultiple,
 	isNodeRef,
 	isNonEmpty,
 	isRequired,
 	kindsOf,
+	slotWrittenAt,
+	storageKindOfValue,
 	valueParseKindsOf,
 	type AssembledNode,
+	type OwnedSlotsCtx,
 	type SlotCardinality,
 	type AssembledNonterminal
 } from '../../compiler/model/node-map.ts';
@@ -29,17 +33,34 @@ export interface WrapperChain {
 	readonly slots: readonly AssembledNonterminal[];
 }
 
-interface Walk {
+interface Walk extends OwnedSlotsCtx {
 	readonly nodeMap: NodeMap;
 	readonly slot: AssembledNonterminal;
+	readonly slots: readonly AssembledNonterminal[];
 	readonly forms: boolean;
 	slotSeen: boolean;
 	failed: boolean;
 }
 
+function writtenSlotOf(rule: RenderRule, walk: Walk): AssembledNonterminal | undefined {
+	return rule.fieldName !== undefined ? walk.slots.find((slot) => slot.fieldName === rule.fieldName) : slotWrittenAt(rule, walk);
+}
+
 function isTheSlot(rule: RenderRule, walk: Walk): boolean {
-	if (rule.fieldName !== undefined) return rule.fieldName === walk.slot.fieldName;
-	return walk.slot.fieldName === undefined && rule.type !== SEQ && rule.id !== undefined && walk.slot.sourceRuleIds.includes(rule.id);
+	return writtenSlotOf(rule, walk) === walk.slot && (rule.fieldName !== undefined || walk.slot.fieldName === undefined);
+}
+
+function isTrailingSeparator(rule: RenderRule, walk: Walk): boolean {
+	const slot = writtenSlotOf(rule, walk);
+	return (
+		rule.multiplicity === 'optional' &&
+		slot?.registeredOption !== undefined &&
+		slot.values.every((value) => {
+			const kind = storageKindOfValue(value);
+			const node = kind === undefined ? undefined : walk.nodeMap.nodes.get(kind);
+			return node !== undefined && storageNodeOf(node) instanceof AssembledPunctuation;
+		})
+	);
 }
 
 function visit(rule: RenderRule, certain: boolean, walk: Walk): void {
@@ -55,9 +76,15 @@ function visit(rule: RenderRule, certain: boolean, walk: Walk): void {
 		case STRING:
 			if (!here) walk.failed = true;
 			return;
-		case SEQ:
-			for (const member of members ?? []) visit(member, here, walk);
+		case SEQ: {
+			let follows = false;
+			for (const member of members ?? []) {
+				const seen = walk.slotSeen;
+				if (!(follows && isTrailingSeparator(member, walk))) visit(member, here, walk);
+				follows = !seen && walk.slotSeen;
+			}
 			return;
+		}
 		case CHOICE:
 			if (walk.forms && (members ?? []).every((member) => member.type === SYMBOL || member.type === STRING)) {
 				walk.slotSeen = true;
@@ -110,7 +137,7 @@ function wrapperSlotOf(nodeMap: NodeMap, kind: string): AssembledNonterminal | u
 	const slot = slots.length === 1 ? slots[0]! : undefined;
 	if (slot === undefined || !holdsOnlyNodes(slot)) return undefined;
 	if (nodeStorage instanceof AssembledList) return slot;
-	const walk: Walk = { nodeMap, slot, forms: nodeStorage instanceof AssembledPolymorph, slotSeen: false, failed: false };
+	const walk: Walk = { nodeMap, owned: nodeMap.slotByRuleId.get(kind), slot, slots: nodeStorage.slots, forms: nodeStorage instanceof AssembledPolymorph, slotSeen: false, failed: false };
 	visit(nodeStorage.renderRule, true, walk);
 	return walk.slotSeen && !walk.failed ? slot : undefined;
 }

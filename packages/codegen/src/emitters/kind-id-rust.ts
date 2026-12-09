@@ -1,4 +1,6 @@
+import { rustStringLiteral } from '../util/string-literal.ts';
 import type { NodeMap } from '../compiler/types.ts';
+import { parserTablesHeader } from '../util/generated-source.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { collectKindEntries, errorKindEntry, findKindEntryForLiteral, type KindEnumEntry } from './kind-discriminant.ts';
 import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
@@ -6,13 +8,13 @@ import { ERROR_KIND_ID } from '@sittir/common/error-kind';
 import { findEntryForKindName, treeNameOf } from '../dsl/symbol-table.ts';
 import { depthMembersOf } from '../compiler/model/layout-kinds.ts';
 import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, unitKindIds } from './wrap.ts';
-import { innerRegions, namedExtras } from '../compiler/model/trivia.ts';
+import { innerRegions, namedExtras, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { displayClaimedIds } from './node-projection.ts';
 import { relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
+import { isFoldedCopy } from '../compiler/model/copy-folds.ts';
 
-export interface EmitKindIdRustConfig {
+export interface EmitKindIdRustConfig extends InnerSideCtx {
 	grammar: string;
-	nodeMap: NodeMap;
 	generatedIdTables: GeneratedIdTables;
 }
 
@@ -78,6 +80,20 @@ export function foldedTokens(folds: TokenFolds, shown: number, entries: readonly
 	});
 }
 
+export function copyFoldsOf(nodeMap: NodeMap): TokenFolds {
+	const folds = new Map<number, number[]>();
+	for (const fold of nodeMap.copyFolds?.values() ?? []) {
+		if (!isFoldedCopy(fold)) continue;
+		const display = nodeMap.nodes.get(fold.source)!.kindId!;
+		folds.set(display, [...(folds.get(display) ?? []), fold.copyId]);
+	}
+	return folds;
+}
+
+export function foldedIds(folds: TokenFolds, nodeMap: NodeMap, shown: number, entries: readonly KindEnumEntry[]): number[] {
+	return [...foldedTokens(folds, shown, entries, nodeMap), ...(copyFoldsOf(nodeMap).get(shown) ?? [])];
+}
+
 export interface DecidedKindCtx {
 	readonly entries: readonly KindEnumEntry[];
 	readonly folds: TokenFolds;
@@ -85,7 +101,7 @@ export interface DecidedKindCtx {
 
 export interface DecidedKinds {
 	readonly claimed: readonly number[];
-	readonly folded: readonly { readonly display: number; readonly tokens: readonly number[] }[];
+	readonly folded: readonly { readonly display: number; readonly grammarIds: readonly number[] }[];
 	of(grammar: number, display: number): number;
 }
 
@@ -97,14 +113,14 @@ export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKin
 	const claimed = ascending(displayClaimedIds(nodeMap));
 	const claims = new Set(claimed);
 	const folds = shownFolds(ctx.folds, nodeMap, ctx.entries);
-	const folded = ascending(folds.keys()).flatMap((display) => {
-		const tokens = claims.has(display) ? [] : ascending(foldedTokens(folds, display, ctx.entries, nodeMap));
-		return tokens.length === 0 ? [] : [{ display, tokens }];
+	const folded = ascending([...folds.keys(), ...copyFoldsOf(nodeMap).keys()]).flatMap((display) => {
+		const grammarIds = claims.has(display) ? [] : ascending(foldedIds(folds, nodeMap, display, ctx.entries));
+		return grammarIds.length === 0 ? [] : [{ display, grammarIds }];
 	});
 	return {
 		claimed,
 		folded,
-		of: (grammar, display) => (claims.has(display) || folded.some((arm) => arm.display === display && arm.tokens.includes(grammar)) ? display : grammar)
+		of: (grammar, display) => (claims.has(display) || folded.some((arm) => arm.display === display && arm.grammarIds.includes(grammar)) ? display : grammar)
 	};
 }
 
@@ -123,7 +139,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const entries = collectKindEntries(nodeMap, generatedIdTables);
 
 	const lines: string[] = [
-		`// @generated from packages/${grammar}/.sittir/src/parser.c — do not hand-edit.`,
+		parserTablesHeader(grammar),
 		`// Per-kind numeric ID constants matching the TS-side \`TSKindId\` enum.`,
 		`//`,
 		`// IDs come from \`enum ts_symbol_identifiers\` in parser.c (KindID`,
@@ -153,7 +169,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	const [indent, dedent] = [members.indent, members.dedent].map((kind) => (kind === undefined ? 0 : (findEntryForKindName(entries, kind)?.id ?? 0)));
 	lines.push(`    indent: KindId(${indent}),`, `    dedent: KindId(${dedent}),`);
 	const decided = decidedKindOf(nodeMap, { entries, folds: generatedIdTables.folds });
-	const regions = innerRegions(nodeMap);
+	const regions = innerRegions(config);
 	const shownInside = entries.flatMap(({ id, parseId }) => (parseId !== undefined && regions.has(parseId) ? [decided.of(id, parseId)] : []));
 	lines.push(`    inner: &[${kindIds(ascending([...regions.keys(), ...shownInside]))}],`);
 	lines.push(`    named_extras: ${namedExtras(nodeMap)},`);
@@ -173,7 +189,7 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 		lines.push(`pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {`);
 		lines.push(`    match (grammar.0, display.0) {`);
 		if (claimed.length > 0) lines.push(`        (_, ${idPattern(claimed)}) => display,`);
-		for (const { display, tokens } of folded) lines.push(`        (${idPattern(tokens)}, ${display}) => display,`);
+		for (const { display, grammarIds } of folded) lines.push(`        (${idPattern(grammarIds)}, ${display}) => display,`);
 		lines.push(`        _ => grammar,`);
 		lines.push(`    }`);
 	}
@@ -186,9 +202,9 @@ export function emitKindIdRust(config: EmitKindIdRustConfig): string {
 	lines.push(`    match id.0 {`);
 	for (const entry of entries) {
 		const displayStr = treeNameOf(entry);
-		lines.push(`        ${entry.id} => ${JSON.stringify(displayStr)}, // ${JSON.stringify(entry.kind)}`);
+		lines.push(`        ${entry.id} => ${rustStringLiteral(displayStr)}, // ${rustStringLiteral(entry.kind)}`);
 		if (entry.parseId !== undefined && entry.parseId !== entry.id && entry.parseName !== undefined) {
-			lines.push(`        ${entry.parseId} => ${JSON.stringify(entry.parseName)}, // ${JSON.stringify(entry.kind)}`);
+			lines.push(`        ${entry.parseId} => ${rustStringLiteral(entry.parseName)}, // ${rustStringLiteral(entry.kind)}`);
 		}
 	}
 	lines.push(`        _ => "<unknown>",`);

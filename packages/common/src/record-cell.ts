@@ -16,6 +16,9 @@ export interface RecordCodecConstants {
 	readonly CELL_FORM_TEXT: number;
 	readonly CELL_FORM_BLANK: number;
 	readonly CELL_BLANK_UNIT: number;
+	readonly TEXT_REF_LENGTH_BITS: number;
+	readonly TEXT_REF_WHOLE: number;
+	readonly TEXT_REF_EXTENDED: number;
 	readonly KIND_BITS: number;
 	readonly RECORD_FLAG_LINK: number;
 	readonly RECORD_FLAG_BITS: number;
@@ -51,6 +54,8 @@ export interface RecordCodecConstants {
 	readonly SIDE_WORDS_SIDES: number;
 	readonly SIDE_FIELD_SOURCE: number;
 	readonly SIDE_WORDS_SOURCE: number;
+	readonly SIDE_FIELD_READ: number;
+	readonly SIDE_WORDS_READ: number;
 	readonly SIDE_FIELD_CHANGED_LEADING: number;
 	readonly SIDE_FIELD_CHANGED_TRAILING: number;
 	readonly SIDE_FIELD_DELIMITER: number;
@@ -82,7 +87,6 @@ export interface RecordCodecConstants {
 	readonly NODE_RECORD: number;
 	readonly RUN_ROW_WORDS: number;
 	readonly SOURCE_HEAD_BYTES: number;
-	readonly SOURCE_SIDE_BYTE: number;
 	readonly NODE_ID_HOLDER_BITS: number;
 	readonly NODE_ID_ITEM_BITS: number;
 	readonly NODE_ID_WORD_BITS: number;
@@ -151,12 +155,19 @@ export interface SideRunFormat {
 }
 
 /** The cell tags and address packing a record's words are read with. */
+export interface TextRefFormat {
+	readonly lengthBits: number;
+	readonly whole: number;
+	readonly extended: number;
+}
+
 export interface CellFormat {
 	/** The low two bits of a parsed cell, which name its form. */
 	readonly tag: { readonly built: number; readonly leaf: number; readonly missing: number; readonly text: number };
 	readonly forms: CellForms;
 	/** The chunk-0 offset a built blank arm's cell names: apart from word 0, an unset slot, and from every unit's kind. */
 	readonly blankUnit: number;
+	readonly textRef: TextRefFormat;
 	/** The bits a kind field takes, packed with its word's neighbours, in either arena. */
 	readonly kindBits: number;
 	/** The flag above a link record's kind field. */
@@ -179,8 +190,9 @@ export interface CellFormat {
 	/** The side record's `sides`: the parsed node a built one stands for, by its tree, rows and byte span. */
 	readonly sideSides: SideField;
 	readonly sideSource: SideField;
+	readonly sideRead: SideField;
 	readonly sideReplaced: { readonly bit: number; readonly entryWords: number; readonly sideBits: number; readonly slot: number; readonly siteShift: number };
-	readonly sourceEntry: { readonly headBytes: number; readonly sideByte: number };
+	readonly sourceEntry: { readonly headBytes: number };
 	readonly sideChanged: { readonly leading: number; readonly trailing: number };
 	/** The mask bit of a list's chosen separator, the one word after its delimiters setting. */
 	readonly sideSeparatorKind: number;
@@ -242,6 +254,9 @@ const CODEC_KEYS = [
 	'CELL_FORM_TEXT',
 	'CELL_FORM_BLANK',
 	'CELL_BLANK_UNIT',
+	'TEXT_REF_LENGTH_BITS',
+	'TEXT_REF_WHOLE',
+	'TEXT_REF_EXTENDED',
 	'KIND_BITS',
 	'RECORD_FLAG_LINK',
 	'RECORD_FLAG_BITS',
@@ -277,6 +292,8 @@ const CODEC_KEYS = [
 	'SIDE_WORDS_SIDES',
 	'SIDE_FIELD_SOURCE',
 	'SIDE_WORDS_SOURCE',
+	'SIDE_FIELD_READ',
+	'SIDE_WORDS_READ',
 	'SIDE_FIELD_CHANGED_LEADING',
 	'SIDE_FIELD_CHANGED_TRAILING',
 	'SIDE_FIELD_DELIMITER',
@@ -308,7 +325,6 @@ const CODEC_KEYS = [
 	'NODE_RECORD',
 	'RUN_ROW_WORDS',
 	'SOURCE_HEAD_BYTES',
-	'SOURCE_SIDE_BYTE',
 	'NODE_ID_HOLDER_BITS',
 	'NODE_ID_ITEM_BITS',
 	'NODE_ID_WORD_BITS'
@@ -330,12 +346,14 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
 		{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
 		{ bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
-		{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE }
+		{ bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
+		{ bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ }
 	];
 	return {
 		tag: { built: codec.CELL_TAG_BUILT, leaf: codec.CELL_TAG_LEAF, missing: codec.CELL_TAG_MISSING, text: codec.CELL_TAG_TEXT },
 		forms: { node: codec.CELL_FORM_NODE, unit: codec.CELL_FORM_UNIT, text: codec.CELL_FORM_TEXT, blank: codec.CELL_FORM_BLANK },
 		blankUnit: codec.CELL_BLANK_UNIT,
+		textRef: { lengthBits: codec.TEXT_REF_LENGTH_BITS, whole: codec.TEXT_REF_WHOLE, extended: codec.TEXT_REF_EXTENDED },
 		kindBits: codec.KIND_BITS,
 		linkFlag: codec.RECORD_FLAG_LINK,
 		flagBits: codec.RECORD_FLAG_BITS,
@@ -358,6 +376,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
 		sideSides: { bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
 		sideSource: { bit: codec.SIDE_FIELD_SOURCE, words: codec.SIDE_WORDS_SOURCE },
+		sideRead: { bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ },
 		sideReplaced: {
 			bit: codec.SIDE_FIELD_REPLACED,
 			entryWords: codec.SIDE_WORDS_REPLACED,
@@ -365,7 +384,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 			slot: codec.SIDE_REPLACED_SLOT,
 			siteShift: codec.SIDE_REPLACED_SITE_SHIFT
 		},
-		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES, sideByte: codec.SOURCE_SIDE_BYTE },
+		sourceEntry: { headBytes: codec.SOURCE_HEAD_BYTES },
 		sideChanged: { leading: codec.SIDE_FIELD_CHANGED_LEADING, trailing: codec.SIDE_FIELD_CHANGED_TRAILING },
 		sideSeparatorKind: codec.SIDE_FIELD_SEPARATOR_KIND,
 		sideRows: { next: codec.SIDE_FIELD_NEXT, leading: codec.SIDE_FIELD_LEADING, trailing: codec.SIDE_FIELD_TRAILING, inner: codec.SIDE_FIELD_INNER, sites: codec.SIDE_FIELD_SITES, siteWords: codec.SIDE_WORDS_SITE, siteSideBits: codec.SIDE_SITE_SIDE_BITS },
@@ -688,13 +707,21 @@ function sideFieldOffset(mask: number, format: CellFormat, bit: number): number 
 }
 
 export function decodeSideSource(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
+	return sideAddress(words, at, format, format.sideSource, 'source');
+}
+
+export function decodeSideRead(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
+	return sideAddress(words, at, format, format.sideRead, 'read');
+}
+
+function sideAddress(words: ArrayLike<number>, at: number, format: CellFormat, field: SideField, what: string): number | undefined {
 	const mask = words[at];
 	if (mask === undefined) throw new Error(`no side record at word ${at}`);
-	if ((mask & format.sideSource.bit) === 0) return undefined;
-	const offset = sideFieldOffset(mask, format, format.sideSource.bit);
-	const source = words[at + offset];
-	if (source === undefined) throw new Error(`a side record's source ends at word ${at + offset}`);
-	return source;
+	if ((mask & field.bit) === 0) return undefined;
+	const offset = sideFieldOffset(mask, format, field.bit);
+	const address = words[at + offset];
+	if (address === undefined) throw new Error(`a side record's ${what} ends at word ${at + offset}`);
+	return address;
 }
 
 function sideListSetting(words: ArrayLike<number>, at: number, format: CellFormat, bit: number, what: string): number | undefined {

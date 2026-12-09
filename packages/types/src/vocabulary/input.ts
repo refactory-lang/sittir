@@ -39,7 +39,11 @@ type Inputs<R, G extends GrammarMap> = { readonly [M in keyof R]: Member<R, G, M
 
 type Members<R, G extends GrammarMap> = { readonly [M in keyof R as M extends '$path' ? never : M]: Member<R, G, M> };
 
-type Pathless<R, G extends GrammarMap> = R extends { readonly $path: infer P } ? Members<R, G> & { readonly $path?: P } : never;
+type Pathless<R, G extends GrammarMap> = R extends { readonly $path: infer P }
+	? [keyof Members<R, G>] extends [never]
+		? { readonly $path?: P }
+		: Members<R, G> & { readonly $path?: P }
+	: never;
 
 type Tailed<R, G extends GrammarMap, S> = [S] extends [never] ? never : R extends { readonly $path: unknown } ? Members<R, G> & { readonly $path: S } : never;
 
@@ -49,10 +53,14 @@ export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>> = InputOf
 
 export type TailInput<G extends GrammarMap, P extends keyof Paths<G>, S> = Tailed<NamedFlags<G, Formed<G, Paths<G>[P]>>, G, S>;
 
-export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never> = BuildInput<G, P> | Pathless<NamedFlags<G, Formed<G, Paths<G>[P]>>, G> | TailInput<G, P, S>;
+type TextRead<G extends GrammarMap, P> = P extends keyof G['overrides'] ? (G['overrides'][P] extends { readonly $text: infer T } ? T : never) : never;
 
-type TextReads<G extends GrammarMap> = {
-	readonly [P in keyof G['overrides']]: G['overrides'][P] extends { readonly $text: infer T } ? T : never;
-}[keyof G['overrides']];
+export type PathInput<G extends GrammarMap, P extends keyof Paths<G>, S = never> =
+	| BuildInput<G, P>
+	| Pathless<NamedFlags<G, Formed<G, Paths<G>[P]>>, G>
+	| TailInput<G, P, S>
+	| TextRead<G, P>;
+
+type TextReads<G extends GrammarMap> = { readonly [P in keyof G['overrides']]: TextRead<G, P> }[keyof G['overrides']];
 
 export type ReadOf<G extends GrammarMap> = Exclude<{ readonly [P in keyof Paths<G>]: Read<G, P> }[keyof Paths<G>], Missing<unknown>> | TextReads<G>;

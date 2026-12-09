@@ -15,6 +15,11 @@ describe('the kinds whose last token can join what is written after them', () =>
 		expect(kinds.has('{')).toBe(true);
 	});
 
+	it("python: the brace opening an interpolation joins what follows it at its own member, so `f\"{ {1} }\"` keeps the space a following brace needs", () => {
+		const file = readJoinSeams(sittirDirOf(grammarPackage('python')));
+		expect(file?.seams).toContainEqual({ seam: 'interpolation:members.0', next: 'proven' });
+	});
+
 	it('rust: a range pattern open on the right ends in a `..` that joins a following `=`', () => {
 		const kinds = kindsJoiningNext('rust');
 		for (const kind of ['range_pattern_lower_bounded', '..']) expect(kinds.has(kind), kind).toBe(true);

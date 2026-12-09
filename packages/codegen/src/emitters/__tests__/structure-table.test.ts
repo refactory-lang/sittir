@@ -45,22 +45,22 @@ describe('the structure table: what a built node of each kind must hold', () => 
 		const ids = (...kinds: string[]) => kinds.map((k) => node(k).kindId!).sort((a, b) => a - b);
 		expect(compoundStructureRow(node('for_in_clause') as never, nodeMap, kindEntries)).toEqual({
 			kind: 'for_in_clause',
-			required: [['_left', 'left']],
-			single: [['_left', 'ForInClause.left']],
-			nonEmpty: [['_right', 'for_in_clause.rights']],
+			required: [['_target', 'target']],
+			single: [['_target', 'ForInClause.target']],
+			nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 			nodeOnly: [
-				['_left', 'ForInClause.left', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
-				['_right', 'ForInClause.rights', 'a built Expression / LambdaExpression', ids('expression', 'lambda_expression')]
+				['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', ids('pattern', 'bare_tuple_pattern')],
+				['_iterables', 'ForInClause.iterables', 'a built Expression / LambdaExpression', ids('expression', 'lambda_expression')]
 			],
 			booleans: [['_async', 'ForInClause.async']],
 			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],
 			folds: [
-				['left', 'for_in_clause.left', node('rest_pattern').kindId!, ['list_splat_pattern']],
-				['left', 'for_in_clause.left', node('bare_tuple_pattern').kindId!, ['pattern_list']],
-				['rights', 'for_in_clause.rights', node('rest_pattern').kindId!, ['list_splat_pattern']]
+				['target', 'for_in_clause.target', node('rest_pattern').kindId!, ['list_splat_pattern']],
+				['target', 'for_in_clause.target', node('bare_tuple_pattern').kindId!, ['pattern_list']],
+				['iterables', 'for_in_clause.iterables', node('rest_pattern').kindId!, ['list_splat_pattern']]
 			],
-			config: ['async', 'left', 'rights', 'trailingComma'],
-			lists: [['rights', false, 'key']],
+			config: ['async', 'target', 'iterables', 'trailingComma'],
+			lists: [['iterables', false, 'key']],
 			options: ['trailingComma']
 		});
 		expect(compoundStructureRow(node('complex_pattern') as never, nodeMap, kindEntries)).toMatchObject({

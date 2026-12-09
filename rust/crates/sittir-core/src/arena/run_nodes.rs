@@ -16,14 +16,17 @@ use crate::options::Side;
 use crate::types::{FieldId, KindId, NodeIndex, Span};
 
 /// Where a node is kept: its own record, the word its row starts at in the
-/// run of the record `holder`, for a unit with no row its site in its holder, or,
-/// for a flag's keyword, which has no site, the bit of `holder` that sets it.
+/// run of the record `holder`, for a unit with no row its site in its holder,
+/// or, for a presence slot's keyword, which has no site, the bit of `holder`
+/// that sets it (a flag) or which occurrence, from 0, it is of those the
+/// count in `holder`'s word holds (a count).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum NodeSite {
     Record(Address),
     Row { holder: Address, word: u32 },
     Unit(crate::trivia_store::Site<Address>),
     Flag { holder: Address, word: u32, bit: u8 },
+    Count { holder: Address, word: u32, item: u32 },
 }
 
 /// A node's parent as a navigation knows it: not looked up yet, none (a
@@ -118,7 +121,7 @@ enum SlotEdge {
     Absent,
     /// A child the record's run holds.
     Content,
-    /// A unit or a set flag: its kind.
+    /// A unit, a set flag or a count above 0: its kind.
     Unit(KindId),
 }
 
@@ -219,7 +222,7 @@ impl<'t> RunNodes<'t> {
             let met = match site {
                 NodeSite::Record(at) => walk.named_record(at),
                 NodeSite::Row { holder, word } => walk.row_index(holder, word + 2),
-                NodeSite::Unit(crate::trivia_store::Site { holder, .. }) | NodeSite::Flag { holder, .. } => Err(malformed("a unit's site, which names no row", holder)),
+                NodeSite::Unit(crate::trivia_store::Site { holder, .. }) | NodeSite::Flag { holder, .. } | NodeSite::Count { holder, .. } => Err(malformed("a unit's site, which names no row", holder)),
             };
             walk.answer(met.map(Some), None)
         })
@@ -231,7 +234,7 @@ impl<'t> RunNodes<'t> {
         self.answering(|walk| {
             let root = match site {
                 NodeSite::Record(at) => walk.side(at).map(|side| side.parent.is_none()),
-                NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(false),
+                NodeSite::Row { .. } | NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(false),
             };
             walk.answer(root, false)
         })
@@ -283,7 +286,19 @@ impl<'t> RunNodes<'t> {
     /// What reading the record refuses, and `ArenaError::Malformed` for a
     /// record that names no source.
     pub fn source_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
-        SideFacts::source_at(arena, super::side_of(arena, at)?)?.map(Address).ok_or(malformed("parsed record source", at))
+        super::read_source(arena, Self::read_of(arena, at)?)
+    }
+
+    /// The read's own side record the parsed record at `at` names: the
+    /// read's identity, which its errors, sides, replaced ranges and release
+    /// are keyed by.
+    ///
+    /// # Errors
+    ///
+    /// What reading the record refuses, and `ArenaError::Malformed` for a
+    /// record that names no read.
+    pub fn read_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
+        SideFacts::read_at(arena, super::side_of(arena, at)?)?.ok_or(malformed("parsed record read", at))
     }
 
 }
@@ -291,7 +306,7 @@ impl<'t> RunNodes<'t> {
 /// The record a node kept at `site` lies in: its own, or its holder.
 fn holder_of(site: NodeSite) -> Address {
     match site {
-        NodeSite::Record(at) | NodeSite::Row { holder: at, .. } | NodeSite::Flag { holder: at, .. } => at,
+        NodeSite::Record(at) | NodeSite::Row { holder: at, .. } | NodeSite::Flag { holder: at, .. } | NodeSite::Count { holder: at, .. } => at,
         NodeSite::Unit(site) => site.holder,
     }
 }
@@ -300,6 +315,7 @@ impl<'a> Walk<'a> {
     fn site(&self, index: NodeIndex) -> Option<NodeSite> {
         self.table.met.get(index.0 as usize).map(|met| met.site)
     }
+
 
     /// The last record on the rightmost path from the record at `at`.
     fn rightmost(&mut self, mut at: Address) -> Result<Address, ArenaError> {
@@ -335,7 +351,7 @@ impl<'a> Walk<'a> {
                 let (Some(first), Some(last)) = (first, last) else { return Ok(None) };
                 Ok(Some((first, self.rightmost(last)?)))
             }
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(None),
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(None),
         }
     }
 
@@ -347,8 +363,8 @@ impl<'a> Walk<'a> {
         }
         if self.table.spans.is_none() {
             let at = holder_of(of);
-            let source = self.side(at)?.source.map(Address).ok_or(malformed("parsed record source", at))?;
-            self.table.spans = Some(super::read_spans(self.arena, source)?);
+            let read = self.side(at)?.read.ok_or(malformed("parsed record read", at))?;
+            self.table.spans = Some(super::read_spans(self.arena, read)?);
         }
         let records = self.records_under(of)?;
         let spans = self.table.spans.as_deref().unwrap_or_default();
@@ -445,6 +461,7 @@ impl<'a> Walk<'a> {
         for part in shape.order {
             let found = match *part {
                 BodySlot::Flag { word, bit, .. } => words.get(word as usize).ok_or(malformed("flag word", at))? >> bit & 1 == 1,
+                BodySlot::Count { word, .. } => *words.get(word as usize).ok_or(malformed("count word", at))? > 0,
                 BodySlot::Cell(cell) => {
                     let cell = *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
                     let held = words.get(cell.word as usize..(cell.word + cell.width) as usize).ok_or(malformed("cell word", at))?;
@@ -513,6 +530,15 @@ impl<'a> Walk<'a> {
                         if held >> bit & 1 == 1 {
                             let token = *tokens.first().ok_or(malformed("flag keyword", at))?;
                             if !visit(Listed::Unit { site: NodeSite::Flag { holder: at, word, bit }, kind: token, alias: (token != kind).then_some(kind), field, listed: false })? {
+                                return Ok(false);
+                            }
+                        }
+                    }
+                    BodySlot::Count { word, kind, tokens, field } => {
+                        let held = *words.get(word as usize).ok_or(malformed("count word", at))?;
+                        let token = *tokens.first().ok_or(malformed("count keyword", at))?;
+                        for item in 0..held {
+                            if !visit(Listed::Unit { site: NodeSite::Count { holder: at, word, item }, kind: token, alias: (token != kind).then_some(kind), field, listed: false })? {
                                 return Ok(false);
                             }
                         }
@@ -610,7 +636,7 @@ impl<'a> Walk<'a> {
         match site {
             NodeSite::Record(at) => self.listed_into(at, visit),
             NodeSite::Row { holder, word } => self.row_into(holder, word, visit),
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(true),
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(true),
         }
     }
 
@@ -751,10 +777,12 @@ impl<'a> Walk<'a> {
         for part in shape.edges[side as usize] {
             let (edge, guarded) = match *part {
                 EdgePart::Token(token) => return Ok(Some(token)),
-                EdgePart::Slot(slot) => (self.slot_edge(at, shape, slot, side, bits)?, None),
-                EdgePart::Guarded { slot, token } => (self.slot_edge(at, shape, slot, side, bits)?, Some(token)),
+                EdgePart::Slot(slot) => (self.slot_edge(at, shape, slot, None, side, bits)?, None),
+                EdgePart::Guarded { slot, token } => (self.slot_edge(at, shape, slot, None, side, bits)?, Some(token)),
+                EdgePart::SlotOfKind { slot, kinds } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, None),
+                EdgePart::GuardedByKind { slot, kinds, token } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, Some(token)),
                 EdgePart::List { cell, separator } => {
-                    let edge = self.slot_edge(at, shape, BodySlot::Cell(cell), side, bits)?;
+                    let edge = self.slot_edge(at, shape, BodySlot::Cell(cell), None, side, bits)?;
                     if !matches!(edge, SlotEdge::Absent) && self.side(at)?.delimiter.is_some_and(|set| set.has(flank)) {
                         let word = shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?.word;
                         let held = SideRecord::read_slots(self.arena, super::side_of(self.arena, at)?)?;
@@ -775,14 +803,21 @@ impl<'a> Walk<'a> {
     }
 
     /// What `slot` of the record at `at` holds at its edge on `side`: a
-    /// list slot's item there.
-    fn slot_edge(&mut self, at: Address, shape: RecordShape, slot: BodySlot, side: Side, bits: u32) -> Result<SlotEdge, ArenaError> {
+    /// list slot's item there. With `kinds`, a slot whose kind is none of
+    /// them is absent, so the walk goes on to the part of the arm its kind
+    /// picks.
+    fn slot_edge(&mut self, at: Address, shape: RecordShape, slot: BodySlot, kinds: Option<&[KindId]>, side: Side, bits: u32) -> Result<SlotEdge, ArenaError> {
+        let picked = |kind: KindId| kinds.is_none_or(|kinds| kinds.contains(&kind));
         let arena = self.arena;
         let words = arena.words(at, shape.words)?;
         let cell = match slot {
             BodySlot::Flag { word, bit, kind, .. } => {
                 let held = *words.get(word as usize).ok_or(malformed("flag word", at))?;
-                return Ok(if held >> bit & 1 == 1 { SlotEdge::Unit(kind) } else { SlotEdge::Absent });
+                return Ok(if held >> bit & 1 == 1 && picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent });
+            }
+            BodySlot::Count { word, kind, .. } => {
+                let held = *words.get(word as usize).ok_or(malformed("count word", at))?;
+                return Ok(if held > 0 && picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent });
             }
             BodySlot::Cell(cell) => *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?,
         };
@@ -797,10 +832,16 @@ impl<'a> Walk<'a> {
                 }
             }
         };
+        let row_kind = |this: &mut Self, row: NodeIndex| -> Result<KindId, ArenaError> { Ok(HolderRows::of_facts(arena, at, *this.side(at)?).row(row)?.0) };
         Ok(match decoded {
             ParsedForm::Held(Cell::Absent | Cell::Unit { kind: KindId::BLANK, .. }) => SlotEdge::Absent,
+            ParsedForm::Held(cell) if !cell.kind().is_some_and(picked) => SlotEdge::Absent,
             ParsedForm::Held(Cell::Unit { kind, .. }) => SlotEdge::Unit(kind),
-            ParsedForm::Missing(row) => SlotEdge::Unit(HolderRows::of_facts(arena, at, *self.side(at)?).row(row)?.0),
+            ParsedForm::Missing(row) => {
+                let kind = row_kind(self, row)?;
+                if picked(kind) { SlotEdge::Unit(kind) } else { SlotEdge::Absent }
+            }
+            ParsedForm::Leaf(row) if kinds.is_some() && !picked(row_kind(self, row)?) => SlotEdge::Absent,
             _ => SlotEdge::Content,
         })
     }
@@ -841,7 +882,7 @@ impl<'a> Walk<'a> {
         };
         let mut frames: Vec<(RunEntries<'a>, u32)> = Vec::new();
         match site {
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => {}
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => {}
             NodeSite::Record(at) => {
                 if root.entry() || own_text(at)? {
                     lines(root.span(), &mut starts);
@@ -917,7 +958,7 @@ impl<'a> Walk<'a> {
                 }
                 Ok(moved)
             }
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => Ok(0),
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => Ok(0),
         }
     }
 
@@ -968,7 +1009,7 @@ impl<'a> Walk<'a> {
                 })?;
                 last
             }
-            NodeSite::Unit(_) | NodeSite::Flag { .. } => None,
+            NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. } => None,
         };
         found.map(|one| self.listed_kid(index, one, 0)).transpose()
     }
@@ -1005,7 +1046,7 @@ impl<'t> Nodes<'t> for RunNodes<'t> {
     }
 
     fn is_unit(&mut self, index: NodeIndex) -> bool {
-        self.answering(|walk| matches!(walk.site(index), Some(NodeSite::Unit(_) | NodeSite::Flag { .. })))
+        self.answering(|walk| matches!(walk.site(index), Some(NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. })))
     }
 
     fn child_past(&mut self, index: NodeIndex, byte: u32) -> Option<Kid> {

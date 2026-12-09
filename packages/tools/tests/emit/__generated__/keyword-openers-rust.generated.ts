@@ -67,8 +67,8 @@ export function rebuildKeywordOpenersRustGenerated() {
 						}))))],
 					}),
 				})), rs.build.expressionStatement(rs.build.forExpression({
-					left: rs.build.tuplePattern(rs.build.identifier("i"), rs.build.identifier("v")),
-					right: rs.build.parenthesizedExpression(rs.build.rangeExpressionBounded({
+					target: rs.build.tuplePattern(rs.build.identifier("i"), rs.build.identifier("v")),
+					iterable: rs.build.parenthesizedExpression(rs.build.rangeExpressionBounded({
 						start: rs.build.integerLiteralDecimal({
 							content: "0",
 						}),
@@ -86,9 +86,8 @@ export function rebuildKeywordOpenersRustGenerated() {
 				})), rs.build.expressionStatement(rs.build.whileExpression({
 					condition: rs.build.parenthesizedExpression(rs.kinds.TrueKeyword),
 					body: rs.build.block({
-						statements: [rs.build.expressionStatement.withSemi(rs.build.callExpression({
-							function: rs.build.breakExpression({}),
-							arguments: rs.build.arguments(rs.build.integerLiteralDecimal({
+						statements: [rs.build.expressionStatement.withSemi(rs.build.breakExpression({
+							expression: rs.build.parenthesizedExpression(rs.build.integerLiteralDecimal({
 								content: "1",
 							})),
 						}))],

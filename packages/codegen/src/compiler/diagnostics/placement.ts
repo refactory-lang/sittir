@@ -1,4 +1,5 @@
-import { placementOf, type Placement } from '../../dsl/rule-metadata.ts';
+import { placementOf } from '../../dsl/annotations.ts';
+import type { Placement } from '../../types/rule.ts';
 import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import type { RawGrammar } from '../types.ts';
 import { childPositionsOf, isRuleNode, positionsWithin, rulePositionsOf, type RuleNode } from './rule-positions.ts';
@@ -101,7 +102,7 @@ function aliasReason(node: RuleNode, raw: Pick<RawGrammar, 'rules' | 'extras' | 
 
 export function placementRecords(raw: Pick<RawGrammar, 'name' | 'rules' | 'extras' | 'inline'>): GrammarDiagnostic[] {
 	const placed = rulePositionsOf(raw.rules, (node): { readonly node: RuleNode; readonly placement: Placement } | undefined => {
-		const placement = placementOf(node.metadata);
+		const placement = placementOf(node);
 		return placement === undefined ? undefined : { node, placement };
 	});
 	if (placed.length === 0) return [];

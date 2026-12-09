@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { explainFiles, pinnedTypeEscapes } from '../pinned-types.ts';
 
-function project(admitted = 'export type Table = { readonly paths: number };\n'): { readonly checkout: string; readonly sibling: string; readonly pinned: string } {
+function project(admitted = 'export type Table = { readonly paths: number };\n', arms = 'export const armsDiffer = 1;\n'): { readonly checkout: string; readonly sibling: string; readonly pinned: string } {
 	const top = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pinned-types-')));
 	const checkout = join(top, 'checkout');
 	const sibling = join(top, 'sibling');
@@ -33,6 +33,8 @@ function project(admitted = 'export type Table = { readonly paths: number };\n')
 	file(join(checkout, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types' }));
 	file(join(checkout, 'packages', 'types', 'src', 'portable-build.ts'), admitted);
 	file(join(checkout, 'packages', 'types', 'src', 'query.ts'), 'export type Query = number;\n');
+	file(join(checkout, 'packages', 'common', 'package.json'), JSON.stringify({ name: '@sittir/common', exports: { './arms': './src/arms.ts' } }));
+	file(join(checkout, 'packages', 'common', 'src', 'arms.ts'), arms);
 	file(join(checkout, 'packages', 'codegen', 'helper.ts'), 'export const helper = 1;\n');
 	file(
 		join(checkout, 'packages', 'codegen', 'emit', 'main.ts'),
@@ -47,13 +49,15 @@ function project(admitted = 'export type Table = { readonly paths: number };\n')
 			"import { nested } from '../node_modules/@sittir/nested/index.d.ts';",
 			"import type { Table } from '../../types/src/portable-build.ts';",
 			"import type { Query } from '../../types/src/query.ts';",
+			"import { armsDiffer } from '@sittir/common/arms';",
 			'export type Input = [Table, Query];',
-			'export const sum = pinned + live + helper + other + common + third + nested + referenced + rooted;',
+			'export const sum = pinned + live + helper + other + common + third + nested + referenced + rooted + armsDiffer;',
 			''
 		].join('\n')
 	);
 	mkdirSync(join(checkout, 'node_modules', '@sittir'), { recursive: true });
 	symlinkSync(join(checkout, 'packages', 'live'), join(checkout, 'node_modules', '@sittir', 'live'));
+	symlinkSync(join(checkout, 'packages', 'common'), join(checkout, 'node_modules', '@sittir', 'common'));
 	file(
 		join(checkout, 'tsconfig.json'),
 		JSON.stringify({
@@ -95,12 +99,23 @@ describe('the pinned build\'s type boundary', () => {
 		expect(reasons).not.toMatch(/helper/);
 	});
 
-	it('admits the workspace build table declarations the emitter reads, by a relative import only', () => {
+	it('admits the workspace build table declarations the emitter reads, by a relative import', () => {
 		const { checkout, pinned } = project();
 		const cwd = process.cwd();
 		const files = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned }).map(({ file }) => file);
 		expect(files).not.toContain(join(checkout, 'packages', 'types', 'src', 'portable-build.ts'));
 		expect(files).toContain(join(checkout, 'packages', 'types', 'src', 'query.ts'));
+	});
+
+	it('admits an input that imports nothing by its package specifier too, and names it once it imports anything', () => {
+		const cwd = process.cwd();
+		const arms = (contents?: string) => {
+			const { checkout, pinned } = project(undefined, contents);
+			const escapes = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned });
+			return escapes.find(({ file }) => file === join(checkout, 'packages', 'common', 'src', 'arms.ts'));
+		};
+		expect(arms()).toBeUndefined();
+		expect(arms("import type { Query } from '../../types/src/query.ts';\nexport const armsDiffer: Query = 1;\n")?.reason).toMatch(/imports nothing/);
 	});
 
 	it.each([

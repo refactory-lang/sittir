@@ -1,16 +1,6 @@
 {
   "grammar": "typescript",
   "kinds": {
-    "_formal_parameters_set_accessor_signature": {
-      "container": {
-        "slot": "elements",
-        "kinds": [
-          "_formal_parameters_elements_set_accessor_signature"
-        ],
-        "terminals": [],
-        "list": false
-      }
-    },
     "_lhs_expression": {
       "container": {
         "slot": "content",
@@ -237,13 +227,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "465": 0
+                  "471": 0
                 }
               }
             },
@@ -254,7 +244,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "465": 0
+                  "471": 0
                 }
               }
             }
@@ -272,13 +262,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "465": 0
+                  "471": 0
                 }
               }
             },
@@ -289,7 +279,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "465": 0
+                  "471": 0
                 }
               }
             }
@@ -307,13 +297,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "465": 0
+                  "471": 0
                 }
               }
             },
@@ -324,7 +314,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "465": 0
+                  "471": 0
                 }
               }
             }
@@ -414,13 +404,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "464": 0
+                  "470": 0
                 }
               }
             },
@@ -431,7 +421,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "464": 0
+                  "470": 0
                 }
               }
             }
@@ -449,13 +439,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "464": 0
+                  "470": 0
                 }
               }
             },
@@ -466,7 +456,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "464": 0
+                  "470": 0
                 }
               }
             }
@@ -484,13 +474,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "464": 0
+                  "470": 0
                 }
               }
             },
@@ -501,7 +491,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "464": 0
+                  "470": 0
                 }
               }
             }
@@ -752,13 +742,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "466": 0
+                  "472": 0
                 }
               }
             },
@@ -769,7 +759,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "466": 0
+                  "472": 0
                 }
               }
             }
@@ -787,13 +777,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "466": 0
+                  "472": 0
                 }
               }
             },
@@ -804,7 +794,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "466": 0
+                  "472": 0
                 }
               }
             }
@@ -822,13 +812,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "466": 0
+                  "472": 0
                 }
               }
             },
@@ -839,7 +829,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "466": 0
+                  "472": 0
                 }
               }
             }
@@ -907,32 +897,22 @@
           "via": [
             {
               "field": null,
-              "kind": "formal_parameters_elements",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "formal_parameters",
+              "kind": "setter_parameters",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "formal_parameters_elements",
-          "slot": "item",
-          "multiple": true,
+          "parent": "setter_parameters",
+          "slot": "parameter",
+          "multiple": false,
           "path": [
             {
               "owner": "abstract_method_signature_setter",
-              "slot": "parameters"
+              "slot": "parameter"
             },
             {
-              "owner": "_formal_parameters_set_accessor_signature",
-              "slot": "elements"
-            },
-            {
-              "owner": "_formal_parameters_elements_set_accessor_signature",
-              "slot": "item"
+              "owner": "setter_parameters",
+              "slot": "parameter"
             }
           ]
         }
@@ -1586,7 +1566,7 @@
                 "op": "eq",
                 "text": "+=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1611,7 +1591,7 @@
                 "op": "eq",
                 "text": "-=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1636,7 +1616,7 @@
                 "op": "eq",
                 "text": "*=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1661,7 +1641,7 @@
                 "op": "eq",
                 "text": "/=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1686,7 +1666,7 @@
                 "op": "eq",
                 "text": "%=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1711,7 +1691,7 @@
                 "op": "eq",
                 "text": "**=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1736,7 +1716,7 @@
                 "op": "eq",
                 "text": "&=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1761,7 +1741,7 @@
                 "op": "eq",
                 "text": "|=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1786,7 +1766,7 @@
                 "op": "eq",
                 "text": "^=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1811,7 +1791,7 @@
                 "op": "eq",
                 "text": "<<=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1836,7 +1816,7 @@
                 "op": "eq",
                 "text": ">>=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1861,7 +1841,7 @@
                 "op": "eq",
                 "text": ">>>=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1886,7 +1866,7 @@
                 "op": "eq",
                 "text": "&&=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1911,7 +1891,7 @@
                 "op": "eq",
                 "text": "||=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -1936,7 +1916,7 @@
                 "op": "eq",
                 "text": "??=",
                 "slots": {
-                  "264": 1
+                  "263": 1
                 }
               }
             }
@@ -2824,10 +2804,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  259
+                  258
                 ],
                 "slots": {
-                  "423": 0
+                  "424": 0
                 }
               }
             }
@@ -3944,13 +3924,6 @@
           "test": []
         },
         {
-          "vocab": "declaration.member.constructor",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        },
-        {
           "vocab": "declaration.member.constructor.private",
           "toplevel": true,
           "within": [],
@@ -3962,13 +3935,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "469": 0
+                  "479": 0
                 }
               }
             },
@@ -3979,7 +3952,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "469": 0
+                  "479": 0
                 }
               }
             }
@@ -3997,13 +3970,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "469": 0
+                  "479": 0
                 }
               }
             },
@@ -4014,7 +3987,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "469": 0
+                  "479": 0
                 }
               }
             }
@@ -4032,13 +4005,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "469": 0
+                  "479": 0
                 }
               }
             },
@@ -4049,7 +4022,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "469": 0
+                  "479": 0
                 }
               }
             }
@@ -4519,6 +4492,19 @@
         }
       ]
     },
+    "default_case_label": {
+      "vocab": "clause.case.label.default",
+      "read": [
+        {
+          "vocab": "clause.case.label.default",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": []
+    },
     "default_keyword": {
       "vocab": "identifier",
       "read": [
@@ -4630,94 +4616,10 @@
       ]
     },
     "else_clause": {
-      "vocab": "clause.else",
-      "read": [
-        {
-          "vocab": "clause.else",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "statements",
-          "route": "slot",
-          "slot": "body",
-          "except": [
-            "statement_block",
-            "break_statement",
-            "continue_statement",
-            "debugger_statement",
-            "declaration",
-            "do_statement",
-            "empty_statement",
-            "export_statement",
-            "expression_statement",
-            "for_in_statement",
-            "for_statement",
-            "import_statement",
-            "labeled_statement",
-            "return_statement",
-            "switch_statement",
-            "throw_statement",
-            "try_statement",
-            "while_statement",
-            "with_statement"
-          ],
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            }
-          ]
-        },
-        {
-          "name": "statements",
-          "route": "slot",
-          "slot": "body",
-          "except": [
-            "statement_block",
-            "if_statement"
-          ],
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            }
-          ]
-        },
-        {
-          "name": "statements",
-          "route": "nested",
-          "via": [
-            {
-              "field": "body",
-              "kind": "statement_block",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "statement_block",
-          "slot": "statements",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "else_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "statement_block",
-              "slot": "statements"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "body",
         "kinds": [
-          "statement"
+          "_single_statement"
         ],
         "terminals": [],
         "list": false
@@ -4946,7 +4848,7 @@
                 "op": "eq",
                 "text": "typeof",
                 "slots": {
-                  "194": 0
+                  "193": 0
                 }
               }
             }
@@ -5023,10 +4925,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  438
+                  439
                 ],
                 "slots": {
-                  "434": 1
+                  "435": 1
                 }
               }
             }
@@ -5132,7 +5034,7 @@
       "container": {
         "slot": "content",
         "kinds": [
-          "declaration",
+          "_declaration_without_using",
           "export_statement_default_declaration_default_kw_value"
         ],
         "terminals": [],
@@ -5154,10 +5056,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  435
+                  436
                 ],
                 "slots": {
-                  "433": 1
+                  "434": 1
                 }
               }
             }
@@ -5465,43 +5367,6 @@
       "slots": []
     },
     "finally_clause": {
-      "vocab": "clause.finally",
-      "read": [
-        {
-          "vocab": "clause.finally",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "statements",
-          "route": "nested",
-          "via": [
-            {
-              "field": "body",
-              "kind": "statement_block",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "statement_block",
-          "slot": "statements",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "finally_clause",
-              "slot": "body"
-            },
-            {
-              "owner": "statement_block",
-              "slot": "statements"
-            }
-          ]
-        }
-      ],
       "container": {
         "slot": "body",
         "kinds": [
@@ -5544,9 +5409,271 @@
         "list": false
       }
     },
+    "for_binding": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable.pattern",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "is",
+                "types": [
+                  242,
+                  238
+                ],
+                "slots": {
+                  "401": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "name",
+          "route": "slot",
+          "slot": "name",
+          "path": [
+            {
+              "owner": "for_binding",
+              "slot": "name"
+            }
+          ]
+        }
+      ]
+    },
+    "for_declaration_let_const_kind": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable.constant",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "kind",
+              "slot": "kind",
+              "text": "const"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "const",
+                "slots": {
+                  "446": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable.reassignable",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "kind",
+              "slot": "kind",
+              "text": "let"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "let",
+                "slots": {
+                  "446": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "covered": [
+        {
+          "path": "declaration.variable",
+          "cases": 2,
+          "refinements": [
+            "declaration.variable.constant",
+            "declaration.variable.reassignable"
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "path": [
+            {
+              "owner": "for_declaration_let_const_kind",
+              "slot": "declarators"
+            }
+          ]
+        }
+      ]
+    },
+    "for_declaration_using_kind": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "path": [
+            {
+              "owner": "for_declaration_using_kind",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "async",
+          "route": "presence",
+          "via": [],
+          "token": "await",
+          "path": [
+            {
+              "owner": "for_declaration_using_kind",
+              "slot": "async"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "disposable",
+          "route": "presence",
+          "via": [],
+          "token": "using",
+          "path": null,
+          "flag": true,
+          "spelled": true
+        }
+      ]
+    },
+    "for_declaration_var_kind": {
+      "vocab": "declaration.variable.reassignable.function_scoped",
+      "read": [
+        {
+          "vocab": "declaration.variable.reassignable.function_scoped",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "path": [
+            {
+              "owner": "for_declaration_var_kind",
+              "slot": "declarators"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "declarators",
+        "kinds": [
+          "for_binding"
+        ],
+        "terminals": [],
+        "list": false
+      }
+    },
     "for_in_statement": {
       "vocab": "statement.loop.for_each",
       "read": [
+        {
+          "vocab": "statement.loop.for_each",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "of"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "of",
+                "slots": {
+                  "215": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "vocab": "statement.loop.for_each.enumerate",
+          "toplevel": true,
+          "within": [],
+          "pins": [
+            {
+              "name": "operator",
+              "slot": "operator",
+              "text": "in"
+            }
+          ],
+          "test": [
+            {
+              "up": 0,
+              "via": [],
+              "plan": {
+                "op": "eq",
+                "text": "in",
+                "slots": {
+                  "215": 2
+                }
+              }
+            }
+          ]
+        },
         {
           "vocab": "statement.loop.for_each",
           "toplevel": true,
@@ -5557,13 +5684,24 @@
       ],
       "slots": [
         {
-          "name": "header",
+          "name": "target",
           "route": "slot",
-          "slot": "header",
+          "slot": "target",
           "path": [
             {
               "owner": "for_in_statement",
-              "slot": "header"
+              "slot": "target"
+            }
+          ]
+        },
+        {
+          "name": "iterable",
+          "route": "slot",
+          "slot": "iterable",
+          "path": [
+            {
+              "owner": "for_in_statement",
+              "slot": "iterable"
             }
           ]
         },
@@ -5703,6 +5841,53 @@
               "slot": "declarators"
             }
           ]
+        }
+      ]
+    },
+    "for_initializer_using_kind": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "path": [
+            {
+              "owner": "for_initializer_using_kind",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "async",
+          "route": "presence",
+          "via": [],
+          "token": "await",
+          "path": [
+            {
+              "owner": "for_initializer_using_kind",
+              "slot": "async"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "disposable",
+          "route": "presence",
+          "via": [],
+          "token": "using",
+          "path": null,
+          "flag": true,
+          "spelled": true
         }
       ]
     },
@@ -7145,17 +7330,6 @@
           ]
         },
         {
-          "name": "alternative",
-          "route": "slot",
-          "slot": "alternative",
-          "path": [
-            {
-              "owner": "if_statement",
-              "slot": "alternative"
-            }
-          ]
-        },
-        {
           "name": "statements",
           "route": "nested",
           "via": [
@@ -7177,6 +7351,91 @@
             {
               "owner": "statement_block",
               "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "statement_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_block",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            },
+            {
+              "owner": "statement_block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "else_clause",
+          "slot": "body",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
+            }
+          ]
+        },
+        {
+          "name": "alternative",
+          "route": "nested",
+          "via": [
+            {
+              "field": "alternative",
+              "kind": "else_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "else_clause",
+          "slot": "body",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "if_statement",
+              "slot": "alternative"
+            },
+            {
+              "owner": "else_clause",
+              "slot": "body"
             }
           ]
         }
@@ -7467,7 +7726,7 @@
                 "op": "eq",
                 "text": "typeof",
                 "slots": {
-                  "417": 0
+                  "418": 0
                 }
               }
             }
@@ -7541,7 +7800,7 @@
                 "op": "eq",
                 "text": "typeof",
                 "slots": {
-                  "416": 0
+                  "417": 0
                 }
               }
             }
@@ -7621,7 +7880,7 @@
                 "op": "eq",
                 "text": "typeof",
                 "slots": {
-                  "198": 0
+                  "197": 0
                 }
               }
             }
@@ -7974,7 +8233,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 3
+                    "319": 3
                   }
                 }
               ],
@@ -7982,7 +8241,7 @@
                 "op": "eq",
                 "text": "{",
                 "slots": {
-                  "503": 0
+                  "513": 0
                 }
               }
             },
@@ -7991,7 +8250,7 @@
               "via": [
                 {
                   "slots": {
-                    "320": 3
+                    "319": 3
                   }
                 }
               ],
@@ -7999,7 +8258,7 @@
                 "op": "eq",
                 "text": "}",
                 "slots": {
-                  "503": 2
+                  "513": 2
                 }
               }
             }
@@ -8193,14 +8452,14 @@
                 "of": {
                   "op": "is",
                   "types": [
-                    219,
-                    216,
+                    218,
                     215,
-                    211,
-                    218
+                    214,
+                    210,
+                    217
                   ],
                   "slots": {
-                    "228": 1
+                    "227": 1
                   }
                 }
               }
@@ -8312,7 +8571,7 @@
                 "op": "eq",
                 "text": "const",
                 "slots": {
-                  "208": 0
+                  "207": 0
                 }
               }
             }
@@ -8337,7 +8596,7 @@
                 "op": "eq",
                 "text": "let",
                 "slots": {
-                  "208": 0
+                  "207": 0
                 }
               }
             }
@@ -8631,13 +8890,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "459": 0
+                  "465": 0
                 }
               }
             },
@@ -8648,7 +8907,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "459": 0
+                  "465": 0
                 }
               }
             }
@@ -8666,13 +8925,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "459": 0
+                  "465": 0
                 }
               }
             },
@@ -8683,7 +8942,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "459": 0
+                  "465": 0
                 }
               }
             }
@@ -8701,13 +8960,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "459": 0
+                  "465": 0
                 }
               }
             },
@@ -8718,7 +8977,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "459": 0
+                  "465": 0
                 }
               }
             }
@@ -8845,13 +9104,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "458": 0
+                  "464": 0
                 }
               }
             },
@@ -8862,7 +9121,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "458": 0
+                  "464": 0
                 }
               }
             }
@@ -8880,13 +9139,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "458": 0
+                  "464": 0
                 }
               }
             },
@@ -8897,7 +9156,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "458": 0
+                  "464": 0
                 }
               }
             }
@@ -8915,13 +9174,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "458": 0
+                  "464": 0
                 }
               }
             },
@@ -8932,7 +9191,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "458": 0
+                  "464": 0
                 }
               }
             }
@@ -9257,13 +9516,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "460": 0
+                  "466": 0
                 }
               }
             },
@@ -9274,7 +9533,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "460": 0
+                  "466": 0
                 }
               }
             }
@@ -9292,13 +9551,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "460": 0
+                  "466": 0
                 }
               }
             },
@@ -9309,7 +9568,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "460": 0
+                  "466": 0
                 }
               }
             }
@@ -9327,13 +9586,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "460": 0
+                  "466": 0
                 }
               }
             },
@@ -9344,7 +9603,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "460": 0
+                  "466": 0
                 }
               }
             }
@@ -9424,32 +9683,22 @@
           "via": [
             {
               "field": null,
-              "kind": "formal_parameters_elements",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "formal_parameters",
+              "kind": "setter_parameters",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "formal_parameters_elements",
-          "slot": "item",
-          "multiple": true,
+          "parent": "setter_parameters",
+          "slot": "parameter",
+          "multiple": false,
           "path": [
             {
               "owner": "method_definition_setter",
-              "slot": "parameters"
+              "slot": "parameter"
             },
             {
-              "owner": "_formal_parameters_set_accessor_signature",
-              "slot": "elements"
-            },
-            {
-              "owner": "_formal_parameters_elements_set_accessor_signature",
-              "slot": "item"
+              "owner": "setter_parameters",
+              "slot": "parameter"
             }
           ]
         },
@@ -9495,13 +9744,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "462": 0
+                  "468": 0
                 }
               }
             },
@@ -9512,7 +9761,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "462": 0
+                  "468": 0
                 }
               }
             }
@@ -9530,13 +9779,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "462": 0
+                  "468": 0
                 }
               }
             },
@@ -9547,7 +9796,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "462": 0
+                  "468": 0
                 }
               }
             }
@@ -9565,13 +9814,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "462": 0
+                  "468": 0
                 }
               }
             },
@@ -9582,7 +9831,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "462": 0
+                  "468": 0
                 }
               }
             }
@@ -9684,13 +9933,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "461": 0
+                  "467": 0
                 }
               }
             },
@@ -9701,7 +9950,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "461": 0
+                  "467": 0
                 }
               }
             }
@@ -9719,13 +9968,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "461": 0
+                  "467": 0
                 }
               }
             },
@@ -9736,7 +9985,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "461": 0
+                  "467": 0
                 }
               }
             }
@@ -9754,13 +10003,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "461": 0
+                  "467": 0
                 }
               }
             },
@@ -9771,7 +10020,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "461": 0
+                  "467": 0
                 }
               }
             }
@@ -10058,13 +10307,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "463": 0
+                  "469": 0
                 }
               }
             },
@@ -10075,7 +10324,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "463": 0
+                  "469": 0
                 }
               }
             }
@@ -10093,13 +10342,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "463": 0
+                  "469": 0
                 }
               }
             },
@@ -10110,7 +10359,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "463": 0
+                  "469": 0
                 }
               }
             }
@@ -10128,13 +10377,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "463": 0
+                  "469": 0
                 }
               }
             },
@@ -10145,7 +10394,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "463": 0
+                  "469": 0
                 }
               }
             }
@@ -10225,32 +10474,22 @@
           "via": [
             {
               "field": null,
-              "kind": "formal_parameters_elements",
-              "after": null,
-              "anchor": null
-            },
-            {
-              "field": null,
-              "kind": "formal_parameters",
+              "kind": "setter_parameters",
               "after": null,
               "anchor": null
             }
           ],
-          "parent": "formal_parameters_elements",
-          "slot": "item",
-          "multiple": true,
+          "parent": "setter_parameters",
+          "slot": "parameter",
+          "multiple": false,
           "path": [
             {
               "owner": "method_signature_setter",
-              "slot": "parameters"
+              "slot": "parameter"
             },
             {
-              "owner": "_formal_parameters_set_accessor_signature",
-              "slot": "elements"
-            },
-            {
-              "owner": "_formal_parameters_elements_set_accessor_signature",
-              "slot": "item"
+              "owner": "setter_parameters",
+              "slot": "parameter"
             }
           ]
         }
@@ -10501,7 +10740,7 @@
                 "of": {
                   "op": "present",
                   "slots": {
-                    "257": 2
+                    "256": 2
                   }
                 }
               }
@@ -11076,13 +11315,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "329": 1
+                  "328": 1
                 }
               }
             },
@@ -11093,7 +11332,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "329": 1
+                  "328": 1
                 }
               }
             }
@@ -11111,13 +11350,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "329": 1
+                  "328": 1
                 }
               }
             },
@@ -11128,7 +11367,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "329": 1
+                  "328": 1
                 }
               }
             }
@@ -11146,13 +11385,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "329": 1
+                  "328": 1
                 }
               }
             },
@@ -11163,7 +11402,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "329": 1
+                  "328": 1
                 }
               }
             }
@@ -11612,13 +11851,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "371": 0
+                  "370": 0
                 }
               }
             },
@@ -11629,7 +11868,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "371": 0
+                  "370": 0
                 }
               }
             }
@@ -11647,13 +11886,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "371": 0
+                  "370": 0
                 }
               }
             },
@@ -11664,7 +11903,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "371": 0
+                  "370": 0
                 }
               }
             }
@@ -11682,13 +11921,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "371": 0
+                  "370": 0
                 }
               }
             },
@@ -11699,7 +11938,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "371": 0
+                  "370": 0
                 }
               }
             }
@@ -11845,13 +12084,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "468": 1
+                  "474": 1
                 }
               }
             },
@@ -11862,7 +12101,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "468": 1
+                  "474": 1
                 }
               }
             }
@@ -11880,13 +12119,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "468": 1
+                  "474": 1
                 }
               }
             },
@@ -11897,7 +12136,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "468": 1
+                  "474": 1
                 }
               }
             }
@@ -11915,13 +12154,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "468": 1
+                  "474": 1
                 }
               }
             },
@@ -11932,7 +12171,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "468": 1
+                  "474": 1
                 }
               }
             }
@@ -11956,7 +12195,7 @@
               "plan": {
                 "op": "present",
                 "slots": {
-                  "468": 3
+                  "474": 3
                 }
               }
             }
@@ -12080,13 +12319,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "467": 2
+                  "473": 2
                 }
               }
             },
@@ -12097,7 +12336,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "467": 2
+                  "473": 2
                 }
               }
             }
@@ -12115,13 +12354,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "467": 2
+                  "473": 2
                 }
               }
             },
@@ -12132,7 +12371,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "467": 2
+                  "473": 2
                 }
               }
             }
@@ -12150,13 +12389,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "467": 2
+                  "473": 2
                 }
               }
             },
@@ -12167,7 +12406,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "467": 2
+                  "473": 2
                 }
               }
             }
@@ -12424,13 +12663,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "473": 1
+                  "483": 1
                 }
               }
             },
@@ -12441,7 +12680,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "473": 1
+                  "483": 1
                 }
               }
             }
@@ -12459,13 +12698,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "473": 1
+                  "483": 1
                 }
               }
             },
@@ -12476,7 +12715,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "473": 1
+                  "483": 1
                 }
               }
             }
@@ -12494,13 +12733,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "473": 1
+                  "483": 1
                 }
               }
             },
@@ -12511,7 +12750,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "473": 1
+                  "483": 1
                 }
               }
             }
@@ -12582,6 +12821,13 @@
               "slot": "value"
             }
           ]
+        },
+        {
+          "name": "name",
+          "route": "kind",
+          "kind": "this",
+          "path": null,
+          "spelled": true
         }
       ]
     },
@@ -12662,13 +12908,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "328": 1
+                  "327": 1
                 }
               }
             },
@@ -12679,7 +12925,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "328": 1
+                  "327": 1
                 }
               }
             }
@@ -12697,13 +12943,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "328": 1
+                  "327": 1
                 }
               }
             },
@@ -12714,7 +12960,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "328": 1
+                  "327": 1
                 }
               }
             }
@@ -12732,13 +12978,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "328": 1
+                  "327": 1
                 }
               }
             },
@@ -12749,7 +12995,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "328": 1
+                  "327": 1
                 }
               }
             }
@@ -12767,10 +13013,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  279
+                  278
                 ],
                 "slots": {
-                  "328": 4
+                  "327": 4
                 }
               }
             }
@@ -13036,13 +13282,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             },
@@ -13053,7 +13299,7 @@
                 "op": "eq",
                 "text": "private",
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             }
@@ -13071,13 +13317,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             },
@@ -13088,7 +13334,7 @@
                 "op": "eq",
                 "text": "protected",
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             }
@@ -13106,13 +13352,13 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  326,
+                  325,
+                  33,
                   34,
-                  35,
-                  36
+                  35
                 ],
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             },
@@ -13123,7 +13369,7 @@
                 "op": "eq",
                 "text": "public",
                 "slots": {
-                  "455": 1
+                  "454": 1
                 }
               }
             }
@@ -13428,13 +13674,13 @@
       ],
       "slots": [
         {
-          "name": "value",
+          "name": "labels",
           "route": "slot",
-          "slot": "value",
+          "slot": "labels",
           "path": [
             {
               "owner": "switch_case",
-              "slot": "value"
+              "slot": "labels"
             }
           ]
         },
@@ -13452,10 +13698,10 @@
       ]
     },
     "switch_default": {
-      "vocab": "clause.case.default",
+      "vocab": "clause.case.switch",
       "read": [
         {
-          "vocab": "clause.case.default",
+          "vocab": "clause.case.switch",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -13473,12 +13719,19 @@
               "slot": "statements"
             }
           ]
+        },
+        {
+          "name": "labels",
+          "route": "kind",
+          "kind": "default_case_label",
+          "path": null,
+          "spelled": true
         }
       ],
       "container": {
         "slot": "statements",
         "kinds": [
-          "statement"
+          "_case_clause_statement"
         ],
         "terminals": [],
         "list": true
@@ -13794,17 +14047,6 @@
           ]
         },
         {
-          "name": "finalizer",
-          "route": "slot",
-          "slot": "finalizer",
-          "path": [
-            {
-              "owner": "try_statement",
-              "slot": "finalizer"
-            }
-          ]
-        },
-        {
           "name": "statements",
           "route": "nested",
           "via": [
@@ -13821,6 +14063,41 @@
           "path": [
             {
               "owner": "try_statement",
+              "slot": "body"
+            },
+            {
+              "owner": "statement_block",
+              "slot": "statements"
+            }
+          ]
+        },
+        {
+          "name": "finalizer",
+          "route": "nested",
+          "via": [
+            {
+              "field": "body",
+              "kind": "statement_block",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "finalizer",
+              "kind": "finally_clause",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "statement_block",
+          "slot": "statements",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "try_statement",
+              "slot": "finalizer"
+            },
+            {
+              "owner": "finally_clause",
               "slot": "body"
             },
             {
@@ -14209,12 +14486,12 @@
               "via": [
                 {
                   "slots": {
-                    "356": 0
+                    "355": 0
                   }
                 },
                 {
                   "slots": {
-                    "284": 0
+                    "283": 0
                   },
                   "anchor": "only"
                 }
@@ -14222,8 +14499,8 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  426,
-                  427
+                  427,
+                  428
                 ],
                 "self": true
               }
@@ -14283,10 +14560,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  197
+                  196
                 ],
                 "slots": {
-                  "336": 0
+                  "335": 0
                 }
               }
             },
@@ -14295,12 +14572,12 @@
               "via": [
                 {
                   "slots": {
-                    "336": 1
+                    "335": 1
                   }
                 },
                 {
                   "slots": {
-                    "284": 0
+                    "283": 0
                   },
                   "anchor": "only"
                 }
@@ -14308,8 +14585,8 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  426,
-                  427
+                  427,
+                  428
                 ],
                 "self": true
               }
@@ -14362,11 +14639,11 @@
                 "op": "is",
                 "types": [
                   1,
-                  354,
-                  355
+                  353,
+                  354
                 ],
                 "slots": {
-                  "357": 0
+                  "356": 0
                 }
               }
             }
@@ -14420,7 +14697,7 @@
                 "op": "eq",
                 "text": ".",
                 "slots": {
-                  "354": 1
+                  "353": 1
                 }
               }
             }
@@ -14527,7 +14804,7 @@
                 "op": "eq",
                 "text": "-",
                 "slots": {
-                  "270": 0
+                  "269": 0
                 }
               }
             }
@@ -14552,7 +14829,7 @@
                 "op": "eq",
                 "text": "+",
                 "slots": {
-                  "270": 0
+                  "269": 0
                 }
               }
             }
@@ -14577,7 +14854,7 @@
                 "op": "eq",
                 "text": "!",
                 "slots": {
-                  "270": 0
+                  "269": 0
                 }
               }
             }
@@ -14602,7 +14879,7 @@
                 "op": "eq",
                 "text": "~",
                 "slots": {
-                  "270": 0
+                  "269": 0
                 }
               }
             }
@@ -14627,7 +14904,7 @@
                 "op": "eq",
                 "text": "typeof",
                 "slots": {
-                  "270": 0
+                  "269": 0
                 }
               }
             }
@@ -14652,7 +14929,7 @@
                 "op": "eq",
                 "text": "void",
                 "slots": {
-                  "270": 0
+                  "269": 0
                 }
               }
             }
@@ -14677,7 +14954,7 @@
                 "op": "eq",
                 "text": "delete",
                 "slots": {
-                  "270": 0
+                  "269": 0
                 }
               }
             }
@@ -14850,7 +15127,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "428": 1
+                  "429": 1
                 }
               }
             }
@@ -14875,7 +15152,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "428": 1
+                  "429": 1
                 }
               }
             }
@@ -14935,7 +15212,7 @@
                 "op": "eq",
                 "text": "++",
                 "slots": {
-                  "429": 0
+                  "430": 0
                 }
               }
             }
@@ -14960,7 +15237,7 @@
                 "op": "eq",
                 "text": "--",
                 "slots": {
-                  "429": 0
+                  "430": 0
                 }
               }
             }
@@ -14995,6 +15272,53 @@
               "slot": "argument"
             }
           ]
+        }
+      ]
+    },
+    "using_declaration": {
+      "vocab": "declaration.variable",
+      "read": [
+        {
+          "vocab": "declaration.variable",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "declarators",
+          "route": "slot",
+          "slot": "declarators",
+          "path": [
+            {
+              "owner": "using_declaration",
+              "slot": "declarators"
+            }
+          ]
+        },
+        {
+          "name": "async",
+          "route": "presence",
+          "via": [],
+          "token": "await",
+          "path": [
+            {
+              "owner": "using_declaration",
+              "slot": "async"
+            }
+          ],
+          "flag": true
+        },
+        {
+          "name": "disposable",
+          "route": "presence",
+          "via": [],
+          "token": "using",
+          "path": null,
+          "flag": true,
+          "spelled": true
         }
       ]
     },
@@ -15083,11 +15407,11 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  243,
-                  239
+                  242,
+                  238
                 ],
                 "slots": {
-                  "440": 0
+                  "441": 0
                 }
               }
             }
@@ -15279,10 +15603,10 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  414
+                  415
                 ],
                 "slots": {
-                  "237": 0
+                  "236": 0
                 }
               }
             }
@@ -15349,21 +15673,21 @@
       },
       {
         "depth": 2,
-        "paths": 101,
-        "kinds": 135,
+        "paths": 99,
+        "kinds": 138,
         "refinements": 3
       },
       {
         "depth": 3,
         "paths": 95,
-        "kinds": 87,
+        "kinds": 89,
         "refinements": 64
       },
       {
         "depth": 4,
-        "paths": 72,
-        "kinds": 31,
-        "refinements": 44
+        "paths": 74,
+        "kinds": 34,
+        "refinements": 45
       },
       {
         "depth": 5,

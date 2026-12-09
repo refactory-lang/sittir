@@ -1,8 +1,8 @@
 import { CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, REPEAT, REPEAT1, SEQ, TOKEN } from '../types/rule-types.ts'; // @rule-type-consts
 import type { FieldRule, Rule } from '../types/rule.ts';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
-import { makeRuleMetadata, withReservedWordsets } from '../dsl/rule-metadata.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
+import { makeAnnotations } from '../dsl/annotations.ts';
 import { optionalContentOf, withoutBlankMembers } from '../dsl/rule-patterns.ts';
 import { grammarRootNames, pruneOrphanedRules } from '../util/reachable-rules.ts';
 import { buildRuleCatalog, collectReferences } from './rule-catalog.ts';
@@ -13,7 +13,7 @@ import { predictedKindsOf, type PredictedKinds } from '../dsl/symbol-table.ts';
 
 type EvalRule = Rule<'evaluate'>;
 
-const WRAPPER_FACT_KEYS = ['annotations', 'metadata'] as const;
+const WRAPPER_FACT_KEYS = ['annotations'] as const;
 
 export function peelWrapper(wrapper: EvalRule): EvalRule {
 	const bag = wrapper as unknown as { content?: EvalRule; members?: readonly EvalRule[] };
@@ -31,7 +31,13 @@ export function peelWrapper(wrapper: EvalRule): EvalRule {
 		}
 		out = { ...out, [key]: { ...inner, ...outer } } as EvalRule;
 	}
-	return out;
+	const reserved = (wrapper as { reservedWordsets?: readonly string[] }).reservedWordsets;
+	if (reserved === undefined) return out;
+	const held = (out as { reservedWordsets?: readonly string[] }).reservedWordsets;
+	if (held !== undefined && JSON.stringify(held) !== JSON.stringify(reserved)) {
+		throw new Error(`peelWrapper: reservedWordsets conflicts between a ${wrapper.type} wrapper (${JSON.stringify(reserved)}) and its content (${JSON.stringify(held)})`);
+	}
+	return { ...out, reservedWordsets: reserved } as EvalRule;
 }
 
 function canonicalOptionalRule(rule: EvalRule & { type: typeof OPTIONAL }): EvalRule {
@@ -75,7 +81,7 @@ function canonicalChoiceRule(rule: EvalRule & { type: typeof CHOICE }): EvalRule
 				type: FIELD,
 				name,
 				content: { type: CHOICE, members: fields.map((f) => f.content) },
-				metadata: makeRuleMetadata({ fieldSource: 'grammar' })
+				annotations: makeAnnotations({ fieldSource: 'grammar' })
 			}
 		]
 	} as EvalRule);
@@ -89,8 +95,7 @@ function canonicalTokenRule(rule: EvalRule): EvalRule {
 
 function canonicalRule(rule: EvalRule): EvalRule {
 	if (rule.type === 'RESERVED') {
-		const metadata = withReservedWordsets((rule as { metadata?: unknown }).metadata, [rule.context_name]);
-		return canonicalRule(peelWrapper({ ...rule, metadata } as unknown as EvalRule));
+		return canonicalRule(peelWrapper({ ...rule, reservedWordsets: [rule.context_name] } as unknown as EvalRule));
 	}
 	if (isPrecWrapper(rule)) return canonicalRule(peelWrapper(rule));
 	switch (rule.type) {

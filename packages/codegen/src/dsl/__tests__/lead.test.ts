@@ -3,7 +3,6 @@ import type { GrammarDiagnostic } from '../../types/diagnostics.ts';
 import { lead } from '../primitives/lead.ts';
 import { match } from '../primitives/narrow.ts';
 import type { GrammarRecord } from '../rule-patterns.ts';
-import { makeRuleMetadata } from '../rule-metadata.ts';
 import { verbCtxOf } from '../verbs/copy.ts';
 import { provenanceOf, type Effect } from '../verbs/effects.ts';
 import { applyLeads } from '../verbs/lead.ts';
@@ -12,7 +11,7 @@ import { enterWired, installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 
 const BLANK = { type: 'BLANK' };
 const sym = (name: string) => ({ type: 'SYMBOL', name });
-const groupRef = (name: string) => ({ ...sym(name), metadata: makeRuleMetadata({ symbolSource: 'group-lift' }) });
+const groupRef = (name: string) => ({ ...sym(name), annotations: { symbolSource: 'group-lift' } });
 const str = (value: string) => ({ type: 'STRING', value });
 const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
 const seq = (...members: unknown[]) => ({ type: 'SEQ', members });

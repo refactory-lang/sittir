@@ -210,7 +210,7 @@ function buildSeq(input: { members: Built[]; multiplicity?: LeafMultiplicity }):
 		if (combined === undefined) return m;
 		if (!coOptional) return { ...m, multiplicity: combined };
 		const required = m.multiplicity === undefined || m.multiplicity === 'single' || m.multiplicity === 'nonEmptyArray';
-		return { ...m, multiplicity: combined, annotations: { ...m.annotations, coOptional: { required } } };
+		return { ...m, multiplicity: combined, coOptional: { required } };
 	});
 	const hasBareLiteral = rawMembers.some((m) => m.type === STRING || m.type === PATTERN);
 	const seq: BuiltSeq = { type: SEQ, members: pushed, nonterminal: pushed.some((m) => m.nonterminal === true) };

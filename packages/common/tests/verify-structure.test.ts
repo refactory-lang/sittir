@@ -11,6 +11,8 @@ const LITERAL = 5;
 const SEMI = 6;
 const NEWLINE = 7;
 const ARMS = 8;
+const INPUT = 9;
+const SLICE = 10;
 
 const membership: KindMembership = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
@@ -22,6 +24,8 @@ const table: StructureTable = {
 		required: [['_callee', 'callee']],
 		nodeOnly: [['_callee', 'Call.callee', 'a built Name', [NAME]], ['_arguments', 'Call.arguments', 'a built Name', [NAME, BLOCK]]]
 	},
+	[INPUT]: { kind: 'input', arms: [[[['_value', 'value'], ['_eq', 'eq']], ['_value']], [[['_arguments', 'arguments'], ['_dots', 'dots']], ['_arguments']]] },
+	[SLICE]: { kind: 'slice', arms: [[[['_start', 'start'], ['_end', 'end']], []], [[['_start', 'start'], ['_end', 'end'], ['_capacity', 'capacity']], ['_end', '_capacity']]] },
 	[LITERAL]: {
 		kind: 'literal',
 		booleans: [['_signed', 'Literal.signed']],
@@ -49,6 +53,29 @@ describe('verifyStructure', () => {
 	it('refuses a required slot that holds no value, naming the slot and the kind', () => {
 		expect(() => verify(built(CALL, { _arguments: [] }))).toThrow("Missing required slot 'callee' on call");
 		expect(() => verify(built(CALL, { _callee: null, _arguments: [] }))).toThrow("Missing required slot 'callee' on call");
+	});
+
+	it('refuses a node whose filled slots no arm of its choice admits, naming the slots and the arms', () => {
+		const arms = "an arm holds 'value', 'eq' and needs 'value'; an arm holds 'arguments', 'dots' and needs 'arguments'";
+		expect(() => verify(built(INPUT, { _value: name(), _eq: true }))).not.toThrow();
+		expect(() => verify(built(INPUT, { _arguments: [name()], _dots: 2 }))).not.toThrow();
+		expect(() => verify(built(INPUT, { _value: name(), _arguments: [name()] }))).toThrow(`input: fills 'value', 'arguments', which no arm of its choice admits; ${arms}`);
+		expect(() => verify(built(INPUT, { _value: name(), _dots: 1 }))).toThrow(`input: fills 'value', 'dots', which no arm of its choice admits; ${arms}`);
+		expect(() => verify(built(INPUT))).toThrow(`input: fills none of 'value', 'eq', 'arguments', 'dots', which no arm of its choice admits; ${arms}`);
+	});
+
+	it('reads an empty list, null, false and a count of 0 as a slot that holds no token', () => {
+		expect(() => verify(built(INPUT, { _value: name(), _eq: false, _arguments: [], _dots: 0 }))).not.toThrow();
+		expect(() => verify(built(INPUT, { _value: null, _eq: false, _arguments: [], _dots: 0 }))).toThrow("input: fills none of 'value', 'eq', 'arguments', 'dots'");
+	});
+
+	it('admits an arm that needs nothing, and refuses a slot one arm holds without that arm\'s needs', () => {
+		expect(() => verify(built(SLICE))).not.toThrow();
+		expect(() => verify(built(SLICE, { _start: name(), _end: name() }))).not.toThrow();
+		expect(() => verify(built(SLICE, { _end: name(), _capacity: name() }))).not.toThrow();
+		expect(() => verify(built(SLICE, { _start: name(), _capacity: name() }))).toThrow(
+			"slice: fills 'start', 'capacity', which no arm of its choice admits; an arm holds 'start', 'end'; an arm holds 'start', 'end', 'capacity' and needs 'end', 'capacity'"
+		);
 	});
 
 	it('holds a list with a final seat to its repeated kinds, then its last kind', () => {
@@ -188,6 +215,12 @@ describe('checkInput', () => {
 	it('checks config keys against the form keys it is given', () => {
 		expect(() => checkInput(config, [{ value: 1, stray: 1 }], ['value'])).toThrow("case: undeclared config key 'stray'");
 		expect(() => checkInput(config, [{ value: 1 }], ['value'])).not.toThrow();
+	});
+
+	it('refuses an option key the form keys leave out, though the row holds it', () => {
+		const optioned = { ...config, options: ['terminator'] } as const;
+		expect(() => checkInput(optioned, [{ value: 1, terminator: 1 }], ['value'])).toThrow("case: undeclared config key 'terminator'");
+		expect(() => checkInput(optioned, [{ value: 1, terminator: 1 }], ['value', 'terminator'])).not.toThrow();
 	});
 
 	it('admits absent items in a list that holds holes', () => {

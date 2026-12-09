@@ -108,7 +108,7 @@ Materialises `wordCharClass` over the 128 ASCII code points; it owns no regex pr
  */
 ```
 
-Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it.
+Besides word shapes, `nodelessExtrasRun` resolves a grammar's hidden SYMBOL extras through it, and the token-form split (`distributeTokenForms`) matches one arm against another arm's fixed text with it. It takes any rule with a string `type`, the shape both pipelines share. A choice with a blank arm and an `optional` write one source (`alternationSource`): enrich sees an optional as the blank-armed choice tree-sitter's DSL builds, link sees sittir's `OPTIONAL`, and both must pin the same word matcher.
 
 #### body
 
@@ -166,6 +166,10 @@ A literal's text as a RegExp source that matches exactly that text: every RegExp
  * not part of the pin-and-carry chain described here.)
  */
 ```
+
+### `packages/codegen/src/util/word-matcher.ts::alternationSource`
+
+The regex source of a choice: its arms' sources as one non-capturing alternation, followed by `?` when the choice may match nothing, so `optional(x)` and `choice(x, blank())` write the same source. `null` when any arm has none.
 
 ### `packages/codegen/src/util/identifier-shape.ts::ASCII_IDENTIFIER_RE`
 
@@ -265,7 +269,47 @@ Writes `text` to `path`, creating its directory. The text goes to a scratch file
 
 ### `packages/codegen/src/util/string-literal.ts::rustStringLiteral`
 
-A string as a Rust string literal: quoted, with backslash, double quote and control characters escaped. A control character with no short escape becomes a `\u{...}` escape.
+A string as a Rust string literal: quoted, with backslash, double quote and control characters escaped. A control character with no short escape, and every character past ASCII, becomes a `\u{...}` escape, so the literal is ASCII and holds the same text. Every emitter of a Rust string literal writes it here.
+
+### `packages/codegen/src/util/pattern-pieces.ts::patternParts`
+
+Splits a pattern into literal runs and named groups. Escapes of punctuation and the control escapes `\n \r \t \f \v \0` are literal text; any class escape, class, quantifier, alternation or unnamed group at the top level means the pattern is not literal text around named groups, and nothing is returned. The token-interior pass reads a named-group pattern through it (`compiler/token-interior.ts::namedGroupParts`), and `patternLiteral` reads a pattern's one string through it.
+
+### `packages/codegen/src/util/pattern-pieces.ts::patternLiteral`
+
+The one string a pattern's language holds, when `patternParts` reads it as a single literal run (`\n` is a newline, `\/\/` is `//`); nothing for any other pattern. A rule whose body is such a pattern is a literal kind with that text (`dsl/symbol-table.ts::literalRuleValue`).
+
+### `packages/codegen/src/util/pattern-pieces.ts::PatternPart`
+
+One part of a pattern `patternParts` reads: a literal run (`lit`) or a named group with its name and inner pattern.
+
+### `packages/codegen/src/util/generated-source.ts::GENERATED_HEADER_TEXT`
+
+The text of the line every generated TypeScript module opens with, for an emitter whose comment builder writes the `//` itself.
+
+### `packages/codegen/src/util/generated-source.ts::GENERATED_HEADER`
+
+The line every generated TypeScript module opens with: `//` and `GENERATED_HEADER_TEXT`. Every emitter of a TypeScript module writes it from here.
+
+### `packages/codegen/src/util/generated-source.ts::parserTablesHeader`
+
+The line a grammar crate's kind id and field id tables open with, naming the `parser.c` their ids are read from.
+
+### `packages/codegen/src/util/generated-source.ts::asciiJson`
+
+`JSON.stringify`, with each character past ASCII written as a `\u` escape (a character past the Basic Multilingual Plane as its two surrogate escapes), so the text is ASCII and `JSON.parse` reads back the same value. Every value an emitter writes into a generated TypeScript or JSON module goes through it, `stringLiteral` and `printRecordLines` included. A value the emitters only compare or key a map by keeps `JSON.stringify`, and so does a diagnostic, so a message shows the character. Like `JSON.stringify`, it gives `undefined` for a value JSON has no text for.
+
+### `packages/codegen/src/util/generated-source.ts::isAscii`
+
+Whether `text` holds only ASCII characters: the one test of what a generated module may hold, which `assertAsciiSource` refuses past and `regexLiteral` and the portable build emitter choose an escaped form by.
+
+### `packages/codegen/src/util/generated-source.ts::unicodeEscape`
+
+The escape of one UTF-16 code unit without its backslash, `u` and four lowercase hex digits (`u00e9`): what `asciiJson` writes after a backslash for each character past ASCII, and what the portable build emitter hands its escape-sequence builder.
+
+### `packages/codegen/src/util/generated-source.ts::assertAsciiSource`
+
+Refuses generated text that holds a character past ASCII, naming the file, the line and column, and the code point. V8 keeps a module's source for as long as the module is loaded, at one byte a character only when every character is Latin-1, so a single other character anywhere in the text, a comment's included, doubles the memory the source takes. `writeFile` and `writeVocabularyPaths` check every module they write, after formatting and before comparing or writing.
 
 ### `packages/codegen/src/util/record-lines.ts::module`
 
@@ -273,7 +317,7 @@ The one text format of the committed generated records (`node-model.json5`, `res
 
 ### `packages/codegen/src/util/record-lines.ts::printRecordLines`
 
-Prints a JSON value one record per line, ending in a newline. Each array element is a record. The top-level object, and any object holding an array, is a section: one key per line, in the writer's key order, with each value printed by the same rules. Any other object is a map: one entry per line, sorted by key. A record or map entry prints compactly on its line. The writer orders array elements; the printer sorts only map keys. `JSON.parse` reads back the value printed.
+Prints a JSON value one record per line, ending in a newline. Each array element is a record. The top-level object, and any object holding an array, is a section: one key per line, in the writer's key order, with each value printed by the same rules. Any other object is a map: one entry per line, sorted by key. A record or map entry prints compactly on its line. The writer orders array elements; the printer sorts only map keys. Every value prints through `asciiJson`, so the text is ASCII, and `JSON.parse` reads back the value printed.
 
 ### `packages/codegen/src/util/record-lines.ts::printBlock`
 
@@ -330,3 +374,12 @@ The one place a pattern repeats a body without bound, used by every composer of 
 ### `packages/codegen/src/util/pattern-pieces.ts::groupForm`
 
 A pattern with every group that has no top-level alternation and no quantifier after it taken off. `sameUpToGroups` compares two patterns by it, and `unboundedLoop` reads a body through it.
+
+### `packages/codegen/src/util/string-literal.ts::singleQuotedLiteral`
+
+`stringLiteral` in single quotes: the same escapes, with each single quote escaped and each double quote left as it is. For a generated module written without the formatter, whose strings are single-quoted (`emitVocabularyPaths`).
+
+### `packages/codegen/src/util/string-literal.ts::rustCharLiteral`
+
+A character as a Rust character literal, by the escapes `rustStringLiteral` uses, with the single quote escaped in place of the double quote.
+

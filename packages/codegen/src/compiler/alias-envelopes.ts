@@ -4,7 +4,7 @@ import { SUPERTYPE } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, SimplifiedRule } from '../types/rule.ts';
 import { findEntryForKindName, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { DisplayUnions } from './types.ts';
-import { foldOf, makeRuleMetadata } from '../dsl/rule-metadata.ts';
+import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { mergeDifference, type MergeShape } from './merge-shape.ts';
 import { AbstractAssembledCompound, AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type StorageNode, type UnresolvedRef } from './model/node-map.ts';
@@ -65,9 +65,9 @@ export function foldStorages(rules: Readonly<Record<string, SimplifiedRule>>, fo
 
 export function copyFoldBodies<R extends AnyRule>(rules: Record<string, R>, folds: ReadonlyMap<string, readonly string[]>): void {
 	for (const [display, kinds] of folds) {
-		const { annotations: _annotations, inlinedFrom: _inlinedFrom, metadata: _metadata, ...body } = rules[kinds[0]!]!;
+		const { annotations: _annotations, inlinedFrom: _inlinedFrom, ...body } = rules[kinds[0]!]!;
 		const copy = withKindFacts(absorbAlignedIds(reownRuleIds(body as R, display), ...kinds.map((kind) => rules[kind]!)), rules[display]!);
-		rules[display] = { ...copy, metadata: makeRuleMetadata({ fold: kinds }) };
+		rules[display] = withOwnAnnotations(copy, { fold: kinds });
 	}
 }
 
@@ -77,11 +77,10 @@ export function withAliasEnvelopeEntries<V>(table: ReadonlyMap<string, V> | unde
 	return entries.length === 0 ? table : new Map([...table, ...entries]);
 }
 
-export function linkFolds(nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]> = new Map()): void {
-	for (const node of nodes.values()) {
-		if (node.modelType === 'alias') continue;
-		const fold = foldOf(node.ruleMetadata);
-		if (fold !== undefined) linkFold(node, fold, nodes, idFolds);
+export function linkFolds(nodes: ReadonlyMap<string, AssembledNode>, folds: ReadonlyMap<string, readonly string[]>, idFolds: ReadonlyMap<number, readonly number[]> = new Map()): void {
+	for (const [kind, fold] of folds) {
+		const node = nodes.get(kind);
+		if (node !== undefined && node.modelType !== 'alias') linkFold(node, fold, nodes, idFolds);
 	}
 }
 

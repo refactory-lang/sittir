@@ -9,11 +9,10 @@ import {
 	isTokenWrapperType
 } from '../../types/runtime-shapes.ts';
 import type { RuntimeRule } from '../../types/runtime-shapes.ts';
-import { isVisibleGroupAlias, readRuleMetadata } from '../rule-metadata.ts';
 import { wireAtomic, wireCopy, wireCopyBody, wireCopyEdited, wireCopyOf, wireEnteringRule, wireGetLiftBody, wireIsInsideCopy, wireNoteCopyReference, wireSetLiftBody, wireWithLiftScope, withWireContext } from '../wire/wire.ts';
 import type { WireCopyRequest } from '../wire/wire.ts';
 import { copyReference, reachedCopyReference } from '../primitives/copy.ts';
-import { annotationsOf, withAnnotations } from '../annotations.ts';
+import { annotationsOf, isVisibleGroupAlias, readAnnotations, withAnnotations } from '../annotations.ts';
 import { isBlank, isEnrichedField, isParserHiddenName } from '../rule-patterns.ts';
 
 interface RuntimeDsl {
@@ -213,7 +212,7 @@ function descendThroughPrecWrapper(
 }
 
 export function isEnrichGroupLiftSymbol(rule: object): boolean {
-	return 'type' in rule && rule.type === 'SYMBOL' && readRuleMetadata('metadata' in rule ? rule.metadata : undefined)?.symbolSource === 'group-lift';
+	return 'type' in rule && rule.type === 'SYMBOL' && readAnnotations(rule)?.symbolSource === 'group-lift';
 }
 
 function descendThroughGroupLiftSymbol(
@@ -265,7 +264,7 @@ function isShownLiftCopy(rule: RuntimeRule): boolean {
 function asLiftReference(lift: RuntimeRule, reference: RuntimeRule): RuntimeRule {
 	const symbol = symbolOf(reference);
 	if (isEnrichGroupLiftSymbol(symbol)) return reference;
-	const marked = { ...symbol, metadata: (symbolOf(lift) as unknown as { readonly metadata?: unknown }).metadata } as RuntimeRule;
+	const marked = { ...symbol, annotations: readAnnotations(symbolOf(lift)) } as RuntimeRule;
 	return wireNoteCopyReference(reference.type === 'ALIAS' ? ({ ...reference, content: marked } as RuntimeRule) : marked, liftReferenceName(symbol)!);
 }
 

@@ -51,7 +51,7 @@ function nodeMapOf(
 			, { kindEntries })
 		);
 	}
-	const slotByRuleId = new Map(
+	const slotsById = new Map(
 		Object.entries(slots).map(([id, name]) => [
 			id,
 			{ name, sourceRuleIds: [id], values: (opts.slotKinds?.[id] ?? []).map((kind) => ({ node: { kind }, multiplicity: 'array' })) }
@@ -61,7 +61,7 @@ function nodeMapOf(
 		name: 'test',
 		nodes,
 		normalizedRules: rules,
-		slotByRuleId,
+		slotByRuleId: new Map(Object.keys(rules).map((kind) => [kind, slotsById])),
 		externals: (opts.externals ?? []).map((name) => ({ type: 'SYMBOL' as const, name })),
 		nodelessExtrasRun: opts.extrasRun,
 		lineEndings: FIXTURE_LINE_ENDINGS
@@ -84,10 +84,10 @@ describe('spaceRenderRules', () => {
 		});
 		expect(spacingLabelOf(spaced.after!.spacing)).toBe('comma_separator_space_after');
 		const choice = (out.rules.list as unknown as { separator: { value: { members: unknown[] } } }).separator.value.members[0] as {
-			members: { name: string; annotations: object }[];
+			members: { name: string; spacing: object; arm: string; default?: true }[];
 		};
 		expect(choice.members.map((m) => m.name)).toEqual(['_tight', '_space', '_newline', '_blankline']);
-		expect(choice.members[1]!.annotations).toEqual({ spacing: { at: 'separator', token: 'comma', side: 'before' }, arm: 'space', default: true });
+		expect(choice.members[1]).toMatchObject({ spacing: { at: 'separator', token: 'comma', side: 'before' }, arm: 'space', default: true });
 	});
 
 	it('defaults a gap to tight when the layout supertype has no space member', () => {
@@ -581,6 +581,24 @@ describe('seamRenderRules', () => {
 		expect(sites.filter((site) => site.kind === 'call' && site.edgeArm !== undefined)).toEqual([]);
 	});
 
+	it('stamps an arm site with the kind id its token\'s text names, though the token\'s display name names no entry', () => {
+		const entries = [
+			...(kindEntries as never as object[]),
+			{ kind: '__alignof___keyword', anon: true, symbolName: '__alignof__', literalText: '__alignof__', member: 'AlignofKeyword', id: 34 },
+			{ kind: 'alignof_keyword', anon: true, symbolName: 'alignof', literalText: 'alignof', member: 'AlignofKeyword2', id: 35 }
+		] as never;
+		const operators = { ...choice(str('__alignof__'), str('alignof')), id: 'r1' } as never;
+		const rules = { alignof: seq(operators, sym('type')) };
+		const nodeMap = nodeMapOf(rules, { r1: 'operator' });
+		nodeMap.nodes.set('alignof', new AssembledBranch('alignof', rules.alignof as never, rules.alignof, { kindEntries }));
+		const out = resolveRenderRules({ nodeMap, kindEntries: entries, options: {} } as never, () => {}).seamed;
+		const arms = spacingSitesOf(out, nodeMap).filter((site) => site.edgeArm !== undefined);
+		expect(arms.map((site) => [site.address, site.edgeArm])).toEqual([
+			['alignof___keyword_before', { kindId: 34 }],
+			['alignof_keyword_before', { kindId: 35 }]
+		]);
+	});
+
 	it('resolves each arm site\'s own default: a keyword arm is a word default, a punctuation arm the edge\'s fallback', () => {
 		const entries = [
 			...(kindEntries as never as object[]),
@@ -658,8 +676,26 @@ describe('seamRenderRules', () => {
 
 		it('stamps the list with every rule id its slot holds', () => {
 			const nodeMap = nodeMapOf(quoted({ immediate: true, absorbedIds: ['r9'] }), { r8: 'elements' });
-			(nodeMap.slotByRuleId.get('r8') as unknown as { sourceRuleIds: string[] }).sourceRuleIds = ['r8', 'r9'];
+			(nodeMap.slotByRuleId.get('string')!.get('r8') as unknown as { sourceRuleIds: string[] }).sourceRuleIds = ['r8', 'r9'];
 			expect([...spaceRenderRules({ nodeMap, kindEntries }).noExtrasLists!].sort()).toEqual(['r8', 'r9']);
+		});
+
+		it('stamps no list at a repeated sequence, which writes no slot of its own', () => {
+			const group = { ...seq(str('['), str(']')), id: 'r8', multiplicity: 'array', immediate: true } as unknown as RenderRule;
+			const nodeMap = nodeMapOf({ dims: group }, { r8: 'annotations' });
+			expect([...spaceRenderRules({ nodeMap, kindEntries }).noExtrasLists!]).toEqual([]);
+		});
+
+		it('stamps a list whose elements the join seams prove tight', () => {
+			const nodeMap = nodeMapOf(quoted({ absorbedIds: ['r9'] }), { r8: 'elements' });
+			const tight = new Map([['r9', new Set(['element'] as const)]]);
+			expect([...spaceRenderRules({ nodeMap, kindEntries, tight }).noExtrasLists!]).toContain('r8');
+		});
+
+		it('does not stamp a list whose start alone the join seams prove tight', () => {
+			const nodeMap = nodeMapOf(quoted({ absorbedIds: ['r9'] }), { r8: 'elements' });
+			const tight = new Map([['r8', new Set(['before'] as const)]]);
+			expect([...spaceRenderRules({ nodeMap, kindEntries, tight }).noExtrasLists!]).toEqual([]);
 		});
 
 		it('writes no seam on either side, so a rebuilt "" stays empty', () => {

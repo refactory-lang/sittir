@@ -17,13 +17,13 @@ const array = (engine: typeof trusting) => engine.build.array as unknown as Stri
 
 describe("verifyStructure: 'runtime' refuses what a builder was not given a place for", () => {
 	it('refuses a config key the kind does not declare, at the call', () => {
-		expect(() => switchCase(verifyingStrict)({ value: verifyingStrict.build.identifier('a'), body: [] })).toThrow("switch_case: undeclared config key 'body'");
-		expect(() => coerceSwitchCase(verifying)({ value: verifying.build.identifier('a'), body: [] })).toThrow("switch_case: undeclared config key 'body'");
+		expect(() => switchCase(verifyingStrict)({ labels: verifyingStrict.build.identifier('a'), body: [] })).toThrow("switch_case: undeclared config key 'body'");
+		expect(() => coerceSwitchCase(verifying)({ labels: verifying.build.identifier('a'), body: [] })).toThrow("switch_case: undeclared config key 'body'");
 	});
 
 	it('refuses an undeclared key in a config nested in a parent', () => {
-		const value = verifying.build.identifier('a');
-		expect(() => coerceSwitchBody(verifying)([{ $type: verifying.kinds.SwitchCase, value, body: [] }])).toThrow(
+		const label = verifying.build.identifier('a');
+		expect(() => coerceSwitchBody(verifying)([{ $type: verifying.kinds.SwitchCase, labels: label, body: [] }])).toThrow(
 			"switch_case: undeclared config key 'body'"
 		);
 	});
@@ -35,8 +35,8 @@ describe("verifyStructure: 'runtime' refuses what a builder was not given a plac
 	});
 
 	it('refuses an absent item in a list held by a config key', () => {
-		const value = verifyingStrict.build.identifier('a');
-		expect(() => switchCase(verifyingStrict)({ value, statements: [null] })).toThrow('switch_case.statements: absent item at index 0');
+		const label = verifyingStrict.build.identifier('a');
+		expect(() => switchCase(verifyingStrict)({ labels: label, statements: [null] })).toThrow('switch_case.statements: absent item at index 0');
 	});
 
 	it('refuses an absent item behind a leading options argument', () => {
@@ -52,8 +52,8 @@ describe("verifyStructure: 'runtime' refuses what a builder was not given a plac
 	});
 
 	it('accepts the declared key and a list of built items', () => {
-		const value = verifyingStrict.build.identifier('a');
-		expect(switchCase(verifyingStrict)({ value, statements: [] }).$render()).toBe('case a:');
+		const label = verifyingStrict.build.identifier('a');
+		expect(switchCase(verifyingStrict)({ labels: label, statements: [] }).$render()).toBe('case a:');
 	});
 
 	it('accepts a null hole in a list that holds holes', () => {
@@ -64,9 +64,9 @@ describe("verifyStructure: 'runtime' refuses what a builder was not given a plac
 
 describe("verifyStructure: 'compileTimeOnly' stays silent on the same input", () => {
 	it('builds past an undeclared key and an absent item', () => {
-		const value = trusting.build.identifier('a');
-		expect(coerceSwitchCase(trusting)({ value, body: [] }).$render()).toBe('case a:');
-		expect(switchCase(trustingStrict)({ value: trustingStrict.build.identifier('a'), statements: [null] }).$render()).toBe('case a:');
-		expect(coerceSwitchBody(trusting)([{ $type: trusting.kinds.SwitchCase, value, body: [] }]).$render()).toBe('{\n  case a:\n}');
+		const label = trusting.build.identifier('a');
+		expect(coerceSwitchCase(trusting)({ labels: label, body: [] }).$render()).toBe('case a:');
+		expect(switchCase(trustingStrict)({ labels: trustingStrict.build.identifier('a'), statements: [null] }).$render()).toBe('case a:');
+		expect(coerceSwitchBody(trusting)([{ $type: trusting.kinds.SwitchCase, labels: label, body: [] }]).$render()).toBe('{\n  case a:\n}');
 	});
 });

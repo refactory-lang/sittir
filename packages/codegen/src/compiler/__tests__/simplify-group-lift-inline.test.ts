@@ -9,13 +9,13 @@
  * at runtime.
  *
  * After the fix: optional-multiplicity group-lift refs fall through to the
- * hoisted/MULTI inline path. The helper's seq content is spliced in-place, carrying
+ * hidden-group/MULTI inline path. The helper's seq content is spliced in-place, carrying
  * `multiplicity:'optional'` via `reapplyInlinedLeafAttrs`. Repeat-multiplicity
  * group-lift refs still bail (they remain as AssembledGroup boundaries).
  *
  * Test nomenclature matches the real cases:
  *   - parent rule: const_item (simplified: seq with _const_item_optional1 ref)
- *   - helper rule: _const_item_optional1 (hoisted; seq('=', field(value,_expression)))
+ *   - helper rule: _const_item_optional1 (hidden; seq('=', field(value,_expression)))
  *   - expected post-fix: the ref is replaced by the seq members carrying multiplicity:'optional'
  */
 
@@ -58,12 +58,6 @@ function collectSymbolNames(rule: Rule, out: string[] = []): string[] {
 // ---------------------------------------------------------------------------
 // Core fix: optional group-lift ref is inlined, repeat stays
 // ---------------------------------------------------------------------------
-
-function withHoisted<R extends { annotations?: object }>(rules: Record<string, R>, kind: string): Record<string, R> {
-	const rule = rules[kind];
-	if (rule === undefined) throw new Error(`withHoisted: no rule '${kind}'`);
-	return { ...rules, [kind]: { ...rule, annotations: { ...rule.annotations, hoisted: true } } };
-}
 
 describe('inlineRefs — optional(seq) group-lift inline (PR-D2 fix)', () => {
 	it('optional group-lift ref is replaced by its seq content', () => {
@@ -121,7 +115,7 @@ describe('inlineRefs — optional(seq) group-lift inline (PR-D2 fix)', () => {
 		const normalizedRules = flattenRules(inputRules);
 		const simplified = computeSimplifiedRules(
 			new SimplifyCtx({
-				grammar: makeNormalizedGrammar(withHoisted(normalizedRules, '_const_item_optional1')),
+				grammar: makeNormalizedGrammar(normalizedRules),
 				diagnostics: new DiagnosticSink()
 			})
 		);
@@ -170,7 +164,7 @@ describe('inlineRefs — optional(seq) group-lift inline (PR-D2 fix)', () => {
 		const normalizedRules = flattenRules(inputRules);
 		const simplified = computeSimplifiedRules(
 			new SimplifyCtx({
-				grammar: makeNormalizedGrammar(withHoisted(normalizedRules, '_type_arguments_repeat1')),
+				grammar: makeNormalizedGrammar(normalizedRules),
 				diagnostics: new DiagnosticSink()
 			})
 		);
@@ -213,7 +207,7 @@ describe('inlineRefs — optional(seq) group-lift inline (PR-D2 fix)', () => {
 		const normalizedRules = flattenRules(inputRules);
 		const simplified = computeSimplifiedRules(
 			new SimplifyCtx({
-				grammar: makeNormalizedGrammar(withHoisted(normalizedRules, '_parent_group1')),
+				grammar: makeNormalizedGrammar(normalizedRules),
 				diagnostics: new DiagnosticSink()
 			})
 		);
@@ -268,7 +262,7 @@ describe('inlineRefs — optional(seq) group-lift inline (PR-D2 fix)', () => {
 		const inlineKinds = new Set(['_let_declaration_optional1']);
 		const simplified = computeSimplifiedRules(
 			new SimplifyCtx({
-				grammar: makeNormalizedGrammar(withHoisted(normalizedRules, '_let_declaration_optional1')),
+				grammar: makeNormalizedGrammar(normalizedRules),
 				inlineKinds,
 				diagnostics: new DiagnosticSink()
 			})

@@ -59,23 +59,22 @@ describe('group()', () => {
 					{ type: 'STRING', value: 'x' },
 					{ type: 'CHOICE', members: [{ type: 'SYMBOL', name: 'a' }, { type: 'SYMBOL', name: 'b' }] }
 				],
-				annotations,
-				metadata: { fieldSource: 'override' }
+				annotations: { ...annotations, fieldSource: 'override' }
 			}) as unknown as RuntimeRule;
 		const patched = (rule: RuntimeRule): RuntimeRule[] => [
 			withWireContext('clause', () => transform(rule, { 1: field('bindings') })).result,
 			withWireContext('clause', () => transform(rule, { '1/0': field('first') })).result
 		];
 
-		it('keeps the container annotations and metadata', () => {
+		it('keeps the container annotations', () => {
 			for (const out of patched(container({ variant: 'a', variantOf: 'p' }))) {
-				expect(out).toMatchObject({ annotations: { variant: 'a', variantOf: 'p' }, metadata: { fieldSource: 'override' } });
+				expect(out).toMatchObject({ annotations: { variant: 'a', variantOf: 'p', fieldSource: 'override' } });
 			}
 		});
 
 		it('keeps hoisted with the rest', () => {
 			for (const out of patched(container({ hoisted: true, variantOf: 'p' }))) {
-				expect(out).toMatchObject({ annotations: { hoisted: true, variantOf: 'p' }, metadata: { fieldSource: 'override' } });
+				expect(out).toMatchObject({ annotations: { hoisted: true, variantOf: 'p', fieldSource: 'override' } });
 			}
 		});
 	});

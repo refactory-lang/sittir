@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isNonInlinableLeafShape } from '../dsl/rule-patterns.ts';
+import { isHeldCycleMember } from '../dsl/rule-transforms.ts';
 import type { LinkedGrammar } from './types.ts';
 import { sittirDirOf, type GrammarPackage } from '../grammars.ts';
 
@@ -51,6 +52,7 @@ interface GrammarJsonNode {
 export function buildInlinableKinds(inlineKinds: ReadonlySet<string>, linked: LinkedGrammar): Set<string> {
 	return new Set(
 		[...inlineKinds].filter((k) => {
+			if (isHeldCycleMember(linked.cycleSeats.get(k))) return false;
 			const rule = linked.rules[k];
 			if (!rule) return true;
 			return !isNonInlinableLeafShape(rule);

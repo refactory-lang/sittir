@@ -10,10 +10,12 @@ import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from 
 import { emitDescriptor, emitIndex } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
+import { copyFoldDiagnostics } from './compiler/model/copy-folds.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
 import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
+import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
 import { runPinned } from './bindings/read.ts';
 import type { PortableTypedOutput } from './emitters/overlays/portable/typed.ts';
@@ -25,7 +27,7 @@ import type { RenderModuleBundle } from './emitters/render-module.ts';
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, type CompilerDiagnostic, type GrammarDiagnostic } from './types/diagnostics.ts';
-import { formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError } from './compiler/diagnostics/grammar-diagnostics.ts';
+import { assertGatePasses, formatCompilerDiagnostics, formatNamingEvents, fromStaleJoinSeams, GrammarDiagnosticError, REFUSED_PORTABLE_CODES } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { addUnnamedChoiceListener } from './compiler/collect-slots.ts';
 
 import type { NodeMap, RawGrammar } from './compiler/types.ts';
@@ -135,16 +137,15 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		nodeMap.scc = computeNodeSCC(nodeMap);
 
-		if (generatedIdTables.parser === null) throw new Error(`generate: ${cfg.grammar} has no built parser to read its join seams from`);
-		const joinInput = joinSeamInputOf(nodeMap, compilation.evaluated.rules, generatedIdTables.parser);
+		const joinInput = joinSeamInputOf(nodeMap, compilation.evaluated.rules, generatedIdTables, cfg.grammar);
 		const settled = settleJoinSeams(
-			readJoinSeams(generatedIdTables.parser.sittirDir),
+			readJoinSeams(joinInput.parser.sittirDir),
 			joinStampOf(joinInput),
 			cfg.rederiveJoinSeams === true,
 			() => deriveJoinSeams(joinInput)
 		);
 		if ('stale' in settled) {
-			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(generatedIdTables.parser.sittirDir, JOIN_SEAMS_FILE)), settled.stale);
+			const stale = fromStaleJoinSeams(cfg.grammar, relative(REPO_ROOT, join(joinInput.parser.sittirDir, JOIN_SEAMS_FILE)), settled.stale);
 			throw new GrammarDiagnosticError([stale], [stale]);
 		}
 		const joins = joinFactsOf(settled.file, joinInput);
@@ -154,6 +155,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		const emitted = emitAll({
 			grammar: cfg.grammar,
+			...(cfg.allowDiagnostics === undefined ? {} : { allowDiagnostics: cfg.allowDiagnostics }),
 			nodeMap,
 			generatedIdTables,
 			inlineKinds: [...inlineKinds],
@@ -176,6 +178,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const nodeModel = printNodeModel(nodeModelData);
 		const vocabulary = await readVocabulary(VOCABULARY_DIR);
 		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
+		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
+		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
 		const portableModule = portable === undefined ? undefined : await runPinned('portableBuild', portable.emit);
 		const emitDiagnostics = (portableModule?.diagnostics ?? []).map(
@@ -186,8 +190,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				scope: 'grammar',
 				grammar: cfg.grammar,
 				code,
-				severity: code === 'portable-narrowing-intersected' ? 'info' : 'warning',
-				canProceed: true,
+				severity: REFUSED_PORTABLE_CODES.has(code) ? 'error' : code === 'portable-narrowing-intersected' ? 'info' : 'warning',
+				canProceed: !REFUSED_PORTABLE_CODES.has(code),
 				...(holder === undefined ? {} : { ownerKind: holder }),
 				...(slot === undefined ? {} : { slotName: slot }),
 				message:
@@ -209,9 +213,14 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}: its $value is a number, but ${kinds[0]} has no number shape, so no read or build of it carries one`
 								: code === 'portable-narrowing-intersected'
 									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so it takes only what every one admits: ${kinds.slice(1).join(' | ')}`
+								: code === 'portable-presence-unflagged'
+									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
+								: code === 'portable-preset-stepless'
+									? `${path}: the claim on ${kinds[0]} tests its own ${text === undefined ? 'kind' : `text "${text}"`}, so its preset takes no step and no read or build can apply it; test a slot ${kinds[0]} holds, or claim the kind as one path`
 								: `${path}: nothing picks among ${kinds.join(', ')}${holder === undefined ? ', and no holder slot admits them' : ` in ${holder}'s slot ${slot}`}`
 			})
 		);
+		assertGatePasses(portableDiagnostics, undefined, cfg.allowDiagnostics);
 
 		const rootTypeName = nodeMap.nodes.get(rootKind)?.typeName;
 		if (rootTypeName === undefined) {
@@ -262,9 +271,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableTable: portable?.build,
 			portableBuild: portableModule?.text,
 			portableTyped: portable?.typed,
-			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...portableDiagnostics, ...emitDiagnostics],
+			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...copyFoldDiagnostics(nodeMap, cfg.grammar), ...vocabularyRecords, ...portableDiagnostics, ...emitDiagnostics],
 			is: emitted.is,
-			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, generatedIdTables }),
+			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
 			fieldIds: emitFieldIdRust(cfg.grammar, generatedIdTables),
 			nodeMap,
 			generatedIdTables,

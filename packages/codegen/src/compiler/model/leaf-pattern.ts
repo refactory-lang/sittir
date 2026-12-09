@@ -1,7 +1,8 @@
+import { asciiJson, isAscii } from '../../util/generated-source.ts';
 import { compileAnchoredPattern } from '../../types/runtime-shapes.ts';
 import { pieces } from '../../util/pattern-pieces.ts';
 
-const LITERAL_IN_CLASS = '+.*?(){}|$/';
+const LITERAL_IN_CLASS = '+.*?(){}|$/"';
 
 export function stripUselessEscapes(pattern: string): string {
 	let out = '';
@@ -56,7 +57,7 @@ function compiledLeafRegex(kind: string, textPattern: string, anchor: 'whole' | 
 }
 
 export function regexLiteral(regex: RegExp): string {
-	return `/${regex.source}/${regex.flags}`;
+	return isAscii(regex.source) ? `/${regex.source}/${regex.flags}` : `new RegExp(${asciiJson(regex.source)}, ${asciiJson(regex.flags)})`;
 }
 
 export function anchoredLeafRegexLiteral(kind: string, textPattern: string | undefined): string | undefined {

@@ -111,7 +111,7 @@ describe('tryHoistSiblingVariants (via transform)', () => {
 			const g = globalThis as any;
 			const liftArm = {
 				type: 'ALIAS',
-				content: { type: 'SYMBOL', name: '_lifted_arm', metadata: { symbolSource: 'group-lift' } },
+				content: { type: 'SYMBOL', name: '_lifted_arm', annotations: { symbolSource: 'group-lift' } },
 				named: true,
 				value: 'lifted_arm'
 			};

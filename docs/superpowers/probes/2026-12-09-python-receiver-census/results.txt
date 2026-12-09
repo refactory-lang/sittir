@@ -1,0 +1,11 @@
+python 3.15.2, /opt/homebrew/opt/python@3.15/Frameworks/Python.framework/Versions/3.15/lib/python3.15, 760 files (site-packages and test directories excluded)
+  12921  R1 untyped self
+    111  R1 untyped self, then a positional-only marker
+      9  R2 @classmethod whose first parameter is not an untyped cls
+     75  R2 first parameter not an untyped self
+     10  R2 no positional parameter (none, or only *args or keyword-only)
+    378  R3 @classmethod with an untyped cls
+    111  R3 @staticmethod
+     65  R4 __new__, __init_subclass__ or __class_getitem__
+     81  R5 def under a compound statement in a class body
+  13761  total, every method in exactly one row

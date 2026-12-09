@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +23,7 @@ export const BASE_ENTRY = 'base.ts';
 export const BOOTSTRAP_INDENT_UNIT = '    ';
 export const GRAMMAR_TSCONFIG = 'tsconfig.grammar-sittir.json';
 export const PORTABLE_TYPE_TESTS = 'tests/*.portable.test-d.ts';
+export const PORTABLE_FITS_TEST = PORTABLE_TYPE_TESTS.replace('*', 'map-fits');
 export const PORTABLE_SURFACE_FILE = 'portable/index.ts';
 export const PORTABLE_BUILD_FILE = 'portable/build.ts';
 export const PORTABLE_TABLE_FILE = 'portable/table.ts';
@@ -31,6 +32,8 @@ export const NODE_MODEL_FILE = 'node-model.json5';
 export const PORTABLE_NODE_MODEL_FILE = 'node-model-portable.json5';
 export type NodeModelFile = typeof NODE_MODEL_FILE | typeof PORTABLE_NODE_MODEL_FILE;
 export const GRAMMAR_TYPECHECK_SCRIPT = 'type-check:grammar';
+
+export const GRAMMAR_SHAPE_EMIT_SCRIPT = 'packages/codegen/src/grammar-shapes/emit-grammar-shape.ts';
 export const GRAMMAR_TYPECHECK_CEILING = 'grammar-typecheck-ceiling.json';
 
 let discovered: readonly GrammarPackage[] | undefined;
@@ -95,17 +98,22 @@ export function moduleSpecifier(from: string, to: string): string {
 
 export interface UpstreamGrammarEntry {
 	readonly name?: unknown;
+	readonly path?: unknown;
 	readonly 'file-types'?: unknown;
 }
 
-export function upstreamConfigPath(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string | undefined {
-	let packageDir: string;
-	try {
-		packageDir = dirname(packageRequire(pkg).resolve(`${upstreamPackage(pkg.name)}/package.json`));
-	} catch (e) {
-		if ((e as NodeJS.ErrnoException).code === 'MODULE_NOT_FOUND') return undefined;
-		throw e;
+function upstreamDirOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string | undefined {
+	const upstream = join('node_modules', upstreamPackage(pkg.name));
+	for (let dir = pkg.dir; ; dir = dirname(dir)) {
+		const candidate = join(dir, upstream);
+		if (existsSync(join(candidate, 'package.json'))) return realpathSync(candidate);
+		if (dirname(dir) === dir) return undefined;
 	}
+}
+
+export function upstreamConfigPath(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string | undefined {
+	const packageDir = upstreamDirOf(pkg);
+	if (packageDir === undefined) return undefined;
 	const configPath = join(packageDir, 'tree-sitter.json');
 	return existsSync(configPath) ? configPath : undefined;
 }
@@ -122,11 +130,17 @@ export function upstreamGrammarEntry(pkg: Pick<GrammarPackage, 'dir' | 'name'>):
 	return { entry, configPath };
 }
 
+function grammarNameAt(path: string): string {
+	return (JSON.parse(readFileSync(path, 'utf8')) as { name: string }).name;
+}
+
 export function parserNameOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string {
 	const generated = join(sittirDirOf(pkg), 'src', 'grammar.json');
-	if (existsSync(generated)) return (JSON.parse(readFileSync(generated, 'utf8')) as { name: string }).name;
+	if (existsSync(generated)) return grammarNameAt(generated);
 	if (upstreamConfigPath(pkg) === undefined) return pkg.name;
 	const { entry, configPath } = upstreamGrammarEntry(pkg);
+	const upstream = join(dirname(configPath), typeof entry.path === 'string' ? entry.path : '.', 'src', 'grammar.json');
+	if (existsSync(upstream)) return grammarNameAt(upstream);
 	if (typeof entry.name !== 'string') throw new Error(`parserNameOf: the grammar entry of "${pkg.name}" in ${configPath} has no name`);
 	return entry.name;
 }

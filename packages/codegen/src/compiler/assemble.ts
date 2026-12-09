@@ -1,6 +1,7 @@
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
-import type { VariantChild } from './variant-structural.ts';
-import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf } from './model/node-map.ts';
+import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
+import { copyBaseOf } from '../dsl/automatic-variants.ts';
+import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf } from './model/node-map.ts';
 import { opaqueFacts } from './opaque-facts.ts';
 import { linkFolds } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
@@ -50,7 +51,8 @@ import type {
 	SubtypeRef,
 	UnresolvedRef
 } from './model/node-map.ts';
-import { armFactsOf, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
+import { armOf, registerOwnerRenames, separatorArmsOf, type EnumChoiceCtx } from './model/node-map.ts';
+import { absentVariantOwner } from './diagnostics/variant-owner.ts';
 import {
 	AbstractAssembledCompound,
 	AssembledPattern,
@@ -80,6 +82,7 @@ import {
 	type CompoundModelTypeCtx,
 	type KindFacts
 } from './model/node-map.ts';
+import { choicePartitionsOf, slotChoiceTextFailuresOf } from './model/choice-partition.ts';
 import { simplifyRule } from './simplify.ts';
 import { matchesWordShape } from '../util/word-matcher.ts';
 import type { ParseKindCollisionDiagnostic } from '../types/parsekind-collisions.ts';
@@ -88,6 +91,7 @@ import { stampSupertypeClosures } from './supertype-closure.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { computeFieldStorageInfo } from './model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
+import { foldOf } from '../dsl/annotations.ts';
 
 export class AssembleCtx extends BaseCtx<'simplify'> {
 	readonly kindEntries: readonly GeneratedKindEntry[];
@@ -150,10 +154,12 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const nodes = ctx.nodes;
 	const kindEntries = ctx.kindEntries;
 	const supertypeArms = supertypeArmsOf(supertypeKindsOf(normalized), normalized.normalizedRules);
-	const facts: KindFacts = { kindEntries, supertypeArms, provenance: normalized.provenance };
+	const copyBase = copyBaseOf(normalized.provenance?.splitFrom);
+	registerOwnerRenames(normalized.rules, { renamedTo: collapseRenamesOf(normalized) });
+	const variantChildrenByParent: ReadonlyMap<string, readonly VariantChild[]> = variantChildrenOfGrammar(normalized);
+	const facts: KindFacts = { kindEntries, supertypeArms, provenance: { ...normalized.provenance, variantOf: ownedVariants(variantChildrenByParent, normalized.references, copyBase) }, cycleSeats: normalized.cycleSeats };
 	const assembleDiagnostics = ctx.assembleDiagnostics;
 	const droppedKinds = new Set<string>();
-	const variantChildrenByParent = normalized.variantChildren ?? new Map<string, readonly VariantChild[]>();
 	const variantParents = new Set(variantChildrenByParent.keys());
 	const nodeByKindId = new Map<number, AssembledNode>();
 
@@ -174,7 +180,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		if (ctx.topLevelAliasBodies.has(kind)) continue;
 		if (normalized.splicedNames.has(kind) && findOwnKindEntry(kindEntries, kind) === undefined) continue;
 		const simplifiedRule = normalized.rules[kind]!;
-		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(kindEntries, kind));
+		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(kindEntries, kind), normalized.cycleSeats.get(kind));
 		const modelType = classifyNode(kind, simplifiedRule, {
 			renderRule,
 			variantParents,
@@ -346,22 +352,24 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	for (const node of nodes.values()) {
 		markUserFacing(node, userFacingCtx);
 	}
-	linkFolds(nodes, normalized.generatedIdTables.folds);
+	linkFolds(nodes, new Map([...nodes].flatMap(([kind, node]) => { const fold = foldOf(node); return fold === undefined ? [] : [[kind, fold] as const]; })), normalized.generatedIdTables.folds);
 	for (const node of nodes.values()) {
 		if (node.foldedInto !== undefined && node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto);
 	}
 
 	const nodeByRuleId = new Map<RuleId, AssembledNode>();
-	const slotByRuleId = new Map<RuleId, AssembledNonterminal>();
+	const slotByRuleId = new Map<string, ReadonlyMap<RuleId, AssembledNonterminal>>();
 	for (const [kind, rule] of Object.entries(normalized.normalizedRules)) {
 		const node = nodes.get(kind);
 		if (!node) continue;
 		if (rule.id) nodeByRuleId.set(rule.id, node);
 	}
-	for (const node of nodes.values()) {
-		for (const slot of storageNodeOf(node).slots) {
-			for (const id of slot.sourceRuleIds) if (node.foldedKinds === undefined || !slotByRuleId.has(id)) slotByRuleId.set(id, slot);
-		}
+	for (const [kind, node] of nodes) {
+		slotByRuleId.set(kind, ownedSlotsOf(storageNodeOf(node).slots));
+	}
+	const choicePartitions = choicePartitionsOf({ nodes, rules: normalized.normalizedRules, slotByRuleId });
+	for (const own of choicePartitions.values()) {
+		for (const partition of own.values()) if (partition.form === 'refused') assembleDiagnostics.assembleWarnings.record(partition.failure);
 	}
 
 	const assembled: AssembledNodeMap = {
@@ -372,6 +380,8 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		nodeByRuleId,
 		nodeByKindId,
 		slotByRuleId,
+		choicePartitions,
+		slotChoiceTextFailures: slotChoiceTextFailuresOf({ nodes, rules: normalized.normalizedRules, slotByRuleId }),
 		displayUnions: normalized.displayUnions,
 		terminalAliasWireIds: normalized.terminalAliasWireIds,
 		signatures: computeSignatures(nodes),
@@ -459,9 +469,8 @@ function resolveSupertypeSubtypes(
 	const compoundCtx: CompoundModelTypeCtx = { simplifiedRules: ctx.rules, kindEntries, folds: ctx.grammar.folds };
 	const refOf = (s: SymbolRule | SupertypeRule['subtypes'][number]): SubtypeRef => {
 		const display = aliasEnvelopeOf(s, compoundCtx);
-		return display !== undefined
-			? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFactsOf(s, compoundCtx) }
-			: { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFactsOf(s, compoundCtx) };
+		const armFacts = armOf(s.literal === undefined ? s : { ...s, resolvedKind: s.name }, compoundCtx);
+		return display !== undefined ? { name: display, storageKindId: aliasEnvelopeStorageIdOf(s, compoundCtx), ...armFacts } : { name: s.name, storageKindId: s.kindId, ...relaxedFactsOf(s), ...armFacts };
 	};
 	const subtypes: SubtypeRef[] =
 		rule.type === SUPERTYPE
@@ -817,9 +826,10 @@ interface HydrateValuesCtx {
 function hydrateValues(values: readonly NodeOrTerminal[], ctx: HydrateValuesCtx): void {
 	const { parentKind, siteLabel, grammar } = ctx;
 	for (const v of values) {
-		if (v.variantOf !== undefined && !ctx.nodes.has(v.variantOf) && !isAbsentByDesign(v.variantOf, ctx)) {
+		const absent = absentVariantOwner(v, (owner) => ctx.nodes.has(owner) || isAbsentByDesign(owner, ctx));
+		if (absent !== undefined) {
 			throw new Error(
-				`hydrateSlotRefs: kind '${parentKind}' ${siteLabel} labels variant '${v.variant}' of '${v.variantOf}', which is absent from ` +
+				`hydrateSlotRefs: kind '${parentKind}' ${siteLabel} labels variant '${absent.variant}' of '${absent.variantOf}', which is absent from ` +
 					`the ${grammar ?? ''} node map, is not external, was not spliced, and is not in the grammar's inline: array`
 			);
 		}
@@ -1209,8 +1219,13 @@ function isStampedTerminal(rule: AnyRule): boolean {
 	return (rule.type === STRING || rule.type === PATTERN) && stamps.nonterminal === true && stamps.aliasedTo !== undefined;
 }
 
+function isCountedLiteral(rule: AnyRule): boolean {
+	const multiplicity = (rule as { readonly multiplicity?: string }).multiplicity;
+	return rule.type === STRING && !isLexedRule(rule) && (multiplicity === 'array' || multiplicity === 'nonEmptyArray');
+}
+
 function hasSlotBearingContent(rule: SimplifiedRule): boolean {
-	if (rule.fieldName !== undefined || isStampedTerminal(rule)) return true;
+	if (rule.fieldName !== undefined || isStampedTerminal(rule) || isCountedLiteral(rule)) return true;
 	switch (rule.type) {
 		case SYMBOL:
 		case SUPERTYPE:
@@ -1230,21 +1245,34 @@ function classifyTerminalFallback(rule: RenderRule, ctx: EnumChoiceCtx): ModelTy
 }
 
 export function isAllTextShape(rule: AnyRule): boolean {
+	return allTextShape(rule, { lexed: false });
+}
+
+interface TextShapeCtx {
+	readonly lexed: boolean;
+}
+
+const LEXED: TextShapeCtx = { lexed: true };
+
+function allTextShape(rule: AnyRule, ctx: TextShapeCtx): boolean {
+	if (!ctx.lexed && isLexedRule(rule)) return allTextShape(rule, LEXED);
 	switch (rule.type) {
 		case STRING:
 		case PATTERN:
-			return !isStampedTerminal(rule);
+			return !isStampedTerminal(rule) && (ctx.lexed || !isCountedLiteral(rule));
 		case SYMBOL:
 		case FIELD:
 			return false;
 		case SEQ:
 		case CHOICE:
-			return rule.members.length > 0 && rule.members.every(isAllTextShape);
-		case OPTIONAL:
+			return rule.members.length > 0 && rule.members.every((member) => allTextShape(member, ctx));
 		case REPEAT:
 		case REPEAT1:
+			return (ctx.lexed || rule.content.type !== STRING) && allTextShape(rule.content, ctx);
+		case OPTIONAL:
+			return allTextShape(rule.content, ctx);
 		case TOKEN:
-			return isAllTextShape(rule.content);
+			return allTextShape(rule.content, LEXED);
 		default:
 			return false;
 	}

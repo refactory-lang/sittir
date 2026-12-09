@@ -29,7 +29,7 @@ describe('the portable build through the strict table', () => {
 		expect(inline).toMatchObject({
 			$path: 'statement.if',
 			statements: [{ function: 'x' }],
-			alternatives: [{ $path: 'clause.else_if', statements: [{ function: 'y' }] }, { $path: 'clause.else', statements: [{ function: 'z' }] }]
+			alternative: [{ $path: 'statement.if', statements: [{ function: 'y' }], alternative: [{ function: 'z' }] }]
 		});
 		expect(render(runtime.build(inline as never))).toBe('if a:\n    x()\nelif b:\n    y()\nelse:\n    z()\n');
 	});
@@ -93,9 +93,9 @@ describe('the portable build through the strict table', () => {
 
 	it('takes a route only beside the slots that complete the kind it enters', () => {
 		expect(() => runtime.build({ $path: 'clause.catch', name: 'e', statements: [{ $path: 'statement.empty' }] })).toThrow(/clause\.catch: name builds only beside type/);
-		expect(render(runtime.build({ $path: 'clause.resource.item', value: 'a', name: 'b' }))).toBe('a as b');
-		expect(render(runtime.build({ $path: 'clause.resource.item', value: 'a' }))).toBe('a');
-		expect(() => runtime.build({ $path: 'clause.resource.item', name: 'b' })).toThrow(/clause\.resource\.item builds this structure \(slots name\); it needs value/);
+		expect(render(runtime.build({ $path: 'element.resource', value: 'a', target: 'b' }))).toBe('a as b');
+		expect(render(runtime.build({ $path: 'element.resource', value: 'a' }))).toBe('a');
+		expect(() => runtime.build({ $path: 'element.resource', target: 'b' })).toThrow(/element\.resource builds this structure \(slots target\); it needs value/);
 	});
 
 	it("builds a catch's statements indented by the default form and refuses one bare statement for them, and a slot of one value refuses a list or a text it has no seat for", () => {
@@ -103,8 +103,8 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'clause.catch', type: 'E', statements: [empty] }))).toBe('except E:\n    pass\n');
 		expect(() => runtime.build({ $path: 'clause.catch', type: 'E', statements: empty })).toThrow(/clause\.catch's statements has no route that seats these values/);
 		expect(() => runtime.build({ $path: 'clause.catch', type: 'E', body: [empty] })).toThrow(/clause\.catch: except_clause has no slot body/);
-		expect(() => runtime.build({ $path: 'statement.try', statements: [empty], finalizer: [{ $path: 'clause.finally', statements: [empty] }] })).toThrow(/statement\.try's finalizer holds one value, not a list/);
-		expect(() => runtime.build({ $path: 'statement.try', statements: [empty], finalizer: 'pass' })).toThrow(/statement\.try's finalizer has no route that seats the text "pass"/);
+		expect(() => runtime.build({ $path: 'statement.loop.while', condition: ['a', 'b'], statements: [empty] })).toThrow(/statement\.loop\.while's condition holds one value, not a list/);
+		expect(() => runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [empty], typeParameters: 'T' })).toThrow(/declaration\.function's typeParameters has no route that seats the text "T"/);
 	});
 
 	it("builds one comparison operand through the comparator list its route walks, and a float through the exponent spelling its form takes", () => {

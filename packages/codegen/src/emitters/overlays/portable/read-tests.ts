@@ -1,8 +1,9 @@
+import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition, PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
 import { Delimiter } from '@sittir/common/delimiter';
-import { aliasContentSlot, comparesOwnText, heldSteps, listItems, slotAnchor, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
+import { aliasContentSlot, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { storageNodeOf } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
@@ -50,18 +51,17 @@ interface Steps {
 }
 
 function stepsOf(entry: ReadEntry, site: CaptureSite, model: SlotModel, subjectOf: SlotSubjectOf): Steps | string {
-	let holder = site.up === 0 ? entry.kind : entry.claim.within[site.up - 1];
+	const down = heldStepsDown(model, site.up === 0 ? entry.kind : entry.claim.within[site.up - 1], site.down);
+	if (typeof down === 'string') return down;
 	const steps: PortableStep[] = [];
-	for (const selector of site.down) {
-		if (holder === undefined || holder === WILDCARD) return 'its capture sits under a wildcard';
-		const held = heldSteps(model, holder, selector);
-		const subjects = held?.map((step) => subjectOf(step.holder, step.slot.name));
-		if (held === undefined || subjects === undefined || subjects.some((subject) => subject === undefined)) return `no slot of ${holder} holds ${JSON.stringify(selector)}`;
+	for (const [at, held] of down.held.entries()) {
+		const selector = site.down[at]!;
+		const subjects = held.map((step) => subjectOf(step.holder, step.slot.name));
+		if (subjects.some((subject) => subject === undefined)) return `no slot of ${held[0]!.holder} holds ${asciiJson(selector)}`;
 		const anchor = slotAnchor(model, held.at(-1)!.holder, selector);
 		steps.push(...subjects.map((subject, i) => (anchor === null || i < subjects.length - 1 ? subject! : { ...subject!, anchor })));
-		holder = selector.kind ?? undefined;
 	}
-	return { steps, kind: holder };
+	return { steps, kind: down.kind };
 }
 
 function heldSubjects(held: readonly HeldStep[], subjectOf: SlotSubjectOf): SlotSubject[] | undefined {
@@ -130,7 +130,7 @@ export function keywordTestOf(owner: string, slot: string, text: string, subject
 	if (subject === undefined) return `no number for ${owner}'s slot ${slot}`;
 	const keyword = presenceOf(owner, slot);
 	if (keyword === undefined) return { op: 'eq', text, ...subject };
-	if (text !== keyword) return `${JSON.stringify(text)} in ${owner}'s ${slot}, a boolean slot that holds only the keyword '${keyword}'`;
+	if (text !== keyword) return `${asciiJson(text)} in ${owner}'s ${slot}, a boolean slot that holds only the keyword '${keyword}'`;
 	return { op: 'present', ...subject };
 }
 
@@ -158,17 +158,22 @@ function separatedTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubj
 export const loweredPlan = (via: readonly PortableStep[], plan: QueryPlan<QuerySubject>): QueryPlan<QuerySubject> =>
 	via.reduceRight<QueryPlan<QuerySubject>>((of, step) => ({ op: 'child', slots: step.slots, ...(step.anchor === undefined ? {} : { anchor: step.anchor }), of }), plan);
 
-const comparesCaptures = (entry: ReadEntry, predicate: PredicateFact): boolean =>
-	entry.claim.within.length > 0 && predicate.arguments.some((argument) => 'capture' in argument);
+export function distinctReadEntries(entries: readonly ReadEntry[]): ReadEntry[] {
+	const seen = new Set<string>();
+	return entries.filter((entry) => {
+		const key = JSON.stringify([entry.vocab, entry.claim.within, testedFactsOf(entry)]);
+		if (seen.has(key)) return false;
+		seen.add(key);
+		return true;
+	});
+}
 
 export function readTestOf(entry: ReadEntry, model: SlotModel, subjectOf: SlotSubjectOf, presenceOf: PresenceKeywordOf, typeOf: TypeOf): PortableCondition[] {
-	const pins = entry.pins.map((pin) => slotConditionOf(entry, model, subjectOf, pin.slot, (holder, slot) => keywordTestOf(holder, slot, pin.text, subjectOf, presenceOf)));
-	const absent = entry.absent.map((field) => slotConditionOf(entry, model, subjectOf, field, (holder, slot) => absenceTestOf(holder, slot, subjectOf)));
-	const predicates =
-		entry.decided === true
-			? []
-			: [...entry.claim.predicates.filter((p) => (entry.spelled !== true || !comparesOwnText(p)) && !comparesCaptures(entry, p)), ...entry.children.map(childPredicate)];
-	const separated = entry.separated === true ? [separatedTestOf(entry, model, subjectOf)] : [];
+	const facts = testedFactsOf(entry);
+	const pins = facts.pins.map((pin) => slotConditionOf(entry, model, subjectOf, pin.slot, (holder, slot) => keywordTestOf(holder, slot, pin.text, subjectOf, presenceOf)));
+	const absent = facts.absent.map((field) => slotConditionOf(entry, model, subjectOf, field, (holder, slot) => absenceTestOf(holder, slot, subjectOf)));
+	const predicates = [...facts.predicates, ...facts.children.map(childPredicate)];
+	const separated = facts.separated ? [separatedTestOf(entry, model, subjectOf)] : [];
 	const conditions = [...pins, ...absent, ...separated, ...predicates.map((p) => (typeof p === 'string' ? p : conditionOf(entry, p, model, subjectOf, typeOf)))];
 	const refused = conditions.filter((c) => typeof c === 'string');
 	if (refused.length > 0) throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: entry.kind, message: `cannot test ${entry.kind} as ${entry.vocab}: ${refused.join('; ')}`, details: { vocab: entry.vocab } });
@@ -235,7 +240,7 @@ export function portableFactOf(
 	if (slot === undefined) return refuse(`no slot of ${container} holds the items it tests`);
 	const plans = placed.map((condition) => loweredPlan(condition.via.slice(1), condition.plan));
 	const entered = placed.map(enteredSlot);
-	const compared = entry.claim.predicates.filter((predicate) => comparesCaptures(entry, predicate));
+	const { compared } = testedFactsOf(entry);
 	if (compared.length > 1) return refuse('it compares more than one pair of captures');
 	const same = compared.map((predicate) => {
 		const argument = predicate.arguments.find((a) => 'capture' in a);

@@ -231,13 +231,14 @@
 (if_expression) @statement.if
 (if_expression consequence: (block statements: (_) @statements))
 (if_expression consequence: (block trailing_expression: (_) @trailingExpression))
+(if_expression alternative: (else_clause body: (_) @alternative))
 (loop_expression) @statement.loop
 (loop_expression body: (block statements: (_) @statements))
 (loop_expression body: (block trailing_expression: (_) @trailingExpression))
 (while_expression) @statement.loop.while
 (while_expression body: (block statements: (_) @statements))
 (while_expression body: (block trailing_expression: (_) @trailingExpression))
-(for_expression pattern: (_) @left value: (_) @right) @statement.loop.for_each
+(for_expression pattern: (_) @target value: (_) @iterable) @statement.loop.for_each
 (for_expression body: (block statements: (_) @statements))
 (for_expression body: (block trailing_expression: (_) @trailingExpression))
 (return_expression (_)? @expression) @statement.return
@@ -260,10 +261,6 @@
 (where_clause) @clause.where
 (where_predicate) @clause.where.predicate
 (where_predicate bounds: (trait_bounds bounds: (_) @bounds))
-(else_clause) @clause.else
-(else_clause body: (block statements: (_) @statements))
-(else_clause body: (block trailing_expression: (_) @trailingExpression))
-(else_clause body: (if_expression) @statements)
 (let_condition) @clause.let
 (let_chain) @clause.let.chain
 (match_arm value: _ @body) @clause.case.match
@@ -279,6 +276,7 @@
 (use_list) @clause.import.list
 (scoped_use_list) @clause.import.list.scoped
 (use_wildcard) @clause.import.wildcard
+(use_wildcard (use_wildcard_group path: (_) @path))
 (macro_rule) @clause.macro.rule
 (higher_ranked_trait_bound) @clause.bounds.higher_ranked
 (removed_trait_bound) @clause.bounds.removed
@@ -414,8 +412,8 @@
 
 ; ── pattern ────────────────────────────────────────────────────────────────────
 (tuple_pattern) @pattern.tuple
-(struct_pattern) @pattern.struct
-(tuple_struct_pattern (patterns)? @fields) @pattern.struct.tuple
+(struct_pattern) @pattern.expression.call.construct
+(tuple_struct_pattern (patterns)? @arguments) @pattern.expression.call.construct
 (field_pattern ref: _? @byReference) @pattern.struct.field
 (remaining_field_pattern) @pattern.struct.rest
 (slice_pattern (patterns)? @elements) @pattern.slice

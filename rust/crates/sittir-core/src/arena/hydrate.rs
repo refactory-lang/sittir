@@ -126,8 +126,8 @@ pub struct Hydration<'a> {
     entering: Option<(NodeIndex, NodeFacts)>,
     /// The descendant index of the node the last `meet` met.
     met_at: Option<NodeIndex>,
-    /// The entry of the source the records are read from, which each names.
-    source: Option<Address>,
+    /// The read's own side record, which each record's side record names.
+    read: Option<Address>,
     /// The grammar's depth members, when the walk stamps each record's
     /// depth move.
     kinds: Option<crate::trivia_table::SurfaceKinds>,
@@ -191,12 +191,12 @@ struct Beside {
     aside: bool,
     extra: Option<KindId>,
     span: Span,
-    /// Whether its holder keeps the node as a fixed token or a flag
-    /// (`Route::keeps_as_fixed_token_or_flag`), which has no cell: no side is
-    /// placed on it.
-    fixed_token_or_flag: bool,
-    /// Whether that node is a flag's keyword (`Route::is_flag`).
-    flag: bool,
+    /// Whether its holder keeps the node as a fixed token or a presence
+    /// slot's keyword (`Route::keeps_as_fixed_token_or_presence`), which has
+    /// no cell: no side is placed on it.
+    fixed_token_or_presence: bool,
+    /// Whether that node is a presence slot's keyword (`Route::is_presence`).
+    presence: bool,
     /// Whether its row is written. A record always is (`OpenRun::writes`).
     kept: bool,
 }
@@ -213,13 +213,12 @@ pub trait HydrateInto: RecordSpace {
     /// run of chunks written in turn.
     fn spans(&self) -> Vec<std::ops::Range<Address>>;
 
-    /// One more side record written names the source the records are read
-    /// from, and holds a count of it.
-    fn names_source(&mut self);
+    /// One more side record written names the read's own side record, and
+    /// holds a count of it.
+    fn names_read(&mut self);
 
-    /// The side record at `at` is the read's own: its spans and entry
-    /// starts, which its source names (`ArenaChunks::name_source_side`).
-    fn keeps_source_side(&mut self, at: Address);
+    /// The read's entry starts, which its end writes beside its spans.
+    fn keep_starts(&mut self, starts: Option<Vec<u32>>);
 
     /// The record at `at`, which lay inside a unit, is named by no run.
     fn leaves_unwritten(&mut self, at: Address);
@@ -230,12 +229,12 @@ impl HydrateInto for super::ParsedWriter<'_> {
         super::ParsedWriter::spans(self)
     }
 
-    fn names_source(&mut self) {
-        super::ParsedWriter::names_source(self);
+    fn names_read(&mut self) {
+        super::ParsedWriter::names_read(self);
     }
 
-    fn keeps_source_side(&mut self, at: Address) {
-        super::ParsedWriter::keeps_source_side(self, at);
+    fn keep_starts(&mut self, starts: Option<Vec<u32>>) {
+        super::ParsedWriter::keep_starts(self, starts);
     }
 
     fn leaves_unwritten(&mut self, at: Address) {
@@ -357,7 +356,8 @@ impl OpenRun {
         self.met.binary_search_by_key(&row, |&(index, _)| index).ok().map(|found| self.met[found].1 as usize)
     }
 
-    /// The last entry met is a fixed token or a flag: no row of it, or of
+    /// The last entry met is a fixed token or a presence slot's keyword: no
+    /// row of it, or of
     /// what lies inside it, is written.
     fn drop_last(&mut self) {
         if let Some(last) = self.beside.last_mut() {
@@ -455,6 +455,7 @@ impl OpenRun {
     /// which this run counted already when it met the child.
     fn name(&mut self, index: Option<NodeIndex>, at: Address, depth: i32, own: i32, edges: Option<Edges>) {
         match (index, self.last) {
+
             (Some(index), Some((last, entry))) if last == index && entry + 1 == self.entries.len() => {
                 self.rows.pop_if(|&mut (open, _)| open == entry);
                 self.entries[entry] = RunEntry::Record { at };
@@ -471,9 +472,9 @@ impl OpenRun {
     }
 
     /// Whether the node kept at `site` is a row of this record its node keeps
-    /// as a fixed token or a flag.
-    fn keeps_as_fixed_token_or_flag(&self, site: super::NodeSite) -> bool {
-        matches!(site, super::NodeSite::Row { holder, word: entry } if holder == self.at && self.beside[entry as usize].fixed_token_or_flag)
+    /// as a fixed token or a presence slot's keyword.
+    fn keeps_as_fixed_token_or_presence(&self, site: super::NodeSite) -> bool {
+        matches!(site, super::NodeSite::Row { holder, word: entry } if holder == self.at && self.beside[entry as usize].fixed_token_or_presence)
     }
 
     /// Where the entry at `entry` is kept: its record, else its row here,
@@ -557,6 +558,13 @@ impl OpenRun {
         Some((edge(true), edge(false)))
     }
 
+    /// `siblings`, the siblings of `children`, as a tree read gives them: a
+    /// named child with width holds sides whether or not its row is written
+    /// (`Kid::holder`).
+    fn read_siblings(&self, children: &[usize], siblings: &[crate::trivia_table::Sibling]) -> Vec<crate::trivia_table::Sibling> {
+        children.iter().zip(siblings).map(|(&child, &sibling)| crate::trivia_table::Sibling { holder: self.beside[child].holder, ..sibling }).collect()
+    }
+
     /// The facts of the row at `holder`, or of the record's node for none.
     fn holder_facts(&self, holder: Option<usize>) -> Option<NodeFacts> {
         match holder {
@@ -573,7 +581,8 @@ impl OpenRun {
     /// (`trivia_table::owner`, its siblings the children around it), the
     /// node that side is kept on its `target`, or the `inner` of the node
     /// that holds it, where the surface places it there
-    /// (`SurfaceKinds::places_inner`).
+    /// (`SurfaceKinds::places_inner`), or where the node has an inside and a
+    /// tree read places it there too (`read_siblings`).
     fn placed(&self, kinds: Option<crate::trivia_table::SurfaceKinds>, text: &str, out: &mut Vec<Placed>) {
         use crate::trivia_table::{owner, Owner, Sibling, TriviaSide};
         if self.within || self.beside.iter().all(|beside| beside.extra.is_none()) {
@@ -585,7 +594,7 @@ impl OpenRun {
                 .iter()
                 .map(|&child| {
                     let beside = &self.beside[child];
-                    Sibling { span: beside.span, holder: self.seats(child), entry: beside.aside, flag: beside.flag, fixed: beside.fixed_token_or_flag }
+                    Sibling { span: beside.span, holder: self.seats(child), entry: beside.aside, presence: beside.presence, fixed: beside.fixed_token_or_presence }
                 })
                 .collect();
             let inner = kinds.is_none_or(|kinds| self.holder_facts(holder).is_none_or(|facts| kinds.holds_inner(facts.kind, facts.stamped_kind())));
@@ -595,10 +604,22 @@ impl OpenRun {
                 let (site, side, within) = match owner(&siblings[..position], span, kind, &siblings[position + 1..], text, inner) {
                     Owner::Trailing { at } => (self.target(children[at], false, kinds), TriviaSide::Trailing, siblings[at].span.end),
                     Owner::Leading { at } => (self.target(children[position + 1 + at], true, kinds), TriviaSide::Leading, siblings[position + 1 + at].span.start),
-                    Owner::Inner if kinds.is_some_and(|kinds| self.holder_facts(holder).is_some_and(|facts| !kinds.places_inner(kind, facts.kind, facts.stamped_kind()))) => continue,
+                    Owner::Inner
+                        if kinds.is_some_and(|kinds| {
+                            self.holder_facts(holder).is_some_and(|facts| {
+                                let read = || {
+                                    let read = self.read_siblings(children, &siblings);
+                                    matches!(owner(&read[..position], span, kind, &read[position + 1..], text, inner), Owner::Inner)
+                                };
+                                !(kinds.places_inner(kind, facts.kind, facts.stamped_kind()) || (kinds.has_inside(facts.kind) && read()))
+                            })
+                        }) =>
+                    {
+                        continue
+                    }
                     Owner::Inner => (holder.map_or(super::NodeSite::Record(self.at), |holder| self.site(holder)), TriviaSide::Inner, span.start),
                 };
-                if self.keeps_as_fixed_token_or_flag(site) {
+                if self.keeps_as_fixed_token_or_presence(site) {
                     continue;
                 }
                 if let Some(site) = self.written_site(site) {
@@ -652,7 +673,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, source: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: "", apart: Vec::new(), places: false, spare: Vec::new(), starts: None }
+        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: "", apart: Vec::new(), places: false, spare: Vec::new(), starts: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -898,7 +919,7 @@ impl<'a> Hydration<'a> {
         let depth = self.depth_of(kid.grammar);
         let aside = kid.entry();
         let kind = if kid.error() { KindId::ERROR } else { facts.stamped_kind() };
-        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_flag: false, flag: false, kept: true };
+        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: false, kept: true };
         if let Some(open) = self.open.last_mut() {
             open.meet(&kid, facts, depth, beside);
         }
@@ -914,16 +935,17 @@ impl<'a> Hydration<'a> {
     }
 
     /// Where its holder routed the node the walk met last. One it keeps as a
-    /// fixed token or a flag (`Route::keeps_as_fixed_token_or_flag`, the
-    /// holder's flag slots `flags`) has no cell, so no side is placed on it.
+    /// fixed token or a presence slot's keyword
+    /// (`Route::keeps_as_fixed_token_or_presence`, the holder's presence
+    /// slots `presences`) has no cell, so no side is placed on it.
     /// No row is written for that node or for a separator.
-    pub fn role(&mut self, route: crate::read::Route, flags: &[bool]) {
+    pub fn role(&mut self, route: crate::read::Route, presences: &[bool]) {
         let Some(open) = self.open.last_mut() else { return };
-        let fixed = route.keeps_as_fixed_token_or_flag(flags);
+        let fixed = route.keeps_as_fixed_token_or_presence(presences);
         if fixed {
             if let Some(beside) = open.beside.last_mut() {
-                beside.fixed_token_or_flag = true;
-                beside.flag = route.is_flag(flags);
+                beside.fixed_token_or_presence = true;
+                beside.presence = route.is_presence(presences);
             }
         }
         if fixed || matches!(route, crate::read::Route::Separator { .. }) {
@@ -1002,6 +1024,17 @@ impl<'a> Hydration<'a> {
         Ok(())
     }
 
+    /// Writes `count`, how many times a count slot's keyword occurs, to word
+    /// `word` of `draft`.
+    ///
+    /// # Errors
+    ///
+    /// A word past the record's.
+    pub fn count(&mut self, draft: Draft, word: u32, count: u32) -> Result<(), HydrateError> {
+        self.tree.words_mut(draft.place(word, 1)?, 1)?[0] = count;
+        Ok(())
+    }
+
     /// Ends the walk of the record `draft` of `kind`: writes its side record
     /// `side`, and answers what its holder holds, the record.
     ///
@@ -1021,7 +1054,7 @@ impl<'a> Hydration<'a> {
             self.open.truncate(found + 1);
             self.open.pop()
         });
-        let names_source = if run.is_some() { self.source.is_some() } else { side.source.is_some() };
+        let names_read = if run.is_some() { self.read.is_some() } else { side.read.is_some() };
         let side = match run {
             Some(mut run) => {
                 run.close_to(u32::MAX);
@@ -1042,9 +1075,8 @@ impl<'a> Hydration<'a> {
                 if let Some(holder) = holder {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
                 }
-                if parent.is_none() {
-                    let read = SideRecord { spans: self.tree.spans(), starts: self.starts.take().map(sorted), replaced: Some(super::cell::CellWord(0)), ..SideRecord::default() }.write_in(&mut *self.tree)?;
-                    self.tree.keeps_source_side(read);
+                if parent.is_none() && self.read.is_some() {
+                    self.tree.keep_starts(self.starts.take().map(sorted));
                 }
                 for at in 0..run.entries.len() {
                     if let RunEntry::Record { at: record, .. } = run.entries[at] {
@@ -1054,7 +1086,7 @@ impl<'a> Hydration<'a> {
                     }
                 }
                 let entries = run.written_run();
-                let record = SideRecord { parent, held_by_error, node: run.facts, source: self.source.map(|source| source.0), depth: run.depth, run: entries, ..side.clone() };
+                let record = SideRecord { parent, held_by_error, node: run.facts, read: self.read, depth: run.depth, run: entries, ..side.clone() };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 self.spare.push(run);
@@ -1062,8 +1094,8 @@ impl<'a> Hydration<'a> {
             }
             None => side.write_in(&mut *self.tree)?,
         };
-        if names_source {
-            self.tree.names_source();
+        if names_read {
+            self.tree.names_read();
         }
         if side != Address::NONE {
             self.tree.words_mut(draft.place(1, 1)?, 1)?[0] = side.0;
@@ -1318,8 +1350,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 }
 
 /// The whole tree `cursor` walks, read as `N`, its records written into
-/// `into` in one walk, each naming the entry `source` of the source they
-/// are read from and stamped with its depth move, by the depth members of
+/// `into` in one walk, each naming the read's own side record `read` and
+/// stamped with its depth move, by the depth members of
 /// `kinds`, each run holding slot content and trivia: the root's record,
 /// `None` when it has none. Each extra and `ERROR` it places goes to
 /// `placed`, and where each list item the source sets apart is kept to
@@ -1329,10 +1361,10 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 ///
 /// What the hydration refuses; what it wrote before stays written.
 #[allow(clippy::too_many_arguments, reason = "the walk's inputs and the two lists it hands back")]
-pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, source: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<Option<Address>, HydrateError> {
+pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), source, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source, places, starts: Some(Vec::new()), ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source, places, starts: Some(Vec::new()), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;
@@ -1347,13 +1379,14 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
 
 /// The tree `cursor` walks, whose root is an `ERROR`, written into `into`
 /// as the error's record, its run holding every node under it, each record
-/// naming the entry `source`: the record, which no reader reads.
+/// naming the read's own side record `read`: the record, which no reader
+/// reads.
 ///
 /// # Errors
 ///
 /// What the hydration refuses; what it wrote before stays written.
-pub fn hydrate_error(cursor: &mut TreeCursor<'_>, text: &str, source: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
-    let records = &mut Hydration { source, kinds: Some(kinds), places: true, text, ..Hydration::new(into) };
+pub fn hydrate_error(cursor: &mut TreeCursor<'_>, text: &str, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
+    let records = &mut Hydration { read, kinds: Some(kinds), places: true, text, ..Hydration::new(into) };
     crate::read::goto(cursor, NodeIndex::ROOT);
     records.meet_whole(cursor)?;
     let root = records.errors.first().map(|&(draft, ..)| draft.at);

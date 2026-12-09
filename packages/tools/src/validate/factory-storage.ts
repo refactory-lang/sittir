@@ -53,6 +53,7 @@ import {
 	type ValidatorSkip,
 	loadIrSurface,
 	buildFactoryNodeFromReference,
+	disposeBuilt,
 	seatProjects,
 	tableSides,
 	type ReadNodeLike,
@@ -459,10 +460,6 @@ function buildFactoryUntypedNode(
 	}
 }
 
-function release(node: unknown): void {
-	(node as Partial<Disposable> | null)?.[Symbol.dispose]?.();
-}
-
 export async function validateFactoryStorage(
 	grammar: string,
 	backend: 'native' = 'native',
@@ -493,7 +490,7 @@ export async function validateFactoryStorage(
 				: undefined;
 		};
 	const renderReparseContext = await loadRenderReparseContext(grammar, parser, await loadNativeRender(grammar), options.profile);
-	const { listSeparators } = await loadNodeModel(grammar);
+	const { listSeparators, admitsOnlyWhitespace } = await loadNodeModel(grammar);
 	const delimiters = await loadDelimiterSpellings(grammar);
 	const flags = await loadFlagTokens(grammar);
 	const render = emptyBuiltRenderRun();
@@ -623,16 +620,19 @@ export async function validateFactoryStorage(
 					input: inputSource,
 					...(rendered === undefined ? {} : { rendered })
 				});
+				const builtChildren: unknown[] = [];
 				const buildInner = (node: Record<string, unknown>): unknown => {
 					const innerKind = typeof node.$type === 'number' ? rebuildNameFromId(node.$type) : undefined;
 					if (innerKind === undefined) return null;
 					if (factoryMap[innerKind] === undefined && innerKind !== kindNameFromId(node.$type as number)) throw new Error(`${innerKind} has no builder`);
-					return buildFactoryNodeFromReference(
+					const child = buildFactoryNodeFromReference(
 						node,
 						innerKind,
 						{ factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, surface: surfaceOf(innerKind) },
 						{ kindNameFromId: rebuildNameFromId, accessorOf, tree: handle }
 					);
+					builtChildren.push(child);
+					return child;
 				};
 				const buildErrors: typeof errors = [];
 				let builtTree: AnyUntypedNode | null = null;
@@ -662,7 +662,8 @@ export async function validateFactoryStorage(
 				} catch (e) {
 					buildErrors.push({ kind, message: `factory threw: ${(e as Error)?.message ?? String(e)}` });
 				}
-				if (builtTree !== null) options.onBuilt?.(builtTree, { kind, entry: entry.name });
+				if (builtTree === null) for (const child of builtChildren) disposeBuilt(child);
+				else options.onBuilt?.(builtTree, { kind, entry: entry.name });
 				const leafDiff =
 					builtTree === null
 						? (buildErrors[0]?.message ?? 'no node built')
@@ -678,7 +679,7 @@ export async function validateFactoryStorage(
 					render.errors.push(renderFailure('built node carries source identity'));
 				} else {
 					try {
-						const tolerance: AstTolerance = { listSeparators, tolerated: [], delimiters, flags, normalized: [], reordered: [] };
+						const tolerance: AstTolerance = { listSeparators, tolerated: [], delimiters, flags, normalized: [], reordered: [], admitsOnlyWhitespace };
 						const outcome = renderReparse(
 							builtTree,
 							kind,
@@ -707,10 +708,10 @@ export async function validateFactoryStorage(
 					}
 				}
 
-				release(builtTree);
+				disposeBuilt(builtTree);
 				if (leafDiff !== null) {
 					errors.push({ kind, entry: entry.name, message: `rebuild: ${leafDiff}`, input: inputSource });
-					release(factoryData);
+					disposeBuilt(factoryData);
 					continue;
 				}
 				if (factoryData === null) continue;
@@ -720,7 +721,7 @@ export async function validateFactoryStorage(
 					'',
 					{ factoryShapes, kindNameFromId, derivedSlots, factorySlots }
 				);
-				release(factoryData);
+				disposeBuilt(factoryData);
 				if (diff) {
 					astMismatches.push({
 						kind,

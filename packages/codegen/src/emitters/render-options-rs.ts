@@ -6,7 +6,7 @@ import type { KindEntryLike } from '../dsl/symbol-table.ts';
 import { rustStringLiteral as q } from '../util/string-literal.ts';
 import { findEntryForKindName } from '../dsl/symbol-table.ts';
 import { Delimiter } from '@sittir/common/delimiter';
-import { AssembledLeaf, storageNodeOf } from '../compiler/model/node-map.ts';
+import { AssembledLeaf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { LAYOUT_KIND_BITS, leafEdgesOf, terminatorOnlyKinds } from '../compiler/model/layout-kinds.ts';
 import {
 	BLANK_ARM,
@@ -20,8 +20,7 @@ import { DEDENT_TEXT, INDENT_TEXT, depthBreakOf, siteKey } from '../dsl/primitiv
 import type { SeamAddress, SeparatorSide, SpacingAddress } from '../types/spacing.ts';
 import { pathOf } from '../compiler/model/site-addresses.ts';
 import { comparePreferencePaths, formatPreferencePath, type PreferenceSegment } from '../dsl/primitives/preference-path.ts';
-import { toScreamingSnakeCase } from '../compiler/model/casing.ts';
-import { rustStringLiteral } from './render-body.ts';
+import { distinctNamer, toScreamingSnakeCase } from '../compiler/model/casing.ts';
 import type { BoundaryArm, BoundaryMark, KindBoundary } from './boundary-arms.ts';
 import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, type ChildIndex } from './options.ts';
 import { lineBreakTerminatedKinds, lineTerminatedKinds } from '../compiler/model/trivia.ts';
@@ -124,6 +123,8 @@ const KIND_LINE_BREAK_TERMINATED = 4;
 const KIND_ROOT = 8;
 const KIND_JOINS_NEXT = 16;
 const KIND_TERMINATOR_ONLY = 32;
+const KIND_FLANK_BEFORE = 64;
+const KIND_FLANK_AFTER = 128;
 
 const DELIMITER_BITS: Readonly<Record<string, number>> = Object.fromEntries(
 	Object.entries(Delimiter).map(([member, bits]) => [`Delimiter.${member}`, bits])
@@ -153,15 +154,24 @@ function screaming(s: string): string {
 	return toScreamingSnakeCase(s, s);
 }
 
-function kindFlagsOf(kindEntries: readonly IdEntry[], nodeMap: NodeMap, joins: JoinFacts): { readonly id: number; readonly flags: number }[] {
+function kindFlagsOf(
+	kindEntries: readonly IdEntry[],
+	nodeMap: NodeMap,
+	joins: JoinFacts,
+	tightSides: ReadonlyMap<string, ReadonlySet<SeparatorSide>>
+): { readonly id: number; readonly flags: number }[] {
 	const flags = new Map<number, number>();
 	for (const entry of kindEntries) {
 		if (entry.id === undefined) continue;
+		const root = nodeMap.nodes.get(entry.kind)?.grammarRoot === true;
+		const flanks = root ? tightSides.get(entry.kind) : undefined;
 		const bits =
 			(entry.anon === true ? KIND_ANON : 0) |
 			(lineTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_TERMINATED : 0) |
 			(lineBreakTerminatedKinds(nodeMap).has(entry.kind) ? KIND_LINE_BREAK_TERMINATED : 0) |
-			(nodeMap.nodes.get(entry.kind)?.grammarRoot === true ? KIND_ROOT : 0) |
+			(root ? KIND_ROOT : 0) |
+			(flanks?.has('before') === true ? KIND_FLANK_BEFORE : 0) |
+			(flanks?.has('after') === true ? KIND_FLANK_AFTER : 0) |
 			([entry.kind, entry.symbolName, entry.parseName].some((name) => name !== undefined && joins.joinsNextKinds.has(name)) ? KIND_JOINS_NEXT : 0) |
 			(terminatorOnlyKinds(nodeMap).has(entry.kind) ? KIND_TERMINATOR_ONLY : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
@@ -189,13 +199,15 @@ export function planRenderOptions(
 	whitespaceText: ReadonlyMap<string, string>,
 	declaredIndent: string | undefined,
 	grammar: string,
-	seatWrappers: readonly SeatWrapper[] = []
+	seatWrappers: readonly SeatWrapper[] = [],
+	tightSides: ReadonlyMap<string, ReadonlySet<SeparatorSide>> = new Map()
 ): RenderOptionsPlan {
 	const spacing: SpacingSite[] = [];
 	const delimiters: DelimiterSite[] = [];
 	const delimiterPaths = new Map<DelimiterSite, readonly PreferenceSegment[]>();
 	const depthCapable: SpacingSite[] = [];
 	const paths = new Map<SpacingSite, readonly PreferenceSegment[]>();
+	const siteConstName = distinctNamer();
 	const pushSpacing = (row: SpacingSite, site: SitePreference): void => {
 		spacing.push(row);
 		paths.set(row, pathOf(site, kindEntries, nodeMap));
@@ -213,8 +225,9 @@ export function planRenderOptions(
 			continue;
 		}
 		if (site.source === 'separator') {
-			const defaultEntry = findEntryForKindName(kindEntries, site.defaultArm);
-			if (defaultEntry?.literalText === undefined) throw emitShapeFailure({ code: 'separator-default-without-text', message: `options.rs: ${at} separator default '${site.defaultArm}' has no token text` });
+			const defaultArm = site.arms.find((arm) => arm.value === site.defaultArm)?.separatorArm;
+			if (defaultArm === undefined) throw emitShapeFailure({ code: 'separator-default-without-text', message: `options.rs: ${at} separator default '${site.defaultArm}' has no token text` });
+			const defaultText = separatorTextOfArm(defaultArm, site.kind, nodeMap);
 			pushSpacing({
 				display,
 				source,
@@ -222,14 +235,14 @@ export function planRenderOptions(
 				slot: site.slot,
 				address: site.address,
 				label: site.label,
-				constName: `SITE_${screaming(source)}_${screaming(site.address)}`,
+				constName: siteConstName(`SITE_${screaming(source)}_${screaming(site.address)}`),
 				fieldIdent: 'separator_kind',
 				wireKey: '_separator',
 				defaultId: idOf(kindEntries, site.defaultArm, at),
 				allowedIds: site.arms.map((arm) => idOf(kindEntries, arm.kind ?? arm.value, at)),
 				strength: SEAM_DECLARED,
 				role: 'separator',
-				defaultText: defaultEntry.literalText
+				defaultText
 			}, site);
 			continue;
 		}
@@ -250,7 +263,7 @@ export function planRenderOptions(
 			slot: site.slot,
 			address: site.address,
 			label: site.label,
-			constName: `SITE_${screaming(source)}_${screaming(field)}`,
+			constName: siteConstName(`SITE_${screaming(source)}_${screaming(field)}`),
 			fieldIdent: field,
 			wireKey: `_${field}`,
 			defaultId: armIdOf(kindEntries, defaultArm, at),
@@ -288,7 +301,7 @@ export function planRenderOptions(
 		whitespaceText: [...whitespaceText]
 			.map(([kind, text]) => ({ id: idOf(kindEntries, kind, 'renderAs'), text }))
 			.sort((a, b) => a.id - b.id),
-		kindFlags: kindFlagsOf(kindEntries, nodeMap, joins),
+		kindFlags: kindFlagsOf(kindEntries, nodeMap, joins, tightSides),
 		leafEdges: leafEdgesTable(kindEntries, nodeMap),
 		seatWrappers: [...seatWrappers].sort((a, b) => a.id - b.id),
 		gaps: [...whitespaceText.keys()]
@@ -474,7 +487,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn an_unknown_key_beneath_a_branch_names_the_branch() {',
-			`        assert_eq!(resolve(${rustStringLiteral(jsonAt(keys, { no_such_address: 1 }))}), Err(${rustStringLiteral(`options: ${formatPreferencePath(branch.segments)}/no_such_address names no site`)}.to_string()));`,
+			`        assert_eq!(resolve(${q(jsonAt(keys, { no_such_address: 1 }))}), Err(${q(`options: ${formatPreferencePath(branch.segments)}/no_such_address names no site`)}.to_string()));`,
 			'    }'
 		);
 	}
@@ -486,7 +499,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn a_differing_admitted_value_changes_only_its_own_sites() {',
-			`        let table = resolve(${rustStringLiteral(jsonAt(differing.keys, value))}).unwrap();`,
+			`        let table = resolve(${q(jsonAt(differing.keys, value))}).unwrap();`,
 			'        let expected = defaults();',
 			`        let named = [${consts.join(', ')}];`,
 			'        for i in 0..table.spacing.len() {',
@@ -504,7 +517,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn a_value_the_site_does_not_admit_is_refused_with_its_path() {',
-			`        assert_eq!(resolve(${rustStringLiteral(jsonAt(refused.keys, UNCATALOGUED_KIND_ID))}), Err(${rustStringLiteral(`options: ${refused.refs[0]!.path} does not admit kind id ${UNCATALOGUED_KIND_ID} (allowed: [${site.allowedIds.join(', ')}])`)}.to_string()));`,
+			`        assert_eq!(resolve(${q(jsonAt(refused.keys, UNCATALOGUED_KIND_ID))}), Err(${q(`options: ${refused.refs[0]!.path} does not admit kind id ${UNCATALOGUED_KIND_ID} (allowed: [${site.allowedIds.join(', ')}])`)}.to_string()));`,
 			'    }'
 		);
 	}
@@ -514,7 +527,7 @@ function resolveTests(plan: RenderOptionsPlan, addresses: AddressTables, siteInd
 			'',
 			'    #[test]',
 			'    fn an_unbalanced_indent_is_refused() {',
-			`        assert_eq!(resolve(${rustStringLiteral(jsonAt(unbalanced.leaf.keys, plan.indentId))}), Err(${rustStringLiteral(`options: ${unbalanced.kind} opens an indent it never dedents`)}.to_string()));`,
+			`        assert_eq!(resolve(${q(jsonAt(unbalanced.leaf.keys, plan.indentId))}), Err(${q(`options: ${unbalanced.kind} opens an indent it never dedents`)}.to_string()));`,
 			'    }'
 		);
 	}
@@ -641,7 +654,12 @@ export function edgeSitesOf(plan: RenderOptionsPlan): EdgeSiteRow[] {
 		const arm = row.edgeArm.kindId;
 		const seam = seamOf(row);
 		if (id === undefined || arm === undefined) {
-			throw new Error(`options.rs: edge arm site '${row.address}' of '${row.source}' names '${seam.token}', which has no kind id`);
+			throw emitShapeFailure({
+				code: 'kind-id-literal-not-in-parser',
+				ownerKind: row.source,
+				message: `edge arm site '${row.address}' of '${row.source}' names '${seam.token}', which has no kind id`,
+				details: { site: row.address, token: seam.token }
+			});
 		}
 		rowOf(id)[seam.side === 'before' ? 'beforeArms' : 'afterArms'].push({ arm, site });
 	});
@@ -728,7 +746,7 @@ export function renderOptionsRs(
 ): string {
 	const L: string[] = [];
 	const siteIndex = siteIndexOf(plan);
-	L.push('// @generated — render options: site table and resolver. Do not hand-edit.', '');
+	L.push('// @generated - render options: site table and resolver. Do not hand-edit.', '');
 	const fieldQualified =
 		plan.seatWrappers.some((row) => row.field !== undefined) ||
 		boundaries.some((row) => [...row.before, ...row.after].some((arm) => arm.field !== undefined));
@@ -780,7 +798,7 @@ export function renderOptionsRs(
 	L.push("pub fn spacing_text(kind: KindId) -> &'static str {");
 	L.push('    match kind {');
 	for (const w of plan.whitespaceText) {
-		L.push(`        KindId(${w.id}) => ${rustStringLiteral(depthBreakOf(w.text))},`);
+		L.push(`        KindId(${w.id}) => ${q(depthBreakOf(w.text))},`);
 	}
 	L.push('        _ => "",');
 	L.push('    }');
@@ -821,8 +839,8 @@ export function renderOptionsRs(
 	L.push('        separator_sites: SEPARATOR_SITES,');
 	L.push('        token_seams: TOKEN_SEAMS,');
 	L.push('        sites: SITE_SPECS,');
-	L.push(`        newline: ${rustStringLiteral(plan.newline)}.to_string(),`);
-	if (plan.indent !== '') L.push(`        indent: ${rustStringLiteral(plan.indent)}.to_string(),`);
+	L.push(`        newline: ${q(plan.newline)}.to_string(),`);
+	if (plan.indent !== '') L.push(`        indent: ${q(plan.indent)}.to_string(),`);
 	else L.push('        ..ResolvedOptions::default()');
 	L.push('    }');
 	L.push('}', '');
@@ -839,8 +857,8 @@ export function renderOptionsRs(
 	L.push('        depth_sites: DEPTH_SITES,');
 	L.push('        indent: INDENT_KIND,');
 	L.push('        dedent: DEDENT_KIND,');
-	L.push(`        indent_chars: ${rustStringLiteral(plan.indentChars.join(''))},`);
-	L.push(`        newline_arms: &[${plan.newlineArms.map(rustStringLiteral).join(', ')}],`);
+	L.push(`        indent_chars: ${q(plan.indentChars.join(''))},`);
+	L.push(`        newline_arms: &[${plan.newlineArms.map(q).join(', ')}],`);
 	L.push('    };');
 	L.push('}', '');
 	L.push('pub type Options = ::sittir_core::options::Options<Sites>;', '');

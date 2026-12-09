@@ -27,7 +27,7 @@ import { RuleWalker } from './rule-walker.ts';
 import type { DisplayFamilies } from './rule-transforms.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
-import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect } from './verbs/effects.ts';
+import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, type Effect, type Provenance } from './verbs/effects.ts';
 import { applyLeads } from './verbs/lead.ts';
 import { copyBaseOf } from './automatic-variants.ts';
 import { applyRenames, renamedLists, vacatedNames, type ListRename } from './verbs/rename.ts';
@@ -573,17 +573,20 @@ function layerConflicts(ctx: LayerCtx): readonly (readonly unknown[])[] {
 
 function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, roles: ReadonlyMap<string, ExternalRole>): LayerOutput {
 	const { rules, wire, depth } = ctx;
-	const provenanceHere = provenanceOf(ctx.effects, rules);
-	const projections = ctx.inherited === undefined ? undefined : appendProvenance(ctx.inherited.projections, provenanceHere);
 	const renamed = renamedLists({ ...evaluated, conflicts: layerConflicts(ctx), supertypes: ctx.lists.supertypes, inline: ctx.lists.inline }, LAYER_LIST_RENAMES, ctx.effects);
 	const view = { grammar: { ...ctx.grammar, rules, supertypes: renamed.supertypes, inline: renamed.inline } };
 	const unaliased = dropFlattenedParentAliases(view.grammar, { __wireContext__: wire });
-	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf((projections ?? provenanceHere).splitFrom));
 	const given: ReachableGrammar = view.grammar;
 	const reachable = reachableRuleNames(
 		{ ...given, extras: renamed.extras ?? given.extras, externals: renamed.externals ?? given.externals, word: renamed.word ?? given.word },
 		{ protectedNames: ctx.protectedNames }
 	);
+	const provenanceHere = withoutDeadSources(provenanceOf(ctx.effects, rules), rules, reachable);
+	const projections: Provenance =
+		ctx.inherited === undefined
+			? { splitFrom: provenanceHere.splitFrom, bindingEffects: [] }
+			: withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
+	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf(projections.splitFrom));
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
 	const erased = blankedEmptyChoices(rules, dead);
@@ -641,6 +644,11 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	};
 	if (start !== undefined) bodies.set(start, withLayerRecord(rules[start]!, record));
 	return { name: ctx.name, bodies, lists, record, wire };
+}
+
+function withoutDeadSources(provenance: Provenance, rules: Readonly<Record<string, unknown>>, reachable: ReadonlySet<string>): Provenance {
+	const splitFrom = Object.fromEntries(Object.entries(provenance.splitFrom).filter(([copy, source]) => !reachable.has(copy) || !Object.hasOwn(rules, source) || reachable.has(source)));
+	return { ...provenance, splitFrom };
 }
 
 function blankedEmptyChoices(rules: Readonly<Record<string, unknown>>, dead: ReadonlySet<string>): ReadonlyMap<string, readonly string[]> {

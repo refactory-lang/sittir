@@ -56,12 +56,21 @@ export interface HoldingFact {
 	readonly spelling?: string;
 }
 
+type ChildStep = Extract<QueryPlan, { readonly op: 'child' }>;
+
+export interface FlagHolder {
+	readonly slot: string;
+	readonly holder: Node;
+	readonly unclaimed: readonly (readonly [accessor: string, items: readonly unknown[]])[];
+}
+
 interface RowsReader {
 	readonly classify: PortableClassifier;
 	readonly factsOf: (node: Node, container: Node) => readonly HoldingFact[];
 	readonly slotsOf: (node: Node) => readonly (readonly [accessor: string, items: readonly unknown[]])[];
 	readonly readSlots: (node: Node, path: string, flags: readonly string[]) => ReadonlySet<string>;
 	readonly otherTested: (node: Node, path: string) => ReadonlySet<string>;
+	readonly flagHolders: (node: Node, flags: readonly string[]) => readonly FlagHolder[];
 	readonly flagHolds: (value: Node | number, flag: string) => boolean;
 	readonly builtReadsAs: (path: string, node: Node) => boolean;
 	readonly textOf: (value: unknown) => string | undefined;
@@ -125,6 +134,10 @@ export function readSlots(rows: PortableRows, node: Node, path: string, flags: r
 
 export function otherTested(rows: PortableRows, node: Node, path: string): ReadonlySet<string> {
 	return readerOf(rows).otherTested(node, path);
+}
+
+export function flagHolders(rows: PortableRows, node: Node, flags: readonly string[]): readonly FlagHolder[] {
+	return readerOf(rows).flagHolders(node, flags);
 }
 
 export function builtReadsAs(rows: PortableRows, path: string, node: Node): boolean {
@@ -231,6 +244,7 @@ function rowsReader({ table, querySlots, flags }: PortableRows): RowsReader {
 		return new Set((querySlots[kind] ?? []).flatMap(([accessor, number]) => (numbers.has(number) ? [accessor] : [])));
 	};
 	const NONE: ReadonlySet<string> = new Set();
+	const NO_HOLDERS: readonly FlagHolder[] = [];
 	const tested = new Map<number, ReadonlyMap<string, ReadonlySet<string>>>();
 	const testedBy = (kind: number): ReadonlyMap<string, ReadonlySet<string>> => {
 		const known = tested.get(kind);
@@ -252,10 +266,38 @@ function rowsReader({ table, querySlots, flags }: PortableRows): RowsReader {
 		return others;
 	};
 	const otherTested = (node: Node, path: string): ReadonlySet<string> => testedBy(node.$type).get(path) ?? NONE;
+	const childSteps = new Map<number, readonly (readonly [flag: string, step: ChildStep])[]>();
+	const childStepsOf = (kind: number): readonly (readonly [flag: string, step: ChildStep])[] => {
+		const known = childSteps.get(kind);
+		if (known !== undefined) return known;
+		const found = Object.entries(flags[kind] ?? {}).flatMap(([flag, plan]) => (plan?.op === 'child' ? [[flag, plan] as const] : []));
+		childSteps.set(kind, found);
+		return found;
+	};
+	const flagHolders = (node: Node, flagNames: readonly string[]): readonly FlagHolder[] => {
+		const steps = childStepsOf(node.$type);
+		if (steps.length === 0) return NO_HOLDERS;
+		const set = steps.flatMap(([flag, step]) => (flagNames.includes(flag) ? [step] : []));
+		if (set.length === 0) return NO_HOLDERS;
+		return [...new Set(set.map((step) => step.slots[node.$type]))].flatMap((number) => {
+			const row = querySlots[node.$type]?.find(([, n]) => n === number);
+			if (row === undefined) return [];
+			const claims = set.flatMap((step) => (step.slots[node.$type] === number && step.of.op === 'eq' ? [step.of] : []));
+			return itemsOf(node, row)
+				.filter(hasKind)
+				.map((holder) => ({
+					slot: row[0],
+					holder,
+					unclaimed: (querySlots[holder.$type] ?? []).map(
+						(held) => [held[0], itemsOf(holder, held).filter((item) => !claims.some((claim) => claim.slots[holder.$type] === held[1] && textOf(item) === claim.text))] as const
+					)
+				}));
+		});
+	};
 	const builtReadsAs = (path: string, node: Node): boolean => {
 		const entries = (table.entries[node.$type] ?? []).filter((entry) => portablePathHasFacts(path, entry.path));
 		if (entries.length === 0 || !entries.every(unplaced)) return true;
 		return entries.some((entry) => entry.test.every((condition) => conditionHolds(condition, node, items)));
 	};
-	return { classify, factsOf, slotsOf, readSlots, otherTested, flagHolds, builtReadsAs, textOf };
+	return { classify, factsOf, slotsOf, readSlots, otherTested, flagHolders, flagHolds, builtReadsAs, textOf };
 }

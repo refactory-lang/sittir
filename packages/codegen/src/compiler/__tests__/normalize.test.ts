@@ -41,6 +41,7 @@ function makeLinked(rules: Record<string, Rule<'link'>>, overrides?: Partial<Lin
 		word: null,
 		references: [],
 		splicedNames: new Set(),
+		cycleSeats: new Map(),
 		generatedIdTables: kindIdTablesOf([]),
 		lineEndings: admittedLineEndings({ name: 'test', rules }, null),
 		...overrides
@@ -158,7 +159,7 @@ describe('Normalize — normalizeGrammar()', () => {
 		// folded and `parent` stayed a bare, unfolded SYMBOL reference.
 		const linked = makeLinked({
 			parent: { type: SYMBOL, name: '_x_repeat1', inline: true },
-			_x_repeat1: { type: REPEAT1, content: { type: STRING, value: 'x' } }
+			_x_repeat1: { type: REPEAT1, content: { type: PATTERN, value: 'x' } }
 		});
 		const normalized = normalizeGrammar(linked);
 		const parentRule = normalized.normalizedRules['parent']!;
@@ -198,7 +199,7 @@ describe('Normalize — fanOutSeqChoices (T060)', () => {
 		expect(branches[1].members.map((m: any) => m.value)).toEqual(['a', 'c', 'd']);
 	});
 
-	it('keeps the ids the seq and its choice absorbed when it fans out', () => {
+	it('keeps the choice\'s ids on the distributed choice and the seq\'s on each branch, and factoring back restores both', () => {
 		const rule = {
 			type: SEQ,
 			id: 'rule:k:root',
@@ -216,10 +217,40 @@ describe('Normalize — fanOutSeqChoices (T060)', () => {
 				}
 			]
 		} as Rule;
-		const out = fanOutSeqChoices(rule);
+		const out = fanOutSeqChoices(rule) as any;
 		expect(out.type).toBe('CHOICE');
-		expect(out.id).toBe('rule:k:root');
-		expect([...(out.absorbedIds ?? [])].sort()).toEqual(['rule:k:members.0', 'rule:k:members.2', 'rule:k:members.2/members.0']);
+		expect(out.id).toBe('rule:k:members.2');
+		expect(out.absorbedIds).toEqual(['rule:k:members.2/members.0']);
+		for (const branch of out.members) expect([branch.type, branch.id, branch.absorbedIds]).toEqual(['SEQ', 'rule:k:root', ['rule:k:members.0']]);
+		const back = factorChoiceBranches(out) as any;
+		expect([back.type, back.id, back.absorbedIds]).toEqual(['SEQ', 'rule:k:root', ['rule:k:members.0']]);
+		const inner = back.members[1];
+		expect([inner.type, inner.id, inner.absorbedIds]).toEqual(['CHOICE', 'rule:k:members.2', ['rule:k:members.2/members.0']]);
+		expect(inner.members.map((m: { id: string; absorbedIds?: string[] }) => [m.id, m.absorbedIds])).toEqual([
+			['rule:k:members.2/members.1', undefined],
+			['rule:k:members.2/members.2', undefined]
+		]);
+	});
+
+	it('gives a factored choice one identity: the inner choice keeps the source choice\'s id, the seq takes its arms\'', () => {
+		const rule = {
+			type: CHOICE,
+			id: 'rule:k:root',
+			members: [
+				{ type: SEQ, id: 'rule:k:members.0', members: [{ type: STRING, value: 'a', id: 'rule:k:members.0/members.0' }, { type: STRING, value: 'x', id: 'rule:k:members.0/members.1' }] },
+				{ type: SEQ, id: 'rule:k:members.1', members: [{ type: STRING, value: 'a', id: 'rule:k:members.1/members.0' }, { type: STRING, value: 'y', id: 'rule:k:members.1/members.1' }] }
+			]
+		} as Rule;
+		const out = factorChoiceBranches(rule) as any;
+		expect(out.type).toBe('SEQ');
+		expect(out.id).toBeUndefined();
+		expect([...out.absorbedIds].sort()).toEqual(['rule:k:members.0', 'rule:k:members.1']);
+		const inner = out.members[1];
+		expect([inner.type, inner.id]).toEqual(['CHOICE', 'rule:k:root']);
+		expect(inner.members.map((m: { id: string; absorbedIds?: string[] }) => [m.id, m.absorbedIds])).toEqual([
+			['rule:k:members.0/members.1', undefined],
+			['rule:k:members.1/members.1', undefined]
+		]);
 	});
 
 	it('leaves multi-choice seqs alone', () => {
@@ -474,5 +505,137 @@ describe('Normalize — collapseWrappers (T062)', () => {
 		};
 		expect(collapseWrappers(seq).type).toBe('STRING');
 		expect(collapseWrappers(choice).type).toBe('STRING');
+	});
+});
+
+describe("factorChoiceBranches loses none of its arms' stamped attributes", () => {
+	const sym = (name: string, id: string): Rule<'link'> => ({ type: SYMBOL, name, id }) as Rule<'link'>;
+	const seq = (id: string, attrs: Record<string, unknown>, ...members: Rule<'link'>[]): Rule<'link'> =>
+		({ type: SEQ, id, ...attrs, members }) as Rule<'link'>;
+	const choice = (...members: Rule<'link'>[]): Rule<'link'> => ({ type: CHOICE, id: 'C', members }) as Rule<'link'>;
+
+	it('a field every arm shares stays on the factored seq', () => {
+		const out = factorChoiceBranches(choice(seq('A', { fieldName: 'f' }, sym('a', 'a0'), sym('x', 'x')), seq('B', { fieldName: 'f' }, sym('a', 'a1'), sym('y', 'y')))) as any;
+		expect(out.type).toBe(SEQ);
+		expect(out.fieldName).toBe('f');
+		expect(out.members[1].type).toBe(CHOICE);
+	});
+
+	it('arms that disagree on a field do not factor', () => {
+		const out = factorChoiceBranches(choice(seq('A', { fieldName: 'f' }, sym('a', 'a0'), sym('x', 'x')), seq('B', { fieldName: 'g' }, sym('a', 'a1'), sym('y', 'y')))) as any;
+		expect(out.type).toBe(CHOICE);
+		expect(out.members.map((arm: any) => arm.fieldName)).toEqual(['f', 'g']);
+	});
+
+	it('a seq arm with a field does not factor against a bare atom arm', () => {
+		const out = factorChoiceBranches(choice(seq('A', { fieldName: 'f' }, sym('a', 'a0'), sym('x', 'x')), sym('a', 'a1'))) as any;
+		expect(out.type).toBe(CHOICE);
+		expect(out.members[0].fieldName).toBe('f');
+	});
+
+	it('identical arms keep the field they share when nothing is left to choose between', () => {
+		const out = factorChoiceBranches(choice(seq('A', { fieldName: 'f' }, sym('a', 'a0'), sym('b', 'b0')), seq('B', { fieldName: 'f' }, sym('a', 'a1'), sym('b', 'b1')))) as any;
+		expect(out.type).toBe(SEQ);
+		expect(out.fieldName).toBe('f');
+	});
+
+	it('identical one-member arms keep the field they share on a seq around the member', () => {
+		const out = factorChoiceBranches(choice(seq('A', { fieldName: 'f' }, sym('a', 'a0')), seq('B', { fieldName: 'f' }, sym('a', 'a1')))) as any;
+		expect(out.type).toBe(SEQ);
+		expect(out.fieldName).toBe('f');
+		expect(out.members).toHaveLength(1);
+	});
+});
+
+describe('factorChoiceBranches loses no fact of its arms', () => {
+	const sym = (name: string, id: string, facts: Record<string, unknown> = {}): Rule<'link'> => ({ type: SYMBOL, name, id, ...facts }) as Rule<'link'>;
+	const seq = (id: string, facts: Record<string, unknown>, ...members: Rule<'link'>[]): Rule<'link'> =>
+		({ type: SEQ, id, ...facts, members }) as Rule<'link'>;
+	const choice = (facts: Record<string, unknown>, ...members: Rule<'link'>[]): Rule<'link'> => ({ type: CHOICE, id: 'C', ...facts, members }) as Rule<'link'>;
+
+	it('a fact every arm shares stays on the factored seq', () => {
+		const shared = { annotations: { variantOf: 'k' } };
+		const out = factorChoiceBranches(choice({}, seq('A', shared, sym('a', 'a0'), sym('x', 'x')), seq('B', shared, sym('a', 'a1'), sym('y', 'y')))) as any;
+		expect(out.type).toBe(SEQ);
+		expect(out.annotations).toEqual({ variantOf: 'k' });
+	});
+
+	it('arms that differ on a fact do not factor', () => {
+		const out = factorChoiceBranches(choice({}, seq('A', { inlinedFrom: '_a' }, sym('a', 'a0'), sym('x', 'x')), seq('B', { inlinedFrom: '_b' }, sym('a', 'a1'), sym('y', 'y')))) as any;
+		expect(out.type).toBe(CHOICE);
+		expect(out.members.map((arm: any) => arm.inlinedFrom)).toEqual(['_a', '_b']);
+	});
+
+	it('arms that each repeat do not factor', () => {
+		for (const multiplicity of ['array', 'nonEmptyArray']) {
+			const out = factorChoiceBranches(choice({}, seq('A', { multiplicity }, sym('a', 'a0'), sym('x', 'x')), seq('B', { multiplicity }, sym('a', 'a1'), sym('y', 'y')))) as any;
+			expect(out.type).toBe(CHOICE);
+		}
+	});
+
+	it('a seq arm and an atom arm holding the same fact factor, and one holding another fact does not', () => {
+		const label = { annotations: { variantOf: 'k' } };
+		const same = factorChoiceBranches(choice({}, seq('A', label, sym('a', 'a0'), sym('x', 'x')), sym('a', 'a1', label))) as any;
+		expect(same.type).toBe(SEQ);
+		expect(same.annotations).toEqual({ variantOf: 'k' });
+		const other = factorChoiceBranches(choice({}, seq('A', label, sym('a', 'a0'), sym('x', 'x')), sym('a', 'a1', { annotations: { variantOf: 'j' } }))) as any;
+		expect(other.type).toBe(CHOICE);
+	});
+
+	it("the choice's own facts stay on the optional when one arm body is left", () => {
+		const out = factorChoiceBranches(choice({ inlinedFrom: '_choice', metadata: { fieldSource: 'choice' } }, seq('A', {}, sym('a', 'a0'), sym('x', 'x')), seq('B', {}, sym('a', 'a1')))) as any;
+		expect(out.type).toBe(SEQ);
+		const inner = out.members[1];
+		expect(inner.type).toBe(OPTIONAL);
+		expect(inner.id).toBe('C');
+		expect(inner.inlinedFrom).toBe('_choice');
+		expect(inner.metadata).toEqual({ fieldSource: 'choice' });
+	});
+
+	it("the choice's own facts stay on the inner choice, and the arms' on the seq", () => {
+		const out = factorChoiceBranches(choice({ inlinedFrom: '_choice' }, seq('A', { inlinedFrom: '_arm' }, sym('a', 'a0'), sym('x', 'x')), seq('B', { inlinedFrom: '_arm' }, sym('a', 'a1'), sym('y', 'y')))) as any;
+		expect(out.type).toBe(SEQ);
+		expect(out.inlinedFrom).toBe('_arm');
+		expect(out.members[1].type).toBe(CHOICE);
+		expect(out.members[1].inlinedFrom).toBe('_choice');
+	});
+});
+
+describe("a kind root's facts stay on the root when normalize factors its choice", () => {
+	const sym = (name: string, id: string): Rule<'link'> => ({ type: SYMBOL, name, id }) as Rule<'link'>;
+	const seq = (id: string, ...members: Rule<'link'>[]): Rule<'link'> => ({ type: SEQ, id, members }) as Rule<'link'>;
+	const leaf = (value: string): Rule<'link'> => ({ type: STRING, value }) as Rule<'link'>;
+	const factoredRoot = (...arms: Rule<'link'>[]): any => {
+		const k = { type: CHOICE, id: 'C', inlinedFrom: '_root', annotations: { hoisted: true }, members: arms } as Rule<'link'>;
+		return normalizeGrammar(makeLinked({ k, a: leaf('a'), x: leaf('x'), y: leaf('y') })).normalizedRules['k'];
+	};
+
+	it('with several bodies left, the inner choice does not repeat them', () => {
+		const out = factoredRoot(seq('A', sym('a', 'a0'), sym('x', 'x0')), seq('B', sym('a', 'a1'), sym('y', 'y0')));
+		expect(out.type).toBe(SEQ);
+		expect(out.inlinedFrom).toBeUndefined();
+		expect(out.annotations).toEqual({ hoisted: true });
+		const inner = out.members[1];
+		expect(inner.type).toBe(CHOICE);
+		expect(inner.inlinedFrom).toBe('_root');
+		expect(inner.annotations).toBeUndefined();
+	});
+
+	it('with one body left, the optional holds inlinedFrom and the root keeps the rest', () => {
+		const out = factoredRoot(seq('A', sym('a', 'a0'), sym('x', 'x0')), seq('B', sym('a', 'a1')));
+		expect(out.type).toBe(SEQ);
+		expect(out.inlinedFrom).toBeUndefined();
+		expect(out.annotations).toEqual({ hoisted: true });
+		const inner = out.members[1];
+		expect(inner.inlinedFrom).toBe('_root');
+		expect(inner.annotations).toBeUndefined();
+	});
+
+	it('with neither a choice nor an optional left, the root keeps inlinedFrom', () => {
+		const out = factoredRoot(seq('A', sym('a', 'a0'), sym('x', 'x0')), seq('B', sym('a', 'a1'), sym('x', 'x1')));
+		expect(out.type).toBe(SEQ);
+		expect(out.members.map((member: Rule<'link'>) => member.type)).toEqual([SYMBOL, SYMBOL]);
+		expect(out.inlinedFrom).toBe('_root');
+		expect(out.annotations).toEqual({ hoisted: true });
 	});
 });

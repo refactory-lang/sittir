@@ -372,11 +372,11 @@ The engine a value belongs to when that engine is of another language than `iden
 
 ### `packages/common/src/engine-scope.ts::admitChildren`
 
-The refusal of a child from another language's engine, at the two writers of a node's children: every generated builder that has an engine in scope (`builderHandleLines`), which a direct call, a call through an engine's build table and a built node's `$with` all reach, and a parsed node's `$with`, slot by slot (`admitSlot`). `slots` maps each slot's config key to its value; a list's items are each checked, one level down and no further. A child of another language throws `cannot build a <language> <kind> with a <language> node in its <slot>`. A child of an engine of the same language that stores its nodes differently (`stampEngineStorage`) throws too: an object node and a record never hold one another, so neither backend has a case for the other's nodes. It is the early refusal: a foreign coordinate that reaches the native engine another way names no tree of it and is refused at lookup.
+The refusal of a child from another language's engine, at the two writers of a node's children: every generated builder that has an engine in scope (`builderHandleLines`), which a direct call, a call through an engine's build table and a built node's `$with` all reach, and a parsed node's `$with`, slot by slot (`admitSlot`). Both run the one per-slot check (`admitEngines`). `slots` maps each slot's config key to its value; a list's items are each checked, one level down and no further. A child of another language throws `cannot build a <language> <kind> with a <language> node in its <slot>`. A child of an engine of the same language that stores its nodes differently (`stampEngineStorage`) throws too: an object node and a record never hold one another, so neither backend has a case for the other's nodes. It is the early refusal: a foreign coordinate that reaches the native engine another way names no tree of it and is refused at lookup.
 
 ### `packages/common/src/engine-scope.ts::admitSlot`
 
-One slot's value as a parsed node's `$with` writes it, admitted under the node's engine (`admitChildren`) and returned unchanged; under no engine it is returned unchecked. A parsed node's edit rebuilds through its wrap rather than a builder, so the wrap's setters write each new value through it (`admittedSlot`).
+One slot's value as a parsed node's `$with` writes it, returned unchanged once two checks under the node's engine pass. The first is the build-input check a builder runs (`handle.admit`, which exists only under `verifyStructure: 'runtime'`), given the slot as the one declared key of a config, so a list slot given an absent item is refused as a build refuses it. Under any other mode the optional call evaluates nothing. The second is the engine check (`admitEngines`). `kind` is the node's kind id, which the generated wrap stamps (`admittedSlot`). Under no engine the value is returned unchecked. A parsed node held as an object edits by rebuilding through its wrap rather than a builder, so the wrap's setters write each new value through it.
 
 ### `packages/common/src/engine-scope.ts::hydrateOn`
 
@@ -751,7 +751,7 @@ The offsets of the lines that begin inside a token spanning lines (a multi-line 
 
 ### `packages/common/src/delimited-check.ts::checkDelimited`
 
-Refuses a delimited composite whose content would not read back inside its own delimiters. Content free of the spec's excluded characters passes on its own. A delimiter pair a parse has not confirmed is confirmed by parsing the empty composite through the engine in scope, memoized per kind and pair. Anything else is parsed back in its host and must parse with no error, show a node of the kind starting where it was rendered and ending where the text ends, and show the same node arms among its children. Extras are found among the root's inner trivia. With no engine in scope, a varying pair that has not been confirmed, or content that needs the parse, is refused ("needs an engine").
+Refuses a delimited composite whose content would not read back inside its own delimiters. Content free of the spec's excluded characters passes on its own. A delimiter pair a parse has not confirmed is confirmed by parsing the empty composite through the engine in scope, memoized per kind and pair. Anything else is rendered through the engine, so content holding an option's fixed token (Java's text block line terminator) is written as the render writes it, and parsed back in its host. It must parse with no error, show a node of the kind starting where it was rendered and ending where the text ends, and show the same node arms among its children. Extras are found among the root's inner trivia. With no engine in scope, a varying pair that has not been confirmed, or content that needs the parse, is refused ("needs an engine").
 
 ### `packages/common/src/query.ts::entryOfCoordinate`
 
@@ -803,11 +803,11 @@ The read entries that hold for a value, every condition of each (`conditionHolds
 
 ### `packages/common/src/portable/facts.ts::buildsOnlyItem`
 
-Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`), the route's form holds one node, and another route of the same slot in the arm holds the list. Such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and a slot whose only item is one of them builds through it; any other value builds through the list form. The interpreter's owner choice and the build table's undecided-owner check read it here. The generated build's emitter keeps the same one-line test, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
+Whether a route builds a list slot's only item: the slot's declared arity is a list (`list`) and the route's form holds one node. A one-item list builds through the route its item's kind takes. Beside a route that holds the list, such a route seats only the kinds its bindings capture names (an `else` holding one `if`), and any other value builds through the list form. Where no route of the slot holds the list, a list of any other length has no form and is refused: rust's `else` holds one block or one `if`, and typescript's `catch` and a type parameter's bound are one node each. Where the slot is required and no container on the way to it may be left out, the list always holds its one item, so codegen stamps the route `nonEmpty` and the interpreter refuses `[]` by the slot's name, as it does for a list the grammar requires non-empty: typescript's `case x:` labels, go's type parameter bounds and java's method parameters. The interpreter's owner choice, the build table's undecided-owner check and its `nonEmpty` stamp read it here. The generated build's emitter keeps the same one-line test, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
 
 ### `packages/common/src/portable/facts.ts::readsEmptyWhenAbsent`
 
-Whether an absent slot of a path builds as the empty list: every arm of the path routes the slot, and every route of it is a list (`list`) with no `emptyContainer` stamp. That is what the read gives such a slot, `[]` whether or not its container is there, so a build takes the absent slot as `[]`: the interpreter's arm pick counts it as stated, and its slot values hold `[]` for it. Where some arm of the path has no route for the slot, absence picks that arm, as the read keeps rust's `mod m;` apart from `mod m {}`; on a stamped route an absent slot leaves the container out.
+Whether an absent slot of a path builds as the empty list: every arm of the path routes the slot, and every route of it is a list (`list`) with no `emptyContainer` stamp. That is what the read gives such a slot, `[]` whether or not its container is there, so a build takes the absent slot as `[]`: the interpreter's arm pick counts it as stated, and its slot values hold `[]` for it. The generated build reads the same slots from its emit input (`PortableEmitInput::readsEmptyWhenAbsent`): its presence tests don't require them, and neither build's refusal names them as needed (`noFormBuildsError`). Where some arm of the path has no route for the slot, absence picks that arm, as the read keeps rust's `mod m;` apart from `mod m {}`; on a stamped route an absent slot leaves the container out.
 
 ### `packages/common/src/portable/classify.ts::classifierOf`
 
@@ -989,7 +989,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. It carries the cell tags (a parsed cell's low two bits: the built cell's word, a leaf's row, a `MISSING` unit's row, captured text's length), the inline-record header size, packed chunk addressing, ordered side fields, the way to a parsed record's run (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read record's `source` field (`sideSource`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a source entry (`sourceEntry`: its bytes, and where the address of the read's own side record starts), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
+The checked JavaScript decoder format derived from native codec exports. It carries the cell tags (a parsed cell's low two bits: the built cell's word, a leaf's row, a `MISSING` unit's row, captured text's length), the inline-record header size, packed chunk addressing, ordered side fields, the way to a parsed record's run (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read's own side record's `source` field (`sideSource`), a read record's `read` field (`sideRead`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a source entry (`sourceEntry`: its bytes), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1066,7 +1066,11 @@ The key of one side of a unit or leaf site in its holder's side record of rows (
 
 ### `packages/common/src/record-cell.ts::decodeSideSource`
 
-Reads the address of a read record's source entry from its side record: the string chunk entry that holds the read's text, and names the read's own side record. Native writes `source` right after `sides`, so its offset is the mask-selected sum of the fixed-width fields before it (`at`, `edges`, `span`, `sides`), with no walk past the slots or the node facts, whose widths vary. It returns undefined when the field is absent, as in every built record, and rejects a truncated record.
+Reads the address of the source entry a read's own side record names: the string chunk entry that holds the read's text. Native writes `source` right after `sides`, so its offset is the mask-selected sum of the fixed-width fields before it (`replaced`, `at`, `edges`, `span`, `sides`), with no walk past the slots or the node facts, whose widths vary. It returns undefined when the field is absent, as in a record's own side record and every built record, and rejects a truncated record.
+
+### `packages/common/src/record-cell.ts::decodeSideRead`
+
+Reads the address of the read's own side record that a read record's side record names (`read`). Every record one read leaves names the same one; it names the read's source entry (`decodeSideSource`) and holds the read's list of replaced ranges. Native writes `read` right after `source`, so its offset is the mask-selected sum of the fixed-width fields before it, as for `source`. It returns undefined when the field is absent, as in a read's own side record and every built record, and rejects a truncated record.
 
 ### `packages/common/src/record-cell.ts::decodeParsedCell`
 
@@ -1171,7 +1175,7 @@ Bound as `ArenaRecords.parse`, which `Arena.parse` calls; the native hydration p
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readWords`
 
-Bound as `ArenaRecords.read`. Both views, the words (or, for a chunk of a read's sources, the bytes) and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words, sources or counts. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
+Bound as `ArenaRecords.read`, and typed as the `ParsedChunk` it answers. Both views, the words (or, for a chunk of a read's sources, the bytes; for a TextRef chunk, its TextRefs' words) and the meta, are over native memory, so the arena holds one pair per chunk and never copies a read's words, sources or counts. Why one view stays good for the chunk's life, later writes included, is stated on the addon's `read_words`. The addon holds the meta's buffer weakly, as it holds a builder's chunk's, so freeing the chunk detaches it.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRenderAt`
 
@@ -1239,7 +1243,7 @@ Runs a build callback as one commit. A callback that throws settles its commit a
 
 ### `packages/common/src/built-arena.ts::Arena::errorsOf`
 
-Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each source's regions under its source entry when it has any, and a node finds its source entry from its own record (`sourceOf`), so every node of one parse answers the same frozen list. `parseErrorsOf` is its caller.
+Answers a read node's `$errors` from the arena, since a parse in arena storage keeps no tree to hold them. `parse` keeps each read's regions under the read's own side record when it has any, and a node finds its read from its own record (`readOf`), so every node of one parse answers the same frozen list, and each of two reads of one text answers its own. `parseErrorsOf` is its caller.
 
 ### `packages/common/src/built-arena.ts::Arena::isRoot`
 
@@ -1255,7 +1259,7 @@ Turns a node's name back into the node: with no site, a record's view (`node`); 
 
 ### `packages/common/src/built-arena.ts::Arena::parse`
 
-Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root for `isRoot` and keeps the error regions by source entry for `errorsOf`. The view it answers names the root by its record address, and no call after it reads a tree.
+Arena storage's parse. The native side writes the source's records into the built arena and keeps no tree (`ArenaRecords.parse`); the arena records the root for `isRoot` and keeps the error regions by the read's own side record for `errorsOf`, and the source's `SourceText` by its source entry. The view it answers names the root by its record address, and no call after it reads a tree.
 
 ### `packages/common/src/built-arena.ts::Arena::readText`
 
@@ -1279,11 +1283,11 @@ A chunk a read wrote, its words (or a sources chunk's bytes) and its count table
 
 ### `packages/common/src/built-arena.ts::ParsedRecords`
 
-What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, and the source's error regions, which the arena keeps by that entry.
+What a records parse answers: the address of the root's record, null when the root's reader writes none (which `Arena.parse` refuses), the address of the source's entry, which the arena keeps the source's text by (`SourceText`), the address of the read's own side record, which it keeps the root and the error regions by, and the source's error regions.
 
 ### `packages/common/src/built-arena.ts::ParsedChunk`
 
-A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, or `bytes`, the bytes of a chunk of its sources, and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a link record or side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
+A chunk a read wrote, as the addon answers it (`NativeEngineLike.readWords`): `data`, the words of a chunk of its records, `bytes`, the bytes of a chunk of its sources, or a TextRef chunk's `refs` (`TextRefChunk`), and `meta`, its count table, both views over native memory with no copy, as `arenaWords` answers a builder's chunk. The arena counts a read's records through `meta` as it counts a builder's: a built cell that takes a parsed node adopts it (`Arena.adopt`), a link record or side record that names a parsed record takes one more count of it (`Arena.hold`), and each drops its count when released. Freeing the chunk, once its last live entry is released, detaches both views, so a view over one of its records answers as released.
 
 ### `packages/common/src/built-arena.ts::Arena::adopt`
 
@@ -1301,13 +1305,25 @@ Hands the engine one release of the entry at `at` in form `held` (`NativeEngineL
 
 Crosses the releases the engine holds waiting (`NativeEngineLike.crossReleases`). The arena calls it before it holds, adopts or checks a count, and before it reuses a leaf text entry (`entry`, `placeEntry`), while a release it handed over may still wait, and only then. So a record that release leaves unheld, a child of a released root among them, is refused at once, and a text is not reused from a string chunk that release empties: the chunk is freed when the release crosses, so a leaf built after it writes its text anew.
 
+### `packages/common/src/built-arena.ts::Arena::textOf`
+
+The text a TextRef names, its pool entry's whole text or its slice of it, read from the arena's views with no native call: the one path TypeScript resolves a leaf's, a captured text's and a composite's text by, as Rust's `ArenaRead::resolve_text` does. It trusts its address to start a TextRef: only the engine's writer hands one out, and Rust's resolver refuses an address inside a TextRef under `read-debug-checks`. The entry's text comes through its `SourceText`, one per pool entry, and a slice through `spanText`, which refuses a slice past the entry's end; like `readText`, it does not refuse a slice that splits a character, which Rust's resolver does. Its views of a TextRef chunk are kept apart from a read's record chunks (`TextRefChunk`), and a freed chunk's view refuses as released. The two resolvers read one shared fixture, `text-resolution.json`, which a Rust test writes and resolves.
+
+### `packages/common/src/built-arena.ts::TextRefChunk`
+
+A TextRef chunk as the addon answers it (`NativeEngineLike.readWords`): `refs`, its words, and `meta`, its count and the words written, both views over native memory with no copy. Every read and build writes into the engine's TextRef chunks, so no chunk is one read's; `Arena.textOf` reads its TextRefs, and freeing the chunk detaches both views.
+
 ### `packages/common/src/built-arena.ts::Arena::sourceOf`
 
-The address of the entry a read's record names as its source, read from the record's side record (`source`). Every record a read writes names it, so `errorsOf` and `readText` find a node's source from the node alone; a builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`, as a read leaf's first text read does after `liveWords`, so the chunk is looked up once.
+The address of the source entry a read's record was read from: the `source` its read's own side record names (`readOf`, `decodeSideSource`). `readText` finds a node's source from the node alone this way; a builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`, as a read leaf's first text read does after `liveWords`, so the chunk is looked up once. The entry names the read's text, not the read: whether two records share a read is decided by `readOf`.
+
+### `packages/common/src/built-arena.ts::Arena::readOf`
+
+The address of the own side record of the read that left a record, read from the record's side record (`read`, `decodeSideRead`). Every record one read leaves names the same one and no other read's record names it, so it is the read's identity: `errorsOf` finds a node's errors by it, a read's list of replaced ranges is read from it (`readSide`, `readUnitSides`, `writeSide`), and an entry of a side is placed as its parse placed it only when its record's read is the side's (`readSide`). `sourceOf` reads the read's source entry through it. A builder's record names none and is refused. A caller that already holds the record's chunk passes it as `words`.
 
 ### `packages/common/src/built-arena.ts::Arena::readSide`
 
-One side of the node a key names, as wire entries, read from the arena's views with no native call: what `TreeHandle.triviaSide` answers for the key, whichever of a read or a builder wrote the record. The record decides which. For a node a read left: where the read's list of replaced ranges holds an entry for the node and side, its row is the side, as written; otherwise the side is what the record holds, as the parse placed it. A record that same read left for a node that still renders as its source (no entry of the list replaces its inner side) is named by that node, `{ $node, $span, $type }`, or for an `ERROR` by its kind and source text; any other entry keeps its written form. For a built record: what it holds, with entries in their written form, and `undefined` when it holds neither gap kinds nor a row. What a record holds is the gap kinds its header keeps for a side of its own, then the row its side record of rows holds. A site has no inner side.
+One side of the node a key names, as wire entries, read from the arena's views with no native call: what `TreeHandle.triviaSide` answers for the key, whichever of a read or a builder wrote the record. The record decides which. For a node a read left: where the read's list of replaced ranges holds an entry for the node and side, its row is the side, as written; otherwise the side is what the record holds, as the parse placed it. A record that same read left (`readOf`) for a node that still renders as its source (no entry of the list replaces its inner side) is named by that node, `{ $node, $span, $type }`, or for an `ERROR` by its kind and source text; any other entry keeps its written form. For a built record: what it holds, with entries in their written form, and `undefined` when it holds neither gap kinds nor a row. What a record holds is the gap kinds its header keeps for a side of its own, then the row its side record of rows holds. A site has no inner side.
 
 ### `packages/common/src/built-arena.ts::Arena::readUnitSides`
 
@@ -1319,7 +1335,7 @@ One entry of a read's list of replaced ranges, as `Arena.readSide` decodes it fr
 
 ### `packages/common/src/built-arena.ts::byteWord`
 
-The little-endian `u32` at a byte offset of a string chunk's view: a source entry's length and the address of its read's side record, which native writes as words into a bytes chunk.
+The little-endian `u32` at a byte offset of a string chunk's view: a source entry's length, which native writes as a word into a bytes chunk.
 
 ### `packages/common/src/built-arena.ts::Arena::writeSide`
 
@@ -1359,9 +1375,17 @@ The one check that a node belongs to the engine at hand: `value` is refused when
 
 Two callers share it, so a tree never mixes arena engines whichever way it was built: the record writer (`cellOf`), for a child a builder in an engine's scope writes into a built record, and the crossing to native (`toNodeData`), for a child of a node a factory outside any engine built, which no admission saw. A whole node another live engine read or built still renders through `render`, which names its owning engine; only a child is refused.
 
+### `packages/common/src/built-arena.ts::storeCount`
+
+Writes a count into its word of a fresh record, at the builder's literal offset. The value has already passed `countStorage`; the write keeps it unsigned.
+
+### `packages/common/src/built-arena.ts::patchCount`
+
+Writes a count into its word of a built record that an edit is patching. A count is no cell, so nothing is released or carried: the word is overwritten, as `patchFlag` overwrites a bit.
+
 ### `packages/common/src/built-arena.ts::SourceText`
 
-One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or decodes the entry's bytes once for a source read with no string, and builds the source's `ByteIndexTable` when it is not ASCII. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: every side record naming the source holds a count of it, so the source's chunk is freed only after every record naming it is released, which a leaf's release check refuses first, and a read past it finds the source's bytes gone (`#wholeText`).
+One read source's text as JavaScript reads it, one per source entry, kept by the arena by that entry. A parse records the caller's own string (`raw`) and nothing else. The first text read takes the string's well-formed form, which is what the source's UTF-8 holds, or decodes the entry's bytes once for a source read with no string, and builds the source's `ByteIndexTable` when it is not ASCII. A leaf keeps its source's record after its first read, so a reread does no arena lookup. When the arena frees the chunk holding the entry, it drops the record's strings and table, so a leaf a caller still holds pins nothing. Its text refuses: the read's own side record holds a count of it and every record the read left holds a count of that side record, so the source's chunk is freed only after every record of the read is released, which a leaf's release check refuses first, and a read past it finds the source's bytes gone (`#wholeText`).
 
 ### `packages/common/src/built-arena.ts::Arena::liveWords`
 
@@ -1421,7 +1445,7 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), and its boolean, kind id and text slots (`requireScalar`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 
@@ -1519,6 +1543,14 @@ Wraps a shared builder that also carries members, so the result keeps the builde
 
 Wraps a builder with its empty form, typed `EmptyForm<Empty, F>`.
 
+### `packages/common/src/runtime.ts::countStorage`
+
+Stores a count slot's input as the whole number its record word holds. Absent (`undefined` or `null`) is 0. Anything that isn't a whole number from `least` to 2³²−1 is refused with an error naming the slot. `least` is 1 for a keyword the grammar repeats at least once (`repeat1`), else 0. Builders, a record's `$set` and an object node's `$with` all store through it, because the slot's type, `number`, admits values the word can't hold.
+
+### `packages/common/src/runtime.ts::rejectOutsideNarrowing`
+
+Refuses a value of `kind` whose `slot` holds a node outside `admitted`, throwing `<where> takes <expected>, not one whose <slot> is a node of kind <id>`. A value of another kind passes, and an array is checked item by item. The slot is read through its accessor, so a built node of either storage and a read node check alike. A builder holding a folded copy's source calls it for each slot the copy narrows, in every structure-verification mode, because the builder's parameter type admits every node of the source kind.
+
 ### `packages/common/src/portable/build.ts::PortableBuildContext`
 
 What the portable builder needs: the language, the build table, the builders, the kind-name lookup, and the reads-as test.
@@ -1545,7 +1577,15 @@ Whether a node is read as the given path.
 
 ### `packages/common/src/portable/build.ts::portableBuilder`
 
-Returns the portable builder for a structure, built from the build context. Given an empty list for a slot whose every route in the picked arm is `nonEmpty`, where the arm has no `owners`, it refuses it as `<path>: <slot> requires at least one element`; in an arm with owners an empty list is left out, and the owner that builds without it builds. An empty list leaves out the first container on its route that may be left out, unless a step before it names an `empty` form, which it builds at that step instead, except on an `emptyContainer` route, where it builds that container empty and only an absent slot leaves it out. Where `readsEmptyWhenAbsent` holds, an absent slot builds as `[]`, in the arm pick and the slot's placement alike.
+Returns the portable builder for a structure, built from the build context. Given an empty list for a slot whose every route in the picked arm is `nonEmpty`, where the arm has no `owners`, it refuses it as `<path>: <slot> requires at least one element`; in an arm with owners an empty list is left out, and the owner that builds without it builds. An empty list leaves out the first container on its route that may be left out, unless a step before it names an `empty` form, which it builds at that step instead, except on an `emptyContainer` route, where it builds that container empty and only an absent slot leaves it out. Where `readsEmptyWhenAbsent` holds, an absent slot builds as `[]`, in the arm pick and the slot's placement alike. A number given to a slot with a count seat is placed as it is, the count its builder stores, not taken as a scalar node. Admitting a bare number and placing it ask the same predicate (`seatTakes`). A merge mount builds its holder's kind from the slots routed through it, so it refuses a value set at the key it seats that kind at beside them, in either order: with the value held first, a route through the mount has no route beside the other slots; with the mount merged first, setting the key is refused. A structure whose slots hold the values an arm's `spelled` tests name is picked only among those arms. Where none of them sits (at the root, or in a seat that holds none of them), it is refused as `<path>'s <slot> "<value>" builds only in its holder's <slots> slot`, rather than built by another arm. `<slots>` names the slots whose seats hold one of those arms.
+
+### `packages/common/src/portable/build.ts::seatTakes`
+
+Whether `seat` takes `item` as it is: a number on a count seat. The interpreter passes a bare number through to a slot only where some seat takes it, and places it on the first such seat.
+
+### `packages/common/src/portable/build.ts::noFormBuildsError`
+
+The refusal of a structure that no form of a path builds, in the one wording both builds raise: `portable build: no <language> form of <path> builds this structure (<what it states>)`, then `; it needs <slots>`. What it states is its `$value`, its slot keys (`no slots` when it states neither) and its `$flags`. A text, which a generated build's text path takes at its root, states it as the value. The needed slots come from the presence tests passed in: for each test whose absent slots the structure leaves out, the required slots it leaves out too, so rust's construction pattern given neither list needs `fields, or arguments`. The interpreter passes the presence tests of the arms whose other tests the structure passes. The generated root raise passes every arm's, each arm with other tests only when they hold. Both leave out the slots that read empty when absent (`readsEmptyWhenAbsent`).
 
 ### `packages/common/src/portable/classify.ts::RowsReader::flagHolds`
 
@@ -1591,6 +1631,14 @@ Creates the portable runtime for a language.
 
 The text of a portable value, or undefined when the value has none.
 
+### `packages/common/src/portable/classify.ts::FlagHolder`
+
+A holder a set flag's plan steps into, as `flagHolders` reports it. `slot` is the accessor of the node's slot that holds it, `holder` is the held node, and `unclaimed` lists each of the holder's slots with the items in it whose text no set flag's `eq` test claims. For a Java class read with `abstract` set, the holder is the class's `modifiers` node, and its unclaimed items keep `public` beside the claimed `abstract`.
+
+### `packages/common/src/portable/classify.ts::RowsReader::flagHolders`
+
+The holders a node's set flags step into, each with the items no set flag's text claims (`FlagHolder`). A kind's flags whose plan is a `child` step are found once per kind and kept; a kind with none, or whose set flags take none of them, gets the shared empty list without its node being read. Every node held in a slot those steps enter is a holder, and one of its items is claimed when a set flag stepping into that slot tests `eq` on that item's text at the holder's slot: Java's `abstract` claims the `abstract` modifier and leaves `public`. The portable reader checks the unclaimed items before it reads the node apart (`portableReader`).
+
 ### `packages/common/src/portable/facts.ts::portableRowHasFacts`
 
 Whether a read lands at or under a path's row: at or under the path itself (`portablePathHasFacts`), or at or under one of the row's `targets`, what the aliases the language holds at or beneath the path reach. `readsAs` asks it of a row its kinds do not decide, and `emitPortableSurface` asks it when stamping `exact`, so the guard and the stamp read an alias one way.
@@ -1599,9 +1647,21 @@ Whether a read lands at or under a path's row: at or under the path itself (`por
 
 The flags a read can state on an arm's structure: those the arm builds (`builtFlags`), minus any whose step `carriesNode`. A node where one of those holds is kept whole, because its source text is part of its value. The read and the exact read types both take the set from here, so a kept node is always admitted at its seat.
 
+### `packages/common/src/portable/facts.ts::literalValueIs`
+
+Whether a structure's `$value` is the value a literal arm declares (`PortableBuildArm.literal.value`): the same boolean or number, or a bigint equal to an integer literal, since an integer read can give a bigint. Both readers pick a literal arm with it: the interpreter's pick test and the generated build's.
+
 ### `packages/common/src/portable/facts.ts::builtSteps`
 
 The steps of a route or a preset that a build fills: every step but a `flatten` one. A flattened step's kind has no builder, so its holder takes the next step's key in its own input. The interpreter's frames descend through these steps, and the build table's route-conflict check compares them. The generated build's emitter keeps the same one-line filter for a preset's steps, since the pinned emitter imports nothing from `@sittir/common`; the generated-build parity test holds the two equal.
+
+### `packages/common/src/portable/facts.ts::spelledValueOf`
+
+The value a read states for a member an arm's `spelled` test names: the test's word, or a one-item list of it when the test is stamped `list` because its path declares the member a list. Typescript's `default:` reads `labels: ['default']`, and java's `A.super` reads `property: 'super'`. The portable reader writes it, and `spelledValueIs` is the test both builds run against it.
+
+### `packages/common/src/portable/facts.ts::spelledValueIs`
+
+Whether a structure states a member as an arm's `spelled` test spells it: the word itself, or, for a test stamped `list`, a list holding that word and nothing else. Both builds pick a spelled arm with it, the interpreter's pick test and the generated build's, so `labels: ['default']` builds typescript's `default:` while `'default'`, `[]` and `['default', 'default']` take no spelled arm.
 
 ### `packages/common/src/portable/read.ts::PortableCarry`
 
@@ -1645,7 +1705,7 @@ The text of a value, or undefined.
 
 ### `packages/common/src/portable/read.ts::portableReader`
 
-Returns the portable reader that turns a node into a structure, given the read context. A list slot of a reading arm that holds nothing reads `[]`, except on an `emptyContainer` route, where it reads `[]` only when its container is present and is left absent when the container is.
+Returns the portable reader that turns a node into a structure, given the read context. A route with `reads` keeps a walked item whose own kind it lists or whose seated value's kind it lists, so python's `Point(1, x=2)` reads `1` as an argument and `x=2` as a field from the one list of case patterns. A list slot of a reading arm that holds nothing reads `[]`, except a slot some route of the arms stamps `emptyContainer`, which keeps an empty container apart from a missing one: it reads `[]` only through a stamped route whose container is present, and is left absent otherwise. `if (a) {}` reads no `alternative`, and `if (a) {} else {}` reads `alternative: []`. A member a reading arm's `spelled` test names reads as that test's text, a one-item list of it where the member is a list (`spelledValueOf`). Where a set flag's plan steps into a holder (`flagHolders`), each holder item no set flag's text claims must be read by a chosen route or matched by a preset of the reading arms or the set flags. An item with meaningful text that neither reads makes the read unread at the holder's slot, so the node is kept whole: `public abstract class A {}` is kept rather than read as `abstract` without `public`, while `abstract class A {}` still reads `$flags: ['abstract']`.
 
 ### `packages/common/src/portable/read.ts::Hop`
 
@@ -1725,9 +1785,21 @@ The native read of a node's slot by accessor, when the node's tree registered on
 
 A node's slot by accessor: the native read when the tree registered one, else the node's own member (an accessor function or a stored value).
 
+### `packages/common/src/record-view.ts::recordCount`
+
+How many times a count slot's keyword occurs: the word at the generated offset of the record, read after checking the word slice, as `recordFlag` reads a presence bit.
+
 ### `packages/common/src/engine-scope.ts::treeNativeSlots`
 
 The native slot reads a tree registered, by kind id and accessor.
+
+### `packages/common/src/engine-scope.ts::admitEngines`
+
+The engine check of one slot's value. A child of another language's engine, or of an engine of the same language that stores its nodes the other way, is refused (`admitChild`). A list's items are each checked. `kind` names the node being written: a kind name from a builder (`admitChildren`), or a kind id from a parsed node's edit (`admitSlot`) or a copy written into the arena (`utils.ts::setSlot`). The refusal message shows the id as its name (`kindLabel`). Under no engine it checks nothing. It is the whole check on an arena copy, because that copy is taken only when the build-input check is off (`utils.ts::patchesByCopy`).
+
+### `packages/common/src/engine-scope.ts::kindLabel`
+
+The kind a refusal message names: a name as given, or an id resolved through the engine's kind names (its digits when the engine has no name for it).
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
@@ -1837,6 +1909,22 @@ The run-time half of a fold position: a node of the fold placed at a slot that h
 
 Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds.
 
+### `packages/common/src/verify-structure.ts::checkArms`
+
+A structure row's `arms` checked against one node's stored values: every slot the node fills (`fillsSlot`) is held by one arm, and that arm's needed slots are among them. Otherwise it throws, naming the kind, the slots filled (or, when none is, every slot the arms hold) and each arm's held and needed slots. It is the runtime side of the `ArmRows` build types: a build that fills two arms of a choice, or no arm of a choice whose every arm needs a slot, is refused as a missing required slot is. `checkRow` runs it last.
+
+### `packages/common/src/verify-structure.ts::fillsSlot`
+
+Whether a stored value fills its slot, for `checkArms`: any value but undefined, null, `false`, a count of 0 and an empty list. A builder stores an absent list as `[]`, and a flag that is off and a count of 0 hold no token, so none of them puts the node in an arm.
+
+### `packages/common/src/arms.ts::armsDiffer`
+
+Whether a choice's arms differ: some arm holds or needs a different set of keys than the first. It reads the arms as `[holds, needs]` pairs, as `armsRequireSlot` does, so the compiler's `stampArms` asks it over each arm's slot names and required names, to decide whether to stamp the choice, and codegen's `exclusiveArmsOf` asks it over each arm's keys other than flags and its needed keys, to decide whether a config can tell the arms apart. One rule then decides both.
+
+### `packages/common/src/arms.ts::armsRequireSlot`
+
+Whether a choice's arms require a slot: no node an arm admits with the slot filled is admitted by any arm once the slot is cleared. That holds unless some arm A holding the slot and some arm B, the same arm or another, have A's needs other than the slot within B's holds and B's needs within A's holds other than the slot; then A's node filled with both needs, cleared of the slot, is B's. A slot no arm holds is not required. It reads the arms as `[holds, needs]` pairs of any key, so codegen's `armRequiredSlot` asks it over the config keys `exclusiveArmsOf` reads, when it types a setter that takes no empty value, and a caller holding a structure row asks it over the row's `arms`. One rule then decides both.
+
 ### `packages/common/src/equals.ts::nodeEquals`
 
 Every node literal names it as `$equals`, the one test of whether two views are one node: each route makes a new view, and only a holder's cache keeps one. It compares what each view already carries, and reads nothing: the tree (the token every read object holds, `treeTokenOf`, which for arena storage is the engine's arena token; else a built arena node's `$tree`), the kind, and the chunk words view an arena view carries (`$words`: a record view's own chunk, a leaf's holder's; absent off an arena) first, then the address: a record view's `$at`; a placed arena leaf's site (`$site`, `sameLeafSite`; a leaf builder's literal has no address); a read node's coordinate (`$node`, with `$site` for a node a cell names, or the tree handle for an object read). An alias envelope and its content differ by kind, so they are never equal. A node with no tree (an object built node) or no address (a `$with` draft, which drops its coordinate) equals only itself, and no node equals a value of another engine, or a value that is not a node (one whose `$equals` is not this function), an object carrying a node's address fields included. Because nothing is read, it answers for a released node as it did before the release. A chunk number comes back once its chunk is freed, and a freed chunk's words view is never a later chunk's, so a view kept past the free never equals the node a later chunk holds at its address.
@@ -1904,3 +1992,19 @@ A `$with` object as a shared setter function receives it: the node it belongs to
 ### `packages/common/src/handle.ts::callSetter`
 
 Runs one setter of a `$with` object: its receiving node (`receiverOf`, which refuses a setter called off its object), the setter's name and its arguments, passed to the node's dispatcher (`[WITH]`).
+
+### `packages/common/src/record-cell.ts::TextRefFormat`
+
+A TextRef head's split and its two reserved length values, as `cellFormatOf` reads them from the addon's `TEXT_REF_LENGTH_BITS`, `TEXT_REF_WHOLE` and `TEXT_REF_EXTENDED` (napi consts over `arena::text_ref`): the head is `kind | length`, the length field `lengthBits` wide; a whole string's length field is `whole`, and an extended slice's is `extended`.
+
+### `packages/common/src/text-ref.ts::TextRefFields`
+
+A TextRef as JavaScript reads it: its kind, its pool entry's address, the offset of its first byte in the entry (0 for a whole string), and its length, `undefined` for a whole string, whose length is the entry's.
+
+### `packages/common/src/text-ref.ts::textRefWords`
+
+The words a TextRef takes, from its head: 2 for a whole string, 4 for an extended slice, 3 for any other slice.
+
+### `packages/common/src/text-ref.ts::decodeTextRef`
+
+The TextRef at word `at` of `words`, by the head split and reserved lengths the addon exports (`TextRefFormat`). It reads what the Rust codec (`arena::text_ref::TextRef::write`) writes; the two read the same shared fixture, `text-ref-forms.json`.

@@ -257,7 +257,7 @@ After the namespaces come `vocabularyAliases`, each alias's path, target and own
 
 ### `packages/codegen/src/bindings/vocabulary-paths.ts::writeVocabularyPaths`
 
-Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE`, leaving the file untouched when it already holds that text. The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
+Reads the vocabulary and writes `emitVocabularyPaths`'s output to `VOCABULARY_PATHS_FILE`, leaving the file untouched when it already holds that text. Output holding a character past ASCII is refused (`assertAsciiSource`). The path list belongs to no grammar, so it has one writer, `regenerateGrammars`, which calls this once per run before any grammar generates; the per-grammar generations run in parallel and would otherwise race on the file.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::Declared`
 
@@ -540,7 +540,7 @@ Leads: `deriveLeads` derives them from the same facts against the same grammar, 
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::sameShapeAs`
 
-The kinds one path names that the grammar bindings may merge under the path's name: the path's first kind and every further kind that supplies the same member names and has the same terminal/nonterminal class in the canonical predicted symbol catalog, where neither is read as a kind (a flag's kind). A terminal and a nonterminal cannot share a parser display union even when neither supplies portable members (Python's `escape_interpolation` and `escape_sequence`). A kind's members are its routed members (`GrammarBindingsInput.routedMembers`): its captures, renamed, and every other non-layout slot by its property name, so a slot no claim captures still tells two kinds apart (python's `assignment_typed` carries a `type` that `assignment_eq` lacks). A form restricted to a context is a legitimate merge: python's `lambda_within_for_in_clause` supplies `lambda`'s `parameters` and `body`, and differs only in what its body admits. It is the other face of injectivity: two kinds share a vocabulary leaf only where a holder's flag or a member's absence tells them apart, and a kind told apart that way keeps its own grammar kind so the reader and the builder can tell it. Containment is no distinction: a container member admitting both kinds does not keep them apart.
+The kinds one path names that the grammar bindings may merge under the path's name: the path's first kind and every further kind that supplies the same member names and has the same terminal/nonterminal class in the canonical predicted symbol catalog, where neither is read as a kind (a flag's kind). A terminal and a nonterminal cannot share a parser display union even when neither supplies portable members (Python's `escape_interpolation` and `escape_sequence`). A kind's members are its routed members (`GrammarBindingsInput.routedMembers`): its captures, renamed, and every other non-layout slot by its property name, so a slot no claim captures still tells two kinds apart (python's `assignment_typed` carries a `type` that `assignment_eq` lacks). A slot a kind's claims drop is still a slot the kind holds and counts by its property name: java's `method_invocation_arm` drops its `type_arguments`, which its call reads, and stays apart from `field_access`, which holds none. A member the form spells as one word (a `spelled` kind route that is no flag) supplies that word, not an open slot, so it counts with its kind: java's `qualified_super` spells `property` as `super` and stays apart from `field_access`, whose `property` is a slot, though both supply `object` and `property`. A form restricted to a context is a legitimate merge: python's `lambda_within_for_in_clause` supplies `lambda`'s `parameters` and `body`, and differs only in what its body admits. It is the other face of injectivity: two kinds share a vocabulary leaf only where a holder's flag or a member's absence tells them apart, and a kind told apart that way keeps its own grammar kind so the reader and the builder can tell it. Containment is no distinction: a container member admitting both kinds does not keep them apart.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::grammarBindingsPatches`
 
@@ -630,7 +630,7 @@ The kind renames as an object literal, each kind to its vocabulary name; `{}` wh
 
 ### `packages/codegen/src/util/string-literal.ts::stringLiteral`
 
-A string as a quoted TypeScript literal, for the generated layer.
+A string as a quoted TypeScript literal, for the generated layer, written by `asciiJson`: a character past ASCII becomes a `\u` escape.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::module`
 
@@ -917,7 +917,7 @@ A `#match?` predicate as a template, when its regex is anchored at both ends and
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::claimFact`
 
-The `ClaimFact` for a claim capture on a visit: its kind (a grouping's first child's), field, the pattern's predicates placed for this claim (`captureSite`), whether it is at the top, the kinds enclosing it (nearest first), its field literals (the literal a field pins, outside a grouping) and its unfielded uncaptured tokens. An alternative's tokens are not pins. A claimed node with tests below it carries its `match` when `matchOf` reads one that restricts it.
+The `ClaimFact` for a claim capture on a visit: its kind (a grouping's first child's), field, the pattern's predicates placed for this claim (`captureSite`), whether it is at the top, the kinds enclosing it (nearest first) and what its node tests (`testsOf`). A claimed node with tests below it carries its `match` when `matchOf` reads one that restricts it.
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::slotFact`
 
@@ -927,9 +927,9 @@ The `SlotFact` for a member capture on a visit. The capture belongs to its home:
 
 The node a member capture belongs to: walking up from the capture's parent, the first node that carries a claim, or the pattern's top when no node below it does. A capture below a placed claim (`(impl_item_body (declaration_list (function_item … @scope) @declaration.member.method))`) is a member of the claimed `function_item`, not of the `impl_item_body` the pattern starts at.
 
-### `packages/codegen/src/bindings/pinned-reader.ts::refuseAnchoredPlacement`
+### `packages/codegen/src/bindings/pinned-reader.ts::refuseConstrainedPlacement`
 
-Refuses a claim whose own node or an enclosing node is anchored, at an edge or to a sibling. A claim's placement is read upward, as the kinds enclosing it, and no fact states an enclosing node's position; an anchor constrains only a step below the claimed node.
+Refuses a claim whose own node or an enclosing node is anchored, at an edge or to a sibling, and a placed claim (one below its pattern's top) whose enclosing node tests anything besides the path to it, naming that test (`placementTest`). A claim's placement is read upward, as the kinds enclosing it, and no fact states an enclosing node's position or tests: the lowering keeps only the path, as a placement split at the enclosing kind. An anchor therefore constrains only a step below the claimed node. A test on an enclosing node would be dropped and the claim would hold wherever its path does: `(instanceof_expression final: (_) (instanceof_expression_arm) @declaration.variable.constant)` would read every arm as constant. The path to a capture a pattern predicate tests (`carried`, every node from such a capture up) stays, since the predicate's site keeps it and the claim is read through that predicate. The site keeps only that path, so a test on a carried node off the claim's own chain is refused the same way: `(holder (decorator !value (identifier) @_d) (item) @…)` names `!value at decorator` (`refusePlacementTest` names each).
 
 ### `packages/codegen/src/bindings/pinned-reader.ts::containerFact`
 
@@ -1117,7 +1117,7 @@ A literal a claim fixes in a slot: a field literal, or a token the claim names t
 
 ### `packages/codegen/src/bindings/routes.ts::SlotRoute`
 
-Where a member of a claimed kind reads from: a `slot` of the kind; the `presence` of a token in a slot reached through the `via` kinds; the presence of a `kind` in the slot another member of the kind names (a flag, its `path` that slot's); the claimed node itself (`self`, its `path` empty); or a `nested` slot of a `parent` reached through the `via` kinds, found by its selector. A slot one of whose arms a deep member routes through keeps its other arms: its `slot` lists only those, and `except` the arms the deep members take; a slot every arm of which they take is left out. Where the arm a route of the same slot takes sits under a supertype, only the supertypes that hold it open: typescript's loop body keeps `declaration` and the statement supertype's other subtypes whole, and only `statement_block` leaves. `via` lists the kinds between the owner and the member nearest first, as the facts give them (the convention a claim's `within` follows). `path` is the build inverse: the slots, owner by owner, from the claimed kind to the member's slot. It is `undefined` when a step holds many nodes or a kind on the way has no slot for the next, since a single member cannot be built back through it, and for a flag the kind's own form spells; `slotsOf` refuses a `nested` route without one. `flag` marks a member that is a vocabulary flag (`SlotFact.flag`, or for an uncaptured slot its name in `BindingFacts.flagsByPath` at a path the kind is read under), so a consumer tells a flag from data without the vocabulary. `spelled` marks a flag the kind's own form spells, so it holds on every node of the kind: a presence member whose token no slot of its owner holds, or a capture on a variant form whose selector no slot of that form holds (`spelledFlagRouteOf`). It is stamped where the route is made, never inferred from a missing `path`. A `nested` route's `kinds` lists the kinds it captures where the captures of one slot at one path were joined (`oneRoutePerPath`); `capturedKinds` reads a nested route's kinds whether joined or not. `readOnly` marks a route the read takes and no build does: a form of a list slot that holds one node (`oneBuildPerSlot`). A `slot` route's `kinds` lists the kinds its captures name where it holds one node beside a form holding the list: it reads and seats only those, and builds the slot's only item when that item is one of them (`oneBuildPerSlot`).
+Where a member of a claimed kind reads from: a `slot` of the kind; the `presence` of a token in a slot reached through the `via` kinds; the presence of a `kind` in the slot another member of the kind names (a flag, its `path` that slot's); the claimed node itself (`self`, its `path` empty); or a `nested` slot of a `parent` reached through the `via` kinds, found by its selector. A slot one of whose arms a deep member routes through keeps its other arms: its `slot` lists only those, and `except` the arms the deep members take; a slot every arm of which they take is left out. Where the arm a route of the same slot takes sits under a supertype, only the supertypes that hold it open: typescript's loop body keeps `declaration` and the statement supertype's other subtypes whole, and only `statement_block` leaves. `via` lists the kinds between the owner and the member nearest first, as the facts give them (the convention a claim's `within` follows). `path` is the build inverse: the slots, owner by owner, from the claimed kind to the member's slot. It is `undefined` when a step holds many nodes or a kind on the way has no slot for the next, since a single member cannot be built back through it, and for a flag the kind's own form spells; `slotsOf` refuses a `nested` route without one. `flag` marks a member that is a vocabulary flag (`SlotFact.flag`, or for an uncaptured slot its name in `BindingFacts.flagsByPath` at a path the kind is read under), so a consumer tells a flag from data without the vocabulary. `spelled` marks a flag the kind's own form spells, so it holds on every node of the kind: a presence member whose token no slot of its owner holds, or a capture on a variant form whose selector no slot of that form holds (`spelledFlagRouteOf`). On a `kind` route that is no flag it marks a member the form spells as one word: a capture on a field the form spells (`spelledFieldOf`), where the entry's path declares the member, whose value is that kind's text (`spelledMemberText`), with no `path`. It is stamped where the route is made, never inferred from a missing `path`. A `nested` route's `kinds` lists the kinds it captures where the captures of one slot at one path were joined (`oneRoutePerPath`); `capturedKinds` reads a nested route's kinds whether joined or not. `readOnly` marks a route the read takes and no build does: a form of a list slot that holds one node (`oneBuildPerSlot`). A `slot` route's `kinds` lists the kinds its captures name where it holds one node beside a form holding the list: it reads and seats only those, and builds the slot's only item when that item is one of them (`oneBuildPerSlot`).
 
 ### `packages/codegen/src/bindings/routes.ts::ContainerUnwrap`
 
@@ -1177,7 +1177,7 @@ A member fact reached through a child: a `presence` or a `nested` member.
 
 ### `packages/codegen/src/bindings/routes.ts::slotsOf`
 
-A read entry's member routes on its kind, as the entry's `Guaranteed` admits them: one `slot` route per slot of the model node, then its flags (`flagRouteOf`), then the member facts the bindings state for it (`kind`, `presence`, `nested`). A slot routes no member when only flag captures hold it, when it is a layout slot, when a claim drops it (`SlotNames` gives it `null`), when the read already tells its value (`toldByRead`, over the values the kind's read entries test on it: their pins, and their child tests on a node directly below: a text test's text, or the text of each fixed-text kind a kinds test names), when the entry's own tests fix its whole node and no capture names it (`Guaranteed::told`: python's getter tests a lone `self`, so it has no `parameters`), or when it holds only text on a kind read as an identifier (`facts.ts::isIdentifierPath`, `holdsOnlyText`: an identifier's text is its own value, while a compound identifier's node slots stay members); a slot is also told when the kind's read entries test, one step below it, every kind the node in it can hold (`toldBelow`: rust's visibility levels test `(visibility_modifier (visibility_modifier_pub))` and `(visibility_modifier (crate))`, so the `visibility_modifier` slot is no member), unless a capture the entry inherits names the slot, since a kind leaves its node's content open (`pub(in path)` carries a path), and never over content no claim captures (`toldByRead`); the entry routes the `presence`, `nested` and `kind` members captured by member-only patterns and by the claims it inherits (`inheritedClaims`), never a sibling's or a descendant's; the kinds a deep route reaches through, on every entry (the kind's shape: any claim's `presence` or `nested` route, where the entry guarantees the path), are taken out of their slot, which keeps every other kind it holds and the read then tells as optional, and a slot left with no kind routes nothing; a route of the same slot through a concrete kind the slot holds by a supertype takes that kind out too, and the slot then lists the concrete kinds left, so the forms of one grammar slot read apart (typescript's `for (;;) x();` against `for (;;) { x(); }`), while a route of another slot through such a kind leaves it in (python's docstring, read inside a `def`'s block); a slot holding several kinds whose member captures all name kinds keeps only the captured kinds (`keptKinds`), so its member reads only the arms of those kinds and answers absent on the others; and a slot a member counts through (a step to its only node) is routed only where the entry guarantees it holds more than one (`guaranteedBy`). A flag capture whose selector no form of its owner holds (a field the model does not have) is refused, naming the kind, the flag and the selector. A capture that names a slot routing no member for one of these reasons (layout, only text on an identifier, counted through, the path of a deeper member, told by the read) is refused, naming the capture, the kind, the slot and the reason: a capture reaches a member, a flag or `@dropped`, never nothing. So is a `nested` capture the entry routes whose route has no `path` (it enters one of the many nodes a grammar slot holds with no anchor, or names a node no grammar slot on its way holds), naming the capture and the kind: neither build could place it, and the read would drop it while its slot gives up the kinds the route passes through. It is refused only where the model holds every kind the route names: the model the inventory reads is compiled without the bindings, so it lacks the copies they name (rust's `extension_declaration_body`), and the bound model judges those routes. A capture only a predicate tests is named with a leading `_`, which makes it no slot (`pinned-reader.ts::patternFacts`). A leaf alias envelope (`isLeafAlias`) takes no slot routes. A list's item slot is its container content (`containerOf`), a step a path may take but no member, unless the list is a form of a supertype, whose items route as its sibling forms name them (`listFormItems`). Nested routes of one slot that land on one path join into one route (`oneRoutePerPath`) before the check that a slot has one route through a grammar slot, and the routes of a slot through different forms of one grammar slot are then marked for the build (`oneBuildPerSlot`).
+A read entry's member routes on its kind, as the entry's `Guaranteed` admits them: one `slot` route per slot of the model node, then its flags (`flagRouteOf`), then the member facts the bindings state for it (`kind`, `presence`, `nested`). A slot routes no member when only flag captures hold it, when it is a layout slot, when a claim drops it (`SlotNames` gives it `null`), when the read already tells its value (`toldByRead`, over the values the kind's read entries test on it: their pins, and their child tests on a node directly below: a text test's text, or the text of each fixed-text kind a kinds test names), when the entry's own tests fix its whole node and no capture names it (`Guaranteed::told`: python's getter tests a lone `self`, so it has no `parameters`), or when it holds only text on a kind read as an identifier (`facts.ts::isIdentifierPath`, `holdsOnlyText`: an identifier's text is its own value, while a compound identifier's node slots stay members); a slot is also told when the kind's read entries test, one step below it, every kind the node in it can hold (`toldBelow`: rust's visibility levels test `(visibility_modifier (visibility_modifier_pub))` and `(visibility_modifier (crate))`, so the `visibility_modifier` slot is no member), unless a capture the entry inherits names the slot, since a kind leaves its node's content open (`pub(in path)` carries a path), and never over content no claim captures (`toldByRead`); the entry routes the `presence`, `nested` and `kind` members captured by member-only patterns and by the claims it inherits (`inheritedClaims`), never a sibling's or a descendant's; the kinds a deep route reaches through, on every entry (the kind's shape: any claim's `presence` or `nested` route, where the entry guarantees the path), are taken out of their slot, which keeps every other kind it holds and the read then tells as optional, and a slot left with no kind routes nothing; a kind a data capture on the slot names stays in it, so the slot reads that node whole and the deep route reads through the same node (java's call reads its `method_invocation_arm` as `function` and the arm's type arguments as the call's `typeArguments`), while a kind a claim drops always goes; a route of the same slot through a concrete kind the slot holds by a supertype takes that kind out too, and the slot then lists the concrete kinds left, so the forms of one grammar slot read apart (typescript's `for (;;) x();` against `for (;;) { x(); }`), while a route of another slot through such a kind leaves it in (python's docstring, read inside a `def`'s block); a slot holding several kinds whose member captures all name kinds keeps only the captured kinds (`keptKinds`), so its member reads only the arms of those kinds and answers absent on the others; and a slot a member counts through (a step to its only node) is routed only where the entry guarantees it holds more than one (`guaranteedBy`). A flag capture whose selector no form of its owner holds (a field the model does not have) is refused, naming the kind, the flag and the selector. A capture that names a slot routing no member for one of these reasons (layout, only text on an identifier, counted through, the path of a deeper member, told by the read) is refused, naming the capture, the kind, the slot and the reason: a capture reaches a member, a flag or `@dropped`, never nothing. So is a `nested` capture the entry routes whose route has no `path` (it enters one of the many nodes a grammar slot holds with no anchor, or names a node no grammar slot on its way holds), naming the capture and the kind: neither build could place it, and the read would drop it while its slot gives up the kinds the route passes through. It is refused only where the model holds every kind the route names: the model the inventory reads is compiled without the bindings, so it lacks the copies they name (rust's `extension_declaration_body`), and the bound model judges those routes. A capture only a predicate tests is named with a leading `_`, which makes it no slot (`pinned-reader.ts::patternFacts`). A leaf alias envelope (`isLeafAlias`) takes no slot routes. A list's item slot is its container content (`containerOf`), a step a path may take but no member, unless the list is a form of a supertype, whose items route as its sibling forms name them (`listFormItems`). Nested routes of one slot that land on one path join into one route (`oneRoutePerPath`) before the check that a slot has one route through a grammar slot, and the routes of a slot through different forms of one grammar slot are then marked for the build (`oneBuildPerSlot`).
 
 ### `packages/codegen/src/bindings/routes.ts::spelledFlagRouteOf`
 
@@ -1221,7 +1221,7 @@ The kind and, when it is a supertype, every kind the model stamps as its owned v
 
 ### `packages/codegen/src/bindings/routes.ts::unenteredForms`
 
-Every form left with no read entry for a claim of its supertype, as a line naming the form, the supertype and the claim's path. `resolveRoutes` enters every supertype claim on every form, so in the routes it gives the list is empty; the inventory derivation reports any line (`Derivation.unenteredForms`) and fails the run, since such a form reads by no path when no claim of its own holds, and every other check passes it.
+Every form left with no read entry for a claim of its supertype, as a line naming the form, the supertype and the claim's path. It looks only at the forms a claim reaches (those `readsByKind` reads it on). `resolveRoutes` enters every supertype claim on each of them, so in the routes it gives the list is empty; the inventory derivation reports any line (`Derivation.unenteredForms`) and fails the run, since such a form reads by no path when no claim of its own holds, and every other check passes it.
 
 ### `packages/codegen/src/bindings/routes.ts::readKinds`
 
@@ -1245,7 +1245,7 @@ The part of a node-model record the bindings read: each node's kind, model type,
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`) and its property name as the record stamps it (`accessor`), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, and a compound's `templateLayout` as the record holds it.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`accessor`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, and a compound's `templateLayout` as the record holds it.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -1429,7 +1429,7 @@ A kind `bindings.scm` declares unclaimed (`@unclaimed`), with the pattern's `#se
 
 ### `packages/codegen/src/bindings/facts.ts::SlotFact`
 
-A member capture as read. `rename` names the slot its selector finds on the owner; it keeps the token it captures, when it captures one, and is routed as a fact instead when it is a flag (`routes.ts::flagRouteOf`). `flag`, set by `resolveFlags` on any named member, says the member's name is a flag of a path its owner's claims carry. `dropped` marks the slot its selector finds on the owner as no member, from a claim's `@dropped` capture. `presence` marks an unfielded token's presence on the owner, through the steps in `via` when it sits deeper. `kind` is the presence of a node's kind in the slot another member names (a flag). `nested` is a member of the top kind that sits below a child, reached through `via`, in `parent`'s slot the selector finds, repeated when `multiple`. Each `via` step is the selector of a node between, nearest first, so an anchored step keeps its anchor. `claims` lists the claims, by their position in the facts, that the member's owner node carries in its pattern; a member captured in a pattern whose owner carries no claim (a member-only pattern) has none and belongs to every read entry of its owner. A capture on a node anchored first carries `leadMatch`: the claim's line and either the match tree its pattern states below the node or the reason `match` cannot say it (`LeadMatchFact`).
+A member capture as read. `rename` names the slot its selector finds on the owner; it keeps the token it captures, when it captures one, and is routed as a fact instead when it is a flag (`routes.ts::flagRouteOf`). `flag`, set by `resolveFlags` on any named member, says the member's name is a flag of a path its owner's claims carry. `dropped` marks the slot its selector finds on the owner as no member, from a claim's `@dropped` capture. `presence` marks an unfielded token's presence on the owner, through the steps in `via` when it sits deeper. `kind` is the presence of a node's kind in the slot another member names (a flag). `nested` is a member of the top kind that sits below a child, reached through `via`, in `parent`'s slot the selector finds, repeated when `multiple`. Its `holds` lists the kinds its child tests name (`pinned-reader.ts::heldKinds`), and its `follows` the member capture written before it among the same node's children in its pattern (`pinned-reader.ts::followedCapture`). Each `via` step is the selector of a node between, nearest first, so an anchored step keeps its anchor. `claims` lists the claims, by their position in the facts, that the member's owner node carries in its pattern; a member captured in a pattern whose owner carries no claim (a member-only pattern) has none and belongs to every read entry of its owner. A capture on a node anchored first carries `leadMatch`: the claim's line and either the match tree its pattern states below the node or the reason `match` cannot say it (`LeadMatchFact`).
 
 ### `packages/codegen/src/bindings/facts.ts::NamedSlotFact`
 
@@ -1522,6 +1522,34 @@ Reads a node's pattern as a `match` tree: its kind, and the one restriction its 
 ### `packages/codegen/src/bindings/pinned-reader.ts::leafText`
 
 The text of a leaf the bindings reader meets, in either form a leaf takes: the method `$text()`, or the `$text` string of a pinned build that predates the method. The reader runs on the pinned build and loads no current source, so it cannot use `nodeText` and reads the two forms itself. A leaf with no text is refused rather than read as empty.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::testsOf`
+
+What a visit tests when it is the claimed node, as `claimFact` records it. That is the literal each field pins (none in a grouping), its negated fields, its unfielded uncaptured tokens and the `childFacts` below it (none in a grouping). An alternative's tokens are not pins. `placementTest` reads the same tests of a placed claim's enclosing nodes, so one reading says what a pattern node tests, whether it is claimed or encloses a claim.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::NodeTests`
+
+The tests part of a `ClaimFact` (`fieldLiterals`, `absent`, `tokens`, `children`), as `testsOf` reads them from one visit.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::placementTest`
+
+The first test a placed claim's enclosing node makes besides the path to the claim, as pattern text, or nothing. It checks a field literal first, then a token, then a negated field, then a child fact, preferring any child fact over a sibling order. A grouping's members count as child facts. The child that leads to the claim places it, so `childFacts` already leaves it out. A child fact whose subject is `carried`, on the way from the enclosing node to a capture that a pattern predicate tests, does not count: the predicate's site keeps it.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::selectorText`
+
+A slot selector as pattern text: its field, then what it selects, which is its kind in parentheses (`_` for a wildcard) unless the caller gives the text.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::childTestText`
+
+A `ChildFact` as the pattern text of its test, written at its subject's last step: a kind, or an alternation of kinds, a field's text, a token in the node holding it, a wildcard's presence, or the order of a node's children.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::heldKinds`
+
+The kinds a nested capture's child tests name: each child that captures nothing, is no group and spells no token, by its named kind, a wildcard left out. `(case_pattern (keyword_pattern)) @fields` holds `keyword_pattern`, so the capture reads only the items whose seat holds a keyword pattern; an alternation of children lists each of its kinds. Stamped as the nested fact's `holds`.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::followedCapture`
+
+The member capture written before a nested capture among the children of one node in one pattern, if any: the nearest earlier sibling that captures a slot, by its first capture name that is no vocabulary path, no `_` name and no `@element`. Stamped as the nested fact's `follows`. Siblings in one pattern state their order, which is the one order fact `routes.ts::inStatedOrder` builds two captures that fill one list by.
 
 ### `packages/codegen/src/bindings/leads.ts::LeadDerivation`
 
@@ -1736,6 +1764,22 @@ The source text an item spells.
 
 The reads the derivation stopped at, which a later pass does not extend.
 
+### `packages/codegen/src/bindings/derive.ts::vocabularyDisagreements`
+
+Where the bindings and the authored vocabulary disagree, one sorted line each: every line of `undeclaredClaims` and of `undeclaredSlots`. The vocabulary is authored, so a disagreement is fixed on whichever side is wrong: a feature adds the kind or member, or the binding drops it. The bindings inventory's `--check` prints these lines, and `vocabularyDiagnostics` raises the same two lists in `generate`.
+
+### `packages/codegen/src/bindings/derive.ts::undeclaredClaims`
+
+The claimed paths no vocabulary interface has as its `$kind`, one sorted line each. A grammar's claims are canonicalized before they reach the derivation, so a path spelled by a synonym is checked as the path it resolves to.
+
+### `packages/codegen/src/bindings/derive.ts::undeclaredSlots`
+
+The members the bindings route to a declared path whose interface (its own members and its parents') does not declare them, and the template holes it does not declare, one sorted line each. A refinement's pinned slot needs no declaration: the read tells it, so it is no member, and the bindings claim is the one source of the refinement's spelling. A path no interface declares is reported by `undeclaredClaims`, so its slots add no line here.
+
+### `packages/codegen/src/bindings/derive.ts::vocabularyDiagnostics`
+
+One `vocabulary-disagreement` record per disagreement between a grammar's bindings and the vocabulary composed for it. A line of `undeclaredClaims` is blocking and a line of `undeclaredSlots` is a warning. A layer cannot expect the code; a run can allow it by name.
+
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::absent`
 
 Whether the claim asserts the absence of its member.
@@ -1822,7 +1866,7 @@ Whether the read has already been decided.
 
 ### `packages/codegen/src/bindings/routes.ts::readsByKind`
 
-The reads grouped by kind.
+The reads grouped by kind. A claim reaches its claimed kind and those of the kind's forms (`formsOf`) that hold every child test the claim makes on them, as `heldStepsDown` walks it, or that are clones deciding the claim by their own kind (`decidedOn`, which marks the read `decided`; a decided read tests no children). So a copy that cannot hold a claim's child test reads by the claim's other paths, not by that one. When no parsed form is left, the claim reaches every form, and the portable read test refuses it.
 
 ### `packages/codegen/src/bindings/routes.ts::shownSlots`
 
@@ -1944,7 +1988,7 @@ The names the node is shown under, when they differ from its kind.
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::value`
 
-The claim's boolean value, when the claim states one.
+The value the claim states with `#set! value`: a boolean or a number.
 
 ### `packages/codegen/src/bindings/facts.ts::ModelSlot::mounts`
 
@@ -1982,6 +2026,10 @@ The subtype the node defaults to, when it has one.
 
 `true` when the node is seated.
 
+### `packages/codegen/src/bindings/input.ts::NodeModelNode::anon`
+
+`true` when the kind catalog lists the kind as anonymous, the form a query's quoted token matches.
+
 ### `packages/codegen/src/bindings/input.ts::NodeModelNode::separator`
 
 The separator token of the node's list, when the list has one.
@@ -1993,6 +2041,10 @@ The separator token of the node's list, when the list has one.
 ### `packages/codegen/src/bindings/input.ts::NodeModelNode::trailingDelimiter`
 
 The trailing delimiter of the node's list: `mandatory`, `optional`, or `none`.
+
+### `packages/codegen/src/bindings/input.ts::NodeModelNode::spelledFields`
+
+The fields the node's form spells as one fixed word, by the kind that spells each, as the node model writes them.
 
 ### `packages/codegen/src/bindings/input.ts::NodeModelRecord::reservedWordsets`
 
@@ -2072,7 +2124,7 @@ Whether a path is guaranteed absent: the guarantee that no value sits at it.
 
 ### `packages/codegen/src/bindings/routes.ts::holdsCapture`
 
-Whether some form the capture's owner holds has the captured slot.
+Whether some form the capture's owner holds has the captured slot, or spells the captured field as one word (`spelledFieldOf`).
 
 ### `packages/codegen/src/bindings/routes.ts::holdsContainer`
 
@@ -2182,6 +2234,10 @@ The list facts of a list node. Present only on a list.
 
 Whether the node is seated.
 
+### `packages/codegen/src/bindings/facts.ts::ModelNode::anon`
+
+Whether the kind is anonymous. A quoted token claim (`"default" @identifier`) resolves only among anonymous fixed-text kinds, as a query's quoted token matches only those: a named kind with the same text takes no part.
+
 ### `packages/codegen/src/bindings/facts.ts::RefinedClaim::mountedIn`
 
 The holder kind a claim is mounted under, or null when the claim is not mounted.
@@ -2197,6 +2253,10 @@ Whether the capture is tested by the container's read.
 ### `packages/codegen/src/bindings/facts.ts::ModelSlot::chain`
 
 The wrapper chain the hoist reads the slot through, stamped from `wrapperChainOfSlot` when the node model is written: the wrappers' stored kinds (`storage`), each wrapper's one slot (`slots`), and `list` when the hoist reads the slot as a list (`chainReadsAsList`). Absent when the hoist does not hoist the slot. A capture through a list container reads this stamp to take the hoist's route (`slotNamedThroughContainer`), so the bindings and the hoisted surface agree on which slots read through which wrappers.
+
+### `packages/codegen/src/bindings/facts.ts::ModelNode::spelledFields`
+
+The fields the kind's form spells as one fixed word, by the kind that spells each: a field that holds no slot because simplify stripped its word. A capture on one routes as a spelled member (`routes.ts::spelledFieldOf`).
 
 ### `packages/codegen/src/bindings/facts.ts::ModelSlot::contextualKeywords`
 
@@ -2216,7 +2276,7 @@ The holder slot a nested capture names, when the capture reads that slot through
 
 ### `packages/codegen/src/bindings/routes.ts::NestedRoute`
 
-The `nested` form of a `SlotRoute`: a slot of a `parent` reached through the `via` kinds and found by its selector, with `kinds` where captures of one slot at one path were joined.
+The `nested` form of a `SlotRoute`: a slot of a `parent` reached through the `via` kinds and found by its selector, with `kinds` where captures of one slot at one path were joined, or where `oneBuildPerSlot` keeps a named capture built beside a list, `holds` where its capture's child tests name the kinds its items' seats hold and a route of another name lands on its path (the fact's `holds`, kept by `splittingHolds`), and `except` where it captures any kind and its siblings take some (`excludingSiblings`).
 
 ### `packages/codegen/src/bindings/routes.ts::capturedKinds`
 
@@ -2224,11 +2284,11 @@ The kinds a `nested` route captures: its `kinds` where captures of one slot at o
 
 ### `packages/codegen/src/bindings/routes.ts::oneRoutePerPath`
 
-Joins the `nested` routes of one slot that land on one path with one arity, each capturing a named kind, into one route whose `kinds` lists them all. A capture of alternatives (`(holder body: (list item: [(short) (full)] @fields))`) gives one fact, and so one route, per alternative; as separate routes the build table refuses them, since a slot lands on one grammar slot by one route, and a read through each would lose the order of items of different kinds, while one route reads the items in order whatever their kinds. A route that captures by field or position, or any kind (`_`), is never joined.
+Joins the `nested` routes of one slot that land on one path with one arity, each capturing a named kind, into one route whose `kinds` lists them all. A capture of alternatives (`(holder body: (list item: [(short) (full)] @fields))`) gives one fact, and so one route, per alternative; as separate routes the build table refuses them, since a slot lands on one grammar slot by one route, and a read through each would lose the order of items of different kinds, while one route reads the items in order whatever their kinds. A route that captures by field or position, or any kind (`_`), is never joined. The joined route `holds` the kinds every joined route holds, together, and holds no list of kinds when any of them holds none, so no pattern's child test is lost by the join.
 
 ### `packages/codegen/src/bindings/routes.ts::oneBuildPerSlot`
 
-Marks the routes of a slot that the read takes and no build does. A slot's routes form a group when each comes from a capture of its own and they part at one grammar slot, each through kinds the others don't reach: the forms that grammar slot holds. A route holds a list when the vocabulary takes the slot as a list (`listed`, from the slot's declared arity) and its grammar slot holds many nodes, directly or through a chain to a list. Where one of them holds a list, every route that holds one node is `readOnly`: typescript's `for (;;) x();` reads `statements: [x()]` through the bare route, and every build makes the block that the other route reads through. A `slot` route that holds one node and whose captures name kinds (`named`, the kinds `slotsOf` finds those captures land on) splits instead: a route of those kinds stays built, stamped with them (`kinds`), and the slot's other kinds go to a route that is `readOnly`, so the slot reads every kind it read before. The built route builds the slot's only item when it is one of those kinds (`facts.ts::buildsOnlyItem`): rust's `else if c {}` and typescript's `(else_clause body: (if_statement) @statements)`, beside whose wildcard capture `else x();` still reads and builds braced. A slot the vocabulary takes as one value has no list form, so all its routes stay built: typescript's `exportClause` places the `export_clause` node whole, though that node holds the list of specifiers. Routes that each hold a list all stay built, and the build picks among them by what the items fit (rust's parameter list and its receiver form; python's indented and inline suites, where the grammar slot's default subtype breaks a tie). Several routes from one capture (a slot held through a split copy and the kind it shows as) are no group.
+Marks the routes of a slot that the read takes and no build does. A slot's routes form a group when each comes from a capture of its own and they part at one grammar slot, each through kinds the others don't reach: the forms that grammar slot holds. A route holds a list when the vocabulary takes the slot as a list (`listed`, from the slot's declared arity) and its grammar slot holds many nodes, directly or through a chain to a list. Where one of them holds a list, every route that holds one node is `readOnly`: typescript's `for (;;) x();` reads `statements: [x()]` through the bare route, and every build makes the block that the other route reads through. A `slot` route that holds one node and whose captures name kinds (`named`, the kinds `slotsOf` finds those captures land on) splits instead: a route of those kinds stays built, stamped with them (`kinds`), and the slot's other kinds go to a route that is `readOnly`, so the slot reads every kind it read before. The built route builds the slot's only item when it is one of those kinds (`facts.ts::buildsOnlyItem`): rust's `else if c {}`. A `nested` route takes the same split from its captures. A route that captures named kinds stays built, stamped with them, and a route that captures any kind (`capturesAny`) is `readOnly`, with its siblings' kinds already excluded (`excludingSiblings`). So typescript's `(if_statement alternative: (else_clause body: (if_statement) @alternative))` builds an else-if bare, and beside it the wildcard capture still reads `else x();` and builds it braced. A slot the vocabulary takes as one value has no list form, so all its routes stay built: typescript's `exportClause` places the `export_clause` node whole, though that node holds the list of specifiers. Routes that each hold a list all stay built, and the build picks among them by what the items fit (rust's parameter list and its receiver form; python's indented and inline suites, where the grammar slot's default subtype breaks a tie). Several routes from one capture (a slot held through a split copy and the kind it shows as) are no group.
 
 ### `packages/codegen/src/bindings/routes.ts::writesText`
 
@@ -2241,6 +2301,62 @@ The concrete kinds a `@dropped` capture takes out of one grammar slot while the 
 ### `packages/codegen/src/bindings/routes.ts::Guaranteed::told`
 
 Whether the entry's own tests fix the whole node at a path, so the slot that reaches it routes no member for that entry: python's getter tests a lone `self` in its parameters, so it has no `parameters`, while a method on the same kind keeps them. A slot that holds one node is told by a test of that node; a list is told only by a test anchored at both ends of it, since an unanchored test fixes one item and leaves the others to read.
+
+### `packages/codegen/src/bindings/routes.ts::spelledFieldOf`
+
+The kind a capture's field holds where `form` spells that field as one fixed word (`ModelNode.spelledFields`), or undefined. Only a slot capture on a field counts, and its selector must name that kind or no kind (`_`): java's `(qualified_super field: (super) @property)` gives `super`, and a capture naming another kind there is still refused as a field no form holds. `holdsCapture` takes such a capture as held, and `slotsOf` routes it as a member of that kind, marked `spelled`, where the path the kind reads as declares the member: a receiver reads by `declaration.parameter.receiver`, which declares no `name`, so the `name` its parameter claim captures routes nothing there, while the base path's `declaration.parameter` entry reads it as `'self'` (rust) or `'this'` (typescript).
+
+### `packages/codegen/src/bindings/routes.ts::spelledMemberText`
+
+The text of a member the kind's own form spells: for a `kind` route marked `spelled` that is no flag, its kind's one text, else undefined. `slotsOf` makes such a route only for a fixed-text kind, so every one has a text. A read states it as the member's value and a build tests it, both from this one text: the build table's `{ spelled, value }` pick test (`emitters/overlays/portable/build.ts::portableBuildTable`) and the typed read's member (`emitters/overlays/portable/typed.ts`).
+
+### `packages/codegen/src/bindings/routes.ts::ReadEntry::splitClone`
+
+The split clone of the entry's literal claim (`facts.ts::literalClaimOf`), on an entry read on any other form. The clone is the kind the claim's path names (`names.ts::boundKindName`) when the model has it as a split (`ModelNode.splitFrom`). python's `((method_declaration name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "__init__"))` claims `method_declaration`, an alias of `function_definition`, and its clone `constructor_declaration` is split from `function_definition`, so the claim's forms never reach the clone. The parser reads the claimed text only as the clone. So the entry keeps its read test, but it builds no arm on a path where the clone has one (`portableBuildTable`).
+
+### `packages/codegen/src/bindings/routes.ts::excludingSiblings`
+
+Gives a `nested` route that captures any kind (`capturesAny`) the `except` a `slot` route gets: the kinds its sibling routes of the same slot take where it lands. That means the kind a deeper sibling enters at the next step, and the kinds a sibling at the same path captures by name, so no node is read through two routes. A sibling of any name at the same path whose capture `holds` seated kinds gives those kinds too: python's class pattern reads `item: (_) @arguments` beside `item: (case_pattern (keyword_pattern)) @fields`, so `arguments` excepts `keyword_pattern`, a kind its items' seats hold rather than the items themselves. The table emitter applies such an except to the route's seats. Typescript's else body reads `if_statement` through the else-if capture, `statement_block` through the block's statements, and any other statement through `(_)`, which excludes the first two. It runs after the check that refuses a slot routed both through a kind and deeper through it, and before `oneBuildPerSlot`, which then tells the routes' forms apart.
+
+### `packages/codegen/src/bindings/routes.ts::exceptOf`
+
+The kinds a route leaves to its siblings: a `slot` or `nested` route's `except`, and none for any other route. The build table's `reads`, the exact read sets and the typed read take it from here, so both route forms exclude alike.
+
+### `packages/codegen/src/bindings/routes.ts::capturesAny`
+
+Whether a `nested` route takes whatever its slot holds: it captures no named kind (a capture by field or position) or the wildcard `_`. Such a route is the one `excludingSiblings` narrows, and the one `oneBuildPerSlot` makes read only beside a route that holds a list.
+
+### `packages/codegen/src/bindings/routes.ts::heldStepsDown`
+
+The walk down a capture site's selectors from `holder`: for each selector the steps `heldSteps` finds in the current holder, then on to the kind the selector names. It answers whether a kind holds what a claim's site selects, for both the portable read test (`emitters/overlays/portable/read-tests.ts::stepsOf`, which numbers the steps) and the forms a claim reaches (`claimFormsOf`), so the two never disagree. It refuses with the reason the read test reports: the walk reaching no kind or the wildcard ("its capture sits under a wildcard"), or a selector no slot of the holder takes ("no slot of X holds …"). `heldSteps` picks a slot by its field first, so a form whose slot keeps another field name does not hold a selector by field, whatever kinds that slot admits.
+
+### `packages/codegen/src/bindings/routes.ts::HeldDown`
+
+What `heldStepsDown` gives for a site it holds: `held`, one list of held steps per selector (two steps where the holder is an envelope), and `kind`, the kind the last selector names, absent when it names none.
+
+### `packages/codegen/src/bindings/routes.ts::testedFactsOf`
+
+The facts a read entry's test is lowered from, selected once for every reader (`TestedFacts`): its pins, absent slots and separated mark as they are; its claim's predicates, less a comparison of the node's own text an enum member's fixed text already decided (`ReadEntry.spelled`, `comparesOwnText`) and less a predicate comparing captures in a contained claim; and its child tests. A decided entry (`ReadEntry.decided`) keeps no predicates and no child tests, since the parser already chose it. The captures a contained claim compares are kept apart (`compared`): they become the entry's container fact, not its test. `read-tests.ts::readTestOf` lowers the test from these facts and `read-tests.ts::portableFactOf` the comparison, and `read-tests.ts::distinctReadEntries` keys the entries an emitter writes by them.
+
+### `packages/codegen/src/bindings/routes.ts::TestedFacts`
+
+What `testedFactsOf` selects from a read entry: the `pins`, `absent` slots and `separated` mark its test checks, the claim `predicates` and child tests (`children`) it compiles, and the capture comparisons (`compared`) that become its container fact instead.
+
+### `packages/codegen/src/bindings/routes.ts::ReadEntry::inherited`
+
+Set when the entry's claim names another kind than the one it reads (`claimed` is not `kind`): a claim on a kind whose form this is, or on the name this kind is shown as. `resolveRoutes` orders such an entry after the kind's own claims at the same specificity, and does not count it as one of the kind's own unconditional claims that stop a clone's inherited reads. Stamped on the entry when it is made, so the order a lifted kind takes keeps it.
+
+### `packages/codegen/src/bindings/routes.ts::inStatedOrder`
+
+Orders the built routes of one read entry that fill one list, so a build appends each route's items in the order the bindings state. Routes fill one list when they share a path, hold many (a repeated capture or a list slot, `holdsMany`), and are neither flags nor read-only. Where such routes have two or more names, the names must form one chain through their facts' `follows`: one name follows none of the others, and each next name follows the one before. The routes keep the positions the group held and take the chain's order there. Any other group is refused with an error naming the captures, since a build that places them by the bindings file's line order would silently reorder a parse: python's `Point(1, x=2)` must not rebuild as `Point(x=2, 1)`. Swapping the order of two separate patterns therefore changes nothing a build does: both orders are refused.
+
+### `packages/codegen/src/bindings/routes.ts::holdsMany`
+
+Whether a model slot holds many values: a repeated slot, or a slot whose chain ends in a list. `oneBuildPerSlot` and `inStatedOrder` both read it.
+
+### `packages/codegen/src/bindings/routes.ts::splittingHolds`
+
+Keeps a `nested` route's `holds` only where a route of another name lands on the same path, the one place a child test has to tell two captures' items apart; any other route drops it and reads every kind its slot admits, as before the fact was stamped. A child test on a capture alone at its path restates what the grammar slot admits there, and names the kind as the pattern writes it rather than as the slot stores it: rust's method receiver tests `(parameter name: (self))`, whose seat stores `receiver_parameter_declaration`, and typescript's tests `pattern: (this)`, a slot of the receiver itself rather than a kind its seat holds. Narrowing by such a test would drop those receivers. It runs before `excludingSiblings`, which reads the kept `holds`.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 
@@ -2280,7 +2396,7 @@ One portable emit diagnostic: its code, the path it is about, the slot when it i
 
 ### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput`
 
-What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@sittir/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
+What codegen hands the pinned child to emit a grammar's portable build module: the grammar, the map and node type names, the import specifiers, the build table, each path's slots as the slot functions type them (`PortableEmitSlot`), the paths the read views, the text paths, text inputs and text values, the paths the vocabulary declares text kinds, each path's flags as the grammar map types them (the flags its input can state), each path's facts as the grammar map types them (the facts its `$at` can name), the holder and key of each strict list argument that takes a hole, each path's slots that read empty when absent, and each path's decided slots (`MapDecided`). It is generic over the table type and imports nothing: codegen instantiates it with `@sittir/types`' `PortableBuildTable`, and the emitter with the same declarations through the one workspace file its program admits.
 
 ### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitOutput`
 
@@ -2313,3 +2429,7 @@ The read claims that test a node's own text, by path and kind id (`ownTextClaims
 ### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::textChoices`
 
 The fixed texts each enum slot of a token's interior admits, keyed by the holder's kind id and the slot's key. A text value bound for a direct builder at such a seat is narrowed to them and any other text is refused, because that builder's parameter is the union of those texts rather than `string`.
+
+### `packages/codegen/src/bindings/portable-emit-input.ts::PortableEmitInput::readsEmptyWhenAbsent`
+
+Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs, as the interpreter's do.

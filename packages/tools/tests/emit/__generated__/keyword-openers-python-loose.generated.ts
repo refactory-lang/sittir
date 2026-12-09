@@ -31,10 +31,12 @@ export function rebuildKeywordOpenersPythonLoose() {
 				value: py.build.list("1"),
 			}))),
 		}), py.build.forStatement({
-			left: "i",
-			right: py.build.parenthesizedExpression("a"),
+			target: "i",
+			iterable: py.build.parenthesizedExpression("a"),
 			body: py.build.suiteBlock(py.build.simpleStatements(py.kinds.PassStatement)),
-		}), py.build.simpleStatements(py.build.assertStatement(py.build.parenthesizedExpression("x"))), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression("x"))), py.build.simpleStatements(py.build.assignmentEq({
+		}), py.build.simpleStatements(py.build.assertStatement({
+			condition: py.build.parenthesizedExpression("x"),
+		})), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression("x"))), py.build.simpleStatements(py.build.assignmentEq({
 			name: "g",
 			value: py.build.lambdaExpression({
 				body: py.build.parenthesizedExpression("x"),
@@ -60,8 +62,8 @@ export function rebuildKeywordOpenersPythonLoose() {
 			value: py.build.listComprehension({
 				body: "i",
 				clauses: [py.build.forInClause({
-					left: "i",
-					rights: [py.build.parenthesizedExpression("a")],
+					target: "i",
+					iterables: [py.build.parenthesizedExpression("a")],
 				}), py.build.parenthesizedExpression("i")],
 			}),
 		})), py.build.simpleStatements(py.build.assignmentEq({

@@ -1,4 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
+import { makeAnnotations } from '../../dsl/annotations.ts';
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
@@ -28,7 +29,7 @@ function clauseRule(negative: boolean): SeqRule<'link'> {
 
 function makeImplNodeMap(declareDefault: boolean, kindEntries: readonly GeneratedKindEntry[]) {
 	const positiveArm = declareDefault
-		? ({ type: SYMBOL, name: '_impl_positive', annotations: { default: true } } as const)
+		? ({ type: SYMBOL, name: '_impl_positive', annotations: makeAnnotations({ default: true }) } as const)
 		: ({ type: SYMBOL, name: '_impl_positive' } as const);
 	const implRule: SeqRule<'link'> = {
 		type: SEQ,

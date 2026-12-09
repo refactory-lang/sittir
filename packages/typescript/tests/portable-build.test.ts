@@ -22,14 +22,14 @@ describe('the portable build through the strict table', () => {
 			['declaration.member.property.setter', 1, false]
 		]);
 	});
-	it("reads an if's and an else's bare statement and block alike as their statements, an else's bare if included, and builds them in blocks, but for an else holding one if", () => {
+	it("reads an if's and an else's bare statement and block alike as their statements, the else's in the if's alternative, an else's bare if included, and builds them in blocks, but for an else holding one if", () => {
 		const ifOf = (source: string): unknown => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly unknown[] }).statements[0];
 		const bare = ifOf('if (a) x(); else y();');
 		expect(bare).toEqual(ifOf('if (a) { x(); } else { y(); }'));
 		expect(bare).toMatchObject({
 			$path: 'statement.if',
 			statements: [{ $path: 'expression.call', function: 'x' }],
-			alternative: { $path: 'clause.else', statements: [{ $path: 'expression.call', function: 'y' }] }
+			alternative: [{ $path: 'expression.call', function: 'y' }]
 		});
 		expect(render(runtime.build(bare as never))).toBe('if (a) {\n  x();\n} else {\n  y();\n}');
 		expect(ifOf('if (a) {} else if (b) {}')).toEqual(ifOf('if (a) {} else { if (b) {} }'));

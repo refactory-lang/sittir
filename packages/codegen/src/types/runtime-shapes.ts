@@ -10,7 +10,7 @@ export type FieldLike = {
 	type: 'FIELD';
 	name: string;
 	content: unknown;
-	metadata?: unknown;
+	annotations?: unknown;
 };
 
 export function isSymbolLike(v: unknown): v is SymbolLike {
@@ -237,4 +237,5 @@ export function realizesEmpty<R>(rule: R, ctx: EmptinessCtx<R>): boolean {
 		? children.some((child) => realizesEmpty(child, ctx))
 		: children.every((child) => realizesEmpty(child, ctx));
 }
+
 

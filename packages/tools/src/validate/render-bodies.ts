@@ -51,11 +51,15 @@ export function bodyToLegacyRule(body: RenderBody): TemplateRule {
 					break;
 				case 'if':
 					for (const arm of node.arms) {
-						const clause = arm.kinds === undefined ? arm.test : `${arm.test}_${arm.kinds.join('_')}`;
+						const clause = arm.kinds === undefined ? [arm.test, ...(arm.or ?? [])].join('_or_') : `${arm.test}_${arm.kinds.join('_')}`;
 						clauses[`${clause}_clause`] = legacy(arm.body);
 						out += `$${clause.toUpperCase()}_CLAUSE`;
 					}
 					if (node.fallback !== undefined) out += legacy(node.fallback);
+					break;
+				case 'repeat':
+					clauses[`${node.test}_clause`] = legacy(node.body);
+					out += `$${node.test.toUpperCase()}_CLAUSE`;
 					break;
 				default: {
 					const _exhaustive: never = node;

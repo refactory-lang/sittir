@@ -307,7 +307,7 @@ describe('hiddenChoiceClass', () => {
 describe('throughEnrichedField', () => {
 	it('reads an enriched field through to its content', () => {
 		const content = { type: 'SYMBOL', name: 'item' };
-		expect(throughEnrichedField({ type: 'FIELD', name: 'item', content, metadata: { fieldSource: 'enriched' } })).toBe(content);
+		expect(throughEnrichedField({ type: 'FIELD', name: 'item', content, annotations: { fieldSource: 'enriched' } })).toBe(content);
 	});
 
 	it('reads an authored field as itself', () => {

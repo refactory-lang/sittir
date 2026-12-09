@@ -49,6 +49,13 @@ export function aSetterForASlotItsArmRequiresTakesNoUndefined(): void {
 
 declare const parsed: T.AttributeInput.Parsed;
 
+export function aParsedNodesSetterForASlotItsArmRequiresTakesNoEmptyValue(): void {
+	// @ts-expect-error an attribute input needs one of its arms
+	parsed.$with.arguments(undefined);
+	// @ts-expect-error an attribute input needs one of its arms
+	parsed.$with.value(undefined);
+}
+
 export function aSwitchedArmReadsTheOldArmsSlotAsAbsent(): void {
 	const switched = parsed.$with.value(strictValue).$with.arguments(strictArguments);
 	const gone: undefined = switched.value();

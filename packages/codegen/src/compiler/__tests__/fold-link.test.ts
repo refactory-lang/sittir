@@ -8,7 +8,7 @@ import type { RenderRule } from '../../types/rule.ts';
 import { STRING as STRING_TYPE } from '../../types/rule-types.ts';
 import { preference } from '../../dsl/primitives/preference.ts';
 import { joinArmOf, NO_JOINS, ruleJoinArm } from '../model/join-seams/index.ts';
-import { collectSitePreferences } from '../model/site-preferences.ts';
+import { collectSitePreferences, registerOptions } from '../model/site-preferences.ts';
 import { AbstractAssembledCompound, isNodeRef, storageKindOfRef, storageNodeOf, type AssembledNode } from '../model/node-map.ts';
 import type { RawGrammar } from '../types.ts';
 
@@ -77,7 +77,7 @@ describe('a merge folds its kinds into one display node', () => {
 		expect(ruleJoinArm(tokenJoins, separator(display!))).toEqual({ previous: true, next: true });
 		const slotJoins = { ...NO_JOINS, joinsPrevious: new Set(name(scopedType!).sourceRuleIds) };
 		expect(joinArmOf(slotJoins, name(display!).sourceRuleIds)).toEqual({ previous: true, next: false });
-		for (const kind of [scoped!, scopedType!]) for (const id of name(kind).sourceRuleIds) expect(nodeMap.slotByRuleId.get(id)).toBe(name(kind));
+		for (const kind of [scoped!, scopedType!]) for (const id of name(kind).sourceRuleIds) expect(nodeMap.slotByRuleId.get(kind.kind)?.get(id)).toBe(name(kind));
 	});
 });
 
@@ -104,6 +104,7 @@ describe('a fold holds the options, not its kinds', () => {
 
 	it('registers an option addressed to the fold on the display', () => {
 		const config = declare('path');
+		registerOptions(config);
 		collectSitePreferences(config);
 		expect(storageNodeOf(config.nodeMap.nodes.get('path')!).slots.find((slot) => slot.name === 'sep')!.optionDefaultArm).toBe(':::');
 	});

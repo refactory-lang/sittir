@@ -5,7 +5,7 @@ import type { NodeMap } from '../types.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledList, isMultiple, valueParseKindsOf, type AssembledNonterminal } from './node-map.ts';
 import { isTextEnum, resolveFieldStorageInfo } from './field-storage.ts';
 
-export type AccessorValueClass = 'boolean' | 'flags' | 'choice' | 'single' | 'list';
+export type AccessorValueClass = 'boolean' | 'count' | 'flags' | 'choice' | 'single' | 'list';
 
 export interface AccessorClassClash {
 	readonly name: string;
@@ -15,6 +15,7 @@ export interface AccessorClassClash {
 export function accessorValueClassOf(slot: AssembledNonterminal, nodeMap: NodeMap): AccessorValueClass {
 	const info = resolveFieldStorageInfo(slot, nodeMap);
 	if (info.kind === 'boolean') return 'boolean';
+	if (info.kind === 'count') return 'count';
 	if (info.kind === 'bitflag') return 'flags';
 	if (isMultiple(slot)) return 'list';
 	if (info.kind === 'kindEnum' || isTextEnum(info)) return 'choice';

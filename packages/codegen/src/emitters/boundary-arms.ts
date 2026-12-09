@@ -96,12 +96,14 @@ type Step =
 	| { readonly step: 'mark'; readonly mark: BoundaryMark; readonly follows?: string }
 	| { readonly step: 'token'; readonly text: string }
 	| { readonly step: 'slot'; readonly name: string }
-	| { readonly step: 'if'; readonly arms: readonly GateStep[]; readonly fallback: readonly Step[] }
+	| { readonly step: 'if'; readonly arms: readonly GateStep[]; readonly fallback: readonly Step[]; readonly fallbackRequires?: readonly string[] }
 	| { readonly step: 'unsupported'; readonly reason: string };
 
 interface GateStep {
 	readonly test: string;
 	readonly kinds?: readonly string[];
+	readonly or?: readonly string[];
+	readonly requires?: readonly string[];
 	readonly steps: readonly Step[];
 }
 
@@ -116,7 +118,13 @@ interface ModeledArm {
 	readonly next: number;
 	readonly marks: readonly BoundaryMark[];
 	readonly fields: readonly number[];
+	readonly fixed?: boolean;
 	readonly unsupported?: string;
+}
+
+interface FieldSplit {
+	readonly byField: ReadonlyMap<number, ModeledArm>;
+	readonly fallback?: ModeledArm;
 }
 
 type RawArm =
@@ -173,10 +181,15 @@ function stepOf(node: BodyNode, template: BoundaryTemplate, prior: BodyNode | un
 				arms: node.arms.map((arm) => ({
 					test: arm.test,
 					...(arm.kinds === undefined ? {} : { kinds: arm.kinds }),
+					...(arm.or === undefined ? {} : { or: arm.or }),
+					...(arm.requires === undefined ? {} : { requires: arm.requires }),
 					steps: stepsOf(arm.body, template)
 				})),
-				fallback: node.fallback === undefined ? [] : stepsOf(node.fallback, template)
+				fallback: node.fallback === undefined ? [] : stepsOf(node.fallback, template),
+				...(node.fallbackRequires === undefined ? {} : { fallbackRequires: node.fallbackRequires })
 			};
+		case 'repeat':
+			return { step: 'if', arms: [{ test: node.test, steps: stepsOf(node.body, template) }], fallback: [] };
 	}
 }
 
@@ -194,6 +207,10 @@ function reversed(steps: readonly Step[]): Step[] {
 
 function presence(path: Path, slot: string, present: boolean): Path {
 	return { ...path, present: new Map(path.present).set(slot, present) };
+}
+
+function holding(path: Path, slots: readonly string[] | undefined): Path {
+	return (slots ?? []).reduce((each, slot) => presence(each, slot, true), path);
 }
 
 function narrowed(path: Path, slot: string, kinds: ReadonlySet<string>): Path {
@@ -224,8 +241,8 @@ function joined(side: BoundarySide, outer: readonly BoundaryMark[], inner: reado
 	return side === 'before' ? [...outer, ...inner] : [...inner, ...outer];
 }
 
-function modeled(next: number, marks: readonly BoundaryMark[], path: Path, fields: readonly number[] = []): ModeledArm {
-	return { next, marks, fields, ...(path.unsupported === undefined ? {} : { unsupported: path.unsupported }) };
+function modeled(next: number, marks: readonly BoundaryMark[], path: Path, fields: readonly number[] = [], fixed = false): ModeledArm {
+	return { next, marks, fields, ...(fixed ? { fixed } : {}), ...(path.unsupported === undefined ? {} : { unsupported: path.unsupported }) };
 }
 
 function memberMarks(member: BoundaryMember, side: BoundarySide): readonly BoundaryMark[] {
@@ -315,7 +332,7 @@ class BoundaryWalk {
 				return;
 			}
 			case 'token':
-				this.token({ text: step.text, id: this.inputs.tokenIdOf(step.text) }, marks, path, emit);
+				this.token({ text: step.text, id: this.inputs.tokenIdOf(step.text) }, marks, path, emit, true);
 				return;
 			case 'slot':
 				this.slot(template, step.name, side, path, marks, rest, emit);
@@ -338,18 +355,25 @@ class BoundaryWalk {
 		let open: Path | undefined = path;
 		for (const gated of step.arms) {
 			if (open === undefined) return;
+			if (gated.or !== undefined) {
+				const tests = [gated.test, ...gated.or];
+				const known = tests.map((test) => presentIn(open!, test, template.slot(test)));
+				if (!known.every((each) => each === false)) this.walk(template, gated.steps, 0, side, holding(open, gated.requires), marks, rest, emit);
+				open = known.includes(true) ? undefined : tests.reduce((path, test) => presence(path, test, false), open);
+				continue;
+			}
 			const known = presentIn(open, gated.test, template.slot(gated.test));
 			if (gated.kinds === undefined) {
-				if (known !== false) this.walk(template, gated.steps, 0, side, presence(open, gated.test, true), marks, rest, emit);
+				if (known !== false) this.walk(template, gated.steps, 0, side, holding(presence(open, gated.test, true), gated.requires), marks, rest, emit);
 				open = known === true ? undefined : presence(open, gated.test, false);
 				continue;
 			}
 			const kinds = this.inputs.concrete(gated.kinds);
 			const taken = narrowed(presence(open, gated.test, true), gated.test, kinds);
-			if (known !== false && taken.only.get(gated.test)!.size > 0) this.walk(template, gated.steps, 0, side, taken, marks, rest, emit);
+			if (known !== false && taken.only.get(gated.test)!.size > 0) this.walk(template, gated.steps, 0, side, holding(taken, gated.requires), marks, rest, emit);
 			open = excluded(open, gated.test, kinds);
 		}
-		if (open !== undefined) this.walk(template, step.fallback, 0, side, open, marks, rest, emit);
+		if (open !== undefined) this.walk(template, step.fallback, 0, side, holding(open, step.fallbackRequires), marks, rest, emit);
 	}
 
 	private slot(
@@ -420,22 +444,27 @@ class BoundaryWalk {
 		}
 	}
 
-	private token(token: BoundaryToken, marks: readonly BoundaryMark[], path: Path, emit: Emit): void {
-		emit(token.id === undefined ? { next: undefined, unknown: token.text, marks } : modeled(token.id, marks, path));
+	private token(token: BoundaryToken, marks: readonly BoundaryMark[], path: Path, emit: Emit, fixed = false): void {
+		emit(token.id === undefined ? { next: undefined, unknown: token.text, marks } : modeled(token.id, marks, path, [], fixed));
 	}
 }
 
-function fieldSplit(variants: readonly ModeledArm[]): ReadonlyMap<number, ModeledArm> | undefined {
-	if (variants.some((variant) => variant.fields.length === 0 || variant.unsupported !== undefined)) return undefined;
+function fieldSplit(variants: readonly ModeledArm[]): FieldSplit | undefined {
+	if (variants.some((variant) => variant.unsupported !== undefined)) return undefined;
+	const fixed = variants.filter((variant) => variant.fixed === true);
+	if (new Set(fixed.map(marksKey)).size > 1) return undefined;
 	const byField = new Map<number, ModeledArm>();
 	for (const variant of variants) {
+		if (variant.fixed === true) continue;
+		if (variant.fields.length === 0) return undefined;
 		for (const field of variant.fields) {
 			const prior = byField.get(field);
 			if (prior !== undefined && marksKey(prior) !== marksKey(variant)) return undefined;
 			byField.set(field, variant);
 		}
 	}
-	return byField;
+	const [fallback] = fixed;
+	return fallback === undefined ? { byField } : { byField, fallback };
 }
 
 function merged(kind: string, side: BoundarySide, raw: readonly RawArm[], dropped: DroppedBoundaryArm[]): BoundaryArm[] {
@@ -464,9 +493,11 @@ function merged(kind: string, side: BoundarySide, raw: readonly RawArm[], droppe
 		}
 		const split = keys.length > 1 ? fieldSplit(variants) : undefined;
 		if (split !== undefined) {
-			for (const [field, variant] of [...split].sort(([a], [b]) => a - b)) {
-				if (variant.marks.length > 0) arms.push({ next, field, marks: variant.marks });
+			const fallback = split.fallback !== undefined && split.fallback.marks.length > 0 ? split.fallback.marks : undefined;
+			for (const [field, variant] of [...split.byField].sort(([a], [b]) => a - b)) {
+				if (variant.marks.length > 0 || fallback !== undefined) arms.push({ next, field, marks: variant.marks });
 			}
+			if (fallback !== undefined) arms.push({ next, marks: fallback });
 			continue;
 		}
 		const drop: BoundaryDrop = variants.some((variant) => variant.unsupported !== undefined) ? 'unmodeled' : 'ambiguous';

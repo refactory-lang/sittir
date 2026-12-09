@@ -263,7 +263,7 @@ fn every_scm_source_renders_alike_from_its_records() {
 /// its tree and from its records, every node untouched and edited.
 fn listed_chains_render_alike<G: RecordGrammar + Copy, N: ReadNode + WriteCell<G::Trivia> + HydrateNode + RecordCells>(name: &str, renders: &Renders<G, N>) -> usize {
     let chains = edge_chains::<G, N>(name, renders.grammar, renders.options, &edge_sources(name));
-    let mut holding: Vec<&str> = chains.differing.iter().map(String::as_str).collect();
+    let mut holding: Vec<&str> = chains.differing().collect();
     holding.sort_unstable();
     holding.dedup();
     for source in &holding {
@@ -572,24 +572,22 @@ fn a_record_rendered_as_a_render_root_keeps_line_breaks_between_unmodified_contr
 }
 
 #[test]
-fn a_parsed_dash_in_a_class_range_takes_the_sites_a_dash_takes_in_both_storages() {
+fn a_class_range_dash_admits_no_site_and_renders_alike_in_both_storages() {
     use sittir_regex::render::{kind_ids, options};
-    fn spaced() -> ResolvedOptions {
-        let serde_json::Value::Object(settings) = serde_json::json!({"classRange": {"dash": {"before": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
-        options::Options::read(&settings).expect("the settings read").resolve(&options::defaults()).expect("the dash sites admit a newline")
-    }
     type Regex = Renders<sittir_regex::RegexGrammar, sittir_regex::render::AnyNode>;
-    let renders: Regex = Renders { grammar: sittir_regex::RegexGrammar, options: spaced, native: sittir_regex::render::render_node_parts };
+    let serde_json::Value::Object(settings) = serde_json::json!({"classRange": {"dash": {"before": kind_ids::_NEWLINE.0}}}) else { unreachable!() };
+    assert_eq!(options::Options::read(&settings).err().as_deref(), Some("options: unknown key classRange"));
+    let renders: Regex = Renders { grammar: sittir_regex::RegexGrammar, options: options::defaults, native: sittir_regex::render::render_node_parts };
     let mut engine = renders.engine();
     let options = engine.options().clone();
-    for (source, expected) in [("[--/]", "[\n-\n-/]"), ("[a-z]", "[a-z]")] {
+    for source in ["[--/]", "[a-z]"] {
         let tree = Regex::parse(&mut engine, source);
         let over = renders.read(&tree);
         let index = index_of(&tree, kind_ids::CHARACTER_CLASS, 0);
         let alike = renders.node_alike(&tree, &over, index, &options, true).expect("both storages render");
         assert_eq!(alike, NodeAlike::Rendered, "{source:?}");
         let native = renders.native(&tree, index, &options, true).expect("a character class").expect("a render");
-        assert_eq!(native, expected, "{source:?}");
+        assert_eq!(native, source, "{source:?}");
     }
 }
 

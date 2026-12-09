@@ -1,5 +1,6 @@
 export { createNativeEngine, createRenderHandle, nativeEngineOf, nativeLanguageEngine } from './engine.ts';
 export { scopeBuilders } from './create-engine.ts';
+export { armsDiffer, armsRequireSlot } from './arms.ts';
 export { nodeStorageOf } from './engine-scope.ts';
 export {
 	LOADED_ENGINE,
@@ -15,8 +16,9 @@ export {
 	stdLibrariesLinkedBy,
 	targetSuffix
 } from './native-binding.ts';
-export { addressOf, cellFormatOf, chunkOf, decodeLinkedLeaf, decodeListCell, decodeParsedCell, decodeSideDelimiter, decodeSideRow, decodeSideSource, wordOf } from './record-cell.ts';
-export type { CellFormat, CellForms, RecordCell, RecordCodecConstants, RecordListCell, SideField, SideRow } from './record-cell.ts';
+export { addressOf, cellFormatOf, chunkOf, decodeLinkedLeaf, decodeListCell, decodeParsedCell, decodeSideDelimiter, decodeSideRead, decodeSideRow, decodeSideSource, wordOf } from './record-cell.ts';
+export type { CellFormat, CellForms, RecordCell, RecordCodecConstants, RecordListCell, SideField, SideRow, TextRefFormat } from './record-cell.ts';
+export { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 export { Arena, builtCell, decodeBuiltCell, unitCell } from './built-arena.ts';
 export type { HostPlatform, NativeBindingSpec } from './native-binding.ts';
 export type {
@@ -38,7 +40,7 @@ export type {
 	SittirEngine,
 	ParsedRoot
 } from './engine.ts';
-export { builtFlags, builtSlots, builtSteps, buildsOnlyItem, containerSetFlags, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableFlags, takesTextValue, textBuilt } from './portable/facts.ts';
+export { builtFlags, builtSlots, builtSteps, buildsOnlyItem, containerSetFlags, nullaryBuilt, portablePathHasFacts, portableRowHasFacts, readableEntries, readableFlags, readsEmptyWhenAbsent, takesTextValue, textBuilt } from './portable/facts.ts';
 export { holds } from './query-holds.ts';
 export { portableRuntime, portableRuntimeTree, type PortableRuntime } from './portable/runtime.ts';
 export type { PortableCarry, PortableCarried } from './portable/read.ts';

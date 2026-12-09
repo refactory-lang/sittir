@@ -23,6 +23,10 @@ export const closed: In<'expression.range.inclusive'> = { $path: 'expression.ran
 export const unclosed: In<'expression.range.inclusive'> = { $path: 'expression.range.inclusive', start: value };
 export const open: In<'expression.range'> = { $path: 'expression.range', start: value };
 
+export const doc: In<'comment.block.doc.inner'> = { $path: 'comment.block.doc.inner', $value: '' };
+// @ts-expect-error a block doc comment reads its text, an empty string where it holds none, so it needs its $value
+export const undocumented: In<'comment.block.doc.inner'> = { $path: 'comment.block.doc.inner' };
+
 export const typed: In<'declaration.constant'> = { $path: 'declaration.constant', name, type, value };
 // @ts-expect-error a rust constant states its type
 export const untyped: In<'declaration.constant'> = { $path: 'declaration.constant', name, value };

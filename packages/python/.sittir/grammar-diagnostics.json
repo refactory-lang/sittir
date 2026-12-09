@@ -16,18 +16,6 @@
     "grammar": "python",
     "code": "rule-reauthored-without-cause",
     "severity": "error",
-    "ownerKind": "string_content",
-    "message": "rules: 'string_content' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
-    "canProceed": false,
-    "details": {
-      "cause": "alias-shape"
-    }
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "rule-reauthored-without-cause",
-    "severity": "error",
     "ownerKind": "print_statement",
     "message": "rules: 'print_statement' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
@@ -595,10 +583,10 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "portable-emit-unplaced-path",
+    "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.call.function: expression.member has no arm that fits function's seats"
+    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest does"
   },
   {
     "scope": "grammar",
@@ -606,7 +594,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 300's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest does"
   },
   {
     "scope": "grammar",
@@ -614,7 +602,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 300's seats don't place, though another arm of pattern.rest does"
+    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest.map does"
   },
   {
     "scope": "grammar",
@@ -622,7 +610,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest.map does"
+    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest.map does"
   },
   {
     "scope": "grammar",
@@ -630,7 +618,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 301's seats don't place, though another arm of pattern.rest.map does"
+    "message": "declaration.variable.value: declaration.constant is a path the slot's type admits that arm 305's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -638,15 +626,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.value: declaration.constant is a path the slot's type admits that arm 304's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.value: declaration.variable is a path the slot's type admits that arm 304's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.value: declaration.variable is a path the slot's type admits that arm 305's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -662,31 +642,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "clause.import.wildcard: arm 143 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.resource.item: arm 169 builds value through more than one form"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.constant: a preset at name that is not one keyword or text"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor: name has no exact set"
   },
   {
     "scope": "grammar",
@@ -710,7 +666,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.type_parameter: bounds is a list with no list container seat"
+    "message": "element.comparator.comparison.equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -718,7 +674,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.greater: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -726,7 +682,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.greater: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.greater_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -734,7 +690,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.greater_equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.less: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -742,7 +698,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.less: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.less_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -750,7 +706,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.less_equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.not_equal: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -758,7 +714,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.not_equal: arm 311 builds through its holder"
+    "message": "element.comparator.comparison.not_equal.legacy: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -766,7 +722,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.comparison.not_equal.legacy: arm 311 builds through its holder"
+    "message": "element.comparator.identity.is: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -774,7 +730,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.identity.is: arm 311 builds through its holder"
+    "message": "element.comparator.identity.is_not: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -782,7 +738,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.identity.is_not: arm 311 builds through its holder"
+    "message": "element.comparator.membership.in: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -790,7 +746,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.membership.in: arm 311 builds through its holder"
+    "message": "element.comparator.membership.not_in: arm 312 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -798,7 +754,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.comparator.membership.not_in: arm 311 builds through its holder"
+    "message": "element.resource: arm 169 builds value through more than one form"
   },
   {
     "scope": "grammar",
@@ -918,7 +874,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.yield.delegate: expression's step at content is not a plain slot"
+    "message": "expression.yield.delegate: expression's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1014,31 +970,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.wildcard: arm 289 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.break: arm 154 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.continue: arm 155 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.empty: arm 153 builds through its holder"
+    "message": "pattern.expression.call.construct: arguments, which arguments and fields share, may be left out"
   },
   {
     "scope": "grammar",
