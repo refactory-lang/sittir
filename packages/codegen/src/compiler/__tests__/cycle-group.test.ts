@@ -170,6 +170,28 @@ const selfInline = grammarFile(
   }`
 );
 
+const unlistedBridge = grammarFile(
+	'unlisted-bridge',
+	`inline: $ => [$._a],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq('@', $._b)),
+    _b: $ => seq('#', field('x', alias($._a, $.inner))),
+    id: $ => /[a-z]+/
+  }`
+);
+
+const mutualList = grammarFile(
+	'mutual-list',
+	`inline: $ => [$._a, $._b],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq($.id, optional($._b))),
+    _b: $ => seq('@', field('inner', $._a)),
+    id: $ => /[a-z]+/
+  }`
+);
+
 const repeatMember = grammarFile(
 	'repeat-member',
 	`rules: {
@@ -294,6 +316,17 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 	it('an inline: entry that reaches itself is refused with a named diagnostic, as the parser refuses it', async () => {
 		const { linked, diagnostics } = await compile(selfInline);
 		expect(linked.cycleSeats.get('_a')).toBe('hold');
+		expect(diagnostics.map((record) => record.code)).toContain('inline-array-cycle');
+	}, 120_000);
+
+	it('an unlisted rule between listed ones is not a cycle the parser refuses', async () => {
+		const { diagnostics } = await compile(unlistedBridge);
+		expect(diagnostics.map((record) => record.code)).not.toContain('inline-array-cycle');
+	}, 120_000);
+
+	it('a cycle between listed entries is refused and held', async () => {
+		const { linked, diagnostics } = await compile(mutualList);
+		expect([...linked.cycleSeats].sort()).toEqual([['_a', 'hold'], ['_b', 'hold']]);
 		expect(diagnostics.map((record) => record.code)).toContain('inline-array-cycle');
 	}, 120_000);
 

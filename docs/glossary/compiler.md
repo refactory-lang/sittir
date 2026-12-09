@@ -1983,8 +1983,8 @@ An external is never inlined: a ref to an external keeps its symbol even when th
 ### `packages/codegen/src/compiler/link.ts::inlineCycles`
 
 ```text
-/** The inline cycles of the rule map, found once before classification: the
- *  groups of rules that reach one another through `inline === true` SYMBOL
+/** The inline cycles of the rule map, found before inlining and again from the final rule bodies for the roles: the
+ *  groups of rules that reach one another through `inline === true` or inline:-listed SYMBOL
  *  edges (a rule reaching itself is a cycle of one). Each carries its members
  *  in rule order, the inline edges between them and the optional references between them. A cycle's members are never substituted in place, so
  *  `inlineReferences`'s fixed point exists for every other rule. */
@@ -1994,19 +1994,31 @@ The cycles are the one source of the cycle fact: `cycleSeatsOf` gives each membe
 
 ### `packages/codegen/src/compiler/link.ts::cycleSeatsOf`
 
-Gives every member of every cycle that lies on a remaining cycle its `CycleRole`, cutting cycles that share members together on the rules after overlays. Every simple cycle (`simpleCycles`) of the live members is found. A cycle with no seatable member (a group, not a supertype, reached by an optional from a member of that cycle, `optionalReferenceOf`) `hold`s its members, and a held member cuts every cycle through it. The fewest seats that cut every remaining cycle `seat` (`subsetsOfSize`, in rising size, in rule declaration order, so equally small sets are broken by declaration order). The other members on a cycle `fold`. A member an overlay took out of every cycle has no role.
+Gives every member of every cycle that lies on a remaining cycle its `CycleRole`, cutting cycles that share members together, on the rules after overlays (the cycles are found again from the final rule bodies, `inlineCycles`). Every simple cycle (`simpleCycles`) of a group is found. A cycle with no seatable member (a group, not a supertype, reached by an optional from a member of that cycle, `optionalReferenceOf`) `hold`s its members, and a held member cuts every cycle through it. The fewest seats that cut every remaining cycle `seat` (`subsetsOfSize`, in rising size, in rule declaration order, so equally small sets are broken by declaration order). The other members on a cycle `fold`. A group with more cycles or seat sets than `CYCLE_SEARCH_LIMIT` holds every member and records the `inline-cycle-search-limit` warning. A member an overlay took out of every cycle has no role.
 
 ### `packages/codegen/src/compiler/loops.ts::simpleCycles`
 
-Every simple cycle among the given nodes and edges, each as its members in path order, found from each node over the nodes declared after it.
+Every simple cycle among the given nodes and edges, each as its members in path order, found from each node over the nodes declared after it. It returns `undefined` once the cycles or the steps pass the limit, so a dense group is never walked in full.
 
 ### `packages/codegen/src/compiler/loops.ts::subsetsOfSize`
 
 The subsets of the given size in lexicographic order of position.
 
+### `packages/codegen/src/compiler/loops.ts::stronglyConnected`
+
+The groups of nodes that reach one another (Tarjan), each node once, in linear time.
+
+### `packages/codegen/src/compiler/link.ts::inlineReferencesOf`
+
+The rule names a rule reaches by an inline reference (a symbol stamped `inline`, or named in the `inline:` list, which simplify expands wherever it is referenced) and, apart, those an optional reaches through `optionalReferenceOf`. The walk visits every node of the rule, `SUPERTYPE` subtypes and alias contents included.
+
+### `packages/codegen/src/compiler/link.ts::eachRuleNode`
+
+Visits every rule node under a value, whatever field holds it.
+
 ### `packages/codegen/src/compiler/link.ts::inlineListCycleNames`
 
-The `inline:` entries that reach themselves through other `inline:` entries (a self-reference included). The parser refuses a self-reference (`cannot be inlined because it contains a reference to itself`) and aborts on a cycle between entries, so link records the blocking `inline-array-cycle` diagnostic and holds the entries, which keeps simplify from expanding them.
+The `inline:` entries that reach themselves through other entries, read from the parser-facing rule bodies (a reference through an unlisted rule stops the parser's expansion and is not an edge). The parser refuses a self-reference (`cannot be inlined because it contains a reference to itself`) and aborts on a cycle between entries, so link records the blocking `inline-array-cycle` diagnostic and holds the entries, which keeps simplify from expanding them. The hold wins over any role the cycle search gave them.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::CycleRole`
 

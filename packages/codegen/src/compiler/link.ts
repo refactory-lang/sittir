@@ -49,7 +49,7 @@ import {
 } from '../types/rule.ts';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
 import { isGroupBody, type CycleRole } from '../dsl/rule-transforms.ts';
-import { simpleCycles, subsetsOfSize } from './loops.ts';
+import { simpleCycles, stronglyConnected, subsetsOfSize } from './loops.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
 import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
@@ -192,7 +192,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const rawRules: Record<string, Rule<'evaluate'>> = Object.fromEntries(
 		Object.entries(raw.rules).filter(([name]) => name in rules)
 	);
-	const cycles = inlineReferences(rules);
+	inlineReferences(rules, linkCtx);
 
 	for (const name of Object.keys(rules)) {
 		rules[name] = liftSeparators(rules[name]!, linkCtx);
@@ -346,7 +346,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
 		splicedNames: splicedRuleNames(rules),
-		cycleSeats: new Map([...inlineListCycle.map((name): [string, CycleRole] => [name, 'hold']), ...cycleSeatsOf(rules, cycles)]),
+		cycleSeats: new Map([...cycleSeatsOf(rules, linkCtx), ...inlineListCycle.map((name): [string, CycleRole] => [name, 'hold'])]),
 		generatedIdTables
 	};
 }
@@ -1133,9 +1133,8 @@ function splicedRuleNames(rules: Readonly<Record<string, Rule<'link'>>>): Readon
 	return out;
 }
 
-function inlineReferences(rules: Record<string, Rule<'link'>>): readonly InlineCycle[] {
-	const cycles = inlineCycles(rules);
-	const cyclic = new Set(cycles.flatMap((cycle) => cycle.members));
+function inlineReferences(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): void {
+	const cyclic = new Set(inlineCycles(rules, new Set(ctx.inline)).flatMap((cycle) => cycle.members));
 	const inlineOne = (r: Rule<'link'>): Rule<'link'> => {
 		if (r.type !== SYMBOL || r.inline !== true || cyclic.has(r.name)) return r;
 		const body = rules[r.name];
@@ -1163,8 +1162,9 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): readonly InlineC
 			return changed;
 		}
 	});
-	return cycles;
 }
+
+const CYCLE_SEARCH_LIMIT = 20_000;
 
 interface InlineCycle {
 	readonly members: readonly string[];
@@ -1172,91 +1172,94 @@ interface InlineCycle {
 	readonly optionalEdges: ReadonlyMap<string, ReadonlySet<string>>;
 }
 
-function inlineListCycleNames(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): readonly string[] {
-	const listed = new Set(ctx.inline);
-	const edges = new Map(
-		[...listed].flatMap((name) => {
-			const rule = rules[name];
-			if (rule === undefined) return [];
-			const out = new Set<string>();
-			aliasedRefWalker.find(rule, (r) => {
-				if (r.type === SYMBOL && listed.has(r.name)) out.add(r.name);
-				return false;
-			});
-			return [[name, out] as const];
-		})
-	);
-	return [...edges.keys()].filter((name) => simpleCycles([...edges.keys()], edges).some((loop) => loop.includes(name)));
+function eachRuleNode(node: unknown, visit: (rule: Rule<'link'>) => void): void {
+	if (Array.isArray(node)) {
+		for (const item of node) eachRuleNode(item, visit);
+		return;
+	}
+	if (node === null || typeof node !== 'object') return;
+	if (typeof (node as { type?: unknown }).type === 'string') visit(node as Rule<'link'>);
+	for (const value of Object.values(node)) eachRuleNode(value, visit);
 }
 
-function cycleSeatsOf(rules: Record<string, Rule<'link'>>, cycles: readonly InlineCycle[]): ReadonlyMap<string, CycleRole> {
+function inlineReferencesOf(rule: unknown, listed: ReadonlySet<string>): { readonly refs: ReadonlySet<string>; readonly optional: ReadonlySet<string> } {
+	const refs = new Set<string>();
+	const optional = new Set<string>();
+	const reached = (symbol: Rule<'link'> | undefined): symbol is SymbolRule<'link'> => symbol?.type === SYMBOL && (symbol.inline === true || listed.has(symbol.name));
+	eachRuleNode(rule, (node) => {
+		if (reached(node)) refs.add(node.name);
+		const target = optionalReferenceOf(node);
+		if (reached(target)) optional.add(target.name);
+	});
+	return { refs, optional };
+}
+
+function inlineListCycleNames(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): readonly string[] {
+	const listed = new Set(ctx.inline);
+	const edges = new Map<string, ReadonlySet<string>>();
+	for (const name of listed) {
+		const body = ctx.grammar.rules[name];
+		if (body === undefined || rules[name] === undefined) continue;
+		const out = new Set<string>();
+		eachRuleNode(body, (node) => {
+			if (node.type === SYMBOL && listed.has(node.name)) out.add(node.name);
+		});
+		edges.set(name, out);
+	}
+	return stronglyConnected([...edges.keys()], edges).flatMap((group) => (group.length > 1 || edges.get(group[0]!)?.has(group[0]!) === true ? group : []));
+}
+
+function cycleSeatsOf(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): ReadonlyMap<string, CycleRole> {
 	const roles = new Map<string, CycleRole>();
-	for (const { members, inlineEdges, optionalEdges } of cycles) {
-		const live = members.filter((member) => rules[member] !== undefined);
-		const liveEdges = new Map(live.map((member) => [member, new Set([...(inlineEdges.get(member) ?? [])].filter((next) => live.includes(next)))]));
-		const loops = simpleCycles(live, liveEdges);
+	for (const { members, inlineEdges, optionalEdges } of inlineCycles(rules, new Set(ctx.inline))) {
+		const holdAll = (reason: string): void => {
+			for (const member of members) roles.set(member, 'hold');
+			ctx.diagnostics.warn({ code: 'inline-cycle-search-limit', message: `an inline cycle of ${members.length} rules has more cycles than the search takes (${reason}); every member is held`, canProceed: true, details: { kinds: [...members] } });
+		};
+		const loops = simpleCycles(members, inlineEdges, CYCLE_SEARCH_LIMIT);
+		if (loops === undefined) {
+			holdAll('cycles');
+			continue;
+		}
 		for (const loop of loops) for (const member of loop) roles.set(member, 'fold');
 		const seatable = (loop: readonly string[]): string[] =>
 			loop.filter((member) => loop.some((host) => optionalEdges.get(host)?.has(member) === true) && rules[member]!.type !== SUPERTYPE && isGroupBody(rules[member]!));
 		const held = new Set(loops.filter((loop) => seatable(loop).length === 0).flat());
 		for (const member of held) roles.set(member, 'hold');
 		const open = loops.filter((loop) => !loop.some((member) => held.has(member)));
-		const pool = live.filter((member) => open.some((loop) => seatable(loop).includes(member)));
-		for (let size = 1; open.length > 0 && size <= pool.length; size++) {
-			const seats = [...subsetsOfSize(pool, size)].find((chosen) => open.every((loop) => loop.some((member) => chosen.includes(member))));
-			if (seats === undefined) continue;
-			for (const member of seats) roles.set(member, 'seat');
-			break;
+		const pool = members.filter((member) => open.some((loop) => seatable(loop).includes(member)));
+		let tried = 0;
+		search: for (let size = 1; open.length > 0 && size <= pool.length; size++) {
+			for (const chosen of subsetsOfSize(pool, size)) {
+				if (++tried > CYCLE_SEARCH_LIMIT) {
+					holdAll('seat sets');
+					break search;
+				}
+				if (!open.every((loop) => loop.some((member) => chosen.includes(member)))) continue;
+				for (const member of chosen) roles.set(member, 'seat');
+				break search;
+			}
 		}
 	}
 	return roles;
 }
 
-function inlineCycles(rules: Record<string, Rule<'link'>>): readonly InlineCycle[] {
-	const edges = new Map<string, Set<string>>();
-	for (const [name, rule] of Object.entries(rules)) {
-		const out = new Set<string>();
-		aliasedRefWalker.find(rule, (r) => {
-			if (r.type === SYMBOL && r.inline === true) out.add(r.name);
-			return false;
-		});
-		edges.set(name, out);
-	}
-	const reaches = (from: string, to: string): boolean => {
-		const seen = new Set<string>();
-		const stack = [...(edges.get(from) ?? [])];
-		while (stack.length > 0) {
-			const n = stack.pop()!;
-			if (n === to) return true;
-			if (seen.has(n)) continue;
-			seen.add(n);
-			for (const m of edges.get(n) ?? []) stack.push(m);
-		}
-		return false;
-	};
+function inlineCycles(rules: Record<string, Rule<'link'>>, listed: ReadonlySet<string>): readonly InlineCycle[] {
 	const names = Object.keys(rules);
-	const cyclic = new Set(names.filter((name) => reaches(name, name)));
-	const placed = new Set<string>();
-	const cycles: InlineCycle[] = [];
-	for (const name of names) {
-		if (!cyclic.has(name) || placed.has(name)) continue;
-		const members = names.filter((other) => cyclic.has(other) && (other === name || (reaches(name, other) && reaches(other, name))));
-		for (const member of members) placed.add(member);
-		const inCycle = new Set(members);
-		const inlineEdges = new Map(members.map((member) => [member, new Set([...(edges.get(member) ?? [])].filter((next) => inCycle.has(next)))]));
-		const optionalEdges = new Map<string, Set<string>>();
-		for (const member of members) {
-			const targets = new Set<string>();
-			aliasedRefWalker.find(rules[member]!, (r) => {
-				const content = optionalReferenceOf(r);
-				if (content?.type === SYMBOL && content.inline === true && inCycle.has(content.name)) targets.add(content.name);
-				return false;
-			});
-			optionalEdges.set(member, targets);
-		}
-		cycles.push({ members, inlineEdges, optionalEdges });
-	}
-	return cycles;
+	const found = new Map(names.map((name) => [name, inlineReferencesOf(rules[name], listed)]));
+	const edges = new Map(names.map((name) => [name, found.get(name)!.refs]));
+	return stronglyConnected(names, edges)
+		.filter((group) => group.length > 1 || edges.get(group[0]!)?.has(group[0]!) === true)
+		.map((group) => {
+			const members = names.filter((name) => group.includes(name));
+			const inGroup = new Set(members);
+			const within = (targets: ReadonlySet<string>): Set<string> => new Set([...targets].filter((target) => inGroup.has(target)));
+			return {
+				members,
+				inlineEdges: new Map(members.map((member) => [member, within(edges.get(member)!)])),
+				optionalEdges: new Map(members.map((member) => [member, within(found.get(member)!.optional)]))
+			};
+		});
 }
 
 function collectDisplayUnions(rules: Record<string, Rule<'link'>>, ctx: StampKindIdsCtx): DisplayUnions {
