@@ -2,9 +2,20 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Put every DSL-provided fact in one opaque bag per object, compute whatever is downstream of it on the surface side, make a compiler import of the surface a compile error, and emit the wiring as overlay files.
+**Goal:**
+- Put every DSL-provided fact in one opaque bag per object, and let only assembly and the model read it.
+- Hydrate every node fully, so that `node-model.json5` is the node map's serialized state.
+- Make a compiler import of an emitter a compile error.
+- Emit the wiring as overlay files.
 
-**Architecture:** A new `emitters/surface/` computes the `ir` surface, builder paths and exportedness after compile, and writes them to `OpaqueFacts` bags on nodes and the node map. Naming stays on the model. The compiler is its own composite TS project that lists no surface-side file, so tsrs refuses a compiler import of the surface (TS6307). A rule's one bag is `annotations`, under its layering gate. The bindings compiler, and later the render seams and preferences, move to the surface side.
+**Architecture:**
+- A rule's one bag is `annotations`. Its layering gate admits the DSL layer, compiler diagnostics, assembly and the model; the rule passes carry it unread.
+- The model works out every fact computed from it, and so does compile's last pass (`deriveSurface`: the `ir` surface, builder paths, exportedness), into typed fields on nodes and the node map.
+- A node holds no rule tree. Only the renderer builds templates from the node map's render table.
+- The compiler is its own composite TS project that lists no emitter, so tsrs refuses a compiler import of an emitter (TS6307).
+- The bindings compiler, and later the render seams and preferences, move out of the compiler.
+
+Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; Phase 7 turns them into fields of the model.
 
 **Tech Stack:** TypeScript (ESM, `.ts` imports), tsrs 0.20.1 (TypeScript 7.1.0-beta), vitest, the sittir regen and validate tooling.
 
@@ -18,6 +29,7 @@
 - Phase 4 is Tasks 10–11.
 - Phase 5, the bindings compiler, is Task 12.
 - Phase 6, render seams and preferences, is Task 13: a sizing.
+- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17.
 
 ## Global Constraints
 
@@ -25,6 +37,7 @@
 - Phases 1, 3, 5 and 6: `pnpm run regen:all --force` leaves `git status --short -- packages/*/src packages/*/.sittir rust/crates` empty.
 - Phase 2: the same, except each grammar's `.sittir/src/grammar.json`, whose diff only moves `fieldSource`, `symbolSource` and `aliasSource` from `metadata` into `annotations`. `parser.c` is byte-identical.
 - Phase 4: the generated diff only moves declarations between files (Task 11's check).
+- Phase 7: Tasks 15–17 and 19 hold the Phase 1 gate; Task 18's generated diff holds only each grammar's `.sittir/node-model.json5`.
 - No generated file is hand-edited. Regen runs after the last codegen edit of a task.
 - Hand-written source under `packages/codegen/src/` carries no explanatory comments. Every exported declaration a task adds, moves or renames gets its glossary entry in the same commit, through `mcp__infigraph__doc_entry`. `emitters/surface/` files go in a new `docs/glossary/emitters-surface.md`.
 - A test that pins a moved internal is updated to the new place. Under the refactor invariant, the gates are the byte-identical regen and `validate history`, not internal tests.
@@ -529,3 +542,152 @@ git commit -m "build(codegen): the bindings compiler leaves the compiler's proje
   - 1 rename application in link moved.
 - **Order.** The rule-library branch edits `render-rules.ts` (+291 lines) and `site-preferences.ts` (+31), so Phase 6 starts after the branch merges, and after Phase 1 (which provides Task 5's diagnostics module and the map bag). Its gate is the byte-identical regen.
 
+
+---
+
+## Phase 7 — the node model is the hydrated node
+
+Spec §1 and §4: a node is fully hydrated and holds no rule tree, the model works out every fact the record holds, and `node-model.json5` is the node map's serialized form, less ids and cycle guards. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`) lists every read and every fact. Phase 7 starts after Phase 2 merges, since Tasks 15–17 edit the files Phase 2 edits (`node-map.ts`, `assemble.ts`, link).
+
+Gates:
+- Tasks 15–17 and 19: the regen is byte-identical (the Phase 1 gate) and `validate history` is unchanged.
+- Task 18: the generated diff holds only each grammar's `.sittir/node-model.json5`, and `validate history` is unchanged.
+
+### Task 14: Measure the moves
+
+Nothing is committed but the result, which is appended to the census note as its §9 and sent to design. Tasks 15–17 are cut from it.
+
+- [ ] **Step 1: Imports.** For each computation in spec §4's table, and for each module in `emitters/surface/`, list:
+  - its imports from `emitters/` outside `emitters/surface/`, with Infigraph `get_file_deps`;
+  - whether it reads a site-preference stamp (`registeredOption`, `optionDefaultArm`, `optionDefaultKind`);
+  - whether it reads the renderer's tables (`resolveRenderRules`' output, join stamps).
+- [ ] **Step 2: Construction order.** For each getter in census §7c, say whether it reads another node: a value's node, `storageNodeOf` of another kind, the node map, or a cycle guard (`#computing`). Say also whether it reads a site-preference stamp.
+- [ ] **Step 3: Separators.** Over the five grammars, check that for every list, `separatorRule !== undefined` equals `separatorCandidateKindNames.length > 0`.
+  Expected: equal everywhere. A list where they differ is a stop for review.
+- [ ] **Step 4: Report.** One table per step. Stop rules:
+  - a computation that can't leave `emitters/` without pulling an emitter in is a stop for review;
+  - a getter that reads a site-preference stamp joins the four the census names, and is stamped after the site preferences.
+
+### Task 15: Hydrate the node
+
+**Files:**
+- Modify: `compiler/model/node-map.ts`.
+  - The constructors keep no tree.
+  - `rule`, `simplifiedRule`, `renderRule`, `separatorRule`, `separatorTokenArms`, `annotations`, `ruleMetadata` and `diagnosticRule` go.
+  - Each getter in census §7c becomes a field the constructor stamps. A getter Task 14 found reading other nodes is stamped by a pass in `assemble.ts` after every node exists, beside `stampFixedWordFolds`. A getter that reads a site-preference stamp is stamped where the site preferences finish (`collectSitePreferences`).
+- Modify: `compiler/assemble.ts`, `compiler/model/delimited.ts`, `delimiter-facets.ts`, `full-form.ts` and `site-preferences.ts`, and `compiler/simplify.ts`. Their reads of another kind's tree read `nodeMap.normalizedRules[kind]`, or the `simplifiedRules` table assembly already passes.
+- Modify the emitters (census §7a):
+  - the 10 `separatorRule !== undefined` reads become `separatorCandidateKindNames.length > 0`;
+  - `templates.ts`' three `?? node.renderRule` fallbacks go;
+  - `emitSymbol`'s helper check reads `ctx.rules[name]`;
+  - the 7 per-node reads read the stamped facts. Each new field's name is the name of the getter or function that computes it today (`fieldTaggedLiterals`, `interiorOf`'s tree, and so on). A fact with no name yet is named in Task 14's report, and the name is checked against the glossary before use.
+- Modify the tools: `discover/assemble-shape-census.ts`, `classify.ts` and `separated-lists.ts` read `compilation.normalized` by kind.
+- Test: `compiler/__tests__/node-hydration.test.ts`.
+
+- [ ] **Step 1: Write the failing test.**
+  ```ts
+  it('holds no rule tree on any node, slot or value', async () => {
+  	for (const grammar of ['typescript', 'rust', 'python']) {
+  		const { nodeMap } = await emitReadyModel(grammar);
+  		for (const node of nodeMap.nodes.values()) expect(ruleObjectsReachableFrom(node)).toEqual([]);
+  	}
+  });
+  ```
+  `ruleObjectsReachableFrom` walks own properties, through slots, values and arrays. It reports any object whose `type` is a rule type and that holds a rule's `id`. It doesn't follow a reference to another node. The helper is the test's own.
+  Also add a `@ts-expect-error` row for each of `node.renderRule`, `node.simplifiedRule`, `node.rule` and `list.separatorRule`.
+- [ ] **Step 2: Run it, and see it fail.**
+  Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/node-hydration.test.ts`
+  Expected: FAIL. Every compound reports its `simplifiedRule` and `renderRule`.
+- [ ] **Step 3: Hydrate.** tsrs lists every reader of the deleted members. Census §7 is the expected list, and a reader it doesn't name is a stop for review.
+- [ ] **Step 4: Run the test, tsrs and the suite.**
+  Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/node-hydration.test.ts && pnpm --dir packages/codegen exec tsrs --noEmit && pnpm exec vitest run packages/codegen packages/tools`
+  Expected: the test passes, tsrs is clean, and the suite has the base's failures only.
+- [ ] **Step 5: Regen, compare, validate.**
+  Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
+  Expected: the status is empty and no row moves. A generated diff is a stop for review.
+- [ ] **Step 6: Commit**
+  ```bash
+  git commit -m "refactor(codegen): a node holds no rule tree; its constructor stamps the facts read from them"
+  ```
+
+### Task 16: The model's last pass
+
+**Files:**
+- Move, rename-only, as its own commit: `emitters/surface/{surface,ir-surface,sub-factories,wrapper-chain,spliced-envelopes,trivia}.ts` move to `compiler/model/`, cut as Task 14 found. Move their glossary entries from `docs/glossary/emitters-surface.md` to `docs/glossary/compiler-model.md` with `doc_entry rekey`.
+- Modify: `compiler/compile.ts`. `compileGrammar` calls `deriveSurface` last.
+- Modify: `src/generate.ts` and `__tests__/helpers/emit-ready-model.ts`, which no longer call it.
+- Modify: `compiler/model/node-map.ts`. `AssembledNodeBase` gains `builderPath`, `builderPathAlternates` and `exported`, and loses `metadata`. Each new member is a getter over a write-once private slot, and it throws before `deriveSurface` writes it.
+- Modify: `compiler/types.ts`. `NodeMap` gains `irSurface` and loses `metadata`.
+- Delete: `surfaceOf`, `irSurfaceOf`, `readFacts`, and the node's and map's `OpaqueFacts`. The slot bag's one writer is the tools' synthetic slots (`origin`). Not checked whether a compiler writer remains: Step 3's tsrs run lists any. If none remains, `origin` becomes a slot field and `OpaqueFacts` goes.
+- Modify the readers: `exportedIrKeyOf(node)` drops its `nodeMap` argument and reads `node.exported`. Every `surfaceOf` and `irSurfaceOf` reader reads the field.
+- Test: `surface.test.ts` moves beside its module and reads fields. `surface-opacity.test.ts` becomes the throw rows: a read before the pass throws, and a second `deriveSurface` throws.
+
+- [ ] **Step 1: Write the failing test.** In python's compilation (`compileGrammar({ package: grammarPackage('python') })`), the `module` node has `builderPath` set, and `nodeMap.irSurface.exported` holds `module`.
+- [ ] **Step 2: Run it, and see it fail.** Run: `pnpm exec vitest run packages/codegen/src/compiler/model/__tests__/surface.test.ts`. Expected: FAIL, because `compileGrammar` doesn't derive the surface.
+- [ ] **Step 3: Move, wire, delete the bags.** Commit the rename-only move first.
+- [ ] **Step 4: Run the tests, tsrs and the suite.** These are Task 15's commands. Expected: green, and the base's failures only.
+- [ ] **Step 5: Regen, compare, validate.** These are Task 15's commands. Expected: no generated diff and no row moves.
+- [ ] **Step 6: Commit**
+  ```bash
+  git commit -m "refactor(codegen): compile ends with the surface pass, which writes node and map fields instead of bags"
+  ```
+
+### Task 17: The record's facts land on the model
+
+**Files:**
+- Modify, for each row of spec §4's table: the computation moves into the model's last pass, or after the site preferences where Task 14 found it reads their stamps, and writes its field.
+- Modify: the emitters that computed or read the fact. They read the field. `buildNodeModel` reads the fields and still writes today's keys, so `node-model.json5` doesn't change in this task.
+- Modify: `emitters/factory-map.ts`. `buildFactoryMap` runs once, in the last pass, and the factory map is the fields. Its emitter callers read the fields.
+- Test: `compiler/__tests__/record-facts.test.ts`. For each table row, the python model holds the fact on the object spec §4 names.
+
+- [ ] **Step 1: Write the failing test.** Take one assertion per row from python's current `node-model.json5`, for example `module`'s `builderPath`, a list's `defaultDelimiter` and a slot's `chain`.
+- [ ] **Step 2: Run it, and see it fail.**
+- [ ] **Step 3: Move each computation.** Make one commit per table row, each regen-checked.
+- [ ] **Step 4: Run the tests, tsrs and the suite.** Expected: green, and the base's failures only.
+- [ ] **Step 5: Regen, compare, validate.** Expected: no generated diff, `node-model.json5` included.
+- [ ] **Step 6: Commit** (one per row)
+
+### Task 18: One serializer
+
+**Files:**
+- Modify: `emitters/node-model.ts`.
+  - One serializer writes the map, each node, each slot and each value: every own field, and every getter that takes no argument.
+  - It writes a reference to another node as that node's kind name.
+  - It leaves out the members named in `RECORD_EXCLUSIONS`, the ids and cycle guards of spec §1, and nothing else.
+  - `serializeNode`, `serializeSlot` and `serializeValue` go.
+- Modify the readers to the class's names. They are `bindings/input.ts` (`NodeModelNode`), `bindings/facts.ts`, `tools/src/validate/common.ts` (`parseNodeModel`), `rust/crates/sittir-parity-tests/tests/read_census.rs`, `scripts/ci/paired-refs/built-text.mjs`, and the tests that `JSON.parse` the file (census §1).
+- Test: `emitters/__tests__/node-model-serializer.test.ts`.
+
+- [ ] **Step 1: Write the failing test.** For each model class, every member is either written by the serializer or in `RECORD_EXCLUSIONS`. A python node's record equals the serializer's output for the class instance.
+- [ ] **Step 2: Run it, and see it fail.**
+- [ ] **Step 3: Write the serializer and move the readers.**
+- [ ] **Step 4: Run the tests, tsrs, the suite and the Rust parity test.**
+  Run: `pnpm exec vitest run packages/codegen packages/tools && cargo test -p sittir-parity-tests`
+  Expected: green, and the base's failures only.
+- [ ] **Step 5: Regen, compare, validate.**
+  Run: `pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
+  Expected: the status lists only `packages/*/.sittir/node-model.json5`, and no row moves. In the record diff:
+  - every removed key reappears under its class name;
+  - every added key is a class fact;
+  - no value changes under a key that kept its name.
+  Any other change is a stop for review.
+- [ ] **Step 6: Commit**
+  ```bash
+  git commit -m "refactor(codegen): node-model.json5 is the node map's serialized state"
+  ```
+
+### Task 19: The tools read the record's facts
+
+**Files:**
+- Modify: `tools/src/validate/common.ts`. `parseNodeModel`'s rebuilt facts (`flagTokens`, `delimiterFacets`, `slotDefaults`, `relaxes`, `factorySlots`, `isLeafKind`; census §4, item 1) read the record's fields. `factorySlotMetaOf` reads the slot's facts.
+- Modify: `emitters/node-model-read.ts`. Any helper whose fact the record now holds goes.
+- Test: the tools suite. `LoadedNodeModel`'s tables are unchanged for the five grammars, which is checked by comparing each table's JSON before and after.
+
+- [ ] **Step 1: Write the comparison.** Before the change, dump every `LoadedNodeModel` table for the five grammars to a scratch file.
+- [ ] **Step 2: Read the fields.**
+- [ ] **Step 3: Compare.** Expected: every table is equal. A difference is a stop for review.
+- [ ] **Step 4: Run the suite and `validate history`.** Expected: the base's failures only, and no row moves.
+- [ ] **Step 5: Commit**
+  ```bash
+  git commit -m "refactor(tools): the node-model reader reads the record's facts instead of deriving them again"
+  ```

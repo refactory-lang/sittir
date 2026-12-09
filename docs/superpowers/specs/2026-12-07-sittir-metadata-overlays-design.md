@@ -81,69 +81,90 @@ Render-rules' facts are written by `whitespaceChoice` (`render-rules.ts:354`) in
 
 Site-preferences' slot stamps (`optionDefaultArm`, `optionDefaultKind`, `registeredOption`) are computed from the same declarations, so they are downstream of the bag too (§9).
 
-The compiler's reads of a variant label go as follows. Link's `variantArmOf` already takes a variant's child kind from structure (the symbol's name or the alias value), so only the label and its owner are metadata.
+The rule passes' reads of a variant label go as follows. Link's `variantArmOf` already takes a variant's child kind from structure (the symbol's name or the alias value), so only the label and its owner are metadata. Assembly and the model read the bag, so their readers stay where they are.
 
-| compiler reader | what it does | end state |
+| reader | what it does | end state |
 |---|---|---|
-| link `stampLabelProvenance` | writes `definedBy` | goes: the surface reads the bag's provenance, which enrich wrote with the label |
-| link `deriveVariantChildren` → `applyOverridePolymorphs` | pushes the ambient scaffold into typescript's `public_field_definition` variant children | derived from the variant choice's minted-kind arms, or moved into wire so the parser sees it too |
-| link `ownedVariants` → `provenance.variantOf` → `KindIdentity.variantOf` | each form's owner | a surface fact |
-| link `renameOwner` | keeps the owner across renames | the surface applies link's rename record (`provenance.renamedFrom`) |
-| link `dedupeWordArms` | keeps the labelled arm among identical word arms | keeps the first arm, and merges the bags with a write-side merge that reads nothing |
-| assemble `hydrateValues` | throws on a label whose owner is absent | a diagnostics check |
-| node-map `armFactsOf`, `variantSubtypes` | slot-value arm facts, supertype forms | surface facts, read from each arm's rule |
+| link `stampLabelProvenance` | writes `definedBy` | goes: the model reads the bag's provenance, which enrich wrote with the label |
+| link `deriveVariantChildren` → `LinkedGrammar.variantChildren` | each parent's variant children, carried through normalize to assembly | assembly derives them, once, from the bag |
+| link `deriveVariantChildren` → `applyOverridePolymorphs` | pushes a parent's ambient scaffold into its variant children | goes: over the five grammars link attempts it 49 times and changes no rule (node-model census §8). Where it would fire, the parser holds the delimiters on the parent, and the push moved them into the children's rules. Link then holds no reader of "this parent declared variants" |
+| link `ownedVariants` → `provenance.variantOf` → `KindIdentity.variantOf` | each form's owner | a model fact, worked out in assembly |
+| link `renameOwner` | keeps the owner across renames | assembly applies link's rename record (`provenance.renamedFrom`) |
+| link `dedupeWordArms` | keeps one arm among identical word arms | keeps the arm without link's own `relaxedKeywords` stamp (the one that referenced the word itself), else the first. The kept arm then takes the first dropped arm's label through `carriedLabel`, the DSL's label carrier. That carries the label, its owner, `default` and provenance, and nothing else, and it does nothing when the kept arm has a label of its own. Link reads no bag. One bag holds one label, so where two arms are labelled the kept arm's own stays, as on master; python has such a site (census §8) |
+| assemble `hydrateValues` | throws on a label whose owner is absent | stays: assembly reads the bag |
+| node-map `armFactsOf`, `variantSubtypes` | slot-value arm facts, supertype forms | stay on the model, stamped at hydration (§4) |
 
-## 4. The surface
+## 4. The hydrated node and its record
 
-The surface holds what is computed from DSL-provided metadata: the facts the emitted API is wired by.
-- **The `ir` surface**: arm routes and form routes, sub-factories, the `ir` plan (groups, members and variant parents), flattened variant parents and alias wires. All of these follow variant labels.
-- **Builder paths**: each node's primary path and its alternates, from the owner routes.
-- **Exportedness**: which kinds the `ir` plan exports, and the spliced envelopes that depend on it.
-- **Wrapper chains**, which follow `hoisted`.
-- **The bindings compiler** (§8), and the render seams and preferences (§9), each in its own phase.
+The model works out every fact computed from DSL-provided metadata and holds it on the node, the slot or the node map (§1):
+- assembly works out variant parents and children, a label's owner and provenance, user-facing kinds, arm facts and supertype forms;
+- `deriveSurface` works out, over the whole map, the `ir` surface (arm and form routes, sub-factories, the `ir` plan, flattened variant parents, alias wires), builder paths, exportedness, spliced envelopes and wrapper chains;
+- the same pass computes the record's facts an emitter computes today (the table below).
 
-`deriveSurface(compilation)` runs once, in `generate.ts`, after `compileGrammar` returns and before any emitter.
-- It writes each node's bag (builder paths) and the node map's bag (the `ir` surface, the exported kinds and the spliced envelopes).
-- `compileGrammar` ends at `hydrateSlotRefs` and `stampReservedWordsets`. `stampReservedWordsets` runs inside `stampIrSurface` today, but reserved words are tree-sitter's, so it stays in compile.
+**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads a site-preference stamp is stamped after the site preferences run (§9): `configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite`, read `registeredOption`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
+- render rules from the node map's `normalizedRules`;
+- simplified rules from the compilation's `normalized.rules`, which assembly already passes as `simplifiedRules`.
 
-Readers:
-- `surfaceOf(node)` returns a node's builder path and alternates.
-- `irSurfaceOf(nodeMap)` returns the map's surface.
-- `exportedIrKeyOf(node, nodeMap)` returns `node.irKey` when the plan exports the node, and `undefined` otherwise.
+The renderer alone builds templates, from `nodeMap.normalizedRules`, as it does today. The table always holds the kind, so `templates.ts`' three fallbacks to `node.renderRule` go. Tools and diagnostics that compile read the compilation's tables. The catalog's synthetic keyword and punctuation leaves need no table entry: each holds its text.
 
-`AssembledNodeBase` loses `builderPath` and `builderPathAlternates`, and `NodeMap` loses `irSurface`. Naming stays (§1).
+**The model's last pass.** `deriveSurface` moves out of `emitters/surface/` into the model, with the modules it calls. It runs as `compileGrammar`'s last step, after `hydrateSlotRefs` and `stampReservedWordsets`, so the node map `compileGrammar` returns is whole. It writes typed fields:
+- on the node: `builderPath`, `builderPathAlternates` and `exported`;
+- on the node map: `irSurface` (the `ir` plan, the exported kinds and the spliced envelopes), and the map's facts in the table below.
 
-**No write-back.** Today `stampIrSurface` clears `irKey` on every node the plan doesn't export, and `stampSplicedEnvelopes` writes `slot.splicedEnvelope`. Once `irKey` is a compiler fact, the surface can't mutate it. So `irKey` keeps the compiler's value, the surface records exported kinds and spliced envelopes in the map's bag, and the slot field `splicedEnvelope` goes.
+The node's bag and the node map's bag go, and with them `surfaceOf`, `irSurfaceOf` and `readFacts`. Readers read the fields. Each field the pass writes is a getter over a write-once private slot: a read before the pass throws, and so does a second write.
 
-The readers that saw the cleared key:
+**No write-back.** The pass adds facts. It never rewrites one that assembly stamped. `irKey` keeps its naming value, and `exportedIrKeyOf(node)` returns `node.irKey` when `node.exported` holds and `undefined` otherwise. It reads the class and the record alike.
 
-| reader | what it reads today | end state |
+**The record's facts an emitter computes today** (census §2c) are computed in the last pass, onto the object that holds them:
+
+| fact | computed today by | held by |
 |---|---|---|
-| `resolveBuilderPaths` | a node's own path is `[irKey]` when the key is set | `exportedIrKeyOf` |
-| `isMaterializedHiddenEnvelope` (spliced-envelopes) | `irKey !== undefined` | the exported set |
-| `defaultTriviaForm`, `spelledTriviaTable` (trivia) | the node whose `irKey` is `'comment'` | `exportedIrKeyOf`; both move to `emitters/surface/trivia.ts` |
-| `emitters/node-model.ts` (2 reads), `emitters/test.ts` (1) | `irKey` into emitted files | `exportedIrKeyOf` |
-| `tools/src/validate/common.ts` (2), `tools/src/probe/stages.ts` (1) | `irKey`; both of `common.ts`'s reads test for `undefined` | `exportedIrKeyOf` |
-| sub-factories `tupleSeatOf` | `group.irKey !== undefined`; it runs both inside the derivation, before the clear, and from emitters, after it | not checked: whether the two results differ. A probe decides first. If they're equal it reads `node.irKey`; if they differ, that's a stop for review |
+| `layout` | `layoutTokenKindsOf` (`compiler/model/layout-kinds.ts`) | the node map |
+| `factoryShape`, `forwardsTo`, `forwardsArguments`, `factoryFields`; a slot's `valueSource`, `blank`, `separator`; `polymorphVariants`, `fieldAliasMap` | `buildFactoryMap` (`emitters/factory-map.ts`) | the node, the slot, the node map |
+| `bareAccepts`, `textLeavesThrough` | `bareAcceptClosure`, `transparentEnvelopeTextLeaves` (`emitters/from.ts`) | the node |
+| `shownAs` | `shownAsOf` (`emitters/node-model.ts`) | the node |
+| `interiorPart` | `interiorOf` (`emitters/interior.ts`) | the node |
+| `defaultDelimiter` | `declaredDelimiterDefault` (`emitters/factories.ts`) | the list |
+| a slot's `chain` | `wrapperChainOfSlot`, `chainReadsAsList` | the slot |
+| a value's `seat`, a list's `elementSeats` | `seatOf`, `spelledSeat` (sub-factories) | the value, the list |
+| `spelledTrivia` | `spelledTriviaTable` | the node map |
+| `reservedWordsets` | `reservedWordset` over the kind entries | the node map |
 
-- Every other `irKey` read is assemble's naming or node-map's construction, and both run before compile ends. So no compiler reader needs exportedness.
-- `siblingLeads` reads builder paths, so it moves to `emitters/surface/trivia.ts`. `emptyForms` reads derived naming, so it stays in `compiler/model/trivia.ts`.
-- `catalog-coverage` and `scc` may keep type names. scc's supertype sets are keyed by kind all the same, because `slotElementKinds` reached a kind through its type name: a round trip, not a boundary need.
-- The render-as-entry check in `collectGrammarDiagnosticsForGrammar` asks which leaves the from-text emitter can't build (`textlessLeafKinds`, in `emitters/built-from-text.ts`), so it runs on the surface side. Its records keep their place in `grammar-diagnostics.json`.
+Emitters read these facts from the model, and the factory map is built once, by the last pass (census §4, item 4).
+- A slot's `registered` and `optionDefault` are class facts already: `registeredOption` and `optionDefaultArm`, stamped by the site preferences (§9). Those read the renderer's rules, so they run after compile, and the record is written after them.
+- Which emitter modules each computation imports, and whether it reads a stamp from the render pipeline, is measured first. A computation that reads such a stamp runs after the site preferences, not at the end of compile. A computation that can't move without pulling an emitter in is a stop for review.
 
-## 5. Enforcement: the compiler's TS project
+**The record.** `node-model.json5` is the serialized node map. One serializer writes the map, each node, each slot and each value: every field, and every getter that takes no argument. It leaves out the ids and cycle guards (§1). It writes a reference to another node as that node's kind name, so the record has no cycle.
+- The ids it leaves out are named in one list beside the serializer. A test fails when a member of a model class is neither written nor in that list.
+- The record's keys are the class's member names. Where the record holds a class fact under another name (census §4, item 2), it takes the class's name.
+- `serializeNode`, `serializeSlot` and `serializeValue` go, and so do `buildNodeModel`'s hand-built fields.
+
+**The record's readers** read the class's names. They are `grammarInput`, `parseNodeModel`, the Rust parity test, CI's `built-text.mjs` and the tests.
+- `parseNodeModel`'s rebuilt facts (`flagTokens`, `delimiterFacets`, `slotDefaults`, `relaxes`, `factorySlots`, `isLeafKind`; census §4, item 1) read the record's fields instead of deriving them again.
+- The bindings derivation's `spells`, `contextualKeywords` and `fixedTokens` (census §4, item 3) are outside this change. Not checked: whether the model can hold them.
+
+The render-as-entry check in `collectGrammarDiagnosticsForGrammar` asks which leaves the from-text emitter can't build (`textlessLeafKinds`, in `emitters/built-from-text.ts`), so it stays with the emitters. Its records keep their place in `grammar-diagnostics.json`.
+
+## 5. Enforcement
+
+Two walls hold the line.
+- **The bag wall** stands between the rule passes and the bag's readers (§1). The annotations gate (§2) fails when a file outside its reader list reads a rule's bag. The readers are the DSL layer, compiler diagnostics, assembly (`compiler/assemble.ts`) and the model (`compiler/model/`). Link, normalize, simplify and their helpers are outside the list.
+- **The compiler's TS project** keeps the compiler, which is the rule passes and the model, from importing an emitter.
+
+### The compiler's TS project
 
 The compiler is its own TS project, `packages/codegen/tsconfig.compiler.json` (`composite: true`).
 - **What it lists:** `src/`, minus `src/emitters/`, the tests and the files that run emission. Those are `src/index.ts`, `src/run-codegen.ts`, `src/generate.ts`, `src/trace.ts`, `src/validate/`, `src/scripts/emit-diff.ts`, `src/bindings/index.ts`, `src/bindings/input.ts`, and the pinned-reader files with `src/bootstrap/pinned.ts` (those have their own project). It also lists `packages/common/src` and `packages/types/src`, which the root `paths` resolve to.
 - **After §8's phase,** the list drops `src/bindings/` and `src/scripts/generated-manifest.ts`.
+- **After §4's hydration,** the list holds the model's last pass, with the modules that moved in from `emitters/surface/`.
 - **How it runs:** codegen's `type-check` script runs `tsrs -p tsconfig.compiler.json`, so CI's workspace type-check fails when a compiler file imports a surface-side file.
 - **The build:** `tsconfig.build.json` is unchanged. The compiler project is a check.
 
 **The mechanism, verified.** A composite project that imports a file outside its file list fails with TS6307 ("is not listed within the file list of project"). On 2026-12-07 this held in a two-project probe under tsrs 0.20.1 (TypeScript 7.1.0-beta), with both `--build` and `-p --noEmit`. The real project at 95a63aef1 fails with 32 TS6307 errors, and every one names an emitter file.
 
-**Why the wall stands at the compiler's edge.** TS6307 is raised in the importing project, so the list has to belong to the project that must not reach the surface. A wall around `emitters/surface/` alone would let a compiler file reach the surface through any emitter it imported.
+**Why the wall stands at the compiler's edge.** TS6307 is raised in the importing project, so the list has to belong to the project that must not reach the emitters. A wall around the emitters alone would let a compiler file reach one through any module the wall left out.
 
-**What the split takes.** An import census at 95a63aef1 finds 13 compiler-side files that import emitter modules. Once those edges are cut, the only files outside the project are the ones listed above; a simulated graph of the cuts confirms it.
+**What the split took.** An import census at 95a63aef1 found 13 compiler-side files that imported emitter modules. Once those edges were cut, the only files outside the project were the ones listed above; a simulated graph of the cuts confirmed it.
 
 | file | imports | cut |
 |---|---|---|
