@@ -1,6 +1,6 @@
 # Corpus reference runs for every grammar
 
-**Status:** draft for the user's review. The approach and the projects are the user's picks (2026-12-09: "A: generalize next.js", "Use these"). Written by sittir-brainstorm.
+**Status:** approved by the user, 2026-12-09 ("Approve"). The approach and the projects are the user's picks the same day ("A: generalize next.js", "Use these"). Written by sittir-brainstorm. The plan is `docs/superpowers/plans/2026-12-09-corpus-reference-per-grammar.md`.
 
 ## Why
 
