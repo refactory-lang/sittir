@@ -134,9 +134,10 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
 }
 
 /// Whether each leaf and unit cell of the record at `at` in `arena` names a
-/// node of `runs` by the row of its holder's run that records its site
-/// (`RunNodes::row_index`): a leaf one of its `TextRef`'s span, a unit one
-/// only where a row records its site.
+/// node of `runs`: by the row of its holder's run that records its site
+/// (`RunNodes::row_index`), or a leaf no row describes by its site
+/// (`NodeSite::Leaf`); a leaf one of its `TextRef`'s kind and span, a unit
+/// one only where a row records its site.
 fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<bool, super::ArenaError> {
     let cells = super::view::parsed_cells(arena, at, N::shape, bits)?;
     let own = runs.index_of(at)?;
@@ -144,14 +145,19 @@ fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn A
     for (shape, item, cell) in cells {
         let site = super::site::CellSite { word: shape.word, item };
         let named = match cell {
-            Cell::Leaf { kind, text, .. } => match (rows.site(site)?, super::text_span(arena.text_ref_at(text)?)) {
-                (Some((row, ..)), Some(span)) => {
-                    let index = runs.row_index(at, row.0)?;
-                    let kid = runs.kid(index);
-                    kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
+            Cell::Leaf { kind, text, .. } => {
+                let index = match rows.site(site)? {
+                    Some((row, ..)) => Some(runs.row_index(at, row.0)?),
+                    None => runs.index_at(super::NodeSite::Leaf(crate::trivia_store::Site { holder: at, word: shape.word, item: crate::types::ItemIndex(item) })),
+                };
+                match (index, super::text_span(arena.text_ref_at(text)?)) {
+                    (Some(index), Some(span)) => {
+                        let kid = runs.kid(index);
+                        kid.span() == span && kid.display == kind && (index == own || runs.parent(index).is_some())
+                    }
+                    _ => false,
                 }
-                _ => false,
-            },
+            }
             Cell::Unit { kind } if kind != KindId::BLANK => match rows.site(site)? {
                 Some((row, ..)) => {
                     let index = runs.row_index(at, row.0)?;

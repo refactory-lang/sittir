@@ -120,29 +120,29 @@ const SCM: &str = r#"; a comment
 #[test]
 fn the_rust_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), &probe_input("engine.rs"));
-    assert_eq!(words, ArenaWords { chunks: 3, words: 35994, hash: 5_023_764_222_247_206_647 });
+    assert_eq!(words, ArenaWords { chunks: 3, words: 31569, hash: 8_431_750_157_030_598_799 });
 }
 
 #[test]
 fn the_typescript_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults(), &probe_input("create-engine.ts"));
-    assert_eq!(words, ArenaWords { chunks: 3, words: 20123, hash: 6_044_497_262_658_750_617 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 16831, hash: 13_543_141_576_778_044_232 });
 }
 
 #[test]
 fn the_python_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults(), PYTHON);
-    assert_eq!(words, ArenaWords { chunks: 2, words: 3861, hash: 9_453_189_171_824_457_760 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 3400, hash: 13_815_143_625_209_051_067 });
 }
 
 #[test]
 fn the_regex_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults(), REGEX);
-    assert_eq!(words, ArenaWords { chunks: 2, words: 927, hash: 3_229_945_089_819_670_292 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 820, hash: 11_759_907_289_424_338_926 });
 }
 
 #[test]
 fn the_scm_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_scm::render::AnyNode>(sittir_scm::ScmGrammar, sittir_scm::render::options::defaults(), SCM);
-    assert_eq!(words, ArenaWords { chunks: 2, words: 1108, hash: 3_498_222_051_815_823_364 });
+    assert_eq!(words, ArenaWords { chunks: 2, words: 914, hash: 992_176_192_438_034_757 });
 }

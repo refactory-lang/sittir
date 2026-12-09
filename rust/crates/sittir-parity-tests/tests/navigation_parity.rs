@@ -1,8 +1,8 @@
-//! What the readers that walk a read's records answer, recorded before any
-//! row they read goes: edge levels, depth moves, list delimiters and
-//! separators, line starts, placed sides, query results as (kind, span)
-//! sequences with their units, and each node's field and named flag, on
-//! every fixture of every grammar, malformed sources included.
+//! What the readers that walk a read's records answer: edge levels, depth
+//! moves, list delimiters and separators, line starts, placed sides, query
+//! results as (kind, span) sequences with their units, and each node's field
+//! and named flag, on every fixture of every grammar, malformed sources
+//! included.
 //!
 //! Each answer is read through the reader's own API and written as text
 //! naming kinds and fields, never words, so it survives a change of the
@@ -16,7 +16,8 @@
 //! Each node's field is its parent cell's slot's, and its named flag follows
 //! from the slot and its kind; a node for which they do not is listed in
 //! `navigation_parity.exceptions.txt`, a fact the cells cannot state. A slot
-//! whose row the run does not hold is listed as a lost lookup, never skipped,
+//! holding a leaf whose node the reader does not find from the cell's site
+//! (`site::node_site`, `RunNodes::index_at`) is listed as a lost lookup, never skipped,
 //! and each line names its source and its place in that source's walk, so a
 //! second occurrence of one mismatch is a line of its own. The audit also
 //! records how many holders it visited in each source, so a change that
@@ -26,9 +27,9 @@
 //! changes it.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::side::{RunEntry, SideRecord};
-use sittir_core::arena::site::CellSite;
-use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar};
+use sittir_core::arena::side::SideRecord;
+use sittir_core::arena::site::{node_site, CellSite, SiteRows};
+use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, NodeSite, RecordCells, RecordGrammar};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
 use sittir_core::options::{ResolvedOptions, Side};
@@ -37,7 +38,7 @@ use sittir_core::trivia_table::TriviaSide;
 use sittir_core::render::SourceTable as _;
 use sittir_core::slot::NodeIdOrCoordinate;
 use sittir_core::tree_sitter::Language;
-use sittir_core::types::{KindId, NodeIndex};
+use sittir_core::types::{KindId, NodeId, NodeIndex};
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -198,7 +199,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
     }
     answers.insert("placed", placed_text);
 
-    let (found, holders) = field_and_named_exceptions::<G, N>(name, language, &*built, root, &walked, &records);
+    let (found, holders) = field_and_named_exceptions::<G, N>(name, language, &*built, root, &records);
     exceptions.extend(found);
     answers.insert("node-facts", format!("holders visited: {holders}\n{}", exceptions.join("\n")));
     (answers, exceptions)
@@ -209,11 +210,17 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
 }
 
 /// Each child a record's cells name, with the slot's field and whether the
-/// slot shows the child's kind as named, beside the facts the run holds for
-/// that child.
-fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, language: &Language, arena: &dyn ArenaRead, root: Address, _walked: &[(usize, Kid)], _records: &Records<'_, G>) -> (Vec<String>, usize) {
+/// slot shows the child's kind as named, beside the field and named flag the
+/// reader answers for that child: a record's, found by its address, and a
+/// leaf's or unit's, found from its cell's site (`site::node_site`).
+fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, language: &Language, arena: &dyn ArenaRead, root: Address, records: &Records<'_, G>) -> (Vec<String>, usize) {
     let bits = G::KIND_BITS;
     let named = G::named_kind;
+    let mut runs = match records.nodes() {
+        sittir_core::nodes::Navigation::Runs(runs) => runs,
+        sittir_core::nodes::Navigation::Tree(_) => unreachable!("records are navigated by their runs"),
+    };
+    let mut sites = SiteRows::default();
     let mut found = Vec::new();
     let mut visited = 0;
     for holder in sittir_parity_tests::records_under(arena, root, N::shape, bits) {
@@ -221,17 +228,7 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
         let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {kind:?}, a kind with no record shape"));
         visited += 1;
         let words = arena.words(holder, shape.words).expect("a record");
-        let side = side_of(arena, holder);
-        let mut at_word = 0;
-        let rows: Vec<(u32, RunEntry)> = side
-            .run
-            .iter()
-            .map(|entry| {
-                let here = at_word;
-                at_word += entry.words();
-                (here, *entry)
-            })
-            .collect();
+        let own = side_of(arena, holder).at_site;
         for cell in shape.cells {
             let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
             let values: Vec<&[u32]> = match cell.run {
@@ -240,31 +237,31 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                 Some(width) => ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").collect(),
             };
             for (item, value) in (0..).zip(values) {
-                let site = CellSite { word: cell.word, item };
-                let facts = match Cell::decode(CellWord(value[0]), arena, bits).expect("a cell") {
-                    Cell::Child { at, .. } => side_of(arena, at).node,
-                    held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if side.at_site != Some(site) => {
-                        let looked = rows.iter().find_map(|(_, entry)| match entry {
-                            RunEntry::Row { facts, site: Some(described), .. } if *described == site => Some(*facts),
-                            _ => None,
-                        });
-                        if looked.is_none() && matches!(held, Cell::Leaf { .. }) {
-                            found.push(format!("{name}: a {}: its slot {} holds a leaf at item {item} and the run holds no row for its site (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key));
+                let index = match Cell::decode(CellWord(value[0]), arena, bits).expect("a cell") {
+                    Cell::Child { at, .. } => runs.index_of(at).ok(),
+                    held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if own != Some(CellSite { word: cell.word, item }) => {
+                        let index = match node_site(arena, N::shape, bits, NodeId::leaf(holder.0, cell.word, item), &mut sites) {
+                            Ok(NodeSite::Unit(_)) | Err(_) => None,
+                            Ok(kept) => runs.index_at(kept),
+                        };
+                        if index.is_none() && matches!(held, Cell::Leaf { .. }) {
+                            found.push(format!("{name}: a {}: its slot {} holds a leaf at item {item} and the reader finds no node at its site (a lost lookup)", kind_text::<G>(KindId(kind.0)), cell.key));
                         }
-                        looked
+                        index
                     }
                     _ => None,
                 };
-                let Some(facts) = facts else { continue };
-                let stamped = facts.stamped_kind();
+                let Some(index) = index else { continue };
+                let kid = runs.kid(index);
+                let stamped = kid.display;
                 let expected_named = named(stamped) || (cell.listed)(stamped, named);
-                if facts.field != cell.field || facts.named != expected_named {
+                if kid.field != cell.field || kid.named != expected_named {
                     found.push(format!(
                         "{name}: {} in a {}: the node says field={} named={}, its slot {} says field={} named={}",
                         kind_text::<G>(stamped),
                         kind_text::<G>(KindId(kind.0)),
-                        field_text(language, facts.field),
-                        facts.named,
+                        field_text(language, kid.field),
+                        kid.named,
                         cell.key,
                         field_text(language, cell.field),
                         expected_named

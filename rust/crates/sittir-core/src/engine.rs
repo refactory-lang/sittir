@@ -3184,7 +3184,7 @@ impl<G: EngineGrammar> Engine<G> {
         } else {
             let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
-            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), &mut writer, &mut placed, &mut apart) {
+            let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, &mut writer, &mut placed, &mut apart) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };

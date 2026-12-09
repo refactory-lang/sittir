@@ -702,7 +702,6 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
         Cell::Absent => "absent",
         Cell::Leaf { kind, text, .. } => {
             let span = span_of(text);
-            let row = row.expect("a leaf's row");
             tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(width);
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
@@ -710,11 +709,16 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             let holder_kind = header_of(arena.word(holder).expect("a header"), bits).0;
             dump_cell(tally, "leaf", (holder, holder_kind, holder_start), shape.key, kind, (span.start, span.end));
             *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
-            tally.largest_row = tally.largest_row.max(row);
-            if row >= 2 {
-                named.insert(row as usize - 2, (kind, Naming::Leaf, shape.key));
-            } else if row == 1 {
-                own.push((kind, Naming::Leaf));
+            match row {
+                Some(row) if row >= 2 => {
+                    tally.largest_row = tally.largest_row.max(row);
+                    named.insert(row as usize - 2, (kind, Naming::Leaf, shape.key));
+                }
+                Some(row) => {
+                    tally.largest_row = tally.largest_row.max(row);
+                    own.push((kind, Naming::Leaf));
+                }
+                None => {}
             }
             "leaf"
         }

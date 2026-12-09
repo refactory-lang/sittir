@@ -59,10 +59,10 @@ fn a_read_writes_no_fixed_token_row() {
     use sittir_typescript::TypeScriptGrammar as Grammar;
     let arguments = read::<Grammar, AnyNode, _>(Grammar, options::defaults, "f(a, b)\n", |arena, root| {
         let at = record_of::<Grammar, AnyNode>(arena, root, kind::ARGUMENTS);
-        let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site, Grammar::KIND_BITS).expect("a leaf's row")).collect();
+        let named: Vec<Option<u32>> = cells_of::<Grammar, AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site, Grammar::KIND_BITS).ok()).collect();
         (side_of(arena, at).run.len(), named)
     });
-    assert_eq!(arguments, (2, vec![2, 6]));
+    assert_eq!(arguments, (0, vec![None, None]), "the parentheses and the comma have no row, and the two leaves their cells state none");
 }
 
 #[test]
@@ -441,8 +441,9 @@ fn a_token_read_by_its_interior_keeps_the_lines_inside_it() {
     each_grammar!(check);
 }
 
-/// What holds a placed side: its kind and span, none for a unit, which a
-/// read without rows knows by its cell alone.
+/// What holds a placed side: its kind and span, for a leaf no row describes
+/// its `TextRef`'s, and no span for a unit, which a read without rows knows
+/// by its cell alone.
 fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: NodeSite) -> (KindId, Option<Span>) {
     match site {
         NodeSite::Record(at) => {
@@ -461,17 +462,20 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
                 RunEntry::Record { at, .. } => holder_of::<G, N>(arena, NodeSite::Record(at)),
             }
         }
-        NodeSite::Unit(site) => {
+        NodeSite::Leaf(site) | NodeSite::Unit(site) => {
             let kind = header_of(arena.words(site.holder, 1).expect("a header")[0], G::KIND_BITS).0;
             let shape = N::shape(kind).expect("a record shape");
             let words = arena.words(site.holder, shape.words).expect("a record");
-            let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the unit's cell");
+            let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the site's cell");
             let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
             let value = match cell.run {
                 None => Cell::decode(CellWord(held[0]), arena, G::KIND_BITS),
-                Some(width) => Cell::decode(CellWord(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the unit's item")[0]), arena, G::KIND_BITS),
+                Some(width) => Cell::decode(CellWord(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the site's item")[0]), arena, G::KIND_BITS),
             };
-            (value.expect("a cell").kind().expect("a unit's kind"), None)
+            match value.expect("a cell") {
+                Cell::Leaf { kind, text, .. } => (kind, text_span(arena.text_ref_at(text).expect("a leaf's TextRef"))),
+                unit => (unit.kind().expect("a unit's kind"), None),
+            }
         }
         NodeSite::Flag { .. } | NodeSite::Count { .. } => panic!("a side is placed on a presence slot"),
     }

@@ -93,6 +93,13 @@ pub struct CellShape {
 impl CellShape {
     /// No listed kinds and no field, for a struct update to fill.
     pub const BARE: Self = Self { word: 0, width: 0, run: None, forms: 0, built: 0, key: "", listed: |_, _| false, field: None };
+
+    /// Whether this slot shows a child of `kind` as named, given the parser's
+    /// named fact for a kind: a named kind, or one the slot lists (`listed`).
+    #[must_use]
+    pub fn shows_named(&self, kind: KindId, named: fn(KindId) -> bool) -> bool {
+        named(kind) || (self.listed)(kind, named)
+    }
 }
 
 /// The record shapes a node type is written as, by the kind a record's

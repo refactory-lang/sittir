@@ -463,10 +463,12 @@ fn a_row_named_on_its_own_is_refused_its_parent_by_name() {
     use sittir_core::arena::{Address, ArenaError, ArenaRead, RunNodes, RunTable};
     use sittir_core::engine::{Engine, EngineGrammar};
     use sittir_core::nodes::Nodes;
-    let source = "fn f(a: u8) {}\n";
+    let source = "fn f(bool: u8) {}\n";
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
     let built = engine.written().built();
+    // The parameter `bool`, a keyword read as an identifier, is an aliased
+    // leaf, whose row its record keeps.
     let mut found = None;
     for at in sittir_parity_tests::records_under(&*built, root, <sittir_rust::render::AnyNode as sittir_core::arena::RecordCells>::shape, sittir_rust::RustGrammar::KIND_BITS) {
         let side = SideRecord::read(&*built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");

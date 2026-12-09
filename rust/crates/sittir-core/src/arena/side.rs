@@ -510,6 +510,16 @@ impl NodeFacts {
         self.alias.unwrap_or(self.kind)
     }
 
+    /// Whether the token spanning `span` of `text` abuts the next token as
+    /// the text alone tells it: the token has width and ends in a line
+    /// break, and the byte after it is no whitespace, a byte only the next
+    /// token starts at.
+    #[must_use]
+    pub fn abuts_next_in(text: &str, span: Span) -> bool {
+        let bytes = text.as_bytes();
+        span.start < span.end && bytes.get(span.end as usize - 1) == Some(&b'\n') && bytes.get(span.end as usize).is_some_and(|byte| !byte.is_ascii_whitespace())
+    }
+
     fn put(self, put: &mut dyn FnMut(u32)) -> Result<(), ArenaError> {
         put(self.word()?);
         if let Some(alias) = self.alias {
