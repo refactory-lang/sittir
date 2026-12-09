@@ -2018,7 +2018,7 @@ Visits every rule node under a value, whatever field holds it.
 
 ### `packages/codegen/src/compiler/link.ts::inlineListCycleNames`
 
-The `inline:` entries that reach themselves through other entries, read from the parser-facing rule bodies (a reference through an unlisted rule stops the parser's expansion and is not an edge). The parser refuses a self-reference (`cannot be inlined because it contains a reference to itself`) and aborts on a cycle between entries, so link records the blocking `inline-array-cycle` diagnostic and holds the entries, which keeps simplify from expanding them. The hold wins over any role the cycle search gave them.
+The `inline:` entries that reach themselves through other entries, read from the parser-facing rule bodies (a reference through an unlisted rule stops the parser's expansion and is not an edge). The parser refuses a self-reference (`cannot be inlined because it contains a reference to itself`) and aborts on a cycle between entries, so link records the blocking `inline-list-cycle` diagnostic and holds the entries, which keeps simplify from expanding them. The hold wins over any role the cycle search gave them.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::CycleRole`
 

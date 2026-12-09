@@ -316,18 +316,18 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 	it('an inline: entry that reaches itself is refused with a named diagnostic, as the parser refuses it', async () => {
 		const { linked, diagnostics } = await compile(selfInline);
 		expect(linked.cycleSeats.get('_a')).toBe('hold');
-		expect(diagnostics.map((record) => record.code)).toContain('inline-array-cycle');
+		expect(diagnostics.map((record) => record.code)).toContain('inline-list-cycle');
 	}, 120_000);
 
 	it('an unlisted rule between listed ones is not a cycle the parser refuses', async () => {
 		const { diagnostics } = await compile(unlistedBridge);
-		expect(diagnostics.map((record) => record.code)).not.toContain('inline-array-cycle');
+		expect(diagnostics.map((record) => record.code)).not.toContain('inline-list-cycle');
 	}, 120_000);
 
 	it('a cycle between listed entries is refused and held', async () => {
 		const { linked, diagnostics } = await compile(mutualList);
 		expect([...linked.cycleSeats].sort()).toEqual([['_a', 'hold'], ['_b', 'hold']]);
-		expect(diagnostics.map((record) => record.code)).toContain('inline-array-cycle');
+		expect(diagnostics.map((record) => record.code)).toContain('inline-list-cycle');
 	}, 120_000);
 
 	it('a stamped repeat member keeps its reference in its parent', async () => {

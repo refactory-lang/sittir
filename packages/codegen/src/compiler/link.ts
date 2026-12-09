@@ -203,7 +203,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const inlineListCycle = inlineListCycleNames(rules, linkCtx);
 	if (inlineListCycle.length > 0) {
 		linkCtx.diagnostics.fail({
-			code: 'inline-array-cycle',
+			code: 'inline-list-cycle',
 			message: `${inlineListCycle.length} inline: entry(ies) reach themselves through the inline: list; the parser cannot inline them`,
 			details: { kinds: [...inlineListCycle].sort() }
 		});
