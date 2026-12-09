@@ -507,47 +507,25 @@ git commit -m "build(codegen): the bindings compiler leaves the compiler's proje
 ### Task 13: Size the move
 
 - [x] **Step 1: List what moves and what stays.** Cover `resolveRenderRules`' seam resolution, `stampStaticSpacing` and `collectSitePreferences`, with every caller and every compiler-side importer of `render-rules.ts` and `site-preferences.ts`. For each export, say which ones read the options block and which compiler passes use them.
-- [x] **Step 2: Propose the split.** The derived facts become fields of the render rules the passes produce. `default` and `origin`, and the slot stamps `optionDefaultArm`, `optionDefaultKind` and `registeredOption`, become surface facts. Give the files and the edges cut.
-- [ ] **Step 3: Report to brainstorm.** The phase's tasks are written from the ruling.
+- [x] **Step 2: Place the passes.** This was first proposed as a move to `emitters/surface/`, with the stamps in a map bag. It was placed again on 2026-12-08 under spec §1's amended line and §9: option registration is the model's, at compile; seam resolution is the renderer's; the stamps stay on the model.
+- [ ] **Step 3: Report to brainstorm.** The report is the placement below. Any tasks left in the phase are written from the ruling on it.
 
-**Sizing** (design, 2026-12-07, at 7b6d36edc; read from the code, nothing run).
+**Placement** (design, 2026-12-08, against spec §9; read from master `db926947c` and the rule-library branch's `registerOptions`; nothing run).
 
-- **The passes run only from emitters.**
-  - `resolveRenderRules` and `stampStaticSpacing` are called only from `emitters/emit.ts`. `stampStaticSpacing` already lives in `emitters/templates.ts`.
-  - `collectSitePreferences` is called only from `emitters/emit.ts`, `render-module.ts` and `options.ts`.
-- **Three modules form a closed cluster, and they move to `emitters/surface/` whole:**
-  - `compiler/model/render-rules.ts`: 1202 lines, 32 exports;
-  - `compiler/model/site-preferences.ts`: 334 lines, 10 exports;
-  - `compiler/model/site-addresses.ts`: 287 lines, 11 exports.
-
-  No compiler-side file imports their exports, except each other and the two diagnostics below. `render-rules.ts` and `site-preferences.ts` read the options block (two reads each), and `site-addresses.ts` resolves its declarations.
-- **The edges to cut:**
-
-| site | what it reads | the cut |
-|---|---|---|
-| `compiler/diagnostics/grammar-diagnostics.ts`: `indentDiagnostics`, `undeclaredSeparatorDiagnostics` | the options block; `SitePreferencesConfig`, `undeclaredSeparatorSites` | both join Task 5's surface-side diagnostics, and their records keep their place |
-| `compiler/model/delimiter-facets.ts`: `stampDelimiterFacets` | `registeredOption`, `optionDefaultArm` | moves with the cluster. Its only caller is `site-preferences.ts`. `stampDelimiterTokens` (assemble) and `delimiterOwners` (delimited) stay |
-| node-map: `AbstractAssembledCompound.configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite` | `registeredOption` | become surface functions. Every reader runs after compile: the emitters, sub-factories, and trivia's `innerKinds`/`innerRegions`, which only emitters call |
-| node-map: `AssembledSupertype.optionDefaultSubtype` | `optionDefaultArm`, with variant labels | a surface function. Its readers are `emitters/from.ts` and `emitters/overlays/portable/build.ts` |
-| `compiler/link.ts:911`, `options: renameRecord(raw.options)` | applies link's rename record to the options block | the surface applies the rename record where it reads the options, as with `renameOwner` in spec §3. Not checked: whether a compile pass reads the renamed options |
-
-- **No write-back.** `collectSitePreferences` writes `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, and `optionDefaultArm` on supertypes, after compile. Those fields go. As with Task 4's exported kinds, the surface keeps a site-preferences record in the map's bag. Its readers are about 25 sites in the emitters, plus `wrapper-chain.ts`, which is already on the surface after Task 2.
-- **Render facts.** `spacing`, `arm` and `edgeLiterals` become fields of the render rules `resolveRenderRules` returns, and `default` and `origin` become surface facts on them. Phase 2's interim move of all five keys to render-rule fields stands. The `RenderRule` type of the compiled model stays in the compiler; only seam resolution moves.
-- **Size:**
-  - 3 modules moved (1823 lines);
-  - 1 function split off `delimiter-facets.ts`;
-  - 5 node-map getters reworked as surface functions;
-  - 4 stamp fields replaced by the map record (about 30 read sites);
-  - 2 diagnostics moved;
-  - 1 rename application in link moved.
-- **Order.** The rule-library branch edits `render-rules.ts` (+291 lines) and `site-preferences.ts` (+31), so Phase 6 starts after the branch merges, and after Phase 1 (which provides Task 5's diagnostics module and the map bag). Its gate is the byte-identical regen.
-
+- **Option registration is at compile.** The rule-library branch moves it there: `registerOptions` runs right after assembly and stamps `registeredOption`, `optionDefaultArm` and `optionDefaultKind`, and `collectSitePreferences` registers nothing. Those stamps are model facts and stay where they are. There is no map bag and no record outside the model.
+- **`configSlots`, `soleSlot`, `innerGaps` and `innerSite` stay on the model.** They read `registeredOption`, so Phase 7 stamps them after `registerOptions` (spec §4).
+- **`AssembledSupertype.optionDefaultSubtype`** reads `optionDefaultArm` and variant labels, both model facts, so it stays on the model.
+- **The render facts.** `spacing`, `arm` and `edgeLiterals`, and a whitespace arm's `default` and `origin`, are fields of the render rules `resolveRenderRules` returns. Phase 2's interim move made them so.
+- **The cluster stays.** `render-rules.ts`, `site-preferences.ts` and `site-addresses.ts` stay in `compiler/model/`, inside the compiler's project. `stampDelimiterFacets` stays with its caller, `collectSitePreferences`.
+- **The diagnostics stay.** `indentDiagnostics` and `undeclaredSeparatorDiagnostics` are compiler diagnostics, and those may read the options block.
+- **Link's `renameRecord(raw.options)`** applies link's rename record to the options block, a grammar-level table, not a rule's bag, so it stays. Not checked: whether a compile pass reads the renamed options.
+- **What is left.** Nothing moves. The ruling decides whether Phase 6 closes with this placement or keeps one check: the annotations gate over the three modules (spec §9's unchecked line).
 
 ---
 
 ## Phase 7 — the node model is the hydrated node
 
-Spec §1 and §4: a node is fully hydrated and holds no rule tree, the model works out every fact the record holds, and `node-model.json5` is the node map's serialized form, less ids and cycle guards. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`) lists every read and every fact. Phase 7 starts after Phase 2 merges, since Tasks 15–17 edit the files Phase 2 edits (`node-map.ts`, `assemble.ts`, link).
+Spec §1 and §4: a node is fully hydrated and holds no rule tree, the model works out every fact the record holds, and `node-model.json5` is the node map's serialized form, less ids and cycle guards. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`) lists every read and every fact. Phase 7 starts after Phase 2 and the rule-library branch merge. Tasks 15–17 edit the files Phase 2 edits (`node-map.ts`, `assemble.ts`, link), and the branch moves option registration to compile (`registerOptions`), which Tasks 14 and 15 build on.
 
 Gates:
 - Tasks 15–17 and 19: the regen is byte-identical (the Phase 1 gate) and `validate history` is unchanged.
@@ -559,14 +537,15 @@ Nothing is committed but the result, which is appended to the census note as its
 
 - [ ] **Step 1: Imports.** For each computation in spec §4's table, and for each module in `emitters/surface/`, list:
   - its imports from `emitters/` outside `emitters/surface/`, with Infigraph `get_file_deps`;
-  - whether it reads a site-preference stamp (`registeredOption`, `optionDefaultArm`, `optionDefaultKind`);
+  - whether it reads an option registration (`registeredOption`, `optionDefaultArm`, `optionDefaultKind`, which `registerOptions` stamps at compile) or a stamp `collectSitePreferences` writes after compile (a spacing site's default, `delimiterFacets`);
   - whether it reads the renderer's tables (`resolveRenderRules`' output, join stamps).
-- [ ] **Step 2: Construction order.** For each getter in census §7c, say whether it reads another node: a value's node, `storageNodeOf` of another kind, the node map, or a cycle guard (`#computing`). Say also whether it reads a site-preference stamp.
+- [ ] **Step 2: Construction order.** For each getter in census §7c, say whether it reads another node: a value's node, `storageNodeOf` of another kind, the node map, or a cycle guard (`#computing`). Say also whether it reads an option registration or a stamp `collectSitePreferences` writes.
 - [ ] **Step 3: Separators.** Over the five grammars, check that for every list, `separatorRule !== undefined` equals `separatorCandidateKindNames.length > 0`.
   Expected: equal everywhere. A list where they differ is a stop for review.
 - [ ] **Step 4: Report.** One table per step. Stop rules:
   - a computation that can't leave `emitters/` without pulling an emitter in is a stop for review;
-  - a getter that reads a site-preference stamp joins the four the census names, and is stamped after the site preferences.
+  - a getter that reads an option registration joins the four the census names, and is stamped after `registerOptions`;
+  - a getter that reads a stamp `collectSitePreferences` writes is stamped after it.
 
 ### Task 15: Hydrate the node
 
@@ -574,7 +553,7 @@ Nothing is committed but the result, which is appended to the census note as its
 - Modify: `compiler/model/node-map.ts`.
   - The constructors keep no tree.
   - `rule`, `simplifiedRule`, `renderRule`, `separatorRule`, `separatorTokenArms`, `annotations`, `ruleMetadata` and `diagnosticRule` go.
-  - Each getter in census §7c becomes a field the constructor stamps. A getter Task 14 found reading other nodes is stamped by a pass in `assemble.ts` after every node exists, beside `stampFixedWordFolds`. A getter that reads a site-preference stamp is stamped where the site preferences finish (`collectSitePreferences`).
+  - Each getter in census §7c becomes a field the constructor stamps. A getter Task 14 found reading other nodes is stamped by a pass in `assemble.ts` after every node exists, beside `stampFixedWordFolds`. A getter that reads an option registration is stamped after `registerOptions`. One that reads a stamp `collectSitePreferences` writes is stamped after that.
 - Modify: `compiler/assemble.ts`, `compiler/model/delimited.ts`, `delimiter-facets.ts`, `full-form.ts` and `site-preferences.ts`, and `compiler/simplify.ts`. Their reads of another kind's tree read `nodeMap.normalizedRules[kind]`, or the `simplifiedRules` table assembly already passes.
 - Modify the emitters (census §7a):
   - the 10 `separatorRule !== undefined` reads become `separatorCandidateKindNames.length > 0`;
@@ -635,7 +614,7 @@ Nothing is committed but the result, which is appended to the census note as its
 ### Task 17: The record's facts land on the model
 
 **Files:**
-- Modify, for each row of spec §4's table: the computation moves into the model's last pass, or after the site preferences where Task 14 found it reads their stamps, and writes its field.
+- Modify, for each row of spec §4's table: the computation moves into the model's last pass, or after `collectSitePreferences` where Task 14 found it reads that pass's stamps, and writes its field.
 - Modify: the emitters that computed or read the fact. They read the field. `buildNodeModel` reads the fields and still writes today's keys, so `node-model.json5` doesn't change in this task.
 - Modify: `emitters/factory-map.ts`. `buildFactoryMap` runs once, in the last pass, and the factory map is the fields. Its emitter callers read the fields.
 - Test: `compiler/__tests__/record-facts.test.ts`. For each table row, the python model holds the fact on the object spec §4 names.

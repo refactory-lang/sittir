@@ -4,19 +4,20 @@
 
 ## 1. The rule: provenance
 
-**The bag opens at `AssembledNode`** (the user, 2026-12-08: "Rules have the DSL metadata, but it remains in the opaque bag. AssembledNode works out variants... etc..."). The rule passes (the DSL's evaluation, link, normalize and every other pass over rules) carry each rule's bag and never read it. `AssembledNode` is the model the emitters share. It is built from the rules and their bags, works out every fact computed from DSL metadata (variant parents and children, a label's owner and provenance, user-facing kinds, arm facts, builder paths) and holds them, so `node-model.json5`, its serialized form, holds them too. The record is the node's own state, less its ids and its cycle guards. A node is fully hydrated: its constructor, and a pass after every node exists for a fact that reads other nodes, stamp every fact the emitters read from its rule trees, and the node holds no rule tree and no reference to one (the user, 2026-12-08: "Unless it's simple enough to fully hydrate the assembled node with everything we need and can retire the rule references all together"; design's node-model census found it is, read by read). The record holds those facts (`templateLayout`, slots, fixed tokens, whether a list has a separator), never a tree. The one rule dependency left is the renderer's: it builds templates from the node map's render table (`nodeMap.normalizedRules`), as it does today (the user, 2026-12-08: "Keep the map's table", and earlier "with the exception of render rule dependency for the renderer emitters"). A pass over rules that reaches another kind's tree reads the map's kind tables, never a node. The wall stands between the rule passes and the bag's readers. The sections below are rewritten to this line with design's node-model census; where they still say "the compiler" cannot read the bag, read "the rule passes".
+**The bag opens at `AssembledNode`** (the user, 2026-12-08: "Rules have the DSL metadata, but it remains in the opaque bag. AssembledNode works out variants... etc..."). The rule passes after evaluation (link, normalize, simplify and their helpers) carry each rule's bag and never read it. The DSL layer (enrich, wire and the transforms) reads what it wrote (§5). `AssembledNode` is the model the emitters share. It is built from the rules and their bags, works out every fact computed from DSL metadata (variant parents and children, a label's owner and provenance, user-facing kinds, arm facts, builder paths) and holds them, so `node-model.json5`, its serialized form, holds them too. The record is the node's own state, less its ids and its cycle guards. A node is fully hydrated: its constructor, and a pass after every node exists for a fact that reads other nodes, stamp every fact the emitters read from its rule trees, and the node holds no rule tree and no reference to one (the user, 2026-12-08: "Unless it's simple enough to fully hydrate the assembled node with everything we need and can retire the rule references all together"; design's node-model census found it is, read by read). The record holds those facts (`templateLayout`, slots, fixed tokens, whether a list has a separator), never a tree. The one rule dependency left is the renderer's: it builds templates from the node map's render table (`nodeMap.normalizedRules`), as it does today (the user, 2026-12-08: "Keep the map's table", and earlier "with the exception of render rule dependency for the renderer emitters"). A pass over rules that reaches another kind's tree reads the map's kind tables, never a node. The wall stands between the rule passes and the bag's readers. The sections below are rewritten to this line with design's node-model census; where they still say "the compiler" cannot read the bag, read "the rule passes".
 
 The user, 2026-12-07: "grammar derivable rules can go on the model/rule surface.... it's metadata provided by the sittir dsl that we put in the opaque bag".
 
 - **A derived fact** is one the compiler computes from the grammar's structure. It may be an ordinary field on a rule or a node.
 - **A DSL-provided fact** is sittir metadata. Either the grammar layer wrote it, or enrich, wire or the transforms stamped it. It goes in the object's opaque bag.
-- **A fact computed from DSL-provided metadata** is downstream of the bag. The compiler can't read its input, so the surface computes it.
+- **A fact computed from DSL-provided metadata** is downstream of the bag. Assembly and the model compute it, and the node holds it.
 
 The layers:
 - **The DSL layer** (`dsl/`) authors the grammar and writes the bag. Enrich, wire and the transforms may read what the layer wrote.
-- **The compiler** is link through assemble, and the model they build (`compiler/`). It reads derived facts only. Its diagnostics may read the rule bag in order to report.
-- **The surface** computes what is downstream of the bag, from the compiled model and the bag. It is `emitters/surface/`, and the bindings compiler (`bindings/`, §8).
-- **The emitters** and tools' validators read the model and the surface.
+- **The rule passes** are link, normalize, simplify and their helpers (`compiler/`). They read derived facts only. The compiler's diagnostics may read the rule bag in order to report.
+- **Assembly and the model** (`compiler/assemble.ts`, `compiler/model/`) read the bag and work out every fact computed from it, the `ir` surface and builder paths included (§4).
+- **The bindings compiler** (`bindings/`, §8) runs after compile, from the model and the rule bag.
+- **The emitters** and tools' validators read the model.
 
 Two facts are placed by ruling:
 - **Naming is derived and stays on the model** (the user: "typeName, irKey and factoryName can stay, since they're derived facts"). The type name, builder name, `ir` key and type key, the collision renames and `preclaimSupertypeIrKeys` stay in assemble and node-map. A name exists only for the emitted API, but it is computed from a kind.
@@ -28,10 +29,10 @@ The user: "annotations can be the opaque bag as long as there is one bag". A bag
 
 | object | its one bag | brand | writers | readers | enforced by |
 |---|---|---|---|---|---|
-| rule | `RuleBase.annotations` | `RuleAnnotations` | the DSL layer | the DSL layer, compiler diagnostics, the surface | the layering gate |
+| rule | `RuleBase.annotations` | `RuleAnnotations` | the DSL layer | the DSL layer, compiler diagnostics, assembly and the model, the bindings compiler (§8) | the layering gate |
 | slot | `AssembledNonterminal.metadata` | `OpaqueFacts` | the compiler; tools' synthetic slots | tools' validators | the compiler's TS project (§5) |
-| node | `AssembledNode.metadata` | `OpaqueFacts` | the surface pass, once | the surface | the compiler's TS project |
-| node map | `NodeMap.metadata` | `OpaqueFacts` | the surface pass, once | the surface | the compiler's TS project |
+| node | none: its facts are typed fields (§4) | | | | |
+| node map | none: its facts are typed fields (§4) | | | | |
 
 **Why `annotations` is the rule's bag.** The other choice was to keep `metadata` as the bag and move the DSL keys into it. Making `annotations` the bag moves fewer keys:
 - In each grammar's `.sittir/src/grammar.json`, `metadata` holds 358 keys (typescript), 366 (rust) and 262 (python), while `annotations` holds 673, 881 and 507.
@@ -45,13 +46,13 @@ The changes:
 - The derived keys leave `annotations` for ordinary fields (§3).
 
 **Nodes and slots carry one bag each.**
-- The node's `annotations` getter goes. A surface reader reads the rule's own bag where it lives, on `node.rule`.
+- The node's `annotations` getter goes. Assembly works out the facts the rule's bag holds, and the node holds them (§4).
 - The slot's `ruleMetadata` passthrough goes too. It carried only reserved wordsets (`collect-slots.ts:304`, `withSlotReservedWordsets`), and those become a slot field (§3).
 
 **Readers.**
-- No third brand is minted. A node's bag holds nothing `OpaqueFacts` can't.
-- `OpaqueFacts`' generic reader `readFacts` moves to `emitters/surface/`, so the compiler's project holds no reader of a node or slot bag. `opaqueFacts`, the writer, stays with the brand.
-- The rule bag keeps its gate (`rule-metadata-layering.test.ts`, renamed for `annotations`). Its sanctioned readers (enrich, wire, the transforms and diagnostics) sit inside the compiler's TS project, so a project boundary can't separate them from link. The gate covers every export of the bag's module except the writers. Today it scans only `readRuleMetadata` and `RuleMetadataShape`, which lets `reservedWordsetsOf`, `isGroupLiftReference`, `groupLiftNames`, `isVisibleGroupAlias` and `placementOf` through.
+- No third brand is minted.
+- `OpaqueFacts` and its reader `readFacts` stay only while the slot's bag does (§4). `opaqueFacts`, the writer, stays with the brand.
+- The rule bag keeps its gate (`rule-metadata-layering.test.ts`, renamed for `annotations`). Its sanctioned readers (enrich, wire, the transforms, diagnostics, assembly and the model) sit inside the compiler's TS project, so a project boundary can't separate them from link. The gate covers every export of the bag's module except the writers. Today it scans only `readRuleMetadata` and `RuleMetadataShape`, which lets `reservedWordsetsOf`, `isGroupLiftReference`, `groupLiftNames`, `isVisibleGroupAlias` and `placementOf` through.
 
 ## 3. Rule facts by provenance
 
@@ -62,7 +63,7 @@ The changes:
 | `reservedWordsets` | `withReservedWordsets`, from tree-sitter's `reserved` | derived: tree-sitter's own | a rule field, and a slot field |
 | `variant`, `variantOf` | `variant()` (`transform.ts:106`); enrich's automatic variants (`enrich.ts:572`, `automatic-variants.ts:279–297`) | DSL | the bag |
 | `default` on an arm | `arm.default` (`transform.ts:1197`, `transform-path.ts:481`); enrich's preferred automatic variant (`enrich.ts:572`) | DSL | the bag |
-| `definedBy` | enrich, where it stamps an automatic variant's label: the arm's bag records that enrich made it, and the record is carried or erased with the label (`withoutAutomaticVariants`, `withAuthoredLabel`, `carriedLabel`). Today link's `stampLabelProvenance` matches the arm's key against the automatic-variants record instead. | DSL: which DSL step made a label | the bag, read by the surface. The record's key set goes: a key computed from the arm's shape does not survive link's shape changes (brainstorm, 2026-12-08, from implement's measurement: 19 of 294 labelled arms in python, 33 of 529 in rust and 22 of 396 in typescript stamp otherwise than their final key predicts) |
+| `definedBy` | enrich, where it stamps an automatic variant's label: the arm's bag records that enrich made it, and the record is carried or erased with the label (`withoutAutomaticVariants`, `withAuthoredLabel`, `carriedLabel`). Today link's `stampLabelProvenance` matches the arm's key against the automatic-variants record instead. | DSL: which DSL step made a label | the bag, read by the model. The record's key set goes: a key computed from the arm's shape does not survive link's shape changes (brainstorm, 2026-12-08, from implement's measurement: 19 of 294 labelled arms in python, 33 of 529 in rust and 22 of 396 in typescript stamp otherwise than their final key predicts) |
 | `flattened` | `flatten()` (`transform.ts:1203`) | DSL | the bag |
 | `tokenForm` | enrich's token forms (`enrich.ts:486`, `498`) | DSL | the bag |
 | `emptyChoices` | the DSL's rewrites (`dsl/annotations.ts:30`, `71`) | DSL | the bag |
@@ -77,9 +78,9 @@ Render-rules' facts are written by `whitespaceChoice` (`render-rules.ts:354`) in
 | `spacing` | the seam or flank address: kind, side, token (`render-rules.ts:329`, `1055`) | derived | a render-rule field |
 | `arm` | the layout arm a whitespace member stands for | derived | a render-rule field |
 | `edgeLiterals` | the literal tokens at a seam's edges (`render-rules.ts:359`, `site-preferences.ts:139`) | derived | a render-rule field |
-| `default`, `origin` on a whitespace arm | the seam's default arm and where it came from (`render-rules.ts:304–323`) | downstream when `origin` is `preference` or `cascade`, since those record the layer's `preference()` declarations (`dsl/primitives/preference.ts`, `dsl/wire/options-block.ts:40`, `site-addresses.ts:275`); derived for `literal-default`, `word-default` and `fallback` | surface facts (§9) |
+| `default`, `origin` on a whitespace arm | the seam's default arm and where it came from (`render-rules.ts:304–323`) | downstream when `origin` is `preference` or `cascade`, since those record the layer's `preference()` declarations (`dsl/primitives/preference.ts`, `dsl/wire/options-block.ts:40`, `site-addresses.ts:275`); derived for `literal-default`, `word-default` and `fallback` | render-rule fields (§9) |
 
-Site-preferences' slot stamps (`optionDefaultArm`, `optionDefaultKind`, `registeredOption`) are computed from the same declarations, so they are downstream of the bag too (§9).
+The option stamps (`optionDefaultArm`, `optionDefaultKind`, `registeredOption`) are computed from the same declarations. `registerOptions` stamps them on the model at compile (§9).
 
 The rule passes' reads of a variant label go as follows. Link's `variantArmOf` already takes a variant's child kind from structure (the symbol's name or the alias value), so only the label and its owner are metadata. Assembly and the model read the bag, so their readers stay where they are.
 
@@ -101,7 +102,7 @@ The model works out every fact computed from DSL-provided metadata and holds it 
 - `deriveSurface` works out, over the whole map, the `ir` surface (arm and form routes, sub-factories, the `ir` plan, flattened variant parents, alias wires), builder paths, exportedness, spliced envelopes and wrapper chains;
 - the same pass computes the record's facts an emitter computes today (the table below).
 
-**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads a site-preference stamp is stamped after the site preferences run (§9): `configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite`, read `registeredOption`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
+**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads an option registration is stamped after `registerOptions`, at compile (§9): `configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite`, read `registeredOption`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
 - render rules from the node map's `normalizedRules`;
 - simplified rules from the compilation's `normalized.rules`, which assembly already passes as `simplifiedRules`.
 
@@ -131,8 +132,9 @@ The node's bag and the node map's bag go, and with them `surfaceOf`, `irSurfaceO
 | `reservedWordsets` | `reservedWordset` over the kind entries | the node map |
 
 Emitters read these facts from the model, and the factory map is built once, by the last pass (census §4, item 4).
-- A slot's `registered` and `optionDefault` are class facts already: `registeredOption` and `optionDefaultArm`, stamped by the site preferences (§9). Those read the renderer's rules, so they run after compile, and the record is written after them.
-- Which emitter modules each computation imports, and whether it reads a stamp from the render pipeline, is measured first. A computation that reads such a stamp runs after the site preferences, not at the end of compile. A computation that can't move without pulling an emitter in is a stop for review.
+- A slot's `registered` and `optionDefault` are class facts already: `registeredOption` and `optionDefaultArm`, which `registerOptions` stamps at compile (§9).
+- `collectSitePreferences` reads the renderer's rules, so it runs after compile. It stamps a spacing site's resolved default and the compounds' `delimiterFacets`, and the record is written after it.
+- Which emitter modules each computation imports, and whether it reads a stamp `collectSitePreferences` writes, is measured first. A computation that reads such a stamp runs after it, not at the end of compile. A computation that can't move without pulling an emitter in is a stop for review.
 
 **The record.** `node-model.json5` is the serialized node map. One serializer writes the map, each node, each slot and each value: every field, and every getter that takes no argument. It leaves out the ids and cycle guards (§1). It writes a reference to another node as that node's kind name, so the record has no cycle.
 - The ids it leaves out are named in one list beside the serializer. A test fails when a member of a model class is neither written nor in that list.
@@ -148,7 +150,7 @@ The render-as-entry check in `collectGrammarDiagnosticsForGrammar` asks which le
 ## 5. Enforcement
 
 Two walls hold the line.
-- **The bag wall** stands between the rule passes and the bag's readers (§1). The annotations gate (§2) fails when a file outside its reader list reads a rule's bag. The readers are the DSL layer, compiler diagnostics, assembly (`compiler/assemble.ts`) and the model (`compiler/model/`). Link, normalize, simplify and their helpers are outside the list.
+- **The bag wall** stands between the rule passes and the bag's readers (§1). The annotations gate (§2) fails when a file outside its reader list reads a rule's bag. The readers are the DSL layer, compiler diagnostics, assembly (`compiler/assemble.ts`), the model (`compiler/model/`) and the bindings compiler (`bindings/`, §8). Link, normalize, simplify and their helpers are outside the list.
 - **The compiler's TS project** keeps the compiler, which is the rule passes and the model, from importing an emitter.
 
 ### The compiler's TS project
@@ -217,23 +219,28 @@ No call path changes, so there are no API rows (the user, 2026-12-07).
 
 ## 8. The bindings compiler
 
-`src/bindings/` (routes, read, facts, grammar-bindings, input and the rest) reads the compiled model and the rule bag on the surface side. It stays where it is, and the compiler's project stops listing it.
+`src/bindings/` (routes, read, facts, grammar-bindings, input and the rest) reads the compiled model and the rule bag after compile. It stays where it is, and the compiler's project stops listing it.
 
 The move, sized at 0ee8b04a3:
 - **Compiler-side edges:** one. `compiler/compile.ts:45–46` calls `assertPackageBindingsFresh` (`bindings/module.ts`), guarded by `readsGrammarBindings`. `readsGrammarBindings` comes from `dsl/evaluate-package.ts` and stays in the DSL. The freshness check moves to `generate.ts`, before `compileGrammar`.
 - **What leaves the list with it:** `src/scripts/generated-manifest.ts`, which imports `bindings/facts.ts` and `bindings/vocabulary.ts`.
-- **Importers already on the surface side:** `generate.ts` (4 bindings modules), `emitters/node-model.ts`, and 12 files of `emitters/overlays/portable/`.
-- **Its own imports:** `dsl` (28), `grammars.ts` (6), `types` (6), `util` (4), `bootstrap` (3), `emitters` (3), `compiler` (2) and `scripts` (1). All of these are allowed from the surface side.
+- **Importers already outside the compiler's project:** `generate.ts` (4 bindings modules), `emitters/node-model.ts`, and 12 files of `emitters/overlays/portable/`.
+- **Its own imports:** `dsl` (28), `grammars.ts` (6), `types` (6), `util` (4), `bootstrap` (3), `emitters` (3), `compiler` (2) and `scripts` (1). All of these are allowed from outside the compiler's project.
 - **The gate:** `bindings/**` joins the bag's allowed readers, in place of today's allowlist of `grammar-bindings.ts` and `input.ts`.
 - **What the other callers lose:** callers of `compileGrammar` other than `generate.ts` (tools, test helpers) no longer assert bindings freshness. The generated-output check already refuses validators and probes on generated files that didn't come from the current source. Not checked: whether some tool compiles a grammar outside those checks.
 
 ## 9. Render seams and preferences
 
-`resolveRenderRules`' seam resolution, `stampStaticSpacing` and `collectSitePreferences` run only from emitters. They live in `compiler/model/` and read the grammar's options block, which holds the layer's `preference()` declarations. They move to the surface side:
-- the derived facts (`spacing`, `arm`, `edgeLiterals`) become fields of the render rules those passes produce;
-- the facts downstream of preferences (the whitespace arm's `default` and `origin`; the slot stamps `optionDefaultArm`, `optionDefaultKind` and `registeredOption`) are surface facts.
+**Option registration is the model's.**
+- `registerOptions` runs at compile, right after assembly. It reads the grammar's options block, which holds the layer's `preference()` declarations, and matches them against the choice candidates and the delimiter and separator sites.
+- It stamps `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, and `optionDefaultArm` on supertypes.
+- An option is registered before spacing sites exist. So a declaration that names both a candidate and a spacing site is refused (`option-declaration-candidate-and-spacing-site`).
 
-The move is sized before it is planned.
+**Seam resolution is the renderer's.** `resolveRenderRules`, `stampStaticSpacing` and `collectSitePreferences` run from the emitters, over the node map's render table.
+- The derived facts (`spacing`, `arm`, `edgeLiterals`) and a whitespace arm's `default` and `origin` are fields of the render rules those passes produce.
+- `collectSitePreferences` registers nothing. It stamps a spacing site's resolved default and the compounds' `delimiterFacets` on the model, after compile and before the record is written.
+
+The modules stay in `compiler/model/`, inside the compiler's TS project, so they import no emitter. Not checked: whether any of them reads a rule's bag. The annotations gate (§5) answers that.
 
 ## 10. Phases
 
@@ -245,8 +252,10 @@ Each phase is its own PR, and every phase leaves `validate history` unchanged.
 4. **The overlay files:** §7.
 5. **The bindings compiler:** §8. It starts after the rule-library branch merges, which edits `bindings/routes.ts` and `emitters/overlays/portable/read-tests.ts` heavily.
 6. **Render seams and preferences:** §9, sized first.
+7. **The hydrated node:** §4. It starts after Phase 2 and the rule-library branch merge.
 
 Gates:
 - Phases 1, 3, 5 and 6 are gated on a byte-identical regen of every stable grammar.
 - Phase 2 moves `fieldSource`, `symbolSource` and `aliasSource` from `metadata` into `annotations` in each grammar's `.sittir/src/grammar.json`. Its regen differs only by that move, and `parser.c` is byte-identical.
 - Phase 4 moves emitted declarations between files by design. Its regen differs only by that move, which is checked declaration by declaration.
+- Phase 7's regen is byte-identical, except the task that writes the record with one serializer: its regen differs only in each grammar's `.sittir/node-model.json5`, where keys take the class's names and the class's facts are added.

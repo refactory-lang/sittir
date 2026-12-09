@@ -158,7 +158,7 @@ Assembly passes that reach other kinds' trees through nodes read the map's kind 
 ### 7d. What is hard
 
 1. **The bag passthroughs.** `surface/ir-surface.ts:122` reads `node.annotations`. Under §1 assembly works that fact out, so the read becomes a node fact (spec §4).
-2. **Construction order.** Not checked getter by getter: which getters read other nodes. Each that does is stamped in the pass after every node exists, not in the constructor. `configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite`, read `registeredOption`, which the site preferences stamp after compile (the metadata plan's sizing of render seams and preferences). Those four are stamped after that pass.
+2. **Construction order.** Not checked getter by getter: which getters read other nodes. Each that does is stamped in the pass after every node exists, not in the constructor. `configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite`, read `registeredOption`. At `e64d4ea6b` the site preferences stamp it after compile. The rule-library branch moves that to compile (`registerOptions`, right after assembly), so those four are stamped after `registerOptions`.
 3. **The renderer.** Template building takes from the seamed render rule what `templateLayout` doesn't hold: rule ids (join stamps), the seams the seaming pass adds (`spacing`, `staticSeamBefore`, whitespace arms with `default` and `origin`), `inline`, `immediate` and `tokenized`, an alias's `value` and `named`, a field's kind, a repeat's `separator`, and pattern values. So templates are built from the node map's table, as they are today (the user, 2026-12-08: "Keep the map's table").
 
 ## 8. Link's two bag readers
