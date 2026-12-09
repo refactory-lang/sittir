@@ -12,8 +12,9 @@ description: >
 
 A grammar is registered by existing: every `packages/<name>/` holding a `grammar.sittir.ts` is a
 grammar (`packages/codegen/src/grammars.ts`). There is no list of grammar names to edit anywhere.
-A grammar joins the default gates (`regen:all`, `validate counts`, censuses, baseline ratchets)
-only when its `package.json` sets `"sittir": { "stable": true }`.
+A grammar joins the default gates (`validate counts`, censuses, baseline ratchets) only when its
+`package.json` sets `"sittir": { "stable": true }`. `regen:all` regenerates every grammar, stable
+or not, so it fails while a new grammar's codegen still does.
 
 ## 1. Bootstrap
 
@@ -100,7 +101,7 @@ same for any grammar with that shape, it is core; don't patch around core defect
 The bootstrap and any codegen change must leave the stable grammars byte-identical:
 
 ```bash
-pnpm run regen:all                      # every stable grammar, native builds + workspace check
+pnpm run regen:all                      # every grammar, native builds + workspace check
 git diff --stat -- packages/{rust,typescript,python} rust/crates   # only expected churn
 pnpm exec tsx packages/cli/src/cli.ts validate counts && pnpm run validate:history
 ```
