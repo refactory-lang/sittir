@@ -13921,7 +13921,7 @@ function viewMatchBlock(data: RecordPosition, tree: TreeHandle): T.MatchBlock.Pa
 }
 
 function viewCaseClause$pattern(this: RecordHandle) {
-	return viewSlot<T.CasePattern | T.BareTuplePattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.CasePattern | T.CasePatternList>(this, 2, 1, 1, 2);
 }
 function viewCaseClause$guard(this: RecordHandle) {
 	return hoistRead(
@@ -13971,7 +13971,7 @@ function viewForStatement$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewForStatement$left(this: RecordHandle) {
-	return viewSlot<T.Pattern | T.BareTuplePattern>(this, 3, 1, 1, 3);
+	return viewSlot<T.Pattern | T.PatternList>(this, 3, 1, 1, 3);
 }
 function viewForStatement$right(this: RecordHandle) {
 	return viewSlot<T.Expression | T.ExpressionList>(this, 4, 1, 3, 4);
@@ -16161,13 +16161,13 @@ function viewComparisonOperator(data: RecordPosition, tree: TreeHandle): T.Compa
 }
 
 function viewAugmentedAssignment$left(this: RecordHandle) {
-	return viewSlot<T.Pattern | T.BareTuplePattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.Pattern | T.PatternList>(this, 2, 1, 1, 2);
 }
 function viewAugmentedAssignment$operator(this: RecordHandle) {
 	return childSlot(this, 3, 1, 2, 3);
 }
 function viewAugmentedAssignment$right(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(this, 4, 1, 3, 4);
+	return viewSlot<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(this, 4, 1, 3, 4);
 }
 function viewAugmentedAssignment(data: RecordPosition, tree: TreeHandle): T.AugmentedAssignment.Parsed {
 	const node = {
@@ -16372,7 +16372,7 @@ function viewCall(data: RecordPosition, tree: TreeHandle): T.Call.Parsed {
 }
 
 function viewTypedParameter$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.RestPattern | T.MapRestPattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>(this, 2, 1, 1, 2);
 }
 function viewTypedParameter$type(this: RecordHandle) {
 	return hoistRead(
@@ -17344,10 +17344,10 @@ function viewForInClause$async(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
 }
 function viewForInClause$left(this: RecordHandle) {
-	return viewSlot<T.Pattern | T.BareTuplePattern>(this, 3, 1, 1, 3);
+	return viewSlot<T.Pattern | T.PatternList>(this, 3, 1, 1, 3);
 }
 function viewForInClause$rights(this: RecordHandle) {
-	return viewSlots<T.Expression | T.LambdaExpression>(this, 4, 1, 1, 3, 4);
+	return viewSlots<T.Expression | T.LambdaWithinForInClause>(this, 4, 1, 1, 3, 4);
 }
 function viewForInClause$trailingComma(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 5, 1, 18, 5));
@@ -17567,7 +17567,7 @@ function viewStringContent(data: RecordPosition, tree: TreeHandle): T.StringCont
 }
 
 function viewInterpolation$expression(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(this, 3, 1, 3, 3);
 }
 function viewInterpolation$debug(this: RecordHandle) {
 	return recordFlag(this, 2, 0);
@@ -19956,10 +19956,10 @@ function viewParenthesizedImportList(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewAssignmentEq$name(this: RecordHandle) {
-	return viewSlot<T.Pattern | T.BareTuplePattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.Pattern | T.PatternList>(this, 2, 1, 1, 2);
 }
 function viewAssignmentEq$value(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield | T.Assignment>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(this, 3, 1, 3, 3);
 }
 function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentEq.Parsed {
 	const node = {
@@ -19988,7 +19988,7 @@ function viewAssignmentEq(data: RecordPosition, tree: TreeHandle): T.AssignmentE
 }
 
 function viewAssignmentType$name(this: RecordHandle) {
-	return viewSlot<T.Pattern | T.BareTuplePattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.Pattern | T.PatternList>(this, 2, 1, 1, 2);
 }
 function viewAssignmentType$type(this: RecordHandle) {
 	return hoistRead(
@@ -20037,7 +20037,7 @@ function viewAssignmentType(data: RecordPosition, tree: TreeHandle): T.Assignmen
 }
 
 function viewAssignmentTyped$name(this: RecordHandle) {
-	return viewSlot<T.Pattern | T.BareTuplePattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.Pattern | T.PatternList>(this, 2, 1, 1, 2);
 }
 function viewAssignmentTyped$type(this: RecordHandle) {
 	return hoistRead(
@@ -20057,7 +20057,7 @@ function viewAssignmentTyped$type(this: RecordHandle) {
 	);
 }
 function viewAssignmentTyped$value(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(this, 4, 1, 3, 4);
+	return viewSlot<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(this, 4, 1, 3, 4);
 }
 function viewAssignmentTyped$type$native(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3, 1, 1, 3);
@@ -21167,7 +21167,7 @@ function viewLambdaExpression$parameters(this: RecordHandle) {
 	);
 }
 function viewLambdaExpression$body(this: RecordHandle) {
-	return viewSlot<T.Expression | T.LambdaExpression>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | T.LambdaWithinForInClause>(this, 3, 1, 3, 3);
 }
 function viewLambdaExpression$parameters$native(this: RecordHandle) {
 	return viewSlot<T.LambdaParameters | undefined>(this, 2, 1, 1, 2);
@@ -21199,7 +21199,7 @@ function viewLambdaExpression(data: RecordPosition, tree: TreeHandle): T.LambdaE
 }
 
 function viewFormatExpression$expression(this: RecordHandle) {
-	return viewSlot<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(this, 3, 1, 3, 3);
 }
 function viewFormatExpression$debug(this: RecordHandle) {
 	return recordFlag(this, 2, 0);

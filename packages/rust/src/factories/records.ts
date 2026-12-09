@@ -13,6 +13,7 @@ import type {
 	RefuseUndeclared,
 	RefusingConfig,
 	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import {
@@ -8511,7 +8512,7 @@ function withGenericFunction(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'function':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.FieldExpression>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier | T.FieldExpression>) =>
 				rebuilt(node, handle, () => buildGenericFunction$set(node, 'function', { function: value }))
 			);
 		case 'typeArguments':
@@ -8656,7 +8657,7 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
 				rebuilt(node, handle, () => buildGenericType$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
@@ -8813,7 +8814,7 @@ function withGenericTypeWithTurbofish(node: object, setter: string, args: readon
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildGenericTypeWithTurbofish$set(node, 'type', { type: value }))
 			);
 		case 'typeArguments':
@@ -9626,7 +9627,7 @@ function withAbstractType(node: object, setter: string, args: readonly unknown[]
 				(
 					value: Admit<
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedTypeIdentifier
 						| T.RemovedTraitBound
 						| T.GenericType
 						| T.FunctionType
@@ -9785,7 +9786,7 @@ function withMacroInvocation(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'function':
-			return applySetter(args, (value: Admit<T.QualifiedIdentifier | T.Identifier>) =>
+			return applySetter(args, (value: Admit<T.ScopedIdentifier | T.Identifier>) =>
 				rebuilt(node, handle, () => buildMacroInvocation$set(node, 'function', { function: value }))
 			);
 		case 'arguments':
@@ -11005,8 +11006,10 @@ function withStructExpression(node: object, setter: string, args: readonly unkno
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>) =>
-				rebuilt(node, handle, () => buildStructExpression$set(node, 'name', { name: value }))
+			return applySetter(
+				args,
+				(value: Admit<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>) =>
+					rebuilt(node, handle, () => buildStructExpression$set(node, 'name', { name: value }))
 			);
 		case 'body':
 			return hoistedWith(
@@ -13849,7 +13852,7 @@ function withGenericPattern(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier>) =>
 				rebuilt(node, handle, () => buildGenericPattern$set(node, 'name', { name: value }))
 			);
 		case 'typeArguments':
@@ -14203,7 +14206,7 @@ function withTupleStructPattern(node: object, setter: string, args: readonly unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>) =>
 				rebuilt(node, handle, () => buildTupleStructPattern$set(node, 'type', { type: value }))
 			);
 		case 'fields':
@@ -14341,7 +14344,7 @@ function withStructPattern(node: object, setter: string, args: readonly unknown[
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'type':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
 				rebuilt(node, handle, () => buildStructPattern$set(node, 'type', { type: value }))
 			);
 		case 'fields':
@@ -21619,7 +21622,7 @@ function withFunctionTypeTraitForm(node: object, setter: string, args: readonly 
 				TSKindId.ForLifetimes
 			);
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier>) =>
 				rebuilt(node, handle, () => buildFunctionTypeTraitForm$set(node, 'trait', { trait: value }))
 			);
 		case 'parameters':
@@ -28589,14 +28592,12 @@ export function buildQualifiedIdentifier<
 ): SupertypeSurface<
 	{
 		readonly $type: TSKindId.QualifiedIdentifier;
-		readonly qualifier: () => QualifierSlot extends 'self'
-			? TSKindId.SelfModule
-			: QualifierSlot extends 'super'
-				? TSKindId.Super
-				: QualifierSlot extends 'crate'
-					? TSKindId.Crate
-					: QualifierSlot;
-		readonly name: () => NameSlot extends 'super' ? TSKindId.Super : NameSlot;
+		readonly qualifier: () => FoldRead<
+			QualifierSlot,
+			{ readonly self: TSKindId.SelfModule; readonly super: TSKindId.Super; readonly crate: TSKindId.Crate },
+			never
+		>;
+		readonly name: () => FoldRead<NameSlot, { readonly super: TSKindId.Super }, never>;
 	},
 	T.BoundByKindId
 >;

@@ -61,7 +61,7 @@ import type {
 	SplatPatternList,
 	SplatPatternDictionary
 } from './types-internal.js';
-import type * as T from './types.js';
+import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
 
@@ -2508,7 +2508,7 @@ export interface MatchBlock {
 
 export interface CaseClause {
 	readonly $type: TSKindId.CaseClause;
-	readonly _pattern: CasePattern | BareTuplePattern;
+	readonly _pattern: CasePattern | CasePatternList;
 	readonly _guard?: IfClause;
 	readonly _body: Suite;
 	readonly __slotNames__?: {
@@ -2526,7 +2526,7 @@ export interface CaseClause {
 		readonly guard?: readonly Expression[];
 	};
 	readonly __slotHints__?: {
-		readonly pattern: SlotHint<T.CasePattern | T.BareTuplePattern>;
+		readonly pattern: SlotHint<T.CasePattern | T.CasePatternList>;
 		readonly guard: SlotHint<NonNullable<T.CaseClause.Config>['guard'], true>;
 		readonly body: SlotHint<T.Suite>;
 	};
@@ -2538,7 +2538,7 @@ export interface CaseClause {
 export interface ForStatement {
 	readonly $type: TSKindId.ForStatement;
 	readonly _async: boolean;
-	readonly _left: Pattern | BareTuplePattern;
+	readonly _left: Pattern | PatternList;
 	readonly _right: Expression | ExpressionList;
 	readonly _body: Suite;
 	readonly _alternative?: ElseClause;
@@ -2565,7 +2565,7 @@ export interface ForStatement {
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForStatement.Config>['async'], true>;
-		readonly left: SlotHint<T.Pattern | T.BareTuplePattern>;
+		readonly left: SlotHint<T.Pattern | T.PatternList>;
 		readonly right: SlotHint<NonNullable<T.ForStatement.Config>['right']>;
 		readonly body: SlotHint<T.Suite>;
 		readonly alternative: SlotHint<NonNullable<T.ForStatement.Config>['alternative'], true>;
@@ -3954,7 +3954,7 @@ export interface ComparisonOperator {
 
 export interface AugmentedAssignment {
 	readonly $type: TSKindId.AugmentedAssignment;
-	readonly _left: Pattern | BareTuplePattern;
+	readonly _left: Pattern | PatternList;
 	readonly _operator:
 		| TSKindId.PlusEq
 		| TSKindId.DashEq
@@ -3969,7 +3969,7 @@ export interface AugmentedAssignment {
 		| TSKindId.AmpEq
 		| TSKindId.CaretEq
 		| TSKindId.PipeEq;
-	readonly _right: Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly _right: Expression | ExpressionList | PatternList | Yield;
 	readonly __slotNames__?: {
 		readonly _left: 'left';
 		readonly _operator: 'operator';
@@ -4000,7 +4000,7 @@ export interface AugmentedAssignment {
 			| Yield;
 	};
 	readonly __slotHints__?: {
-		readonly left: SlotHint<T.Pattern | T.BareTuplePattern>;
+		readonly left: SlotHint<T.Pattern | T.PatternList>;
 		readonly operator: SlotHint<NonNullable<T.AugmentedAssignment.Config>['operator']>;
 		readonly right: SlotHint<NonNullable<T.AugmentedAssignment.Config>['right']>;
 	};
@@ -4148,7 +4148,7 @@ export interface Call {
 
 export interface TypedParameter {
 	readonly $type: TSKindId.TypedParameter;
-	readonly _name: Identifier | RestPattern | MapRestPattern;
+	readonly _name: Identifier | ListSplatPattern | DictionarySplatPattern;
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -4164,7 +4164,7 @@ export interface TypedParameter {
 		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.RestPattern | T.MapRestPattern>;
+		readonly name: SlotHint<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>;
 		readonly type: SlotHint<NonNullable<T.TypedParameter.Config>['type']>;
 	};
 	readonly name: () => Identifier | ListSplatPattern | DictionarySplatPattern;
@@ -4642,8 +4642,8 @@ export interface CollectionElements {
 export interface ForInClause {
 	readonly $type: TSKindId.ForInClause;
 	readonly _async: boolean;
-	readonly _left: Pattern | BareTuplePattern;
-	readonly _right: NonEmptyArray<Expression | LambdaExpression>;
+	readonly _left: Pattern | PatternList;
+	readonly _right: NonEmptyArray<Expression | LambdaWithinForInClause>;
 	readonly _trailing_comma?: TSKindId.Comma | 0;
 	readonly __slotNames__?: {
 		readonly _async: 'async';
@@ -4662,7 +4662,7 @@ export interface ForInClause {
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForInClause.Config>['async'], true>;
-		readonly left: SlotHint<T.Pattern | T.BareTuplePattern>;
+		readonly left: SlotHint<T.Pattern | T.PatternList>;
 		readonly rights: SlotHint<
 			NonEmptyArray<Extract<NonNullable<NonNullable<T.ForInClause.Config>['rights']>, readonly unknown[]>[number]>,
 			false,
@@ -4787,7 +4787,7 @@ export interface StringContent {
 
 export interface Interpolation {
 	readonly $type: TSKindId.Interpolation;
-	readonly _expression: Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly _expression: Expression | ExpressionList | PatternList | Yield;
 	readonly _debug: boolean;
 	readonly _type_conversion?: TypeConversion;
 	readonly _format_specifier?: FormatSpecifier;
@@ -5692,8 +5692,8 @@ export interface ParenthesizedImportList {
 
 export interface AssignmentEq {
 	readonly $type: TSKindId.AssignmentEq;
-	readonly _name: Pattern | BareTuplePattern;
-	readonly _value: Expression | ExpressionList | BareTuplePattern | Yield | Assignment;
+	readonly _name: Pattern | PatternList;
+	readonly _value: Expression | ExpressionList | PatternList | Yield | Assignment;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _value: 'value';
@@ -5708,7 +5708,7 @@ export interface AssignmentEq {
 			| Assignment;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Pattern | T.BareTuplePattern>;
+		readonly name: SlotHint<T.Pattern | T.PatternList>;
 		readonly value: SlotHint<NonNullable<T.AssignmentEq.Config>['value']>;
 	};
 	readonly name: () => Pattern | PatternList;
@@ -5717,7 +5717,7 @@ export interface AssignmentEq {
 
 export interface AssignmentType {
 	readonly $type: TSKindId.AssignmentType;
-	readonly _name: Pattern | BareTuplePattern;
+	readonly _name: Pattern | PatternList;
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -5733,7 +5733,7 @@ export interface AssignmentType {
 		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Pattern | T.BareTuplePattern>;
+		readonly name: SlotHint<T.Pattern | T.PatternList>;
 		readonly type: SlotHint<NonNullable<T.AssignmentType.Config>['type']>;
 	};
 	readonly name: () => Pattern | PatternList;
@@ -5742,9 +5742,9 @@ export interface AssignmentType {
 
 export interface AssignmentTyped {
 	readonly $type: TSKindId.AssignmentTyped;
-	readonly _name: Pattern | BareTuplePattern;
+	readonly _name: Pattern | PatternList;
 	readonly _type: Type;
-	readonly _value: Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly _value: Expression | ExpressionList | PatternList | Yield;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _type: 'type';
@@ -5766,7 +5766,7 @@ export interface AssignmentTyped {
 		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Pattern | T.BareTuplePattern>;
+		readonly name: SlotHint<T.Pattern | T.PatternList>;
 		readonly type: SlotHint<NonNullable<T.AssignmentTyped.Config>['type']>;
 		readonly value: SlotHint<NonNullable<T.AssignmentTyped.Config>['value']>;
 	};
@@ -6290,7 +6290,7 @@ export interface AsPatternTarget {
 export interface LambdaExpression {
 	readonly $type: TSKindId.LambdaExpression;
 	readonly _parameters?: LambdaParameters;
-	readonly _body: Expression | LambdaExpression;
+	readonly _body: Expression | LambdaWithinForInClause;
 	readonly __slotNames__?: {
 		readonly _parameters: 'parameters';
 		readonly _body: 'body';
@@ -6321,7 +6321,7 @@ export interface LambdaExpression {
 
 export interface FormatExpression {
 	readonly $type: TSKindId.FormatExpression;
-	readonly _expression: Expression | ExpressionList | BareTuplePattern | Yield;
+	readonly _expression: Expression | ExpressionList | PatternList | Yield;
 	readonly _debug: boolean;
 	readonly _type_conversion?: TypeConversion;
 	readonly _format_specifier?: FormatSpecifier;

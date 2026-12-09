@@ -160,6 +160,34 @@ type Resolve<R, ByKindId> = R extends number
 
 export type SupertypeSurface<S, ByKindId> = Resolve<S, ByKindId>;
 
+/** A fold builder's read of one slot value it was given: a keyword's text as the kind id `Texts` maps it to, other text as the leaf `Leaf` it builds, and a node as itself. */
+export type FoldRead<V, Texts, Leaf> = V extends keyof Texts ? Texts[V] : V extends string ? Leaf : V;
+type FoldReadEach<A, Texts, Leaf> = { readonly [K in keyof A]: FoldRead<A[K], Texts, Leaf> };
+type AfterOptions<A, Options extends boolean> = Options extends false
+	? A
+	: A extends readonly [infer Head, ...infer Rest]
+		? Head extends { readonly $type: unknown } | string | readonly unknown[]
+			? A
+			: Rest
+		: A;
+type InConfigHead<A, Key extends PropertyKey> = [Key] extends [never]
+	? A
+	: A extends readonly [infer Only]
+		? Only extends readonly unknown[]
+			? Only
+			: Only extends { readonly $type: unknown } | string
+				? A
+				: Only extends { readonly [P in Key]: infer Items }
+					? Items extends readonly unknown[]
+						? Items
+						: readonly [Items]
+					: A
+		: A;
+/** A fold builder's read of its list from the arguments it was given: past a leading options object when `Options`, out of a lone config holding them under `Key`, each item read as `FoldRead` reads a value. */
+export type FoldItems<A, Texts, Leaf, Options extends boolean = false, Key extends PropertyKey = never> = FoldReadEach<InConfigHead<AfterOptions<A, Options>, Key>, Texts, Leaf>;
+/** What a fold builder returns for input `I`: `I` itself when it is already the fold's node `Id`, else `Built`; `Widest` when nothing is known of the input. */
+export type FoldBuilt<I, Id, Built, Widest> = [I] extends [never] ? Widest : I extends { readonly $type: Id } ? I : Built;
+
 /** The parameter lists of every overload of a setter; the pattern lists the most overloads a setter carries, and a source with fewer matches it with repeats. */
 type SetterParameters<Setter> = Setter extends {
 	(...args: infer A1 extends readonly unknown[]): unknown;
@@ -210,16 +238,20 @@ type Storage<N> = Remap<N, MethodKeys<N> | '__slotHints__'>;
 type PublicStorage<N> = Remap<N, MethodKeys<N> | '__slotHints__' | Extract<keyof N, `_${string}`>>;
 
 export type Admit<V> = V extends unknown
-	? V extends NodeMarker
-		? V
-		: V extends { readonly $type: infer Id extends number }
-			? [NarrowedKeys<V>] extends [never]
-				? { readonly $type: Id } & NodeMarker
-				: { readonly $type: Id } & NodeMarker & { readonly [P in NarrowedKeys<V>]: V[P] extends () => infer X ? () => Admit<X> : never }
-			: V extends readonly unknown[]
-				? { [I in keyof V]: Admit<V[I]> }
-				: V
+	? V extends NodeMarker & { readonly [NarrowingMember]?: infer N }
+		? unknown extends N
+			? AdmitNode<V>
+			: V
+		: AdmitNode<V>
 	: never;
+
+type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
+	? [NarrowedKeys<V>] extends [never]
+		? { readonly $type: Id } & NodeMarker
+		: { readonly $type: Id } & NodeMarker & { readonly [P in NarrowedKeys<V>]: V[P] extends () => infer X ? () => Admit<X> : never }
+	: V extends readonly unknown[]
+		? { [I in keyof V]: Admit<V[I]> }
+		: V;
 
 type NodeMarker = HoldsSource | HoldsTree;
 

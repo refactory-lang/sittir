@@ -15,6 +15,7 @@ import type {
 	RefuseUndeclared,
 	RefusingConfig,
 	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import {
@@ -33353,8 +33354,8 @@ export function buildQualifiedIdentifier<
 ): SupertypeSurface<
 	{
 		readonly $type: TSKindId.QualifiedIdentifier;
-		readonly qualifier: () => QualifierSlot;
-		readonly name: () => NameSlot;
+		readonly qualifier: () => FoldRead<QualifierSlot, {}, never>;
+		readonly name: () => FoldRead<NameSlot, {}, never>;
 	},
 	T.BoundByKindId
 >;

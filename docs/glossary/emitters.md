@@ -9388,7 +9388,11 @@ A slot's value expression with its omission filled: `(<value> ?? [])` for a mult
 The element type of a slot's value. A slot holding only literals types as the
 union of their text, except a slot registered as a choice: it stores kind ids,
 so a literal-only registered slot types by kind id like any other registered
-choice, which is also the form the emitted factory source prints.
+choice, which is also the form the emitted factory source prints. A fold
+position names the narrowing of the grammar kind it holds (`foldPositionTypes`
+over the node map's `FoldNarrowing`), as the storage types do, so the setters,
+slot hints, config types and resolvers built from it take what storage holds
+and refuse what it does not.
 
 #### body
 
@@ -13376,6 +13380,10 @@ Whether a type text has ` | ` outside every bracket pair, the test `parenthesize
 
 The coerce module's import of the strict builders, under a name of its own so that `F` can be their plain view (`PlainBuilders`).
 
+### `packages/codegen/src/emitters/from.ts::stringLeafTypesOf`
+
+The leaves a text value at a slot builds, as a union of `T.` type names, or `undefined` when text builds none: the slot's resolver leaf kinds (`slotResolverKinds`, the kinds `_resolveOne` tries for text) less those stored as kind ids (`isKindIdStored`), since a keyword's fixed text reads through the fold read's keyword arm and no other text builds it. A fold's loose builder reads a text slot value as this union.
+
 ### `packages/codegen/src/emitters/factories.ts::listOptionDefaults`
 
 The options a separated list's factory takes, each with the expression a list owner's getter falls back to when the list does not hold it: `undefined` for the delimiter, which a list built without one leaves unset (its default is the options table's, applied at render), and the separator's declared arm (`undefined` when there is none). It reads the same option flags as the options type, so a list owner's getters report what the list holds.
@@ -14277,6 +14285,10 @@ Whether a supertype was authored, not synthesized.
 ### `packages/codegen/src/emitters/types.ts::EmitTypesConfig`
 
 The options the types emitter takes.
+
+### `packages/codegen/src/emitters/types.ts::FoldNarrowing`
+
+The set of a node map's fold narrowings, as a slot-type derivation consults it (`has`): the members `foldNarrowingsOf` settled, or, while it settles them, the candidate set of the current round. Every derivation of a slot's value type takes it: the storage and read types here, the factories' setter, config and slot-hint types (`fieldElementType`) and the coercers' resolvers. So all of them name a fold position by the same narrowing, and a loose surface built over the storage types cannot admit a value its setters refuse. A derivation reached while the set is being settled (a read type's blank-arm setter) is passed the candidate; asking `foldNarrowingsOf` for the set then throws rather than recursing.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
@@ -15193,6 +15205,18 @@ The name prefix of a kind's shared object member functions (`object<TypeName>`):
 ### `packages/codegen/src/emitters/factories.ts::objectLeafViewOf`
 
 The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
+
+### `packages/codegen/src/emitters/factories.ts::FoldSlotRead`
+
+One slot of a fold builder's built type: the slot, the type expression its value is read from (`param`), and, for a list read through `FoldItems`, whether the arguments may lead with options and the key a lone config holds the items under.
+
+### `packages/codegen/src/emitters/factories.ts::LooseFoldInput`
+
+The input shape of a fold's loose builder, which decides where each slot's value comes from: `config`, a config object read slot by slot; `value`, a wrapper's bare value or the config holding it under the slot's name; `items`, a list builder's rest arguments, with the list slot, whether options may lead them, and the key of the lone config the generated builder unwraps.
+
+### `packages/codegen/src/emitters/factories.ts::looseFoldBuiltType`
+
+The exact return type of a fold's loose builder for its input type parameter, wrapped in `FoldBuilt`; `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. Each slot reads through `FoldRead`, or `FoldItems` for a list, with the keyword texts `foldBuiltType` gives the strict builder and, for text, the leaves the caller's `stringRead` names. A config input's slot is read with `infer`, so an omitted optional slot reads as `undefined`; a wrapper reads a node or text input as the value itself, else the value under the slot's name. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body cannot produce a type that depends on its input.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

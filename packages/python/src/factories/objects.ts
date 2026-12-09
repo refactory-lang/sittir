@@ -13,6 +13,7 @@ import type {
 	RefuseUndeclared,
 	RefusingConfig,
 	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
@@ -1777,7 +1778,7 @@ function buildCaseClause$with(node: Held, setter: string, args: readonly unknown
 	const config = node[INPUT] as T.CaseClause.Config;
 	switch (setter) {
 		case 'pattern':
-			return applySetter(args, (value: Admit<T.CasePattern | T.BareTuplePattern>) =>
+			return applySetter(args, (value: Admit<T.CasePattern | T.CasePatternList>) =>
 				rebuilt(node, handle, () => buildCaseClause({ ...config, pattern: value }))
 			);
 		case 'guard':
@@ -1899,7 +1900,7 @@ function buildForStatement$with(node: Held, setter: string, args: readonly unkno
 				rebuilt(node, handle, () => buildForStatement({ ...config, async: value }))
 			);
 		case 'left':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
 				rebuilt(node, handle, () => buildForStatement({ ...config, left: value }))
 			);
 		case 'right':
@@ -6221,7 +6222,7 @@ function buildAugmentedAssignment$with(node: Held, setter: string, args: readonl
 	const config = node[INPUT] as T.AugmentedAssignment.Config;
 	switch (setter) {
 		case 'left':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
 				rebuilt(node, handle, () => buildAugmentedAssignment({ ...config, left: value }))
 			);
 		case 'operator':
@@ -6666,7 +6667,7 @@ function buildTypedParameter$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.TypedParameter.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.RestPattern | T.MapRestPattern>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>) =>
 				rebuilt(node, handle, () => buildTypedParameter({ ...config, name: value }))
 			);
 		case 'type':
@@ -8475,7 +8476,7 @@ function buildForInClause$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildForInClause({ ...config, async: value }, options))
 			);
 		case 'left':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
 				rebuilt(node, handle, () => buildForInClause({ ...config, left: value }, options))
 			);
 		case 'rights':
@@ -13964,7 +13965,7 @@ function buildAssignmentEq$with(node: Held, setter: string, args: readonly unkno
 	const config = node[INPUT] as T.AssignmentEq.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
 				rebuilt(node, handle, () => buildAssignmentEq({ ...config, name: value }))
 			);
 		case 'value':
@@ -14027,7 +14028,7 @@ function buildAssignmentType$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.AssignmentType.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
 				rebuilt(node, handle, () => buildAssignmentType({ ...config, name: value }))
 			);
 		case 'type':
@@ -14116,7 +14117,7 @@ function buildAssignmentTyped$with(node: Held, setter: string, args: readonly un
 	const config = node[INPUT] as T.AssignmentTyped.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern>) =>
+			return applySetter(args, (value: Admit<T.Pattern | T.PatternList>) =>
 				rebuilt(node, handle, () => buildAssignmentTyped({ ...config, name: value }))
 			);
 		case 'type':
@@ -16053,11 +16054,17 @@ export function objectNames$with$delimiter(this: WithMembers, ...args: unknown[]
 
 export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
 	...elements: A & RefuseUndeclared<A>
-): SupertypeSurface<{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => A }, T.BoundByKindId>;
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
 export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
-): SupertypeSurface<{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => A }, T.BoundByKindId>;
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
 export function buildBareTuplePattern(
 	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern | T.CasePattern>)[]
 ) {
@@ -16181,7 +16188,10 @@ export function objectBareTuplePattern$with$delimiter(this: WithMembers, ...args
 export function buildRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
 	value: V & RefuseUndeclared<V>
 ): SupertypeSurface<
-	{ readonly $type: TSKindId.RestPattern; readonly pattern: () => V extends '_' ? TSKindId.Underscore : V },
+	{
+		readonly $type: TSKindId.RestPattern;
+		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
+	},
 	T.BoundByKindId
 >;
 export function buildRestPattern(
@@ -16239,7 +16249,10 @@ export function objectRestPattern$with$pattern(this: WithMembers, ...args: unkno
 export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
 	value: V & RefuseUndeclared<V>
 ): SupertypeSurface<
-	{ readonly $type: TSKindId.MapRestPattern; readonly pattern: () => V extends '_' ? TSKindId.Underscore : V },
+	{
+		readonly $type: TSKindId.MapRestPattern;
+		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
+	},
 	T.BoundByKindId
 >;
 export function buildMapRestPattern(
@@ -16348,8 +16361,8 @@ export function buildLambdaExpression<
 ): SupertypeSurface<
 	{
 		readonly $type: TSKindId.LambdaExpression;
-		readonly parameters: () => ParametersSlot;
-		readonly body: () => BodySlot;
+		readonly parameters: () => FoldRead<ParametersSlot, {}, never>;
+		readonly body: () => FoldRead<BodySlot, {}, never>;
 	},
 	T.BoundByKindId
 >;

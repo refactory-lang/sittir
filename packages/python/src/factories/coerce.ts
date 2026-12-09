@@ -19,7 +19,11 @@ import type {
 	OptionalConfigSeat,
 	EmptyForm,
 	CoercedSpelling,
-	WithSpelling
+	WithSpelling,
+	SupertypeSurface,
+	FoldRead,
+	FoldItems,
+	FoldBuilt
 } from '@sittir/types';
 import {
 	coerceKindEnumStorage,
@@ -2621,7 +2625,7 @@ export const coerceToMatchBlock: EmptyForm<
 });
 
 export function resolveCaseClause_pattern(value: T.CaseClause.LooseConfig['pattern']): Admit<T.CaseClause['_pattern']> {
-	return _resolveOne<T.CasePattern | T.BareTuplePattern>(value, _K0, _K12);
+	return _resolveOne<T.CasePattern | T.CasePatternList>(value, _K0, _K12);
 }
 
 export function resolveCaseClause_guard(value: T.CaseClause.LooseConfig['guard']): T.CaseClause.Config['guard'] {
@@ -2649,7 +2653,7 @@ export function resolveForStatement_async(value: T.ForStatement.LooseConfig['asy
 }
 
 export function resolveForStatement_left(value: T.ForStatement.LooseConfig['left']): Admit<T.ForStatement['_left']> {
-	return _resolveOne<T.Pattern | T.BareTuplePattern>(value, _K13, _K14);
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14);
 }
 
 export function resolveForStatement_right(value: T.ForStatement.LooseConfig['right']): Admit<T.ForStatement['_right']> {
@@ -4374,7 +4378,7 @@ export const coerceToComparisonOperator: ConfigSeat<
 export function resolveAugmentedAssignment_left(
 	value: T.AugmentedAssignment.LooseConfig['left']
 ): Admit<T.AugmentedAssignment['_left']> {
-	return _resolveOne<T.Pattern | T.BareTuplePattern>(value, _K13, _K14);
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14);
 }
 
 export function resolveAugmentedAssignment_operator(
@@ -4425,7 +4429,7 @@ export function resolveAugmentedAssignment_right(
 ): Admit<T.AugmentedAssignment['_right']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(value, _K7, _K28)
+			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(value, _K7, _K28)
 		),
 		[]
 	);
@@ -4584,7 +4588,7 @@ export const coerceToCall: ConfigSeat<T.Call.Loose, ReturnType<typeof F.buildCal
 export function resolveTypedParameter_name(
 	value: T.TypedParameter.LooseConfig['name']
 ): Admit<T.TypedParameter['_name']> {
-	return _resolveOne<T.Identifier | T.RestPattern | T.MapRestPattern>(value, _K13, _super_splat_pattern);
+	return _resolveOne<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>(value, _K13, _super_splat_pattern);
 }
 
 export function resolveTypedParameter_type(
@@ -5157,12 +5161,12 @@ export function resolveForInClause_async(value: T.ForInClause.LooseConfig['async
 }
 
 export function resolveForInClause_left(value: T.ForInClause.LooseConfig['left']): Admit<T.ForInClause['_left']> {
-	return _resolveOne<T.Pattern | T.BareTuplePattern>(value, _K13, _K14);
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14);
 }
 
 export function resolveForInClause_rights(value: T.ForInClause.LooseConfig['rights']): Admit<T.ForInClause['_right']> {
 	return listStorage(
-		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Expression | T.LambdaExpression>(_v, _K7, _K8)),
+		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Expression | T.LambdaWithinForInClause>(_v, _K7, _K8)),
 		(item) => coerceMixedEnumStorage(item, [])
 	) as Admit<T.ForInClause['_right']>;
 }
@@ -5367,7 +5371,7 @@ export function resolveInterpolation_expression(
 ): Admit<T.Interpolation['_expression']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(value, _K7, _K28)
+			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(value, _K7, _K28)
 		),
 		[]
 	);
@@ -7856,13 +7860,13 @@ export const coerceToParenthesizedImportList: Seat<
 };
 
 export function resolveAssignmentEq_name(value: T.AssignmentEq.LooseConfig['name']): Admit<T.AssignmentEq['_name']> {
-	return _resolveOne<T.Pattern | T.BareTuplePattern>(value, _K13, _K14);
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14);
 }
 
 export function resolveAssignmentEq_value(value: T.AssignmentEq.LooseConfig['value']): Admit<T.AssignmentEq['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield | T.Assignment>(value, _K7, _K52)
+			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield | T.Assignment>(value, _K7, _K52)
 		),
 		[]
 	);
@@ -7883,7 +7887,7 @@ export const coerceToAssignmentEq: ConfigSeat<T.AssignmentEq.Loose, ReturnType<t
 export function resolveAssignmentType_name(
 	value: T.AssignmentType.LooseConfig['name']
 ): Admit<T.AssignmentType['_name']> {
-	return _resolveOne<T.Pattern | T.BareTuplePattern>(value, _K13, _K14);
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14);
 }
 
 export function resolveAssignmentType_type(
@@ -7907,7 +7911,7 @@ export const coerceToAssignmentType: ConfigSeat<T.AssignmentType.Loose, ReturnTy
 export function resolveAssignmentTyped_name(
 	value: T.AssignmentTyped.LooseConfig['name']
 ): Admit<T.AssignmentTyped['_name']> {
-	return _resolveOne<T.Pattern | T.BareTuplePattern>(value, _K13, _K14);
+	return _resolveOne<T.Pattern | T.PatternList>(value, _K13, _K14);
 }
 
 export function resolveAssignmentTyped_type(
@@ -7921,7 +7925,7 @@ export function resolveAssignmentTyped_value(
 ): Admit<T.AssignmentTyped['_value']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(value, _K7, _K28)
+			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(value, _K7, _K28)
 		),
 		[]
 	);
@@ -8544,10 +8548,20 @@ export const coerceToNames: Seat<T.Names.LooseArgs, ReturnType<typeof F.buildNam
 	);
 };
 
-export const coerceToBareTuplePattern: Seat<
-	T.BareTuplePattern.LooseArgs,
+export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.LooseArgs>(
+	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
+): FoldBuilt<
+	A extends readonly [infer Only] ? Only : A,
+	TSKindId.BareTuplePattern,
+	SupertypeSurface<
+		{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldItems<A, {}, T.Identifier, true> },
+		T.BoundByKindId
+	>,
 	ReturnType<typeof F.buildBareTuplePattern>
-> = (...input: T.BareTuplePattern.LooseArgs): ReturnType<typeof F.buildBareTuplePattern> => {
+>;
+export function coerceToBareTuplePattern(
+	...input: T.BareTuplePattern.LooseArgs
+): ReturnType<typeof F.buildBareTuplePattern> {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, input);
 	const _optsFirst =
 		typeof input[0] === 'object' &&
@@ -8571,7 +8585,7 @@ export const coerceToBareTuplePattern: Seat<
 			'case_pattern'
 		]) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>)
 	);
-};
+}
 
 export function resolveRestPattern_pattern(
 	value: T.RestPattern.LooseConfig['pattern']
@@ -8586,9 +8600,25 @@ export function resolveRestPattern_pattern(
 	);
 }
 
-export const coerceToRestPattern: ConfigSeat<T.RestPattern.Loose, ReturnType<typeof F.buildRestPattern>> = (
-	input: T.RestPattern.Loose
-): ReturnType<typeof F.buildRestPattern> => {
+export function coerceToRestPattern<const I extends T.RestPattern.Loose>(
+	input: I & RefuseUndeclared<I, T.RestPattern.Loose>
+): FoldBuilt<
+	I,
+	TSKindId.RestPattern,
+	SupertypeSurface<
+		{
+			readonly $type: TSKindId.RestPattern;
+			readonly pattern: () => FoldRead<
+				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
+				{ readonly _: TSKindId.Underscore },
+				T.Identifier
+			>;
+		},
+		T.BoundByKindId
+	>,
+	ReturnType<typeof F.buildRestPattern>
+>;
+export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<typeof F.buildRestPattern> {
 	if (isNodeOfKind(input, TSKindId.RestPattern)) return input as unknown as ReturnType<typeof F.buildRestPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.RestPattern))
 		currentHandle()?.admit?.(TSKindId.RestPattern, [input], undefined, true);
@@ -8612,7 +8642,7 @@ export const coerceToRestPattern: ConfigSeat<T.RestPattern.Loose, ReturnType<typ
 				)
 		)
 	);
-};
+}
 
 export function resolveMapRestPattern_pattern(
 	value: T.MapRestPattern.LooseConfig['pattern']
@@ -8627,9 +8657,25 @@ export function resolveMapRestPattern_pattern(
 	);
 }
 
-export const coerceToMapRestPattern: ConfigSeat<T.MapRestPattern.Loose, ReturnType<typeof F.buildMapRestPattern>> = (
-	input: T.MapRestPattern.Loose
-): ReturnType<typeof F.buildMapRestPattern> => {
+export function coerceToMapRestPattern<const I extends T.MapRestPattern.Loose>(
+	input: I & RefuseUndeclared<I, T.MapRestPattern.Loose>
+): FoldBuilt<
+	I,
+	TSKindId.MapRestPattern,
+	SupertypeSurface<
+		{
+			readonly $type: TSKindId.MapRestPattern;
+			readonly pattern: () => FoldRead<
+				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
+				{ readonly _: TSKindId.Underscore },
+				T.Identifier
+			>;
+		},
+		T.BoundByKindId
+	>,
+	ReturnType<typeof F.buildMapRestPattern>
+>;
+export function coerceToMapRestPattern(input: T.MapRestPattern.Loose): ReturnType<typeof F.buildMapRestPattern> {
 	if (isNodeOfKind(input, TSKindId.MapRestPattern)) return input as unknown as ReturnType<typeof F.buildMapRestPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapRestPattern))
 		currentHandle()?.admit?.(TSKindId.MapRestPattern, [input], undefined, true);
@@ -8653,7 +8699,7 @@ export const coerceToMapRestPattern: ConfigSeat<T.MapRestPattern.Loose, ReturnTy
 				)
 		)
 	);
-};
+}
 
 export function resolveAsPatternTarget_content(
 	value: T.AsPatternTarget.LooseConfig['content']
@@ -8707,15 +8753,31 @@ export function resolveLambdaExpression_body(
 	value: T.LambdaExpression.LooseConfig['body']
 ): Admit<T.LambdaExpression['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.LambdaExpression>(value, _K7, _K8)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.LambdaWithinForInClause>(value, _K7, _K8)),
 		[]
 	);
 }
 
-export const coerceToLambdaExpression: ConfigSeat<
-	T.LambdaExpression.Loose,
+export function coerceToLambdaExpression<const I extends T.LambdaExpression.Loose>(
+	input: I & RefuseUndeclared<I, T.LambdaExpression.Loose>
+): FoldBuilt<
+	I,
+	TSKindId.LambdaExpression,
+	SupertypeSurface<
+		{
+			readonly $type: TSKindId.LambdaExpression;
+			readonly parameters: () => FoldRead<I extends { readonly parameters: infer X } ? X : undefined, {}, never>;
+			readonly body: () => FoldRead<
+				I extends { readonly body: infer X } ? X : undefined,
+				{},
+				T.Identifier | T.IntegerDecimalImaginary | T.IntegerDecimalPlain
+			>;
+		},
+		T.BoundByKindId
+	>,
 	ReturnType<typeof F.buildLambdaExpression>
-> = (input: T.LambdaExpression.Loose): ReturnType<typeof F.buildLambdaExpression> => {
+>;
+export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): ReturnType<typeof F.buildLambdaExpression> {
 	if (!_isLooseConfig<T.LambdaExpression.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildLambdaExpression>;
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [input]);
@@ -8723,14 +8785,14 @@ export const coerceToLambdaExpression: ConfigSeat<
 		parameters: resolveLambdaExpression_parameters(input.parameters),
 		body: resolveLambdaExpression_body(input.body)
 	});
-};
+}
 
 export function resolveFormatExpression_expression(
 	value: T.FormatExpression.LooseConfig['expression']
 ): Admit<T.FormatExpression['_expression']> {
 	return coerceMixedEnumStorage(
 		_resolveKindEnum(value, [], () =>
-			_resolveOne<T.Expression | T.ExpressionList | T.BareTuplePattern | T.Yield>(value, _K7, _K28)
+			_resolveOne<T.Expression | T.ExpressionList | T.PatternList | T.Yield>(value, _K7, _K28)
 		),
 		[]
 	);

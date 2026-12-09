@@ -13,6 +13,7 @@ import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTex
 import { BLANK_KIND_ID } from '@sittir/common/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
+import { foldNarrowingsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import {
 	interiorSlotGuards,
 	numberInputType,
@@ -1043,7 +1044,8 @@ export function restSetterType(
 	f: AssembledNonterminal,
 	configType: string,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: FoldNarrowing = foldNarrowingsOf(nodeMap, kindEntries)
 ): string | undefined {
 	if (!isMultiple(f)) return undefined;
 	return slotListTypeOf(
@@ -1052,7 +1054,7 @@ export function restSetterType(
 			withHoles(
 				s,
 				resolveFieldStorageInfo(s, nodeMap).kind === 'verbatim' && wrapperChainOfSlot(nodeMap, s) === undefined
-					? constructionFieldElementType(s, nodeMap, kindEntries)
+					? constructionFieldElementType(s, nodeMap, kindEntries, narrowing)
 					: `Extract<NonNullable<NonNullable<${configType}>['${s.propertyName}']>, readonly unknown[]>[number]`
 			),
 		'mutable'
@@ -1064,11 +1066,12 @@ export function slotSetter(
 	configType: string,
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	required: boolean = isRequired(f)
+	required: boolean = isRequired(f),
+	narrowing: FoldNarrowing = foldNarrowingsOf(nodeMap, kindEntries)
 ): SlotSetter {
-	const restType = restSetterType(f, configType, nodeMap, kindEntries);
+	const restType = restSetterType(f, configType, nodeMap, kindEntries, narrowing);
 	if (restType !== undefined) return { name: f.propertyName, input: restType, optional: !required, rest: true };
-	const elemType = setterElemType(f, constructionFieldElementType(f, nodeMap, kindEntries), configType, nodeMap);
+	const elemType = setterElemType(f, constructionFieldElementType(f, nodeMap, kindEntries, narrowing), configType, nodeMap);
 	return { name: f.propertyName, input: required && !isRequired(f) ? `NonNullable<${elemType}>` : elemType, optional: !required, rest: false };
 }
 
@@ -1330,11 +1333,12 @@ export function constructionChildElementType(
 export function constructionFieldElementType(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: FoldNarrowing = foldNarrowingsOf(nodeMap, kindEntries)
 ): string {
 	const spelled = buildableSpellingType(f);
 	if (spelled !== undefined) return spelled;
-	const type = withAdmittedTypes(fieldElementType(f, nodeMap, kindEntries), f, nodeMap);
+	const type = withAdmittedTypes(fieldElementType(f, nodeMap, kindEntries, narrowing), f, nodeMap);
 	const shape = numericSlotShape(f);
 	return shape === undefined ? type : `${type} | ${numberInputType(shape)}`;
 }
@@ -1342,7 +1346,8 @@ export function constructionFieldElementType(
 export function fieldElementType(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: FoldNarrowing = foldNarrowingsOf(nodeMap, kindEntries)
 ): string {
 	const literals = slotLiteralValues(f);
 	const kindNames = slotKindNames(f);
@@ -1353,11 +1358,17 @@ export function fieldElementType(
 	if (kindNames.length === 0 && literals.length === 0) return 'string';
 
 	const slotInfo = resolveFieldStorageInfo(f, nodeMap);
+	const folds = foldPositionTypes(f.values, narrowing);
 	const parts: string[] = [];
 	for (const value of f.values) {
 		const storage = valueStorageOf(value, nodeMap);
 		if (storage === undefined) continue;
 		if (storage.via === 'node') {
+			const members = folds.get(storage.typeName);
+			if (members !== undefined) {
+				parts.push(...members.map((name) => `T.${name}`));
+				continue;
+			}
 			parts.push(
 				storage.missing || isValidIdent(storage.typeName) ? `T.${storage.typeName}` : JSON.stringify(storage.kind)
 			);
@@ -1492,19 +1503,55 @@ function refusingSlots(
 	};
 }
 
+interface FoldSlotRead {
+	readonly slot: AssembledNonterminal;
+	readonly param: string;
+	readonly items?: { readonly options: boolean; readonly key: string | undefined };
+}
+
 function foldBuiltType(
 	node: AssembledNode,
-	reads: readonly { readonly slot: AssembledNonterminal; readonly param: string }[],
+	reads: readonly FoldSlotRead[],
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	stringRead: (slot: AssembledNonterminal) => string | undefined = () => undefined
 ): string | undefined {
 	if (node.foldedKinds === undefined || reads.length === 0) return undefined;
-	const readOf = ({ slot, param }: { readonly slot: AssembledNonterminal; readonly param: string }): string =>
-		[...new Map(kindEnumTextEntries(slot, nodeMap, kindEntries).map((entry) => [entry.text, entry.discriminant])).entries()].reduceRight(
-			(rest, [text, id]) => `${param} extends ${JSON.stringify(text)} ? ${id} : ${rest}`,
-			param
-		);
+	const readOf = ({ slot, param, items }: FoldSlotRead): string => {
+		const entries = [...new Map(kindEnumTextEntries(slot, nodeMap, kindEntries).map((entry) => [entry.text, entry.discriminant])).entries()];
+		const texts = entries.length === 0 ? '{}' : `{ ${entries.map(([text, id]) => `readonly ${JSON.stringify(text)}: ${id}`).join('; ')} }`;
+		const leaf = stringRead(slot) ?? 'never';
+		return items === undefined
+			? `FoldRead<${param}, ${texts}, ${leaf}>`
+			: `FoldItems<${param}, ${texts}, ${leaf}, ${items.options}${items.key === undefined ? '' : `, ${JSON.stringify(items.key)}`}>`;
+	};
 	return `SupertypeSurface<{ readonly $type: ${kindDiscriminantExpr(node.kind, nodeMap, kindEntries)}; ${reads.map((read) => `readonly ${read.slot.propertyName}: () => ${readOf(read)}`).join('; ')} }, T.BoundByKindId>`;
+}
+
+export type LooseFoldInput =
+	| { readonly shape: 'config' | 'value'; readonly storage: FieldCarryingNode }
+	| { readonly shape: 'items'; readonly slot: AssembledNonterminal; readonly options: boolean; readonly key: string | undefined };
+
+export function looseFoldBuiltType(
+	node: AssembledNode,
+	input: LooseFoldInput,
+	typeParam: string,
+	widest: string,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[],
+	stringRead: (slot: AssembledNonterminal) => string | undefined
+): string | undefined {
+	const valueAt = (slot: AssembledNonterminal, otherwise: string): string => `${typeParam} extends { readonly ${quoteKey(slot.propertyName)}: infer X } ? X : ${otherwise}`;
+	const reads: readonly FoldSlotRead[] =
+		input.shape === 'items'
+			? [{ slot: input.slot, param: typeParam, items: { options: input.options, key: input.key } }]
+			: input.shape === 'config'
+				? refusedConfigSlots(input.storage, nodeMap).map((slot) => ({ slot, param: `(${valueAt(slot, 'undefined')})` }))
+				: refusedConfigSlots(input.storage, nodeMap).map((slot) => ({ slot, param: `(${typeParam} extends { readonly $type: unknown } | string ? ${typeParam} : ${valueAt(slot, typeParam)})` }));
+	const built = foldBuiltType(node, reads, nodeMap, kindEntries, stringRead);
+	if (built === undefined) return undefined;
+	const given = input.shape === 'items' ? `(${typeParam} extends readonly [infer Only] ? Only : ${typeParam})` : typeParam;
+	return `FoldBuilt<${given}, ${kindDiscriminantExpr(node.kind, nodeMap, kindEntries)}, ${built}, ${widest}>`;
 }
 
 function foldReadsOf(node: FieldCarryingNode, surface: FactorySurface, nodeMap: NodeMap): readonly { readonly slot: AssembledNonterminal; readonly param: string }[] {
@@ -4024,4 +4071,4 @@ function objectLeafViewOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'INPUT', 'OPTIONS', 'READ_TREE', 'WITH', 'callSetter', 'objectSlot', 'objectSlots', 'objectHop', 'listSeparatorOf', 'listOption', 'ownerView', 'receiverOf', 'applySetter', 'objectLeading', 'objectTrailing', 'objectRender', 'objectEngine', 'objectText', 'handleToString', 'handleSave', 'renderText', 'leafLiteral', 'LEAF_LITERAL', 'LEAF_HOLDER'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'HoistHop', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'WidenSlots'];
+const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'LeafLiteral', 'ListOptions', 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldRead', 'WidenSlots'];

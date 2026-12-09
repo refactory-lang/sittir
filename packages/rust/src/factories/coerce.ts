@@ -18,7 +18,10 @@ import type {
 	ConfigSeat,
 	OptionalConfigSeat,
 	EmptyForm,
-	SiblingLeadRefusal
+	SiblingLeadRefusal,
+	SupertypeSurface,
+	FoldRead,
+	FoldBuilt
 } from '@sittir/types';
 import {
 	coerceKindEnumStorage,
@@ -3448,12 +3451,7 @@ export function resolveAttribute_path(value: T.Attribute.LooseConfig['path']): A
 			coerceMixedEnumStorage(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
-						| TSKindId.SelfModule
-						| T.Metavariable
-						| TSKindId.Super
-						| TSKindId.Crate
-						| T.Identifier
-						| T.QualifiedIdentifier
+						TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 					>(value, _K8, _K9)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -4323,7 +4321,7 @@ export function resolveWherePredicate_left(
 						_resolveOne<
 							| T.Lifetime
 							| T.Identifier
-							| T.QualifiedIdentifier
+							| T.ScopedTypeIdentifier
 							| T.GenericType
 							| T.ReferenceType
 							| T.PointerType
@@ -4825,7 +4823,7 @@ export function resolveUseDeclaration_argument(
 						| TSKindId.Super
 						| TSKindId.Crate
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedIdentifier
 						| T.UseAsClause
 						| T.UseList
 						| T.ScopedUseList
@@ -4857,12 +4855,7 @@ export function resolveScopedUseList_path(value: T.ScopedUseList.LooseConfig['pa
 			coerceMixedEnumStorage(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
-						| TSKindId.SelfModule
-						| T.Metavariable
-						| TSKindId.Super
-						| TSKindId.Crate
-						| T.Identifier
-						| T.QualifiedIdentifier
+						TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 					>(value, _K8, _K9)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -4929,12 +4922,7 @@ export function resolveUseAsClause_name(value: T.UseAsClause.LooseConfig['name']
 			coerceMixedEnumStorage(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
-						| TSKindId.SelfModule
-						| T.Metavariable
-						| TSKindId.Super
-						| TSKindId.Crate
-						| T.Identifier
-						| T.QualifiedIdentifier
+						TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 					>(value, _K8, _K9)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -5320,7 +5308,7 @@ export function coerceToUnitType(_input?: T.UnitType.Loose): typeof F.buildUnitT
 export function resolveGenericFunction_function(
 	value: T.GenericFunction.LooseConfig['function']
 ): Admit<T.GenericFunction['_function']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier | T.FieldExpression>(value, _K16, _K30);
+	return _resolveOne<T.Identifier | T.ScopedIdentifier | T.FieldExpression>(value, _K16, _K30);
 }
 
 export function resolveGenericFunction_typeArguments(
@@ -5349,7 +5337,7 @@ export const coerceToGenericFunction: ConfigSeat<T.GenericFunction.Loose, Return
 };
 
 export function resolveGenericType_type(value: T.GenericType.LooseConfig['type']): Admit<T.GenericType['_type']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier>(value, _K16, _K31);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier>(value, _K16, _K31);
 }
 
 export function resolveGenericType_typeArguments(
@@ -5377,7 +5365,7 @@ export const coerceToGenericType: ConfigSeat<T.GenericType.Loose, ReturnType<typ
 export function resolveGenericTypeWithTurbofish_type(
 	value: T.GenericTypeWithTurbofish.LooseConfig['type']
 ): Admit<T.GenericTypeWithTurbofish['_type']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier>(value, _K16, _K31);
+	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K16, _K31);
 }
 
 export function resolveGenericTypeWithTurbofish_typeArguments(
@@ -5589,7 +5577,7 @@ export function resolveAbstractType_typeParameters(
 export function resolveAbstractType_trait(value: T.AbstractType.LooseConfig['trait']): Admit<T.AbstractType['_trait']> {
 	return _resolveOne<
 		| T.Identifier
-		| T.QualifiedIdentifier
+		| T.ScopedTypeIdentifier
 		| T.RemovedTraitBound
 		| T.GenericType
 		| T.FunctionType
@@ -5612,7 +5600,7 @@ export const coerceToAbstractType: ConfigSeat<T.AbstractType.Loose, ReturnType<t
 
 export function resolveDynamicType_trait(value: T.DynamicType.LooseConfig['trait']): Admit<T.DynamicType['_trait']> {
 	return _resolveOne<
-		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>(value, _K16, _K34);
 }
 
@@ -5624,7 +5612,7 @@ export const coerceToDynamicType: ConfigSeat<T.DynamicType.Loose, ReturnType<typ
 		currentHandle()?.admit?.(TSKindId.DynamicType, [input], undefined, true);
 	return F.buildDynamicType(
 		_resolveOne<
-			T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
+			T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
 		>(
 			configFieldOr(input, 'trait', () => input, TSKindId.DynamicType),
 			_K16,
@@ -5640,7 +5628,7 @@ export function coerceToMutableSpecifier(_input?: T.MutableSpecifier.Loose): typ
 export function resolveMacroInvocation_function(
 	value: T.MacroInvocation.LooseConfig['function']
 ): Admit<T.MacroInvocation['_function']> {
-	return _resolveOne<T.QualifiedIdentifier | T.Identifier>(value, _K16, _K31);
+	return _resolveOne<T.ScopedIdentifier | T.Identifier>(value, _K16, _K31);
 }
 
 export function resolveMacroInvocation_arguments(
@@ -6033,7 +6021,7 @@ export function resolveCallExpression_function(
 					| T.Literal
 					| T.Identifier
 					| TSKindId.Self
-					| T.QualifiedIdentifier
+					| T.ScopedIdentifier
 					| T.GenericFunction
 					| T.AwaitExpression
 					| T.FieldExpression
@@ -6191,7 +6179,11 @@ export function coerceToUnitExpression(_input?: T.UnitExpression.Loose): typeof 
 export function resolveStructExpression_name(
 	value: T.StructExpression.LooseConfig['name']
 ): Admit<T.StructExpression['_name']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>(value, _K16, _K36);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifierInExpressionPosition | T.GenericTypeWithTurbofish>(
+		value,
+		_K16,
+		_K36
+	);
 }
 
 export function resolveStructExpression_body(
@@ -7030,7 +7022,7 @@ export const coerceToBlock: EmptyForm<
 export function resolveGenericPattern_name(
 	value: T.GenericPattern.LooseConfig['name']
 ): Admit<T.GenericPattern['_name']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier>(value, _K16, _K31);
+	return _resolveOne<T.Identifier | T.ScopedIdentifier>(value, _K16, _K31);
 }
 
 export function resolveGenericPattern_typeArguments(
@@ -7128,7 +7120,7 @@ export const coerceToSlicePattern: EmptyForm<
 export function resolveTupleStructPattern_type(
 	value: T.TupleStructPattern.LooseConfig['type']
 ): Admit<T.TupleStructPattern['_type']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier | T.GenericTypeWithTurbofish>(value, _K16, _K36);
+	return _resolveOne<T.Identifier | T.ScopedIdentifier | T.GenericTypeWithTurbofish>(value, _K16, _K36);
 }
 
 export function resolveTupleStructPattern_fields(
@@ -7158,7 +7150,7 @@ export const coerceToTupleStructPattern: ConfigSeat<
 };
 
 export function resolveStructPattern_type(value: T.StructPattern.LooseConfig['type']): Admit<T.StructPattern['_type']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier>(value, _K16, _K31);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier>(value, _K16, _K31);
 }
 
 export function resolveStructPattern_fields(
@@ -8461,12 +8453,7 @@ export function resolveUseWildcardGroup_path(
 			coerceMixedEnumStorage(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
-						| TSKindId.SelfModule
-						| T.Metavariable
-						| TSKindId.Super
-						| TSKindId.Crate
-						| T.Identifier
-						| T.QualifiedIdentifier
+						TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 					>(value, _K8, _K9)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -8498,7 +8485,7 @@ export const coerceToUseWildcardGroup: OptionalConfigSeat<
 								| TSKindId.Super
 								| TSKindId.Crate
 								| T.Identifier
-								| T.QualifiedIdentifier
+								| T.ScopedIdentifier
 							>(
 								configFieldOr(input, 'path', () => input, TSKindId.UseWildcardGroup),
 								_K8,
@@ -9419,7 +9406,7 @@ export const coerceToReferenceExpressionBare: ConfigSeat<
 export function resolveImplItemPositiveClause_trait(
 	value: T.ImplItemPositiveClause.LooseConfig['trait']
 ): Admit<T.ImplItemPositiveClause['_trait']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier | T.GenericType>(value, _K16, _K58);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K16, _K58);
 }
 
 export const coerceToImplItemPositiveClause: ConfigSeat<
@@ -9431,7 +9418,7 @@ export const coerceToImplItemPositiveClause: ConfigSeat<
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'trait', TSKindId.ImplItemPositiveClause))
 		currentHandle()?.admit?.(TSKindId.ImplItemPositiveClause, [input], undefined, true);
 	return F.buildImplItemPositiveClause(
-		_resolveOne<T.Identifier | T.QualifiedIdentifier | T.GenericType>(
+		_resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(
 			configFieldOr(input, 'trait', () => input, TSKindId.ImplItemPositiveClause),
 			_K16,
 			_K58
@@ -9442,7 +9429,7 @@ export const coerceToImplItemPositiveClause: ConfigSeat<
 export function resolveImplItemNegativeClause_trait(
 	value: T.ImplItemNegativeClause.LooseConfig['trait']
 ): Admit<T.ImplItemNegativeClause['_trait']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier | T.GenericType>(value, _K16, _K58);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(value, _K16, _K58);
 }
 
 export const coerceToImplItemNegativeClause: ConfigSeat<
@@ -9454,7 +9441,7 @@ export const coerceToImplItemNegativeClause: ConfigSeat<
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'trait', TSKindId.ImplItemNegativeClause))
 		currentHandle()?.admit?.(TSKindId.ImplItemNegativeClause, [input], undefined, true);
 	return F.buildImplItemNegativeClause(
-		_resolveOne<T.Identifier | T.QualifiedIdentifier | T.GenericType>(
+		_resolveOne<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>(
 			configFieldOr(input, 'trait', () => input, TSKindId.ImplItemNegativeClause),
 			_K16,
 			_K58
@@ -9600,12 +9587,7 @@ export function resolveVisibilityModifierPubScopeInPath_path(
 			coerceMixedEnumStorage(
 				_resolveKindEnum(value, [TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate], () =>
 					_resolveOne<
-						| TSKindId.SelfModule
-						| T.Metavariable
-						| TSKindId.Super
-						| TSKindId.Crate
-						| T.Identifier
-						| T.QualifiedIdentifier
+						TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
 					>(value, _K8, _K9)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -9637,7 +9619,7 @@ export const coerceToVisibilityModifierPubScopeInPath: ConfigSeat<
 								| TSKindId.Super
 								| TSKindId.Crate
 								| T.Identifier
-								| T.QualifiedIdentifier
+								| T.ScopedIdentifier
 							>(
 								configFieldOr(input, 'path', () => input, TSKindId.VisibilityModifierPubScopeInPath),
 								_K8,
@@ -9756,7 +9738,7 @@ export function resolveFunctionTypeTraitForm_forLifetimes(
 export function resolveFunctionTypeTraitForm_trait(
 	value: T.FunctionTypeTraitForm.LooseConfig['trait']
 ): Admit<T.FunctionTypeTraitForm['_trait']> {
-	return _resolveOne<T.Identifier | T.QualifiedIdentifier>(value, _K16, _K31);
+	return _resolveOne<T.Identifier | T.ScopedTypeIdentifier>(value, _K16, _K31);
 }
 
 export function resolveFunctionTypeTraitForm_parameters(
@@ -10851,7 +10833,7 @@ export function resolveRangePatternUpperBounded_end(
 						| TSKindId.Super
 						| TSKindId.Crate
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedIdentifier
 					>(value, _K64, _K65)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -10888,7 +10870,7 @@ export function resolveRangePatternBounded_start(
 						| TSKindId.Super
 						| TSKindId.Crate
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedIdentifier
 					>(value, _K64, _K65)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -10921,7 +10903,7 @@ export function resolveRangePatternBounded_end(
 						| TSKindId.Super
 						| TSKindId.Crate
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedIdentifier
 					>(value, _K64, _K65)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -10959,7 +10941,7 @@ export function resolveRangePatternLowerBounded_start(
 						| TSKindId.Super
 						| TSKindId.Crate
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedIdentifier
 					>(value, _K64, _K65)
 				),
 				[['self', TSKindId.SelfModule] as const, ['super', TSKindId.Super] as const, ['crate', TSKindId.Crate] as const]
@@ -10992,7 +10974,7 @@ export const coerceToRangePatternLowerBounded: ConfigSeat<
 								| TSKindId.Super
 								| TSKindId.Crate
 								| T.Identifier
-								| T.QualifiedIdentifier
+								| T.ScopedIdentifier
 							>(
 								configFieldOr(input, 'start', () => input, TSKindId.RangePatternLowerBounded),
 								_K64,
@@ -11791,7 +11773,7 @@ export function resolveQualifiedIdentifier_qualifier(
 						| TSKindId.Super
 						| TSKindId.Crate
 						| T.Identifier
-						| T.QualifiedIdentifier
+						| T.ScopedIdentifier
 						| T.BracketedType
 						| T.GenericTypeWithTurbofish
 						| T.GenericType
@@ -11813,10 +11795,32 @@ export function resolveQualifiedIdentifier_name(
 	);
 }
 
-export const coerceToQualifiedIdentifier: ConfigSeat<
-	T.QualifiedIdentifier.Loose,
+export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
+	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
+): FoldBuilt<
+	I,
+	TSKindId.QualifiedIdentifier,
+	SupertypeSurface<
+		{
+			readonly $type: TSKindId.QualifiedIdentifier;
+			readonly qualifier: () => FoldRead<
+				I extends { readonly qualifier: infer X } ? X : undefined,
+				{ readonly self: TSKindId.SelfModule; readonly super: TSKindId.Super; readonly crate: TSKindId.Crate },
+				T.Identifier
+			>;
+			readonly name: () => FoldRead<
+				I extends { readonly name: infer X } ? X : undefined,
+				{ readonly super: TSKindId.Super },
+				T.Identifier
+			>;
+		},
+		T.BoundByKindId
+	>,
 	ReturnType<typeof F.buildQualifiedIdentifier>
-> = (input: T.QualifiedIdentifier.Loose): ReturnType<typeof F.buildQualifiedIdentifier> => {
+>;
+export function coerceToQualifiedIdentifier(
+	input: T.QualifiedIdentifier.Loose
+): ReturnType<typeof F.buildQualifiedIdentifier> {
 	if (!_isLooseConfig<T.QualifiedIdentifier.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildQualifiedIdentifier>;
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [input]);
@@ -11824,7 +11828,7 @@ export const coerceToQualifiedIdentifier: ConfigSeat<
 		qualifier: resolveQualifiedIdentifier_qualifier(input.qualifier),
 		name: resolveQualifiedIdentifier_name(input.name)
 	});
-};
+}
 
 export function coerceToCrateVisibilityModifier(
 	_input?: T.CrateVisibilityModifier.Loose

@@ -434,7 +434,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		lines.splice(sittirImportIndex + 1, 0, `import type { ERROR_KIND_ID } from '@sittir/common/error-kind';`);
 	}
 	if (/\bT\.[A-Za-z_]/.test(body)) {
-		lines.splice(sittirImportIndex + 1, 0, `import type * as T from './types.js';`);
+		lines.splice(sittirImportIndex + 1, 0, `import type * as T from './types-internal.js';`);
 	}
 	const bodyText = lines.slice(sittirImportIndex + 1).join('\n');
 	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal).map((st) => st.typeName), ...narrowingNames])].filter((name) =>
@@ -1068,18 +1068,19 @@ function emitInterface(
 	kindEntries: readonly KindEnumEntry[]
 ): void {
 	const slots = storageNodeOf(node).slots;
+	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const storageElementOf = (s: AssembledNonterminal): string =>
-		withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion), kindEntries));
+		withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion, narrowing), kindEntries, narrowing));
 	lines.push(`export interface ${node.typeName} {`);
 	lines.push(`  readonly $type: ${kindDiscriminant};`);
 
 	if (slots.length > 0) {
 		for (const f of slots) {
-			const typeExpr = fieldTypeExpr(f, nodeMap, lookupUnion);
+			const typeExpr = fieldTypeExpr(f, nodeMap, lookupUnion, narrowing);
 			const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 			const opt =
 				isRequired(f) || storageInfo.kind === 'boolean' || (isMultiple(f) && !storageInfo.collapsesMultiplicity) ? '' : '?';
-			const storageType = storageFieldTypeExpr(f, nodeMap, typeExpr, kindEntries);
+			const storageType = storageFieldTypeExpr(f, nodeMap, typeExpr, kindEntries, narrowing);
 			if (isMultiple(f) && !storageInfo.collapsesMultiplicity) {
 				lines.push(`  readonly ${f.storageKey}${opt}: ${slotListTypeOf(f, storageElementOf, 'readonly')};`);
 			} else {
@@ -1095,7 +1096,7 @@ function emitInterface(
 		if (aliasContentTypeExpr(node, nodeMap, kindEntries) !== undefined) {
 			lines.push(`  readonly __aliasContent__?: ${node.typeName}.Types;`);
 		}
-		for (const f of slots) lines.push(`  readonly ${f.propertyName}: () => ${readTypeOf(node, f, nodeMap, lookupUnion, kindEntries, foldNarrowingsOf(nodeMap, kindEntries))};`);
+		for (const f of slots) lines.push(`  readonly ${f.propertyName}: () => ${readTypeOf(node, f, nodeMap, lookupUnion, kindEntries, narrowing)};`);
 	}
 
 	lines.push('}');
@@ -1108,29 +1109,38 @@ function readTypeOf(node: StructuralNode, f: AssembledNonterminal, nodeMap: Node
 	const chain = wrapperChainFor(nodeMap, node.kind, f.name);
 	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, lookupUnion) ?? hoistedReadType(chain, f, nodeMap, storageElementOf);
 	if (isMultiple(f) && !storageInfo.collapsesMultiplicity) return slotListTypeOf(f, storageElementOf, 'readonly');
-	if (hasBlankArm(f)) return `${slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries).input} | undefined`;
+	if (hasBlankArm(f)) return `${slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries, undefined, narrowing).input} | undefined`;
 	const opt = isRequired(f) || storageInfo.kind === 'boolean' ? '' : ' | undefined';
 	return `${spelledReadType(f) ?? storageFieldTypeExpr(f, nodeMap, fieldTypeExpr(f, nodeMap, lookupUnion, narrowing), kindEntries, narrowing)}${opt}`;
 }
 
+export type FoldNarrowing = Pick<ReadonlySet<AssembledNode>, 'has'>;
+
 const foldNarrowings = new WeakMap<NodeMap, ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: string])[]>>();
+const settlingFoldNarrowings = new WeakSet<NodeMap>();
 
 export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: string])[]> {
 	const cached = foldNarrowings.get(nodeMap);
 	if (cached !== undefined) return cached;
-	let narrowing: ReadonlySet<AssembledNode> = new Set([...nodeMap.nodes.values()].filter((node) => node.foldedInto !== undefined && isSlotBearingCompound(node) && isSlotBearingCompound(node.foldedInto)));
-	for (;;) {
-		const slots = new Map([...narrowing].map((member) => [member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing)] as const));
-		const kept = new Set([...narrowing].filter((member) => slots.get(member)!.length > 0));
-		if (kept.size === narrowing.size) {
-			foldNarrowings.set(nodeMap, slots);
-			return slots;
+	if (settlingFoldNarrowings.has(nodeMap)) throw new Error('types: a slot type asked for the fold narrowings while they were being settled; pass the narrowing being settled through.');
+	settlingFoldNarrowings.add(nodeMap);
+	try {
+		let narrowing: ReadonlySet<AssembledNode> = new Set([...nodeMap.nodes.values()].filter((node) => node.foldedInto !== undefined && isSlotBearingCompound(node) && isSlotBearingCompound(node.foldedInto)));
+		for (;;) {
+			const slots = new Map([...narrowing].map((member) => [member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing)] as const));
+			const kept = new Set([...narrowing].filter((member) => slots.get(member)!.length > 0));
+			if (kept.size === narrowing.size) {
+				foldNarrowings.set(nodeMap, slots);
+				return slots;
+			}
+			narrowing = kept;
 		}
-		narrowing = kept;
+	} finally {
+		settlingFoldNarrowings.delete(nodeMap);
 	}
 }
 
-function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: Pick<ReadonlySet<AssembledNode>, 'has'>): (readonly [accessor: string, read: string])[] {
+function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing): (readonly [accessor: string, read: string])[] {
 	const fold = member.foldedInto;
 	if (fold === undefined) return [];
 	const foldStorage = storageNodeOf(fold);
@@ -1153,7 +1163,7 @@ function emitFoldNarrowings(internalLines: string[], nodeMap: NodeMap, generated
 	return names;
 }
 
-function foldPositionTypes(values: readonly NodeOrTerminal[], narrowing: Pick<ReadonlySet<AssembledNode>, 'has'>): ReadonlyMap<string, readonly string[]> {
+export function foldPositionTypes(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing): ReadonlyMap<string, readonly string[]> {
 	const byFold = new Map<string, string[] | null>();
 	for (const value of values) {
 		if (!isNodeRef(value) || isUnresolvedRef(value.node) || value.node.foldedKinds === undefined) continue;

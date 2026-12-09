@@ -19,7 +19,10 @@ import type {
 	OptionalConfigSeat,
 	EmptyForm,
 	CoercedSpelling,
-	WithSpelling
+	WithSpelling,
+	SupertypeSurface,
+	FoldRead,
+	FoldBuilt
 } from '@sittir/types';
 import {
 	coerceKindEnumStorage,
@@ -12150,10 +12153,24 @@ export function resolveQualifiedIdentifier_name(
 	return _resolveOneLeaf<T.Identifier>(value, 'identifier');
 }
 
-export const coerceToQualifiedIdentifier: ConfigSeat<
-	T.QualifiedIdentifier.Loose,
+export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
+	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
+): FoldBuilt<
+	I,
+	TSKindId.QualifiedIdentifier,
+	SupertypeSurface<
+		{
+			readonly $type: TSKindId.QualifiedIdentifier;
+			readonly qualifier: () => FoldRead<I extends { readonly qualifier: infer X } ? X : undefined, {}, T.Identifier>;
+			readonly name: () => FoldRead<I extends { readonly name: infer X } ? X : undefined, {}, T.Identifier>;
+		},
+		T.BoundByKindId
+	>,
 	ReturnType<typeof F.buildQualifiedIdentifier>
-> = (input: T.QualifiedIdentifier.Loose): ReturnType<typeof F.buildQualifiedIdentifier> => {
+>;
+export function coerceToQualifiedIdentifier(
+	input: T.QualifiedIdentifier.Loose
+): ReturnType<typeof F.buildQualifiedIdentifier> {
 	if (!_isLooseConfig<T.QualifiedIdentifier.LooseConfig>(input))
 		return input as unknown as ReturnType<typeof F.buildQualifiedIdentifier>;
 	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [input]);
@@ -12161,7 +12178,7 @@ export const coerceToQualifiedIdentifier: ConfigSeat<
 		qualifier: resolveQualifiedIdentifier_qualifier(input.qualifier),
 		name: resolveQualifiedIdentifier_name(input.name)
 	});
-};
+}
 
 export function resolveInterfaceBody_opening(
 	value: T.InterfaceBody.LooseConfig['opening']

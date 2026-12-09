@@ -36,7 +36,7 @@ import type {
 } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
-import type * as T from './types.js';
+import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
 
