@@ -49,9 +49,11 @@ declare const variableRead: V.Read<TypeScriptMap, 'declaration.variable'>;
 declare const constantRead: V.Read<TypeScriptMap, 'declaration.variable.constant'>;
 export const variablePath: [Extract<V.Read<TypeScriptMap, 'declaration.variable'>, { readonly $path: 'declaration.variable' }>] extends [never] ? false : true = true;
 export const caseConstant: CaseStatements = [constantRead];
-// @ts-expect-error a lexical declaration always reads as a constant or a reassignable declaration, so no statement slot holds a bare variable declaration
+// @ts-expect-error a case clause's own statements leave out using declarations, and a lexical declaration always reads as a constant or a reassignable declaration, so no case holds a bare variable declaration
 export const caseVariable: CaseStatements = [variableRead];
 export const caseReadsNoVariable: [Extract<CaseStatementRead, { readonly $path: 'declaration.variable' }>] extends [never] ? true : false = true;
+export const blockVariable: V.BuildInput<TypeScriptMap, 'statement.block'>['statements'] = [variableRead];
+export const blockReadsVariable: [Extract<NonNullable<V.Read<TypeScriptMap, 'statement.block'>['statements']>[number], { readonly $path: 'declaration.variable' }>] extends [never] ? false : true = true;
 
 export const bodilessModule: V.Read<TypeScriptMap, 'declaration.module.external'> = { $path: 'declaration.module.external', name: 'm' };
 export const emptyModule: V.BuildInput<TypeScriptMap, 'declaration.module'> = { $path: 'declaration.module', name: 'M', statements: [] };
@@ -62,3 +64,14 @@ export const nullStructure: ArgumentValue = { $path: 'literal.null' };
 export const nullRead: V.Read<TypeScriptMap, 'argument'>['value'] = { $path: 'literal.null' };
 // @ts-expect-error a fixed word reads as its structure, never as a bare kind id
 export const nullKindId: V.Read<TypeScriptMap, 'argument'>['value'] = TSKindId.Null;
+
+export const metaStructure: V.PathInput<TypeScriptMap, 'expression.meta'> = { $path: 'expression.meta' };
+// @ts-expect-error a path whose structure has no members takes no primitive at the root
+export const metaNumber: V.PathInput<TypeScriptMap, 'expression.meta'> = 12345;
+// @ts-expect-error a path whose structure has no members takes no primitive at the root
+export const debuggerText: V.PathInput<TypeScriptMap, 'statement.debugger'> = 'debugger';
+export const metaText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'new.target';
+export const visibilityText: V.PathInput<TypeScriptMap, 'modifier.visibility'> = 'private';
+export const primitiveText: V.PathInput<TypeScriptMap, 'type.primitive'> = 'unique symbol';
+// @ts-expect-error a path read as text takes only its own texts at the root
+export const metaOtherText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'super';

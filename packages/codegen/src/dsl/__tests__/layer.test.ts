@@ -235,6 +235,15 @@ describe('the enrich fixpoint of a layer', () => {
 			expect(layerRecordOf(first)?.diagnostics).not.toContainEqual(expect.objectContaining({ code: 'layer-not-enrich-fixpoint' }));
 		});
 	});
+
+	it('holds when a field edit names the fixed token that alone tells two arms apart', async () => {
+		await withDslGlobals(async () => {
+			const base = upstream({ program: ($: Symbols) => repeat($.update!), update: ($: Symbols) => choice(seq('++', $.item!), seq('--', $.item!)) });
+			const result = layer(base, { edits: { update: { '0/0': field('operator'), '1/0': field('operator') } } });
+			expect(layerRecordOf(result)?.diagnostics).not.toContainEqual(expect.objectContaining({ code: 'layer-not-enrich-fixpoint' }));
+			expect(Object.keys(result.grammar.rules).filter((name) => name.startsWith('update_'))).toEqual([]);
+		});
+	});
 });
 
 describe('a mint a lower layer left dead', () => {
@@ -465,7 +474,7 @@ describe('a lead entry in a layer', () => {
 			const receiver = lead('item', 'receiver', match('param', { pattern: [match('self_name')] }));
 			const result = layer(layer(named, {}), { edits: { param: { '0': field('binding') }, params: { '.': receiver } } });
 			expect(layerRecordOf(result)?.diagnostics).toEqual([]);
-			expect(layerRecordOf(result)?.projections?.leadFrom).toMatchObject({ _params_receiver: 'params' });
+			expect(layerRecordOf(result)?.projections.leadFrom).toMatchObject({ _params_receiver: 'params' });
 		});
 	});
 
@@ -594,9 +603,17 @@ describe('an inheriting layer', () => {
 			const first = layer(paired(), { edits: { pair: { '0': field('key') } } });
 			const second = layer(first, { edits: { pair: { '0': field('name') } } });
 			expect(layerRecordOf(first)?.effects).toContainEqual({ kind: 'segment', owner: 'pair', from: 'item1:', to: 'key:' });
-			expect(layerRecordOf(first)?.projections).toBeUndefined();
+			expect(layerRecordOf(first)?.projections).toEqual({ splitFrom: {}, bindingEffects: [] });
 			expect(layerRecordOf(second)?.projections).toEqual({ splitFrom: {}, bindingEffects: [{ kind: 'segment', owner: 'pair', from: 'key:', to: 'name:' }] });
 		});
+	});
+
+	it('projects the copy a first layer names, as a form of its source', async () => {
+		const evaluated = await evaluateTempGrammar(
+			{ extras: '/\\s/', rules: "holder: ($) => seq('h', $._stmt), other: ($) => seq('o', $._stmt), _stmt: ($) => choice($.a, $.b, $.c), a: () => 'a', b: () => 'b', c: () => 'c'" },
+			"supertypes: ($, original) => [...original, $._stmt], rules: { other: ($) => seq('o', $._stmt_copy), _stmt_copy: () => copy('_stmt', { name: '_stmt_copy' }) }"
+		);
+		expect(evaluated.splitFrom).toEqual({ _stmt_copy: '_stmt' });
 	});
 
 	it('gives a field effect to every rule that reaches its owner, stopping at a supertype', async () => {
@@ -610,7 +627,7 @@ describe('an inheriting layer', () => {
 			});
 			const first = layer(base, { supertypes: ($: Symbols) => [$._kind!] } as Config);
 			const second = layer(first, { edits: { _entry: { '0': field('key') } } });
-			expect(layerRecordOf(second)?.projections?.bindingEffects).toEqual([
+			expect(layerRecordOf(second)?.projections.bindingEffects).toEqual([
 				{ kind: 'segment', owner: '_kind', from: 'item:', to: 'key:' },
 				{ kind: 'segment', owner: '_entry', from: 'item:', to: 'key:' }
 			]);
@@ -619,11 +636,11 @@ describe('an inheriting layer', () => {
 });
 
 describe('the fixture chain', () => {
-	it("exposes layer 2's projections on its evaluated grammar, and none on layer 1's", async () => {
+	it("exposes layer 2's projections on its evaluated grammar, and only layer 1's copies on layer 1's", async () => {
 		const first = await evaluateDsl(chain('layer1.ts'));
 		const second = await evaluateDsl(chain('layer2.ts'));
-		expect(first).not.toHaveProperty('splitFrom');
-		expect(first).not.toHaveProperty('bindingEffects');
+		expect(first.splitFrom).toEqual({});
+		expect(first.bindingEffects).toEqual([]);
 		expect(second.splitFrom).toEqual({});
 		expect(second.bindingEffects).toEqual([{ kind: 'segment', owner: 'let_statement', from: '_expression:', to: 'value:' }]);
 		expect(second).not.toHaveProperty('leadFrom');

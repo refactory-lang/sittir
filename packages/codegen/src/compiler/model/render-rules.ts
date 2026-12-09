@@ -1,13 +1,15 @@
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
+import { ownRuleIds } from '../../dsl/rule-attrs.ts';
 import { admitsWhitespaceMember, SPACE_MEMBER } from '../../dsl/whitespace.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../types.ts';
-import { findAnonEntryForLiteralText, findEntryForKindName, findEntryForLiteralText, modelKindOfEntry, type KindEntryLike } from '../../dsl/symbol-table.ts';
+import { findAnonEntryForLiteralText, findEntryForLiteralText, modelKindOfEntry, type KindEntryLike } from '../../dsl/symbol-table.ts';
 import { aliasTargetOf, type RenderRule, type Rule, type RuleId, type SeamOrigin } from '../../types/rule.ts';
 import { ALIAS, CHOICE, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
-import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, startsImmediateWhenPresent, leftmostTerminalImmediate, storageNodeOf } from './node-map.ts';
+import { type AssembledNode, AbstractAssembledCompound, AssembledLexedPattern, AssembledEnum, AssembledKeyword, AssembledPolymorph, concreteKindsOf, isFixedTextLeaf, isVisiblePunctuationLeaf, literalLeafText, admitsOnlyTight, elementsAdmitOnlyTight, startsImmediateWhenPresent, leftmostTerminalImmediate, slotWrittenAt, storageNodeOf, type AdmitsOnlyTightCtx } from './node-map.ts';
+import { resolveFieldStorageInfo } from './field-storage.ts';
 
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import { lineTerminatedKinds, triviaKinds } from './trivia.ts';
@@ -71,6 +73,7 @@ export interface RenderRules {
 	readonly edgeArms?: ReadonlyMap<string, EdgeArmDefault>;
 	readonly unitEdges?: ReadonlyMap<string, SpacingPart>;
 	readonly noExtrasLists?: ReadonlySet<RuleId>;
+	readonly tightSides?: ReadonlyMap<string, ReadonlySet<SeparatorSide>>;
 }
 
 export interface RenderRulesConfig {
@@ -81,11 +84,19 @@ export interface RenderRulesConfig {
 	readonly normalizedRules?: Record<string, RenderRule>;
 	readonly choiceArmNodes?: ReadonlySet<RenderRule>;
 	readonly noExtrasLists?: ReadonlySet<RuleId>;
+	readonly tight?: AdmitsOnlyTightCtx['tight'];
+	readonly tightAfter?: ReadonlyMap<RuleId, ReadonlySet<RuleId>>;
+}
+
+function isTightAfter(left: RenderRule, right: RenderRule, config: RenderRulesConfig): boolean {
+	if (config.tightAfter === undefined) return false;
+	const lefts = new Set(ownRuleIds(left));
+	return ownRuleIds(right).some((id) => [...(config.tightAfter!.get(id) ?? [])].some((member) => lefts.has(member)));
 }
 
 function isImmediateRight(rule: RenderRule | undefined, config: RenderRulesConfig): boolean {
 	if (rule === undefined) return false;
-	return leftmostTerminalImmediate(rule, { rules: config.normalizedRules ?? {}, visiting: new Set() });
+	return leftmostTerminalImmediate(rule, { rules: config.normalizedRules ?? {}, visiting: new Set(), ...(config.tight === undefined ? {} : { tight: config.tight }) });
 }
 
 function isImmediateArm(choice: RenderRule, arm: RenderRule, config: RenderRulesConfig): boolean {
@@ -93,7 +104,7 @@ function isImmediateArm(choice: RenderRule, arm: RenderRule, config: RenderRules
 }
 
 function isImmediateWhenPresent(rule: RenderRule, config: RenderRulesConfig): boolean {
-	return startsImmediateWhenPresent(rule, { rules: config.normalizedRules ?? {}, visiting: new Set() });
+	return startsImmediateWhenPresent(rule, { rules: config.normalizedRules ?? {}, visiting: new Set(), ...(config.tight === undefined ? {} : { tight: config.tight }) });
 }
 
 export interface SeatedChild {
@@ -136,6 +147,7 @@ type Bag = {
 	readonly aliasedTo?: string;
 	readonly inline?: boolean;
 	readonly staticSeamBefore?: 'glued' | 'spaced';
+	readonly inAbsentBranch?: true;
 	readonly members?: readonly RenderRule[];
 	readonly subtypes?: readonly RenderRule[];
 	readonly content?: RenderRule;
@@ -154,14 +166,21 @@ function isRepeated(rule: RenderRule): boolean {
 	return m === 'array' || m === 'nonEmptyArray';
 }
 
-function admitsNoExtras(rule: RenderRule, rules: Readonly<Record<string, RenderRule>>, externals: ReadonlySet<string>, plainTokens: boolean): boolean {
+function admitsNoExtras(
+	rule: RenderRule,
+	rules: Readonly<Record<string, RenderRule>>,
+	externals: ReadonlySet<string>,
+	plainTokens: boolean,
+	tight: AdmitsOnlyTightCtx['tight'],
+	admits: typeof admitsOnlyTight = admitsOnlyTight
+): boolean {
 	const r = bag(rule);
-	if (r.immediate === true) return true;
+	if (admits(r, { tight })) return true;
 	if (r.tokenized === true) return plainTokens;
-	if (r.separator !== undefined) return bag(r.separator.value).immediate === true;
+	if (r.separator !== undefined) return admitsOnlyTight(bag(r.separator.value), { tight });
 	if (r.type === SYMBOL && r.name !== undefined) return isLexicalSymbol(r.name, rules, externals, new Set(), plainTokens);
-	if (r.members !== undefined) return r.members.some((m) => admitsNoExtras(m, rules, externals, plainTokens));
-	if (r.content !== undefined) return admitsNoExtras(r.content, rules, externals, plainTokens);
+	if (r.members !== undefined) return r.members.some((m) => admitsNoExtras(m, rules, externals, plainTokens, tight));
+	if (r.content !== undefined) return admitsNoExtras(r.content, rules, externals, plainTokens, tight);
 	return false;
 }
 
@@ -225,10 +244,10 @@ function collectGaps(
 		walker.fold(rule, undefined, (_, r) => {
 			const id = bag(r).id;
 			if (id === undefined || !isRepeated(r) || gaps.has(id)) return undefined;
-			const slot = config.nodeMap.slotByRuleId.get(id);
-			if (slot === undefined) return undefined;
-			if (admitsNoExtras(r, rules, externals, true)) {
-				if (bag(r).tokenized === true || !spaceIsExtra || admitsNoExtras(r, rules, externals, false)) for (const listed of [id, ...slot.sourceRuleIds]) noExtrasLists.add(listed);
+			const slot = slotWrittenAt(r, { owned: config.nodeMap.slotByRuleId.get(kind) });
+			if (slot === undefined || resolveFieldStorageInfo(slot, config.nodeMap).kind === 'count') return undefined;
+			if (admitsNoExtras(r, rules, externals, true, config.tight, elementsAdmitOnlyTight)) {
+				if (bag(r).tokenized === true || !spaceIsExtra || admitsNoExtras(r, rules, externals, false, config.tight, elementsAdmitOnlyTight)) for (const listed of [id, ...slot.sourceRuleIds]) noExtrasLists.add(listed);
 				return undefined;
 			}
 			const gap = gapOf(kind, r, config);
@@ -536,20 +555,29 @@ function literalTextOf(rule: RenderRule): string | undefined {
 	return undefined;
 }
 
-export function tokenNameOfText(text: string, kindEntries: readonly KindEntryLike[]): string | undefined {
-	if (text.trim() === '') return undefined;
-	const entry = findEntryForLiteralText(kindEntries, text);
+function tokenEntryOfText<T extends KindEntryLike>(text: string, kindEntries: readonly T[]): T | undefined {
+	return text.trim() === '' ? undefined : findEntryForLiteralText(kindEntries, text);
+}
+
+function tokenNameOfEntry(entry: KindEntryLike | undefined, kindEntries: readonly KindEntryLike[]): string | undefined {
 	return entry === undefined ? undefined : displayNameOfEntry(entry, kindEntries);
+}
+
+export function tokenNameOfText(text: string, kindEntries: readonly KindEntryLike[]): string | undefined {
+	return tokenNameOfEntry(tokenEntryOfText(text, kindEntries), kindEntries);
 }
 
 function isDisplayedLiteral(rule: RenderRule): boolean {
 	if (rule.type === SYMBOL) return rule.literal !== undefined && aliasTargetOf(rule) !== undefined;
 	return rule.type === STRING && bag(rule).aliasedTo !== undefined;
 }
-function literalTokenOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
+function literalTokenEntryOf(rule: RenderRule, config: RenderRulesConfig): RenderRulesConfig['kindEntries'][number] | undefined {
 	if (isDisplayedLiteral(rule)) return undefined;
 	const text = literalTextOf(rule);
-	return text === undefined ? undefined : tokenNameOfText(text, config.kindEntries);
+	return text === undefined ? undefined : tokenEntryOfText(text, config.kindEntries);
+}
+function literalTokenOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
+	return tokenNameOfEntry(literalTokenEntryOf(rule, config), config.kindEntries);
 }
 
 export function slotPunctuationTokenOfNode(
@@ -560,15 +588,21 @@ export function slotPunctuationTokenOfNode(
 	const nodeStorage = storageNodeOf(node);
 	return punctuationTokenOfNode(node, kindEntries) ?? (nodeStorage !== undefined && isFixedTextLeaf(nodeStorage) && !matchesWordShape(nodeStorage.text, wordMatcher) ? tokenNameOfText(nodeStorage.text, kindEntries) : undefined);
 }
-export function punctuationTokenOfNode(node: AssembledNode | undefined, kindEntries: readonly KindEntryLike[]): string | undefined {
+function punctuationEntryOfNode<T extends KindEntryLike>(node: AssembledNode | undefined, kindEntries: readonly T[]): T | undefined {
 	const nodeStorage = storageNodeOf(node);
-	return nodeStorage !== undefined && isVisiblePunctuationLeaf(nodeStorage) ? tokenNameOfText(nodeStorage.text, kindEntries) : undefined;
+	return nodeStorage !== undefined && isVisiblePunctuationLeaf(nodeStorage) ? tokenEntryOfText(nodeStorage.text, kindEntries) : undefined;
+}
+export function punctuationTokenOfNode(node: AssembledNode | undefined, kindEntries: readonly KindEntryLike[]): string | undefined {
+	return tokenNameOfEntry(punctuationEntryOfNode(storageNodeOf(node), kindEntries), kindEntries);
 }
 
-function punctuationReferenceTokenOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
+function punctuationReferenceEntryOf(rule: RenderRule, config: RenderRulesConfig): RenderRulesConfig['kindEntries'][number] | undefined {
 	if (isDisplayedLiteral(rule)) return undefined;
 	const r = bag(rule);
-	return r.type === SYMBOL && r.name !== undefined ? punctuationTokenOfNode(config.nodeMap.nodes.get(r.name), config.kindEntries) : undefined;
+	return r.type === SYMBOL && r.name !== undefined ? punctuationEntryOfNode(config.nodeMap.nodes.get(r.name), config.kindEntries) : undefined;
+}
+function punctuationReferenceTokenOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
+	return tokenNameOfEntry(punctuationReferenceEntryOf(rule, config), config.kindEntries);
 }
 
 export function keywordKindOfLiteral(text: string, nodeMap: NodeMap, kindEntries: readonly KindEntryLike[]): string | undefined {
@@ -610,7 +644,7 @@ function isOptionalRule(rule: RenderRule): boolean {
 	return r.multiplicity === 'optional' || (r.type === CHOICE && (r.members ?? []).some(isOptionalRule));
 }
 
-function literalSlotOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
+function literalSlotOf(rule: RenderRule, kind: string, config: RenderRulesConfig): string | undefined {
 	const r = bag(rule);
 	if (r.type === STRING && r.nonterminal !== true) return undefined;
 	if (r.type !== CHOICE && (r.fieldName === undefined || literalLeafText(rule) === undefined)) return undefined;
@@ -620,7 +654,7 @@ function literalSlotOf(rule: RenderRule, config: RenderRulesConfig): string | un
 	if (!texts.some((text) => text.trim() !== '')) return undefined;
 	const punctuated = texts.some((text) => text.trim() !== '' && !matchesWordShape(text, config.nodeMap.wordMatcher));
 	if (!punctuated && isOptionalRule(rule)) return undefined;
-	if (r.id !== undefined && config.nodeMap.slotByRuleId.get(r.id)?.registeredOption === 'choice') {
+	if (slotWrittenAt(rule, { owned: config.nodeMap.slotByRuleId.get(kind) })?.registeredOption === 'choice') {
 		const spellings = new Set(texts.filter((text) => text.trim() !== ''));
 		return spellings.size === 1 ? tokenNameOfText([...spellings][0]!, config.kindEntries) : undefined;
 	}
@@ -662,9 +696,9 @@ function keywordSlotOf(rule: RenderRule, config: RenderRulesConfig): string | un
 	return storageNodeOf(target) instanceof AssembledKeyword ? r.fieldName : undefined;
 }
 
-function seamNameOf(rule: RenderRule, config: RenderRulesConfig): string | undefined {
+function seamNameOf(rule: RenderRule, kind: string, config: RenderRulesConfig): string | undefined {
 	if (isDisplayedLiteral(rule)) return undefined;
-	return literalTokenOf(rule, config) ?? punctuationReferenceTokenOf(rule, config) ?? literalSlotOf(rule, config) ?? enumSlotOf(rule, config) ?? keywordSlotOf(rule, config);
+	return literalTokenOf(rule, config) ?? punctuationReferenceTokenOf(rule, config) ?? literalSlotOf(rule, kind, config) ?? enumSlotOf(rule, config) ?? keywordSlotOf(rule, config);
 }
 
 function inlinedRuleNames(rules: Readonly<Record<string, RenderRule>>): ReadonlySet<string> {
@@ -701,25 +735,36 @@ function seamChoice(
 	);
 }
 
+interface EdgeToken {
+	readonly token: string;
+	readonly kindId: number;
+	readonly literalText?: string;
+	readonly member: RenderRule;
+}
+
 function edgeTokensOf(
 	rule: RenderRule,
 	side: 'first' | 'last',
 	config: RenderRulesConfig
-): readonly { readonly token: string; readonly member: RenderRule }[] | undefined {
+): readonly EdgeToken[] | undefined {
 	const edge = edgeMember(rule, side);
 	if (edge === undefined) return undefined;
-	const token = (member: RenderRule): string | undefined => {
-		const own = literalTokenOf(member, config) ?? punctuationReferenceTokenOf(member, config);
+	const entryOf = (member: RenderRule): RenderRulesConfig['kindEntries'][number] | undefined => {
+		const own = literalTokenEntryOf(member, config) ?? punctuationReferenceEntryOf(member, config);
 		if (own !== undefined || bag(member).type !== SEQ) return own;
 		const bare = (bag(member).members ?? []).filter((m) => !isAnyWhitespaceChoice(m));
-		return bare.length === 1 ? token(bare[0]!) : undefined;
+		return bare.length === 1 ? entryOf(bare[0]!) : undefined;
 	};
-	const single = token(edge);
-	if (single !== undefined) return [{ token: single, member: edge }];
+	const tokenOf = (member: RenderRule): EdgeToken | undefined => {
+		const entry = entryOf(member);
+		return entry === undefined ? undefined : { token: displayNameOfEntry(entry, config.kindEntries), kindId: entry.id, literalText: entry.literalText, member };
+	};
+	const single = tokenOf(edge);
+	if (single !== undefined) return [single];
 	const r = bag(edge);
 	if (r.type !== CHOICE || r.members === undefined || r.members.length === 0) return undefined;
-	const tokens = r.members.map((member) => ({ token: token(member), member }));
-	return tokens.every((t) => t.token !== undefined) ? (tokens as { token: string; member: RenderRule }[]) : undefined;
+	const tokens = r.members.map(tokenOf);
+	return tokens.every((t) => t !== undefined) ? (tokens as EdgeToken[]) : undefined;
 }
 
 function edgeLiteralsOf(rule: RenderRule, side: 'first' | 'last', config: RenderRulesConfig): readonly string[] | undefined {
@@ -783,6 +828,10 @@ function admitsNoSeam(left: RenderRule, right: RenderRule, config: RenderRulesCo
 	return isImmediateWhenPresent(right, config) || holdsNoExtrasList(left, 'last', config.noExtrasLists) || holdsNoExtrasList(right, 'first', config.noExtrasLists);
 }
 
+function gluedBefore(rule: RenderRule): RenderRule {
+	return { ...(rule as object), staticSeamBefore: 'glued' } as unknown as RenderRule;
+}
+
 function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfig, resolver: DefaultResolver, seams: SeamArms): RenderRule {
 	const r = bag(rule);
 	if (r.type !== SEQ || r.members === undefined || r.members.length < 2 || flanksOf(rule) !== undefined) return rule;
@@ -791,15 +840,37 @@ function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfi
 	for (let i = 1; i < r.members.length; i++) {
 		const left = members[members.length - 1]!;
 		let right = r.members[i]!;
-		if (!isAnyWhitespaceChoice(left) && !isAnyWhitespaceChoice(right) && !admitsNoSeam(r.members[i - 1]!, r.members[i]!, config)) {
+		if (isTightAfter(r.members[i - 1]!, right, config)) {
+			const multiplicity = bag(left).multiplicity;
+			if (multiplicity === 'optional') {
+				const rightEdge = edgeMember(right, 'first');
+				const rightToken = seamNameOf(rightEdge ?? right, kind, config);
+				if (rightToken !== undefined) {
+					const seam = seamChoice(kind, { at: 'seam', token: rightToken, side: 'before' }, resolver, seams, undefined, isKeywordSeam(rightEdge ?? right, config));
+					members.push({ ...(seam as object), inAbsentBranch: true } as unknown as RenderRule);
+				}
+			} else if (multiplicity !== undefined)
+				throw emitShapeFailure({
+					code: 'tight-boundary-shape',
+					message: `render rules: ${kind}: the boundary after ${bag(left).id ?? 'a member'} is tight, but a ${multiplicity} member has no absent branch to hold the next token's seam`
+				});
+			else right = gluedBefore(right);
+			members.push(right);
+			changed = true;
+			continue;
+		}
+		if (!isAnyWhitespaceChoice(left) && !isAnyWhitespaceChoice(right) && admitsNoSeam(r.members[i - 1]!, r.members[i]!, config)) {
+			right = gluedBefore(right);
+			changed = true;
+		} else if (!isAnyWhitespaceChoice(left) && !isAnyWhitespaceChoice(right)) {
 			const leftArms =
-				seamNameOf(left, config) === undefined ? withArmEdgeSeams(left, 'last', kind, config, resolver, seams) : undefined;
+				seamNameOf(left, kind, config) === undefined ? withArmEdgeSeams(left, 'last', kind, config, resolver, seams) : undefined;
 			if (leftArms !== undefined) {
 				members[members.length - 1] = leftArms;
 				changed = true;
 			}
 			const rightArms =
-				seamNameOf(right, config) === undefined ? withArmEdgeSeams(right, 'first', kind, config, resolver, seams) : undefined;
+				seamNameOf(right, kind, config) === undefined ? withArmEdgeSeams(right, 'first', kind, config, resolver, seams) : undefined;
 			if (rightArms !== undefined) {
 				right = rightArms;
 				changed = true;
@@ -807,8 +878,8 @@ function withTokenSeams(rule: RenderRule, kind: string, config: RenderRulesConfi
 			const leftNow = members[members.length - 1]!;
 			const leftEdge = edgeMember(leftNow, 'last');
 			const rightEdge = edgeMember(right, 'first');
-			const leftToken = seamNameOf(leftEdge ?? leftNow, config);
-			const rightToken = seamNameOf(rightEdge ?? right, config);
+			const leftToken = seamNameOf(leftEdge ?? leftNow, kind, config);
+			const rightToken = seamNameOf(rightEdge ?? right, kind, config);
 			if (leftToken !== undefined && !(leftEdge !== undefined && isAnyWhitespaceChoice(leftEdge))) {
 				const seam = seamChoice(kind, { at: 'seam', token: leftToken, side: 'after' }, resolver, seams, undefined, isKeywordSeam(leftEdge ?? leftNow, config));
 				if (leftEdge === undefined) members.push(seam);
@@ -884,13 +955,103 @@ function kindEdgeSeam(rule: RenderRule, kind: string, side: SeparatorSide, confi
 	);
 }
 
+export interface TightKindEdges {
+	readonly before: ReadonlyMap<string, ReadonlySet<string>>;
+	readonly after: ReadonlyMap<string, ReadonlySet<string>>;
+}
+
+export function tightKindEdgesOf(rules: Readonly<Record<string, RenderRule>>, config: RenderRulesConfig): TightKindEdges {
+	const { nodeMap } = config;
+	const owns = (kind: string): boolean => ownsKindEdges(kind, nodeMap) || nodeMap.nodes.get(kind)?.grammarRoot === true;
+	const nullable = (rule: RenderRule, seen: ReadonlySet<string>): boolean => {
+		const r = bag(rule);
+		if (r.multiplicity === 'optional' || r.multiplicity === 'array') return true;
+		if (r.type === SYMBOL && r.name !== undefined)
+			return !owns(r.name) && rules[r.name] !== undefined && !seen.has(r.name) && nullable(rules[r.name]!, new Set([...seen, r.name]));
+		if (r.type === SEQ) return (r.members ?? []).every((member) => nullable(member, seen));
+		if (r.type === CHOICE) return (r.members ?? []).some((member) => nullable(member, seen));
+		return r.content !== undefined && nullable(r.content, seen);
+	};
+	const ends = (rule: RenderRule, side: 'first' | 'last', seen: ReadonlySet<string>): Set<string> => {
+		const r = bag(rule);
+		if (r.type === SYMBOL && r.name !== undefined) {
+			if (owns(r.name)) return new Set([r.name]);
+			const target = rules[r.name];
+			return target === undefined || seen.has(r.name) ? new Set() : ends(target, side, new Set([...seen, r.name]));
+		}
+		if (r.type === CHOICE) return new Set((r.members ?? []).flatMap((member) => [...ends(member, side, seen)]));
+		if (r.type === SEQ) {
+			const members = side === 'first' ? (r.members ?? []) : [...(r.members ?? [])].reverse();
+			const out = new Set<string>();
+			for (const member of members) {
+				for (const kind of ends(member, side, seen)) out.add(kind);
+				if (!nullable(member, seen)) break;
+			}
+			return out;
+		}
+		return r.content === undefined ? new Set() : ends(r.content, side, seen);
+	};
+	const before = new Map<string, Set<string>>();
+	const after = new Map<string, Set<string>>();
+	const note = (map: Map<string, Set<string>>, kinds: Iterable<string>, positions: Iterable<string>): boolean => {
+		let grew = false;
+		for (const kind of kinds) {
+			let tight = map.get(kind);
+			if (tight === undefined) map.set(kind, (tight = new Set()));
+			for (const position of positions) {
+				if (tight.has(position)) continue;
+				tight.add(position);
+				grew = true;
+			}
+		}
+		return grew;
+	};
+	const none = new Set<string>();
+	for (const [kind, rule] of Object.entries(rules)) {
+		walker.fold(rule, undefined, (_, node) => {
+			const r = bag(node);
+			if (r.type === SEQ && r.members !== undefined) {
+				r.members.forEach((left, i) => {
+					for (let j = i + 1; j < r.members!.length; j++) {
+						const right = r.members![j]!;
+						if (admitsNoSeam(left, right, config) || isTightAfter(left, right, config)) {
+							const position = [`${kind}:${bag(right).id ?? `member ${j}`}`];
+							note(after, ends(left, 'last', none), position);
+							note(before, ends(right, 'first', none), position);
+						}
+						if (!nullable(right, none)) break;
+					}
+				});
+			}
+			if (isRepeated(node) && r.id !== undefined && config.noExtrasLists?.has(r.id) === true) {
+				const iteration = [`${kind}:${r.id} repeated`];
+				note(after, ends(node, 'last', none), iteration);
+				note(before, ends(node, 'first', none), iteration);
+			}
+			return undefined;
+		});
+	}
+	for (let changed = true; changed; ) {
+		changed = false;
+		for (const [kind, rule] of Object.entries(rules))
+			for (const [map, side] of [[before, 'first'], [after, 'last']] as const) {
+				const own = map.get(kind);
+				if (own === undefined) continue;
+				const inner = [...ends(rule, side, new Set([kind]))].filter((name) => name !== kind);
+				if (note(map, inner, [...own])) changed = true;
+			}
+	}
+	return { before, after };
+}
+
 function withKindEdges(
 	rule: RenderRule,
 	kind: string,
 	config: RenderRulesConfig,
 	resolver: DefaultResolver,
 	seams: SeamArms,
-	edgeArms: Map<string, EdgeArmDefault>
+	edgeArms: Map<string, EdgeArmDefault>,
+	tight: ReadonlySet<SeparatorSide>
 ): RenderRule {
 	const r = bag(rule);
 	const root = config.nodeMap.nodes.get(kind)?.grammarRoot === true;
@@ -900,28 +1061,35 @@ function withKindEdges(
 	const recordArms = (side: SeparatorSide): void => {
 		if (r.type !== SEQ || r.members === undefined || flanksOf(rule) !== undefined) return;
 		const beside = side === 'before' ? r.members[0] : r.members[r.members.length - 1];
-		const slot = beside === undefined || bag(beside).multiplicity !== undefined ? undefined : bag(beside).id;
-		if (slot === undefined || !config.nodeMap.slotByRuleId.has(slot)) return;
-		const first = new Set<string>();
-		for (const { token } of edgeTokensOf(rule, side === 'before' ? 'first' : 'last', config) ?? []) first.add(token);
+		if (beside === undefined || bag(beside).multiplicity !== undefined || slotWrittenAt(beside, { owned: config.nodeMap.slotByRuleId.get(kind) }) === undefined) return;
+		const first = new Map<string, EdgeToken>();
+		for (const edgeToken of edgeTokensOf(rule, side === 'before' ? 'first' : 'last', config) ?? []) if (!first.has(edgeToken.token)) first.set(edgeToken.token, edgeToken);
 		if (first.size < 2) return;
-		for (const token of first) {
+		for (const { token, kindId, literalText } of first.values()) {
 			const address: SeamAddress = { at: 'seam', token, side };
-			const entry = findEntryForKindName(config.kindEntries, token);
-			const text = entry?.literalText;
-			const { arm, origin } = resolver.resolveSeam(kind, address, seamsOf(side), text !== undefined && isKeywordText(text, config));
-			edgeArms.set(edgeArmKey(kind, spacingLabelOf(address)), { arm, origin, ...(entry === undefined ? {} : { kindId: entry.id }) });
+			const { arm, origin } = resolver.resolveSeam(kind, address, seamsOf(side), literalText !== undefined && isKeywordText(literalText, config));
+			edgeArms.set(edgeArmKey(kind, spacingLabelOf(address)), { arm, origin, kindId });
 		}
 	};
-	if (!isImmediateRight(rule, config)) recordArms('before');
-	recordArms('after');
-	const before = isImmediateRight(rule, config) ? [] : [part('before')];
+	const dropsBefore = !root && tight.has('before');
+	const dropsAfter = !root && tight.has('after');
+	if (!dropsBefore) recordArms('before');
+	if (!dropsAfter) recordArms('after');
+	const before = dropsBefore ? [] : [part('before')];
+	const after = dropsAfter ? [] : [part('after')];
 	if (flanksOf(rule) !== undefined || r.type !== SEQ || r.members === undefined)
-		return { type: SEQ, nonterminal: true, members: [...before, rule, part('after')] } as unknown as RenderRule;
+		return { type: SEQ, nonterminal: true, members: [...before, rule, ...after] } as unknown as RenderRule;
 	return {
 		...(rule as object),
-		members: [...before, ...r.members, part('after')]
+		members: [...before, ...r.members, ...after]
 	} as unknown as RenderRule;
+}
+
+function tightEdgeSides(rule: RenderRule, kind: string, config: RenderRulesConfig, tightEdges: TightKindEdges): Set<SeparatorSide> {
+	const sides = new Set<SeparatorSide>();
+	if (isImmediateRight(rule, config) || tightEdges.before.has(kind)) sides.add('before');
+	if (tightEdges.after.has(kind)) sides.add('after');
+	return sides;
 }
 
 export function seamRenderRules(
@@ -938,12 +1106,14 @@ export function seamRenderRules(
 	const noExtrasLists = spaced.noExtrasLists ?? new Set<RuleId>();
 	const immediateConfig: RenderRulesConfig = { ...config, normalizedRules: spaced.rules, noExtrasLists };
 	const tokenInterior = (kind: string): boolean => config.nodeMap.nodes.get(kind)?.triviaInterior === true;
+	const tightEdges = tightKindEdgesOf(spaced.rules, immediateConfig);
 	const build = (): RenderRules => {
 		const resolver = new DefaultResolver(config.nodeMap, declared);
 		const out: Record<string, RenderRule> = {};
 		const edgeArms = new Map<string, EdgeArmDefault>();
 		const seatedUnits = seatedUnitKinds(spaced.rules, config.nodeMap, (kind) => config.nodeMap.nodes.get(kind)?.grammarRoot === true || ownsKindEdges(kind, config.nodeMap));
 		const unitEdges = new Map<string, SpacingPart>();
+		const tightSides = new Map<string, ReadonlySet<SeparatorSide>>();
 		for (const [kind, rule] of Object.entries(spaced.rules)) {
 			if (inlined.has(kind)) {
 				out[kind] = rule;
@@ -958,10 +1128,12 @@ export function seamRenderRules(
 			const seamed = isLexedKind(kind, config.nodeMap) || tokenInterior(kind) ? rule : visit(walker.map(rule, visit));
 			const insideTrivia = tokenInterior(kind) && !triviaKinds(config.nodeMap).has(kind);
 			const grammarRoot = config.nodeMap.nodes.get(kind)?.grammarRoot === true;
-			if (seatedUnits.has(kind)) unitEdges.set(kind, seamPartOf(kindEdgeSeam(seamed, kind, 'after', immediateConfig, resolver, seams)));
-			out[kind] = (ownsKindEdges(kind, config.nodeMap) || grammarRoot) && !insideTrivia ? withKindEdges(seamed, kind, immediateConfig, resolver, seams, edgeArms) : seamed;
+			const sides = tightEdgeSides(seamed, kind, immediateConfig, tightEdges);
+			if (sides.size > 0) tightSides.set(kind, sides);
+			if (seatedUnits.has(kind) && !tightEdges.after.has(kind)) unitEdges.set(kind, seamPartOf(kindEdgeSeam(seamed, kind, 'after', immediateConfig, resolver, seams)));
+			out[kind] = (ownsKindEdges(kind, config.nodeMap) || grammarRoot) && !insideTrivia ? withKindEdges(seamed, kind, immediateConfig, resolver, seams, edgeArms, sides) : seamed;
 		}
-		return { rules: out, edgeArms, unitEdges, noExtrasLists };
+		return { rules: out, edgeArms, unitEdges, noExtrasLists, tightSides };
 	};
 	const result = build();
 	const sites = spacingSitesOf(result, config.nodeMap);
@@ -1082,8 +1254,7 @@ export function spacingSitesOf(renderRules: RenderRules, nodeMap: NodeMap): Rule
 }
 
 function slotOf(kind: string, rule: RenderRule, nodeMap: NodeMap): string {
-	const id = bag(rule).id;
-	const slot = id === undefined ? undefined : nodeMap.slotByRuleId.get(id)?.name;
+	const slot = slotWrittenAt(rule, { owned: nodeMap.slotByRuleId.get(kind) })?.name;
 	if (slot === undefined) throw new Error(`render rules: the spaced separator in '${kind}' belongs to no slot`);
 	return slot;
 }
@@ -1120,7 +1291,7 @@ function renderedElementKinds(kind: string, nodeMap: NodeMap, edged: (kind: stri
 function seatedElementKinds(seats: readonly Seat[], nodeMap: NodeMap, edged: (kind: string) => boolean): Map<string, { kind: string; slot: string; children: Set<string> }> {
 	const admitted = new Map<string, { kind: string; slot: string; children: Set<string> }>();
 	for (const seat of seats) {
-		const slot = nodeMap.slotByRuleId.get(seat.id);
+		const slot = nodeMap.slotByRuleId.get(seat.kind)?.get(seat.id);
 		if (slot === undefined) continue;
 		const key = `${seat.kind}\u0000${seat.slot}`;
 		const entry = admitted.get(key) ?? { kind: seat.kind, slot: seat.slot, children: new Set<string>() };

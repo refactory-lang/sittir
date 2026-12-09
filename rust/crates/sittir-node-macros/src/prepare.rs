@@ -18,7 +18,7 @@ use syn::Ident;
 /// place.
 fn slot_bound(field: &Field<'_>, slot: &SlotAttrs) -> syn::Result<Option<TokenStream>> {
     let ident = field.ident;
-    if slot.cell.bit.is_some() || slot.capture.is_some() || ident == "verbatim" {
+    if slot.cell.is_presence() || slot.capture.is_some() || ident == "verbatim" {
         if slot.seated || slot.defaulted || slot.delimiter || slot.bounded {
             return Err(syn::Error::new_spanned(ident, format!("`{ident}` is a presence or a capture, which prepare neither seats nor defaults")));
         }

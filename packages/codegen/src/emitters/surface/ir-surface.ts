@@ -23,12 +23,14 @@ import {
 	isSurfaceHiddenIn,
 	storageKindOfRef,
 	type AssembledNode,
-	type TextValueStorage
+	type TextValueStorage,
+	isAuthoredSupertype,
+	isNamelessCopy
 } from '../../compiler/model/node-map.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../kind-discriminant.ts';
 import { lowerCamelCase } from '../../compiler/model/casing.ts';
 import { supertypeMemberName } from '../../dsl/arm-names.ts';
-import { classifyFactoryEmission, classifyFromEmission, isAuthoredSupertype, ownTextLeaf } from '../shared.ts';
+import { classifyFactoryEmission, classifyFromEmission, ownTextLeaf } from '../shared.ts';
 import { subFactoriesOf, variantArmsOf, type SubFactory, type SubFactoryDiagnostic } from './sub-factories.ts';
 import { isValidIdent } from '../../util/identifier-shape.ts';
 
@@ -107,7 +109,7 @@ export function isFlatLeafOrKeyword(
 	kindEntries: ReturnType<typeof collectKindEntries>
 ): boolean {
 	if (!node.userFacing || node.factoryInline) return false;
-	if (isDelimiterToken(node)) return false;
+	if (isDelimiterToken(node) || isNamelessCopy(node)) return false;
 	if (!hasOneSurface(node) || (isBuilderTextLeaf(node) && node.surfaceHidden)) return false;
 	if (isDepthLeaf(node)) return false;
 	if (!node.irKey || !node.rawFactoryName || !isValidIdent(node.irKey)) return false;

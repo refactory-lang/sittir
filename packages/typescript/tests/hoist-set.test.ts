@@ -40,10 +40,10 @@ describe.each(['arena', 'object'] as const)('the typescript hoist sets through i
 			const body = (statement as { body(): readonly unknown[] }).body();
 			const method = (body[0] as { methodDefinition(): unknown }).methodDefinition();
 			if (!e.is.methodDefinitionSetter(method as never)) throw new Error('expected a method');
-			return method as { $with: { parameters(...items: unknown[]): unknown }; parameters(): unknown };
+			return method as { $with: { parameter(item: unknown): unknown }; parameter(): unknown };
 		};
 		const [a, b] = root.statements();
-		const edited = methodOf(a).$with.parameters(methodOf(b).parameters());
+		const edited = methodOf(a).$with.parameter(methodOf(b).parameter());
 		expect(String(e.render(edited as never))).toBe('set x(w: string) {}');
 		e[Symbol.dispose]();
 	});

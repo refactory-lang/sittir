@@ -88,13 +88,13 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 					terminator: ts.kinds.AutomaticSemicolon,
 				}, ts.build.continueStatement()),
 			}), ts.build.forInStatement({
-				header: ts.build.forHeaderLetConstKind({
+				target: ts.build.forDeclarationLetConstKind({
 					kind: ts.kinds.ConstKeyword,
-					left: ts.build.identifier("i"),
-					operator: ts.kinds.OfKeyword,
-					right: ts.build.parenthesizedExpressionTyped({
-						expression: ts.build.identifier("a"),
-					}),
+					declarators: ts.build.forBinding(ts.build.identifier("i")),
+				}),
+				operator: ts.kinds.OfKeyword,
+				iterable: ts.build.parenthesizedExpressionTyped({
+					expression: ts.build.identifier("a"),
 				}),
 				body: ts.build.statementBlock({
 					terminator: ts.kinds.AutomaticSemicolon,
@@ -104,7 +104,7 @@ export function rebuildKeywordOpenersTypescriptGenerated() {
 					expression: ts.build.identifier("x"),
 				}),
 				body: ts.build.switchBody(ts.build.switchCase({
-					value: ts.build.parenthesizedExpressionTyped({
+					labels: ts.build.parenthesizedExpressionTyped({
 						expression: ts.build.number.decimal("1"),
 					}),
 					statements: [ts.build.breakStatement()],

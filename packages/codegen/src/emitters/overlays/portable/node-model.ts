@@ -1,6 +1,7 @@
 import { asciiJson } from '../../../util/generated-source.ts';
 import type { PortableCondition } from '@sittir/types';
 import type { GrammarRoutes, SlotRoute, ReadEntry } from '../../../bindings/routes.ts';
+import { distinctReadEntries } from './read-tests.ts';
 import { namespaceSection } from './namespaces.ts';
 import type { FamilyCoverage } from './covered.ts';
 
@@ -64,7 +65,7 @@ export function emitPortableNodeModel(routes: GrammarRoutes, readTest: (entry: R
 					kind,
 					{
 						...(vocab === undefined ? {} : { vocab }),
-						...(read === undefined ? {} : { read: read.map((entry) => readEntryRecord(entry, readTest(entry))) }),
+						...(read === undefined ? {} : { read: distinctReadEntries(read).map((entry) => readEntryRecord(entry, readTest(entry))) }),
 						...(covered.length === 0 ? {} : { covered: covered.map(coverageRecord) }),
 						...(slots === undefined ? {} : { slots: slots.map(slotRecord) }),
 						...(container === undefined ? {} : { container })

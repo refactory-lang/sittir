@@ -67,8 +67,8 @@ export function rebuildPython4spaceLoose() {
 			typeParameter: "User",
 		}),
 		body: py.build.suiteBlock(py.build.forStatement({
-			left: "user",
-			right: "users",
+			target: "user",
+			iterable: "users",
 			body: py.build.suiteBlock(py.build.ifStatement({
 				condition: py.build.comparisonOperator({
 					left: py.build.attribute({

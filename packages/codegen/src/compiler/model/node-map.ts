@@ -1,4 +1,5 @@
 import type { VariantChild } from './variant-children.ts';
+import type { SlotNarrowing } from './copy-folds.ts';
 import type { ExternalRole } from '../../types/ir.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type {
@@ -16,7 +17,11 @@ import type {
 	RuleAnnotations,
 	LabelProvenance
 } from '../../types/rule.ts';
+import type { SeamRole } from '../../types/spacing.ts';
 import { isBlank, isEnumChoiceRule, collectFixedLiteral } from '../../dsl/rule-patterns.ts';
+import { ownRuleIds, spelledFieldsWithin } from '../../dsl/rule-attrs.ts';
+import { patternDfa, uniqueShortestAccepted } from './pattern-automaton.ts';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import {
 	literalTextOf,
 	isLinkSymbol,
@@ -32,7 +37,6 @@ import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
-import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
 import { readBag } from '../../dsl/annotations.ts';
 import { tokenToName } from '../normalize.ts';
@@ -152,7 +156,7 @@ export interface UnresolvedRef {
 	readonly name: string;
 }
 
-export type FieldStorageKind = 'verbatim' | 'boolean' | 'bitflag' | 'kindEnum' | 'mixedEnum';
+export type FieldStorageKind = 'verbatim' | 'boolean' | 'count' | 'bitflag' | 'kindEnum' | 'mixedEnum';
 
 export interface FieldStorageInfo {
 	readonly kind: FieldStorageKind;
@@ -162,8 +166,12 @@ export interface FieldStorageInfo {
 	readonly collapsesMultiplicity: boolean;
 }
 
+export function storageCollapsesMultiplicity(kind: string): boolean {
+	return kind === 'boolean' || kind === 'count' || kind === 'bitflag';
+}
+
 export function storesNodes(info: FieldStorageInfo): boolean {
-	return info.kind !== 'boolean' && info.kind !== 'bitflag' && info.kind !== 'kindEnum';
+	return !info.collapsesMultiplicity && info.kind !== 'kindEnum';
 }
 
 export type KindStorage = 'node' | 'kindId';
@@ -246,6 +254,7 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFac
 	readonly immediate?: boolean;
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
+	readonly narrowing?: readonly SlotNarrowing[];
 	readonly final?: true;
 	readonly relaxedKeywords?: readonly string[];
 	readonly reservedWordsets?: readonly string[];
@@ -324,20 +333,32 @@ export function isUnresolvedRef(v: NodeRef['node']): v is UnresolvedRef {
 	return typeof v === 'object' && (v as { kind?: unknown }).kind === 'unresolved-ref';
 }
 
-export function isRequired(slot: { values: readonly NodeOrTerminal[] }): boolean {
-	return (
-		slot.values.length > 0 &&
-		slot.values.every((v) => v.multiplicity === 'single' || v.multiplicity === 'nonEmptyArray')
-	);
+function everyValuePresent(values: readonly NodeOrTerminal[]): boolean {
+	return values.length > 0 && values.every((v) => v.multiplicity === 'single' || v.multiplicity === 'nonEmptyArray');
+}
+
+export function isRequired(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
+	return slot.required === true || everyValuePresent(slot.values);
+}
+
+export interface SlotFoldCtx {
+	readonly inSequence: boolean;
+}
+
+export function foldedRequired(
+	fold: { readonly parts: readonly [AssembledNonterminal, AssembledNonterminal]; readonly values: readonly NodeOrTerminal[] },
+	ctx: SlotFoldCtx
+): true | undefined {
+	return (ctx.inSequence ? fold.parts.some(isRequired) : fold.parts.every(isRequired)) && !everyValuePresent(fold.values) ? true : undefined;
 }
 
 export function isMultiple(slot: { values: readonly NodeOrTerminal[] }): boolean {
 	return slot.values.some((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
 }
 
-export function isNonEmpty(slot: { values: readonly NodeOrTerminal[] }): boolean {
+export function isNonEmpty(slot: { values: readonly NodeOrTerminal[]; readonly required?: true }): boolean {
 	const multis = slot.values.filter((v) => v.multiplicity === 'array' || v.multiplicity === 'nonEmptyArray');
-	return multis.length > 0 && multis.every((v) => v.multiplicity === 'nonEmptyArray');
+	return multis.length > 0 && (slot.required === true || multis.every((v) => v.multiplicity === 'nonEmptyArray'));
 }
 
 export function hasOptionalElements(slot: { values: readonly NodeOrTerminal[] }): boolean {
@@ -494,7 +515,9 @@ export function safeParamName(name: string): string {
 
 function _deriveSlotsInternal(rule: SimplifiedRule, ctx: DeriveCtx): AssembledNonterminal[] {
 	const kindName = ctx.kindName;
-	let slots = mergeSlotsByName(collectSlots(rule, kindName, ctx, undefined, undefined, ctx.diagnostics));
+	const collected = (): AssembledNonterminal[] =>
+		mergeExclusiveSlots(mergeSlotsByName(collectSlots(rule, kindName, ctx, undefined, undefined, ctx.diagnostics)), { rule });
+	let slots = collected();
 	const unionChoiceIds = drainSynthesizedUnionChoiceIds();
 	if (unionChoiceIds.size > 0) {
 		const isUnionSlot = (s: AssembledNonterminal): boolean => s.sourceRuleIds.some((id) => unionChoiceIds.has(id));
@@ -513,7 +536,7 @@ function _deriveSlotsInternal(rule: SimplifiedRule, ctx: DeriveCtx): AssembledNo
 			});
 			const prev = setUnionSlotRouting(false);
 			try {
-				slots = mergeSlotsByName(collectSlots(rule, kindName, ctx, undefined, undefined, ctx.diagnostics));
+				slots = collected();
 			} finally {
 				setUnionSlotRouting(prev);
 				drainSynthesizedUnionChoiceIds();
@@ -545,6 +568,72 @@ function sequenceValues([rest, last]: readonly [AssembledNonterminal, AssembledN
 	return dedupeValues([...settled, ...(finalSeat ? last.values.map((v) => ({ ...v, final: true as const })) : last.values)]);
 }
 
+function mergedSlot([existing, f]: readonly [AssembledNonterminal, AssembledNonterminal], ctx: SlotFoldCtx): AssembledNonterminal {
+	const values = sequenceValues([existing, f]);
+	return (existing.isUnnamed && !f.isUnnamed ? f : existing).with({
+		values,
+		required: foldedRequired({ parts: [existing, f], values }, ctx),
+		hasTrailingDelimiter: existing.hasTrailingDelimiter || f.hasTrailingDelimiter,
+		hasLeadingDelimiter: existing.hasLeadingDelimiter || f.hasLeadingDelimiter,
+		trailingDelimiter: mergeDelimiterMode([existing.trailingDelimiter, f.trailingDelimiter]),
+		leadingDelimiter: mergeDelimiterMode([existing.leadingDelimiter, f.leadingDelimiter]),
+		sourceRuleIds: mergeSourceRuleIds(existing.sourceRuleIds, f.sourceRuleIds),
+		arms: mergeArmsHeld([existing.arms, f.arms])
+	});
+}
+
+function ruleChildren(rule: SimplifiedRule): readonly SimplifiedRule[] {
+	const node = rule as { readonly members?: readonly SimplifiedRule[]; readonly content?: SimplifiedRule };
+	return node.members ?? (node.content === undefined ? [] : [node.content]);
+}
+
+function slotKindsKey(slot: AssembledNonterminal): string {
+	return [...new Set(slot.values.map((value) => storageKindOfValue(value) ?? ''))].sort().join('\0');
+}
+
+function ruleIdsUnder(rule: SimplifiedRule): ReadonlyMap<SimplifiedRule, ReadonlySet<RuleId>> {
+	const under = new Map<SimplifiedRule, ReadonlySet<RuleId>>();
+	const collect = (node: SimplifiedRule): ReadonlySet<RuleId> => {
+		const ids = new Set<RuleId>(node.id === undefined ? [] : [node.id]);
+		for (const child of ruleChildren(node)) for (const id of collect(child)) ids.add(id);
+		under.set(node, ids);
+		return ids;
+	};
+	collect(rule);
+	return under;
+}
+
+interface SlotMergeCtx {
+	readonly rule: SimplifiedRule;
+}
+
+function mergeExclusiveSlots(slots: readonly AssembledNonterminal[], ctx: SlotMergeCtx): AssembledNonterminal[] {
+	const under = ruleIdsUnder(ctx.rule);
+	const inExclusiveArms = ([a, b]: readonly [AssembledNonterminal, AssembledNonterminal]): boolean => {
+		const holdsBoth = (child: SimplifiedRule): boolean => {
+			const ids = under.get(child)!;
+			return a.sourceRuleIds.some((id) => ids.has(id)) && b.sourceRuleIds.some((id) => ids.has(id));
+		};
+		let node = ctx.rule;
+		for (let next = ruleChildren(node).find(holdsBoth); next !== undefined; next = ruleChildren(node).find(holdsBoth)) node = next;
+		return node.type === CHOICE && (node.id === undefined || (!a.sourceRuleIds.includes(node.id) && !b.sourceRuleIds.includes(node.id)));
+	};
+	const copies = ([a, b]: readonly [AssembledNonterminal, AssembledNonterminal]): boolean =>
+		a.sourceRuleIds.length === b.sourceRuleIds.length && a.sourceRuleIds.every((id) => b.sourceRuleIds.includes(id));
+	const out: AssembledNonterminal[] = [];
+	for (const slot of slots) {
+		const at = out.findIndex(
+			(prior) =>
+				prior.storageName === slot.storageName &&
+				slotKindsKey(prior) === slotKindsKey(slot) &&
+				(copies([prior, slot]) || inExclusiveArms([prior, slot]))
+		);
+		if (at === -1) out.push(slot);
+		else out[at] = mergedSlot([out[at]!, slot], { inSequence: false });
+	}
+	return out;
+}
+
 export function mergeSlotsByName(slots: AssembledNonterminal[]): AssembledNonterminal[] {
 	if (slots.length <= 1) return slots;
 	const out: AssembledNonterminal[] = [];
@@ -560,15 +649,7 @@ export function mergeSlotsByName(slots: AssembledNonterminal[]): AssembledNonter
 			out.push(f);
 			continue;
 		}
-		const existing = out[idx]!;
-		out[idx] = existing.with({
-			values: sequenceValues([existing, f]),
-			hasTrailingDelimiter: existing.hasTrailingDelimiter || f.hasTrailingDelimiter,
-			hasLeadingDelimiter: existing.hasLeadingDelimiter || f.hasLeadingDelimiter,
-			trailingDelimiter: mergeDelimiterMode([existing.trailingDelimiter, f.trailingDelimiter]),
-			leadingDelimiter: mergeDelimiterMode([existing.leadingDelimiter, f.leadingDelimiter]),
-			sourceRuleIds: mergeSourceRuleIds(existing.sourceRuleIds, f.sourceRuleIds)
-		});
+		out[idx] = mergedSlot([out[idx]!, f], { inSequence: true });
 	}
 	return out;
 }
@@ -1326,6 +1407,7 @@ export interface AssembledNonterminalInit {
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly metadata?: OpaqueFacts;
 	readonly reservedWordsets?: readonly string[];
+	readonly required?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1338,7 +1420,13 @@ export interface SlotCoOptional {
 
 export interface SlotArms {
 	readonly choice: RuleId;
+	readonly armCount: number;
 	readonly held: readonly { readonly arm: number; readonly required: boolean }[];
+}
+
+export function mergeArmsHeld([a, b]: readonly [SlotArms | undefined, SlotArms | undefined]): SlotArms | undefined {
+	if (a === undefined || b === undefined) return a ?? b;
+	return { choice: a.choice, armCount: a.armCount, held: [...a.held, ...b.held.filter((h) => !a.held.some((g) => g.arm === h.arm))] };
 }
 
 export function mergeSourceRuleIds(...groups: readonly (readonly RuleId[] | undefined)[]): readonly RuleId[] {
@@ -1365,6 +1453,7 @@ export class AssembledNonterminal {
 	readonly sourceRuleIds: readonly RuleId[];
 	readonly metadata: OpaqueFacts;
 	readonly declaredWordsets?: readonly string[];
+	readonly required?: true;
 	readonly coOptional?: SlotCoOptional;
 	readonly arms?: SlotArms;
 	storageInfo?: FieldStorageInfo;
@@ -1403,6 +1492,9 @@ export class AssembledNonterminal {
 	get storageKey(): string {
 		return storageKeyOf(this.storageName);
 	}
+	get separator(): string | undefined {
+		return this.values.find((value) => (value.multiplicity === 'array' || value.multiplicity === 'nonEmptyArray') && value.separator !== undefined)?.separator;
+	}
 
 	constructor(init: AssembledNonterminalInit) {
 		this.values = init.values;
@@ -1415,6 +1507,7 @@ export class AssembledNonterminal {
 		this.sourceRuleIds = init.sourceRuleIds;
 		this.metadata = init.metadata ?? opaqueFacts({});
 		this.declaredWordsets = init.reservedWordsets;
+		this.required = init.required;
 		this.coOptional = init.coOptional;
 		this.arms = init.arms;
 		this.storageInfo = init.storageInfo;
@@ -1432,6 +1525,7 @@ export class AssembledNonterminal {
 			sourceRuleIds: this.sourceRuleIds,
 			metadata: this.metadata,
 			reservedWordsets: this.declaredWordsets,
+			required: this.required,
 			coOptional: this.coOptional,
 			arms: this.arms,
 			storageInfo: this.storageInfo,
@@ -1632,41 +1726,16 @@ export function projectSlotNaming(slot: SlotNamingInputs): {
 }
 
 function foldParseKindDuplicateSingularSlots(slots: readonly AssembledNonterminal[]): AssembledNonterminal[] {
-	const arrayParseKinds = new Set<string>();
-	for (const slot of slots) {
-		if (slot.arity !== 'many' || slot.fieldName !== undefined) continue;
-		for (const v of slot.values) {
-			const pk = v.parseKind?.name;
-			if (pk !== undefined) arrayParseKinds.add(pk);
-		}
-	}
-	if (arrayParseKinds.size === 0) return [...slots];
-
+	const arrays = new Map(slots.filter((s) => s.arity === 'many' && s.fieldName === undefined).map((s) => [s.name, s] as const));
+	const folded = new Map<string, readonly RuleId[]>();
 	const out: AssembledNonterminal[] = [];
-	const toMergeIntoArraySlot = new Map<string, NodeOrTerminal[]>();
-
 	for (const slot of slots) {
-		if (slot.arity !== 'one' || slot.fieldName !== undefined || slot.values.length === 0) {
-			out.push(slot);
-			continue;
-		}
-		const allCovered = slot.values.every((v) => {
-			const pk = v.parseKind?.name;
-			return pk !== undefined && arrayParseKinds.has(pk);
-		});
-		if (!allCovered) {
-			out.push(slot);
-			continue;
-		}
-		const pk0 = slot.values[0]?.parseKind?.name;
-		if (pk0 === undefined) {
-			out.push(slot);
-			continue;
-		}
-		void pk0;
-		void toMergeIntoArraySlot;
+		const target = slot.arity === 'one' && slot.fieldName === undefined && slot.values.length > 0 ? arrays.get(slot.name) : undefined;
+		const covered = target !== undefined && slot.values.every((v) => v.parseKind?.name !== undefined && target.values.some((t) => t.parseKind?.name === v.parseKind?.name));
+		if (covered) folded.set(slot.name, mergeSourceRuleIds(folded.get(slot.name), slot.sourceRuleIds));
+		else out.push(slot);
 	}
-	return out;
+	return out.map((s) => (s.arity === 'many' && s.fieldName === undefined && folded.has(s.name) ? s.with({ sourceRuleIds: mergeSourceRuleIds(s.sourceRuleIds, folded.get(s.name)) }) : s));
 }
 
 function expandSlotWithVisibleAliasSources(slot: AssembledNonterminal, ctx: KindedDeriveCtx): AssembledNonterminal {
@@ -1729,10 +1798,23 @@ export interface SeparatorTextCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
 }
 
+export function separatorTextOfArm(arm: SeparatorTokenArm, owner: string, ctx: SeparatorTextCtx): string {
+	if (arm.type === STRING) return arm.value;
+	const node = ctx.nodes.get(arm.name);
+	const storage = storageNodeOf(node);
+	const dfa = storage instanceof AssembledPattern && storage.pattern !== undefined ? patternDfa(storage.pattern) : undefined;
+	const text = fixedTextOfKind(node) ?? ((dfa === undefined ? undefined : uniqueShortestAccepted(dfa)) || undefined);
+	if (text === undefined) {
+		throw emitShapeFailure({
+			code: 'separator-without-text',
+			message: `separator kind '${arm.name}' of ${owner} has no text: it is not a fixed-text kind, and its pattern has no one shortest text`
+		});
+	}
+	return text;
+}
+
 export function separatorCandidateTexts(list: AssembledList, ctx: SeparatorTextCtx): readonly { readonly name: string; readonly text: string }[] {
-	return list.separatorTokenArms.map((arm) =>
-		arm.type === STRING ? { name: arm.value, text: arm.value } : { name: arm.name, text: fixedTextOfKind(ctx.nodes.get(arm.name)) ?? arm.name }
-	);
+	return list.separatorTokenArms.map((arm) => ({ name: arm.type === STRING ? arm.value : arm.name, text: separatorTextOfArm(arm, list.kind, ctx) }));
 }
 
 export function isDepthLeaf(node: AssembledNode): boolean {
@@ -1745,6 +1827,28 @@ export function kindIdText(node: AssembledNode): string | undefined {
 	if (isFixedTextLeaf(nodeStorage)) return isDepthLeaf(node) ? undefined : nodeStorage.text || undefined;
 	if (nodeStorage.modelType === 'pattern') return nodeStorage.fixedLiteralText || undefined;
 	return undefined;
+}
+
+export function isDeclaredSupertype(node: StorageNode | undefined): node is AssembledSupertype;
+export function isDeclaredSupertype(node: AssembledNode | undefined): node is AssembledSupertype | AssembledAlias<AssembledSupertype>;
+export function isDeclaredSupertype(node: AssembledNode | undefined): boolean {
+	if (node === undefined) return false;
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AssembledSupertype && nodeStorage.declared;
+}
+
+export function isAuthoredSupertype(node: StorageNode | undefined): node is AssembledSupertype;
+export function isAuthoredSupertype(node: AssembledNode | undefined): node is AssembledSupertype | AssembledAlias<AssembledSupertype>;
+export function isAuthoredSupertype(node: AssembledNode | undefined): boolean {
+	return isDeclaredSupertype(node) && node.splitFrom === undefined;
+}
+
+export function isSupertypeCopy(node: AssembledNode | undefined): boolean {
+	return isDeclaredSupertype(node) && node.splitFrom !== undefined;
+}
+
+export function isNamelessCopy(node: AssembledNode | undefined): boolean {
+	return isSupertypeCopy(node) || (node !== undefined && node.splitFrom !== undefined && kindIdText(node) !== undefined);
 }
 
 export function storageTargetOf(node: AssembledNode, ctx: NodesCtx): AssembledNode {
@@ -1882,15 +1986,11 @@ interface GapWalkCtx {
 	readonly conditional: boolean;
 }
 
-interface SlotEmptinessCtx {
-	readonly slotById: ReadonlyMap<RuleId, AssembledNonterminal>;
-}
-
-function slotEmptiness(root: RenderRule, { slotById }: SlotEmptinessCtx): EmptinessCtx<RenderRule> {
+function slotEmptiness(root: RenderRule, owned: OwnedSlotsCtx): EmptinessCtx<RenderRule> {
 	return {
 		settled(rule) {
 			if (rule.multiplicity === 'optional' || rule.multiplicity === 'array' || rule.optionalElement === true) return true;
-			const slot = rule.id === undefined ? undefined : slotById.get(rule.id);
+			const slot = slotWrittenAt(rule, owned);
 			if (slot !== undefined && (rule !== root || isRequired(slot))) return false;
 			return renderRuleWalker.childrenOf(rule).length === 0 ? true : undefined;
 		},
@@ -1967,7 +2067,7 @@ function slotsBesideEachOther(
 	readonly found: ReadonlySet<AssembledNonterminal>;
 	readonly pairs: ReadonlyMap<AssembledNonterminal, ReadonlySet<AssembledNonterminal>>;
 } {
-	const slotById = new Map(ctx.slots.flatMap((slot) => slot.sourceRuleIds.map((id) => [id, slot] as const)));
+	const owned = { owned: ownedSlotsOf(ctx.slots) };
 	const found = new Set<AssembledNonterminal>();
 	const pairs = new Map<AssembledNonterminal, Set<AssembledNonterminal>>();
 	const pair = ([a, b]: readonly [AssembledNonterminal, AssembledNonterminal]): void => {
@@ -1976,7 +2076,7 @@ function slotsBesideEachOther(
 		pairs.set(a, beside);
 	};
 	const walk = (rule: RenderRule): readonly AssembledNonterminal[] => {
-		const slot = rule === root || rule.id === undefined ? undefined : slotById.get(rule.id);
+		const slot = rule === root ? undefined : slotWrittenAt(rule, owned);
 		if (slot !== undefined) {
 			found.add(slot);
 			return [slot];
@@ -2010,6 +2110,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 	delimiterPreference?: DelimiterPreference;
 	freeText?: FreeText;
 	delimiterOf?: string;
+	readonly spelledFields: Readonly<Record<string, string>>;
 
 	protected readonly _slots: readonly AssembledNonterminal[];
 
@@ -2027,6 +2128,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		this.simplifiedRule = simplifiedRule;
 		this.renderRule = renderRule;
 		this.variantChildKinds = opts.variantChildKinds ?? [];
+		this.spelledFields = spelledFieldsWithin(simplifiedRule);
 		if (opts.slots !== undefined) {
 			this._slots = Object.freeze([...opts.slots]);
 		} else {
@@ -2050,7 +2152,8 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 
 			const byName = new Map<string, AssembledNonterminal>();
 			for (const slot of resolvedSlots) {
-				byName.set(slot.name, slot);
+				const dropped = byName.get(slot.name);
+				byName.set(slot.name, dropped === undefined ? slot : slot.with({ sourceRuleIds: mergeSourceRuleIds(slot.sourceRuleIds, dropped.sourceRuleIds) }));
 			}
 
 			const byStorageName = new Map<string, AssembledNonterminal[]>();
@@ -2079,7 +2182,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 						code: 'storagename-collision',
 						message:
 							`[assemble] storageName collision: kind '${kind}' has ${slots.length} slots ` +
-							`with storageName '${storageName}':\n${details.join('\n')}`,
+							`with storageName '${storageName}', and only the last is kept:\n${details.join('\n')}`,
 						ownerKind: kind,
 						details: { storageName, slotCount: slots.length }
 					});
@@ -2121,29 +2224,29 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return lead.value;
 	}
 
-	get innerSite(): InnerGap | undefined {
-		return this.innerGaps.at(-1);
+	innerSite(ctx: AdmitsOnlyTightCtx): InnerGap | undefined {
+		return this.innerGaps(ctx).at(-1);
 	}
 
-	get innerGaps(): readonly InnerGap[] {
+	innerGaps(ctx: AdmitsOnlyTightCtx): readonly InnerGap[] {
 		if (this.triviaInterior) return [];
 		const root = this.renderRule;
-		const slotById = new Map(this._slots.flatMap((slot) => slot.sourceRuleIds.map((id) => [id, slot] as const)));
-		if (!realizesEmpty(root, slotEmptiness(root, { slotById }))) return [];
+		const owned = { owned: ownedSlotsOf(this._slots) };
+		if (!realizesEmpty(root, slotEmptiness(root, owned))) return [];
 		const occurrences: { readonly slot: AssembledNonterminal; readonly precedingTokens: number }[] = [];
 		const immediateTokens: boolean[] = [];
-		const walk = (rule: RenderRule, ctx: GapWalkCtx): void => {
-			const slot = rule === root || rule.id === undefined ? undefined : slotById.get(rule.id);
+		const walk = (rule: RenderRule, gap: GapWalkCtx): void => {
+			const slot = rule === root ? undefined : slotWrittenAt(rule, owned);
 			if (slot !== undefined) {
 				occurrences.push({ slot, precedingTokens: immediateTokens.length });
 				return;
 			}
 			if (rule.type === STRING || (rule.type === SYMBOL && rule.nonterminal === false)) {
-				if (!ctx.conditional) immediateTokens.push(rule.immediate === true);
+				if (!gap.conditional) immediateTokens.push(admitsOnlyTight(rule, ctx));
 				return;
 			}
 			const inner =
-				ctx.conditional ||
+				gap.conditional ||
 				rule.type === CHOICE ||
 				rule.multiplicity === 'optional' ||
 				rule.multiplicity === 'array' ||
@@ -2160,7 +2263,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		}
 		if (tokens === 0) {
 			if (!this.grammarRoot) return [];
-			const rootSlot = root.id === undefined ? undefined : slotById.get(root.id);
+			const rootSlot = slotWrittenAt(root, owned);
 			const repeat =
 				occurrences.find((occurrence) => isMultiple(occurrence.slot))?.slot ??
 				(rootSlot !== undefined && isMultiple(rootSlot) ? rootSlot : undefined);
@@ -2262,7 +2365,7 @@ export function delimiterPreferenceOf(node: AssembledNode | { readonly slots: re
 	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.delimiterPreference : undefined;
 }
 
-export function isLexedRule(rule: RenderRule): boolean {
+export function isLexedRule(rule: Pick<RenderRule, 'tokenized' | 'lexed'>): boolean {
 	return rule.tokenized === true || rule.lexed === true;
 }
 
@@ -2734,8 +2837,6 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly elements: readonly NodeOrTerminal[];
 	readonly separatorRule: RenderRule | undefined;
 	readonly separatorTokenArms: readonly SeparatorTokenArm[];
-	readonly leadingDelimiter: 'mandatory' | 'optional' | 'none';
-	readonly trailingDelimiter: 'mandatory' | 'optional' | 'none';
 	resolvedDelimiterArm?: string;
 	resolvedSeparatorArm?: string;
 
@@ -2763,7 +2864,6 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 			},
 			rule
 		);
-		const sep = rule.separator;
 		this.elements = deriveValuesForRule(
 			rule,
 			{ ...ctx, stampArmFieldNamesAsParseName: true },
@@ -2771,8 +2871,14 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		);
 		this.separatorRule = separatorRule;
 		this.separatorTokenArms = separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens;
-		this.leadingDelimiter = sep?.leading ?? 'none';
-		this.trailingDelimiter = sep?.trailing ?? 'none';
+	}
+
+	get leadingDelimiter(): 'mandatory' | 'optional' | 'none' {
+		return canonicalSeparatedListField(this).leadingDelimiter;
+	}
+
+	get trailingDelimiter(): 'mandatory' | 'optional' | 'none' {
+		return canonicalSeparatedListField(this).trailingDelimiter;
 	}
 
 	get separatorCandidateKindNames(): readonly string[] {
@@ -2800,9 +2906,14 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	}
 
 	get separator(): string | undefined {
-		return extractSeparatorString(this.rule.separator);
+		return canonicalSeparatedListField(this).separator;
 	}
 }
+
+export function canonicalSeparatedListField(node: AssembledList): AssembledNonterminal {
+	return node.slots.find((f) => f.arity === 'many') ?? node.slots[0]!;
+}
+
 export function kindIdOf(identity: { readonly kindEntry?: GeneratedKindEntry | undefined }): number | undefined {
 	return identity.kindEntry?.id;
 }
@@ -2943,37 +3054,110 @@ export interface NodesCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
 }
 
-export interface LeftImmediateCtx extends NodesCtx {
-	readonly normalizedRules?: Record<string, RenderRule>;
-}
-
 export const isNullableMultiplicity = (rule: RenderRule): boolean =>
 	rule.multiplicity === 'optional' || rule.multiplicity === 'array';
 
-export function isLeftImmediateKind(kind: string, ctx: LeftImmediateCtx): boolean {
-	const node = ctx.nodes.get(kind);
-	const nodeStorage = storageNodeOf(node);
-	if (isLexicalToken(nodeStorage)) return nodeStorage.immediate;
-	const rules = ctx.normalizedRules;
-	if (!rules) return false;
-	return leftmostTerminalImmediate(rules[kind], { rules, visiting: new Set([kind]) });
+export interface AdmitsOnlyTightCtx {
+	readonly tight?: ReadonlyMap<RuleId, ReadonlySet<SeamRole>>;
 }
 
-export interface LeftmostWalkCtx {
+export interface LeftmostWalkCtx extends AdmitsOnlyTightCtx {
 	readonly rules: Record<string, RenderRule>;
 	readonly visiting: Set<string>;
 }
 
+type TightPosition = { readonly immediate?: boolean; readonly id?: RuleId; readonly absorbedIds?: readonly RuleId[] };
+
+export function admitsOnlyTight(rule: TightPosition, { tight }: AdmitsOnlyTightCtx): boolean {
+	return rule.immediate === true || (tight !== undefined && ownRuleIds(rule).some((id) => tight.has(id)));
+}
+
+export function elementsAdmitOnlyTight(rule: TightPosition, { tight }: AdmitsOnlyTightCtx): boolean {
+	return rule.immediate === true || (tight !== undefined && ownRuleIds(rule).some((id) => tight.get(id)?.has('element') === true));
+}
+
+export interface OwnedSlotsCtx {
+	readonly owned: ReadonlyMap<RuleId, AssembledNonterminal> | undefined;
+}
+
+export function ownedSlotsOf(slots: readonly AssembledNonterminal[]): ReadonlyMap<RuleId, AssembledNonterminal> {
+	return new Map(slots.flatMap((slot) => slot.sourceRuleIds.map((id) => [id, slot] as const)));
+}
+
+export function slotWrittenAt(rule: RenderRule, { owned }: OwnedSlotsCtx): AssembledNonterminal | undefined {
+	return rule.type === SEQ || rule.id === undefined ? undefined : owned?.get(rule.id);
+}
+
+export interface SlotArmsCtx extends AdmitsOnlyTightCtx, NodesCtx {
+	readonly rules: Record<string, RenderRule>;
+	readonly slotByRuleId: ReadonlyMap<string, ReadonlyMap<RuleId, AssembledNonterminal>>;
+}
+
+export interface TightSlotArms {
+	readonly kind: (kind: string) => boolean;
+	readonly literal: (literal: { readonly kind: string; readonly text: string; readonly enumKind?: string }) => boolean;
+	readonly verbatim: () => boolean;
+}
+
+export function tightSlotArmsOf(
+	{ owner, slot }: { readonly owner: string; readonly slot: AssembledNonterminal | undefined },
+	ctx: SlotArmsCtx
+): TightSlotArms {
+	const owned = { owned: ctx.slotByRuleId.get(owner) };
+	const positions: RenderRule[] = [];
+	const collect = (rule: RenderRule | undefined): void => {
+		if (rule === undefined) return;
+		if (slot !== undefined && slotWrittenAt(rule, owned) === slot) positions.push(rule);
+		else for (const child of renderRuleWalker.childrenOf(rule)) collect(child);
+	};
+	collect(ctx.rules[owner]);
+	const atPosition = (position: RenderRule): boolean =>
+		slot !== undefined && (isMultiple(slot) ? elementsAdmitOnlyTight(position, ctx) : admitsOnlyTight(position, ctx));
+	const startsTight = ({ arm, refers }: { readonly arm: string; readonly refers: (rule: RenderRule) => boolean }): boolean => {
+		const holding = positions.filter((position) => renderRuleWalker.fold(position, false, (found, rule) => found || refers(rule)));
+		const votes = (holding.length > 0 ? holding : positions).map((position) => ({
+			position,
+			tight: atPosition(position) || renderRuleWalker.fold(position, false, (found, rule) => found || (rule !== position && refers(rule) && admitsOnlyTight(rule, ctx)))
+		}));
+		const tight = votes.filter((vote) => vote.tight).map((vote) => ownRuleIds(vote.position).join(' '));
+		if (tight.length === 0) return false;
+		if (tight.length === votes.length) return true;
+		const free = votes.filter((vote) => !vote.tight).map((vote) => ownRuleIds(vote.position).join(' '));
+		throw emitShapeFailure({
+			code: 'slot-tight-positions-disagree',
+			ownerKind: owner,
+			slotName: slot?.name,
+			message: `${owner}.${slot?.name}: the ${arm} arm starts tight at [${tight.join('; ')}] but not at [${free.join('; ')}], and one arm writes every position of the slot`,
+			details: { arm, tight, free }
+		});
+	};
+	const refersTo = (kind: string) => (rule: RenderRule): boolean =>
+		rule.type === SYMBOL && (rule.name === kind || concreteKindsOf(rule.name, ctx).includes(kind));
+	return {
+		kind: (kind) => {
+			const node = storageNodeOf(ctx.nodes.get(kind));
+			const walk = { rules: ctx.rules, visiting: new Set([kind]), ...(ctx.tight === undefined ? {} : { tight: ctx.tight }) };
+			return (isLexicalToken(node) && node.immediate) || leftmostTerminalImmediate(ctx.rules[kind], walk) || startsTight({ arm: kind, refers: refersTo(kind) });
+		},
+		literal: (literal) =>
+			startsTight({
+				arm: `'${literal.text}'`,
+				refers: (rule) => (rule.type === STRING && rule.value === literal.text) || (rule.type === SYMBOL && (rule.name === literal.kind || rule.name === literal.enumKind))
+			}),
+		verbatim: () => startsTight({ arm: 'verbatim', refers: () => false })
+	};
+}
+
 function coreLeftmostImmediate(rule: RenderRule | undefined, ctx: LeftmostWalkCtx): boolean {
 	if (!rule) return false;
-	if (rule.immediate === true) return true;
+	if (admitsOnlyTight(rule, ctx)) return true;
 	switch (rule.type) {
 		case 'SEQ':
 			return rule.members.length > 0 && coreLeftmostImmediate(rule.members[0], ctx);
 		case 'CHOICE':
 			return (
 				rule.members.length > 0 &&
-				rule.members.every((m) => coreLeftmostImmediate(m, { rules: ctx.rules, visiting: new Set(ctx.visiting) }))
+				rule.members.every((m) => coreLeftmostImmediate(m, { ...ctx, visiting: new Set(ctx.visiting) }))
 			);
 		case 'SYMBOL': {
 			if (ctx.visiting.has(rule.name)) return false;

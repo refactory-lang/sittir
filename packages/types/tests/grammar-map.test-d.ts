@@ -28,7 +28,7 @@ export type UnoverriddenSlotIsItsDefault = Expect<
 interface Wider extends V.GrammarMap {
 	readonly features: V.PythonFeatures;
 	readonly overrides: {
-		readonly 'expression.call': { readonly function: V.Expression.Member<Wider> | V.Clause.Else<Wider> };
+		readonly 'expression.call': { readonly function: V.Expression.Member<Wider> | V.Clause.Catch<Wider> };
 	};
 	readonly inputs: {};
 }

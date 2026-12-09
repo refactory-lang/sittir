@@ -14,8 +14,4 @@ export namespace Statement {
 		readonly trailingExpression?: Slot<G, K, 'trailingExpression', V.Expression.Any<G>>;
 		// r only
 	}
-	export interface Break<G extends GrammarMap, K extends Under<'statement.break'> = 'statement.break'> {
-		readonly expression?: Slot<G, K, 'expression', V.Expression.Any<G>>;
-		// r only
-	}
 }

@@ -8,7 +8,7 @@ import { emitShapeFailure, type EmitShapeFailure } from './emit-diagnostics.ts';
 import { buildInlinableKinds } from '../inline-sets.ts';
 import type { ParseKindCollisionDiagnostic } from '../../types/parsekind-collisions.ts';
 import { storageNodeOf, isTerminalNode, optionalFlankSlots, type AssembleWarning, type NamingEvent } from '../model/node-map.ts';
-import { undeclaredSeparatorSites, type SitePreferencesConfig } from '../model/site-preferences.ts';
+import { registerOptions, undeclaredSeparatorSites, type SitePreferencesConfig } from '../model/site-preferences.ts';
 import { makeSlotGroupingCollector } from '../simplify.ts';
 import { diagnoseRepeatedSeqGrouping, type SlotGroupingDiagnostic } from './slot-grouping.ts';
 import { isLiteralOnlyRule } from '../../dsl/rule-transforms.ts';
@@ -23,7 +23,7 @@ import {
 	type GeneratedIdTables,
 	type KindEntryLike
 } from '../../dsl/symbol-table.ts';
-import type { CompilerDiagnostic, GrammarDiagnostic } from '../../types/diagnostics.ts';
+import type { CompilerDiagnostic, Diagnostic, GrammarDiagnostic, PickDiagnosticCode } from '../../types/diagnostics.ts';
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from './alias-distributed.ts';
 import { emptyChoiceRecords } from './empty-choice.ts';
 import { flaggedPatternRecords } from './flagged-pattern.ts';
@@ -232,6 +232,7 @@ export function fromHelperSlotRead(grammar: string, read: HelperSlotRead): Gramm
 
 const BLOCKING_SHAPE_CODES: ReadonlySet<string> = new Set([
 	'storagename-collision',
+	'shared-slot-choice',
 	'nonterminal-separator-unstamped',
 	'unclassifiable-shape',
 	'kind-shape-mismatch',
@@ -490,9 +491,15 @@ export function collectGrammarDiagnostics(input: {
 	return { diagnostics: [...parseKindMapped, ...assembleWarningMapped, ...slotGroupingMapped] };
 }
 
+export const EXPECT_DIAGNOSTICS_STALE = 'expect-diagnostics-stale';
+
 export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable']);
 
+export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
+
 const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
+	'shared-slot-choice',
+	'slot-choice-text-lost',
 	'dangling-internal-ref',
 	'unpredictable-symbol-table',
 	'kind-key-collision',
@@ -502,6 +509,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'rule-cause-mismatch',
 	'render-only-not-external',
 	'vocabulary-replaces-upstream',
+	'vocabulary-disagreement',
 	'vocabulary-serves-unwitnessed',
 	'vocabulary-serves-unrelated',
 	'whitespace-mint-collision',
@@ -520,6 +528,9 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'empty-choice',
 	'flagged-pattern',
 	'compile-phase-failed',
+	EXPECT_DIAGNOSTICS_STALE,
+	'storagename-collision',
+	...REFUSED_PORTABLE_CODES,
 	...Object.keys(ENRICH_SHAPES)
 ]);
 
@@ -538,6 +549,29 @@ export function unexpectableExpectEntries(
 			canProceed: false,
 			details: { code }
 		}));
+}
+
+export function staleExpectEntries(
+	raw: Pick<RawGrammar, 'name' | 'expectDiagnostics' | 'renamedFrom'>,
+	raised: readonly GrammarDiagnostic[]
+): GrammarDiagnostic[] {
+	const seen = new Set(raised.map((record) => `${record.code}\0${record.ownerKind}`));
+	const spellings = (kind: string): readonly string[] => (raw.renamedFrom === undefined ? [kind] : [kind, boundNameOf(raw.renamedFrom)(kind)]);
+	return Object.entries(raw.expectDiagnostics ?? {}).flatMap(([code, kinds]) =>
+		kinds
+			.filter((kind) => !spellings(kind).some((spelling) => seen.has(`${code}\0${spelling}`)))
+			.map((kind) => ({
+				scope: 'grammar' as const,
+				code: EXPECT_DIAGNOSTICS_STALE,
+				severity: 'error' as const,
+				grammar: raw.name,
+				ownerKind: kind,
+				message: `expectDiagnostics: '${code}' is expected for '${kind}', but the compiler raises no '${code}' for it, so the entry floors nothing and would hide the diagnostic if it came back`,
+				proposal: `Remove '${kind}' from expectDiagnostics['${code}'].`,
+				canProceed: false,
+				details: { code }
+			}))
+	);
 }
 
 export class CompilePhaseFailed extends Error {
@@ -629,6 +663,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 		)
 	);
 	const nodeMap = guardPhase('assemble', rawGrammar.name, carried, () => assemble(AssembleCtx.from(normalized, compilerDiagnostics)));
+	registerOptions({ nodeMap, kindEntries, options: rawGrammar.options });
 	const slotGroupingDiagnostics = slotGroupingCollector.all;
 	const contentAliasDiagnostics = diagnoseContentAliasInjectivity({
 		grammar: rawGrammar.name,
@@ -800,7 +835,7 @@ export function formatCompilerDiagnostics(diagnostics: readonly CompilerDiagnost
 }
 
 export function writeGrammarDiagnosticsJson(
-	diagnostics: readonly (GrammarDiagnostic | CompilerDiagnostic)[],
+	diagnostics: readonly Diagnostic[],
 	outPath: string
 ): void {
 	writeFileSync(outPath, JSON.stringify(diagnostics, null, 2));

@@ -7,6 +7,9 @@ import type { RawGrammar } from '../../compiler/types.ts';
 import { stampAutomaticVariants } from '../../dsl/automatic-variants.ts';
 import { predictedSymbolSourceOf } from '../../dsl/symbol-table.ts';
 import { emitTests } from '../test.ts';
+import { evaluatePackage } from '../../dsl/evaluate-package.ts';
+import { grammarPackage } from '../../grammars.ts';
+import { FULL_PIPELINE_TIMEOUT } from '../../__tests__/helpers/timeouts.ts';
 import { slot, text, tokenSeam } from '../render-body.ts';
 
 // ---------------------------------------------------------------------------
@@ -108,4 +111,16 @@ describe('emitTests sub-factories', () => {
 		const written = new Map([['comment', [...text('//'), ...slot('content')]]]);
 		expect(sections(written).join('')).toContain('expect(node.$render!().length).toBeGreaterThan(0);');
 	});
+});
+
+describe('emitTests sub-factories under a choice of arms', () => {
+	it("fills the slot the parent's arm needs beside the sub-factory's slot", async () => {
+		const { nodeMap, generatedIdTables } = assemblePredicted(await evaluatePackage(grammarPackage('csharp')));
+		const section = emitTests({ grammar: 'csharp', nodeMap, generatedIdTables })
+			.split("describe('")
+			.find((text) => text.startsWith('recursive_pattern sub-factories'));
+		const cases = section?.split("it('").slice(1) ?? [];
+		expect(cases.map((text) => text.slice(0, text.indexOf("'")))).toEqual(['discard builds the parent', 'parenthesizedVariableDesignation builds the parent']);
+		for (const text of cases) expect(text).toMatch(/\b(positionalPatternClause|propertyPatternClause):/);
+	}, FULL_PIPELINE_TIMEOUT);
 });

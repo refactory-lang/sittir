@@ -24,17 +24,25 @@ import type {
 	StringRule,
 	SymbolRule
 } from '../../types/rule.ts';
-import type { AssembledNonterminal, NodeOrTerminal } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, type AssembledNonterminal, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import { emitRule, type EmitCtx } from '../templates.ts';
 import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { showBody } from './support/show-body.ts';
 import type { RenderRule } from '../../types/rule.ts';
+import type { Body } from '../render-body.ts';
 
 const shown = (rule: RenderRule, ctx: EmitCtx): string => showBody(emitRule(rule, ctx));
+const ownedBy = (slots: Record<string, AssembledNonterminal>) =>
+	({
+		slotByRuleId: new Map([['test', new Map(Object.entries(slots))]]),
+		nodeByRuleId: new Map(),
+		nodes: new Map([['test', Object.defineProperties(Object.create(AbstractAssembledCompound.prototype) as object, { kind: { value: 'test' }, slots: { value: Object.values(slots) } })]])
+	}) as unknown as EmitCtx['nodeMap'];
 import { parseSpacingAddress } from '../../dsl/primitives/spacing.ts';
 
 function makeCtx(overrides: Partial<EmitCtx> = {}): EmitCtx {
 	return {
+		ownerKind: 'test',
 		nodeMap: {
 			slotByRuleId: new Map(),
 			nodeByRuleId: new Map(),
@@ -102,23 +110,23 @@ describe('emitRule — join arms', () => {
 });
 
 describe('emitRule — pattern', () => {
-	it('throws when no slot is registered and the owner has no unambiguous single slot', () => {
-		// Patterns are nonterminal slots (classifyByType) — they emit a slot
-		// REFERENCE, not inline text. With no registered slot, no fieldName,
-		// and no single owner slot to fall back to, there is no unambiguous
-		// storageName to read — emitRule throws rather than guessing a
-		// hardcoded placeholder name (see emitRule's PATTERN case).
-		const rule: PatternRule = { type: PATTERN, value: '[a-z]+' };
-		expect(() => emitRule(rule, makeCtx())).toThrow(/no unambiguous slot to read/);
+	it('throws naming its kind when its rule id is not among a slot of that kind', () => {
+		const rule: PatternRule = { type: PATTERN, value: '[a-z]+', id: 'r-pattern' };
+		expect(() => emitRule(rule, makeCtx())).toThrow(/PATTERN in kind 'test' has no slot: its rule id \(r-pattern\)/);
 	});
 
-	it("reads the owner's sole registered slot by its stamped storageName when lookupSlot misses", () => {
-		// Same no-lookupSlot-hit, no-fieldName shape as above, but the owner
-		// has exactly one registered slot — unambiguous, so its stamped
-		// storageName is read directly rather than a hardcoded placeholder.
-		const rule: PatternRule = { type: PATTERN, value: '[a-z]+' };
+	it("does not read a slot by the owner's sole slot or by its field name", () => {
 		const slot = makeSlot({ storageName: 'body' });
-		expect(shown(rule, makeCtx({ ownerSlots: { body: slot } }))).toBe('⟨body⟩');
+		const fielded = { type: PATTERN, value: '[a-z]+', id: 'r-pattern', fieldName: 'body' } as PatternRule;
+		expect(() => emitRule({ type: PATTERN, value: '[a-z]+' }, makeCtx({ nodeMap: ownedBy({ body: slot }) }))).toThrow(/has no slot/);
+		expect(() => emitRule(fielded, makeCtx({ nodeMap: ownedBy({ body: slot }) }))).toThrow(/has no slot/);
+	});
+
+	it('reads the slot its rule id belongs to', () => {
+		const slot = makeSlot({ name: 'body', propertyName: 'body', storageName: 'body' });
+		const rule: PatternRule = { type: PATTERN, value: '[a-z]+', id: 'r-pattern' };
+		const nodeMap = { slotByRuleId: new Map([['test', new Map([['r-pattern', slot]])]]), nodeByRuleId: new Map(), nodes: new Map() } as unknown as EmitCtx['nodeMap'];
+		expect(shown(rule, makeCtx({ nodeMap }))).toBe('⟨body⟩');
 	});
 });
 
@@ -131,33 +139,34 @@ describe('emitRule — kind-gated literal', () => {
 			type: CHOICE,
 			id: 'for_initializer',
 			members: [
-				{ type: SYMBOL, name: 'lexical_declaration', fieldName: 'initializer' } as SymbolRule,
+				{ type: SYMBOL, name: 'lexical_declaration', id: 'initializer', fieldName: 'initializer' } as SymbolRule,
 				{
 					type: SEQ,
-					members: [{ type: SYMBOL, name: '_expressions', fieldName: 'initializer' } as SymbolRule, { type: STRING, value: ';' }]
+					members: [{ type: SYMBOL, name: '_expressions', id: 'initializer', fieldName: 'initializer' } as SymbolRule, { type: STRING, value: ';' }]
 				} as SeqRule,
-				{ type: SYMBOL, name: 'empty_statement', fieldName: 'initializer' } as SymbolRule
+				{ type: SYMBOL, name: 'empty_statement', id: 'initializer', fieldName: 'initializer' } as SymbolRule
 			]
 		} as ChoiceRule;
 	}
 	const slot = makeSlot({ name: 'initializer', storageName: 'initializer', propertyName: 'initializer', fieldName: 'initializer' });
 
 	it('folds arms that share a slot and gates the arm literal on the arm kinds', () => {
-		const ctx = makeCtx({ ownerSlots: { initializer: slot } });
+		const ctx = makeCtx({ nodeMap: ownedBy({ initializer: slot }) });
 		expect(shown(forInitializer(), ctx)).toBe('⟨initializer⟩⟨if initializer:_expressions⟩;⟨end⟩');
 	});
 
 	it('gates the literal inside a fielded choice by pushing the field onto the arms', () => {
 		const rule: ChoiceRule = {
 			type: CHOICE,
+			id: 'condition',
 			fieldName: 'condition',
 			members: [
-				{ type: SEQ, members: [{ type: SYMBOL, name: '_expressions' } as SymbolRule, { type: STRING, value: ';' }] } as SeqRule,
-				{ type: SYMBOL, name: 'empty_statement' } as SymbolRule
+				{ type: SEQ, members: [{ type: SYMBOL, name: '_expressions', id: 'condition' } as SymbolRule, { type: STRING, value: ';' }] } as SeqRule,
+				{ type: SYMBOL, name: 'empty_statement', id: 'condition' } as SymbolRule
 			]
 		} as ChoiceRule;
 		const conditionSlot = makeSlot({ name: 'condition', storageName: 'condition', propertyName: 'condition', fieldName: 'condition' });
-		const ctx = makeCtx({ ownerSlots: { condition: conditionSlot } });
+		const ctx = makeCtx({ nodeMap: ownedBy({ condition: conditionSlot }) });
 		expect(shown(rule, ctx)).toBe('⟨condition⟩⟨if condition:_expressions⟩;⟨end⟩');
 	});
 
@@ -165,13 +174,28 @@ describe('emitRule — kind-gated literal', () => {
 		const rule: ChoiceRule = {
 			type: CHOICE,
 			members: [
-				{ type: SYMBOL, name: 'declaration_list', fieldName: 'body' } as SymbolRule,
+				{ type: SYMBOL, name: 'declaration_list', id: 'body', fieldName: 'body' } as SymbolRule,
 				{ type: SEQ, members: [{ type: STRING, value: ';' }] } as SeqRule
 			]
 		} as ChoiceRule;
 		const bodySlot = makeSlot({ name: 'body', storageName: 'body', propertyName: 'body', fieldName: 'body' });
-		const ctx = makeCtx({ ownerSlots: { body: bodySlot } });
+		const ctx = makeCtx({ nodeMap: ownedBy({ body: bodySlot }) });
 		expect(shown(rule, ctx)).not.toContain(':');
+	});
+});
+
+describe('emitRule — count slot', () => {
+	const counted = (name: string, text: string): AssembledNonterminal =>
+		makeSlot({ name, storageName: name, propertyName: name, storageInfo: { kind: 'count', texts: [text], enumKinds: [], enumKindsById: new Map(), collapsesMultiplicity: true } } as Partial<AssembledNonterminal>);
+
+	it('repeats an unnamed literal by its count', () => {
+		const rule = { type: STRING, value: ',', id: 'comma', multiplicity: 'array' } as StringRule;
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy({ comma: counted('comma', ',') }) }))).toBe('⟨repeat comma⟩,⟨end⟩');
+	});
+
+	it('repeats a fielded literal by its count, though linking made it a reference to its token kind', () => {
+		const rule = { type: SYMBOL, name: 'dot', literal: '.', id: 'level', fieldName: 'level', nonterminal: true, multiplicity: 'nonEmptyArray' } as SymbolRule;
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy({ level: counted('level', '.') }) }))).toBe('⟨repeat level⟩.⟨end⟩');
 	});
 });
 
@@ -291,7 +315,7 @@ describe('emitRule — symbol with fieldName attribute (RenderRule field path)',
 		const slot = makeSlot({ name: 'name', propertyName: 'name', storageName: 'name' });
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r1', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r1', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -310,7 +334,7 @@ describe('emitRule — symbol with fieldName attribute (RenderRule field path)',
 		const slot = makeSlot({ name: 'args', propertyName: 'args', storageName: 'args' });
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r2', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r2', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -335,7 +359,7 @@ describe('emitRule — symbol with fieldName attribute (RenderRule field path)',
 		const slot = makeSlot({ name: 'args', propertyName: 'args', storageName: 'args' });
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r3', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r3', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -354,7 +378,7 @@ describe('emitRule — symbol with fieldName attribute (RenderRule field path)',
 		const slot = makeSlot({ name: 'value', propertyName: 'value', storageName: 'value' });
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r4', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r4', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -362,14 +386,14 @@ describe('emitRule — symbol with fieldName attribute (RenderRule field path)',
 		expect(shown(rule, ctx)).toBe('⟨if value⟩⟨value⟩⟨end⟩');
 	});
 
-	it('uses fieldName directly (no slot) when slot is absent', () => {
-		// When no slot back-pointer: fieldName drives the slot name directly.
-		const rule: SymbolRule = {
-			type: SYMBOL,
-			name: 'identifier',
-			fieldName: 'field_name'
-		};
-		expect(shown(rule, makeCtx())).toBe('⟨field_name⟩');
+	it('throws naming its kind when its rule id is among no slot of that kind', () => {
+		const rule: SymbolRule = { type: SYMBOL, name: 'identifier', id: 'r-field', fieldName: 'field_name' };
+		expect(() => emitRule(rule, makeCtx())).toThrow(/SYMBOL in kind 'test' has no slot: its rule id \(r-field\)/);
+	});
+
+	it('a fielded choice throws the same way', () => {
+		const rule = { type: CHOICE, id: 'r-choice', fieldName: 'field_name', members: [{ type: SYMBOL, name: 'a' }, { type: SYMBOL, name: 'b' }] } as unknown as ChoiceRule;
+		expect(() => emitRule(rule, makeCtx())).toThrow(/CHOICE in kind 'test' has no slot: its rule id \(r-choice\)/);
 	});
 });
 
@@ -383,7 +407,7 @@ describe('emitRule — symbol', () => {
 		});
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['s1', slot]]),
+				slotByRuleId: new Map([['test', new Map([['s1', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -464,7 +488,7 @@ describe('emitRule — symbol with multiplicity array (RenderRule repeat path)',
 		const slot = makeSlot({ name: 'item', propertyName: 'item', storageName: 'item' });
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r10', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r10', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -492,7 +516,7 @@ describe('emitRule — symbol with multiplicity array (RenderRule repeat path)',
 		});
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r11', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r11', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -511,7 +535,7 @@ describe('emitRule — symbol with multiplicity array (RenderRule repeat path)',
 		const slot = makeSlot({ name: 'item', propertyName: 'item', storageName: 'item' });
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r11', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r11', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -530,7 +554,7 @@ describe('emitRule — symbol with multiplicity array (RenderRule repeat path)',
 		const slot = makeSlot({ name: 'item', propertyName: 'item', storageName: 'item' });
 		const ctx = makeCtx({
 			nodeMap: {
-				slotByRuleId: new Map([['r12', slot]]),
+				slotByRuleId: new Map([['test', new Map([['r12', slot]])]]),
 				nodeByRuleId: new Map(),
 				nodes: new Map()
 			} as unknown as EmitCtx['nodeMap']
@@ -613,7 +637,7 @@ describe('emitRule — tag-boundary seams', () => {
 	// boundary with a `varies` edge stays glued for the runtime writer.
 	const slot = makeSlot({ name: 'left', propertyName: 'left', storageName: 'left' });
 	const nodeMap = {
-		slotByRuleId: new Map([['r-left', slot]]),
+		slotByRuleId: new Map([['test', new Map([['r-left', slot]])]]),
 		nodeByRuleId: new Map(),
 		nodes: new Map()
 	} as unknown as EmitCtx['nodeMap'];
@@ -698,13 +722,105 @@ describe('emitRule — token seams', () => {
 		expect(shown(rule, hazardCtx)).toBe('..⟨seam eq_before⟩=> x');
 	});
 
+	it('writes no adjacent mark after a token seam: the token seam already holds that boundary', () => {
+		const member = (name: string) => ({ type: SYMBOL, name, id: name, fieldName: name, nonterminal: true });
+		const rule = { type: SEQ, members: [member('condition'), { type: STRING, value: '\n' }, member('items')] } as unknown as SeqRule;
+		const slots = Object.fromEntries(['condition', 'items'].map((name) => [name, makeSlot({ name, propertyName: name, storageName: name })]));
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy(slots) }))).not.toContain('adjacent');
+	});
+
+	it('writes no adjacent mark inside a trailing gate that ends in a token seam', () => {
+		const member = (name: string) => ({ type: SYMBOL, name, id: name, fieldName: name, nonterminal: true });
+		const newline = { type: STRING, value: '\n' };
+		const rule = {
+			type: SEQ,
+			members: [member('condition'), { type: SEQ, multiplicity: 'optional', members: [member('mid'), newline] }, { ...member('items'), staticSeamBefore: 'glued' }]
+		} as unknown as SeqRule;
+		const slots = Object.fromEntries(
+			['condition', 'mid', 'items'].map((name) => [name, makeSlot({ name, propertyName: name, storageName: name, ...(name === 'mid' ? { values: [{ value: 'x', multiplicity: 'optional' }] as never } : {}) })])
+		);
+		const shownBody = shown(rule, makeCtx({ nodeMap: ownedBy(slots) }));
+		expect(shownBody).toContain('tokenSeam');
+		expect(shownBody).not.toContain('adjacent');
+	});
+
+	it('still writes an adjacent mark inside a trailing gate that ends in a slot', () => {
+		const member = (name: string) => ({ type: SYMBOL, name, id: name, fieldName: name, nonterminal: true });
+		const rule = {
+			type: SEQ,
+			members: [member('condition'), { type: SEQ, multiplicity: 'optional', members: [member('mid')] }, { ...member('items'), staticSeamBefore: 'glued' }]
+		} as unknown as SeqRule;
+		const slots = Object.fromEntries(
+			['condition', 'mid', 'items'].map((name) => [name, makeSlot({ name, propertyName: name, storageName: name, ...(name === 'mid' ? { values: [{ value: 'x', multiplicity: 'optional' }] as never } : {}) })])
+		);
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy(slots) }))).toContain('⟨adjacent⟩');
+	});
+
+	describe('a glued slot after gates that may end in a token seam', () => {
+		const member = (name: string) => ({ type: SYMBOL, name, id: name, fieldName: name, nonterminal: true });
+		const newline = { type: STRING, value: '\n' };
+		const optional = (...members: unknown[]) => ({ type: SEQ, multiplicity: 'optional', members });
+		const required = new Set(['condition', 'items']);
+		const slots = Object.fromEntries(
+			['condition', 'mid', 'other', 'last', 'items'].map((name) => [
+				name,
+				makeSlot({ name, propertyName: name, storageName: name, ...(required.has(name) ? {} : { values: [{ value: 'x', multiplicity: 'optional' }] as never }) })
+			])
+		);
+		const rendered = (body: Body, present: ReadonlySet<string>): string[] =>
+			body.flatMap((node) => {
+				if (node.kind === 'if') {
+					const arm = node.arms.find((candidate) => present.has(candidate.test));
+					return rendered(arm?.body ?? node.fallback ?? [], present);
+				}
+				if (node.kind === 'slot') return present.has(node.name) ? [node.name] : [];
+				return node.kind === 'tokenSeam' || node.kind === 'adjacent' ? [node.kind] : [];
+			});
+		const bodyOf = (...members: unknown[]): Body => emitRule({ type: SEQ, members: [member('condition'), ...members, { ...member('items'), staticSeamBefore: 'glued' }] } as unknown as RenderRule, makeCtx({ nodeMap: ownedBy(slots) }));
+		const with_ = (...names: string[]) => new Set(['condition', 'items', ...names]);
+
+		it('has the seam or the mark hold the boundary, one each, through a gate inside a gate', () => {
+			const body = bodyOf(optional(member('mid'), optional(member('other'), newline)));
+			expect(rendered(body, with_('mid', 'other'))).toEqual(['condition', 'mid', 'other', 'tokenSeam', 'items']);
+			expect(rendered(body, with_('mid'))).toEqual(['condition', 'mid', 'adjacent', 'items']);
+		});
+
+		it('does so three gates deep', () => {
+			const body = bodyOf(optional(member('mid'), optional(member('other'), optional(member('last'), newline))));
+			expect(rendered(body, with_('mid', 'other', 'last'))).toEqual(['condition', 'mid', 'other', 'last', 'tokenSeam', 'items']);
+			expect(rendered(body, with_('mid', 'other'))).toEqual(['condition', 'mid', 'other', 'adjacent', 'items']);
+			expect(rendered(body, with_('mid'))).toEqual(['condition', 'mid', 'adjacent', 'items']);
+		});
+
+		it('takes the seam of an earlier gate when the last gate is absent', () => {
+			const body = bodyOf(optional(member('mid'), optional(member('other'), newline), optional(member('last'), newline)));
+			expect(rendered(body, with_('mid', 'other'))).toEqual(['condition', 'mid', 'other', 'tokenSeam', 'items']);
+			expect(rendered(body, with_('mid', 'last'))).toEqual(['condition', 'mid', 'last', 'tokenSeam', 'items']);
+			expect(rendered(body, with_('mid'))).toEqual(['condition', 'mid', 'adjacent', 'items']);
+		});
+
+		it('takes the seam of an earlier gate when a last gate holding only a slot is absent', () => {
+			const body = bodyOf(optional(member('mid'), optional(member('other'), newline), optional(member('last'))));
+			expect(rendered(body, with_('mid', 'other'))).toEqual(['condition', 'mid', 'other', 'tokenSeam', 'items']);
+			expect(rendered(body, with_('mid', 'other', 'last'))).toEqual(['condition', 'mid', 'other', 'tokenSeam', 'last', 'adjacent', 'items']);
+			expect(rendered(body, with_('mid', 'last'))).toEqual(['condition', 'mid', 'last', 'adjacent', 'items']);
+			expect(rendered(body, with_('mid'))).toEqual(['condition', 'mid', 'adjacent', 'items']);
+		});
+
+		it('keeps one mark after an inner gate that ends in a slot', () => {
+			const body = bodyOf(optional(member('mid'), optional(member('other'))));
+			expect(rendered(body, with_('mid', 'other'))).toEqual(['condition', 'mid', 'other', 'adjacent', 'items']);
+			expect(rendered(body, with_('mid'))).toEqual(['condition', 'mid', 'adjacent', 'items']);
+		});
+	});
+
 	it('leaves a boundary to the seams a choice slot writes in its arms, over a stamped static join', () => {
 		const slotted = (members: readonly unknown[]) => {
 			const choice = { type: CHOICE, id: 'kind', fieldName: 'kind', nonterminal: true, members };
 			const object = { type: SYMBOL, name: 'object', id: 'object', fieldName: 'object', nonterminal: true, staticSeamBefore: 'glued' };
 			const rule = { type: SEQ, members: [choice, object] } as unknown as SeqRule;
 			const slots = ['kind', 'object'].map((name) => [name, makeSlot({ name, propertyName: name, storageName: name })] as const);
-			const nodeMap = { slotByRuleId: new Map(slots), nodeByRuleId: new Map(), nodes: new Map() };
+			const nodeMap = { slotByRuleId: new Map([['test', new Map(slots)]]), nodeByRuleId: new Map(), nodes: new Map() };
 			return shown(rule, makeCtx({ nodeMap: nodeMap as unknown as EmitCtx['nodeMap'] }));
 		};
 		const seamed = (text: string) => ({ type: SEQ, nonterminal: true, members: [{ type: STRING, value: text }, seamChoice(`${text}_after`)] });
@@ -716,9 +832,9 @@ describe('emitRule — token seams', () => {
 		const rule = {
 			type: SEQ,
 			multiplicity: 'optional',
-			members: [{ type: STRING, value: '->' }, seamChoice('arrow_after'), { type: SYMBOL, name: 'ret', fieldName: 'ret', nonterminal: true }]
+			members: [{ type: STRING, value: '->' }, seamChoice('arrow_after'), { type: SYMBOL, name: 'ret', id: 'ret', fieldName: 'ret', nonterminal: true }]
 		} as unknown as SeqRule;
-		expect(shown(rule, makeCtx())).toBe('⟨if ret⟩->⟨seam arrow_after⟩⟨ret⟩⟨end⟩');
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy({ ret: makeSlot({ name: 'ret', propertyName: 'ret', storageName: 'ret' }) }) }))).toBe('⟨if ret⟩->⟨seam arrow_after⟩⟨ret⟩⟨end⟩');
 	});
 
 	it('never picks a list flank as the conditional key of an optional seq', () => {
@@ -726,8 +842,8 @@ describe('emitRule — token seams', () => {
 			const choice = seamChoice(`bounds_${side}`) as unknown as { members: { annotations: object }[] };
 			return { ...choice, members: choice.members.map((m) => ({ ...m, annotations: { ...m.annotations, spacing: { at: 'flank', side } } })) };
 		};
-		const list = { type: SEQ, nonterminal: true, members: [flank('start'), { type: SYMBOL, name: 'bound', fieldName: 'bounds', nonterminal: true, multiplicity: 'array' }, flank('end')] };
+		const list = { type: SEQ, nonterminal: true, members: [flank('start'), { type: SYMBOL, name: 'bound', id: 'bounds', fieldName: 'bounds', nonterminal: true, multiplicity: 'array' }, flank('end')] };
 		const rule = { type: SEQ, multiplicity: 'optional', members: [{ type: STRING, value: ':' }, list] } as unknown as SeqRule;
-		expect(shown(rule, makeCtx())).toMatch(/^⟨if bounds⟩/);
+		expect(shown(rule, makeCtx({ nodeMap: ownedBy({ bounds: makeSlot({ name: 'bounds', propertyName: 'bounds', storageName: 'bounds' }) }) }))).toMatch(/^⟨if bounds⟩/);
 	});
 });

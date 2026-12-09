@@ -68,6 +68,7 @@ import {
 	wireQueueRename,
 	wireRefuse,
 	wireWarn,
+	wireInfo,
 	wireAliasTargetIssue,
 	wireSiteFlipIssue,
 	wireBindingEffectCount,
@@ -75,6 +76,7 @@ import {
 	wireCopyOf,
 	wireAliasSite,
 	wireGetLiftBody,
+	wireRuleBody,
 	wireElementSlotOf,
 	wireLiftRenamedTo,
 	wireSetLiftBody,
@@ -97,7 +99,7 @@ import {
 	isSymbolLike
 } from '../../types/runtime-shapes.ts';
 import { type RuntimeRule, type FieldLike } from '../../types/runtime-shapes.ts';
-import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, lexesAsOneToken, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
+import { droppedEmptyChoices, flattenedListBody, isArmChoice, isBlank, isEmptyChoice, isHiddenKind, isParserHiddenName, lexesAsOneToken, mintAddsNodeLevel, matchesEmpty, optionalContentOf, peelPrecs, unwrapPrec, withOptionalContent } from '../rule-patterns.ts';
 import { nativeRuleFn } from '../enrich.ts';
 import { carriedLabel, relabelledArm, withAuthoredLabel, withoutAutomaticVariants } from '../automatic-variants.ts';
 
@@ -375,25 +377,56 @@ function partitionPatchesByVariant(patches: Record<number | string, PatchValue>)
 	return { variantEntries, otherEntries };
 }
 
+type VariantEntry = [string, VariantPlaceholder];
+
 function refuseVariantEntry(key: string, message: string): void {
 	const owner = wireGetCurrentRuleKind() ?? '';
 	wireRefuse({ code: 'edit-entry-invalid', ownerKind: owner, message: `edits: '${owner}' at '${key}': ${message}`, details: { kind: owner, path: key } });
 }
 
-function admittedVariantEntries(entries: ReadonlyArray<[string, VariantPlaceholder]>): Array<[string, VariantPlaceholder]> {
-	const minted = new Map<string, string>();
+function choiceArmKey(key: string): { readonly at: string; readonly arm: number } | undefined {
+	const cut = key.lastIndexOf('/');
+	const tail = key.slice(cut + 1);
+	return /^-?\d+$/.test(tail) ? { at: cut < 0 ? '.' : key.slice(0, cut), arm: Number(tail) } : undefined;
+}
+
+function choiceAt(rule: RuntimeRule, at: string): RuntimeRule | undefined {
+	const held: RuntimeRule[] = [];
+	try {
+		applyPath(rule, parsePath(at), (member) => {
+			held.push(member);
+			return member;
+		});
+	} catch (error) {
+		if (!(error instanceof ApplyPathSkip)) throw error;
+	}
+	return held.length === 1 && isChoiceType(held[0]!.type) ? held[0] : undefined;
+}
+
+function isOtherArmOfChoice(rule: RuntimeRule, other: string, key: string): boolean {
+	const [a, b] = [choiceArmKey(other), choiceArmKey(key)];
+	if (a === undefined || a.at !== b?.at) return false;
+	const choice = choiceAt(rule, a.at);
+	if (choice === undefined) return false;
+	const length = membersOf(choice).length;
+	return memberIndex(a.arm, length) !== memberIndex(b.arm, length);
+}
+
+function admittedVariantEntries(rule: RuntimeRule, entries: ReadonlyArray<VariantEntry>): VariantEntry[] {
+	const minted = new Map<string, readonly string[]>();
 	return entries.filter(([key, value]) => {
 		if (isBlankVariantName(value.name) && value.default !== true) {
-			refuseVariantEntry(key, "a blank variant name takes { default: true }");
+			refuseVariantEntry(key, 'a blank variant name takes { default: true }');
 			return false;
 		}
 		const name = variantMintName(value);
-		const first = minted.get(name);
-		if (first !== undefined) {
-			refuseVariantEntry(key, `variant '${name}' is already named at '${first}'; one variant name takes one key`);
+		const named = minted.get(name) ?? [];
+		const gathers = !isBlankVariantName(value.name) && value.absent !== true && named.every((other) => isOtherArmOfChoice(rule, other, key));
+		if (named.length > 0 && !gathers) {
+			refuseVariantEntry(key, `variant '${name}' is already named at '${named[0]}'; one variant name takes one key, or the arms of one choice`);
 			return false;
 		}
-		minted.set(name, key);
+		minted.set(name, [...named, key]);
 		return true;
 	});
 }
@@ -425,41 +458,91 @@ function claimedArms(original: RuntimeRule, keys: ReadonlyArray<string>): Readon
 	return claimed;
 }
 
-function collapseUnnamedArms(rule: RuntimeRule, taken: ReadonlySet<number>): { rule: RuntimeRule; at: number } | undefined {
+function everyArmEntries(rule: RuntimeRule, entries: ReadonlyArray<VariantEntry>, claimed: ReadonlySet<number>): VariantEntry[] {
+	const every = entries.find(([key]) => key === EVERY_ARM_KEY);
+	const keyed = entries.filter(([key]) => key !== EVERY_ARM_KEY);
+	if (every === undefined) return keyed;
 	const { precs, core } = peelPrecs(rule);
-	if (precs.length > 0 || !isChoiceType(core.type)) return undefined;
-	const members = membersOf(core);
-	const rest = members.map((member, i) => ({ member, i })).filter(({ i }) => !taken.has(i));
-	if (rest.length === 0) return undefined;
-	const at = rest[0]!.i;
-	const body = rest.length === 1 ? rest[0]!.member : reconstructContainer(core, rest.map(({ member }) => member));
-	const kept = members.flatMap((member, i) => (i === at ? [body] : taken.has(i) ? [member] : []));
-	return { rule: reconstructContainer(core, kept), at: kept.indexOf(body) };
+	const arms = precs.length === 0 && isChoiceType(core.type) ? membersOf(core).flatMap((_, i) => (claimed.has(i) ? [] : [i])) : [];
+	if (arms.length === 0) {
+		refuseVariantEntry(EVERY_ARM_KEY, 'the key names every arm of a choice that no other key names, and the rule has no such arm');
+		return keyed;
+	}
+	return [...keyed, ...arms.map((arm): VariantEntry => [String(arm), every[1]])];
 }
 
-function applyEveryArmVariant(rule: RuntimeRule, value: VariantPlaceholder, claimed: ReadonlySet<number>): RuntimeRule {
-	const collapsed = collapseUnnamedArms(rule, claimed);
-	if (collapsed === undefined) {
-		refuseVariantEntry(EVERY_ARM_KEY, 'the key names every arm of a choice that no other key names, and the rule has no such arm');
-		return rule;
+function sharedNameChoice(entries: ReadonlyArray<VariantEntry>): readonly [string, VariantEntry[]] | undefined {
+	const byChoice = new Map<string, VariantEntry[]>();
+	for (const entry of entries) {
+		const armKey = entry[1].absent === true ? undefined : choiceArmKey(entry[0]);
+		if (armKey !== undefined) byChoice.set(armKey.at, [...(byChoice.get(armKey.at) ?? []), entry]);
 	}
-	const segments: PathSegment[] = [{ kind: 'index', value: collapsed.at }];
-	const applied = appliedAtSite(EVERY_ARM_KEY, () =>
-		wireWithPatchSites(patchSitesOf([[String(collapsed.at), value]]), () => applyPath(collapsed.rule, segments, (member, enclosing) => resolveAt(value, member, EVERY_ARM_KEY, enclosing)))
-	);
-	if (applied === undefined) return rule;
-	return value.default === true ? clearSiblingDefaults(applied, segments) : applied;
+	const shared = [...byChoice].filter(([, siblings]) => new Set(siblings.map(([, value]) => variantMintName(value))).size < siblings.length);
+	return shared.sort(([a], [b]) => parsePath(b).length - parsePath(a).length)[0];
+}
+
+function gatherChoiceArms(choice: RuntimeRule, at: string, siblings: ReadonlyArray<VariantEntry>) {
+	const members = membersOf(choice);
+	const indexOf = ([key]: VariantEntry): number => memberIndex(choiceArmKey(key)!.arm, members.length);
+	const keyAt = (position: number): string => (at === '.' ? String(position) : `${at}/${position}`);
+	const armsOf = new Map<string, VariantEntry[]>();
+	for (const entry of [...siblings].sort((a, b) => indexOf(a) - indexOf(b))) {
+		const name = variantMintName(entry[1]);
+		armsOf.set(name, [...(armsOf.get(name) ?? []), entry]);
+	}
+	const named = new Map(siblings.map((entry) => [indexOf(entry), armsOf.get(variantMintName(entry[1]))!]));
+	const rebuilt: RuntimeRule[] = [];
+	const placed = new Map<number, string>();
+	const rekeyed = new Map<string, VariantEntry | null>();
+	members.forEach((member, i) => {
+		const arms = named.get(i);
+		if (arms !== undefined && indexOf(arms[0]!) !== i) return;
+		const position = rebuilt.length;
+		if (arms === undefined || arms.length === 1) {
+			placed.set(i, String(position));
+			if (arms !== undefined) rekeyed.set(arms[0]![0], [keyAt(position), arms[0]![1]]);
+			rebuilt.push(member);
+			return;
+		}
+		const [first, ...rest] = arms;
+		arms.forEach((entry, within) => placed.set(indexOf(entry), `${position}/${within}`));
+		rekeyed.set(first![0], [keyAt(position), arms.some(([, value]) => value.default === true) ? { ...first![1], default: true as const } : first![1]]);
+		for (const [key] of rest) rekeyed.set(key, null);
+		rebuilt.push(reconstructContainer(choice, arms.map((entry) => members[indexOf(entry)]!)));
+	});
+	return { choice: reconstructContainer(choice, rebuilt), placed, rekeyed, length: members.length };
+}
+
+function keyThroughGathered(key: string, at: string, placed: ReadonlyMap<number, string>, length: number): string {
+	const prefix = at === '.' ? '' : `${at}/`;
+	if (!key.startsWith(prefix)) return key;
+	const [head, ...rest] = key.slice(prefix.length).split('/');
+	if (head === undefined || rest.length === 0 || !/^-?\d+$/.test(head)) return key;
+	const moved = placed.get(memberIndex(Number(head), length));
+	return moved === undefined ? key : [`${prefix}${moved}`, ...rest].join('/');
+}
+
+function gatheredVariantArms(rule: RuntimeRule, entries: ReadonlyArray<VariantEntry>): { rule: RuntimeRule; entries: VariantEntry[] } {
+	const shared = sharedNameChoice(entries);
+	if (shared === undefined) return { rule, entries: [...entries] };
+	const [at, siblings] = shared;
+	const gathered = gatherChoiceArms(choiceAt(rule, at)!, at, siblings);
+	const next = entries.flatMap(([key, value]): VariantEntry[] => {
+		const moved = gathered.rekeyed.get(key);
+		if (moved === null) return [];
+		return [moved ?? [keyThroughGathered(key, at, gathered.placed, gathered.length), value]];
+	});
+	return gatheredVariantArms(applyPath(rule, parsePath(at), () => gathered.choice), next);
 }
 
 function applyVariantPatches(
-	rule: RuntimeRule,
-	allEntries: ReadonlyArray<[string, VariantPlaceholder]>,
+	original: RuntimeRule,
+	authored: ReadonlyArray<VariantEntry>,
 	variantKeys: readonly string[],
 	claimed: ReadonlySet<number>
 ): RuntimeRule {
-	const admitted = admittedVariantEntries(allEntries);
-	const everyArm = admitted.find(([key]) => key === EVERY_ARM_KEY);
-	const variantEntries = admitted.filter(([key]) => key !== EVERY_ARM_KEY);
+	const admitted = admittedVariantEntries(original, authored);
+	const { rule, entries: variantEntries } = gatheredVariantArms(original, everyArmEntries(original, admitted, claimed));
 	const ordered = [...variantEntries].sort(([a], [b]) => parsePath(b).length - parsePath(a).length);
 	const hoisted = wireWithPatchSites(patchSitesOf(ordered), () => tryHoistSiblingVariants(rule, ordered));
 	if (hoisted === null) {
@@ -470,7 +553,7 @@ function applyVariantPatches(
 			);
 		}
 	}
-	const inArms = hoisted === null ? entriesInUnnamedArms(rule, ordered, variantKeys) : [];
+	const inArms = hoisted === null ? entriesInUnnamedArms(rule, ordered, keysAfterGathering(variantKeys, authored, variantEntries)) : [];
 	const deferred = new Set(inArms.map(([key]) => key));
 	let result = hoisted ? hoisted.rule : rule;
 	const missed = new Set<string>();
@@ -501,9 +584,13 @@ function applyVariantPatches(
 	for (const [key, value] of variantEntries) {
 		if (value.default === true && !missed.has(key) && !hoisted?.consumed.has(key) && !armHoist?.consumed.has(key)) result = clearSiblingDefaults(result, parsePath(key));
 	}
-	if (everyArm !== undefined) result = applyEveryArmVariant(result, everyArm[1], claimed);
 	registerIfPureVariantChoice(result);
 	return result;
+}
+
+function keysAfterGathering(variantKeys: readonly string[], authored: ReadonlyArray<VariantEntry>, gathered: ReadonlyArray<VariantEntry>): readonly string[] {
+	const own = new Set(authored.map(([key]) => key));
+	return [...variantKeys.filter((key) => key === EVERY_ARM_KEY || !own.has(key)), ...gathered.map(([key]) => key)];
 }
 
 function entriesInUnnamedArms(
@@ -926,6 +1013,30 @@ function renameEnrichLift(
 	} as unknown as RuntimeRule;
 }
 
+function hiddenSymbolOf(rule: RuntimeRule): RuntimeRule | undefined {
+	const r = rule as { type?: string; content?: RuntimeRule };
+	if (r.type === 'ALIAS') return isHiddenSymbol(r.content) ? r.content : undefined;
+	return isHiddenSymbol(rule) && !mintAddsNodeLevel(wireRuleBody(rule.name), wireIsBaseSupertype(rule.name)) ? rule : undefined;
+}
+
+function reportVariantNamesNoKind(variant: string, owner: string, path: string, member: RuntimeRule): void {
+	const supertype = isHiddenSymbol(member);
+	const reason = supertype
+		? `'${member.name}' is a supertype, and a kind over it would add a node level`
+		: 'the arm is one named node with no token of its own, so tree-sitter makes no node for it';
+	(supertype ? wireWarn : wireInfo)({
+		code: 'variant-names-no-kind',
+		ownerKind: owner,
+		message: `variant('${variant}') at '${path}': ${reason}; the arm names no kind`,
+		details: { kind: owner, variant, path }
+	});
+}
+
+function isHiddenSymbol(rule: RuntimeRule | undefined): rule is RuntimeRule & { name: string } {
+	const r = rule as { type?: string; name?: string } | undefined;
+	return r?.type === 'SYMBOL' && typeof r.name === 'string' && isParserHiddenName(r.name);
+}
+
 function variantBranchIsUnmaterializable(rule: RuntimeRule): boolean {
 	const { tokens, named } = countBodyAnchors(rule);
 	return tokens === 0 && named <= 1;
@@ -1224,17 +1335,16 @@ function resolvePatch(patch: PatchValue, originalMember: RuntimeRule, key: strin
 		const annotated = (rule: unknown): RuntimeRule => withVariantAnnotation(rule, patch.name, variantOwnerKind(parentKind, patch), patch.default === true);
 		const lift = enrichLiftArmOf(originalMember);
 		if (lift !== null) return annotated(renameEnrichLift(originalMember, lift, name, name));
-		if ((originalMember as { type?: string }).type === 'ALIAS') {
-			const content = (originalMember as { content?: { type?: string; name?: string } }).content;
-			if (content?.type === 'SYMBOL' && content.name?.startsWith('_')) {
-				if (!wireRegisterSyntheticRule(name, withHoistedAnnotation(content as RuntimeRule))) {
-					throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
-				}
-				return annotated(symbolRef(name));
+		const hidden = hiddenSymbolOf(originalMember);
+		if (hidden !== undefined) {
+			if (!wireRegisterSyntheticRule(name, withHoistedAnnotation(hidden))) {
+				throw new Error(`registerSyntheticRule('${name}'): no active wire() context`);
 			}
-			return annotated({ ...(originalMember as object), value: name });
+			return annotated(symbolRef(name));
 		}
+		if ((originalMember as { type?: string }).type === 'ALIAS') return annotated({ ...(originalMember as object), value: name });
 		if (variantBranchIsUnmaterializable(originalMember)) {
+			reportVariantNamesNoKind(patch.name, parentKind, key, originalMember);
 			if (isFieldLike(originalMember)) return annotated(originalMember);
 			const unfielded = deField(originalMember) as { annotations?: object };
 			return annotated({ ...unfielded, annotations: { ...unfielded.annotations, fieldSource: 'override' } });

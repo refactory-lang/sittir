@@ -1422,9 +1422,13 @@ a gap sits on.
 
 `start` or `end`: the end of a flanked array a flank gap sits at.
 
+### `packages/codegen/src/types/spacing.ts::SeamRole`
+
+Where a seam key of the join-seams derivation sits: `before` a rule position, or `element`, before each element of a repeat. `forEachSeamKey` gives `element` to a repeat's content, the one place it adds a `content` segment to the key, and to the wrappers inside it, which share that key. `JoinFacts.tight` keeps each proven-tight rule id's roles, so a reader of the gaps between a list's elements (`elementsAdmitOnlyTight`) can tell them from the seam before the whole list. Collapsing the list folds both into one render rule.
+
 ### `packages/codegen/src/types/rule.ts::SymbolRule::copyOf`
 
-The copy a symbol rule refers to, when it is a copy.
+On a symbol naming a hidden copy, the kind the copy was made from: the copy's source, followed through any source that is itself a hidden copy (`copyBaseOf`). Link stamps it (`stampCopyRefs`); absent on a symbol naming any other kind.
 
 ### `packages/codegen/src/types/rule.ts::RuleBase::multiplicity`
 
@@ -1625,6 +1629,10 @@ The escape text of the string, when it has one.
 ### `packages/codegen/src/types/rule.ts::StringRule::singleLine`
 
 `true` when the string is confined to one line.
+
+### `packages/codegen/src/types/rule.ts::RuleBase::spelledFields`
+
+The fields simplify stripped from under the rule because each held one fixed word beside a slot, by the kind that spells each (java's `qualified_super`: `{ field: 'super' }`). The field is no slot of the kind, so this is the one record that the form spells it. It is set through `dsl/rule-attrs.ts::withSpelledFields` and read through `spelledFieldsWithin`.
 
 ### `packages/codegen/src/types/rule.ts::Placement`
 

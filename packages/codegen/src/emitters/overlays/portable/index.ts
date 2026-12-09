@@ -18,6 +18,7 @@ import { emitPortableTyped, type PortableTypedOutput } from './typed.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE, type ScalarInput } from './grammar-map.ts';
 import type { ExactSet } from './exact.ts';
 import type { PortableBuildTable } from '@sittir/types';
+import { readsEmptyWhenAbsent } from '@sittir/common/engine';
 import type { PortableEmitInput, PortableEmitSlot } from '../../../bindings/portable-emit-input.ts';
 
 export interface PortableOutputs {
@@ -96,6 +97,12 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			flags: Object.fromEntries(typed.flags),
 			facts: Object.fromEntries(typed.facts),
 			holes: build.holes,
+			readsEmptyWhenAbsent: Object.fromEntries(
+				Object.entries(build.table.paths).flatMap(([path, row]) => {
+					const names = [...new Set(row.arms.flatMap((arm) => arm.slots.map((route) => route.name)))].filter((name) => readsEmptyWhenAbsent(row.arms, name)).sort(byCodepoint);
+					return names.length === 0 ? [] : [[path, names] as const];
+				})
+			),
 			textChoices: build.textChoices,
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
 			decided: Object.fromEntries(typed.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),

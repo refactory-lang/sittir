@@ -54,7 +54,7 @@ pub fn checks(owner: &Ident, words: Option<u32>, built_words: Option<u32>, slots
     }
     for &(ident, ty, stamp) in slots {
         let Some(word) = stamp.word else {
-            if words.is_some() || stamp.width.is_some() || stamp.run.is_some() || stamp.bit.is_some() || stamp.forms.is_some() {
+            if words.is_some() || stamp.width.is_some() || stamp.run.is_some() || stamp.bit.is_some() || stamp.count || stamp.forms.is_some() {
                 return Err(syn::Error::new_spanned(ident, format!("`{ident}`'s record cell states its `word`")));
             }
             continue;
@@ -65,7 +65,12 @@ pub fn checks(owner: &Ident, words: Option<u32>, built_words: Option<u32>, slots
         let message = format!("{owner}.{ident}: its record cell overlaps the header");
         asserts.push(quote!(const _: () = assert!(#word >= ::sittir_core::record::HEADER_WORDS, #message);));
         let place = match (stamp.bit, stamp.width) {
-            (Some(bit), None) if bit < 32 => {
+            (None, None) if stamp.count => {
+                let message = format!("{owner}.{ident}: a stamped count word holds only a count");
+                asserts.push(quote!(const _: () = assert!(::sittir_core::record::fits_count::<#ty>(), #message);));
+                Place::Cell { start: word, end: end_word(ident, word, 1)? }
+            }
+            (Some(bit), None) if bit < 32 && !stamp.count => {
                 let message = format!("{owner}.{ident}: a stamped bit holds only a presence");
                 asserts.push(quote!(const _: () = assert!(::sittir_core::record::fits_bit::<#ty>(), #message);));
                 Place::Bit { word, bit }
@@ -77,7 +82,7 @@ pub fn checks(owner: &Ident, words: Option<u32>, built_words: Option<u32>, slots
                 asserts.push(quote!(const _: () = assert!(::sittir_core::record::fits_cell::<#ty>(#forms, #width, #run), #message);));
                 Place::Cell { start: word, end: end_word(ident, word, width)? }
             }
-            _ => return Err(syn::Error::new_spanned(ident, format!("`{ident}` is stamped a `width` or a `bit` below 32, not both"))),
+            _ => return Err(syn::Error::new_spanned(ident, format!("`{ident}` is stamped one of a `width`, a `bit` below 32 or a `count`"))),
         };
         let last = match place {
             Place::Cell { end, .. } => end,

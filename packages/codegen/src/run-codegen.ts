@@ -21,6 +21,7 @@ import {
 	fromSlotGrouping,
 	type GrammarDiagnostic
 } from './compiler/diagnostics/grammar-diagnostics.ts';
+import { EmitHaltedError, type Diagnostic } from './types/diagnostics.ts';
 import { drainUnnamedChoiceSlots } from './compiler/collect-slots.ts';
 import { transpileOverrides } from './transpile/transpile-overrides.ts';
 import { pruneOrphanedPlaceholderRules } from './transpile/prune-grammar-json.ts';
@@ -28,7 +29,7 @@ import { generateWithDerivedConflicts } from './transpile/conflict-driver.ts';
 import { assertGrammarRuntimeFloor } from './transpile/tree-sitter-cli.ts';
 import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, REPO_ROOT, PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_SURFACE_FILE, grammarPackage, isGrammar, nativeCrateDir, nativeCrateRelDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, REPO_ROOT, PORTABLE_BUILD_FILE, PORTABLE_FITS_TEST, PORTABLE_MAP_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, PORTABLE_SURFACE_FILE, grammarPackage, isGrammar, nativeCrateDir, nativeCrateRelDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';
@@ -79,11 +80,13 @@ export async function writePortableTyped(sittirDir: string, typed: PortableTyped
 	const module = join(sittirDir, PORTABLE_TYPED_FILE);
 	const tsconfig = join(sittirDir, PORTABLE_TYPED_TSCONFIG);
 	const map = join(dirname(sittirDir), 'src', PORTABLE_MAP_FILE);
-	if (typed === undefined) for (const path of [module, tsconfig, map]) rmSync(path, { force: true });
+	const fits = join(dirname(sittirDir), PORTABLE_FITS_TEST);
+	if (typed === undefined) for (const path of [module, tsconfig, map, fits]) rmSync(path, { force: true });
 	else {
 		await writeFile(module, typed.source);
 		await writeFile(tsconfig, portableTsconfigText);
 		await writeFile(map, typed.map);
+		await writeFile(fits, typed.fits);
 	}
 }
 
@@ -279,6 +282,9 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		isTTY: Boolean((process.stdin as NodeJS.ReadStream).isTTY)
 	});
 
+	const recordEmitDiagnostics = (emitted: readonly Diagnostic[]): void =>
+		writeGrammarDiagnosticsJson([...(compilation?.grammarDiagnostics ?? []), ...emitted], join(sittirDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json'));
+
 	console.log(`Generating ${grammar} IR...`);
 	const result = await generate({
 		grammar,
@@ -287,6 +293,9 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		compilation,
 		allowDiagnostics,
 		rederiveJoinSeams: true
+	}).catch((error: unknown) => {
+		if (error instanceof EmitHaltedError) recordEmitDiagnostics(error.blocking);
+		throw error;
 	});
 
 	if (result.slotGroupingDiagnostics.length > 0) {
@@ -393,7 +402,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	const emitDiagnostics = [...result.emitDiagnostics, ...(result.portableBuild === undefined ? [] : await portableBuildTypeDiagnostics(grammar, sittirDir, join(outDir, PORTABLE_BUILD_FILE)))];
 	if (emitDiagnostics.length > 0) {
 		writeDiagnostics(emitDiagnostics, formatGrammarDiagnostics);
-		writeGrammarDiagnosticsJson([...(compilation?.grammarDiagnostics ?? []), ...emitDiagnostics], join(sittirDirOf(grammarPackage(grammar)), 'grammar-diagnostics.json'));
+		recordEmitDiagnostics(emitDiagnostics);
 	}
 
 	const testsDirResolved = testsDir ?? join(dirname(outDir), 'tests');

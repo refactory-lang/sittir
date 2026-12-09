@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { staleBuilds } from '../built.ts';
+import { buildProjects, staleBuilds } from '../built.ts';
 import { load, type CodegenSurface } from '../codegen-surface.ts';
 
 export type NodeStorage = 'object' | 'arena';
@@ -68,7 +68,7 @@ export async function defaultGateChecks(): Promise<GateChecks> {
 		holdOnePath: GateChecks['onePath'];
 	};
 	return {
-		staleBuilds,
+		staleBuilds: (tree) => staleBuilds(buildProjects(tree), tree),
 		freshness: (tree, grammar, profile) => native.nativeBuildFreshness(tree, grammar, profile),
 		onePath: holdOnePath
 	};

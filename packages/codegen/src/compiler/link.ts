@@ -94,11 +94,11 @@ import {
 	unwrapPrec,
 	type RuleListEntry,
 } from '../dsl/rule-patterns.ts';
-import { assertPredictedKindEntries, catalogRenames, catalogSymbolSource, collectGeneratedKindEntries, predictedEntriesOf, stampVisibleExternals } from '../dsl/symbol-table.ts';
+import { assertPredictedKindEntries, catalogRenames, catalogSymbolSource, collectGeneratedKindEntries, predictedEntriesOf, stampCopies, stampVisibleExternals } from '../dsl/symbol-table.ts';
 import { parsePath, type PathSegment } from '../dsl/transform/transform-path.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
-import { absorbAlignedIds, absorbDroppedIds, withId, rebaseRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
+import { absorbAlignedIds, absorbDroppedIds, absorbIds, withId, rebaseRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { peelWrapper } from './canonical-rules.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { isAllTextShape } from './assemble.ts';
@@ -157,7 +157,7 @@ export class LinkCtx extends BaseCtx<'evaluate'> {
 }
 
 export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
-	const generatedIdTables = stampVisibleExternals(ctx.generatedIdTables, evaluated);
+	const generatedIdTables = stampCopies(stampVisibleExternals(ctx.generatedIdTables, evaluated), evaluated);
 	const kindEntries = collectGeneratedKindEntries(generatedIdTables);
 	const catalogCtx: KindCatalogCtx = { kindEntries };
 	const spliced = spliceTextLeaves(collapseRenamedRules(evaluated, catalogCtx), catalogCtx);
@@ -924,7 +924,7 @@ function spliceTextLeaves(raw: RawGrammar, ctx: KindCatalogCtx): RawGrammar {
 	const spliceable = (name: string): boolean =>
 		raw.rules[name] !== undefined && (textTokens.has(name) || (symbols.isTerminal(name) && symbols.isHidden(name)));
 	const splice = (rule: Rule<'evaluate'>): Rule<'evaluate'> =>
-		rule.type === SYMBOL && spliceable(rule.name) ? raw.rules[rule.name]! : rule;
+		rule.type === SYMBOL && spliceable(rule.name) ? absorbIds(raw.rules[rule.name]!, rule) : rule;
 	const rules = { ...raw.rules };
 	for (const [name, rule] of Object.entries(raw.rules)) {
 		if (spliceable(name)) continue;
@@ -1668,8 +1668,7 @@ function resolveRule(rule: Rule<'link'>, ctx: LinkCtx, currentName: string): Rul
 				!isParserHiddenKind(rule.value, ctx.kindEntries) &&
 				!ctx.isWordShaped(rule.value)
 			) {
-				const literal: StringRule<'link'> = { type: STRING, value: rule.value };
-				return aliasesImmediateToken(rule.content, ctx) ? { type: TOKEN, content: literal, immediate: true } : literal;
+				return literalReplacing({ type: STRING, value: rule.value }, aliasesImmediateToken(rule.content, ctx), rule.id, [rule, rule.content]);
 			}
 			return resolveRule(rule.content, ctx, currentName);
 		}
@@ -1869,9 +1868,13 @@ function collectSubtypeRefs(rule: Rule<'link'>, ctx: LinkCtx): SymbolRule<'link'
 				}
 				return;
 			case STRING: {
-				if (ctx.isWordShaped(current.value)) return;
 				const entry = findEntryForLiteralText(ctx.kindEntries, current.value);
-				subtypes.push({ type: SYMBOL, name: entry?.kind ?? current.value, literal: current.value });
+				subtypes.push({
+					type: SYMBOL,
+					name: entry?.kind ?? current.value,
+					literal: current.value,
+					...(current.annotations === undefined ? {} : { annotations: current.annotations })
+				});
 				return;
 			}
 			case CHOICE:
@@ -2343,7 +2346,22 @@ interface RenderAsStampCtx {
 	readonly blankStamps: ReadonlySet<string>;
 	readonly kindEntries: readonly GeneratedKindEntry[];
 }
-function literalRuleForStamp(stamp: RenderAsLiteralStamp, symbol: string, id: RuleId | undefined, ctx: RenderAsStampCtx): Rule<'link'> {
+function literalReplacing(
+	literal: StringRule<'link'>,
+	immediate: boolean,
+	id: RuleId | undefined,
+	replaced: readonly Rule<'link'>[]
+): Rule<'link'> {
+	const lowered: Rule<'link'> = immediate ? { type: TOKEN, content: literal, immediate: true } : literal;
+	return absorbIds(withId(lowered, id), ...replaced);
+}
+function literalRuleForStamp(
+	stamp: RenderAsLiteralStamp,
+	symbol: string,
+	id: RuleId | undefined,
+	replaced: readonly Rule<'link'>[],
+	ctx: RenderAsStampCtx
+): Rule<'link'> {
 	const parsedAs = findEntryForKindName(ctx.kindEntries, symbol);
 	const literal: StringRule<'link'> = {
 		type: STRING,
@@ -2351,14 +2369,14 @@ function literalRuleForStamp(stamp: RenderAsLiteralStamp, symbol: string, id: Ru
 		...(parsedAs === undefined ? {} : { resolvedKindId: parsedAs.id }),
 		...(isParserHiddenKind(symbol, ctx.kindEntries) ? {} : { aliasedTo: symbol })
 	};
-	return stamp.immediate ? withId({ type: TOKEN, content: literal, immediate: true }, id) : withId(literal, id);
+	return literalReplacing(literal, stamp.immediate, id, replaced);
 }
 function rewriteRuleForStamp(rule: Rule<'link'>, ctx: RenderAsStampCtx): Rule<'link'> {
 	const { symToLit, blankStamps } = ctx;
 	switch (rule.type) {
 		case SYMBOL: {
 			const stamp = symToLit[rule.name];
-			if (stamp !== undefined) return literalRuleForStamp(stamp, rule.name, rule.id, ctx);
+			if (stamp !== undefined) return literalRuleForStamp(stamp, rule.name, rule.id, [rule], ctx);
 			if (blankStamps.has(rule.name)) return withId({ type: CHOICE, members: [] }, rule.id);
 			return rule;
 		}
@@ -2367,7 +2385,7 @@ function rewriteRuleForStamp(rule: Rule<'link'>, ctx: RenderAsStampCtx): Rule<'l
 			const inner = unwrapAliasForCheck(rule.content);
 			if (inner.type === SYMBOL) {
 				const stamp = symToLit[inner.name];
-				if (stamp !== undefined) return literalRuleForStamp(stamp, inner.name, rule.id ?? inner.id, ctx);
+				if (stamp !== undefined) return literalRuleForStamp(stamp, inner.name, rule.id ?? inner.id, [rule, rule.content, inner], ctx);
 				if (blankStamps.has(inner.name)) return withId({ type: CHOICE, members: [] }, rule.id);
 			}
 			return { ...rule, content: rewriteRuleForStamp(rule.content, ctx) };

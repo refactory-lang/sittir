@@ -9,7 +9,7 @@ import {
 	type NodeOrTerminal
 } from '../../compiler/model/node-map.ts';
 import { flatten } from '../../compiler/flatten.ts';
-import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { makeNodeMapWith, withGeneratedIdTables, withParseName } from '../../__tests__/helpers/node-map-fixtures.ts';
 
 /**
  * Mirrors rust's `try_block.body`: a wrapper whose one required field
@@ -27,7 +27,7 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	const block = new AssembledBranch('block', rule, rule, { kindEntries, slots: [] });
 	const bodyRef: NodeOrTerminal = { node: block, storageKindId: 1, multiplicity: 'single' };
 	const bodySlot = new AssembledNonterminal({
-		values: [bodyRef],
+		values: withParseName('body', [bodyRef]),
 		hasTrailingDelimiter: false,
 		hasLeadingDelimiter: false,
 		sourceRuleIds: [],
@@ -48,7 +48,7 @@ describe('the loose coercer takes no argument wherever the strict surface derive
 	const emitted = emitFrom({ grammar: 'synth', ...withGeneratedIdTables((kindEntries) => makeNodeMap(kindEntries))});
 
 	it("computes the wrapper's own optionality from argumentOptional, not a local required-field scan", () => {
-		expect(emitted).toContain('export const coerceToTryBlock: OptionalConfigSeat<');
+		expect(emitted).toContain('export function coerceToTryBlock(input?: undefined): ');
 	});
 
 	it('defaults the omitted required field to an empty construction instead of throwing', () => {

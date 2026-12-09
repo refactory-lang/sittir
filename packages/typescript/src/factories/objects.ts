@@ -1348,52 +1348,34 @@ export function objectLexicalDeclaration$with$terminator(this: WithMembers, ...a
 	return callSetter(this, 'terminator', args);
 }
 
-export function buildUsingDeclaration<
-	VariableDeclaratorsSlot extends OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>['variableDeclarators']
->(
-	config: RefusingConfig<
-		| (OmitEach<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
-		{ variableDeclarators: VariableDeclaratorsSlot }
-	>,
+export function buildUsingDeclaration<DeclaratorsSlot extends T.UsingDeclaration.Config['declarators']>(
+	config: RefusingConfig<T.UsingDeclaration.Config, { declarators: DeclaratorsSlot }>,
 	options?: T.UsingDeclaration.Options
 ): T.UsingDeclaration.Bound;
 export function buildUsingDeclaration(
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>,
+	config: T.UsingDeclaration.Config,
 	options?: T.UsingDeclaration.Options
 ): T.UsingDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.UsingDeclaration['_kind']>>(_pinned.kind);
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _async = strictBooleanStorage(config.async);
+	const _declarators = listStorage<NonNullable<T.UsingDeclaration['_declarators']>>(config.declarators);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_terminator']>>(options?.terminator, [
+		['\n', TSKindId.AutomaticSemicolon] as const,
+		[';', TSKindId.Semi] as const
+	]);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
+		admitChildren(handle, 'using_declaration', { async: _async, declarators: _declarators, terminator: _terminator });
 	const node = {
 		$type: TSKindId.UsingDeclaration as const,
-		_kind,
-		_variable_declarator,
-		_automatic_semicolon,
+		_async,
+		_declarators,
+		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		kind: objectUsingDeclaration$kind,
-		variableDeclarators: objectUsingDeclaration$variableDeclarators,
-		automaticSemicolon: objectUsingDeclaration$automaticSemicolon,
+		async: objectUsingDeclaration$async,
+		declarators: objectUsingDeclaration$declarators,
+		terminator: objectUsingDeclaration$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1408,8 +1390,9 @@ export function buildUsingDeclaration(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		variableDeclarators: objectUsingDeclaration$with$variableDeclarators,
-		automaticSemicolon: objectUsingDeclaration$with$automaticSemicolon,
+		async: objectUsingDeclaration$with$async,
+		declarators: objectUsingDeclaration$with$declarators,
+		terminator: objectUsingDeclaration$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -1418,196 +1401,43 @@ export function buildUsingDeclaration(
 
 function buildUsingDeclaration$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as OmitEach<ConfigOf<T.UsingDeclaration>, 'automaticSemicolon'>;
+	const config = node[INPUT] as T.UsingDeclaration.Config;
 	const options = node[OPTIONS] as T.UsingDeclaration.Options;
 	switch (setter) {
-		case 'variableDeclarators':
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.UsingDeclaration.Config>['async']>) =>
+				rebuilt(node, handle, () => buildUsingDeclaration({ ...config, async: value }, options))
+			);
+		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildUsingDeclaration({ ...config, variableDeclarators: restItems('variableDeclarators', values) }, options)
+					buildUsingDeclaration({ ...config, declarators: restItems('declarators', values) }, options)
 				)
 			);
-		case 'automaticSemicolon':
+		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildUsingDeclaration(config, { ...options, automaticSemicolon: spelling }))
+				rebuilt(node, handle, () => buildUsingDeclaration(config, { ...options, terminator: spelling }))
 			);
 	}
 	throw new Error(`using_declaration has no $with.${setter}`);
 }
-export function objectUsingDeclaration$kind(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._kind;
+export function objectUsingDeclaration$async(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._async;
 }
-export function objectUsingDeclaration$variableDeclarators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_variable_declarator');
+export function objectUsingDeclaration$declarators(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_declarators');
 }
-export function objectUsingDeclaration$automaticSemicolon(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._automatic_semicolon;
+export function objectUsingDeclaration$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._terminator;
 }
-export function objectUsingDeclaration$with$variableDeclarators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'variableDeclarators', args);
+export function objectUsingDeclaration$with$async(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'async', args);
 }
-export function objectUsingDeclaration$with$automaticSemicolon(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'automaticSemicolon', args);
+export function objectUsingDeclaration$with$declarators(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'declarators', args);
 }
-
-export function buildUsingDeclarationPlain<
-	VariableDeclaratorsSlot extends T.UsingDeclaration.Plain.Config['variableDeclarators']
->(
-	config: RefusingConfig<T.UsingDeclaration.Plain.Config, { variableDeclarators: VariableDeclaratorsSlot }>,
-	options?: T.UsingDeclaration.Plain.Options
-): T.UsingDeclaration.Plain.Bound;
-export function buildUsingDeclarationPlain(
-	config: T.UsingDeclaration.Plain.Config,
-	options?: T.UsingDeclaration.Plain.Options
-): T.UsingDeclaration.Plain.Bound {
-	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config], ['variableDeclarators']);
-	const _kind = TSKindId.UsingKeyword as const;
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
-	const node = {
-		$type: TSKindId.UsingDeclaration as const,
-		_kind,
-		_variable_declarator,
-		_automatic_semicolon,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: objectUsingDeclaration$kind,
-		variableDeclarators: objectUsingDeclaration$variableDeclarators,
-		automaticSemicolon: objectUsingDeclaration$automaticSemicolon,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildUsingDeclarationPlain$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		variableDeclarators: objectUsingDeclaration$with$variableDeclarators,
-		automaticSemicolon: objectUsingDeclaration$with$automaticSemicolon,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.UsingDeclaration.Plain.Bound;
-}
-
-function buildUsingDeclarationPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.UsingDeclaration.Plain.Config;
-	const options = node[OPTIONS] as T.UsingDeclaration.Plain.Options;
-	switch (setter) {
-		case 'variableDeclarators':
-			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
-				rebuilt(node, handle, () =>
-					buildUsingDeclarationPlain(
-						{ ...config, variableDeclarators: restItems('variableDeclarators', values) },
-						options
-					)
-				)
-			);
-		case 'automaticSemicolon':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildUsingDeclarationPlain(config, { ...options, automaticSemicolon: spelling }))
-			);
-	}
-	throw new Error(`using_declaration has no $with.${setter}`);
-}
-
-export function buildUsingDeclarationAwait<
-	VariableDeclaratorsSlot extends T.UsingDeclaration.Await.Config['variableDeclarators']
->(
-	config: RefusingConfig<T.UsingDeclaration.Await.Config, { variableDeclarators: VariableDeclaratorsSlot }>,
-	options?: T.UsingDeclaration.Await.Options
-): T.UsingDeclaration.Await.Bound;
-export function buildUsingDeclarationAwait(
-	config: T.UsingDeclaration.Await.Config,
-	options?: T.UsingDeclaration.Await.Options
-): T.UsingDeclaration.Await.Bound {
-	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config], ['variableDeclarators']);
-	const _kind = TSKindId.UsingDeclarationArm as const;
-	const _variable_declarator = listStorage<NonNullable<T.UsingDeclaration['_variable_declarator']>>(
-		config.variableDeclarators
-	);
-	const _automatic_semicolon = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_automatic_semicolon']>>(
-		options?.automaticSemicolon,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'using_declaration', {
-			kind: _kind,
-			variableDeclarators: _variable_declarator,
-			automaticSemicolon: _automatic_semicolon
-		});
-	const node = {
-		$type: TSKindId.UsingDeclaration as const,
-		_kind,
-		_variable_declarator,
-		_automatic_semicolon,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: objectUsingDeclaration$kind,
-		variableDeclarators: objectUsingDeclaration$variableDeclarators,
-		automaticSemicolon: objectUsingDeclaration$automaticSemicolon,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildUsingDeclarationAwait$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		variableDeclarators: objectUsingDeclaration$with$variableDeclarators,
-		automaticSemicolon: objectUsingDeclaration$with$automaticSemicolon,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.UsingDeclaration.Await.Bound;
-}
-
-function buildUsingDeclarationAwait$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.UsingDeclaration.Await.Config;
-	const options = node[OPTIONS] as T.UsingDeclaration.Await.Options;
-	switch (setter) {
-		case 'variableDeclarators':
-			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
-				rebuilt(node, handle, () =>
-					buildUsingDeclarationAwait(
-						{ ...config, variableDeclarators: restItems('variableDeclarators', values) },
-						options
-					)
-				)
-			);
-		case 'automaticSemicolon':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
-				rebuilt(node, handle, () => buildUsingDeclarationAwait(config, { ...options, automaticSemicolon: spelling }))
-			);
-	}
-	throw new Error(`using_declaration has no $with.${setter}`);
+export function objectUsingDeclaration$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'terminator', args);
 }
 
 export function buildStatementBlock(): T.EmptyStatementBlock;
@@ -1695,8 +1525,40 @@ export function objectStatementBlock$with$terminator(this: WithMembers, ...args:
 	return callSetter(this, 'terminator', args);
 }
 
-export function buildElseClause<V extends Admit<T.Statement>>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
-export function buildElseClause(value: Admit<T.Statement>): T.ElseClause.Bound {
+export function buildElseClause<
+	V extends Admit<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>
+>(value: V & RefuseUndeclared<V>): T.ElseClause.Bound;
+export function buildElseClause(
+	value: Admit<
+		Exclude<
+			T.Statement,
+			| T.AmbientDeclaration
+			| T.ExportStatement
+			| T.ImportAlias
+			| T.ImportStatement
+			| T.InterfaceDeclaration
+			| T.InternalModule
+			| T.LexicalDeclaration
+			| T.Module
+			| T.TypeAliasDeclaration
+			| T.UsingDeclaration
+		>
+	>
+): T.ElseClause.Bound {
 	const _body = kindIdStorage<NonNullable<T.ElseClause['_body']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'else_clause', { body: _body });
@@ -1726,8 +1588,27 @@ function buildElseClause$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.Statement>>) =>
-				rebuilt(node, handle, () => buildElseClause(value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							Exclude<
+								T.Statement,
+								| T.AmbientDeclaration
+								| T.ExportStatement
+								| T.ImportAlias
+								| T.ImportStatement
+								| T.InterfaceDeclaration
+								| T.InternalModule
+								| T.LexicalDeclaration
+								| T.Module
+								| T.TypeAliasDeclaration
+								| T.UsingDeclaration
+							>
+						>
+					>
+				) => rebuilt(node, handle, () => buildElseClause(value))
 			);
 	}
 	throw new Error(`else_clause has no $with.${setter}`);
@@ -1752,7 +1633,7 @@ export function buildIfStatement<
 export function buildIfStatement(config: T.IfStatement.Config): T.IfStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.IfStatement, [config]);
 	const _condition = config.condition;
-	const _consequence = kindIdStorage<NonNullable<T.IfStatement['_consequence']>>(config.consequence);
+	const _consequence = config.consequence;
 	const _alternative = wrapHoisted(config.alternative, (v: never) => buildElseClause(v), TSKindId.ElseClause);
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -1802,8 +1683,26 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 				rebuilt(node, handle, () => buildIfStatement({ ...config, condition: value }))
 			);
 		case 'consequence':
-			return applySetter(args, (value: Admit<NonNullable<T.IfStatement.Config>['consequence']>) =>
-				rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: value }))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						Exclude<
+							T.Statement,
+							| T.AmbientDeclaration
+							| T.EmptyStatement
+							| T.ExportStatement
+							| T.ImportAlias
+							| T.ImportStatement
+							| T.InterfaceDeclaration
+							| T.InternalModule
+							| T.LexicalDeclaration
+							| T.Module
+							| T.TypeAliasDeclaration
+							| T.UsingDeclaration
+						>
+					>
+				) => rebuilt(node, handle, () => buildIfStatement({ ...config, consequence: value }))
 			);
 		case 'alternative':
 			return hoistedWith(
@@ -2064,25 +1963,46 @@ export function objectForStatement$with$body(this: WithMembers, ...args: unknown
 }
 
 export function buildForInStatement<
-	HeaderSlot extends T.ForInStatement.Config['header'],
+	TargetSlot extends T.ForInStatement.Config['target'],
+	IterableSlot extends T.ForInStatement.Config['iterable'],
 	BodySlot extends T.ForInStatement.Config['body']
->(config: RefusingConfig<T.ForInStatement.Config, { header: HeaderSlot; body: BodySlot }>): T.ForInStatement.Bound;
+>(
+	config: RefusingConfig<T.ForInStatement.Config, { target: TargetSlot; iterable: IterableSlot; body: BodySlot }>
+): T.ForInStatement.Bound;
 export function buildForInStatement(config: T.ForInStatement.Config): T.ForInStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInStatement, [config]);
 	const _async = strictBooleanStorage(config.async);
-	const _header = config.header;
+	const _target = config.target;
+	const _operator = kindIdStorage<NonNullable<T.ForInStatement['_operator']>>(config.operator);
+	const _iterable = rejectReservedText(
+		kindIdStorage<NonNullable<T.ForInStatement['_iterable']>>(config.iterable),
+		'ForInStatement.iterable',
+		TSKindId.Identifier,
+		_reservedWordset_global_without_export_new
+	);
 	const _body = kindIdStorage<NonNullable<T.ForInStatement['_body']>>(config.body);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'for_in_statement', { async: _async, header: _header, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'for_in_statement', {
+			async: _async,
+			target: _target,
+			operator: _operator,
+			iterable: _iterable,
+			body: _body
+		});
 	const node = {
 		$type: TSKindId.ForInStatement as const,
 		_async,
-		_header,
+		_target,
+		_operator,
+		_iterable,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		async: objectForInStatement$async,
-		header: objectForInStatement$header,
+		target: objectForInStatement$target,
+		operator: objectForInStatement$operator,
+		iterable: objectForInStatement$iterable,
 		body: objectForInStatement$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -2098,7 +2018,9 @@ export function buildForInStatement(config: T.ForInStatement.Config): T.ForInSta
 	};
 	node.$with = {
 		async: objectForInStatement$with$async,
-		header: objectForInStatement$with$header,
+		target: objectForInStatement$with$target,
+		operator: objectForInStatement$with$operator,
+		iterable: objectForInStatement$with$iterable,
 		body: objectForInStatement$with$body,
 		[RECEIVER]: node
 	};
@@ -2114,9 +2036,17 @@ function buildForInStatement$with(node: Held, setter: string, args: readonly unk
 			return applySetter(args, (value?: Admit<NonNullable<T.ForInStatement.Config>['async']>) =>
 				rebuilt(node, handle, () => buildForInStatement({ ...config, async: value }))
 			);
-		case 'header':
-			return applySetter(args, (value: Admit<T.ForHeader>) =>
-				rebuilt(node, handle, () => buildForInStatement({ ...config, header: value }))
+		case 'target':
+			return applySetter(args, (value: Admit<T.LhsExpression | T.ParenthesizedExpression | T.ForDeclaration>) =>
+				rebuilt(node, handle, () => buildForInStatement({ ...config, target: value }))
+			);
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.ForInStatement.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildForInStatement({ ...config, operator: value }))
+			);
+		case 'iterable':
+			return applySetter(args, (value: Admit<NonNullable<T.ForInStatement.Config>['iterable']>) =>
+				rebuilt(node, handle, () => buildForInStatement({ ...config, iterable: value }))
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<NonNullable<T.ForInStatement.Config>['body']>) =>
@@ -2128,8 +2058,14 @@ function buildForInStatement$with(node: Held, setter: string, args: readonly unk
 export function objectForInStatement$async(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._async;
 }
-export function objectForInStatement$header(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_header');
+export function objectForInStatement$target(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_target');
+}
+export function objectForInStatement$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._operator;
+}
+export function objectForInStatement$iterable(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_iterable');
 }
 export function objectForInStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -2137,8 +2073,14 @@ export function objectForInStatement$body(this: Held & Readonly<Record<string, u
 export function objectForInStatement$with$async(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'async', args);
 }
-export function objectForInStatement$with$header(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'header', args);
+export function objectForInStatement$with$target(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'target', args);
+}
+export function objectForInStatement$with$operator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'operator', args);
+}
+export function objectForInStatement$with$iterable(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'iterable', args);
 }
 export function objectForInStatement$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
@@ -2948,27 +2890,27 @@ export function objectSwitchBody$with$cases(this: WithMembers, ...args: unknown[
 }
 
 export function buildSwitchCase<
-	ValueSlot extends T.SwitchCase.Config['value'],
+	LabelsSlot extends T.SwitchCase.Config['labels'],
 	StatementsSlot extends T.SwitchCase.Config['statements']
->(config: RefusingConfig<T.SwitchCase.Config, { value: ValueSlot; statements: StatementsSlot }>): T.SwitchCase.Bound;
+>(config: RefusingConfig<T.SwitchCase.Config, { labels: LabelsSlot; statements: StatementsSlot }>): T.SwitchCase.Bound;
 export function buildSwitchCase(config: T.SwitchCase.Config): T.SwitchCase.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchCase, [config]);
-	const _value = rejectReservedText(
-		kindIdStorage<NonNullable<T.SwitchCase['_value']>>(config.value),
-		'SwitchCase.value',
+	const _labels = rejectReservedText(
+		kindIdStorage<NonNullable<T.SwitchCase['_labels']>>(config.labels),
+		'SwitchCase.labels',
 		TSKindId.Identifier,
 		_reservedWordset_global_without_export_new
 	);
 	const _statements = listStorage<NonNullable<T.SwitchCase['_statements']>>(config.statements ?? [], kindIdStorage);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'switch_case', { value: _value, statements: _statements });
+	if (handle !== undefined) admitChildren(handle, 'switch_case', { labels: _labels, statements: _statements });
 	const node = {
 		$type: TSKindId.SwitchCase as const,
-		_value,
+		_labels,
 		_statements,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		value: objectSwitchCase$value,
+		labels: objectSwitchCase$labels,
 		statements: objectSwitchCase$statements,
 		$render: objectRender,
 		toString: handleToString,
@@ -2982,7 +2924,7 @@ export function buildSwitchCase(config: T.SwitchCase.Config): T.SwitchCase.Bound
 		[WITH]: buildSwitchCase$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { value: objectSwitchCase$with$value, statements: objectSwitchCase$with$statements, [RECEIVER]: node };
+	node.$with = { labels: objectSwitchCase$with$labels, statements: objectSwitchCase$with$statements, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SwitchCase.Bound;
 }
@@ -2991,9 +2933,9 @@ function buildSwitchCase$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.SwitchCase.Config;
 	switch (setter) {
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.SwitchCase.Config>['value']>) =>
-				rebuilt(node, handle, () => buildSwitchCase({ ...config, value: value }))
+		case 'labels':
+			return applySetter(args, (value: Admit<NonNullable<T.SwitchCase.Config>['labels']>) =>
+				rebuilt(node, handle, () => buildSwitchCase({ ...config, labels: value }))
 			);
 		case 'statements':
 			return applySetter(
@@ -3007,23 +2949,25 @@ function buildSwitchCase$with(node: Held, setter: string, args: readonly unknown
 	}
 	throw new Error(`switch_case has no $with.${setter}`);
 }
-export function objectSwitchCase$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
+export function objectSwitchCase$labels(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_labels');
 }
 export function objectSwitchCase$statements(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlots(this, '_statements');
 }
-export function objectSwitchCase$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
+export function objectSwitchCase$with$labels(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'labels', args);
 }
 export function objectSwitchCase$with$statements(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'statements', args);
 }
 
-export function buildSwitchDefault<A extends Admit<T.Statement[]>>(
-	...children: A & RefuseUndeclared<A>
-): T.SwitchDefault.Bound;
-export function buildSwitchDefault(...children: Admit<T.Statement[]>): T.SwitchDefault.Bound {
+export function buildSwitchDefault<
+	A extends Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
+>(...children: A & RefuseUndeclared<A>): T.SwitchDefault.Bound;
+export function buildSwitchDefault(
+	...children: Admit<Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>[]>
+): T.SwitchDefault.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, children);
 	const _statements = children;
 	const handle = currentHandle();
@@ -3054,8 +2998,13 @@ function buildSwitchDefault$with(node: Held, setter: string, args: readonly unkn
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'statements':
-			return applySetter(args, (...vs: Admit<T.Statement>[]) =>
-				rebuilt(node, handle, () => buildSwitchDefault(...restItems('statements', vs)))
+			return applySetter(
+				args,
+				(
+					...vs: Admit<
+						Exclude<T.Statement, T.ExportStatement | T.ImportAlias | T.ImportStatement | T.UsingDeclaration>
+					>[]
+				) => rebuilt(node, handle, () => buildSwitchDefault(...restItems('statements', vs)))
 			);
 	}
 	throw new Error(`switch_default has no $with.${setter}`);
@@ -7483,7 +7432,7 @@ export function buildRestPattern(
 ): T.RestPattern.Bound {
 	const _lhs_expression = rejectReservedText(
 		rejectKeywordText(
-			admitSplicedEnvelope(
+			admitSplicedEnvelope<NonNullable<T.RestPattern['_lhs_expression']>>(
 				kindIdStorage<NonNullable<T.RestPattern['_lhs_expression']>>(value),
 				[TSKindId.LhsExpression, 'content', 'lhs_expression'],
 				'RestPattern.lhsExpression'
@@ -15838,8 +15787,6 @@ export function objectImportClauseGroup$with$content(this: WithMembers, ...args:
 	return callSetter(this, 'content', args);
 }
 
-export const buildUsingDeclarationArm: TSKindId.UsingDeclarationArm = TSKindId.UsingDeclarationArm;
-
 export function buildCatchClauseGroup<
 	ParameterSlot extends T.CatchClauseGroup.Config['parameter'],
 	TypeSlot extends T.CatchClauseGroup.Config['type']
@@ -16172,6 +16119,52 @@ export function objectAmbientDeclarationModule$with$type(this: WithMembers, ...a
 }
 export function objectAmbientDeclarationModule$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
+}
+
+export function buildForBinding<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
+	value: V & RefuseUndeclared<V>
+): T.ForBinding.Bound;
+export function buildForBinding(value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>): T.ForBinding.Bound {
+	const _name = rejectReservedText(value, 'ForBinding.name', TSKindId.Identifier, _reservedWordset_global);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'for_binding', { name: _name });
+	const node = {
+		$type: TSKindId.ForBinding as const,
+		_name,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		name: objectForBinding$name,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildForBinding$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { name: objectForBinding$with$name, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ForBinding.Bound;
+}
+
+function buildForBinding$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
+				rebuilt(node, handle, () => buildForBinding(value))
+			);
+	}
+	throw new Error(`for_binding has no $with.${setter}`);
+}
+export function objectForBinding$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectForBinding$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
 }
 
 export function buildObjectTypeContent<
@@ -17756,6 +17749,8 @@ export function objectBinaryExpressionDefault$with$right(this: WithMembers, ...a
 	return callSetter(this, 'right', args);
 }
 
+export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
+
 export const buildEmptyMember: TSKindId.EmptyMember = TSKindId.EmptyMember;
 
 export function buildClassBodyMemberMethod<
@@ -17857,7 +17852,7 @@ function buildClassBodyMemberMethod$with(node: Held, setter: string, args: reado
 				TSKindId.Decorator
 			);
 		case 'methodDefinition':
-			return applySetter(args, (value: Admit<T.MethodDefinitionClassBodyMemberMethod>) =>
+			return applySetter(args, (value: Admit<T.MethodDefinition | T.ConstructorDeclaration>) =>
 				rebuilt(node, handle, () => buildClassBodyMemberMethod({ ...config, methodDefinition: value }, options))
 			);
 		case 'terminator':
@@ -20160,8 +20155,10 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 				TSKindId.Decorator
 			);
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKw>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclaration({ ...config, content: value }))
+			return applySetter(
+				args,
+				(value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKw>) =>
+					rebuilt(node, handle, () => buildExportStatementDefaultDeclaration({ ...config, content: value }))
 			);
 	}
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
@@ -20458,10 +20455,10 @@ export function objectExportStatementDefaultFromClauseFrom$with$source(this: Wit
 }
 
 export function buildExportStatementDefaultDeclarationDefaultKw<
-	V extends Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	V extends Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 >(value: V & RefuseUndeclared<V>): T.ExportStatementDefaultDeclarationDefaultKw.Bound;
 export function buildExportStatementDefaultDeclarationDefaultKw(
-	value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>
+	value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
 ): T.ExportStatementDefaultDeclarationDefaultKw.Bound {
 	const _content = value;
 	const handle = currentHandle();
@@ -20497,8 +20494,11 @@ function buildExportStatementDefaultDeclarationDefaultKw$with(
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value: Admit<T.Declaration | T.ExportStatementDefaultDeclarationDefaultKwValue>) =>
-				rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw(value))
+			return applySetter(
+				args,
+				(
+					value: Admit<Exclude<T.Declaration, T.UsingDeclaration> | T.ExportStatementDefaultDeclarationDefaultKwValue>
+				) => rebuilt(node, handle, () => buildExportStatementDefaultDeclarationDefaultKw(value))
 			);
 	}
 	throw new Error(`export_statement_default_declaration_default_kw has no $with.${setter}`);
@@ -20822,33 +20822,50 @@ export const buildMetaPropertyNewTarget: TSKindId.MetaPropertyNewTarget = TSKind
 
 export const buildMetaPropertyImportMeta: TSKindId.MetaPropertyImportMeta = TSKindId.MetaPropertyImportMeta;
 
-export function buildForHeaderLhs<
-	LeftSlot extends T.ForHeaderLhs.Config['left'],
-	RightSlot extends T.ForHeaderLhs.Config['right']
->(config: RefusingConfig<T.ForHeaderLhs.Config, { left: LeftSlot; right: RightSlot }>): T.ForHeaderLhs.Bound;
-export function buildForHeaderLhs(config: T.ForHeaderLhs.Config): T.ForHeaderLhs.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderLhs, [config]);
-	const _left = config.left;
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderLhs['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderLhs['_right']>>(config.right),
-		'ForHeaderLhs.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
+export function buildForDeclarationVarKind<V extends Admit<T.ForBinding>>(
+	value: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildForDeclarationVarKind>;
+export function buildForDeclarationVarKind<V extends Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>>(
+	value: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildForDeclarationVarKind>;
+export function buildForDeclarationVarKind(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ForBinding as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ForDeclarationVarKind as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'ForDeclarationVarKind: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildForDeclarationVarKind(args[0] as Parameters<typeof _buildForDeclarationVarKind>[0])
+		: _buildForDeclarationVarKind(
+				(buildForBinding as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildForDeclarationVarKind>[0]
+			);
+}
+function _buildForDeclarationVarKind(value: Admit<T.ForBinding>): T.ForDeclarationVarKind.Bound {
+	const _declarators = value;
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_lhs', { left: _left, operator: _operator, right: _right });
+	if (handle !== undefined) admitChildren(handle, 'for_declaration_var_kind', { declarators: _declarators });
 	const node = {
-		$type: TSKindId.ForHeaderLhs as const,
-		_left,
-		_operator,
-		_right,
+		$type: TSKindId.ForDeclarationVarKind as const,
+		_declarators,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		left: objectForHeaderLhs$left,
-		operator: objectForHeaderLhs$operator,
-		right: objectForHeaderLhs$right,
+		declarators: objectForDeclarationVarKind$declarators,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -20857,220 +20874,81 @@ export function buildForHeaderLhs(config: T.ForHeaderLhs.Config): T.ForHeaderLhs
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildForHeaderLhs$with,
+		[WITH]: buildForDeclarationVarKind$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = {
-		left: objectForHeaderLhs$with$left,
-		operator: objectForHeaderLhs$with$operator,
-		right: objectForHeaderLhs$with$right,
-		[RECEIVER]: node
-	};
+	node.$with = { declarators: objectForDeclarationVarKind$with$declarators, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForHeaderLhs.Bound;
+	return node as unknown as T.ForDeclarationVarKind.Bound;
 }
 
-function buildForHeaderLhs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function buildForDeclarationVarKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ForHeaderLhs.Config;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.LhsExpression | T.ParenthesizedExpression>) =>
-				rebuilt(node, handle, () => buildForHeaderLhs({ ...config, left: value }))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLhs.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderLhs({ ...config, operator: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLhs.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderLhs({ ...config, right: value }))
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ForBinding>>) =>
+						rebuilt(node, handle, () => _buildForDeclarationVarKind(value))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 	}
-	throw new Error(`for_header_lhs has no $with.${setter}`);
+	throw new Error(`for_declaration_var_kind has no $with.${setter}`);
 }
-export function objectForHeaderLhs$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
+const objectForDeclarationVarKind$declarators$hops: readonly HoistHop[] = [objectHop('name', '_name', false)];
+export function objectForDeclarationVarKind$declarators(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_declarators'), objectForDeclarationVarKind$declarators$hops, false);
 }
-export function objectForHeaderLhs$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._operator;
-}
-export function objectForHeaderLhs$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectForHeaderLhs$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectForHeaderLhs$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
-export function objectForHeaderLhs$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
+export function objectForDeclarationVarKind$with$declarators(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'declarators', args);
 }
 
-export function buildForHeaderVarKind<
-	LeftSlot extends T.ForHeaderVarKind.Config['left'],
-	ValueSlot extends T.ForHeaderVarKind.Config['value'],
-	RightSlot extends T.ForHeaderVarKind.Config['right']
+export function buildForDeclarationLetConstKind<
+	DeclaratorsSlot extends T.ForDeclarationLetConstKind.Config['declarators']
 >(
-	config: RefusingConfig<T.ForHeaderVarKind.Config, { left: LeftSlot; value: ValueSlot; right: RightSlot }>
-): T.ForHeaderVarKind.Bound;
-export function buildForHeaderVarKind(config: T.ForHeaderVarKind.Config): T.ForHeaderVarKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderVarKind, [config]);
-	const _left = rejectReservedText(config.left, 'ForHeaderVarKind.left', TSKindId.Identifier, _reservedWordset_global);
-	const _value = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderVarKind['_value']>>(config.value),
-		'ForHeaderVarKind.value',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderVarKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderVarKind['_right']>>(config.right),
-		'ForHeaderVarKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_var_kind', { left: _left, value: _value, operator: _operator, right: _right });
-	const node = {
-		$type: TSKindId.ForHeaderVarKind as const,
-		_left,
-		_value,
-		_operator,
-		_right,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		left: objectForHeaderVarKind$left,
-		value: objectForHeaderVarKind$value,
-		operator: objectForHeaderVarKind$operator,
-		right: objectForHeaderVarKind$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildForHeaderVarKind$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		left: objectForHeaderVarKind$with$left,
-		value: objectForHeaderVarKind$with$value,
-		operator: objectForHeaderVarKind$with$operator,
-		right: objectForHeaderVarKind$with$right,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForHeaderVarKind.Bound;
-}
-
-function buildForHeaderVarKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ForHeaderVarKind.Config;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind({ ...config, left: value }))
-			);
-		case 'value':
-			return applySetter(args, (value?: Admit<NonNullable<T.ForHeaderVarKind.Config>['value']>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind({ ...config, value: value }))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderVarKind.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind({ ...config, operator: value }))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderVarKind.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderVarKind({ ...config, right: value }))
-			);
-	}
-	throw new Error(`for_header_var_kind has no $with.${setter}`);
-}
-export function objectForHeaderVarKind$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
-}
-export function objectForHeaderVarKind$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
-}
-export function objectForHeaderVarKind$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._operator;
-}
-export function objectForHeaderVarKind$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectForHeaderVarKind$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectForHeaderVarKind$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
-}
-export function objectForHeaderVarKind$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
-export function objectForHeaderVarKind$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
-}
-
-export function buildForHeaderLetConstKind<
-	LeftSlot extends T.ForHeaderLetConstKind.Config['left'],
-	RightSlot extends T.ForHeaderLetConstKind.Config['right']
->(
-	config: RefusingConfig<T.ForHeaderLetConstKind.Config, { left: LeftSlot; right: RightSlot }>,
-	options?: T.ForHeaderLetConstKind.Options
-): T.ForHeaderLetConstKind.Bound;
-export function buildForHeaderLetConstKind(
-	config: T.ForHeaderLetConstKind.Config,
-	options?: T.ForHeaderLetConstKind.Options
-): T.ForHeaderLetConstKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderLetConstKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_kind']>>(config.kind);
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderLetConstKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderLetConstKind['_terminator']>>(
+	config: RefusingConfig<T.ForDeclarationLetConstKind.Config, { declarators: DeclaratorsSlot }>,
+	options?: T.ForDeclarationLetConstKind.Options
+): T.ForDeclarationLetConstKind.Bound;
+export function buildForDeclarationLetConstKind(
+	config: T.ForDeclarationLetConstKind.Config,
+	options?: T.ForDeclarationLetConstKind.Options
+): T.ForDeclarationLetConstKind.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationLetConstKind, [config]);
+	const _kind = kindIdStorage<NonNullable<T.ForDeclarationLetConstKind['_kind']>>(config.kind);
+	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationLetConstKind['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderLetConstKind['_right']>>(config.right),
-		'ForHeaderLetConstKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_header_let_const_kind', {
+		admitChildren(handle, 'for_declaration_let_const_kind', {
 			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
+			declarators: _declarators,
+			terminator: _terminator
 		});
 	const node = {
-		$type: TSKindId.ForHeaderLetConstKind as const,
+		$type: TSKindId.ForDeclarationLetConstKind as const,
 		_kind,
-		_left,
+		_declarators,
 		_terminator,
-		_operator,
-		_right,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		kind: objectForHeaderLetConstKind$kind,
-		left: objectForHeaderLetConstKind$left,
-		terminator: objectForHeaderLetConstKind$terminator,
-		operator: objectForHeaderLetConstKind$operator,
-		right: objectForHeaderLetConstKind$right,
+		kind: objectForDeclarationLetConstKind$kind,
+		declarators: objectForDeclarationLetConstKind$declarators,
+		terminator: objectForDeclarationLetConstKind$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -21081,143 +20959,106 @@ export function buildForHeaderLetConstKind(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[OPTIONS]: options,
-		[WITH]: buildForHeaderLetConstKind$with,
+		[WITH]: buildForDeclarationLetConstKind$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		kind: objectForHeaderLetConstKind$with$kind,
-		left: objectForHeaderLetConstKind$with$left,
-		terminator: objectForHeaderLetConstKind$with$terminator,
-		operator: objectForHeaderLetConstKind$with$operator,
-		right: objectForHeaderLetConstKind$with$right,
+		kind: objectForDeclarationLetConstKind$with$kind,
+		declarators: objectForDeclarationLetConstKind$with$declarators,
+		terminator: objectForDeclarationLetConstKind$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForHeaderLetConstKind.Bound;
+	return node as unknown as T.ForDeclarationLetConstKind.Bound;
 }
 
-function buildForHeaderLetConstKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function buildForDeclarationLetConstKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ForHeaderLetConstKind.Config;
-	const options = node[OPTIONS] as T.ForHeaderLetConstKind.Options;
+	const config = node[INPUT] as T.ForDeclarationLetConstKind.Config;
+	const options = node[OPTIONS] as T.ForDeclarationLetConstKind.Options;
 	switch (setter) {
 		case 'kind':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLetConstKind.Config>['kind']>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind({ ...config, kind: value }, options))
+			return applySetter(args, (value: Admit<NonNullable<T.ForDeclarationLetConstKind.Config>['kind']>) =>
+				rebuilt(node, handle, () => buildForDeclarationLetConstKind({ ...config, kind: value }, options))
 			);
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind({ ...config, left: value }, options))
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationLetConstKind.Config>['declarators']>) =>
+						rebuilt(node, handle, () => buildForDeclarationLetConstKind({ ...config, declarators: value }, options))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind(config, { ...options, terminator: spelling }))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLetConstKind.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind({ ...config, operator: value }, options))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderLetConstKind.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderLetConstKind({ ...config, right: value }, options))
+				rebuilt(node, handle, () => buildForDeclarationLetConstKind(config, { ...options, terminator: spelling }))
 			);
 	}
-	throw new Error(`for_header_let_const_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_let_const_kind has no $with.${setter}`);
 }
-export function objectForHeaderLetConstKind$kind(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectForDeclarationLetConstKind$kind(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._kind;
 }
-export function objectForHeaderLetConstKind$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
+const objectForDeclarationLetConstKind$declarators$hops: readonly HoistHop[] = [objectHop('name', '_name', false)];
+export function objectForDeclarationLetConstKind$declarators(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_declarators'), objectForDeclarationLetConstKind$declarators$hops, false);
 }
-export function objectForHeaderLetConstKind$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectForDeclarationLetConstKind$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
 }
-export function objectForHeaderLetConstKind$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._operator;
-}
-export function objectForHeaderLetConstKind$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
-}
-export function objectForHeaderLetConstKind$with$kind(this: WithMembers, ...args: unknown[]): unknown {
+export function objectForDeclarationLetConstKind$with$kind(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'kind', args);
 }
-export function objectForHeaderLetConstKind$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
+export function objectForDeclarationLetConstKind$with$declarators(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'declarators', args);
 }
-export function objectForHeaderLetConstKind$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+export function objectForDeclarationLetConstKind$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
 }
-export function objectForHeaderLetConstKind$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
-export function objectForHeaderLetConstKind$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
-}
 
-export function buildForHeaderUsingKind<
-	LeftSlot extends OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>['left'],
-	RightSlot extends OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>['right']
->(
-	config: RefusingConfig<
-		| (OmitEach<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>,
-		{ left: LeftSlot; right: RightSlot }
-	>,
-	options?: T.ForHeaderUsingKind.Options
-): T.ForHeaderUsingKind.Bound;
-export function buildForHeaderUsingKind(
-	config:
-		| (OmitEach<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>, 'kind'> & { readonly kind?: never })
-		| OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>,
-	options?: T.ForHeaderUsingKind.Options
-): T.ForHeaderUsingKind.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [config]);
-	const _pinned: Partial<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>> = config;
-	const _kind =
-		_pinned.kind === undefined
-			? (TSKindId.UsingKeyword as const)
-			: kindIdStorage<NonNullable<T.ForHeaderUsingKind['_kind']>>(_pinned.kind);
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderUsingKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
+export function buildForDeclarationUsingKind<DeclaratorsSlot extends T.ForDeclarationUsingKind.Config['declarators']>(
+	config: RefusingConfig<T.ForDeclarationUsingKind.Config, { declarators: DeclaratorsSlot }>,
+	options?: T.ForDeclarationUsingKind.Options
+): T.ForDeclarationUsingKind.Bound;
+export function buildForDeclarationUsingKind(
+	config: T.ForDeclarationUsingKind.Config,
+	options?: T.ForDeclarationUsingKind.Options
+): T.ForDeclarationUsingKind.Bound {
+	currentHandle()?.admit?.(TSKindId.ForDeclarationUsingKind, [config]);
+	const _async = strictBooleanStorage(config.async);
+	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
+	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationUsingKind['_terminator']>>(
 		blankArmStored(options?.terminator),
 		[['\n', TSKindId.AutomaticSemicolon] as const]
 	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-		'ForHeaderUsingKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_header_using_kind', {
-			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
+		admitChildren(handle, 'for_declaration_using_kind', {
+			async: _async,
+			declarators: _declarators,
+			terminator: _terminator
 		});
 	const node = {
-		$type: TSKindId.ForHeaderUsingKind as const,
-		_kind,
-		_left,
+		$type: TSKindId.ForDeclarationUsingKind as const,
+		_async,
+		_declarators,
 		_terminator,
-		_operator,
-		_right,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		kind: objectForHeaderUsingKind$kind,
-		left: objectForHeaderUsingKind$left,
-		terminator: objectForHeaderUsingKind$terminator,
-		operator: objectForHeaderUsingKind$operator,
-		right: objectForHeaderUsingKind$right,
+		async: objectForDeclarationUsingKind$async,
+		declarators: objectForDeclarationUsingKind$declarators,
+		terminator: objectForDeclarationUsingKind$terminator,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -21228,278 +21069,72 @@ export function buildForHeaderUsingKind(
 		[HANDLE]: handle,
 		[INPUT]: config,
 		[OPTIONS]: options,
-		[WITH]: buildForHeaderUsingKind$with,
+		[WITH]: buildForDeclarationUsingKind$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		left: objectForHeaderUsingKind$with$left,
-		terminator: objectForHeaderUsingKind$with$terminator,
-		operator: objectForHeaderUsingKind$with$operator,
-		right: objectForHeaderUsingKind$with$right,
+		async: objectForDeclarationUsingKind$with$async,
+		declarators: objectForDeclarationUsingKind$with$declarators,
+		terminator: objectForDeclarationUsingKind$with$terminator,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForHeaderUsingKind.Bound;
+	return node as unknown as T.ForDeclarationUsingKind.Bound;
 }
 
-function buildForHeaderUsingKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+function buildForDeclarationUsingKind$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const config = node[INPUT] as OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>;
-	const options = node[OPTIONS] as T.ForHeaderUsingKind.Options;
+	const config = node[INPUT] as T.ForDeclarationUsingKind.Config;
+	const options = node[OPTIONS] as T.ForDeclarationUsingKind.Options;
 	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKind({ ...config, left: value }, options))
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.ForDeclarationUsingKind.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForDeclarationUsingKind({ ...config, async: value }, options))
+			);
+		case 'declarators':
+			return hoistedWith(
+				node,
+				'declarators',
+				'_declarators',
+				'name',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value: Admit<NonNullable<T.ForDeclarationUsingKind.Config>['declarators']>) =>
+						rebuilt(node, handle, () => buildForDeclarationUsingKind({ ...config, declarators: value }, options))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(v), TSKindId.ForBinding)),
+				TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKind(config, { ...options, terminator: spelling }))
-			);
-		case 'operator':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>>['operator']>) =>
-					rebuilt(node, handle, () => buildForHeaderUsingKind({ ...config, operator: value }, options))
-			);
-		case 'right':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<OmitEach<ConfigOf<T.ForHeaderUsingKind>, 'terminator'>>['right']>) =>
-					rebuilt(node, handle, () => buildForHeaderUsingKind({ ...config, right: value }, options))
+				rebuilt(node, handle, () => buildForDeclarationUsingKind(config, { ...options, terminator: spelling }))
 			);
 	}
-	throw new Error(`for_header_using_kind has no $with.${setter}`);
+	throw new Error(`for_declaration_using_kind has no $with.${setter}`);
 }
-export function objectForHeaderUsingKind$kind(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._kind;
+export function objectForDeclarationUsingKind$async(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._async;
 }
-export function objectForHeaderUsingKind$left(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_left');
+const objectForDeclarationUsingKind$declarators$hops: readonly HoistHop[] = [objectHop('name', '_name', false)];
+export function objectForDeclarationUsingKind$declarators(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_declarators'), objectForDeclarationUsingKind$declarators$hops, false);
 }
-export function objectForHeaderUsingKind$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
+export function objectForDeclarationUsingKind$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
 }
-export function objectForHeaderUsingKind$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._operator;
+export function objectForDeclarationUsingKind$with$async(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'async', args);
 }
-export function objectForHeaderUsingKind$right(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_right');
+export function objectForDeclarationUsingKind$with$declarators(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'declarators', args);
 }
-export function objectForHeaderUsingKind$with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function objectForHeaderUsingKind$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
+export function objectForDeclarationUsingKind$with$terminator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'terminator', args);
-}
-export function objectForHeaderUsingKind$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
-export function objectForHeaderUsingKind$with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
-}
-
-export function buildForHeaderUsingKindPlain<
-	LeftSlot extends T.ForHeaderUsingKind.Plain.Config['left'],
-	RightSlot extends T.ForHeaderUsingKind.Plain.Config['right']
->(
-	config: RefusingConfig<T.ForHeaderUsingKind.Plain.Config, { left: LeftSlot; right: RightSlot }>,
-	options?: T.ForHeaderUsingKind.Plain.Options
-): T.ForHeaderUsingKind.Plain.Bound;
-export function buildForHeaderUsingKindPlain(
-	config: T.ForHeaderUsingKind.Plain.Config,
-	options?: T.ForHeaderUsingKind.Plain.Options
-): T.ForHeaderUsingKind.Plain.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [config], ['left', 'operator', 'right']);
-	const _kind = TSKindId.UsingKeyword as const;
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderUsingKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-		'ForHeaderUsingKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_using_kind', {
-			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
-		});
-	const node = {
-		$type: TSKindId.ForHeaderUsingKind as const,
-		_kind,
-		_left,
-		_terminator,
-		_operator,
-		_right,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: objectForHeaderUsingKind$kind,
-		left: objectForHeaderUsingKind$left,
-		terminator: objectForHeaderUsingKind$terminator,
-		operator: objectForHeaderUsingKind$operator,
-		right: objectForHeaderUsingKind$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildForHeaderUsingKindPlain$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		left: objectForHeaderUsingKind$with$left,
-		operator: objectForHeaderUsingKind$with$operator,
-		right: objectForHeaderUsingKind$with$right,
-		terminator: objectForHeaderUsingKind$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForHeaderUsingKind.Plain.Bound;
-}
-
-function buildForHeaderUsingKindPlain$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ForHeaderUsingKind.Plain.Config;
-	const options = node[OPTIONS] as T.ForHeaderUsingKind.Plain.Options;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindPlain({ ...config, left: value }, options))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderUsingKind.Plain.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindPlain({ ...config, operator: value }, options))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderUsingKind.Plain.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindPlain({ ...config, right: value }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindPlain(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`for_header_using_kind has no $with.${setter}`);
-}
-
-export function buildForHeaderUsingKindAwait<
-	LeftSlot extends T.ForHeaderUsingKind.Await.Config['left'],
-	RightSlot extends T.ForHeaderUsingKind.Await.Config['right']
->(
-	config: RefusingConfig<T.ForHeaderUsingKind.Await.Config, { left: LeftSlot; right: RightSlot }>,
-	options?: T.ForHeaderUsingKind.Await.Options
-): T.ForHeaderUsingKind.Await.Bound;
-export function buildForHeaderUsingKindAwait(
-	config: T.ForHeaderUsingKind.Await.Config,
-	options?: T.ForHeaderUsingKind.Await.Options
-): T.ForHeaderUsingKind.Await.Bound {
-	currentHandle()?.admit?.(TSKindId.ForHeaderUsingKind, [config], ['left', 'operator', 'right']);
-	const _kind = TSKindId.UsingDeclarationArm as const;
-	const _left = rejectReservedText(
-		config.left,
-		'ForHeaderUsingKind.left',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForHeaderUsingKind['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
-	const _operator = kindIdStorage<NonNullable<T.ForHeaderUsingKind['_operator']>>(config.operator);
-	const _right = rejectReservedText(
-		kindIdStorage<NonNullable<T.ForHeaderUsingKind['_right']>>(config.right),
-		'ForHeaderUsingKind.right',
-		TSKindId.Identifier,
-		_reservedWordset_global_without_export_new
-	);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'for_header_using_kind', {
-			kind: _kind,
-			left: _left,
-			terminator: _terminator,
-			operator: _operator,
-			right: _right
-		});
-	const node = {
-		$type: TSKindId.ForHeaderUsingKind as const,
-		_kind,
-		_left,
-		_terminator,
-		_operator,
-		_right,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		kind: objectForHeaderUsingKind$kind,
-		left: objectForHeaderUsingKind$left,
-		terminator: objectForHeaderUsingKind$terminator,
-		operator: objectForHeaderUsingKind$operator,
-		right: objectForHeaderUsingKind$right,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[OPTIONS]: options,
-		[WITH]: buildForHeaderUsingKindAwait$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		left: objectForHeaderUsingKind$with$left,
-		operator: objectForHeaderUsingKind$with$operator,
-		right: objectForHeaderUsingKind$with$right,
-		terminator: objectForHeaderUsingKind$with$terminator,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ForHeaderUsingKind.Await.Bound;
-}
-
-function buildForHeaderUsingKindAwait$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ForHeaderUsingKind.Await.Config;
-	const options = node[OPTIONS] as T.ForHeaderUsingKind.Await.Options;
-	switch (setter) {
-		case 'left':
-			return applySetter(args, (value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindAwait({ ...config, left: value }, options))
-			);
-		case 'operator':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderUsingKind.Await.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindAwait({ ...config, operator: value }, options))
-			);
-		case 'right':
-			return applySetter(args, (value: Admit<NonNullable<T.ForHeaderUsingKind.Await.Config>['right']>) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindAwait({ ...config, right: value }, options))
-			);
-		case 'terminator':
-			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
-				rebuilt(node, handle, () => buildForHeaderUsingKindAwait(config, { ...options, terminator: spelling }))
-			);
-	}
-	throw new Error(`for_header_using_kind has no $with.${setter}`);
 }
 
 export function buildForInitializerLetConstKind<
@@ -21631,18 +21266,18 @@ export function buildForInitializerUsingKind(
 	config: T.ForInitializerUsingKind.Config
 ): T.ForInitializerUsingKind.Bound {
 	currentHandle()?.admit?.(TSKindId.ForInitializerUsingKind, [config]);
-	const _kind = kindIdStorage<NonNullable<T.ForInitializerUsingKind['_kind']>>(config.kind);
+	const _async = strictBooleanStorage(config.async);
 	const _declarators = listStorage<NonNullable<T.ForInitializerUsingKind['_declarators']>>(config.declarators);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'for_initializer_using_kind', { kind: _kind, declarators: _declarators });
+		admitChildren(handle, 'for_initializer_using_kind', { async: _async, declarators: _declarators });
 	const node = {
 		$type: TSKindId.ForInitializerUsingKind as const,
-		_kind,
+		_async,
 		_declarators,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		kind: objectForInitializerUsingKind$kind,
+		async: objectForInitializerUsingKind$async,
 		declarators: objectForInitializerUsingKind$declarators,
 		$render: objectRender,
 		toString: handleToString,
@@ -21657,7 +21292,7 @@ export function buildForInitializerUsingKind(
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		kind: objectForInitializerUsingKind$with$kind,
+		async: objectForInitializerUsingKind$with$async,
 		declarators: objectForInitializerUsingKind$with$declarators,
 		[RECEIVER]: node
 	};
@@ -21669,9 +21304,9 @@ function buildForInitializerUsingKind$with(node: Held, setter: string, args: rea
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ForInitializerUsingKind.Config;
 	switch (setter) {
-		case 'kind':
-			return applySetter(args, (value: Admit<NonNullable<T.ForInitializerUsingKind.Config>['kind']>) =>
-				rebuilt(node, handle, () => buildForInitializerUsingKind({ ...config, kind: value }))
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.ForInitializerUsingKind.Config>['async']>) =>
+				rebuilt(node, handle, () => buildForInitializerUsingKind({ ...config, async: value }))
 			);
 		case 'declarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
@@ -21682,136 +21317,31 @@ function buildForInitializerUsingKind$with(node: Held, setter: string, args: rea
 	}
 	throw new Error(`for_initializer_using_kind has no $with.${setter}`);
 }
-export function objectForInitializerUsingKind$kind(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._kind;
+export function objectForInitializerUsingKind$async(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._async;
 }
 export function objectForInitializerUsingKind$declarators(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlots(this, '_declarators');
 }
-export function objectForInitializerUsingKind$with$kind(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'kind', args);
+export function objectForInitializerUsingKind$with$async(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'async', args);
 }
 export function objectForInitializerUsingKind$with$declarators(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'declarators', args);
 }
 
-export const buildFormalParametersGetAccessorSignature: TSKindId.FormalParametersGetAccessorSignature =
-	TSKindId.FormalParametersGetAccessorSignature;
-
-export function buildFormalParametersSetAccessorSignature<
-	V extends Admit<T.FormalParametersElementsSetAccessorSignature>
->(value: V & RefuseUndeclared<V>): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature<V extends Admit<T.SetterParameter>>(
+export function buildSetterParameters<V extends Admit<T.SetterParameter>>(
 	value: V & RefuseUndeclared<V>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature<
-	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
-	PatternSlot extends T.SetterParameter.Config['pattern'],
-	TypeSlot extends T.SetterParameter.Config['type']
->(
-	config: RefusingConfig<
-		T.SetterParameter.Config,
-		{ decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }
-	>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersSetAccessorSignature>;
-export function buildFormalParametersSetAccessorSignature(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFormalParametersSetAccessorSignature(
-			args[0] as Parameters<typeof _buildFormalParametersSetAccessorSignature>[0]
-		);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersElementsSetAccessorSignature as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersSetAccessorSignature as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'FormalParametersSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildFormalParametersSetAccessorSignature(
-				args[0] as Parameters<typeof _buildFormalParametersSetAccessorSignature>[0]
-			)
-		: _buildFormalParametersSetAccessorSignature(
-				(buildFormalParametersElementsSetAccessorSignature as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildFormalParametersSetAccessorSignature
-				>[0]
-			);
-}
-function _buildFormalParametersSetAccessorSignature(
-	value: Admit<T.FormalParametersElementsSetAccessorSignature>
-): T.FormalParametersSetAccessorSignature.Bound {
-	const _elements = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, '_formal_parameters_set_accessor_signature', { elements: _elements });
-	const node = {
-		$type: TSKindId.FormalParametersSetAccessorSignature as const,
-		_elements,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		elements: objectFormalParametersSetAccessorSignature$elements,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildFormalParametersSetAccessorSignature$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { elements: objectFormalParametersSetAccessorSignature$with$elements, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FormalParametersSetAccessorSignature.Bound;
-}
-
-function buildFormalParametersSetAccessorSignature$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (value: Admit<T.FormalParametersElementsSetAccessorSignature>) =>
-				rebuilt(node, handle, () => _buildFormalParametersSetAccessorSignature(value))
-			);
-	}
-	throw new Error(`_formal_parameters_set_accessor_signature has no $with.${setter}`);
-}
-export function objectFormalParametersSetAccessorSignature$elements(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_elements');
-}
-export function objectFormalParametersSetAccessorSignature$with$elements(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'elements', args);
-}
-
-export function buildFormalParametersElementsSetAccessorSignature<V extends Admit<T.SetterParameter>>(
-	value: V & RefuseUndeclared<V>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature<
+	options?: T.SetterParameters.Options
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters<
 	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
 	PatternSlot extends T.SetterParameter.Config['pattern'],
 	TypeSlot extends T.SetterParameter.Config['type']
 >(
 	config: RefusingConfig<T.SetterParameter.Config, { decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }>
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature<
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters<
 	DecoratorsSlot extends T.SetterParameter.Config['decorators'],
 	PatternSlot extends T.SetterParameter.Config['pattern'],
 	TypeSlot extends T.SetterParameter.Config['type']
@@ -21820,14 +21350,11 @@ export function buildFormalParametersElementsSetAccessorSignature<
 		T.SetterParameter.Config,
 		{ decorators: DecoratorsSlot; pattern: PatternSlot; type: TypeSlot }
 	>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): ReturnType<typeof _buildFormalParametersElementsSetAccessorSignature>;
-export function buildFormalParametersElementsSetAccessorSignature(...args: unknown[]) {
+	options?: T.SetterParameters.Options
+): ReturnType<typeof _buildSetterParameters>;
+export function buildSetterParameters(...args: unknown[]) {
 	if (args[0] === undefined) {
-		return _buildFormalParametersElementsSetAccessorSignature(
-			args[0] as unknown as Parameters<typeof _buildFormalParametersElementsSetAccessorSignature>[0],
-			args[1] as never
-		);
+		return _buildSetterParameters(args[0] as unknown as Parameters<typeof _buildSetterParameters>[0], args[1] as never);
 	}
 	const prebuilt =
 		typeof args[0] === 'object' &&
@@ -21837,46 +21364,37 @@ export function buildFormalParametersElementsSetAccessorSignature(...args: unkno
 		args.slice(1).some((arg) => arg !== undefined) &&
 		typeof args[0] === 'object' &&
 		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.FormalParametersElementsSetAccessorSignature as const)
+		(args[0] as { $type?: unknown }).$type === (TSKindId.SetterParameters as const)
 	) {
-		throw new TypeError(
-			'FormalParametersElementsSetAccessorSignature: a built node carries its own options; pass them when the node is built'
-		);
+		throw new TypeError('SetterParameters: a built node carries its own options; pass them when the node is built');
 	}
 	return prebuilt
-		? _buildFormalParametersElementsSetAccessorSignature(
-				args[0] as Parameters<typeof _buildFormalParametersElementsSetAccessorSignature>[0],
-				args[1] as never
-			)
-		: _buildFormalParametersElementsSetAccessorSignature(
-				(buildSetterParameter as (...a: unknown[]) => unknown)(args[0]) as Parameters<
-					typeof _buildFormalParametersElementsSetAccessorSignature
-				>[0],
+		? _buildSetterParameters(args[0] as Parameters<typeof _buildSetterParameters>[0], args[1] as never)
+		: _buildSetterParameters(
+				(buildSetterParameter as (...a: unknown[]) => unknown)(args[0]) as Parameters<typeof _buildSetterParameters>[0],
 				args[1] as never
 			);
 }
-function _buildFormalParametersElementsSetAccessorSignature(
+function _buildSetterParameters(
 	value: Admit<T.SetterParameter>,
-	options?: T.FormalParametersElementsSetAccessorSignature.Options
-): T.FormalParametersElementsSetAccessorSignature.Bound {
-	const _item = value;
-	const _trailing_comma = coerceKindEnumStorage<
-		NonNullable<T.FormalParametersElementsSetAccessorSignature['_trailing_comma']>
-	>(blankArmStored(options?.trailingComma), [[',', TSKindId.Comma] as const]);
+	options?: T.SetterParameters.Options
+): T.SetterParameters.Bound {
+	const _parameter = value;
+	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+		blankArmStored(options?.trailingComma),
+		[[',', TSKindId.Comma] as const]
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, '_formal_parameters_elements_set_accessor_signature', {
-			item: _item,
-			trailingComma: _trailing_comma
-		});
+		admitChildren(handle, 'setter_parameters', { parameter: _parameter, trailingComma: _trailing_comma });
 	const node = {
-		$type: TSKindId.FormalParametersElementsSetAccessorSignature as const,
-		_item,
+		$type: TSKindId.SetterParameters as const,
+		_parameter,
 		_trailing_comma,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		item: objectFormalParametersElementsSetAccessorSignature$item,
-		trailingComma: objectFormalParametersElementsSetAccessorSignature$trailingComma,
+		parameter: objectSetterParameters$parameter,
+		trailingComma: objectSetterParameters$trailingComma,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -21887,60 +21405,44 @@ function _buildFormalParametersElementsSetAccessorSignature(
 		[HANDLE]: handle,
 		[INPUT]: value,
 		[OPTIONS]: options,
-		[WITH]: buildFormalParametersElementsSetAccessorSignature$with,
+		[WITH]: buildSetterParameters$with,
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		item: objectFormalParametersElementsSetAccessorSignature$with$item,
-		trailingComma: objectFormalParametersElementsSetAccessorSignature$with$trailingComma,
+		parameter: objectSetterParameters$with$parameter,
+		trailingComma: objectSetterParameters$with$trailingComma,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FormalParametersElementsSetAccessorSignature.Bound;
+	return node as unknown as T.SetterParameters.Bound;
 }
 
-function buildFormalParametersElementsSetAccessorSignature$with(
-	node: Held,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
+function buildSetterParameters$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const value = node[INPUT] as Admit<T.SetterParameter>;
-	const options = node[OPTIONS] as T.FormalParametersElementsSetAccessorSignature.Options;
+	const options = node[OPTIONS] as T.SetterParameters.Options;
 	switch (setter) {
-		case 'item':
+		case 'parameter':
 			return applySetter(args, (value: Admit<T.SetterParameter>) =>
-				rebuilt(node, handle, () => _buildFormalParametersElementsSetAccessorSignature(value, options))
+				rebuilt(node, handle, () => _buildSetterParameters(value, options))
 			);
 		case 'trailingComma':
 			return applySetter(args, (spelling: TSKindId.Comma | null) =>
-				rebuilt(node, handle, () =>
-					_buildFormalParametersElementsSetAccessorSignature(value, { ...options, trailingComma: spelling })
-				)
+				rebuilt(node, handle, () => _buildSetterParameters(value, { ...options, trailingComma: spelling }))
 			);
 	}
-	throw new Error(`_formal_parameters_elements_set_accessor_signature has no $with.${setter}`);
+	throw new Error(`setter_parameters has no $with.${setter}`);
 }
-export function objectFormalParametersElementsSetAccessorSignature$item(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_item');
+export function objectSetterParameters$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_parameter');
 }
-export function objectFormalParametersElementsSetAccessorSignature$trailingComma(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
+export function objectSetterParameters$trailingComma(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._trailing_comma);
 }
-export function objectFormalParametersElementsSetAccessorSignature$with$item(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'item', args);
+export function objectSetterParameters$with$parameter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameter', args);
 }
-export function objectFormalParametersElementsSetAccessorSignature$with$trailingComma(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
+export function objectSetterParameters$with$trailingComma(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'trailingComma', args);
 }
 
@@ -22586,13 +22088,10 @@ export function objectMethodDefinitionGetter$with$body(this: WithMembers, ...arg
 
 export function buildMethodDefinitionSetter<
 	NameSlot extends T.MethodDefinitionSetter.Config['name'],
-	ParametersSlot extends T.MethodDefinitionSetter.Config['parameters'],
+	ParameterSlot extends T.MethodDefinitionSetter.Config['parameter'],
 	BodySlot extends T.MethodDefinitionSetter.Config['body']
 >(
-	config: RefusingConfig<
-		T.MethodDefinitionSetter.Config,
-		{ name: NameSlot; parameters: ParametersSlot; body: BodySlot }
-	>
+	config: RefusingConfig<T.MethodDefinitionSetter.Config, { name: NameSlot; parameter: ParameterSlot; body: BodySlot }>
 ): T.MethodDefinitionSetter.Bound;
 export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Config): T.MethodDefinitionSetter.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDefinitionSetter, [config]);
@@ -22602,11 +22101,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const _body = orDefault(config.body, () => buildStatementBlock());
 	const handle = currentHandle();
 	if (handle !== undefined)
@@ -22615,7 +22110,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters,
+			parameter: _parameter,
 			body: _body
 		});
 	const node = {
@@ -22624,7 +22119,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		_static,
 		_override,
 		_name,
-		_parameters,
+		_parameter,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
@@ -22632,7 +22127,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		static: objectMethodDefinitionSetter$static,
 		override: objectMethodDefinitionSetter$override,
 		name: objectMethodDefinitionSetter$name,
-		parameters: objectMethodDefinitionSetter$parameters,
+		parameter: objectMethodDefinitionSetter$parameter,
 		body: objectMethodDefinitionSetter$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -22651,7 +22146,7 @@ export function buildMethodDefinitionSetter(config: T.MethodDefinitionSetter.Con
 		static: objectMethodDefinitionSetter$with$static,
 		override: objectMethodDefinitionSetter$with$override,
 		name: objectMethodDefinitionSetter$with$name,
-		parameters: objectMethodDefinitionSetter$with$parameters,
+		parameter: objectMethodDefinitionSetter$with$parameter,
 		body: objectMethodDefinitionSetter$with$body,
 		[RECEIVER]: node
 	};
@@ -22681,30 +22176,24 @@ function buildMethodDefinitionSetter$with(node: Held, setter: string, args: read
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildMethodDefinitionSetter({ ...config, name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.MethodDefinitionSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildMethodDefinitionSetter({ ...config, parameters: value }))
+					applySetter(args, (value: Admit<NonNullable<T.MethodDefinitionSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildMethodDefinitionSetter({ ...config, parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.StatementBlock>) =>
@@ -22727,9 +22216,9 @@ export function objectMethodDefinitionSetter$override(this: Held & Readonly<Reco
 export function objectMethodDefinitionSetter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectMethodDefinitionSetter$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
-export function objectMethodDefinitionSetter$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectMethodDefinitionSetter$parameters$hops, false);
+const objectMethodDefinitionSetter$parameter$hops: readonly HoistHop[] = [objectHop('parameter', '_parameter', false)];
+export function objectMethodDefinitionSetter$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_parameter'), objectMethodDefinitionSetter$parameter$hops, false);
 }
 export function objectMethodDefinitionSetter$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -22749,8 +22238,8 @@ export function objectMethodDefinitionSetter$with$override(this: WithMembers, ..
 export function objectMethodDefinitionSetter$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectMethodDefinitionSetter$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
+export function objectMethodDefinitionSetter$with$parameter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameter', args);
 }
 export function objectMethodDefinitionSetter$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
@@ -23179,9 +22668,9 @@ export function objectMethodSignatureGetter$with$type(this: WithMembers, ...args
 
 export function buildMethodSignatureSetter<
 	NameSlot extends T.MethodSignatureSetter.Config['name'],
-	ParametersSlot extends T.MethodSignatureSetter.Config['parameters']
+	ParameterSlot extends T.MethodSignatureSetter.Config['parameter']
 >(
-	config: RefusingConfig<T.MethodSignatureSetter.Config, { name: NameSlot; parameters: ParametersSlot }>
+	config: RefusingConfig<T.MethodSignatureSetter.Config, { name: NameSlot; parameter: ParameterSlot }>
 ): T.MethodSignatureSetter.Bound;
 export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Config): T.MethodSignatureSetter.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodSignatureSetter, [config]);
@@ -23191,11 +22680,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 	const _static = strictBooleanStorage(config.static);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_signature_setter', {
@@ -23203,7 +22688,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 			static: _static,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const node = {
 		$type: TSKindId.MethodSignatureSetter as const,
@@ -23211,14 +22696,14 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 		_static,
 		_override,
 		_name,
-		_parameters,
+		_parameter,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		accessibilityModifier: objectMethodSignatureSetter$accessibilityModifier,
 		static: objectMethodSignatureSetter$static,
 		override: objectMethodSignatureSetter$override,
 		name: objectMethodSignatureSetter$name,
-		parameters: objectMethodSignatureSetter$parameters,
+		parameter: objectMethodSignatureSetter$parameter,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -23236,7 +22721,7 @@ export function buildMethodSignatureSetter(config: T.MethodSignatureSetter.Confi
 		static: objectMethodSignatureSetter$with$static,
 		override: objectMethodSignatureSetter$with$override,
 		name: objectMethodSignatureSetter$with$name,
-		parameters: objectMethodSignatureSetter$with$parameters,
+		parameter: objectMethodSignatureSetter$with$parameter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -23265,30 +22750,24 @@ function buildMethodSignatureSetter$with(node: Held, setter: string, args: reado
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildMethodSignatureSetter({ ...config, name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.MethodSignatureSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildMethodSignatureSetter({ ...config, parameters: value }))
+					applySetter(args, (value: Admit<NonNullable<T.MethodSignatureSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildMethodSignatureSetter({ ...config, parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`method_signature_setter has no $with.${setter}`);
@@ -23307,9 +22786,9 @@ export function objectMethodSignatureSetter$override(this: Held & Readonly<Recor
 export function objectMethodSignatureSetter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectMethodSignatureSetter$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
-export function objectMethodSignatureSetter$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectMethodSignatureSetter$parameters$hops, false);
+const objectMethodSignatureSetter$parameter$hops: readonly HoistHop[] = [objectHop('parameter', '_parameter', false)];
+export function objectMethodSignatureSetter$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_parameter'), objectMethodSignatureSetter$parameter$hops, false);
 }
 export function objectMethodSignatureSetter$with$accessibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'accessibilityModifier', args);
@@ -23323,8 +22802,8 @@ export function objectMethodSignatureSetter$with$override(this: WithMembers, ...
 export function objectMethodSignatureSetter$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectMethodSignatureSetter$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
+export function objectMethodSignatureSetter$with$parameter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameter', args);
 }
 
 export function buildAbstractMethodSignaturePlain<
@@ -23710,9 +23189,9 @@ export function objectAbstractMethodSignatureGetter$with$type(this: WithMembers,
 
 export function buildAbstractMethodSignatureSetter<
 	NameSlot extends T.AbstractMethodSignatureSetter.Config['name'],
-	ParametersSlot extends T.AbstractMethodSignatureSetter.Config['parameters']
+	ParameterSlot extends T.AbstractMethodSignatureSetter.Config['parameter']
 >(
-	config: RefusingConfig<T.AbstractMethodSignatureSetter.Config, { name: NameSlot; parameters: ParametersSlot }>
+	config: RefusingConfig<T.AbstractMethodSignatureSetter.Config, { name: NameSlot; parameter: ParameterSlot }>
 ): T.AbstractMethodSignatureSetter.Bound;
 export function buildAbstractMethodSignatureSetter(
 	config: T.AbstractMethodSignatureSetter.Config
@@ -23723,31 +23202,27 @@ export function buildAbstractMethodSignatureSetter(
 	>(config.accessibilityModifier);
 	const _override = strictBooleanStorage(config.override);
 	const _name = config.name;
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: never) => buildFormalParametersSetAccessorSignature(v),
-		TSKindId.FormalParametersSetAccessorSignature
-	);
+	const _parameter = wrapHoisted(config.parameter, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'abstract_method_signature_setter', {
 			accessibilityModifier: _accessibility_modifier,
 			override: _override,
 			name: _name,
-			parameters: _parameters
+			parameter: _parameter
 		});
 	const node = {
 		$type: TSKindId.AbstractMethodSignatureSetter as const,
 		_accessibility_modifier,
 		_override,
 		_name,
-		_parameters,
+		_parameter,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		accessibilityModifier: objectAbstractMethodSignatureSetter$accessibilityModifier,
 		override: objectAbstractMethodSignatureSetter$override,
 		name: objectAbstractMethodSignatureSetter$name,
-		parameters: objectAbstractMethodSignatureSetter$parameters,
+		parameter: objectAbstractMethodSignatureSetter$parameter,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -23764,7 +23239,7 @@ export function buildAbstractMethodSignatureSetter(
 		accessibilityModifier: objectAbstractMethodSignatureSetter$with$accessibilityModifier,
 		override: objectAbstractMethodSignatureSetter$with$override,
 		name: objectAbstractMethodSignatureSetter$with$name,
-		parameters: objectAbstractMethodSignatureSetter$with$parameters,
+		parameter: objectAbstractMethodSignatureSetter$with$parameter,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -23791,30 +23266,24 @@ function buildAbstractMethodSignatureSetter$with(node: Held, setter: string, arg
 				(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 					rebuilt(node, handle, () => buildAbstractMethodSignatureSetter({ ...config, name: value }))
 			);
-		case 'parameters':
+		case 'parameter':
 			return hoistedWith(
 				node,
-				'parameters',
-				'_parameters',
-				'elements',
+				'parameter',
+				'_parameter',
+				'parameter',
 				false,
 				undefined,
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value: Admit<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameters']>) =>
-						rebuilt(node, handle, () => buildAbstractMethodSignatureSetter({ ...config, parameters: value }))
+					applySetter(args, (value: Admit<NonNullable<T.AbstractMethodSignatureSetter.Config>['parameter']>) =>
+						rebuilt(node, handle, () => buildAbstractMethodSignatureSetter({ ...config, parameter: value }))
 					),
 				undefined,
 				(args: readonly never[]) =>
-					args.map((v) =>
-						wrapHoisted(
-							v,
-							(v: never) => buildFormalParametersSetAccessorSignature(v),
-							TSKindId.FormalParametersSetAccessorSignature
-						)
-					),
-				TSKindId.FormalParametersSetAccessorSignature
+					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(v), TSKindId.SetterParameters)),
+				TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`abstract_method_signature_setter has no $with.${setter}`);
@@ -23830,13 +23299,11 @@ export function objectAbstractMethodSignatureSetter$override(this: Held & Readon
 export function objectAbstractMethodSignatureSetter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectAbstractMethodSignatureSetter$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_elements', false)
+const objectAbstractMethodSignatureSetter$parameter$hops: readonly HoistHop[] = [
+	objectHop('parameter', '_parameter', false)
 ];
-export function objectAbstractMethodSignatureSetter$parameters(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectAbstractMethodSignatureSetter$parameters$hops, false);
+export function objectAbstractMethodSignatureSetter$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_parameter'), objectAbstractMethodSignatureSetter$parameter$hops, false);
 }
 export function objectAbstractMethodSignatureSetter$with$accessibilityModifier(
 	this: WithMembers,
@@ -23850,8 +23317,8 @@ export function objectAbstractMethodSignatureSetter$with$override(this: WithMemb
 export function objectAbstractMethodSignatureSetter$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectAbstractMethodSignatureSetter$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
+export function objectAbstractMethodSignatureSetter$with$parameter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameter', args);
 }
 
 export function buildPublicFieldDefinitionPlain<
@@ -25591,11 +25058,11 @@ export type FluentKindMap = {
 	type_parameters_elements: T.TypeParametersElements.Bound;
 	tuple_type_members: T.TupleTypeMembers.Bound;
 	import_clause_group: T.ImportClauseGroup.Bound;
-	using_declaration_arm: T.UsingDeclarationArm;
 	catch_clause_group: T.CatchClauseGroup.Bound;
 	_get_accessor_signature: T.GetAccessorSignature.Bound;
 	ambient_declaration_global: T.AmbientDeclarationGlobal.Bound;
 	ambient_declaration_module: T.AmbientDeclarationModule.Bound;
+	for_binding: T.ForBinding.Bound;
 	object_type_content: T.ObjectTypeContent.Bound;
 	comment_line: T.CommentLine.Bound;
 	comment_block: T.CommentBlock.Bound;
@@ -25614,6 +25081,7 @@ export type FluentKindMap = {
 	number_bigint_decimal: T.NumberBigintDecimal.Bound;
 	binary_expression_in: T.BinaryExpressionIn.Bound;
 	binary_expression_default: T.BinaryExpressionDefault.Bound;
+	default_case_label: T.DefaultCaseLabel;
 	empty_member: T.EmptyMember;
 	class_body_member_method: T.ClassBodyMemberMethod.Bound;
 	class_body_member_method_sig: T.ClassBodyMemberMethodSig.Bound;
@@ -25650,16 +25118,13 @@ export type FluentKindMap = {
 	variable_declarator_definite: T.VariableDeclaratorDefinite.Bound;
 	meta_property_new_target: T.MetaPropertyNewTarget;
 	meta_property_import_meta: T.MetaPropertyImportMeta;
-	for_header_lhs: T.ForHeaderLhs.Bound;
-	for_header_var_kind: T.ForHeaderVarKind.Bound;
-	for_header_let_const_kind: T.ForHeaderLetConstKind.Bound;
-	for_header_using_kind: T.ForHeaderUsingKind.Bound;
+	for_declaration_var_kind: T.ForDeclarationVarKind.Bound;
+	for_declaration_let_const_kind: T.ForDeclarationLetConstKind.Bound;
+	for_declaration_using_kind: T.ForDeclarationUsingKind.Bound;
 	for_initializer_let_const_kind: T.ForInitializerLetConstKind.Bound;
 	for_initializer_var_kind: T.ForInitializerVarKind.Bound;
 	for_initializer_using_kind: T.ForInitializerUsingKind.Bound;
-	_formal_parameters_get_accessor_signature: T.FormalParametersGetAccessorSignature;
-	_formal_parameters_set_accessor_signature: T.FormalParametersSetAccessorSignature.Bound;
-	_formal_parameters_elements_set_accessor_signature: T.FormalParametersElementsSetAccessorSignature.Bound;
+	setter_parameters: T.SetterParameters.Bound;
 	setter_parameter: T.SetterParameter.Bound;
 	method_definition_plain: T.MethodDefinitionPlain.Bound;
 	method_definition_getter: T.MethodDefinitionGetter.Bound;
@@ -25870,11 +25335,11 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
-	using_declaration_arm: buildUsingDeclarationArm,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	ambient_declaration_module: buildAmbientDeclarationModule,
+	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
 	comment_block: buildCommentBlock,
@@ -25893,6 +25358,7 @@ export const _factoryMap = {
 	number_bigint_decimal: buildNumberBigintDecimal,
 	binary_expression_in: buildBinaryExpressionIn,
 	binary_expression_default: buildBinaryExpressionDefault,
+	default_case_label: buildDefaultCaseLabel,
 	empty_member: buildEmptyMember,
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
@@ -25929,16 +25395,13 @@ export const _factoryMap = {
 	variable_declarator_definite: buildVariableDeclaratorDefinite,
 	meta_property_new_target: buildMetaPropertyNewTarget,
 	meta_property_import_meta: buildMetaPropertyImportMeta,
-	for_header_lhs: buildForHeaderLhs,
-	for_header_var_kind: buildForHeaderVarKind,
-	for_header_let_const_kind: buildForHeaderLetConstKind,
-	for_header_using_kind: buildForHeaderUsingKind,
+	for_declaration_var_kind: buildForDeclarationVarKind,
+	for_declaration_let_const_kind: buildForDeclarationLetConstKind,
+	for_declaration_using_kind: buildForDeclarationUsingKind,
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	_formal_parameters_get_accessor_signature: buildFormalParametersGetAccessorSignature,
-	_formal_parameters_set_accessor_signature: buildFormalParametersSetAccessorSignature,
-	_formal_parameters_elements_set_accessor_signature: buildFormalParametersElementsSetAccessorSignature,
+	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
 	method_definition_getter: buildMethodDefinitionGetter,

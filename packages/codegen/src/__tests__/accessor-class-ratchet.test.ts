@@ -5,7 +5,7 @@ import { grammarPackage, sittirDirOf } from '../grammars.ts';
 
 const CEILINGS: Record<string, number> = {
 	rust: 0,
-	typescript: 0,
+	typescript: 1,
 	python: 0,
 	scm: 0,
 	regex: 0

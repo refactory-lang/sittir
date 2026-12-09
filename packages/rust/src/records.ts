@@ -32,6 +32,7 @@ export const records = {
 		separator: { word: 3, width: 1, forms: 1, built: 3 },
 		operator: { word: 4, width: 1, forms: 2, built: 4 }
 	},
+	TokenRepetitionPatternTextNode: { words: 2, builtWords: 2 },
 	TokenRepetitionNode: {
 		words: 5,
 		builtWords: 5,
@@ -461,8 +462,8 @@ export const records = {
 		words: 6,
 		builtWords: 6,
 		label: { word: 2, width: 1, forms: 1, built: 2 },
-		left: { word: 3, width: 1, forms: 3, built: 3 },
-		right: { word: 4, width: 1, forms: 3, built: 4 },
+		target: { word: 3, width: 1, forms: 3, built: 3 },
+		iterable: { word: 4, width: 1, forms: 3, built: 4 },
 		body: { word: 5, width: 1, forms: 1, built: 5 }
 	},
 	ConstBlockNode: { words: 3, builtWords: 3, body: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -521,7 +522,7 @@ export const records = {
 		words: 4,
 		builtWords: 4,
 		type_: { word: 2, width: 1, forms: 1, built: 2 },
-		fields: { word: 3, width: 1, forms: 1, built: 3 }
+		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	StructPatternNode: {
 		words: 4,
@@ -529,8 +530,8 @@ export const records = {
 		type_: { word: 2, width: 1, forms: 1, built: 2 },
 		fields: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	MutPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
-	RefPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
+	MutPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 1, built: 2 } },
+	RefPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 1, built: 2 } },
 	CapturedPatternNode: {
 		words: 4,
 		builtWords: 4,
@@ -550,6 +551,7 @@ export const records = {
 		string_open: { word: 2, width: 1, forms: 1, built: 2 },
 		elements: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
 	},
+	StringOpenNode: { words: 2, builtWords: 2 },
 	RawStringLiteralNode: {
 		words: 5,
 		builtWords: 5,
@@ -602,8 +604,6 @@ export const records = {
 	PatternsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	StructPatternElementsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	UseWildcardGroupNode: { words: 3, builtWords: 3, path: { word: 2, width: 1, forms: 3, built: 2 } },
-	TokenRepetitionPatternTextNode: { words: 2, builtWords: 2 },
-	StringOpenNode: { words: 2, builtWords: 2 },
 	AttributedElementNode: {
 		words: 4,
 		builtWords: 4,

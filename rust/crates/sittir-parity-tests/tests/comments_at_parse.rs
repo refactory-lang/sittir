@@ -5,10 +5,10 @@
 //! with a line-break member in each gap the side holds whose whitespace
 //! holds a line break in the source, and in no other. A
 //! unit has no inside: what the tree's placement assigns inside one, the
-//! parse keeps nowhere. A node its holder keeps as a fixed token or a flag has
-//! no side: what the tree's placement seats on one of the named fixed tokens,
-//! the parse seats on a neighbour, as a built node has it, and the tree's
-//! placement gives a flag's keyword no side. The parse sets apart the list items the tree's lookup does: an item
+//! parse keeps nowhere. A node its holder keeps as a fixed token or a presence
+//! slot's keyword has no side: what the tree's placement seats on one of the
+//! named fixed tokens, the parse seats on a neighbour, as a built node has it,
+//! and the tree's placement gives a presence slot's keyword no side. The parse sets apart the list items the tree's lookup does: an item
 //! with a record in its record's header, any other with a blank-line member
 //! first on the leading side it places. Looking up every side of every node
 //! of the records' tree takes its placement no step.
@@ -56,7 +56,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
         let routed = grammar.slot_routes(&mut theirs, &at);
         for kid in theirs.kids(row).iter() {
             under.push(kid.index);
-            if !routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_flag(kid.index)) {
+            if !routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_presence(kid.index)) {
                 continue;
             }
             for side in [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner] {
@@ -80,14 +80,14 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
             let at = theirs.kid(holder);
             grammar.slot_routes(&mut theirs, &at)
         });
-        let fixed_token_or_flag = routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_flag(row));
-        let flag = routed.as_ref().is_some_and(|routed| routed.is_flag(row));
+        let fixed_token_or_presence = routed.as_ref().is_some_and(|routed| routed.keeps_as_fixed_token_or_presence(row));
+        let presence = routed.as_ref().is_some_and(|routed| routed.is_presence(row));
         for side in [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner] {
             let inside_a_unit = side == TriviaSide::Inner && grammar.surface_kinds().units.contains(&theirs.kid(row).grammar);
             let kept: Vec<Bytes> = placement
                 .tables()
                 .flat_map(|table| table.side(row, side).iter())
-                .filter(|_| !inside_a_unit && !fixed_token_or_flag)
+                .filter(|_| !inside_a_unit && !fixed_token_or_presence)
                 .map(|entry| entry.index())
                 .map(|at| theirs.kid(at))
                 .map(|kid| (kid.start, kid.end))
@@ -107,9 +107,9 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
                 })
                 .collect();
             assigned += kept.len();
-            if flag && placement.tables().any(|table| !table.side(row, side).is_empty()) {
+            if presence && placement.tables().any(|table| !table.side(row, side).is_empty()) {
                 let kid = theirs.kid(row);
-                apart.push(format!("{}..{} {} {side:?}: the tree's placement gives a flag's keyword a side", kid.start, kid.end, G::kind_name(kid.grammar)));
+                apart.push(format!("{}..{} {} {side:?}: the tree's placement gives a presence slot's keyword a side", kid.start, kid.end, G::kind_name(kid.grammar)));
             }
             drop(records.side_entries(run, side, false));
             seated_beside.extend(placed.iter().flatten().filter(|bytes| beside_fixed.contains(bytes)).copied());
@@ -129,7 +129,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
                 SideEntry::Layout(TriviaEntry::Value(SlotValue::Node(member))) => Some(member_letter(member)),
                 SideEntry::Layout(_) | SideEntry::Written(_) => None,
             }));
-            if !fixed_token_or_flag && !inside_a_unit && in_place.len() == placed.len() && placed.iter().all(Option::is_some) && written != looked_up {
+            if !fixed_token_or_presence && !inside_a_unit && in_place.len() == placed.len() && placed.iter().all(Option::is_some) && written != looked_up {
                 let kid = theirs.kid(row);
                 apart.push(format!("{}..{} {} {side:?}: parse wrote {written:?}, the tree seats {looked_up:?}", kid.start, kid.end, G::kind_name(kid.grammar)));
             }

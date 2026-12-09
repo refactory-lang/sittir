@@ -1,7 +1,6 @@
 import type { Seat } from '@sittir/types';
 import type { ImplementsClause as typescriptImplementsClause } from '../../packages/typescript/src/types.ts';
 import type { Parameters as scmParameters } from '../../packages/scm/src/types.ts';
-import type { AssertStatement as pythonAssertStatement } from '../../packages/python/src/types.ts';
 import type { ComprehensionClauses as pythonComprehensionClauses } from '../../packages/python/src/types.ts';
 import type { ExceptClauseExceptionList as pythonExceptClauseExceptionList } from '../../packages/python/src/types.ts';
 import type { TraitBounds as rustTraitBounds } from '../../packages/rust/src/types.ts';
@@ -25,16 +24,6 @@ scmParametersBuild();
 scmParametersBuild([]);
 scmParametersBuild([[]]);
 scmParametersBuild([], 'a');
-
-declare const pythonAssertStatementBuild: Seat<pythonAssertStatement.LooseArgs, unknown>;
-pythonAssertStatementBuild('a', 'b');
-pythonAssertStatementBuild(['a', 'b']);
-// @ts-expect-error a list holds at least one item
-pythonAssertStatementBuild();
-// @ts-expect-error a lone empty array is the item list
-pythonAssertStatementBuild([]);
-pythonAssertStatementBuild([[]]);
-pythonAssertStatementBuild([], 'a');
 
 declare const pythonComprehensionClausesBuild: Seat<pythonComprehensionClauses.LooseArgs, unknown>;
 pythonComprehensionClausesBuild('a', 'b');

@@ -11,34 +11,21 @@ export interface PortableIds {
 	clause:
 		| TSKindId.AliasedImport
 		| TSKindId.CaseClause
-		| TSKindId.ElifClause
-		| TSKindId.ElseClause
 		| TSKindId.ExceptClause
-		| TSKindId.FinallyClause
 		| TSKindId.ForInClause
 		| TSKindId.IfClause
-		| TSKindId.ImportPrefix
 		| TSKindId.RelativeImport
-		| TSKindId.WildcardImport
-		| TSKindId.WithClauseBare
-		| TSKindId.WithClauseParen
-		| TSKindId.WithItem;
+		| TSKindId.WildcardImport;
 	'clause.case': TSKindId.CaseClause;
 	'clause.case.match': TSKindId.CaseClause;
 	'clause.catch': TSKindId.ExceptClause;
 	'clause.comprehension': TSKindId.ForInClause | TSKindId.IfClause;
 	'clause.comprehension.for': TSKindId.ForInClause;
 	'clause.comprehension.if': TSKindId.IfClause;
-	'clause.else': TSKindId.ElseClause;
-	'clause.else_if': TSKindId.ElifClause;
-	'clause.finally': TSKindId.FinallyClause;
-	'clause.import': TSKindId.AliasedImport | TSKindId.ImportPrefix | TSKindId.RelativeImport | TSKindId.WildcardImport;
+	'clause.import': TSKindId.AliasedImport | TSKindId.RelativeImport | TSKindId.WildcardImport;
 	'clause.import.alias': TSKindId.AliasedImport;
-	'clause.import.relative': TSKindId.ImportPrefix | TSKindId.RelativeImport;
-	'clause.import.relative.prefix': TSKindId.ImportPrefix;
+	'clause.import.relative': TSKindId.RelativeImport;
 	'clause.import.wildcard': TSKindId.WildcardImport;
-	'clause.resource': TSKindId.WithClauseBare | TSKindId.WithClauseParen | TSKindId.WithItem;
-	'clause.resource.item': TSKindId.WithItem;
 	comment: TSKindId.Comment;
 	'comment.line': TSKindId.Comment;
 	declaration:
@@ -129,7 +116,8 @@ export interface PortableIds {
 		| TSKindId.DictionarySplat
 		| TSKindId.ListSplat
 		| TSKindId.Pair
-		| TSKindId.ParenthesizedListSplat;
+		| TSKindId.ParenthesizedListSplat
+		| TSKindId.WithItem;
 	'element.comparator': TSKindId.ComparisonOperatorComparator;
 	'element.comparator.comparison': TSKindId.ComparisonOperatorComparator;
 	'element.comparator.comparison.equal': TSKindId.ComparisonOperatorComparator;
@@ -146,6 +134,7 @@ export interface PortableIds {
 	'element.comparator.membership.in': TSKindId.ComparisonOperatorComparator;
 	'element.comparator.membership.not_in': TSKindId.ComparisonOperatorComparator;
 	'element.pair': TSKindId.Pair;
+	'element.resource': TSKindId.WithItem;
 	'element.spread': TSKindId.DictionarySplat | TSKindId.ListSplat | TSKindId.ParenthesizedListSplat;
 	'element.spread.map': TSKindId.DictionarySplat;
 	'element.spread.parenthesized': TSKindId.ParenthesizedListSplat;
@@ -546,6 +535,9 @@ export interface PortableIds {
 	'pattern.complex': TSKindId.ComplexPattern;
 	'pattern.complex.add': TSKindId.ComplexPattern;
 	'pattern.complex.subtract': TSKindId.ComplexPattern;
+	'pattern.expression': TSKindId.ClassPattern;
+	'pattern.expression.call': TSKindId.ClassPattern;
+	'pattern.expression.call.construct': TSKindId.ClassPattern;
 	'pattern.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'pattern.list': TSKindId.CaseListPattern | TSKindId.ListPattern;
 	'pattern.literal':
@@ -588,7 +580,7 @@ export interface PortableIds {
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList;
 	'pattern.rest.map': TSKindId.DictionarySplatPattern | TSKindId.SplatPatternDictionary;
-	'pattern.struct': TSKindId.ClassPattern | TSKindId.KeywordPattern;
+	'pattern.struct': TSKindId.KeywordPattern;
 	'pattern.struct.field': TSKindId.KeywordPattern;
 	'pattern.subscript': TSKindId.Subscript;
 	'pattern.tuple': TSKindId.CasePatternList | TSKindId.CaseTuplePattern | TSKindId.PatternList | TSKindId.TuplePattern;
@@ -622,6 +614,7 @@ export interface PortableIds {
 		| TSKindId.DictionaryComprehension
 		| TSKindId.DictionarySplatPattern
 		| TSKindId.DottedName
+		| TSKindId.ElifClause
 		| TSKindId.Ellipsis
 		| TSKindId.EscapeInterpolation
 		| TSKindId.EscapeSequenceHex
@@ -813,7 +806,7 @@ export interface PortableIds {
 		| TSKindId.UnaryOperator
 		| TSKindId.Yield;
 	'statement.global': TSKindId.GlobalStatement;
-	'statement.if': TSKindId.IfStatement;
+	'statement.if': TSKindId.ElifClause | TSKindId.IfStatement;
 	'statement.import': TSKindId.FutureImportStatement | TSKindId.ImportFromStatement | TSKindId.ImportStatement;
 	'statement.import.from': TSKindId.ImportFromStatement;
 	'statement.import.future': TSKindId.FutureImportStatement;
@@ -828,152 +821,14 @@ export interface PortableIds {
 	'statement.throw': TSKindId.RaiseStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
-		| TSKindId.Attribute
-		| TSKindId.AugmentedAssignment
-		| TSKindId.Await
-		| TSKindId.BinaryOperator
-		| TSKindId.BooleanOperator
-		| TSKindId.Call
-		| TSKindId.ComparisonOperator
-		| TSKindId.ConcatenatedString
-		| TSKindId.ConditionalExpression
 		| TSKindId.ConstrainedType
-		| TSKindId.Dictionary
-		| TSKindId.DictionaryComprehension
-		| TSKindId.DictionarySplatPattern
 		| TSKindId.DottedName
-		| TSKindId.Ellipsis
-		| TSKindId.EscapeInterpolation
-		| TSKindId.EscapeSequenceHex
-		| TSKindId.EscapeSequenceLineBreak
-		| TSKindId.EscapeSequenceNamed
-		| TSKindId.EscapeSequenceOctal
-		| TSKindId.EscapeSequenceSimple
-		| TSKindId.EscapeSequenceUnicodeFixed
-		| TSKindId.EscapeSequenceUnicodeWide
-		| TSKindId.ExpressionList
-		| TSKindId.ExpressionStatementTuple
-		| TSKindId.False
-		| TSKindId.FloatLeadingPoint
-		| TSKindId.FloatPoint
-		| TSKindId.FloatScientific
-		| TSKindId.FormatExpression
-		| TSKindId.FormatSpecifier
-		| TSKindId.GeneratorExpression
 		| TSKindId.GenericType
 		| TSKindId.Identifier
-		| TSKindId.IntegerBinaryLong
-		| TSKindId.IntegerBinaryPlain
-		| TSKindId.IntegerDecimalImaginary
-		| TSKindId.IntegerDecimalLong
-		| TSKindId.IntegerDecimalPlain
-		| TSKindId.IntegerHexLong
-		| TSKindId.IntegerHexPlain
-		| TSKindId.IntegerLegacyOctalLong
-		| TSKindId.IntegerLegacyOctalPlain
-		| TSKindId.IntegerOctalLong
-		| TSKindId.IntegerOctalPlain
-		| TSKindId.Interpolation
-		| TSKindId.Lambda
-		| TSKindId.LambdaWithinForInClause
-		| TSKindId.List
-		| TSKindId.ListComprehension
-		| TSKindId.ListSplatPattern
 		| TSKindId.MemberType
-		| TSKindId.NamedExpression
-		| TSKindId.None
-		| TSKindId.NotOperator
-		| TSKindId.ParenthesizedExpression
-		| TSKindId.Set
-		| TSKindId.SetComprehension
-		| TSKindId.SimplePatternNegative
-		| TSKindId.Slice
-		| TSKindId.SplatPatternDictionary
-		| TSKindId.SplatPatternList
 		| TSKindId.SplatType
-		| TSKindId.String
-		| TSKindId.StringFragment
-		| TSKindId.Subjects
-		| TSKindId.Subscript
-		| TSKindId.Subscripts
-		| TSKindId.True
-		| TSKindId.Tuple
-		| TSKindId.TypeConversion
-		| TSKindId.UnaryOperator
-		| TSKindId.UnionType
-		| TSKindId.Yield;
+		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
-	'type.expression':
-		| TSKindId.Attribute
-		| TSKindId.AugmentedAssignment
-		| TSKindId.Await
-		| TSKindId.BinaryOperator
-		| TSKindId.BooleanOperator
-		| TSKindId.Call
-		| TSKindId.ComparisonOperator
-		| TSKindId.ConcatenatedString
-		| TSKindId.ConditionalExpression
-		| TSKindId.Dictionary
-		| TSKindId.DictionaryComprehension
-		| TSKindId.DictionarySplatPattern
-		| TSKindId.DottedName
-		| TSKindId.Ellipsis
-		| TSKindId.EscapeInterpolation
-		| TSKindId.EscapeSequenceHex
-		| TSKindId.EscapeSequenceLineBreak
-		| TSKindId.EscapeSequenceNamed
-		| TSKindId.EscapeSequenceOctal
-		| TSKindId.EscapeSequenceSimple
-		| TSKindId.EscapeSequenceUnicodeFixed
-		| TSKindId.EscapeSequenceUnicodeWide
-		| TSKindId.ExpressionList
-		| TSKindId.ExpressionStatementTuple
-		| TSKindId.False
-		| TSKindId.FloatLeadingPoint
-		| TSKindId.FloatPoint
-		| TSKindId.FloatScientific
-		| TSKindId.FormatExpression
-		| TSKindId.FormatSpecifier
-		| TSKindId.GeneratorExpression
-		| TSKindId.Identifier
-		| TSKindId.IntegerBinaryLong
-		| TSKindId.IntegerBinaryPlain
-		| TSKindId.IntegerDecimalImaginary
-		| TSKindId.IntegerDecimalLong
-		| TSKindId.IntegerDecimalPlain
-		| TSKindId.IntegerHexLong
-		| TSKindId.IntegerHexPlain
-		| TSKindId.IntegerLegacyOctalLong
-		| TSKindId.IntegerLegacyOctalPlain
-		| TSKindId.IntegerOctalLong
-		| TSKindId.IntegerOctalPlain
-		| TSKindId.Interpolation
-		| TSKindId.Lambda
-		| TSKindId.LambdaWithinForInClause
-		| TSKindId.List
-		| TSKindId.ListComprehension
-		| TSKindId.ListSplatPattern
-		| TSKindId.MemberType
-		| TSKindId.NamedExpression
-		| TSKindId.None
-		| TSKindId.NotOperator
-		| TSKindId.ParenthesizedExpression
-		| TSKindId.Set
-		| TSKindId.SetComprehension
-		| TSKindId.SimplePatternNegative
-		| TSKindId.Slice
-		| TSKindId.SplatPatternDictionary
-		| TSKindId.SplatPatternList
-		| TSKindId.String
-		| TSKindId.StringFragment
-		| TSKindId.Subjects
-		| TSKindId.Subscript
-		| TSKindId.Subscripts
-		| TSKindId.True
-		| TSKindId.Tuple
-		| TSKindId.TypeConversion
-		| TSKindId.UnaryOperator
-		| TSKindId.Yield;
 	'type.generic': TSKindId.GenericType;
 	'type.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'type.nullable': TSKindId.GenericType;
@@ -991,16 +846,10 @@ export interface PortableTexts {
 	'clause.comprehension': never;
 	'clause.comprehension.for': never;
 	'clause.comprehension.if': never;
-	'clause.else': never;
-	'clause.else_if': never;
-	'clause.finally': never;
 	'clause.import': '*';
 	'clause.import.alias': never;
 	'clause.import.relative': never;
-	'clause.import.relative.prefix': never;
 	'clause.import.wildcard': '*';
-	'clause.resource': never;
-	'clause.resource.item': never;
 	comment: never;
 	'comment.line': never;
 	declaration: never;
@@ -1046,6 +895,7 @@ export interface PortableTexts {
 	'element.comparator.membership.in': never;
 	'element.comparator.membership.not_in': never;
 	'element.pair': never;
+	'element.resource': never;
 	'element.spread': never;
 	'element.spread.map': never;
 	'element.spread.parenthesized': never;
@@ -1181,6 +1031,9 @@ export interface PortableTexts {
 	'pattern.complex': never;
 	'pattern.complex.add': never;
 	'pattern.complex.subtract': never;
+	'pattern.expression': never;
+	'pattern.expression.call': never;
+	'pattern.expression.call.construct': never;
 	'pattern.identifier': never;
 	'pattern.list': never;
 	'pattern.literal': never;
@@ -1222,7 +1075,6 @@ export interface PortableTexts {
 	'statement.try': never;
 	type: never;
 	'type.constrained': never;
-	'type.expression': never;
 	'type.generic': never;
 	'type.identifier': never;
 	'type.nullable': never;
@@ -1238,11 +1090,7 @@ export interface PortableKindsAt {
 		readonly case: PortableKindsAt['clause.case'];
 		readonly catch: PortableKindsAt['clause.catch'];
 		readonly comprehension: PortableKindsAt['clause.comprehension'];
-		readonly else: PortableKindsAt['clause.else'];
-		readonly else_if: PortableKindsAt['clause.else_if'];
-		readonly finally: PortableKindsAt['clause.finally'];
 		readonly import: PortableKindsAt['clause.import'];
-		readonly resource: PortableKindsAt['clause.resource'];
 	};
 	'clause.case': { readonly $path: 'clause.case'; readonly match: PortableKindsAt['clause.case.match'] };
 	'clause.case.match': { readonly $path: 'clause.case.match' };
@@ -1254,9 +1102,6 @@ export interface PortableKindsAt {
 	};
 	'clause.comprehension.for': { readonly $path: 'clause.comprehension.for' };
 	'clause.comprehension.if': { readonly $path: 'clause.comprehension.if' };
-	'clause.else': { readonly $path: 'clause.else' };
-	'clause.else_if': { readonly $path: 'clause.else_if' };
-	'clause.finally': { readonly $path: 'clause.finally' };
 	'clause.import': {
 		readonly $path: 'clause.import';
 		readonly alias: PortableKindsAt['clause.import.alias'];
@@ -1264,14 +1109,8 @@ export interface PortableKindsAt {
 		readonly wildcard: PortableKindsAt['clause.import.wildcard'];
 	};
 	'clause.import.alias': { readonly $path: 'clause.import.alias' };
-	'clause.import.relative': {
-		readonly $path: 'clause.import.relative';
-		readonly prefix: PortableKindsAt['clause.import.relative.prefix'];
-	};
-	'clause.import.relative.prefix': { readonly $path: 'clause.import.relative.prefix' };
+	'clause.import.relative': { readonly $path: 'clause.import.relative' };
 	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
-	'clause.resource': { readonly $path: 'clause.resource'; readonly item: PortableKindsAt['clause.resource.item'] };
-	'clause.resource.item': { readonly $path: 'clause.resource.item' };
 	comment: { readonly $path: 'comment'; readonly line: PortableKindsAt['comment.line'] };
 	'comment.line': { readonly $path: 'comment.line' };
 	declaration: {
@@ -1343,6 +1182,7 @@ export interface PortableKindsAt {
 		readonly $path: 'element';
 		readonly comparator: PortableKindsAt['element.comparator'];
 		readonly pair: PortableKindsAt['element.pair'];
+		readonly resource: PortableKindsAt['element.resource'];
 		readonly spread: PortableKindsAt['element.spread'];
 	};
 	'element.comparator': {
@@ -1387,6 +1227,7 @@ export interface PortableKindsAt {
 	'element.comparator.membership.in': { readonly $path: 'element.comparator.membership.in' };
 	'element.comparator.membership.not_in': { readonly $path: 'element.comparator.membership.not_in' };
 	'element.pair': { readonly $path: 'element.pair' };
+	'element.resource': { readonly $path: 'element.resource' };
 	'element.spread': {
 		readonly $path: 'element.spread';
 		readonly map: PortableKindsAt['element.spread.map'];
@@ -1716,6 +1557,7 @@ export interface PortableKindsAt {
 		readonly $path: 'pattern';
 		readonly as: PortableKindsAt['pattern.as'];
 		readonly complex: PortableKindsAt['pattern.complex'];
+		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
@@ -1736,6 +1578,15 @@ export interface PortableKindsAt {
 	};
 	'pattern.complex.add': { readonly $path: 'pattern.complex.add' };
 	'pattern.complex.subtract': { readonly $path: 'pattern.complex.subtract' };
+	'pattern.expression': {
+		readonly $namespace: 'pattern.expression';
+		readonly call: PortableKindsAt['pattern.expression.call'];
+	};
+	'pattern.expression.call': {
+		readonly $namespace: 'pattern.expression.call';
+		readonly construct: PortableKindsAt['pattern.expression.call.construct'];
+	};
+	'pattern.expression.call.construct': { readonly $path: 'pattern.expression.call.construct' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
@@ -1808,7 +1659,6 @@ export interface PortableKindsAt {
 	type: {
 		readonly $path: 'type';
 		readonly constrained: PortableKindsAt['type.constrained'];
-		readonly expression: PortableKindsAt['type.expression'];
 		readonly generic: PortableKindsAt['type.generic'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly nullable: PortableKindsAt['type.nullable'];
@@ -1816,7 +1666,6 @@ export interface PortableKindsAt {
 		readonly union: PortableKindsAt['type.union'];
 	};
 	'type.constrained': { readonly $path: 'type.constrained' };
-	'type.expression': { readonly $namespace: 'type.expression' };
 	'type.generic': { readonly $path: 'type.generic' };
 	'type.identifier': { readonly $namespace: 'type.identifier' };
 	'type.nullable': { readonly $path: 'type.nullable' };
@@ -1838,11 +1687,7 @@ export interface PortableIsAt {
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
 		readonly comprehension: PortableIsAt['clause.comprehension'];
-		readonly else: PortableIsAt['clause.else'];
-		readonly else_if: PortableIsAt['clause.else_if'];
-		readonly finally: PortableIsAt['clause.finally'];
 		readonly import: PortableIsAt['clause.import'];
-		readonly resource: PortableIsAt['clause.resource'];
 	};
 	'clause.case': PortableGuard<PortableIds['clause.case'], PythonNode, TSKindId, PortableTexts['clause.case']> & {
 		readonly match: PortableIsAt['clause.case.match'];
@@ -1872,19 +1717,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['clause.comprehension.if']
 	> & {};
-	'clause.else': PortableGuard<PortableIds['clause.else'], PythonNode, TSKindId, PortableTexts['clause.else']> & {};
-	'clause.else_if': PortableGuard<
-		PortableIds['clause.else_if'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.else_if']
-	> & {};
-	'clause.finally': PortableGuard<
-		PortableIds['clause.finally'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.finally']
-	> & {};
 	'clause.import': PortableGuard<PortableIds['clause.import'], PythonNode, TSKindId, PortableTexts['clause.import']> & {
 		readonly alias: PortableIsAt['clause.import.alias'];
 		readonly relative: PortableIsAt['clause.import.relative'];
@@ -1901,30 +1733,12 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['clause.import.relative']
-	> & { readonly prefix: PortableIsAt['clause.import.relative.prefix'] };
-	'clause.import.relative.prefix': PortableGuard<
-		PortableIds['clause.import.relative.prefix'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.import.relative.prefix']
 	> & {};
 	'clause.import.wildcard': PortableGuard<
 		PortableIds['clause.import.wildcard'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['clause.import.wildcard']
-	> & {};
-	'clause.resource': PortableGuard<
-		PortableIds['clause.resource'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.resource']
-	> & { readonly item: PortableIsAt['clause.resource.item'] };
-	'clause.resource.item': PortableGuard<
-		PortableIds['clause.resource.item'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.resource.item']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], PythonNode, TSKindId, PortableTexts['comment']> & {
 		readonly line: PortableIsAt['comment.line'];
@@ -2114,6 +1928,7 @@ export interface PortableIsAt {
 	element: PortableGuard<PortableIds['element'], PythonNode, TSKindId, PortableTexts['element']> & {
 		readonly comparator: PortableIsAt['element.comparator'];
 		readonly pair: PortableIsAt['element.pair'];
+		readonly resource: PortableIsAt['element.resource'];
 		readonly spread: PortableIsAt['element.spread'];
 	};
 	'element.comparator': PortableGuard<
@@ -2224,6 +2039,12 @@ export interface PortableIsAt {
 		PortableTexts['element.comparator.membership.not_in']
 	> & {};
 	'element.pair': PortableGuard<PortableIds['element.pair'], PythonNode, TSKindId, PortableTexts['element.pair']> & {};
+	'element.resource': PortableGuard<
+		PortableIds['element.resource'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['element.resource']
+	> & {};
 	'element.spread': PortableGuard<
 		PortableIds['element.spread'],
 		PythonNode,
@@ -3121,6 +2942,7 @@ export interface PortableIsAt {
 	pattern: PortableGuard<PortableIds['pattern'], PythonNode, TSKindId, PortableTexts['pattern']> & {
 		readonly as: PortableIsAt['pattern.as'];
 		readonly complex: PortableIsAt['pattern.complex'];
+		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
@@ -3154,6 +2976,24 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.complex.subtract']
+	> & {};
+	'pattern.expression': PortableGuard<
+		PortableIds['pattern.expression'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression']
+	> & { readonly call: PortableIsAt['pattern.expression.call'] };
+	'pattern.expression.call': PortableGuard<
+		PortableIds['pattern.expression.call'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.call']
+	> & { readonly construct: PortableIsAt['pattern.expression.call.construct'] };
+	'pattern.expression.call.construct': PortableGuard<
+		PortableIds['pattern.expression.call.construct'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.call.construct']
 	> & {};
 	'pattern.identifier': PortableGuard<
 		PortableIds['pattern.identifier'],
@@ -3387,7 +3227,6 @@ export interface PortableIsAt {
 	> & {};
 	type: PortableGuard<PortableIds['type'], PythonNode, TSKindId, PortableTexts['type']> & {
 		readonly constrained: PortableIsAt['type.constrained'];
-		readonly expression: PortableIsAt['type.expression'];
 		readonly generic: PortableIsAt['type.generic'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly nullable: PortableIsAt['type.nullable'];
@@ -3399,12 +3238,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['type.constrained']
-	> & {};
-	'type.expression': PortableGuard<
-		PortableIds['type.expression'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['type.expression']
 	> & {};
 	'type.generic': PortableGuard<PortableIds['type.generic'], PythonNode, TSKindId, PortableTexts['type.generic']> & {};
 	'type.identifier': PortableGuard<
@@ -3461,18 +3294,11 @@ const table: PortableTable = {
 			ids: [
 				TSKindId.AliasedImport,
 				TSKindId.CaseClause,
-				TSKindId.ElifClause,
-				TSKindId.ElseClause,
 				TSKindId.ExceptClause,
-				TSKindId.FinallyClause,
 				TSKindId.ForInClause,
 				TSKindId.IfClause,
-				TSKindId.ImportPrefix,
 				TSKindId.RelativeImport,
-				TSKindId.WildcardImport,
-				TSKindId.WithClauseBare,
-				TSKindId.WithClauseParen,
-				TSKindId.WithItem
+				TSKindId.WildcardImport
 			],
 			exact: true
 		},
@@ -3482,19 +3308,10 @@ const table: PortableTable = {
 		'clause.comprehension': { ids: [TSKindId.ForInClause, TSKindId.IfClause], exact: true },
 		'clause.comprehension.for': { ids: [TSKindId.ForInClause], exact: true },
 		'clause.comprehension.if': { ids: [TSKindId.IfClause], exact: true },
-		'clause.else': { ids: [TSKindId.ElseClause], exact: true },
-		'clause.else_if': { ids: [TSKindId.ElifClause], exact: true },
-		'clause.finally': { ids: [TSKindId.FinallyClause], exact: true },
-		'clause.import': {
-			ids: [TSKindId.AliasedImport, TSKindId.ImportPrefix, TSKindId.RelativeImport, TSKindId.WildcardImport],
-			exact: true
-		},
+		'clause.import': { ids: [TSKindId.AliasedImport, TSKindId.RelativeImport, TSKindId.WildcardImport], exact: true },
 		'clause.import.alias': { ids: [TSKindId.AliasedImport], exact: true },
-		'clause.import.relative': { ids: [TSKindId.ImportPrefix, TSKindId.RelativeImport], exact: true },
-		'clause.import.relative.prefix': { ids: [TSKindId.ImportPrefix], exact: true },
+		'clause.import.relative': { ids: [TSKindId.RelativeImport], exact: true },
 		'clause.import.wildcard': { ids: [TSKindId.WildcardImport], exact: true },
-		'clause.resource': { ids: [TSKindId.WithClauseBare, TSKindId.WithClauseParen, TSKindId.WithItem], exact: true },
-		'clause.resource.item': { ids: [TSKindId.WithItem], exact: true },
 		comment: { ids: [TSKindId.Comment], exact: true },
 		'comment.line': { ids: [TSKindId.Comment], exact: true },
 		declaration: {
@@ -3627,7 +3444,8 @@ const table: PortableTable = {
 				TSKindId.DictionarySplat,
 				TSKindId.ListSplat,
 				TSKindId.Pair,
-				TSKindId.ParenthesizedListSplat
+				TSKindId.ParenthesizedListSplat,
+				TSKindId.WithItem
 			],
 			exact: true
 		},
@@ -3647,6 +3465,7 @@ const table: PortableTable = {
 		'element.comparator.membership.in': { ids: [TSKindId.ComparisonOperatorComparator], exact: false },
 		'element.comparator.membership.not_in': { ids: [TSKindId.ComparisonOperatorComparator], exact: false },
 		'element.pair': { ids: [TSKindId.Pair], exact: true },
+		'element.resource': { ids: [TSKindId.WithItem], exact: true },
 		'element.spread': {
 			ids: [TSKindId.DictionarySplat, TSKindId.ListSplat, TSKindId.ParenthesizedListSplat],
 			exact: true
@@ -4121,6 +3940,9 @@ const table: PortableTable = {
 		'pattern.complex': { ids: [TSKindId.ComplexPattern], exact: true },
 		'pattern.complex.add': { ids: [TSKindId.ComplexPattern], exact: false },
 		'pattern.complex.subtract': { ids: [TSKindId.ComplexPattern], exact: false },
+		'pattern.expression': { ids: [TSKindId.ClassPattern], exact: true },
+		'pattern.expression.call': { ids: [TSKindId.ClassPattern], exact: true },
+		'pattern.expression.call.construct': { ids: [TSKindId.ClassPattern], exact: true },
 		'pattern.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
@@ -4176,7 +3998,7 @@ const table: PortableTable = {
 			exact: true
 		},
 		'pattern.rest.map': { ids: [TSKindId.DictionarySplatPattern, TSKindId.SplatPatternDictionary], exact: true },
-		'pattern.struct': { ids: [TSKindId.ClassPattern, TSKindId.KeywordPattern], exact: true },
+		'pattern.struct': { ids: [TSKindId.KeywordPattern], exact: true },
 		'pattern.struct.field': { ids: [TSKindId.KeywordPattern], exact: true },
 		'pattern.subscript': { ids: [TSKindId.Subscript], exact: true, targets: ['expression.subscript'] },
 		'pattern.tuple': {
@@ -4214,6 +4036,7 @@ const table: PortableTable = {
 				TSKindId.DictionaryComprehension,
 				TSKindId.DictionarySplatPattern,
 				TSKindId.DottedName,
+				TSKindId.ElifClause,
 				TSKindId.Ellipsis,
 				TSKindId.EscapeInterpolation,
 				TSKindId.EscapeSequenceHex,
@@ -4438,7 +4261,7 @@ const table: PortableTable = {
 			targets: ['expression', 'identifier', 'literal', 'pattern.rest']
 		},
 		'statement.global': { ids: [TSKindId.GlobalStatement], exact: true },
-		'statement.if': { ids: [TSKindId.IfStatement], exact: true },
+		'statement.if': { ids: [TSKindId.ElifClause, TSKindId.IfStatement], exact: true },
 		'statement.import': {
 			ids: [TSKindId.FutureImportStatement, TSKindId.ImportFromStatement, TSKindId.ImportStatement],
 			exact: true
@@ -4457,161 +4280,18 @@ const table: PortableTable = {
 		'statement.try': { ids: [TSKindId.TryStatement], exact: true },
 		type: {
 			ids: [
-				TSKindId.Attribute,
-				TSKindId.AugmentedAssignment,
-				TSKindId.Await,
-				TSKindId.BinaryOperator,
-				TSKindId.BooleanOperator,
-				TSKindId.Call,
-				TSKindId.ComparisonOperator,
-				TSKindId.ConcatenatedString,
-				TSKindId.ConditionalExpression,
 				TSKindId.ConstrainedType,
-				TSKindId.Dictionary,
-				TSKindId.DictionaryComprehension,
-				TSKindId.DictionarySplatPattern,
 				TSKindId.DottedName,
-				TSKindId.Ellipsis,
-				TSKindId.EscapeInterpolation,
-				TSKindId.EscapeSequenceHex,
-				TSKindId.EscapeSequenceLineBreak,
-				TSKindId.EscapeSequenceNamed,
-				TSKindId.EscapeSequenceOctal,
-				TSKindId.EscapeSequenceSimple,
-				TSKindId.EscapeSequenceUnicodeFixed,
-				TSKindId.EscapeSequenceUnicodeWide,
-				TSKindId.ExpressionList,
-				TSKindId.ExpressionStatementTuple,
-				TSKindId.False,
-				TSKindId.FloatLeadingPoint,
-				TSKindId.FloatPoint,
-				TSKindId.FloatScientific,
-				TSKindId.FormatExpression,
-				TSKindId.FormatSpecifier,
-				TSKindId.GeneratorExpression,
 				TSKindId.GenericType,
 				TSKindId.Identifier,
-				TSKindId.IntegerBinaryLong,
-				TSKindId.IntegerBinaryPlain,
-				TSKindId.IntegerDecimalImaginary,
-				TSKindId.IntegerDecimalLong,
-				TSKindId.IntegerDecimalPlain,
-				TSKindId.IntegerHexLong,
-				TSKindId.IntegerHexPlain,
-				TSKindId.IntegerLegacyOctalLong,
-				TSKindId.IntegerLegacyOctalPlain,
-				TSKindId.IntegerOctalLong,
-				TSKindId.IntegerOctalPlain,
-				TSKindId.Interpolation,
-				TSKindId.Lambda,
-				TSKindId.LambdaWithinForInClause,
-				TSKindId.List,
-				TSKindId.ListComprehension,
-				TSKindId.ListSplatPattern,
 				TSKindId.MemberType,
-				TSKindId.NamedExpression,
-				TSKindId.None,
-				TSKindId.NotOperator,
-				TSKindId.ParenthesizedExpression,
-				TSKindId.Set,
-				TSKindId.SetComprehension,
-				TSKindId.SimplePatternNegative,
-				TSKindId.Slice,
-				TSKindId.SplatPatternDictionary,
-				TSKindId.SplatPatternList,
 				TSKindId.SplatType,
-				TSKindId.String,
-				TSKindId.StringFragment,
-				TSKindId.Subjects,
-				TSKindId.Subscript,
-				TSKindId.Subscripts,
-				TSKindId.True,
-				TSKindId.Tuple,
-				TSKindId.TypeConversion,
-				TSKindId.UnaryOperator,
-				TSKindId.UnionType,
-				TSKindId.Yield
+				TSKindId.UnionType
 			],
-			exact: false,
-			targets: ['expression', 'identifier', 'literal', 'pattern.rest']
+			exact: true,
+			targets: ['identifier']
 		},
 		'type.constrained': { ids: [TSKindId.ConstrainedType], exact: true },
-		'type.expression': {
-			ids: [
-				TSKindId.Attribute,
-				TSKindId.AugmentedAssignment,
-				TSKindId.Await,
-				TSKindId.BinaryOperator,
-				TSKindId.BooleanOperator,
-				TSKindId.Call,
-				TSKindId.ComparisonOperator,
-				TSKindId.ConcatenatedString,
-				TSKindId.ConditionalExpression,
-				TSKindId.Dictionary,
-				TSKindId.DictionaryComprehension,
-				TSKindId.DictionarySplatPattern,
-				TSKindId.DottedName,
-				TSKindId.Ellipsis,
-				TSKindId.EscapeInterpolation,
-				TSKindId.EscapeSequenceHex,
-				TSKindId.EscapeSequenceLineBreak,
-				TSKindId.EscapeSequenceNamed,
-				TSKindId.EscapeSequenceOctal,
-				TSKindId.EscapeSequenceSimple,
-				TSKindId.EscapeSequenceUnicodeFixed,
-				TSKindId.EscapeSequenceUnicodeWide,
-				TSKindId.ExpressionList,
-				TSKindId.ExpressionStatementTuple,
-				TSKindId.False,
-				TSKindId.FloatLeadingPoint,
-				TSKindId.FloatPoint,
-				TSKindId.FloatScientific,
-				TSKindId.FormatExpression,
-				TSKindId.FormatSpecifier,
-				TSKindId.GeneratorExpression,
-				TSKindId.Identifier,
-				TSKindId.IntegerBinaryLong,
-				TSKindId.IntegerBinaryPlain,
-				TSKindId.IntegerDecimalImaginary,
-				TSKindId.IntegerDecimalLong,
-				TSKindId.IntegerDecimalPlain,
-				TSKindId.IntegerHexLong,
-				TSKindId.IntegerHexPlain,
-				TSKindId.IntegerLegacyOctalLong,
-				TSKindId.IntegerLegacyOctalPlain,
-				TSKindId.IntegerOctalLong,
-				TSKindId.IntegerOctalPlain,
-				TSKindId.Interpolation,
-				TSKindId.Lambda,
-				TSKindId.LambdaWithinForInClause,
-				TSKindId.List,
-				TSKindId.ListComprehension,
-				TSKindId.ListSplatPattern,
-				TSKindId.MemberType,
-				TSKindId.NamedExpression,
-				TSKindId.None,
-				TSKindId.NotOperator,
-				TSKindId.ParenthesizedExpression,
-				TSKindId.Set,
-				TSKindId.SetComprehension,
-				TSKindId.SimplePatternNegative,
-				TSKindId.Slice,
-				TSKindId.SplatPatternDictionary,
-				TSKindId.SplatPatternList,
-				TSKindId.String,
-				TSKindId.StringFragment,
-				TSKindId.Subjects,
-				TSKindId.Subscript,
-				TSKindId.Subscripts,
-				TSKindId.True,
-				TSKindId.Tuple,
-				TSKindId.TypeConversion,
-				TSKindId.UnaryOperator,
-				TSKindId.Yield
-			],
-			exact: false,
-			targets: ['expression', 'identifier', 'literal', 'pattern.rest']
-		},
 		'type.generic': { ids: [TSKindId.GenericType], exact: false },
 		'type.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
@@ -4630,8 +4310,8 @@ const table: PortableTable = {
 				path: 'declaration.constant',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '302': 0 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '302': 0 } } }
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '303': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '303': 0 } } }
 				]
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
@@ -4641,8 +4321,8 @@ const table: PortableTable = {
 				path: 'declaration.constant',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '303': 0 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '303': 0 } } }
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '304': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '304': 0 } } }
 				]
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
@@ -4652,8 +4332,8 @@ const table: PortableTable = {
 				path: 'declaration.constant',
 				within: [],
 				test: [
-					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '304': 0 } } },
-					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '304': 0 } } }
+					{ up: 0, via: [], plan: { op: 'match', pattern: '^[A-Z][A-Z_0-9]*$', slots: { '305': 0 } } },
+					{ up: 0, via: [], plan: { op: 'is', types: [1], slots: { '305': 0 } } }
 				]
 			},
 			{ path: 'declaration.variable', within: [], test: [] }
@@ -4833,63 +4513,63 @@ const table: PortableTable = {
 		[TSKindId.CasePatternList]: [{ path: 'pattern.tuple.bare', within: [], test: [] }],
 		[TSKindId.CaseTuplePattern]: [{ path: 'pattern.tuple', within: [], test: [] }],
 		[TSKindId.ClassDefinition]: [{ path: 'declaration.type.class', within: [], test: [] }],
-		[TSKindId.ClassPattern]: [{ path: 'pattern.struct', within: [], test: [] }],
+		[TSKindId.ClassPattern]: [{ path: 'pattern.expression.call.construct', within: [], test: [] }],
 		[TSKindId.Comment]: [{ path: 'comment.line', within: [], test: [] }],
 		[TSKindId.ComparisonOperator]: [
 			{
 				path: 'expression.binary.comparison.equal',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '==', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '==', slots: { '312': 0 } } }
 				]
 			},
 			{
 				path: 'expression.binary.comparison.not_equal',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '!=', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '!=', slots: { '312': 0 } } }
 				]
 			},
 			{
 				path: 'expression.binary.comparison.not_equal.legacy',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '<>', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '<>', slots: { '312': 0 } } }
 				]
 			},
 			{
 				path: 'expression.binary.comparison.less',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '<', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '<', slots: { '312': 0 } } }
 				]
 			},
 			{
 				path: 'expression.binary.comparison.greater',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '>', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '>', slots: { '312': 0 } } }
 				]
 			},
 			{
 				path: 'expression.binary.comparison.less_equal',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '<=', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '<=', slots: { '312': 0 } } }
 				]
 			},
 			{
 				path: 'expression.binary.comparison.greater_equal',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '>=', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: '>=', slots: { '312': 0 } } }
 				]
 			},
 			{
 				path: 'expression.binary.membership.in',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: 'in', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: 'in', slots: { '312': 0 } } }
 				]
 			},
 			{
@@ -4899,7 +4579,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '218': 1 }, anchor: 'only' }],
-						plan: { op: 'eq', text: 'not in', slots: { '311': 0 } }
+						plan: { op: 'eq', text: 'not in', slots: { '312': 0 } }
 					}
 				]
 			},
@@ -4907,7 +4587,7 @@ const table: PortableTable = {
 				path: 'expression.binary.identity.is',
 				within: [],
 				test: [
-					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: 'is', slots: { '311': 0 } } }
+					{ up: 0, via: [{ slots: { '218': 1 }, anchor: 'only' }], plan: { op: 'eq', text: 'is', slots: { '312': 0 } } }
 				]
 			},
 			{
@@ -4917,7 +4597,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '218': 1 }, anchor: 'only' }],
-						plan: { op: 'eq', text: 'is not', slots: { '311': 0 } }
+						plan: { op: 'eq', text: 'is not', slots: { '312': 0 } }
 					}
 				]
 			},
@@ -4928,7 +4608,7 @@ const table: PortableTable = {
 					{
 						up: 0,
 						via: [{ slots: { '218': 1 }, anchor: 'only' }],
-						plan: { op: 'not', of: { op: 'is', types: [311], self: true } }
+						plan: { op: 'not', of: { op: 'is', types: [312], self: true } }
 					}
 				]
 			},
@@ -4938,57 +4618,57 @@ const table: PortableTable = {
 			{
 				path: 'element.comparator.comparison.equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '==', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '==', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.comparison.not_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!=', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '!=', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.comparison.not_equal.legacy',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<>', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<>', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.comparison.less',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.comparison.greater',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.comparison.less_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<=', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '<=', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.comparison.greater_equal',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>=', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '>=', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.membership.in',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'in', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'in', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.membership.not_in',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'not in', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'not in', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.identity.is',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'is', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'is', slots: { '312': 0 } } }]
 			},
 			{
 				path: 'element.comparator.identity.is_not',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'is not', slots: { '311': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: 'is not', slots: { '312': 0 } } }]
 			},
 			{ path: 'element.comparator', within: [], test: [] }
 		],
@@ -5018,9 +4698,8 @@ const table: PortableTable = {
 		[TSKindId.DictionarySplat]: [{ path: 'element.spread.map', within: [], test: [] }],
 		[TSKindId.DictionarySplatPattern]: [{ path: 'pattern.rest.map', within: [], test: [] }],
 		[TSKindId.DottedName]: [{ path: 'identifier.qualified', within: [], test: [] }],
-		[TSKindId.ElifClause]: [{ path: 'clause.else_if', within: [], test: [] }],
+		[TSKindId.ElifClause]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.Ellipsis]: [{ path: 'literal.ellipsis', within: [], test: [] }],
-		[TSKindId.ElseClause]: [{ path: 'clause.else', within: [], test: [] }],
 		[TSKindId.EscapeInterpolation]: [{ path: 'literal.string.escape', within: [], test: [] }],
 		[TSKindId.EscapeSequenceHex]: [{ path: 'literal.string.escape', within: [], test: [] }],
 		[TSKindId.EscapeSequenceLineBreak]: [{ path: 'literal.string.escape', within: [], test: [] }],
@@ -5043,7 +4722,7 @@ const table: PortableTable = {
 						plan: {
 							op: 'or',
 							of: [
-								{ op: 'count', min: 2, slots: { '305': 0 } },
+								{ op: 'count', min: 2, slots: { '306': 0 } },
 								{ op: 'delimiter', delimiter: 2 }
 							]
 						}
@@ -5052,7 +4731,6 @@ const table: PortableTable = {
 			}
 		],
 		[TSKindId.False]: [{ path: 'literal.boolean.false', within: [], test: [] }],
-		[TSKindId.FinallyClause]: [{ path: 'clause.finally', within: [], test: [] }],
 		[TSKindId.FloatLeadingPoint]: [{ path: 'literal.number.float.leading_point', within: [], test: [] }],
 		[TSKindId.FloatPoint]: [{ path: 'literal.number.float', within: [], test: [] }],
 		[TSKindId.FloatScientific]: [{ path: 'literal.number.float.scientific', within: [], test: [] }],
@@ -5083,7 +4761,6 @@ const table: PortableTable = {
 		[TSKindId.IfClause]: [{ path: 'clause.comprehension.if', within: [], test: [] }],
 		[TSKindId.IfStatement]: [{ path: 'statement.if', within: [], test: [] }],
 		[TSKindId.ImportFromStatement]: [{ path: 'statement.import.from', within: [], test: [] }],
-		[TSKindId.ImportPrefix]: [{ path: 'clause.import.relative.prefix', within: [], test: [] }],
 		[TSKindId.ImportStatement]: [{ path: 'statement.import', within: [], test: [] }],
 		[TSKindId.IntegerBinaryLong]: [{ path: 'literal.number.integer.big.binary', within: [], test: [] }],
 		[TSKindId.IntegerBinaryPlain]: [{ path: 'literal.number.integer.binary', within: [], test: [] }],
@@ -5112,17 +4789,17 @@ const table: PortableTable = {
 			{
 				path: 'declaration.member.method',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '361': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '359': 1 } } }]
 			},
 			{
 				path: 'declaration.member.constructor',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__init__', slots: { '361': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'eq', text: '__init__', slots: { '359': 1 } } }]
 			},
 			{
 				path: 'declaration.member.method.special',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<stem>.*)__$', slots: { '361': 1 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'match', pattern: '^__(?<stem>.*)__$', slots: { '359': 1 } } }]
 			},
 			{ path: 'declaration.member.method', within: [], test: [] }
 		],
@@ -5340,15 +5017,13 @@ const table: PortableTable = {
 		[TSKindId.WhileStatement]: [{ path: 'statement.loop.while', within: [], test: [] }],
 		[TSKindId.WildcardImport]: [{ path: 'clause.import.wildcard', within: [], test: [] }],
 		[TSKindId.WildcardPattern]: [{ path: 'pattern.wildcard', within: [], test: [] }],
-		[TSKindId.WithClauseBare]: [{ path: 'clause.resource', within: [], test: [] }],
-		[TSKindId.WithClauseParen]: [{ path: 'clause.resource', within: [], test: [] }],
-		[TSKindId.WithItem]: [{ path: 'clause.resource.item', within: [], test: [] }],
+		[TSKindId.WithItem]: [{ path: 'element.resource', within: [], test: [] }],
 		[TSKindId.WithStatement]: [{ path: 'statement.resource', within: [], test: [] }],
 		[TSKindId.Yield]: [
 			{
 				path: 'expression.yield.delegate',
 				within: [],
-				test: [{ up: 0, via: [], plan: { op: 'is', types: [312], slots: { '225': 0 } } }]
+				test: [{ up: 0, via: [], plan: { op: 'is', types: [313], slots: { '225': 0 } } }]
 			},
 			{ path: 'expression.yield', within: [], test: [] }
 		]
@@ -5360,24 +5035,24 @@ const table: PortableTable = {
 				name: 'getter',
 				path: 'declaration.member.property.getter',
 				slot: 'decorators',
-				items: { slots: { '320': 0 } },
+				items: { slots: { '321': 0 } },
 				test: { op: 'eq', text: 'property', slots: { '184': 0 } },
 				own: {
 					op: 'and',
 					of: [
 						{
 							op: 'child',
-							slots: { '361': 3 },
+							slots: { '359': 3 },
 							of: {
 								op: 'child',
 								slots: { '171': 0 },
 								of: { op: 'child', slots: { '198': 0 }, anchor: 'only', of: { op: 'eq', text: 'self', self: true } }
 							}
 						},
-						{ op: 'child', slots: { '361': 3 }, of: { op: 'is', types: [198], slots: { '171': 0 } } },
+						{ op: 'child', slots: { '359': 3 }, of: { op: 'is', types: [198], slots: { '171': 0 } } },
 						{
 							op: 'child',
-							slots: { '361': 3 },
+							slots: { '359': 3 },
 							of: {
 								op: 'child',
 								slots: { '171': 0 },
@@ -5393,17 +5068,17 @@ const table: PortableTable = {
 				name: 'setter',
 				path: 'declaration.member.property.setter',
 				slot: 'decorators',
-				items: { slots: { '320': 0 } },
+				items: { slots: { '321': 0 } },
 				test: { op: 'child', slots: { '184': 0 }, of: { op: 'eq', text: 'setter', slots: { '226': 1 } } },
 				spelled: { slots: { '184': 0 } },
-				same: { item: [{ slots: { '184': 0 } }, { slots: { '226': 0 } }], node: [{ slots: { '361': 1 } }] }
+				same: { item: [{ slots: { '184': 0 } }, { slots: { '226': 0 } }], node: [{ slots: { '359': 1 } }] }
 			},
 			{
 				container: TSKindId.DecoratedDefinitionClassDeclaration,
 				name: 'static',
 				flag: 'static',
 				slot: 'decorators',
-				items: { slots: { '320': 0 } },
+				items: { slots: { '321': 0 } },
 				test: { op: 'eq', text: 'staticmethod', slots: { '184': 0 } },
 				spelled: { slots: { '184': 0 } }
 			},
@@ -5412,7 +5087,7 @@ const table: PortableTable = {
 				name: 'override',
 				flag: 'override',
 				slot: 'decorators',
-				items: { slots: { '320': 0 } },
+				items: { slots: { '321': 0 } },
 				test: { op: 'eq', text: 'override', slots: { '184': 0 } },
 				spelled: { slots: { '184': 0 } }
 			},
@@ -5421,7 +5096,7 @@ const table: PortableTable = {
 				name: 'override',
 				flag: 'override',
 				slot: 'decorators',
-				items: { slots: { '320': 0 } },
+				items: { slots: { '321': 0 } },
 				test: {
 					op: 'and',
 					of: [
@@ -5460,6 +5135,7 @@ const table: PortableTable = {
 		[TSKindId.Star]: '*',
 		[TSKindId.GtGt]: '>>',
 		[TSKindId.AssertKeyword]: 'assert',
+		[TSKindId.Comma]: ',',
 		[TSKindId.ColonEq]: ':=',
 		[TSKindId.ReturnKeyword]: 'return',
 		[TSKindId.DelKeyword]: 'del',
@@ -5525,7 +5201,6 @@ const table: PortableTable = {
 		[TSKindId.CaretEq]: '^=',
 		[TSKindId.PipeEq]: '|=',
 		[TSKindId.YieldKeyword]: 'yield',
-		[TSKindId.Comma]: ',',
 		[TSKindId.Bslash]: '\\',
 		[TSKindId.AwaitKeyword]: 'await',
 		[TSKindId.PrintKeyword]: 'print',
@@ -5552,12 +5227,12 @@ export const queryFlags: QueryFlags = Object.freeze({
 			op: 'and',
 			of: [
 				{ op: 'delimiter', delimiter: 2 },
-				{ op: 'count', min: 2, slots: { '280': 0 } }
+				{ op: 'count', min: 2, slots: { '281': 0 } }
 			]
 		}
 	},
 	[TSKindId.ComplexPattern]: { sign: { op: 'present', slots: { '197': 0 } } },
-	[TSKindId.ConstructorDeclaration]: { async: { op: 'present', slots: { '316': 0 } } },
+	[TSKindId.ConstructorDeclaration]: { async: { op: 'present', slots: { '317': 0 } } },
 	[TSKindId.ExceptClause]: { group: { op: 'present', slots: { '165': 0 } } },
 	[TSKindId.ExpressionList]: {
 		trailingComma: {
@@ -5573,7 +5248,7 @@ export const queryFlags: QueryFlags = Object.freeze({
 			op: 'and',
 			of: [
 				{ op: 'delimiter', delimiter: 2 },
-				{ op: 'count', min: 2, slots: { '305': 0 } }
+				{ op: 'count', min: 2, slots: { '306': 0 } }
 			]
 		}
 	},
@@ -5582,12 +5257,12 @@ export const queryFlags: QueryFlags = Object.freeze({
 		trailingComma: { op: 'present', slots: { '249': 3 } }
 	},
 	[TSKindId.ForStatement]: { async: { op: 'present', slots: { '162': 0 } } },
-	[TSKindId.FormatExpression]: { debug: { op: 'present', slots: { '360': 1 } } },
+	[TSKindId.FormatExpression]: { debug: { op: 'present', slots: { '358': 1 } } },
 	[TSKindId.FunctionDefinition]: { async: { op: 'present', slots: { '170': 0 } } },
 	[TSKindId.Interpolation]: { debug: { op: 'present', slots: { '255': 1 } } },
 	[TSKindId.MethodDeclaration]: {
-		async: { op: 'present', slots: { '361': 0 } },
-		privateName: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '361': 1 } },
+		async: { op: 'present', slots: { '359': 0 } },
+		privateName: { op: 'match', pattern: '^__(?<name>.*[^_]_?)$', slots: { '359': 1 } },
 		override: null,
 		static: null
 	},
@@ -5601,10 +5276,10 @@ export const queryFlags: QueryFlags = Object.freeze({
 		}
 	},
 	[TSKindId.PrintStatementChevron]: {
-		trailingComma: { op: 'child', slots: { '287': 1 }, of: { op: 'delimiter', delimiter: 2 } }
+		trailingComma: { op: 'child', slots: { '288': 1 }, of: { op: 'delimiter', delimiter: 2 } }
 	},
 	[TSKindId.PrintStatementPlain]: {
-		trailingComma: { op: 'child', slots: { '288': 0 }, of: { op: 'delimiter', delimiter: 2 } }
+		trailingComma: { op: 'child', slots: { '289': 0 }, of: { op: 'delimiter', delimiter: 2 } }
 	},
 	[TSKindId.Subjects]: {
 		trailingComma: {
@@ -5631,10 +5306,13 @@ export const rows: PortableRows = Object.freeze({ table, querySlots, flags: quer
 
 export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	133: { statements: { async: { types: [], kinds: [162, 167, 170] } } },
-	144: { content: { trailingComma: { types: [], kinds: [287, 288] } } },
+	144: { content: { trailingComma: { types: [], kinds: [288, 289] } } },
 	145: { expression: { privateName: { types: [], kinds: [226] } } },
-	146: { expressions: { privateName: { types: [], kinds: [226] } } },
-	147: { content: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [305] } } },
+	146: {
+		condition: { privateName: { types: [], kinds: [226] } },
+		message: { privateName: { types: [], kinds: [226] } }
+	},
+	147: { content: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [306] } } },
 	148: { right: { privateName: { types: [], kinds: [226] } } },
 	150: { expressions: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } } },
 	151: { expressions: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } } },
@@ -5646,8 +5324,8 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	157: { condition: { privateName: { types: [], kinds: [226] } } },
 	159: { subject: { trailingComma: { types: [], kinds: [266] } } },
 	162: {
-		left: { privateName: { types: [], kinds: [226] } },
-		right: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } }
+		target: { privateName: { types: [], kinds: [226] } },
+		iterable: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } }
 	},
 	163: { condition: { privateName: { types: [], kinds: [226] } } },
 	164: { handlers: { group: { types: [], kinds: [165] } } },
@@ -5694,7 +5372,10 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	246: { body: { privateName: { types: [], kinds: [226] } } },
 	247: { expression: { privateName: { types: [], kinds: [226] } } },
 	248: { items: { privateName: { types: [], kinds: [226] } } },
-	249: { left: { privateName: { types: [], kinds: [226] } }, rights: { privateName: { types: [], kinds: [226] } } },
+	249: {
+		target: { privateName: { types: [], kinds: [226] } },
+		iterables: { privateName: { types: [], kinds: [226] } }
+	},
 	250: { condition: { privateName: { types: [], kinds: [226] } } },
 	251: {
 		consequence: { privateName: { types: [], kinds: [226] } },
@@ -5703,49 +5384,49 @@ export const querySlotFlags: QuerySlotFlags = Object.freeze({
 	},
 	253: { contents: { debug: { types: [], kinds: [255] } } },
 	255: { expression: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } } },
-	259: { elements: { debug: { types: [], kinds: [360] } } },
+	259: { elements: { debug: { types: [], kinds: [358] } } },
 	262: { expression: { privateName: { types: [], kinds: [226] } } },
 	266: { elements: { privateName: { types: [], kinds: [226] } } },
 	269: { items: { privateName: { types: [], kinds: [226] } } },
 	272: { elements: { privateName: { types: [], kinds: [226] } } },
 	274: { expression: { privateName: { types: [], kinds: [226] } } },
-	279: { items: { privateName: { types: [], kinds: [226] } } },
-	281: { items: { privateName: { types: [], kinds: [226] } } },
-	282: { value: { privateName: { types: [], kinds: [226] } }, alias: { privateName: { types: [], kinds: [226] } } },
-	285: { items: { privateName: { types: [], kinds: [226] } } },
+	280: { items: { privateName: { types: [], kinds: [226] } } },
+	282: { items: { privateName: { types: [], kinds: [226] } } },
+	283: { value: { privateName: { types: [], kinds: [226] } }, alias: { privateName: { types: [], kinds: [226] } } },
 	286: { items: { privateName: { types: [], kinds: [226] } } },
-	290: { contents: { async: { types: [], kinds: [249] }, trailingComma: { types: [], kinds: [249] } } },
-	297: { values: { privateName: { types: [], kinds: [226] } } },
-	302: {
+	287: { items: { privateName: { types: [], kinds: [226] } } },
+	291: { contents: { async: { types: [], kinds: [249] }, trailingComma: { types: [], kinds: [249] } } },
+	298: { values: { privateName: { types: [], kinds: [226] } } },
+	303: {
 		name: { privateName: { types: [], kinds: [226] } },
 		value: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } }
 	},
-	303: { name: { privateName: { types: [], kinds: [226] } } },
-	304: {
+	304: { name: { privateName: { types: [], kinds: [226] } } },
+	305: {
 		name: { privateName: { types: [], kinds: [226] } },
 		value: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } }
 	},
-	305: { elements: { privateName: { types: [], kinds: [226] } } },
-	311: { primaryExpression: { privateName: { types: [], kinds: [226] } } },
-	312: { expression: { privateName: { types: [], kinds: [226] } } },
-	318: {
+	306: { elements: { privateName: { types: [], kinds: [226] } } },
+	312: { primaryExpression: { privateName: { types: [], kinds: [226] } } },
+	313: { expression: { privateName: { types: [], kinds: [226] } } },
+	319: {
 		statements: {
-			async: { types: [], kinds: [162, 167, 316, 361] },
-			override: { kind: 361 },
-			privateName: { types: [], kinds: [361] },
-			static: { kind: 361 }
+			async: { types: [], kinds: [162, 167, 317, 359] },
+			override: { kind: 359 },
+			privateName: { types: [], kinds: [359] },
+			static: { kind: 359 }
 		}
 	},
-	320: {
+	321: {
 		definition: {
-			async: { types: [], kinds: [316, 361] },
-			override: { kind: 361 },
-			privateName: { types: [], kinds: [361] },
-			static: { kind: 361 }
+			async: { types: [], kinds: [317, 359] },
+			override: { kind: 359 },
+			privateName: { types: [], kinds: [359] },
+			static: { kind: 359 }
 		}
 	},
-	359: { content: { privateName: { types: [], kinds: [226] } } },
-	360: { expression: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } } }
+	357: { content: { privateName: { types: [], kinds: [226] } } },
+	358: { expression: { privateName: { types: [], kinds: [226] }, trailingComma: { types: [], kinds: [186] } } }
 } satisfies QuerySlotFlags);
 
 declare module '../types.js' {
@@ -5817,7 +5498,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly expression: 'privateName' };
 	}
 	interface AssertStatement {
-		readonly __slotFlags__?: { readonly expressions: 'privateName' };
+		readonly __slotFlags__?: { readonly condition: 'privateName'; readonly message: 'privateName' };
 	}
 	interface ExpressionStatement {
 		readonly __slotFlags__?: { readonly content: 'privateName' | 'trailingComma' };
@@ -5844,7 +5525,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly subject: 'trailingComma' };
 	}
 	interface ForStatement {
-		readonly __slotFlags__?: { readonly left: 'privateName'; readonly right: 'privateName' | 'trailingComma' };
+		readonly __slotFlags__?: { readonly target: 'privateName'; readonly iterable: 'privateName' | 'trailingComma' };
 	}
 	interface WhileStatement {
 		readonly __slotFlags__?: { readonly condition: 'privateName' };
@@ -5973,7 +5654,7 @@ declare module '../types.js' {
 		readonly __slotFlags__?: { readonly items: 'privateName' };
 	}
 	interface ForInClause {
-		readonly __slotFlags__?: { readonly left: 'privateName'; readonly rights: 'privateName' };
+		readonly __slotFlags__?: { readonly target: 'privateName'; readonly iterables: 'privateName' };
 	}
 	interface IfClause {
 		readonly __slotFlags__?: { readonly condition: 'privateName' };

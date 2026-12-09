@@ -11,9 +11,4 @@ export namespace Clause {
 		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 		readonly type?: Slot<G, K, 'type', unknown> | Slot<G, K, 'type', unknown>[];
 	}
-	export interface Finally<G extends GrammarMap, K extends Under<'clause.finally'> = 'clause.finally'> extends SubKindOf<V.Clause<G, K>> {
-		// claimed by pt
-		readonly $path: K;
-		readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-	}
 }

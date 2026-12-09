@@ -17,9 +17,6 @@ describe.each(STORAGES)('a refine site builds its default form bare and each nam
 	const k = ts.kinds;
 	const object = build.identifier('a');
 	const property = build.identifier('b');
-	const declarators = [build.variableDeclaratorPlain({ name: build.identifier('x'), value: build.identifier('y') })] as const;
-	const left = build.identifier('x');
-	const right = build.identifier('xs');
 
 	const statementOf = (source: string): any => ts.parse(`${source}\n`).statements()[0];
 
@@ -38,44 +35,6 @@ describe.each(STORAGES)('a refine site builds its default form bare and each nam
 			const parsed = readBack(text);
 			expect(parsed.$type).toBe(built.$type);
 			expect(parsed.operator()).toBe(built.operator());
-		});
-	});
-
-	describe('using_declaration', () => {
-		it.each([
-			['bare', () => build.usingDeclaration({ variableDeclarators: declarators }), 'using x = y;'],
-			['plain', () => build.usingDeclaration.plain({ variableDeclarators: declarators }), 'using x = y;'],
-			['await', () => build.usingDeclaration.await({ variableDeclarators: declarators }), 'await using x = y;'],
-			['bare given the pinned kind', () => build.usingDeclaration({ kind: 'await using', variableDeclarators: declarators }), 'await using x = y;']
-		])('%s renders its text and reads back as the same form', (_, make, text) => {
-			const built = make();
-			expect(built.$render()).toBe(text);
-			const parsed = statementOf(text);
-			expect(parsed.$type).toBe(built.$type);
-			expect(parsed.kind()).toBe(built.kind());
-		});
-
-		it('refuses a pinned kind that names no form', () => {
-			// @ts-expect-error 'await' is not a form of the kind field
-			expect(() => build.usingDeclaration({ kind: 'await', variableDeclarators: declarators })).toThrow('expected one of: using, await using');
-		});
-	});
-
-	describe('for_header_using_kind', () => {
-		const operator = k.OfKeyword;
-		const headerOf = (text: string) => statementOf(`for ${text} {}`).header();
-
-		it.each([
-			['bare', () => build.forHeaderUsingKind({ left, operator, right }), '(using x of xs)'],
-			['plain', () => build.forHeaderUsingKind.plain({ left, operator, right }), '(using x of xs)'],
-			['await', () => build.forHeaderUsingKind.await({ left, operator, right }), '(await using x of xs)'],
-			['bare given the pinned kind', () => build.forHeaderUsingKind({ kind: 'await using', left, operator, right }), '(await using x of xs)']
-		])('%s renders its text and reads back as the same form', (_, make, text) => {
-			const built = make();
-			expect(built.$render()).toBe(text);
-			const parsed = headerOf(text);
-			expect(parsed.$type).toBe(built.$type);
-			expect(parsed.kind()).toBe(built.kind());
 		});
 	});
 

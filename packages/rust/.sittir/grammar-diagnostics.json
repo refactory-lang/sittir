@@ -4,6 +4,18 @@
     "grammar": "rust",
     "code": "rule-reauthored-without-cause",
     "severity": "error",
+    "ownerKind": "_pattern",
+    "message": "rules: '_pattern' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
+    "canProceed": false,
+    "details": {
+      "cause": "alias-shape"
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "rule-reauthored-without-cause",
+    "severity": "error",
     "ownerKind": "_non_special_token",
     "message": "rules: '_non_special_token' replaces the upstream rule, but no diagnostic provokes the enriched shape (declared cause 'alias-shape'). Delete the entry so the upstream rule compiles as is",
     "canProceed": false,
@@ -40,24 +52,67 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _pattern, _primitive_type on ')' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _attributed_parameter, _wildcard_pattern on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "_pattern",
-          "_primitive_type"
+          "_attributed_parameter",
+          "_wildcard_pattern"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_attributed_parameter"
+        ],
+        [
+          "_wildcard_pattern",
+          "_pattern"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'fn'",
+          "identifier",
+          "'('",
+          "identifier",
+          "'('",
+          "'_'"
+        ],
+        "lookahead": "')'",
+        "interpretations": [
+          "_attributed_parameter",
+          "_wildcard_pattern"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "rust",
+    "message": "conflict between _primitive_type, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_primitive_type",
+          "_pattern_without_range"
         ]
       },
       "step": "upstream-declared",
       "sourceChains": [
         [
-          "_pattern"
-        ],
-        [
           "_primitive_type",
           "_type"
+        ],
+        [
+          "_pattern_without_range",
+          "_pattern"
         ]
       ],
       "conflict": {
@@ -70,8 +125,8 @@
         ],
         "lookahead": "')'",
         "interpretations": [
-          "_pattern",
-          "_primitive_type"
+          "_primitive_type",
+          "_pattern_without_range"
         ]
       }
     }
@@ -119,14 +174,14 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _type, _pattern on ')' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between _type, _pattern_without_range on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "_type",
-          "_pattern"
+          "_pattern_without_range"
         ]
       },
       "step": "upstream-declared",
@@ -135,6 +190,7 @@
           "_type"
         ],
         [
+          "_pattern_without_range",
           "_pattern"
         ]
       ],
@@ -149,7 +205,7 @@
         "lookahead": "')'",
         "interpretations": [
           "_type",
-          "_pattern"
+          "_pattern_without_range"
         ]
       }
     }
@@ -159,24 +215,28 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "rust",
-    "message": "conflict between _wildcard_pattern, _attributed_parameter on ')' resolved by AddConflict (default)",
+    "message": "conflict between _type, mut_pattern, _pattern_without_range on ')' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
-          "_wildcard_pattern",
-          "_attributed_parameter"
+          "_type",
+          "mut_pattern",
+          "_pattern_without_range"
         ]
       },
       "step": "default",
       "sourceChains": [
         [
-          "_wildcard_pattern",
-          "_pattern"
+          "_type"
         ],
         [
-          "_attributed_parameter"
+          "mut_pattern"
+        ],
+        [
+          "_pattern_without_range",
+          "_pattern"
         ]
       ],
       "conflict": {
@@ -184,14 +244,16 @@
           "'fn'",
           "identifier",
           "'('",
-          "identifier",
           "'('",
-          "'_'"
+          "'&'",
+          "mutable_specifier",
+          "identifier"
         ],
         "lookahead": "')'",
         "interpretations": [
-          "_wildcard_pattern",
-          "_attributed_parameter"
+          "_type",
+          "_pattern_without_range",
+          "mut_pattern"
         ]
       }
     }
@@ -714,6 +776,14 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
+    "message": "declaration.variable.name: pattern.expression.call.construct is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
     "message": "declaration.variable.name: pattern.generic is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
@@ -786,22 +856,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: pattern.struct is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: pattern.struct.tuple is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
     "message": "declaration.variable.name: pattern.tuple is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
@@ -850,6 +904,14 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
+    "message": "clause.import.wildcard: path's step at useWildcardGroup is flattened, not a plain slot"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
     "message": "comment.block.doc: arm 340's content slot places its text inside a container"
   },
   {
@@ -890,7 +952,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.constant.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -906,7 +968,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.constant.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -914,7 +976,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.constant.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -922,7 +984,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.constant.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.constant.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1042,7 +1104,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1058,7 +1120,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1066,7 +1128,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1074,7 +1136,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.member.enum_member.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1122,7 +1184,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.struct.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.member.enum_member.struct.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1138,7 +1200,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.tuple.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1154,7 +1216,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.tuple.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1162,7 +1224,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.member.enum_member.tuple.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1170,7 +1232,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.enum_member.tuple.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.member.enum_member.tuple.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1178,7 +1240,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1186,7 +1248,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1194,7 +1256,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1202,7 +1264,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1210,7 +1272,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1218,7 +1280,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 478 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 480 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1226,7 +1288,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1234,7 +1296,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1242,7 +1304,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1250,7 +1312,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1258,7 +1320,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1266,7 +1328,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 482 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1274,7 +1336,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.module.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1290,7 +1352,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.module.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1298,7 +1360,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.module.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1306,7 +1368,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.module.public.restricted: scope's step at content is not a plain slot"
+    "message": "declaration.module.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1658,7 +1720,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.variable.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1674,7 +1736,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.variable.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1682,7 +1744,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "declaration.variable.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1690,15 +1752,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.public.restricted: scope's step at content is not a plain slot"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "element.macro.fragment: arm 11 builds through its holder"
+    "message": "declaration.variable.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1738,23 +1792,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "expression.unit: arm 281 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
     "message": "file: shebang has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier.receiver: arm 124 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -1770,7 +1808,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.private: a preset at visibilityModifierPubScope.content below a holder with no builder"
+    "message": "modifier.visibility.private: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1778,7 +1816,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.internal: arm 476 builds through its holder"
+    "message": "modifier.visibility.public.internal: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1786,7 +1824,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.parent: a preset at visibilityModifierPubScope.content below a holder with no builder"
+    "message": "modifier.visibility.public.parent: a preset at visibilityModifierPubScope.content passes the step at visibilityModifierPubScope, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1794,7 +1832,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "modifier.visibility.public.restricted: scope's step at visibilityModifierPubScope is not a plain slot"
+    "message": "modifier.visibility.public.restricted: scope's step at visibilityModifierPubScope is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1802,31 +1840,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.struct.rest: arm 321 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.wildcard: arm 425 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.empty: arm 178 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.package.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1842,7 +1856,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.package.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1850,7 +1864,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.package.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1858,7 +1872,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.package.public.restricted: scope's step at content is not a plain slot"
+    "message": "statement.import.package.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1866,7 +1880,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.private: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1882,7 +1896,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.public.internal: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1890,7 +1904,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content below a holder with no builder"
+    "message": "statement.import.public.parent: a preset at visibilityModifier.content.visibilityModifierPubScope.content passes the step at content, which is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1898,7 +1912,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.import.public.restricted: scope's step at content is not a plain slot"
+    "message": "statement.import.public.restricted: scope's step at content is mounted, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1906,7 +1920,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "statement.match: arms's step at matchBlockArms is not a plain slot"
+    "message": "statement.match: arms's step at matchBlockArms is seated, not a plain slot"
   },
   {
     "scope": "grammar",
@@ -1923,117 +1937,5 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.function: a container at content with no builder of its own"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive: arm 58 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.boolean: arm 72 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.character: arm 74 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.floating.float32: arm 70 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.floating.float64: arm 71 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int128: arm 66 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int16: arm 60 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int32: arm 62 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int64: arm 64 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.int8: arm 58 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.integral.size: arm 68 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.never: arm 254 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.primitive.string: arm 73 builds through its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.unit: arm 244 builds through its holder"
   }
 ]

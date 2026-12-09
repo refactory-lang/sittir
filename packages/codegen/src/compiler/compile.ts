@@ -2,6 +2,7 @@ import { evaluatePackage, readsGrammarBindings, type PackageEvaluationOptions } 
 import { loadPackageIdTables } from './generated-metadata.ts';
 import { assertPackageBindingsFresh } from '../bindings/module.ts';
 import type { GrammarPackage } from '../grammars.ts';
+import { stampCopyFolds } from './model/copy-folds.ts';
 import { stampReservedWordsets } from './model/reserved-wordsets.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
@@ -85,6 +86,7 @@ export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof coll
 		reportedAbsentNames: nodeMap.droppedKinds,
 		grammar
 	});
+	stampCopyFolds(nodeMap);
 	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
 }
 

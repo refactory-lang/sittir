@@ -1,6 +1,6 @@
 import { completeNodeMap, type Compilation } from '../../compiler/compile.ts';
 import { backtrackingRecord } from '../../compiler/diagnostics/pattern-backtracking.ts';
-import { blockedRecords, type AssembledDiagnosis, expectationsInEitherSpelling, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
+import { blockedRecords, EXPECT_DIAGNOSTICS_STALE, type AssembledDiagnosis, expectationsInEitherSpelling, staleExpectEntries, withoutOrphanedGroups } from '../../compiler/diagnostics/grammar-diagnostics.ts';
 import type { LinkedGrammar, NodeMap, RawGrammar } from '../../compiler/types.ts';
 import { ruleListParts } from '../../dsl/rule-patterns.ts';
 import { externalsReadAs } from '../../dsl/wire/render-as-visibility.ts';
@@ -72,8 +72,10 @@ function placedAt(
 	evaluated: RawGrammar,
 	allowDiagnostics: ReadonlySet<string> | undefined
 ): SurfacedDiagnostics {
-	const placed = records.length === 0 || existing.includes(records[0]!) ? existing : [...existing.slice(0, at), ...records, ...existing.slice(at)];
-	return { grammarDiagnostics: placed, blocked: blockedRecords(records, expectationsInEitherSpelling(evaluated), allowDiagnostics) };
+	const spliced = records.length === 0 || existing.includes(records[0]!) ? existing : [...existing.slice(0, at), ...records, ...existing.slice(at)];
+	const raised = spliced.filter((record) => record.code !== EXPECT_DIAGNOSTICS_STALE);
+	const stale = staleExpectEntries(evaluated, raised);
+	return { grammarDiagnostics: [...raised, ...stale], blocked: blockedRecords([...records, ...stale], expectationsInEitherSpelling(evaluated), allowDiagnostics) };
 }
 
 export function surfaceCompilation(compilation: Compilation, allowDiagnostics?: ReadonlySet<string>): SurfacedCompilation {

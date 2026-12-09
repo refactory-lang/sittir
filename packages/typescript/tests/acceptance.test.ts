@@ -66,3 +66,98 @@ describe('class accessor modifiers', () => {
 		expect(found).toHaveLength(1);
 	});
 });
+
+describe('using, import and export in a case clause', () => {
+	it.each([
+		['using declaration in a case clause', 'switch (x) { case 1: using d = f(); }\n'],
+		['export in a case clause', 'switch (x) { case 1: export const y = 1; }\n'],
+		['import in a case clause', "switch (x) { case 1: import y from 'z'; }\n"],
+		['await using declaration in a default clause', 'switch (x) { default: await using d = f(); }\n'],
+		['export in a default clause', 'switch (x) { default: export const y = 1; }\n'],
+		['import in a default clause', "switch (x) { default: import y from 'z'; }\n"],
+		['import alias in a case clause', 'switch (x) { case 1: import y = N.x; }\n'],
+		['import alias in a default clause', 'switch (x) { default: import y = N.x; }\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	it.each([
+		['using declaration in a block in a case clause', 'switch (x) { case 1: { using d = f(); } }\n'],
+		['using declaration in an if body in a case clause', 'switch (x) { case 1: if (x) { using d = f(); } }\n'],
+		['lexical declaration in a case clause', 'switch (x) { case 1: let y = 1; }\n'],
+		['import alias at the top level', 'import y = N.x;\n'],
+		['import alias in a namespace', 'namespace M { import y = N.x; }\n'],
+		['exported import alias', 'export import y = N.x;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});
+
+describe('declarations in a one-statement body', () => {
+	it.each([
+		['const declaration as an if body', 'if (x) const y = 1;\n'],
+		['using declaration as an if body', 'if (x) using d = f();\n'],
+		['type alias as an if body', 'if (x) type T = number;\n'],
+		['interface as an if body', 'if (x) interface I {}\n'],
+		['namespace as an if body', 'if (x) namespace N {}\n'],
+		['module as an if body', 'if (x) module M {}\n'],
+		['ambient declaration as an if body', 'if (x) declare const y: number;\n'],
+		['import alias as an if body', 'if (x) import A = B;\n'],
+		['export as an if body', 'if (x) export const y = 1;\n'],
+		['import as an if body', "if (x) import y from 'z';\n"],
+		['empty statement as an if body', 'if (x);\n'],
+		['empty statement as an if body before an else', 'if (x); else {}\n'],
+		['empty statement as an else-if body', 'if (x) {} else if (x);\n'],
+		['const declaration as an else body', 'if (x) {} else const y = 1;\n'],
+		['const declaration as a for body', 'for (;;) const y = 1;\n'],
+		['const declaration as a for-of body', 'for (const k of [1]) const y = 1;\n'],
+		['const declaration as a for-in body', 'for (const k in o) const y = 1;\n'],
+		['const declaration as a while body', 'while (x) const y = 1;\n'],
+		['const declaration as a do body', 'do const y = 1; while (x);\n'],
+		['const declaration as a with body', 'with (o) const y = 1;\n'],
+		['using declaration after a label', 'L: using d = f();\n'],
+		['var declaration after a label', 'L: var y = 1;\n'],
+		['exported using declaration', 'export using d = f();\n'],
+		['exported await using declaration', 'export await using d = f();\n'],
+		['default-exported using declaration', 'export default using d = f();\n']
+	])('rejects the %s', (_, source) => {
+		expect(errorsOf(source)).not.toEqual([]);
+	});
+
+	const labelledStatement = (source: string) => {
+		const [label] = [...ts.parse(source).$query().$descendants.ofType(ts.kinds.LabeledStatement)];
+		return [...label!.$query().$children.ofType(ts.kinds.ExpressionStatement)][0]!;
+	};
+
+	it('reads a labelled function as an expression statement holding a function expression, since the grammar has no expression statement lookahead', () => {
+		expect(errorsOf('L: function g() {}\n')).toEqual([]);
+		expect([...labelledStatement('L: function g() {}\n').$query().$children.ofType(ts.kinds.FunctionExpression)]).toHaveLength(1);
+	});
+
+	it('reads a labelled class as an expression statement holding a class expression, since the grammar has no expression statement lookahead', () => {
+		expect(errorsOf('L: class C {}\n')).toEqual([]);
+		expect([...labelledStatement('L: class C {}\n').$query().$children.ofType(ts.kinds.Class)]).toHaveLength(1);
+	});
+
+	it.each([
+		['var declaration as an if body', 'if (x) var y = 1;\n'],
+		['function declaration as an if body', 'if (x) function g() {}\n'],
+		['class declaration as an if body', 'if (x) class C {}\n'],
+		['enum as an if body', 'if (x) enum E { A }\n'],
+		['block holding a const declaration as an if body', 'if (x) { const y = 1; }\n'],
+		['labelled statement as an if body', 'if (x) L: f();\n'],
+		['labelled block holding a const declaration', 'L: { const y = 1; }\n'],
+		['exported const declaration', 'export const y = 1;\n'],
+		['default-exported class', 'export default class {}\n'],
+		['exported import alias', 'export import A = B;\n'],
+		['exported const declaration in a namespace', 'namespace N { export const y = 1; }\n'],
+		['empty block as an if body', 'if (x) {}\n'],
+		['empty statement as an else body', 'if (x) {} else;\n'],
+		['empty statement as a for body', 'for (;;);\n'],
+		['empty statement as a while body', 'while (x);\n'],
+		['empty statement as a do body', 'do; while (x);\n'],
+		['empty statement after a label', 'L: ;\n']
+	])('accepts the %s', (_, source) => {
+		expect(errorsOf(source)).toEqual([]);
+	});
+});

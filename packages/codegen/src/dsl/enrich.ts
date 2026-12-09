@@ -96,6 +96,7 @@ import {
 	type RuleListEntry,
 	peelPrecs,
 	unwrapPrec,
+	mintAddsNodeLevel,
 	isEmptyChoice,
 	normalizeEnumMembers
 } from './rule-patterns.ts';
@@ -256,7 +257,8 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 			grp: 0,
 			arm: 0,
 			supertypeNames: formCtx.supertypeNames,
-			elementChoices: elementChoiceSlots(rule, authored.fieldSites?.get(name) ?? [], ruleOrigins)
+			elementChoices: elementChoiceSlots(rule, authored.fieldSites?.get(name) ?? [], ruleOrigins),
+			oneFieldArms: oneFieldArmsOf(rule, authored.fieldSites?.get(name) ?? [])
 		});
 	}
 	for (const owners of [enrichedRules, clauseGroupRules]) {
@@ -299,6 +301,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		symbol: textTokenSymbol,
 		namingRules: formTokens.rules
 	});
+	for (const name of Object.keys(mergedRules)) delete mergedRules[name];
 	Object.assign(mergedRules, textTokens.rules);
 	for (const name of textTokens.mintedNames) ruleOrigins.set(name, { kind: 'text', owners: textTokens.owners[name]! });
 	const priorWhitespaceExternals = new Set(getEnrichWhitespace(baseInput).addedExternals);
@@ -866,6 +869,7 @@ interface SeparatedListTail {
 	readonly repeatCursor: Rule;
 	readonly inner: RuntimeRule;
 	readonly innerElement: Rule;
+	readonly elementField: string | undefined;
 	readonly outerPrecStack: readonly PrecWrapperLike[];
 	readonly innerPrecStack: readonly PrecWrapperLike[];
 }
@@ -879,10 +883,13 @@ function separatedListTail(members: readonly Rule[], i: number, symbols: SymbolS
 	const detected = separatorOf(inner, symbols);
 	if (!detected || detected.trailing) return null;
 	const innerElement = detected.content as unknown as Rule;
-	if (!sameElementShape(leading, innerElement)) return null;
+	const labelled = !isFieldType((leading as { type: string }).type) && isFieldType((innerElement as { type: string }).type)
+		? (innerElement as unknown as { name: string; content: Rule })
+		: undefined;
+	if (!sameElementShape(leading, labelled?.content ?? innerElement)) return null;
 	if (hasFieldedArm(leading)) return null;
 	if (matchesEmpty(leading as unknown as RuntimeRule)) return null;
-	return { repeatCursor, inner, innerElement, outerPrecStack, innerPrecStack };
+	return { repeatCursor, inner, innerElement, elementField: labelled?.name, outerPrecStack, innerPrecStack };
 }
 
 function fieldTerminatedListElements(
@@ -920,6 +927,11 @@ function fieldSeparatedListElements(
 		if (isFieldType((leading as { type: string }).type)) continue;
 		const tail = separatedListTail(members, i, symbols);
 		if (!tail) continue;
+		if (tail.elementField !== undefined) {
+			const labelledMembers = members.slice();
+			labelledMembers[i] = makeField(tail.elementField, leading);
+			return { ...(seqRule as object), members: labelledMembers } as Rule;
+		}
 		const { repeatCursor, inner, innerElement, outerPrecStack, innerPrecStack } = tail;
 		const fieldName = reserve(elementSlotName(leading, site, ruleOrigins));
 
@@ -1799,6 +1811,7 @@ interface ClauseHoistCounter {
 	arm: number;
 	readonly supertypeNames?: ReadonlySet<string>;
 	readonly elementChoices?: ReadonlyMap<string, ElementSlot>;
+	readonly oneFieldArms?: ReadonlySet<string>;
 }
 
 function appendTrailingMemberToOptionalSeq(optSeqRule: Rule, trailingOptional: Rule): Rule {
@@ -2073,9 +2086,9 @@ function applyClauseHoist(
 		let lifted = false;
 		const newMembers = members.map((m) => {
 			const out = applyClauseHoist(parentKind, m, ctx, counter, ambientPrec);
-			const literalOnlySplit = members.some((sib) => sib !== m && armsDifferOnlyByLiteralChoice(out, sib));
+			const literalOnlySplit = members.some((sib) => sib !== m && armsDifferOnlyByLiteralChoice(out, sib, ctx.sourceSymbols, ctx.kwRules));
 			const structured =
-				permutationChoice || literalOnlySplit || selfFold
+				permutationChoice || literalOnlySplit || selfFold || counter.oneFieldArms?.has(ruleKey(m as RuntimeRule)) === true
 					? null
 					: mintStructuredChoiceArm(out, armParent, ctx, armCounter, collidingLeadingNames, ambientPrec);
 			const routed = structured !== null || permutationChoice || literalOnlySplit || selfFold || !fieldRoutedArms.includes(m)
@@ -2219,9 +2232,9 @@ function isLabelledSlotChoice(rule: Rule): boolean {
 	return !armTopologies(partitionChoiceArms<AnyRule>({ members }, dslArmStage)).has('structured') && members.some((m) => degenerateArmFieldName(m, dslArmStage) !== undefined);
 }
 
-function isBareWordReference(body: Rule, word: string | null): boolean {
+function isBareWordReference(name: string, body: Rule, word: string | null): boolean {
 	const shaped = body as { type?: string; name?: string };
-	return word !== null && isSymbolType(shaped.type as string) && shaped.name === word;
+	return word !== null && (name === word || (isSymbolType(shaped.type as string) && shaped.name === word));
 }
 
 function mintStructuredChoiceArm(
@@ -2257,11 +2270,10 @@ function mintStructuredChoiceArm(
 	if (isSymbolType(t)) {
 		const name = (arm as { name?: string }).name;
 		if (typeof name !== 'string' || !name.startsWith('_')) return null;
-		if (counter.supertypeNames?.has(name)) return null;
 		if (Object.hasOwn(clauseGroupRules, name) || ctx.isPriorMint(name)) return null;
 		const body = rulesBag[name];
-		if (!body || matchesEmpty(body) || isInlineSafe(body, ctx.sourceSymbols) || isBareWordReference(body, ctx.word)) return null;
-		if (isSupertypeLike(body) || coveredByAuthoredGroup(body, ctx)) return null;
+		if (!body || matchesEmpty(body) || isInlineSafe(body, ctx.sourceSymbols) || isBareWordReference(name, body, ctx.word)) return null;
+		if (mintAddsNodeLevel(body, counter.supertypeNames?.has(name) === true) || coveredByAuthoredGroup(body, ctx)) return null;
 		const promoted = promoteExistingHiddenRuleName(name, parentKind, ctx, counter, 'arm');
 		if (!promoted) return null;
 		rulesBag[name] = withHoistedAnnotation(body);
@@ -2302,14 +2314,98 @@ function elementSlotName(
 	);
 }
 
+function authoredFieldAt(authoredSites: readonly AuthoredFieldSite[], path: readonly number[]): string | undefined {
+	return authoredSites.find((site) => site.path.length === path.length && site.path.every((step, i) => step === path[i]))?.name;
+}
+
+function oneFieldArmsOf(rule: Rule, authoredSites: readonly AuthoredFieldSite[]): ReadonlySet<string> {
+	const held = new Set<string>();
+	const declined = new Set<string>();
+	const everyPositionFielded = (node: AnyRule, path: readonly number[]): boolean => {
+		if (authoredFieldAt(authoredSites, path) !== undefined) return true;
+		const core = unwrapPrec(node) as AnyRule;
+		switch (core.type) {
+			case FIELD:
+				return true;
+			case REPEAT:
+			case REPEAT1:
+			case OPTIONAL:
+				return everyPositionFielded((core as { content: AnyRule }).content, [...path, 0]);
+			case SEQ:
+			case CHOICE: {
+				const held = core.members.map((m, i) => ({ m, i })).filter(({ m }) => !isBlank(m));
+				return held.length > 0 && held.every(({ m, i }) => everyPositionFielded(m, [...path, i]));
+			}
+			default:
+				return false;
+		}
+	};
+	const fieldNamesIn = (node: AnyRule, path: readonly number[], names: Set<string>): Set<string> => {
+		const authored = authoredFieldAt(authoredSites, path);
+		if (authored !== undefined) names.add(authored);
+		const core = unwrapPrec(node) as AnyRule;
+		switch (core.type) {
+			case FIELD:
+				names.add(core.name);
+				return fieldNamesIn((core as { content: AnyRule }).content, [...path, 0], names);
+			case REPEAT:
+			case REPEAT1:
+			case OPTIONAL:
+				return fieldNamesIn((core as { content: AnyRule }).content, [...path, 0], names);
+			case SEQ:
+			case CHOICE:
+				core.members.forEach((m, i) => fieldNamesIn(m, [...path, i], names));
+				return names;
+			default:
+				return names;
+		}
+	};
+	const armField = (arm: AnyRule, path: readonly number[]): string | undefined => {
+		if (!everyPositionFielded(arm, path)) return undefined;
+		const names = fieldNamesIn(arm, path, new Set());
+		return names.size === 1 ? [...names][0] : undefined;
+	};
+	const walk = (node: AnyRule, path: readonly number[]): void => {
+		if (isPrecWrapper(node)) {
+			walk((node as { content: AnyRule }).content, path);
+			return;
+		}
+		switch (node.type) {
+			case CHOICE: {
+				const arms = node.members.map((arm, i) => ({ arm, path: [...path, i] })).filter(({ arm }) => !isBlank(arm));
+				const fields = new Set(arms.map(({ arm, path: at }) => armField(arm, at)));
+				const oneList = fields.size === 1 && !fields.has(undefined);
+				for (const { arm } of arms) {
+					if ((unwrapPrec(arm) as AnyRule).type === SEQ) (oneList ? held : declined).add(ruleKey(arm as RuntimeRule));
+				}
+				node.members.forEach((m, i) => walk(m, [...path, i]));
+				return;
+			}
+			case SEQ:
+				node.members.forEach((m, i) => walk(m, [...path, i]));
+				return;
+			case REPEAT:
+			case REPEAT1:
+			case OPTIONAL:
+			case FIELD:
+				walk((node as { content: AnyRule }).content, [...path, 0]);
+				return;
+			default:
+				return;
+		}
+	};
+	walk(rule as AnyRule, []);
+	for (const key of declined) held.delete(key);
+	return held;
+}
+
 function elementChoiceSlots(
 	rule: Rule,
 	authoredSites: readonly AuthoredFieldSite[],
 	ruleOrigins: ReadonlyMap<string, EnrichRuleOrigin>
 ): ReadonlyMap<string, ElementSlot> {
 	const slots = new Map<string, ElementSlot>();
-	const authoredAt = (path: readonly number[]): string | undefined =>
-		authoredSites.find((site) => site.path.length === path.length && site.path.every((step, i) => step === path[i]))?.name;
+	const authoredAt = (path: readonly number[]): string | undefined => authoredFieldAt(authoredSites, path);
 	const walk = (node: AnyRule, path: readonly number[], repeat: { readonly path: readonly number[]; readonly separated: boolean } | undefined): void => {
 		if (isPrecWrapper(node)) {
 			walk((node as { content: AnyRule }).content, path, repeat);

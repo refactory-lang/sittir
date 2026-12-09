@@ -86,17 +86,17 @@ const T = "token(choice('x', seq('y', 'z')))";
 const withoutIds = (raw: { rules: object; supertypes?: unknown }): string =>
 	JSON.stringify({ rules: raw.rules, supertypes: raw.supertypes }, (key, value: unknown) => (key === 'id' ? undefined : value));
 
-describe('an inline token the hoist splits reads as the same token authored as a named rule', () => {
+describe('an inline token the hoist splits reads as the same token authored as a named rule right after its owner', () => {
 	it.each([
-		['no edit', `source: ($) => seq('(', ${T}, ')')`, "source: ($) => seq('(', $.source_text, ')')", 'source_text', ''],
-		['an edit on one owner of a shared token', `source: ($) => choice($.a, $.b), a: () => repeat1(${T}), b: () => seq('(', ${T}, ')')`, "source: ($) => choice($.a, $.b), a: ($) => repeat1($.a_text), b: ($) => seq('(', $.a_text, ')')", 'a_text', "edits: { a: { 0: () => token('NEW') } }"],
-		['an edit on its only owner', `source: ($) => seq('(', ${T}, ')')`, "source: ($) => seq('(', $.source_text, ')')", 'source_text', "edits: { source: { 1: () => token('NEW') } }"],
-		['a field-named group over it', `source: ($) => field('text', optional(seq('(', ${T}, ')')))`, "source: ($) => field('text', optional(seq('(', $.source_text, ')')))", 'source_text', ''],
-		['an owner that also holds an unsplit text token', `source: ($) => seq(${T}, /[a-z]+/)`, "source: ($) => seq($.source_text1, /[a-z]+/)", 'source_text1', ''],
-		['an edit on one owner after the clause hoist moved the other', `source: ($) => seq(${T}, field('tail', optional(seq(${T}, $.word))))`, "source: ($) => seq($.source_text, field('tail', optional(seq($.source_text, $.word))))", 'source_text', "edits: { source: { 0: () => token('NEW') } }"]
-	])('%s', async (_, inline, named, name, config) => {
+		['no edit', `source: ($) => choice($.root, $.other), root: ($) => seq('(', ${T}, ')'), other: () => 'z'`, `source: ($) => choice($.root, $.other), root: ($) => seq('(', $.root_text, ')'), root_text: () => ${T}, other: () => 'z'`, ''],
+		['an edit on one owner of a shared token', `source: ($) => choice($.a, $.b), a: () => repeat1(${T}), b: () => seq('(', ${T}, ')')`, `source: ($) => choice($.a, $.b), a: ($) => repeat1($.a_text), a_text: () => ${T}, b: ($) => seq('(', $.a_text, ')')`, "edits: { a: { 0: () => token('NEW') } }"],
+		['an edit on its only owner', `source: ($) => choice($.root, $.other), root: ($) => seq('(', ${T}, ')'), other: () => 'z'`, `source: ($) => choice($.root, $.other), root: ($) => seq('(', $.root_text, ')'), root_text: () => ${T}, other: () => 'z'`, "edits: { root: { 1: () => token('NEW') } }"],
+		['a field-named group over it', `source: ($) => choice($.root, $.other), root: ($) => field('text', optional(seq('(', ${T}, ')'))), other: () => 'z'`, `source: ($) => choice($.root, $.other), root: ($) => field('text', optional(seq('(', $.root_text, ')'))), root_text: () => ${T}, other: () => 'z'`, ''],
+		['an owner that also holds an unsplit text token', `source: ($) => choice($.root, $.other), root: ($) => seq(${T}, /[a-z]+/), other: () => 'z'`, `source: ($) => choice($.root, $.other), root: ($) => seq($.root_text1, /[a-z]+/), root_text1: () => ${T}, other: () => 'z'`, ''],
+		['an edit on one owner after the clause hoist moved the other', `source: ($) => choice($.root, $.other), root: ($) => seq(${T}, field('tail', optional(seq(${T}, $.word)))), other: () => 'z'`, `source: ($) => choice($.root, $.other), root: ($) => seq($.root_text, field('tail', optional(seq($.root_text, $.word)))), root_text: () => ${T}, other: () => 'z'`, "edits: { root: { 0: () => token('NEW') } }"]
+	])('%s', async (_, inline, named, config) => {
 		const inlined = await evaluateTempGrammar({ extras: '', rules: inline }, config, {});
-		const authored = await evaluateTempGrammar({ extras: '', rules: `${named}, ${name}: () => ${T}` }, config, {});
+		const authored = await evaluateTempGrammar({ extras: '', rules: named }, config, {});
 		expect((inlined.layerDiagnostics ?? []).map((d) => d.code)).toEqual([]);
 		expect(withoutIds(inlined)).toEqual(withoutIds(authored));
 	}, 60_000);

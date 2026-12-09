@@ -9,6 +9,7 @@ Per-declaration reference for `packages/codegen/src/emitters/surface/`: the fact
 
 ```text
 /** Does this keyword / pattern kind get a flat `ir.<irKey>` entry —
+ *  no copy that gets no generated name (`node-map.ts::isNamelessCopy`),
  *  user-facing (the assemble-time fact: visible, or hidden but an alias
  *  source or a variant child; sittir's own layout kinds are not), not
  *  inlined, with a factory, a legal identifier key and a catalog id?
@@ -168,7 +169,7 @@ Whether a mounted child can be a node arm. A supertype qualifies when it is vari
 ### `packages/codegen/src/emitters/surface/sub-factories.ts::armValuesOf`
 
 The values `derive` walks for one slot. A value mounts one of two ways: a
-labelled value (`isLabelled`) mounts unless it is itself a member of the
+labelled value (`isLabelled`) mounts unless it is a node-backed member of the
 supertype its label names (`isInlinedMember` — an inlined supertype member
 is that supertype's own arm, not a second arm of the slot holding the
 reference to it) or fails `seatsInlinedLabel` (a label minted by an inline
@@ -189,11 +190,13 @@ storage kind, or a terminal's `resolvedKind`.
 
 ### `packages/codegen/src/emitters/surface/sub-factories.ts::isInlinedMember`
 
-Whether a labelled value is one of the very supertype's own subtypes that
-its label names (`owner = nodeMap.nodes.get(value.variantOf)`, matched by
-`kindOfValue` against `owner.subtypes`). `armValuesOf` skips such a value:
-it is the supertype's own arm, surfaced when the supertype itself is
-walked, not a second arm of the parent slot holding the reference to it.
+Whether a labelled node-backed value is one of the very supertype's own
+subtypes that its label names (`owner = nodeMap.nodes.get(value.variantOf)`,
+matched by `kindOfValue` against `owner.subtypes`). `armValuesOf` skips such
+a value: it is the supertype's own arm, surfaced when the supertype itself
+is walked, not a second arm of the parent slot holding the reference to it.
+A terminal value is never one: a fixed token has no builder of its own, so
+its value arm is the only route that seats it at the slot.
 
 ### `packages/codegen/src/emitters/surface/sub-factories.ts::seatsInlinedLabel`
 
@@ -267,10 +270,15 @@ A group is flattenable when its kind is `seated` (a hidden group) or the referen
 ### `packages/codegen/src/emitters/surface/sub-factories.ts::elementsSeatOf`
 
 The shape-3 seats: every multiple slot — a compound's list slot or a list
-kind's own elements — among whose values exactly one is a hoisted,
+kind's own elements — among whose values one is a hoisted,
 config-shaped compound (python `comparison_operator.comparators` holding
 `_comparison_operator_comparator`; rust's `_type_arguments_elements` holding
-`_type_argument` beside the bare types it also admits). A repeated group
+`_type_argument` beside the bare types it also admits), or several are, each
+with a config key no other has (`keyedApart`: go `source_file.elements`
+holding `source_file_arm1`, with `statement`, and `source_file_arm2`, with
+`topLevelDeclaration`). Each such group is a seat of its own. When one group's keys
+cover another's, a config of the second is also a config of the first, so
+neither is seated. A repeated group
 cannot flatten, so the slot takes the group's configs among its elements and
 the overlay builds each one (`elementsShape`); an element that is not a
 config of that group — a built node, a kind id — passes through. A parent
@@ -693,7 +701,7 @@ One holder slot's wrapper chain: the holder kind, the slot, the accessor that re
 
 ### `packages/codegen/src/emitters/surface/wrapper-chain.ts::wrapperChainOf`
 
-The chain a holder slot hoists through, or `undefined` when the slot reads as its own wrapper: each wrapper holds one slot of nodes only and the slot holds one wrapper kind, the chain stops where a list sits in a list, and a hidden or leaf-holding wrapper is not hoisted.
+The chain a holder slot hoists through, or `undefined` when the slot reads as its own wrapper: each wrapper holds one slot of nodes only and the slot holds one wrapper kind, the chain stops where a list sits in a list, and a hidden or leaf-holding wrapper is not hoisted. A wrapper spells only fixed tokens besides its slot, except an optional trailing separator written right after the slot (`isTrailingSeparator`), which it keeps.
 
 ### `packages/codegen/src/emitters/surface/wrapper-chain.ts::wrapperChainsOf`
 
@@ -727,6 +735,14 @@ Whether `slot` is the last slot of some chain: a slot the hoisted surface reads 
 
 Whether hop `hop` of a chain is a list or holds one: its wrapper is a list node or the wrapper's slot is multiple. The one per-hop list fact: `chainWrapExpr` spreads items at such a hop, `hoistedCardinality` makes the hoisted slot multiple, and `chainReadsAsList` reads the slot as a list.
 
+
+### `packages/codegen/src/emitters/surface/wrapper-chain.ts::writtenSlotOf`
+
+The wrapper's slot that `rule` writes: the slot its field names, else the slot its rule id names (`slotWrittenAt`). The wrapper walk's one answer to which slot a member writes, read by `isTheSlot` and `isTrailingSeparator`.
+
+### `packages/codegen/src/emitters/surface/wrapper-chain.ts::isTrailingSeparator`
+
+Whether `rule` is an optional trailing separator: an optional member that writes an option (a slot bound to a preference) whose every value is a fixed punctuation token (`compiler/model/node-map.ts::AssembledPunctuation`). An optional keyword option there (`async`) is no separator: a rebuild through the value would take the option's blank default and drop the keyword, so it stops the chain. The wrapper walk passes over one written right after the wrapper's one slot, as a list's optional trailing separator is passed over: the separator stays on the wrapper, a set through the wrapper keeps it, and a new build's options decide it. Typescript's `setter_parameters` holds its one parameter and an optional trailing comma this way, so the setters read their `SetterParameter` through it. An option anywhere else in the wrapper still stops the chain.
 
 ### `packages/codegen/src/emitters/surface/surface.ts::SurfaceFacts`
 

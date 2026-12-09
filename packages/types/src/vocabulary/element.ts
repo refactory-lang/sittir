@@ -6,6 +6,7 @@ export interface Element<G extends GrammarMap, K extends Under<'element'> = 'ele
 
 export interface ElementSynonyms {
 	readonly map: 'dictionary' | 'dict';
+	readonly resource: 'using';
 	readonly spread: 'splat' | 'unpack';
 }
 

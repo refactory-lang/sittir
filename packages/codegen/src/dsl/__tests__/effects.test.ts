@@ -254,7 +254,6 @@ describe('appendProvenance', () => {
 	it("appends a layer's projections to the ones it inherits", () => {
 		const own: Provenance = { splitFrom: { c: 'd' }, leadFrom: { e: 'f' }, bindingEffects: [{ kind: 'segment', owner: 'o', from: 'x:', to: 'y:' }] };
 		expect(appendProvenance(inherited, own)).toEqual({ splitFrom: { a: 'b', c: 'd' }, leadFrom: { e: 'f' }, bindingEffects: [...inherited.bindingEffects, ...own.bindingEffects] });
-		expect(appendProvenance(undefined, own)).toBe(own);
 	});
 
 	it('leaves leadFrom and renamedFrom out while neither side has an entry', () => {

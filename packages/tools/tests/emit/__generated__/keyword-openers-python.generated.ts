@@ -31,10 +31,12 @@ export function rebuildKeywordOpenersPythonGenerated() {
 				value: py.build.list(py.build.integerDecimal.plain("1")),
 			})))),
 		}), py.build.forStatement({
-			left: py.build.identifier("i"),
-			right: py.build.parenthesizedExpression(py.build.identifier("a")),
+			target: py.build.identifier("i"),
+			iterable: py.build.parenthesizedExpression(py.build.identifier("a")),
 			body: py.build.suiteBlock(py.build.simpleStatements(py.kinds.PassStatement)),
-		}), py.build.simpleStatements(py.build.assertStatement(py.build.parenthesizedExpression(py.build.identifier("x")))), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression(py.build.identifier("x")))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
+		}), py.build.simpleStatements(py.build.assertStatement({
+			condition: py.build.parenthesizedExpression(py.build.identifier("x")),
+		})), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression(py.build.identifier("x")))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({
 			name: py.build.identifier("g"),
 			value: py.build.lambda({
 				body: py.build.parenthesizedExpression(py.build.identifier("x")),
@@ -60,8 +62,8 @@ export function rebuildKeywordOpenersPythonGenerated() {
 			value: py.build.listComprehension({
 				body: py.build.identifier("i"),
 				clauses: py.build.comprehensionClauses(py.build.forInClause({
-					left: py.build.identifier("i"),
-					rights: [py.build.parenthesizedExpression(py.build.identifier("a"))],
+					target: py.build.identifier("i"),
+					iterables: [py.build.parenthesizedExpression(py.build.identifier("a"))],
 				}), py.build.ifClause(py.build.parenthesizedExpression(py.build.identifier("i")))),
 			}),
 		}))), py.build.simpleStatements(py.build.expressionStatement(py.build.assignmentEq({

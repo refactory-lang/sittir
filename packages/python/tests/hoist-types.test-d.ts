@@ -18,7 +18,7 @@ export function chainOfTwoReadsAsItsElements(): void {
 
 export function singleWrapperReadsAsWhatItHolds(): void {
 	expectTrue<Equals<Extract<ReturnType<T.TypedParameter['type']>, T.Type>, never>>();
-	expectTrue<Equals<ReturnType<T.TryStatement['finalizer']>, T.Suite | undefined>>();
+	expectTrue<Equals<ReturnType<T.TryStatement['finallyClause']>, T.Suite | undefined>>();
 }
 
 export function listOfWrappersReadsAsListOfWhatTheyHold(): void {
@@ -27,5 +27,5 @@ export function listOfWrappersReadsAsListOfWhatTheyHold(): void {
 }
 
 export function holderThatAdmitsAnotherKindKeepsTheWrapper(): void {
-	expectTrue<Equals<ReturnType<T.IfStatement['alternatives']>, readonly (T.ElifClause | T.ElseClause)[]>>();
+	expectTrue<Equals<ReturnType<T.IfStatement['alternative']>, T.ElifClause | T.ElseClause | undefined>>();
 }

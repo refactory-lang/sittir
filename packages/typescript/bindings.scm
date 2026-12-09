@@ -47,7 +47,7 @@
 (method_definition_setter (accessibility_modifier "private")) @declaration.member.property.setter.private
 (method_definition_setter (accessibility_modifier "protected")) @declaration.member.property.setter.protected
 (method_definition_setter (accessibility_modifier "public")) @declaration.member.property.setter.public
-(class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (identifier) @name) @declaration.member.constructor (#eq? @name "constructor")))
+(class_body_member_method ((method_definition_plain !static !override !readonly !async !accessor_kind !optional !type_parameters !return_type name: (identifier) @_name) @declaration.member.constructor (#eq? @_name "constructor")))
 (constructor_declaration) @declaration.member.constructor
 ((constructor_declaration (accessibility_modifier "private")) @declaration.member.constructor.private)
 ((constructor_declaration (accessibility_modifier "protected")) @declaration.member.constructor.protected)
@@ -120,10 +120,16 @@
 (lexical_declaration kind: "const") @declaration.variable.constant
 (lexical_declaration kind: "let") @declaration.variable.reassignable
 (variable_declaration) @declaration.variable.reassignable.function_scoped
+(using_declaration) @declaration.variable
+(using_declaration "using" @disposable)
+(using_declaration await: _ @async)
 (for_initializer_let_const_kind) @declaration.variable
 (for_initializer_let_const_kind kind: "const") @declaration.variable.constant
 (for_initializer_let_const_kind kind: "let") @declaration.variable.reassignable
 (for_initializer_var_kind) @declaration.variable.reassignable.function_scoped
+(for_initializer_using_kind) @declaration.variable
+(for_initializer_using_kind "using" @disposable)
+(for_initializer_using_kind await: _ @async)
 (variable_declarator_plain) @declaration.variable
 (variable_declarator_definite) @declaration.variable
 (variable_declarator_definite "!" @definite)
@@ -161,7 +167,7 @@
 
 ; Each owner keeps the ordinary list after receiver extraction.
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(abstract_method_signature_setter (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
+(abstract_method_signature_setter (setter_parameters parameter: (_) @parameters))
 (call_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (construct_signature (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (constructor_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
@@ -173,9 +179,9 @@
 (generator_function (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (generator_function_declaration (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
 (method_definition_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_definition_setter (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
+(method_definition_setter (setter_parameters parameter: (_) @parameters))
 (method_signature_plain (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
-(method_signature_setter (formal_parameters (formal_parameters_elements item: (_)* @parameters)?))
+(method_signature_setter (setter_parameters parameter: (_) @parameters))
 (abstract_method_signature_plain (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 (call_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @receiver)))
 ((construct_signature (formal_parameters (formal_parameters_elements . (required_parameter pattern: (this)) @dropped))) (#set! reason "a construct signature does not declare a receiver"))
@@ -201,14 +207,32 @@
 (if_statement) @statement.if
 (if_statement consequence: (statement_block statements: (_) @statements))
 (if_statement consequence: (_) @statements)
+(if_statement alternative: (else_clause body: (statement_block statements: (_) @alternative)))
+(if_statement alternative: (else_clause body: (if_statement) @alternative))
+(if_statement alternative: (else_clause body: (_) @alternative))
 (for_statement) @statement.loop.counted
 (for_statement body: (statement_block statements: (_) @statements))
 (for_statement body: (_) @statements)
 (for_in_statement) @statement.loop.for_each
+((for_in_statement operator: "of") @statement.loop.for_each)
 (for_in_statement body: (statement_block statements: (_) @statements))
 (for_in_statement body: (_) @statements)
 (for_in_statement await: _ @async)
-(for_in_statement (_for_header) @header)
+((for_in_statement operator: "in") @statement.loop.for_each.enumerate)
+(for_in_statement left: (_) @target)
+(for_in_statement right: (_) @iterable)
+(for_declaration_var_kind) @declaration.variable.reassignable.function_scoped
+(for_declaration_let_const_kind) @declaration.variable
+(for_declaration_let_const_kind kind: "const") @declaration.variable.constant
+(for_declaration_let_const_kind kind: "let") @declaration.variable.reassignable
+(for_declaration_using_kind) @declaration.variable
+(for_declaration_using_kind "using" @disposable)
+(for_declaration_using_kind await: _ @async)
+(for_declaration_var_kind (for_binding) @declarators)
+(for_declaration_let_const_kind (for_binding) @declarators)
+(for_declaration_using_kind (for_binding) @declarators)
+(for_binding) @declaration.variable
+(for_binding name: [(array_pattern) (object_pattern)]) @declaration.variable.pattern
 (while_statement) @statement.loop.while
 (while_statement body: (statement_block statements: (_) @statements))
 (while_statement body: (_) @statements)
@@ -222,6 +246,7 @@
 (class body: (class_body members: (_) @members))
 (try_statement handler: (_)? @handlers) @statement.try
 (try_statement body: (statement_block statements: (_) @statements))
+(try_statement finalizer: (finally_clause body: (statement_block statements: (_) @finalizer)))
 (throw_statement) @statement.throw
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
@@ -231,8 +256,8 @@
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
 (export_statement_default_from (export_statement_default_from_star_from)) @statement.export.all
-(export_statement_default_declaration (declaration) @declaration)
-(export_statement_default_declaration (export_statement_default_declaration_default_kw (declaration) @declaration))
+(export_statement_default_declaration (_declaration_without_using) @declaration)
+(export_statement_default_declaration (export_statement_default_declaration_default_kw (_declaration_without_using) @declaration))
 (export_statement_default_declaration (export_statement_default_declaration_default_kw (export_statement_default_declaration_default_kw_value value: (_) @value)))
 (export_statement_equals_export expression: (_) @value)
 (export_statement_default_from type: _ @typeOnly)
@@ -255,18 +280,15 @@
 (with_statement) @statement.scope
 
 ; ── clause ─────────────────────────────────────────────────────────────────────
-(else_clause) @clause.else
-(else_clause body: (statement_block statements: (_) @statements))
-(else_clause body: (if_statement) @statements)
-(else_clause body: (_) @statements)
 (catch_clause) @clause.catch
 (catch_clause (catch_clause_group parameter: (_) @name))
 (catch_clause (catch_clause_group type: (_) @type))
 (catch_clause body: (statement_block statements: (_) @statements))
-(finally_clause) @clause.finally
-(finally_clause body: (statement_block statements: (_) @statements))
 (switch_case) @clause.case.switch
-(switch_default) @clause.case.default
+(switch_default) @clause.case.switch
+(switch_case value: (_) @labels)
+(default_case_label) @clause.case.label.default
+(switch_default labels: (default_case_label) @labels)
 (switch_case body: (_) @statements)
 (switch_default body: (_) @statements)
 (extends_clause) @clause.extends

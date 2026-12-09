@@ -1,3 +1,6 @@
+import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
+import type { CopyFold } from './model/copy-folds.ts';
+import type { ChoicePartition } from './model/choice-partition.ts';
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
 import type { WhitespaceCollision } from '../dsl/whitespace.ts';
 import type { AuthoredExternalAlias, ExternalAliasSite, RenderAsAliasProblem } from '../dsl/wire/render-as-visibility.ts';
@@ -86,6 +89,7 @@ export interface KindParserMetadata {
 	readonly supertype?: true;
 	readonly terminal?: true;
 	readonly visibleExternal?: true;
+	readonly copy?: true;
 	readonly lexicalRank?: number;
 }
 
@@ -335,7 +339,9 @@ export interface NodeMap {
 	readonly droppedKinds?: ReadonlySet<string>;
 	readonly nodeByRuleId: ReadonlyMap<RuleId, AssembledNode>;
 	readonly nodeByKindId: ReadonlyMap<number, AssembledNode>;
-	readonly slotByRuleId: ReadonlyMap<RuleId, AssembledNonterminal>;
+	readonly slotByRuleId: ReadonlyMap<string, ReadonlyMap<RuleId, AssembledNonterminal>>;
+	readonly choicePartitions?: ReadonlyMap<string, ReadonlyMap<RuleId, ChoicePartition>>;
+	readonly slotChoiceTextFailures?: ReadonlyMap<string, readonly EmitShapeFailure[]>;
 	readonly displayUnions?: DisplayUnions;
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly signatures: SignaturePool;
@@ -353,6 +359,7 @@ export interface NodeMap {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
+	copyFolds?: ReadonlyMap<string, CopyFold>;
 	readonly metadata: OpaqueFacts;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;

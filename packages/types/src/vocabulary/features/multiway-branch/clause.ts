@@ -3,16 +3,15 @@ import type { SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Clause {
 	export namespace Case {
-		export interface Default<G extends GrammarMap, K extends Under<'clause.case.default'> = 'clause.case.default'> extends SubKindOf<V.Clause.Case<G, K>> {
-			// claimed by t
+		export interface Switch<G extends GrammarMap, K extends Under<'clause.case.switch'> = 'clause.case.switch'> extends SubKindOf<V.Clause.Case<G, K>> {
 			readonly $path: K;
+			readonly labels: Slot<G, K, 'labels', V.Clause.Case.Label.Default<G> | V.Expression.Any<G> | V.Pattern.Any<G> | V.Type.Any<G>>[];
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 		}
-		export interface Switch<G extends GrammarMap, K extends Under<'clause.case.switch'> = 'clause.case.switch'> extends SubKindOf<V.Clause.Case<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
-			readonly value: Slot<G, K, 'value', V.Expression.Any<G>>;
+		export namespace Label {
+			export interface Default<G extends GrammarMap, K extends Under<'clause.case.label.default'> = 'clause.case.label.default'> extends SubKindOf<V.Clause.Case<G, K>> {
+				readonly $path: K;
+			}
 		}
 	}
 }

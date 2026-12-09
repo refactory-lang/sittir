@@ -25,7 +25,7 @@ import { TemplateEmitter, stampStaticSpacing } from './templates.ts';
 import { emitClientUtils } from './client-utils.ts';
 import { collectKindEntries, type KindEnumEntry } from './kind-discriminant.ts';
 import { grammarRenderInputs, RenderModuleEmitter } from './render-module.ts';
-import { collectingEmitDiagnostics, type EmitCollector } from '../compiler/diagnostics/emit-diagnostics.ts';
+import { collectingEmitDiagnostics, emitShapeFailures, type EmitCollector } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { isGrammar } from '../grammars.ts';
 import {
 	classifyFactoryEmission,
@@ -54,6 +54,7 @@ export interface EmitAllConfig {
 	renderAs?: Readonly<Record<string, EvaluatedRule<'evaluate'>>>;
 	joins: JoinFacts;
 	diagnostics?: DiagnosticSink;
+	allowDiagnostics?: ReadonlySet<string>;
 }
 
 export interface EmitAllResult {
@@ -111,7 +112,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const renderModuleEmission = classifyRenderModuleEmission(grammar, emitRenderModule);
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const resolvedRules = resolveRenderRules(
-		{ nodeMap, kindEntries, options: optionsBlock, whitespaceText: whitespaceTextOf(renderAs, nodeMap) },
+		{ nodeMap, kindEntries, options: optionsBlock, whitespaceText: whitespaceTextOf(renderAs, nodeMap), tight: joins.tight, tightAfter: joins.tightAfter },
 		(spaced) => stampStaticSpacing(nodeMap, grammar, spaced, kindEntries, joins)
 	);
 
@@ -123,11 +124,17 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		for (const seam of unreached) sink.fail({ code: 'join-seam-unreached', message: `${grammar}: join seam ${seam} is armed, and no rule or slot holds its position` });
 		throw new EmitHaltedError(sink.all());
 	});
+	collector.guard(() => {
+		const refused = [...(nodeMap.slotChoiceTextFailures?.values() ?? [])].flat();
+		if (refused.length > 0 && config.allowDiagnostics?.has('slot-choice-text-lost') !== true) throw emitShapeFailures(refused);
+	});
 	const sitePreferences = collectSitePreferences({ nodeMap, kindEntries, renderRules, options: optionsBlock });
 
+	const { tight } = joins;
 	const factoryEmitter = new FactoryEmitter({
 		grammar,
 		nodeMap,
+		tight,
 		strict,
 		generatedIdTables,
 		inlineKinds,
@@ -139,12 +146,14 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const fromEmitter = new FromEmitter({
 		grammar,
 		nodeMap,
+		tight,
 		generatedIdTables
 	});
 
 	const wrapEmitter = new WrapEmitter({
 		grammar,
 		nodeMap,
+		tight,
 		generatedIdTables,
 		inlineKinds,
 		synthesizedKinds,
@@ -187,7 +196,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));
 
 	const wires = collector.guard(() => collectPolymorphWires(nodeMap));
-	const tables = wires === undefined ? undefined : collector.guard(() => builderTables(nodeMap, wires));
+	const tables = wires === undefined ? undefined : collector.guard(() => builderTables({ nodeMap, tight, wires }));
 	const typeModules =
 		wires === undefined || tables === undefined
 			? undefined
@@ -195,6 +204,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 					emitTypesModules({
 						grammar,
 						nodeMap,
+						tight,
 						generatedIdTables,
 						sites: sitePreferences,
 						addresses: addressTables,
@@ -203,11 +213,11 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 						entryRows: tables.entryRows
 					})
 				);
-	const consts = collector.guard(() => emitConsts({ grammar, nodeMap }));
+	const consts = collector.guard(() => emitConsts({ grammar, nodeMap, tight }));
 	const options = collector.guard(() => emitOptions({ nodeMap, kindEntries, renderRules, options: optionsBlock, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => emitIs({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => emitTests({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
-	const utils = collector.guard(() => emitClientUtils({ grammar, nodeMap, triviaKinds, structure: factoryEmitter.structure }));
+	const utils = collector.guard(() => emitClientUtils({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));
 
 	collector.assertClear();
 	if (

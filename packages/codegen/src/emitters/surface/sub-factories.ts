@@ -94,6 +94,7 @@ function kindOfValue(value: NodeOrTerminal): string | undefined {
 }
 
 function isInlinedMember(value: LabelledValue, nodeMap: NodeMap): boolean {
+	if (!isNodeRef(value)) return false;
 	const owner = nodeMap.nodes.get(value.variantOf ?? '');
 	const ownerStorage = storageNodeOf(owner);
 	if (!(ownerStorage instanceof AssembledSupertype)) return false;
@@ -108,9 +109,10 @@ function seatsInlinedLabel(slot: AssembledNonterminal, value: LabelledValue, nod
 function armValuesOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly LabelledValue[] {
 	const out: LabelledValue[] = [];
 	for (const value of slot.values) {
-		const child = isNodeRef(value) ? nodeMap.nodes.get(sourceKindOfRef(value)) : undefined;
-		const childStorage = storageNodeOf(child);
-		const variants = childStorage instanceof AssembledSupertype ? childStorage.variantSubtypes : undefined;
+		const source = isNodeRef(value) ? storageNodeOf(nodeMap.nodes.get(sourceKindOfRef(value))) : undefined;
+		const held = isNodeRef(value) ? storageNodeOf(nodeMap.nodes.get(storageKindOfRef(value.node))) : undefined;
+		const variants =
+			source instanceof AssembledSupertype && source.variantSubtypes !== undefined && held instanceof AssembledSupertype ? held.subtypes.filter(isNodeRef) : undefined;
 		const labelled = labelledOf(value);
 		const mounts = labelled !== undefined ? !isInlinedMember(labelled, nodeMap) && seatsInlinedLabel(slot, labelled, nodeMap) : variants !== undefined && slot.isUnnamed;
 		if (!mounts) continue;
@@ -428,17 +430,22 @@ export function elementsSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly 
 	const seats: FlattenSeat[] = [];
 	for (const slot of nodeStorage.slots) {
 		if (!isMultiple(slot) || slot.values.length === 0) continue;
-		const groups: AssembledNode[] = [];
+		const groups = new Set<AssembledNode>();
 		for (const value of slot.values) {
 			if (!isNodeRef(value)) continue;
 			const child = nodeMap.nodes.get(storageKindOfRef(value.node));
 			if (child === undefined || !(storageNodeOf(child) instanceof AbstractAssembledCompound) || !child.seated) continue;
 			if (child.rawFactoryName === undefined || classifyFactoryShape(child, nodeMap) !== 'config') continue;
-			groups.push(child);
+			groups.add(child);
 		}
-		if (groups.length === 1) seats.push({ slot, group: groups[0]! });
+		if (groups.size === 1 || keyedApart([...groups])) for (const group of groups) seats.push({ slot, group });
 	}
 	return seats;
+}
+
+function keyedApart(groups: readonly AssembledNode[]): boolean {
+	const keys = groups.map((group) => new Set(configKeysOf(group)));
+	return keys.every((own, at) => keys.every((other, to) => at === to || [...own].some((key) => !other.has(key))));
 }
 
 export function tupleSeatOf(node: AssembledNode, nodeMap: NodeMap): readonly FlattenSeat[] {

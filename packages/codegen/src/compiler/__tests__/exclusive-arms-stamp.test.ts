@@ -9,10 +9,10 @@ import { grammarPackage } from '../../grammars.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
 import { isSlotBearingCompound } from '../../emitters/shared.ts';
 import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
-import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf } from '../../emitters/factories.ts';
+import { armCrossingClears, armRequiredSlot, builtTypeSurfaceOf, exclusiveArmsOf } from '../../emitters/factories.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
-function synthetic(rules: Record<string, unknown>): NodeMap {
+function assembledOf(rules: Record<string, unknown>): ReturnType<typeof assemblePredicted> {
 	const { rules: catalogRules, ruleCatalog } = buildRuleCatalog(rules as never);
 	const raw: RawGrammar = {
 		name: 'synth',
@@ -30,13 +30,15 @@ function synthetic(rules: Record<string, unknown>): NodeMap {
 		word: null,
 		references: []
 	};
-	return assemblePredicted(raw).nodeMap;
+	return assemblePredicted(raw);
 }
+
+const synthetic = (rules: Record<string, unknown>): NodeMap => assembledOf(rules).nodeMap;
 
 function held(nodeMap: NodeMap, kind: string): Record<string, readonly { arm: number; required: boolean }[] | undefined> {
 	const node = storageNodeOf(nodeMap.nodes.get(kind));
 	if (!node || !isSlotBearingCompound(node)) throw new Error(`expected '${kind}' to assemble as a compound`);
-	return Object.fromEntries(node.slots.map((slot) => [slot.fieldName ?? '', slot.arms?.held]));
+	return Object.fromEntries(storageNodeOf(node).slots.map((slot) => [slot.fieldName ?? '', slot.arms?.held]));
 }
 
 const field = (name: string, content: unknown) => ({ type: 'FIELD', name, content });
@@ -112,6 +114,16 @@ describe('arm-crossing setters', () => {
 		expect(crossing('shared')).toEqual([]);
 	});
 
+	it('clears a list on a parsed node with its empty form, and leaves the config absent', () => {
+		const assembled = assembledOf({
+			input: choice(seq(field('names', repeat1(sym('word'))), field('kind', sym('digits'))), field('other', sym('word'))),
+			...leaves
+		});
+		const surfaces = { nodeMap: assembled.nodeMap, generatedIdTables: assembled.generatedIdTables as never, grammar: 'synth' };
+		expect(emitWrap(surfaces)).toMatch(/_names: \[\],\s*_kind: undefined,\s*_other:/);
+		expect(emitFactories(surfaces)).toMatch(/names: undefined,\s*kind: undefined,\s*other: value/);
+	});
+
 	it('types a setter without undefined only for a slot its arm requires, and only when no arm is empty', () => {
 		const exclusive = synthetic({ input: choice(field('value', sym('digits')), field('arguments', sym('word'))), ...leaves });
 		const { node: exclusiveNode, slot: value } = slotOf(exclusive, 'input', 'value');
@@ -120,6 +132,23 @@ describe('arm-crossing setters', () => {
 		const { node, slot } = slotOf(withEmptyArm, 'input', 'value');
 		expect(slot.arms).toBeDefined();
 		expect(armRequiredSlot(node as never, node.slots, slot)).toBe(false);
+	});
+
+	it('types a setter with undefined for a slot whose clearing leaves a node another arm admits', () => {
+		const nodeMap = synthetic({
+			input: choice(seq(str('!'), field('tag', sym('word')), field('items', repeat1(sym('digits')))), seq(str('?'), field('tag', sym('word')))),
+			...leaves
+		});
+		const { node, slot } = slotOf(nodeMap, 'input', 'items');
+		expect(slot.arms).toBeDefined();
+		expect(armRequiredSlot(node as never, node.slots, slot)).toBe(false);
+	});
+
+	it('types a setter without undefined when clearing the slot leaves what no arm admits, though an arm needs nothing', () => {
+		const nodeMap = synthetic({ input: choice(seq(field('value', sym('digits')), field('arguments', sym('word'))), str(';')), ...leaves });
+		const { node, slot } = slotOf(nodeMap, 'input', 'value');
+		expect(slot.arms).toBeDefined();
+		expect(armRequiredSlot(node as never, node.slots, slot)).toBe(true);
 	});
 });
 
@@ -139,6 +168,36 @@ describe('arms stamp', () => {
 			{ arm: 1, required: true }
 		]);
 		expect(held(nodeMap, 'input')['left']).toEqual([{ arm: 0, required: true }]);
+	});
+
+	it('records how many arms the choice has, counting an arm that holds no slot', () => {
+		const nodeMap = synthetic({ input: choice(field('value', sym('digits')), field('arguments', sym('word')), str(';')), ...leaves });
+		const node = nodeMap.nodes.get('input');
+		if (!node || !isSlotBearingCompound(node)) throw new Error("expected 'input' to assemble as a compound");
+		expect(storageNodeOf(node).slots.map((slot) => slot.arms?.armCount)).toEqual([3, 3]);
+	});
+
+	it('gives an arm that holds no slot a row with no keys, so a config that fills none builds', () => {
+		const assembled = assembledOf({ input: choice(field('value', sym('digits')), field('arguments', sym('word')), str(';')), ...leaves });
+		const kindEntries = collectKindEntries(assembled.nodeMap, assembled.generatedIdTables);
+		const surface = builtTypeSurfaceOf(assembled.nodeMap.nodes.get('input')!, assembled.nodeMap, kindEntries)!;
+		expect(surface.buildArgs).toContain("[['value', 'value'], ['arguments', 'arguments'], [never, never]]");
+	});
+
+	it('stamps a choice whose arms hold the same slots but need different ones', () => {
+		const nodeMap = synthetic({
+			input: choice(
+				seq(str('!'), field('items', repeat1(sym('word'))), field('counts', repeat(sym('digits')))),
+				seq(str('?'), field('items', repeat(sym('word'))), field('counts', repeat1(sym('digits'))))
+			),
+			...leaves
+		});
+		const node = nodeMap.nodes.get('input');
+		if (!node || !isSlotBearingCompound(node)) throw new Error("expected 'input' to assemble as a compound");
+		expect(exclusiveArmsOf(node as never, storageNodeOf(node).slots)?.arms).toEqual([
+			{ keys: ['items', 'counts'], needed: ['items'] },
+			{ keys: ['items', 'counts'], needed: ['counts'] }
+		]);
 	});
 
 	it('leaves a choice whose arms hold the same slots unstamped', () => {

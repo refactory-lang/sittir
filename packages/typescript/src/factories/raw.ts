@@ -22,8 +22,6 @@ export const buildExpressionStatement = dispatched(() => backend().buildExpressi
 export const buildVariableDeclaration = dispatched(() => backend().buildVariableDeclaration);
 export const buildLexicalDeclaration = dispatched(() => backend().buildLexicalDeclaration);
 export const buildUsingDeclaration = dispatched(() => backend().buildUsingDeclaration);
-export const buildUsingDeclarationPlain = dispatched(() => backend().buildUsingDeclarationPlain);
-export const buildUsingDeclarationAwait = dispatched(() => backend().buildUsingDeclarationAwait);
 export const buildStatementBlock = dispatched(() => backend().buildStatementBlock);
 export const buildElseClause = dispatched(() => backend().buildElseClause);
 export const buildIfStatement = dispatched(() => backend().buildIfStatement);
@@ -191,11 +189,11 @@ export const buildTypes = dispatched(() => backend().buildTypes);
 export const buildTypeParametersElements = dispatched(() => backend().buildTypeParametersElements);
 export const buildTupleTypeMembers = dispatched(() => backend().buildTupleTypeMembers);
 export const buildImportClauseGroup = dispatched(() => backend().buildImportClauseGroup);
-export const buildUsingDeclarationArm = O.buildUsingDeclarationArm;
 export const buildCatchClauseGroup = dispatched(() => backend().buildCatchClauseGroup);
 export const buildGetAccessorSignature = dispatched(() => backend().buildGetAccessorSignature);
 export const buildAmbientDeclarationGlobal = dispatched(() => backend().buildAmbientDeclarationGlobal);
 export const buildAmbientDeclarationModule = dispatched(() => backend().buildAmbientDeclarationModule);
+export const buildForBinding = dispatched(() => backend().buildForBinding);
 export const buildObjectTypeContent = dispatched(() => backend().buildObjectTypeContent);
 export const buildCommentLine = dispatched(() => backend().buildCommentLine);
 export const buildCommentBlock = dispatched(() => backend().buildCommentBlock);
@@ -214,6 +212,7 @@ export const buildNumberBigintOctal = dispatched(() => backend().buildNumberBigi
 export const buildNumberBigintDecimal = dispatched(() => backend().buildNumberBigintDecimal);
 export const buildBinaryExpressionIn = dispatched(() => backend().buildBinaryExpressionIn);
 export const buildBinaryExpressionDefault = dispatched(() => backend().buildBinaryExpressionDefault);
+export const buildDefaultCaseLabel = O.buildDefaultCaseLabel;
 export const buildEmptyMember = O.buildEmptyMember;
 export const buildClassBodyMemberMethod = dispatched(() => backend().buildClassBodyMemberMethod);
 export const buildClassBodyMemberMethodSig = dispatched(() => backend().buildClassBodyMemberMethodSig);
@@ -260,22 +259,13 @@ export const buildVariableDeclaratorPlain = dispatched(() => backend().buildVari
 export const buildVariableDeclaratorDefinite = dispatched(() => backend().buildVariableDeclaratorDefinite);
 export const buildMetaPropertyNewTarget = O.buildMetaPropertyNewTarget;
 export const buildMetaPropertyImportMeta = O.buildMetaPropertyImportMeta;
-export const buildForHeaderLhs = dispatched(() => backend().buildForHeaderLhs);
-export const buildForHeaderVarKind = dispatched(() => backend().buildForHeaderVarKind);
-export const buildForHeaderLetConstKind = dispatched(() => backend().buildForHeaderLetConstKind);
-export const buildForHeaderUsingKind = dispatched(() => backend().buildForHeaderUsingKind);
-export const buildForHeaderUsingKindPlain = dispatched(() => backend().buildForHeaderUsingKindPlain);
-export const buildForHeaderUsingKindAwait = dispatched(() => backend().buildForHeaderUsingKindAwait);
+export const buildForDeclarationVarKind = dispatched(() => backend().buildForDeclarationVarKind);
+export const buildForDeclarationLetConstKind = dispatched(() => backend().buildForDeclarationLetConstKind);
+export const buildForDeclarationUsingKind = dispatched(() => backend().buildForDeclarationUsingKind);
 export const buildForInitializerLetConstKind = dispatched(() => backend().buildForInitializerLetConstKind);
 export const buildForInitializerVarKind = dispatched(() => backend().buildForInitializerVarKind);
 export const buildForInitializerUsingKind = dispatched(() => backend().buildForInitializerUsingKind);
-export const buildFormalParametersGetAccessorSignature = O.buildFormalParametersGetAccessorSignature;
-export const buildFormalParametersSetAccessorSignature = dispatched(
-	() => backend().buildFormalParametersSetAccessorSignature
-);
-export const buildFormalParametersElementsSetAccessorSignature = dispatched(
-	() => backend().buildFormalParametersElementsSetAccessorSignature
-);
+export const buildSetterParameters = dispatched(() => backend().buildSetterParameters);
 export const buildSetterParameter = dispatched(() => backend().buildSetterParameter);
 export const buildMethodDefinitionPlain = dispatched(() => backend().buildMethodDefinitionPlain);
 export const buildMethodDefinitionGetter = dispatched(() => backend().buildMethodDefinitionGetter);
@@ -489,11 +479,11 @@ export const _factoryMap = {
 	type_parameters_elements: buildTypeParametersElements,
 	tuple_type_members: buildTupleTypeMembers,
 	import_clause_group: buildImportClauseGroup,
-	using_declaration_arm: buildUsingDeclarationArm,
 	catch_clause_group: buildCatchClauseGroup,
 	_get_accessor_signature: buildGetAccessorSignature,
 	ambient_declaration_global: buildAmbientDeclarationGlobal,
 	ambient_declaration_module: buildAmbientDeclarationModule,
+	for_binding: buildForBinding,
 	object_type_content: buildObjectTypeContent,
 	comment_line: buildCommentLine,
 	comment_block: buildCommentBlock,
@@ -512,6 +502,7 @@ export const _factoryMap = {
 	number_bigint_decimal: buildNumberBigintDecimal,
 	binary_expression_in: buildBinaryExpressionIn,
 	binary_expression_default: buildBinaryExpressionDefault,
+	default_case_label: buildDefaultCaseLabel,
 	empty_member: buildEmptyMember,
 	class_body_member_method: buildClassBodyMemberMethod,
 	class_body_member_method_sig: buildClassBodyMemberMethodSig,
@@ -548,16 +539,13 @@ export const _factoryMap = {
 	variable_declarator_definite: buildVariableDeclaratorDefinite,
 	meta_property_new_target: buildMetaPropertyNewTarget,
 	meta_property_import_meta: buildMetaPropertyImportMeta,
-	for_header_lhs: buildForHeaderLhs,
-	for_header_var_kind: buildForHeaderVarKind,
-	for_header_let_const_kind: buildForHeaderLetConstKind,
-	for_header_using_kind: buildForHeaderUsingKind,
+	for_declaration_var_kind: buildForDeclarationVarKind,
+	for_declaration_let_const_kind: buildForDeclarationLetConstKind,
+	for_declaration_using_kind: buildForDeclarationUsingKind,
 	for_initializer_let_const_kind: buildForInitializerLetConstKind,
 	for_initializer_var_kind: buildForInitializerVarKind,
 	for_initializer_using_kind: buildForInitializerUsingKind,
-	_formal_parameters_get_accessor_signature: buildFormalParametersGetAccessorSignature,
-	_formal_parameters_set_accessor_signature: buildFormalParametersSetAccessorSignature,
-	_formal_parameters_elements_set_accessor_signature: buildFormalParametersElementsSetAccessorSignature,
+	setter_parameters: buildSetterParameters,
 	setter_parameter: buildSetterParameter,
 	method_definition_plain: buildMethodDefinitionPlain,
 	method_definition_getter: buildMethodDefinitionGetter,

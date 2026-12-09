@@ -1,8 +1,9 @@
 // A setter's single parameter may end with a comma. The comma is admitted only
 // there: a two-parameter setter with a trailing comma stays a parse error.
-// A forwarding builder takes the arguments of the builder it forwards to: a
-// setter's parameter list takes the comma as an option; a finally clause and an
-// ambient global take their statement block's options first, then statements.
+// setter_parameters holds the one parameter and takes the comma as an option; the
+// setter reads and sets its parameter through it. A forwarding builder takes the
+// arguments of the builder it forwards to: a finally clause and an ambient global
+// take their statement block's options first, then statements.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
@@ -18,6 +19,29 @@ describe('setter_trailing_comma', () => {
 		expect(tree.$render()).toBe(source);
 	});
 
+	it.each([
+		['without', 'class A { set x(v: number) {} }\n'],
+		['with', 'class A { set x(v: number,) {} }\n']
+	])('reads a setter %s a trailing comma through setter_parameters to its one parameter', async (_label, source) => {
+		await using ts = await createEngine(typescript);
+		const tree = ts.parse(source);
+		const [list] = [...tree.$query().$descendants.ofType(ts.kinds.SetterParameters)];
+		expect(list?.$type).toBe(ts.kinds.SetterParameters);
+		const [method] = [...tree.$query().$descendants.ofType(ts.kinds.MethodDefinitionSetter)];
+		expect((method as unknown as { parameter(): { $type: number } }).parameter().$type).toBe(ts.kinds.SetterParameter);
+	});
+
+	it.each([
+		['without', 'class A { set x(v: number) {} }\n', 'set x(w: string) {}'],
+		['with', 'class A { set x(v: number,) {} }\n', 'set x(w: string,) {}']
+	])('sets the parameter of a setter %s a trailing comma inside the parentheses already there', async (_label, source, expected) => {
+		await using ts = await createEngine(typescript);
+		const [method] = [...ts.parse(source).$query().$descendants.ofType(ts.kinds.MethodDefinitionSetter)];
+		const [other] = [...ts.parse('class B { set y(w: string) {} }\n').$query().$descendants.ofType(ts.kinds.MethodDefinitionSetter)];
+		if (!ts.is.methodDefinitionSetter(method!) || !ts.is.methodDefinitionSetter(other!)) throw new Error('expected setters');
+		expect(method.$with.parameter(other.parameter()).$render()).toBe(expected);
+	});
+
 	it('still refuses a trailing comma after a two-parameter setter', async () => {
 		await using ts = await createEngine(typescript);
 		expect(ts.parse('class A { set x(v: number, w: number,) {} }\n').$errors.length).toBeGreaterThan(0);
@@ -29,12 +53,12 @@ describe('setter_trailing_comma', () => {
 		const parameter = ts.build.setterParameter({ pattern: ts.kinds.This });
 		const withComma = ts.build.classBodyMemberMethod.setter({
 			name: ts.build.identifier('x'),
-			parameters: ts.build.formalParametersSetAccessorSignature(parameter, { trailingComma: ts.kinds.Comma }),
+			parameter: ts.build.setterParameters(parameter, { trailingComma: ts.kinds.Comma }),
 			body: block
 		});
 		const without = ts.build.classBodyMemberMethod.setter({
 			name: ts.build.identifier('x'),
-			parameters: ts.build.formalParametersSetAccessorSignature(parameter),
+			parameter,
 			body: block
 		});
 		expect(withComma.$render()).toBe('set x(this,) {}');
@@ -47,12 +71,12 @@ describe('setter_trailing_comma', () => {
 		const parameter = ts.build.setterParameter({ pattern: ts.kinds.This });
 		const withComma = ts.build.classBodyMemberMethod.setter({
 			name: ts.build.identifier('x'),
-			parameters: ts.build.formalParametersSetAccessorSignature(parameter, { trailingComma: ts.kinds.Comma }),
+			parameter: ts.build.setterParameters(parameter, { trailingComma: ts.kinds.Comma }),
 			body: block
 		});
 		const without = ts.build.classBodyMemberMethod.setter({
 			name: ts.build.identifier('x'),
-			parameters: ts.build.formalParametersSetAccessorSignature(parameter),
+			parameter,
 			body: block
 		});
 		expect(withComma.$render()).toBe('set x(this,) {}');
@@ -60,23 +84,23 @@ describe('setter_trailing_comma', () => {
 	});
 });
 
-describe('the setter parameter list builder, on the strict and default engines', () => {
-	it('takes the config form, the parameter with its options, and the parameter alone (strict)', async () => {
+describe('the setter parameters builder, on the strict and default engines', () => {
+	it('takes the parameter config, the parameter with its options, and the parameter alone (strict)', async () => {
 		await using ts = await createEngine(typescript, { api: 'strict' });
 		const parameter = ts.build.setterParameter({ pattern: ts.kinds.This });
-		expect(ts.build.formalParametersSetAccessorSignature({ pattern: ts.kinds.This }).$render()).toBe('(this)');
-		expect(ts.build.formalParametersSetAccessorSignature(parameter, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
-		expect(ts.build.formalParametersSetAccessorSignature(parameter).$render()).toBe('(this)');
-		expect(ts.build.formalParametersSetAccessorSignature({ pattern: ts.kinds.This }, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
+		expect(ts.build.setterParameters({ pattern: ts.kinds.This }).$render()).toBe('(this)');
+		expect(ts.build.setterParameters(parameter, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
+		expect(ts.build.setterParameters(parameter).$render()).toBe('(this)');
+		expect(ts.build.setterParameters({ pattern: ts.kinds.This }, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
 	});
 
-	it('takes the config form, the parameter with its options, and the parameter alone (default)', async () => {
+	it('takes the parameter config, the parameter with its options, and the parameter alone (default)', async () => {
 		await using ts = await createEngine(typescript);
 		const parameter = ts.build.setterParameter({ pattern: ts.kinds.This });
-		expect(ts.build.formalParametersSetAccessorSignature({ pattern: ts.kinds.This }).$render()).toBe('(this)');
-		expect(ts.build.formalParametersSetAccessorSignature(parameter, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
-		expect(ts.build.formalParametersSetAccessorSignature(parameter).$render()).toBe('(this)');
-		expect(ts.build.formalParametersSetAccessorSignature({ pattern: ts.kinds.This }, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
+		expect(ts.build.setterParameters({ pattern: ts.kinds.This }).$render()).toBe('(this)');
+		expect(ts.build.setterParameters(parameter, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
+		expect(ts.build.setterParameters(parameter).$render()).toBe('(this)');
+		expect(ts.build.setterParameters({ pattern: ts.kinds.This }, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
 	});
 });
 
@@ -143,23 +167,17 @@ describe('a bare label takes its statement options after it, on the strict and d
 	});
 });
 
-describe('the setter parameter elements sub-builder (strict)', () => {
-	it('takes the config form with the trailing comma option', async () => {
-		await using ts = await createEngine(typescript, { api: 'strict' });
-		expect(ts.build.formalParametersSetAccessorSignature.elements({ pattern: ts.kinds.This }, { trailingComma: ts.kinds.Comma }).$render()).toBe('(this,)');
-	});
-
-	it('refuses options after a prebuilt elements value (default)', async () => {
+describe('a built setter parameters value given options, on both engines', () => {
+	it('refuses options after a prebuilt setter parameters value (default)', async () => {
 		await using ts = await createEngine(typescript);
-		const built = ts.build.formalParametersSetAccessorSignature.elements({ pattern: ts.kinds.This });
-		expect(() => ts.build.formalParametersSetAccessorSignature(built, { trailingComma: ts.kinds.Comma })).toThrow('carries its own options');
+		const built = ts.build.setterParameters({ pattern: ts.kinds.This });
+		expect(() => (ts.build.setterParameters as (...a: unknown[]) => unknown)(built, { trailingComma: ts.kinds.Comma })).toThrow('carries its own options');
 	});
 
-	it('refuses options after a prebuilt elements value', async () => {
+	it('refuses options after a prebuilt setter parameters value (strict)', async () => {
 		await using ts = await createEngine(typescript, { api: 'strict' });
-		const built = ts.build.formalParametersSetAccessorSignature.elements({ pattern: ts.kinds.This });
-		// @ts-expect-error a built elements value takes no options; they go in when it is built
-		expect(() => ts.build.formalParametersSetAccessorSignature(built, { trailingComma: ts.kinds.Comma })).toThrow('carries its own options');
+		const built = ts.build.setterParameters({ pattern: ts.kinds.This });
+		expect(() => (ts.build.setterParameters as (...a: unknown[]) => unknown)(built, { trailingComma: ts.kinds.Comma })).toThrow('carries its own options');
 	});
 });
 
@@ -177,22 +195,11 @@ describe('a kind id after a built block is a statement, not options', () => {
 	});
 });
 
-describe('parsed setter elements given options, on both engines', () => {
-	it('refuses options after a parsed elements node (strict)', async () => {
-		await using ts = await createEngine(typescript, { api: 'strict' });
-		const parsed = [...ts.parse('class A { set x(v: number,) {} }\n').$query().$descendants.ofType(ts.kinds.FormalParametersElementsSetAccessorSignature)][0]!;
-		expect(() => (ts.build.formalParametersSetAccessorSignature as (...a: unknown[]) => unknown)(parsed, { trailingComma: ts.kinds.Comma })).toThrow('carries its own options');
-	});
-
-	it('refuses options after a parsed elements node through the elements builder (default)', async () => {
-		await using ts = await createEngine(typescript);
-		const parsed = [...ts.parse('class A { set x(v: number,) {} }\n').$query().$descendants.ofType(ts.kinds.FormalParametersElementsSetAccessorSignature)][0]!;
-		expect(() => (ts.build.formalParametersSetAccessorSignature.elements as (...a: unknown[]) => unknown)(parsed, { trailingComma: null })).toThrow('carries its own options');
-	});
-
-	it('refuses options after a parsed elements node (default)', async () => {
-		await using ts = await createEngine(typescript);
-		const parsed = [...ts.parse('class A { set x(v: number,) {} }\n').$query().$descendants.ofType(ts.kinds.FormalParametersElementsSetAccessorSignature)][0]!;
-		expect(() => (ts.build.formalParametersSetAccessorSignature as (...a: unknown[]) => unknown)(parsed, { trailingComma: ts.kinds.Comma })).toThrow('carries its own options');
+describe('parsed setter parameters given options, on both engines', () => {
+	it.each(['strict', 'default'] as const)('refuses options after a parsed setter parameters node, %s', async (api) => {
+		await using ts = await (api === 'strict' ? createEngine(typescript, { api: 'strict' }) : createEngine(typescript));
+		const parsed = [...ts.parse('class A { set x(v: number,) {} }\n').$query().$descendants.ofType(ts.kinds.SetterParameters)][0]!;
+		expect(() => (ts.build.setterParameters as (...a: unknown[]) => unknown)(parsed, { trailingComma: ts.kinds.Comma })).toThrow('carries its own options');
+		expect(() => (ts.build.setterParameters as (...a: unknown[]) => unknown)(parsed, { trailingComma: null })).toThrow('carries its own options');
 	});
 });

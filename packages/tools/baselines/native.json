@@ -2,22 +2,26 @@
     "backend": "native",
     "baselineCounterChange": {
         "grammars": {
-            "python": {
-                "roundtrip": {
+            "typescript": {
+                "from": {
                     "from": {
-                        "pass": 115,
-                        "total": 116,
-                        "astMatchPass": 115
+                        "pass": 197,
+                        "total": 197
                     },
                     "to": {
-                        "pass": 115,
-                        "total": 117,
-                        "astMatchPass": 115
+                        "pass": 196,
+                        "total": 196
+                    },
+                    "cases": {
+                        "_formal_parameters_get_accessor_signature": {
+                            "from": 1,
+                            "to": 0
+                        }
                     }
                 }
             }
         },
-        "reason": "Upstream's python corpus entry \"Async / await used as identifiers\" no longer parses: Python 3 reserves both words, and the entry is Python 2 only. A local entry holds the same source with names Python 3 allows, so every pass count holds; the corpus total gains that local entry, and the upstream one is the one new failure."
+        "reason": "Typescript's getter carries `()` as a fixed token: _formal_parameters_get_accessor_signature, a copy of formal_parameters whose kind id implies its text. Such a copy gets no generated name, so it has no from function, and the from validator's one case for it goes (197/197 to 196/196), as ruled on 2026-12-08. The kind stays in every parse; it never appeared in the baseline's kinds, so the case can't leave by departure."
     },
     "commit": "86d282b",
     "grammars": {
