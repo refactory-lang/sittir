@@ -34,6 +34,7 @@ import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runt
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
+import type { CycleRole } from '../../dsl/rule-transforms.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
@@ -1198,6 +1199,7 @@ export interface KindFacts {
 	readonly kindEntries: readonly GeneratedKindEntry[];
 	readonly supertypeArms?: ReadonlySet<string>;
 	readonly provenance?: KindProvenance;
+	readonly cycleSeats?: ReadonlyMap<string, CycleRole>;
 }
 
 function provenanceOf(
@@ -1236,7 +1238,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 	const derived = nameNode(kind);
 	const hidden = opts.hidden === true;
 	const kindEntry = findOwnKindEntry(opts.kindEntries, kind);
-	const seated = seatedOf(opts.annotations, kindEntry);
+	const seated = seatedOf(opts.annotations, kindEntry, opts.cycleSeats?.get(kind));
 	const { renamedFrom, splitFrom, variantOf } = provenanceOf(kind, opts);
 	return {
 		kind,
@@ -2121,7 +2123,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		opts: CompoundOpts,
 		rule: R = renderRule as R
 	) {
-		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(opts.kindEntries, kind));
+		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(opts.kindEntries, kind), opts.cycleSeats?.get(kind));
 		const factoryName =
 			opts.factoryName ?? (seated && kind.startsWith('_') ? `_${nameNode(kind).factoryName}` : undefined);
 		super(kind, rule, { ...opts, factoryName });

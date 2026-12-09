@@ -1,3 +1,4 @@
+import type { CycleRole } from '../dsl/rule-transforms.ts';
 import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { CopyFold } from './model/copy-folds.ts';
 import type { ChoicePartition } from './model/choice-partition.ts';
@@ -250,6 +251,7 @@ export interface LinkedGrammar {
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly wordMatcher?: RegExp;
 	readonly splicedNames: ReadonlySet<string>;
+	readonly cycleSeats: ReadonlyMap<string, CycleRole>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 
@@ -279,6 +281,7 @@ export interface NormalizedGrammar {
 	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
+	readonly cycleSeats?: ReadonlyMap<string, CycleRole>;
 }
 
 export interface SimplifiedGrammar {
@@ -311,6 +314,7 @@ export interface SimplifiedGrammar {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	readonly splicedNames: ReadonlySet<string>;
+	readonly cycleSeats: ReadonlyMap<string, CycleRole>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 

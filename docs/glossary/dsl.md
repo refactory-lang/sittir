@@ -1508,11 +1508,15 @@ What link makes of a hidden choice rule: `'enum'` (every member a literal),
 `'named-arms'` (a named-arm choice, left a polymorph), or `'supertype'`
 (every member, nested choices flattened, supertype-compatible).
 
+### `packages/codegen/src/dsl/rule-patterns.ts::optionalReferenceOf`
+
+The symbol an optional holds, seen through precedence and field wrappers: `optional(x)`, `optional(field(f, x))` and `field(f, optional(x))` all give `x`. It is built on `optionalContentOf`, the predicate enrich's clause hoist reads, so the cycle pick sees an optional slot as enrich does.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::hiddenChoiceClass`
 
 The one hidden-choice classification, used by link's
 `classifyHiddenChoiceRule` and by the automatic stamp's `isSupertypeOwner`.
-No class for a hoisted rule or a rule whose root is not a CHOICE (a
+No class for a rule whose root is not a CHOICE (a
 `PREC`-wrapped choice included). Otherwise `'enum'` when every top-level
 member is a literal (`isEnumMember`), `'named-arms'` when `namedArms` says so,
 `'supertype'` when every member of the flattened choice
@@ -1523,7 +1527,7 @@ sees the resolved rule, where it is gone, so both must classify the core alike
 (scm's `_group_expression`). `storageBodyOf` resolves a named alias's storage rule for the
 literal test; `namedArms` is supplied because link reads that fact from the
 raw rules. A declared supertype is link's own override and not part of this
-test.
+test. The automatic stamp's `isSupertypeOwner` withholds the class from a hoisted rule, which is the DSL layer reading its own stamp.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ChoiceShape`
 
@@ -1997,14 +2001,17 @@ more members stay a ChoiceRule (enum-shaped). No annotations are attached.
 /**
  * Return the rule to inline for a hidden symbol target, or `null` if the
  * target should not be inlined. Takes the referring symbol and the
- * `InlineRefsCtx` (rules + `hoistedKinds`) and resolves the target itself.
+ * `InlineRefsCtx` (rules + `cycleSeats`) and resolves the target itself.
  * Two target shapes are inlined:
- *  - Hoisted hidden rules (`ctx.hoistedKinds`): inline the body (the
+ *  - A hidden rule whose body is a sequence and whose reference is not in an
+ *    inline cycle (not in `ctx.cycleSeats`): inline the body (the
  *    seq-with-fields) so the referrer's field walker sees the fields directly.
+ *    No rule's annotations decide it. A rule forwarding to one symbol, an
+ *    external's placeholder included, is not a group and keeps its slot.
  *  - Hidden MULTI helpers (body unwraps to a `repeat` / `repeat1`):
  *    inline the whole target rule so the wrapper survives and the
  *    walker marks the child slot as multi-valued.
- * All other hidden rules stay as-is — they are distinct structural
+ * A cycle member that seats or holds is never inlined. All other hidden rules stay as-is — they are distinct structural
  * nodes or dispatch points.
  */
 ```
@@ -6789,7 +6796,7 @@ Whether a kind is hidden on the generated surface, from the two parser symbol fl
 
 ### `packages/codegen/src/dsl/symbol-table.ts::seatedOf`
 
-A kind seats on its parent when its rule is `hoisted` and its content lands
+A kind seats on its parent when its rule is `hoisted`, or is the member picked for an inline cycle it sits in (`cycleRole` `seat`, from `LinkedGrammar.cycleSeats`; the role is authoritative for a cycle member), and its content lands
 in a node its parent emits. A kind the parser declares a supertype (`supertype` on its
 kind entry) has no node: its subtypes reach the parent's slot directly,
 the way any supertype's do, so there is nothing to seat. Typescript
@@ -6797,9 +6804,8 @@ the way any supertype's do, so there is nothing to seat. Typescript
 `export_statement`'s variants, both supertypes to the parser, so link
 classifies it a supertype and its node claims its arms.
 
-Link reads it to decide whether a hidden rule is left as a hoisted form
-(`classifyHiddenRule`), assemble to classify the kind before the node exists,
-and the node for `seated`, so all three read the same fact.
+Assemble reads it to classify the kind before the node exists, and the node for
+`seated`, so both read the same fact.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::supertypeArmsOf`
 

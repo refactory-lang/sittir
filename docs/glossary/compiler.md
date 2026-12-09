@@ -1974,21 +1974,63 @@ Deletes hidden rules that nothing references after inlining, except alias bodies
  *  catch. */
 ```
 
+It returns the cyclic targets it withheld; link stamps them on `LinkedGrammar.cycleSeats` (`cycleSeatsOf`), a map from each cycle member to its role (`CycleRole`). Cycles are found once, before classification (`inlineCycles`). One member per cycle is picked to `seat`: the first, in rule order and after supertype classification, that is a group (`isGroupBody`) and whose inline reference, from inside the same cycle, is the content of an optional, the slot enrich's clause hoist reads (`optionalContentOf`). The other members of a picked cycle `fold` into it as on master. A cycle with no such member (its way out is a repeat or a choice arm, or its candidates are supertypes) `hold`s every member: none is inlined and none seats, so the grammar compiles. Normalize and assembly read the stamps, so a hidden rule whose reference sits in an inline cycle keeps its group and seats, whoever made the cycle.
+
 The ref's own annotations survive the splice, merged over the body's: a fact stamped on the occurrence (`hoisted` on a variant deposit whose body is a single hidden symbol, `variant`/`variantOf` on an arm) describes the occurrence, not the rule being inlined, and dropping it would silently change how the host classifies.
 
 An external is never inlined: a ref to an external keeps its symbol even when the external carries a renderAs body and is stamped `inline`, so the parent slot still names the external kind instead of the body's pattern.
 
-### `packages/codegen/src/compiler/link.ts::cyclicInlineTargets`
+### `packages/codegen/src/compiler/link.ts::inlineCycles`
 
 ```text
-/** The set of rule names `inlineReferences` must never substitute in place
- *  because inlining them would not terminate: for every rule, walk its
- *  `inline === true` SYMBOL out-edges and DFS from each of that rule's
- *  targets: if the search returns to the START rule, the start rule is
- *  cyclic. A rule mutually or self reachable only through inline refs is
- *  left as a plain reference — never spliced — so `inlineReferences`'s
- *  fixed point is guaranteed to exist for every other rule. */
+/** The inline cycles of the rule map, found before inlining and again from the final rule bodies for the roles: the
+ *  groups of rules that reach one another through `inline === true` or inline:-listed SYMBOL
+ *  edges (a rule reaching itself is a cycle of one). Each carries its members
+ *  in rule order, the inline edges between them and the optional references between them. A cycle's members are never substituted in place, so
+ *  `inlineReferences`'s fixed point exists for every other rule. */
 ```
+
+The cycles are the one source of the cycle fact: `cycleSeatsOf` gives each member a role, link keeps the references, and normalize's single-use inlining, its hidden-sequence folding and simplify's `inlineRefs` skip the members that `seat` or `hold` (`preserveKinds`, `keepRef`, `InlineRefsCtx.cycleSeats`). Assembly seats the `seat` member (`seatedOf`'s `cycleRole`); for a cycle member the role is authoritative and the `hoisted` mark counts only outside cycles. A rule link classified a supertype is never picked: it has no node to seat, so its subtype closure stands.
+
+### `packages/codegen/src/compiler/link.ts::cycleSeatsOf`
+
+Gives every member of every cycle that lies on a remaining cycle its `CycleRole`, cutting cycles that share members together, on the rules after overlays (the cycles are found again from the final rule bodies, `inlineCycles`). Every simple cycle (`simpleCycles`) of a group is found. A cycle with no seatable member (a group, not a supertype, reached by an optional from a member of that cycle, `optionalReferenceOf`) `hold`s its members, and a held member cuts every cycle through it. The fewest seats that cut every remaining cycle `seat` (`subsetsOfSize`, in rising size, in rule declaration order, so equally small sets are broken by declaration order). The other members on a cycle `fold`. A group with more cycles or seat sets than `CYCLE_SEARCH_LIMIT` holds every member and records the `inline-cycle-search-limit` warning. A member an overlay took out of every cycle has no role.
+
+### `packages/codegen/src/compiler/loops.ts::simpleCycles`
+
+Every simple cycle among the given nodes and edges, each as its members in path order, found from each node over the nodes declared after it. It returns `undefined` once the cycles or the steps pass the limit, so a dense group is never walked in full.
+
+### `packages/codegen/src/compiler/loops.ts::subsetsOfSize`
+
+The subsets of the given size in lexicographic order of position.
+
+### `packages/codegen/src/compiler/loops.ts::stronglyConnected`
+
+The groups of nodes that reach one another (Tarjan), each node once, in linear time.
+
+### `packages/codegen/src/compiler/link.ts::inlineReferencesOf`
+
+The rule names a rule reaches by an inline reference (a symbol stamped `inline`, or named in the `inline:` list, which simplify expands wherever it is referenced) and, apart, those an optional reaches through `optionalReferenceOf`. The walk visits every node of the rule, `SUPERTYPE` subtypes and alias contents included.
+
+### `packages/codegen/src/compiler/link.ts::eachRuleNode`
+
+Visits every rule node under a value, whatever field holds it.
+
+### `packages/codegen/src/compiler/link.ts::inlineListCycleNames`
+
+The `inline:` entries that reach themselves through other entries, read from the parser-facing rule bodies (a reference through an unlisted rule stops the parser's expansion and is not an edge). The parser refuses a self-reference (`cannot be inlined because it contains a reference to itself`) and aborts on a cycle between entries, so link records the blocking `inline-list-cycle` diagnostic and holds the entries, which keeps simplify from expanding them. The hold wins over any role the cycle search gave them.
+
+### `packages/codegen/src/dsl/rule-transforms.ts::CycleRole`
+
+A cycle member's role: `seat` (the group the cycle keeps, a node of its own), `hold` (a member of a cycle with no pick: never inlined, never seated) or `fold` (inlined into the group as on master).
+
+### `packages/codegen/src/dsl/rule-transforms.ts::isHeldCycleMember`
+
+Whether a role keeps its rule out of inlining: `seat` and `hold`.
+
+### `packages/codegen/src/dsl/rule-transforms.ts::isGroupBody`
+
+The one definition of a group for normalize's and simplify's group inlining and for the cycle pick: a rule whose body is a sequence or a repeat. A rule forwarding to one symbol, an external's placeholder included, is not one.
 
 ### `packages/codegen/src/compiler/link.ts::aliasedSymbolWithin`
 
@@ -2326,8 +2368,8 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
  * Operates on the WRAPPER-DELETED rule map (multiplicity already pushed onto the
  * leaf `symbol(_x)` ref as a `multiplicity` / `separator` attribute). For each
  * parent reference `symbol(_x)` where `_x` is a fold-eligible hoisted /
- * MULTI helper (`resolveGroupOrMultiInlineTarget` ≠ null, the hoisted fact
- * read off `ctx.grammar.hoistedKinds`) AND `!keepRef.has(_x)` — `keepRef`
+ * MULTI helper (`resolveGroupOrMultiInlineTarget` ≠ null: a hidden rule outside
+ * every inline cycle, or a repeat) AND `!keepRef.has(_x)` — `keepRef`
  * holds every hidden rule referenced more than once, twinned, or named by a
  * supertype, which is what keeps a shared list helper such as python's
  * `_import_list` out of the fold — the symbol is replaced
@@ -2676,6 +2718,8 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
  * is reached first.
  */
 ```
+
+A rule in `preserveKinds` is never inlined. `normalizeGrammar` fills it with the hidden complex-alias targets and the keys of `LinkedGrammar.cycleSeats`, so a group in an inline cycle keeps its reference and its node. No rule's annotations decide it.
 
 #### body
 
@@ -5775,10 +5819,7 @@ parser rule; only the sittir-side rule the model reads changes.
 // Other hidden rules survive as-is — Assemble classifies by structure
 ```
 
-A hidden rule that seats on its parent (`seatedOf`: stamped `hoisted`, and
-not a parser supertype) is a hoisted form of the kind that references it; the
-rule is left as it is. A hoisted rule the parser declares a supertype has no
-node to seat, so it is classified like any other hidden choice. The stamp is declared by the route that minted
+A hidden rule is classified by the shape of its body alone; a hoisted rule is no exception. A rule that seats on its parent keeps its reference and its rule because normalize and assembly read the stamps, not because link skips it. The hoisted stamp is declared by the route that minted
 the rule — the variant lift, a `groups:` entry, enrich's clause-hoist and
 promoted-arm mints, a `group()` patch, the group lift here — never inferred
 from the body's shape: a hidden sequence with a `field()` that no route
@@ -6360,6 +6401,8 @@ A choice member that splices into its parent choice: a non-empty `CHOICE`. The e
 ```text
 // un-classifiable (no IR rule) — leave inlinable
 ```
+
+A kind link holds in an inline cycle (`seat` or `hold`) is not inlinable: normalize's inlining and the repeated-sequence diagnostic both read this set, so neither expands it.
 
 ### `packages/codegen/src/compiler/scc.ts::module`
 

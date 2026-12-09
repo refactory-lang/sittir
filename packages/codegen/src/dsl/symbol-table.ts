@@ -1,4 +1,5 @@
 import { isWhitespaceBody } from './whitespace.ts';
+import type { CycleRole } from './rule-transforms.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -719,8 +720,8 @@ export function surfaceHiddenOf(entry: KindEntryLike | undefined, kind: string):
 	);
 }
 
-export function seatedOf(annotations: RuleAnnotations | undefined, entry: KindEntryLike | undefined): boolean {
-	return annotations?.hoisted === true && entry?.supertype !== true;
+export function seatedOf(annotations: RuleAnnotations | undefined, entry: KindEntryLike | undefined, cycleRole: CycleRole | undefined): boolean {
+	return (cycleRole === undefined ? annotations?.hoisted === true : cycleRole === 'seat') && entry?.supertype !== true;
 }
 
 export function supertypeArmsOf(supertypes: Iterable<string>, rules: Readonly<Record<string, AnyRule | undefined>>): ReadonlySet<string> {

@@ -403,10 +403,10 @@ The bindings readers of the group-lift helpers (`grammar-bindings.ts`, `input.ts
   - The node's `annotations` getter goes. `emitters/test.ts:152` and `155` and `ir-surface.ts:121` read `tokenForm` through `readAnnotations(node.rule)`.
 - Test: `packages/codegen/src/compiler/__tests__/rule-bag-opacity.test.ts`, with `@ts-expect-error` lines checked by `pnpm --dir packages/codegen exec tsrs --noEmit`.
 
-- [ ] **Step 1: Check the scaffold push.** For typescript, compare `public_field_definition`'s variant children in `.sittir/src/grammar.json` with the model's (`emitReadyModel('typescript')`). Record both lists in this step.
+- [x] **Step 1: Check the scaffold push.** For typescript, compare `public_field_definition`'s variant children in `.sittir/src/grammar.json` with the model's (`emitReadyModel('typescript')`). Record both lists in this step.
   - If they differ, the push moves into wire.
   - If they agree, it is re-derived in link from the minted-kind arms.
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 2: Write the failing test**
 
 ```ts
 declare const rule: Rule<'link'>;
@@ -418,10 +418,10 @@ rule.annotations?.coOptional;
 rule.metadata;
 ```
 
-- [ ] **Step 3: Run `pnpm --dir packages/codegen exec tsrs --noEmit`, and see TS2578 on the three lines** (the keys exist today)
-- [ ] **Step 4: Make `annotations` the one bag, and re-express the compiler readers per spec §3**
-- [ ] **Step 5: Run the test, the gate, the suite and the compiler project; regen and validate.** Expected: Phase 2's gate, in Global Constraints. In each `grammar.json`, `metadata` blocks are gone and their keys appear in `annotations`.
-- [ ] **Step 6: Commit**
+- [x] **Step 3: Run `pnpm --dir packages/codegen exec tsrs --noEmit`, and see TS2578 on the three lines** (the keys exist today)
+- [x] **Step 4: Make `annotations` the one bag, and re-express the compiler readers per spec §3**
+- [x] **Step 5: Run the test, the gate, the suite and the compiler project; regen and validate.** Expected: Phase 2's gate, in Global Constraints. In each `grammar.json`, `metadata` blocks are gone and their keys appear in `annotations`.
+- [x] **Step 6: Commit**
 
 ---
 
@@ -445,11 +445,11 @@ rule.metadata;
 
 **Executor:** sittir-implement, from `master` after Phase 2 merges, as one PR.
 
-**Status:** not started.
+**Status:** in progress. Steps 1–2 done 2026-12-09: linked rules are byte-identical before and after for all five grammars, regen changes no generated file and `validate history` rows do not move. Step 2b (cycles) done 2026-12-09. Step 3: the flag stays written; its remaining readers are in the PR body for rulings.
 
-- [ ] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or a cycle (a hidden rule whose reference sits in a cycle keeps a group, whoever made the cycle). The DSL layer's own readers may stay. A rule-pass or model use that is neither is named for a ruling.
-- [ ] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption. Also dump the rules link writes for each grammar before and after, and compare them — Expected: identical. The rules link writes do not change shape (the user, 2026-12-08: "I just hope that doesn't change the way the linked rule is written"). A difference stops the task for review, even where generated files come out the same.
-- [ ] **Step 2b: Cycles.** Find the cycle fact once, where link already finds it for the reference it keeps, and stamp it. Normalize keeps a group whose reference sits in a cycle, and assembly seats it, both from that stamp. Test: enrich, then link, normalize and assemble on a recursive hidden `_chain` with an optional clause referring back to it, so `__chain_optional1` seats as on master; and the same shape written by hand in the grammar, with no enrich, also seats.
+- [x] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or a cycle (a hidden rule whose reference sits in a cycle keeps a group, whoever made the cycle). The DSL layer's own readers may stay. A rule-pass or model use that is neither is named for a ruling.
+- [x] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption. Also dump the rules link writes for each grammar before and after, and compare them — Expected: identical. The rules link writes do not change shape (the user, 2026-12-08: "I just hope that doesn't change the way the linked rule is written"). A difference stops the task for review, even where generated files come out the same.
+- [x] **Step 2b: Cycles.** Find the cycle fact once, where link already finds it for the reference it keeps, and stamp it. Normalize keeps a group whose reference sits in a cycle, and assembly seats it, both from that stamp. Test: enrich, then link, normalize and assemble on a recursive hidden `_chain` with an optional clause referring back to it, so `__chain_optional1` seats as on master; and the same shape written by hand in the grammar, with no enrich, also seats.
 - [ ] **Step 3: The flag itself.** If no reader of `hoisted` is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs.
 ---
 
