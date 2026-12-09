@@ -70,8 +70,10 @@ use crate::{NonEmptyVec, SlotValue};
 /// The kind id and side-record address preceding every record's slots.
 pub const HEADER_WORDS: u32 = 2;
 
-/// The bits a parsed record's header gives its kind: a whole `KindId`, with
-/// no flags above it.
+/// The bits the kind field takes in an arena or a store made without a
+/// grammar (`Arena::new`, `TriviaStore::default`): a whole `KindId`. A
+/// grammar's records, parsed and built, give their kind its `KIND_BITS`,
+/// with their flags and layout codes above it.
 pub const PARSED_KIND_BITS: u32 = 16;
 
 /// What a value of a node type is stored as in its holder's parsed record,

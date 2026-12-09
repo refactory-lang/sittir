@@ -6,7 +6,6 @@ use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::{header_of, Address, ArenaRead, HydrateNode, RecordCells, RecordGrammar};
 use sittir_core::engine::Engine;
 use sittir_core::options::ResolvedOptions;
-use sittir_core::record::PARSED_KIND_BITS;
 use sittir_parity_tests::read_fixtures;
 
 /// The records under `root`, its own first.
@@ -33,8 +32,8 @@ fn wider_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str
         let built = engine.written().built();
         for at in records_under(&*built, root) {
             read += 1;
-            let kind = header_of(built.words(at, 1).expect("a header")[0], PARSED_KIND_BITS).0;
-            let Some(shape) = N::shape(kind) else { continue };
+            let kind = header_of(built.words(at, 1).expect("a header")[0], G::KIND_BITS).0;
+            let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {at:?} names {kind:?}, a kind with no record shape"));
             for cell in shape.cells {
                 let expected = match cell.run {
                     None => (1, None),

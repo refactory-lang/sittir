@@ -247,8 +247,8 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
     let mut found = Vec::new();
     let mut visited = 0;
     for holder in records_under(arena, root) {
-        let kind = header_of(arena.words(holder, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
-        let Some(shape) = N::shape(kind) else { continue };
+        let kind = header_of(arena.words(holder, 1).expect("a header")[0], bits).0;
+        let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {kind:?}, a kind with no record shape"));
         visited += 1;
         let words = arena.words(holder, shape.words).expect("a record");
         let side = side_of(arena, holder);

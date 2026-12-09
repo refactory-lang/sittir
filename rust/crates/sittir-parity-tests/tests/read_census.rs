@@ -437,7 +437,7 @@ fn kind_id<G: EngineGrammar>(grammar: &G, kind: KindId) -> String {
 
 fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, (label, text): (&str, &str)) {
     let header = arena.words(at, 2).expect("a header");
-    let (kind, flags) = header_of(header[0], sittir_core::record::PARSED_KIND_BITS);
+    let (kind, flags) = header_of(header[0], bits);
     if flags != 0 {
         tally.link_records.add(u64::from(sittir_core::arena::LINK_WORDS));
         return;
@@ -707,7 +707,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             count_span_bits(tally, "leaf", (span.start, span.end), holder_start);
-            let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
+            let holder_kind = header_of(arena.word(holder).expect("a header"), bits).0;
             dump_cell(tally, "leaf", (holder, holder_kind, holder_start), shape.key, kind, (span.start, span.end));
             *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
             tally.largest_row = tally.largest_row.max(row);
@@ -724,7 +724,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             *tally.textref.text_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             count_span_bits(tally, "text", (span.start, span.end), holder_start);
-            let holder_kind = header_of(arena.word(holder).expect("a header"), sittir_core::record::PARSED_KIND_BITS).0;
+            let holder_kind = header_of(arena.word(holder).expect("a header"), bits).0;
             dump_cell(tally, "text", (holder, holder_kind, holder_start), shape.key, KindId(0), (span.start, span.end));
             "text"
         }

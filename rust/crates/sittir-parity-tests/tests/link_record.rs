@@ -7,7 +7,6 @@ use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::{coordinate_cell, header_of, text_span, Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
-use sittir_core::record::PARSED_KIND_BITS;
 use sittir_core::slot::NodeCoordinate;
 use sittir_core::types::{KindId, NodeId, NodeIndex, Span, TreeId};
 use sittir_parity_tests::read_fixtures;
@@ -26,8 +25,8 @@ fn records_under(arena: &dyn ArenaRead, root: Address) -> Vec<Address> {
 
 /// Each cell of the record at `holder`, by word and item.
 fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, holder: Address, bits: u32) -> Vec<(u32, u32, Cell)> {
-    let kind = header_of(arena.words(holder, 1).expect("a header")[0], PARSED_KIND_BITS).0;
-    let Some(shape) = N::shape(kind) else { return Vec::new() };
+    let kind = header_of(arena.words(holder, 1).expect("a header")[0], bits).0;
+    let shape = N::shape(kind).unwrap_or_else(|| panic!("the record at {holder:?} names {kind:?}, a kind with no record shape"));
     let words = arena.words(holder, shape.words).expect("a record");
     let mut cells = Vec::new();
     for &cell in shape.cells {

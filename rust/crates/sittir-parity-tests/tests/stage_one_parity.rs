@@ -29,10 +29,10 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
     SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
-fn record_of(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
+fn record_of<G: RecordGrammar>(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
     let mut pending = vec![root];
     while let Some(at) = pending.pop() {
-        if header_of(arena.words(at, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0 == kind {
+        if header_of(arena.words(at, 1).expect("a header")[0], G::KIND_BITS).0 == kind {
             return at;
         }
         pending.extend(side_of(arena, at).run.iter().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
@@ -41,7 +41,7 @@ fn record_of(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
 }
 
 fn cells_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, at: Address) -> Vec<(CellSite, Cell)> {
-    let kind = header_of(arena.words(at, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
+    let kind = header_of(arena.words(at, 1).expect("a header")[0], G::KIND_BITS).0;
     let shape = N::shape(kind).expect("a record shape");
     let words = arena.words(at, shape.words).expect("a record");
     let mut cells = Vec::new();
@@ -65,7 +65,7 @@ fn a_read_writes_no_fixed_token_row() {
     use sittir_typescript::render::{kind_ids as kind, options, AnyNode};
     use sittir_typescript::TypeScriptGrammar as Grammar;
     let arguments = read::<Grammar, AnyNode, _>(Grammar, options::defaults, "f(a, b)\n", |arena, root| {
-        let at = record_of(arena, root, kind::ARGUMENTS);
+        let at = record_of::<Grammar>(arena, root, kind::ARGUMENTS);
         let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site).expect("a leaf's row")).collect();
         (side_of(arena, at).run.len(), named)
     });
@@ -76,7 +76,7 @@ fn a_read_writes_no_fixed_token_row() {
 fn a_read_holds_a_unit_by_its_kind() {
     fn units<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, holder: KindId) -> Vec<Option<u32>> {
         read::<G, N, _>(grammar, options, source, |arena, root| {
-            let at = record_of(arena, root, holder);
+            let at = record_of::<G>(arena, root, holder);
             cells_of::<G, N>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Unit { .. })).map(|(site, _)| site_row(arena, at, site).ok()).collect()
         })
     }
@@ -469,7 +469,7 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
             }
         }
         NodeSite::Unit(site) => {
-            let kind = header_of(arena.words(site.holder, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
+            let kind = header_of(arena.words(site.holder, 1).expect("a header")[0], G::KIND_BITS).0;
             let shape = N::shape(kind).expect("a record shape");
             let words = arena.words(site.holder, shape.words).expect("a record");
             let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the unit's cell");
