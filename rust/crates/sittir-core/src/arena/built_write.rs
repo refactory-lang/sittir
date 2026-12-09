@@ -125,7 +125,9 @@ impl<'a> ParsedWriter<'a> {
     /// record holds a count of it in place of the writer's, so the read's
     /// source, spans, starts, `TextRefs` and replaced ranges live as long as
     /// one of its records does. A read whose end is refused before any count
-    /// leaves the writer is given back as `abandon` gives back a refused one.
+    /// leaves the writer is given back as `abandon` gives back a refused one,
+    /// and a writer that opened no read gives back the count `write_source`
+    /// took of `source`, as `abandon` does.
     ///
     /// # Errors
     ///
@@ -141,6 +143,8 @@ impl<'a> ParsedWriter<'a> {
         if let Some(read) = self.read {
             self.chunks.hold_more(read, self.naming)?;
             self.chunks.release(super::count::Held::Side(read), false)?;
+        } else {
+            self.chunks.release(super::count::Held::Text(source), false)?;
         }
         for record in self.unwritten {
             self.chunks.release(super::count::Held::Record(record), false)?;

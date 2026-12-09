@@ -1231,6 +1231,15 @@ mod tests {
     }
 
     #[test]
+    fn a_writer_finished_with_no_read_open_gives_back_its_source() {
+        use crate::arena::ParsedWriter;
+        let mut arena = ArenaChunks::new(BITS, shape);
+        let source = arena.write_source(&crate::arena::source::Source { text: "alpha", breaks_lf: true }).expect("a source");
+        ParsedWriter::new(&mut arena).finish(source, None).expect("an end with no read");
+        assert!(arena.freed(source.chunk()), "the count write_source took is given back");
+    }
+
+    #[test]
     fn a_read_whose_end_finds_no_chunk_gives_back_what_it_placed() {
         use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS, MAX_BUILT_CHUNKS};
         let mut arena = ArenaChunks::new(BITS, shape);
