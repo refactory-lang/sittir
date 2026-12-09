@@ -1,0 +1,12 @@
+{
+  "name": "tree-sitter-c_sharp",
+  "type": "module",
+  "tree-sitter": [
+    {
+      "scope": "source.c_sharp",
+      "file-types": [
+        "cs"
+      ]
+    }
+  ]
+}

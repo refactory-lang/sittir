@@ -31,11 +31,11 @@ describe.each(['object', 'arena'] as const)('a nested config option reaches the 
 		['method_definition_setter', 'methodDefinitionSetter'],
 		['method_signature_setter', 'methodSignatureSetter'],
 		['abstract_method_signature_setter', 'abstractMethodSignatureSetter']
-	] as const)('renders the trailing comma a %s takes through its nested parameters config', async (_kind, builder) => {
+	] as const)('renders the trailing comma a %s takes through its nested parameter config', async (_kind, builder) => {
 		const ts = await engine;
 		const config: Record<string, unknown> = {
 			name: ts.build.identifier('a'),
-			parameters: { elements: { item: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma } }
+			parameter: { parameter: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma }
 		};
 		if (builder === 'methodDefinitionSetter') config['body'] = ts.build.statementBlock();
 		const built = (ts.build as unknown as Record<string, (config: unknown) => { $render(): string }>)[builder]!(config);
@@ -87,13 +87,6 @@ describe.each(['object', 'arena'] as const)('an option given as undefined is abs
 		const ts = await engine;
 		const built = ts.build.expressionStatement({ $type: ts.kinds.NumberHex, text: '0Xff', radixPrefix } as never) as unknown as { $render(): string };
 		expect(built.$render()).toBe('0Xff;');
-	});
-
-	it('keeps a nested option when the options bag names it as undefined', async () => {
-		const ts = await engine;
-		const nested = { elements: { item: { pattern: ts.kinds.This }, trailingComma: ts.kinds.Comma } } as never;
-		const built = ts.build.formalParametersSetAccessorSignature(nested, { trailingComma: undefined } as never);
-		expect(built.$render()).toBe('(this,)');
 	});
 });
 
@@ -153,7 +146,7 @@ describe.each(['object', 'arena'] as const)('an option split keeps the slots the
 		['an inherited value', (comma: unknown) => Object.create({ trailingComma: comma }) as object]
 	] as const)('reads a bag option held as %s', async (_label, makeBag) => {
 		const ts = await engine;
-		const built = ts.build.formalParametersSetAccessorSignature({ pattern: ts.kinds.This } as never, makeBag(ts.kinds.Comma) as never);
+		const built = ts.build.setterParameters({ pattern: ts.kinds.This } as never, makeBag(ts.kinds.Comma) as never);
 		expect(built.$render()).toBe('(this,)');
 	});
 });

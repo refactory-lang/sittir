@@ -390,7 +390,7 @@ descends into its content slot finds an arm for whichever reaches.
 
 ### `packages/codegen/src/emitters/shared.ts::classifyFactoryEmission`
 
-Whether a kind gets a top-level factory, and the skip reason when it does not. A presence marker (`isHiddenPresenceMarker`) is skipped as a hidden keyword literal; `buildFactoryMapEntries` skips the same kinds, and both read that one model predicate.
+Whether a kind gets a top-level factory, and the skip reason when it does not. A copy that gets no generated name (`isNamelessCopy`) is skipped as `skip-nameless-copy`, before the parser-symbol check. A presence marker (`isHiddenPresenceMarker`) is skipped as a hidden keyword literal; `buildFactoryMapEntries` skips the same kinds, and both read that one model predicate.
 
 Hidden punctuation with an explicitly assigned builder, including layout arms
 stamped by assemble, passes the surface gate. Ordinary punctuation without a
@@ -623,7 +623,7 @@ The slots a field-carrying builder stores on its node: every slot, or for a spre
 
 ### `packages/codegen/src/emitters/factories.ts::compoundStructureRow`
 
-A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). `undefined` when there is nothing to check.
+A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. A kind with a required choice of arms records each arm (`armRowsOf`). The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). `undefined` when there is nothing to check.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRowOfKind`
 
@@ -1109,7 +1109,7 @@ The lines that split a leading options object off a rest argument list: the firs
 
 The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) whose name has no `\b` use in the body is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`) is dropped whole when `X` is unused. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior` / `TokenInterior` / `TOKEN_INTERIORS`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
 
-### `packages/codegen/src/emitters/shared.ts::isDeclaredSupertype`
+### `packages/codegen/src/compiler/model/node-map.ts::isDeclaredSupertype`
 
 Whether a node is a supertype the grammar declares (`AssembledSupertype.declared`, stamped at link from the grammar's `supertypes`). Every public surface that exists for supertypes only (the `ir` namespace groups, the `is` guards, the exported union alias and its namespace) reads this one predicate; an undeclared hidden choice keeps its alias in the internal types module and gets no guard. A grammar that wants a public guard for a hidden choice declares it a supertype.
 
@@ -1344,7 +1344,7 @@ Fails generation when a kind's builder may omit a required slot that has no empt
 
 ### `packages/codegen/src/emitters/from.ts::emitBranchFrom`
 
-Emits a branch's `from()` resolver. A kind whose children take the container calling convention (`fromEmitsChildrenCoercer`) gets `emitChildrenFrom`. Otherwise the function emits one exported resolver per config slot (`fieldResolverName`), typed `T.<X>.LooseConfig[key]` (with `| undefined` when the input is optional and the field required), and then the coercer. Its signature is generic over the input and refuses undeclared keys (`I & RefuseUndeclared`). A spelled delimiter gives the `<const I, const O>` form, and sibling leads add their refusal. A kind with no spelled delimiter, no sibling refusal, no numeric refusal and no options parameter is a `seatDeclaration` const typed by `refusingParam`; any other kind is an overload set, with `withEmptyOverload` in front. A kind with a list spread target adds an `(...args)` prelude that hands several arguments to the target's coercer. The body is either a direct factory call on the sole slot (when `fromBareInput` answers `value`), where a node of the kind passes through unchanged unless the kind holds its own kind, and a spelled delimiter is parsed by `spelledForm` or `spelledInterior`, or an object literal with each config slot resolved through its field resolver.
+Emits a branch's `from()` resolver. A kind whose children take the container calling convention (`fromEmitsChildrenCoercer`) gets `emitChildrenFrom`. Otherwise the function emits one exported resolver per config slot (`fieldResolverName`), typed `T.<X>.LooseConfig[key]` (with `| undefined` when the input is optional and the field required), and then the coercer. Its signature is generic over the input and refuses undeclared keys (`I & RefuseUndeclared`). A spelled delimiter gives the `<const I, const O>` form, and sibling leads add their refusal. A kind with no spelled delimiter, no sibling refusal, no numeric refusal and no options parameter is declared by its seat (`seatFunction` over `refusingParam`); any other kind is its own overload set. Either way `withEmptyOverload` puts the empty form in front. A kind with a list spread target adds an `(...args)` prelude that hands several arguments to the target's coercer. The body is either a direct factory call on the sole slot (when `fromBareInput` answers `value`), where a node of the kind passes through unchanged unless the kind holds its own kind, and a spelled delimiter is parsed by `spelledForm` or `spelledInterior`, or an object literal with each config slot resolved through its field resolver.
 
 /**
  * Emit a branch from() resolver — dispatches to the container calling
@@ -1389,7 +1389,7 @@ A direct-value coercer whose kind has a `listSpreadTarget` also takes the list's
 
 #### input refusal
 
-A coercer whose public signature is a row call is a `const` typed `Seat<…>`, or `ConfigSeat` / `OptionalConfigSeat` when its only signature is a config. The four other shapes (spelled delimiter, numeric refusal, sibling lead and options-taking) still declare it as one overload over its implementation, generic over the whole input and refusing an untyped node or an undeclared key anywhere in it (`RefuseUndeclared`, with the input type as its declared input), beside the sibling-lead and numeric refusals. An optional input is the rest tuple `refusingParam` writes, with the spelling options inside it. The spread form refuses the same way over its `LooseArgs`.
+A coercer whose public signature is a row call is declared by `Seat`'s signature, or by `ConfigSeat`'s / `OptionalConfigSeat`'s when its only signature is a config, each over `RefusingInput` (`seatFunction`), so its type is the alias's own. The four other shapes (spelled delimiter, numeric refusal, sibling lead and options-taking) still declare it as one overload over its implementation, generic over the whole input and refusing an untyped node or an undeclared key anywhere in it (`RefuseUndeclared`, with the input type as its declared input), beside the sibling-lead and numeric refusals. An optional input is the rest tuple `refusingParam` writes, with the spelling options inside it. The spread form refuses the same way over its `LooseArgs`.
 
 
 #### interior passthrough
@@ -1438,7 +1438,7 @@ The `SiblingLeadRefusal` a polymorph coercer's input is intersected with: the fu
 
 ### `packages/codegen/src/emitters/from.ts::emitRestParamFromResolver`
 
-Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<X>.LooseArgs)`, typed by `refusingParam` and emitted as a `seatDeclaration` const. The body runs the kind's admit statement and, when the kind has leading options (`leadingOptions`), splits them off the rest input (`leadingOptionsSplit`). With `unwrapConfigKey`, a single non-node object carrying that key unwraps to its elements. A kind with a numeric discriminant that does not hold its own kind also checks for a single node of the kind and returns that node as it is, never rebuilt from its storage, so it keeps its identity and everything it holds; with leading options it comes back through `withOptions`. Every other input calls `buildCallExpr` on the fresh input. The two callers, `emitRepeatedChildrenFrom` and `emitSeparatedListFrom`, supply `buildCallExpr`.
+Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<X>.LooseArgs)`, declared by its row seat (`seatFunction` over `refusingParam`). The body runs the kind's admit statement and, when the kind has leading options (`leadingOptions`), splits them off the rest input (`leadingOptionsSplit`). With `unwrapConfigKey`, a single non-node object carrying that key unwraps to its elements. A kind with a numeric discriminant that does not hold its own kind also checks for a single node of the kind and returns that node as it is, never rebuilt from its storage, so it keeps its identity and everything it holds; with leading options it comes back through `withOptions`. Every other input calls `buildCallExpr` on the fresh input. The two callers, `emitRepeatedChildrenFrom` and `emitSeparatedListFrom`, supply `buildCallExpr`.
 
 /**
  * Shared body for a rest-param (`...input`) from() resolver: a sole node of
@@ -1815,7 +1815,7 @@ factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an
 
 ### `packages/codegen/src/emitters/from.ts::bareSlotKinds`
 
-The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value.
+The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value. Given a folded copy's narrowing (`compiler/model/node-map.ts::NodeRef::narrowing`) that names the bare-value slot, it returns the narrowed kinds instead.
 
 ### `packages/codegen/src/emitters/from.ts::forwardsBareString`
 
@@ -2051,6 +2051,8 @@ supplied by `emitSeparatedListFrom`.
 // options-leading overload, not the rest tuple).
 ```
 
+`_wrapElementKinds` names each wrapper kind's element kind, and is read only to ask whether that element kind is itself in `_wrapKindIds`. A supertype copy (`node-map.ts::isSupertypeCopy`) never is, so a wrapper whose element kind is one gets no row and the copy's name stays out of the module.
+
 `_wrapOptionalSoleKinds` names the direct wrapper kinds whose sole slot is optional. `_wrapArray` given an empty array for one of them builds the wrapper with no children rather than an empty inner elements node, which is the same optional-slot rule applied through the wrapper (`arguments: []` on a call).
 
 #### spread and array kinds build through their coercer
@@ -2115,7 +2117,7 @@ assemble mints a node for it.
 
 The `TSKindId` rows of the id tables' kind catalog: every catalog row with an id, in catalog order, sorted by id at the end. It is the one derivation every emitter and the `ir` surface read their kind entries through, given the tables they are handed; no emitter takes the entries in as a separate input.
 
-A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error.
+A row's member is named from its model kind (`modelKindOfEntry`, so a renamed row and an alias row take their tree name). The rows are collected first, because a row's model kind depends on the whole list. Two kinds that name one member are a codegen error. A row no node carries (`isUncarriedCopyEntry`) and a copy `node-map.ts::isNamelessCopy` names are marked `nameless`.
 
 #### body
 
@@ -2153,6 +2155,10 @@ A row's member is named from its model kind (`modelKindOfEntry`, so a renamed ro
 	   A step 4 (named-symbolName fallback for hidden compound tokens like
 	   `_is_not` ← `"is not"`) is reachable only when steps 1-3 all miss. */
 ```
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::errorKindEntry`
+
+The catalog's row for the parser's error kind, found by its id (`ERROR_KIND_ID`), never by name. A generated table that must dispatch a parse's error regions (the wrap table's `ERROR` row, through `wrapLeaf`) takes its member from it. It throws, naming the caller (`where`), when the catalog has no such row.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::findKindEntryForLiteral`
 
@@ -2205,8 +2211,8 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 ```text
 /**
- * Render the runtime discriminant expression for a given kind: always
- * `TSKindId.<Member>`. Throws at codegen time when the kind has no
+ * Render the runtime discriminant expression for a given kind:
+ * `TSKindId.<Member>`, or a nameless entry's bare id (`kindIdRef`). Throws at codegen time when the kind has no
  * parser symbol — kinds without runtime presence (TSGrammar-only,
  * tree-sitter-inlined) must not reach a TSKindId reference. Per the
  * user's direction (2026-04-30): if there is a TSKindId, it should
@@ -2252,7 +2258,7 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
 
-The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node is a token the display id folds (`shownFolds`), and the grammar id everywhere else. A folded token is one the native node of the display kind already claims by its grammar id, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
+The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node's grammar id is one the display kind takes (`foldedIds`: a token the display id folds, `shownFolds`, or a copy folded into the display kind), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
 
@@ -2260,7 +2266,7 @@ What `decidedKindOf` reads besides the node map: the grammar's kind entries and 
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds`
 
-The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` tokens by display, and `of`.
+The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` grammar ids by display (`foldedIds`), and `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds::of`
 
@@ -2325,17 +2331,9 @@ One `kind_ids.rs` constant: its name and the kind id it holds.
 
 The constants of a grammar's kind table, one per kind row, plus one for each alias parse id that has no row of its own: the parser symbol an alias site is read under (`let_chain`, `lhs_expression`), named from its parse name so the reader names every id it matches by constant. An alias whose name another kind already holds is a diagnostic.
 
-### `packages/codegen/src/emitters/shared.ts::wireRoutesOf`
-
-The parser keys that land in an unnamed slot: its field labels
-(`valueParseLabelsOf`, the tree-sitter field names routed into the slot) and
-its values' parse kinds expanded to concrete kinds
-(`expandToConcreteParseKinds`), with the labels excluded from the kinds. A
-named slot has no routes, since its field is its name.
-
 ### `packages/codegen/src/emitters/shared.ts::WireRoutes`
 
-The fields and the concrete kinds `wireRoutesOf` finds for one slot.
+The fields and the concrete kinds a slot's children arrive under, as `queryRoutesOf` reads them from its values.
 
 ### `packages/codegen/src/emitters/refine-emit.ts::collectRefineKindInfos`
 
@@ -2585,9 +2583,8 @@ fields trait (`rustNodeFieldsTraitName`):
 `fn render_<kind><N: <Kind>Fields + ?Sized>(node: &N, w: &mut dyn RenderSink) -> RenderResult`,
 whose statements `buildTypedTemplateBody` produces. Its node reads every
 slot, its layout and its list facts through the trait's accessors, so one
-function renders the native node and a record's view of it. The node-wide fallback
-separator comes from `MetaData.separators` for list slots whose values
-carry no per-slot separator stamp.
+function renders the native node and a record's view of it. A list slot's
+separator and delimiters come from `listDelimitersOf`.
 
 ### `packages/codegen/src/emitters/render-module.ts::separatorTextFn`
 
@@ -2640,9 +2637,12 @@ template, `templateOf(struct.flanks.get(name))`:
   (`node.x()`, a list field being never optional, or `NO_ITEMS` when
   the node has no field), the template, the separator token or the
   `separator_kind` match, `before`/`after`/`head`/`tail` from the node's
-  stamped spacing sites, `leading`/`trailing` from the list's delimiter
-  facts, and `units`, the node's layout under the slot's wire key
+  stamped spacing sites, `leading`/`trailing` (`delimiterExpr`), and
+  `units`, the node's layout under the slot's wire key
   (`BodyLayout::list_units`), which frames each unit item by its sides.
+  The separator token and `leading`/`trailing` come from
+  `listDelimitersOf` for the slot whose storage the view reads, for a
+  list kind and a compound kind alike.
 
 `variant` binds when the body names it. A body that names a
 slot the node has no field for is a codegen error raised here, with
@@ -2945,7 +2945,9 @@ did when the enum was its own arm.
 ### `packages/codegen/src/emitters/render-module.ts::ChoiceUnit`
 
 One fixed-literal kind as an arm of a choice: its registry entry (`fixed`),
-whether the site marks it immediate when its kind is not (`siteImmediate`),
+whether it starts tight at its site when its kind is not immediate
+(`siteImmediate`: the literal is marked immediate there, or `tightSlotArmsOf`
+finds the slot's position or the literal's member tight),
 and the owner's seam sites around it (`seams`).
 
 ### `packages/codegen/src/emitters/render-module.ts::choiceUnitsOf`
@@ -3021,19 +3023,20 @@ and between the owner's seam sites when it has any (`literalSeamedArm`).
 #### body
 
 ```text
-// A structural kind whose leftmost terminal is grammar-immediate
-// (`isLeftImmediateKind`) renders seam-free on its left in every
-// context — mark before delegating. Leaf kinds carry their mark
-// inside their own render fn, so marking here would double-declare.
+// A kind that starts tight in this slot (`tightSlotArmsOf`: the slot's
+// position, the arm's member, or the kind's leftmost token) renders
+// seam-free on its left — mark before delegating. An immediate leaf kind
+// carries its mark inside its own render fn, so marking here would
+// double-declare; a leaf that is not immediate is marked like any kind.
 ```
 
 #### body
 
 ```text
 // An immediate fixed-literal kind writes seam-free inside its own
-// render function (see `w.adjacent()`). A literal the site marks
-// immediate (`literal.immediate`) whose kind is not immediate marks
-// `w.adjacent()` before the call.
+// render function (see `w.adjacent()`). A unit whose kind is not
+// immediate but that starts tight at its site (`ChoiceUnit.siteImmediate`)
+// marks `w.adjacent()` before the call.
 ```
 
 
@@ -3301,7 +3304,7 @@ its `$text` and its layout.
 ### `packages/codegen/src/emitters/render-module.ts::NodeSlotShape`
 
 What a node slot's field holds, decided once per slot by
-`nodeSlotShapeOf`: a keyword's `presence` (with its text, and the
+`nodeSlotShapeOf`: a keyword's `presence` (a `bool`, or with `count` a `u32` of how many times it occurs; with its text, and the
 keyword's kind when the slot references a fixed-literal kind), bare
 `text`, one `kind`'s node, a `supertype`'s enum, the slot's own
 `union` (its per-slot choice), or `any` (`AnyNode`).
@@ -3503,7 +3506,10 @@ sides use. An arm missing either side is left out.
  * Emits for multi-member enums:
  * - `#[derive(Debug, Clone, Copy)] pub enum XxxEnum { ... }`
  * - a `#[kind(…)]` line per member: the derive's codec decodes a member's
- *   kind id and nothing else, and encodes a member as its first claimed id
+ *   kind id and nothing else, and encodes a member as its first claimed id;
+ *   it also names, `folded(kind)`, each raw symbol the parser shows as the
+ *   member's token, which the member admits by grammar id: an enum kind
+ *   takes no stamp
  * - `impl Render` — writes the static literal text per variant; a variant
  *   whose arm has a seam pair (`armSeamPairsOf`) writes its before site, the
  *   text, then its after site, each read from the resolved options with
@@ -3550,7 +3556,7 @@ sides use. An arm missing either side is left out.
  */
 ```
 
-### `packages/codegen/src/emitters/shared.ts::canonicalSeparatedListField`
+### `packages/codegen/src/compiler/model/node-map.ts::canonicalSeparatedListField`
 
 ```text
 /**
@@ -3562,7 +3568,10 @@ sides use. An arm missing either side is left out.
  *
  * SHARED across wrap.ts, factories.ts, from.ts, and test.ts so all four
  * emitters agree on the same canonical storage key a `'list'`-classified
- * kind's elements are read from / written to on the wire.
+ * kind's elements are read from / written to on the wire. The list's own
+ * `leadingDelimiter`, `trailingDelimiter` and `separator` are this slot's.
+ * It lives on the model, which those getters need; emitters/shared.ts
+ * re-exports it.
  * Multi-field kinds (`node.slots.length > 1`) must NOT use this helper for
  * storage — they route each field through `fieldAccessorLines` instead
  * (see callers).
@@ -3695,7 +3704,7 @@ The stored value of a caller's input to a slot with a blank arm: `null` is the b
  * Classifies a slot whose ENTIRE value set is bare anonymous-literal
  * terminals (no node-ref at all — e.g. rust `self_parameter.self` is a bare
  * `field('self', 'self')` literal, not a reference to a keyword KIND) that
- * the Rust node struct should type as a primitive (`bool` / `String`)
+ * the Rust node struct should type as a primitive (`bool` / `u32` / `String`)
  * instead of routing through `rustNodeSlotType`'s node-ref-based
  * per-slot-enum / `AnyNode` classification.
  *
@@ -4111,17 +4120,6 @@ Flattens its inputs and merges adjacent literal text, so two bodies that
 print the same compare equal node for node; every other node stays its own
 node.
 
-### `packages/codegen/src/emitters/render-body.ts::isPlainText`
-
-Literal-only (text and seams): the shape `emitChoice` accepts as a choice's
-literal fallback arm.
-
-### `packages/codegen/src/emitters/render-body.ts::opensAsTag`
-
-Which nodes are expressions or blocks rather than literal text: a slot,
-structural whitespace, a gate, an indent block. `commonTrailingTail`
-starts a hoisted tail at the first such node.
-
 ### `packages/codegen/src/emitters/render-body.ts::isExpression`
 
 A body that opens and closes on an expression node (slot or structural
@@ -4138,8 +4136,7 @@ the same path, and the pinned templates depend on that.
 
 ### `packages/codegen/src/emitters/render-body.ts::equalNodes`
 
-Structural equality of nodes and bodies; `commonTrailingTail` and the
-literal-fallback ambiguity check in `emitChoice` compare with it.
+Structural equality of two body nodes, an `if` node's arms compared on their test, kinds, further tested slots and bodies. `equalBodies` compares node for node with it.
 
 ### `packages/codegen/src/emitters/render-body.ts::refersTo`
 
@@ -4195,7 +4192,9 @@ A slot's own seams are named by the slot and by the token it renders when
 its only values are visible punctuation kinds (`seamNamesOf`, supplied by the
 caller), so an optional `?.` reference folds `qmark_dot_before` and
 `qmark_dot_after` into its presence gate and an absent chain marker leaves no
-site behind.
+site behind. A `repeat` over a count slot takes its slot's seams the same
+way, so each occurrence of the keyword writes its sites and a count of 0
+writes none.
 
 A third argument names the padding seams: a token's face that a kind row declares `space`, which `spacingSitesOf` marks `padding` (a kind's own edge never is). One of those beside the gate is folded in too, so `{`, an optional list and `}` with the list absent leave no pad between the brackets, while the same pad around a present list is unchanged. A gate that took a padding seam is `padded`: the printer keeps it open when the slot's gap holds inner trivia (`has_inner`), and writes the pad, the trivia and the slot in source order inside it, so a comment alone in the braces keeps its pad. A token's tight face is not padding and stays outside the gate, which is what keeps `&mut` glued when the lifetime is absent.
 
@@ -4350,6 +4349,8 @@ forms, python's `_except_clause_list` and `_match_block_block`). The seat the
 overlay derives from that shape is the kind's own builder passed through
 the parent's.
 
+"Repeated" means the slot stores a list (`isListStorage`): a sole slot whose encoding collapses the repeat into one value, as a count does (python's `import_prefix`, C#'s `type_argument_list_unbound`), builds from a config.
+
 Registered slots do not enter the shape either: a sole repeated slot is
 `spread` whether or not the node has registered slots. Since a rest
 parameter must come last, those slots' options argument leads the children
@@ -4488,20 +4489,9 @@ its seams are decided from are the catalog's.
 
 ```text
 /**
- * Look up an `AssembledNonterminal` for a rule from two sources:
- *
- * 1. `slotByRuleId` — registered during assembly via `slot.sourceRuleIds`.
- *    Fast O(1) lookup. Fails when `simplifyRule` creates new rule objects
- *    without preserving the original ID, or when the FieldRule ID doesn't
- *    match the renderRule's symbol ID.
- *
- * 2. `ctx.ownerSlots` fallback — keyed by `storageName` (which equals
- *    `rule.fieldName.toLowerCase()` for named fields). Used when the
- *    slotByRuleId lookup fails. Safe because `storageName` is unique within
- *    a node's slot set.
- *
- * Returns `undefined` when neither source finds a slot (test fixtures,
- * transient sub-rules without a registered slot).
+ * The slot a rule writes (`slotWrittenAt`) within the kind being emitted
+ * (`ownerKind`). A rule with no id, or an id its owner registers no slot
+ * for, has no slot here, and nothing recovers one by name.
  */
 ```
 
@@ -4509,54 +4499,6 @@ its seams are decided from are the catalog's.
 // ---------------------------------------------------------------------------
 // Slot emission helpers
 // ---------------------------------------------------------------------------
-```
-
-#### body
-
-```text
-// Primary: slotByRuleId (by registered rule ID)
-```
-
-#### body
-
-```text
-// PRIMARY MISSED (no id, or id not registered — the rule-ID-not-preserved
-// gap). Try the name-based fallbacks and record the miss for the diagnostic.
-```
-
-#### body
-
-```text
-// Fallback A: fieldName → storageName. For grammar-named fields whose
-// FieldRule ID doesn't match the renderRule symbol's ID (because
-// simplifyRule created new objects without preserving the original ID),
-// look up the slot by the field name the symbol carries.
-```
-
-#### body
-
-```text
-// Fallback B: symbol name (exact, no underscore-stripping) → storageName.
-// For inferred slots derived from tree-sitter's node-types.json children,
-// the slot's storageName equals the dominant choice-arm kind name. When
-// a symbol in the renderRule has the same name as the slot's storageName,
-// map it. Only fires for symbols without fieldName (fieldName symbols are
-// handled by Fallback A). Uses the EXACT name (no leading-_ stripping) to
-// avoid false positives where `_hidden_rule` would match slot `hidden_rule`.
-```
-
-#### body
-
-```text
-// Fallback C: alias source → storageName. A singular `alias($._hidden,
-// $.visible)` reference survives wrapper-deletion as
-// `SYMBOL(name:'_hidden', aliasedTo:'visible')` with no id (rebuilt, not
-// preserved), so slotByRuleId, Fallback A (no fieldName), and Fallback B
-// (gated to non-`_`-prefixed names, so it never even attempts an aliased
-// symbol) all miss. `.name` already IS the hidden target — the guard is
-// `aliasedTo !== undefined` (this occurrence is aliased at all), then
-// join on `rule.name` (underscore-stripped) instead of the alias's
-// display name.
 ```
 
 ### `packages/codegen/src/emitters/templates.ts::separatorToString`
@@ -4630,22 +4572,8 @@ its seams are decided from are the catalog's.
 // this SAME merged slot — emit the reference only once per kind.
 ```
 
-### `packages/codegen/src/emitters/templates.ts::emitFieldNameSlot`
-
 ```text
-/**
- * Fallback slot emission keyed on a field name + the leaf `rule.multiplicity`,
- * for a field-wrapped rule that has NO registered back-pointer slot (rare —
- * e.g. a flatten-stamped fieldName whose rule id / fieldName didn't
- * resolve in `lookupSlot`). Prefer `emitSlotReference` whenever a slot exists.
- */
-```
-
-#### body
-
-```text
-// Same merged-slot guard as emitSlotReference (one storage key, one
-// reference per kind — see EmitCtx.emittedSlotNames).
+A count slot (`resolveFieldStorageInfo` gives `count`) emits a repeat of its token's text over the slot, whether a field names it (linking makes it a reference to its token kind) or not (the STRING case routes its counted literal here).
 ```
 
 ### `packages/codegen/src/emitters/templates.ts::emitSymbol`
@@ -4684,9 +4612,10 @@ Glued: a gap that carries seam nodes (a declared site) gets only those, the
 site's valid set being the gap's one seam. Glued with none: when the next
 segment is an expression (a separate write at render time), a tight join
 (`seam(TIGHT)`) right before it, so no seam space and no word-collision space
-falls before the text that follows; a glued literal-to-literal seam needs
-nothing, because both literals are one write and the writer only checks
-between writes. The join rides in the stream, so its position is the write
+falls before the text that follows; a glued literal-to-literal seam gets the
+same tight join between the two literals, which stay two writes: each
+literal is its own fixed token, and a kind's edge write has to spell
+exactly one of them. The join rides in the stream, so its position is the write
 order regardless of how the printer orders its expression evaluation.
 
 ### `packages/codegen/src/emitters/templates.ts::pickConditionalKey`
@@ -4717,8 +4646,8 @@ order regardless of how the printer orders its expression evaluation.
 // whose splice stamps the name on the seq node while the slot takes
 // its name from the field INSIDE the helper (infer_type: gate said
 // `constraint`, slot is `type`). Fall through to the structural
-// search so the gate lands on a real slot; without ownerSlots
-// (unit-test contexts) keep the historical name-trusting behavior.
+// search so the gate lands on a real slot. An owner that is not a
+// compound has no slot names to check, so the field name stands.
 ```
 
 #### body
@@ -5250,6 +5179,8 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
  */
 ```
 
+A supertype copy (`node-map.ts::isSupertypeCopy`) falls in no category, so no type is declared for it. A fixed-text copy (`node-map.ts::isNamelessCopy`) is no leaf kind either; its text stays in the token texts, keyed by its bare id. An authored supertype's subtypes pass through `shared.ts::subtypesThroughCopies`, so one that lists a copy lists the copy's members in its place.
+
 #### body
 
 ```text
@@ -5292,7 +5223,7 @@ The kinds a field's dummy must build a stub from: none when `dummyValueForField`
 
 ### `packages/codegen/src/emitters/types.ts::emitKindsModule`
 
-The grammar's `kinds.ts`: the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module.
+The grammar's `kinds.ts`: the runtime kind-id enum `TSKindId` alone, frozen, so a module that needs kind ids at run time (the guards, the descriptor) imports a few kilobytes rather than the types module. The `ERROR` kind's member (`TSKindId.Error`) is followed by a `satisfies typeof ERROR_KIND_ID` check, so a grammar whose `TSKindId` holds another value fails its own type-check; `kind_ids.rs`'s const assert is the Rust side of the same check. `types.ts` imports the enum from it and re-exports it, so `TSKindId` has one declaration, and every generated module that reads kind ids at run time imports this module. A nameless entry (`kind-discriminant.ts::KindEnumEntry`) gets no member. `emitKindIdEnumAndLookups` leaves out only the rows no node carries (`kind-discriminant.ts::isHiddenCopyEntry`): a nameless copy a parse carries keeps its `KIND_NAMES` and `KIND_DISPLAY_NAMES` rows, and `kindIdFromName` returns its bare id, which its return type names beside `TSKindId`.
 
 ### `packages/codegen/src/emitters/types.ts::emitKindIdEnumAndLookups`
 
@@ -5844,7 +5775,7 @@ The compile-time proof, inside a kind's namespace, that each of its non-empty li
 
 ### `packages/codegen/src/emitters/types.ts::aliasContentTypeExpr`
 
-The content type of an AssembledAlias with one slot: the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type resolved to its `.Bound` forms through `SupertypeSurface` over the `.Bound` map (a kind id passes through), so the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
+The content type of an AssembledAlias with one slot and no storage kind (an alias envelope over a storage kind has no content type, so no `__aliasContent__` brand and no `.Types`): the slot's storage type, except that a kind-enum slot names its member ids (`TSKindId.X | …`) rather than `number`. `<Alias>.Types` in the alias's namespace is this type resolved to its `.Bound` forms through `SupertypeSurface` over the `.Bound` map (a kind id passes through), so the public name never names a storage interface; it is referenced by the interface's `__aliasContent__` brand and by every construction input that admits the alias's content.
 
 ### `packages/codegen/src/emitters/types.ts::emitRefineFormSubNamespaces`
 
@@ -6304,14 +6235,6 @@ other; `elementKinds` stays the kinds the items admit.
 	 *  route lookups through `node.children` instead of `node.fields[name]`. */
 ```
 
-### `packages/codegen/src/emitters/render-module.ts::EmittedField::separator`
-
-```text
-/** Per-slot separator stamped on the slot's NodeRef/TerminalValue metadata.
-	 *  Used by ListView emission so each list-multiplicity slot
-	 *  gets its own separator (rather than a node-wide first-match). */
-```
-
 ### `packages/codegen/src/emitters/render-module.ts::EmittedField::backingNodeField`
 
 ```text
@@ -6540,20 +6463,6 @@ The grammar's word-class test for a single char (`wordCharPredicate`), used for 
 	 * Cycle guard for hidden-helper recursion in `emitSymbol`. A flat mutable
 	 * Set tracks visited helper names, keyed by `@${name}`, passed down via
 	 * this field. Each call to `emitOne()` resets it.
-	 */
-```
-
-### `packages/codegen/src/emitters/templates.ts::EmitCtx::ownerSlots`
-
-```text
-/**
-	 * Owner-level slots for the current node being emitted, keyed by
-	 * `storageName` (snake_case, matches `rule.fieldName.toLowerCase()`).
-	 * Used as a fallback when `slotByRuleId` lookup fails because the
-	 * symbol's rule `id` doesn't match any of the slot's `sourceRuleIds` — a gap
-	 * that occurs when `simplifyRule` creates new rule objects without
-	 * preserving the original ID. Set by `emitBranchTemplate` and
-	 * `emitGroupTemplate` before recursing into the node's `renderRule`.
 	 */
 ```
 
@@ -7373,6 +7282,8 @@ own builder wraps it.
  *  the kind has zero or two-plus slots. */
 ```
 
+`multiple` is whether the sole slot stores a list (`isListStorage`), so a sole count slot is not multiple.
+
 ### `packages/codegen/src/emitters/shared.ts::classifyFromEmission`
 
 The single gate for the coerce surface: which kinds get a `coerceTo*` and, through it, a bundle entry, an `ir` key, and coerce flavors on overlay wires. The from-surface is a strict subset of the factory-surface — a coercer wraps a raw builder, so `classifyFactoryEmission !== 'emit'` is `skip-no-raw-factory` (this is what keeps a name-only `rawFactoryName` getter from minting references to builders that were never emitted). A hidden kind passes only when `userFacing` (the stamped model attribute — alias-faced, variant-adopted, or slot-reachable), which is how aliased-hidden kinds join the surface under their visible identity. Hoisted forms are NOT withheld: a form is an arm a caller can name, so it gets its own coercer, its `_fromMap` row and the `coerce` half of its overlay wire; `bundleEntries` is what keeps it off the top-level bundle. Every consumer (from.ts dispatch, `bundleEntries`, the overlay's `coerceEmitted`, the test emitter through the wire SSOT) reads this one classification; none re-derives it.
@@ -7897,7 +7808,7 @@ A kind with setters, or that owns a list, stamps `__slotHints__` (`emitSlotHints
 
 ### `packages/codegen/src/emitters/types.ts::emitSlotHints`
 
-Prints the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface, keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
+Prints the type-only `__slotHints__` member of a kind interface: one `SlotHint` per setter of the kind's built surface, whose config is the union of the configs of the groups the slot seats (`elementConfigsOf`), keyed by the setter name that its accessor and `$with` share, `$listView` when `listViewHint` is defined, `$flat` (the union of one `FlatHint` per entry of `groupSeatHints`) when the node seats a group, and `$listSlots` with one `ListSlotHint` per slot `listSlotHints` names, carrying the element config only for a list whose element group has one. The node surface types read these hints and never re-derive a slot's input, or whether a kind or a slot holds a list, from storage keys.
 
 ### `packages/codegen/src/emitters/types.ts::enumStorageDiscriminantExpr`
 
@@ -8072,9 +7983,8 @@ literal-default and fallback counts.
 // (rather than SEQ-local) guard the emitters would re-emit the merged
 // slot at each position, duplicating output; first occurrence wins (the
 // occurrences are mutually exclusive at parse time, so one reference is
-// the whole slot). Keyed by storage name — both emission paths
-// (`emitSlotReference`, `emitFieldNameSlot`) resolve to storage-key
-// spellings, and storage keys are unique per kind (content-collision
+// the whole slot). Keyed by storage name — `emitSlotReference` resolves
+// to storage-key spellings, and storage keys are unique per kind (content-collision
 // preflight). Cleared per node in `TemplateEmitter#emitNode` (mirrors
 // `visitingHelpers`).
 ```
@@ -8182,10 +8092,11 @@ the `keywordKindsOf` argument the emitter passes to `gateKeywordSlotSeams`.
 A seam choice among a seq's members is skipped: the edge of the seq is
 the edge of what the seam sits beside.
 
-### `packages/codegen/src/emitters/templates.ts::ownerSlotsFor`
+### `packages/codegen/src/emitters/templates.ts::ownerSlotNames`
 
 ```text
-/** The owner's slots keyed by name for `lookupSlot`'s fallbacks. */
+/** The names of `ownerKind`'s slots, derived from the node, for a presence
+ *  gate's key. `undefined` when the owner is not a compound. */
 ```
 
 ### `packages/codegen/src/emitters/templates.ts::emitOne`
@@ -8248,9 +8159,7 @@ the edge of what the seam sits beside.
 // wrapper-bearing). Wrapper attributes (fieldName, multiplicity,
 // separator) are on the leaf rules themselves.
 //
-// Populate ownerSlots so emitSymbol can fall back to name-based slot
-// lookup when slotByRuleId lookup fails (gap: simplifyRule may create
-// new rule objects without preserving IDs, breaking slotByRuleId).
+// Set the owner, so every slot lookup below resolves within this kind.
 ```
 
 #### token interior
@@ -8271,7 +8180,7 @@ For a lexed kind the top rule is recorded on the context (`lexedTop`) so `emitRu
 // - Reads the enriched attributes (`fieldName`, `multiplicity`, `nonterminal`,
 //   `separator`) directly from the rule.
 // - Looks up slot facts (propertyName / storageName / paramName) via
-//   `ctx.nodeMap.slotByRuleId.get(rule.id)` rather than re-deriving from
+//   `lookupSlot`, by rule id within the owner, rather than re-deriving from
 //   names.
 // - Reads through an injected flank triple (`flanksOf`) to the array it
 //   wraps: the flank choices render through the list view, not the body.
@@ -8304,25 +8213,10 @@ For a lexed kind the top rule is recorded on the context (`lexedTop`) so `emitRu
 #### body
 
 ```text
-// Patterns are NONTERMINAL slots (classifyByType), so they
-// emit a slot REFERENCE — not inline text. Previously pattern→'' and
-// enum→first-literal dropped the slot; once collectSlots makes them real
-// slots that fails slot-preservation. Prefer the registered slot (named
-// via field() → `{{ operator }}`, else the owner's sole slot when
-// lookupSlot's id/name-based paths all miss — emitSlotReference
-// handles multiplicity either way.
-```
-
-#### body
-
-```text
-// No field name and no lookupSlot hit — this PATTERN can only be
-// rendering its owner's OWN registered slot (e.g. a polymorph
-// parent's single discriminating union slot). Read that slot's
-// real storageName directly rather than guessing a name: when
-// the owner has exactly one slot, it's unambiguous; anything
-// else means lookupSlot's fallbacks have a real gap to fix, not
-// a case to paper over with a hardcoded placeholder.
+// Patterns are NONTERMINAL slots (classifyByType), so they emit a slot
+// REFERENCE, not inline text. A pattern's position must resolve to a
+// slot of its kind by rule id. One that doesn't is an error naming the
+// kind, so a missing id fails at compile time.
 ```
 
 #### body
@@ -8541,12 +8435,6 @@ With a separator, the verdict is derivable when neither the separator's first no
 // the site, and dedup below is still keyed uniquely per kind + slot set).
 ```
 
-### `packages/codegen/src/emitters/templates.ts::commonTrailingTail`
-
-Longest common trailing run of nodes across all bodies, trimmed forward to
-the first node that opens a tag — the largest shared tail that can be
-lifted out of every arm and emitted once after the gates.
-
 ### `packages/codegen/src/emitters/templates.ts::restoreEmittedSlotNames`
 
 ```text
@@ -8589,8 +8477,16 @@ written when the initializer is an expression; the condition's `empty_statement`
 arm carries its own `;`, so the gate names the expression kinds only. Arms
 with the same residual merge their kinds. Nothing else about the choice
 qualifies: an arm without a slot (the literal-fallback shape), an arm with
-two, a residual that is not literal-only, or arms whose text before the slot
-differs all leave the choice to the other resolutions. An arm that is a
+two, or a residual that is not literal-only leave the choice to the other
+resolutions. Arms whose text before the slot differs, and a lone fixed-text
+leaf arm beside arms that put text before the slot, have that text gated the
+same way, on the kinds its arm admits (`leadGatedLiterals`): Go's `var_spec`
+writes `=` only when its slot holds an `expression_list`, not the lifted
+`var_spec_arm`. That needs every arm's kinds to expand (supertypes through
+`concreteKindsOf`) to at least one kind, and no kind admitted by two arms that
+write different text; otherwise the choice is left to the other resolutions,
+as Java's `string_literal` is, whose `"` and `"""` arms admit the same
+fragments. An arm that is a
 literal kind alone (`empty_statement`, whose whole rendering is `;`) has no
 slot in its body; it counts as the slot with nothing beside it, since the
 slot renders that value as itself; so is an arm whose one admitted kind is a
@@ -8600,13 +8496,15 @@ around the slot). Arms compare their text before the slot without the slot's
 join, which records adjacency to a literal the arm itself puts after the slot
 and so differs between an arm that has one and an arm that has none; the
 shared prefix is taken from an arm that has a gated literal, so the slot keeps
-its join to it; a choice in which no arm keeps text before the slot (every arm a lone fixed-text leaf) is left to the other resolutions, and so is one in which a lone fixed-text leaf arm sits beside arms that put text before the slot (that text would be written for the leaf too). Tried first in `emitChoice`, before the
+its join to it; a choice in which no arm keeps text before the slot (every arm a lone fixed-text leaf) is left to the other resolutions. Tried first in `emitChoice`, before the
 slot lookup, on both the fielded choice (`field(x, choice(...))`) and the
 plain one, so the weight-based arm merge never gets to keep one arm's
 literal for every value. `SITTIR_TRACE_GATED=<kind>` prints why a choice of
 that kind was left alone.
 
 ### `packages/codegen/src/emitters/templates.ts::emitChoice`
+
+A choice whose arms share no slot lowers to one block per arm, each gated on its own slot. When arms share a slot, assemble has stamped the choice's partition (`choicePartitionsOf`) and `emitPartitioned` renders it: `flatSlotBody` for a flat one, the stamped tree of tests for a chain, and the stamped `shared-slot-choice` failure for a refused one.
 
 #### body
 
@@ -8731,23 +8629,6 @@ that kind was left alone.
 #### body
 
 ```text
-// Two passes: (1) scan every arm's body into an ArmInfo — deferring
-// the by-key dedup — then (2) resolve KEY COLLISIONS across
-// sibling arms before building the final blockByKey. A collision
-// happens when 2+ arms share a trailing UNGATED slot reference
-// (scanArmBody's `depth0Ref`) that outranks each arm's own gated
-// discriminator when scanned in isolation — e.g. rust
-// `function_type`'s trait-form/fn-form arms both end in an ungated
-// `{{ parameters }}`, so both key on 'parameters' and the
-// dedup-by-longest-body below silently drops one arm entirely.
-// Once 2+ arms are found sharing a key, each one's OWN
-// discriminator (a real, more specific registered slot) is a
-// better key than the shared one, since it no longer collides.
-```
-
-#### body
-
-```text
 // A PURE-LITERAL arm (no `{{ }}`/`{% %}` markers at all — e.g. ts
 // member_expression's plain `.` arm alongside its `optional_chain`
 // arm) has no slot to gate on, but it's a legitimate "default"
@@ -8769,59 +8650,17 @@ that kind was left alone.
 #### body
 
 ```text
-/* Modifier-stack (permutation) choice: every arm's body is PURELY
-		   self-gated slot units (`{% if k | isPresent %}{{ k }}{% endif %}`
-		   chunks, nothing else) and at least one slot name recurs across
-		   arms — the arms are order-permutations of one merged-slot set
-		   (structural-choice distribution merged them; e.g.
-		   public_field_definition's modifier positions). Per-arm blocks
-		   would re-render every shared slot once per arm; the correct
-		   emission is the flat dedup of the units in arm order (first
-		   occurrence wins — occurrences are mutually exclusive at parse
-		   time), which IS the canonical modifier order. Arms with no shared
-		   slot keep the block path below (byte-identical output for them).
-		*/
-```
-
-#### body
-
-```text
-/* Permutation check: flattening renders any present subset in
-					   flat order, which the grammar accepts only if that order is
-					   one an arm can parse. For each arm, project the flat order
-					   onto the arm's name set — the result must be a subsequence
-					   of SOME arm's own unit order (subsets of a subsequence stay
-					   subsequences, so full-set checks cover partial presence).
-					   Permutation stacks (pfd's modifier positions) pass; arms
-					   that merely share a trailing slot in different relative
-					   positions (rust function_type's trait/fn forms around
-					   `parameters`) fail and keep the block path below. */
-```
-
-#### body
-
-```text
-// EVERY arm keying on the same ungated trailing reference means
-// that reference is not arm content at all — it is a slot of the
-// enclosing SEQ that the choice fan-out distributed into each arm
-// (rust `function_type`: both form arms end in `{{ parameters }}`).
-// Gating it inside the arm blocks renders NOTHING for that slot
-// when no arm slot is stamped, even though the model derived it as
-// required. Lift the largest shared balanced tail out of every arm
-// body and emit it once, ungated, after the blocks — for a
-// well-formed node (exactly one arm present) the output is the
-// same text, one tail render either way.
-```
-
-#### body
-
-```text
-// Raw (unwrapped) body per key, kept alongside blockByKey's
-// pre-wrapped `{% if %}...{% endif %}` strings so a literal
+// Raw (unwrapped) body per key, kept alongside each arm's gated
+// block so a literal
 // fallback arm (below) can be spliced into a single if/elif/else
 // chain instead of a concatenation of independent blocks.
-// `undefined` when the arm's own body isn't a plain needsGate
-// payload (rare — see the `every` check below before using this).
+// An arm already gated on its own key alone (an optional slot,
+// `if body → body`) keeps what that gate holds (`selfGatedBody`), so
+// `choice(field('body', block), ';')` renders `if body … else ;`.
+// `undefined` for any other arm that needs no gate (see the `every`
+// check below before using this). A literal fallback arm is text,
+// spaces, adjacency marks and the token's own seams
+// (`isLiteralOnly`): Java's `;` carries its `semi_before` seam.
 ```
 
 #### body
@@ -8830,13 +8669,6 @@ that kind was left alone.
 // See the union-backed branch above for why array-slot marks must stay
 // speculative (snapshot/restore per arm) until we know a body survives
 // into the returned text.
-```
-
-#### body
-
-```text
-// An arm whose whole body was the hoisted shared tail has nothing
-// arm-specific left to gate — the unconditional tail covers it.
 ```
 
 #### body
@@ -8856,12 +8688,7 @@ that kind was left alone.
 
 ### `packages/codegen/src/emitters/templates.ts::selfGatedSlotUnits`
 
-```text
-/** Split an arm body into pure self-gated slot units (a gate whose test
- *  and sole referenced slot are the same name); null if anything else —
- *  literal text, seams, nested gates, a gate over more than its own slot —
- *  appears. */
-```
+Splits an arm body into self-gated slot units: each is a slot (`unitSlotOf`) together with the seams named for it. A `<slot>_after` seam right after the slot joins that slot's unit, and a `<slot>_before` seam right before the next slot joins the next unit. Real gen emits templates in a spaced pass and a seamed pass, and only the seamed pass's bodies carry seams. Keeping a slot's seams in its unit lets both passes take the flat path for the same choice. Returns null when anything else appears: literal text, a seam named for no neighbouring slot, nested gates, or a gate over more than its own slot.
 
 #### body
 
@@ -8906,7 +8733,7 @@ The facts carry no `comment` builder and no render or edit: a node renders and e
 
 ### `packages/codegen/src/emitters/client-utils.ts::queryRoutesOf`
 
-How the parser delivers a slot's children: a named slot by its field alone, and an unnamed slot by the routes `wireRoutesOf` finds (its field labels, and the concrete kinds that arrive under no field). The node's `#[slot]` attributes are derived from it, so the native read routes children by it, and a query reads a slot through that read.
+How the parser delivers a slot's children, read from its values: a value with a field label (`parseName`) arrives under that field, and a value with none arrives untagged, as one of its concrete kinds (`expandToConcreteParseKinds`). A named slot's values carry its field, so it reads by that field alone; a slot that holds a fielded occurrence and a bare one reads both ways. The node's `#[slot]` attributes are derived from it, so the native read routes children by it, and a query reads a slot through that read.
 
 ### `packages/codegen/src/emitters/client-utils.ts::querySlotRows`
 
@@ -9047,6 +8874,10 @@ The node's `splitFrom`, written only on a split clone. The validators place a sp
 ### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::variantOf`
 
 The node's `variantOf`, written only on an owned variant. Route derivation reaches a supertype's forms by it (`formsOf`).
+
+### `packages/codegen/src/emitters/node-model.ts::SerializedNodeBase::anon`
+
+`true`, written only when the kind catalog's entry for the kind is anonymous (`findKindEntry`). The bindings read it to resolve a quoted token claim among anonymous kinds only.
 
 ### `packages/codegen/src/emitters/node-model.ts::serializeNode`
 
@@ -9374,7 +9205,7 @@ A slot that can default to its empty form stores `orDefault(<config value>, () =
 
 ### `packages/codegen/src/emitters/factories.ts::defaultedValueExpr`
 
-A slot's value expression with its omission filled: `(<value> ?? [])` for a multiple slot (a slot the model marks non-empty is not defaulted: its type requires the value, and an omitted one fails where it is used instead of building an empty required list), `orDefault(<value>, () => <default>)` when `emptyDefaultOf` gives the slot a default, and the bare value otherwise. `slotStorageExpr` applies it to a config key; the direct-value surface applies it to `value` when that slot holds fixed text.
+A slot's value expression with its omission filled: `(<value> ?? [])` for a list slot (`isListStorage`) (a slot the model marks non-empty is not defaulted: its type requires the value, and an omitted one fails where it is used instead of building an empty required list), `orDefault(<value>, () => <default>)` when `emptyDefaultOf` gives the slot a default, and the bare value otherwise. `slotStorageExpr` applies it to a config key; the direct-value surface applies it to `value` when that slot holds fixed text.
 
 ### `packages/codegen/src/emitters/factories.ts::fieldElementType`
 
@@ -9828,7 +9659,7 @@ The construction surface of a separated list. Its `BuildArgs` / `LooseArgs` are 
 
 ### `packages/codegen/src/emitters/factories.ts::slotSetter`
 
-What one slot's `$with` setter takes, as parts. Every multi-valued slot takes rest arguments (`restSetterType`); any other slot takes one value, typed through `setterElemType`. The factory `$with`, the form `$with` and the wrap `$with` all ask this one derivation whether a setter is rest, so a list setter has the same call shape in every grammar and on parsed and built nodes alike.
+What one slot's `$with` setter takes, as parts. Every multi-valued slot takes rest arguments (`restSetterType`); any other slot takes one value, typed through `setterElemType`. The factory `$with`, the form `$with` and the wrap `$with` all ask this one derivation whether a setter is rest, so a list setter has the same call shape in every grammar and on parsed and built nodes alike. A slot every arm that holds it needs (`armRequired`, from `armRequiredSlot`) takes a setter that is not optional: one value is `NonNullable`, as for a slot required on its own, and a rest setter takes a non-empty list (`restSetterType`).
 
 ### `packages/codegen/src/emitters/factories.ts::withHoles`
 
@@ -9836,7 +9667,7 @@ A list slot's setter element type, widened with `undefined` when the slot's posi
 
 ### `packages/codegen/src/emitters/factories.ts::restSetterType`
 
-The rest-parameter type of a multi-valued slot's setter, or nothing for a slot that holds one value. The element is the slot's construction element type when its storage is verbatim, and the element of the config field's array otherwise (a list that mixes nodes with terminal tokens, such as statements with `;`, stores a projected form, so its element type is read off the config). A slot whose positions may be blank (array elision) widens the element through `withHoles`. A non-empty slot takes `NonEmptyArray`. The emitted setter passes its arguments through `restItems`, which refuses one array given in place of the items: without that, a rest setter called with an array would store a nested array and fail later, in the native native node, with a message that names no slot.
+The rest-parameter type of a list slot's setter (`isListStorage`), or nothing for a slot that holds one value. The element is the slot's construction element type when its storage is verbatim, and the element of the config field's array otherwise (a list that mixes nodes with terminal tokens, such as statements with `;`, stores a projected form, so its element type is read off the config). A slot whose positions may be blank (array elision) widens the element through `withHoles`. A non-empty slot takes `NonEmptyArray`, and so does a slot every arm that holds it needs (`armRequired`, passed on to `shared.ts::slotListTypeOf`). The emitted setter passes its arguments through `restItems`, which refuses one array given in place of the items: without that, a rest setter called with an array would store a nested array and fail later, in the native native node, with a message that names no slot.
 
 ### `packages/codegen/src/emitters/factories.ts::SlotSetter`
 
@@ -10107,14 +9938,14 @@ Every node a test builds passes through the file's `expectBuiltNode`: `sourceOf`
 
 ### `packages/codegen/src/emitters/test.ts::rendersText`
 
-True when a kind's render writes non-whitespace text for the arguments the dummy machinery samples. A layout member (`layoutSymbolsOf`) writes none: its text is whitespace, and at a node's edge the engine writes it as a gap. Any other kind with no body is a leaf and writes its text; a body that `writesText` writes it directly; a supertype writes text when every subtype does; any other kind writes text when some required slot referenced in its body holds only values that write text. A cycle reads as `false`.
+True when a kind's render writes non-whitespace text for the arguments the dummy machinery samples. A layout member (`layoutSymbolsOf`) writes none: its text is whitespace, and at a node's edge the engine writes it as a gap. Any other kind with no body is a leaf and writes its text; a body that `writesText` writes it directly; a supertype writes text when every subtype does; any other kind writes text when some slot of `minimalSlots` referenced in its body holds only values that write text. A cycle reads as `false`.
 
 ### `packages/codegen/src/emitters/test.ts::factoryCallArgs`
 
 ```text
 /**
  * The arguments a kind's factory call takes in the emitted tests: the
- * minimal (required-only) form for the type check and the render form.
+ * minimal form (`minimalSlots`) for the type check and the render form.
  * Shared by the kind's own test and by the namespaced-constructor tests
  * that build a child through its parent.
  */
@@ -10123,8 +9954,8 @@ True when a kind's render writes non-whitespace text for the arguments the dummy
 #### body
 
 ```text
-// Build two configs. The type-check test uses the minimal config — only
-// required, non-auto-stamp fields/children. Auto-stamp slots are excluded
+// Build two configs. The type-check test uses the minimal config — the
+// non-auto-stamp slots of `minimalSlots`. Auto-stamp slots are excluded
 // (the factory stamps them directly; supplying would be a type error).
 //
 // The render test needs NON-EMPTY output, which the minimal config can
@@ -10509,7 +10340,7 @@ admits). A slot of literals only passes its input through; the raw factory's lit
 
 ### `packages/codegen/src/emitters/from.ts::emitStringLikeFrom`
 
-Emits the `from()` coercer of a text-constructible leaf: `fn(input: T.<X>.Loose)`, the node or its text, the same surface every other kind's coercer takes. It is typed by `refusingParam` (with `loose`) and emitted as a `seatDeclaration` const, whose first argument is the node map. The body returns an input unchanged unless it is a string or, for a leaf with a numeric shape, a number the shape's test accepts. Those go to the leaf's raw factory, cast to the factory's first parameter.
+Emits the `from()` coercer of a text-constructible leaf: `fn(input: T.<X>.Loose)`, the node or its text, the same surface every other kind's coercer takes. It is declared by its config seat (`seatFunction` over `refusingParam` with `loose`). The body returns an input unchanged unless it is a string or, for a leaf with a numeric shape, a number the shape's test accepts. Those go to the leaf's raw factory, cast to the factory's first parameter.
 
 ### `packages/codegen/src/emitters/from.ts::emitKeywordFrom`
 
@@ -10588,7 +10419,7 @@ The arity of a keyword leaf's pair: its coercer takes one optional `<Kind>.Loose
 
 ### `packages/codegen/src/emitters/from.ts::storedFieldCall`
 
-A slot's resolver expression without keyword extraction: the single-kind fast path or the interned resolver call, wrapped in the kind-enum or mixed-enum storage coercion (`slotStorageCoercion` with text input), mapped over a multiple slot's items through `storageCallExpr`. `resolveFieldCall` puts keyword extraction in front of it: whole value for a scalar slot, one element at a time (resolved as a scalar) for an array slot.
+A slot's resolver expression without keyword extraction: the single-kind fast path or the interned resolver call, wrapped in the kind-enum or mixed-enum storage coercion (`slotStorageCoercion` with text input), mapped over a multiple slot's items through `storageCallExpr`. The bare kind ids it passes through are the slot's enum members and, unless the slot takes a number (`takesNumber`), its builderless punctuation arms, which the many-arm resolver does not list. Bare text for such an arm stays refused. `resolveFieldCall` puts keyword extraction in front of it: whole value for a scalar slot, one element at a time (resolved as a scalar) for an array slot.
 
 ### `packages/codegen/src/emitters/from.ts::WrapChildrenEntry`
 
@@ -10631,6 +10462,8 @@ whose slot reaches `predefined_type` accepts a bare `string_keyword` id, so
 a member id given at a parent slot that admits only the wrapper is hoisted
 through it (rule 5) exactly as a node would be, instead of reaching the
 node unwrapped.
+
+A slot reference that carries a folded copy's narrowing (`compiler/model/node-map.ts::NodeRef::narrowing`) is walked through its narrowed kinds: go's embedded field holds `pointer_type` narrowed to a type name, so a bare input reaches `identifier`, `qualified_type` and `generic_type` through it, not every type a `pointer_type` takes, and a bare `[]int` is not wrapped into a pointer the builder would refuse.
 
 #### list elements through a transparent wrapper
 
@@ -10807,7 +10640,7 @@ The node resolvers (`_resolveOne`, `_resolveMany`, `_resolveOneLeaf`, `_resolveO
 
 #### _TEXT_KINDS_BY_RANK
 
-A mixed-enum slot resolves a bare string by keyword extraction first, then lexical rank, as tree-sitter does. `_keywordOf(v, [[text, kindId], …])` (table from `keywordArmTextMapExpr`) returns the kind id of the slot's keyword arm whose text equals the string, and only a string that is no keyword arm goes on to the resolver below; a slot with no keyword arm emits no `_keywordOf`. An array slot applies the same rule per element: each element is `_keywordOf(e, …) ?? <the slot's scalar resolution of e>`, so an element that is a keyword arm's text is stored as the arm's kind id before the element resolver could build a leaf or a scalar from it. Elements that resolve to `undefined` are dropped, as the whole-array storage coercion drops them, so an absent element never reaches the node. Non-keyword fixed-text arms keep going through the rank. The emitted from-module lists every registered text kind in `lexicalRank` order. `_resolveBareText(v, kinds)` walks that list, skips kinds the slot does not admit, and builds the first kind whose row accepts the text; the runtime never ranks anything itself. When a slot admits text kinds and none accepts, `_resolveOne` throws `"<text>" matches none of [<kinds>]`. `_resolveOneLeaf` builds a single-leaf slot through `_buildGuardedText`, which throws `"<text>" is not the text of <kind>` when a fixed-text kind's `values` do not hold the text; a pattern or lexed kind's text is refused by the builder it calls (the leaf guard, or the interior projection), so the text is checked once. The keyword-text table (`_KEYWORD_BRANCH_BY_TEXT`) keeps exact identity and is asserted unique at codegen: one keyword text building two branches is an error.
+A mixed-enum slot resolves a bare string by keyword extraction first, then lexical rank, as tree-sitter does. `_keywordOf(v, [[text, kindId], …])` (table from `keywordArmTextMapExpr`) returns the kind id of the slot's keyword arm whose text equals the string, and only a string that is no keyword arm goes on to the resolver below; a slot with no keyword arm emits no `_keywordOf`. An array slot applies the same rule per element: each element is `_keywordOf(e, …) ?? <the slot's scalar resolution of e>`, so an element that is a keyword arm's text is stored as the arm's kind id before the element resolver could build a leaf or a scalar from it. The array goes through `listStorage` with that element resolution as its item function, the helper every list slot stores through, so an element that resolves to `undefined` is dropped and an absent element never reaches the node. Non-keyword fixed-text arms keep going through the rank. The emitted from-module lists every registered text kind in `lexicalRank` order. `_resolveBareText(v, kinds)` walks that list, skips kinds the slot does not admit, and builds the first kind whose row accepts the text; the runtime never ranks anything itself. When a slot admits text kinds and none accepts, `_resolveOne` throws `"<text>" matches none of [<kinds>]`. `_resolveOneLeaf` builds a single-leaf slot through `_buildGuardedText`, which throws `"<text>" is not the text of <kind>` when a fixed-text kind's `values` do not hold the text; a pattern or lexed kind's text is refused by the builder it calls (the leaf guard, or the interior projection), so the text is checked once. The keyword-text table (`_KEYWORD_BRANCH_BY_TEXT`) keeps exact identity and is asserted unique at codegen: one keyword text building two branches is an error.
 
 ### `packages/codegen/src/emitters/from.ts::FromEmitter`
 
@@ -11025,8 +10858,9 @@ Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfDat
 #### body
 
 ```text
-// Members resolve through findKindEntry's kind-name chain — an
-// exact-key find misses entries reached via parser-symbol/literal
+// Members resolve through each node's stamped catalog entry
+// (`kindEntry`, which the kind-name chain resolves at construction) —
+// an exact-key find misses entries reached via parser-symbol/literal
 // aliases (`)` → `Rparen`, `||` → `PipePipe`, hidden pairs →
 // `_PropertyIdentifier`) and emitted keys for nonexistent members.
 // The chain also lets TWO model kinds resolve to ONE catalog entry
@@ -11045,7 +10879,7 @@ Assembles the wrap module: the imports `pruneUnusedImports` leaves, `ParsedOfDat
 
 ### `packages/codegen/src/emitters/wrap.ts::admittedSlot`
 
-The value a parsed node's `$with` setter writes into its slot, through `admitSlot` under the wrap's engine handle, by the node's kind and the setter's name. The wrap's setters (`inlineSetters`) write every new value through it, so an edit of a parsed node refuses a child of another language as a builder does.
+The value a parsed node's `$with` setter writes into its slot, through `admitSlot` under the wrap's engine handle, by the node's kind id (`TSKindId.<member>` of its stamped `kindEntry`, through `kindEnumEntryOf`) and the setter's name. A node with no stamped entry, a kind the parser never issues, gets no `$with` setters, since it never holds parsed data; the wrap table's dispatch warning names it. The wrap's setters (`inlineSetters`) write every new value through it, so an edit of a parsed node refuses what a builder refuses: a list slot given an absent item under `verifyStructure: 'runtime'`, and a child of another language.
 
 ### `packages/codegen/src/emitters/wrap.ts::cellArgs`
 
@@ -11136,22 +10970,15 @@ A display form also seats on its parent (`StructItemBrace` is the struct itself)
 #### body
 
 ```text
-// Slot-stamped emission metadata (multiplicity, storage, separators,
-// flank modes, unnamed aliases) — see collectSlotEmissionMetadata for
-// why each stamp must win over the surface defaults below.
+// Slot-stamped emission metadata (multiplicity, requiredness, storage,
+// unnamed aliases) — see collectSlotEmissionMetadata for why each stamp
+// must win over the surface defaults below.
 ```
 
 #### body
 
 ```text
 // Override required from assembly if available; fall back to surface.
-```
-
-#### body
-
-```text
-// Slot-stamped flank modes win over the surface's default (see the
-// trailingModeByName doc comment above).
 ```
 
 #### body
@@ -11209,24 +11036,6 @@ A display form also seats on its parent (`StructItemBrace` is the struct itself)
 // so the struct emitter can add a direct fallback field AND the
 // render fn can try it first (before the helper path).
 ```
-
-### `packages/codegen/src/emitters/render-module.ts::MetaData`
-
-```text
-// ----------------------------------------------------------------------
-// Direct-render metadata collection
-// ----------------------------------------------------------------------
-```
-
-### `packages/codegen/src/emitters/render-module.ts::MetaData::separators`
-
-```text
-// kind → separator (fallback for inferred slots)
-```
-
-### `packages/codegen/src/emitters/render-module.ts::collectMetaData`
-
-Each list-shaped kind's separator, by kind: the first separator stamped on an array value of its slots, or, for a list (`AssembledList.separator`), the separator of its repeat rule when no slot value carries one. The scan covers every slot-bearing compound (`isSlotBearingCompound`), lists included.
 
 ### `packages/codegen/src/emitters/render-module.ts::libRsContents`
 
@@ -11529,17 +11338,8 @@ keeps that id on the `Identifier` member, where a read identifier belongs.
  * vs Option<Box<...>>). Named and unnamed slots are symmetric (cleanup
  * rules §E1) — both contribute node fields.
  *
- * Separators are read from the slot's own NodeRef/TerminalValue metadata
- * (stamped at evaluate / wrapper-deletion time): a separator is a property
- * of the value, not the node, so each list-multiplicity slot's emission
- * gets its own — no node-wide fallback that would mask distinct per-slot
- * separators behind a single first-match. Flank modes travel the same way:
- * they are slot stamps that must reach template emission even when the
- * slot is UNNAMED — the surface only carries named slots, so a surface
- * entry for unnamed storage (e.g. a merged union slot's `content`) is
- * minted from the template body with default 'none' modes, silently
- * hardcoding the rendered flank to absent. The stamps collected here win
- * over those surface defaults at the call site.
+ * A list slot's separator and delimiters are not collected here:
+ * `listDelimitersOf` reads them from the slot where the list view is built.
  */
 ```
 
@@ -11579,7 +11379,8 @@ keeps that id on the `Identifier` member, where a read identifier belongs.
  * stamp, leaf kind refs via the referenced node's stamp. Non-leaf refs
  * can't scalarize and are ignored. Requires at least one scalar-capable
  * source — a vacuous pass would mark positions whose text comes from paths
- * this gate can't see.
+ * this gate can't see. The verbatim arm also starts tight when the slot's
+ * position is proven tight (`TightSlotArms.verbatim`).
  */
 ```
 
@@ -11817,8 +11618,10 @@ A wire set's seat emissions, flatten first, then element seats, then tuple seats
 The method text and parameter type of one sub-factory arm, chosen by what the
 arm supplies. A value arm stamps its literal into the slot. A node arm with no
 residual keys forwards the child's own arguments. A node arm whose child merges
-its keys into the parent's config reads that config. A node arm whose child is
-`parameterless` has no argument to receive: it takes only the parent's
+its keys into the parent's config reads that config, joined with only the
+child's config objects (`ConfigObject`): the merge partitions the config's own
+keys, so the child's text and built-node arguments have no form there. A node
+arm whose child is `parameterless` has no argument to receive: it takes only the parent's
 remaining keys and stamps `child()` into the slot the way a value arm stamps
 its literal, so a keyword arm or an arm holding only fixed text
 (`attribute.self`, `exceptClause.empty`) takes the parent's config alone. That
@@ -11907,7 +11710,8 @@ each record view gets the same lines, written for the view.
 
 ### `packages/codegen/src/emitters/render-module.ts::rustKindIdSlice`
 
-The Rust slice literal a kind-gated arm tests against: the arm's kind names
+The Rust slice literal a kind-gated arm tests against, and that an edge part
+under the arm carries: the arm's kind names
 expanded through `concreteKindsOf` (a supertype to its members) and mapped to
 ids. A name with no id is an error, since a gate that can never fire would
 silently drop the literal.
@@ -11921,7 +11725,10 @@ parent: the seat's array is mapped and the parent called with the rest. A
 list, or a spread-shaped parent whose sole slot is the seat (python
 `union_pattern`): the elements arrive as rest arguments and are mapped in
 place, options object included, which the key test leaves alone. The
-type admits the parent's own input or the group's config per element.
+type admits the parent's own input or the group's config per element. The
+element type it keeps is read from every branch of the type the previous
+seats produced (distributed through `infer Q`), so a slot that seats several
+groups admits each group's config.
 
 #### list options
 
@@ -11930,6 +11737,9 @@ A spread seat's parameter is the kind's own row, by name (`T.<Kind>.BuildArgs` /
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::seatEmission`
 
 One seat's method, its application, and its parameter-type transform.
+The method is named for the parent's key and the slot; a slot that seats
+several element groups names each method for its group's type as well
+(`sourceFile$elements$SourceFileArm1`).
 Seats compose: `emitPolymorphsOverlay` threads the parent's `strict` (and
 `coerce`) through each flatten seat then each elements seat, so a parent with
 both gets `m2(m1(F.parent, F.g1), F.g2)`. The parameter TYPE composes the
@@ -12332,7 +12142,7 @@ The per-kind edge rows: for each spacing site that is its kind's own edge
 (`isKindEdge`), the kind's stamped id and the site index of its before
 and after edge, plus, for a kind whose edge is a choice of tokens, the arm sites
 of each side: one `{ arm, site }` per arm site (`edgeArm`), keyed by the arm
-token's stamped kind id. An arm token with no kind id is an error. Kinds whose name
+token's stamped kind id. An arm token with no kind id halts emit with a `kind-id-literal-not-in-parser` diagnostic naming the site and its token. Kinds whose name
 resolves to more than one id are dropped, and rows come out in id order.
 `renderOptionsRs` writes them as `EDGE_SITES` (`before_arms`/`after_arms`) and
 indexes them by kind id in the dense `EDGE_ROWS` table (`denseTable`), so the
@@ -12447,9 +12257,11 @@ and `DEDENT_KIND` are the ids of the kinds whose text is `INDENT_TEXT` and
 `DEDENT_TEXT`, zero when the grammar declares neither.
 
 A `source: 'separator'` site becomes a spacing-table row under its kind
-(`SITE_<KIND>_<SLOT>_SEPARATOR`) that fills `separator_kind`; its
-default's token text is stamped on the row as `defaultText` here, where
-the kind catalog is in hand, so the render emitter never re-derives it.
+(`SITE_<KIND>_<SLOT>_SEPARATOR`) that fills `separator_kind`. The
+default arm's text (`node-map.ts::separatorTextOfArm`, from the arm's
+`separatorArm`) is stamped on the row as `defaultText` here, so the render
+emitter never re-derives it. A default that names no arm of the site halts
+with `separator-default-without-text`.
 
 A row's strength is what the sink writes the site's default arm at:
 `SiteSpec` carries it into the resolved options, and `site_arm`/`edge_arm`
@@ -12638,7 +12450,7 @@ Per kind id, the leaf's `LeafEdges` packed into one cell: the leading set in the
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::kindFlagsOf`
 
-Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_ROOT` for the grammar root (`grammarRoot`), whose edges the writer writes at a render's two ends, `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
+Per kind id, the OR of its flags over every kind entry that carries that id: `KIND_ANON` when the entry is the parser's anonymous token (`anon`), `KIND_LINE_TERMINATED` when it is an outermost line-terminated kind (`lineTerminatedKinds`), `KIND_LINE_BREAK_TERMINATED` when it is an outermost kind ending in the declared newline token (`lineBreakTerminatedKinds`), `KIND_ROOT` for the grammar root (`grammarRoot`), whose edges the writer writes at a render's two ends, `KIND_FLANK_BEFORE` and `KIND_FLANK_AFTER` on the root for each of its sides in `tightSides`, where a node of the root kind inside another node writes no edge, `KIND_JOINS_NEXT` for a kind whose last token can join the next, and `KIND_TERMINATOR_ONLY` for a list item kind that spells nothing but its list's terminator (`terminatorOnlyKinds`), before which the writer breaks no line (`RenderSink::stay_on_line`). The bit values match `sittir_core::options::KindFlags`'s constants. The sink reads them by kind id. A coordinate onto an anonymous token is a token, not an owner, so the writer seats no held trailing entries before it. A node of a line-terminated kind, whether a native node, a coordinate or detached trivia text, holds its line end (`RenderSink::end_line_after`) as a `LineHold::Terminated`; a node of a kind ending in the declared newline token holds it as a `LineHold::Break`, which the end of a render drops.
 
 ### `packages/codegen/src/emitters/render-options-rs.ts::EdgeSiteRow`
 
@@ -12743,7 +12555,7 @@ enums, `VerbatimNode`): `Ok(())`. It reads a coordinate (`READ_COORDINATE`).
 
 ### `packages/codegen/src/emitters/render-module.ts::rootEdgeStamp`
 
-The grammar root's prepare lines that give an edited root its source flanks, ahead of `prepare_edges`: the first and last present item across its child fields (`EdgeItems`, fields in declaration order), whose coordinates `root_flanks` reads the tree bytes around, each framed by its sides (`SourceTable::framed_span`: a comment an end item holds is its own, not the root's flank), classified into the root's before and after sites by the whitespace classes they admit (for a snapshot root, the gap kinds its read stamped, `LayoutTarget::flanks`, while its end items are still the snapshot's placed items; `outermost` puts the root's inner trivia, `LayoutTarget::inner_item`, in place of an end item it lies beyond or of a missing one, as the source bytes its entries span or their geometry); `fill_edges` sets only the sides the wire left unset, on the base edges the layout's handle gives (`LayoutTarget::edges_mut`). Every read and write goes through the prepare body's parts (`prepare_parts`). A field order that put a non-edge item first only costs evidence: the bytes before it are not whitespace and classify to nothing. Empty for every other kind.
+The grammar root's prepare lines that give an edited root its source flanks, ahead of `prepare_edges`: the first and last present item across its child fields (`EdgeItems`, fields in declaration order), whose coordinates `root_flanks` reads the tree bytes around, each framed by its sides (`SourceTable::framed_span`: a comment an end item holds is its own, not the root's flank), classified into the root's before and after sites by the whitespace classes they admit (for a snapshot root, the gap kinds its read stamped, `LayoutTarget::flanks`, while its end items are still the snapshot's placed items; `outermost` puts the root's inner trivia, `LayoutTarget::inner_item`, in place of an end item it lies beyond or of a missing one, as the source bytes its entries span or their geometry); `fill_edges` sets only the sides the wire left unset, on the base edges the layout's handle gives (`LayoutTarget::edges_mut`). Every read and write goes through the prepare body's parts (`prepare_parts`). A field order that put a non-edge item first only costs evidence: the bytes before it are not whitespace and classify to nothing. A side with no edge site (a root whose edge is tight there) classifies against `&[]`, so no class is ever set on it. Empty for every other kind.
 
 ### `packages/codegen/src/emitters/render-module.ts::prepareStructImpl`
 
@@ -13042,7 +12854,7 @@ The text leaves one slot admits: the slot's node-stored values whose kind is a p
 
 ### `packages/codegen/src/emitters/factories.ts::strictNodeExpectation`
 
-What a strict slot expects in place of a string, or `undefined` when a string is a legal strict value. A slot with text leaves (`textLeaves`) names their builders (`buildStringOpen(…)`); otherwise a slot with at least one node-stored value and no `literal`-stored value names the built types it stores (`a built Expression / ExpressionList`). A `literal` value's text is its stored form, and a slot with no node value stores kind ids or verbatim text, so neither takes the guard. The same predicate decides the `rejectBareText` import.
+What a strict slot expects in place of a string, or `undefined` when a string is a legal strict value. A slot with text leaves (`textLeaves`) names their builders (`buildStringOpen(…)`); otherwise a slot with at least one node-stored value and no `literal`-stored value names the built types it stores (`a built Expression / ExpressionList`), a supertype copy among them as its source narrowed (`shared.ts::narrowedTypeText`). A `literal` value's text is its stored form, and a slot with no node value stores kind ids or verbatim text, so neither takes the guard. The same predicate decides the `rejectBareText` import.
 
 ### `packages/codegen/src/emitters/factories.ts::bareTextExpectation`
 
@@ -13058,15 +12870,15 @@ The storage of one slot value, before the keyword-text rejection. A list slot (`
 
 ### `packages/codegen/src/emitters/factories.ts::slotStorageCoercion`
 
-The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `coerceBitflagStorage` with the slot's texts, `kindIdStorage` for a strict kind-enum or mixed slot and `coerceKindEnumStorage` / `coerceMixedEnumStorage` with the slot's text table for text input; `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` and `storedFieldCall` emit it and `collectStorageCoercionImports` imports it, so they cannot disagree.
+The runtime helper one slot value is stored through, by the slot's storage encoding (`resolveFieldStorageInfo`): `strictBooleanStorage` or `coerceBooleanKeywordStorage`, `countStorage` with the slot's minimum and name, `coerceBitflagStorage` with the slot's texts, `kindIdStorage` for a strict kind-enum or mixed slot and `coerceKindEnumStorage` / `coerceMixedEnumStorage` with the slot's text table for text input; `undefined` for a verbatim slot, or an enum slot without kind entries. `typed` says whether the helper takes the slot's storage type. `storedSlotValueExpr` and `storedFieldCall` emit it and `collectStorageCoercionImports` imports it, so they cannot disagree.
 
 ### `packages/codegen/src/emitters/factories.ts::storageCallExpr`
 
 The call that stores one value: for a list, `listStorage` over it with the coercion as the item function (the helper itself when it takes no table, otherwise a closure passing the table), with `holes` passed on for a slot whose element admits a hole (`hasOptionalElements`), so that list keeps its absent positions; otherwise the coercion applied to the value, or the value as given. `storedSlotValueExpr` and the loose resolvers' `storedFieldCall` both emit through it, so a list is stored one way whichever surface builds it.
 
-### `packages/codegen/src/emitters/factories.ts::isListStorage`
+### `packages/codegen/src/emitters/shared.ts::isListStorage`
 
-Whether a slot stores a list: a repeated slot whose encoding is not a presence (`boolean` or `bitflag` collapse a repeat into one value).
+Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean`, `count` and `bitflag` do.
 
 ### `packages/codegen/src/emitters/factories.ts::leafReDeclaration`
 
@@ -13078,7 +12890,7 @@ The anchored pattern constant a text leaf's factory declares: its `_leafRe_<fact
 
 ### `packages/codegen/src/emitters/shared.ts::slotAliases`
 
-The AssembledAlias kinds a slot holds, after supertype expansion, that have a raw factory. Each is a transparent wrapper the slot's builder applies itself, so the slot's input admits the alias's content (`T.<Alias>.Types`) alongside the built alias.
+The AssembledAlias kinds a slot holds, after supertype expansion, that have a raw factory and no storage kind. An alias envelope over a storage kind (`aliasStorageNode`) is left out: a slot holding the display admits only the display, never the storage's node re-kinded. Each is a transparent wrapper the slot's builder applies itself, so the slot's input admits the alias's content (`T.<Alias>.Types`) alongside the built alias.
 
 ### `packages/codegen/src/emitters/factories.ts::kindIdsOf`
 
@@ -13097,7 +12909,7 @@ Wraps a slot's stored value in `admitAliasContent` with one row per alias the sl
 
 ### `packages/codegen/src/emitters/factories.ts::admittedSlotInput`
 
-A slot input's admissions in order: the bare-text rejection, the keyword-text rejection, then alias content. Shared by config slots, the positional value, and spread children.
+A slot input's admissions in order: a list slot with optional elements refuses an `undefined` hole (`admitHoles`), a spliced envelope is taken as its content (`splicedEnvelopeAdmission`), keyword text is refused (`keywordTextRejection`), then alias content is built into its alias (`aliasContentAdmission`). The typed admissions take the slot's stored type (`storedSlotType`). Shared by config slots, the positional value, and spread children.
 
 ### `packages/codegen/src/emitters/factories.ts::constructionFieldElementType`
 
@@ -13217,6 +13029,22 @@ The one-seam-per-flank check: every internal gap and each edge of a template car
 
 Whether a slot may be absent at render time (its node field is not required). A join printed after such a slot is written inside the slot's presence test, since the gap between a slot and what follows exists only when the slot does: a join with no left neighbour would otherwise coalesce with the seam of the template before it.
 
+### `packages/codegen/src/emitters/render-body.ts::armTests`
+
+Every slot whose presence opens an `if` arm: its `test`, then the slots of its `or`. The readers that ask which slots an arm tests (`references`, `mentions`, `weight`, seam ownership in `dropSlotSeams`, the Rust printer) go through it.
+
+### `packages/codegen/src/emitters/render-body.ts::IfArm::or`
+
+Further slots whose presence also opens the arm, for a test on a choice of slots: the arm is taken when its `test` or any of these is present, printed as one `||` of `is_present()` calls. Absent unless set, and never set with `kinds`. An arm with `or` is not a bare slot gate, so the readers that fold or lift a single-slot gate (`isBareSlotGate`, `liftGates`, `selfGatedBody`, `selfGatedSlotUnits`) leave it as it is.
+
+### `packages/codegen/src/emitters/render-body.ts::IfArm::requires`
+
+The slots the arm's own form requires that the node holds only optionally, named where a choice's partition chain lowers it (`ChoicePartition`'s `required`, less the slots the node requires anyway). The arm writes them ungated, and the boundary walk takes them as present on the arm's path, so a coordinate at the node's edge reads the arm as the grammar derives it. Absent unless the chain names one; a built node that omits such a slot is malformed text and renders without it.
+
+### `packages/codegen/src/emitters/render-body.ts::IfNode::fallbackRequires`
+
+`IfArm::requires` for the arm a chain leaves as its fallback, which has no test of its own.
+
 ### `packages/codegen/src/emitters/render-body.ts::alternativesOf`
 
 The bodies an `if` node chooses among: each arm's, then its fallback's when it has one.
@@ -13231,11 +13059,19 @@ Each slot a body writes, once, at its first appearance. This is a unit's place a
 
 ### `packages/codegen/src/emitters/render-body.ts::EdgePartSpec`
 
-One thing a body can write at an edge, before its ids are resolved: a `token` by its text, a `cell` by its slot name, or a token `guarded` by the slot whose presence writes it. A depth part's token is its marker text (`INDENT_TEXT`, `DEDENT_TEXT`).
+One thing a body can write at an edge, before its ids are resolved: a `token` by its text, a `cell` by its slot name, or a token `guarded` by the slot whose presence writes it. A cell or guarded token under an arm picked by its slot's kind carries that arm's `kinds`, and counts only when the cell holds one of them. A depth part's token is its marker text (`INDENT_TEXT`, `DEDENT_TEXT`).
 
 ### `packages/codegen/src/emitters/render-body.ts::bodyEdgeParts`
 
-What a body can write first (`before`) or last (`after`), nearest the edge first, so a reader finds the edge token of a record without a row for it. The walk passes seams, spacing and whitespace-only text, which is no fixed token, stops at an unconditional token or a required slot, and reads past a slot `optional` names and past an `if` unless every alternative ends the walk. A slot inside the arm that tests it counts as required there. Two shapes a `Guarded` part cannot state throw: a token under an arm gated by a slot's kind, and a fallback that writes at the edge beside an arm that writes nothing there.
+What a body can write first (`before`) or last (`after`), nearest the edge first, so a reader finds the edge token of a record without a row for it. The walk passes seams, spacing and whitespace-only text, which is no fixed token, stops at an unconditional token or a required slot, and reads past a slot `optional` names and past an `if` unless every alternative ends the walk. A slot inside the arm that tests it counts as required there. Under an arm the body picks by its slot's kind, each part carries the kinds the body stamps on that arm, so a reader takes the arm the cell's kind picks and goes on to the next part for a cell of another kind. That slot is the only one a part under the arm can name: any other slot written there throws, as does a fallback that writes at the edge beside an arm that writes nothing there.
+
+### `packages/codegen/src/emitters/render-body.ts::RepeatNode`
+
+A render body node that writes `body` once for each occurrence the count slot `test` holds: a counted keyword with the seams around it (`gateOptionalSlotSeams` folds the slot's before and after seams into the body). The native render module prints it as a `for` loop over the slot's value. A boundary walk reads it as a gate on the slot, since zero occurrences write nothing.
+
+### `packages/codegen/src/emitters/render-body.ts::repeat`
+
+Builds a `RepeatNode`: `body` written once per occurrence the count slot `test` holds. The template emits one for a repeated literal whose slot's storage is count.
 
 ### `packages/codegen/src/emitters/factories.ts::slotGuardKey`
 
@@ -13285,7 +13121,7 @@ One slot's factory metadata: its model name (`propertyName`, the key a config ho
 
 ### `packages/codegen/src/emitters/test.ts::subFactoryCallArgs`
 
-The call arguments for one sub-factory case, following the arm shapes `shape` emits in the same order: a merged config, then a parameterless child (the residual keys alone), then a seated config, then a seated tuple.
+The call arguments for one sub-factory case, following the arm shapes `shape` emits in the same order: a merged config, then a parameterless child (the residual keys alone), then a seated config, then a seated tuple. The residual keys it fills are those required on their own and those needed by the parent's arm that holds the sub-factory's slot (`minimalArm` with that slot), so a parent that is a choice of arms gets a config one of its arms admits.
 
 #### body
 
@@ -13369,6 +13205,14 @@ Whether a type text has ` | ` outside every bracket pair, the test `parenthesize
 
 The coerce module's import of the strict builders, under a name of its own so that `F` can be their plain view (`PlainBuilders`).
 
+### `packages/codegen/src/emitters/from.ts::takesNumber`
+
+Whether any of a slot's resolved kinds has a number shape (`kindNumberShape`), which makes the slot a number taker. In such a slot a bare number is a number, so `storedFieldCall` does not admit a fixed token's bare kind id there.
+
+### `packages/codegen/src/emitters/from.ts::optionalConfigCoercer`
+
+Prints the coercer of a kind whose single value may be left out: declared by an `OptionalConfigSeat` over `input` (`seatFunction`), with a plain `input?: <input>` implementation running `body`. `emitSingularChildrenFrom` uses it for both its forms.
+
 ### `packages/codegen/src/emitters/factories.ts::listOptionDefaults`
 
 The options a separated list's factory takes, each with the expression a list owner's getter falls back to when the list does not hold it: `undefined` for the delimiter, which a list built without one leaves unset (its default is the options table's, applied at render), and the separator's declared arm (`undefined` when there is none). It reads the same option flags as the options type, so a list owner's getters report what the list holds.
@@ -13411,7 +13255,7 @@ The object literal a node's builder and wrap pass to `seatWith`, one per seat: t
 
 ### `packages/codegen/src/emitters/factories.ts::elementConfigsOf`
 
-The elements seats of a node: each multiple slot whose elements include exactly one hoisted config-shaped group, as the slot's accessor name, the group's type and raw factory, its config keys and the type of its config object. A separated list's element slot is one when its element is such a group. The config surface takes the group's config objects in these slots and builds each through the group's factory; the node surface takes them the same way in every `$with` setter for the slot, including the setter of a slot that holds the list. The type stamp (`config` of a slot hint or a list-slot hint) comes from this one function, and the runtime spec (`element` of a list-slot spec, or an `elementsWith` call) from it together with the wrapper a list's items are (`separatedListSurface`), the same wrapper the list factory's items are built into, so a setter builds a list's items as its factory does.
+The elements seats of a node (`elementsSeatOf`): each hoisted config-shaped group a multiple slot seats, one fact per group, so a slot that seats several has several facts, as the slot's accessor name, the group's type and raw factory, its config keys and the type of its config object. A separated list's element slot is one when its element is such a group. The config surface takes the group's config objects in these slots and builds each through the group's factory; the node surface takes them the same way in every `$with` setter for the slot, including the setter of a slot that holds the list. The type stamp (`config` of a slot hint or a list-slot hint) comes from this one function, and the runtime spec (`element` of a list-slot spec, or an `elementsWith` call) from it together with the wrapper a list's items are (`separatedListSurface`), the same wrapper the list factory's items are built into, so a setter builds a list's items as its factory does.
 
 ### `packages/codegen/src/emitters/templates.ts::droppedLiteralTexts`
 
@@ -13419,11 +13263,49 @@ The render-only literals of a node's rule that its template does not write and n
 
 ### `packages/codegen/src/emitters/templates.ts::positionedDroppedLiterals`
 
-The fixed tokens of a node's rule that its template writes somewhere but not where the rule puts them. `droppedLiteralTexts` counts a token as written when any template text contains it, so a `;` the rule places after one slot is counted as written by the `;` the template writes after another. This reads each token beside the slot it sits next to in a sequence of the rule (the slot of the previous member, else of the next) and requires the body to write the token between that slot and the next slot on that side, as the body renders for every assignment of a concrete kind to each slot the body tests that the sequence (or one enclosing it) requires through its fields (a nested choice contributes the slots all its alternatives require). A slot's kinds are those its nearest member names, expanded through `concreteKindsOf` as the emitted `kind_in` does (the kinds the slot holds when the anchor names none; a slot with no known kinds is assumed to take any gate). Under one assignment a conditional takes its first arm whose slot is present and whose kinds hold the assigned kind, else its fallback; a slot the sequence does not hold is absent; a body that does not write the anchor fails. So text a gate keeps from a kind, a fallback an earlier arm pre-empts, an arm an earlier arm shadows, a gate on another slot a kind of it fails, or the arms of a choice that share a trailing slot are each judged as rendered, and gates on subtypes that together cover a supertype satisfy it. A slot's kinds that no gate in the body tells apart are one case, so the assignments are few; past 4096 of them the token is reported as undecided (`MisplacedToken.undecided`), never skipped: the diagnostic says placement was not decided within the budget and how many slots the template tests, and it blocks generation like a misplaced token does. A token is left out when a slot holds it as a terminal value, when its neighbour is a list slot (the token is the list's separator), when its neighbour is a fielded group whose members carry fields of their own (the group is not a leaf slot), when it has no single-slot neighbour, or when the neighbouring slot is not in the body. Each result is a build or an edit of the node that renders without a token a parse of it reads.
+The fixed tokens of a node's rule that its template writes somewhere but not where the rule puts them. `droppedLiteralTexts` counts a token as written when any template text contains it, so a `;` the rule places after one slot is counted as written by the `;` the template writes after another. This reads each token beside the slot it sits next to in a sequence of the rule (the slot of the previous member, else of the next) and requires the body to write the token between that slot and the next slot on that side, as the body renders for every assignment of a concrete kind to each slot the body tests that the sequence (or one enclosing it) requires through its fields (a nested choice contributes the slots all its alternatives require). A slot's kinds are those its nearest member names, expanded through `concreteKindsOf` as the emitted `kind_in` does (the kinds the slot holds when the anchor names none; a slot with no known kinds is assumed to take any gate). Under one assignment a conditional takes its first arm whose slot is present and whose kinds hold the assigned kind, else its fallback; a slot the sequence does not hold is absent; a body that does not write the anchor fails. So text a gate keeps from a kind, a fallback an earlier arm pre-empts, an arm an earlier arm shadows, a gate on another slot a kind of it fails, or the arms of a choice that share a trailing slot are each judged as rendered, and gates on subtypes that together cover a supertype satisfy it. A slot's kinds that no gate in the body tells apart are one case, so the assignments are few; past 4096 of them the token is reported as undecided (`MisplacedToken.undecided`), never skipped: the diagnostic says placement was not decided within the budget and how many slots the template tests, and it blocks generation like a misplaced token does. A token is left out when a slot holds it as a terminal value, when its neighbour is a list slot (the token is the list's separator), when its neighbour is a fielded group whose members carry fields of their own (the group is not a leaf slot), when it has no single-slot neighbour, or when the neighbouring slot is not in the body. A list's separator is judged on its own terms: for each list member of the rule whose separator is a mandatory leading or trailing delimiter (the `,` of a `repeat(seq(',', x))` after another slot leads the list's items), the slot that holds the member (by its rule id, `sourceRuleIds`) must write that separator on that side, as `listDelimitersOf` says its list view does; otherwise the separator is reported `before` the slot for a leading delimiter and `after` it for a trailing one. A list slot the body does not write is not judged, and a separator held by a repeated group that is not a slot has no slot to judge. Each result is a build or an edit of the node that renders without a token a parse of it reads.
 
 ### `packages/codegen/src/emitters/templates.ts::templateTexts`
 
 The text nodes of a template body, descending into the arms of its conditionals.
+
+### `packages/codegen/src/compiler/model/choice-partition.ts::flatSlotOrder`
+
+The order in which `flatSlotBody` writes the slots of arms that are runs of self-gated slots: each arm's order is a set of precedence constraints, and the slots are placed in topological order, the slot that appears first going first among those ready. So arms `[a c]` and `[b c]` give `[a b c]`, and C's sized_type_specifier gives its second arm's order. When the arms' orders disagree (a cycle, as in typescript's public_field_definition_plain), it returns the order of first appearance, and `flatSlotBody`'s check that every arm's slots appear in some arm's order decides whether the flat body is written. Whenever the order of first appearance passed that check, the arms agree, and this returns the same order.
+
+### `packages/codegen/src/emitters/templates.ts::flatSlotBody`
+
+The flat path of `emitChoice`, used when every arm's body splits into self-gated slot units (`selfGatedSlotUnits`) and some slot occurs in two arms. It writes each slot's unit once, in `flatSlotOrder`'s order, and returns that body with the slot names it claims. Otherwise it returns `undefined`, which for a choice assemble stamped `flat` is an internal error. Arms of this shape are forms of one set of optional slots, such as typescript's public_field_definition modifier positions, or C's sized_type_specifier, whose second arm adds type_qualifier. One arm merges into another when the other's body, with the parts only the other holds left out, equals it.
+
+A flat body renders any present subset in flat order, and the grammar accepts that only when some arm parses the order. So the flat order, projected onto each arm's slots, must be a subsequence of some arm's own order. Any subset of a subsequence is still a subsequence, so checking the full sets covers partial presence too. Arms that hold a shared slot at different relative positions fail the check (rust function_type's two forms around `parameters`). A slot whose unit differs between arms also declines, for example when one arm carries a seam beside it and another does not: one body cannot hold both.
+
+### `packages/codegen/src/emitters/templates.ts::unitSlotOf`
+
+The slot that a body node is a unit of, for `selfGatedSlotUnits`. That is either a bare slot reference, or a one-arm `if` with no fallback whose test is the one slot it renders, with no `or` slots and no kind test. An arm restricted to some kinds does not render its slot whenever the slot is present, so it is not a unit. Any other node gives `undefined`.
+
+### `packages/codegen/src/emitters/templates.ts::EmitCtx::ownerKind`
+
+The kind whose slots the rule being walked belongs to, which is the key `lookupSlot` reads `slotByRuleId` under. It differs from `currentKind` inside a hidden helper: the helper's body resolves against the helper's own slots while `currentKind` still names the kind being emitted, for diagnostics.
+
+### `packages/codegen/src/emitters/templates.ts::noSlotError`
+
+The compile-time error for a position that must render a slot but whose rule id is among no slot of its kind. It names the rule type, the kind and the id. A symbol, choice or pattern never recovers a slot by name, so a missing id surfaces here.
+
+### `packages/codegen/src/emitters/templates.ts::emitPartitioned`
+
+Renders a choice from its stamped partition. It emits every arm, restoring the claimed slot names between arms, then writes the flat body or the tree of tests and claims the slots. A flat choice whose units differ is an internal error, and a refused choice throws its stamped failure.
+
+### `packages/codegen/src/emitters/templates.ts::bodyOfPartition`
+
+The body of a partition tree. A leaf is one group of arms, whose bodies must be equal; bodies that differ are an internal error. A test becomes an `IfArm` over the present side, with the absent side as its fallback, and an absent side that is itself one `if` joins the same branches.
+
+### `packages/codegen/src/emitters/templates.ts::trailingGate`
+
+The `if` a body ends in, when it has a single arm and no fallback. `withinTrailingGate` writes a mark inside this arm, and `tailUnlessSeamed` reads each such gate as a present case and an absent case.
+
+### `packages/codegen/src/emitters/templates.ts::tailUnlessSeamed`
+
+What to write after a body so a boundary holds exactly one of a token seam or `tail`: nothing where a token seam ends the body, `tail` where none does. Every trailing gate is read the same way, as its arm's answer when present and the answer for the body before it when absent, so an earlier gate's seam still counts when a later gate is absent. Equal answers need no test; different ones become an `if` on that gate, whose arm is empty when the gate's own seam already holds the boundary.
 
 ### `packages/codegen/src/emitters/factories.ts::patternMismatchThrow`
 
@@ -13447,7 +13329,7 @@ A builder's reader for one slot: it hydrates when the slot's storage holds nodes
 
 ### `packages/codegen/src/emitters/node-members.ts::triviaInnerImports`
 
-The inner-trivia function a grammar's builder module imports: none when no kind has an inner side, `triviaInner` when some does. Unused imports would fail the lint of the generated file.
+The inner-trivia member a grammar's builder and wrap modules import: none when no kind has an inner side (`emptyForms` is empty), `objectInner` when some does. Unused imports would fail the lint of the generated file, and a grammar can have no kind with an inner side (regex).
 
 ### `packages/codegen/src/emitters/factories.ts::narrowedStorageExpr`
 
@@ -13455,7 +13337,7 @@ The storage of a refine form's narrowed slot: the kind id the narrowing literal 
 
 ### `packages/codegen/src/emitters/node-members.ts::seatedSetters`
 
-The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
+The setters of a node as its literal writes them, after its seats. A list slot's setter runs through `listSlotWith`, an elements slot's through `elementsWith`, nested once per group the slot seats, each building its own group's configs and passing the rest on. Each key a group seat flattens onto the node gets a setter that runs `seatWith` over the seat's slot setter, and a key that spells its slot replaces that slot's own setter. A seat with no slot setter to wrap, a wrapped list owner among them, adds no keys.
 
 ### `packages/codegen/src/emitters/node-members.ts::ownerViewParts`
 
@@ -13531,7 +13413,7 @@ The optional form of a refusing parameter list, for a chain whose final construc
 
 ### `packages/codegen/src/emitters/shared.ts::declaredOverload`
 
-One overload declaration of a refusing signature, over a function's plain implementation. The implementation's own signature stays plain, so its body never reads a refused type.
+One overload declaration of a refusing signature, over a function's plain implementation. A parameter list that is a seat declares the seat's own signatures (`seatOverloads`), which is what makes a coercer's type its seat alias's. The implementation's own signature stays plain, so its body never reads a refused type.
 
 ### `packages/codegen/src/emitters/shared.ts::plainParams`
 
@@ -13539,7 +13421,7 @@ A parameter list with no type parameters, for a signature none of whose paramete
 
 ### `packages/codegen/src/emitters/shared.ts::functionTypeOf`
 
-A refusing signature as a function type, printed from the shape `refusingParam` recorded, for a declared type rather than a declaration (`declaredOverload`): a polymorph form builder's type is declared on the bundle it is seated in.
+A refusing signature as a function type, printed from the shape `refusingParam` recorded, for a declared type rather than a declaration (`declaredOverload`): a polymorph form builder's type is declared on the bundle it is seated in. A seat prints as its alias. A seated entry whose kind has an optional branch passes the names the branch requires as `branch`, the alias's `Needed`, which follows the numeric arguments (`seatRefusalArgs`). The branch belongs to the result, not the parameter, so it is not part of `ParamSeat`.
 
 ### `packages/codegen/src/emitters/node-projection.ts::SCALAR_STORAGE`
 
@@ -13581,7 +13463,7 @@ The item slot of a separated list that has a delimiter flank or a separator, or 
 
 ### `packages/codegen/src/emitters/node-projection.ts::nodeArgs`
 
-The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
+The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind on either side of a fold (`kind-id-rust.ts::foldedTokens`), one the parser folds into another kind's token or one whose token others fold into, also takes `DECIDED_STAMP`, as does a kind a copy folds into (`kind-id-rust.ts::foldedIds`), so its node admits exactly the nodes that stamp as its kind: where the parser shows a folded kind as the other token, it is that token, read as a fixed token, not this node (a C# interpolation quote shown as `"`), and a token folded into this kind is this node only where the parser shows it as this kind (a C# `into` used as a name, not the `into` that continues a query). The node names no folded tokens of its own. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
 
 ### `packages/codegen/src/emitters/node-projection.ts::takesUntagged`
 
@@ -13609,7 +13491,7 @@ The `#[node(…)]` arguments of an enum kind: its own id, and `spelled` so its n
 
 ### `packages/codegen/src/emitters/node-projection.ts::variantKindArgs`
 
-The `#[kind(…)]` arguments of a variant: the ids it claims, and `display` when they are display ids. An alias envelope's id is printed `display(kind)`, because the parser shows it only by its public symbol. The raw symbols the parser folds into a claimed kind are printed `folded(kind)`: the choice matches them after every exact claim, so a sibling variant that claims the raw symbol itself keeps it. An enum's members take their ids from the arms its decoder holds, so the reader and the decoder read one list.
+The `#[kind(…)]` arguments of a variant: the ids it claims, and `display` when they are display ids. An alias envelope's id is printed `display(kind)`, because the parser shows it only by its public symbol. No raw symbol the parser folds into a claimed kind is printed: the choice picks a variant by the node's `DECIDED_STAMP`, which stamps a folded token as the claimed kind only where the parser shows it as that kind, and as itself elsewhere, where only a variant that claims it takes it. An enum's members take their ids from the arms its decoder holds, so the reader and the decoder read one list.
 
 ### `packages/codegen/src/emitters/node-projection.ts::assertOneUntaggedSlot`
 
@@ -13691,7 +13573,7 @@ Each slot's number by storage name: its position in `structSlotsOf`, which is th
 
 ### `packages/codegen/src/emitters/render-module.ts::slotAttr`
 
-The `#[slot]` attribute of one slot, its one attribute: its read facts, then its record place (`recordArgs`), then its prepare capabilities (`PrepareFlags`). The read facts are a capture for each slot of a token interior, else the routes, presence keyword, separators and scalar mark `slotArgs` computes. An alias envelope's content has no read facts, only its place: it is not a parser field but the aliased node itself, which the derive's envelope mode reads as the slot `content = …` names. `seated` marks a slot whose gaps its seat table fills (`seatedSlots`), `defaulted` one its option site fills when unset (`defaultedSlots`); the derive bounds the slot's prepare handle by them.
+The `#[slot]` attribute of one slot, its one attribute: its read facts, then its record place (`recordArgs`) and, for a count slot whose least is above 0, its `least` (`countLeastOf`), below which the derive's decode refuses a count, then its prepare capabilities (`PrepareFlags`). The read facts are a capture for each slot of a token interior, else the routes, presence keyword, separators and scalar mark `slotArgs` computes. An alias envelope's content has no read facts, only its place: it is not a parser field but the aliased node itself, which the derive's envelope mode reads as the slot `content = …` names. `seated` marks a slot whose gaps its seat table fills (`seatedSlots`), `defaulted` one its option site fills when unset (`defaultedSlots`); the derive bounds the slot's prepare handle by them.
 
 ### `packages/codegen/src/emitters/render-module.ts::readsItsSlots`
 
@@ -13715,7 +13597,7 @@ Emits one `_delimited_<factory>` constant per delimited kind into the raw module
 
 ### `packages/codegen/src/emitters/factories.ts::builderHandleLines`
 
-The lines every builder opens its node with: the engine handle in scope (`currentHandle`), then, for a builder with slots, its children's admission (`admitChildren`) under that handle, by each slot's config key and storage variable. A builder outside any engine admits without a check, having no language to compare. The field-carrying, refine-form, separated-list and text builders all take their handle here.
+The lines every builder opens its node with: the engine handle in scope (`currentHandle`), then, for a builder with slots, its children's admission (`admitChildren`) under that handle, by each slot's config key and storage variable (`AdmittedSlot`), then the refusals of a value outside a folded copy's narrowing (`narrowingLines`). A builder outside any engine admits without a check, having no language to compare; the narrowing refusals run either way. The field-carrying, refine-form, separated-list and text builders all take their handle here.
 
 ### `packages/codegen/src/emitters/factories.ts::refusingWhole`
 
@@ -13748,6 +13630,18 @@ The storage members a separated list's interface declares for its options, one o
 ### `packages/codegen/src/emitters/test.ts::delimiterSamples`
 
 The sample text of every leaf that ends a delimited composite: the shortest text its pattern accepts, so the generated tests build a string with a matching start and end instead of `test` on both sides.
+
+### `packages/codegen/src/emitters/test.ts::armSeats`
+
+The slots a build must fill so a rule writes one arm of each choice it requires. An optional or repeated position and a seam choice need nothing, and a sequence needs what each of its positions needs. A choice needs nothing when one arm is empty, writes only fixed text, or holds only required slots. Otherwise a choice a slot holds needs that slot, and a slotless choice needs the slots of its first arm.
+
+### `packages/codegen/src/emitters/test.ts::minimalSlots`
+
+The slots a minimal build of a kind fills: its required slots and the `armSeats` of its rule. `factoryCallArgs`, `childInput` and `rendersText` read this one set, so a generated test's config and its non-empty render assertion agree.
+
+### `packages/codegen/src/emitters/test.ts::MinimalSlotsCtx`
+
+What `minimalSlots` reads: the node map.
 
 ### `packages/codegen/src/emitters/reparse-hosts.ts::emitReparseHosts`
 
@@ -13877,7 +13771,7 @@ A presence word holds 32 presence bits, one word of the `u32` arena.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordForm`
 
-What a slot needs in its record: a presence `bit`, or a `cell` of `width`
+What a slot needs in its record: a presence `bit`, a `count` word, or a `cell` of `width`
 words, with a `run` of words per item for a list.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordField`
@@ -13887,7 +13781,7 @@ form.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordPlace`
 
-A placed field's literal word and bit, or word and width with an optional list stride or bounded-child inline capacity. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and eager builders consume the same place.
+A placed field's literal word and bit, its word alone for a count, or word and width with an optional list stride or bounded-child inline capacity. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and eager builders consume the same place.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordLayout`
 
@@ -13900,8 +13794,8 @@ The physical slot form from its canonical shape, arity and optional proven child
 ### `packages/codegen/src/emitters/record-layout.ts::recordLayoutOf`
 
 The one derivation of a struct's record layout. The presence bits fill words
-from `RECORD_HEADER_WORDS`, 32 to a word, and each cell follows in slot
-order. Codegen is the single source of every word, width and bit: Rust reads
+from `RECORD_HEADER_WORDS`, 32 to a word, each count slot takes the next
+word, and each cell follows in slot order. Codegen is the single source of every word, width and bit: Rust reads
 them from each slot's `#[slot(…)]` and the struct's `#[node(words = …)]`,
 JavaScript from `records.ts`, and neither computes one. A slot's one
 attribute holds its read facts and its layout together.
@@ -13945,7 +13839,7 @@ The kinds a slot holds: the distinct names (`valueNameOf`) of its node-reference
 
 ### `packages/codegen/src/emitters/node-model-read.ts::factorySlotMetaOf`
 
-A slot's factory metadata read back from the slot itself: its model name (`slotPropertyName` of the written name and value multiplicities, which the record omits), its `required`, `multiple` and `nonEmpty` flags, which equal the factory map's for every kind with a factory shape, and `registered` and `optionDefault` where the slot carries them. A reader builds it only for kinds with a `factoryShape` (`buildNodeModel` throws on a kind with factory slots and no shape).
+A slot's factory metadata read back from the slot itself: its model name (`slotPropertyName` of the written name and value multiplicities, which the record omits), its `required` and `nonEmpty` flags and whether it stores a list (`multiple`, from `isWrittenListStorage`), which equal the factory map's for every kind with a factory shape, and `registered` and `optionDefault` where the slot carries them. A reader builds it only for kinds with a `factoryShape` (`buildNodeModel` throws on a kind with factory slots and no shape).
 
 ### `packages/codegen/src/emitters/membership.ts::membershipKindsOf`
 
@@ -14099,7 +13993,7 @@ The stamped grammar id of the fixed token a kind's body spells `text` at an edge
 
 ### `packages/codegen/src/emitters/render-module.ts::bodyFactsArg`
 
-The `order` and `edges` arguments of a struct's `#[node(…)]`, from its render body. A text leaf, a token with an interior and an envelope get none: the parser gives the first two no children, and an envelope's shape is its list's. A slot with a place that the body never writes follows the written ones in `order`, so the macro's check that every cell and flag is listed holds.
+The `order` and `edges` arguments of a struct's `#[node(…)]`, from its render body. A text leaf, a token with an interior and an envelope get none: the parser gives the first two no children, and an envelope's shape is its list's. An edge part with kinds prints them as the slice the arm's own test reads (`rustKindIdSlice`). A slot with a place that the body never writes follows the written ones in `order`, so the macro's check that every cell and flag is listed holds.
 
 ### `packages/codegen/src/emitters/render-module.ts::numberedSlotsOf`
 
@@ -14108,6 +14002,10 @@ A kind's native node slots in number order, the list `nodeSlotNumbers` numbers (
 ### `packages/codegen/src/emitters/render-module.ts::StructSlot`
 
 A slot of a kind's native node struct: the model slot, the node that owns it (the kind itself, or the hidden helper its slot comes from), and whether the struct holds it optional although its model slot may be required, as it does a helper's slot.
+
+### `packages/codegen/src/emitters/render-module.ts::delimiterExpr`
+
+The Rust expression a `ListView`'s `leading` or `trailing` takes for a delimiter mode (`ListDelimiters`): `true` for `mandatory`, `false` for `none`, and for `optional` a read of the node's `delimiter` field for that side (`node.delimiter().is_some_and(|d| d.has(Delimiter::LEADING))`), a field only a list kind has.
 
 ### `packages/codegen/src/emitters/render-module.ts::anyNodeUnitsOf`
 
@@ -14118,6 +14016,10 @@ and answers `kind_in` with its own id. Every other enum names a fixed-text
 alias's node through its storage's literal (`fixedLiteralOf`); a supertype's
 conversion into `AnyNode` takes the unit that claims every id its variant
 claims.
+
+### `packages/codegen/src/emitters/render-module.ts::DECIDED_STAMP`
+
+The `#[node(…)]` argument naming the function a native node stamps a kind with from its grammar and display ids: each grammar's `kind_ids.rs` `decided_kind` (`kind-id-rust.ts::decidedKindOf`). A choice picks its variant by it, and a struct that carries it admits only a node that stamps as the struct's kind (`node-projection.ts::nodeArgs`).
 
 ### `packages/codegen/src/emitters/shared.ts::FactoryDispatchContext`
 
@@ -14185,7 +14087,23 @@ The options the is-guard emitter takes.
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::KindEnumEntry`
 
-One entry of the kind discriminant enum.
+One entry of the kind discriminant enum. `member` names it in `TSKindId` and in the Rust kind constants. `nameless` is set on a copy that gets no generated TypeScript name: a row no node carries (`isUncarriedCopyEntry`), or a copy `node-map.ts::isNamelessCopy` names. Such an entry has no `TSKindId` member, and `kindIdRef` spells its id as a bare number; the Rust constants still take `member`.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindEnumEntryOf`
+
+The `TSKindId` row of a catalog row a node carries as its stamp (`AssembledNodeBase.kindEntry`): the row with the same id and catalog key, which adds the member name the enum spells it with. An emitter that holds a node reads its kind id this way rather than re-resolving the node's name (`findKindEntry`). A stamp with no member throws, since every catalog row is a member.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::isHiddenCopyEntry`
+
+Whether a kind row names a copy no node carries: a row stamped `copy` (`dsl/symbol-table.ts::stampCopies`) that the parser marks `hidden`. That is a supertype copy, a copy of a hidden rule that tree-sitter keeps transparent, or a repeat helper of either. No parse carries its id, so it is one of the rows `isUncarriedCopyEntry` names: its entry is `nameless`, and the lookup rows leave it out. A copy shown under its source's name or another visible name is not hidden: unless it folds into its source, nodes carry its id, and it keeps its lookup rows, a nameless one under its bare id.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::kindIdRef`
+
+How the generated TypeScript spells a kind's id: `TSKindId.<member>`, or the bare number when the entry is `nameless` (`KindEnumEntry`). Every emitter that writes a kind id writes it through this function, so a copy that gets no generated name (`node-map.ts::isNamelessCopy`) is keyed by its id wherever a table or a type names it.
+
+### `packages/codegen/src/emitters/kind-discriminant.ts::isUncarriedCopyEntry`
+
+Whether a kind row names a copy no node carries: a hidden copy (`isHiddenCopyEntry`), or a copy folded into its source (`compiler/types.ts::NodeMap::copyFolds`), whose id the read decides as the source's. Its entry is `nameless` (`collectKindEntries`), and `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave the row out.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::EmitKindIdRustConfig`
 
@@ -14197,11 +14115,19 @@ The catalog ids of the tokens of `relaxedWordTexts`: the keyword tokens `decided
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::shownFolds`
 
-The parser's fold table with the relaxed keyword tokens added under the word rule's kind id: what each shown kind admits by grammar id. The native node's `folded` list and `decided_kind` both read it.
+The parser's fold table with the relaxed keyword tokens added under the word rule's kind id: what each shown kind admits by grammar id. `decided_kind` reads it, and so does an enum kind member's `folded` list, the one native item that takes no stamp.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::TokenFolds`
 
 A fold table: the raw symbol ids each shown kind id takes.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::copyFoldsOf`
+
+The fold table of the folded copies (`compiler/types.ts::NodeMap::copyFolds`): each source's kind id with the parser ids of the copies that fold into it.
+
+### `packages/codegen/src/emitters/kind-id-rust.ts::foldedIds`
+
+The grammar ids a shown kind takes besides its own: the tokens the parser folds into it (`foldedTokens`) and the copies that fold into it (`copyFoldsOf`). `decidedKindOf` prints them as the shown kind's arm, and a struct with any takes `DECIDED_STAMP` (`node-projection.ts::nodeArgs`).
 
 ### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::separator`
 
@@ -14222,6 +14148,10 @@ The canonical spelling of a written value, when it differs from the value.
 ### `packages/codegen/src/emitters/node-model-read.ts::WrittenValue::value`
 
 The text a written value is written as.
+
+### `packages/codegen/src/emitters/node-model-read.ts::isWrittenListStorage`
+
+Whether a slot of a written node-model record stores a list: it repeats (`multiple`) and its storage doesn't collapse the repeat into one value (`storageCollapsesMultiplicity`). The record keeps a count's `multiple: true`, the multiplicity of the tree; the factory metadata (`factorySlotMetaOf`) and the bindings' slot model (`slotModelOf`) both take `multiple` from here, so no reader of the record indexes a count, a flag or a bitflag as a list.
 
 ### `packages/codegen/src/emitters/node-projection.ts::displayClaimedIds`
 
@@ -14259,7 +14189,7 @@ One row of the edge-arm table.
 
 The path to a render site.
 
-### `packages/codegen/src/emitters/shared.ts::isAuthoredSupertype`
+### `packages/codegen/src/compiler/model/node-map.ts::isAuthoredSupertype`
 
 Whether a supertype was authored, not synthesized.
 
@@ -14297,7 +14227,7 @@ The successor state the arm leads to.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundaryArm::field`
 
-The field index the arm belongs to, when the arm is field-scoped.
+The field id a child must be tagged with for the arm to apply, when one `next` reaches the edge through more than one slot. An arm with no field takes any child shown as its `next`, so the table places it after the field-scoped arms of that `next`: it is the arm of a fixed token of the template, which the tree tags with no field. A field-scoped arm that places no marks is kept when such an arm follows it, so the child its field tags does not reach the fixed token's marks.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundaryArm::marks`
 
@@ -14529,7 +14459,7 @@ The site mark an enum member's own arm places on one side, none where the member
 
 ### `packages/codegen/src/emitters/factories.ts::splicedEnvelopeAdmission`
 
-The admission expression for a spliced envelope slot: the kinds it accepts.
+The admission expression for a spliced envelope slot: `admitSplicedEnvelope<stored type>(value, [envelope kind id, content key, envelope name], '<Kind>.<property>')`, which takes a value that is the envelope as the envelope's content. `admitSplicedEnvelope` returns its type argument, and the argument is the slot's stored type (`storedSlotType`), so the admitted value keeps the type its storage expression gave it, and a list slot's value reaches `storeList` as a list. A slot with no envelope returns the value expression as given. The factories (`admittedSlotInput`) and the wrap's setters (`inlineSetters`) both print it.
 
 ### `packages/codegen/src/emitters/factories.ts::splicedEnvelopeKindExprs`
 
@@ -14609,7 +14539,7 @@ The table row each entry is emitted as, by entry name.
 
 ### `packages/codegen/src/emitters/overlays/build-table.ts::builderTables`
 
-Builds both builder tables for a node map, given the polymorph wires.
+Builds both builder tables for a node map and its tight join seams (`InnerSideCtx`, which the seated parents' empty forms read), given the polymorph wires.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::BUILDER_SURFACES`
 
@@ -14813,27 +14743,27 @@ The generic a seat is spelled with: `Seat`, `ConfigSeat` or `OptionalConfigSeat`
 
 ### `packages/codegen/src/emitters/shared.ts::RefusingParams::seat`
 
-The seat spelling of a refusing parameter list, when it has one: its generic and its declared type.
+The seat a refusing parameter list is, when it is one (`ParamSeat`): what both its alias (`functionTypeOf`) and its declaration (`declaredOverload`) print from.
 
-### `packages/codegen/src/emitters/shared.ts::ArrowBody`
+### `packages/codegen/src/emitters/shared.ts::Implementation`
 
-An arrow function's parts: its parameters, return type and body.
+A function's plain implementation: its parameters, return type and body, written after its overload declarations (`seatFunction`).
 
-### `packages/codegen/src/emitters/shared.ts::ArrowBody::params`
+### `packages/codegen/src/emitters/shared.ts::Implementation::params`
 
 The parameter list text.
 
-### `packages/codegen/src/emitters/shared.ts::ArrowBody::returnType`
+### `packages/codegen/src/emitters/shared.ts::Implementation::returnType`
 
 The return type text.
 
-### `packages/codegen/src/emitters/shared.ts::ArrowBody::body`
+### `packages/codegen/src/emitters/shared.ts::Implementation::body`
 
 The body text.
 
 ### `packages/codegen/src/emitters/shared.ts::seatDeclaration`
 
-Prints a seat's const declaration. It is the one place a seat const is written.
+Prints a seat's const declaration: a seated polymorph entry, a combinator's result typed by its seat alias and wrapped in `withEmptyForm` when the kind has an empty form. It is the one place a seat const is written. A coercer is declared by its seat's signatures instead (`seatFunction`).
 
 ### `packages/codegen/src/emitters/interior.ts::NumberShape::complete`
 
@@ -14899,7 +14829,7 @@ The arm's text form.
 
 The number shape of the bare value a kind's loose entry takes as its whole text: the shape of its interior when the kind is a lexed leaf that takes a bare string, otherwise that of its sole numeric slot, `undefined` when it takes none. `numericInputRefusal` (the coercer's own refusal) and `numericSeatRefusal` (a seat's) both read it, so a bare number is judged one way wherever it is refused.
 
-### `packages/codegen/src/emitters/overlays/portable/build.ts::PickDiagnosticCode`
+### `packages/codegen/src/types/diagnostics.ts::PickDiagnosticCode`
 
 The codes a pick diagnostic can carry.
 
@@ -14969,11 +14899,19 @@ The diagnostics raised while building the table.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::portableBuildTable`
 
-Builds the portable build table and its diagnostics from the build input.
+Builds the portable build table and its diagnostics from the build input. A slot that stores a count routes as one value, never a list, and its seat is a count seat (`PortableSeat.count`). Only a flag builds a presence slot, so a route that seats one as a slot raises `portable-presence-unflagged`, naming the slot's holder and the slot. A preset that takes no step, which a claim testing the claimed node's own text or kind makes, raises `portable-preset-stepless`, naming the path and the kind: a read tests a preset at the slot its last step names and a build sets it there, so a preset with no step can be neither read nor built.
 
-A claim's child kind becomes an arm's preset only where its grammar slot admits that kind in the bound node model. A receiver claim written against the source parser (typescript's `(required_parameter pattern: (this))`, rust's `(parameter name: (self))`) names a slot the bound parser splits off into `receiver_parameter_declaration`, so the plain parameter builds no receiver arm: it would build a tree its own parser can't produce.
+A claim's child kind becomes an arm's preset only where its grammar slot admits that kind in the bound node model. A receiver claim written against the source parser (typescript's `(required_parameter pattern: (this))`, rust's `(parameter name: (self))`) names a slot the bound parser splits off into `receiver_parameter_declaration`, so the plain parameter builds no receiver arm: it would build a tree its own parser can't produce. For the same reason, an arm whose read entry names a split clone (`ReadEntry.splitClone`) gives way to the clone's arm on the same path, since the parser reads the claim's text only as the clone. Where the clone has no arm on the path, the arm stays.
 
-A path whose arms no pick test tells apart builds each arm at the holder slots that take it alone. An arm only one seat takes (one holder kind and slot) is that seat's own form, reached only from its holder. When exactly one arm of the group is taken by more than one seat, it is the path's root build, the arm a structure with no holder builds; otherwise the path has none. So typescript's `f<T>` builds at the root as its instantiation expression and the form `typeof f<T>` holds only at the type query's seat, python's bare tuple builds at the root as its expression list, and python's `*x`, whose forms each sit in several seats, has no root build. The rule reads which seats take an arm's kind, never how the grammar layer wrote the rule.
+A route that reaches through a node another route of the arm fills whole needs no route of its own for that node's other slots when the whole route takes one value and reads the node's kind: the whole route fills them, and the deep route `requires` it. Two routes landing on one key take separate forms, unless the shorter stops at a key the longer goes on through by a `merge` mount and every seat of the shorter takes only kinds that mount builds, with no leaf, text, token or container: its value then builds through the same mount into the same holder. A claim's child test at a slot is told by the one route that fills the slot whole, whatever routes go on through that slot's `merge` mount, so it adds no preset there. Java's member call takes `function`, `arguments` and `typeArguments` in one form, `typeArguments` only beside `function`; python's docstring, whose filler is a list, and rust's impl, whose routes through `traitClause` go by a keyed mount, keep their forms.
+
+An arm whose kind spells a member as one word (`bindings/routes.ts::spelledMemberText`) states that member and tests it, `{ spelled, value }`, and is tried before the arms that spell none: java's `qualified_super` builds from an `expression.member` whose `property` is `'super'`, and any other `property` falls through to `field_access`. Such an arm is told apart by that test, so it never competes for the path's root build below.
+
+Arms that each hold exactly one slot no other arm of the group holds, that slot a list, are told apart by that list being given: each arm's presence test requires its own list, and an empty list given counts as given. Rust's construction pattern builds `S {}` from `{ type, fields: [] }` and `S()` from `{ type, arguments: [] }`, the read giving each its empty list, and builds at the root; a structure that gives neither list or both is refused.
+
+A slot of one value is not required, though the steps to it are, when every seat of it that takes a kind sits in an optional member of its container and takes a kind that is not a text leaf: the read leaves the slot out where the container holds nothing, and the holder builds the container without it. Go's `struct{}` reads `type.object` with no slot and builds back. A seat of text leaves keeps its slot required, since the read gives the text, an empty string where the member holds nothing: rust's `/*!*/` reads its block doc comment with `$value: ''`.
+
+A path whose arms no pick test tells apart builds each arm at the holder slots that take it alone. An arm only one seat takes (one holder kind and slot) is that seat's own form, reached only from its holder. Of the group's arms that more than one seat takes, the one whose built slots include every other's is the path's root build, the arm a structure with no holder builds; when no one arm covers the rest, the path has none. An arm that alone is taken by several seats covers itself. An arm every seat of which is a slot of the path's own kinds never stands alone, so it is no candidate: python's `elif`, which sits only in an `if`'s or another `elif`'s alternative, leaves the `if` to build at the root. So typescript's `f<T>` builds at the root as its instantiation expression and the form `typeof f<T>` holds only at the type query's seat, python's bare tuple builds at the root as its expression list, typescript's destructuring declarator builds at the root over the for binding, whose one `name` it also holds, an identifier builds at the root as the word that takes its text over the alias forms that take none, and python's `*x`, whose two forms each sit in several seats and hold the same slot, has no root build. The rule reads which seats take an arm's kind, never how the grammar layer wrote the rule.
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::emitPortableBuild`
 
@@ -15021,7 +14959,7 @@ The rest and last seats of a slot whose values end in a final value, or undefine
 
 ### `packages/codegen/src/emitters/shared.ts::slotListTypeOf`
 
-The type of a list slot: an array of the element type, or, when the slot has a final value, a tuple whose leading rest is an array and whose last element is the final value.
+The type of a list slot: an array of the element type, or, when the slot has a final value, a tuple whose leading rest is an array and whose last element is the final value. The array is non-empty (`NonEmptyArray`) when the slot is, and when the caller passes `armRequired` (`factories.ts::armRequiredSlot`): every arm of the kind's choice that holds the slot needs it, so an empty list would leave a build no arm admits. The factory setters (`factories.ts::restSetterType`) and the wrap's rest setters pass the same fact.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 
@@ -15035,9 +14973,77 @@ The imports a file needs for spelled reads: `spelledMember` when any slot of the
 
 The type text of a spelled slot: its members as a union of string literals, or undefined when the slot has no spelled read.
 
+### `packages/codegen/src/emitters/shared.ts::ListDelimiters`
+
+What a list view writes between and around a list slot's items: `separator`, the text between two items (`''` when the slot has none), and whether that separator also comes before the first item (`leadingDelimiter`) and after the last (`trailingDelimiter`), each `mandatory`, `optional` (only a list kind, whose `delimiter` field records it per node) or `none`. `listDelimitersOf` produces it.
+
+### `packages/codegen/src/emitters/shared.ts::listDelimitersOf`
+
+The separator and delimiters (`ListDelimiters`) of the list view a slot renders through: the one source the render module's `ListView` (`buildTypedTemplateBody`), its boundary facts (`boundarySlotOf`'s `list`) and the template placement check (`positionedDroppedLiterals`) read. It reads the slot for every kind (`AssembledNonterminal.leadingDelimiter`, `trailingDelimiter` and `separator`): a list kind's own delimiters and separator are getters over its elements slot (`canonicalSeparatedListField`), so the slot is the one source for a list kind and a compound alike. So a `repeat(seq(',', x))` after another slot, which simplifies to a list member whose separator leads its items, writes its `,` before the first item, as Go's `make([]int, 1)` needs. With no slot, or a slot without a separator, the separator is `''`: a list slot never takes another slot's separator. A compound kind has no `delimiter` field to record per node whether an optional delimiter is present, so an optional leading or trailing delimiter on a compound kind's slot is refused (`optional-delimiter-on-compound-slot`). The caller passes the slot whose storage the view reads, so a name that aliases a slot's storage takes that slot's delimiters.
+
+### `packages/codegen/src/emitters/shared.ts::ParamSeat`
+
+The seat a refusing parameter list is, as `refusingParam` records it on `RefusingParams`: which alias (`SeatGeneric`), the declared input, whether a negative number can build one of the grammar's numeric literals, and the numeric refusal's arguments when the seat names any. `functionTypeOf` and `declaredOverload` both print from it, so a seat's alias and its declaration cannot drift apart.
+
+### `packages/codegen/src/emitters/shared.ts::seatRefusalArgs`
+
+The arguments a seat's alias and its `RefusingInput` share after the declared input (and, for the alias, the result): `Signed`, then `Bare` and `W` when the seat names a numeric refusal. `padded` writes `Bare` and `W` as `undefined, {}` when the seat names none, for an alias whose `Needed` follows them.
+
+### `packages/codegen/src/emitters/shared.ts::seatOverloads`
+
+A seat's signatures as overload declarations, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const I extends Loose>(input: RefusingInput<I, Loose, …>)`, and `OptionalConfigSeat` that call over `Loose | undefined` followed by `(input?: undefined)`. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
+
+### `packages/codegen/src/emitters/shared.ts::seatFunction`
+
+Prints a coercer declared by its seats: the zero-argument overload when the kind has an empty form (`withEmptyOverload`), each seat's signatures (`declaredOverload`), then the plain implementation and its body. It is the one place a seated coercer is written. A coercer is a function declaration and never a const typed by its seat: TypeScript checks a function against its overloads by a looser rule that never evaluates the refusal over the loose input, where a const assigns a plain implementation to the generic seat. That assignment costs type-check time and memory in every grammar, and for a loose input such as C#'s `global_statement` it fails as a union too complex to represent.
+
 ### `packages/codegen/src/emitters/shared.ts::appendParam`
 
 Joins a parameter, argument or row entry after an existing list. When the list is empty the entry stands alone, so a zero-argument target that gains options emits `options?: …` rather than a leading comma.
+
+### `packages/codegen/src/compiler/model/node-map.ts::isSupertypeCopy`
+
+Whether a node is a copy of a supertype: a declared supertype (`isDeclaredSupertype`) with a `splitFrom`. Among declared supertypes it is the complement of `isAuthoredSupertype`. Tree-sitter never shows a supertype as a node, so no generated name comes from such a copy: a slot that holds one is typed as its source narrowed (`narrowedTypeText`), and an authored supertype that lists one lists the copy's members in its place (`subtypesThroughCopies`).
+
+### `packages/codegen/src/emitters/shared.ts::SupertypeCopyNarrowing`
+
+How a supertype copy narrows the supertype it copies: the `source`, the first node up its `splitFrom` chain that is no supertype copy; the kinds of the source the copy leaves out (`excluding`); and the kinds the copy holds that the source does not (`including`, members the copy shows under another name). Each list names the fewest kinds that cover the difference (`namedCoverOf`), sorted.
+
+### `packages/codegen/src/emitters/shared.ts::subtypeNodesOf`
+
+A supertype node's subtypes as nodes, each name resolved as written or with a leading underscore, as the supertype unions resolve them. A node that is no supertype has none.
+
+### `packages/codegen/src/emitters/shared.ts::leafKindsOf`
+
+The kinds a node stands for at the bottom of its supertype tree: the node itself when it is no supertype, else the leaf kinds of each of its subtypes (`subtypeNodesOf`), visiting each node once.
+
+### `packages/codegen/src/emitters/shared.ts::namedCoverOf`
+
+The fewest kinds that cover a set of leaf kinds within a supertype's tree, sorted. A subtype whose leaf kinds all lie in the set is named whole when it can be named: a kind that is no supertype, or a declared supertype that is no supertype copy. Otherwise the walk descends into its subtypes.
+
+### `packages/codegen/src/emitters/shared.ts::narrowingOf`
+
+Derives a kind's `SupertypeCopyNarrowing`, none unless the kind is a supertype copy. `excluding` covers the source's leaf kinds the copy lacks, within the source's tree; `including` covers the copy's leaf kinds the source lacks, within the copy's tree.
+
+### `packages/codegen/src/emitters/shared.ts::supertypeCopyNarrowing`
+
+A kind's `SupertypeCopyNarrowing` (`narrowingOf`), derived once per node map and kept.
+
+### `packages/codegen/src/emitters/shared.ts::narrowedTypeText`
+
+A supertype copy's type as TypeScript prints it: `Exclude<Source, A | B>` over the kinds it leaves out, or the source alone when it leaves none, then `| C` for each kind it adds. It is parenthesised when it adds any, so an array suffix applies to the whole. Every name takes `prefix`, the one the module names types by: `''` in types.ts, `'T.'` elsewhere. A kind that is no supertype copy has none.
+
+### `packages/codegen/src/emitters/shared.ts::subtypesThroughCopies`
+
+A supertype's subtype names with each supertype copy replaced by the copy's own subtypes, recursively, in order and without repeats. The types emitter declares an authored supertype's union and scoped kind enum from it: a supertype copy has no type of its own, and its narrowed form would name the union being declared.
+
+### `packages/codegen/src/emitters/shared.ts::nodeTypeText`
+
+The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::isNamelessCopy`
+
+Whether a copy gets no generated TypeScript name: a supertype copy (`isSupertypeCopy`), or a copy whose kind id implies its text (`node-map.ts::kindIdText`), such as typescript's getter `()`, which every getter carries as a fixed token. `kind-discriminant.ts::collectKindEntries` marks such a copy's entry `nameless`. The types emitter declares no type for it, `classifyFactoryEmission` skips it (`skip-nameless-copy`), and so do the factory map (`factories.ts::buildFactoryMapEntries`) and the IR's flat leaves (`ir-surface.ts::isFlatLeafOrKeyword`).
 
 ### `packages/codegen/src/typecheck.ts::TypeCheckDiagnostic`
 
@@ -15145,7 +15151,7 @@ Whether any kind of the grammar has a present and an absent shape (`hasShapes`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOf`
 
-The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and per arm the keys it holds and the keys it requires. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the slots the arms do not all hold are flags (boolean storage), because arms that differ only in flags cannot be told apart by a config. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact.
+The arms of a kind's one required choice of arms, read from its slots' arm stamps: the config keys of every arm, and, for each of the choice's `armCount` arms, the keys it holds and the keys it requires, so an arm that holds no slot is a row with no keys. Arms with the same keys and required keys collapse to one. It answers undefined when no slot is stamped, and when the arms do not differ (`common/src/arms.ts::armsDiffer`) in the keys they hold other than flags (boolean storage) or in the keys they need, because arms that differ only in flags cannot be told apart by a config. Arms that hold the same slots but need different ones keep their rows: only the needed keys tell them apart, and they refuse a build that fills none of them. It throws for slots stamped by two choices, and for an option slot an arm holds, rather than leave the row untyped. The builder's `BuildArgs` and `LooseArgs` wrap their rows in `ArmRows` over this fact, and the kind's structure row records it for the runtime check (`armRowsOf`).
 
 ### `packages/codegen/src/emitters/factories.ts::exclusiveArmsOfNode`
 
@@ -15153,19 +15159,31 @@ The arms of a kind's one required choice of arms, read from its slots' arm stamp
 
 ### `packages/codegen/src/emitters/factories.ts::armCrossingClears`
 
-The slots a setter clears when it sets `slot` on a kind that is a required choice of arms: every slot some arm holds that no arm holding `slot` holds. Setting a slot only another arm holds so gives that arm and drops the old arm's slots; a slot every arm holds clears nothing. Empty for a kind without arms and for a slot no arm holds. The built setters (objects and records) and the parsed setters emit it only for a defined value; clearing a slot with `undefined` clears that slot alone.
+The slots a setter clears when it sets `slot` on a kind that is a required choice of arms: every slot some arm holds that no arm holding `slot` holds. Setting a slot only another arm holds so gives that arm and drops the old arm's slots; a slot every arm holds clears nothing. Empty for a kind without arms and for a slot no arm holds. The built setters (objects and records) and the parsed setters emit it only for a defined value; clearing a slot with `undefined` clears that slot alone. `clearedSlotEntries` writes what each cleared slot becomes.
 
 ### `packages/codegen/src/emitters/factories.ts::armRequiredSlot`
 
-Whether a slot's setter takes no `undefined`: every arm that holds the slot requires it, and no arm of the choice requires nothing. Clearing such a slot would leave a node no arm describes, so it is a type error; a choice with an empty arm keeps the clearing form. The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
+Whether a slot's setter takes no `undefined`: clearing the slot from any node an arm admits leaves a node no arm admits (`armsRequireSlot`, over `exclusiveArmsOf`'s arms), so it is a type error. When some node's clearing is admitted, by an arm that needs nothing or one that needs only what remains, the setter keeps the clearing form, and the run-time arm check refuses a clearing that leaves no arm. The setter's input is made non-nullable (the config's optional property would otherwise let `undefined` through) and it loses its zero-argument form.
 
 ### `packages/codegen/src/emitters/factories.ts::armClearsOfNode`
 
 For each slot of a kind that is a required choice of arms, the names of the slots its setter clears (`armCrossingClears`), omitting a slot that clears none. The node's `$clears` hint is printed from it, so the type a setter returns reads each cleared slot as `undefined` instead of the refinement an earlier setter in the chain gave it. Empty for a kind without arms and for a list.
 
+### `packages/codegen/src/emitters/factories.ts::clearedSlotEntries`
+
+The object entries that clear slots an arm-crossing setter leaves behind (`armCrossingClears`), one derivation for both surfaces. A built setter writes the `config` surface, where a cleared slot is `undefined` by its property name, because the other arm's config row types that key as `never`. A parsed setter writes the `storage` surface, where a list slot is always an array, so a cleared list takes `[]` and any other slot `undefined`, by its storage key.
+
+### `packages/codegen/src/emitters/factories.ts::storedSlotType`
+
+The type a slot's stored value has: `NonNullable<T.<Kind>['<storage key>']>`, the kind's storage entry for the slot. Every typed storage call and admission of a slot reads it: `storedSlotValueExpr`'s storage call, `admitSplicedEnvelope` and `admitAliasContent` in `admittedSlotInput`, and the wrap's rest and single setter types (`inlineSetters`).
+
 ### `packages/codegen/src/emitters/factories.ts::KeyedConfigSplit`
 
 What `leadingOptionsSplit` needs to read a spread kind's sole keyed config: the kind, and the list key whose presence marks the config as keyed. A lone plain object (not a node) holding that key, with no leading options bag, has its option keys read by name: they become the call's options, and the config stays the one rest argument. Without it the split reads only a leading options bag.
+
+### `packages/codegen/src/emitters/factories.ts::armRowsOf`
+
+A kind's `arms` structure entry: each arm `exclusiveArmsOf` reads from the kind's slots, as the `[storageKey, slot]` pairs it holds and the storage keys it needs. The runtime check reads the same arms the builder's `ArmRows` types do. Empty for a kind with no choice of arms, so `structureRow` drops it.
 
 ### `packages/codegen/src/emitters/factories.ts::leafLiteralTypeOf`
 
@@ -15178,6 +15196,26 @@ The name prefix of a kind's shared object member functions (`object<TypeName>`):
 ### `packages/codegen/src/emitters/factories.ts::objectLeafViewOf`
 
 The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
+
+### `packages/codegen/src/emitters/factories.ts::AdmittedSlot`
+
+A slot a builder admits: its config key, the storage variable holding its value, and the model slots that value comes from (one for a field, each of the list's slots for a list's content).
+
+### `packages/codegen/src/emitters/factories.ts::admittedSlot`
+
+The `AdmittedSlot` of one model slot: its property name, its storage key, and the slot itself.
+
+### `packages/codegen/src/emitters/factories.ts::narrowingLines`
+
+The builder lines that refuse a value outside a folded copy's narrowing: one statement per check `narrowingChecks` gives for each slot the admitted storage holds, applied to the storage expression. The lines are not gated on a handle, so they run in every structure-verification mode and in both storages.
+
+### `packages/codegen/src/emitters/factories.ts::holdsNarrowing`
+
+Whether any slot of the grammar holds a reference that carries a narrowing, so the factories import `rejectOutsideNarrowing`.
+
+### `packages/codegen/src/emitters/factories.ts::narrowingChecks`
+
+The checks that refuse a value outside a folded copy's narrowing, one per narrowed slot of each reference in `slot` that carries `compiler/model/node-map.ts::NodeRef::narrowing`. Each check takes the expression of the value and returns a `rejectOutsideNarrowing` call naming the owner's slot (`Owner.slot`), the source's kind id, the accessor of the source's slot, the admitted kind ids and the expected text (`a PointerType whose type is GenericType / Identifier / QualifiedType`); the call returns its value, so checks nest around one expression. The builders' lines (`narrowingLines`) and the parsed `$with` setters (`wrap.ts::inlineSetters`) both read it, so a build and a set refuse the same values, ungated, in every structure-verification mode and in both storages. A slot with no narrowed reference gets no check and costs nothing.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

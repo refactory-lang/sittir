@@ -1042,6 +1042,10 @@ The classification left after every structural check: an all-text subtree is `'p
 // correctly serves all three real callers.
 ```
 
+```text
+A literal repeated as a whole (`isCountedLiteral`), whether a flattened STRING or a REPEAT/REPEAT1 of one STRING, is text only inside a TOKEN, where the lexer reads the repeat as one token; outside one it is slot content, so the rule is not all text.
+```
+
 ### `packages/codegen/src/compiler/codegen-switches.ts::CODEGEN_SWITCHES`
 
 The environment variables that change what codegen emits, declared once: `SITTIR_SLOT_PRESERVATION`, `SITTIR_UNION_SLOT_ROUTING` and `SITTIR_ASSERT_UNIVERSAL_SHAPE`. Each reader reads its switch through `codegenSwitch`, and the source hash (`setCodegenSwitches`) hashes from the same list, so a switch cannot be added without reaching the hash. A variable the generated package reads at run time, or one that only locates a build, is not codegen input and is not listed.
@@ -1126,6 +1130,9 @@ The switches that are set, each as `[name, value]`, in the order of `CODEGEN_SWI
  * carries distinct named fields — meaning the arms contribute their own field
  * slots rather than forming a single value union. Such a choice must be
  * distributed into its arms (and merged by name), not collapsed to one slot.
+ * A choice stamped `literalArmIsText` is structural too: simplify has
+ * stripped its arm's text, but its bare literal is fixed text written
+ * when the other arm's slot is absent, never a value of that slot.
  */
 ```
 
@@ -1188,9 +1195,7 @@ The switches that are set, each as `[name, value]`, in the order of `CODEGEN_SWI
 
 ### `packages/codegen/src/compiler/collect-slots.ts::relaxToOptional`
 
-```text
-/** Relax a slot's singular/required values to optional (cross-arm absence). */
-```
+Relaxes a slot that some arm of its choice doesn't hold: the slot is no longer required, each single value becomes optional and each non-empty list a list. Values the relaxing makes equal collapse to one, as a slot one arm requires and another holds optionally would otherwise list its kind twice.
 
 ### `packages/codegen/src/compiler/collect-slots.ts::slotMultiplicity`
 
@@ -1233,6 +1238,8 @@ The switches that are set, each as `[name, value]`, in the order of `CODEGEN_SWI
  * Slot values retain the grammar-derived multiplicity, including for
  * `content` fields. Slot naming is owned by AssembledNonterminal and
  * cannot weaken a required repeat to a zero-or-more repeat.
+ * A fielded occurrence stamps its field on every value it derives
+ * (`parseName`): the field that value's child is read under.
  */
 ```
 
@@ -1360,7 +1367,7 @@ The switches that are set, each as `[name, value]`, in the order of `CODEGEN_SWI
 // path — the rule-level separator was stripped, so the slot-value stamp is
 // the ONLY carrier left) that extractSeparatorString cannot render to a
 // literal string is nonterminal (rule-shaped). Nothing gets stamped for it,
-// and emitListSlot's `slotValueSep` fallback would silently render a
+// and emitListSlot's slot-separator fallback would silently render a
 // hardcoded space where the real separator belongs. Own/inherited separators
 // are exempt: those survive to emit time as the rule-level separator, where
 // emitListSlot's `ruleSep` path already handles the nonterminal case (e.g.
@@ -1381,7 +1388,7 @@ The switches that are set, each as `[name, value]`, in the order of `CODEGEN_SWI
 // of leaves IS one union-valued slot, so its members' ids belong to it —
 // this holds for any CHOICE slot, not only the sanctioned-union-routing
 // path, since `emitChoice`'s per-arm scan resolves EACH arm symbol
-// independently via `lookupSlot`'s primary `slotByRuleId` path.
+// independently via `lookupSlot`.
 ```
 
 #### body
@@ -1637,8 +1644,7 @@ vocabularies stay separate: a grammar diagnostic blocks through `canProceed: fal
 Evaluates the grammar package through `evaluatePackage`
 and gates it through `diagnoseGrammar`, throwing `GrammarDiagnosticError` with the blocked
 records and every record the gate saw when it does not pass. The config names the package, not the grammar, so the
-caller resolves it once. Hydrate then runs on the collected grammar with
-`droppedKinds` as the names whose absence is already reported, and the `ir` surface is stamped on the hydrated node map (`stampIrSurface`).
+caller resolves it once. The node map is then finished (`completeNodeMap`); the `ir` surface is derived from it at emit (`emitters/surface/surface.ts::deriveSurface`).
 Before it evaluates a package with its grammar bindings (`dsl/evaluate-package.ts::readsGrammarBindings`), it refuses stale ones (`bindings/module.ts::assertPackageBindingsFresh`), so
 nothing the compile evaluates or generates uses grammar bindings derived from other sources than the ones on disk.
 The config's `evaluation` options pass through to `evaluatePackage` unchanged.
@@ -1659,7 +1665,7 @@ with the evaluated grammar's `expectDiagnostics`; a grammar tree-sitter rejects 
 the diagnosis stops there. Otherwise it collects the front half (`collectGrammarDiagnosticsForGrammar`), folds the
 stages into `diagnosticRecords`, labels the patch sites from them (`diagnosePatchSites` needs the final stage, so
 it cannot run before link), and checks those and the front half's records with the collapsed grammar's
-`expectDiagnostics`. `allowDiagnostics` is the caller's override at both. It never throws for a blocked gate; it
+`expectDiagnostics`, after adding a stale record for each `expectDiagnostics` entry that none of those records matches (`staleExpectEntries`). `allowDiagnostics` is the caller's override at both. It never throws for a blocked gate; it
 returns the records and the blocked subset.
 
 ### `packages/codegen/src/compiler/compile.ts::DiagnoseGrammarConfig`
@@ -1680,8 +1686,9 @@ concern: `compileGrammar` gated them before returning.
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::patchSites`
 
-Every `edits:` entry the grammar applied, by owner kind, path and
-placeholder form. Read by the patch-site labelling and the override census.
+Every `edits:` entry the grammar applied, and every field its `reauthored`
+rules declare moved, by owner kind, path and placeholder form. Read by the
+patch-site labelling and the override census.
 
 ### `packages/codegen/src/compiler/types.ts::RawGrammar::stages`
 
@@ -2517,19 +2524,14 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
 #### body
 
 ```text
-// Preserve variant labels by re-wrapping.
-```
-
-#### body
-
-```text
-// The fanned choice replaces this seq 1:1 — carry the inner choice's
-// separator/multiplicity/etc. attrs (so comma-separated lists keep
-// their separator), then override id with the seq's id so downstream
-// slot resolution (slotByRuleId) still finds it. A fresh
-// `{ type: 'CHOICE', ... }` here drops both the id and the separator
-// (the source of the UNRESOLVED slotByRuleId misses AND the
-// space-join regression on type_arguments / future_import_statement).
+// The distributed choice keeps the inner choice's own attrs and identity:
+// its separator/multiplicity (so comma-separated lists keep their
+// separator) and its id and absorbed ids. A fresh `{ type: 'CHOICE', ... }`
+// drops the separator (the space-join regression on type_arguments /
+// future_import_statement). Each branch is the seq with one arm
+// (`{ ...seq, members }`), so each carries the seq's id, and
+// factorChoiceBranches folding them back makes that seq again. A seq
+// holding only the choice is transparent: the choice absorbs its ids.
 ```
 
 #### body
@@ -2604,6 +2606,15 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
  * Uses `findCommonPrefix` / `findCommonSuffix` (structural equality
  * via `rulesEqual`). Only applies at the top level of a `choice`;
  * recurses through wrappers for nested choices. Non-lossy.
+ *
+ * Each id stays with the node it names. The rebuilt inner choice keeps
+ * the source choice's identity; when only one body is left beside an
+ * empty one, the `optional` around it takes that identity and the choice's other
+ * non-position facts (`nonPositionFactsOf`). The factored
+ * seq takes its arm seqs' ids (`factoredSeqOf`) and the choice's
+ * positional attrs (fieldName, multiplicity, separator). Varying bodies
+ * keep only their own ids. The seq carries the facts its arms share; a choice whose arms would lose one (`armsCanFactor`) stays
+ * a choice.
  */
 ```
 
@@ -2620,7 +2631,7 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
 // factored result replaces this choice as the rule root, so the
 // choice's stamped attrs (id, separator, pushed-down lexical
 // facts like a flattened `token.immediate` wrapper's stamp)
-// must ride along — same carry as fanOutSeqChoices.
+// must ride along.
 ```
 
 #### body
@@ -3412,7 +3423,9 @@ The shell declares no file types (`NO_FILE_TYPES`) and no name: it stands in for
  * `nonterminal: false` (`flatten.ts::stampTerminality`: a literal, a layout
  * token, a reference to a literal) and an all-text SEQ member are stripped, and empty
  * seqs are dropped; a spliceable bare seq member is spliced into this
- * seq's own member list. A single surviving member absorbs the seq
+ * seq's own member list. A stripped reference that held a field stays on
+ * the result's `spelledFields`, the field by the kind that spells it
+ * (`withSpelledFields`). A single surviving member absorbs the seq
  * (`collapsedInto`: the seq's attrs, and its multiplicity composed with the
  * survivor's, so a survivor `optional` inside an `array` seq combines to
  * `array`); more than one survivor keeps the SEQ shape.
@@ -3518,7 +3531,9 @@ the text a SEQ collapses to is spaced by the grammar's word shape, not `\w`.
  * survive the rebuild on their own. Then, over the whole map:
  * `factorChoiceArmsToFixpoint` (distributed choices and permutations become
  * one seq) and `stampTerminality` (references to a literal rule — it needs
- * every rule flattened to know which those are).
+ * every rule flattened to know which those are). Last, a seq that is a
+ * kind's root drops a label naming that kind as its own variant
+ * (`withoutSelfVariant`).
  */
 ```
 
@@ -3543,7 +3558,9 @@ the text a SEQ collapses to is spaced by the grammar's word shape, not `\w`.
  * then recomputes every seq's own stamp bottom-up (a seq is nonterminal
  * iff any member is). An optional or repeated reference keeps `true`: it
  * carries presence. `simplifySeqRule` strips every `false` member; the
- * template emitter renders a `false` reference as fixed text.
+ * template emitter renders a `false` reference as fixed text. A single
+ * choice of one bare literal and one arm with text and a slot is stamped
+ * `literalArmIsText` here, while that arm's text is still in the rule.
  */
 ```
 
@@ -3561,22 +3578,9 @@ parts with the space its parser needs.
 
 ### `packages/codegen/src/compiler/flatten.ts::factorChoiceArms`
 
-```text
-/**
- * A choice distributed over seq arms is one seq with a choice at the
- * position that varies: `choice(seq(l, op1, r), seq(l, op2, r), …)` →
- * `seq(l, choice(op1, op2, …), r)`. Applies when the seq arms have equal
- * length and differ (by `shapeKey`) at exactly one position; other arms
- * (a hoisted form referenced as a symbol, `_binary_expression_arm`) stay
- * beside the factored seq. The rebuilt choice directly wraps the varying
- * members, so `attributeBuilder.choice` makes it the slot — this is how a
- * fielded literal that differs between arms (`binary_expression.operator`)
- * is an enum slot without any field-based rule. The choice carries the
- * arms' unanimous fieldName / multiplicity (`sharedArmAttrs`).
- */
-```
+A choice distributed over seq arms is one seq with a choice at the position that varies: `choice(seq(l, op1, r), seq(l, op2, r), …)` becomes `seq(l, choice(op1, op2, …), r)`. It applies when the seq arms have equal length, differ (by `structuralKey`) at exactly one position, and can factor without losing a fact (`armsCanFactor`); other arms (a lifted arm referenced as a symbol, such as typescript's `binary_expression_in`) stay beside the factored seq. The rebuilt choice directly wraps the varying members, so `attributeBuilder.choice` makes it the slot: this is how a fielded literal that differs between arms (`binary_expression.operator`) is an enum slot without any field-based rule. The choice carries the arms' unanimous fieldName and multiplicity (`sharedArmAttrs`).
 
-The rebuilt choice has no rule id: ids are source back-pointers, and the choice stands for one position across every arm, which is no single source position. Each varying member keeps its own id, and those resolve to the slot.
+An id follows the node it identifies. When every arm is a seq, the rebuilt choice is the source choice narrowed to the varying position, so it keeps the choice's id, absorbed ids and other non-position facts, and the seq around it is `factoredSeqOf` the arms, taking the choice's positional attributes but not its id (`withoutIdentity`). When other arms stay beside it, the source choice keeps its id, and the factored seq and its choice are nodes no source rule names: the seq stands for the seq arms at their indices in the choice (`memberRuleId(choice, indices)`), absorbs their ids and carries the facts they share, and the choice inside it is that seq's member at the varying position.
 
 ### `packages/codegen/src/compiler/flatten.ts::permutationKey`
 
@@ -3593,7 +3597,9 @@ The rebuilt choice has no rule id: ids are source back-pointers, and the choice 
  * seq(B, optional(A)))`, is one seq of presence flags: `seq(optional(A),
  * optional(B))` in the first arm's order (a member required in every arm
  * stays required). Applies when every arm is a seq of the same members
- * (by `permutationKey`, each single or optional) in a different order.
+ * (by `permutationKey`, each single or optional) in a different order,
+ * and the arms can factor without losing a fact
+ * (`armsCanFactor`).
  * A folded seq whose members are all optional drops an `optional`
  * multiplicity of its own — it is already optional — so simplify splices
  * it into the parent and each keyword is its own optional slot
@@ -3605,7 +3611,10 @@ The rebuilt choice has no rule id: ids are source back-pointers, and the choice 
 
 ```text
 /** `factorChoiceArms` then `foldPermutationArms`, bottom-up over every
- *  rule, to a fixpoint — nested choices factor inside-out. */
+ *  rule, to a fixpoint — nested choices factor inside-out. A kind's root
+ *  goes through `factoredAtRoot`, so a factored root holds `hidden` and
+ *  `annotations`, and its inner choice or optional holds `inlinedFrom`
+ *  (the root itself when neither remains). */
 ```
 
 ### `packages/codegen/src/compiler/assemble.ts::AssembleCtx`
@@ -4018,6 +4027,8 @@ is renamed in place and is not listed). It is the parser's own fact, stamped
 separately from `hidden`; a consumer that needs a hidden nonterminal shown
 under an alias reads both. `collectGeneratedKindEntries` carries it onto
 `GeneratedKindEntry.aliasedNonTerminal`.
+
+`copy` is set on a kind the grammar declares as a copy in `splitFrom`, and on tree-sitter's repeat helper of such a copy (`dsl/symbol-table.ts::stampCopies`, applied by link). It is the grammar's fact, not the parser's: parser.c gives a copy a symbol of its own like any rule. `collectGeneratedKindEntries` carries it onto `GeneratedKindEntry.copy`.
 
 #### lexicalRank
 
@@ -4469,10 +4480,12 @@ they hold — normalize's inline gate, `resolveGroupOrMultiInlineTarget`,
 
 ```text
 /**
-	 * Rule-id → AssembledNonterminal back-pointer. Populated at assembly when
-	 * each slot's source-rule positions are registered. Lets consumers walking a
-	 * rule tree look up the slot's propertyName / storageName / paramName directly.
-	 * See feedback_ruleid_backpointer.
+	 * Owner kind → rule id → AssembledNonterminal back-pointer. Populated at
+	 * assembly from each slot's `sourceRuleIds`. Lets consumers walking a kind's
+	 * rule tree look up the slot's propertyName / storageName / paramName
+	 * directly. Scoped to the owner because kinds that share a hidden rule's body
+	 * hold the same rule ids in slots of their own; within one kind an id belongs
+	 * to one slot.
 	 */
 ```
 
@@ -4843,10 +4856,13 @@ The parser catalog rows (`kindEntries`) a link pass reads before `LinkCtx` exist
 
 ```text
 /**
- * `construct`, then identity: `id: node.id ?? built.id` — the node being
- * replaced owns the identity of what replaces it (`slotByRuleId` resolves a
- * wrapper's id, not its innermost leaf's). Applied here, once, because no
- * DSL constructor takes an id.
+ * `construct`, then the node's facts and identity. Every wrapper's `hidden`,
+ * `inlinedFrom` and annotations move onto the rule it lands on
+ * (`withKindFacts`), so a stamp written at a wrapper's position survives
+ * into the normalized rule. Identity is `id: node.id ?? built.id`: the node
+ * being replaced owns the identity of what replaces it (`slotByRuleId`
+ * resolves a wrapper's id, not its innermost leaf's). Both are applied here,
+ * once, because no DSL constructor takes them.
  */
 ```
 
@@ -4923,9 +4939,9 @@ The parser catalog rows (`kindEntries`) a link pass reads before `LinkCtx` exist
 // node (literal, kindId, hidden, …) are kept by spreading the node first.
 ```
 
-#### field annotations
+#### alias metadata
 
-A `FIELD` wrapper's annotations move onto the rule the field name lands on (`withKindFacts`), so a stamp written at a field position (`flatten()`, `group()`) survives into the normalized and simplified rule instead of being dropped with the wrapper.
+An `ALIAS` keeps only `reservedWordsets` of its metadata. Its `aliasSource` is read by enrich, the patch stage and wire, all before this pass, so nothing reads it afterwards.
 
 #### token interior
 
@@ -5988,7 +6004,10 @@ It applies only the lifts `validateGroupsConfig` keeps and returns the issues of
  *  the alias's `aliasedToId`. The literal also carries `resolvedKindId`:
  *  the id of `symbol`'s own kind entry, since the parser issues that
  *  symbol at the site whatever text it renders as; `layoutTokenIds`
- *  reads it, because the reader keys layout tokens on grammar ids. */
+ *  reads it, because the reader keys layout tokens on grammar ids. It
+ *  lowers through `literalReplacing`, so the literal keeps the stamped
+ *  rule's id and absorbs the ids of the rules in `replaced` (the symbol,
+ *  or the field and its content around one). */
 ```
 
 ### `packages/codegen/src/compiler/link.ts::rewriteRuleForStamp`
@@ -6655,6 +6674,10 @@ A literal ref whose storage name is its literal text (`name === literal`, a dist
 // in docs/compiler-phase-glossary.md.
 ```
 
+```text
+A stamped terminal (`isStampedTerminal`) and a literal repeated as a whole (`isCountedLiteral`) bear a slot, like a field or a rule reference.
+```
+
 ### `packages/codegen/src/compiler/assemble.ts::isStampedTerminal`
 
 ```text
@@ -6946,11 +6969,7 @@ The live arm of an optional or of a choice with a blank and one other member. A 
 
 ### `packages/codegen/src/compiler/token-interior.ts::namedGroupParts`
 
-```text
-Splits a pattern into literal runs and named groups. Escapes of punctuation and the control escapes
-`\n \r \t \f \v \0` are literal text; any class escape, class, quantifier, alternation or unnamed group
-at the top level means the pattern is not a template around slots.
-```
+A pattern that draws a named group, split into literal runs and named groups by `util/pattern-pieces.ts::patternParts`; nothing for a pattern with no named group.
 
 When the pattern draws a named group but is not such a template, it records a blocking
 `token-interior-unstructurable` (`recordNotPure`) and returns nothing, so the pattern stays whole.
@@ -7075,7 +7094,7 @@ The name of every rule whose body some rule carries spliced in place of a refere
 
 ### `packages/codegen/src/compiler/link.ts::spliceTextLeaves`
 
-A rule whose body becomes all text (`isAllTextShape`) once each spliceable reference is replaced by its body gets that body back on sittir's side, so the kind keeps its text-leaf surface: one `$text`, no slot for the spliced token. A reference is spliceable when it names a rule with a body that is a text token (`RawGrammar.textTokens`) or a hidden terminal (the catalog's `isTerminal` and `isHidden`, the pair transform's `isHiddenTerminal` asks). For a text token the parser still reports the token as a named child, and the wrap's `_spelledLeaf` spells the leaf from the children that tile it. A hidden terminal has no node, so the kind's text is its own span (rust `block_comment_regular`). A text token referenced only from such a rule is then unreachable and pruned from the model. Every other reference stays a node-ref to the visible text kind. It runs on the raw grammar before visibility stamping.
+A rule whose body becomes all text (`isAllTextShape`) once each spliceable reference is replaced by its body gets that body back on sittir's side, so the kind keeps its text-leaf surface: one `$text`, no slot for the spliced token. Each spliced copy absorbs its reference's rule id, so a join seam armed at that position is still held. A reference is spliceable when it names a rule with a body that is a text token (`RawGrammar.textTokens`) or a hidden terminal (the catalog's `isTerminal` and `isHidden`, the pair transform's `isHiddenTerminal` asks). For a text token the parser still reports the token as a named child, and the wrap's `_spelledLeaf` spells the leaf from the children that tile it. A hidden terminal has no node, so the kind's text is its own span (rust `block_comment_regular`). A text token referenced only from such a rule is then unreachable and pruned from the model. Every other reference stays a node-ref to the visible text kind. It runs on the raw grammar before visibility stamping.
 
 ### `packages/codegen/src/compiler/link.ts::stampParserVisibility`
 
@@ -7124,11 +7143,7 @@ A field over a sequence names that sequence's one named child: tree-sitter puts 
 
 ### `packages/codegen/src/compiler/collect-slots.ts::stampArms`
 
-Stamps the slots of a structural choice with the arm that holds each, before the arms merge and a slot that only some arms hold is relaxed to optional. It stamps only when some slot is missing from some arm and the choice has a rule id; a choice whose arms all hold the same slots keeps its slots as they are. The caller does not stamp a choice that repeats (array or nonEmptyArray multiplicity, own or inherited): separate iterations may take different arms, so a config holding both arms' slots is valid. A slot already stamped by an inner choice records a blocking `unclassifiable-shape` diagnostic (`nested-arms`) rather than lose the inner stamp. Requiredness is the slot's own inside the arm, so an optional choice, which pushes optional onto every arm, stamps every slot as not required.
-
-### `packages/codegen/src/compiler/collect-slots.ts::mergeArmsHeld`
-
-Joins the arm stamps of two same-named slots that `mergeChoiceArms` merges into one: the merged slot holds every arm either held, an arm held by both keeping the first's requiredness. A slot with no stamp takes the other's.
+Stamps the slots of a structural choice with the arm that holds each and the choice's arm count, before the arms merge and a slot that only some arms hold is relaxed to optional. It stamps only when the arms differ (`common/src/arms.ts::armsDiffer`) in the slots they hold or the slots they require, and the choice has a rule id; a choice whose arms all hold and require the same slots keeps its slots as they are. The caller does not stamp a choice that repeats (array or nonEmptyArray multiplicity, own or inherited): separate iterations may take different arms, so a config holding both arms' slots is valid. A slot already stamped by an inner choice records a blocking `unclassifiable-shape` diagnostic (`nested-arms`) rather than lose the inner stamp. Requiredness is the slot's own inside the arm, so an optional choice, which pushes optional onto every arm, stamps every slot as not required. Only the arm that holds a slot as a slot holds it: an arm that writes the slot's token as fixed text reads that token as a fixed token, not into the slot (`emitters/node-projection.ts::nodeArgs` gives such a token's node the `decided_kind` stamp).
 
 ### `packages/codegen/src/compiler/assemble.ts::perInstanceSeparator`
 
@@ -7144,13 +7159,37 @@ list then stamps only the token arms (`AssembledList.separatorTokenArms`).
 How a `separator-pattern` record names a non-token arm: a pattern as
 `/source/`, any other rule by its type.
 
+### `packages/codegen/src/compiler/assemble.ts::isCountedLiteral`
+
+```text
+A literal repeated as a whole: a STRING whose `multiplicity` is `array` or `nonEmptyArray`, the form a `repeat` or `repeat1` of one fixed token takes after flattening. Outside a TOKEN it is slot content, not text: `hasSlotBearingContent` counts it as slot-bearing and `isAllTextShape` does not count it as text, so a kind whose content is such a repeat (python's `import_prefix`, C#'s `type_argument_list_unbound`) is a branch whose slot stores the repeat as a count (`keywordPresenceKind`) instead of a text leaf. A repeat the lexer reads inside a token stays text: below a TOKEN, and on a rule normalize stamps lexed when it unwraps one (`isLexedRule`), as `token(repeat1('.'))` becomes a repeated STRING stamped `tokenized`.
+```
+
+### `packages/codegen/src/compiler/assemble.ts::TextShapeCtx`
+
+```text
+The context of `isAllTextShape`'s walk: `lexed` holds below a TOKEN and below any rule normalize stamps lexed (`isLexedRule`), where the lexer reads a repeated literal as one token's text (`isCountedLiteral` is text there), and is false above one, where a repeated literal is slot content.
+```
+
 ### `packages/codegen/src/compiler/flatten.ts::factorSharedLiterals`
 
-The choice counterpart of `factorChoiceArms` for arms of different lengths: when every arm is a seq and every arm opens (or closes) with the same render-only literal, the shared literals are hoisted out and the arms' remainders become one choice between them. `{ n }` and `{ , m }` read as `{`, a choice of `n` and `, m`, then `}`. Only literals stamped `nonterminal: false` are shared, and never the last member of an arm. A literal an arm keeps after the shared edges is dropped from that arm's remainder when the remainder has a slot, because a literal that belongs to one arm cannot be gated on the slot the arms share; the dropped-token census names it.
+The choice counterpart of `factorChoiceArms` for arms of different lengths: when every arm is a seq, the arms can factor (`armsCanFactor`), and every arm opens (or closes) with the same render-only literal, the shared literals are hoisted out and the arms' remainders become one choice between them. `{ n }` and `{ , m }` read as `{`, a choice of `n` and `, m`, then `}`. Only literals stamped `nonterminal: false` are shared, and never the last member of an arm. Each arm's remainder keeps every member, its own literals included: a remainder of one member is that member, and a longer one is a seq of those members alone, because the seq around the choice carries the arm's ids and facts. The choice of remainders is the source choice, so it keeps its id, absorbed ids and other non-position facts (`factoredChoiceOf`), and the seq around it is `factoredSeqOf` the arms, taking the choice's positional attributes but not its id. A literal that only one arm holds is written by that arm's branch of the lowered choice, which emit tells apart from the others by a slot's presence or by the kind at a shared slot.
 
 ### `packages/codegen/src/compiler/flatten.ts::rebuiltLeaf`
 
 Rebuilds a leaf from its input and its built form: the built form's fields win, and the input's nonterminal survives when it had one. Flatten uses it when a leaf is reconstructed.
+
+### `packages/codegen/src/compiler/flatten.ts::factoredChoiceOf`
+
+The choice a flatten factoring builds from its arms' varying parts: the variants, with their unanimous fieldName and multiplicity (`sharedArmAttrs`), and what it takes from its source (`nonPositionFactsOf`). When it stands for the whole source choice, that is the choice's id, absorbed ids and other non-position facts such as `inlinedFrom` and `annotations`. When a factoring made it from some of the source choice's arms, it is only a `memberRuleId`, and it is nothing when the source choice has no id.
+
+### `packages/codegen/src/compiler/flatten.ts::withoutIdentity`
+
+A rule's attributes without its id and absorbed ids. A factored seq takes these from the choice it replaces, so the choice's identity stays with the choice factored inside the seq.
+
+### `packages/codegen/src/compiler/flatten.ts::hasLiteralBesideTextArm`
+
+Whether an unfielded choice has exactly two arms, one a bare literal and the other a seq holding both fixed text and a slot: `choice(seq('return', $.expression), 'break')`. The slot being present or absent tells those two forms apart, so the literal is fixed text and not a value of the slot. Two literals, a third arm, a field on the choice or a repeated or optional choice leave the slot's presence unable to name the form, so the choice is not stamped and stays subject to the `slot-choice-text-lost` refusal.
 
 ### `packages/codegen/src/compiler/generated-metadata.ts::foldedSymbols`
 
@@ -7240,15 +7279,19 @@ Neither supertype case applies to a kind the parser shows as a concrete node (`i
 
 ### `packages/codegen/src/compiler/link.ts::collectSubtypeRefs`
 
-Collects the subtypes of a choice, as symbol refs. A bare symbol is its own subtype. A named alias over a symbol becomes a ref to that symbol's storage kind, with the alias's value as `aliasedTo` when it differs from the storage name, so the parse name the parser emits at that position is kept on the subtype. A named alias over a string becomes a symbol whose name is the matching kind (or the literal text), carrying `literal` and `aliasedTo`. An unnamed alias is skipped. A string member becomes a symbol unless `ctx.isWordShaped` says it is a word, in which case it is not a subtype. Choice, sequence, token, optional and repeat wrappers are walked through. Other rules yield nothing.
+Collects the subtypes of a choice, as symbol refs. A bare symbol is its own subtype. A named alias over a symbol becomes a ref to that symbol's storage kind, with the alias's value as `aliasedTo` when it differs from the storage name, so the parse name the parser emits at that position is kept on the subtype. A named alias over a string becomes a symbol whose name is the matching kind (or the literal text), carrying `literal` and `aliasedTo`. An unnamed alias is skipped. A string member becomes a symbol named by the matching kind (or the literal text), carrying `literal` and the string's annotations, so a fixed word keeps its variant label as any other member does. Choice, sequence, token, optional and repeat wrappers are walked through. Other rules yield nothing.
 
 ### `packages/codegen/src/compiler/link.ts::resolveRule`
 
-Resolves a rule's references at link, recursively. SEQ, CHOICE, OPTIONAL, REPEAT, FIELD and TOKEN resolve their members or content. REPEAT1 goes through `resolveRepeat1PreservingNonEmpty`. A named ALIAS whose value is not a parser-hidden kind keeps its ALIAS wrapper when its content is a string or wraps an aliased symbol, or when the value has no rule of its own; otherwise it becomes a SYMBOL reference to the value. An unnamed alias whose value is a non-empty, not-hidden string that `ctx.isWordShaped` does not accept becomes that STRING, wrapped in a TOKEN with `immediate` when `aliasesImmediateToken` says so; other unnamed aliases resolve their content. A SYMBOL with `inline` set resolves through `resolveSymbolRoleOrPass`. STRING, PATTERN, SUPERTYPE, INDENT, DEDENT and NEWLINE pass through unchanged.
+Resolves a rule's references at link, recursively. SEQ, CHOICE, OPTIONAL, REPEAT, FIELD and TOKEN resolve their members or content. REPEAT1 goes through `resolveRepeat1PreservingNonEmpty`. A named ALIAS whose value is not a parser-hidden kind keeps its ALIAS wrapper when its content is a string or wraps an aliased symbol, or when the value has no rule of its own; otherwise it becomes a SYMBOL reference to the value. An unnamed alias whose value is a non-empty, not-hidden string that `ctx.isWordShaped` does not accept becomes that STRING through `literalReplacing`, wrapped in a TOKEN with `immediate` when `aliasesImmediateToken` says so, keeping the alias id and absorbing its content's; other unnamed aliases resolve their content. A SYMBOL with `inline` set resolves through `resolveSymbolRoleOrPass`. STRING, PATTERN, SUPERTYPE, INDENT, DEDENT and NEWLINE pass through unchanged.
 
 ### `packages/codegen/src/compiler/link.ts::stampStaticRenderAs`
 
 Stamps the grammar's render-as literals and blanks into the rule map. It takes the `RenderAsStamps` table, which `LinkCtx` derives once from the render-as bodies (`literals` and `blanks`), and the kind entries. A symbol is a literal stamp when its name is a literal key, or when its string body matches a literal and its name ends with that key; this covers the names an evaluate-time rename gives a field's hidden rule. Each rule is rewritten through `rewriteRuleForStamp`: a stamped SYMBOL, or a FIELD around one, becomes the literal; a blank stamp becomes an empty CHOICE, and a choice member that is blank collapses to an OPTIONAL. Blank rules are dropped from the map. When the table has no literals and no blanks, the input is returned unchanged.
+
+### `packages/codegen/src/compiler/link.ts::literalReplacing`
+
+The literal that takes the place of the rules in `replaced`: wrapped in an immediate `TOKEN` when `immediate`, carrying `id` on the outermost rule, and absorbing the own ids of every replaced rule (`absorbIds`). A fact keyed by any of those ids, such as a join seam's tight record or join arm, then still finds the position after the lowering. `literalRuleForStamp` (a renderAs stamp) and `resolveRule` (an anonymous alias of a token) both lower through it, so the two lowerings cannot keep different ids.
 
 ### `packages/codegen/src/compiler/link.ts::isAliasRow`
 
@@ -7261,6 +7304,10 @@ The id of a rule after it is reowned by another kind.
 ### `packages/codegen/src/compiler/rule-catalog.ts::RuleCatalogBuildResult`
 
 The result of building the rule catalog.
+
+### `packages/codegen/src/compiler/rule-catalog.ts::memberRuleId`
+
+The id of a node that stands for several members of the rule `hostId` names: the host's path followed by one `members` segment holding each index (`members.0.3`); under a kind's root the segment is the whole path, as `createRuleId` writes a root's members. A flatten factoring that builds one seq from some arms of a choice names the seq this way, and the choice inside it as that seq's member at the varying position. The node sits under its host (`isRuleIdUnder`) and under none of the members it stands for, since the segment is no prefix of any one of theirs.
 
 ### `packages/codegen/src/compiler/types.ts::GeneratedMetadata`
 
@@ -7310,6 +7357,10 @@ The fixed literals a simplified grammar's names take.
 
 The spelling groups the raw grammar declares, by kind and field.
 
+### `packages/codegen/src/compiler/types.ts::NodeMap::choicePartitions`
+
+Owner kind → choice rule id → the choice's `ChoicePartition`, stamped at assemble for each slotless choice whose arms share a slot. Emit reads it and does not decide how such a choice lowers.
+
 ### `packages/codegen/src/compiler/types.ts::EmptyChoice`
 
 One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) and its path from that rule's root, as `members.<index>` and `content` steps joined by `/`, the root being the empty path. `canonicalGrammar` stamps them as `RawGrammar.emptyChoices` before its fold, which writes a blank as the empty choice; `emptyChoiceRecords` refuses each.
@@ -7318,9 +7369,13 @@ One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) an
 
 One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
 
+### `packages/codegen/src/compiler/types.ts::NodeMap::copyFolds`
+
+The decision for each copy shown under its source's name (`model/copy-folds.ts::CopyFold`), keyed by the copy's kind, stamped once by `stampCopyFolds` after slot refs are hydrated and before the `ir` surface is stamped.
+
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
-The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`) and its reserved wordsets stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported), the copies shown under their source's name fold where they narrow it (`model/copy-folds.ts::stampCopyFolds`), and its reserved wordsets are stamped (`stampReservedWordsets`) on the folded map. `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
 
 ### `packages/codegen/src/compiler/model/variant-children.ts::VariantChild`
 

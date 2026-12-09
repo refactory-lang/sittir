@@ -1,0 +1,31 @@
+{
+ "expect": "refuse",
+ "totals": {
+  "keywords": 77,
+  "entries": 168,
+  "sites": 1889,
+  "swaps": 145453,
+  "oracleValid": 123486,
+  "oracleAsIdentifier": 115331
+ },
+ "candidates": {
+  "parser": {
+   "corpusErrors": [
+    "literals.txt :: Literals",
+    "statements.txt :: Switch statements"
+   ],
+   "sameShapeEntries": 39,
+   "swapsRefused": 107925,
+   "swapsReadAsIdentifier": 0,
+   "swapsReadAsKeyword": 7858,
+   "refusedWitnesses": [
+    "attribute.name abstract: [assembly: abstract]",
+    "attribute.name as: [assembly: as]",
+    "attribute.name base: [assembly: base]",
+    "attribute.name bool: [assembly: bool]",
+    "attribute.name break: [assembly: break]"
+   ],
+   "sites": {}
+  }
+ }
+}

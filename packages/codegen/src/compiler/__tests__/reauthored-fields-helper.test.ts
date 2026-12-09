@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { fieldContentsOf, judgeFields } from '../../__tests__/helpers/reauthored-fields.ts';
+import { contentKeysOf, fieldContentsOf, judgeFields, recordedRenames, type FieldEditSite } from '../../__tests__/helpers/reauthored-fields.ts';
+import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name });
 const field = (name: string, content: object, id = name) => ({ type: 'FIELD', name, content, id });
@@ -18,6 +19,22 @@ describe('the reauthored-field guard', () => {
 		expect(verdict).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'] });
 	});
 
+	describe('a field whose content stays bare as a named copy', () => {
+		const upstream = field('declaration', sym('declaration'));
+		const judgeCopy = (kept: unknown, splitFrom: Readonly<Record<string, string>>) => {
+			const baseOf = copyBaseOf(splitFrom);
+			return judgeFields(fieldContentsOf(upstream), fieldContentsOf(kept, new Map(), baseOf), contentKeysOf(kept, new Set(), baseOf));
+		};
+
+		it('is accounted for when the copy is made from the upstream content', () => {
+			expect(judgeCopy(sym('_declaration_without_using'), { _declaration_without_using: 'declaration' })).toEqual({ renamed: [], dropped: [], unfielded: ['declaration'] });
+		});
+
+		it('is dropped when the copy is made from other content', () => {
+			expect(judgeCopy(sym('_statement_without_declaration'), { _statement_without_declaration: 'statement' }).dropped).toEqual(['declaration']);
+		});
+	});
+
 	it('reports a field that is gone with nothing over its content', () => {
 		expect(judge(field('argument', sym('expression')), sym('expression')).dropped).toEqual(['argument']);
 	});
@@ -30,5 +47,43 @@ describe('the reauthored-field guard', () => {
 	it('does not read a field the upstream rule already had as the replacement', () => {
 		const upstream = { type: 'SEQ', members: [field('a', sym('x')), field('b', sym('x'))] };
 		expect(judge(upstream, field('b', sym('x'))).dropped).toEqual(['a']);
+	});
+
+	describe('a field an edit renames at its position', () => {
+		const upstream = { type: 'SEQ', members: [sym('mutable_specifier'), field('pattern', { type: 'CHOICE', members: [sym('_pattern'), sym('self')] })] };
+		const judgeRenamed = (kept: unknown, sites: readonly FieldEditSite[]) =>
+			judgeFields(fieldContentsOf(upstream), fieldContentsOf(kept), new Set(), recordedRenames(upstream, sites));
+
+		it('is a rename when a cause narrows its content', () => {
+			const kept = { type: 'SEQ', members: [sym('mutable_specifier'), field('name', sym('_pattern_no_top_alt'))] };
+			expect(judgeRenamed(kept, [{ path: '1', form: 'field', name: 'name' }])).toEqual({ renamed: ['pattern -> name'], dropped: [], unfielded: [] });
+		});
+
+		it('is dropped when the reauthored rule holds no field of the new name', () => {
+			const kept = { type: 'SEQ', members: [sym('mutable_specifier'), sym('_pattern_no_top_alt')] };
+			expect(judgeRenamed(kept, [{ path: '1', form: 'field', name: 'name' }]).dropped).toEqual(['pattern']);
+		});
+
+		it('counts only a rename recorded at the field’s own position', () => {
+			const kept = { type: 'SEQ', members: [field('name', sym('mutable_specifier')), sym('_pattern_no_top_alt')] };
+			expect(judgeRenamed(kept, [{ path: '0', form: 'field', name: 'name' }]).dropped).toEqual(['pattern']);
+		});
+	});
+
+	describe('a field the reauthored rule declares moved', () => {
+		const upstream = { type: 'SEQ', members: [field('left', sym('expression')), field('pattern', sym('record_pattern'))] };
+		const judgeMoved = (kept: unknown) => {
+			const moves = recordedRenames(upstream, [{ path: '1', form: 'field', name: 'right' }]);
+			return judgeFields(fieldContentsOf(upstream), fieldContentsOf(kept), new Set(), moves, new Set(moves.keys()));
+		};
+
+		it('is a rename when the destination holds its content', () => {
+			const right = field('right', { type: 'CHOICE', members: [sym('_type'), sym('record_pattern')] });
+			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), right] })).toEqual({ renamed: ['pattern -> right'], dropped: [], unfielded: [] });
+		});
+
+		it('is dropped when the destination holds other content', () => {
+			expect(judgeMoved({ type: 'SEQ', members: [field('left', sym('expression')), field('right', sym('_type'))] }).dropped).toEqual(['pattern']);
+		});
 	});
 });

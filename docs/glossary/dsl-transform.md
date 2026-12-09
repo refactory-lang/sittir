@@ -496,7 +496,7 @@ Applies a path-keyed patch set. A `narrow` entry is queued, with its path, for t
 
 ### `packages/codegen/src/dsl/transform/transform.ts::applyVariantPatches`
 
-Apply a patch set's `variant()` entries: try the whole-arm hoist
+Apply a patch set's `variant()` entries. Arms of one choice that the entries give the same name are first made one arm, a choice of those arms in their order, at the first one's place (`gatheredVariantArms`): a name is one kind, so java's `update_expression` names its `x++` and `x--` arms `postfix` and gets one `update_expression_postfix` whose operator is an enum slot, rather than a second mint overwriting the first. The other entries on that choice, and any key inside an arm that moved, are re-addressed to the arms' new places; the merged entry is the default when any of its arms was. Then try the whole-arm hoist
 (`tryHoistSiblingVariants`) first, resolve every entry it did not consume per
 arm, give an unnamed arm's inner variants that arm's sequence
 (`hoistWithinArms`), then register the parent for flattening when it ended as a pure choice of
@@ -508,7 +508,7 @@ applies them together; each remaining entry runs as its own site, through `appli
 parent is registered, the sibling defaults of every `default: true` entry are cleared, in the set's
 order, except for an entry whose path matched nothing.
 
-Before anything applies, `admittedVariantEntries` refuses an entry with a blank name and no `default: true`, and an entry whose minted name an earlier key already took (`edit-entry-invalid`). The `EVERY_ARM_KEY` entry applies last, after the keyed ones: `collapseUnnamedArms` gathers the arms no other key names into one nested choice at the first such arm's place, and the entry resolves there as an ordinary variant, so the arms become one rule that keeps each arm's own precedence. The parent registers for flattening after it, so a choice whose arms all end as variants is a supertype. The rule must be a choice with no precedence wrapper of its own, and some arm must be unnamed, or the entry is refused.
+Before anything applies, `admittedVariantEntries` refuses an entry with a blank name and no `default: true`, and an entry whose minted name an earlier key already took, unless the name is not blank and the keys are different arms of one choice (`edit-entry-invalid`). `everyArmEntries` then expands the `EVERY_ARM_KEY` entry into one entry for each arm no other key names, so those arms take the same gathering as arms named alike: they become one rule at the first such arm's place, and each keeps its own precedence. The parent registers for flattening after it, so a choice whose arms all end as variants is a supertype. The rule must be a choice with no precedence wrapper of its own, and some arm must be unnamed, or the entry is refused.
 
 #### body
 
@@ -775,7 +775,7 @@ the lift once the lift is pruned. An authored body of that name is left as autho
  * prec wrappers, carrying NO anonymous token of its own. Tree-sitter
  * inlines such a hidden rule away and bubbles the inner field up to the
  * parent kind, so an `alias($._hidden, $.visible)` over it promises a CST
- * node that never appears (e.g. `match_arm_block_ending`). Emitting the
+ * node that never appears. Emitting the
  * alias is a lie; leave the branch as its bare content instead.
  */
 ```
@@ -1323,7 +1323,10 @@ A replacing function (`ReplacingFn`) is called with the callback's `$` (`replaci
 // symbol is an enrich-minted lift (the deposit is how the lift takes the
 // variant's name); a grammar-authored single symbol under an alias is
 // re-faced in place instead, and the old→new name pair is registered via
-// wireRenameLift, so every reference to the old rule follows the rename. Bare single-symbol arms never mint (see registerAliasedVariant).
+// wireRenameLift, so every reference to the old rule follows the rename. A bare hidden symbol arm mints as an alias of one
+// does (`hiddenSymbolOf`), unless minting would add a node level
+// (`mintAddsNodeLevel` over `wireRuleBody`). Other bare single-symbol
+// arms never mint (see registerAliasedVariant).
 ```
 
 #### body
@@ -1385,7 +1388,11 @@ A replacing function (`ReplacingFn`) is called with the callback's `$` (`replaci
 // tree-sitter inlines it and bubbles the inner field up to the
 // parent. Skip the alias + polymorph registration and leave the
 // branch as its bare content, so we never promise a
-// `<parent>_<name>` kind that no parse tree contains. De-field it
+// `<parent>_<name>` kind that no parse tree contains. The layer is told
+// (`variant-names-no-kind`, with the reason): a warning when the arm's
+// rule is a supertype a kind would add a node level over, since the
+// author wrote a variant expecting a kind; info when the arm is one named
+// node with no token of its own, where the variant is a label only. De-field it
 // (strip a leading `field(name, X)`): the field can't survive on
 // the CST anyway, and stripping it lets the bare nonterminal unify
 // with its materializable sibling into ONE unnamed body slot
@@ -1712,7 +1719,7 @@ Removes `annotations.default` from a member, looking through an `ALIAS` to the a
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::distributeTokenForms`
 
-The rule algebra behind the token-form hoist. For a rule whose prec-peeled core is a `TOKEN` or `IMMEDIATE_TOKEN`, finds the outermost form alternation on any path from the token root (`findOutermostForms`) and distributes the whole token body over the arms: each arm becomes its own token of the same wrapper kind with the surrounding structure kept, and the result is a `CHOICE` of those tokens under the original prec stack. An arm that is itself an alternation is not descended into here; it stays one lexeme until the enrich hoist recurses into the minted arm. Two hazards are diagnostics: an arm that matches the empty string (a pattern is tested as an anchored regex against the empty string), and two arms with identical bodies. A presence choice is recognised in both spellings the two pipelines produce: a `CHOICE` with a blank arm (tree-sitter's) and an `OPTIONAL` node (sittir's evaluate), so both mint the same arms. Any other rule shape is returned as is.
+The rule algebra behind the token-form hoist. For a rule whose prec-peeled core is a `TOKEN` or `IMMEDIATE_TOKEN`, finds the outermost form alternation on any path from the token root (`findOutermostForms`) and distributes the whole token body over the arms: each arm becomes its own token of the same wrapper kind with the surrounding structure kept, and the result is a `CHOICE` of those tokens under the original prec stack. An arm that is itself an alternation is not descended into here; it stays one lexeme until the enrich hoist recurses into the minted arm. Two hazards are diagnostics: an arm that matches the empty string (a pattern is tested as an anchored regex against the empty string), and two arms with identical bodies. No token is minted for an arm the lexer never produces: a fixed-text arm (one string, or a seq of strings) whose whole text another arm also matches, where tree-sitter's lexer prefers that other arm on an equal-length match. It prefers the higher lexical precedence, then a token that is a single string, then the rule that comes first, and the arms are minted in arm order. An arm with a precedence below its root, or with a pattern that does not compile as a JavaScript RegExp, is left out of the comparison, which can only keep an arm. When fewer than two arms are left, the rule is returned whole. The drop is a second copy of a rule tree-sitter owns, its lexer's preference, applied before tree-sitter has run: enrich runs before any lexer exists, so there is nothing to ask, and the copy only ever keeps an arm when it is unsure. If it ever drops an arm wrongly, no validation row shows it: the dropped text still parses, as the sibling, so a read, render and re-parse of it agree, and the dropped kind no longer exists to be built. It shows only in what a read of that text gives, its kind and its portable path and value, which a test that reads the text pins, as Go's numeric literal test does for `0` and `0i`. A presence choice is recognised in both spellings the two pipelines produce: a `CHOICE` with a blank arm (tree-sitter's) and an `OPTIONAL` node (sittir's evaluate), so both mint the same arms. Any other rule shape is returned as is.
 
 `fielded` holds the field sites as edit paths from the rule root, as `applyPath` reads an edit key: a prec wrapper consumes no segment and the token wrapper consumes one (`underWrapper`), so the sites handed to `outermostChoices` are relative to the token body. The walk carries two paths: the index path through every node, where a site's arms replace or drop the choice, and the edit path, which skips each prec wrapper, where it compares against the field sites. When it splits a site, the choice of tokens it returns carries the empty choices the split erases (`outermostChoices`) as its `emptyChoices` annotation, since that choice is built in the token's place.
 
@@ -1751,6 +1758,30 @@ The index of an optional's content in its holder's index path: the content's pos
 ### `packages/codegen/src/dsl/transform/token-forms.ts::splitsIntoForms`
 
 Whether the token-form hoist would split a rule with no authored sites: its prec-peeled core is a token wrapper whose body holds a form alternation (`outermostChoices` finds a `forms` site). Unlike `distributeTokenForms` it builds no arms and raises no diagnostic. Enrich's `selects` for `mintInlineTextTokens` applies it to each site as `factorSharedOptional` leaves it and returns that body when it splits, so the inline tokens the hoist would split are named before any pass runs, and two spellings of one token are one minted body.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::Lexeme`
+
+What the lexer's choice between two arms of one token reads from an arm: its lexical precedence, whether the arm is a single string, its fixed text when it has one, and an anchored matcher for everything it matches (absent when its pattern does not compile as a JavaScript RegExp).
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::fixedTextOf`
+
+The one text a token arm matches when it is a string or a seq of strings, joined in order; any other shape has no fixed text.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::lexemeOf`
+
+Reads an arm's `Lexeme`. Its lexical precedence is the number of a single prec wrapper at its root, or 0 with none. An arm the comparison cannot settle has none: several wrappers at its root, one whose value is not a number, or any prec below its root.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::producedArms`
+
+The arms of one token the lexer can produce, in order. It drops a fixed-text arm when another arm matches that whole text and the lexer prefers the other arm (`lexerPrefers`); since that arm also matches every input the dropped arm matches, at the same length, the lexer never produces the dropped one. Only an arm with a fixed text can be dropped, and only an arm with a `Lexeme` takes part.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::lexerPrefers`
+
+Whether tree-sitter's lexer takes the first arm over the second when both match the same text: the higher lexical precedence wins; at equal precedence, a token that is a single string wins; then the arm minted first, since the minted arms take their rule order from the arm order.
+
+### `packages/codegen/src/dsl/transform/token-forms.ts::holdsPrec`
+
+Whether a prec wrapper sits anywhere in a rule, the rule itself included. `lexemeOf` asks it below an arm's root, where a precedence on part of the arm would make the arm's lexical precedence depend on the text matched.
 
 ### `packages/codegen/src/dsl/transform/token-forms.ts::erasedBy`
 

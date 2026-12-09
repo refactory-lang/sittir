@@ -118,6 +118,7 @@ export {
 	buildInterpolation,
 	buildNotEscapeSequence,
 	buildFormatSpecifier,
+	buildFormatSpecifierText,
 	buildTypeConversion,
 	buildIdentifier,
 	buildTrue,
@@ -137,7 +138,6 @@ export {
 	buildSubscripts,
 	buildDictionaryElements,
 	buildSliceGroup,
-	buildFormatSpecifierText,
 	buildTypeParams,
 	buildTypeParamsItems,
 	buildTuplePatternElements,
@@ -237,7 +237,7 @@ export const matchStatement$seated: Seat<
 export const classPattern$seated: Seat<
 	T.ClassPattern.BuildArgs,
 	ReturnType<typeof F.buildClassPattern>
-> = K.classPattern$fields(F.buildClassPattern, F.buildListPatternCasePatterns);
+> = K.classPattern$arguments(F.buildClassPattern, F.buildListPatternCasePatterns);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.BuildArgs,

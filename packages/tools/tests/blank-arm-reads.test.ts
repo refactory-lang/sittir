@@ -41,11 +41,11 @@ const CHOSE_NONE: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 		'ClassDeclaration.terminator': 'class C {} x',
 		'ClassStaticBlock.terminator': 'class C { static {} }',
 		'DoStatement.terminator': 'do {} while (a) x',
-		'ForHeaderLetConstKind.terminator': 'for (let x of y) {}',
-		'ForHeaderUsingKind.terminator': 'for (using x of y) {}',
-		'FormalParametersElementsSetAccessorSignature.trailing_comma': 'class C { set x(v) {} }',
+		'ForDeclarationLetConstKind.terminator': 'for (let x of y) {}',
+		'ForDeclarationUsingKind.terminator': 'for (using x of y) {}',
 		'FunctionDeclaration.terminator': 'function f() {} x',
 		'GeneratorFunctionDeclaration.terminator': 'function* g() {} x',
+		'SetterParameters.trailing_comma': 'class C { set x(v) {} }',
 		'StatementBlock.terminator': '{} x'
 	}
 };

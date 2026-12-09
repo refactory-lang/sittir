@@ -1,6 +1,6 @@
 import type { PortableMountCall } from '@sittir/types';
 import { existsSync, readFileSync } from 'node:fs';
-import { slotKindsOf } from '../emitters/node-model-read.ts';
+import { isWrittenListStorage, slotKindsOf } from '../emitters/node-model-read.ts';
 import { boundNameAt, boundNameOf } from '../dsl/bind.ts';
 import { groupLiftNames } from '../dsl/annotations.ts';
 import { GLOBAL_WORDSET } from '../compiler/model/reserved-wordsets.ts';
@@ -50,6 +50,7 @@ export interface NodeModelNode {
 	readonly unit?: true;
 	readonly layout?: true;
 	readonly seated?: true;
+	readonly anon?: true;
 	readonly defaultSubtype?: string;
 	readonly renamedFrom?: string;
 	readonly slots?: readonly NodeModelSlot[];
@@ -64,6 +65,7 @@ export interface NodeModelNode {
 	readonly textLeavesThrough?: readonly string[];
 	readonly interiorPart?: string;
 	readonly shownAs?: readonly string[];
+	readonly spelledFields?: Readonly<Record<string, string>>;
 	readonly trailingDelimiter?: ListDelimiter;
 	readonly singleElementNeedsTrailing?: true;
 	readonly separator?: string;
@@ -192,12 +194,13 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			unit: n.unit === true,
 			layout: n.layout === true,
 			seated: n.seated === true,
+			anon: n.anon === true,
 			defaultSubtype: n.defaultSubtype ?? null,
 			slots: (n.slots ?? []).map((s) => ({
 				name: s.name,
 				propertyName: s.accessor,
 				required: s.required ?? false,
-				multiple: s.multiple ?? false,
+				multiple: isWrittenListStorage(s),
 				storage: s.storage ?? 'verbatim',
 				kinds: slotKindsOf(s),
 				terminals: (s.values ?? []).flatMap((v) => (v.kind === 'terminal' && v.value !== undefined ? [v.value] : [])),
@@ -221,6 +224,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			shownAs: n.shownAs ?? [],
 			spells: spells(n.kind),
+			...(n.spelledFields === undefined ? {} : { spelledFields: n.spelledFields }),
 			...(n.modelType === 'list' && n.trailingDelimiter !== undefined
 				? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}) } }
 				: {})

@@ -50,17 +50,7 @@ One `[naming]` line per automatic type-name rename, for the gen log.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::writeGrammarDiagnosticsJson`
 
-```text
-/**
- * Persist a diagnostics array to JSON. Sibling of
- * {@link formatGrammarDiagnostics}/{@link formatCompilerDiagnostics} — those
- * format for stderr, this serializes the same shape for a later task to
- * merge into a unified validation report. Works for either
- * `GrammarDiagnostic` or `CompilerDiagnostic` since both extend the shared
- * `Diagnostic` base (code/severity/message/proposal + scope-specific
- * fields), so no shape adaptation is needed — the array is written as-is.
- */
-```
+Persists a diagnostics array to JSON, as `formatGrammarDiagnostics` and `formatCompilerDiagnostics` format one for stderr. It takes any `Diagnostic` and writes the array as-is, so `gen` can record an emit halt's blocking diagnostics beside the compile records. A later report merges the file into the unified validation report.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::diagnoseContentAliasInjectivity`
 
@@ -412,7 +402,8 @@ One blocking `separator-default-undeclared` record per list separator site
 no `options:` entry gives a default (`undeclaredSeparatorSites`, the
 resolution the emitter reads), owned by the list kind and naming its arms.
 The resolving form is an `options:` entry at the site's address; floored,
-the separator is a required construction input.
+the separator is a required construction input. It registers no option; the
+model's registration is `model/site-preferences.ts::registerOptions`.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::reservedMemberDiagnostics`
 
@@ -433,7 +424,8 @@ The front half's result kept with the grammar it diagnosed (`evaluated`, which s
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::collectGrammarDiagnosticsForGrammar`
 
 The front half of a compile over one evaluated stage: link, normalize and assemble, and the grammar diagnostics
-they report. It needs no parser tables and reads no generate output: the inline list comes from the evaluated
+they report. Right after assemble it registers the grammar's options on the model
+(`model/site-preferences.ts::registerOptions`), so every diagnostic and every later pass reads one registration. It needs no parser tables and reads no generate output: the inline list comes from the evaluated
 grammar itself (`RawGrammar.inline`). Links the evaluated grammar first; link collapses renamed rules itself and
 returns the id tables it stamped (`LinkedGrammar.generatedIdTables`). The pass then collapses the evaluated grammar
 the same way (`collapseRenamedRules`) and uses that grammar for the rest, returning it as `raw`, so the diagnostics,
@@ -454,7 +446,7 @@ and feed the phantom-kind ratchet; they are not grammar diagnostics.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::UNEXPECTABLE_CODES`
 
-The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an empty choice, which tree-sitter and sittir read differently (`empty-choice`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
+The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), an empty choice, which tree-sitter and sittir read differently (`empty-choice`), a portable table entry no read or build can apply (every code in `REFUSED_PORTABLE_CODES`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::unexpectableExpectEntries`
 
@@ -549,7 +541,10 @@ counts on the rule it names (`ownerKind`), whether or not it blocks yet, so the
 judgement does not depend on which shape codes have been flipped to blocking.
 The table lists only codes the enriched stages are observed to report:
 `'alias-shape'` has the
-alias codes and the four collect-slots shape codes; `'ambiguity'` has none,
+alias codes, the four collect-slots shape codes and
+`hidden-terminal-nonliteral`, a visible rule over a hidden terminal the model
+can't read, which an alias restructure clears (C#'s `identifier` over its
+hidden word, python's `string_content` over its external); `'ambiguity'` has none,
 because no detector for an upstream generate conflict exists yet. A rule whose
 cause has no detector lands on its grammar's
 `rule-reauthored-without-cause` floor, named per rule, and leaves it when the
@@ -683,8 +678,17 @@ The `whitespace-mint-collision` message for each collision site: a `visibleExter
 The judgement of one cause of a `reauthored` entry (`diagnoseRuleCauses` judges each on its own): the cause must be a `PROVOKING_CODES` key (grammar files are unchecked, so an unknown cause reaches here and is `rule-cause-mismatch` naming the valid causes), the name must be an upstream rule, some
 `PROVOKING_CODES` code must fire on it upstream, and one of those codes must
 belong to the declared cause. A witnessed cause is judged by its witnesses
-instead: `judgeOtherKindWitnesses`, `judgeRejectedWitnesses` or
-`judgeNarrowingWitnesses`.
+instead: `judgeOtherKindWitnesses`, `judgeValidSyntaxWitnesses` or
+`judgeNarrowingWitnesses`. `judgeValidSyntaxWitnesses` judges the two causes
+about valid syntax: a `'rejects-valid-syntax'` witness's form must be one the
+upstream rule does not derive, and a `'misreads-valid-syntax'` witness must name
+`read`, a rule upstream declares other than `kind`. A misread's form may be one
+upstream derives, as it is when precedence alone picks the other tree, so the
+gate does not judge it. The witness test checks the text against both parsers:
+both parse it without error, and in a pre-order walk of each tree the
+first node that is `kind` or `read` is `read` in upstream's tree and `kind` in
+the grammar's own parser's, and the two overlap in the text, so they are one
+occurrence. Both trees may hold both kinds, nested the other way round.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::NARROWING_JUSTIFICATIONS`
 
@@ -700,7 +704,7 @@ The `rules:` entries the hand-written rule ratchet counts, sorted: every undecla
 
 - **A reauthored rule** is verified when every cause is witnessed (`isWitnessVerified`).
 - **A serving helper** (`vocabulary({ serves }, body)`) is verified when its `ServingVerdict` is witnessed and linked, and only then: it is explained by the reauthoring it serves, so what else reaches it neither keeps nor gives its verification.
-- **Any other helper** is verified by the rules reaching it. Those are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules sittir minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. The helper is verified when there is at least one such rule and every one is a verified reauthoring or a verified helper (a fixed point that only removes). A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
+- **Any other helper** is verified by the rules reaching it. Those are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules sittir minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. A copy sittir minted counts as the rule it copies (`dsl/automatic-variants.ts::copyBaseOf`), so the walk stops there when that rule is authored or upstream; a copy the grammar authors as its own `rules:` entry counts as itself. The helper is verified when there is at least one such rule and every one is a verified reauthoring or a verified helper (a fixed point that only removes). A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::statesInWords`
 
@@ -821,7 +825,7 @@ The catalog's anonymous auxiliary tokens: rows that are both `aux` and `terminal
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::MisplacedToken`
 
-A fixed token, the side of a slot it sits on in the rule, and that slot: a token the template writes somewhere else but not beside that slot (`positionedDroppedLiterals`). `undecided` replaces the claim when the check's case budget ran out before it could tell: the budget and the number of slots the template tests.
+A fixed token, the side of a slot it sits on in the rule, and that slot: a token the template writes somewhere else but not beside that slot (`positionedDroppedLiterals`), or a list slot's separator that the rule puts before its first item (`before`) or after its last (`after`) and the slot's list view does not write there. `undecided` replaces the claim when the check's case budget ran out before it could tell: the budget and the number of slots the template tests.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::DroppedTokens`
 
@@ -853,6 +857,18 @@ One blocking record per rule `dsl/eof-placement.ts::eofPlacements` refuses, nami
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::fromMissingParserTables`
 
 The `missing-parser-tables` record: a generated grammar's package has no parser.c to read its id tables from. It names the path and the `gen` command that writes it. It cannot proceed, and `loadPackageIdTables` throws it directly rather than through the gate, so no `--allow-diagnostic` can waive it.
+
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::staleExpectEntries`
+
+One blocking `expect-diagnostics-stale` record per `expectDiagnostics` entry (a code and a kind) that no raised record matches, in the authored spelling or the bound one. An entry floors a record only by matching it, so an entry that matches nothing floors nothing today and would hide the diagnostic if it came back. The surface runs it (`emitters/surface/diagnostics.ts::placedAt`) once the full record set of a compile is known: the stage, patch-site and collected records with the surface's own records (`render-as-entry-missing`, interior backtracking) spliced in, so an expectation of a code only the surface raises is met, not stale. The code is unexpectable (`EXPECT_DIAGNOSTICS_STALE`).
+
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::REFUSED_PORTABLE_CODES`
+
+The pick diagnostic codes that stop generation: `portable-presence-unflagged` and `portable-preset-stepless`. Each names a table entry that no read or build can apply, so `generate.ts::generate` raises it as an error with `canProceed: false`; every other pick diagnostic is a warning. `UNEXPECTABLE_CODES` holds them too, so no grammar's `expectDiagnostics` can silence one for good. A one-run `allowDiagnostics` still lets a run through, as for every refused code, and that run's table holds the entry no read or build can apply.
+
+### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::EXPECT_DIAGNOSTICS_STALE`
+
+The code `staleExpectEntries` raises for an `expectDiagnostics` entry no record matches. It is unexpectable (`UNEXPECTABLE_CODES`): an expectation cannot floor the record that says an expectation is stale. The surface computes these records over the full list (`emitters/surface/diagnostics.ts::placedAt`) and drops any of this code already in the list first, so placing a list twice raises each once.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::PROVOKING_CODES::accepts-invalid-syntax`
 

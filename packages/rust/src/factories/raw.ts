@@ -13,6 +13,7 @@ export const buildExpressionStatement = dispatched(() => backend().buildExpressi
 export const buildMacroRule = dispatched(() => backend().buildMacroRule);
 export const buildTokenBindingPattern = dispatched(() => backend().buildTokenBindingPattern);
 export const buildTokenRepetitionPattern = dispatched(() => backend().buildTokenRepetitionPattern);
+export const buildTokenRepetitionPatternText = dispatched(() => backend().buildTokenRepetitionPatternText);
 export const buildTokenRepetition = dispatched(() => backend().buildTokenRepetition);
 export const buildNonSpecialToken = dispatched(() => backend().buildNonSpecialToken);
 export const buildAttributeItem = dispatched(() => backend().buildAttributeItem);
@@ -135,6 +136,7 @@ export const buildCapturedPattern = dispatched(() => backend().buildCapturedPatt
 export const buildReferencePattern = dispatched(() => backend().buildReferencePattern);
 export const buildNegativeLiteral = dispatched(() => backend().buildNegativeLiteral);
 export const buildStringLiteral = dispatched(() => backend().buildStringLiteral);
+export const buildStringOpen = dispatched(() => backend().buildStringOpen);
 export const buildRawStringLiteral = dispatched(() => backend().buildRawStringLiteral);
 export const buildLineComment = dispatched(() => backend().buildLineComment);
 export const buildInnerLineDocCommentMarker = O.buildInnerLineDocCommentMarker;
@@ -166,8 +168,6 @@ export const buildTuplePatternElements = dispatched(() => backend().buildTuplePa
 export const buildPatterns = dispatched(() => backend().buildPatterns);
 export const buildStructPatternElements = dispatched(() => backend().buildStructPatternElements);
 export const buildUseWildcardGroup = dispatched(() => backend().buildUseWildcardGroup);
-export const buildTokenRepetitionPatternText = dispatched(() => backend().buildTokenRepetitionPatternText);
-export const buildStringOpen = dispatched(() => backend().buildStringOpen);
 export const buildAttributedElement = dispatched(() => backend().buildAttributedElement);
 export const buildArrayExpressionListElements = dispatched(() => backend().buildArrayExpressionListElements);
 export const buildTupleExpressionElements = dispatched(() => backend().buildTupleExpressionElements);
@@ -243,7 +243,6 @@ export const buildRangePatternLowerBounded = dispatched(() => backend().buildRan
 export const buildStructItemBrace = dispatched(() => backend().buildStructItemBrace);
 export const buildStructItemTuple = dispatched(() => backend().buildStructItemTuple);
 export const buildStructItemUnit = dispatched(() => backend().buildStructItemUnit);
-export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildAttributedFieldDeclaration = dispatched(() => backend().buildAttributedFieldDeclaration);
 export const buildAttributedEnumVariant = dispatched(() => backend().buildAttributedEnumVariant);
 export const buildAttributedParameter = dispatched(() => backend().buildAttributedParameter);
@@ -252,6 +251,7 @@ export const buildArgument = dispatched(() => backend().buildArgument);
 export const buildAttributedOrderedField = dispatched(() => backend().buildAttributedOrderedField);
 export const buildTypeArgument = dispatched(() => backend().buildTypeArgument);
 export const buildMatchBlockArms = dispatched(() => backend().buildMatchBlockArms);
+export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
 export const buildFloatLiteral = dispatched(() => backend().buildFloatLiteral);
@@ -291,6 +291,7 @@ export const _factoryMap = {
 	macro_rule: buildMacroRule,
 	token_binding_pattern: buildTokenBindingPattern,
 	token_repetition_pattern: buildTokenRepetitionPattern,
+	token_repetition_pattern_text: buildTokenRepetitionPatternText,
 	token_repetition: buildTokenRepetition,
 	non_special_token: buildNonSpecialToken,
 	attribute_item: buildAttributeItem,
@@ -411,6 +412,7 @@ export const _factoryMap = {
 	reference_pattern: buildReferencePattern,
 	negative_literal: buildNegativeLiteral,
 	string_literal: buildStringLiteral,
+	string_open: buildStringOpen,
 	raw_string_literal: buildRawStringLiteral,
 	line_comment: buildLineComment,
 	inner_line_doc_comment_marker: buildInnerLineDocCommentMarker,
@@ -440,8 +442,6 @@ export const _factoryMap = {
 	patterns: buildPatterns,
 	struct_pattern_elements: buildStructPatternElements,
 	use_wildcard_group: buildUseWildcardGroup,
-	token_repetition_pattern_text: buildTokenRepetitionPatternText,
-	string_open: buildStringOpen,
 	attributed_element: buildAttributedElement,
 	array_expression_list_elements: buildArrayExpressionListElements,
 	tuple_expression_elements: buildTupleExpressionElements,
@@ -517,7 +517,6 @@ export const _factoryMap = {
 	struct_item_brace: buildStructItemBrace,
 	struct_item_tuple: buildStructItemTuple,
 	struct_item_unit: buildStructItemUnit,
-	wildcard_pattern: buildWildcardPattern,
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
 	attributed_parameter: buildAttributedParameter,
@@ -526,6 +525,7 @@ export const _factoryMap = {
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
 	match_block_arms: buildMatchBlockArms,
+	wildcard_pattern: buildWildcardPattern,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
 	float_literal: buildFloatLiteral,

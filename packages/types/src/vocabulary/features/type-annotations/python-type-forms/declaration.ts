@@ -8,11 +8,9 @@ export namespace Declaration {
 				G,
 				K,
 				'returnType',
-				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
-				| V.Pattern.Rest<G>
-				| V.Type.Any<G>
+				| V.Type.AnyWithExpression<G>
 			>;
 			// p only
 		}
@@ -23,11 +21,9 @@ export namespace Declaration {
 				G,
 				K,
 				'type',
-				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
-				| V.Pattern.Rest<G>
-				| V.Type.Any<G>
+				| V.Type.AnyWithExpression<G>
 			>;
 		}
 		export interface TypedDefault<G extends GrammarMap, K extends Under<'declaration.parameter.typed_default'> = 'declaration.parameter.typed_default'> {
@@ -35,11 +31,9 @@ export namespace Declaration {
 				G,
 				K,
 				'type',
-				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
-				| V.Pattern.Rest<G>
-				| V.Type.Any<G>
+				| V.Type.AnyWithExpression<G>
 			>;
 		}
 	}

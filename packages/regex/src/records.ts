@@ -63,6 +63,8 @@ export const records = {
 	NamedGroupBackreferenceNode: { words: 3, builtWords: 3, group_name: { word: 2, width: 1, forms: 1, built: 2 } },
 	DecimalEscapeNode: { words: 2, builtWords: 2 },
 	CharacterClassEscapeNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 1, built: 2 } },
+	CharacterClassEscapeText1Node: { words: 2, builtWords: 2 },
+	CharacterClassEscapeText2Node: { words: 2, builtWords: 2 },
 	UnicodeCharacterEscapeNode: { words: 2, builtWords: 2 },
 	UnicodePropertyValueExpressionNode: {
 		words: 4,
@@ -105,8 +107,6 @@ export const records = {
 		builtWords: 3,
 		unicode_property_name: { word: 2, width: 1, forms: 1, built: 2 }
 	},
-	CharacterClassEscapeText1Node: { words: 2, builtWords: 2 },
-	CharacterClassEscapeText2Node: { words: 2, builtWords: 2 },
 	InlineFlagsGroupEnableNode: {
 		words: 4,
 		builtWords: 4,

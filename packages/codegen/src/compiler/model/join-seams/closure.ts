@@ -14,12 +14,44 @@ import { NONE } from './witnesses.ts';
 const START_STATE = 1;
 export const NO_ENTRY = -1;
 
-export interface ConcreteSighting {
-	readonly scope: number;
-	readonly cont: number;
-	readonly entry: number;
+interface Lead {
 	readonly cost: number;
 	witness(): number;
+}
+
+class JoinedLead implements Lead {
+	private built = NONE;
+
+	constructor(
+		readonly cost: number,
+		private readonly walk: SeamWalk,
+		private readonly head: number | Lead,
+		private readonly tail?: Lead,
+		private readonly join: typeof prepend = prepend
+	) {}
+
+	witness(): number {
+		if (this.built === NONE) {
+			const head = typeof this.head === 'number' ? this.head : this.head.witness();
+			this.built = this.tail === undefined ? head : this.join(this.walk, head, this.tail.witness());
+		}
+		return this.built;
+	}
+}
+
+export class ConcreteSighting extends JoinedLead {
+	constructor(
+		readonly scope: number,
+		readonly cont: number,
+		readonly entry: number,
+		cost: number,
+		walk: SeamWalk,
+		head: number | Lead,
+		tail?: Lead,
+		join?: typeof prepend
+	) {
+		super(cost, walk, head, tail, join);
+	}
 }
 
 export interface ConcreteSeam {
@@ -30,16 +62,85 @@ export interface ConcreteSeam {
 	sightings(pair: number): readonly ConcreteSighting[];
 }
 
-interface Step {
-	readonly cost: number;
-	readonly via: number;
-	readonly base: number;
-	readonly seed?: () => number;
+class StepTable {
+	private costs = new Float64Array(64);
+	private vias = new Int32Array(64);
+	private bases = new Int32Array(64);
+	private readonly seeds = new Map<number, number | Lead>();
+	private count = 0;
+
+	constructor(private readonly walk: SeamWalk) {}
+
+	add(cost: number, via: number, base: number, seed?: number | Lead): number {
+		if (this.count === this.costs.length) this.grow();
+		const slot = this.count++;
+		this.set(slot, cost, via, base, seed);
+		return slot;
+	}
+
+	set(slot: number, cost: number, via: number, base: number, seed?: number | Lead): void {
+		this.costs[slot] = cost;
+		this.vias[slot] = via;
+		this.bases[slot] = base;
+		if (seed === undefined) this.seeds.delete(slot);
+		else this.seeds.set(slot, seed);
+	}
+
+	cost(slot: number): number {
+		return this.costs[slot]!;
+	}
+
+	witness(slot: number): number {
+		const bases: number[] = [];
+		let at = slot;
+		let seed = this.seeds.get(at);
+		while (seed === undefined) {
+			bases.push(this.bases[at]!);
+			at = this.vias[at]!;
+			seed = this.seeds.get(at);
+		}
+		let witness = typeof seed === 'number' ? seed : seed.witness();
+		for (let k = bases.length - 1; k >= 0; k--) witness = prepend(this.walk, bases[k]!, witness);
+		return witness;
+	}
+
+	private grow(): void {
+		const size = this.costs.length * 2;
+		const costs = new Float64Array(size);
+		const vias = new Int32Array(size);
+		const bases = new Int32Array(size);
+		costs.set(this.costs);
+		vias.set(this.vias);
+		bases.set(this.bases);
+		this.costs = costs;
+		this.vias = vias;
+		this.bases = bases;
+	}
 }
 
-interface Lead {
-	readonly cost: number;
-	witness(): number;
+interface PrevSteps {
+	readonly table: StepTable;
+	readonly slots: Map<number, number>;
+}
+
+interface LexSteps {
+	readonly table: StepTable;
+	readonly slots: Map<number, Map<number, number>>;
+}
+
+class StepLead implements Lead {
+	constructor(
+		private readonly table: StepTable,
+		private readonly slot: number
+	) {}
+
+	get cost(): number {
+		return this.table.cost(this.slot);
+	}
+
+	witness(): number {
+		return this.table.witness(this.slot);
+	}
 }
 
 class MinHeap {
@@ -97,17 +198,18 @@ export class SeamClosure {
 	private readonly words: number;
 	private readonly lexComponent = new Map<number, number>();
 	private readonly lexBits: Int32Array[] = [];
-	private readonly prevSets = new Map<number, Set<number>>();
+	private readonly localPrev = new Map<number, Set<number>>();
+	private readonly entryPrev = new Map<number, Set<number>>();
+	private readonly prevSets = new Map<number, ReadonlySet<number>>();
 	private readonly entryBits = new Map<number, Int32Array>();
 	private readonly refsInto = new Map<number, { readonly scope: number; readonly base: number }[]>();
 	private readonly throughsInto = new Map<
 		number,
 		{ readonly scope: number; readonly base: number; readonly context: Entries }[]
 	>();
-	private lexSteps: Map<number, Map<number, Step>> | undefined;
-	private readonly prevSteps = new Map<number, Map<number, Step>>();
+	private lexSteps: LexSteps | undefined;
+	private readonly prevSteps = new Map<number, PrevSteps>();
 	private readonly producers = new Map<number, Set<number>>();
-	private readonly entryPairs = new Map<number, number[]>();
 	private readonly prevIndex = new Map<number, Map<number, [number, number][]>>();
 	private readonly resolved = new Map<Entries, Map<number, number[]>>();
 
@@ -131,7 +233,7 @@ export class SeamClosure {
 			const summary = walk.summaries.get(scope)!;
 			for (const pair of summary.prev.keys()) add(walk.symbolOfPair(pair), scope);
 			for (const key of summary.through.keys()) {
-				for (const pair of this.entryPairs.get(walk.throughs[key]!.callee) ?? []) add(walk.symbolOfPair(pair), scope);
+				for (const pair of this.entryPrev.get(walk.throughs[key]!.callee) ?? EMPTY_SET) add(walk.symbolOfPair(pair), scope);
 			}
 		}
 	}
@@ -145,7 +247,29 @@ export class SeamClosure {
 	}
 
 	endPrev(scope: number): ReadonlySet<number> {
-		return this.prevSets.get(scope) ?? EMPTY_SET;
+		const known = this.prevSets.get(scope);
+		if (known !== undefined) return known;
+		const pairs = new Set(this.entryPrev.get(scope));
+		this.reachedPrev([scope], pairs);
+		this.prevSets.set(scope, pairs);
+		return pairs;
+	}
+
+	private reachedPrev(scopes: Iterable<number>, pairs: Set<number>): void {
+		const { walk } = this;
+		const seen = new Set<number>();
+		const stack = [...scopes];
+		while (stack.length > 0) {
+			const at = stack.pop()!;
+			if (seen.has(at)) continue;
+			seen.add(at);
+			for (const pair of this.localPrev.get(at) ?? EMPTY_SET) pairs.add(pair);
+			for (const key of walk.summaries.get(at)?.through.keys() ?? []) stack.push(walk.throughs[key]!.callee);
+		}
+	}
+
+	private hasEntryPrev(scope: number, pair: number): boolean {
+		return this.entryPrev.get(scope)?.has(pair) === true;
 	}
 
 	entryLex(scope: number): Int32Array | undefined {
@@ -233,12 +357,11 @@ export class SeamClosure {
 		const { walk } = this;
 		const queue: number[] = [];
 		const add = (scope: number, pair: number): void => {
-			let set = this.prevSets.get(scope);
-			if (set === undefined) this.prevSets.set(scope, (set = new Set()));
-			if (set.has(pair)) return;
-			set.add(pair);
-			if (walk.sourceOfPair(pair) === ENTRY) push(this.entryPairs, scope, pair);
-			queue.push(scope, pair);
+			if (walk.sourceOfPair(pair) !== ENTRY) {
+				addTo(this.localPrev, scope, pair);
+				return;
+			}
+			if (addTo(this.entryPrev, scope, pair)) queue.push(scope, pair);
 		};
 		for (const scope of walk.walked) {
 			for (const pair of walk.summaries.get(scope)!.prev.keys()) {
@@ -249,12 +372,9 @@ export class SeamClosure {
 		}
 		for (let head = 0; head < queue.length; head += 2) {
 			const callee = queue[head]!;
-			const pair = queue[head + 1]!;
-			const entry = walk.sourceOfPair(pair) === ENTRY;
-			for (const edge of this.throughsInto.get(callee) ?? []) {
-				if (!entry) add(edge.scope, pair);
-				else for (const resolved of this.resolveEntry(edge.context, walk.symbolOfPair(pair))) add(edge.scope, resolved);
-			}
+			const symbol = walk.symbolOfPair(queue[head + 1]!);
+			for (const edge of this.throughsInto.get(callee) ?? [])
+				for (const resolved of this.resolveEntry(edge.context, symbol)) add(edge.scope, resolved);
 		}
 	}
 
@@ -286,28 +406,29 @@ export class SeamClosure {
 
 	lexLead(scope: number, state: number): Lead | undefined {
 		this.lexSteps ??= this.solveLexCosts();
-		const steps = this.lexSteps;
-		const step = steps.get(scope)?.get(state);
-		return step === undefined ? undefined : leadOf(this.walk, step, (via) => steps.get(via)!.get(state)!);
+		const { table, slots } = this.lexSteps;
+		const slot = slots.get(scope)?.get(state);
+		return slot === undefined ? undefined : new StepLead(table, slot);
 	}
 
-	private solveLexCosts(): Map<number, Map<number, Step>> {
+	private solveLexCosts(): LexSteps {
 		const { walk } = this;
 		const { witnesses, stateCount } = walk;
-		const steps = new Map<number, Map<number, Step>>();
+		const table = new StepTable(walk);
+		const slots = new Map<number, Map<number, number>>();
 		const heap = new MinHeap();
-		const offer = (scope: number, state: number, step: Step): void => {
-			let byState = steps.get(scope);
-			if (byState === undefined) steps.set(scope, (byState = new Map()));
+		const offer = (scope: number, state: number, cost: number, via: number, base: number, seed?: number): void => {
+			let byState = slots.get(scope);
+			if (byState === undefined) slots.set(scope, (byState = new Map()));
 			const known = byState.get(state);
-			if (known !== undefined && known.cost <= step.cost) return;
-			byState.set(state, step);
-			heap.push(step.cost, scope * stateCount + state);
+			if (known === undefined) byState.set(state, table.add(cost, via, base, seed));
+			else if (table.cost(known) <= cost) return;
+			else table.set(known, cost, via, base, seed);
+			heap.push(cost, scope * stateCount + state);
 		};
 		for (const scope of walk.walked) {
 			for (const [source, witness] of walk.summaries.get(scope)!.lex) {
-				if (!isRef(source))
-					offer(scope, source, { cost: witnesses.cost(witness), via: NONE, base: NONE, seed: () => witness });
+				if (!isRef(source)) offer(scope, source, witnesses.cost(witness), NONE, NONE, witness);
 			}
 		}
 		while (heap.size > 0) {
@@ -315,11 +436,12 @@ export class SeamClosure {
 			const item = heap.pop();
 			const scope = Math.floor(item / stateCount);
 			const state = item % stateCount;
-			if (steps.get(scope)!.get(state)!.cost !== cost) continue;
+			const slot = slots.get(scope)!.get(state)!;
+			if (table.cost(slot) !== cost) continue;
 			for (const edge of this.refsInto.get(scope) ?? [])
-				offer(edge.scope, state, { cost: cost + witnesses.cost(edge.base), via: scope, base: edge.base });
+				offer(edge.scope, state, cost + witnesses.cost(edge.base), slot, edge.base);
 		}
-		return steps;
+		return { table, slots };
 	}
 
 	prevLead(scope: number, pair: number): Lead | undefined {
@@ -328,58 +450,59 @@ export class SeamClosure {
 			steps = this.solvePrevCosts(pair);
 			this.prevSteps.set(pair, steps);
 		}
-		const step = steps.get(scope);
-		const known = steps;
-		return step === undefined ? undefined : leadOf(this.walk, step, (via) => known.get(via)!);
+		const slot = steps.slots.get(scope);
+		return slot === undefined ? undefined : new StepLead(steps.table, slot);
 	}
 
-	private solvePrevCosts(pair: number): Map<number, Step> {
+	private solvePrevCosts(pair: number): PrevSteps {
 		const { walk } = this;
 		const { witnesses } = walk;
 		const { tables } = walk.view;
 		const source = walk.sourceOfPair(pair);
 		const symbol = walk.symbolOfPair(pair);
 		const entryPair = walk.pairKey(ENTRY, symbol);
-		const steps = new Map<number, Step>();
+		const table = new StepTable(walk);
+		const slots = new Map<number, number>();
 		const heap = new MinHeap();
-		const offer = (scope: number, step: Step): void => {
-			const known = steps.get(scope);
-			if (known !== undefined && known.cost <= step.cost) return;
-			steps.set(scope, step);
-			heap.push(step.cost, scope);
+		const offer = (scope: number, cost: number, via: number, base: number, seed?: number | Lead): void => {
+			const known = slots.get(scope);
+			if (known === undefined) slots.set(scope, table.add(cost, via, base, seed));
+			else if (table.cost(known) <= cost) return;
+			else table.set(known, cost, via, base, seed);
+			heap.push(cost, scope);
 		};
-		const seed = (scope: number, cost: number, witness: () => number): void =>
-			offer(scope, { cost, via: NONE, base: NONE, seed: witness });
+		const seed = (scope: number, witness: number | Lead): void =>
+			offer(scope, typeof witness === 'number' ? witnesses.cost(witness) : witness.cost, NONE, NONE, witness);
 		for (const scope of this.producers.get(symbol) ?? []) {
 			for (const [symbolic, witness] of this.prevBySymbol(scope).get(symbol) ?? []) {
 				const from = walk.sourceOfPair(symbolic);
-				if (symbolic === pair) seed(scope, witnesses.cost(witness), () => witness);
+				if (symbolic === pair) seed(scope, witness);
 				else if (isRef(from) && source >= 0 && this.hasLex(refScope(from), source)) {
 					const inner = this.lexLead(refScope(from), source);
 					if (inner !== undefined)
-						seed(scope, witnesses.cost(witness) + inner.cost, () => insertBeforeLast(walk, witness, inner.witness()));
+						seed(scope, new JoinedLead(witnesses.cost(witness) + inner.cost, walk, witness, inner, insertBeforeLast));
 				}
 			}
 			if (source === ENTRY || !tables.isValid(source, symbol)) continue;
 			for (const key of walk.summaries.get(scope)!.through.keys()) {
 				const { callee, context } = walk.throughs[key]!;
-				if (!this.endPrev(callee).has(entryPair)) continue;
+				if (!this.hasEntryPrev(callee, entryPair)) continue;
 				const head = this.contextLead(context, source);
 				const tail = head === undefined ? undefined : this.prevLead(callee, entryPair);
-				if (head !== undefined && tail !== undefined)
-					seed(scope, head.cost + tail.cost, () => prepend(walk, head.witness(), tail.witness()));
+				if (head !== undefined && tail !== undefined) seed(scope, new JoinedLead(head.cost + tail.cost, walk, head, tail));
 			}
 		}
 		while (heap.size > 0) {
 			const cost = heap.topCost;
 			const scope = heap.pop();
-			if (steps.get(scope)!.cost !== cost) continue;
+			const slot = slots.get(scope)!;
+			if (table.cost(slot) !== cost) continue;
 			for (const edge of this.throughsInto.get(scope) ?? []) {
 				const base = source === ENTRY ? edge.context.get(ENTRY) : edge.base;
-				if (base !== undefined) offer(edge.scope, { cost: cost + witnesses.cost(base), via: scope, base });
+				if (base !== undefined) offer(edge.scope, cost + witnesses.cost(base), slot, base);
 			}
 		}
-		return steps;
+		return { table, slots };
 	}
 
 	private prevBySymbol(scope: number): Map<number, [number, number][]> {
@@ -398,17 +521,17 @@ export class SeamClosure {
 	}
 
 	contextLead(context: Entries, state: number): Lead | undefined {
-		const { witnesses } = this.walk;
+		const { walk } = this;
+		const { witnesses } = walk;
 		let best: Lead | undefined;
 		const direct = context.get(state);
-		if (direct !== undefined) best = { cost: witnesses.cost(direct), witness: () => direct };
+		if (direct !== undefined) best = new JoinedLead(witnesses.cost(direct), walk, direct);
 		for (const [source, base] of context) {
 			if (!isRef(source) || !this.hasLex(refScope(source), state)) continue;
 			const inner = this.lexLead(refScope(source), state);
 			if (inner === undefined) continue;
 			const cost = witnesses.cost(base) + inner.cost;
-			if (best === undefined || cost < best.cost)
-				best = { cost, witness: () => prepend(this.walk, base, inner.witness()) };
+			if (best === undefined || cost < best.cost) best = new JoinedLead(cost, walk, base, inner);
 		}
 		return best;
 	}
@@ -434,13 +557,13 @@ export class SeamClosure {
 			else pairs.add(pair);
 		}
 		for (const [slot, from] of seam.entry) entered(from, slot % walk.symbolCount);
+		this.reachedPrev(
+			[...seam.through.keys()].map((through) => walk.throughs[through]!.callee),
+			pairs
+		);
 		for (const [through, from] of seam.through) {
 			const { callee, context } = walk.throughs[through]!;
-			for (const pair of this.endPrev(callee)) {
-				if (walk.sourceOfPair(pair) !== ENTRY) {
-					pairs.add(pair);
-					continue;
-				}
+			for (const pair of this.entryPrev.get(callee) ?? EMPTY_SET) {
 				for (const resolved of this.resolveEntry(context, walk.symbolOfPair(pair))) {
 					if (walk.sourceOfPair(resolved) === ENTRY) entered(from, walk.symbolOfPair(pair));
 					else pairs.add(resolved);
@@ -470,8 +593,15 @@ export class SeamClosure {
 		const entryPair = walk.pairKey(ENTRY, symbol);
 		const unentered: ConcreteSighting[] = [];
 		const entered: ConcreteSighting[] = [];
-		const offer = (from: Sighting, entry: number, cost: number, witness: () => number): void => {
-			const sighting = { scope: from.scope, cont: from.cont, entry, cost, witness: memo(witness) };
+		const offer = (
+			from: Sighting,
+			entry: number,
+			cost: number,
+			head: number | Lead,
+			tail?: Lead,
+			join?: typeof prepend
+		): void => {
+			const sighting = new ConcreteSighting(from.scope, from.cont, entry, cost, walk, head, tail, join);
 			(entry === NO_ENTRY ? unentered : entered).push(sighting);
 		};
 		const entersIn = (from: Sighting): boolean => {
@@ -479,30 +609,25 @@ export class SeamClosure {
 			return bits !== undefined && hasBit(bits, state);
 		};
 		const direct = seam.prev.get(pair);
-		if (direct !== undefined) offer(direct, NO_ENTRY, witnesses.cost(direct.witness), () => direct.witness);
+		if (direct !== undefined) offer(direct, NO_ENTRY, witnesses.cost(direct.witness), direct.witness);
 		for (const [symbolic, from] of seam.prev) {
 			const source = walk.sourceOfPair(symbolic);
 			if (!isRef(source) || walk.symbolOfPair(symbolic) !== symbol || !this.hasLex(refScope(source), state)) continue;
 			const inner = this.lexLead(refScope(source), state);
 			if (inner !== undefined)
-				offer(from, NO_ENTRY, witnesses.cost(from.witness) + inner.cost, () =>
-					insertBeforeLast(walk, from.witness, inner.witness())
-				);
+				offer(from, NO_ENTRY, witnesses.cost(from.witness) + inner.cost, from.witness, inner, insertBeforeLast);
 		}
 		for (const from of seam.entry.values()) {
 			const slot = from.scope * walk.symbolCount + symbol;
 			if (seam.entry.get(slot) === from && entersIn(from))
-				offer(from, state, witnesses.cost(from.witness), () => from.witness);
+				offer(from, state, witnesses.cost(from.witness), from.witness);
 		}
 		for (const [through, from] of seam.through) {
 			const { callee, context } = walk.throughs[through]!;
 			const prev = this.endPrev(callee);
 			if (prev.has(pair)) {
 				const tail = this.prevLead(callee, pair);
-				if (tail !== undefined)
-					offer(from, NO_ENTRY, witnesses.cost(from.witness) + tail.cost, () =>
-						prepend(walk, from.witness, tail.witness())
-					);
+				if (tail !== undefined) offer(from, NO_ENTRY, witnesses.cost(from.witness) + tail.cost, from.witness, tail);
 			}
 			if (!prev.has(entryPair) || !tables.isValid(state, symbol)) continue;
 			const head = this.contextLead(context, state);
@@ -510,10 +635,8 @@ export class SeamClosure {
 			if (head === undefined && (lead === undefined || !entersIn(from))) continue;
 			const tail = this.prevLead(callee, entryPair);
 			if (tail === undefined) continue;
-			if (head !== undefined)
-				offer(from, NO_ENTRY, head.cost + tail.cost, () => prepend(walk, head.witness(), tail.witness()));
-			if (lead !== undefined && entersIn(from))
-				offer(from, state, witnesses.cost(lead) + tail.cost, () => prepend(walk, lead, tail.witness()));
+			if (head !== undefined) offer(from, NO_ENTRY, head.cost + tail.cost, head, tail);
+			if (lead !== undefined && entersIn(from)) offer(from, state, witnesses.cost(lead) + tail.cost, lead, tail);
 		}
 		const byCost = (a: ConcreteSighting, b: ConcreteSighting): number => a.cost - b.cost;
 		return [...unentered.sort(byCost), ...entered.sort(byCost)];
@@ -522,27 +645,18 @@ export class SeamClosure {
 
 const EMPTY_SET: ReadonlySet<number> = new Set();
 
-function leadOf(walk: SeamWalk, step: Step, next: (via: number) => Step): Lead {
-	return {
-		cost: step.cost,
-		witness: memo(() => {
-			const bases: number[] = [];
-			let at = step;
-			while (at.seed === undefined) {
-				bases.push(at.base);
-				at = next(at.via);
-			}
-			let witness = at.seed();
-			for (let k = bases.length - 1; k >= 0; k--) witness = prepend(walk, bases[k]!, witness);
-			return witness;
-		})
-	};
-}
-
 function push(map: Map<number, number[]>, key: number, value: number): void {
 	const list = map.get(key);
 	if (list === undefined) map.set(key, [value]);
 	else list.push(value);
+}
+
+function addTo(map: Map<number, Set<number>>, key: number, value: number): boolean {
+	let set = map.get(key);
+	if (set === undefined) map.set(key, (set = new Set()));
+	if (set.has(value)) return false;
+	set.add(value);
+	return true;
 }
 
 function prepend(walk: SeamWalk, base: number, inner: number): number {
@@ -554,11 +668,6 @@ function insertBeforeLast(walk: SeamWalk, witness: number, inner: number): numbe
 	const { witnesses } = walk;
 	const head = prepend(walk, witnesses.prevOf(witness), inner);
 	return witnesses.withItem(head, witnesses.itemOf(witness), witnesses.cost(witness) + witnesses.cost(inner));
-}
-
-function memo(make: () => number): () => number {
-	let value = NONE;
-	return () => (value === NONE ? (value = make()) : value);
 }
 
 function setBit(bits: Int32Array, bit: number): void {

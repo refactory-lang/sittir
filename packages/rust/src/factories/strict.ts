@@ -12,6 +12,7 @@ export {
 	buildMacroRule,
 	buildTokenBindingPattern,
 	buildTokenRepetitionPattern,
+	buildTokenRepetitionPatternText,
 	buildTokenRepetition,
 	buildNonSpecialToken,
 	buildAttributeItem,
@@ -132,6 +133,7 @@ export {
 	buildReferencePattern,
 	buildNegativeLiteral,
 	buildStringLiteral,
+	buildStringOpen,
 	buildRawStringLiteral,
 	buildLineComment,
 	buildInnerLineDocCommentMarker,
@@ -161,8 +163,6 @@ export {
 	buildPatterns,
 	buildStructPatternElements,
 	buildUseWildcardGroup,
-	buildTokenRepetitionPatternText,
-	buildStringOpen,
 	buildAttributedElement,
 	buildArrayExpressionListElements,
 	buildTupleExpressionElements,
@@ -238,7 +238,6 @@ export {
 	buildStructItemBrace,
 	buildStructItemTuple,
 	buildStructItemUnit,
-	buildWildcardPattern,
 	buildAttributedFieldDeclaration,
 	buildAttributedEnumVariant,
 	buildAttributedParameter,
@@ -247,6 +246,7 @@ export {
 	buildAttributedOrderedField,
 	buildTypeArgument,
 	buildMatchBlockArms,
+	buildWildcardPattern,
 	buildArrayExpressionSemi,
 	buildArrayExpressionList,
 	buildFloatLiteral,
@@ -368,7 +368,7 @@ export const lastMatchArm$seated: Seat<
 export const tupleStructPattern$seated: Seat<
 	T.TupleStructPattern.BuildArgs,
 	ReturnType<typeof F.buildTupleStructPattern>
-> = K.tupleStructPattern$fields(F.buildTupleStructPattern, F.buildPatterns);
+> = K.tupleStructPattern$arguments(F.buildTupleStructPattern, F.buildPatterns);
 
 export const structPattern$seated: Seat<
 	T.StructPattern.BuildArgs,

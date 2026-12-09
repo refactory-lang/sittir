@@ -18,7 +18,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { findKindEntry, type KindEnumEntry } from './kind-discriminant.ts';
 import { DEDENT_TEXT, INDENT_TEXT } from '../dsl/primitives/spacing.ts';
-import { foldedTokens, kindConstants } from './kind-id-rust.ts';
+import { foldedIds, foldedTokens, kindConstants } from './kind-id-rust.ts';
 import { fieldConstName } from './field-id-rust.ts';
 import { queryRoutesOf } from './client-utils.ts';
 import { canonicalSeparatedListField, fieldTypeComponents, isTextLeaf, slotDropKindIds } from './shared.ts';
@@ -28,7 +28,7 @@ import { rustStringLiteral } from '../util/string-literal.ts';
 import { STRING, SYMBOL } from '../types/rule-types.ts'; // @rule-type-consts
 import type { RenderRule } from '../types/rule.ts';
 
-import type { NodeSlotShape } from './render-module.ts';
+import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { rustFieldIdent } from '../util/rust-identifier.ts';
 
@@ -315,12 +315,13 @@ export function nodeArgs(
 			message: `${node.kind} has no parser symbol, so no reader can claim it: a kind minted only after the parser was generated cannot be read`,
 			proposal: `declare ${node.kind} in the grammar so the parser issues it, or stop referring to it from a slot`
 		});
-	const folded = foldedTokens(ctx.folds, ownId, ctx.kindEntries);
+	const folded = foldedIds(ctx.folds, ctx.nodeMap, ownId, ctx.kindEntries);
 	const displays = displayIdsOf(node.kindId, { nodeMap: ctx.nodeMap });
 	const shown = envelopesOverList(node, ctx.nodeMap);
+	const foldedAway = [...ctx.folds.keys()].some((display) => display !== ownId && foldedTokens(ctx.folds, display, ctx.kindEntries).includes(ownId));
 	const kind = [
 		`kind = ${ctx.names.kind(ownId)}`,
-		...(folded.length === 0 ? [] : [`folded = [${folded.map((id) => ctx.names.kind(id)).join(', ')}]`]),
+		...(foldedAway || folded.length > 0 ? [DECIDED_STAMP] : []),
 		...(displays.length === 0 ? [] : [`displays = [${displays.map((id) => ctx.names.kind(id)).join(', ')}]`]),
 		...(shown.length === 0 ? [] : [`shown_as = [${shown.map((envelope) => ctx.names.kind(envelope.aliasTypeId)).join(', ')}]`])
 	].join(', ');
@@ -567,7 +568,6 @@ export function variantKindArgs(ids: readonly number[], display: boolean, ctx: R
 	return [
 		...plain.map((id) => ctx.names.kind(id)),
 		...shown.map((id) => `display(${ctx.names.kind(id)})`),
-		...plain.flatMap((id) => foldedTokens(ctx.folds, id, ctx.kindEntries)).map((id) => `folded(${ctx.names.kind(id)})`),
 		...(display ? ['display'] : [])
 	].join(', ');
 }

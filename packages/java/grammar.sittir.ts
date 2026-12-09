@@ -1,0 +1,218 @@
+/// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
+import base from './base.ts';
+import resolutions from './.sittir/resolutions.json' with { type: 'json' };
+import type { ReplacingFn } from '../codegen/src/dsl/transform/transform.ts';
+import type { ChoiceRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
+import { alias, enrich, field, prec, preference, reauthored, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+
+const TEXT_BLOCK_PRODUCTION = 'JLS TextBlock: `"""` {TextBlockWhiteSpace} LineTerminator {TextBlockCharacter} `"""`';
+
+const TEXT_BLOCK_WITNESSES = [
+	{
+		text: 'class C { String s = """"""; }\n',
+		form: ['"""', '"""'],
+		kind: 'string_literal',
+		production: TEXT_BLOCK_PRODUCTION
+	},
+	{
+		text: 'class C { String s = """x"""; }\n',
+		form: ['"""', { symbol: '_multiline_string_fragment' }, '"""'],
+		kind: 'string_literal',
+		production: TEXT_BLOCK_PRODUCTION
+	}
+] as const;
+
+const QUALIFIED_SUPER_MEANING =
+	'JLS 15.11.2 and 15.12.1: `TypeName.super` names the enclosing instance for TypeName viewed as its superclass (or TypeName\'s own superinterface), and the member is accessed through it, as `TypeName.this.x` accesses x through `TypeName.this`; upstream puts `super` in a group beside the object instead of nesting `TypeName.super` as the object.';
+
+const QUALIFIED_THIS_MEANING =
+	'JLS 15.8.4: `TypeName.this` names the enclosing instance of TypeName, a primary of its own qualified by a type name, as `TypeName.super` is; upstream reads it as a field access whose field is `this`, which also admits `foo().this`.';
+
+const QUALIFIED_FIELD_WITNESSES = [
+	{
+		text: 'class C { void f() { x = A.super.y; } }\n',
+		form: [{ symbol: 'primary_expression' }, '.', { symbol: 'super' }, '.', { symbol: 'identifier' }],
+		kind: 'field_access',
+		meaning: QUALIFIED_SUPER_MEANING
+	},
+	{
+		text: 'class C { Object f() { return A.this; } }\n',
+		form: [{ symbol: 'primary_expression' }, '.', { symbol: 'this' }],
+		kind: 'field_access',
+		meaning: QUALIFIED_THIS_MEANING
+	}
+] as const;
+
+const VOID_PRODUCTION =
+	'JLS 4.1, 8.4.5 and 15.8.2: `void` is no type. It stands only as a method\'s Result (UnannType | `void`) and in the class literal `void` `.` `class`';
+
+const voidTypeWitness = (text: string) => ({ text, form: [{ symbol: 'void_type' }], kind: '_unannotated_type', production: VOID_PRODUCTION }) as const;
+
+const VOID_TYPE_WITNESSES = [
+	voidTypeWitness('class C { void x; }\n'),
+	voidTypeWitness('class C { void f() { void x; } }\n'),
+	voidTypeWitness('class C { void[] a; }\n'),
+	voidTypeWitness('class C { int f(Object o) { return switch (o) { case void s -> 1; default -> 0; }; } }\n')
+] as const;
+
+const orVoid: ReplacingFn = ($, type) => choice(type, $.void_type);
+
+const orQualifiedSuper = ($: Parameters<ReplacingFn>[0], objects: Parameters<ReplacingFn>[1]) => choice(...(objects as ChoiceRule).members, $.qualified_super);
+
+const WILDCARD_IMPORT_MEANING =
+	'JLS 7.5.2 and 7.5.4: an import-on-demand declaration imports every accessible member of the package or type it names, so `a.b.*` is one clause, the name with its wildcard, as Rust reads `use a::b::*`; upstream splits the name from the `*`.';
+
+const WILDCARD_IMPORT_WITNESSES = [
+	{
+		text: 'import a.b.*;\n',
+		form: ['import', { symbol: '_name' }, '.', { symbol: 'asterisk' }, ';'],
+		kind: 'import_declaration',
+		meaning: WILDCARD_IMPORT_MEANING
+	}
+] as const;
+
+const WILDCARD_WITNESSES = [
+	{
+		text: 'import a.b.*;\n',
+		form: ['*'],
+		kind: 'asterisk',
+		meaning: WILDCARD_IMPORT_MEANING
+	}
+] as const;
+
+const INSTANCEOF_MEANING =
+	'JLS 15.20.2: `instanceof` tests its operand against a type, or against a pattern. A type pattern declares a local variable, which `final` makes constant, and a record pattern destructures. Upstream inlines its own copy of the type pattern beside the type, and puts `final` on the test instead of on the variable.';
+
+const INSTANCEOF_WITNESSES = [
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof Foo; } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', { symbol: '_type' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	},
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof Foo f; } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', { symbol: '_type' }, { symbol: 'identifier' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	},
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof final Foo f; } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', 'final', { symbol: '_type' }, { symbol: 'identifier' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	},
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof Point(int a, int b); } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', { symbol: 'record_pattern' }],
+		kind: 'instanceof_expression',
+		meaning: INSTANCEOF_MEANING
+	}
+] as const;
+
+const FINAL_RECORD_PATTERN_WITNESSES = [
+	{
+		text: 'class C { boolean f(Object x) { return x instanceof final Point(int a, int b); } }\n',
+		form: [{ symbol: 'expression' }, 'instanceof', 'final', { symbol: 'record_pattern' }],
+		kind: 'instanceof_expression',
+		production:
+			'JLS 14.30.1 and 15.20.2: InstanceofExpression: RelationalExpression `instanceof` (ReferenceType | Pattern); Pattern: TypePattern | RecordPattern; RecordPattern: ReferenceType `(` [ComponentPatternList] `)`. `final` is a VariableModifier, which only a TypePattern\'s LocalVariableDeclaration takes'
+	}
+] as const;
+
+const TYPE_PATTERN_WITNESSES = [
+	{
+		text: 'class C { int f(Object o) { return switch (o) { case final Foo f -> 1; default -> 0; }; } }\n',
+		form: ['final', { symbol: '_unannotated_type' }, { symbol: 'identifier' }],
+		kind: 'type_pattern'
+	},
+	{
+		text: 'class C { int f(Object o) { return switch (o) { case @A Foo f -> 1; default -> 0; }; } }\n',
+		form: [{ symbol: 'annotated_type' }, { symbol: 'identifier' }],
+		kind: 'type_pattern'
+	}
+] as const;
+
+const RESERVED_WORDS = [
+	'abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char', 'class', 'continue', 'default', 'do', 'double', 'else', 'enum', 'extends',
+	'final', 'finally', 'float', 'for', 'if', 'implements', 'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new', 'package', 'private',
+	'protected', 'public', 'return', 'short', 'static', 'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws', 'transient', 'try',
+	'void', 'volatile', 'while', 'true', 'false', 'null'
+] as const;
+
+export default grammar(enrich(base), wire({
+	resolutions,
+	reserved: { global: () => [...RESERVED_WORDS] },
+	options: { indent: preference('    ') },
+	expectDiagnostics: {
+		'token-interior-unstructurable': ['hex_floating_point_literal_arm1'],
+		'unclassifiable-shape': ['_unqualified_object_creation_expression', 'cast_expression', 'object_creation_expression_arm'],
+		'union-slot-mixed-row': ['cast_expression'],
+		'union-slot-routed-repeated': ['annotation_argument_list', 'switch_label_arm']
+	},
+	reparseHosts: {
+		hosts: {
+			expression: 'class _H { Object _r = $r; }'
+		}
+	},
+	edits: {
+		_method_header: { '1/0': orVoid },
+		assert_statement: { '0/1': field('condition'), '1/1': field('condition'), '1/3': field('message') },
+		class_literal: { 0: ($) => orVoid($, $._unannotated_type) },
+		primary_expression: { 2: ($, original) => choice(original, $.qualified_this) },
+		formal_parameters: { '1/0': variant('receiver'), '1/1': variant('list') },
+		method_invocation_arm: { '0/0': orQualifiedSuper, 2: blank() },
+		method_reference: { 0: orQualifiedSuper, 3: field('name') },
+		scoped_type_identifier: { 0: field('qualifier'), 3: field('name') },
+		string_literal: { 0: variant('line', { default: true }), 1: variant('text_block') },
+		try_statement: { '2/0': variant('catches'), '2/1': variant('finally') },
+		update_expression: [
+			{ '0/1': field('operator'), '1/1': field('operator'), '2/0': field('operator'), '3/0': field('operator') },
+			{ 0: variant('postfix', { default: true }), 1: variant('postfix'), 2: variant('prefix'), 3: variant('prefix') }
+		]
+	},
+	rules: {
+		import_declaration: reauthored('semantic-gap', WILDCARD_IMPORT_WITNESSES, ($, original) => {
+			const [keyword, modifier, , , end] = original.members;
+			return seq(keyword, modifier, field('argument', choice($._name, $.asterisk)), end);
+		}),
+		asterisk: reauthored('semantic-gap', WILDCARD_WITNESSES, ($) => seq(field('path', $._name), '.', '*')),
+		instanceof_expression: reauthored(
+			[
+				['semantic-gap', INSTANCEOF_WITNESSES],
+				['accepts-invalid-syntax', FINAL_RECORD_PATTERN_WITNESSES]
+			],
+			($, original) => {
+				const [left, keyword] = original.content.members;
+				return prec(original.value, seq(left, keyword, field('right', choice($._type, $.type_pattern, $.record_pattern))));
+			},
+			{ fields: { '3/1': 'right' } }
+		),
+		type_pattern: reauthored('rejects-valid-syntax', TYPE_PATTERN_WITNESSES, ($, original) => {
+			const [, name] = original.members;
+			return seq(optional(field('final', 'final')), field('type', $._type), field('name', name));
+		}),
+		field_access: reauthored('semantic-gap', QUALIFIED_FIELD_WITNESSES, ($, original) => {
+			const [object, , dot, member] = original.members;
+			const fields = (member.content as ChoiceRule).members.filter((arm) => !(arm.type === 'SYMBOL' && arm.name === 'this'));
+			return seq(field('object', orQualifiedSuper($, object.content)), dot, field(member.name, choice(...fields)));
+		}),
+		qualified_super: vocabulary(($) => prec.dynamic(1, seq(field('object', $._name), '.', field('field', $.super)))),
+		qualified_this: vocabulary(($) => prec.dynamic(1, seq(field('object', $._name), '.', field('field', $.this)))),
+		_simple_type: reauthored('accepts-invalid-syntax', VOID_TYPE_WITNESSES, ($, original) => {
+			const [, ...types] = original.members;
+			return choice(...types);
+		}),
+		text_block_white_space: vocabulary(() => token.immediate(/[ \t\f]+/)),
+		_line_terminator: vocabulary(() => token.immediate(/\r?\n|\r/)),
+		_multiline_string_literal: reauthored('accepts-invalid-syntax', TEXT_BLOCK_WITNESSES, ($, original) =>
+			seq(
+				original.members[0],
+				optional(field('white_space', $.text_block_white_space)),
+				alias($._line_terminator, '\n'),
+				original.members[1],
+				original.members[2]
+			)
+		)
+	}
+}));

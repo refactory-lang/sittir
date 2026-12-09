@@ -141,8 +141,8 @@ describe('the portable build table', () => {
 	});
 
 	it("takes a tie the derived steps leave from the grammar's default arm", () => {
-		expect(armsOf('python', 'clause.resource').map((arm) => arm.kind)).toEqual([python.kinds.WithClauseBare, python.kinds.WithClauseParen]);
-		expect(armOf('python', 'clause.resource', python.kinds.WithClauseBare).when).toContainEqual({ variant: 'with_clause', value: python.kinds.WithClauseBare, default: true });
+		expect(armsOf('typescript', 'literal.string').map((arm) => arm.kind)).toEqual([typescript.kinds.StringDouble, typescript.kinds.StringSingle]);
+		expect(armOf('typescript', 'literal.string', typescript.kinds.StringDouble).when).toContainEqual({ variant: 'string', value: typescript.kinds.StringDouble, default: true });
 		expect(armOf('rust', 'declaration.macro', rust.kinds.MacroDefinitionParen).when).toContainEqual({ variant: 'macro_definition', value: rust.kinds.MacroDefinitionParen, default: true });
 	});
 
@@ -160,15 +160,10 @@ describe('the portable build table', () => {
 		});
 	});
 
-	it("gives rust's struct pattern forms a path each, so no pick by a slot's kinds lies between them", () => {
-		const paths = [
-			['pattern.struct', rust.kinds.StructPattern],
-			['pattern.struct.tuple', rust.kinds.TupleStructPattern]
-		] as const;
-		for (const [path, kind] of paths) {
-			expect(armsOf('rust', path).map((arm) => arm.kind)).toEqual([kind]);
-			expect(armOf('rust', path, kind).when.some((test) => 'kinds' in test)).toBe(false);
-		}
+	it("gives rust's struct pattern forms one construction path, each form's arm requiring its own list and testing the other's absent", () => {
+		expect(armsOf('rust', 'pattern.expression.call.construct').map((arm) => arm.kind)).toEqual([rust.kinds.StructPattern, rust.kinds.TupleStructPattern]);
+		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.StructPattern).when).toContainEqual({ absent: ['arguments'], required: ['fields', 'type'] });
+		expect(armOf('rust', 'pattern.expression.call.construct', rust.kinds.TupleStructPattern).when).toContainEqual({ absent: ['fields'], required: ['arguments', 'type'] });
 	});
 
 	it("builds a form through its holder's mount, the step saying how the mount takes its input and which of its slot's forms it enters", () => {
@@ -320,8 +315,13 @@ describe('the portable build table', () => {
 		expect(kinds.indexOf(typescript.kinds.NumberFloatPoint)).toBeLessThan(kinds.indexOf(typescript.kinds.NumberFloatScientific));
 	});
 
-	it("writes the text a claim's predicate fixes, and spells a templated slot from its holes", () => {
-		expect(armOf('python', 'declaration.member.constructor', python.kinds.MethodDeclaration).presets).toContainEqual({ steps: [{ key: 'name' }], text: '__init__', builder: 'identifier' });
+	it("builds python's constructor through its split clone alone, at the root: the alias the literal claim reads gives its arm way", () => {
+		const constructor = tables.python.table.paths['declaration.member.constructor']!;
+		expect(constructor.arms.map((arm) => arm.kind)).toEqual([python.kinds.ConstructorDeclaration]);
+		expect(constructor.root).toBe(true);
+	});
+
+	it('spells a templated slot from its holes', () => {
 		expect(armOf('python', 'declaration.member.method.special', python.kinds.MethodDeclaration).template).toEqual({ slot: 'name', pattern: '__${string}__', holes: ['stem'], match: '^__(?<stem>.*)__$' });
 	});
 
@@ -339,7 +339,7 @@ describe('the portable build table', () => {
 	});
 
 	it("tests a boolean arm by the value its binding declares, and names the slots a number's value is written from: a config builder's parts, or the digits, never an option", () => {
-		expect(armsOf('rust', 'literal.boolean').map((arm) => arm.when)).toEqual([[{ boolean: true }], [{ boolean: false }]]);
+		expect(armsOf('rust', 'literal.boolean').map((arm) => arm.when)).toEqual([[{ literal: true }], [{ literal: false }]]);
 		expect(armsOf('rust', 'literal.number.integer')[0]!.numeric).toEqual(['content']);
 		expect(armsOf('python', 'literal.number.float')[0]!.numeric).toEqual({ integer: 'integer', fraction: 'fraction', exponent: 'exponent', exponentSign: 'exponentSign' });
 		expect(armsOf('python', 'literal.number.integer.hex')[0]!.numeric).toEqual(['content']);

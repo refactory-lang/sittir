@@ -67,6 +67,7 @@ const node = (kind: string, extra: Partial<ModelNode> = {}): ModelNode => ({
 	unit: false,
 	layout: false,
 	seated: false,
+	anon: false,
 	slots: [],
 	subtypes: [],
 	defaultSubtype: null,
@@ -243,6 +244,7 @@ describe('deriveGrammarBindings', () => {
 			unit: false,
 			layout: false,
 			seated: false,
+			anon: false,
 			slots: [],
 			subtypes: [],
 			defaultSubtype: null,
@@ -283,6 +285,7 @@ describe('deriveGrammarBindings', () => {
 			unit: false,
 			layout: false,
 			seated: false,
+			anon: false,
 			slots: [],
 			subtypes: [],
 			defaultSubtype: null,
@@ -376,6 +379,30 @@ describe('deriveGrammarBindings', () => {
 			const { report } = derive(sharing([]), routed([], []), new Map([['call', node('call', { slots: shape() })], ['let_item', node('let_item', { slots: shape() })]]));
 			expect(report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
 			expect(report.residue.filter((r) => r.cause === 'claimed kinds not merged')).toEqual([]);
+		});
+
+		it('keeps the further kind apart when its form spells, as one fixed word, a member the first holds as a slot', () => {
+			const spelled: SlotRoute = { route: 'kind', name: 'callee', kind: 'super_kw', path: undefined, spelled: true };
+			const { bindings, report } = derive(sharing([]), new Map([['call', named('name', 'callee')], ['let_item', [...named('name'), spelled]]]));
+			expect(report.aliases).toEqual({});
+			expect(bindings.renames).toEqual({ call: 'call_expression' });
+			expect(report.residue).toContainEqual({ cause: 'kind kept apart by its shape', row: 'let_item → expression.call' });
+			expect(derive(sharing([]), new Map([['call', [...named('name'), spelled]], ['let_item', [...named('name'), spelled]]])).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+		});
+
+		it('keeps the further kind apart when it holds a slot its claim drops and the first holds no such slot', () => {
+			const slot = (propertyName: string): ModelSlot => ({ name: propertyName, propertyName, required: false, multiple: false, storage: 'verbatim', kinds: [], terminals: [] });
+			const model: SlotModel = new Map([
+				['call', node('call', { slots: [slot('name'), slot('callee')] })],
+				['let_item', node('let_item', { slots: [slot('name'), slot('type_arguments'), slot('callee')] })]
+			]);
+			const dropped = { route: 'dropped', owner: 'let_item', field: 'type_arguments', kind: null, after: null, anchor: null } as const;
+			const { bindings, report } = derive(sharing([dropped]), routed(['name', 'callee'], ['name', 'callee']), model);
+			expect(report.aliases).toEqual({});
+			expect(bindings.renames).toEqual({ call: 'call_expression' });
+			expect(report.residue).toContainEqual({ cause: 'kind kept apart by its shape', row: 'let_item → expression.call' });
+			const bothDrop: SlotModel = new Map([...model, ['call', node('call', { slots: [slot('name'), slot('type_arguments'), slot('callee')] })]]);
+			expect(derive(sharing([dropped, { ...dropped, owner: 'call' }]), routed(['name', 'callee'], ['name', 'callee']), bothDrop).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
 		});
 
 		it('keeps a terminal and a nonterminal apart even when both supply no portable slots', () => {
@@ -1052,6 +1079,7 @@ describe('a child that shares a union slot', () => {
 					unit: false,
 					layout: false,
 					seated: false,
+					anon: false,
 					slots: [{ name: "content", propertyName: "content", required: true, multiple: false, storage: "verbatim", kinds, terminals: [] }],
 					subtypes: [],
 					defaultSubtype: null,
@@ -1133,6 +1161,7 @@ describe('a claim on a supertype owner', () => {
 		unit: false,
 		layout: false,
 		seated: false,
+		anon: false,
 		slots: [],
 		subtypes: [],
 		defaultSubtype: null,

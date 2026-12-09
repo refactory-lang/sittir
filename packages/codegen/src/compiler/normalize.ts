@@ -41,7 +41,7 @@ import {
 } from '../dsl/rule-transforms.ts';
 import { flattenRules } from './flatten.ts';
 import { runToFixpoint } from './fixpoint.ts';
-import { absorbAlignedIds, absorbIds, withAttrsFrom, withKindFacts, rebaseRuleIds } from '../dsl/rule-attrs.ts';
+import { absorbAlignedIds, absorbIds, armsCanFactor, factoredSeqOf, nonPositionFactsOf, sharedSeqFacts, withAttrsFrom, withKindFacts, factoredAtRoot, rebaseRuleIds } from '../dsl/rule-attrs.ts';
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { collectGeneratedKindEntries } from '../dsl/symbol-table.ts';
@@ -237,7 +237,7 @@ function applyNormalizationPasses(
 	let rules = rebuildEach(linkRules, blanksDropped);
 	rules = rebuildEach(rules, (rule) => collapseWrappers(rule, ctx));
 	rules = rebuildEach(rules, (rule) => fanOutSeqChoices(rule, ctx));
-	rules = rebuildEach(rules, (rule) => factorChoiceBranches(rule, ctx));
+	rules = Object.fromEntries(Object.entries(rules).map(([name, rule]) => [name, factoredAtRoot(rule, (bare) => factorChoiceBranches(bare, ctx))]));
 	const before = rules;
 	rules = inlineSingleUseHidden(rules, ctx, preserveKinds);
 	for (const name of Object.keys(rules)) {
@@ -391,23 +391,9 @@ export function fanOutSeqChoices(rule: Rule<'link'>, _ctx?: NormalizeCtx): Rule<
 			if (!isChoice(choice)) return { ...rule, members };
 			const before = members.slice(0, choiceIdx);
 			const after = members.slice(choiceIdx + 1);
-			const branches: Rule<'link'>[] = choice.members.map((branch) => {
-				const inner = branch;
-				const seqMembers = [...before, inner, ...after];
-				if (seqMembers.length === 1) return seqMembers[0]!;
-				const flat: Rule<'link'> = { type: SEQ, members: seqMembers };
-				return flat;
-			});
-			return absorbIds(
-				{
-					...choice,
-					type: CHOICE,
-					members: branches,
-					...(rule.id !== undefined ? { id: rule.id } : {})
-				},
-				choice,
-				rule
-			);
+			if (before.length === 0 && after.length === 0) return absorbIds(choice, rule);
+			const branches: Rule<'link'>[] = choice.members.map((branch) => ({ ...rule, members: [...before, branch, ...after] }));
+			return { ...choice, type: CHOICE, members: branches };
 		}
 		case CHOICE: {
 			const members = rule.members.map((m) => fanOutSeqChoices(m));
@@ -441,7 +427,7 @@ function extractFactoredChoiceBody(
 	seqs: Rule<'link'>[][],
 	prefixLen: number,
 	suffixLen: number
-): { prefix: Rule<'link'>[]; suffix: Rule<'link'>[]; nonEmpty: Rule<'link'>[]; hasEmpty: boolean; emptied: Rule<'link'>[] } {
+): { prefix: Rule<'link'>[]; suffix: Rule<'link'>[]; nonEmpty: Rule<'link'>[]; hasEmpty: boolean } {
 	const others = seqs.slice(1);
 	const prefix = seqs[0]!.slice(0, prefixLen).map((m, k) => absorbAlignedIds(m, ...others.map((s) => s[k]!)));
 	const suffix =
@@ -450,20 +436,16 @@ function extractFactoredChoiceBody(
 			: [];
 	let hasEmpty = false;
 	const nonEmpty: Rule<'link'>[] = [];
-	const emptied: Rule<'link'>[] = [];
 	for (let i = 0; i < members.length; i++) {
 		const s = seqs[i]!;
-		const own = members[i]!.type === SEQ ? [members[i]!] : [];
 		const body = s.slice(prefixLen, s.length - suffixLen);
 		if (body.length === 0) {
 			hasEmpty = true;
-			emptied.push(...own);
 			continue;
 		}
-		const bodyRule: Rule<'link'> = body.length === 1 ? absorbIds(body[0]!, ...own) : absorbIds({ type: SEQ, members: body }, ...own);
-		nonEmpty.push(bodyRule);
+		nonEmpty.push(body.length === 1 ? body[0]! : { type: SEQ, members: body });
 	}
-	return { prefix, suffix, nonEmpty, hasEmpty, emptied };
+	return { prefix, suffix, nonEmpty, hasEmpty };
 }
 
 export function factorChoiceBranches(rule: Rule<'link'>, _ctx?: NormalizeCtx): Rule<'link'> {
@@ -471,22 +453,27 @@ export function factorChoiceBranches(rule: Rule<'link'>, _ctx?: NormalizeCtx): R
 		case CHOICE: {
 			const members = rule.members.map((m) => factorChoiceBranches(m));
 			const unwrapped = members;
-			const canFactor = unwrapped.length >= 2 && unwrapped.every((b) => b.type === SEQ || isAtomForFactoring(b));
+			const canFactor = unwrapped.length >= 2 && unwrapped.every((b) => b.type === SEQ || isAtomForFactoring(b)) && armsCanFactor(rule, unwrapped);
 			if (!canFactor) return { ...rule, members };
 			const seqs = unwrapped.map((b) => (b.type === SEQ ? (b as SeqRule<'link'>).members : [b]));
 			const prefixLen = findCommonPrefix(seqs);
 			const suffixLen = findCommonSuffix(seqs, prefixLen);
 			if (prefixLen === 0 && suffixLen === 0) return { ...rule, members };
-			const { prefix, suffix, nonEmpty, hasEmpty, emptied } = extractFactoredChoiceBody(members, seqs, prefixLen, suffixLen);
+			const { prefix, suffix, nonEmpty, hasEmpty } = extractFactoredChoiceBody(members, seqs, prefixLen, suffixLen);
+			const arms = members.filter((m): m is SeqRule<'link'> => m.type === SEQ);
 			if (nonEmpty.length === 0) {
-				return withAttrsFrom(rule, absorbIds(outerFromParts(prefix, suffix), ...emptied));
+				return withAttrsFrom(rule, absorbIds(outerFromParts([prefix, suffix], sharedSeqFacts(arms)), ...arms));
 			}
 			const core: Rule<'link'> = nonEmpty.length === 1 ? nonEmpty[0]! : { ...rule, type: CHOICE, members: nonEmpty };
-			const inner: Rule<'link'> = hasEmpty ? absorbIds({ type: OPTIONAL, content: core }, ...emptied) : core;
+			const inner: Rule<'link'> = !hasEmpty
+				? core
+				: nonEmpty.length === 1
+					? { ...nonPositionFactsOf(rule), type: OPTIONAL, content: core }
+					: { type: OPTIONAL, content: core };
 			const outerMembers: Rule<'link'>[] = [...prefix, inner, ...suffix];
 			return outerMembers.length === 1
-				? withAttrsFrom(rule, outerMembers[0]!)
-				: withAttrsFrom(rule, { type: SEQ, members: outerMembers });
+				? withAttrsFrom({ ...rule, id: undefined, absorbedIds: undefined }, outerMembers[0]!)
+				: withAttrsFrom({ ...rule, id: undefined, absorbedIds: undefined }, factoredSeqOf([outerMembers, arms]));
 		}
 		case SEQ: {
 			const members = rule.members.map((m) => factorChoiceBranches(m));
@@ -736,13 +723,13 @@ export function collapseWrappers(rule: Rule<'link'>, _ctx?: NormalizeCtx): Rule<
 	}
 }
 
-function outerFromParts(prefix: Rule<'link'>[], suffix: Rule<'link'>[]): Rule<'link'> {
+function outerFromParts([prefix, suffix]: readonly [Rule<'link'>[], Rule<'link'>[]], facts: ReturnType<typeof sharedSeqFacts>): Rule<'link'> {
 	const members = [...prefix, ...suffix];
 	if (members.length === 0) {
 		throw new Error('outerFromParts: no prefix or suffix to wrap');
 	}
-	if (members.length === 1) return members[0]!;
-	return { type: SEQ, members };
+	if (members.length === 1 && Object.keys(facts ?? {}).length === 0) return members[0]!;
+	return { type: SEQ, ...facts, members };
 }
 
 export function rulesEqual(a: Rule<'link'>, b: Rule<'link'>): boolean {

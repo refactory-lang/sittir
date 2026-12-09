@@ -159,11 +159,19 @@ pub trait RecordCell {
     const LIST: bool = false;
     /// Whether the type is a keyword's presence, held as one bit and no cell.
     const PRESENCE: bool = false;
+    /// Whether the type is how many times a keyword occurs, held as one
+    /// word and no cell.
+    const COUNT: bool = false;
 }
 
 impl RecordCell for bool {
     const STORED: u8 = 0;
     const PRESENCE: bool = true;
+}
+
+impl RecordCell for u32 {
+    const STORED: u8 = 0;
+    const COUNT: bool = true;
 }
 
 /// A captured interior string.
@@ -196,7 +204,7 @@ impl<T: RecordCell> RecordCell for NonEmptyVec<T> {
 /// list in one word naming a run of `run`-word item cells.
 #[must_use]
 pub const fn fits_cell<T: RecordCell>(forms: u8, width: u32, run: u32) -> bool {
-    if T::PRESENCE || forms != forms_of(T::STORED) {
+    if T::PRESENCE || T::COUNT || forms != forms_of(T::STORED) {
         return false;
     }
     if T::LIST { width == 1 && run == parsed_width(forms) } else { run == 0 && width == parsed_width(forms) }
@@ -206,6 +214,12 @@ pub const fn fits_cell<T: RecordCell>(forms: u8, width: u32, run: u32) -> bool {
 #[must_use]
 pub const fn fits_bit<T: RecordCell>() -> bool {
     T::PRESENCE
+}
+
+/// Whether `T` is a count, which a stamped word holds whole.
+#[must_use]
+pub const fn fits_count<T: RecordCell>() -> bool {
+    T::COUNT
 }
 
 #[cfg(test)]

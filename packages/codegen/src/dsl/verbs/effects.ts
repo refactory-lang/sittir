@@ -578,8 +578,7 @@ export function provenanceOf(effects: readonly Effect[], rules: Readonly<Record<
 	]);
 }
 
-export function appendProvenance(inherited: Provenance | undefined, own: Provenance): Provenance {
-	if (inherited === undefined) return own;
+export function appendProvenance(inherited: Provenance, own: Provenance): Provenance {
 	return provenance(
 		{ ...inherited.splitFrom, ...own.splitFrom },
 		{ ...inherited.leadFrom, ...own.leadFrom },

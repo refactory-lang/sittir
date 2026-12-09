@@ -75,3 +75,16 @@ export class EmitHaltedError extends Error {
 		this.blocking = blocking;
 	}
 }
+
+export type PickDiagnosticCode =
+	| 'portable-pick-undecided'
+	| 'portable-form-product'
+	| 'portable-value-undecided'
+	| 'portable-owner-undecided'
+	| 'portable-token-ambiguous'
+	| 'portable-claim-unplaced'
+	| 'portable-kind-armless'
+	| 'portable-value-unshaped'
+	| 'portable-integer-partial'
+	| 'portable-presence-unflagged'
+	| 'portable-preset-stepless';

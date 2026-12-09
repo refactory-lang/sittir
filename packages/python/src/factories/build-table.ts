@@ -2,7 +2,7 @@
 import * as F from './raw.js';
 import * as K from './combinators.js';
 import { delegate } from '@sittir/common/utils';
-import type { ArgsOf, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
+import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
 import type * as LooseTable from './loose.js';
 import type * as StrictTable from './strict.js';
@@ -249,12 +249,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly keywordPattern$classPattern: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ArgsOf<Routes<Table>['classPattern']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Routes<Table>['classPattern']>[0]
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -287,12 +288,14 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$unionPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Table['buildUnionPattern']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Table['buildUnionPattern']>[0]
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -337,12 +340,13 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$string: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Routes<Table>['string']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Routes<Table>['string']>[0]
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -442,34 +446,37 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$point: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ArgsOf<Routes<Table>['floatPoint']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Routes<Table>['floatPoint']>[0]
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$leadingPoint: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ArgsOf<Routes<Table>['floatLeadingPoint']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Routes<Table>['floatLeadingPoint']>[0]
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$scientific: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ArgsOf<Table['buildFloatScientific']>[0]
+			ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Table['buildFloatScientific']>[0]
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -489,12 +496,13 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildKeywordPattern']>;
 	readonly keywordPattern$complexPattern: <
 		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
-			ArgsOf<Table['buildComplexPattern']>[0]
+			ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & ArgsOf<Table['buildComplexPattern']>[0]
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;
@@ -1287,12 +1295,14 @@ export interface Routes<Table extends AnyTable> {
 		};
 	};
 	readonly keyValuePattern$classPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Routes<Table>['classPattern']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Routes<Table>['classPattern']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1323,12 +1333,13 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$unionPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildUnionPattern']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildUnionPattern']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Table['buildUnionPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1369,12 +1380,13 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$string: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Routes<Table>['string']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Routes<Table>['string']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Routes<Table>['string']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1463,33 +1475,37 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$point: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Routes<Table>['floatPoint']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Routes<Table>['floatPoint']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Routes<Table>['floatPoint']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$leadingPoint: <
 		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
-			ArgsOf<Routes<Table>['floatLeadingPoint']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Routes<Table>['floatLeadingPoint']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Routes<Table>['floatLeadingPoint']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$scientific: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildFloatScientific']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildFloatScientific']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Table['buildFloatScientific']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -1508,22 +1524,25 @@ export interface Routes<Table extends AnyTable> {
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$complexPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildComplexPattern']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildComplexPattern']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+					ConfigObject<ArgsOf<Table['buildComplexPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
 	readonly keyValuePattern$dottedName: <
-		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildDottedName']>[0]
+		const V extends OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> &
+			ConfigObject<ArgsOf<Table['buildDottedName']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ArgsOf<Table['buildDottedName']>[0]
+				OmitEach<ArgsOf<Table['buildKeyValuePattern']>[0], 'key'> & ConfigObject<ArgsOf<Table['buildDottedName']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeyValuePattern']>
 	) => ReturnType<Table['buildKeyValuePattern']>;
@@ -2886,13 +2905,13 @@ export interface Routes<Table extends AnyTable> {
 	};
 	readonly raiseStatement$comparison: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ArgsOf<Routes<Table>['comparisonOperator']>[0]
+			ConfigObject<ArgsOf<Routes<Table>['comparisonOperator']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ArgsOf<Routes<Table>['comparisonOperator']>[0]
+					ConfigObject<ArgsOf<Routes<Table>['comparisonOperator']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
@@ -2912,56 +2931,60 @@ export interface Routes<Table extends AnyTable> {
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$boolean: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ArgsOf<Table['buildBooleanOperator']>[0]
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildBooleanOperator']>[0]
-			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
-	readonly raiseStatement$lambda: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildLambda']>[0]
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildLambda']>[0]
-			>,
-		options?: OptionsArg<Table['buildRaiseStatement']>
-	) => ReturnType<Table['buildRaiseStatement']>;
-	readonly raiseStatement$conditional: <
-		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ArgsOf<Table['buildConditionalExpression']>[0]
+			ConfigObject<ArgsOf<Table['buildBooleanOperator']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-					ArgsOf<Table['buildConditionalExpression']>[0]
+					ConfigObject<ArgsOf<Table['buildBooleanOperator']>[0]>
+			>,
+		options?: OptionsArg<Table['buildRaiseStatement']>
+	) => ReturnType<Table['buildRaiseStatement']>;
+	readonly raiseStatement$lambda: <
+		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Table['buildLambda']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ConfigObject<ArgsOf<Table['buildLambda']>[0]>
+			>,
+		options?: OptionsArg<Table['buildRaiseStatement']>
+	) => ReturnType<Table['buildRaiseStatement']>;
+	readonly raiseStatement$conditional: <
+		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
+			ConfigObject<ArgsOf<Table['buildConditionalExpression']>[0]>
+	>(
+		config: V &
+			RefuseUndeclared<
+				V,
+				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Table['buildConditionalExpression']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$named: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ArgsOf<Table['buildNamedExpression']>[0]
+			ConfigObject<ArgsOf<Table['buildNamedExpression']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildNamedExpression']>[0]
+				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Table['buildNamedExpression']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
 	readonly raiseStatement$as: <
 		const V extends OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
-			ArgsOf<Table['buildAsPattern']>[0]
+			ConfigObject<ArgsOf<Table['buildAsPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> & ArgsOf<Table['buildAsPattern']>[0]
+				OmitEach<ArgsOf<Table['buildRaiseStatement']>[0], 'expressions'> &
+					ConfigObject<ArgsOf<Table['buildAsPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildRaiseStatement']>
 	) => ReturnType<Table['buildRaiseStatement']>;
@@ -3432,6 +3455,7 @@ export interface Ir<Table extends AnyTable> {
 	readonly module: Table['buildModule'];
 	readonly simpleStatements: Table['buildSimpleStatements'];
 	readonly importStatement: Table['buildImportStatement'];
+	readonly importPrefix: Table['buildImportPrefix'];
 	readonly relativeImport: Table['buildRelativeImport'];
 	readonly futureImportStatement: Routes<Table>['futureImportStatement'];
 	readonly importFromStatement: Routes<Table>['importFromStatement'];
@@ -3632,10 +3656,9 @@ export interface Ir<Table extends AnyTable> {
 	readonly escapeSequenceLineBreak: typeof F.buildEscapeSequenceLineBreak;
 	readonly escapeSequenceSimple: typeof F.buildEscapeSequenceSimple;
 	readonly escapeSequenceNamed: typeof F.buildEscapeSequenceNamed;
-	readonly importPrefix: typeof F.buildImportPrefix;
+	readonly formatSpecifierText: typeof F.buildFormatSpecifierText;
 	readonly typeConversion: typeof F.buildTypeConversion;
 	readonly identifier: typeof F.buildIdentifier;
-	readonly formatSpecifierText: typeof F.buildFormatSpecifierText;
 	readonly stringFragment: typeof F.buildStringFragment;
 	readonly escapeInterpolation: typeof F.buildEscapeInterpolation;
 	readonly statement: {
@@ -5996,6 +6019,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		module: $at('buildModule'),
 		simpleStatements: $at('buildSimpleStatements'),
 		importStatement: $at('buildImportStatement'),
+		importPrefix: $at('buildImportPrefix'),
 		relativeImport: $at('buildRelativeImport'),
 		futureImportStatement: futureImportStatement,
 		importFromStatement: importFromStatement,
@@ -6196,10 +6220,9 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		escapeSequenceLineBreak: F.buildEscapeSequenceLineBreak,
 		escapeSequenceSimple: F.buildEscapeSequenceSimple,
 		escapeSequenceNamed: F.buildEscapeSequenceNamed,
-		importPrefix: F.buildImportPrefix,
+		formatSpecifierText: F.buildFormatSpecifierText,
 		typeConversion: F.buildTypeConversion,
 		identifier: F.buildIdentifier,
-		formatSpecifierText: F.buildFormatSpecifierText,
 		stringFragment: F.buildStringFragment,
 		escapeInterpolation: F.buildEscapeInterpolation,
 		statement: Object.freeze({

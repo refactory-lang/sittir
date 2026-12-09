@@ -1,13 +1,14 @@
 import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import { byCodepoint, compositionOf, lineageOf, textKind, textValued } from '../../../bindings/vocabulary.ts';
-import { PORTABLE_MAP_FILE, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier, type GrammarName } from '../../../grammars.ts';
+import { posix } from 'node:path';
+import { PORTABLE_FITS_TEST, PORTABLE_MAP_FILE, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier, type GrammarName } from '../../../grammars.ts';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { builtFlags, containerSetFlags, textBuilt } from '@sittir/common/engine';
 import type { PortableBuildArm, PortableBuildTable, PortablePickTest } from '@sittir/types';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
-import { exactReadsOf, type ExactReads, type ExactSet, type ExactSlots } from './exact.ts';
+import { exactReadsOf, literalValueRead, type ExactReads, type ExactSet, type ExactSlots } from './exact.ts';
 import type { PortableTypedInput } from './typed.ts';
 
 export const VOCABULARY_MODULE = '@sittir/types/vocabulary';
@@ -143,7 +144,8 @@ export function mapFormsOf(
 	const termOf = (path: string, test: PortablePickTest): FormTerm | undefined => {
 		if ('absent' in test) return { required: test.required, absent: test.absent };
 		if ('kinds' in test) return narrowed(path, test.slot, test.kinds);
-		if ('boolean' in test) return { slot: ['$value', String(test.boolean)] };
+		if ('literal' in test) return { slot: ['$value', String(test.literal)] };
+		if ('spelled' in test) return { required: [test.spelled], slot: [test.spelled, test.list === true ? `readonly [${q(test.value)}]` : q(test.value)] };
 		return undefined;
 	};
 	const keys = (names: ReadonlySet<string>): string => (names.size === 0 ? 'never' : [...names].sort().map(q).join(' | '));
@@ -222,8 +224,10 @@ const SCALAR_TYPES = { integer: 'number', float: 'number', bigint: 'bigint' } as
 
 export type ScalarInput = (typeof SCALAR_TYPES)[keyof typeof SCALAR_TYPES] | 'true' | 'false';
 
+const scalarInputOf = (read: ReturnType<typeof literalValueRead>): ScalarInput => (read === 'true' || read === 'false' ? read : SCALAR_TYPES[read]);
+
 const literalValuesOf = (built: PortableBuildTable['paths'][string]): readonly ScalarInput[] =>
-	built.arms.length > 0 && built.arms.every((arm) => arm.literal?.value !== undefined) ? built.arms.map((arm) => (arm.literal!.value ? 'true' : 'false')) : [];
+	built.arms.length > 0 && built.arms.every((arm) => arm.literal?.value !== undefined) ? built.arms.map((arm) => scalarInputOf(literalValueRead(arm.literal!.value!))) : [];
 
 export const scalarInputsOf = (table: PortableBuildTable): ReadonlyMap<string, readonly ScalarInput[]> =>
 	new Map(
@@ -313,6 +317,7 @@ const unionOf = (arms: readonly string[]): string => (arms.length === 0 ? 'never
 
 export interface GrammarMapOutput {
 	readonly source: string;
+	readonly fits: string;
 	readonly unformed: readonly UnformedTest[];
 	readonly slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>;
 	readonly textInputs: readonly string[];
@@ -386,13 +391,21 @@ export function emitGrammarMap(typedInput: PortableTypedInput, exact: ExactSlots
 		'}',
 		'',
 		...unmappedKindsBlock(VOCABULARY_MODULE, input.grammar, nodeMap, unmapped),
+		''
+	);
+	const fits = [
+		GENERATED_HEADER,
+		'',
+		`import type * as V from ${q(VOCABULARY_MODULE)};`,
+		`import type { ${map} } from ${q(posix.relative(posix.dirname(PORTABLE_FITS_TEST), posix.join('src', PORTABLE_MAP_FILE)))};`,
 		'',
 		`export type ${map}Fits = V.Assert<V.Fits<${map}>>;`,
 		''
-	);
+	];
 	const textInputs = textBuiltPaths(typedInput);
 	return {
 		source: lines.join('\n'),
+		fits: fits.join('\n'),
 		unformed,
 		slots,
 		textInputs,

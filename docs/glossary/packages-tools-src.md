@@ -458,6 +458,10 @@ The count of shallow read-render-parse matches that needed spelling normalizatio
 
 The count of read-render-parse matches that needed spelling normalization.
 
+### `packages/tools/src/probe/stages.ts::run`
+
+`sittir tool probe-stages`: one kind's rule as each compiler phase leaves it (evaluate, link, normalize, simplify), the assembled node, its interface and its template, as JSON. The template is emitted without join facts (`NO_JOINS`), so a fixed token's own seams are absent from it while generation emits them: Java's `method_declaration` ends in `choice(field('body', block), ';')`, whose `;` arm is plain text here and `[seam semi_before, ";"]` in generation, and the two take different paths through `emitChoice`. A template fix seen here is confirmed by generating the grammar.
+
 ### `packages/tools/src/scripts/record-test-run.ts::VitestJsonAssertionResult`
 
 One assertion in a vitest JSON report's `assertionResults`. `fullName` is the assertion's full title; `failureMessages` holds the messages of a failed assertion, first message first.
@@ -594,10 +598,14 @@ Tallies the cargo test log and prints the per-binary and total passed, failed an
 
 Whether this module runs from built output (`dist`), not its TypeScript source.
 
+### `packages/tools/src/built.ts::buildProjects`
+
+Every package's `tsconfig.build.json` under a tree's `packages/`: the projects a check of the whole tree hands `staleBuilds`.
+
 ### `packages/tools/src/built.ts::staleBuilds`
 
-The TypeScript projects of a tree (this one unless given) that a build would rebuild: `tsrs --build --dry --verbose` over every package's `tsconfig.build.json`.
+The build projects a non-dry `tsrs --build` would rebuild in a tree (this one unless given), starting from the given `tsconfig.build.json` projects and following their references transitively, as `tsrs --build --dry --verbose` reports them. A project neither given nor referenced is not asked about, so its build may be out of date without appearing.
 
 ### `packages/tools/src/built.ts::measureBuilt`
 
-Refuses to measure unless the tool runs from built output and no project of its tree is stale, naming the stale ones; then defaults `NODE_ENV` to `production`.
+Refuses a measurement that would time code other than what its sources say. The tool must run from built output, and every build the run loads must be current: the project holding the entry script (`process.argv[1]`, the CLI or a tools script) and the build project of each grammar the run loads, with their references (`staleBuilds`). A grammar the run does not load is not checked, so one package that fails to build stops only the measurements that load it. Callers pass the grammars they load: every stable grammar for `collect-baseline`; the one grammar for `trivia-timing`; none for `paired-refs`, whose gate checks each measured tree's builds itself (`buildProjects`). On success it sets `NODE_ENV` to `production` unless already set.

@@ -20,11 +20,9 @@ export namespace Declaration {
 			K,
 			'returnType',
 			| V.Clause.Bounds.Removed<G>
-			| V.Expression.Any<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
-			| V.Pattern.Rest<G>
-			| V.Type.Any<G>
+			| V.Type.AnyWithExpression<G>
 		>;
 	}
 	export namespace Function {
@@ -38,11 +36,9 @@ export namespace Declaration {
 				K,
 				'returnType',
 				| V.Clause.Bounds.Removed<G>
-				| V.Expression.Any<G>
 				| V.Identifier.Any<G>
 				| V.Literal.Any<G>
-				| V.Pattern.Rest<G>
-				| V.Type.Any<G>
+				| V.Type.AnyWithExpression<G>
 			>;
 		}
 		export namespace Method {
@@ -60,11 +56,9 @@ export namespace Declaration {
 			K,
 			'type',
 			| V.Clause.Bounds.Removed<G>
-			| V.Expression.Any<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
-			| V.Pattern.Rest<G>
-			| V.Type.Any<G>
+			| V.Type.AnyWithExpression<G>
 		>;
 	}
 	export namespace Parameter {
@@ -95,11 +89,9 @@ export namespace Declaration {
 			K,
 			'type',
 			| V.Clause.Bounds.Removed<G>
-			| V.Expression.Any<G>
 			| V.Identifier.Any<G>
 			| V.Literal.Any<G>
-			| V.Pattern.Rest<G>
-			| V.Type.Any<G>
+			| V.Type.AnyWithExpression<G>
 		>;
 	}
 	export namespace Variable {

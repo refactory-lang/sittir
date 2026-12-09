@@ -3,8 +3,8 @@ import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-d
 import { integerValue } from '../number.ts';
 import { isErrorNode } from '../utils.ts';
 import { spelledMember } from '../spelled.ts';
-import { hasKind, type HoldingFact, type PortableClassifier } from './classify.ts';
-import { containerSlots, isNumberSlots, leafSeatOf, readableFlags, setsOn, textBuilt, tokenText } from './facts.ts';
+import { hasKind, type FlagHolder, type HoldingFact, type PortableClassifier } from './classify.ts';
+import { containerSlots, isNumberSlots, leafSeatOf, readableFlags, setsOn, spelledValueOf, textBuilt, tokenText } from './facts.ts';
 import { slotItems } from '../query-holds.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { slotReader } from '../record-view.ts';
@@ -36,6 +36,7 @@ export interface PortableReadContext {
 	readonly slotsOf: (node: Node) => readonly (readonly [accessor: string, items: readonly unknown[]])[];
 	readonly readSlots: (node: Node, path: string, flags: readonly string[]) => ReadonlySet<string>;
 	readonly otherTested: (node: Node, path: string) => ReadonlySet<string>;
+	readonly flagHolders: (node: Node, flags: readonly string[]) => readonly FlagHolder[];
 }
 
 const holders = new WeakMap<readonly ErrorRegion[], ReadonlySet<string>>();
@@ -99,7 +100,7 @@ const floatOf = (text: string): number | undefined => {
 	return Number.isFinite(value) ? value : undefined;
 };
 
-export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, textOf, slotsOf, readSlots, otherTested }: PortableReadContext): (value: unknown, carried?: PortableCarried) => unknown {
+export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, textOf, slotsOf, readSlots, otherTested, flagHolders }: PortableReadContext): (value: unknown, carried?: PortableCarried) => unknown {
 	interface Read {
 		readonly keys: Set<string>;
 		path?: string;
@@ -206,7 +207,8 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 		return pending;
 	};
 	const routeValue = (node: Node, slot: PortableSlotRoute): { readonly value: unknown; readonly fitted: boolean; readonly extra?: string } | undefined => {
-		const kept = (item: unknown): boolean => slot.reads === undefined || slot.reads.includes(kindOfValue(item) ?? -1);
+		const kept = (item: unknown): boolean =>
+			slot.reads === undefined || slot.reads.includes(kindOfValue(item) ?? -1) || slot.reads.includes(kindOfValue(seatedIn(item, slot).found) ?? -1);
 		const walked = walk(node, stepHops(slot.steps));
 		const slotted = Array.isArray(walked) ? walked.filter(kept) : kept(walked) ? walked : undefined;
 		if (slot.emptyContainer === true && Array.isArray(slotted) && slotted.length === 0) return { value: [], fitted: true };
@@ -402,8 +404,12 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 			return indices.size === 0 || !Array.isArray(items) ? items : items.filter((_, i) => !indices.has(i));
 		};
 		for (const { slot: route, value } of held.get(node) ?? []) if (!(route.name in structure)) structure[route.name] = read(taken(route, value), carried, route.seats);
-		for (const route of readArms.flatMap(readRoutesOf)) if ((route.list ?? route.multiple) && route.emptyContainer !== true && !(route.name in structure)) structure[route.name] = [];
-		for (const test of readArms.flatMap((arm) => arm.when)) if ('empty' in test) for (const name of test.empty) if (!(name in structure)) structure[name] = [];
+		const keptApart = new Set(readArms.flatMap(readRoutesOf).flatMap((route) => (route.emptyContainer === true ? [route.name] : [])));
+		for (const route of readArms.flatMap(readRoutesOf)) if ((route.list ?? route.multiple) && !keptApart.has(route.name) && !(route.name in structure)) structure[route.name] = [];
+		for (const test of readArms.flatMap((arm) => arm.when)) {
+			if ('empty' in test) for (const name of test.empty) if (!(name in structure)) structure[name] = [];
+			if ('spelled' in test) structure[test.spelled] = spelledValueOf(test);
+		}
 		closerContent(node, readArms, structure);
 		for (const flag of flags) {
 			const template = readArms.map((arm) => arm.flags[flag]?.template).find((found) => found !== undefined);
@@ -413,7 +419,19 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 			if (groups === undefined) throw new Error(`portable read: ${path}'s ${template.slot} ${JSON.stringify(text)} spells no ${flag}`);
 			for (const hole of template.holes) structure[hole] = groups[hole];
 		}
+		const unread = flags.length === 0 ? undefined : unreadHolder(node, flags, readArms, chosen.values());
+		if (unread !== undefined) touch(node).extra ??= unread;
 		return structure;
+	};
+	const unreadHolder = (node: Node, flags: readonly string[], arms: readonly PortableBuildArm[], chosen: Iterable<{ readonly route: PortableSlotRoute }>): string | undefined => {
+		const holders = flagHolders(node, flags);
+		if (holders.length === 0) return undefined;
+		const routes = [...chosen].map(({ route }) => route);
+		const presets = [...arms.flatMap((arm) => arm.presets), ...flags.flatMap((flag) => arms.flatMap((arm) => arm.flags[flag]?.presets ?? []))];
+		const reads = (slot: string, key: string, item: unknown): boolean =>
+			routes.some(({ steps: [held, step] }) => held?.key === slot && (step === undefined || (step.key === key && (step.kinds?.includes(kindOfValue(item) ?? -1) ?? true)))) ||
+			presets.some(({ steps: [held, step], kind, text, among }) => held?.key === slot && step?.key === key && (kind === kindOfValue(item) || (text !== undefined && (among ?? [text]).includes(textOf(item) ?? ''))));
+		return holders.find(({ slot, unclaimed }) => unclaimed.some(([key, items]) => items.some((item) => !reads(slot, key, item) && (hasKind(item) ? meaningfulText(item) : (textOf(item) ?? '')) !== '')))?.slot;
 	};
 	const meaningfulText = (item: Node): string => {
 		const facets = table.delimiters?.[item.$type]?.meaning;

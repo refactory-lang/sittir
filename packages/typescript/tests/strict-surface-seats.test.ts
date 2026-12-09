@@ -17,24 +17,26 @@ describe('statement terminator', () => {
 	});
 });
 
-describe('an authored field over a registered group', () => {
-	it('takes the registered header form as the field value', () => {
+describe('an authored field over a rule with variant forms', () => {
+	it('takes a variant form as the field value', () => {
 		const built = tsStrict.build.forInStatement({
-			header: tsStrict.build.forHeader.letConstKind({
+			target: tsStrict.build.forDeclaration.letConstKind({
 				kind: ts.kinds.ConstKeyword,
-				left: tsStrict.build.identifier('item'),
-				operator: ts.kinds.OfKeyword,
-				right: tsStrict.build.identifier('items')
+				declarators: tsStrict.build.forBinding(tsStrict.build.identifier('item'))
 			}),
+			operator: ts.kinds.OfKeyword,
+			iterable: tsStrict.build.identifier('items'),
 			body: tsStrict.build.statementBlock({ terminator: ts.kinds.AutomaticSemicolon })
 		});
 		expect(built.$render()).toBe('for (const item of items) {}\n');
 	});
-	it('refuses an unbuilt header config on the strict route', () => {
+	it('refuses an unbuilt variant config on the strict route', () => {
 		const refused = () =>
 			tsStrict.build.forInStatement({
-				// @ts-expect-error a strict field takes a built header
-				header: { kind: ts.kinds.ConstKeyword, left: tsStrict.build.identifier('item') },
+				// @ts-expect-error a strict field takes a built variant
+				target: { kind: ts.kinds.ConstKeyword, name: tsStrict.build.identifier('item') },
+				operator: ts.kinds.OfKeyword,
+				iterable: tsStrict.build.identifier('items'),
 				body: tsStrict.build.statementBlock({ terminator: ts.kinds.AutomaticSemicolon })
 			});
 		expect(refused).toBeDefined();

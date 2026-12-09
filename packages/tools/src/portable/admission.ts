@@ -38,7 +38,7 @@ export const excessOf = (admitted: ReadonlySet<string>, exact: Pick<ExactSet, 'k
 	return [...admitted].filter((kind) => !held.has(kind)).sort();
 };
 
-const VOCABULARY_DIR = join(REPO_ROOT, 'packages/types/src/vocabulary');
+export const VOCABULARY_DIR = join(REPO_ROOT, 'packages/types/src/vocabulary');
 
 const COMPILER_OPTIONS: ts.CompilerOptions = {
 	strict: true,

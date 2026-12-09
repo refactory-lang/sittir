@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { enrich, withEnrichSidecarsOf } from '../enrich.ts';
 import { enrichShapesOf, type EnrichShape } from '../enrich-shapes.ts';
 import { installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
+import { hiddenTerminalNonliteralDiagnostics } from '../../compiler/diagnostics/grammar-diagnostics.ts';
+import type { RawGrammar } from '../../compiler/types.ts';
 
 beforeAll(() => installFakeDsl());
 afterAll(() => restoreFakeDsl());
@@ -84,5 +86,41 @@ describe('the shapes enrich records when it rewrites a choice', () => {
 	it('records nothing for a rule none of the three rewrites touch', () => {
 		const result = enriched({ plain: seq(str('('), field('a', sym('x')), str(')')), x: str('x') });
 		expect(codesOf(result, 'plain')).toEqual([]);
+	});
+
+	it('leaves a choice arm that is the word itself in place, so enrich meets its own output unchanged', () => {
+		const rules = {
+			identifier: choice(sym('_identifier_token'), sym('_reserved_identifier')),
+			_identifier_token: token(seq(optional(str('@')), { type: 'PATTERN', value: '[a-z]+' })),
+			_reserved_identifier: choice(str('alias'), str('from'))
+		};
+		const first = enrich({ grammar: { name: 'test', rules, externals: [], word: '_identifier_token' } } as never) as unknown as { grammar: { rules: Record<string, { members?: unknown[] }> } };
+		expect(first.grammar.rules.identifier!.members![0]).toMatchObject(sym('_identifier_token'));
+		const second = enrich(withEnrichSidecarsOf(first as never, first) as never);
+		expect(codesOf(second, 'identifier')).toEqual([]);
+	});
+
+	it('leaves the word bare where the enriched grammar holds it, so hidden-terminal-nonliteral is raised on the visible rule', () => {
+		const rules = {
+			identifier: choice(sym('_identifier_token'), sym('_reserved_identifier')),
+			_identifier_token: token(seq(optional(str('@')), { type: 'PATTERN', value: '[a-z]+' })),
+			_reserved_identifier: choice(str('alias'), str('from'))
+		};
+		const first = enrich({ grammar: { name: 'test', rules, externals: [], word: '_identifier_token' } } as never) as unknown as { grammar: RawGrammar };
+		const raised = hiddenTerminalNonliteralDiagnostics(first.grammar).map((d) => `${d.code}:${d.ownerKind}`);
+		expect(raised).toContain('hidden-terminal-nonliteral:identifier');
+	});
+
+	it('hoists a hidden token arm that is not the word, as it does with no word', () => {
+		const rules = {
+			identifier: choice(sym('_identifier_token'), sym('_number_token'), sym('_reserved_identifier')),
+			_identifier_token: token(seq(optional(str('@')), { type: 'PATTERN', value: '[a-z]+' })),
+			_number_token: token(seq(optional(str('#')), { type: 'PATTERN', value: '[0-9]+' })),
+			_reserved_identifier: choice(str('alias'), str('from'))
+		};
+		const first = enrich({ grammar: { name: 'test', rules, externals: [], word: '_identifier_token' } } as never) as unknown as { grammar: { rules: Record<string, { members?: unknown[] }> } };
+		const [word, number] = first.grammar.rules.identifier!.members!;
+		expect(word).toMatchObject(sym('_identifier_token'));
+		expect(number).toMatchObject({ type: 'ALIAS', content: { name: '_number_token' } });
 	});
 });

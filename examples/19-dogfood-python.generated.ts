@@ -67,8 +67,8 @@ export function rebuildPython4spaceGenerated() {
 			typeParameter: py.build.typeParameter(py.build.type(py.build.identifier("User"))),
 		})),
 		body: py.build.suiteBlock(py.build.forStatement({
-			left: py.build.identifier("user"),
-			right: py.build.identifier("users"),
+			target: py.build.identifier("user"),
+			iterable: py.build.identifier("users"),
 			body: py.build.suiteBlock(py.build.ifStatement({
 				condition: py.build.comparisonOperator({
 					left: py.build.attribute({

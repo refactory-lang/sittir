@@ -66,8 +66,8 @@ export type {
 	PortableTemplate
 } from './portable.ts';
 import type { Admit, HoldsSource } from './node-surface.ts';
-import type { BooleanKeywordText, IsBooleanKeyword } from './keyword-presence.ts';
-export type { BooleanKeyword } from './keyword-presence.ts';
+import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
+export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
 
 // ---------------------------------------------------------------------------
 // Runtime types — re-exported from core-types (zero runtime in this package)
@@ -299,6 +299,11 @@ export type ElementsOf<F> = F extends (...args: infer A extends readonly unknown
 		: never;
 
 export type OmitEach<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+/**
+ * The config objects among `C`: each member that is an object and not a built node. Loose text, a number and a built
+ * node are dropped.
+ */
+export type ConfigObject<C> = C extends { readonly $type: number } ? never : C extends object ? C : never;
 /**
  * OmitLeadingOption<Args, K> — a positional builder's argument tuples with `K`
  * taken out of the options object a tuple leads with. A tuple whose options keep
@@ -590,9 +595,9 @@ export type LooseValue<V, Scalars = {}, Strings = {}, NsMap = {}> = WidenChildSl
 /**
  * ConfigOf<T> — factory input shape, keyed by each slot's model name ({@link SlotKey}).
  *
- * A keyword-presence slot (boolean keyword, bitflag, kind enum) admits an
+ * A keyword-presence slot (boolean keyword, counted keyword, bitflag, kind enum) admits an
  * explicit `undefined` only on a key the node declares optional; a required
- * key rejects it. A boolean-keyword slot takes a `boolean` and a kind-enum slot
+ * key rejects it. A boolean-keyword slot takes a `boolean`, a counted keyword its count, and a kind-enum slot
  * takes kind ids: a strict config never takes the text of a keyword or kind.
  *
  * Three shapes it produces:
@@ -861,7 +866,7 @@ type WidenSlotValue<T, Scalars, Strings, Depth extends number[], NsMap, Visited 
 				? KindEnumSlotInput<T>
 				: WidenValue<T, Scalars, Strings, Depth, NsMap, Visited>;
 
-/** @internal — the Config value of field `K` of T: a keyword-presence slot as a boolean, a bitflag slot as its enum, a kind-enum slot as its kinds, any other as the node it admits; `undefined` too when an input may omit it. */
+/** @internal — the Config value of field `K` of T: a keyword-presence slot as a boolean, a counted keyword as its count, a bitflag slot as its enum, a kind-enum slot as its kinds, any other as the node it admits; `undefined` too when an input may omit it. */
 type ConfigFieldValue<T, K extends keyof FieldsOf<T>> = WrapperInput<T, K> | ConfigHoistedValue<T, K> | ItemWrapperInput<T, K>;
 
 type WithItemWrapper<H extends readonly unknown[], W> = [] extends H ? readonly (H[number] | W)[] : readonly [H[number] | W, ...(H[number] | W)[]];
@@ -882,7 +887,9 @@ type ConfigHoistedValue<T, K extends keyof FieldsOf<T>> =
 			? BitflagSlotEnum<FieldInputType<T, K>> | UndefinedIfOptional<FieldsOf<T>, K>
 			: IsKindEnumSlot<FieldInputType<T, K>> extends true
 				? Admit<FieldInputType<T, K>> | UndefinedIfOptional<FieldsOf<T>, K>
-				: Admit<AdmitSlotInput<FieldInputType<T, K>>> | UndefinedIfOptional<FieldsOf<T>, K>;
+				: IsCountedKeyword<FieldInputType<T, K>> extends true
+					? number | UndefinedIfOptional<FieldsOf<T>, K>
+					: Admit<AdmitSlotInput<FieldInputType<T, K>>> | UndefinedIfOptional<FieldsOf<T>, K>;
 
 /** @internal — `undefined` for a key an input may omit (`RequiredKeys`), never for one it must supply. */
 type UndefinedIfOptional<F, K extends keyof F> = K extends RequiredKeys<F> ? never : undefined;
@@ -1011,8 +1018,8 @@ type WidenValue<
 			| WidenBranches<BranchMembers<T>, Scalars, Strings, Depth, NsMap, Visited>
 			| OtherMembers<T>;
 
-/** @internal — the keyword-presence brand members (boolean keyword, bitflag,
- *  kind enum), each projected to its Config surface with the branded value
+/** @internal — the keyword-presence brand members (boolean keyword, counted
+ *  keyword, bitflag, kind enum), each projected to its Config surface with the branded value
  *  still accepted for readUntypedNode round-trips. A brand is a branded primitive,
  *  so it is classified here and nowhere else: `BareKindId` excludes branded
  *  numbers and `OtherMembers` excludes every brand. */
@@ -1022,7 +1029,9 @@ type WidenBrandMembers<T> = T extends { readonly __booleanKeyword__?: unknown }
 		? BitflagEnum<T> | readonly string[] | string | T
 		: T extends { readonly __kindEnum__?: unknown }
 			? KindEnumText<T> | T
-			: never;
+			: T extends { readonly __countedKeyword__?: unknown }
+				? number
+				: never;
 
 /** @internal — the array members of a slot union, each widened on its own:
  *  an array admits its widened element array or one widened element. The
@@ -1110,7 +1119,9 @@ type BareKindId<T> = T extends number
 		? never
 		: IsBitflag<T> extends true
 			? never
-			: T
+			: IsCountedKeyword<T> extends true
+				? never
+				: T
 	: never;
 
 /** @internal — a bare kind id widens to its namespace entry's `Loose`. */

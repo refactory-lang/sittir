@@ -73,6 +73,13 @@ export function withEmptyChoices<T>(rule: T, records: readonly string[]): T {
 	return { ...(node as object), annotations: { ...node.annotations, emptyChoices: [...(node.annotations?.emptyChoices ?? []), ...records] } } as T;
 }
 
+export function withoutSelfVariant<T>(rule: T, kind: string): T {
+	const node = rule as { annotations?: RuleAnnotationsShape };
+	if (node.annotations?.variantOf !== kind) return rule;
+	const { variantOf: _variantOf, definedBy: _definedBy, ...rest } = node.annotations;
+	const { annotations: _annotations, ...bare } = node;
+	return (Object.keys(rest).length === 0 ? bare : { ...bare, annotations: rest }) as T;
+}
 export function withHoistedAnnotation<T>(rule: T): T {
 	return withAnnotations(rule, { hoisted: true });
 }

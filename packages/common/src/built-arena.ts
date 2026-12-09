@@ -13,7 +13,7 @@ import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
 import { leafLiteral, type LeafLiteral } from './leaf-literal.ts';
-import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition } from './record-view.ts';
+import { cacheOf, freedRecord, recordDelimiter, recordFlag, recordSeparator, recordSlot, recordSlots, parsedLeaf, parsedPosition, recordCount } from './record-view.ts';
 import { HANDLE, isLeafLiteral, isParsedPosition, isRecordPosition, LEAF_TEXT, RELEASE_COUNT, type LeafMaker, type RecordHandle, type RecordPosition } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, type TriviaSides } from './trivia.ts';
@@ -289,6 +289,7 @@ const OTHER_ENGINE_RECORD = "cannot write another engine's record into a side: a
 export type BuiltWith = (node: object, name: string, args: readonly unknown[]) => unknown;
 
 export type BuiltPlaceRow =
+	| readonly [word: number]
 	| readonly [word: number, bit: number]
 	| readonly [side: 'side', delimiter: boolean, separator: boolean]
 	| readonly [word: number, built: number, width: number, forms: number, run: number, storageKey: string];
@@ -938,6 +939,10 @@ export class Arena {
 	}
 
 	#carryPlace(source: RecordPosition, record: BuiltDraft, place: BuiltPlaceRow): void {
+		if (place.length === 1) {
+			storeCount(record.data, record.base + place[0], recordCount(source, place[0]));
+			return;
+		}
 		if (place.length === 2) {
 			const [word, bit] = place;
 			if (recordFlag(source, word, bit)) storeFlag(record.data, record.base + word, 2 ** bit);
@@ -2137,6 +2142,11 @@ function cellOf(arena: Arena, value: unknown): number {
 	return builtCell(entry.at);
 }
 
+/** Writes the count `value` to the word at `at` of a fresh record. */
+export function storeCount(data: WritableWords, at: number, value: unknown): void {
+	data[at] = (value as number) >>> 0;
+}
+
 /** Sets the presence bits `mask` of the word at `at` of a fresh record. */
 export function storeFlag(data: WritableWords, at: number, mask: number): void {
 	data[at] = (data[at]! | mask) >>> 0;
@@ -2232,6 +2242,10 @@ export function patchList(arena: Arena, record: BuiltDraft, cell: number, word: 
 	}
 	patchedAt(arena, record, cell, word, true);
 	storeList(arena, record, cell, items);
+}
+
+export function patchCount(record: BuiltDraft, word: number, value: unknown): void {
+	storeCount(record.data, record.base + word, value);
 }
 
 export function patchFlag(record: BuiltDraft, word: number, mask: number, on: unknown): void {

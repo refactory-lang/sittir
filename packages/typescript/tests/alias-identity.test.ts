@@ -34,9 +34,9 @@ describe.each(['arena', 'object'] as const)('a comment inside a setter signature
 
 	it('is held by the parameters, so a rebuild of them refuses to drop it', async () => {
 		using e = await createEngine(typescript, { nodeStorage });
-		const [params] = [...e.query(e.parse(source)).$descendants.ofType(e.kinds.FormalParametersSetAccessorSignature)];
-		if (!e.is.formalParametersSetAccessorSignature(params!)) throw new Error('expected setter parameters');
-		expect(() => params.$with.elements(params.elements())).toThrow(/holds inner comments/);
+		const [params] = [...e.query(e.parse(source)).$descendants.ofType(e.kinds.SetterParameters)];
+		if (!e.is.setterParameters(params!)) throw new Error('expected setter parameters');
+		expect(() => params.$with.parameter(params.parameter())).toThrow(/holds inner comments/);
 	});
 
 	it('stays in a render that rewrites the method around them', async () => {

@@ -16,4 +16,9 @@ describe('patch sites are recorded', () => {
 			{ ownerKind: 'pick', path: '1/1', form: 'variant', name: 'right' }
 		]);
 	});
+
+	it("records each field a reauthored rule declares an upstream path moved to, as that path's field site", async () => {
+		const raw = await evaluate(resolve(__dirname, '../../__tests__/fixtures/reauthored-fields-grammar.ts'), NO_FILE_TYPES);
+		expect(raw.patchSites).toEqual([{ ownerKind: 'host', path: '1/1', form: 'field', name: 'second' }]);
+	});
 });

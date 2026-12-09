@@ -33,9 +33,10 @@ impl EdgeSite {
 
 /// What a kind's template places at one boundary when the child there is
 /// shown as kind `next` (`read::display_id`) and, for an arm whose `next`
-/// reaches that boundary through more than one slot, is tagged with `field`:
-/// a coordinate of the kind places the same marks at that edge of its bytes
-/// (`RenderSink::boundary`).
+/// reaches that boundary through more than one slot, is tagged with `field`
+/// (an arm with no field after those takes a child none of them tags, such as
+/// a fixed token of the template): a coordinate of the kind places the same
+/// marks at that edge of its bytes (`RenderSink::boundary`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct BoundaryArm {
     pub next: KindId,
@@ -146,6 +147,24 @@ impl KindFlags {
     /// of its list ends with (an empty statement): no line break goes
     /// before it, whatever the options' arm for the list's gaps.
     pub const TERMINATOR_ONLY: Self = Self(1 << 5);
+    /// The grammar root's edge before it is a flank only: written at the
+    /// start of a render, and nothing where a node of the root kind meets
+    /// the token before it inside another node, since a space there would
+    /// change the parse.
+    pub const FLANK_BEFORE: Self = Self(1 << 6);
+    /// The grammar root's edge after it is a flank only: written at the end
+    /// of a render, and nothing where a node of the root kind meets the
+    /// token after it inside another node.
+    pub const FLANK_AFTER: Self = Self(1 << 7);
+
+    /// The flag that makes a kind's edge on `side` a flank only.
+    #[must_use]
+    pub const fn flank(side: Side) -> Self {
+        match side {
+            Side::Before => Self::FLANK_BEFORE,
+            Side::After => Self::FLANK_AFTER,
+        }
+    }
 
     /// Whether the set holds any flag of `other`.
     #[must_use]
