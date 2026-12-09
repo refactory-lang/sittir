@@ -1,4 +1,4 @@
-import { foldDisplays, type KindDisplay } from '@sittir/common/fold-displays';
+import { foldDisplays, type KindDisplay } from './fold-displays.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { SUPERTYPE } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, SimplifiedRule } from '../types/rule.ts';

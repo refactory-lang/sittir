@@ -668,14 +668,6 @@ The address a query names a node by: its coordinate's (`coordinateAddress`), ref
 
 The items of a list view: the list's elements, each wrapper that carries only its content read as that content, frozen. A wrapper with a decoration (an attribute on an argument) stays a node.
 
-### `packages/common/src/fold-displays.ts::KindDisplay`
-
-One grammar kind's two names and its class: `storage` is the name the grammar kind is stored under (`KIND_NAMES`), `display` the name its parsed nodes carry as `$type` (`KIND_DISPLAY_NAMES`), and `terminal` whether the kind is a leaf (the model's pattern, enum and unit kinds).
-
-### `packages/common/src/fold-displays.ts::foldDisplays`
-
-The folds of a grammar: each display that has no rule of its own (no kind is stored under that name) and covers two or more nonterminal grammar kinds, with those kinds' storage names. A display over one kind, a display that is also a kind's name, and a display over terminal kinds are not folds. The compile's `aliasEnvelopeStorages` reads it to refuse each such display that no `merge` declares. Once a fold is declared, readers take the fold from the model's stamps (`foldedKinds`), as the validator's rebuild does.
-
 ### `packages/common/src/utils.ts::LIST_METHODS`
 
 The `ReadonlyArray` methods of a list node, written once. Each reads the items the node holds under `LIST_ITEMS`, so a node takes the whole set by spreading this object into its literal.

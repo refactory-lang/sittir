@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { foldDisplays } from '../src/fold-displays.ts';
+import { foldDisplays } from '../fold-displays.ts';
 
 const kind = (display: string, storage: string, terminal = false) => ({ display, storage, terminal });
 

@@ -7624,3 +7624,11 @@ One pattern with flags in the evaluated grammar: the rule that holds it (`ownerK
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
 The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`) and its reserved wordsets stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+
+### `packages/codegen/src/compiler/fold-displays.ts::KindDisplay`
+
+One grammar kind's two names and its class: `storage` is the name the grammar kind is stored under (`KIND_NAMES`), `display` the name its parsed nodes carry as `$type` (`KIND_DISPLAY_NAMES`), and `terminal` whether the kind is a leaf (the model's pattern, enum and unit kinds).
+
+### `packages/codegen/src/compiler/fold-displays.ts::foldDisplays`
+
+The folds of a grammar: each display that has no rule of its own (no kind is stored under that name) and covers two or more nonterminal grammar kinds, with those kinds' storage names. A display over one kind, a display that is also a kind's name, and a display over terminal kinds are not folds. The compile's `aliasEnvelopeStorages` reads it to refuse each such display that no `merge` declares. Once a fold is declared, readers take the fold from the model's stamps (`foldedKinds`), as the validator's rebuild does, so the compile is its only reader and it lives beside it: the emitter is typed by the pinned build of the packages, which a module new to `@sittir/common` would escape.
