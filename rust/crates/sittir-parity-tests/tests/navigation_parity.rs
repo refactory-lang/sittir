@@ -18,7 +18,9 @@
 //! `navigation_parity.exceptions.txt`, a fact the cells cannot state. A slot
 //! whose row the run does not hold is listed as a lost lookup, never skipped,
 //! and each line names its source and its place in that source's walk, so a
-//! second occurrence of one mismatch is a line of its own.
+//! second occurrence of one mismatch is a line of its own. The audit also
+//! records how many holders it visited in each source, so a change that
+//! stops it reaching a holder changes the answer instead of passing quietly.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
@@ -140,7 +142,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
             let place = NodeIdOrCoordinate::of(id);
             for side in [Side::Before, Side::After] {
                 let mut levels = Vec::new();
-                seating.for_each_edge_level(place, side, &mut |one| levels.push(format!("{}{}", kind_text::<G>(one.stamp), if one.field.is_some() { format!("@{}", field_text(language, one.field)) } else { String::new() })));
+                seating.for_each_edge_level(place, side, &mut |one| levels.push(format!("{}{}{}", kind_text::<G>(one.stamp), if one.grammar == one.stamp && one.display == one.stamp { String::new() } else { format!("[grammar={} display={}]", kind_text::<G>(one.grammar), kind_text::<G>(one.display)) }, if one.field.is_some() { format!("@{}", field_text(language, one.field)) } else { String::new() })));
                 let _ = writeln!(edges, "{at} {} {side:?}: {}", span_text(kid.start, kid.end), levels.join(" > "));
             }
             let _ = writeln!(edges, "{at} spelled end {:?}", seating.spelled_end_kind(place).map(kind_text::<G>));
@@ -194,8 +196,9 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
     }
     answers.insert("placed", placed_text);
 
-    exceptions.extend(field_and_named_exceptions::<G, N>(name, language, &*built, root, &walked, &records));
-    answers.insert("node-facts", exceptions.join("\n"));
+    let (found, holders) = field_and_named_exceptions::<G, N>(name, language, &*built, root, &walked, &records);
+    exceptions.extend(found);
+    answers.insert("node-facts", format!("holders visited: {holders}\n{}", exceptions.join("\n")));
     (answers, exceptions)
 }
 
@@ -216,13 +219,15 @@ fn records_under(arena: &dyn ArenaRead, root: Address) -> Vec<Address> {
 /// Each child a record's cells name, with the slot's field and whether the
 /// slot shows the child's kind as named, beside the facts the run holds for
 /// that child.
-fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, language: &Language, arena: &dyn ArenaRead, root: Address, _walked: &[(usize, Kid)], _records: &Records<'_, G>) -> Vec<String> {
+fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, language: &Language, arena: &dyn ArenaRead, root: Address, _walked: &[(usize, Kid)], _records: &Records<'_, G>) -> (Vec<String>, usize) {
     let bits = G::KIND_BITS;
     let named = G::named_kind;
     let mut found = Vec::new();
+    let mut visited = 0;
     for holder in records_under(arena, root) {
         let kind = header_of(arena.words(holder, 1).expect("a header")[0], sittir_core::record::PARSED_KIND_BITS).0;
         let Some(shape) = N::shape(kind) else { continue };
+        visited += 1;
         let words = arena.words(holder, shape.words).expect("a record");
         let side = side_of(arena, holder);
         let mut at_word = 0;
@@ -275,7 +280,7 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
             }
         }
     }
-    found
+    (found, visited)
 }
 
 struct Grammar {
@@ -358,6 +363,14 @@ fn by_key(text: &str) -> Result<BTreeMap<String, String>, String> {
         }
     }
     Ok(table)
+}
+
+#[test]
+fn the_edge_record_names_the_grammar_and_display_kinds_where_an_alias_parts_them() {
+    for grammar in grammars().into_iter().filter(|grammar| ["python", "rust", "typescript"].contains(&grammar.name)) {
+        let parted = sources_of(grammar.name).iter().filter(|source| (grammar.answer)(grammar.name, &grammar.language, source).0["edges"].contains("[grammar=")).count();
+        assert!(parted > 0, "{}: no fixture has an edge level whose grammar or display kind differs from its stamped kind, so the edge record cannot show a reader returning the stamped kind in all three", grammar.name);
+    }
 }
 
 #[test]

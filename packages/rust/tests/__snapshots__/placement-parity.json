@@ -26,7 +26,11 @@
 				"inner": []
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
 		"observed": {
@@ -55,7 +59,11 @@
 				"inner": []
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
 		"observed": {
@@ -84,7 +92,11 @@
 				"inner": []
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
 		"observed": {
@@ -113,7 +125,11 @@
 				"inner": []
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
 		"observed": {
@@ -142,7 +158,11 @@
 				"inner": []
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
 		"observed": {
@@ -171,7 +191,11 @@
 				"inner": []
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
 		"observed": {
@@ -190,7 +214,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a built holder to the read node": {
 		"observed": {
@@ -209,7 +237,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a read holder to the read node": {
 		"observed": {
@@ -228,7 +260,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
 		"observed": {
@@ -247,7 +283,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with of another slot copies the built holder`s node": {
 		"observed": {
@@ -266,7 +306,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record a side written on the built holder rebuilds it": {
 		"observed": {
@@ -285,7 +329,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf a builder is given the read node": {
 		"observed": {
@@ -304,7 +352,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
 		"observed": {
@@ -323,7 +375,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
 		"observed": {
@@ -342,7 +398,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
 		"observed": {
@@ -361,7 +421,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
 		"observed": {
@@ -380,7 +444,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
 		"observed": {
@@ -399,7 +467,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
 		"observed": {
@@ -418,7 +490,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a built holder to the read node": {
 		"observed": {
@@ -437,7 +513,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with sets the slot of a read holder to the read node": {
 		"observed": {
@@ -456,7 +536,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
 		"observed": {
@@ -475,7 +559,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record $with of another slot copies the built holder`s node": {
 		"observed": {
@@ -494,7 +582,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn h() {}\\nfn g() {}\\n\" a node with a record a side written on the built holder rebuilds it": {
 		"observed": {
@@ -513,7 +605,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf a builder is given the read node": {
 		"observed": {
@@ -532,7 +628,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with sets the slot of a built holder to the read node": {
 		"observed": {
@@ -551,7 +651,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with sets the slot of a read holder to the read node": {
 		"observed": {
@@ -570,7 +674,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
 		"observed": {
@@ -589,7 +697,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf $with of another slot copies the built holder`s node": {
 		"observed": {
@@ -608,7 +720,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a leaf a side written on the built holder rebuilds it": {
 		"observed": {
@@ -627,7 +743,11 @@
 				"inner": []
 			}
 		},
-		"classified": "text, kind and span only"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record a builder is given the read node": {
 		"observed": {
@@ -654,7 +774,11 @@
 				]
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with sets the slot of a built holder to the read node": {
 		"observed": {
@@ -681,7 +805,11 @@
 				]
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with sets the slot of a read holder to the read node": {
 		"observed": {
@@ -708,7 +836,11 @@
 				]
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
 		"observed": {
@@ -735,7 +867,11 @@
 				]
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record $with of another slot copies the built holder`s node": {
 		"observed": {
@@ -762,7 +898,11 @@
 				]
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	},
 	"\"fn k() { /* i */ }\\nfn g() {}\\n\" a node with a record a side written on the built holder rebuilds it": {
 		"observed": {
@@ -789,6 +929,10 @@
 				]
 			}
 		},
-		"classified": "occurrence"
+		"identity": {
+			"twoPlacementsAreOneNode": true,
+			"equalSpellingFromAnotherReadIsOneNode": false
+		},
+		"classified": "identity and occurrence"
 	}
 }

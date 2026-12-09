@@ -27,7 +27,11 @@
 					"inner": []
 				}
 			},
-			"classified": "occurrence"
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false
+			},
+			"classified": "identity and occurrence"
 		},
 		"objects": {
 			"observed": {
@@ -56,7 +60,11 @@
 					"inner": []
 				}
 			},
-			"classified": "occurrence"
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false
+			},
+			"classified": "identity and occurrence"
 		}
 	},
 	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
@@ -77,7 +85,11 @@
 					"inner": []
 				}
 			},
-			"classified": "text, kind and span only"
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false
+			},
+			"classified": "identity"
 		},
 		"objects": {
 			"observed": {
@@ -96,7 +108,11 @@
 					"inner": []
 				}
 			},
-			"classified": "text, kind and span only"
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false
+			},
+			"classified": "identity"
 		}
 	}
 }

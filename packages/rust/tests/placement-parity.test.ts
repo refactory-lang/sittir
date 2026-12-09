@@ -1,9 +1,11 @@
 // What each path that places a node a read left with no record under a built
 // holder answers, recorded before any link goes: the placed node's kind, text
 // and span, the sides it holds, and its holder's render, alone and after its
-// neighbour changes. Each path is classified by occurrence alone: its sides or
-// its render differ from those of a built leaf of the same kind and text
-// placed the same way, or only its text, kind and span are carried. Whether the
+// neighbour changes. Each path is classified by what it keeps: identity (two
+// placements of one read node under distinct holders, or the placed node and
+// an equal-spelling node of another read, are one node), occurrence (its sides
+// or its render differ from those of a built leaf of the same kind and text
+// placed the same way), both, or only its text, kind and span. Whether the
 // placed node $equals the read's is recorded apart, as an observation. Object
 // storage is the oracle: its answers equal the records', except the rows named
 // in EXCEPTIONS, where a comment owned by the replaced value goes with it in
@@ -135,8 +137,14 @@ function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly 
 				const control = carried ? readHolder.$with[slot]!(plain).$with[otherSlot(slot)]!(fresh(rs, otherSlot(slot))) : path.place(rs, slot, plain, readHolder, otherHolder);
 				const built = observe(rs, (control as unknown as Record<Slot, () => Placed>)[slot](), plain as Placed, control, slot);
 				const occurrence = observed.leading.join() !== built.leading.join() || observed.trailing.join() !== built.trailing.join() || observed.inner.join() !== built.inner.join() || JSON.stringify(observed.sidesAfterNeighbourChanges) !== JSON.stringify(built.sidesAfterNeighbourChanges) || observed.render !== built.render || observed.renderAfterNeighbourChanges !== built.renderAfterNeighbourChanges;
+				const slotOf = (holder: Holder): Placed => (holder as unknown as Record<Slot, () => Placed>)[slot]();
+				const identity = {
+					twoPlacementsAreOneNode: slotOf(placed).$equals(slotOf(path.place(rs, slot, read, readHolder, otherHolder))),
+					equalSpellingFromAnotherReadIsOneNode: slotOf(placed).$equals(slotOf(rs.parse(source).statements()[0] as unknown as Holder))
+				};
+				const keepsIdentity = identity.twoPlacementsAreOneNode || identity.equalSpellingFromAnotherReadIsOneNode;
 				const key = rowKey(source, slot, path);
-				rows[key] = { observed, classified: occurrence ? 'occurrence' : 'text, kind and span only' };
+				rows[key] = { observed, identity, classified: keepsIdentity ? (occurrence ? 'identity and occurrence' : 'identity') : occurrence ? 'occurrence' : 'text, kind and span only' };
 				equals[key] = (placed as unknown as Record<Slot, () => Placed>)[slot]().$equals(read);
 			}
 		}
