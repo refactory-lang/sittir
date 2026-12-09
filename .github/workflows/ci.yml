@@ -531,6 +531,18 @@ jobs:
         run: cargo test --workspace --no-default-features --features sittir-parity-tests/arena
       - name: Typed reader debug diagnostics
         run: cargo test -p sittir-parity-tests --no-default-features --test typed_read --features sittir-core/read-debug-checks
+      # Every crate that defines the read-debug-checks feature runs its tests with
+      # its features on, read from the manifests. napi-bindings is left out: it
+      # links Node symbols, so a standalone test binary cannot link with it.
+      - name: Read debug-check tests of every crate with the feature
+        run: |
+          meta=$(cargo metadata --format-version 1 --no-deps)
+          crates=$(jq -r '.packages[] | select(.features["read-debug-checks"]) | .name' <<<"$meta")
+          for crate in $crates; do
+            features=$(jq -r --arg c "$crate" '.packages[] | select(.name == $c) | .features | keys[] | select(. != "napi-bindings")' <<<"$meta" | paste -sd, -)
+            echo "$crate: --features $features"
+            cargo test -p "$crate" --features "$features"
+          done
 
   # Generated output drift: regenerating every grammar must reproduce every
   # committed generated file (parser, TypeScript and Rust outputs, manifests,
