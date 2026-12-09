@@ -5632,12 +5632,12 @@ function withKeywordPattern(node: object, setter: string, args: readonly unknown
 }
 
 export function buildClassPattern<
-	NameSlot extends T.ClassPattern.Config['name'],
+	TypeSlot extends T.ClassPattern.Config['type'],
 	ArgumentsSlot extends T.ClassPattern.Config['arguments']
->(config: RefusingConfig<T.ClassPattern.Config, { name: NameSlot; arguments: ArgumentsSlot }>): T.ClassPattern.Bound;
+>(config: RefusingConfig<T.ClassPattern.Config, { type: TypeSlot; arguments: ArgumentsSlot }>): T.ClassPattern.Bound;
 export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _arguments = wrapHoisted(
 		config.arguments,
 		(v: readonly never[]) =>
@@ -5649,12 +5649,12 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 		TSKindId.ListPatternCasePatterns
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'class_pattern', { name: _name, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ClassPattern as const, { _name, _arguments });
+	handle?.verifyStored?.(TSKindId.ClassPattern as const, { _type, _arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClassPattern as const);
-		storeCell(arena, record, 2, _name);
+		storeCell(arena, record, 2, _type);
 		storeCell(arena, record, 3, _arguments);
 		const node = arena.view(record);
 		return node as unknown as T.ClassPattern.Bound;
@@ -5663,7 +5663,7 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 
 function buildClassPattern$patch(source: object, config: T.ClassPattern.Config): T.ClassPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _arguments = wrapHoisted(
 		config.arguments,
 		(v: readonly never[]) =>
@@ -5675,12 +5675,12 @@ function buildClassPattern$patch(source: object, config: T.ClassPattern.Config):
 		TSKindId.ListPatternCasePatterns
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'class_pattern', { name: _name, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, arguments: _arguments });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ClassPattern as const, { _name, _arguments });
+	handle?.verifyStored?.(TSKindId.ClassPattern as const, { _type, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.ClassPattern.Bound;
@@ -5688,27 +5688,27 @@ function buildClassPattern$patch(source: object, config: T.ClassPattern.Config):
 }
 function buildClassPattern$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.ClassPattern.Config>] | ['arguments', Partial<T.ClassPattern.Config>]
+	...[slot, input]: ['type', Partial<T.ClassPattern.Config>] | ['arguments', Partial<T.ClassPattern.Config>]
 ): T.ClassPattern.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
+			case 'type':
 			case 'arguments':
 				return buildClassPattern$patch(source, { ...(inputs.config as T.ClassPattern.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'type': {
 			const config = input;
-			const _name = config.name;
+			const _type = config.type;
 			return setSlot(
 				source,
 				TSKindId.ClassPattern as const,
 				'class_pattern',
 				0,
-				'name',
-				_name
+				'type',
+				_type
 			) as unknown as T.ClassPattern.Bound;
 		}
 		case 'arguments': {
@@ -5737,9 +5737,9 @@ function buildClassPattern$set(
 function withClassPattern(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.DottedName>) =>
-				rebuilt(node, handle, () => buildClassPattern$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildClassPattern$set(node, 'type', { type: value }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -21070,7 +21070,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, 3, 1, 3, 0, '_pattern']
 		],
 		196: [
-			[2, 2, 1, 1, 0, '_name'],
+			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
 		197: [

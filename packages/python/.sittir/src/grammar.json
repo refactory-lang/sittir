@@ -2754,7 +2754,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "type",
           "content": {
             "type": "ALIAS",
             "content": {

@@ -4123,7 +4123,7 @@ export function wrapClassPattern(data: T.ClassPattern, tree: TreeHandle): T.Clas
 		...data,
 		$type: TSKindId.ClassPattern as const,
 		$with: undefined as unknown as object,
-		name: O.objectClassPattern$name,
+		type: O.objectClassPattern$type,
 		arguments: O.objectClassPattern$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -4142,7 +4142,7 @@ export function wrapClassPattern(data: T.ClassPattern, tree: TreeHandle): T.Clas
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		name: O.objectClassPattern$with$name,
+		type: O.objectClassPattern$with$type,
 		arguments: O.objectClassPattern$with$arguments,
 		[RECEIVER]: node
 	};
@@ -4154,10 +4154,10 @@ function wrapClassPattern$with(node: Held, setter: string, args: readonly unknow
 	const data = node[INPUT] as T.ClassPattern;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.ClassPattern['_name']>) =>
+		case 'type':
+			return applySetter(args, (v: NonNullable<T.ClassPattern['_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapClassPattern({ ...$edited(data), _name: admitSlot(handle, TSKindId.ClassPattern, 'name', v) }, tree)
+					wrapClassPattern({ ...$edited(data), _type: admitSlot(handle, TSKindId.ClassPattern, 'type', v) }, tree)
 				)
 			);
 		case 'arguments':
@@ -16138,7 +16138,7 @@ function viewKeywordPattern(data: RecordPosition, tree: TreeHandle): T.KeywordPa
 	return node as unknown as T.KeywordPattern.Parsed;
 }
 
-function viewClassPattern$name(this: RecordHandle) {
+function viewClassPattern$type(this: RecordHandle) {
 	return viewSlot<T.DottedName>(this, 2, 1, 1, 2);
 }
 function viewClassPattern$arguments(this: RecordHandle) {
@@ -16166,7 +16166,7 @@ function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPatter
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		name: viewClassPattern$name,
+		type: viewClassPattern$type,
 		arguments: viewClassPattern$arguments,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -16179,7 +16179,7 @@ function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPatter
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: $with$name, arguments: $with$arguments, [RECEIVER]: node };
+	node.$with = { type: $with$type, arguments: $with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ClassPattern.Parsed;
 }

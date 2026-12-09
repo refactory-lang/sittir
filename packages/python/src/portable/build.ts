@@ -1346,6 +1346,9 @@ type clause_case_match$161_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -1360,9 +1363,6 @@ type clause_case_match$161_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -1532,6 +1532,9 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return b.casePattern(b.simplePattern(pattern_complex_subtract$197(value)));
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('clause.case.match.pattern', value);
 		case 'list':
 		case 'pattern.list':
 			return b.casePattern(b.simplePattern(pattern_list$285(value)));
@@ -1546,9 +1549,6 @@ const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return b.casePattern(b.simplePattern(pattern_rest_map$302(value)));
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('clause.case.match.pattern', value);
 		case 'field':
 		case 'pattern.struct.field':
 			return b.casePattern(pattern_struct_field$194(value));
@@ -64218,6 +64218,9 @@ type pattern_as$190_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -64232,9 +64235,6 @@ type pattern_as$190_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -64400,6 +64400,9 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return b.casePattern(b.simplePattern(pattern_complex_subtract$197(value)));
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.as.pattern', value);
 		case 'list':
 		case 'pattern.list':
 			return b.casePattern(b.simplePattern(pattern_list$285(value)));
@@ -64414,9 +64417,6 @@ const pattern_as$190_pattern = (value: pattern_as$190_pattern$Item) => {
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return b.casePattern(b.simplePattern(pattern_rest_map$302(value)));
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.as.pattern', value);
 		case 'field':
 		case 'pattern.struct.field':
 			return b.casePattern(pattern_struct_field$194(value));
@@ -64959,6 +64959,9 @@ type pattern_list$203_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -64973,9 +64976,6 @@ type pattern_list$203_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -65123,6 +65123,9 @@ const pattern_list$203_elements$item = (value: pattern_list$203_elements$item$It
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return unbuilt('pattern.list.elements', value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.list.elements', value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$203(value);
@@ -65136,9 +65139,6 @@ const pattern_list$203_elements$item = (value: pattern_list$203_elements$item$It
 			return pattern_rest$206(value);
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return unbuilt('pattern.list.elements', value);
-		case 'struct':
-		case 'pattern.struct':
 			return unbuilt('pattern.list.elements', value);
 		case 'field':
 		case 'pattern.struct.field':
@@ -65282,6 +65282,9 @@ type pattern_list$285_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -65296,9 +65299,6 @@ type pattern_list$285_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -65472,6 +65472,9 @@ const pattern_list$285_elements$item = (value: pattern_list$285_elements$item$It
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return b.casePattern(b.simplePattern(pattern_complex_subtract$197(value)));
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.list.elements', value);
 		case 'list':
 		case 'pattern.list':
 			return b.casePattern(b.simplePattern(pattern_list$285(value)));
@@ -65486,9 +65489,6 @@ const pattern_list$285_elements$item = (value: pattern_list$285_elements$item$It
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return b.casePattern(b.simplePattern(pattern_rest_map$302(value)));
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.list.elements', value);
 		case 'field':
 		case 'pattern.struct.field':
 			return b.casePattern(pattern_struct_field$194(value));
@@ -65649,6 +65649,9 @@ type pattern_or$191_left$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -65663,9 +65666,6 @@ type pattern_or$191_left$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -65816,6 +65816,9 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return pattern_complex_subtract$197(value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.or.left', value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$285(value);
@@ -65830,9 +65833,6 @@ const pattern_or$191_left = (value: pattern_or$191_left$Item) => {
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return pattern_rest_map$302(value);
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.or.left', value);
 		case 'tuple':
 		case 'pattern.tuple':
 			return pattern_tuple$284(value);
@@ -65960,6 +65960,9 @@ type pattern_or$191_right$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -65974,9 +65977,6 @@ type pattern_or$191_right$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -66127,6 +66127,9 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return pattern_complex_subtract$197(value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.or.right', value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$285(value);
@@ -66141,9 +66144,6 @@ const pattern_or$191_right = (value: pattern_or$191_right$Item) => {
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return pattern_rest_map$302(value);
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.or.right', value);
 		case 'tuple':
 		case 'pattern.tuple':
 			return pattern_tuple$284(value);
@@ -66448,6 +66448,9 @@ type pattern_struct_field$194_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -66462,9 +66465,6 @@ type pattern_struct_field$194_pattern$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -66615,6 +66615,9 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return pattern_complex_subtract$197(value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.struct.field.pattern', value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$285(value);
@@ -66629,9 +66632,6 @@ const pattern_struct_field$194_pattern = (value: pattern_struct_field$194_patter
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return pattern_rest_map$302(value);
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.struct.field.pattern', value);
 		case 'tuple':
 		case 'pattern.tuple':
 			return pattern_tuple$284(value);
@@ -66771,6 +66771,9 @@ type pattern_tuple$202_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -66785,9 +66788,6 @@ type pattern_tuple$202_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -66935,6 +66935,9 @@ const pattern_tuple$202_elements$item = (value: pattern_tuple$202_elements$item$
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return unbuilt('pattern.tuple.elements', value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.tuple.elements', value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$203(value);
@@ -66948,9 +66951,6 @@ const pattern_tuple$202_elements$item = (value: pattern_tuple$202_elements$item$
 			return pattern_rest$206(value);
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return unbuilt('pattern.tuple.elements', value);
-		case 'struct':
-		case 'pattern.struct':
 			return unbuilt('pattern.tuple.elements', value);
 		case 'field':
 		case 'pattern.struct.field':
@@ -67094,6 +67094,9 @@ type pattern_tuple$284_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -67108,9 +67111,6 @@ type pattern_tuple$284_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -67284,6 +67284,9 @@ const pattern_tuple$284_elements$item = (value: pattern_tuple$284_elements$item$
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return b.casePattern(b.simplePattern(pattern_complex_subtract$197(value)));
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.tuple.elements', value);
 		case 'list':
 		case 'pattern.list':
 			return b.casePattern(b.simplePattern(pattern_list$285(value)));
@@ -67298,9 +67301,6 @@ const pattern_tuple$284_elements$item = (value: pattern_tuple$284_elements$item$
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return b.casePattern(b.simplePattern(pattern_rest_map$302(value)));
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.tuple.elements', value);
 		case 'field':
 		case 'pattern.struct.field':
 			return b.casePattern(pattern_struct_field$194(value));
@@ -67443,6 +67443,9 @@ type pattern_tuple_bare$223_elements$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -67457,9 +67460,6 @@ type pattern_tuple_bare$223_elements$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -67607,6 +67607,9 @@ const pattern_tuple_bare$223_elements = (value: pattern_tuple_bare$223_elements$
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return unbuilt('pattern.tuple.bare.elements', value);
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.tuple.bare.elements', value);
 		case 'list':
 		case 'pattern.list':
 			return pattern_list$203(value);
@@ -67620,9 +67623,6 @@ const pattern_tuple_bare$223_elements = (value: pattern_tuple_bare$223_elements$
 			return pattern_rest$206(value);
 		case 'rest.map':
 		case 'pattern.rest.map':
-			return unbuilt('pattern.tuple.bare.elements', value);
-		case 'struct':
-		case 'pattern.struct':
 			return unbuilt('pattern.tuple.bare.elements', value);
 		case 'field':
 		case 'pattern.struct.field':
@@ -67766,6 +67766,9 @@ type pattern_tuple_bare$281_elements$Item =
 	| BuildInput<PythonMap, 'pattern.complex.subtract'>
 	| TailInput<PythonMap, 'pattern.complex.subtract', 'subtract'>
 	| PythonMap['nodes']['pattern.complex.subtract']
+	| BuildInput<PythonMap, 'pattern.expression.call.construct'>
+	| TailInput<PythonMap, 'pattern.expression.call.construct', 'construct'>
+	| PythonMap['nodes']['pattern.expression.call.construct']
 	| BuildInput<PythonMap, 'pattern.list'>
 	| TailInput<PythonMap, 'pattern.list', 'list'>
 	| PythonMap['nodes']['pattern.list']
@@ -67780,9 +67783,6 @@ type pattern_tuple_bare$281_elements$Item =
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
 	| PythonMap['nodes']['pattern.rest.map']
-	| BuildInput<PythonMap, 'pattern.struct'>
-	| TailInput<PythonMap, 'pattern.struct', 'struct'>
-	| PythonMap['nodes']['pattern.struct']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -67956,6 +67956,9 @@ const pattern_tuple_bare$281_elements = (value: pattern_tuple_bare$281_elements$
 		case 'subtract':
 		case 'pattern.complex.subtract':
 			return b.casePattern(b.simplePattern(pattern_complex_subtract$197(value)));
+		case 'construct':
+		case 'pattern.expression.call.construct':
+			return unbuilt('pattern.tuple.bare.elements', value);
 		case 'list':
 		case 'pattern.list':
 			return b.casePattern(b.simplePattern(pattern_list$285(value)));
@@ -67970,9 +67973,6 @@ const pattern_tuple_bare$281_elements = (value: pattern_tuple_bare$281_elements$
 		case 'rest.map':
 		case 'pattern.rest.map':
 			return b.casePattern(b.simplePattern(pattern_rest_map$302(value)));
-		case 'struct':
-		case 'pattern.struct':
-			return unbuilt('pattern.tuple.bare.elements', value);
 		case 'field':
 		case 'pattern.struct.field':
 			return b.casePattern(pattern_struct_field$194(value));

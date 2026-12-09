@@ -319,7 +319,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['pattern', 1, undefined, '_pattern']
 	],
 	196: [
-		['name', 0, undefined, '_name'],
+		['type', 0, undefined, '_type'],
 		['arguments', 1, undefined, '_arguments']
 	],
 	197: [
@@ -1481,17 +1481,17 @@ export const structure: StructureTable = Object.freeze({
 	},
 	196: {
 		kind: 'class_pattern',
-		required: [['_name', 'name']],
+		required: [['_type', 'type']],
 		single: [
-			['_name', 'ClassPattern.name'],
+			['_type', 'ClassPattern.type'],
 			['_arguments', 'ClassPattern.arguments']
 		],
 		nodeOnly: [
-			['_name', 'ClassPattern.name', 'a built DottedName', [187]],
+			['_type', 'ClassPattern.type', 'a built DottedName', [187]],
 			['_arguments', 'ClassPattern.arguments', 'a built ListPatternCasePatterns', [270]]
 		],
 		hoisted: [['arguments', 'ClassPattern.arguments', 'a built ListPatternCasePatterns', [188, 189, 190, 194, 270]]],
-		config: ['name', 'arguments']
+		config: ['type', 'arguments']
 	},
 	197: {
 		kind: 'complex_pattern',

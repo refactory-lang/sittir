@@ -3556,10 +3556,10 @@ export interface KeywordPattern {
 
 export interface ClassPattern {
 	readonly $type: TSKindId.ClassPattern;
-	readonly _name: DottedName;
+	readonly _type: DottedName;
 	readonly _arguments?: ListPatternCasePatterns;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _type: 'type';
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
@@ -3572,10 +3572,10 @@ export interface ClassPattern {
 		readonly arguments?: NonEmptyArray<CasePattern> | ListPatternCasePatterns;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.DottedName>;
+		readonly type: SlotHint<T.DottedName>;
 		readonly arguments: SlotHint<NonNullable<T.ClassPattern.Config>['arguments'], true>;
 	};
-	readonly name: () => DottedName;
+	readonly type: () => DottedName;
 	readonly arguments: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
 }
 

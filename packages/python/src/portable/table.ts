@@ -13398,7 +13398,7 @@ export const build: PortableBuildTable = {
 						[191, 'right'],
 						[193, 'key'],
 						[194, 'pattern'],
-						[196, 'name'],
+						[196, 'type'],
 						[360, 'names']
 					]
 				},
@@ -15794,6 +15794,139 @@ export const build: PortableBuildTable = {
 			],
 			flags: ['sign']
 		},
+		'pattern.expression.call.construct': {
+			root: true,
+			arms: [
+				{
+					kind: 196,
+					builder: 'classPattern',
+					slots: [
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [196, 'type'],
+									kinds: [187]
+								}
+							]
+						},
+						{
+							name: 'arguments',
+							steps: [
+								{
+									key: 'arguments',
+									stored: '_arguments',
+									builder: 'listPatternCasePatterns',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [270, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [188, 'content'],
+									kinds: [190],
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										}
+									]
+								},
+								{
+									at: [189, 'content'],
+									kinds: [
+										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
+										197, 252, 253, 260, 261, 284, 285, 290, 292, 293, 294, 295, 296, 297, 301, 302
+									],
+									tokens: {
+										_: 290
+									},
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										},
+										{
+											builder: 'simplePattern',
+											key: 'content'
+										}
+									]
+								}
+							],
+							reads: [
+								68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 190, 191, 192, 195, 196,
+								197, 252, 253, 260, 261, 284, 285, 290, 292, 293, 294, 295, 296, 297, 301, 302
+							],
+							takers: {
+								integer: 'literal.number.integer',
+								float: 'literal.number.float',
+								bigint: 'literal.number.integer.big',
+								true: 'literal.boolean.true',
+								false: 'literal.boolean.false'
+							}
+						},
+						{
+							name: 'fields',
+							steps: [
+								{
+									key: 'arguments',
+									stored: '_arguments',
+									builder: 'listPatternCasePatterns',
+									optional: true
+								},
+								{
+									key: 'items'
+								}
+							],
+							multiple: false,
+							list: true,
+							seats: [
+								{
+									at: [270, 'items'],
+									kinds: [],
+									many: true
+								},
+								{
+									at: [188, 'content'],
+									kinds: [194],
+									within: [
+										{
+											builder: 'casePattern',
+											key: 'content'
+										}
+									]
+								}
+							],
+							reads: [194]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							absent: [],
+							required: ['type']
+						}
+					]
+				}
+			]
+		},
 		'pattern.list': {
 			root: false,
 			arms: [
@@ -16337,113 +16470,6 @@ export const build: PortableBuildTable = {
 						[193, 'key'],
 						[194, 'pattern'],
 						[271, 'items']
-					]
-				}
-			]
-		},
-		'pattern.struct': {
-			root: true,
-			arms: [
-				{
-					kind: 196,
-					builder: 'classPattern',
-					slots: [
-						{
-							name: 'type',
-							steps: [
-								{
-									key: 'name'
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [196, 'name'],
-									kinds: [187]
-								}
-							]
-						},
-						{
-							name: 'fields',
-							steps: [
-								{
-									key: 'arguments',
-									stored: '_arguments',
-									optional: true
-								}
-							],
-							multiple: false,
-							seats: [
-								{
-									at: [196, 'arguments'],
-									kinds: []
-								},
-								{
-									at: [270, 'items'],
-									kinds: [],
-									within: [
-										{
-											builder: 'listPatternCasePatterns',
-											key: 'items'
-										}
-									],
-									many: true
-								},
-								{
-									at: [188, 'content'],
-									kinds: [190, 194],
-									within: [
-										{
-											builder: 'listPatternCasePatterns',
-											key: 'items'
-										},
-										{
-											builder: 'casePattern',
-											key: 'content'
-										}
-									]
-								},
-								{
-									at: [189, 'content'],
-									kinds: [
-										68, 69, 70, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 187, 191, 192, 195, 196,
-										197, 252, 253, 260, 261, 284, 285, 290, 292, 293, 294, 295, 296, 297, 301, 302
-									],
-									tokens: {
-										_: 290
-									},
-									within: [
-										{
-											builder: 'listPatternCasePatterns',
-											key: 'items'
-										},
-										{
-											builder: 'casePattern',
-											key: 'content'
-										},
-										{
-											builder: 'simplePattern',
-											key: 'content'
-										}
-									]
-								}
-							],
-							takers: {
-								integer: 'literal.number.integer',
-								float: 'literal.number.float',
-								bigint: 'literal.number.integer.big',
-								true: 'literal.boolean.true',
-								false: 'literal.boolean.false'
-							}
-						}
-					],
-					presets: [],
-					flags: {},
-					when: [
-						{
-							absent: [],
-							required: ['type']
-						}
 					]
 				}
 			]

@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "9b5c551d484a7ebb6665f12cf2645654488f958f0d12c7386283df7cde8889c0";
+export const hash = "b53330ba16c10f8030e42715ba11e0f0a5a46ceff1dad5825d14f927c30d888c";
 
 export const renames = {
 	module: "file",
@@ -63,7 +63,7 @@ export const renames = {
 	type_conversion: "conversion_interpolation_expression",
 	union_pattern: "or_pattern",
 	dict_pattern: "map_pattern",
-	class_pattern: "struct_pattern",
+	class_pattern: "construct_pattern",
 	keyword_pattern: "field_struct_pattern",
 	splat_type: "rest_type",
 	string: "string_literal",
@@ -109,7 +109,7 @@ export default grammar(
 			case_clause: { "1/0/1": alias("bare_tuple_pattern") },
 			case_pattern_list: { "0/0": field("elements"), "1/0/0": field("elements"), "2/0": field("elements") },
 			class_definition: [{ "3": field("bases") }, { "body:/(suite_block as suite_block_class_declaration)/(block_statement as block_class_declaration)/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)), "body:/(suite_block as suite_block_class_declaration)/(block_statement as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)) }],
-			class_pattern: { "0/0": alias("qualified_identifier") },
+			class_pattern: [{ "0": field("type") }, { "0/0": alias("qualified_identifier") }],
 			conditional_expression: { "0": field("consequence") },
 			default_parameter: { "2": field("default") },
 			dictionary_splat_pattern: { "1": field("pattern") },

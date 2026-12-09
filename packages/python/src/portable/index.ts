@@ -535,6 +535,9 @@ export interface PortableIds {
 	'pattern.complex': TSKindId.ComplexPattern;
 	'pattern.complex.add': TSKindId.ComplexPattern;
 	'pattern.complex.subtract': TSKindId.ComplexPattern;
+	'pattern.expression': TSKindId.ClassPattern;
+	'pattern.expression.call': TSKindId.ClassPattern;
+	'pattern.expression.call.construct': TSKindId.ClassPattern;
 	'pattern.identifier': TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'pattern.list': TSKindId.CaseListPattern | TSKindId.ListPattern;
 	'pattern.literal':
@@ -577,7 +580,7 @@ export interface PortableIds {
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList;
 	'pattern.rest.map': TSKindId.DictionarySplatPattern | TSKindId.SplatPatternDictionary;
-	'pattern.struct': TSKindId.ClassPattern | TSKindId.KeywordPattern;
+	'pattern.struct': TSKindId.KeywordPattern;
 	'pattern.struct.field': TSKindId.KeywordPattern;
 	'pattern.subscript': TSKindId.Subscript;
 	'pattern.tuple': TSKindId.CasePatternList | TSKindId.CaseTuplePattern | TSKindId.PatternList | TSKindId.TuplePattern;
@@ -1028,6 +1031,9 @@ export interface PortableTexts {
 	'pattern.complex': never;
 	'pattern.complex.add': never;
 	'pattern.complex.subtract': never;
+	'pattern.expression': never;
+	'pattern.expression.call': never;
+	'pattern.expression.call.construct': never;
 	'pattern.identifier': never;
 	'pattern.list': never;
 	'pattern.literal': never;
@@ -1551,6 +1557,7 @@ export interface PortableKindsAt {
 		readonly $path: 'pattern';
 		readonly as: PortableKindsAt['pattern.as'];
 		readonly complex: PortableKindsAt['pattern.complex'];
+		readonly expression: PortableKindsAt['pattern.expression'];
 		readonly identifier: PortableKindsAt['pattern.identifier'];
 		readonly list: PortableKindsAt['pattern.list'];
 		readonly literal: PortableKindsAt['pattern.literal'];
@@ -1571,6 +1578,15 @@ export interface PortableKindsAt {
 	};
 	'pattern.complex.add': { readonly $path: 'pattern.complex.add' };
 	'pattern.complex.subtract': { readonly $path: 'pattern.complex.subtract' };
+	'pattern.expression': {
+		readonly $namespace: 'pattern.expression';
+		readonly call: PortableKindsAt['pattern.expression.call'];
+	};
+	'pattern.expression.call': {
+		readonly $namespace: 'pattern.expression.call';
+		readonly construct: PortableKindsAt['pattern.expression.call.construct'];
+	};
+	'pattern.expression.call.construct': { readonly $path: 'pattern.expression.call.construct' };
 	'pattern.identifier': { readonly $namespace: 'pattern.identifier' };
 	'pattern.list': { readonly $path: 'pattern.list' };
 	'pattern.literal': { readonly $namespace: 'pattern.literal' };
@@ -2926,6 +2942,7 @@ export interface PortableIsAt {
 	pattern: PortableGuard<PortableIds['pattern'], PythonNode, TSKindId, PortableTexts['pattern']> & {
 		readonly as: PortableIsAt['pattern.as'];
 		readonly complex: PortableIsAt['pattern.complex'];
+		readonly expression: PortableIsAt['pattern.expression'];
 		readonly identifier: PortableIsAt['pattern.identifier'];
 		readonly list: PortableIsAt['pattern.list'];
 		readonly literal: PortableIsAt['pattern.literal'];
@@ -2959,6 +2976,24 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['pattern.complex.subtract']
+	> & {};
+	'pattern.expression': PortableGuard<
+		PortableIds['pattern.expression'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression']
+	> & { readonly call: PortableIsAt['pattern.expression.call'] };
+	'pattern.expression.call': PortableGuard<
+		PortableIds['pattern.expression.call'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.call']
+	> & { readonly construct: PortableIsAt['pattern.expression.call.construct'] };
+	'pattern.expression.call.construct': PortableGuard<
+		PortableIds['pattern.expression.call.construct'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['pattern.expression.call.construct']
 	> & {};
 	'pattern.identifier': PortableGuard<
 		PortableIds['pattern.identifier'],
@@ -3905,6 +3940,9 @@ const table: PortableTable = {
 		'pattern.complex': { ids: [TSKindId.ComplexPattern], exact: true },
 		'pattern.complex.add': { ids: [TSKindId.ComplexPattern], exact: false },
 		'pattern.complex.subtract': { ids: [TSKindId.ComplexPattern], exact: false },
+		'pattern.expression': { ids: [TSKindId.ClassPattern], exact: true },
+		'pattern.expression.call': { ids: [TSKindId.ClassPattern], exact: true },
+		'pattern.expression.call.construct': { ids: [TSKindId.ClassPattern], exact: true },
 		'pattern.identifier': {
 			ids: [TSKindId.DottedName, TSKindId.Identifier, TSKindId.MemberType],
 			exact: true,
@@ -3960,7 +3998,7 @@ const table: PortableTable = {
 			exact: true
 		},
 		'pattern.rest.map': { ids: [TSKindId.DictionarySplatPattern, TSKindId.SplatPatternDictionary], exact: true },
-		'pattern.struct': { ids: [TSKindId.ClassPattern, TSKindId.KeywordPattern], exact: true },
+		'pattern.struct': { ids: [TSKindId.KeywordPattern], exact: true },
 		'pattern.struct.field': { ids: [TSKindId.KeywordPattern], exact: true },
 		'pattern.subscript': { ids: [TSKindId.Subscript], exact: true, targets: ['expression.subscript'] },
 		'pattern.tuple': {
@@ -4475,7 +4513,7 @@ const table: PortableTable = {
 		[TSKindId.CasePatternList]: [{ path: 'pattern.tuple.bare', within: [], test: [] }],
 		[TSKindId.CaseTuplePattern]: [{ path: 'pattern.tuple', within: [], test: [] }],
 		[TSKindId.ClassDefinition]: [{ path: 'declaration.type.class', within: [], test: [] }],
-		[TSKindId.ClassPattern]: [{ path: 'pattern.struct', within: [], test: [] }],
+		[TSKindId.ClassPattern]: [{ path: 'pattern.expression.call.construct', within: [], test: [] }],
 		[TSKindId.Comment]: [{ path: 'comment.line', within: [], test: [] }],
 		[TSKindId.ComparisonOperator]: [
 			{

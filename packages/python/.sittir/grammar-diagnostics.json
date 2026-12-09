@@ -548,22 +548,6 @@
   {
     "scope": "grammar",
     "grammar": "python",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.struct.fields: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.struct.type: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
     "code": "portable-value-unshaped",
     "severity": "warning",
     "canProceed": true,
@@ -959,7 +943,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.struct: type has no exact set"
+    "message": "pattern.expression.call.construct: arguments, which arguments and fields share, may be left out"
   },
   {
     "scope": "grammar",

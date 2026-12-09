@@ -4033,7 +4033,7 @@ export function coerceToKeywordPattern(input: T.KeywordPattern.Loose): ReturnTyp
 	});
 }
 
-export function resolveClassPattern_name(value: T.ClassPattern.LooseConfig['name']): Admit<T.ClassPattern['_name']> {
+export function resolveClassPattern_type(value: T.ClassPattern.LooseConfig['type']): Admit<T.ClassPattern['_type']> {
 	return _resolveOneBranch<T.DottedName>(value, 'dotted_name');
 }
 
@@ -4056,7 +4056,7 @@ export function coerceToClassPattern(input: T.ClassPattern.Loose): ReturnType<ty
 		return input as unknown as ReturnType<typeof F.buildClassPattern>;
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [input]);
 	return F.buildClassPattern({
-		name: resolveClassPattern_name(input.name),
+		type: resolveClassPattern_type(input.type),
 		arguments: resolveClassPattern_arguments(input.arguments)
 	});
 }
@@ -9827,7 +9827,7 @@ export const _slotKeys: { readonly [kind: string]: readonly string[] | undefined
 		dict_pattern: ['elements'],
 		key_value_pattern: ['key', 'value'],
 		keyword_pattern: ['name', 'pattern'],
-		class_pattern: ['name', 'arguments'],
+		class_pattern: ['type', 'arguments'],
 		complex_pattern: ['sign', 'real', 'operator', 'imaginary'],
 		parameters_elements: ['items'],
 		patterns: ['items'],

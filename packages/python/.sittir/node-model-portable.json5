@@ -1934,10 +1934,10 @@
       ]
     },
     "class_pattern": {
-      "vocab": "pattern.struct",
+      "vocab": "pattern.expression.call.construct",
       "read": [
         {
-          "vocab": "pattern.struct",
+          "vocab": "pattern.expression.call.construct",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -1948,22 +1948,61 @@
         {
           "name": "type",
           "route": "slot",
-          "slot": "name",
+          "slot": "type",
           "path": [
             {
               "owner": "class_pattern",
-              "slot": "name"
+              "slot": "type"
+            }
+          ]
+        },
+        {
+          "name": "arguments",
+          "route": "nested",
+          "via": [
+            {
+              "field": "arguments",
+              "kind": "list_pattern_case_patterns",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "list_pattern_case_patterns",
+          "slot": "item",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "class_pattern",
+              "slot": "arguments"
+            },
+            {
+              "owner": "list_pattern_case_patterns",
+              "slot": "item"
             }
           ]
         },
         {
           "name": "fields",
-          "route": "slot",
-          "slot": "arguments",
+          "route": "nested",
+          "via": [
+            {
+              "field": "arguments",
+              "kind": "list_pattern_case_patterns",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "list_pattern_case_patterns",
+          "slot": "item",
+          "multiple": false,
           "path": [
             {
               "owner": "class_pattern",
               "slot": "arguments"
+            },
+            {
+              "owner": "list_pattern_case_patterns",
+              "slot": "item"
             }
           ]
         }
@@ -9345,20 +9384,20 @@
       },
       {
         "depth": 2,
-        "paths": 70,
-        "kinds": 71,
+        "paths": 71,
+        "kinds": 70,
         "refinements": 1
       },
       {
         "depth": 3,
-        "paths": 68,
+        "paths": 69,
         "kinds": 60,
-        "refinements": 39
+        "refinements": 38
       },
       {
         "depth": 4,
-        "paths": 65,
-        "kinds": 19,
+        "paths": 66,
+        "kinds": 20,
         "refinements": 30
       },
       {

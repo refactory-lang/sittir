@@ -1,10 +1,7 @@
 {
 	"unmapped": 13,
 	"compiling": ["python", "rust", "typescript"],
-	"vocabularyDisagreements": [
-		"pattern.struct.fields: routed, but its interface does not declare it",
-		"pattern.struct.type: routed, but its interface does not declare it"
-	],
+	"vocabularyDisagreements": [],
 	"unroutedScope": [],
 	"stoppedAtClones": [
 		"python: constructor_declaration @declaration.function",

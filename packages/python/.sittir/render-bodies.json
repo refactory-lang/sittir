@@ -780,7 +780,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "type"
 		},
 		{
 			"kind": "seam",

@@ -4934,12 +4934,12 @@ export function objectKeywordPattern$with$pattern(this: WithMembers, ...args: un
 }
 
 export function buildClassPattern<
-	NameSlot extends T.ClassPattern.Config['name'],
+	TypeSlot extends T.ClassPattern.Config['type'],
 	ArgumentsSlot extends T.ClassPattern.Config['arguments']
->(config: RefusingConfig<T.ClassPattern.Config, { name: NameSlot; arguments: ArgumentsSlot }>): T.ClassPattern.Bound;
+>(config: RefusingConfig<T.ClassPattern.Config, { type: TypeSlot; arguments: ArgumentsSlot }>): T.ClassPattern.Bound;
 export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassPattern, [config]);
-	const _name = config.name;
+	const _type = config.type;
 	const _arguments = wrapHoisted(
 		config.arguments,
 		(v: readonly never[]) =>
@@ -4951,14 +4951,14 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 		TSKindId.ListPatternCasePatterns
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'class_pattern', { name: _name, arguments: _arguments });
+	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, arguments: _arguments });
 	const node = {
 		$type: TSKindId.ClassPattern as const,
-		_name,
+		_type,
 		_arguments,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		name: objectClassPattern$name,
+		type: objectClassPattern$type,
 		arguments: objectClassPattern$arguments,
 		$render: objectRender,
 		toString: handleToString,
@@ -4972,7 +4972,7 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 		[WITH]: buildClassPattern$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { name: objectClassPattern$with$name, arguments: objectClassPattern$with$arguments, [RECEIVER]: node };
+	node.$with = { type: objectClassPattern$with$type, arguments: objectClassPattern$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ClassPattern.Bound;
 }
@@ -4981,9 +4981,9 @@ function buildClassPattern$with(node: Held, setter: string, args: readonly unkno
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ClassPattern.Config;
 	switch (setter) {
-		case 'name':
+		case 'type':
 			return applySetter(args, (value: Admit<T.DottedName>) =>
-				rebuilt(node, handle, () => buildClassPattern({ ...config, name: value }))
+				rebuilt(node, handle, () => buildClassPattern({ ...config, type: value }))
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -5013,8 +5013,8 @@ function buildClassPattern$with(node: Held, setter: string, args: readonly unkno
 	}
 	throw new Error(`class_pattern has no $with.${setter}`);
 }
-export function objectClassPattern$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+export function objectClassPattern$type(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_type');
 }
 const objectClassPattern$arguments$hops: readonly HoistHop[] = [
 	objectHop('items', '_item', true),
@@ -5023,8 +5023,8 @@ const objectClassPattern$arguments$hops: readonly HoistHop[] = [
 export function objectClassPattern$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_arguments'), objectClassPattern$arguments$hops, true);
 }
-export function objectClassPattern$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
+export function objectClassPattern$with$type(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'type', args);
 }
 export function objectClassPattern$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);

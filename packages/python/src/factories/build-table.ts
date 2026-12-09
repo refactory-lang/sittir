@@ -248,16 +248,14 @@ export interface Routes<Table extends AnyTable> {
 		readonly plain: typeof F.buildIntegerDecimalPlain;
 	};
 	readonly keywordPattern$classPattern: <
-		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Routes<Table>['classPattern']>[0];
-		}
+		const V extends OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+			ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Routes<Table>['classPattern']>[0];
-				}
+				OmitEach<ArgsOf<Table['buildKeywordPattern']>[0], 'pattern'> &
+					ConfigObject<ArgsOf<Routes<Table>['classPattern']>[0]>
 			>,
 		options?: OptionsArg<Table['buildKeywordPattern']>
 	) => ReturnType<Table['buildKeywordPattern']>;

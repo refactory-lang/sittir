@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import python from '@sittir/python';
-import type { PortableBuildTable, PortableSeat, PortableSlotRoute } from '@sittir/types';
 import { createEngine } from '../src/create-engine.ts';
 import { portableBuilder } from '../src/portable/build.ts';
 import { builtReadsAs, classifierOf, factsOf, flagHolders, flagHolds, otherTested, portableTextOf, readSlots, slotsOf } from '../src/portable/classify.ts';
@@ -11,44 +10,10 @@ const engine = await sharedEngine(() => createEngine(python, { api: 'strict' }))
 const rows = engine.portable!;
 const table = await (await python.load()).portableBuild!();
 
-const PATH = 'pattern.struct';
-const LIST = 'listPatternCasePatterns';
-const KEYWORD = python.kinds.KeywordPattern;
-const [arm] = table.paths[PATH]!.arms;
-const whole = arm!.slots.find((slot) => slot.name === 'fields')!;
-const itemSeats = whole.seats.flatMap((seat): PortableSeat[] => {
-	const [list, ...within] = seat.within ?? [];
-	return list?.builder === LIST && within.length > 0 ? [{ ...seat, within }] : [];
-});
-const seatedKinds = (seats: readonly PortableSeat[]): number[] => seats.flatMap((seat) => seat.kinds);
-const holding = (keep: (kind: number) => boolean): readonly PortableSeat[] =>
-	itemSeats.flatMap((seat) => {
-		const kinds = seat.kinds.filter(keep);
-		return kinds.length === 0 ? [] : [{ ...seat, kinds }];
-	});
-const itemRoute = (name: string, seats: readonly PortableSeat[]): PortableSlotRoute => ({
-	...whole,
-	name,
-	steps: [{ ...whole.steps[0]!, builder: LIST }, { key: 'items' }],
-	list: true,
-	seats,
-	reads: seatedKinds(seats)
-});
-const positional = holding((kind) => kind !== KEYWORD);
-const keyword = holding((kind) => kind === KEYWORD);
-const split: PortableBuildTable = {
-	...table,
-	paths: {
-		...table.paths,
-		[PATH]: {
-			...table.paths[PATH]!,
-			arms: [{ ...arm!, slots: [...arm!.slots.filter((slot) => slot !== whole), itemRoute('arguments', positional), itemRoute('fields', keyword)] }]
-		}
-	}
-};
+const PATH = 'pattern.expression.call.construct';
 
 const read = portableReader({
-	table: split,
+	table,
 	classify: classifierOf(rows),
 	factsOf: (node, container) => factsOf(rows, node, container),
 	flagHolds: (value, flag) => flagHolds(rows, value, flag),
@@ -61,7 +26,7 @@ const read = portableReader({
 });
 const build = portableBuilder({
 	language: python.name,
-	table: split,
+	table,
 	builders: engine.build,
 	kindName: (kind) => engine.trivia.kindName(kind),
 	readsAs: (path, node) => builtReadsAs(rows, path, node)
