@@ -21,6 +21,9 @@
 //! second occurrence of one mismatch is a line of its own. The audit also
 //! records how many holders it visited in each source, so a change that
 //! stops it reaching a holder changes the answer instead of passing quietly.
+//! The placed reader also records each node's stored sides as the run-walking
+//! reader returns them, so a comment lost between the read and the store
+//! changes it.
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
@@ -28,6 +31,8 @@ use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateN
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
 use sittir_core::options::{ResolvedOptions, Side};
+use sittir_core::read::SideEntry;
+use sittir_core::trivia_table::TriviaSide;
 use sittir_core::render::SourceTable as _;
 use sittir_core::slot::NodeIdOrCoordinate;
 use sittir_core::tree_sitter::Language;
@@ -193,6 +198,22 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
     for one in &placed {
         let holder = sites.get(&format!("{:?}", one.site)).cloned().unwrap_or_else(|| "no node".to_owned());
         let _ = writeln!(placed_text, "{holder} {:?} {} {}", one.side, kind_text::<G>(one.kind), span_text(one.span.start, one.span.end));
+    }
+    for &(level, kid) in &walked {
+        for side in [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner] {
+            let entries: Vec<String> = records
+                .side_entries(kid.index, side, false)
+                .iter()
+                .map(|entry| match entry {
+                    SideEntry::Source { kind, span, .. } => format!("source {} {}", kind_text::<G>(*kind), span_text(span.start, span.end)),
+                    SideEntry::Layout(_) => "layout".to_owned(),
+                    SideEntry::Written(_) => "written".to_owned(),
+                })
+                .collect();
+            if !entries.is_empty() {
+                let _ = writeln!(placed_text, "{}{} {side:?} held: {}", "  ".repeat(level), kind_text::<G>(ctx.stamped_kind(kid.grammar, kid.display)), entries.join(", "));
+            }
+        }
     }
     answers.insert("placed", placed_text);
 

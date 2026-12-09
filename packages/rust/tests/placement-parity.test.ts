@@ -15,7 +15,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { coordinateOf } from '@sittir/common/utils';
+import { coordinateOf, nodeAddressOf } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
 const records = await sharedEngine(() => createEngine(rust));
@@ -138,11 +138,20 @@ function rowsOf(rs: Engine): { readonly rows: Record<string, unknown>; readonly 
 				const built = observe(rs, (control as unknown as Record<Slot, () => Placed>)[slot](), plain as Placed, control, slot);
 				const occurrence = observed.leading.join() !== built.leading.join() || observed.trailing.join() !== built.trailing.join() || observed.inner.join() !== built.inner.join() || JSON.stringify(observed.sidesAfterNeighbourChanges) !== JSON.stringify(built.sidesAfterNeighbourChanges) || observed.render !== built.render || observed.renderAfterNeighbourChanges !== built.renderAfterNeighbourChanges;
 				const slotOf = (holder: Holder): Placed => (holder as unknown as Record<Slot, () => Placed>)[slot]();
-				const identity = {
-					twoPlacementsAreOneNode: slotOf(placed).$equals(slotOf(path.place(rs, slot, read, readHolder, otherHolder))),
-					equalSpellingFromAnotherReadIsOneNode: slotOf(placed).$equals(slotOf(rs.parse(source).statements()[0] as unknown as Holder))
+				const again = slotOf(path.place(rs, slot, read, readHolder, otherHolder));
+				const spelled = slotOf(rs.parse(source).statements()[0] as unknown as Holder);
+				const addressOf = (node: Placed): string | undefined => {
+					const address = nodeAddressOf(node as never);
+					return address === undefined ? undefined : JSON.stringify(address);
 				};
-				const keepsIdentity = identity.twoPlacementsAreOneNode || identity.equalSpellingFromAnotherReadIsOneNode;
+				const identity = {
+					twoPlacementsAreOneNode: slotOf(placed).$equals(again),
+					equalSpellingFromAnotherReadIsOneNode: slotOf(placed).$equals(spelled),
+					queryAddress: addressOf(slotOf(placed)) !== undefined,
+					twoPlacementsShareAnAddress: addressOf(slotOf(placed)) === addressOf(again),
+					equalSpellingFromAnotherReadSharesAnAddress: addressOf(slotOf(placed)) === addressOf(spelled)
+				};
+				const keepsIdentity = identity.twoPlacementsAreOneNode || identity.equalSpellingFromAnotherReadIsOneNode || identity.twoPlacementsShareAnAddress || identity.equalSpellingFromAnotherReadSharesAnAddress;
 				const key = rowKey(source, slot, path);
 				rows[key] = { observed, identity, classified: keepsIdentity ? (occurrence ? 'identity and occurrence' : 'identity') : occurrence ? 'occurrence' : 'text, kind and span only' };
 				equals[key] = (placed as unknown as Record<Slot, () => Placed>)[slot]().$equals(read);

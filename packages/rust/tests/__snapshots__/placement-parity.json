@@ -28,7 +28,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -61,7 +64,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -94,7 +100,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -127,7 +136,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -160,7 +172,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -193,7 +208,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -216,7 +234,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -239,7 +260,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -262,7 +286,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -285,7 +312,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -308,7 +338,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -331,7 +364,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -354,7 +390,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -377,7 +416,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -400,7 +442,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -423,7 +468,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -446,7 +494,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -469,7 +520,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -492,7 +546,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -515,7 +572,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -538,7 +598,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -561,7 +624,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -584,7 +650,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -607,7 +676,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -630,7 +702,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -653,7 +728,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -676,7 +754,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -699,7 +780,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -722,7 +806,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -745,7 +832,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity"
 	},
@@ -776,7 +866,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -807,7 +900,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -838,7 +934,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -869,7 +968,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -900,7 +1002,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	},
@@ -931,7 +1036,10 @@
 		},
 		"identity": {
 			"twoPlacementsAreOneNode": true,
-			"equalSpellingFromAnotherReadIsOneNode": false
+			"equalSpellingFromAnotherReadIsOneNode": false,
+			"queryAddress": true,
+			"twoPlacementsShareAnAddress": true,
+			"equalSpellingFromAnotherReadSharesAnAddress": false
 		},
 		"classified": "identity and occurrence"
 	}
