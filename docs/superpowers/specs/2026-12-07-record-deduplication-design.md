@@ -44,7 +44,7 @@ This supersedes the rulings of 2026-12-07 on the cell and entry forms (a substri
 
 ### The string pool
 
-A pool entry is a length word and then the text's UTF-8 bytes, padded to a word. It holds no kind. The pool interns entries by their text: one entry per distinct text an engine holds, a read's source and a built leaf's text alike. An entry that fits shares a 16 KiB string chunk, and a longer one takes a chunk of its own, as a read's source does today.
+A pool entry is a length word and then the text's UTF-8 bytes, padded to a word. It holds no kind. The pool interns entries by their text, in two tables: native's and JavaScript's. JavaScript writes a built leaf's kind-free entry and its whole TextRef itself, as it writes entries today, with no native call, in TextRef chunks of its own whose string chunks native reads from the chunk's meta when it frees them. So each side holds one entry per distinct text, and a text both sides hold has two entries. That costs bytes only, and it is not measured (the user, 2026-12-08, choosing "JS writes its own" over one table both sides probe and a native call per text). An entry that fits shares a 16 KiB string chunk, and a longer one takes a chunk of its own, as a read's source does today.
 
 A pool entry is bytes and nothing else. Replacement ranges, edits, trivia and every other fact of a read stay with the read: two reads of one text share its entry and nothing else, so sharing identical source bytes never shares an edit. A read's identity is its read side record: each of its records' side records names it, and the read's errors, trivia and release are keyed by it, never by its source entry.
 
