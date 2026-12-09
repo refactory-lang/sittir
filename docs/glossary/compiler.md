@@ -1967,6 +1967,8 @@ Deletes hidden rules that nothing references after inlining, except alias bodies
  *  catch. */
 ```
 
+It returns the cyclic targets it withheld; link stamps them on `LinkedGrammar.cyclicInlineTargets`, and normalize and assembly read that stamp, so a hidden rule whose reference sits in an inline cycle keeps its group and seats, whoever made the cycle.
+
 The ref's own annotations survive the splice, merged over the body's: a fact stamped on the occurrence (`hoisted` on a variant deposit whose body is a single hidden symbol, `variant`/`variantOf` on an arm) describes the occurrence, not the rule being inlined, and dropping it would silently change how the host classifies.
 
 An external is never inlined: a ref to an external keeps its symbol even when the external carries a renderAs body and is stamped `inline`, so the parent slot still names the external kind instead of the body's pattern.
@@ -1982,6 +1984,8 @@ An external is never inlined: a ref to an external keeps its symbol even when th
  *  left as a plain reference — never spliced — so `inlineReferences`'s
  *  fixed point is guaranteed to exist for every other rule. */
 ```
+
+The set is the one source of the cycle fact: link keeps these references, normalize's single-use inlining skips these rules (`preserveKinds`), and assembly seats them (`seatedOf`'s `inCycle`).
 
 ### `packages/codegen/src/compiler/link.ts::aliasedSymbolWithin`
 
@@ -2665,6 +2669,8 @@ Why one group lift cannot apply, or `undefined` when it can. A path the resolver
  * is reached first.
  */
 ```
+
+A rule in `preserveKinds` is never inlined. `normalizeGrammar` fills it with the hidden complex-alias targets and `LinkedGrammar.cyclicInlineTargets`, so a group in an inline cycle keeps its reference and its node. No rule's annotations decide it.
 
 #### body
 
@@ -5759,10 +5765,7 @@ parser rule; only the sittir-side rule the model reads changes.
 // Other hidden rules survive as-is — Assemble classifies by structure
 ```
 
-A hidden rule that seats on its parent (`seatedOf`: stamped `hoisted`, and
-not a parser supertype) is a hoisted form of the kind that references it; the
-rule is left as it is. A hoisted rule the parser declares a supertype has no
-node to seat, so it is classified like any other hidden choice. The stamp is declared by the route that minted
+A hidden rule is classified by the shape of its body alone; a hoisted rule is no exception. A rule that seats on its parent keeps its reference and its rule because normalize and assembly read the stamps, not because link skips it. The hoisted stamp is declared by the route that minted
 the rule — the variant lift, a `groups:` entry, enrich's clause-hoist and
 promoted-arm mints, a `group()` patch, the group lift here — never inferred
 from the body's shape: a hidden sequence with a `field()` that no route

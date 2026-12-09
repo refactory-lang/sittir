@@ -246,6 +246,7 @@ export interface LinkedGrammar {
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly wordMatcher?: RegExp;
 	readonly splicedNames: ReadonlySet<string>;
+	readonly cyclicInlineTargets: ReadonlySet<string>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 
@@ -307,6 +308,7 @@ export interface SimplifiedGrammar {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	readonly splicedNames: ReadonlySet<string>;
+	readonly cyclicInlineTargets: ReadonlySet<string>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 

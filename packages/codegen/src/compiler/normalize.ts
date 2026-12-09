@@ -253,7 +253,7 @@ export function supertypeKindsOf(grammar: Pick<SimplifiedGrammar, 'rules'>): Rea
 export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): SimplifiedGrammar {
 	const inlineKinds: ReadonlySet<string> = ctx?.inlineKinds ?? new Set();
 
-	const preserveKinds = deriveComplexAliasTargetHidden(linked.rules);
+	const preserveKinds = new Set([...deriveComplexAliasTargetHidden(linked.rules), ...linked.cyclicInlineTargets]);
 	const rules = applyNormalizationPasses(linked.rules, ctx, preserveKinds.size > 0 ? preserveKinds : undefined);
 	const normalizedRules = flattenRules(rules, linked.wordMatcher);
 	runToFixpoint({
@@ -366,6 +366,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
 		splicedNames: linked.splicedNames,
+		cyclicInlineTargets: linked.cyclicInlineTargets,
 		generatedIdTables: linked.generatedIdTables
 	};
 }

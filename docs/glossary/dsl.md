@@ -1512,7 +1512,7 @@ What link makes of a hidden choice rule: `'enum'` (every member a literal),
 
 The one hidden-choice classification, used by link's
 `classifyHiddenChoiceRule` and by the automatic stamp's `isSupertypeOwner`.
-No class for a hoisted rule or a rule whose root is not a CHOICE (a
+No class for a rule whose root is not a CHOICE (a
 `PREC`-wrapped choice included). Otherwise `'enum'` when every top-level
 member is a literal (`isEnumMember`), `'named-arms'` when `namedArms` says so,
 `'supertype'` when every member of the flattened choice
@@ -1523,7 +1523,7 @@ sees the resolved rule, where it is gone, so both must classify the core alike
 (scm's `_group_expression`). `storageBodyOf` resolves a named alias's storage rule for the
 literal test; `namedArms` is supplied because link reads that fact from the
 raw rules. A declared supertype is link's own override and not part of this
-test.
+test. The automatic stamp's `isSupertypeOwner` withholds the class from a hoisted rule, which is the DSL layer reading its own stamp.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ChoiceShape`
 
@@ -6789,7 +6789,7 @@ Whether a kind is hidden on the generated surface, from the two parser symbol fl
 
 ### `packages/codegen/src/dsl/symbol-table.ts::seatedOf`
 
-A kind seats on its parent when its rule is `hoisted` and its content lands
+A kind seats on its parent when its rule is `hoisted`, or its reference sits in an inline cycle (`inCycle`, from `LinkedGrammar.cyclicInlineTargets`), and its content lands
 in a node its parent emits. A kind the parser declares a supertype (`supertype` on its
 kind entry) has no node: its subtypes reach the parent's slot directly,
 the way any supertype's do, so there is nothing to seat. Typescript
@@ -6797,9 +6797,8 @@ the way any supertype's do, so there is nothing to seat. Typescript
 `export_statement`'s variants, both supertypes to the parser, so link
 classifies it a supertype and its node claims its arms.
 
-Link reads it to decide whether a hidden rule is left as a hoisted form
-(`classifyHiddenRule`), assemble to classify the kind before the node exists,
-and the node for `seated`, so all three read the same fact.
+Assemble reads it to classify the kind before the node exists, and the node for
+`seated`, so both read the same fact.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::supertypeArmsOf`
 

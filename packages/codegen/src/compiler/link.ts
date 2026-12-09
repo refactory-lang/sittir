@@ -189,7 +189,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const rawRules: Record<string, Rule<'evaluate'>> = Object.fromEntries(
 		Object.entries(raw.rules).filter(([name]) => name in rules)
 	);
-	inlineReferences(rules);
+	const cyclicTargets = inlineReferences(rules);
 
 	for (const name of Object.keys(rules)) {
 		rules[name] = liftSeparators(rules[name]!, linkCtx);
@@ -335,6 +335,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
 		splicedNames: splicedRuleNames(rules),
+		cyclicInlineTargets: cyclicTargets,
 		generatedIdTables
 	};
 }
@@ -1121,7 +1122,7 @@ function splicedRuleNames(rules: Readonly<Record<string, Rule<'link'>>>): Readon
 	return out;
 }
 
-function inlineReferences(rules: Record<string, Rule<'link'>>): void {
+function inlineReferences(rules: Record<string, Rule<'link'>>): ReadonlySet<string> {
 	const cyclic = cyclicInlineTargets(rules);
 	const inlineOne = (r: Rule<'link'>): Rule<'link'> => {
 		if (r.type !== SYMBOL || r.inline !== true || cyclic.has(r.name)) return r;
@@ -1150,6 +1151,7 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): void {
 			return changed;
 		}
 	});
+	return cyclic;
 }
 
 function cyclicInlineTargets(rules: Record<string, Rule<'link'>>): ReadonlySet<string> {
