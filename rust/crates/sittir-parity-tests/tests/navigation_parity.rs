@@ -38,7 +38,6 @@ use sittir_core::render::SourceTable as _;
 use sittir_core::slot::NodeIdOrCoordinate;
 use sittir_core::tree_sitter::Language;
 use sittir_core::types::{KindId, NodeIndex};
-use sittir_parity_tests::edge_sources;
 use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::path::PathBuf;
@@ -51,25 +50,6 @@ fn digest(text: &str) -> u64 {
 
 fn expected_path(file: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests").join(file)
-}
-
-fn malformed_sources(name: &str) -> &'static [&'static str] {
-    match name {
-        "python" => &["def f(:\n    if a\n        return 1\n  x = 2\n", "class C:\npass\n", "x = (1,\n    2\ny = [\n", "if a:\n        b\n    c\n", "def f():\r\n    return (1,\r\n"],
-        "rust" => &["fn f() { let x = ; }\nstruct S { a: }\nimpl", "use a::{b,;\n", "fn f(a: u8, ,) -> {}\n", "fn f() {\r\n    let x = (1,\r\n"],
-        "typescript" => &["class C { m( { }\n", "let = ;\nfunction (", "x = {a: ,}\n", "type T = { a: string, , b: };\n", "if (a) {\r\n  b(\r\n"],
-        "regex" => &["(a|", "[a-", "a{,2}}", "(?<n"],
-        "scm" => &["(a (b)", "(a field:\n", "@@ ", "[(a) (b)\n"],
-        _ => &[],
-    }
-}
-
-fn sources_of(name: &str) -> Vec<String> {
-    let mut sources = edge_sources(name);
-    sources.extend(malformed_sources(name).iter().map(|source| (*source).to_owned()));
-    let mut seen = std::collections::HashSet::new();
-    sources.retain(|source| seen.insert(source.clone()));
-    sources
 }
 
 fn kind_text<G: EngineGrammar>(kind: KindId) -> String {
@@ -228,16 +208,6 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
     SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
-fn records_under(arena: &dyn ArenaRead, root: Address) -> Vec<Address> {
-    let mut records = Vec::new();
-    let mut pending = vec![root];
-    while let Some(at) = pending.pop() {
-        records.push(at);
-        pending.extend(side_of(arena, at).run.iter().filter_map(|entry| if let RunEntry::Record { at } = *entry { Some(at) } else { None }));
-    }
-    records
-}
-
 /// Each child a record's cells name, with the slot's field and whether the
 /// slot shows the child's kind as named, beside the facts the run holds for
 /// that child.
@@ -246,7 +216,7 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
     let named = G::named_kind;
     let mut found = Vec::new();
     let mut visited = 0;
-    for holder in records_under(arena, root) {
+    for holder in sittir_parity_tests::records_under(arena, root, N::shape, bits) {
         let kind = header_of(arena.words(holder, 1).expect("a header")[0], bits).0;
         let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {kind:?}, a kind with no record shape"));
         visited += 1;
@@ -346,7 +316,7 @@ fn recorded() -> (String, Vec<String>, BTreeMap<String, String>) {
     let dump = std::env::var_os("NAVIGATION_PARITY_DUMP").map(PathBuf::from);
     for grammar in grammars() {
         let mut rolled = [0_u64; READERS.len()];
-        for source in sources_of(grammar.name) {
+        for source in sittir_parity_tests::edge_and_malformed_sources(grammar.name) {
             let (answers, found) = (grammar.answer)(grammar.name, &grammar.language, &source);
             let key = digest(&source);
             exceptions.extend(found.into_iter().enumerate().map(|(occurrence, line)| format!("{} {key:016x} #{occurrence}: {line}", grammar.name)));
@@ -391,7 +361,7 @@ fn by_key(text: &str) -> Result<BTreeMap<String, String>, String> {
 #[test]
 fn the_edge_record_names_the_grammar_and_display_kinds_where_an_alias_parts_them() {
     for grammar in grammars().into_iter().filter(|grammar| ["python", "rust", "typescript"].contains(&grammar.name)) {
-        let parted = sources_of(grammar.name).iter().filter(|source| (grammar.answer)(grammar.name, &grammar.language, source).0["edges"].contains("[grammar=")).count();
+        let parted = sittir_parity_tests::edge_and_malformed_sources(grammar.name).iter().filter(|source| (grammar.answer)(grammar.name, &grammar.language, source).0["edges"].contains("[grammar=")).count();
         assert!(parted > 0, "{}: no fixture has an edge level whose grammar or display kind differs from its stamped kind, so the edge record cannot show a reader returning the stamped kind in all three", grammar.name);
     }
 }

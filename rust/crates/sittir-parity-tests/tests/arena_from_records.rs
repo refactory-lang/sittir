@@ -467,16 +467,13 @@ fn a_row_named_on_its_own_is_refused_its_parent_by_name() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
     let built = engine.written().built();
-    let (mut pending, mut found) = (vec![root], None);
-    while let Some(at) = pending.pop() {
+    let mut found = None;
+    for at in sittir_parity_tests::records_under(&*built, root, <sittir_rust::render::AnyNode as sittir_core::arena::RecordCells>::shape, sittir_rust::RustGrammar::KIND_BITS) {
         let side = SideRecord::read(&*built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
         let mut word = 0;
         for entry in side.run {
-            match entry {
-                RunEntry::Row { .. } => {
-                    found.get_or_insert((at, word));
-                }
-                RunEntry::Record { at, .. } => pending.push(at),
+            if let RunEntry::Row { .. } = entry {
+                found.get_or_insert((at, word));
             }
             word += entry.words();
         }

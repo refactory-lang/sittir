@@ -180,6 +180,92 @@ pub fn edge_sources(name: &str) -> Vec<String> {
     sources
 }
 
+/// Sources a grammar's parser recovers from, each holding an `ERROR` or a
+/// `MISSING` node.
+#[must_use]
+pub fn malformed_sources(name: &str) -> &'static [&'static str] {
+    match name {
+        "python" => &["def f(:\n    if a\n        return 1\n  x = 2\n", "class C:\npass\n", "x = (1,\n    2\ny = [\n", "if a:\n        b\n    c\n", "def f():\r\n    return (1,\r\n"],
+        "rust" => &["fn f() { let x = ; }\nstruct S { a: }\nimpl", "use a::{b,;\n", "fn f(a: u8, ,) -> {}\n", "fn f() {\r\n    let x = (1,\r\n"],
+        "typescript" => &["class C { m( { }\n", "let = ;\nfunction (", "x = {a: ,}\n", "type T = { a: string, , b: };\n", "if (a) {\r\n  b(\r\n"],
+        "regex" => &["(a|", "[a-", "a{,2}}", "(?<n"],
+        "scm" => &["(a (b)", "(a field:\n", "@@ ", "[(a) (b)\n"],
+        _ => &[],
+    }
+}
+
+/// A grammar's edge sources (`edge_sources`) and its malformed ones
+/// (`malformed_sources`), each once.
+///
+/// # Panics
+///
+/// As `edge_sources`.
+#[must_use]
+pub fn edge_and_malformed_sources(name: &str) -> Vec<String> {
+    let mut sources = edge_sources(name);
+    sources.extend(malformed_sources(name).iter().map(|source| (*source).to_owned()));
+    let mut seen = std::collections::HashSet::new();
+    sources.retain(|source| seen.insert(source.clone()));
+    sources
+}
+
+/// The children the cells of the parsed record at `at` name, in its
+/// cells' order, list items in turn: `shape` lays out a record of each
+/// kind, its kind `bits` wide. None for a record of a kind with no shape.
+///
+/// # Panics
+///
+/// On a record or cell the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>, bits: u32) -> Vec<sittir_core::arena::Address> {
+    use sittir_core::arena::{header_of, Cell, CellWord, ListCell};
+    let Some(shape) = shape(header_of(arena.words(at, 1).expect("a header")[0], bits).0) else { return Vec::new() };
+    let words = arena.words(at, shape.words).expect("a record");
+    let mut children = Vec::new();
+    for cell in shape.cells {
+        let held = words[cell.word as usize];
+        let values: Vec<u32> = match cell.run {
+            None => vec![held],
+            Some(_) if held == 0 => Vec::new(),
+            Some(width) => ListCell::of_word(CellWord(held), arena).expect("a list").items(arena, width).expect("its items").map(|item| item[0]).collect(),
+        };
+        for value in values {
+            if let Cell::Child { at: child, .. } = Cell::decode(CellWord(value), arena, bits).expect("a cell") {
+                children.push(child);
+            }
+        }
+    }
+    children
+}
+
+/// Each record a read left under the parsed record at `root`, `root` first:
+/// the children each record's cells name (`cell_children`) and those its run
+/// names, the children no cell names.
+///
+/// # Panics
+///
+/// On a record, cell or run the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>, bits: u32) -> Vec<sittir_core::arena::Address> {
+    use sittir_core::arena::side::{RunEntry, SideRecord};
+    use sittir_core::arena::Address;
+    let mut records = Vec::new();
+    let mut pending = vec![root];
+    let mut seen = std::collections::HashSet::new();
+    while let Some(at) = pending.pop() {
+        if !seen.insert(at) {
+            continue;
+        }
+        records.push(at);
+        pending.extend(cell_children(arena, at, shape, bits));
+        let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
+        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at } = *entry { Some(at) } else { None }));
+    }
+    records
+}
+
 /// A named token a holder's render body writes, which navigation does not
 /// list: the holder's kind, the token's, and a source holding the pair.
 #[derive(Debug, Clone, Copy)]

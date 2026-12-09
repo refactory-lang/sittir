@@ -191,6 +191,9 @@ struct Beside {
     presence: bool,
     /// Whether its row is written. A record always is (`OpenRun::writes`).
     kept: bool,
+    /// Whether a cell of its holder names its record, so the written run
+    /// holds no entry of it (`OpenRun::leave_named_out`).
+    in_cell: bool,
 }
 
 /// The kind a node with a grammar id and a display id stamps
@@ -222,6 +225,10 @@ pub trait HydrateInto: RecordSpace {
     /// What writing the `TextRef` refuses.
     fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError>;
 
+    /// The layout of a record of `kind`, none for a kind with no record
+    /// shape.
+    fn shape(&self, kind: KindId) -> Option<super::RecordShape>;
+
     /// The span `span` of a record the read writes, a slice of its source's
     /// entry of the blank kind, which its side record holds.
     ///
@@ -250,6 +257,10 @@ impl HydrateInto for super::ParsedWriter<'_> {
 
     fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
         super::ParsedWriter::read_text_ref(self, kind, span)
+    }
+
+    fn shape(&self, kind: KindId) -> Option<super::RecordShape> {
+        super::ParsedWriter::shape(self, kind)
     }
 
     fn span(&self, span: Span) -> Result<TextRef, ArenaError> {
@@ -295,6 +306,20 @@ struct OpenRun {
     numbered: bool,
     /// The site of the cell naming the record's own node, if one does.
     at_site: Option<CellSite>,
+    /// Each child record a cell of the record names, with the cell's site,
+    /// in the order the walk writes the cells.
+    named: Vec<(CellSite, Address)>,
+    /// Each node an item of the record's lists sets apart from the item
+    /// after it (`Hydration::set_apart`), as this run names it, with the
+    /// blank line's kind and where the item ends: the record's end names it
+    /// as the written run does (`Hydration::end_apart`).
+    apart: Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds, u32)>,
+    /// The entries at the top of the run, the child records the cells name
+    /// in address order and in the cells' order: room `leave_named_out`
+    /// reuses.
+    tops: Vec<usize>,
+    sorted: Vec<Address>,
+    ordered: Vec<Address>,
 }
 
 impl OpenRun {
@@ -302,7 +327,7 @@ impl OpenRun {
     /// whose walk ended, emptied.
     fn reopened(spare: Option<OpenRun>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
         let Some(mut run) = spare else {
-            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None };
+            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new(), ordered: Vec::new() };
         };
         run.entries.clear();
         run.rows.clear();
@@ -312,12 +337,85 @@ impl OpenRun {
         run.met.clear();
         run.units.clear();
         run.numbers.clear();
+        run.named.clear();
+        run.apart.clear();
         OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), last: None, depth: own, own, within, numbered: false, at_site: None, ..run }
     }
 
-    /// Whether the entry at `entry` is written to the run.
+    /// Whether the entry at `entry` is written: a row the run holds, or a
+    /// record the run or a cell names.
     fn writes(&self, entry: usize) -> bool {
         self.beside[entry].kept
+    }
+
+    /// Whether the written run holds the entry at `entry`: one written that
+    /// names no record a cell names.
+    fn in_run(&self, entry: usize) -> bool {
+        self.writes(entry) && !self.beside[entry].in_cell
+    }
+
+    /// Leaves out of the written run the entry of each child record a cell
+    /// of the record names (`named`): a reader finds the child from its
+    /// cell, after the run's entries that end at or before the child's start
+    /// (`RunNodes::list_cell`). Every entry stays where the cells, in their
+    /// render body's order (`RecordShape::order`), name the children in
+    /// another order than the run holds them, or name one the run holds
+    /// below its top; and a child's entry stays where the reader would take
+    /// the entry the run holds after it first: one ending at or before the
+    /// child's start, or a row holding entries that starts there or before.
+    fn leave_named_out(&mut self, shape: Option<super::RecordShape>) {
+        let Some(shape) = shape.filter(|_| !self.named.is_empty()) else { return };
+        let (mut tops, mut sorted, mut ordered) = (std::mem::take(&mut self.tops), std::mem::take(&mut self.sorted), std::mem::take(&mut self.ordered));
+        tops.clear();
+        sorted.clear();
+        ordered.clear();
+        sorted.extend(self.named.iter().map(|&(_, at)| at));
+        sorted.sort_unstable();
+        let mut entry = 0;
+        while entry < self.entries.len() {
+            tops.push(entry);
+            entry += 1 + match self.entries[entry] {
+                RunEntry::Row { inner, .. } => inner as usize,
+                RunEntry::Record { .. } => 0,
+            };
+        }
+        for part in shape.order {
+            if let super::BodySlot::Cell(cell) = *part {
+                if let Some(word) = shape.cells.get(usize::from(cell)).map(|cell| cell.word) {
+                    ordered.extend(self.named.iter().filter(|&&(site, _)| site.word == word).map(|&(_, at)| at));
+                }
+            }
+        }
+        let named = |entry: RunEntry| matches!(entry, RunEntry::Record { at } if sorted.binary_search(&at).is_ok());
+        let held = tops.iter().filter_map(|&entry| match self.entries[entry] {
+            RunEntry::Record { at } if named(self.entries[entry]) => Some(at),
+            _ => None,
+        });
+        if ordered.len() == self.named.len() && held.eq(ordered.iter().copied()) {
+            let mut next: Option<usize> = None;
+            for &entry in tops.iter().rev() {
+                if !self.writes(entry) {
+                    continue;
+                }
+                let span = self.beside[entry].span;
+                let read_first = next.is_some_and(|after| {
+                    let after_span = self.beside[after].span;
+                    after_span.end <= span.start || (after_span.start <= span.start && self.holds_written(after))
+                });
+                if named(self.entries[entry]) && !read_first {
+                    self.beside[entry].in_cell = true;
+                } else {
+                    next = Some(entry);
+                }
+            }
+            self.numbered = false;
+        }
+        (self.tops, self.sorted, self.ordered) = (tops, sorted, ordered);
+    }
+
+    /// Whether the entry at `entry` is a row holding a written entry.
+    fn holds_written(&self, entry: usize) -> bool {
+        matches!(self.entries[entry], RunEntry::Row { inner, .. } if (entry + 1..entry + 1 + inner as usize).any(|inside| self.writes(inside)))
     }
 
     /// Counts the words of the written entries before each entry, once the
@@ -332,7 +430,7 @@ impl OpenRun {
         let mut written = 0;
         for entry in 0..self.entries.len() {
             numbers.push(written);
-            if self.writes(entry) {
+            if self.in_run(entry) {
                 written += self.entries[entry].words();
             }
         }
@@ -355,7 +453,7 @@ impl OpenRun {
         self.number();
         let mut kept = 0;
         for at in 0..self.entries.len() {
-            if !self.writes(at) {
+            if !self.in_run(at) {
                 continue;
             }
             self.entries[kept] = match self.entries[at] {
@@ -769,7 +867,8 @@ impl<'a> Hydration<'a> {
     /// unit's kind; a leaf's or captured text's `TextRef`, of its kind or the
     /// blank kind, naming its bytes of the read's source. The row a leaf or
     /// a kept unit's node was met as records `site` (`OpenRun::describe`);
-    /// a unit that is the record's own node records none.
+    /// a unit that is the record's own node records none. A record's run
+    /// notes the child record its cell names (`OpenRun::named`).
     ///
     /// # Errors
     ///
@@ -778,7 +877,12 @@ impl<'a> Hydration<'a> {
     fn held(&mut self, draft: Draft, value: Hydrated, site: CellSite) -> Result<CellWord, ArenaError> {
         let none = crate::slot::ChangedEdges::default();
         match value {
-            Hydrated::Record { at, .. } => CellWord::of(at, none),
+            Hydrated::Record { at, .. } => {
+                if let Some(open) = self.open.iter_mut().rfind(|open| open.at == draft.at) {
+                    open.named.push((site, at));
+                }
+                CellWord::of(at, none)
+            }
             Hydrated::Text { span } => CellWord::of(self.tree.text_ref(KindId::BLANK, span)?, none),
             Hydrated::Leaf { kind, row, span } => {
                 self.describe(draft, row, site)?;
@@ -881,7 +985,7 @@ impl<'a> Hydration<'a> {
         if let Some(item) = (crate::types::NodeId::SITE_ITEMS..len).zip(&items[crate::types::NodeId::SITE_ITEMS.min(len) as usize..]).find_map(|(item, value)| matches!(value, Some(Hydrated::Leaf { .. })).then_some(item)) {
             return Err(ArenaError::LeafItemPastNames { item }.into());
         }
-        self.set_apart(draft, &items)?;
+        self.set_apart(draft, &items);
         let run = self.tree.alloc(words)?;
         self.tree.words_mut(run, words)?[0] = len;
         for (at, item) in (0..).zip(items) {
@@ -895,22 +999,15 @@ impl<'a> Hydration<'a> {
         Ok(())
     }
 
-    /// Marks each of `items`, the list of `draft` as its run holds them,
+    /// Notes each of `items`, the list of `draft` as its run holds them,
     /// that the source sets apart from the item after it with a blank line
     /// (`list_slots::sets_apart`), the extras and `ERROR`s between the two
     /// among the run's entries: the node the item passes its trailing side
     /// to (`OpenRun::target`), the item itself or the element its wrapper
-    /// exposes, ends that side with the blank line's kind, in its header's
-    /// layout (`HeaderLayout`) when it has a record, and noted for its side
-    /// with the kind when it has none.
-    ///
-    /// # Errors
-    ///
-    /// What reading or writing an item record's header refuses.
-    fn set_apart(&mut self, draft: Draft, items: &[Option<Hydrated>]) -> Result<(), ArenaError> {
-        let Some(open) = self.open.iter_mut().rfind(|open| open.at == draft.at) else { return Ok(()) };
-        open.number();
-        let mut apart = Vec::new();
+    /// exposes, ends that side with the blank line's kind, which the
+    /// record's end writes (`end_apart`).
+    fn set_apart(&mut self, draft: Draft, items: &[Option<Hydrated>]) {
+        let Some(open) = self.open.iter_mut().rfind(|open| open.at == draft.at) else { return };
         let mut unsearched = 0;
         let mut before: Option<usize> = None;
         for item in items.iter().flatten() {
@@ -924,13 +1021,26 @@ impl<'a> Hydration<'a> {
             let Some(last) = before.replace(entry) else { continue };
             let extras = (last + 1..entry).filter(|&at| open.beside[at].aside).map(|at| open.beside[at].span);
             if let Some(kind) = crate::list_slots::sets_apart(self.text, open.beside[last].span.end, open.beside[entry].span.start, extras) {
-                if let Some(site) = open.written_site(open.target(last, false, self.kinds)) {
-                    apart.push((site, kind, open.beside[last].span.end));
-                }
+                let site = open.target(last, false, self.kinds);
+                let end = open.beside[last].span.end;
+                open.apart.push((site, kind, end));
             }
         }
+    }
+
+    /// Ends the trailing side of each node an item of `run`'s lists sets
+    /// apart (`set_apart`) with the blank line's kind, named as the written
+    /// run names it: in its header's layout (`HeaderLayout`) when it has a
+    /// record, and noted for its side with the kind when it has none.
+    ///
+    /// # Errors
+    ///
+    /// What reading or writing an item record's header refuses.
+    fn end_apart(&mut self, run: &mut OpenRun) -> Result<(), ArenaError> {
         let bits = self.tree.kind_bits();
-        for (site, kind, start) in apart {
+        let apart = std::mem::take(&mut run.apart);
+        for &(site, kind, start) in &apart {
+            let Some(site) = run.written_site(site) else { continue };
             if let Some(starts) = &mut self.starts {
                 starts.push(start);
             }
@@ -940,6 +1050,8 @@ impl<'a> Hydration<'a> {
             };
             super::rewrite_layout(self.tree.words_mut(at, 1)?, bits, |layout| layout.trailing = kind)?;
         }
+        run.apart = apart;
+        run.apart.clear();
         Ok(())
     }
 
@@ -957,7 +1069,7 @@ impl<'a> Hydration<'a> {
         let depth = self.depth_of(kid.grammar);
         let aside = kid.entry();
         let kind = if kid.error() { KindId::ERROR } else { facts.stamped_kind() };
-        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: false, kept: true };
+        let beside = Beside { kind: kid.grammar, holder: kid.holder(), aside, extra: aside.then_some(kind), span: kid.span(), fixed_token_or_presence: false, presence: false, kept: true, in_cell: false };
         if let Some(open) = self.open.last_mut() {
             open.meet(&kid, facts, depth, beside);
         }
@@ -1096,7 +1208,9 @@ impl<'a> Hydration<'a> {
         let side = match run {
             Some(mut run) => {
                 run.close_to(u32::MAX);
+                run.leave_named_out(self.tree.shape(kind));
                 run.number();
+                self.end_apart(&mut run)?;
                 let edges = if self.places {
                     let from = self.placed.len();
                     run.placed(self.kinds, self.text, &mut self.placed);

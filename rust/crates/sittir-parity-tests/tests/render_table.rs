@@ -76,26 +76,31 @@ struct Rendered {
     entries: u64,
 }
 
-/// The entries of the runs of the records under the record at `root`.
-fn run_entries(arena: &dyn ArenaRead, root: Address) -> u64 {
-    let (mut pending, mut entries) = (vec![root], 0);
-    while let Some(at) = pending.pop() {
-        let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
-        entries += side.run.len() as u64;
-        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
-    }
-    entries
+/// The children the records under the rust record at `root` hold: the
+/// entries of their runs, and the child records their cells name that their
+/// runs leave out.
+fn children(arena: &dyn ArenaRead, root: Address) -> u64 {
+    let (shape, bits) = (<RustNode as RecordCells>::shape, sittir_rust::RustGrammar::KIND_BITS);
+    sittir_parity_tests::records_under(arena, root, shape, bits)
+        .into_iter()
+        .map(|at| {
+            let run = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record").run;
+            let in_run = |child: &Address| run.iter().any(|entry| matches!(entry, RunEntry::Record { at } if at == child));
+            (run.len() + sittir_parity_tests::cell_children(arena, at, shape, bits).iter().filter(|child| !in_run(child)).count()) as u64
+        })
+        .sum()
 }
 
 /// One render of the rust `source`'s root, from its templates when
 /// `templates`: its peak heap above what it held before and above its
-/// output, and the run entries it decoded against those its records hold.
+/// output, and the run entries it decoded against the children its records
+/// hold.
 fn rendered(source: &str, templates: bool) -> Rendered {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let options = engine.options().clone();
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
     let built = engine.written().built();
-    let entries = run_entries(&*built, root);
+    let entries = children(&*built, root);
     let prepare_peak = {
         let trees = SourceRecords::new(&engine, &built, |_| Ok(()));
         let read = ReadSources::over(&trees);
@@ -160,8 +165,8 @@ fn a_render_keeps_no_row_per_node() {
     }
 }
 
-/// The direct row reads a template render makes per ten run entries of a
-/// wide list. It only falls.
+/// The direct row reads a template render makes per ten children the
+/// records of a wide list hold. It only falls.
 const TEMPLATE_DECODES_PER_TEN_ENTRIES: u64 = 39;
 
 #[test]
@@ -170,7 +175,7 @@ fn a_wide_list_renders_in_linear_run_decodes() {
     assert!(plain[2] <= plain[0], "a plain render's run decodes grow with the list: {plain:?} at 100, 400 and 1600 items");
     for items in [100, 400, 1600] {
         let render = rendered(&wide_list(items), true);
-        assert!(render.decoded * 10 <= render.entries * TEMPLATE_DECODES_PER_TEN_ENTRIES, "{items} items: a template render decoded {} run entries of the {} the records hold", render.decoded, render.entries);
+        assert!(render.decoded * 10 <= render.entries * TEMPLATE_DECODES_PER_TEN_ENTRIES, "{items} items: a template render decoded {} run entries against the {} children the records hold", render.decoded, render.entries);
     }
 }
 
@@ -219,7 +224,7 @@ impl ArenaRead for CountedChunks<'_> {
 #[test]
 fn a_side_record_reads_its_fields_from_one_lookup_of_its_chunk() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
+    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("// c\nfn f() {}\n").expect("a parse").root.expect("a root");
     let built = engine.written().built();
     let side = Address(built.words(root, 2).expect("a header")[1]);
     let counted = CountedChunks(&*built, std::cell::Cell::new(0));
@@ -350,10 +355,8 @@ fn chunks_kind(built: &ArenaChunks, at: Address) -> KindId {
 /// The parsed records under `root` whose list holds `items` items, in
 /// document order, each with those items.
 fn lists_of(built: &ArenaChunks, root: Address, items: usize) -> Vec<(Address, Vec<Cell>)> {
-    let (mut pending, mut lists) = (vec![root], Vec::new());
-    while let Some(at) = pending.pop() {
-        let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
-        pending.extend(side.run.iter().rev().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
+    let mut lists = Vec::new();
+    for at in sittir_parity_tests::records_under(built, root, <RustNode as RecordCells>::shape, sittir_rust::RustGrammar::KIND_BITS) {
         let Some(shape) = <RustNode as RecordCells>::shape(chunks_kind(built, at)) else { continue };
         let words = built.words(at, shape.words).expect("a record");
         for &cell in shape.cells {

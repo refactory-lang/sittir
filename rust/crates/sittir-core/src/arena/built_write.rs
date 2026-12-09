@@ -129,6 +129,12 @@ impl<'a> ParsedWriter<'a> {
     ///
     /// `ArenaError::Unwritable` for a writer with no read open and a span
     /// that ends before it starts.
+    /// The layout of a record of `kind`, none for a kind with no record
+    /// shape.
+    pub(super) fn shape(&self, kind: KindId) -> Option<super::RecordShape> {
+        (self.chunks.shape)(kind)
+    }
+
     pub fn slice(&self, kind: KindId, span: Span) -> Result<super::TextRef, ArenaError> {
         let entry = self.source.ok_or(ArenaError::Unwritable("a TextRef no read counts"))?;
         let len = span.end.checked_sub(span.start).ok_or(ArenaError::Unwritable("a span that ends before it starts"))?;

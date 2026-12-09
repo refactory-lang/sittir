@@ -2,23 +2,10 @@
 //! text's included; a list's run holds one word per item.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::side::{RunEntry, SideRecord};
-use sittir_core::arena::{header_of, Address, ArenaRead, HydrateNode, RecordCells, RecordGrammar};
+use sittir_core::arena::{header_of, ArenaRead, HydrateNode, RecordCells, RecordGrammar};
 use sittir_core::engine::Engine;
 use sittir_core::options::ResolvedOptions;
 use sittir_parity_tests::read_fixtures;
-
-/// The records under `root`, its own first.
-fn records_under(arena: &dyn ArenaRead, root: Address) -> Vec<Address> {
-    let mut records = Vec::new();
-    let mut pending = vec![root];
-    while let Some(at) = pending.pop() {
-        records.push(at);
-        let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
-        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at } = *entry { Some(at) } else { None }));
-    }
-    records
-}
 
 /// Each slot of a record a read of `name`'s fixtures writes whose cell is
 /// not one word: its kind, its key, its width and its run's item width; and
@@ -30,7 +17,7 @@ fn wider_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}")).root else { continue };
         let built = engine.written().built();
-        for at in records_under(&*built, root) {
+        for at in sittir_parity_tests::records_under(&*built, root, N::shape, G::KIND_BITS) {
             read += 1;
             let kind = header_of(built.words(at, 1).expect("a header")[0], G::KIND_BITS).0;
             let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {at:?} names {kind:?}, a kind with no record shape"));

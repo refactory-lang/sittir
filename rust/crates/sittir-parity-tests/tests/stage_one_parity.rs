@@ -29,15 +29,8 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
     SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
-fn record_of<G: RecordGrammar>(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
-    let mut pending = vec![root];
-    while let Some(at) = pending.pop() {
-        if header_of(arena.words(at, 1).expect("a header")[0], G::KIND_BITS).0 == kind {
-            return at;
-        }
-        pending.extend(side_of(arena, at).run.iter().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
-    }
-    panic!("no record of kind {kind:?}");
+fn record_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, root: Address, kind: KindId) -> Address {
+    sittir_parity_tests::records_under(arena, root, N::shape, G::KIND_BITS).into_iter().find(|&at| header_of(arena.words(at, 1).expect("a header")[0], G::KIND_BITS).0 == kind).unwrap_or_else(|| panic!("no record of kind {kind:?}"))
 }
 
 fn cells_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, at: Address) -> Vec<(CellSite, Cell)> {
@@ -65,7 +58,7 @@ fn a_read_writes_no_fixed_token_row() {
     use sittir_typescript::render::{kind_ids as kind, options, AnyNode};
     use sittir_typescript::TypeScriptGrammar as Grammar;
     let arguments = read::<Grammar, AnyNode, _>(Grammar, options::defaults, "f(a, b)\n", |arena, root| {
-        let at = record_of::<Grammar>(arena, root, kind::ARGUMENTS);
+        let at = record_of::<Grammar, AnyNode>(arena, root, kind::ARGUMENTS);
         let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site, Grammar::KIND_BITS).expect("a leaf's row")).collect();
         (side_of(arena, at).run.len(), named)
     });
@@ -76,7 +69,7 @@ fn a_read_writes_no_fixed_token_row() {
 fn a_read_holds_a_unit_by_its_kind() {
     fn units<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, holder: KindId) -> Vec<Option<u32>> {
         read::<G, N, _>(grammar, options, source, |arena, root| {
-            let at = record_of::<G>(arena, root, holder);
+            let at = record_of::<G, N>(arena, root, holder);
             cells_of::<G, N>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Unit { .. })).map(|(site, _)| site_row(arena, at, site, G::KIND_BITS).ok()).collect()
         })
     }

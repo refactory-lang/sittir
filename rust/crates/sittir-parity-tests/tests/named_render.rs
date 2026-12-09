@@ -4,7 +4,7 @@
 //! in the facet the holder it has no site in chose for it.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::side::{RunEntry, SideRecord};
+use sittir_core::arena::side::SideRecord;
 use sittir_core::arena::{coordinate_cell, text_span, Address, ArenaChunks, ArenaError, ArenaRead, BuiltWriter, Cell, CellWord, ListCell, RecordCells, RecordShape, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
@@ -29,12 +29,7 @@ fn shape_of(built: &ArenaChunks, at: Address) -> RecordShape {
 
 /// The records under the record at `root`, in address order.
 fn records_under(built: &ArenaChunks, root: Address) -> Vec<Address> {
-    let (mut pending, mut found) = (vec![root], Vec::new());
-    while let Some(at) = pending.pop() {
-        found.push(at);
-        let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
-        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at, .. } = *entry { Some(at) } else { None }));
-    }
+    let mut found = sittir_parity_tests::records_under(built, root, sittir_python::render::AnyNode::shape, PythonGrammar::KIND_BITS);
     found.sort_by_key(|at| at.0);
     found
 }

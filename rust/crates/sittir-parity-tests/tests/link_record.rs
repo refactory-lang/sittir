@@ -3,25 +3,12 @@
 //! cell gives at that site.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::{coordinate_cell, header_of, text_span, Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::slot::NodeCoordinate;
 use sittir_core::types::{KindId, NodeId, NodeIndex, Span, TreeId};
 use sittir_parity_tests::read_fixtures;
-
-/// The records under `root`, its own first.
-fn records_under(arena: &dyn ArenaRead, root: Address) -> Vec<Address> {
-    let mut records = Vec::new();
-    let mut pending = vec![root];
-    while let Some(at) = pending.pop() {
-        records.push(at);
-        let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
-        pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at } = *entry { Some(at) } else { None }));
-    }
-    records
-}
 
 /// Each cell of the record at `holder`, by word and item.
 fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, holder: Address, bits: u32) -> Vec<(u32, u32, Cell)> {
@@ -72,7 +59,7 @@ fn linked_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
         let bits = G::KIND_BITS;
         let leaves: Vec<(NodeCoordinate, (KindId, Span))> = {
             let built = engine.written().built();
-            records_under(&*built, root)
+            sittir_parity_tests::records_under(&*built, root, N::shape, G::KIND_BITS)
                 .into_iter()
                 .flat_map(|holder| cells_of::<N>(&*built, holder, bits).into_iter().map(move |(word, item, cell)| (holder, word, item, cell)))
                 .filter_map(|(holder, word, item, cell)| match cell {
