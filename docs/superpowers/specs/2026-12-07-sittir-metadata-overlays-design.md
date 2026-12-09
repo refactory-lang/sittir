@@ -191,7 +191,7 @@ The compiler is its own TS project, `packages/codegen/tsconfig.compiler.json` (`
 
 ## 6. Hoisted groups
 
-`hoisted` (written by `group()`, by enrich's lifts and by link's `applyGroupOverrides`) decides model structure today. Normalize's `iterateInliningToFixedPoint` keeps a group un-inlined, so it seats as a node, and link reads it. The user's model is that the compiler inlines a group as tree-sitter does, and that groups are a surface view. Whether read or render need the seated group is not checked. That measurement comes first, and its result goes to the user before this phase's code. This section is completed from that ruling.
+`hoisted` (written by `group()`, by enrich's lifts and by link's `applyGroupOverrides`) decides model structure today. Normalize's `iterateInliningToFixedPoint` keeps a group un-inlined, so it seats as a node, and link reads it. The user's model is that the compiler inlines a group as tree-sitter does, and that groups are a surface view. Measured (`docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`): every hoisted group on master is a node tree-sitter makes, a visible rule or a visible alias over a hidden symbol (python 42, rust 83, typescript 75 of 76, scm 8, regex 8). The one hidden group, typescript's `_formal_parameters_elements_set_accessor_signature`, goes with the setter change. Inlining the hidden hoisted groups as tree-sitter does moves no generated file and no validation row. So the compiler already inlines as tree-sitter does: a seated group is a node the parser makes. Hoisted groups stay seated, and this phase has no code task (the user, 2026-12-08: "Settled: keep hoisting"). Not checked: a hidden group reached other than through a `_`-named rule.
 
 ## 7. Overlays (Option A)
 

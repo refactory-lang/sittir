@@ -429,9 +429,11 @@ rule.metadata;
 
 ### Task 9: Measure whether read and render need the seated group
 
-- [ ] **Step 1: List each hoisted group per stable grammar.** For each, give its kind, whether `.sittir/src/grammar.json` holds it as a visible rule (tree-sitter makes it a node) or a hidden one, and whether the parser issues it a kind id.
-- [ ] **Step 2: Build a scratch variant** in a throwaway worktree off the Phase 2 head. In it, normalize inlines every hidden hoisted group as tree-sitter does. Run `validate:native` and `validate history --diff` against the base run.
-- [ ] **Step 3: Report to brainstorm** for the user. The report gives:
+**Status:** done 2026-12-08. The report is `docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`: every hoisted group is a node the parser makes, and inlining the hidden ones moves nothing. The user ruled "Settled: keep hoisting" (spec §6), so Phase 3 has no code task.
+
+- [x] **Step 1: List each hoisted group per stable grammar.** For each, give its kind, whether `.sittir/src/grammar.json` holds it as a visible rule (tree-sitter makes it a node) or a hidden one, and whether the parser issues it a kind id.
+- [x] **Step 2: Build a scratch variant** in a throwaway worktree off the Phase 2 head. In it, normalize inlines every hidden hoisted group as tree-sitter does. Run `validate:native` and `validate history --diff` against the base run.
+- [x] **Step 3: Report to brainstorm** for the user. The report gives:
   - per grammar, the groups;
   - the read-render-parse rows that move and the first failing case of each;
   - the generated API declarations that disappear.
