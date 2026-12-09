@@ -290,7 +290,8 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
 		refineForms: linked.refineForms,
-		refineDefaults: linked.refineDefaults
+		refineDefaults: linked.refineDefaults,
+		cyclicInlineTargets: linked.cyclicInlineTargets
 	};
 	const simplifiedRules = computeSimplifiedRules(
 		new SimplifyCtx({
@@ -366,7 +367,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
 		splicedNames: linked.splicedNames,
-		cyclicInlineTargets: linked.cyclicInlineTargets,
+		seatedCycleTargets: linked.seatedCycleTargets,
 		generatedIdTables: linked.generatedIdTables
 	};
 }

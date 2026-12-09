@@ -284,7 +284,7 @@ function simplifyToFixpoint(
 	ctx: SimplifyCtx | undefined,
 	rules: Readonly<Record<string, RenderRule>>
 ): RenderRule {
-	const ictx: InlineRefsCtx = { rules, inlineKinds: ctx?.inlineKinds };
+	const ictx: InlineRefsCtx = { rules, inlineKinds: ctx?.inlineKinds, cyclicInlineTargets: ctx?.grammar.cyclicInlineTargets };
 	let current = rule;
 	runToFixpoint({
 		name: 'simplify.simplifyToFixpoint',

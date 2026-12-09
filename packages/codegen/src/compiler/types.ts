@@ -247,6 +247,7 @@ export interface LinkedGrammar {
 	readonly wordMatcher?: RegExp;
 	readonly splicedNames: ReadonlySet<string>;
 	readonly cyclicInlineTargets: ReadonlySet<string>;
+	readonly seatedCycleTargets: ReadonlySet<string>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 
@@ -276,6 +277,7 @@ export interface NormalizedGrammar {
 	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
+	readonly cyclicInlineTargets?: ReadonlySet<string>;
 }
 
 export interface SimplifiedGrammar {
@@ -308,7 +310,7 @@ export interface SimplifiedGrammar {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	readonly splicedNames: ReadonlySet<string>;
-	readonly cyclicInlineTargets: ReadonlySet<string>;
+	readonly seatedCycleTargets: ReadonlySet<string>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 

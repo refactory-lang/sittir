@@ -647,6 +647,7 @@ export function pushAttrsToLeaves(
 export interface InlineRefsCtx {
 	readonly rules: Readonly<Record<string, AnyRule>>;
 	readonly inlineKinds?: ReadonlySet<string>;
+	readonly cyclicInlineTargets?: ReadonlySet<string>;
 }
 
 const EMPTY_INLINE_KINDS: ReadonlySet<string> = new Set();
@@ -708,7 +709,7 @@ export function resolveGroupOrMultiInlineTarget(ref: { readonly name: string }, 
 	const targetMultiplicity = (target as { multiplicity?: 'optional' | 'array' | 'nonEmptyArray' }).multiplicity;
 	const isMulti =
 		extractRepeatShape(target) !== null || targetMultiplicity === 'array' || targetMultiplicity === 'nonEmptyArray';
-	return target.annotations?.hoisted === true || isMulti ? target : null;
+	return isMulti || ctx.cyclicInlineTargets?.has(ref.name) !== true ? target : null;
 }
 
 function reapplyInlinedLeafAttrs(ref: AnyRule, inlined: AnyRule): AnyRule {

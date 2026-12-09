@@ -153,7 +153,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const copyBase = copyBaseOf(normalized.provenance?.splitFrom);
 	registerOwnerRenames(normalized.rules, { renamedTo: collapseRenamesOf(normalized) });
 	const variantChildrenByParent: ReadonlyMap<string, readonly VariantChild[]> = variantChildrenOfGrammar(normalized);
-	const facts: KindFacts = { kindEntries, supertypeArms, provenance: { ...normalized.provenance, variantOf: ownedVariants(variantChildrenByParent, normalized.references, copyBase) }, cyclicInlineTargets: normalized.cyclicInlineTargets };
+	const facts: KindFacts = { kindEntries, supertypeArms, provenance: { ...normalized.provenance, variantOf: ownedVariants(variantChildrenByParent, normalized.references, copyBase) }, seatedCycleTargets: normalized.seatedCycleTargets };
 	const assembleDiagnostics = ctx.assembleDiagnostics;
 	const droppedKinds = new Set<string>();
 	const variantParents = new Set(variantChildrenByParent.keys());
@@ -176,7 +176,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		if (ctx.topLevelAliasBodies.has(kind)) continue;
 		if (normalized.splicedNames.has(kind) && findOwnKindEntry(kindEntries, kind) === undefined) continue;
 		const simplifiedRule = normalized.rules[kind]!;
-		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(kindEntries, kind), normalized.cyclicInlineTargets.has(kind));
+		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(kindEntries, kind), normalized.seatedCycleTargets.has(kind));
 		const modelType = classifyNode(kind, simplifiedRule, {
 			renderRule,
 			variantParents,

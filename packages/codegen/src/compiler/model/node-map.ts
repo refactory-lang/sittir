@@ -1117,7 +1117,7 @@ export interface KindFacts {
 	readonly kindEntries: readonly GeneratedKindEntry[];
 	readonly supertypeArms?: ReadonlySet<string>;
 	readonly provenance?: KindProvenance;
-	readonly cyclicInlineTargets?: ReadonlySet<string>;
+	readonly seatedCycleTargets?: ReadonlySet<string>;
 }
 
 function provenanceOf(
@@ -1156,7 +1156,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 	const derived = nameNode(kind);
 	const hidden = opts.hidden === true;
 	const kindEntry = findOwnKindEntry(opts.kindEntries, kind);
-	const seated = seatedOf(opts.annotations, kindEntry, opts.cyclicInlineTargets?.has(kind) === true);
+	const seated = seatedOf(opts.annotations, kindEntry, opts.seatedCycleTargets?.has(kind) === true);
 	const { renamedFrom, splitFrom, variantOf } = provenanceOf(kind, opts);
 	return {
 		kind,
@@ -2021,7 +2021,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		opts: CompoundOpts,
 		rule: R = renderRule as R
 	) {
-		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(opts.kindEntries, kind), opts.cyclicInlineTargets?.has(kind) === true);
+		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(opts.kindEntries, kind), opts.seatedCycleTargets?.has(kind) === true);
 		const factoryName =
 			opts.factoryName ?? (seated && kind.startsWith('_') ? `_${nameNode(kind).factoryName}` : undefined);
 		super(kind, rule, { ...opts, factoryName });

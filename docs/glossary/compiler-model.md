@@ -1861,7 +1861,7 @@ parent is `seated`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::KindFacts`
 
-The grammar-wide facts every node constructor reads about its kind: the parser's kind entries, the direct arms of the supertypes (`supertypeArmsOf`), the kind's provenance and the kinds whose references sit in an inline cycle (`cyclicInlineTargets`). `assemble` builds one per grammar and hands the same object to each construction, so a fact added here reaches every node without another parameter at each site.
+The grammar-wide facts every node constructor reads about its kind: the parser's kind entries, the direct arms of the supertypes (`supertypeArmsOf`), the kind's provenance and the kinds seated for sitting in an inline cycle (`seatedCycleTargets`). `assemble` builds one per grammar and hands the same object to each construction, so a fact added here reaches every node without another parameter at each site.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::provenanceOf`
 
@@ -1882,7 +1882,7 @@ The kind this kind is an owned variant of (`ownedVariants`), or `undefined`, rea
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::seated`
 
 Whether the node seats on its parent: `seatedOf` its rule's annotations, its
-own kind entry and whether its kind is in `KindFacts.cyclicInlineTargets`, computed once when the node is built. It is the only
+own kind entry and whether its kind is in `KindFacts.seatedCycleTargets`, computed once when the node is built. It is the only
 representation of seating downstream of the rule. Its readers are the
 overlays (seating), wrap and the node model, which serializes it for the
 tools. The surface exclusions read `ownSurface`, which follows it for every
