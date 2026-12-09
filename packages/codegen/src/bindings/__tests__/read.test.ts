@@ -399,6 +399,7 @@ describe('readBindings', () => {
 				kind: 'visibility_modifier_pub_scope',
 				after: null,
 				anchor: null,
+				holds: ['super', 'visibility_modifier_pub_scope_in_path'],
 				claims: [0]
 			}
 		]);

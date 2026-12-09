@@ -620,7 +620,33 @@ function slotFact(
 	for (let cursor: Visit | null = parent; cursor !== null && cursor !== home; cursor = cursor.parent)
 		if (kindOf(cursor) !== null) via.push(selector(cursor));
 	if (token !== null) return { route: 'presence', owner: homeKind, name, token, via, ...anchorOf(v), ...of };
-	return { route: 'nested', owner: homeKind, name, parent: owner, multiple: quantified(v), via, ...selector(v), ...of };
+	const holds = heldKinds(v);
+	const follows = followedCapture(v);
+	return {
+		route: 'nested',
+		owner: homeKind,
+		name,
+		parent: owner,
+		multiple: quantified(v),
+		via,
+		...selector(v),
+		...(holds.length === 0 ? {} : { holds }),
+		...(follows === undefined ? {} : { follows }),
+		...of
+	};
+}
+
+function heldKinds(v: Visit): string[] {
+	return v.children.flatMap((child) => {
+		const kind = isGroup(child) || captures(child).length > 0 || tokenText(child) !== null ? null : namedKind(child);
+		return kind === null || kind === WILDCARD ? [] : [kind];
+	});
+}
+
+function followedCapture(v: Visit): string | undefined {
+	const siblings = v.parent?.children ?? [];
+	const previous = siblings.slice(0, siblings.indexOf(v)).findLast(capturesSlot);
+	return previous === undefined ? undefined : captures(previous).find((name) => !vocabCapture(previous, name) && !name.startsWith('_') && name !== 'element');
 }
 
 const anchorOf = (v: Visit): { readonly anchor?: Anchor } => (v.anchor === null || tokenText(v) === null ? {} : { anchor: v.anchor });

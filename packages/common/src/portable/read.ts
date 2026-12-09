@@ -207,7 +207,8 @@ export function portableReader({ table, classify, factsOf, flagHolds, flagsOf, t
 		return pending;
 	};
 	const routeValue = (node: Node, slot: PortableSlotRoute): { readonly value: unknown; readonly fitted: boolean; readonly extra?: string } | undefined => {
-		const kept = (item: unknown): boolean => slot.reads === undefined || slot.reads.includes(kindOfValue(item) ?? -1);
+		const kept = (item: unknown): boolean =>
+			slot.reads === undefined || slot.reads.includes(kindOfValue(item) ?? -1) || slot.reads.includes(kindOfValue(seatedIn(item, slot).found) ?? -1);
 		const walked = walk(node, stepHops(slot.steps));
 		const slotted = Array.isArray(walked) ? walked.filter(kept) : kept(walked) ? walked : undefined;
 		if (slot.emptyContainer === true && Array.isArray(slotted) && slotted.length === 0) return { value: [], fitted: true };

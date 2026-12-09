@@ -83,6 +83,7 @@ export type SlotRoute = (
 			readonly parent: string;
 			readonly selector: SlotSelector;
 			readonly kinds?: readonly string[];
+			readonly holds?: readonly string[];
 			readonly except?: readonly string[];
 			readonly slot: ModelSlot | undefined;
 			readonly multiple: boolean;
@@ -804,6 +805,7 @@ function deepRouteAt(model: SlotModel, fact: DeepSlot, chain: Chain | undefined)
 		slot,
 		multiple: fact.multiple,
 		path: chain && held && last ? [...chain.steps, ...heldPath(held, slotAnchor(model, last.holder, fact))] : undefined,
+		...(fact.holds === undefined ? {} : { holds: fact.holds }),
 		...flagOf(fact)
 	};
 }
@@ -1182,8 +1184,43 @@ function slotsOf(
 		if (deeper !== undefined)
 			throw new Error(`bindings: ${kind}'s slot ${route.name} is routed both through ${pathText(route.path)} and deeper through ${pathText(deeper.path)}; one slot has one route through a grammar slot`);
 	}
-	return oneBuildPerSlot(input.model, excludingSiblings(input.model, joined), (route) => declaredArity(input.vocabulary, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
+	const built = oneBuildPerSlot(input.model, excludingSiblings(input.model, splittingHolds(joined)), (route) => declaredArity(input.vocabulary, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
+	return inStatedOrder(kind, built, deep);
 }
+
+function inStatedOrder(kind: string, routes: readonly SlotRoute[], facts: readonly SlotFact[]): SlotRoute[] {
+	const fills = (route: SlotRoute): boolean =>
+		(route.route === 'nested' || route.route === 'slot') && route.path !== undefined && route.path.length > 0 && route.flag !== true && route.readOnly !== true &&
+		(route.route === 'nested' ? route.multiple || holdsMany(route.slot) : holdsMany(route.slot));
+	const lists = new Map<string, SlotRoute[]>();
+	for (const route of routes) if (fills(route)) (lists.get(JSON.stringify(route.path)) ?? lists.set(JSON.stringify(route.path), []).get(JSON.stringify(route.path))!).push(route);
+	const follows = new Map<string, Set<string>>();
+	for (const fact of facts)
+		if (fact.route === 'nested' && fact.follows !== undefined) (follows.get(camel(fact.name)) ?? follows.set(camel(fact.name), new Set()).get(camel(fact.name))!).add(camel(fact.follows));
+	const ordered = [...routes];
+	for (const group of lists.values()) {
+		const names = [...new Set(group.map((route) => route.name))];
+		if (names.length < 2) continue;
+		const after = (name: string): readonly string[] => [...(follows.get(name) ?? [])].filter((other) => other !== name && names.includes(other));
+		const heads = names.filter((name) => after(name).length === 0);
+		const chain = heads.length === 1 ? [...heads] : [];
+		while (chain.length > 0 && chain.length < names.length) {
+			const next = names.filter((name) => !chain.includes(name) && after(name).includes(chain.at(-1)!) && after(name).every((other) => chain.includes(other)));
+			if (next.length !== 1) break;
+			chain.push(next[0]!);
+		}
+		if (chain.length !== names.length) {
+			const named = names.toSorted().map((name) => `@${name}`);
+			throw new Error(`bindings: ${kind}'s ${named.slice(0, -1).join(', ')} and ${named.at(-1)} fill one list; write them as siblings in one pattern so their order is stated`);
+		}
+		const at = group.map((route) => ordered.indexOf(route)).toSorted((a, b) => a - b);
+		const placed = group.toSorted((a, b) => chain.indexOf(a.name) - chain.indexOf(b.name));
+		at.forEach((index, i) => (ordered[index] = placed[i]!));
+	}
+	return ordered;
+}
+
+const holdsMany = (slot: ModelSlot | undefined): boolean => slot !== undefined && (slot.multiple || slot.chain?.list === true);
 
 function oneBuildPerSlot(model: SlotModel, routes: readonly SlotRoute[], listed: (route: SlotRoute) => boolean, named: (route: SlotRoute) => readonly string[]): SlotRoute[] {
 	const groups = new Map<string, SlotRoute[]>();
@@ -1204,11 +1241,10 @@ function oneBuildPerSlot(model: SlotModel, routes: readonly SlotRoute[], listed:
 			concreteKinds(model, route.path!.length > shared ? [route.path![shared]!.owner] : route.route === 'nested' && !capturesAny(route) ? capturedKinds(route)! : landedKinds(model, route));
 		const forms = group.map(formOf);
 		if (forms.some((form, i) => forms.some((other, j) => j > i && form.some((k) => other.includes(k))))) continue;
-		const many = (slot: ModelSlot | undefined): boolean => slot !== undefined && (slot.multiple || slot.chain?.list === true);
-		const holdsMany = (route: SlotRoute): boolean => listed(route) && (route.route === 'nested' ? route.multiple || many(route.slot) : route.route === 'slot' && many(route.slot));
-		if (!group.some(holdsMany)) continue;
+		const listedMany = (route: SlotRoute): boolean => listed(route) && (route.route === 'nested' ? route.multiple || holdsMany(route.slot) : route.route === 'slot' && holdsMany(route.slot));
+		if (!group.some(listedMany)) continue;
 		for (const route of group) {
-			if (holdsMany(route)) continue;
+			if (listedMany(route)) continue;
 			if (route.route === 'nested') {
 				if (capturesAny(route)) readOnly.add(route);
 				else split.set(route, [{ ...route, kinds: capturedKinds(route)! }]);
@@ -1239,9 +1275,22 @@ const capturesAny = (route: NestedRoute): boolean => {
 	return kinds === null || kinds.includes(WILDCARD);
 };
 
+function splittingHolds(routes: readonly SlotRoute[]): SlotRoute[] {
+	return routes.map((route) => {
+		if (route.route !== 'nested' || route.holds === undefined) return route;
+		const at = JSON.stringify(route.path);
+		if (route.path !== undefined && routes.some((other) => other.name !== route.name && JSON.stringify(other.path) === at)) return route;
+		const { holds: _, ...unsplit } = route;
+		return unsplit;
+	});
+}
+
 function excludingSiblings(model: SlotModel, routes: readonly SlotRoute[]): SlotRoute[] {
 	return routes.map((route) => {
 		if (route.route !== 'nested' || route.path === undefined || !capturesAny(route)) return route;
+		const seated = routes.flatMap((other) =>
+			other !== route && other.route === 'nested' && other.holds !== undefined && JSON.stringify(other.path) === JSON.stringify(route.path) ? concreteKinds(model, other.holds) : []
+		);
 		const taken = routes.flatMap((other) => {
 			if (other === route || other.name !== route.name || other.path === undefined) return [];
 			const next = stepPast(route.path, other.path);
@@ -1249,7 +1298,7 @@ function excludingSiblings(model: SlotModel, routes: readonly SlotRoute[]): Slot
 			return other.route === 'nested' && !capturesAny(other) && JSON.stringify(other.path) === JSON.stringify(route.path) ? concreteKinds(model, capturedKinds(other)!) : [];
 		});
 		const landed = concreteKinds(model, landedKinds(model, route));
-		const except = [...new Set(taken)].filter((kind) => landed.includes(kind)).sort();
+		const except = [...new Set([...taken.filter((kind) => landed.includes(kind)), ...seated])].sort();
 		return except.length === 0 ? route : { ...route, except };
 	});
 }
@@ -1264,7 +1313,9 @@ function oneRoutePerPath(routes: readonly SlotRoute[]): SlotRoute[] {
 			continue;
 		}
 		const held = joined[at] as NestedRoute;
-		joined[at] = { ...held, kinds: [...new Set([...capturedKinds(held)!, ...capturedKinds(route as NestedRoute)!])] };
+		const { holds: _, ...kept } = held;
+		const holds = held.holds === undefined || (route as NestedRoute).holds === undefined ? undefined : [...new Set([...held.holds, ...(route as NestedRoute).holds!])];
+		joined[at] = { ...kept, kinds: [...new Set([...capturedKinds(held)!, ...capturedKinds(route as NestedRoute)!])], ...(holds === undefined ? {} : { holds }) };
 	}
 	return joined;
 }

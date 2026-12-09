@@ -686,6 +686,17 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		const ids = sortedIds(kinds.flatMap((kind) => typeOf(kind) ?? []));
 		return all.flatMap((kind) => typeOf(kind) ?? []).every((id) => ids.includes(id)) ? undefined : ids;
 	};
+	const seatedBy = (route: SlotRoute, slot: AssembledNonterminal): ((kind: string) => boolean) | undefined => {
+		if (route.route !== 'nested') return undefined;
+		if (route.holds !== undefined) {
+			const named = route.holds.map(storageName);
+			const held = new Set([...named, ...membershipKindsOf(named, nodeMap)]);
+			return (kind) => held.has(kind);
+		}
+		const items = admitted(slot);
+		const apart = new Set(membershipKindsOf(exceptOf(route).map(storageName).filter((kind) => !items.includes(kind)), nodeMap));
+		return apart.size === 0 ? undefined : (kind) => !apart.has(kind);
+	};
 	const otherFormHoldsNoRoute = (path: readonly SlotStep[], same: readonly SlotRoute[], guaranteed?: Guaranteed): boolean =>
 		path.slice(0, -1).some((step, i) => {
 			const slot = slotOf(step.owner, step.slot);
@@ -721,9 +732,15 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, flagPl
 		if (route.flag === true || route.spelled === true || route.path === undefined) return undefined;
 		const steps = stepsOf(route.path, guaranteed);
 		const slot = lastSlot(route.path);
-		const seats = seatsOfRoute(route.path, route.route === 'slot' || route.route === 'nested' ? route.kinds : undefined);
-		if (steps === undefined || slot === undefined || seats === undefined) return undefined;
-		const reads = readsOf(route, slot);
+		const routed = seatsOfRoute(route.path, route.route === 'slot' || route.route === 'nested' ? route.kinds : undefined);
+		if (steps === undefined || slot === undefined || routed === undefined) return undefined;
+		const seatedIn = seatedBy(route, slot);
+		const narrowed = seatedIn !== undefined && routed.some((seat) => [...seat.kinds].some((kind) => !seatedIn(kind)));
+		const seats = seatedIn === undefined || !narrowed ? routed : routed.flatMap((seat, i) => {
+			const kinds = new Set([...seat.kinds].filter(seatedIn));
+			return i > 0 && kinds.size === 0 && !seat.many ? [] : [{ ...seat, kinds }];
+		});
+		const reads = !narrowed ? readsOf(route, slot) : sortedIds(seats.flatMap((seat) => [...seat.kinds].flatMap((kind) => typeOf(kind) ?? [])));
 		const multiple = route.route === 'nested' ? route.multiple : isMultiple(slot) && !counted(slot);
 		const listed = route.list === undefined ? {} : { list: route.list };
 		const records = seats.map((seat) => seatRecord(seat, route.name === VALUE));

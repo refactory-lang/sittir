@@ -104,6 +104,8 @@ type SlotRouteFact =
 			readonly parent: string;
 			readonly multiple: boolean;
 			readonly via: readonly SlotSelector[];
+			readonly holds?: readonly string[];
+			readonly follows?: string;
 	  } & SlotSelector);
 
 export type NamedSlotFact = Exclude<SlotFact, { readonly route: 'dropped' }>;

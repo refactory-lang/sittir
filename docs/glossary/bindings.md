@@ -1417,7 +1417,7 @@ A kind `bindings.scm` declares unclaimed (`@unclaimed`), with the pattern's `#se
 
 ### `packages/codegen/src/bindings/facts.ts::SlotFact`
 
-A member capture as read. `rename` names the slot its selector finds on the owner; it keeps the token it captures, when it captures one, and is routed as a fact instead when it is a flag (`routes.ts::flagRouteOf`). `flag`, set by `resolveFlags` on any named member, says the member's name is a flag of a path its owner's claims carry. `dropped` marks the slot its selector finds on the owner as no member, from a claim's `@dropped` capture. `presence` marks an unfielded token's presence on the owner, through the steps in `via` when it sits deeper. `kind` is the presence of a node's kind in the slot another member names (a flag). `nested` is a member of the top kind that sits below a child, reached through `via`, in `parent`'s slot the selector finds, repeated when `multiple`. Each `via` step is the selector of a node between, nearest first, so an anchored step keeps its anchor. `claims` lists the claims, by their position in the facts, that the member's owner node carries in its pattern; a member captured in a pattern whose owner carries no claim (a member-only pattern) has none and belongs to every read entry of its owner. A capture on a node anchored first carries `leadMatch`: the claim's line and either the match tree its pattern states below the node or the reason `match` cannot say it (`LeadMatchFact`).
+A member capture as read. `rename` names the slot its selector finds on the owner; it keeps the token it captures, when it captures one, and is routed as a fact instead when it is a flag (`routes.ts::flagRouteOf`). `flag`, set by `resolveFlags` on any named member, says the member's name is a flag of a path its owner's claims carry. `dropped` marks the slot its selector finds on the owner as no member, from a claim's `@dropped` capture. `presence` marks an unfielded token's presence on the owner, through the steps in `via` when it sits deeper. `kind` is the presence of a node's kind in the slot another member names (a flag). `nested` is a member of the top kind that sits below a child, reached through `via`, in `parent`'s slot the selector finds, repeated when `multiple`. Its `holds` lists the kinds its child tests name (`pinned-reader.ts::heldKinds`), and its `follows` the member capture written before it among the same node's children in its pattern (`pinned-reader.ts::followedCapture`). Each `via` step is the selector of a node between, nearest first, so an anchored step keeps its anchor. `claims` lists the claims, by their position in the facts, that the member's owner node carries in its pattern; a member captured in a pattern whose owner carries no claim (a member-only pattern) has none and belongs to every read entry of its owner. A capture on a node anchored first carries `leadMatch`: the claim's line and either the match tree its pattern states below the node or the reason `match` cannot say it (`LeadMatchFact`).
 
 ### `packages/codegen/src/bindings/facts.ts::NamedSlotFact`
 
@@ -1530,6 +1530,14 @@ A slot selector as pattern text: its field, then what it selects, which is its k
 ### `packages/codegen/src/bindings/pinned-reader.ts::childTestText`
 
 A `ChildFact` as the pattern text of its test, written at its subject's last step: a kind, or an alternation of kinds, a field's text, a token in the node holding it, a wildcard's presence, or the order of a node's children.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::heldKinds`
+
+The kinds a nested capture's child tests name: each child that captures nothing, is no group and spells no token, by its named kind, a wildcard left out. `(case_pattern (keyword_pattern)) @fields` holds `keyword_pattern`, so the capture reads only the items whose seat holds a keyword pattern; an alternation of children lists each of its kinds. Stamped as the nested fact's `holds`.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::followedCapture`
+
+The member capture written before a nested capture among the children of one node in one pattern, if any: the nearest earlier sibling that captures a slot, by its first capture name that is no vocabulary path, no `_` name and no `@element`. Stamped as the nested fact's `follows`. Siblings in one pattern state their order, which is the one order fact `routes.ts::inStatedOrder` builds two captures that fill one list by.
 
 ### `packages/codegen/src/bindings/leads.ts::LeadDerivation`
 
@@ -2256,7 +2264,7 @@ The holder slot a nested capture names, when the capture reads that slot through
 
 ### `packages/codegen/src/bindings/routes.ts::NestedRoute`
 
-The `nested` form of a `SlotRoute`: a slot of a `parent` reached through the `via` kinds and found by its selector, with `kinds` where captures of one slot at one path were joined, or where `oneBuildPerSlot` keeps a named capture built beside a list, and `except` where it captures any kind and its siblings take some (`excludingSiblings`).
+The `nested` form of a `SlotRoute`: a slot of a `parent` reached through the `via` kinds and found by its selector, with `kinds` where captures of one slot at one path were joined, or where `oneBuildPerSlot` keeps a named capture built beside a list, `holds` where its capture's child tests name the kinds its items' seats hold and a route of another name lands on its path (the fact's `holds`, kept by `splittingHolds`), and `except` where it captures any kind and its siblings take some (`excludingSiblings`).
 
 ### `packages/codegen/src/bindings/routes.ts::capturedKinds`
 
@@ -2264,7 +2272,7 @@ The kinds a `nested` route captures: its `kinds` where captures of one slot at o
 
 ### `packages/codegen/src/bindings/routes.ts::oneRoutePerPath`
 
-Joins the `nested` routes of one slot that land on one path with one arity, each capturing a named kind, into one route whose `kinds` lists them all. A capture of alternatives (`(holder body: (list item: [(short) (full)] @fields))`) gives one fact, and so one route, per alternative; as separate routes the build table refuses them, since a slot lands on one grammar slot by one route, and a read through each would lose the order of items of different kinds, while one route reads the items in order whatever their kinds. A route that captures by field or position, or any kind (`_`), is never joined.
+Joins the `nested` routes of one slot that land on one path with one arity, each capturing a named kind, into one route whose `kinds` lists them all. A capture of alternatives (`(holder body: (list item: [(short) (full)] @fields))`) gives one fact, and so one route, per alternative; as separate routes the build table refuses them, since a slot lands on one grammar slot by one route, and a read through each would lose the order of items of different kinds, while one route reads the items in order whatever their kinds. A route that captures by field or position, or any kind (`_`), is never joined. The joined route `holds` the kinds every joined route holds, together, and holds no list of kinds when any of them holds none, so no pattern's child test is lost by the join.
 
 ### `packages/codegen/src/bindings/routes.ts::oneBuildPerSlot`
 
@@ -2296,7 +2304,7 @@ The split clone of the entry's literal claim (`facts.ts::literalClaimOf`), on an
 
 ### `packages/codegen/src/bindings/routes.ts::excludingSiblings`
 
-Gives a `nested` route that captures any kind (`capturesAny`) the `except` a `slot` route gets: the kinds its sibling routes of the same slot take where it lands. That means the kind a deeper sibling enters at the next step, and the kinds a sibling at the same path captures by name, so no node is read through two routes. Typescript's else body reads `if_statement` through the else-if capture, `statement_block` through the block's statements, and any other statement through `(_)`, which excludes the first two. It runs after the check that refuses a slot routed both through a kind and deeper through it, and before `oneBuildPerSlot`, which then tells the routes' forms apart.
+Gives a `nested` route that captures any kind (`capturesAny`) the `except` a `slot` route gets: the kinds its sibling routes of the same slot take where it lands. That means the kind a deeper sibling enters at the next step, and the kinds a sibling at the same path captures by name, so no node is read through two routes. A sibling of any name at the same path whose capture `holds` seated kinds gives those kinds too: python's class pattern reads `item: (_) @arguments` beside `item: (case_pattern (keyword_pattern)) @fields`, so `arguments` excepts `keyword_pattern`, a kind its items' seats hold rather than the items themselves. The table emitter applies such an except to the route's seats. Typescript's else body reads `if_statement` through the else-if capture, `statement_block` through the block's statements, and any other statement through `(_)`, which excludes the first two. It runs after the check that refuses a slot routed both through a kind and deeper through it, and before `oneBuildPerSlot`, which then tells the routes' forms apart.
 
 ### `packages/codegen/src/bindings/routes.ts::exceptOf`
 
@@ -2325,6 +2333,18 @@ What `testedFactsOf` selects from a read entry: the `pins`, `absent` slots and `
 ### `packages/codegen/src/bindings/routes.ts::ReadEntry::inherited`
 
 Set when the entry's claim names another kind than the one it reads (`claimed` is not `kind`): a claim on a kind whose form this is, or on the name this kind is shown as. `resolveRoutes` orders such an entry after the kind's own claims at the same specificity, and does not count it as one of the kind's own unconditional claims that stop a clone's inherited reads. Stamped on the entry when it is made, so the order a lifted kind takes keeps it.
+
+### `packages/codegen/src/bindings/routes.ts::inStatedOrder`
+
+Orders the built routes of one read entry that fill one list, so a build appends each route's items in the order the bindings state. Routes fill one list when they share a path, hold many (a repeated capture or a list slot, `holdsMany`), and are neither flags nor read-only. Where such routes have two or more names, the names must form one chain through their facts' `follows`: one name follows none of the others, and each next name follows the one before. The routes keep the positions the group held and take the chain's order there. Any other group is refused with an error naming the captures, since a build that places them by the bindings file's line order would silently reorder a parse: python's `Point(1, x=2)` must not rebuild as `Point(x=2, 1)`. Swapping the order of two separate patterns therefore changes nothing a build does: both orders are refused.
+
+### `packages/codegen/src/bindings/routes.ts::holdsMany`
+
+Whether a model slot holds many values: a repeated slot, or a slot whose chain ends in a list. `oneBuildPerSlot` and `inStatedOrder` both read it.
+
+### `packages/codegen/src/bindings/routes.ts::splittingHolds`
+
+Keeps a `nested` route's `holds` only where a route of another name lands on the same path, the one place a child test has to tell two captures' items apart; any other route drops it and reads every kind its slot admits, as before the fact was stamped. A child test on a capture alone at its path restates what the grammar slot admits there, and names the kind as the pattern writes it rather than as the slot stores it: rust's method receiver tests `(parameter name: (self))`, whose seat stores `receiver_parameter_declaration`, and typescript's tests `pattern: (this)`, a slot of the receiver itself rather than a kind its seat holds. Narrowing by such a test would drop those receivers. It runs before `excludingSiblings`, which reads the kept `holds`.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::DeclaredAlias`
 

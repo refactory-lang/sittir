@@ -1458,7 +1458,7 @@ The pattern the seat matches, as its source and flags.
 
 ### `packages/types/src/portable-build.ts::PortableSlotRoute::reads`
 
-The kinds the member reads.
+The kinds the member reads, absent when it reads every kind its slot admits. A walked item is read when its own kind is listed, or the kind seated in it is (`seatedIn`), so two members can split one list by the kinds their items' seats hold: the table emitter lists a member's seated kinds when its route `holds` kinds or excepts kinds its items' seats hold, and narrows its seats to them.
 
 ### `packages/types/src/portable-build.ts::PortableBuildTable::options`
 
