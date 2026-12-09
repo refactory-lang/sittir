@@ -7,7 +7,8 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, builtUnitCell, chunkOf, decodeLinkedLeaf, decodeListCell, decodeParsedCell, packedSite, unpackedSite, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, builtUnitCell, chunkOf, decodeLinkedLeaf, decodeListCell, decodeParsedCell, packedSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, headerOf, kindField, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { decodeTextRef } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, type ArenaRecordRef } from './built-ref.ts';
@@ -82,11 +83,17 @@ interface CountAt {
 	readonly index: number;
 }
 
-export type ParsedChunk = { readonly data: WritableWords; readonly meta: Uint8Array } | { readonly bytes: Uint8Array; readonly meta: Uint8Array };
+export type ParsedChunk = { readonly data: WritableWords; readonly meta: Uint8Array } | { readonly bytes: Uint8Array; readonly meta: Uint8Array } | TextRefChunk;
+
+export interface TextRefChunk {
+	readonly refs: Uint32Array;
+	readonly meta: Uint8Array;
+}
 
 export interface ParsedRecords {
 	readonly root: number | null;
 	readonly source: number;
+	readonly read: number;
 	readonly errors: readonly unknown[];
 }
 
@@ -103,7 +110,7 @@ interface CommitMark {
 }
 const releasedRecord = (at: number): string => `the node at ${at} was released: its record holds no count`;
 const encoder = new TextEncoder();
-const decoder = new TextDecoder('utf-8', { fatal: true });
+const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 interface ReplacedRange {
 	readonly node: number;
@@ -323,6 +330,7 @@ export class Arena {
 	readonly #entries: (Map<string, BuiltText> | undefined)[] = [];
 	readonly #entryAt: (Map<number, BuiltText> | undefined)[] = [];
 	readonly #sourceTexts: (Map<number, SourceText> | undefined)[] = [];
+	readonly #textRefChunks: (TextRefChunk | undefined)[] = [];
 	readonly #unitSpan: ArenaRecords['unitSpan'];
 	readonly #exemplars: object[] = [];
 	readonly #siteAlive = (holder: number): boolean => this.#words.has(chunkOf(holder, this.format)) && this.#linkHeld(holder);
@@ -433,6 +441,7 @@ export class Arena {
 				text.table = null;
 			}
 			this.#sourceTexts[chunk] = undefined;
+			this.#textRefChunks[chunk] = undefined;
 			this.#deferredCount -= this.#deferred[chunk]?.size ?? 0;
 			this.#deferred[chunk] = undefined;
 		}
@@ -764,10 +773,10 @@ export class Arena {
 
 	/** Releases the count the handle of the record at `at` holds, a builder's or a parse's root's, a no-op when the handle holds none or its chunk was freed. */
 	release(at: number): void {
-		const entry = this.#roots.get(at);
-		if (entry !== undefined && this.#ownedByHandle(at)) {
+		const read = this.#roots.get(at);
+		if (read !== undefined && this.#ownedByHandle(at)) {
 			this.#roots.delete(at);
-			this.#errors.delete(entry);
+			this.#errors.delete(read);
 		}
 		const counted = this.#countedAt(at);
 		if (counted === undefined) return;
@@ -1070,7 +1079,6 @@ export class Arena {
 
 	/** `side` of the node a parse left that `key` names, the record at `node` or its cell at the packed `site`, replaced with `entries`: an entry of its read's list of replaced ranges whose row holds them whole, at the byte the side starts at in the source (`#sideOffset`), in place of the entry it held for the side. A list one count holds that held one is written over, its row too where it can be (`#placeRowOver`), and a row it no longer names given back; any other list is written anew, holding each row it keeps once more, and the old one given back. A cell's inner side is refused unless empty, and so is the inner side of a node that is not empty. */
 	#writeReplaced(key: number, node: number, site: number, side: TriviaSideName, entries: readonly WireNode[]): void {
-		const source = this.sourceOf(node);
 		if (side === 'inner' && site !== 0) {
 			if (entries.length > 0) throw new Error(NO_INSIDE);
 			return;
@@ -1078,11 +1086,11 @@ export class Arena {
 		if (side === 'inner' && !this.tree.isEmpty!(node)) throw new Error(NOT_EMPTY);
 		const offset = this.#sideOffset(key, node, site, side);
 		const cells = this.#keptEntries(entries).map((entry) => entry.cell);
-		const read = this.#sourceSide(source);
+		const read = this.readOf(node);
 		const start = wordOf(read, this.format);
 		const list = this.#chunk(read, 2)[start + 1]!;
 		const code = this.format.sideCodes[side];
-		const ranges = this.#replacedOf(source);
+		const ranges = this.#replacedOf(read);
 		const at = ranges.findIndex((range) => range.node === node && range.site === site && range.side === code);
 		const old = ranges[at];
 		const kept = ranges.filter((_, n) => n !== at);
@@ -1379,11 +1387,11 @@ export class Arena {
 		const { node, site } = keyName(key, this.format.nodeId);
 		if (site !== 0 && side === 'inner') return [];
 		if (!this.parsed(node)) return this.#heldSide(node, site, side, undefined);
-		const source = this.sourceOf(node);
-		const replaced = this.#replacedOf(source);
+		const read = this.readOf(node);
+		const replaced = this.#replacedOf(read);
 		const code = this.format.sideCodes[side];
 		const written = replaced.find((entry) => entry.node === node && entry.site === site && entry.side === code);
-		return this.#heldSide(node, site, side, written?.row, (entry) => this.#parsePlaced(source, entry, replaced)) ?? [];
+		return this.#heldSide(node, site, side, written?.row, (entry) => this.#parsePlaced(read, entry, replaced)) ?? [];
 	}
 
 	/** What the record at `node` holds for `side` of its own node or of the node at the packed `site`: the gap kinds its header keeps for a side of its own, then its row's entries, each through `place` when given; `row` in place of the row its record's rows hold, and of the gap kinds; `undefined` when it holds neither. */
@@ -1429,10 +1437,8 @@ export class Arena {
 		return rows.sites.find(([at]) => at === key)?.[1];
 	}
 
-	/** The entries of the list of replaced ranges of the read whose source entry is `source`: each the record its node is kept in, its site packed (`keyName`), its side's code and its row's list cell. */
-	#replacedOf(source: number): ReplacedRange[] {
-		const read = this.#sourceSide(source);
-		if (read === 0) return [];
+	/** The entries of the list of replaced ranges of the read whose own side record is at `read`: each the record its node is kept in, its site packed (`keyName`), its side's code and its row's list cell. */
+	#replacedOf(read: number): ReplacedRange[] {
 		const head = this.words(read, 2);
 		const start = wordOf(read, this.format);
 		if ((head[start]! & this.format.sideReplaced.bit) === 0) return [];
@@ -1449,20 +1455,13 @@ export class Arena {
 		});
 	}
 
-	/** The address of the side record of the read whose source entry is `source`, 0 for none. */
-	#sourceSide(source: number): number {
-		const bytes = this.#parsedBytes(chunkOf(source, this.format));
-		if (bytes === undefined || bytes.length === 0) throw new Error(releasedRecord(source));
-		return byteWord(bytes, wordOf(source, this.format) + this.format.sourceEntry.sideByte);
-	}
-
-	/** `entry` of a side of a node of the read whose source entry is `source`, as its parse placed it: a record that read left for a node that renders as its source, no entry of `replaced` replacing its inner side, as that node's coordinate, an `ERROR` as its kind and source text; any other entry as it is. */
-	#parsePlaced(source: number, entry: WireNode, replaced: readonly ReplacedRange[]): WireNode {
+	/** `entry` of a side of a node of the read whose own side record is at `read`, as its parse placed it: a record that read left for a node that renders as its source, no entry of `replaced` replacing its inner side, as that node's coordinate, an `ERROR` as its kind and source text; any other entry as it is. */
+	#parsePlaced(read: number, entry: WireNode, replaced: readonly ReplacedRange[]): WireNode {
 		const at = typeof entry === 'object' && entry !== null ? (entry as { readonly $record?: number }).$record : undefined;
-		if (at === undefined || !this.parsed(at) || this.sourceOf(at) !== source) return entry;
+		if (at === undefined || !this.parsed(at) || this.readOf(at) !== read) return entry;
 		if (replaced.some((range) => range.node === at && range.site === 0 && range.side === this.format.sideCodes.inner)) return entry;
 		const coordinate = coordinateOf(parsedPosition(this.tree, at)) as unknown as { readonly $span: ByteSpan; readonly $type: number };
-		if (coordinate.$type === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, coordinate.$span, source) } as WireNode;
+		if (coordinate.$type === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, coordinate.$span, this.#sourceOfRead(read, at)) } as WireNode;
 		return { $node: at, $span: coordinate.$span, $type: coordinate.$type } as WireNode;
 	}
 
@@ -1505,6 +1504,10 @@ export class Arena {
 		this.#sweepIfFreed(chunk);
 		this.#words.vacate(chunk);
 		this.#bytes.vacate(chunk);
+		if ('refs' in read) {
+			this.#textRefChunks[chunk] = read;
+			return undefined;
+		}
 		if ('bytes' in read) return (this.#parsedChunks[chunk] = read.bytes);
 		this.#tables[chunk] = { ...countViews(read.meta, read.data.length), ranked: 0 };
 		return (this.#parsedChunks[chunk] = read.data);
@@ -1591,7 +1594,7 @@ export class Arena {
 	#siteRows(at: number, own: readonly (readonly [key: number, cell: number])[] = this.#sitesOf(at)): (readonly [key: number, cell: number])[] {
 		if (!this.parsed(at)) return [...own];
 		const sites = new Map(own);
-		for (const entry of this.#replacedOf(this.sourceOf(at))) {
+		for (const entry of this.#replacedOf(this.readOf(at))) {
 			if (entry.node !== at || entry.site === 0) continue;
 			const [word, item] = unpackedSite(entry.site, this.format.nodeId);
 			sites.set(siteKey(word, item, entry.side === this.format.sideCodes.trailing ? 'trailing' : 'leading', this.format)!, entry.row);
@@ -1671,11 +1674,42 @@ export class Arena {
 		return text;
 	}
 
-	/** The address of the source entry the read's record at `at` was read from, `words` the chunk that holds the record when its caller already has it. */
+	/** The text the TextRef at `textRef` names: its pool entry's whole text, or its slice of it, through the entry's `SourceText`. */
+	textOf(textRef: number): string {
+		const word = wordOf(textRef, this.format);
+		const { refs } = this.#textRefChunk(chunkOf(textRef, this.format), textRef);
+		const { entry, offset, length } = decodeTextRef(refs, word, this.format);
+		const source = this.sourceText(entry, textRef);
+		const text = source.text ?? this.#wholeText(source, textRef);
+		return length === undefined ? text : this.spanText(source, textRef, { start: offset, end: offset + length });
+	}
+
+	#textRefChunk(chunk: number, textRef: number): TextRefChunk {
+		const held = this.#textRefChunks[chunk];
+		if (held !== undefined && held.refs.length !== 0) return held;
+		if (held !== undefined) throw new Error(releasedRecord(textRef));
+		const read = chunk === 0 ? undefined : this.#read(chunk);
+		if (read === undefined || !('refs' in read)) throw new Error(`chunk ${chunk} holds no TextRefs, so no TextRef starts at ${textRef}`);
+		this.#sweepIfFreed(chunk);
+		return (this.#textRefChunks[chunk] = read);
+	}
+
+	/** The address of the source entry the read's record at `at` was read from, through its read's own side record (`readOf`), `words` the chunk that holds the record when its caller already has it. */
 	sourceOf(at: number, words: ArrayLike<number> = this.words(at, 2)): number {
+		return this.#sourceOfRead(this.readOf(at, words), at);
+	}
+
+	/** The address of the own side record of the read that left the record at `at`, which every record that read left names, `words` the chunk that holds the record when its caller already has it. */
+	readOf(at: number, words: ArrayLike<number> = this.words(at, 2)): number {
 		const side = sideUnderRows(this, words[wordOf(at, this.format) + 1]!);
-		const source = side === 0 ? undefined : decodeSideSource(this.words(side, 1), wordOf(side, this.format), this.format);
-		if (source === undefined) throw new Error(`the record at ${at} names no source, so no read wrote it`);
+		const read = side === 0 ? undefined : decodeSideRead(this.words(side, 1), wordOf(side, this.format), this.format);
+		if (read === undefined) throw new Error(`the record at ${at} names no read, so no read wrote it`);
+		return read;
+	}
+
+	#sourceOfRead(read: number, at: number): number {
+		const source = decodeSideSource(this.words(read, 1), wordOf(read, this.format), this.format);
+		if (source === undefined) throw new Error(`the read of the record at ${at} names no source`);
 		return source;
 	}
 
@@ -1691,15 +1725,15 @@ export class Arena {
 
 	/** The root of `source`, parsed: a handle on the record its read left in this arena, with the source's error regions as `$errors`. No tree outlives the call. */
 	parse(source: string, options?: ParseOptions): object {
-		const { root, errors, source: entry } = this.#parse(source, options);
+		const { root, errors, source: entry, read } = this.#parse(source, options);
 		if (root === null) throw new Error("the source's root has no record, so the arena holds no node of it");
-		this.#roots.set(root, entry);
+		this.#roots.set(root, read);
 		const sources = chunkOf(entry, this.format);
 		this.#sweepIfFreed(sources);
 		(this.#sourceTexts[sources] ??= new Map()).set(entry, { at: entry, raw: source, text: undefined, table: undefined, length: 0 });
 		if (this.#commits.length > 0) this.#recordMinted(root, this.#chunk(root, 1));
 		const regions = Object.freeze(errors);
-		if (regions.length > 0) this.#errors.set(entry, regions);
+		if (regions.length > 0) this.#errors.set(read, regions);
 		const view = this.#readView(root, regions);
 		if ((view as { readonly $errors?: unknown }).$errors === undefined) Object.assign(view, { $errors: regions });
 		if (!isRecordPosition(view)) this.#holdRootWithoutView(view, root);
@@ -1718,7 +1752,7 @@ export class Arena {
 	/** The ERROR and MISSING regions of the parse that left the node the key `node` names (`coordinateIndex`): none for a parse that had none. */
 	errorsOf(node: number): readonly unknown[] {
 		if (this.#errors.size === 0) return NO_ERRORS;
-		return this.#errors.get(this.sourceOf(keyName(node, this.format.nodeId).node)) ?? NO_ERRORS;
+		return this.#errors.get(this.readOf(keyName(node, this.format.nodeId).node)) ?? NO_ERRORS;
 	}
 
 	withOf(kind: number): BuiltWith | undefined {

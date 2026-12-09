@@ -521,7 +521,7 @@ export declare function readUnitSpan(engine: object, node: number): import('@sit
  * r" the engine, detaches both. Refuses an engine already disposed
  * r" and a runtime that does not allow external array buffers.
  */
-export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | null
+export declare function readWords(engine: object, chunk: number): { data: Uint32Array; meta: Uint8Array } | { bytes: Uint8Array; meta: Uint8Array } | { refs: Uint32Array; meta: Uint8Array } | null
 
 /**
  * r" The bits a record header's flags take above its kind field;
@@ -633,6 +633,8 @@ export declare const SIDE_FIELD_NODE: number
 
 export declare const SIDE_FIELD_PARENT: number
 
+export declare const SIDE_FIELD_READ: number
+
 /**
  * r" A read's own side record's list of replaced ranges: its mask
  * r" bit, the words of one entry, and its key word's layout
@@ -679,6 +681,8 @@ export declare const SIDE_WORDS_AT: number
 
 export declare const SIDE_WORDS_EDGES: number
 
+export declare const SIDE_WORDS_READ: number
+
 export declare const SIDE_WORDS_REPLACED: number
 
 export declare const SIDE_WORDS_SIDES: number
@@ -720,13 +724,8 @@ export declare function slotSeparator(treeId: TreeId, index: NodeIndex): import(
  */
 export declare function snapshotLayouts(treeId: TreeId, index: NodeIndex, holderByte?: number | undefined | null): [number, object][]
 
-/**
- * r" A source entry's head bytes, and where in it the address of
- * r" the read's own side record starts (`arena::source`).
- */
+/** r" A source entry's head bytes (`arena::source`). */
 export declare const SOURCE_HEAD_BYTES: number
-
-export declare const SOURCE_SIDE_BYTE: number
 
 /**
  * How much of its layout the live tree `treeId` stores apart from
@@ -743,6 +742,21 @@ export declare function storedLayout(treeId: TreeId): { slots: number }
  * splitting a character.
  */
 export declare function text(treeId: number, span: { start: number; end: number }): string
+
+/**
+ * r" An extended slice's `TextRef` length field
+ * r" (`arena::text_ref::EXTENDED`).
+ */
+export declare const TEXT_REF_EXTENDED: number
+
+/**
+ * r" The bits of a `TextRef` head's length field, below its kind
+ * r" (`arena::text_ref::LENGTH_BITS`).
+ */
+export declare const TEXT_REF_LENGTH_BITS: number
+
+/** r" A whole string's `TextRef` length field (`arena::text_ref::WHOLE`). */
+export declare const TEXT_REF_WHOLE: number
 
 /** A tree id as JavaScript holds it: a whole number. */
 export type TreeId = number

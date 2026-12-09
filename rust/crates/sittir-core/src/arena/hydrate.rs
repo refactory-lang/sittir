@@ -126,8 +126,8 @@ pub struct Hydration<'a> {
     entering: Option<(NodeIndex, NodeFacts)>,
     /// The descendant index of the node the last `meet` met.
     met_at: Option<NodeIndex>,
-    /// The entry of the source the records are read from, which each names.
-    source: Option<Address>,
+    /// The read's own side record, which each record's side record names.
+    read: Option<Address>,
     /// The grammar's depth members, when the walk stamps each record's
     /// depth move.
     kinds: Option<crate::trivia_table::SurfaceKinds>,
@@ -213,13 +213,12 @@ pub trait HydrateInto: RecordSpace {
     /// run of chunks written in turn.
     fn spans(&self) -> Vec<std::ops::Range<Address>>;
 
-    /// One more side record written names the source the records are read
-    /// from, and holds a count of it.
-    fn names_source(&mut self);
+    /// One more side record written names the read's own side record, and
+    /// holds a count of it.
+    fn names_read(&mut self);
 
-    /// The side record at `at` is the read's own: its spans and entry
-    /// starts, which its source names (`ArenaChunks::name_source_side`).
-    fn keeps_source_side(&mut self, at: Address);
+    /// The read's entry starts, which its end writes beside its spans.
+    fn keep_starts(&mut self, starts: Option<Vec<u32>>);
 
     /// The record at `at`, which lay inside a unit, is named by no run.
     fn leaves_unwritten(&mut self, at: Address);
@@ -230,12 +229,12 @@ impl HydrateInto for super::ParsedWriter<'_> {
         super::ParsedWriter::spans(self)
     }
 
-    fn names_source(&mut self) {
-        super::ParsedWriter::names_source(self);
+    fn names_read(&mut self) {
+        super::ParsedWriter::names_read(self);
     }
 
-    fn keeps_source_side(&mut self, at: Address) {
-        super::ParsedWriter::keeps_source_side(self, at);
+    fn keep_starts(&mut self, starts: Option<Vec<u32>>) {
+        super::ParsedWriter::keep_starts(self, starts);
     }
 
     fn leaves_unwritten(&mut self, at: Address) {
@@ -652,7 +651,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, source: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: "", apart: Vec::new(), places: false, spare: Vec::new(), starts: None }
+        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: "", apart: Vec::new(), places: false, spare: Vec::new(), starts: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -1021,7 +1020,7 @@ impl<'a> Hydration<'a> {
             self.open.truncate(found + 1);
             self.open.pop()
         });
-        let names_source = if run.is_some() { self.source.is_some() } else { side.source.is_some() };
+        let names_read = if run.is_some() { self.read.is_some() } else { side.read.is_some() };
         let side = match run {
             Some(mut run) => {
                 run.close_to(u32::MAX);
@@ -1042,9 +1041,8 @@ impl<'a> Hydration<'a> {
                 if let Some(holder) = holder {
                     holder.name(run.index, draft.at, run.depth, run.own, edges);
                 }
-                if parent.is_none() {
-                    let read = SideRecord { spans: self.tree.spans(), starts: self.starts.take().map(sorted), replaced: Some(super::cell::CellWord(0)), ..SideRecord::default() }.write_in(&mut *self.tree)?;
-                    self.tree.keeps_source_side(read);
+                if parent.is_none() && self.read.is_some() {
+                    self.tree.keep_starts(self.starts.take().map(sorted));
                 }
                 for at in 0..run.entries.len() {
                     if let RunEntry::Record { at: record, .. } = run.entries[at] {
@@ -1054,7 +1052,7 @@ impl<'a> Hydration<'a> {
                     }
                 }
                 let entries = run.written_run();
-                let record = SideRecord { parent, held_by_error, node: run.facts, source: self.source.map(|source| source.0), depth: run.depth, run: entries, ..side.clone() };
+                let record = SideRecord { parent, held_by_error, node: run.facts, read: self.read, depth: run.depth, run: entries, ..side.clone() };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 self.spare.push(run);
@@ -1062,8 +1060,8 @@ impl<'a> Hydration<'a> {
             }
             None => side.write_in(&mut *self.tree)?,
         };
-        if names_source {
-            self.tree.names_source();
+        if names_read {
+            self.tree.names_read();
         }
         if side != Address::NONE {
             self.tree.words_mut(draft.place(1, 1)?, 1)?[0] = side.0;
@@ -1318,8 +1316,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 }
 
 /// The whole tree `cursor` walks, read as `N`, its records written into
-/// `into` in one walk, each naming the entry `source` of the source they
-/// are read from and stamped with its depth move, by the depth members of
+/// `into` in one walk, each naming the read's own side record `read` and
+/// stamped with its depth move, by the depth members of
 /// `kinds`, each run holding slot content and trivia: the root's record,
 /// `None` when it has none. Each extra and `ERROR` it places goes to
 /// `placed`, and where each list item the source sets apart is kept to
@@ -1329,10 +1327,10 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
 ///
 /// What the hydration refuses; what it wrote before stays written.
 #[allow(clippy::too_many_arguments, reason = "the walk's inputs and the two lists it hands back")]
-pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, source: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<Option<Address>, HydrateError> {
+pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto, placed: &mut Vec<Placed>, apart: &mut Vec<(super::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<Option<Address>, HydrateError> {
     crate::read::goto(cursor, NodeIndex::ROOT);
     let places = kinds.named_extras || cursor.node().has_error();
-    let records = &mut Hydration { extras: Some(extra_walk::<N>), source, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source, places, starts: Some(Vec::new()), ..Hydration::new(into) };
+    let records = &mut Hydration { extras: Some(extra_walk::<N>), read, kinds: Some(kinds), stamp: Some(ctx.decided_kind), text: ctx.source, places, starts: Some(Vec::new()), ..Hydration::new(into) };
     records.meet(cursor)?;
     ctx.begin_read();
     ctx.at = None;
@@ -1347,13 +1345,14 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
 
 /// The tree `cursor` walks, whose root is an `ERROR`, written into `into`
 /// as the error's record, its run holding every node under it, each record
-/// naming the entry `source`: the record, which no reader reads.
+/// naming the read's own side record `read`: the record, which no reader
+/// reads.
 ///
 /// # Errors
 ///
 /// What the hydration refuses; what it wrote before stays written.
-pub fn hydrate_error(cursor: &mut TreeCursor<'_>, text: &str, source: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
-    let records = &mut Hydration { source, kinds: Some(kinds), places: true, text, ..Hydration::new(into) };
+pub fn hydrate_error(cursor: &mut TreeCursor<'_>, text: &str, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
+    let records = &mut Hydration { read, kinds: Some(kinds), places: true, text, ..Hydration::new(into) };
     crate::read::goto(cursor, NodeIndex::ROOT);
     records.meet_whole(cursor)?;
     let root = records.errors.first().map(|&(draft, ..)| draft.at);

@@ -143,11 +143,11 @@ struct TextRefCensus {
     /// their words.
     own_chunks: u64,
     own_chunk_words: u64,
-    /// Reads whose side records name more than one source chunk.
+    /// Reads whose records' side records name more than one read.
     reads_with_several_sources: u64,
-    /// The source chunk every side record names, for the read being walked.
+    /// The read every record's side record names, for the read being walked.
     #[serde(skip)]
-    sources: HashSet<u32>,
+    named_reads: HashSet<u32>,
     /// Where `SITTIR_CENSUS_LEAVES` names a file, one line per leaf and
     /// captured-text cell, in walk order: `form source holder holder-kind
     /// holder-start slot-key kind start end`, a captured text's kind 0.
@@ -388,23 +388,22 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             }
         }
         if let Some(root) = parsed.root {
-            let source = sittir_core::arena::RunNodes::source_of(arena, root).expect("the root's source");
-            let read_side = SideRecord {
-                spans: sittir_core::arena::read_spans(arena, source).expect("the read's spans"),
-                starts: sittir_core::arena::read_entry_starts(arena, source).expect("the read's starts").map(<[u32]>::to_vec),
-                replaced: Some(CellWord(0)),
+            let read = sittir_core::arena::RunNodes::read_of(arena, root).expect("the root's read");
+            let spans_and_starts = SideRecord {
+                spans: sittir_core::arena::read_spans(arena, read).expect("the read's spans"),
+                starts: sittir_core::arena::read_entry_starts(arena, read).expect("the read's starts").map(<[u32]>::to_vec),
                 ..SideRecord::default()
             };
-            tally.read_sides.add(encoded(&read_side).len() as u64);
+            tally.read_sides.add((encoded(&SideRecord::of_read(parsed.source)).len() + encoded(&spans_and_starts).len()) as u64);
             let mut seen = HashSet::new();
             let mut pending = vec![root];
-            tally.textref.sources.clear();
+            tally.textref.named_reads.clear();
             while let Some(at) = pending.pop() {
                 if seen.insert(at) {
                     walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
                 }
             }
-            if tally.textref.sources.len() > 1 {
+            if tally.textref.named_reads.len() > 1 {
                 tally.textref.reads_with_several_sources += 1;
             }
         }
@@ -464,7 +463,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             tally.side_row_runs.add(1 + u64::from(ListCell::of_word(cell, arena).expect("a row").len));
         }
     }
-    tally.textref.sources.extend(side.source);
+    tally.textref.named_reads.extend(side.read.map(|read| read.0));
     let extra = side.node.is_some_and(|facts| facts.extra);
     if extra {
         tally.records_extra += 1;
@@ -757,7 +756,7 @@ fn encoded(side: &SideRecord) -> Vec<u32> {
 
 type Clear = fn(&mut SideRecord);
 
-const SIDE_FIELDS: [(&str, Clear); 15] = [
+const SIDE_FIELDS: [(&str, Clear); 17] = [
     ("at", |side| side.at = None),
     ("edges", |side| side.edges = None),
     ("span", |side| side.span = None),
@@ -769,10 +768,12 @@ const SIDE_FIELDS: [(&str, Clear); 15] = [
     ("parent", |side| side.parent = None),
     ("node", |side| side.node = None),
     ("source", |side| side.source = None),
+    ("read", |side| side.read = None),
     ("depth", |side| side.depth = 0),
     ("run", |side| side.run.clear()),
     ("spans", |side| side.spans.clear()),
     ("starts", |side| side.starts = None),
+    ("spans_and_starts", |side| side.spans_and_starts = None),
 ];
 
 fn words_after_flags(side: &SideRecord) -> u64 {
