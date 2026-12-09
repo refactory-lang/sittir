@@ -85,6 +85,17 @@ const choiceArmExit = grammarFile(
   }`
 );
 
+const twoSlotRepeat = grammarFile(
+	'two-slot-repeat',
+	`inline: $ => [$._a, $._b],
+  rules: {
+    source: $ => $._a,
+    _a: $ => choice($.id, seq($.id, repeat($._b))),
+    _b: $ => seq('@', field('left', $._a), '#', field('right', $.id)),
+    id: $ => /[a-z]+/
+  }`
+);
+
 const repeatMember = grammarFile(
 	'repeat-member',
 	`inline: $ => [$._a, $._b],
@@ -152,6 +163,18 @@ describe('a hidden rule whose reference sits in a cycle keeps its group', () => 
 		const { linked, nodeMap } = await compile(choiceArmExit);
 		expect([...linked.cycleSeats]).toEqual([['_a', 'hold'], ['_b', 'hold']]);
 		expect([...nodeMap.nodes.values()].filter((node) => node.seated)).toEqual([]);
+	}, 120_000);
+
+	it('a held repeat group is not expanded by the repeated-sequence diagnostic', async () => {
+		const { diagnostics, linked } = await compile(twoSlotRepeat);
+		expect(linked.cycleSeats.get('_b')).toBe('hold');
+		expect(diagnostics.map((record) => record.code)).not.toContain('multi-slot-nested-seq');
+	}, 120_000);
+
+	it('a cycle a render overlay breaks by blanking a member keeps no role and does not crash', async () => {
+		const raw = await evaluate(recursiveByHand, NO_FILE_TYPES);
+		const { linked } = diagnosePredicted({ ...raw, renderAs: { __chain_tail: { type: 'BLANK' } } } as typeof raw);
+		expect(linked.cycleSeats.size).toBe(0);
 	}, 120_000);
 
 	it('a stamped repeat member keeps its reference in its parent', async () => {

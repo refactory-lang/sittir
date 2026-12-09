@@ -1988,7 +1988,7 @@ The cycles are the one source of the cycle fact: `cycleSeatsOf` gives each membe
 
 ### `packages/codegen/src/compiler/link.ts::cycleSeatsOf`
 
-Gives every member of every cycle its `CycleRole`. A cycle picks one member to `seat`: the first, in rule order and after supertype classification, that is a group (`isGroupBody`) and is reached by an optional from inside its own cycle, the slot enrich's clause hoist reads. The other members `fold`. A cycle with no such member `hold`s every member.
+Gives every member of every cycle its `CycleRole`. A cycle picks one member to `seat`: the first, in rule order and after supertype classification, that is a group (`isGroupBody`) and is reached by an optional from inside its own cycle, the slot enrich's clause hoist reads. The other members `fold`. A cycle with no such member `hold`s every member. A cycle with a member a render overlay removed is broken and keeps no role.
 
 ### `packages/codegen/src/dsl/rule-transforms.ts::CycleRole`
 
@@ -6359,6 +6359,8 @@ A choice member that splices into its parent choice: a non-empty `CHOICE`. The e
 ```text
 // un-classifiable (no IR rule) — leave inlinable
 ```
+
+A kind link holds in an inline cycle (`seat` or `hold`) is not inlinable: normalize's inlining and the repeated-sequence diagnostic both read this set, so neither expands it.
 
 ### `packages/codegen/src/compiler/scc.ts::module`
 

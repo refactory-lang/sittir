@@ -1164,7 +1164,8 @@ interface InlineCycle {
 function cycleSeatsOf(rules: Record<string, Rule<'link'>>, cycles: readonly InlineCycle[]): ReadonlyMap<string, CycleRole> {
 	const seats = new Map<string, CycleRole>();
 	for (const { members, optionalTargets } of cycles) {
-		const picked = members.find((member) => optionalTargets.has(member) && rules[member]?.type !== SUPERTYPE && isGroupBody(rules[member]!));
+		if (members.some((member) => rules[member] === undefined)) continue;
+		const picked = members.find((member) => optionalTargets.has(member) && rules[member] !== undefined && rules[member].type !== SUPERTYPE && isGroupBody(rules[member]));
 		for (const member of members) seats.set(member, picked === undefined ? 'hold' : member === picked ? 'seat' : 'fold');
 	}
 	return seats;
