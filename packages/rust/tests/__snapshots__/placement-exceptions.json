@@ -1,0 +1,130 @@
+{
+	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a leaf $with of another slot carries the read holder`s node": {
+		"records": {
+			"observed": {
+				"kind": "Identifier",
+				"kindIsRead": true,
+				"text": "f",
+				"span": "11..12",
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": [],
+				"render": "fn /* n */ f /* m */() /* b */ {\n    w;\n}",
+				"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) /* b */ {\n    w;\n}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [
+						"layout _space",
+						"/* n */"
+					],
+					"trailing": [
+						"/* m */"
+					],
+					"inner": []
+				}
+			},
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false,
+				"queryAddress": true,
+				"twoPlacementsShareAnAddress": true,
+				"equalSpellingFromAnotherReadSharesAnAddress": false
+			},
+			"classified": "identity and occurrence"
+		},
+		"objects": {
+			"observed": {
+				"kind": "Identifier",
+				"kindIsRead": true,
+				"text": "f",
+				"span": "11..12",
+				"leading": [
+					"layout _space",
+					"/* n */"
+				],
+				"trailing": [
+					"/* m */"
+				],
+				"inner": [],
+				"render": "fn /* n */ f /* m */() /* b */ {\n    w;\n}",
+				"renderAfterNeighbourChanges": "fn /* n */ f /* m */(a: i32) {\n    w;\n}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [
+						"layout _space",
+						"/* n */"
+					],
+					"trailing": [
+						"/* m */"
+					],
+					"inner": []
+				}
+			},
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false,
+				"queryAddress": true,
+				"twoPlacementsShareAnAddress": true,
+				"equalSpellingFromAnotherReadSharesAnAddress": false
+			},
+			"classified": "identity and occurrence"
+		}
+	},
+	"\"fn /* n */ f /* m */ () /* b */ {}\\nfn g() {}\\n\" a node with a record $with of another slot carries the read holder`s node": {
+		"records": {
+			"observed": {
+				"kind": "Block",
+				"kindIsRead": true,
+				"text": "{}",
+				"span": "32..34",
+				"leading": [],
+				"trailing": [],
+				"inner": [],
+				"render": "fn w() /* b */ {}",
+				"renderAfterNeighbourChanges": "fn w(a: i32) /* b */ {}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [],
+					"trailing": [],
+					"inner": []
+				}
+			},
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false,
+				"queryAddress": true,
+				"twoPlacementsShareAnAddress": true,
+				"equalSpellingFromAnotherReadSharesAnAddress": false
+			},
+			"classified": "identity"
+		},
+		"objects": {
+			"observed": {
+				"kind": "Block",
+				"kindIsRead": true,
+				"text": "{}",
+				"span": "32..34",
+				"leading": [],
+				"trailing": [],
+				"inner": [],
+				"render": "fn w() /* b */ {}",
+				"renderAfterNeighbourChanges": "fn w(a: i32) {}",
+				"sidesAfterNeighbourChanges": {
+					"leading": [],
+					"trailing": [],
+					"inner": []
+				}
+			},
+			"identity": {
+				"twoPlacementsAreOneNode": true,
+				"equalSpellingFromAnotherReadIsOneNode": false,
+				"queryAddress": true,
+				"twoPlacementsShareAnAddress": true,
+				"equalSpellingFromAnotherReadSharesAnAddress": false
+			},
+			"classified": "identity"
+		}
+	}
+}

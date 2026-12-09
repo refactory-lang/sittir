@@ -171,15 +171,15 @@ The position takes a row's `inner` word when the row holds no entries inside it,
 
 **Executor:** sittir-implement, in its own PR from master with Task 10.
 
-**Status:** not started.
+**Status:** done, merged 2026-12-08 as cdacd30ab with Task 10. Every exception is listed per occurrence, a lost lookup is a recorded answer, and the audit records its holder count, so a move to cells that loses holders fails.
 
 **Files:**
 - Create: `rust/crates/sittir-parity-tests/tests/navigation_parity.rs`, its committed expectations beside it
 - Test: that file
 
-- [ ] **Step 1:** On every fixture of every grammar, malformed fixtures included, record what the run-walking readers answer today: edge levels, depth moves, list delimiters and separators, line starts, placed sides, query results as (kind, span) sequences with units, each node's field and named flag. Commit the expectations.
-- [ ] **Step 2:** Assert that each node's field is its parent cell's slot's (`CellShape::field`) and that its named flag follows from the slot and its kind. Run — Expected: PASS before any removal; any failure is a fact the cells cannot state, so its row is kept and listed in the spec's navigation table.
-- [ ] **Step 3:** Commit: `test(parity): what the navigation readers answer, before rows go`.
+- [x] **Step 1:** On every fixture of every grammar, malformed fixtures included, record what the run-walking readers answer today: edge levels, depth moves, list delimiters and separators, line starts, placed sides, query results as (kind, span) sequences with units, each node's field and named flag. Commit the expectations.
+- [x] **Step 2:** Assert that each node's field is its parent cell's slot's (`CellShape::field`) and that its named flag follows from the slot and its kind. Run — Expected: PASS before any removal; any failure is a fact the cells cannot state, so its row is kept and listed in the spec's navigation table.
+- [x] **Step 3:** Commit: `test(parity): what the navigation readers answer, before rows go`.
 
 ### Task 8: Child order from cells; record entries go
 
@@ -207,12 +207,12 @@ The position takes a row's `inner` word when the row holds no entries inside it,
 
 **Executor:** sittir-implement, in its own PR from master with Task 7.
 
-**Status:** not started.
+**Status:** done, merged 2026-12-08 as cdacd30ab with Task 7. All 36 paths classify as identity, or identity and occurrence; none is text only. Identity shows through the query address as well as `$equals`. The storages part only over a comment beside a replaced value after a second `$with`, listed as an exception (trivia-ownership spec, § Placement rule).
 
 **Files:** Create `rust/crates/sittir-parity-tests/tests/placement_parity.rs`
 
-- [ ] **Step 1:** For every path that writes a link today (placing a read's node under a built holder, `$with`, copy, carry, rebuild), a test records the placed node's NodeId, `$equals` against the read's node, trivia, changed edges and render. Commit the expectations; `$equals` is recorded, not held.
-- [ ] **Step 2:** For each path, list whether it observes identity or occurrence (it keeps its link) or only text, kind and span (it names the TextRef). `$equals` against the read's node counts as neither: a path that keeps its link only for `$equals` names the TextRef. Commit the list in the test file's fixture.
+- [x] **Step 1:** For every path that writes a link today (placing a read's node under a built holder, `$with`, copy, carry, rebuild), a test records the placed node's NodeId, `$equals` against the read's node, trivia, changed edges and render. Commit the expectations; `$equals` is recorded, not held.
+- [x] **Step 2:** For each path, list whether it observes identity or occurrence (it keeps its link) or only text, kind and span (it names the TextRef). `$equals` against the read's node counts as neither: a path that keeps its link only for `$equals` names the TextRef. Commit the list in the test file's fixture.
 
 ### Task 11: Links go where a TextRef is enough
 
