@@ -1642,6 +1642,10 @@ The fact that a narrow placed this string or alias at a site through a supertype
 
 Whether a multiplicity repeats: `array` or `nonEmptyArray`. `optional` and `single` hold at most one, so a seq that carries one of them is not a list. An optional group pushes `optional` onto each of its members, and collect-slots' nested-seq check must still see a fielded seq among them as a seq, not a list. It is the one test of a repeating multiplicity; `combineMultiplicity`, the fuse of adjacent same-shape members, and `buildSlot`'s multi-slot test read it too.
 
+### `packages/codegen/src/types/rule.ts::guaranteesOne`
+
+Whether a multiplicity guarantees at least one: a single member (`undefined` or `single`) or a non-empty repetition. `optional` and `array` may hold none. It is the one test of "required": `buildSeq` stamps a member of an optional group required with it, collect-slots gives a part of a co-optional seq the seq's requirement only when the part guarantees one, and `combineMultiplicity` keeps `nonEmptyArray` only when both sides do.
+
 ### `packages/codegen/src/types/rule-annotations-brand.ts::RuleAnnotations`
 
 The opaque bag of the facts the DSL records on a rule. A rule pass carries it and never reads it; the only key a pass can read is `hoisted`, until the hoisted groups leave the bag. The shape is `RuleAnnotationsShape`, read through `readAnnotations` and written through `makeAnnotations`.

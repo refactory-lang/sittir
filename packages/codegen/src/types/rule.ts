@@ -27,6 +27,10 @@ export function isRepeatedMultiplicity(multiplicity: Multiplicity | undefined): 
 	return multiplicity === 'array' || multiplicity === 'nonEmptyArray';
 }
 
+export function guaranteesOne(multiplicity: Multiplicity | undefined): boolean {
+	return multiplicity === undefined || multiplicity === 'single' || multiplicity === 'nonEmptyArray';
+}
+
 export type PhaseName = 'evaluate' | 'link' | 'normalize' | 'simplify';
 
 export type NormalizedPhase = 'normalize' | 'simplify';

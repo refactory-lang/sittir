@@ -1438,6 +1438,11 @@ Relaxes a slot that some arm of its choice doesn't hold: the slot is no longer r
 // mandatory member of an optional unit mis-derives as a required
 // single (e.g. index_signature's `readonly` marker inside its
 // optional modifier group).
+// A seq that carries its own `coOptional` is one member of its optional
+// group: each slot its parts give takes the seq's stamp, required when
+// the seq is and the part guarantees one (`guaranteesOne`), unless the
+// slot carries its own. A factored choice is such a seq: the prefix it
+// hoists holds a slot only through it.
 ```
 
 #### lexical interior

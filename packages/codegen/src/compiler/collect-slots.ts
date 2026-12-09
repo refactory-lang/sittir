@@ -9,7 +9,7 @@ import {
 	SYMBOL,
 } from '../types/rule-types.ts'; // @rule-type-consts
 import type { AnyRule, ChoiceRule, RuleBase, Multiplicity, SeqRule, SimplifiedRule } from '../types/rule.ts';
-import { isRepeatedMultiplicity } from '../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity } from '../types/rule.ts';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import { ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
 import { armsDiffer } from '@sittir/common/arms';
@@ -335,9 +335,13 @@ function collectSlotsWithin(
 	if (rule.type === SEQ) {
 		const seqMult = (rule as { multiplicity?: Multiplicity }).multiplicity ?? inherited;
 		const seqSep = (rule as { separator?: RuleBase<'normalize'>['separator'] }).separator ?? inheritedSeparator;
-		const slots = withFieldNamedChild(rule).members.flatMap((m) =>
-			resolveMember(m, kindForName, deriveCtx, seqMult, seqSep, diagnostics)
-		);
+		const member = (rule as { coOptional?: { readonly required: boolean } }).coOptional;
+		const slots = withFieldNamedChild(rule).members.flatMap((m) => {
+			const parts = resolveMember(m, kindForName, deriveCtx, seqMult, seqSep, diagnostics);
+			if (member === undefined) return parts;
+			const required = member.required && guaranteesOne((m as { multiplicity?: Multiplicity }).multiplicity);
+			return parts.map((slot) => (slot.coOptional === undefined ? slot.with({ coOptional: { required } }) : slot));
+		});
 		if (rule.id === undefined || (rule as { multiplicity?: Multiplicity }).multiplicity !== 'optional') return slots;
 		if (slots.some((slot) => slot.coOptional?.branch !== undefined)) {
 			recordUnclassifiableShape(kindForName, rule, 'nested-optional-branch', diagnostics);

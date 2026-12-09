@@ -14,7 +14,7 @@ import {
 import type { GrammarRule } from '../grammar-shapes/grammar-json.ts';
 import { isPrecWrapperType, isTokenWrapperType, type RuntimeRule } from '../types/runtime-shapes.ts';
 import type { AnyRule, Rule, RuleAnnotations, RuleBase, RepeatRule, Repeat1Rule, SeqRule, DelimiterMode } from '../types/rule.ts';
-import { isRepeatedMultiplicity } from '../types/rule.ts';
+import { guaranteesOne, isRepeatedMultiplicity } from '../types/rule.ts';
 import { RuleWalker, SyntacticRuleWalker } from './rule-walker.ts';
 import { emptyChoicesAt, emptyChoicesWithin, isVisibleGroupAlias, withEmptyChoices, withoutEmptyChoices, withoutSourceKeys } from './annotations.ts';
 import { absorbIds, withId } from './rule-attrs.ts';
@@ -581,7 +581,6 @@ export function unaliasOverloadedDisplays<R extends AnyRule>(rules: Record<strin
 export function combineMultiplicity(outerIn: LeafMultiplicity, innerIn: LeafMultiplicity): LeafMultiplicity {
 	const outer = outerIn ?? 'single';
 	const inner = innerIn ?? 'single';
-	const guaranteesOne = (m: LeafMultiplicity): boolean => m === 'single' || m === 'nonEmptyArray';
 	if (isRepeatedMultiplicity(outer) || isRepeatedMultiplicity(inner)) {
 		return guaranteesOne(outer) && guaranteesOne(inner) ? 'nonEmptyArray' : 'array';
 	}

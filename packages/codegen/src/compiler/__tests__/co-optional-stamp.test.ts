@@ -7,7 +7,7 @@ import { grammarPackage } from '../../grammars.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
 import { isSlotBearingCompound } from '../../emitters/shared.ts';
 import { collectKindEntries } from '../../emitters/kind-discriminant.ts';
-import { builtTypeSurfaceOf } from '../../emitters/factories.ts';
+import { builtTypeSurfaceOf, coOptionalBranchOfNode } from '../../emitters/factories.ts';
 import type { NodeMap, RawGrammar } from '../types.ts';
 
 function synthetic(rules: Record<string, unknown>): NodeMap {
@@ -113,6 +113,35 @@ describe('coOptional stamp', () => {
 		const slots = stamps(nodeMap, 'pair');
 		expect(slots['value']).toEqual({ required: true, branched: true });
 		expect(slots['other']).toEqual({ required: true, branched: true });
+	});
+
+	it('keeps a prefix every arm requires in the branch when the choice factors', () => {
+		const tag = { type: 'ALIAS', content: str('#'), named: true, value: 'tag' };
+		const nodeMap = synthetic({
+			pair: {
+				type: 'SEQ',
+				members: [
+					field('key', sym('word')),
+					optional({
+						type: 'SEQ',
+						members: [
+							str('='),
+							{ type: 'CHOICE', members: [{ type: 'SEQ', members: [tag, sym('digits')] }, { type: 'SEQ', members: [tag, sym('sign')] }] },
+							field('other', sym('digits'))
+						]
+					})
+				]
+			},
+			word: { type: 'PATTERN', value: '[a-z]+' },
+			digits: { type: 'PATTERN', value: '[0-9]+' },
+			sign: { type: 'PATTERN', value: '[+-]' }
+		});
+		const node = storageNodeOf(nodeMap.nodes.get('pair'));
+		if (!node || !isSlotBearingCompound(node)) throw new Error("expected 'pair' to assemble as a compound");
+		const branchOf = (key: string) => node.slots.find((slot) => slot.storageKey === key)?.coOptional;
+		expect(branchOf('_pound')).toEqual({ required: true, branch: branchOf('_other')?.branch });
+		expect(branchOf('_other')?.branch).toBeDefined();
+		expect(coOptionalBranchOfNode(nodeMap.nodes.get('pair')!)?.needed).toContain('pound');
 	});
 
 	it('leaves a lone optional member unstamped', () => {
