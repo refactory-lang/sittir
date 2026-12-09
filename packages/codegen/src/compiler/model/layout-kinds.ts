@@ -14,6 +14,7 @@ import { displayNameOf } from './display-name.ts';
 import { DEDENT_TEXT, DEPTH_KINDS, INDENT_TEXT, LAYOUT_SUPERTYPE, type Layout } from '../../dsl/primitives/spacing.ts';
 import { CharSet, leadingChars, patternDfa, trailingChars } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
+import { isRepeatedMultiplicity } from '../../types/rule.ts';
 import { INDENT_MEMBERS, NEWLINE_MEMBER, SPACE_MEMBER, TIGHT_MEMBER, canonicalText } from '../../dsl/whitespace.ts';
 
 export function declaresWhitespace(nodeMap: Pick<NodeMap, 'nodes'>): boolean {
@@ -222,7 +223,7 @@ export function terminatorOnlyKinds(nodeMap: Pick<NodeMap, 'nodes'>): ReadonlySe
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AbstractAssembledCompound)) continue;
 		for (const slot of nodeStorage.slots) {
-			if (!slot.values.some((value) => value.multiplicity === 'array')) continue;
+			if (!slot.values.some((value) => isRepeatedMultiplicity(value.multiplicity) && value.separator === undefined)) continue;
 			const items = new Set(slot.values.flatMap((value) => (isNodeRef(value) ? itemKindsOf(nodeMap, storageKindOfRef(value.node), new Set()) : [])));
 			for (const item of items) {
 				const leaf = nodeMap.nodes.get(item);
