@@ -7,7 +7,7 @@ import type { ChunkWords, TreeHandle, TriviaSideName } from './read.ts';
 import type { TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
-import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, packedSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSource, headerGapKinds, headerKind, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
+import { addressOf, chunkOf, decodeCell, decodeListCell, decodeSideAtSite, packedSite, unpackedSite, decodeSideRead, decodeSideRows, decodeSideSpan, headerGapKinds, headerKind, leafItemPastNames, sideUnderRows, siteKey, siteOfKey, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
 import { decodeTextRef } from './text-ref.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
@@ -106,6 +106,7 @@ export interface ParsedRecords {
 
 const FIRST_CHUNK_WORDS = 1 << 10;
 const STRINGS_WRITTEN_WORD = 1;
+const SHORTEST_SLICED_STRING = 13;
 const DEFERRED_PRUNE = 256;
 
 interface CommitMark {
@@ -1530,7 +1531,7 @@ export class Arena {
 		if (at === undefined || !this.parsed(at) || this.readOf(at) !== read) return entry;
 		if (replaced.some((range) => range.node === at && range.site === 0 && range.side === this.format.sideCodes.inner)) return entry;
 		const coordinate = coordinateOf(parsedPosition(this.tree, at)) as unknown as { readonly $span: ByteSpan; readonly $type: number };
-		if (coordinate.$type === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, coordinate.$span, this.#sourceOfRead(read, at)) } as WireNode;
+		if (coordinate.$type === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, coordinate.$span) } as WireNode;
 		return { $node: at, $span: coordinate.$span, $type: coordinate.$type } as WireNode;
 	}
 
@@ -1726,7 +1727,8 @@ export class Arena {
 		const { start, end } = span;
 		if (!(start <= end && end <= source.length)) throw new Error(`${start}..${end} is not a span of the source of the record at ${node}`);
 		const table = source.table!;
-		return table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end));
+		const slice = table === null ? text.slice(start, end) : text.slice(indexAt(table, start), indexAt(table, end));
+		return slice.length < SHORTEST_SLICED_STRING ? slice : (' ' + slice).slice(1);
 	}
 
 	#wholeText(source: SourceText, node: number): string {
@@ -1768,9 +1770,12 @@ export class Arena {
 		return this.#bytes.has(chunk) ? this.#bytes.chunks[chunk] : this.#parsedBytes(chunk);
 	}
 
-	/** The address of the source entry the read's record at `at` was read from, through its read's own side record (`readOf`), `words` the chunk that holds the record when its caller already has it. */
+	/** The address of the source entry the read's record at `at` was read from, the one its span names, `words` the chunk that holds the record when its caller already has it. */
 	sourceOf(at: number, words: ArrayLike<number> = this.words(at, 2)): number {
-		return this.#sourceOfRead(this.readOf(at, words), at);
+		const side = sideUnderRows(this, words[wordOf(at, this.format) + 1]!);
+		const span = side === 0 ? undefined : decodeSideSpan(this.words(side, 1), wordOf(side, this.format), this.format);
+		if (span === undefined) throw new Error(`the record at ${at} holds no span, so no read wrote it`);
+		return span.entry;
 	}
 
 	/** The address of the own side record of the read that left the record at `at`, which every record that read left names, `words` the chunk that holds the record when its caller already has it. */
@@ -1779,12 +1784,6 @@ export class Arena {
 		const read = side === 0 ? undefined : decodeSideRead(this.words(side, 1), wordOf(side, this.format), this.format);
 		if (read === undefined) throw new Error(`the record at ${at} names no read, so no read wrote it`);
 		return read;
-	}
-
-	#sourceOfRead(read: number, at: number): number {
-		const source = decodeSideSource(this.words(read, 1), wordOf(read, this.format), this.format);
-		if (source === undefined) throw new Error(`the read of the record at ${at} names no source`);
-		return source;
 	}
 
 	/** The node a read left that `name` names past a call: the handle of its record, or, for a node a cell of the record names, its read data. */
@@ -1901,14 +1900,15 @@ export class Arena {
 		if (side === 0) return this.push([sideSides.bit, ...sides], 1);
 		const start = wordOf(side, this.format);
 		const mask = this.words(side, 1)[start]!;
-		const known = sideBeforeDelimiter.reduce((bits, field) => bits | field.bit, sideDelimiter | sideSeparatorKind);
+		let known = sideDelimiter | sideSeparatorKind;
+		for (const field of sideBeforeDelimiter) if (!('span' in field)) known |= field.bit;
 		if ((mask & ~known) !== 0) throw new Error(`a built record's side record holds fields ${mask & ~known} no builder writes`);
 		let length = 1 + ((mask & sideDelimiter) === 0 ? 0 : 1) + ((mask & sideSeparatorKind) === 0 ? 0 : 1);
 		let offset = 1;
 		let before = true;
 		for (const field of sideBeforeDelimiter) {
 			if (field.bit === sideSides.bit) before = false;
-			if ((mask & field.bit) === 0) continue;
+			if ((mask & field.bit) === 0 || 'span' in field) continue;
 			length += field.words;
 			if (before) offset += field.words;
 		}

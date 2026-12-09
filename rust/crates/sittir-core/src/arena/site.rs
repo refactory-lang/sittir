@@ -48,14 +48,15 @@ pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(Kind
 }
 
 /// The row of its run that describes the cell at `site` of the read's
-/// record at `holder`: 1 for the record's own node.
+/// record at `holder`, whose header gives its kind `bits` bits: 1 for the
+/// record's own node.
 ///
 /// # Errors
 ///
-/// What reading the record's side record refuses, and
+/// What reading the record's side record and header refuses, and
 /// `ArenaError::Malformed` for a site no kept row describes.
-pub fn site_row(arena: &dyn ArenaRead, holder: Address, site: CellSite) -> Result<u32, ArenaError> {
-    HolderRows::new(arena, holder).site(site)?.map(|(row, ..)| row.0).ok_or(malformed("cell site", site.word))
+pub fn site_row(arena: &dyn ArenaRead, holder: Address, site: CellSite, bits: u32) -> Result<u32, ArenaError> {
+    HolderRows::new(arena, holder, bits).site(site)?.map(|(row, ..)| row.0).ok_or(malformed("cell site", site.word))
 }
 
 /// Whether the child the record at `holder` holds at `site` is a unit: the
@@ -210,12 +211,12 @@ impl HolderSites {
     /// looked up among its rows once they are listed; else looked for ahead
     /// of the entries read so far, the rows listed when the search set off
     /// past the run's start and finds none.
-    fn row(&mut self, arena: &dyn ArenaRead, site: CellSite) -> Result<Option<u32>, ArenaError> {
+    fn row(&mut self, arena: &dyn ArenaRead, site: CellSite, bits: u32) -> Result<Option<u32>, ArenaError> {
         let listed = |rows: &[(CellSite, u32)]| rows.binary_search_by_key(&site, |&(site, _)| site).ok().map(|at| rows[at].1);
         if let Some(rows) = &self.rows {
             return Ok(listed(rows));
         }
-        let (found, read) = HolderRows::new(arena, self.holder).site_from(site, self.after)?;
+        let (found, read) = HolderRows::new(arena, self.holder, bits).site_from(site, self.after)?;
         if found.is_some() || self.after == 0 {
             self.after = read;
             return Ok(found.map(|(row, ..)| row.0));
@@ -249,7 +250,7 @@ pub fn node_site(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>
     if let Some((_, found)) = held.last.filter(|&(asked, _)| asked == site) {
         return Ok(found);
     }
-    let found = match held.row(arena, site)? {
+    let found = match held.row(arena, site, bits)? {
         Some(1) => super::NodeSite::Record(holder),
         Some(row) => super::NodeSite::Row { holder, word: row - 2 },
         None => match parsed_cell(arena, holder, shape, bits, site)? {
@@ -266,7 +267,7 @@ pub fn node_site(arena: &dyn ArenaRead, shape: fn(KindId) -> Option<RecordShape>
 mod tests {
     use super::*;
     use crate::arena::built_image::{built_cell, BuiltImage};
-    use crate::arena::side::{NodeFacts, Row, RunEntry, SideRecord};
+    use crate::arena::side::{NodeFacts, RunEntry, SideRecord};
     use crate::arena::{NodeSite, TextRef};
     use crate::record::form;
     use crate::slot::ChangedEdges;
@@ -292,7 +293,7 @@ mod tests {
         let (own, named) = (CellSite { word: 2, item: 0 }, CellSite { word: 3, item: 0 });
         let facts = NodeFacts { kind: KindId(12), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
         let side = SideRecord {
-            at: Some(Row { kind: HOLDER, span: Span { start: 0, end: 4 } }),
+            at: Some(TextRef::Slice { kind: KindId::BLANK, entry: source, offset: 0, len: 4 }),
             at_site: Some(own),
             run: vec![RunEntry::Row { facts, span: Span { start: 2, end: 3 }, inner: 0, site: Some(named) }],
             ..SideRecord::default()
@@ -302,7 +303,7 @@ mod tests {
         let cell = |at| built_cell(at, ChangedEdges::default());
         let holder = image.record(HOLDER, 4, &[(1, side.0), (2, cell(content)), (3, cell(name))]);
         assert_eq!(node_site(&image, shape, BITS, NodeId::leaf(holder.0, own.word, own.item), &mut SiteRows::default()), Ok(NodeSite::Record(holder)));
-        assert_eq!(site_row(&image, holder, own), Ok(1));
+        assert_eq!(site_row(&image, holder, own, BITS), Ok(1));
         assert_eq!(node_site(&image, shape, BITS, NodeId::leaf(holder.0, named.word, named.item), &mut SiteRows::default()), Ok(NodeSite::Row { holder, word: 0 }));
         assert_eq!(row_sites(&image, holder), Ok(vec![(1, own), (2, named)]));
     }
@@ -310,10 +311,11 @@ mod tests {
     #[test]
     fn names_asked_in_their_holders_run_order_read_each_entry_once_and_a_name_asked_again_reads_none() {
         let mut image = BuiltImage::new(BITS);
+        let source = image.entry("f(a,b,c,d,e)");
         let facts = NodeFacts { kind: KindId(12), field: None, alias: None, named: true, extra: false, missing: false, holds_error: false, abuts_next: false };
         let sites: Vec<CellSite> = (0..6).map(|item| CellSite { word: 3, item }).collect();
         let side = SideRecord {
-            at: Some(Row { kind: HOLDER, span: Span { start: 0, end: 12 } }),
+            at: Some(TextRef::Slice { kind: KindId::BLANK, entry: source, offset: 0, len: 12 }),
             run: (0..).zip(&sites).map(|(n, &site)| RunEntry::Row { facts, span: Span { start: 2 * n, end: 2 * n + 1 }, inner: 0, site: Some(site) }).collect(),
             ..SideRecord::default()
         }

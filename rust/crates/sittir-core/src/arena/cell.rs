@@ -346,9 +346,9 @@ fn linked(arena: &dyn ArenaRead, at: Address, kind: KindId, changed: ChangedEdge
 ///
 /// `ArenaError::Malformed` for a site naming no leaf and no kept row, and
 /// what reading the holder's cell or rows refuses.
-pub(super) fn held_node(arena: &dyn ArenaRead, name: crate::types::NodeId) -> Result<(KindId, Span), ArenaError> {
+pub(super) fn held_node(arena: &dyn ArenaRead, name: crate::types::NodeId, bits: u32) -> Result<(KindId, Span), ArenaError> {
     let holder = record(name.address())?;
-    let mut rows = HolderRows::new(arena, holder);
+    let mut rows = HolderRows::new(arena, holder, bits);
     let Some([word, item]) = name.site() else { return rows.row(crate::types::NodeIndex(1)) };
     let cell = site_cell(arena, holder, word, item)?;
     if cell.address().chunk() != 0 && arena.chunk_kind(cell.address().chunk()) == Some(ChunkKind::TextRefs) {

@@ -871,8 +871,6 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub const SIDE_FIELD_AT: u32 = $crate::arena::side::field::AT;
             #[::napi_derive::napi]
-            pub const SIDE_WORDS_AT: u32 = $crate::arena::side::field::AT_WORDS;
-            #[::napi_derive::napi]
             pub const SIDE_FIELD_EDGES: u32 = $crate::arena::side::field::EDGES;
             #[::napi_derive::napi]
             pub const SIDE_WORDS_EDGES: u32 = $crate::arena::side::field::EDGES_WORDS;

@@ -129,7 +129,7 @@ describe('a built arena', () => {
 		const record = new Uint32Array(2 ** format!.chunkShift);
 		const read = { data: record, meta: new Uint8Array(metaBytes(record.length)) };
 		const arena = new Arena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) },
+			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: () => [], cross: () => undefined, onFreed: () => undefined, ...NO_READS, read: (chunk: number) => (made === 2 && chunk === 1 ? read : undefined) },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			engineHandle(),
 			NO_VIEWS
@@ -154,7 +154,7 @@ describe('a built arena', () => {
 			return { chunk: 1, data, meta: new Uint8Array(metaBytes(length)), freed };
 		};
 		const arena = new Arena(
-			{ format: format!, owner: {}, kinds: PLAIN_KINDS, words, bytes: chunksOf().bytes, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, onFreed: () => undefined, ...NO_READS },
+			{ format: format!, owner: {}, kinds: PLAIN_KINDS, ...chunksOf(), words, bump: () => undefined, release: (at: number) => (released.push(at), []), cross: () => undefined, onFreed: () => undefined, ...NO_READS },
 			(data) => ({ ...data, $words: positionWords(data as never), [Symbol.dispose]: handleDispose }),
 			engineHandle({ render: () => '' }),
 			NO_VIEWS

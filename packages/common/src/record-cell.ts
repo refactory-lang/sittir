@@ -2,7 +2,7 @@ import type { ByteSpan } from '@sittir/types';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import type { RecordWords } from './read.ts';
-import { decodeTextRef } from './text-ref.ts';
+import { decodeTextRef, textRefWords } from './text-ref.ts';
 
 export type CellSite = readonly [word: number, item: number];
 
@@ -42,7 +42,6 @@ export interface RecordCodecConstants {
 	readonly HELD_DROPPED: number;
 	readonly ARENA_CHUNK_SHIFT: number;
 	readonly SIDE_FIELD_AT: number;
-	readonly SIDE_WORDS_AT: number;
 	readonly SIDE_FIELD_EDGES: number;
 	readonly SIDE_WORDS_EDGES: number;
 	readonly SIDE_FIELD_SPAN: number;
@@ -104,6 +103,12 @@ export interface SideField {
 	readonly words: number;
 }
 
+/** The side record field holding a parsed record's span, a `TextRef` whose head gives its words: its mask bit. */
+export interface SideSpanField {
+	readonly bit: number;
+	readonly span: true;
+}
+
 /** The layout codes a record header holds above its flags: the bits each takes, how many each side holds, and each code's gap kind id, by code, `none` at code 0 and for a gap the grammar has no member for. */
 export interface HeaderLayoutFormat {
 	readonly codeBits: number;
@@ -141,7 +146,7 @@ export interface CellForms {
 }
 
 export interface SideRunFormat {
-	readonly fixed: readonly SideField[];
+	readonly fixed: readonly (SideField | SideSpanField)[];
 	readonly slots: SideField;
 	readonly parent: number;
 	readonly node: number;
@@ -179,9 +184,9 @@ export interface CellFormat {
 	readonly held: { readonly record: number; readonly run: number; readonly side: number; readonly text: number; readonly replaced: number; readonly dropped: number };
 	readonly chunkShift: number;
 	/** The side record's `at`, its first field: a parsed node's coordinate kind and its byte span. */
-	readonly sideAt: SideField;
+	readonly sideAt: number;
 	/** The fields a side record holds before a list's delimiters setting, in its order. */
-	readonly sideBeforeDelimiter: readonly SideField[];
+	readonly sideBeforeDelimiter: readonly (SideField | SideSpanField)[];
 	readonly sideDelimiter: number;
 	/** The side record's `sides`: the parsed node a built one stands for, by its tree, rows and byte span. */
 	readonly sideSides: SideField;
@@ -198,9 +203,9 @@ export interface CellFormat {
 	readonly nodeId: NodeIdFormat;
 }
 
-/** What a parsed node's coordinate names, as its record's side record stamps it. */
-export interface SideRow {
-	readonly kind: number;
+/** A parsed record's span, as its side record holds it: the pool entry of its read's source, and its bytes there. */
+export interface SideSpan {
+	readonly entry: number;
 	readonly span: ByteSpan;
 }
 
@@ -272,7 +277,6 @@ const CODEC_KEYS = [
 	'HELD_DROPPED',
 	'ARENA_CHUNK_SHIFT',
 	'SIDE_FIELD_AT',
-	'SIDE_WORDS_AT',
 	'SIDE_FIELD_EDGES',
 	'SIDE_WORDS_EDGES',
 	'SIDE_FIELD_SPAN',
@@ -329,9 +333,9 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 	const exported = native as Partial<Record<(typeof CODEC_KEYS)[number], unknown>>;
 	if (!CODEC_KEYS.every((key) => typeof exported[key] === 'number')) return undefined;
 	const codec = exported as RecordCodecConstants;
-	const sideBeforeDelimiter = [
+	const sideBeforeDelimiter: (SideField | SideSpanField)[] = [
 		{ bit: codec.SIDE_FIELD_REPLACED, words: 1 },
-		{ bit: codec.SIDE_FIELD_AT, words: codec.SIDE_WORDS_AT },
+		{ bit: codec.SIDE_FIELD_AT, span: true },
 		{ bit: codec.SIDE_FIELD_EDGES, words: codec.SIDE_WORDS_EDGES },
 		{ bit: codec.SIDE_FIELD_SPAN, words: codec.SIDE_WORDS_SPAN },
 		{ bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
@@ -359,7 +363,7 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		countSaturated: codec.COUNT_SATURATED,
 		held: { record: codec.HELD_RECORD, run: codec.HELD_RUN, side: codec.HELD_SIDE, text: codec.HELD_TEXT, replaced: codec.HELD_REPLACED, dropped: codec.HELD_DROPPED },
 		chunkShift: codec.ARENA_CHUNK_SHIFT,
-		sideAt: { bit: codec.SIDE_FIELD_AT, words: codec.SIDE_WORDS_AT },
+		sideAt: codec.SIDE_FIELD_AT,
 		sideBeforeDelimiter,
 		sideDelimiter: codec.SIDE_FIELD_DELIMITER,
 		sideSides: { bit: codec.SIDE_FIELD_SIDES, words: codec.SIDE_WORDS_SIDES },
@@ -484,7 +488,7 @@ export function decodeSideAtSite(words: ArrayLike<number>, at: number, format: C
 	const mask = word(0);
 	if ((mask & run.atSite.bit) === 0) return undefined;
 	let offset = 1;
-	for (const field of run.fixed) if ((mask & field.bit) !== 0) offset += field.words;
+	for (const field of run.fixed) if ((mask & field.bit) !== 0) offset += sideFieldWords(field, words, at + offset, format);
 	if ((mask & run.slots.bit) !== 0) offset += 1 + word(offset) * run.slots.words;
 	if ((mask & run.parent) !== 0) offset += 1;
 	if ((mask & run.node) !== 0) offset += (word(offset) & run.aliased) !== 0 && (word(offset) & run.record) === 0 ? 2 : 1;
@@ -539,17 +543,14 @@ export function decodeListCell(records: RecordWords, word: number): RecordListCe
 	return { run: at + 1, len };
 }
 
-/** The row the side record at `at` in `words` stamps, `undefined` when it holds none. */
-export function decodeSideRow(words: ArrayLike<number>, at: number, format: CellFormat): SideRow | undefined {
+/** The span the side record at `at` in `words` holds, `undefined` when it holds none. */
+export function decodeSideSpan(words: ArrayLike<number>, at: number, format: CellFormat): SideSpan | undefined {
 	const mask = words[at];
 	if (mask === undefined) throw new Error(`no side record at word ${at}`);
-	if ((mask & format.sideAt.bit) === 0) return undefined;
-	const word = (n: number): number => {
-		const value = words[at + n];
-		if (value === undefined) throw new Error(`a side record's row ends at word ${at + n}`);
-		return value;
-	};
-	return { kind: word(1), span: { start: word(2), end: word(3) } };
+	if ((mask & format.sideAt) === 0) return undefined;
+	const { entry, offset, length } = decodeTextRef(words, at + sideFieldOffset(words, at, mask, format, format.sideAt), format);
+	if (length === undefined) throw new Error(`the side record at word ${at} spans a whole string, not a slice of its read's source`);
+	return { entry, span: { start: offset, end: offset + length } };
 }
 
 /** The gap kind ids the record header `header` keeps at the head of `side`, by its layout codes up to the first empty one: none for an inner side. */
@@ -624,18 +625,25 @@ export function decodeSideSeparatorKind(words: ArrayLike<number>, at: number, fo
 	return sideListSetting(words, at, format, format.sideSeparatorKind, 'chosen separator');
 }
 
-export function sideListSettingOffset(mask: number, format: CellFormat, bit: number): number {
-	const before = sideFieldOffset(mask, format, format.sideDelimiter);
+export function sideListSettingOffset(words: ArrayLike<number>, at: number, mask: number, format: CellFormat, bit: number): number {
+	const before = sideFieldOffset(words, at, mask, format, format.sideDelimiter);
 	return bit === format.sideDelimiter || (mask & format.sideDelimiter) === 0 ? before : before + 1;
 }
 
-function sideFieldOffset(mask: number, format: CellFormat, bit: number): number {
+function sideFieldOffset(words: ArrayLike<number>, at: number, mask: number, format: CellFormat, bit: number): number {
 	let offset = 1;
 	for (const field of format.sideBeforeDelimiter) {
 		if (field.bit === bit) break;
-		if ((mask & field.bit) !== 0) offset += field.words;
+		if ((mask & field.bit) !== 0) offset += sideFieldWords(field, words, at + offset, format);
 	}
 	return offset;
+}
+
+function sideFieldWords(field: SideField | SideSpanField, words: ArrayLike<number>, at: number, format: CellFormat): number {
+	if (!('span' in field)) return field.words;
+	const head = words[at];
+	if (head === undefined) throw new Error(`a side record's span ends at word ${at}`);
+	return textRefWords(head, format);
 }
 
 export function decodeSideSource(words: ArrayLike<number>, at: number, format: CellFormat): number | undefined {
@@ -650,7 +658,7 @@ function sideAddress(words: ArrayLike<number>, at: number, format: CellFormat, f
 	const mask = words[at];
 	if (mask === undefined) throw new Error(`no side record at word ${at}`);
 	if ((mask & field.bit) === 0) return undefined;
-	const offset = sideFieldOffset(mask, format, field.bit);
+	const offset = sideFieldOffset(words, at, mask, format, field.bit);
 	const address = words[at + offset];
 	if (address === undefined) throw new Error(`a side record's ${what} ends at word ${at + offset}`);
 	return address;
@@ -660,7 +668,7 @@ function sideListSetting(words: ArrayLike<number>, at: number, format: CellForma
 	const mask = words[at];
 	if (mask === undefined) throw new Error(`no side record at word ${at}`);
 	if ((mask & bit) === 0) return undefined;
-	const offset = sideListSettingOffset(mask, format, bit);
+	const offset = sideListSettingOffset(words, at, mask, format, bit);
 	const setting = words[at + offset];
 	if (setting === undefined) throw new Error(`a side record's ${what} ends at word ${at + offset}`);
 	return setting;

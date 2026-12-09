@@ -112,17 +112,27 @@ impl<'a> ParsedWriter<'a> {
         Ok(at)
     }
 
-    /// The read's `TextRef` of `kind` naming the bytes `span` of its source,
-    /// a slice of its source's entry (`text_ref`).
+    /// The read's `TextRef` of `kind` naming the bytes `span` of its source
+    /// (`slice`), written into a `TextRef` chunk (`text_ref`).
+    ///
+    /// # Errors
+    ///
+    /// What `slice` and `text_ref` refuse.
+    pub fn read_text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
+        self.text_ref(&self.slice(kind, span)?)
+    }
+
+    /// The slice of kind `kind` of the read's source's entry that spans
+    /// `span`.
     ///
     /// # Errors
     ///
     /// `ArenaError::Unwritable` for a writer with no read open and a span
-    /// that ends before it starts, and what `text_ref` refuses.
-    pub fn read_text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
+    /// that ends before it starts.
+    pub fn slice(&self, kind: KindId, span: Span) -> Result<super::TextRef, ArenaError> {
         let entry = self.source.ok_or(ArenaError::Unwritable("a TextRef no read counts"))?;
         let len = span.end.checked_sub(span.start).ok_or(ArenaError::Unwritable("a span that ends before it starts"))?;
-        self.text_ref(&super::TextRef::Slice { kind, entry, offset: span.start, len })
+        Ok(super::TextRef::Slice { kind, entry, offset: span.start, len })
     }
 
     /// The read's entry starts, which its end writes beside its spans.
@@ -431,7 +441,7 @@ impl<'a> BuiltWriter<'a> {
         if !super::ArenaRead::read_entry(&*self.chunks, holder) {
             return Err(ArenaError::Unwritable("a link to a node no read left"));
         }
-        if crate::read::DEBUG_READ_CHECKS && name.site().is_some() && super::cell::held_node(&*self.chunks, name)? != (kind, span) {
+        if crate::read::DEBUG_READ_CHECKS && name.site().is_some() && super::cell::held_node(&*self.chunks, name, self.chunks.kind_bits)? != (kind, span) {
             return Err(ArenaError::Unwritable("a link whose kind or span is not its holder's cell's"));
         }
         self.chunks.hold(holder)?;

@@ -4,7 +4,7 @@
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::site::{site_row, CellSite};
-use sittir_core::arena::{header_of, Address, ArenaRead, BodySlot, Cell, CellWord, EdgePart, HydrateNode, ListCell, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
+use sittir_core::arena::{header_of, text_span, Address, ArenaRead, BodySlot, Cell, CellWord, EdgePart, HydrateNode, ListCell, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, ParsedTree, Records};
 use sittir_core::layout::SlotLayout;
 use sittir_core::options::ResolvedOptions;
@@ -66,7 +66,7 @@ fn a_read_writes_no_fixed_token_row() {
     use sittir_typescript::TypeScriptGrammar as Grammar;
     let arguments = read::<Grammar, AnyNode, _>(Grammar, options::defaults, "f(a, b)\n", |arena, root| {
         let at = record_of::<Grammar>(arena, root, kind::ARGUMENTS);
-        let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site).expect("a leaf's row")).collect();
+        let named: Vec<u32> = cells_of::<Grammar, AnyNode>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Leaf { .. })).map(|(site, _)| site_row(arena, at, site, Grammar::KIND_BITS).expect("a leaf's row")).collect();
         (side_of(arena, at).run.len(), named)
     });
     assert_eq!(arguments, (2, vec![2, 6]));
@@ -77,7 +77,7 @@ fn a_read_holds_a_unit_by_its_kind() {
     fn units<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, holder: KindId) -> Vec<Option<u32>> {
         read::<G, N, _>(grammar, options, source, |arena, root| {
             let at = record_of::<G>(arena, root, holder);
-            cells_of::<G, N>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Unit { .. })).map(|(site, _)| site_row(arena, at, site).ok()).collect()
+            cells_of::<G, N>(arena, at).into_iter().filter(|(_, cell)| matches!(cell, Cell::Unit { .. })).map(|(site, _)| site_row(arena, at, site, G::KIND_BITS).ok()).collect()
         })
     }
     assert_eq!(units::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults, "fn f(x: u8) {}\n", sittir_rust::render::kind_ids::PARAMETER), [None]);
@@ -454,7 +454,7 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
     match site {
         NodeSite::Record(at) => {
             let side = side_of(arena, at);
-            (side.node.expect("a parsed record's facts").kind, side.at.map(|row| row.span))
+            (side.node.expect("a parsed record's facts").kind, side.at.and_then(text_span))
         }
         NodeSite::Row { holder, word } => {
             let mut at = 0;

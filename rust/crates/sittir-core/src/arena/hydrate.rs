@@ -19,7 +19,7 @@
 
 use super::side::{NodeFacts, RunEntry};
 use super::site::CellSite;
-use super::{Address, ArenaError, CellShape, CellWord, ListCell, RecordSpace, Row, SideRecord};
+use super::{Address, ArenaError, CellShape, CellWord, ListCell, RecordSpace, SideRecord, TextRef};
 use crate::read::{Elided, ReadCtx, ReadError, ReadNode, ReadSlot, SlotSite};
 use crate::record::{stored, Stored, HEADER_WORDS};
 use crate::slot::SlotValue;
@@ -126,8 +126,8 @@ pub struct Hydration<'a> {
     /// The nodes the walk is under whose records the hydration writes
     /// itself, an `ERROR` or an extra no reader reads, outermost first,
     /// where the records outlive their tree: each one's record, the
-    /// descendant index its subtree ends at, and its row.
-    errors: Vec<(Draft, u32, Row)>,
+    /// descendant index its subtree ends at, and its byte span.
+    errors: Vec<(Draft, u32, Span)>,
     /// How the read stamps a coordinate's kind (`ReadCtx::decided_kind`), where the
     /// records outlive their tree and each keeps its coordinate's.
     stamp: Option<Stamp>,
@@ -221,6 +221,14 @@ pub trait HydrateInto: RecordSpace {
     ///
     /// What writing the `TextRef` refuses.
     fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError>;
+
+    /// The span `span` of a record the read writes, a slice of its source's
+    /// entry of the blank kind, which its side record holds.
+    ///
+    /// # Errors
+    ///
+    /// What `ParsedWriter::slice` refuses.
+    fn span(&self, span: Span) -> Result<TextRef, ArenaError>;
 }
 
 impl HydrateInto for super::ParsedWriter<'_> {
@@ -242,6 +250,10 @@ impl HydrateInto for super::ParsedWriter<'_> {
 
     fn text_ref(&mut self, kind: KindId, span: Span) -> Result<Address, ArenaError> {
         super::ParsedWriter::read_text_ref(self, kind, span)
+    }
+
+    fn span(&self, span: Span) -> Result<TextRef, ArenaError> {
+        super::ParsedWriter::slice(self, KindId::BLANK, span)
     }
 }
 
@@ -717,7 +729,7 @@ impl<'a> Hydration<'a> {
             self.entering = self.met.map(|facts| (kid.index, facts));
             let kind = ctx.stamped_kind(kid.grammar, kid.display);
             let draft = self.open_record(kind, HEADER_WORDS)?;
-            self.errors.push((draft, kid.index.get() + kid.count, Row { kind, span: kid.span() }));
+            self.errors.push((draft, kid.index.get() + kid.count, kid.span()));
         }
         Ok(read)
     }
@@ -954,8 +966,7 @@ impl<'a> Hydration<'a> {
         if kid.error() {
             self.entering = Some((kid.index, facts));
             let draft = self.open_record(KindId::ERROR, HEADER_WORDS)?;
-            let kind = facts.stamped_kind();
-            self.errors.push((draft, kid.index.get() + kid.count, Row { kind, span: kid.span() }));
+            self.errors.push((draft, kid.index.get() + kid.count, kid.span()));
         }
         Ok(kid)
     }
@@ -983,12 +994,12 @@ impl<'a> Hydration<'a> {
     /// node at descendant `index`: the walk has left it, so its run holds
     /// every node under it.
     fn leave_errors(&mut self, index: u32) -> Result<(), HydrateError> {
-        while let Some(&(draft, end, row)) = self.errors.last() {
+        while let Some(&(draft, end, span)) = self.errors.last() {
             if end > index {
                 break;
             }
             self.errors.pop();
-            self.finish(draft, &parsed_side(row, None, None), KindId::ERROR)?;
+            self.finish(draft, span, &parsed_side(None, None), KindId::ERROR)?;
         }
         Ok(())
     }
@@ -1067,15 +1078,16 @@ impl<'a> Hydration<'a> {
     /// # Errors
     ///
     /// What the arena refuses.
-    pub fn finish(&mut self, draft: Draft, side: &SideRecord, kind: KindId) -> Result<Hydrated, HydrateError> {
+    pub fn finish(&mut self, draft: Draft, span: Span, side: &SideRecord, kind: KindId) -> Result<Hydrated, HydrateError> {
         let opened = |open: &[OpenRun], at: Address| open.iter().rposition(|open| open.at == at);
-        while let Some(&(error, _, row)) = self.errors.last() {
+        while let Some(&(error, _, error_span)) = self.errors.last() {
             if opened(&self.open, error.at) <= opened(&self.open, draft.at) {
                 break;
             }
             self.errors.pop();
-            self.finish(error, &parsed_side(row, None, None), KindId::ERROR)?;
+            self.finish(error, error_span, &parsed_side(None, None), KindId::ERROR)?;
         }
+        let at = Some(self.tree.span(span)?);
         let run = self.open.iter().rposition(|open| open.at == draft.at).and_then(|found| {
             self.open.truncate(found + 1);
             self.open.pop()
@@ -1091,7 +1103,7 @@ impl<'a> Hydration<'a> {
                     if let Some(starts) = &mut self.starts {
                         starts.extend(self.placed[from..].iter().map(|placed| placed.within));
                     }
-                    run.edges(side.at.map(|row| row.span), self.kinds)
+                    run.edges(Some(span), self.kinds)
                 } else {
                     None
                 };
@@ -1112,13 +1124,13 @@ impl<'a> Hydration<'a> {
                     }
                 }
                 let entries = run.written_run();
-                let record = SideRecord { parent, held_by_error, node: run.facts, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side.clone() };
+                let record = SideRecord { at, parent, held_by_error, node: run.facts, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side.clone() };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 self.spare.push(run);
                 at?
             }
-            None => side.write_in(&mut *self.tree)?,
+            None => SideRecord { at, ..side.clone() }.write_in(&mut *self.tree)?,
         };
         if names_read {
             self.tree.names_read();
@@ -1164,21 +1176,20 @@ fn facts_of(text: &str, kid: &crate::nodes::Kid, node: &crate::tree_sitter::Node
     }
 }
 
-/// The side record of a parsed record read at `row`: where it came from, a
-/// list's delimiters, and the separator of its slot at a word
+/// The list settings of a parsed record's side record: a list's
+/// delimiters, and the separator of its slot at a word
 /// (`list_slots::parsed_separator`).
 #[must_use]
-pub fn parsed_side(row: Row, delimiter: Option<crate::types::Delimiter>, separator: Option<(u32, KindId)>) -> SideRecord {
+pub fn parsed_side(delimiter: Option<crate::types::Delimiter>, separator: Option<(u32, KindId)>) -> SideRecord {
     let slots = separator.map(|(word, separator)| super::SideSlot { word, separator: Some(separator), ..super::SideSlot::default() }).into_iter().collect();
-    SideRecord { at: Some(row), delimiter, slots, ..SideRecord::default() }
+    SideRecord { delimiter, slots, ..SideRecord::default() }
 }
 
-/// What the coordinate of the child `at` names: its stamped kind and its
-/// span, the whole source for the root, as a read's coordinate names it.
+/// The byte span of the child `at`, the whole source for the root, as a
+/// read's coordinate names it.
 #[must_use]
-pub fn row_of(at: &crate::read::Kid, ctx: &ReadCtx<'_>) -> Row {
-    let span = if at.index == NodeIndex::ROOT { Span::whole(ctx.source) } else { Span { start: at.start, end: at.end } };
-    Row { kind: ctx.stamped_kind(at.grammar, at.display), span }
+pub fn span_of(at: &crate::read::Kid, ctx: &ReadCtx<'_>) -> Span {
+    if at.index == NodeIndex::ROOT { Span::whole(ctx.source) } else { Span { start: at.start, end: at.end } }
 }
 
 /// A node type's direct hydration: what the node the cursor is on is held as

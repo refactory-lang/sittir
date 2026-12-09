@@ -488,7 +488,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
     let mut own: Vec<(KindId, Naming)> = Vec::new();
     let record_entry: HashMap<Address, usize> = side.run.iter().enumerate().filter_map(|(entry, run_entry)| match *run_entry { RunEntry::Record { at, .. } => Some((at, entry)), RunEntry::Row { .. } => None }).collect();
     let mut lists: Vec<Vec<usize>> = Vec::new();
-    let holder_start = side.at.map_or(0, |row| row.span.start);
+    let holder_start = side.at.and_then(text_span).map_or(0, |span| span.start);
     if let Some(shape) = record_shape {
         let record = arena.words(at, shape.words.max(2)).expect("a record");
         let cell_words: u32 = shape.cells.iter().map(|cell| if cell.run.is_some() { 1 } else { cell.width }).sum();
@@ -524,7 +524,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
     }
     for (cell_kind, naming) in own {
         *tally.row_one_by_holder.entry(format!("{}\t{}\t{}", naming.name(), kind_id(grammar, kind), kind_id(grammar, cell_kind))).or_default() += 1;
-        let row_kind = side.at.map(|row| row.kind);
+        let row_kind = side.at.map(|_| kind);
         let compared = if row_kind == Some(cell_kind) { "kind" } else { "neither" };
         *tally.row_cells.entry(format!("{}\trow-1\t{compared}", naming.name())).or_default() += 1;
         let facts = match side.node {
@@ -689,7 +689,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
     let width = words.len() as u64;
     let cell = Cell::decode(CellWord(words[0]), arena, bits).expect("a parsed cell");
     let row = match cell {
-        Cell::Leaf { .. } | Cell::Unit { .. } => site_row(arena, holder, site).ok(),
+        Cell::Leaf { .. } | Cell::Unit { .. } => site_row(arena, holder, site, bits).ok(),
         _ => None,
     };
     let item = match cell {
@@ -804,8 +804,8 @@ fn side_words(side: &SideRecord, header_only: bool, extra: bool, error: bool, ta
             total += words;
         }
     }
-    if let Some(row) = side.at {
-        if row.span.start == row.span.end {
+    if let Some(span) = side.at.and_then(text_span) {
+        if span.start == span.end {
             tally.side_at_zero_width += 1;
         }
         if header_only {

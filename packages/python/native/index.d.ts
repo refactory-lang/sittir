@@ -681,8 +681,6 @@ export declare const SIDE_SITE_SIDE_BITS: number
 
 export declare const SIDE_TRAILING: number
 
-export declare const SIDE_WORDS_AT: number
-
 export declare const SIDE_WORDS_AT_SITE: number
 
 export declare const SIDE_WORDS_EDGES: number

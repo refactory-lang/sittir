@@ -58,24 +58,24 @@
 	},
 	"sides": [
 		{
-			"row": { "kind": 4, "start": 3, "endByte": 8 },
+			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": 2,
 			"source": null,
 			"read": null,
-			"words": [143, 4, 3, 8, 0, 2147483679, 1, 2, 3, 0, 2, 5, 6, 10, 14, 2]
+			"words": [143, 5, 12, 3, 0, 2147483679, 1, 2, 3, 0, 2, 5, 6, 10, 14, 2]
 		},
-		{ "row": null, "delimiter": 0, "source": null, "read": null, "words": [128, 0] },
-		{ "row": { "kind": 4, "start": 3, "endByte": 8 }, "delimiter": null, "source": null, "read": null, "words": [1, 4, 3, 8] },
+		{ "span": null, "delimiter": 0, "source": null, "read": null, "words": [128, 0] },
+		{ "span": { "entry": 12, "start": 3, "endByte": 8 }, "delimiter": null, "source": null, "read": null, "words": [1, 5, 12, 3] },
 		{
-			"row": { "kind": 4, "start": 3, "endByte": 8 },
+			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": 2,
 			"source": null,
 			"read": 49161,
-			"words": [131209, 4, 3, 8, 2, 5, 6, 10, 14, 49161, 2]
+			"words": [131209, 5, 12, 3, 2, 5, 6, 10, 14, 49161, 2]
 		},
-		{ "row": null, "delimiter": null, "source": 3, "read": null, "breaksLf": true, "words": [184553472, 0, 3, 0] },
+		{ "span": null, "delimiter": null, "source": 3, "read": null, "breaksLf": true, "words": [184553472, 0, 3, 0] },
 		{
-			"row": { "kind": 4, "start": 3, "endByte": 8 },
+			"span": { "entry": 12, "start": 3, "endByte": 8 },
 			"delimiter": null,
 			"source": null,
 			"read": null,
@@ -85,8 +85,9 @@
 				{ "word": 2, "item": 0, "row": 2 },
 				{ "word": 3, "item": 1, "row": 6 }
 			],
-			"words": [268451841, 4, 3, 8, 13, 67108871, 3, 5, 2147483650, 67108871, 5, 8, 1073741825, 35, 67108871, 6, 7, 0, 4]
-		}
+			"words": [268451841, 5, 12, 3, 13, 67108871, 3, 5, 2147483650, 67108871, 5, 8, 1073741825, 35, 67108871, 6, 7, 0, 4]
+		},
+		{ "span": { "entry": 12, "start": 0, "endByte": 70000 }, "delimiter": null, "source": null, "read": 49161, "words": [131073, 65534, 12, 0, 70000, 49161] }
 	],
 	"addresses": [
 		{ "chunk": 0, "word": 2, "address": 2 },

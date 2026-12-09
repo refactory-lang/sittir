@@ -3418,9 +3418,8 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
         use crate::arena::ArenaRead;
         if self.built.read_record(record.at) && G::shape(record.kind).is_none() {
             let unread = || -> Result<&str, crate::arena::ArenaError> {
-                let span = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, record.at)?)?.at.ok_or(crate::arena::ArenaError::Malformed { what: "parsed record row", word: record.at.0 })?.span;
-                let source = crate::arena::source::text(self.built, crate::arena::RunNodes::source_of(self.built, record.at)?)?;
-                source.get(span.range()).ok_or(crate::arena::ArenaError::Malformed { what: "cell span end", word: span.end })
+                let span = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, record.at)?)?.at.ok_or(crate::arena::ArenaError::Malformed { what: "parsed record span", word: record.at.0 })?;
+                self.built.text_of(span)
             };
             let text = unread().map_err(crate::render::RenderError::Record)?;
             return crate::trivia::TriviaText::write(record.kind, text, w);

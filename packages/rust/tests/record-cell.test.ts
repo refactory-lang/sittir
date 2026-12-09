@@ -10,7 +10,7 @@ import {
 	decodeSideAtSite,
 	decodeSideDelimiter,
 	decodeSideRead,
-	decodeSideRow,
+	decodeSideSpan,
 	decodeSideSource,
 	decodeTextRef,
 	wordOf,
@@ -47,8 +47,8 @@ const fixture = JSON.parse(
 	readonly refused: readonly { readonly why: string; readonly word: number }[];
 	readonly lists: readonly { readonly word: number; readonly run: number; readonly len: number }[];
 	readonly sides: readonly {
-		readonly row: {
-			readonly kind: number;
+		readonly span: {
+			readonly entry: number;
 			readonly start: number;
 			readonly endByte: number;
 		} | null;
@@ -72,7 +72,7 @@ const fixture = JSON.parse(
 	};
 };
 
-const changedOf = (entry: { readonly leading?: unknown; readonly trailing?: unknown }) => ({ leading: entry.leading as boolean, trailing: entry.trailing as boolean });
+const changedOf = (entry: Entry | Link) => ({ leading: entry.leading as boolean, trailing: entry.trailing as boolean });
 
 function expected(entry: Entry): RecordCell {
 	switch (entry.form) {
@@ -151,10 +151,10 @@ describe('the record cell decoder reads what the native codec writes', () => {
 		}
 	});
 
-	it("reads each side record's row, source, read, delimiters setting and own node's site past the fields before it", () => {
+	it("reads each side record's span, source, read, delimiters setting and own node's site past the fields before it", () => {
 		for (const side of fixture.sides) {
-			const row = side.row === null ? undefined : { kind: side.row.kind, span: { start: side.row.start, end: side.row.endByte } };
-			expect(decodeSideRow(side.words, 0, format!)).toEqual(row);
+			const span = side.span === null ? undefined : { entry: side.span.entry, span: { start: side.span.start, end: side.span.endByte } };
+			expect(decodeSideSpan(side.words, 0, format!)).toEqual(span);
 			expect(decodeSideSource(side.words, 0, format!)).toBe(side.source ?? undefined);
 			expect(decodeSideRead(side.words, 0, format!)).toBe(side.read ?? undefined);
 			expect(decodeSideDelimiter(side.words, 0, format!)).toBe(side.delimiter ?? undefined);

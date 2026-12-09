@@ -308,7 +308,7 @@ fn held(built: &ArenaChunks, holder: Address, word: u32, item: u32, value: Cell)
         Cell::Leaf { kind, text, .. } => coordinate(kind, text_span(built.text_ref_at(text).expect("a TextRef")).expect("a read's slice"), NodeId::leaf(holder.0, word, item)),
         Cell::Child { kind, at, .. } => {
             let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
-            coordinate(kind, side.at.expect("a parsed record's row").span, NodeId::record(at.0))
+            coordinate(kind, side.at.and_then(text_span).expect("a parsed record's span"), NodeId::record(at.0))
         }
         other => panic!("a cell holding {other:?}"),
     }

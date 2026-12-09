@@ -1216,6 +1216,25 @@ mod tests {
     }
 
     #[test]
+    fn a_stale_text_ref_address_is_refused_once_a_new_chunk_takes_its_freed_chunk_s_number() {
+        use crate::arena::MAX_BUILT_CHUNKS;
+        let mut arena = ArenaChunks::new(BITS, shape);
+        let (_, read, written) = read_with_text_refs(&mut arena, "alpha", 1);
+        let stale = written[0];
+        arena.release(Held::Side(read), false).expect("the read's release");
+        let freed = arena.take_freed();
+        assert!(freed.contains(&stale.chunk()), "{freed:?}");
+        arena.chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);
+        let mut taken = Vec::new();
+        while !taken.contains(&stale.chunk()) {
+            taken.push(arena.alloc_words(16).expect("a chunk").chunk);
+            assert!(taken.len() <= freed.len(), "once no number is fresh, a new chunk takes a freed one: {taken:?}, freed {freed:?}");
+        }
+        assert!(arena.text_ref_at(stale).is_err(), "the words chunk now numbered as the freed TextRef chunk holds no TextRef");
+        assert!(arena.resolve_text(stale).is_err());
+    }
+
+    #[test]
     fn a_released_reads_source_stays_while_another_read_counts_the_text_ref_chunk_it_wrote_into() {
         use crate::arena::STRING_CHUNK_BYTES;
         let mut arena = ArenaChunks::new(BITS, shape);

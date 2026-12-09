@@ -798,7 +798,6 @@ module.exports.SIDE_REPLACED_SITE_SHIFT = nativeBinding.SIDE_REPLACED_SITE_SHIFT
 module.exports.SIDE_REPLACED_SLOT = nativeBinding.SIDE_REPLACED_SLOT
 module.exports.SIDE_SITE_SIDE_BITS = nativeBinding.SIDE_SITE_SIDE_BITS
 module.exports.SIDE_TRAILING = nativeBinding.SIDE_TRAILING
-module.exports.SIDE_WORDS_AT = nativeBinding.SIDE_WORDS_AT
 module.exports.SIDE_WORDS_AT_SITE = nativeBinding.SIDE_WORDS_AT_SITE
 module.exports.SIDE_WORDS_EDGES = nativeBinding.SIDE_WORDS_EDGES
 module.exports.SIDE_WORDS_READ = nativeBinding.SIDE_WORDS_READ

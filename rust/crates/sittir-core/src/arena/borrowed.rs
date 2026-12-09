@@ -82,20 +82,27 @@ pub trait ArenaRead {
         super::source::text(self, entry)
     }
 
-    /// The text the `TextRef` at `at` names: its entry's whole text, or the
-    /// bytes of its slice. No replacement applies.
+    /// The text the `TextRef` at `at` names (`text_of`).
     ///
     /// # Errors
     ///
-    /// What `text_ref_at` and `entry_text` refuse, and
-    /// `ArenaError::Malformed` for a slice past its entry's end or splitting
-    /// a character.
+    /// What `text_ref_at` and `text_of` refuse.
     fn resolve_text(&self, at: Address) -> Result<&str, ArenaError> {
-        let text = self.text_ref_at(at)?;
+        self.text_of(self.text_ref_at(at)?)
+    }
+
+    /// The text `text` names: its entry's whole text, or the bytes of its
+    /// slice. No replacement applies.
+    ///
+    /// # Errors
+    ///
+    /// What `entry_text` refuses, and `ArenaError::Malformed` for a slice
+    /// past its entry's end or splitting a character.
+    fn text_of(&self, text: super::TextRef) -> Result<&str, ArenaError> {
         let whole = self.entry_text(text.entry())?;
         match text {
             super::TextRef::Whole { .. } => Ok(whole),
-            super::TextRef::Slice { offset, len, .. } => offset.checked_add(len).and_then(|end| whole.get(offset as usize..end as usize)).ok_or(ArenaError::Malformed { what: "TextRef slice", word: at.0 }),
+            super::TextRef::Slice { offset, len, .. } => offset.checked_add(len).and_then(|end| whole.get(offset as usize..end as usize)).ok_or(ArenaError::Malformed { what: "TextRef slice", word: offset }),
         }
     }
 

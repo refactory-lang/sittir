@@ -140,7 +140,7 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
 fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<bool, super::ArenaError> {
     let cells = super::view::parsed_cells(arena, at, N::shape, bits)?;
     let own = runs.index_of(at)?;
-    let mut rows = super::side::HolderRows::new(arena, at);
+    let mut rows = super::side::HolderRows::new(arena, at, bits);
     for (shape, item, cell) in cells {
         let site = super::site::CellSite { word: shape.word, item };
         let named = match cell {

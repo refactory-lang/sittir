@@ -57,14 +57,14 @@ fn struct_impl(ident: &Ident, body: &TokenStream) -> TokenStream {
 /// The start of the walk of a struct with a record: its record, reserved.
 fn record_start(words: u32) -> TokenStream {
     quote! {
-        let __row = ::sittir_core::arena::hydrated_row(&__at, ctx);
+        let __span = ::sittir_core::arena::hydrated_span(&__at, ctx);
         records.node(&__at, &__node);
         let __draft = records.draft(__stored_kind(&__node), #words)?;
     }
 }
 
 fn record_end(delimiter: &TokenStream, separator: &TokenStream) -> TokenStream {
-    quote!(records.finish(__draft, &::sittir_core::arena::parsed_side(__row, #delimiter, #separator), __stored_kind(&__node)))
+    quote!(records.finish(__draft, __span, &::sittir_core::arena::parsed_side(#delimiter, #separator), __stored_kind(&__node)))
 }
 
 fn words_of(ident: &Ident, attrs: &KindAttrs) -> syn::Result<u32> {

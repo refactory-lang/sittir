@@ -60,7 +60,7 @@ fn named(kind: KindId, span: Span, name: NodeId) -> NodeCoordinate {
 }
 
 fn record_span(built: &ArenaChunks, at: Address) -> Span {
-    SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record").at.expect("a parsed record's row").span
+    SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record").at.and_then(text_span).expect("a parsed record's span")
 }
 
 /// The first parsed leaf of `kind` a record under the record at `root`

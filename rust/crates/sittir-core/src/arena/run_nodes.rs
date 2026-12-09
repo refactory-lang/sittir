@@ -279,14 +279,15 @@ impl<'t> RunNodes<'t> {
         self.answering(|walk| walk.line_starts(index, source))
     }
 
-    /// The entry of the source the record at `at` was read from.
+    /// The entry of the source the record at `at` was read from: the one
+    /// its span names.
     ///
     /// # Errors
     ///
     /// What reading the record refuses, and `ArenaError::Malformed` for a
-    /// record that names no source.
+    /// record that holds no span.
     pub fn source_of(arena: &dyn ArenaRead, at: Address) -> Result<Address, ArenaError> {
-        super::read_source(arena, Self::read_of(arena, at)?)
+        Ok(SideFacts::span_at(arena, super::side_of(arena, at)?)?.ok_or(malformed("parsed record span", at))?.entry())
     }
 
     /// The read's own side record the parsed record at `at` names: the
@@ -508,7 +509,7 @@ impl<'a> Walk<'a> {
     fn record(&mut self, at: Address, parent: Parent) -> Result<NodeIndex, ArenaError> {
         let side = self.side(at)?;
         let facts = side.node.ok_or(malformed("parsed record facts", at))?;
-        let span = side.at.ok_or(malformed("parsed record row", at))?.span;
+        let span = side.at.and_then(super::text_span).ok_or(malformed("parsed record span", at))?;
         let childless = self.childless(at)?;
         Ok(self.meet(NodeSite::Record(at), facts, span, childless, parent))
     }
@@ -685,7 +686,7 @@ impl<'a> Walk<'a> {
     fn listed_end(arena: &dyn ArenaRead, one: Listed, at: u32) -> Result<u32, ArenaError> {
         match one {
             Listed::Entry(_, _, RunEntry::Record { at: record, .. }) => {
-                Ok(SideFacts::row_at(arena, super::side_of(arena, record)?)?.ok_or(malformed("parsed record row", record))?.span.end)
+                Ok(SideFacts::span_at(arena, super::side_of(arena, record)?)?.and_then(super::text_span).ok_or(malformed("parsed record span", record))?.end)
             }
             Listed::Entry(_, _, RunEntry::Row { span, .. }) => Ok(span.end),
             Listed::Unit { .. } => Ok(at),
@@ -934,7 +935,7 @@ impl<'a> Walk<'a> {
                     let side = SideFacts::read(arena, super::side_of(arena, at)?)?;
                     let run = side.run;
                     let facts = side.node.ok_or(malformed("parsed record facts", at))?;
-                    let span = side.at.ok_or(malformed("parsed record row", at))?.span;
+                    let span = side.at.and_then(super::text_span).ok_or(malformed("parsed record span", at))?;
                     if facts.abuts_next && span.end < end {
                         starts.push(span.end);
                     }

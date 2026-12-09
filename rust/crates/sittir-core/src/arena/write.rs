@@ -563,7 +563,7 @@ mod tests {
         read.open_read(source, true).expect("a read");
         let text = read.read_text_ref(NAME, Span { start: 70, end: 73 }).expect("its TextRef");
         let row = crate::arena::side::RunEntry::Row { facts, span: Span { start: 70, end: 73 }, inner: 0, site: Some(crate::arena::site::CellSite { word: 3, item: 0 }) };
-        let side = SideRecord { at: Some(crate::arena::side::Row { kind: PAIR, span: Span { start: 0, end: 90 } }), run: vec![row], ..SideRecord::default() }
+        let side = SideRecord { at: Some(read.slice(KindId::BLANK, Span { start: 0, end: 90 }).expect("its span")), run: vec![row], ..SideRecord::default() }
             .write(&mut |words| read.push(words))
             .expect("a side record");
         let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;
