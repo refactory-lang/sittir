@@ -429,7 +429,7 @@ rule.metadata;
 
 ### Task 9: Measure whether read and render need the seated group
 
-**Status:** done 2026-12-08. The report is `docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`: every hoisted group is a node the parser makes, and inlining the hidden ones moves nothing. The user ruled "Settled: keep hoisting" and "Hoisting is determine structurally" (spec §6): groups stay seated, and seating follows structure, not the `hoisted` flag.
+**Status:** done 2026-12-08. The report is `docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`: every hoisted group is a node the parser makes, and inlining the hidden ones moves nothing. The user ruled "Settled: keep hoisting", and that hoisting is informed by structure and by whether enrich inserted the rule to disambiguate a choice (spec §6).
 
 - [x] **Step 1: List each hoisted group per stable grammar.** For each, give its kind, whether `.sittir/src/grammar.json` holds it as a visible rule (tree-sitter makes it a node) or a hidden one, and whether the parser issues it a kind id.
 - [x] **Step 2: Build a scratch variant** in a throwaway worktree off the Phase 2 head. In it, normalize inlines every hidden hoisted group as tree-sitter does. Run `validate:native` and `validate history --diff` against the base run.
@@ -441,15 +441,15 @@ rule.metadata;
   Nothing is committed but the report under `docs/superpowers/probes/`. The phase's code tasks are written from the user's ruling on it.
 
 
-### Task 9b: Seating follows structure; the `hoisted` flag decides nothing
+### Task 9b: Hoisting from structure and enrich's provenance, not a flag a rule pass reads
 
 **Executor:** sittir-implement, from `master` after Phase 2 merges, as one PR.
 
 **Status:** not started.
 
-- [ ] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. A reader that decides model structure goes in Step 2. Any other use is named, with what would replace it.
+- [ ] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or enrich's provenance (enrich inserted the rule to disambiguate a choice; its stamp in the bag, read by assembly and the model). A use that is neither is named for a ruling.
 - [ ] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption.
-- [ ] **Step 3: The flag itself.** If no reader is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs.
+- [ ] **Step 3: The flag itself.** A provenance reader reads enrich's stamp in assembly or the model. If no reader of `hoisted` is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs.
 ---
 
 ## Phase 4 — the overlay files
