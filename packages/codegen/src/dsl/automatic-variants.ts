@@ -278,6 +278,19 @@ export function carriedLabel<T>(site: T, original: unknown): T {
 	return throughPrec(site as ArmShape, (siteCore) => (automaticLabel ? withAnnotations(siteCore, { ...label, definedBy: 'enrich' }) : withoutDefinedBy(withAnnotations(siteCore, label)))) as T;
 }
 
+export function wordLabelled<T>(kept: T, arms: readonly unknown[], word: string): T {
+	const labelOf = (arm: unknown): RuleAnnotationsShape | undefined => annotationsOf(coreOf(arm as ArmShape));
+	const labelled = arms.filter((arm) => labelOf(arm)?.variantOf !== undefined);
+	const winner = labelled.find((arm) => labelOf(arm)?.variant === word) ?? labelled[0];
+	if (winner === undefined || coreOf(winner as ArmShape) === coreOf(kept as ArmShape)) return kept;
+	const bare = throughPrec(withoutLabel(kept) as ArmShape, (core) => {
+		const { default: _default, ...rest } = core.annotations ?? {};
+		const { annotations: _annotations, ...node } = core;
+		return (Object.keys(rest).length === 0 ? node : { ...node, annotations: rest }) as ArmShape;
+	});
+	return carriedLabel(bare as T, winner);
+}
+
 export function relabelledArm(site: unknown, original: unknown, automatic: AutomaticVariants): unknown {
 	const core = coreOf(original as ArmShape);
 	const annotations = annotationsOf(core);

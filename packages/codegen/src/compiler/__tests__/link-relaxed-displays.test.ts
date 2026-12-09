@@ -119,4 +119,61 @@ describe('link word arms', () => {
 			expect(content).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['for'], annotations: { variant: 'identifier', variantOf: 'member', default: true } });
 		}
 	});
+
+	const linkWordSite = (rules: Record<string, Rule<'evaluate'>>) =>
+		link(
+			makeRaw(
+				{ ...rules, identifier: { type: 'PATTERN', value: '[a-z]+' } as Rule<'evaluate'> },
+				{ word: 'identifier', reserved: { global: [str('for')], properties: [] } as never }
+			),
+			{ generatedIdTables: { ...idTables, kindIds: { ...idTables.kindIds, '(': anonEntry(9, '('), identifier: aliasEntry(10, 'identifier') } } }
+		);
+	const nameContent = (linked: ReturnType<typeof link>): unknown => (linked.rules['member'] as unknown as { members: { content: { members: unknown[] } }[] }).members[0]!.content.members[0];
+
+	it('keeps the reserved wordset a relaxation alias carries when it becomes the word reference', () => {
+		const relaxed = { ...alias('identifier', str('while')), reservedWordsets: ['properties'] } as Rule<'evaluate'>;
+		const linked = linkWordSite({ member: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [relaxed, str('(')] } }, str('(')] } as Rule<'evaluate'> });
+		expect(nameContent(linked)).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['while'], reservedWordsets: ['properties'] });
+	});
+
+	it('keeps the reserved wordset a dissolved helper body carries when the reference has none', () => {
+		const body = { ...alias('identifier', str('while')), reservedWordsets: ['properties'] } as Rule<'evaluate'>;
+		const linked = linkWordSite({
+			member: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [sym('_keyword_identifier'), str('(')] } }, str('(')] } as Rule<'evaluate'>,
+			_keyword_identifier: body
+		});
+		expect(nameContent(linked)).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['while'], reservedWordsets: ['properties'] });
+	});
+
+	const labelled = (rule: Rule<'evaluate'>, variant: string, definedBy: 'override' | 'enrich'): Rule<'evaluate'> =>
+		({ ...rule, annotations: makeAnnotations({ variant, variantOf: 'member', definedBy }) }) as Rule<'evaluate'>;
+	const survivor = (members: Rule<'evaluate'>[], helpers: Record<string, Rule<'evaluate'>>): unknown => {
+		const linked = linkWordSite({
+			member: { type: 'SEQ', members: [{ type: 'FIELD', name: 'name', content: { type: 'CHOICE', members: [...members, str('(')] } }, str('(')] } as Rule<'evaluate'>,
+			...helpers
+		});
+		return (linked.rules['member'] as unknown as { members: { content: { members: unknown[] } }[] }).members[0]!.content.members[0];
+	};
+
+	it('keeps the label that names the word whichever order two relaxed helpers come in', () => {
+		const helpers = { _for_helper: alias('identifier', str('for')), _while_helper: alias('identifier', str('while')) };
+		const named = labelled(sym('_while_helper'), 'identifier', 'enrich');
+		const other = labelled(sym('_for_helper'), 'for', 'override');
+		for (const members of [[other, named], [named, other]]) {
+			expect(survivor(members, helpers)).toMatchObject({ type: 'SYMBOL', name: 'identifier', annotations: { variant: 'identifier', definedBy: 'enrich' } });
+		}
+	});
+
+	it('takes the first labelled arm in grammar order when none is labelled for the word', () => {
+		const helpers = { _for_helper: alias('identifier', str('for')), _while_helper: alias('identifier', str('while')) };
+		const first = labelled(sym('_for_helper'), 'for', 'override');
+		const second = labelled(sym('_while_helper'), 'while', 'override');
+		expect(survivor([first, second], helpers)).toMatchObject({ annotations: { variant: 'for' } });
+		expect(survivor([second, first], helpers)).toMatchObject({ annotations: { variant: 'while' } });
+	});
+
+	it('keeps the label of a direct relaxed alias through the rewrite to the word reference', () => {
+		const direct = labelled(alias('identifier', str('while')), 'keyword', 'override');
+		expect(survivor([direct], {})).toMatchObject({ type: 'SYMBOL', name: 'identifier', relaxedKeywords: ['while'], annotations: { variant: 'keyword', variantOf: 'member', definedBy: 'override' } });
+	});
 });

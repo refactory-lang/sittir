@@ -70,7 +70,7 @@ import { dfaAccepts, patternDfa } from './model/pattern-automaton.ts';
 import { admittedLineEndings } from './model/line-endings.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
 import { mappedName } from '../dsl/bind.ts';
-import { carriedLabel, copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
+import { copyBaseOf, wordLabelled, type CopyBase } from '../dsl/automatic-variants.ts';
 import { isAliasMintedRef } from './variant-structural.ts';
 import { aliasedAnnotations, makeAnnotations, mergeAnnotations, mergeOwnAnnotations } from '../dsl/annotations.ts';
 import {
@@ -973,7 +973,8 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			return undefined;
 		}
 		relaxes = true;
-		return { type: SYMBOL, name: raw.word, inline: false, relaxedKeywords: [literal] } as SymbolRule<'evaluate'>;
+		const carried = mergeAnnotations(rule.content.annotations, rule.annotations);
+		return { type: SYMBOL, name: raw.word, inline: false, relaxedKeywords: [literal], ...(rule.reservedWordsets === undefined ? {} : { reservedWordsets: rule.reservedWordsets }), ...(carried === undefined ? {} : { annotations: carried }) } as SymbolRule<'evaluate'>;
 	};
 	const dedupeWordArms = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== CHOICE) return rule;
@@ -994,7 +995,7 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 			const key = wordArmKey(member);
 			if (key === undefined) return [member];
 			const arms = armsByKey.get(key)!;
-			return kept.get(key) === member ? [withRelaxedKeywords(arms.reduce((site, other) => (other === member ? site : carriedLabel(site, other)), member), arms)] : [];
+			return kept.get(key) === member ? [withRelaxedKeywords(wordLabelled(member, arms, raw.word!), arms)] : [];
 		});
 		if (members.length === rule.members.length) return rule;
 		return members.length === 1 ? peelWrapper({ ...rule, members }) : { ...rule, members };
@@ -1038,7 +1039,8 @@ function stampParserVisibility(raw: RawGrammar, ctx: KindCatalogCtx, wordMatcher
 	const toWord = (rule: Rule<'evaluate'>): Rule<'evaluate'> => {
 		if (rule.type !== SYMBOL || !dissolved.has(rule.name)) return rule;
 		const body = rules[rule.name]!;
-		return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false }, [rule, body]);
+		const reservedWordsets = rule.reservedWordsets ?? body.reservedWordsets;
+		return withRelaxedKeywords({ ...rule, name: raw.word!, inline: false, ...(reservedWordsets === undefined ? {} : { reservedWordsets }) }, [rule, body]);
 	};
 	const kept: Record<string, Rule<'evaluate'>> = {};
 	for (const [name, rule] of Object.entries(rules)) {

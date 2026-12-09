@@ -2683,6 +2683,10 @@ and survives a later strip. `relabelledArm`'s authored branch and
 `transform/transform.ts`'s `withVariantAnnotation` (every `variant()`) go
 through it.
 
+### `packages/codegen/src/dsl/automatic-variants.ts::wordLabelled`
+
+The one word arm a choice keeps, carrying the label of its duplicates: the label that names the word when any duplicate holds it, else the first labelled arm in grammar order, else its own. A winning label replaces the kept arm's label and default, whichever order the duplicates come in. Link calls it and reads nothing.
+
 ### `packages/codegen/src/dsl/automatic-variants.ts::relabelledArm`
 
 Re-labels a rewritten site after the arm it replaced (`original`, read off
