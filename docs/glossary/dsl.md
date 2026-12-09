@@ -9191,7 +9191,7 @@ The facts every seq arm of a factoring shares, or `undefined` when an arm differ
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::armsCanFactor`
 
-Whether factoring these arms keeps every fact they carry. The arms must agree (`sharedSeqFacts`). Arms that each repeat do not factor, because `(a x)* | (a y)*` is not `(a (x|y))*`; copies of one source seq do (`armsAreCopies`), since factoring them restores that seq. Optional arms factor, because `(a x)? | (a y)?` is `(a (x|y))?`. Only the six position attributes (`fieldName`, `multiplicity`, `separator`, `optionalElement`, `tokenized`, `immediate`) compare the arms with the choice, because those are what `withAttrsFrom` moves from the choice to the seq; the choice's other facts stay on the inner choice (`nonPositionFactsOf`). Normalize's `factorChoiceBranches` and flatten's `factorChoiceArms`, `factorSharedLiterals` and `foldPermutationArms` check it before rebuilding. A choice that fails it stays a choice.
+Whether factoring these arms keeps every fact they carry. The arms must agree (`sharedSeqFacts`). Arms that each repeat do not factor, because `(a x)* | (a y)*` is not `(a (x|y))*`; copies of one source seq do (`armsAreCopies`), since factoring them restores that seq. Optional arms factor, because `(a x)? | (a y)?` is `(a (x|y))?`. The stamped attributes compare the arms with the choice: the six position attributes (`fieldName`, `multiplicity`, `separator`, `optionalElement`, `tokenized`, `immediate`) and `coOptional`, because those are what `withAttrsFrom` copies from the choice to the seq. The position attributes leave the inner choice; `coOptional` and the choice's other facts stay on it (`nonPositionFactsOf`). Normalize's `factorChoiceBranches` and flatten's `factorChoiceArms`, `factorSharedLiterals` and `foldPermutationArms` check it before rebuilding. A choice that fails it stays a choice.
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::factEqual`
 
@@ -9203,7 +9203,7 @@ Whether these arms are copies of one seq: every arm carries the same rule id, as
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::nonPositionFactsOf`
 
-A rule's identity and facts without its structure and the six position attributes. This is what a factored inner choice keeps of its source choice, or the `optional` that takes its place when one arm body is left. `inlinedFrom` has to survive here because `buildSlot` names the slot from it. The position attributes go to the seq around it instead (`withAttrsFrom`). At a kind's root the factoring runs through `factoredAtRoot`, which has already taken `hidden` and `annotations` off, so those stay on the root alone.
+A rule's identity and facts without its structure and the six position attributes. This is what a factored inner choice keeps of its source choice, or the `optional` that takes its place when one arm body is left. `inlinedFrom` has to survive here because `buildSlot` names the slot from it. The position attributes go to the seq around it instead (`withAttrsFrom`). `coOptional` stays, though `withAttrsFrom` copies it to the seq as well: a slot the inner choice supplies needs it to stay required in its optional branch. At a kind's root the factoring runs through `factoredAtRoot`, which has already taken `hidden` and `annotations` off, so those stay on the root alone.
 
 ### `packages/codegen/src/dsl/rule-attrs.ts::factoredAtRoot`
 

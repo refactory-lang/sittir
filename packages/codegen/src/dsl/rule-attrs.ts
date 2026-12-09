@@ -7,19 +7,20 @@ import { rebasedRuleId, reownedRuleId } from '../compiler/rule-catalog.ts';
 
 type NormalizedAttr = Exclude<keyof RuleBase<'normalize'>, keyof RuleBase<'link'>>;
 const NORMALIZED_ATTRS = {
-	fieldName: true,
-	multiplicity: true,
-	separator: true,
-	optionalElement: true,
-	coOptional: true,
-	tokenized: true,
-	immediate: true,
+	fieldName: 'position',
+	multiplicity: 'position',
+	separator: 'position',
+	optionalElement: 'position',
+	coOptional: 'stamped',
+	tokenized: 'position',
+	immediate: 'position',
 	staticSeamBefore: false,
 	inAbsentBranch: false,
 	prec: false
-} as const satisfies Record<NormalizedAttr, boolean>;
-type StampedAttr = { [K in NormalizedAttr]: (typeof NORMALIZED_ATTRS)[K] extends true ? K : never }[NormalizedAttr];
-const STAMPED_ATTRS: readonly StampedAttr[] = (Object.keys(NORMALIZED_ATTRS) as NormalizedAttr[]).filter((attr): attr is StampedAttr => NORMALIZED_ATTRS[attr]);
+} as const satisfies Record<NormalizedAttr, 'position' | 'stamped' | false>;
+type StampedAttr = { [K in NormalizedAttr]: (typeof NORMALIZED_ATTRS)[K] extends false ? never : K }[NormalizedAttr];
+const STAMPED_ATTRS: readonly StampedAttr[] = (Object.keys(NORMALIZED_ATTRS) as NormalizedAttr[]).filter((attr): attr is StampedAttr => NORMALIZED_ATTRS[attr] !== false);
+const POSITION_ATTRS: readonly StampedAttr[] = STAMPED_ATTRS.filter((attr) => NORMALIZED_ATTRS[attr] === 'position');
 const SEQ_IDENTITY_KEYS: ReadonlySet<string> = new Set(['type', 'members', 'id', 'absorbedIds']);
 const withoutIdentityKeys = (key: string, value: unknown): unknown => (key === 'id' || key === 'absorbedIds' ? undefined : value);
 
@@ -112,7 +113,7 @@ export function armsCanFactor(choice: AnyRule, arms: readonly AnyRule[]): boolea
 
 export function nonPositionFactsOf(rule: object): RuleFacts {
 	const rest: Record<string, unknown> = { ...rule };
-	for (const key of ['type', 'members', ...STAMPED_ATTRS]) delete rest[key];
+	for (const key of ['type', 'members', ...POSITION_ATTRS]) delete rest[key];
 	return rest;
 }
 
