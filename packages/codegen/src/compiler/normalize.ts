@@ -517,7 +517,7 @@ function iterateInliningToFixedPoint(
 			let changed = false;
 			for (const [name, rule] of Object.entries(work)) {
 				if (!isHiddenRule(name, work)) continue;
-				if (rule.annotations?.hoisted === true || isStructurallyMeaningfulHiddenRule(rule)) continue;
+				if (isStructurallyMeaningfulHiddenRule(rule)) continue;
 				if (preserveKinds?.has(name)) continue;
 				const uses = refCounts.get(name) ?? 0;
 				if (uses !== 1) continue;

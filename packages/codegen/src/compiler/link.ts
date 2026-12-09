@@ -50,7 +50,7 @@ import {
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
-import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, findOwnKindEntry, seatedOf, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type {
 	RawGrammar,
 	LinkedGrammar,
@@ -1744,7 +1744,7 @@ function classifyHiddenRule(
 	name: string,
 	rules: Record<string, Rule<'link'>>
 ): Rule<'link'> {
-	if (isEnumChoiceRule(rule) || rule.type === SUPERTYPE || seatedOf(rule.annotations, findOwnKindEntry(ctx.kindEntries, name))) {
+	if (isEnumChoiceRule(rule) || rule.type === SUPERTYPE) {
 		return rule;
 	}
 

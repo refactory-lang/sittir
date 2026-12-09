@@ -403,10 +403,10 @@ The bindings readers of the group-lift helpers (`grammar-bindings.ts`, `input.ts
   - The node's `annotations` getter goes. `emitters/test.ts:152` and `155` and `ir-surface.ts:121` read `tokenForm` through `readAnnotations(node.rule)`.
 - Test: `packages/codegen/src/compiler/__tests__/rule-bag-opacity.test.ts`, with `@ts-expect-error` lines checked by `pnpm --dir packages/codegen exec tsrs --noEmit`.
 
-- [ ] **Step 1: Check the scaffold push.** For typescript, compare `public_field_definition`'s variant children in `.sittir/src/grammar.json` with the model's (`emitReadyModel('typescript')`). Record both lists in this step.
+- [x] **Step 1: Check the scaffold push.** For typescript, compare `public_field_definition`'s variant children in `.sittir/src/grammar.json` with the model's (`emitReadyModel('typescript')`). Record both lists in this step.
   - If they differ, the push moves into wire.
   - If they agree, it is re-derived in link from the minted-kind arms.
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 2: Write the failing test**
 
 ```ts
 declare const rule: Rule<'link'>;
@@ -418,10 +418,10 @@ rule.annotations?.coOptional;
 rule.metadata;
 ```
 
-- [ ] **Step 3: Run `pnpm --dir packages/codegen exec tsrs --noEmit`, and see TS2578 on the three lines** (the keys exist today)
-- [ ] **Step 4: Make `annotations` the one bag, and re-express the compiler readers per spec §3**
-- [ ] **Step 5: Run the test, the gate, the suite and the compiler project; regen and validate.** Expected: Phase 2's gate, in Global Constraints. In each `grammar.json`, `metadata` blocks are gone and their keys appear in `annotations`.
-- [ ] **Step 6: Commit**
+- [x] **Step 3: Run `pnpm --dir packages/codegen exec tsrs --noEmit`, and see TS2578 on the three lines** (the keys exist today)
+- [x] **Step 4: Make `annotations` the one bag, and re-express the compiler readers per spec §3**
+- [x] **Step 5: Run the test, the gate, the suite and the compiler project; regen and validate.** Expected: Phase 2's gate, in Global Constraints. In each `grammar.json`, `metadata` blocks are gone and their keys appear in `annotations`.
+- [x] **Step 6: Commit**
 
 ---
 
@@ -445,10 +445,10 @@ rule.metadata;
 
 **Executor:** sittir-implement, from `master` after Phase 2 merges, as one PR.
 
-**Status:** not started.
+**Status:** done 2026-12-09 (Steps 1–2). Linked rules are byte-identical before and after for all five grammars; regen changes no generated file; `validate history` rows do not move. Step 3: readers of `hoisted` remain in the DSL layer (enrich, automatic-variants, rule-patterns, rule-transforms) and in assembly and the model (`seatedOf`), so the writers keep writing it; they are listed in the PR body.
 
-- [ ] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or enrich's provenance (enrich inserted the rule to disambiguate a choice; its stamp in the bag, read by assembly and the model). A use that is neither is named for a ruling.
-- [ ] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption. Also dump the rules link writes for each grammar before and after, and compare them — Expected: identical. The rules link writes do not change shape (the user, 2026-12-08: "I just hope that doesn't change the way the linked rule is written"). A difference stops the task for review, even where generated files come out the same.
+- [x] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or enrich's provenance (enrich inserted the rule to disambiguate a choice; its stamp in the bag, read by assembly and the model). A use that is neither is named for a ruling.
+- [x] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption. Also dump the rules link writes for each grammar before and after, and compare them — Expected: identical. The rules link writes do not change shape (the user, 2026-12-08: "I just hope that doesn't change the way the linked rule is written"). A difference stops the task for review, even where generated files come out the same.
 - [ ] **Step 3: The flag itself.** A provenance reader reads enrich's stamp in assembly or the model. If no reader of `hoisted` is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs.
 ---
 
