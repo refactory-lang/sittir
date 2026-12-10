@@ -2,8 +2,7 @@ import type { KindParserMetadata, NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry, orderKindEntries } from '../dsl/symbol-table.ts';
-import { kindIdText, isNamelessCopy } from '../compiler/model/node-map.ts';
-import { isFoldedCopy } from '../compiler/model/copy-folds.ts';
+import { kindIdText, isFoldedCopy, isNamelessCopy } from '../compiler/model/node-map.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
 
@@ -27,7 +26,9 @@ export function collectKindEntries(nodeMap: NodeMap, generatedIdTables: Generate
 	const rows = collectGeneratedKindEntries(generatedIdTables);
 	const entries: KindEnumEntry[] = [];
 	const seenMembers = new Map<string, string>();
-	for (const row of rows) {
+	for (const catalogRow of rows) {
+		const fold = nodeMap.nodes.get(catalogRow.kind)?.foldedInto;
+		const row = fold !== undefined && fold.kindId === catalogRow.id ? { ...catalogRow, kind: fold.kind, symbolName: fold.kind, foldedKinds: (fold.foldedKinds ?? []).map((kind) => kind.kind) } : catalogRow;
 		const modelKind = modelKindOfEntry(row, rows);
 		const member = kindIdMemberName(nodeMap, modelKind);
 		const existing = seenMembers.get(member);
@@ -45,7 +46,7 @@ export function isHiddenCopyEntry(entry: GeneratedKindEntry): boolean {
 }
 
 export function isUncarriedCopyEntry(entry: GeneratedKindEntry, nodeMap: NodeMap): boolean {
-	return isHiddenCopyEntry(entry) || isFoldedCopy(nodeMap.copyFolds?.get(entry.kind));
+	return isHiddenCopyEntry(entry) || isFoldedCopy(nodeMap.nodes.get(entry.kind));
 }
 
 export function kindIdRef(entry: KindEnumEntry): string {
@@ -53,7 +54,7 @@ export function kindIdRef(entry: KindEnumEntry): string {
 }
 
 export function kindEnumEntryOf(entry: GeneratedKindEntry, kindEntries: readonly KindEnumEntry[]): KindEnumEntry {
-	const found = kindEntries.find((candidate) => candidate.id === entry.id && candidate.kind === entry.kind);
+	const found = kindEntries.find((candidate) => candidate.id === entry.id && (candidate.kind === entry.kind || candidate.foldedKinds?.includes(entry.kind) === true));
 	if (found === undefined) throw new Error(`TSKindId: the catalog row '${entry.kind}' (${entry.id}) has no member`);
 	return found;
 }

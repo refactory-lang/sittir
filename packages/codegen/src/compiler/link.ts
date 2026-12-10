@@ -1,3 +1,4 @@
+import type { MergeEffect } from '../dsl/verbs/effects.ts';
 import { emitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import {
 	ALIAS,
@@ -48,9 +49,11 @@ import {
 	isField
 } from '../types/rule.ts';
 import { normalizeEnumMembers } from '../dsl/rule-patterns.ts';
+import { isGroupBody, type CycleRole } from '../dsl/rule-transforms.ts';
+import { simpleCycles, stronglyConnected, subsetsOfSize } from './loops.ts';
 import { GLOBAL_WORDSET } from './model/reserved-wordsets.ts';
 import { runToFixpoint } from './fixpoint.ts';
-import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, findOwnKindEntry, seatedOf, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
+import { findEntryForKindName, findEntryForLiteralText, findEntryForPatternValue, isParserHiddenKind, isSurfaceHiddenKind, isAliasedHiddenStorage, isShownConcreteKind, modelKindOfEntry, type GeneratedIdTables, type GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type {
 	RawGrammar,
 	LinkedGrammar,
@@ -84,6 +87,7 @@ import {
 	isKindChoice,
 	isNamedArmChoice,
 	optionalContentOf,
+	optionalReferenceOf,
 	separatedListBodyInfo,
 	separatorOf,
 	inlinesAtReference,
@@ -189,7 +193,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const rawRules: Record<string, Rule<'evaluate'>> = Object.fromEntries(
 		Object.entries(raw.rules).filter(([name]) => name in rules)
 	);
-	inlineReferences(rules);
+	inlineReferences(rules, linkCtx);
 
 	for (const name of Object.keys(rules)) {
 		rules[name] = liftSeparators(rules[name]!, linkCtx);
@@ -197,6 +201,14 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 
 	stripResolvedRoleRules(rules);
 	createSyntheticExternalRules(rules, ruleListParts(raw.externals).names);
+	const inlineListCycle = inlineListCycleNames(rules, linkCtx);
+	if (inlineListCycle.length > 0) {
+		linkCtx.diagnostics.fail({
+			code: 'inline-list-cycle',
+			message: `${inlineListCycle.length} inline: entry(ies) reach themselves through the inline: list; the parser cannot inline them`,
+			details: { kinds: [...inlineListCycle].sort() }
+		});
+	}
 	const visibleInlineNames = raw.inline.filter((name) => !isParserHiddenKind(name, kindEntries));
 	if (visibleInlineNames.length > 0) {
 		linkCtx.diagnostics.warn({
@@ -253,7 +265,8 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const stampCtx: StampKindIdsCtx = { kindEntries, misses: stampMisses, aliasBodies };
 	canonicalizeCatalogLiteralRefs(rules, stampCtx);
 	const displayUnions = collectDisplayUnions(rules, stampCtx);
-	mintDisplayUnionRules(rules, { ...stampCtx, displayUnions });
+	const folds = foldsOf(raw.bindingEffects);
+	mintDisplayUnionRules(rules, { ...stampCtx, displayUnions, folds });
 	canonicalizeCatalogLiteralRefsInMap(topLevelAliasBodies, stampCtx);
 	pruneInlinedAliasBodies(rules, { ...stampCtx, topLevelAliasBodies });
 	const aliasSites = literalAliasSites([rules, raw.rules as unknown as Record<string, Rule<'link'>>], stampCtx);
@@ -325,7 +338,8 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		fileTypes: raw.fileTypes,
 		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, collapsedFrom: raw.collapsedFrom },
 		references,
-		displayUnions,
+		displayUnions: new Map([...displayUnions].filter(([display]) => !folds.has(display))),
+		folds: folds.size > 0 ? folds : undefined,
 		topLevelAliasBodies,
 		leafTextPatterns,
 		displayLexemes: displayLexemes.size > 0 ? displayLexemes : undefined,
@@ -335,6 +349,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		parentAliasedKinds,
 		visibleAliasTargets: visibleAliasTargets.size > 0 ? visibleAliasTargets : undefined,
 		splicedNames: splicedRuleNames(rules),
+		cycleSeats: new Map([...cycleSeatsOf(rules, linkCtx), ...inlineListCycle.map((name): [string, CycleRole] => [name, 'hold'])]),
 		generatedIdTables
 	};
 }
@@ -1121,8 +1136,8 @@ function splicedRuleNames(rules: Readonly<Record<string, Rule<'link'>>>): Readon
 	return out;
 }
 
-function inlineReferences(rules: Record<string, Rule<'link'>>): void {
-	const cyclic = cyclicInlineTargets(rules);
+function inlineReferences(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): void {
+	const cyclic = new Set(inlineCycles(rules, new Set(ctx.inline)).flatMap((cycle) => cycle.members));
 	const inlineOne = (r: Rule<'link'>): Rule<'link'> => {
 		if (r.type !== SYMBOL || r.inline !== true || cyclic.has(r.name)) return r;
 		const body = rules[r.name];
@@ -1152,32 +1167,102 @@ function inlineReferences(rules: Record<string, Rule<'link'>>): void {
 	});
 }
 
-function cyclicInlineTargets(rules: Record<string, Rule<'link'>>): ReadonlySet<string> {
-	const edges = new Map<string, Set<string>>();
-	for (const [name, rule] of Object.entries(rules)) {
+const CYCLE_SEARCH_LIMIT = 20_000;
+
+interface InlineCycle {
+	readonly members: readonly string[];
+	readonly inlineEdges: ReadonlyMap<string, ReadonlySet<string>>;
+	readonly optionalEdges: ReadonlyMap<string, ReadonlySet<string>>;
+}
+
+function eachRuleNode(node: unknown, visit: (rule: Rule<'link'>) => void): void {
+	if (Array.isArray(node)) {
+		for (const item of node) eachRuleNode(item, visit);
+		return;
+	}
+	if (node === null || typeof node !== 'object') return;
+	if (typeof (node as { type?: unknown }).type === 'string') visit(node as Rule<'link'>);
+	for (const value of Object.values(node)) eachRuleNode(value, visit);
+}
+
+function inlineReferencesOf(rule: unknown, listed: ReadonlySet<string>): { readonly refs: ReadonlySet<string>; readonly optional: ReadonlySet<string> } {
+	const refs = new Set<string>();
+	const optional = new Set<string>();
+	const reached = (symbol: Rule<'link'> | undefined): symbol is SymbolRule<'link'> => symbol?.type === SYMBOL && (symbol.inline === true || listed.has(symbol.name));
+	eachRuleNode(rule, (node) => {
+		if (reached(node)) refs.add(node.name);
+		const target = optionalReferenceOf(node);
+		if (reached(target)) optional.add(target.name);
+	});
+	return { refs, optional };
+}
+
+function inlineListCycleNames(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): readonly string[] {
+	const listed = new Set(ctx.inline);
+	const edges = new Map<string, ReadonlySet<string>>();
+	for (const name of listed) {
+		const body = ctx.grammar.rules[name];
+		if (body === undefined || rules[name] === undefined) continue;
 		const out = new Set<string>();
-		aliasedRefWalker.find(rule, (r) => {
-			if (r.type === SYMBOL && r.inline === true) out.add(r.name);
-			return false;
+		eachRuleNode(body, (node) => {
+			if (node.type === SYMBOL && listed.has(node.name)) out.add(node.name);
 		});
 		edges.set(name, out);
 	}
-	const cyclic = new Set<string>();
-	for (const start of edges.keys()) {
-		const seen = new Set<string>();
-		const stack = [...(edges.get(start) ?? [])];
-		while (stack.length > 0) {
-			const n = stack.pop()!;
-			if (n === start) {
-				cyclic.add(start);
-				break;
+	return stronglyConnected([...edges.keys()], edges).flatMap((group) => (group.length > 1 || edges.get(group[0]!)?.has(group[0]!) === true ? group : []));
+}
+
+function cycleSeatsOf(rules: Record<string, Rule<'link'>>, ctx: LinkCtx): ReadonlyMap<string, CycleRole> {
+	const roles = new Map<string, CycleRole>();
+	for (const { members, inlineEdges, optionalEdges } of inlineCycles(rules, new Set(ctx.inline))) {
+		const holdAll = (reason: string): void => {
+			for (const member of members) roles.set(member, 'hold');
+			ctx.diagnostics.warn({ code: 'inline-cycle-search-limit', message: `an inline cycle of ${members.length} rules has more cycles than the search takes (${reason}); every member is held`, canProceed: true, details: { kinds: [...members] } });
+		};
+		const loops = simpleCycles(members, inlineEdges, CYCLE_SEARCH_LIMIT);
+		if (loops === undefined) {
+			holdAll('cycles');
+			continue;
+		}
+		for (const loop of loops) for (const member of loop) roles.set(member, 'fold');
+		const seatable = (loop: readonly string[]): string[] =>
+			loop.filter((member) => loop.some((host) => optionalEdges.get(host)?.has(member) === true) && rules[member]!.type !== SUPERTYPE && isGroupBody(rules[member]!));
+		const held = new Set(loops.filter((loop) => seatable(loop).length === 0).flat());
+		for (const member of held) roles.set(member, 'hold');
+		const open = loops.filter((loop) => !loop.some((member) => held.has(member)));
+		const pool = members.filter((member) => open.some((loop) => seatable(loop).includes(member)));
+		let tried = 0;
+		search: for (let size = 1; open.length > 0 && size <= pool.length; size++) {
+			for (const chosen of subsetsOfSize(pool, size)) {
+				if (++tried > CYCLE_SEARCH_LIMIT) {
+					holdAll('seat sets');
+					break search;
+				}
+				if (!open.every((loop) => loop.some((member) => chosen.includes(member)))) continue;
+				for (const member of chosen) roles.set(member, 'seat');
+				break search;
 			}
-			if (seen.has(n)) continue;
-			seen.add(n);
-			for (const m of edges.get(n) ?? []) stack.push(m);
 		}
 	}
-	return cyclic;
+	return roles;
+}
+
+function inlineCycles(rules: Record<string, Rule<'link'>>, listed: ReadonlySet<string>): readonly InlineCycle[] {
+	const names = Object.keys(rules);
+	const found = new Map(names.map((name) => [name, inlineReferencesOf(rules[name], listed)]));
+	const edges = new Map(names.map((name) => [name, found.get(name)!.refs]));
+	return stronglyConnected(names, edges)
+		.filter((group) => group.length > 1 || edges.get(group[0]!)?.has(group[0]!) === true)
+		.map((group) => {
+			const members = names.filter((name) => group.includes(name));
+			const inGroup = new Set(members);
+			const within = (targets: ReadonlySet<string>): Set<string> => new Set([...targets].filter((target) => inGroup.has(target)));
+			return {
+				members,
+				inlineEdges: new Map(members.map((member) => [member, within(edges.get(member)!)])),
+				optionalEdges: new Map(members.map((member) => [member, within(found.get(member)!.optional)]))
+			};
+		});
 }
 
 function collectDisplayUnions(rules: Record<string, Rule<'link'>>, ctx: StampKindIdsCtx): DisplayUnions {
@@ -1251,11 +1336,15 @@ function collectDisplayUnions(rules: Record<string, Rule<'link'>>, ctx: StampKin
 	return unions;
 }
 
+function foldsOf(effects: readonly { readonly kind: string }[] | undefined): ReadonlyMap<string, readonly string[]> {
+	return new Map((effects ?? []).flatMap((effect) => (effect.kind === 'merge' ? [[(effect as MergeEffect).name, (effect as MergeEffect).kinds] as const] : [])));
+}
+
 function mintDisplayUnionRules(
 	rules: Record<string, Rule<'link'>>,
-	ctx: StampKindIdsCtx & { displayUnions: DisplayUnions }
+	ctx: StampKindIdsCtx & { displayUnions: DisplayUnions; folds: ReadonlyMap<string, readonly string[]> }
 ): void {
-	const { kindEntries, displayUnions } = ctx;
+	const { kindEntries, displayUnions, folds } = ctx;
 	const memberRef = (member: DisplayUnionMember): Rule<'link'> | undefined => {
 		if (member.literal) {
 			const literalEntry = findEntryForLiteralText(kindEntries, member.storage);
@@ -1284,9 +1373,12 @@ function mintDisplayUnionRules(
 	for (const [display, members] of displayUnions) {
 		if (isParserHiddenKind(display, kindEntries) || !isAsciiIdentifier(display) || rules[display] !== undefined)
 			continue;
-		const refs = [...members].map(memberRef).filter((r): r is Rule<'link'> => r !== undefined);
+		const fold = folds.get(display);
+		const refs = (fold === undefined ? [...members] : fold.map((storage) => ({ storage, literal: false })))
+			.map(memberRef)
+			.filter((r): r is Rule<'link'> => r !== undefined);
 		if (refs.length === 0) continue;
-		if (!kindEntries.some((entry) => entry.alias === true && entry.symbolName === display)) continue;
+		if (fold === undefined && !kindEntries.some((entry) => entry.alias === true && entry.symbolName === display)) continue;
 		const content: Rule<'link'> =
 			refs.length === 1
 				? { ...refs[0]!, id: createRuleId(display, { path: [{ edge: 'content' }] }) }
@@ -1743,7 +1835,7 @@ function classifyHiddenRule(
 	name: string,
 	rules: Record<string, Rule<'link'>>
 ): Rule<'link'> {
-	if (isEnumChoiceRule(rule) || rule.type === SUPERTYPE || seatedOf(rule.annotations, findOwnKindEntry(ctx.kindEntries, name))) {
+	if (isEnumChoiceRule(rule) || rule.type === SUPERTYPE) {
 		return rule;
 	}
 

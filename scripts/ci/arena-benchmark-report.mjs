@@ -37,11 +37,11 @@ function section(paths) {
 	};
 }
 
-export function capture() {
+export function capture(built = []) {
 	const host = cpu();
-	const grammars = command('pnpm', ['exec', 'tsx', 'packages/tools/src/scripts/list-grammars.ts', 'stable']).split(
-		/\s+/
-	);
+	const grammars = built.length
+		? built
+		: command('pnpm', ['exec', 'tsx', 'packages/tools/src/scripts/list-grammars.ts', 'stable']).split(/\s+/);
 	const tracked = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).split('\0').filter(Boolean);
 	const source = tracked.filter(
 		(path) =>
@@ -104,10 +104,10 @@ export function verify(before, after) {
 }
 
 function main() {
-	const [action, first, second] = process.argv.slice(2);
-	if (action === 'capture') writeJson(first, capture());
-	else if (action === 'verify') verify(readJson(first), readJson(second));
-	else throw new Error('usage: arena-benchmark-report.mjs capture <json> | verify <before> <after>');
+	const [action, first, ...rest] = process.argv.slice(2);
+	if (action === 'capture') writeJson(first, capture(rest));
+	else if (action === 'verify') verify(readJson(first), readJson(rest[0]));
+	else throw new Error('usage: arena-benchmark-report.mjs capture <json> [<grammar>...] | verify <before> <after>');
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) main();

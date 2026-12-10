@@ -132,7 +132,7 @@ The name of a grammar's type map, `<Prefix>TypeMap` (`RustTypeMap`), from the sa
 
 ### `packages/codegen/src/emitters/engine.ts::emitApi`
 
-The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder table, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (`portable.ts`'s `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over `portable.ts`'s `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
+The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (`portable.ts`'s `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over `portable.ts`'s `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
 
 
 ```text
@@ -623,7 +623,7 @@ The slots a field-carrying builder stores on its node: every slot, or for a spre
 
 ### `packages/codegen/src/emitters/factories.ts::compoundStructureRow`
 
-A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. A kind with a required choice of arms records each arm (`armRowsOf`). The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). `undefined` when there is nothing to check.
+A field-carrying kind's structure row: what each built node of the kind holds, by storage key. Among the stored slots that are not registered options, a required single slot must hold a value. A non-empty list (`needsNonEmptyHoist`) must hold an item, labelled `<kind>.children` for a spread builder's parameter and `<kind>.<property>` otherwise. A slot with a `bareTextExpectation` holds no bare text, with the builder's label and expectation. A kind with a required choice of arms records each arm (`armRowsOf`). The row also records what the builder is given, which `checkInput` tests: for a kind whose builder takes a config first (`classifyFactoryShape` answers `config`), the config keys the kind declares (`configKeysOf`, the keys the compile-time `RefuseUndeclared` refuses outside), and for every stored list slot `[propertyName, holes, arrival]` (`hasOptionalElements` for the holes; arrival is `key` for a config-first kind, else the index the rest items start at: 1 after a leading options argument, 0 otherwise). It records each stored slot's fold positions (`foldPlacementsOf`) and, on a fold's own row, the reads each grammar kind under it narrows (`foldNarrowingRows`), which `'runtime'` placement checks. `undefined` when there is nothing to check.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRowOfKind`
 
@@ -635,7 +635,7 @@ The generated line that hands a call's input to the current engine handle: `curr
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
-A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them.
+A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRow`
 
@@ -1815,7 +1815,7 @@ factory-bearing pattern leaf has one; a leaf with a factory and no pattern is an
 
 ### `packages/codegen/src/emitters/from.ts::bareSlotKinds`
 
-The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value. Given a folded copy's narrowing (`compiler/model/node-map.ts::NodeRef::narrowing`) that names the bare-value slot, it returns the narrowed kinds instead.
+The concrete kinds a kind's bare-value slot admits (supertypes expanded; a list's transparent content kinds), or undefined when the kind takes no bare value.
 
 ### `packages/codegen/src/emitters/from.ts::forwardsBareString`
 
@@ -2258,7 +2258,7 @@ Every kind with a parser id that a kind id alone renders as text (`compiler/mode
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::decidedKindOf`
 
-The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node's grammar id is one the display kind takes (`foldedIds`: a token the display id folds, `shownFolds`, or a copy folded into the display kind), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
+The kind a node with a grammar id and a display id stamps, as codegen's one fact for it: the display id where the grammar claims the node by it (`displayClaimedIds`), or where the node's grammar id is one the display kind takes (`foldedTokens`: a token the display id folds, `shownFolds`, or a kind under the display kind's fold, a folded copy among them), and the grammar id everywhere else. The display kind's native node admits a folded token by this stamp, so a row holds the kind the read stamps. The `decided_kind` match in each grammar's `kind_ids.rs` prints these arm sets, and the boundary arms are keyed by `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKindCtx`
 
@@ -2266,7 +2266,7 @@ What `decidedKindOf` reads besides the node map: the grammar's kind entries and 
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds`
 
-The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` grammar ids by display (`foldedIds`), and `of`.
+The arm sets of `decided_kind` and the function they encode: `claimed` display ids, the `folded` grammar ids by display (`foldedTokens`), and `of`.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::DecidedKinds::of`
 
@@ -5684,7 +5684,9 @@ A kind with a construction surface narrows `BuildArgs` and `LooseArgs` (typed `r
 ```text
 /**
  * Format a field's type expression for the types.ts surface — bare
- * identifiers (no `T.` prefix) and missing kinds registered via
+ * identifiers unless `prefix` names the module's type names (a folded
+ * copy's narrowing written inline in a factory module takes `T.`), and
+ * missing kinds registered via
  * {@link missingKindTypes} for stub emission.
  *
  * Delegates to the shared {@link fieldTypeComponents} walker so the node-ref /
@@ -9219,7 +9221,12 @@ A slot's value expression with its omission filled: `(<value> ?? [])` for a list
 The element type of a slot's value. A slot holding only literals types as the
 union of their text, except a slot registered as a choice: it stores kind ids,
 so a literal-only registered slot types by kind id like any other registered
-choice, which is also the form the emitted factory source prints.
+choice, which is also the form the emitted factory source prints. A fold
+position names the narrowing of the grammar kind it holds (`foldPositionTypes`
+over the node map's `FoldNarrowing`, with `T.` names, a folded copy's written
+inline), as the storage types do, so the setters,
+slot hints, config types and resolvers built from it take what storage holds
+and refuse what it does not.
 
 #### body
 
@@ -10470,7 +10477,7 @@ a member id given at a parent slot that admits only the wrapper is hoisted
 through it (rule 5) exactly as a node would be, instead of reaching the
 node unwrapped.
 
-A slot reference that carries a folded copy's narrowing (`compiler/model/node-map.ts::NodeRef::narrowing`) is walked through its narrowed kinds: go's embedded field holds `pointer_type` narrowed to a type name, so a bare input reaches `identifier`, `qualified_type` and `generic_type` through it, not every type a `pointer_type` takes, and a bare `[]int` is not wrapped into a pointer the builder would refuse.
+A slot that holds a kind under a fold is walked through the kind it holds (`compiler/model/node-map.ts::foldedKindOf`), not the fold's display: go's embedded field holds `pointer_type` by its copy, whose `type` admits only a type name, so a bare input reaches `identifier`, `qualified_type` and `generic_type` through it, not every type a `pointer_type` takes, and a bare `[]int` is not wrapped into a pointer the field doesn't take.
 
 #### list elements through a transparent wrapper
 
@@ -13221,6 +13228,10 @@ Whether a type text has ` | ` outside every bracket pair, the test `parenthesize
 
 The coerce module's import of the strict builders, under a name of its own so that `F` can be their plain view (`PlainBuilders`).
 
+### `packages/codegen/src/emitters/from.ts::stringLeafTypesOf`
+
+The leaves a text value at a slot builds, as a union of `T.` type names, or `undefined` when text builds none: the slot's resolver leaf kinds (`slotResolverKinds`, the kinds `_resolveOne` tries for text) less those stored as kind ids (`isKindIdStored`), since a keyword's fixed text reads through the fold read's keyword arm and no other text builds it. A fold's loose builder reads a text slot value as this union.
+
 ### `packages/codegen/src/emitters/from.ts::takesNumber`
 
 Whether any of a slot's resolved kinds has a number shape (`kindNumberShape`), which makes the slot a number taker. In such a slot a bare number is a number, so `storedFieldCall` does not admit a fixed token's bare kind id there.
@@ -13479,7 +13490,7 @@ The item slot of a separated list that has a delimiter flank or a separator, or 
 
 ### `packages/codegen/src/emitters/node-projection.ts::nodeArgs`
 
-The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind on either side of a fold (`kind-id-rust.ts::foldedTokens`), one the parser folds into another kind's token or one whose token others fold into, also takes `DECIDED_STAMP`, as does a kind a copy folds into (`kind-id-rust.ts::foldedIds`), so its node admits exactly the nodes that stamp as its kind: where the parser shows a folded kind as the other token, it is that token, read as a fixed token, not this node (a C# interpolation quote shown as `"`), and a token folded into this kind is this node only where the parser shows it as this kind (a C# `into` used as a name, not the `into` that continues a query). The node names no folded tokens of its own. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
+The `#[node(…)]` arguments of a struct: an alias envelope reads by its display id and selects envelope reading through `content = content`, a text leaf as its text (with the fixed text it reads when its span is empty), a token interior by its pattern, and every other kind by its own id with its minimum depth, layout tokens and `item = <slot>` when it selects list reading. A kind on either side of a fold (`kind-id-rust.ts::foldedTokens`), one the parser folds into another kind's token or one whose token others fold into, also takes `DECIDED_STAMP`, a kind a copy folds into among them, so its node admits exactly the nodes that stamp as its kind: where the parser shows a folded kind as the other token, it is that token, read as a fixed token, not this node (a C# interpolation quote shown as `"`), and a token folded into this kind is this node only where the parser shows it as this kind (a C# `into` used as a name, not the `into` that continues a query). The node names no folded tokens of its own. The content and item field arguments select their reader modes without separate marker flags. The reader seats no trivia, so no inner gap is named here: a node's sides are the trivia table's. Each fact comes from the derivation the wrap already uses.
 
 ### `packages/codegen/src/emitters/node-projection.ts::takesUntagged`
 
@@ -13549,7 +13560,7 @@ and is never read.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::foldedTokens`
 
-The raw string-literal symbols the parser folds into a kind's public symbol (`ts_symbol_map`), from the stamped fold table, restricted to kind rows that carry their literal text: a token the grammar writes twice gets a second raw symbol the parser reports under the first one's id, and the typed reader admits it as that kind. A folded raw symbol with no literal text is a lexical symbol of its own and is not admitted.
+The raw string-literal symbols the parser folds into a kind's public symbol (`ts_symbol_map`), from the stamped fold table, restricted to kind rows that carry their literal text: a token the grammar writes twice gets a second raw symbol the parser reports under the first one's id, and the typed reader admits it as that kind. It also keeps the kinds under a fold (`foldedInto`), a `merge`'s or a copy's, so a fold admits each of its kinds' ids. Any other folded raw symbol with no literal text is a lexical symbol of its own and is not admitted.
 
 ### `packages/codegen/src/emitters/node-projection.ts::separatorCandidateIds`
 
@@ -13613,7 +13624,7 @@ Emits one `_delimited_<factory>` constant per delimited kind into the raw module
 
 ### `packages/codegen/src/emitters/factories.ts::builderHandleLines`
 
-The lines every builder opens its node with: the engine handle in scope (`currentHandle`), then, for a builder with slots, its children's admission (`admitChildren`) under that handle, by each slot's config key and storage variable (`AdmittedSlot`), then the refusals of a value outside a folded copy's narrowing (`narrowingLines`). A builder outside any engine admits without a check, having no language to compare; the narrowing refusals run either way. The field-carrying, refine-form, separated-list and text builders all take their handle here.
+The lines every builder opens its node with: the engine handle in scope (`currentHandle`), then, for a builder with slots, its children's admission (`admitChildren`) under that handle, by each slot's config key and storage variable (`AdmittedSlot`). A builder outside any engine admits without a check, having no language to compare. The field-carrying, refine-form, separated-list and text builders all take their handle here.
 
 ### `packages/codegen/src/emitters/factories.ts::refusingWhole`
 
@@ -14098,6 +14109,10 @@ The open token and facet the slot prefers to render with, when it has a preferen
 
 The spellings of the slot's members, as the factory builds them.
 
+### `packages/codegen/src/emitters/factory-map.ts::unbuilt`
+
+Whether a kind has no builder of its own: a surface-hidden kind no alias shows, or a kind under a fold, which is built through its fold. `buildFactoryMap` gives such a kind no factory shape, fields or slots, and `collectVariantAdoptedBranches` no variant entry.
+
 ### `packages/codegen/src/emitters/is.ts::EmitIsConfig`
 
 The options the is-guard emitter takes.
@@ -14120,7 +14135,7 @@ How the generated TypeScript spells a kind's id: `TSKindId.<member>`, or the bar
 
 ### `packages/codegen/src/emitters/kind-discriminant.ts::isUncarriedCopyEntry`
 
-Whether a kind row names a copy no node carries: a hidden copy (`isHiddenCopyEntry`), or a copy folded into its source (`compiler/types.ts::NodeMap::copyFolds`), whose id the read decides as the source's. Its entry is `nameless` (`collectKindEntries`), and `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave the row out.
+Whether a kind row names a copy no node carries: a hidden copy (`isHiddenCopyEntry`), or a copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`), whose id the read decides as the source's. Its entry is `nameless` (`collectKindEntries`), and `KIND_NAMES`, `KIND_DISPLAY_NAMES` and `kindIdFromName` leave the row out.
 
 ### `packages/codegen/src/emitters/kind-id-rust.ts::EmitKindIdRustConfig`
 
@@ -14137,14 +14152,6 @@ The parser's fold table with the relaxed keyword tokens added under the word rul
 ### `packages/codegen/src/emitters/kind-id-rust.ts::TokenFolds`
 
 A fold table: the raw symbol ids each shown kind id takes.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::copyFoldsOf`
-
-The fold table of the folded copies (`compiler/types.ts::NodeMap::copyFolds`): each source's kind id with the parser ids of the copies that fold into it.
-
-### `packages/codegen/src/emitters/kind-id-rust.ts::foldedIds`
-
-The grammar ids a shown kind takes besides its own: the tokens the parser folds into it (`foldedTokens`) and the copies that fold into it (`copyFoldsOf`). `decidedKindOf` prints them as the shown kind's arm, and a struct with any takes `DECIDED_STAMP` (`node-projection.ts::nodeArgs`).
 
 ### `packages/codegen/src/emitters/node-model-read.ts::WrittenSlot::separator`
 
@@ -14213,6 +14220,30 @@ Whether a supertype was authored, not synthesized.
 ### `packages/codegen/src/emitters/types.ts::EmitTypesConfig`
 
 The options the types emitter takes.
+
+### `packages/codegen/src/emitters/types.ts::FoldNarrowing`
+
+The set of a node map's fold narrowings, as a slot-type derivation consults it (`has`): the members `foldNarrowingsOf` settled, or, while it settles them, the candidate set of the current round. Every derivation of a slot's value type takes it: the storage and read types here, the factories' setter, config and slot-hint types (`fieldElementType`) and the coercers' resolvers. So all of them name a fold position by the same narrowing, and a loose surface built over the storage types cannot admit a value its setters refuse. A derivation reached while the set is being settled (a read type's blank-arm setter) is passed the candidate; asking `foldNarrowingsOf` for the set then throws rather than recursing.
+
+### `packages/codegen/src/emitters/types.ts::foldPositionsOf`
+
+The fold positions among a slot's values: for each fold the values reference, the grammar kinds under it that the slot holds, when every reference to that fold is a kind that narrows it (`FoldNarrowing`); a fold referenced through any kind that does not narrow it is held whole and left out. It is the one derivation of what a fold position holds: `foldPositionTypes` names the kinds for the type emitters, and the structure table checks the same kinds at run time.
+
+### `packages/codegen/src/emitters/types.ts::foldPositionTypes`
+
+`foldPositionsOf` as type text for a module whose type names take `prefix`: each fold's type name, prefixed, maps to the type text of each grammar kind under it the position holds (`foldMemberTypeText`), a `merge` member's internal alias or a folded copy's narrowing written inline. A slot type, a supertype union and the factories' value types replace the fold's name with these, so a position names the narrowing of the grammar kind it holds.
+
+### `packages/codegen/src/emitters/types.ts::foldNarrowingsOf`
+
+The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own slot, read through the display's accessor, differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A node of the fold is always read through the display's accessors, so a slot the display reads through a wrapper reads the wrapper's items whichever kind holds it: python's `lambda` and `lambda_within_for_in_clause` hold the same `lambda_parameters`, so neither narrows `parameters`. A kind whose reads all equal the display's has none. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes a `merge` member's as an internal type named for the kind (`narrowingTypeText`: the fold's `$type` and each narrowed accessor's read); a folded copy's is written inline at each position instead (`foldMemberTypeText`).
+
+### `packages/codegen/src/emitters/types.ts::foldMemberTypeText`
+
+The type text of one kind under a fold at a position that holds it narrowed, written for a module whose type names take `prefix` (empty in `types.ts` and `types-internal.ts`, `T.` in the factory, coerce and wrap modules). A `merge` member is its internal alias (`${prefix}${typeName}`, declared by `emitFoldNarrowings`), since its narrowing can refer to itself. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) gets no type of its own: its narrowing is written inline (`narrowingTypeText` over `narrowedSlotsOf` read with the same prefix), so go's embedded field reads `{ readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType } | Identifier | …`. Inline always ends, because the fold check refuses a copy that holds itself or another copy (`compiler/alias-envelopes.ts::decideCopyFolds`).
+
+### `packages/codegen/src/emitters/types.ts::narrowingTypeText`
+
+The type of a fold member's narrowing: the fold's kind discriminant as `$type`, and each narrowed accessor returning its read type. `emitFoldNarrowings` writes it as a `merge` member's internal alias; `foldMemberTypeText` writes it inline for a folded copy. `Resolve` maps it to the fold's surface with those accessors replaced.
 
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
@@ -14534,13 +14565,25 @@ The ids `KIND_OWN_TEXT` goes on: every id the read admits a kind holding its own
 
 The sides on which the grammar root meets its neighbours tight (its entry in `tightSides`): on those sides its edges are flanks only, written at a render's start or end and nothing where a node of the root kind sits inside another node, since a space there would change the parse. It is the plan's `rootFlanks`, which `kindEdgeWriterOf` reads for the root's own edges; no other kind's tight sides reach it.
 
-### `packages/codegen/src/emitters/emit.ts::EmitAllResult::tableFiles`
+### `packages/codegen/src/emitters/emit.ts::EmitAllResult::builderNamespaceFiles`
 
-The builder table files the emit run wrote, by path.
+The builder namespace and builder module files the emit run wrote, by path.
 
-### `packages/codegen/src/emitters/ir.ts::irNamespaceOf`
+### `packages/codegen/src/emitters/ir.ts::builderNamespaceOf`
 
-The namespace reference the IR module exposes for a node map, given how each member is referenced.
+The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `builderNamespace`.
+
+### `packages/codegen/src/emitters/ir.ts::BuilderNamespace`
+
+The result of `builderNamespaceOf`.
+
+### `packages/codegen/src/emitters/ir.ts::BuilderNamespace::ref`
+
+The reference to the whole namespace.
+
+### `packages/codegen/src/emitters/ir.ts::BuilderNamespace::groups`
+
+The members reference of each group namespace, by group key; the `Groups` interface is emitted from their types.
 
 ### `packages/codegen/src/emitters/ir.ts::emitIrModule`
 
@@ -14550,21 +14593,21 @@ Emits the IR module source for one builder surface.
 
 The path of the IR module for a builder surface.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::BuilderTables`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles`
 
-The two generated builder tables of one grammar: the files they produce and the row each entry takes.
+The generated builder namespace and builder modules of one grammar: the files they produce and the row each entry takes.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::BuilderTables::files`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::files`
 
 The generated files, by path.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::BuilderTables::entryRows`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::entryRows`
 
-The table row each entry is emitted as, by entry name.
+The row each entry is emitted as, by entry name.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::builderTables`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::builderNamespaceFiles`
 
-Builds both builder tables for a node map and its tight join seams (`InnerSideCtx`, which the seated parents' empty forms read), given the polymorph wires.
+Builds the builder namespace and both builder modules for a node map and its tight join seams (`InnerSideCtx`, which the seated parents' empty forms read), given the polymorph wires.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::BUILDER_SURFACES`
 
@@ -14574,9 +14617,29 @@ The builder surfaces an engine can load: `loose` and `strict`.
 
 One of the builder surfaces, `loose` or `strict`.
 
-### `packages/codegen/src/emitters/overlays/module.ts::BUILDER_TABLES`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDER_MODES`
 
-The generated table modules, one per builder surface, in emit order.
+The builder modules, one per builder surface, in emit order.
+
+### `packages/codegen/src/emitters/overlays/module.ts::OVERLAY_NAMESPACE`
+
+The name `factories/overlays/ir.ts` imports the group module under; the types it spells are written `Overlay.Routes<Builders>` and `Overlay.Group<Builders, K>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::GROUP_TYPE`
+
+The name of the emitted type that picks one group namespace by key, `Group<Builders, K>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::GROUPS_TYPE`
+
+The name of the emitted interface that holds every group namespace, `Groups<Builders>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::groupTypeOf`
+
+The type expression of a group namespace entry, `Overlay.Group<Builders, key>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::propertyKey`
+
+A key as a property name, quoted when it is not an identifier.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::irModuleOf`
 
@@ -14597,6 +14660,10 @@ The value expression of the reference.
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::type`
 
 The type expression of the reference.
+
+### `packages/codegen/src/emitters/overlays/module.ts::Ref::usesBuilders`
+
+Whether the type expression names the `Builders` parameter. Set where the reference is made and carried up through members and spreads, so an emitted interface can tell whether its own parameter is used without reading the type back. A path reference, resolved only after every chunk is declared, is marked as naming it: it spells a `Routes<Table>` lookup unless a member answers it, and it reaches no group namespace.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::local`
 
@@ -14626,17 +14693,17 @@ The reference a keyed member holds.
 
 The reference a spread member spreads.
 
-### `packages/codegen/src/emitters/overlays/module.ts::TABLE_PARAM`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_PARAM`
 
-The name of the table parameter in generated builder code (`$table`).
+The name of the builder module parameter in generated code (`$builders`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::TABLE_TYPE`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_TYPE`
 
-The name of the table type in generated code (`Table`).
+The name of the builder module type parameter in generated code (`Builders`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::TABLE_ACCESS`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_ACCESS`
 
-The name of the table access helper in generated code (`$at`).
+The name of the helper that reads one builder off the module in generated code (`$at`).
 
 ### `packages/codegen/src/emitters/overlays/module.ts::ROUTES_TYPE`
 
@@ -14646,13 +14713,13 @@ The name of the routes type in generated code (`Routes`).
 
 The name of the IR type in generated code (`Ir`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::ANY_TABLE_TYPE`
+### `packages/codegen/src/emitters/overlays/module.ts::ANY_BUILDERS_TYPE`
 
-The name of the any-table type in generated code (`AnyTable`).
+The name of the type that is any builder module (`AnyBuilders`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::tableRef`
+### `packages/codegen/src/emitters/overlays/module.ts::keyedRef`
 
-A reference to the table entry for a key.
+A reference to the builder module entry for a key.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::moduleRef`
 
@@ -14678,13 +14745,13 @@ An object literal reference with the given members.
 
 A callable reference with the given members attached; `owned` says whether it owns them.
 
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::tableKeyOf`
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::builderKeyOf`
 
-The table key a node's builder is stored under.
+The builder module key a node's builder is stored under.
 
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::tableRefOf`
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::keyedRefOf`
 
-A reference to a node's builder in the table.
+A reference to a node's builder in the builder module.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::Decl`
 
@@ -15070,6 +15137,10 @@ A supertype's subtype names with each supertype copy replaced by the copy's own 
 
 The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it.
 
+### `packages/codegen/src/emitters/shared.ts::refusingTypeParam`
+
+The name of the type parameter a refusing parameter infers its value as: `A` for a rest parameter, else `V`. `refusingParam` declares it, and a fold builder's return type (`factories.ts::foldBuiltType`, through `foldReadsOf` and the separated-list builder) reads the same parameter, which is how a fold builder returns the type of its input.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::isNamelessCopy`
 
 Whether a copy gets no generated TypeScript name: a supertype copy (`isSupertypeCopy`), or a copy whose kind id implies its text (`node-map.ts::kindIdText`), such as typescript's getter `()`, which every getter carries as a fixed token. `kind-discriminant.ts::collectKindEntries` marks such a copy's entry `nameless`. The types emitter declares no type for it, `classifyFactoryEmission` skips it (`skip-nameless-copy`), and so do the factory map (`factories.ts::buildFactoryMapEntries`) and the IR's flat leaves (`ir-surface.ts::isFlatLeafOrKeyword`).
@@ -15226,25 +15297,45 @@ The name prefix of a kind's shared object member functions (`object<TypeName>`):
 
 The name of a text leaf kind's object-storage view maker (`LeafView`): `object<Type>$view`, among the kind's shared members (`objectMembersOf`). objects.ts declares and exports it; the object builder names it and the records builder names it through its import of objects.ts (`O.`), so both storages stamp the one function.
 
+### `packages/codegen/src/emitters/factories.ts::FoldSlotRead`
+
+One slot of a fold builder's built type: the slot, the type expression its value is read from (`param`), and, for a list read through `FoldItems`, whether the arguments may lead with options and the key a lone config holds the items under.
+
+### `packages/codegen/src/emitters/factories.ts::LooseFoldInput`
+
+The input shape of a fold's loose builder, which decides where each slot's value comes from: `config`, a config object read slot by slot; `value`, a wrapper's bare value or the config holding it under the slot's name; `items`, a list builder's rest arguments, with the list slot, whether options may lead them, and the key of the lone config the generated builder unwraps.
+
+### `packages/codegen/src/emitters/factories.ts::looseFoldBuiltType`
+
+The exact return type of a fold's loose builder for its input type parameter, wrapped in `FoldBuilt`; `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. Each slot reads through `FoldRead`, or `FoldItems` for a list, with the keyword texts `foldBuiltType` gives the strict builder and, for text, the leaves the caller's `stringRead` names. A config input's slot is read with `infer`, so an omitted optional slot reads as `undefined`; a wrapper reads a node or text input as the value itself, else the value under the slot's name. A list builder hands back a node of its own kind given alone or after an options object, so `FoldBuilt` reads what it was given through `FoldGiven`. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body cannot produce a type that depends on its input.
+
+### `packages/codegen/src/emitters/factories.ts::foldPlacementsOf`
+
+A slot's `folds` entries in the structure table: for each fold the slot holds narrowed (`foldHoldingsOf`), the slot's storage key, the fold's kind id and the names of the grammar kinds under it the slot holds. The entry is keyed by storage because `common/src/verify-structure.ts::checkRow` reads it off the stored values, of an object node and of a record about to be written alike. A fold held whole, or held under every kind under it, gets no entry, since any node of it fits. The reads each grammar kind narrows live once on the fold's own row (`foldNarrowingRows`), so a fold reached through a supertype that many slots hold costs each of them one short entry.
+
+### `packages/codegen/src/emitters/factories.ts::foldNarrowingRows`
+
+A fold's `narrowings` in the structure table: for each grammar kind under it that narrows it, the reads that narrowing record differs in (`foldReadsUnder`). Empty for a kind that is no fold. Each is keyed by the name the slot entries give it (`narrowingNameOf`); run-time placement reads their reads here.
+
+### `packages/codegen/src/emitters/factories.ts::foldHoldingsOf`
+
+What a slot holds of each fold it reaches, directly or through the supertypes among its values, followed to their members: the grammar kinds under the fold it holds, or `'whole'` when any path holds the fold itself. Each supertype narrows its own members (`foldPositionsOf`), as its type union does, and the paths are taken together: `field_declaration.type` holds `_type`, whose members hold `qualified_identifier` as `scoped_type_identifier`, so the slot holds that narrowing.
+
+### `packages/codegen/src/emitters/factories.ts::foldReadsUnder`
+
+The run-time reads of one narrowing record: for each accessor it narrows, the kind ids the grammar kind's own slot admits (its node kinds and, for a slot stored as kind ids, those ids) and whether that slot is required. A fold slot the grammar kind lacks reads as no kinds and not required, so it must be absent. A slot whose kinds cannot all be resolved to ids is left out, unchecked, rather than refusing what it may admit. These are the kinds a slot stores, and the run-time check reads the fold's accessor, so they agree only where the accessor returns the stored node: a narrowed accessor the fold reads through a wrapper (`surface/wrapper-chain.ts::wrapperChainFor`), which returns the wrapper's items, stops generation instead of emitting a check that compares the wrong values.
+
 ### `packages/codegen/src/emitters/factories.ts::AdmittedSlot`
 
-A slot a builder admits: its config key, the storage variable holding its value, and the model slots that value comes from (one for a field, each of the list's slots for a list's content).
+A slot a builder admits: its config key and the storage variable holding its value.
 
 ### `packages/codegen/src/emitters/factories.ts::admittedSlot`
 
-The `AdmittedSlot` of one model slot: its property name, its storage key, and the slot itself.
+The `AdmittedSlot` of one model slot: its property name and its storage key.
 
-### `packages/codegen/src/emitters/factories.ts::narrowingLines`
+### `packages/codegen/src/emitters/factories.ts::narrowingNameOf`
 
-The builder lines that refuse a value outside a folded copy's narrowing: one statement per check `narrowingChecks` gives for each slot the admitted storage holds, applied to the storage expression. The lines are not gated on a handle, so they run in every structure-verification mode and in both storages.
-
-### `packages/codegen/src/emitters/factories.ts::holdsNarrowing`
-
-Whether any slot of the grammar holds a reference that carries a narrowing, so the factories import `rejectOutsideNarrowing`.
-
-### `packages/codegen/src/emitters/factories.ts::narrowingChecks`
-
-The checks that refuse a value outside a folded copy's narrowing, one per narrowed slot of each reference in `slot` that carries `compiler/model/node-map.ts::NodeRef::narrowing`. Each check takes the expression of the value and returns a `rejectOutsideNarrowing` call naming the owner's slot (`Owner.slot`), the source's kind id, the accessor of the source's slot, the admitted kind ids and the expected text (`a PointerType whose type is GenericType / Identifier / QualifiedType`); the call returns its value, so checks nest around one expression. The builders' lines (`narrowingLines`) and the parsed `$with` setters (`wrap.ts::inlineSetters`) both read it, so a build and a set refuse the same values, ungated, in every structure-verification mode and in both storages. A slot with no narrowed reference gets no check and costs nothing.
+The name a fold member goes by in the structure table, as the holder's `folds` entry lists it and the fold's `narrowings` row keys it, and as the run-time refusal prints it (`common/src/verify-structure.ts::checkFoldPlacement`). A `merge` member is its grammar kind's name. A copy folded into its source (`compiler/model/node-map.ts::isFoldedCopy`) has no name the user ever meets, so it is named by what it holds, from the same reads the row records (`foldReadsUnder`): `a pointer_type whose type is identifier / generic_type / qualified_type`, kinds in id order, `or absent` after an optional read. A kind id with no kind entry throws, since the read could not be named.
 
 ### `packages/codegen/src/emitters/node-members.ts::HoistSet`
 

@@ -6,10 +6,10 @@ import { OXFMT_EFFECTIVE_CONFIG } from './oxfmt-config.ts';
 
 import { validateRenderableFromNodeMap, formatRenderableReport } from './validate/renderable.ts';
 
-import { generate } from './generate.ts';
+import { compileForGeneration, generate } from './generate.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
-import { compileGrammar, type Compilation } from './compiler/compile.ts';
+import type { Compilation } from './compiler/compile.ts';
 import {
 	GrammarDiagnosticError,
 	blockedRecords,
@@ -193,7 +193,7 @@ export function missingTranspileDiagnostics(pkg: GrammarPackage): GrammarDiagnos
 async function gatedCompilation(pkg: GrammarPackage, allowDiagnostics: ReadonlySet<string>): Promise<GatedCompilation> {
 	const missing = blockedRecords(missingTranspileDiagnostics(pkg), undefined, allowDiagnostics);
 	if (missing.length > 0) return { records: missing, blocked: missing };
-	const gated = await compileGrammar({
+	const gated = await compileForGeneration({
 		package: pkg,
 		allowDiagnostics,
 		evaluation: { checkGeneratedLayers: true }
@@ -325,14 +325,15 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	const factoriesDir = join(outDir, 'factories');
 	rmSync(join(outDir, 'factories.ts'), { force: true });
 	rmSync(join(outDir, 'from.ts'), { force: true });
-	rmSync(join(factoriesDir, 'overlays'), { recursive: true, force: true });
+	rmSync(join(factoriesDir, 'build-table.ts'), { force: true });
+	rmSync(join(factoriesDir, 'combinators.ts'), { force: true });
 	rmSync(join(factoriesDir, 'bundle.ts'), { force: true });
 	rmSync(join(factoriesDir, 'index.ts'), { force: true });
 	await writeFile(join(factoriesDir, 'raw.ts'), result.factoriesDispatch);
 	await writeFile(join(factoriesDir, 'objects.ts'), result.factories);
 	await writeFile(join(factoriesDir, 'records.ts'), result.factoriesRecords);
 	await writeFile(join(factoriesDir, 'coerce.ts'), result.from);
-	for (const [path, text] of Object.entries(result.tableFiles)) await writeFile(join(outDir, path), text);
+	for (const [path, text] of Object.entries(result.builderNamespaceFiles)) await writeFile(join(outDir, path), text);
 	await writeFile(join(outDir, 'wrap.ts'), result.wrap);
 	await writeFile(join(outDir, 'utils.ts'), result.utils);
 	if (result.reparseHosts !== undefined) await writeFile(join(outDir, 'reparse-hosts.ts'), result.reparseHosts);

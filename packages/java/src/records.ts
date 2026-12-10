@@ -22,8 +22,6 @@ export const records = {
 		suffix: { word: 4 },
 		verbatim: { word: 5 }
 	},
-	DecimalFloatingPointLiteralNode: { words: 3, content: { word: 2 } },
-	HexFloatingPointLiteralNode: { words: 3, content: { word: 2 } },
 	CharacterLiteralNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	StringFragmentNode: { words: 2 },
 	MultilineStringFragmentNode: { words: 2 },

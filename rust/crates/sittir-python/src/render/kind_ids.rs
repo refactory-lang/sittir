@@ -213,8 +213,8 @@ pub const TUPLE_PATTERN: KindId = KindId(202);
 pub const LIST_PATTERN: KindId = KindId(203);
 pub const DEFAULT_PARAMETER: KindId = KindId(204);
 pub const TYPED_DEFAULT_PARAMETER: KindId = KindId(205);
-pub const LIST_SPLAT_PATTERN: KindId = KindId(206);
-pub const DICTIONARY_SPLAT_PATTERN: KindId = KindId(207);
+pub const REST_PATTERN: KindId = KindId(206);
+pub const MAP_REST_PATTERN: KindId = KindId(207);
 pub const AS_PATTERN: KindId = KindId(208);
 pub const _EXPRESSION_WITHIN_FOR_IN_CLAUSE: KindId = KindId(209);
 pub const EXPRESSION: KindId = KindId(210);
@@ -226,11 +226,11 @@ pub const UNARY_OPERATOR: KindId = KindId(215);
 pub const _NOT_IN: KindId = KindId(216);
 pub const _IS_NOT: KindId = KindId(217);
 pub const COMPARISON_OPERATOR: KindId = KindId(218);
-pub const LAMBDA: KindId = KindId(219);
+pub const LAMBDA_EXPRESSION: KindId = KindId(219);
 pub const LAMBDA_WITHIN_FOR_IN_CLAUSE: KindId = KindId(220);
 pub const ASSIGNMENT: KindId = KindId(221);
 pub const AUGMENTED_ASSIGNMENT: KindId = KindId(222);
-pub const PATTERN_LIST: KindId = KindId(223);
+pub const BARE_TUPLE_PATTERN: KindId = KindId(223);
 pub const _RIGHT_HAND_SIDE: KindId = KindId(224);
 pub const YIELD: KindId = KindId(225);
 pub const ATTRIBUTE: KindId = KindId(226);
@@ -376,7 +376,7 @@ const _: () = assert!(ERROR.get() == KindId::ERROR.get());
 
 /// The surface kinds: list kinds, whose items the surface exposes in their place, the wrappers a list seats around each element, which expose the element in their place, unit kinds, which it exposes as a kind id, the extras that are layout members, which it assigns as layout, the depth members a layout run's excess indentation reads as, the kinds a row holds that have an inner side, their own template's or that of the kind they show as, and whether the grammar has trivia that isn't whitespace.
 pub const SURFACE_KINDS: ::sittir_core::trivia_table::SurfaceKinds = ::sittir_core::trivia_table::SurfaceKinds {
-    lists: &[KindId(141), KindId(186), KindId(198), KindId(199), KindId(223), KindId(248), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(273), KindId(279), KindId(280), KindId(281), KindId(282), KindId(286), KindId(287), KindId(306), KindId(307), KindId(360)],
+    lists: &[KindId(141), KindId(186), KindId(198), KindId(199), KindId(223), KindId(223), KindId(248), KindId(265), KindId(266), KindId(267), KindId(268), KindId(269), KindId(270), KindId(271), KindId(272), KindId(273), KindId(279), KindId(280), KindId(281), KindId(282), KindId(286), KindId(287), KindId(306), KindId(307), KindId(360)],
     wrappers: &[],
     units: &[KindId(2), KindId(3), KindId(4), KindId(5), KindId(6), KindId(7), KindId(8), KindId(9), KindId(10), KindId(11), KindId(12), KindId(13), KindId(14), KindId(15), KindId(16), KindId(17), KindId(18), KindId(19), KindId(20), KindId(21), KindId(22), KindId(23), KindId(24), KindId(25), KindId(26), KindId(27), KindId(28), KindId(30), KindId(31), KindId(32), KindId(33), KindId(34), KindId(35), KindId(36), KindId(37), KindId(38), KindId(39), KindId(40), KindId(41), KindId(42), KindId(43), KindId(44), KindId(45), KindId(46), KindId(47), KindId(48), KindId(49), KindId(50), KindId(51), KindId(52), KindId(53), KindId(54), KindId(55), KindId(56), KindId(57), KindId(58), KindId(59), KindId(60), KindId(61), KindId(62), KindId(63), KindId(64), KindId(67), KindId(68), KindId(69), KindId(70), KindId(71), KindId(73), KindId(75), KindId(76), KindId(77), KindId(78), KindId(79), KindId(80), KindId(81), KindId(82), KindId(83), KindId(84), KindId(85), KindId(86), KindId(87), KindId(88), KindId(89), KindId(112), KindId(113), KindId(114), KindId(115), KindId(116), KindId(117), KindId(118), KindId(119), KindId(120), KindId(121), KindId(122), KindId(123), KindId(128), KindId(129), KindId(130), KindId(131), KindId(132), KindId(143), KindId(153), KindId(154), KindId(155), KindId(216), KindId(217), KindId(258), KindId(263), KindId(264), KindId(290)],
     layout: &[KindId(111), KindId(112)],
@@ -393,7 +393,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(133)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 357..=360) => display,
+        (_, 206 | 207 | 219 | 223 | 357..=360) => display,
         (22 | 38 | 39 | 67 | 120, 1) => display,
         (29, 8) => display,
         _ => grammar,
@@ -590,9 +590,9 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         182 => "argument_list", // "argument_list"
         183 => "decorated_definition", // "decorated_definition"
         184 => "decorator", // "decorator"
-        185 => "block_statement", // "block"
+        185 => "block", // "block"
         186 => "expression_list", // "expression_list"
-        187 => "qualified_identifier", // "dotted_name"
+        187 => "dotted_name", // "dotted_name"
         188 => "case_pattern", // "case_pattern"
         189 => "_simple_pattern", // "_simple_pattern"
         361 => "simple_pattern", // "_simple_pattern"
@@ -612,8 +612,8 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         203 => "list_pattern", // "list_pattern"
         204 => "default_parameter", // "default_parameter"
         205 => "typed_default_parameter", // "typed_default_parameter"
-        206 => "rest_pattern", // "list_splat_pattern"
-        207 => "map_rest_pattern", // "dictionary_splat_pattern"
+        206 => "rest_pattern", // "rest_pattern"
+        207 => "map_rest_pattern", // "map_rest_pattern"
         208 => "as_pattern", // "as_pattern"
         209 => "_expression_within_for_in_clause", // "_expression_within_for_in_clause"
         210 => "expression", // "expression"
@@ -625,11 +625,11 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         216 => "not in", // "_not_in"
         217 => "is not", // "_is_not"
         218 => "comparison_operator", // "comparison_operator"
-        219 => "lambda_expression", // "lambda"
+        219 => "lambda_expression", // "lambda_expression"
         220 => "lambda_expression", // "lambda_within_for_in_clause"
         221 => "assignment", // "assignment"
         222 => "augmented_assignment", // "augmented_assignment"
-        223 => "bare_tuple_pattern", // "pattern_list"
+        223 => "bare_tuple_pattern", // "bare_tuple_pattern"
         224 => "_right_hand_side", // "_right_hand_side"
         225 => "yield", // "yield"
         226 => "attribute", // "attribute"
@@ -642,7 +642,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         233 => "generic_type", // "generic_type"
         234 => "union_type", // "union_type"
         235 => "constrained_type", // "constrained_type"
-        236 => "qualified_identifier", // "member_type"
+        236 => "member_type", // "member_type"
         237 => "keyword_argument", // "keyword_argument"
         238 => "list", // "list"
         239 => "set", // "set"
@@ -715,7 +715,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         306 => "expression_statement_tuple", // "expression_statement_tuple"
         307 => "with_clause_bare", // "with_clause_bare"
         308 => "with_clause_paren", // "with_clause_paren"
-        309 => "block_statement", // "suite_inline"
+        309 => "suite_inline", // "suite_inline"
         310 => "suite_block", // "suite_block"
         311 => "suite_empty", // "suite_empty"
         312 => "comparison_operator_comparator", // "_comparison_operator_comparator"

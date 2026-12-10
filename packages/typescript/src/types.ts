@@ -49,7 +49,7 @@ import type {
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
-import type * as T from './types.js';
+import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
 
@@ -487,7 +487,7 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[240, 'object_assignment_pattern'],
 	[241, 'array'],
 	[242, 'array_pattern'],
-	[243, 'nested_identifier'],
+	[243, 'qualified_identifier'],
 	[244, 'class'],
 	[245, 'class_declaration'],
 	[246, 'class_heritage'],
@@ -1752,8 +1752,8 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.Array;
 		case 'array_pattern':
 			return TSKindId.ArrayPattern;
-		case 'nested_identifier':
-			return TSKindId.NestedIdentifier;
+		case 'qualified_identifier':
+			return TSKindId.QualifiedIdentifier;
 		case 'class':
 			return TSKindId.Class;
 		case 'class_declaration':
@@ -2546,8 +2546,6 @@ export function kindIdFromName(kindName: string): TSKindId | 452 {
 			return TSKindId.AutomaticSemicolon;
 		case 'function_signature_automatic_semicolon':
 			return TSKindId.FunctionSignatureAutomaticSemicolon;
-		case 'qualified_identifier':
-			return TSKindId.NestedIdentifier;
 		case 'lhs_expression':
 			return TSKindId.LhsExpression;
 		default:
@@ -2803,7 +2801,7 @@ export enum PrimaryTypeKind {
 	ParenthesizedType = 'parenthesized_type',
 	PredefinedType = 'predefined_type',
 	Identifier = 'identifier',
-	NestedTypeIdentifier = 'nested_type_identifier',
+	QualifiedIdentifier = 'qualified_identifier',
 	GenericType = 'generic_type',
 	ObjectType = 'object_type',
 	ArrayType = 'array_type',
@@ -4219,22 +4217,6 @@ export interface ArrayPattern {
 		readonly elements: SlotHint<((T.Pattern | T.AssignmentPattern) | null)[], false, true>;
 	};
 	readonly elements: () => readonly (Pattern | AssignmentPattern | null)[];
-}
-
-export interface NestedIdentifier {
-	readonly $type: TSKindId.NestedIdentifier;
-	readonly _qualifier: Identifier | NestedIdentifier;
-	readonly _name: Identifier;
-	readonly __slotNames__?: {
-		readonly _qualifier: 'qualifier';
-		readonly _name: 'name';
-	};
-	readonly __slotHints__?: {
-		readonly qualifier: SlotHint<T.Identifier | T.NestedIdentifier>;
-		readonly name: SlotHint<T.Identifier>;
-	};
-	readonly qualifier: () => Identifier | NestedIdentifier;
-	readonly name: () => Identifier;
 }
 
 export interface Class {
@@ -5959,7 +5941,7 @@ export interface AbstractClassDeclaration {
 
 export interface Module {
 	readonly $type: TSKindId.Module;
-	readonly _name: String | Identifier | NestedIdentifier;
+	readonly _name: String | Identifier | QualifiedIdentifier;
 	readonly _body?: StatementBlock;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -5969,16 +5951,16 @@ export interface Module {
 		readonly body?: readonly Statement[];
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.String | T.Identifier | T.NestedIdentifier>;
+		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
 	};
-	readonly name: () => String | Identifier | NestedIdentifier;
+	readonly name: () => String | Identifier | QualifiedIdentifier;
 	readonly body: () => StatementBlock | undefined;
 }
 
 export interface InternalModule {
 	readonly $type: TSKindId.InternalModule;
-	readonly _name: String | Identifier | NestedIdentifier;
+	readonly _name: String | Identifier | QualifiedIdentifier;
 	readonly _body?: StatementBlock;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -5988,17 +5970,17 @@ export interface InternalModule {
 		readonly body?: readonly Statement[];
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.String | T.Identifier | T.NestedIdentifier>;
+		readonly name: SlotHint<T.String | T.Identifier | T.QualifiedIdentifier>;
 		readonly body: SlotHint<T.StatementBlock, true>;
 	};
-	readonly name: () => String | Identifier | NestedIdentifier;
+	readonly name: () => String | Identifier | QualifiedIdentifier;
 	readonly body: () => StatementBlock | undefined;
 }
 
 export interface ImportAlias {
 	readonly $type: TSKindId.ImportAlias;
 	readonly _name: Identifier;
-	readonly _value: Identifier | NestedIdentifier;
+	readonly _value: Identifier | QualifiedIdentifier;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -6010,28 +5992,12 @@ export interface ImportAlias {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly value: SlotHint<T.Identifier | T.NestedIdentifier>;
+		readonly value: SlotHint<T.Identifier | T.QualifiedIdentifier>;
 		readonly terminator: SlotHint<NonNullable<T.ImportAlias.Options>['terminator']>;
 	};
 	readonly name: () => Identifier;
-	readonly value: () => Identifier | NestedIdentifier;
+	readonly value: () => Identifier | QualifiedIdentifier;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
-}
-
-export interface NestedTypeIdentifier {
-	readonly $type: TSKindId.NestedTypeIdentifier;
-	readonly _qualifier: Identifier | NestedIdentifier;
-	readonly _name: Identifier;
-	readonly __slotNames__?: {
-		readonly _qualifier: 'qualifier';
-		readonly _name: 'name';
-	};
-	readonly __slotHints__?: {
-		readonly qualifier: SlotHint<T.Identifier | T.NestedIdentifier>;
-		readonly name: SlotHint<T.Identifier>;
-	};
-	readonly qualifier: () => Identifier | NestedIdentifier;
-	readonly name: () => Identifier;
 }
 
 export interface InterfaceDeclaration {
@@ -6048,7 +6014,7 @@ export interface InterfaceDeclaration {
 	};
 	readonly __inputHints__?: {
 		readonly type_parameters?: readonly TypeParameter[] | undefined;
-		readonly extends_type_clause?: readonly (Identifier | NestedTypeIdentifier | GenericType)[] | undefined;
+		readonly extends_type_clause?: readonly (Identifier | QualifiedIdentifier | GenericType)[] | undefined;
 	};
 	readonly __wrapperHints__?: {
 		readonly type_parameters: TypeParameters;
@@ -6056,7 +6022,7 @@ export interface InterfaceDeclaration {
 	};
 	readonly __looseHints__?: {
 		readonly type_parameters?: NonEmptyArray<TypeParameter> | TypeParametersElements;
-		readonly extends_type_clause?: NonEmptyArray<Identifier | NestedTypeIdentifier | GenericType>;
+		readonly extends_type_clause?: NonEmptyArray<Identifier | QualifiedIdentifier | GenericType>;
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
@@ -6072,20 +6038,20 @@ export interface InterfaceDeclaration {
 	};
 	readonly name: () => Identifier;
 	readonly typeParameters: () => readonly TypeParameter[] | undefined;
-	readonly extendsTypeClause: () => readonly (Identifier | NestedTypeIdentifier | GenericType)[] | undefined;
+	readonly extendsTypeClause: () => readonly (Identifier | QualifiedIdentifier | GenericType)[] | undefined;
 	readonly body: () => InterfaceBody;
 }
 
 export interface ExtendsTypeClause {
 	readonly $type: TSKindId.ExtendsTypeClause;
-	readonly _type: NonEmptyArray<Identifier | NestedTypeIdentifier | GenericType>;
+	readonly _type: NonEmptyArray<Identifier | QualifiedIdentifier | GenericType>;
 	readonly __slotNames__?: {
 		readonly _type: 'types';
 	};
 	readonly __slotHints__?: {
-		readonly types: SlotHint<NonEmptyArray<T.Identifier | T.NestedTypeIdentifier | T.GenericType>, false, true>;
+		readonly types: SlotHint<NonEmptyArray<T.Identifier | T.QualifiedIdentifier | T.GenericType>, false, true>;
 	};
-	readonly types: () => NonEmptyArray<Identifier | NestedTypeIdentifier | GenericType>;
+	readonly types: () => NonEmptyArray<Identifier | QualifiedIdentifier | GenericType>;
 }
 
 export interface EnumDeclaration {
@@ -7148,7 +7114,7 @@ export interface ConditionalType {
 
 export interface GenericType {
 	readonly $type: TSKindId.GenericType;
-	readonly _name: Identifier | NestedTypeIdentifier;
+	readonly _name: Identifier | QualifiedIdentifier;
 	readonly _type_arguments: TypeArguments;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -7164,13 +7130,13 @@ export interface GenericType {
 		readonly type_arguments: NonEmptyArray<Type> | Types;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.NestedTypeIdentifier>;
+		readonly name: SlotHint<T.Identifier | T.QualifiedIdentifier>;
 		readonly typeArguments: SlotHint<NonNullable<T.GenericType.Config>['typeArguments']>;
 		readonly $listSlots: {
 			readonly typeArguments: ListSlotHint<T.Type, { delimiter?: Delimiter.None | Delimiter.Trailing }>;
 		};
 	};
-	readonly name: () => Identifier | NestedTypeIdentifier;
+	readonly name: () => Identifier | QualifiedIdentifier;
 	readonly typeArguments: () => NonEmptyArray<Type>;
 }
 
@@ -11398,6 +11364,22 @@ export interface FormalParametersElementsReceiverGroup {
 	readonly elements: () => readonly (RequiredParameter | OptionalParameter)[] | undefined;
 }
 
+export interface QualifiedIdentifier {
+	readonly $type: TSKindId.QualifiedIdentifier;
+	readonly _qualifier: Identifier | QualifiedIdentifier;
+	readonly _name: Identifier;
+	readonly __slotNames__?: {
+		readonly _qualifier: 'qualifier';
+		readonly _name: 'name';
+	};
+	readonly __slotHints__?: {
+		readonly qualifier: SlotHint<T.Identifier | T.QualifiedIdentifier>;
+		readonly name: SlotHint<T.Identifier>;
+	};
+	readonly qualifier: () => Identifier | QualifiedIdentifier;
+	readonly name: () => Identifier;
+}
+
 export interface InterfaceBody {
 	readonly $type: TSKindId.InterfaceBody;
 	readonly _opening: TSKindId.Lbrace | TSKindId.LbracePipe;
@@ -11655,7 +11637,7 @@ export type PrimaryType =
 	| ParenthesizedType
 	| PredefinedType
 	| Identifier
-	| NestedTypeIdentifier
+	| QualifiedIdentifier
 	| GenericType
 	| ObjectType
 	| ArrayType
@@ -11919,7 +11901,6 @@ export interface OptionsHintMap {
 	objectAssignmentPattern: ObjectAssignmentPattern.Hints;
 	array: Array.Hints;
 	arrayPattern: ArrayPattern.Hints;
-	qualifiedIdentifier: NestedIdentifier.Hints | NestedTypeIdentifier.Hints;
 	class: Class.Hints;
 	classDeclaration: ClassDeclaration.Hints;
 	functionExpression: FunctionExpression.Hints;
@@ -12090,6 +12071,7 @@ export interface OptionsHintMap {
 	receiverParameterDeclaration: ReceiverParameterDeclaration.Hints;
 	formalParametersElementsReceiver: FormalParametersElementsReceiver.Hints;
 	formalParametersElementsReceiverGroup: FormalParametersElementsReceiverGroup.Hints;
+	qualifiedIdentifier: QualifiedIdentifier.Hints;
 	regexPattern: RegexPattern.Hints;
 	predefinedType: PredefinedType.Hints;
 	metaPropertyNewTarget: MetaPropertyNewTarget.Hints;
@@ -12813,26 +12795,6 @@ export namespace ArrayPattern {
 			};
 			readonly lbrack?: { readonly after?: LayoutKindId };
 			readonly rbrack?: { readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace NestedIdentifier {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
-		};
-	}
-}
-
-export namespace NestedTypeIdentifier {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
-			readonly before?: LayoutKindId;
-			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
 		};
 	}
 }
@@ -15013,6 +14975,16 @@ export namespace FormalParametersElementsReceiverGroup {
 	}
 }
 
+export namespace QualifiedIdentifier {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly dot?: { readonly after?: LayoutKindId; readonly before?: LayoutKindId };
+		};
+	}
+}
+
 export namespace RegexPattern {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -15653,20 +15625,6 @@ export interface ArrayPatternNs extends NodeNs<
 > {
 	readonly BuildArgs: ArrayPattern.BuildArgs;
 	readonly LooseArgs: ArrayPattern.LooseArgs;
-}
-export interface NestedIdentifierNs extends NodeNs<
-	NestedIdentifier,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	NestedIdentifier.Bound,
-	never,
-	TSKindId.NestedIdentifier,
-	NestedIdentifier.Parsed,
-	never
-> {
-	readonly BuildArgs: NestedIdentifier.BuildArgs;
-	readonly LooseArgs: NestedIdentifier.LooseArgs;
 }
 export interface ClassNs extends NodeNs<
 	Class,
@@ -16381,20 +16339,6 @@ export interface ImportAliasNs extends NodeNs<
 > {
 	readonly BuildArgs: ImportAlias.BuildArgs;
 	readonly LooseArgs: ImportAlias.LooseArgs;
-}
-export interface NestedTypeIdentifierNs extends NodeNs<
-	NestedTypeIdentifier,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	NestedTypeIdentifier.Bound,
-	never,
-	TSKindId.NestedTypeIdentifier,
-	NestedTypeIdentifier.Parsed,
-	never
-> {
-	readonly BuildArgs: NestedTypeIdentifier.BuildArgs;
-	readonly LooseArgs: NestedTypeIdentifier.LooseArgs;
 }
 export interface InterfaceDeclarationNs extends NodeNs<
 	InterfaceDeclaration,
@@ -18359,6 +18303,20 @@ export interface FormalParametersElementsReceiverGroupNs extends NodeNs<
 	readonly BuildArgs: FormalParametersElementsReceiverGroup.BuildArgs;
 	readonly LooseArgs: FormalParametersElementsReceiverGroup.LooseArgs;
 }
+export interface QualifiedIdentifierNs extends NodeNs<
+	QualifiedIdentifier,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	QualifiedIdentifier.Bound,
+	never,
+	TSKindId.QualifiedIdentifier,
+	QualifiedIdentifier.Parsed,
+	never
+> {
+	readonly BuildArgs: QualifiedIdentifier.BuildArgs;
+	readonly LooseArgs: QualifiedIdentifier.LooseArgs;
+}
 export interface InterfaceBodyNs extends NodeNs<
 	InterfaceBody,
 	LeafScalarMap,
@@ -18500,7 +18458,6 @@ export interface NamespaceMap {
 	[TSKindId.ObjectAssignmentPattern]: ObjectAssignmentPatternNs;
 	[TSKindId.Array]: ArrayNs;
 	[TSKindId.ArrayPattern]: ArrayPatternNs;
-	[TSKindId.NestedIdentifier]: NestedIdentifierNs;
 	[TSKindId.Class]: ClassNs;
 	[TSKindId.ClassDeclaration]: ClassDeclarationNs;
 	[TSKindId.ClassHeritage]: ClassHeritageNs;
@@ -18552,7 +18509,6 @@ export interface NamespaceMap {
 	[TSKindId.Module]: ModuleNs;
 	[TSKindId.InternalModule]: InternalModuleNs;
 	[TSKindId.ImportAlias]: ImportAliasNs;
-	[TSKindId.NestedTypeIdentifier]: NestedTypeIdentifierNs;
 	[TSKindId.InterfaceDeclaration]: InterfaceDeclarationNs;
 	[TSKindId.ExtendsTypeClause]: ExtendsTypeClauseNs;
 	[TSKindId.EnumDeclaration]: EnumDeclarationNs;
@@ -18693,6 +18649,7 @@ export interface NamespaceMap {
 	[TSKindId.ReceiverParameterDeclaration]: ReceiverParameterDeclarationNs;
 	[TSKindId.FormalParametersElementsReceiver]: FormalParametersElementsReceiverNs;
 	[TSKindId.FormalParametersElementsReceiverGroup]: FormalParametersElementsReceiverGroupNs;
+	[TSKindId.QualifiedIdentifier]: QualifiedIdentifierNs;
 	[TSKindId.InterfaceBody]: InterfaceBodyNs;
 	[TSKindId.Import]: ImportNs;
 	[TSKindId.EmptyStatement]: EmptyStatementNs;
@@ -18779,7 +18736,6 @@ export interface BoundByKindId {
 	[TSKindId.ObjectAssignmentPattern]: ObjectAssignmentPattern.Bound;
 	[TSKindId.Array]: Array.Bound;
 	[TSKindId.ArrayPattern]: ArrayPattern.Bound;
-	[TSKindId.NestedIdentifier]: NestedIdentifier.Bound;
 	[TSKindId.Class]: Class.Bound;
 	[TSKindId.ClassDeclaration]: ClassDeclaration.Bound;
 	[TSKindId.ClassHeritage]: ClassHeritage.Bound;
@@ -18831,7 +18787,6 @@ export interface BoundByKindId {
 	[TSKindId.Module]: Module.Bound;
 	[TSKindId.InternalModule]: InternalModule.Bound;
 	[TSKindId.ImportAlias]: ImportAlias.Bound;
-	[TSKindId.NestedTypeIdentifier]: NestedTypeIdentifier.Bound;
 	[TSKindId.InterfaceDeclaration]: InterfaceDeclaration.Bound;
 	[TSKindId.ExtendsTypeClause]: ExtendsTypeClause.Bound;
 	[TSKindId.EnumDeclaration]: EnumDeclaration.Bound;
@@ -18972,6 +18927,7 @@ export interface BoundByKindId {
 	[TSKindId.ReceiverParameterDeclaration]: ReceiverParameterDeclaration.Bound;
 	[TSKindId.FormalParametersElementsReceiver]: FormalParametersElementsReceiver.Bound;
 	[TSKindId.FormalParametersElementsReceiverGroup]: FormalParametersElementsReceiverGroup.Bound;
+	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Bound;
 	[TSKindId.InterfaceBody]: InterfaceBody.Bound;
 	[TSKindId.UnescapedDoubleStringFragment]: UnescapedDoubleStringFragment.Bound;
 	[TSKindId.UnescapedSingleStringFragment]: UnescapedSingleStringFragment.Bound;
@@ -19029,7 +18985,6 @@ export interface ParsedByKindId {
 	[TSKindId.ObjectAssignmentPattern]: ObjectAssignmentPattern.Parsed;
 	[TSKindId.Array]: Array.Parsed;
 	[TSKindId.ArrayPattern]: ArrayPattern.Parsed;
-	[TSKindId.NestedIdentifier]: NestedIdentifier.Parsed;
 	[TSKindId.Class]: Class.Parsed;
 	[TSKindId.ClassDeclaration]: ClassDeclaration.Parsed;
 	[TSKindId.ClassHeritage]: ClassHeritage.Parsed;
@@ -19081,7 +19036,6 @@ export interface ParsedByKindId {
 	[TSKindId.Module]: Module.Parsed;
 	[TSKindId.InternalModule]: InternalModule.Parsed;
 	[TSKindId.ImportAlias]: ImportAlias.Parsed;
-	[TSKindId.NestedTypeIdentifier]: NestedTypeIdentifier.Parsed;
 	[TSKindId.InterfaceDeclaration]: InterfaceDeclaration.Parsed;
 	[TSKindId.ExtendsTypeClause]: ExtendsTypeClause.Parsed;
 	[TSKindId.EnumDeclaration]: EnumDeclaration.Parsed;
@@ -19222,6 +19176,7 @@ export interface ParsedByKindId {
 	[TSKindId.ReceiverParameterDeclaration]: ReceiverParameterDeclaration.Parsed;
 	[TSKindId.FormalParametersElementsReceiver]: FormalParametersElementsReceiver.Parsed;
 	[TSKindId.FormalParametersElementsReceiverGroup]: FormalParametersElementsReceiverGroup.Parsed;
+	[TSKindId.QualifiedIdentifier]: QualifiedIdentifier.Parsed;
 	[TSKindId.InterfaceBody]: InterfaceBody.Parsed;
 	[TSKindId.UnescapedDoubleStringFragment]: UnescapedDoubleStringFragment.Parsed;
 	[TSKindId.UnescapedSingleStringFragment]: UnescapedSingleStringFragment.Parsed;
@@ -19455,7 +19410,6 @@ export interface TypeKeyOf {
 	[TSKindId.ObjectAssignmentPattern]: 'objectAssignmentPattern';
 	[TSKindId.Array]: 'array';
 	[TSKindId.ArrayPattern]: 'arrayPattern';
-	[TSKindId.NestedIdentifier]: 'nestedIdentifier';
 	[TSKindId.Class]: 'class';
 	[TSKindId.ClassDeclaration]: 'classDeclaration';
 	[TSKindId.ClassHeritage]: 'classHeritage';
@@ -19507,7 +19461,6 @@ export interface TypeKeyOf {
 	[TSKindId.Module]: 'module';
 	[TSKindId.InternalModule]: 'internalModule';
 	[TSKindId.ImportAlias]: 'importAlias';
-	[TSKindId.NestedTypeIdentifier]: 'nestedTypeIdentifier';
 	[TSKindId.InterfaceDeclaration]: 'interfaceDeclaration';
 	[TSKindId.ExtendsTypeClause]: 'extendsTypeClause';
 	[TSKindId.EnumDeclaration]: 'enumDeclaration';
@@ -19648,6 +19601,7 @@ export interface TypeKeyOf {
 	[TSKindId.ReceiverParameterDeclaration]: 'receiverParameterDeclaration';
 	[TSKindId.FormalParametersElementsReceiver]: 'formalParametersElementsReceiver';
 	[TSKindId.FormalParametersElementsReceiverGroup]: 'formalParametersElementsReceiverGroup';
+	[TSKindId.QualifiedIdentifier]: 'qualifiedIdentifier';
 	[TSKindId.InterfaceBody]: 'interfaceBody';
 	[TSKindId.Import]: 'import';
 	[TSKindId.EmptyStatement]: 'emptyStatement';
@@ -20941,30 +20895,6 @@ export namespace ArrayPattern {
 				>
 		  ];
 	export type Kind = TSKindId.ArrayPattern;
-}
-export namespace NestedIdentifier {
-	export type Config = ConfigFor<TSKindId.NestedIdentifier>;
-	export interface Bound extends BoundOf<T.NestedIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.NestedIdentifier['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.NestedIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.NestedIdentifier['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.NestedIdentifier['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.NestedIdentifier>;
-	export type LooseConfig = LooseConfigFor<TSKindId.NestedIdentifier>;
-	export type BuildArgs = [config: ConfigOf<T.NestedIdentifier>];
-	export type LooseArgs = [config: T.NestedIdentifier.Loose];
-	export type Kind = TSKindId.NestedIdentifier;
 }
 export namespace Class {
 	export type Config = ConfigFor<TSKindId.Class>;
@@ -22399,31 +22329,6 @@ export namespace ImportAlias {
 	export type LooseArgs = [config: T.ImportAlias.Loose, options?: T.ImportAlias.Options];
 	export type Kind = TSKindId.ImportAlias;
 }
-export namespace NestedTypeIdentifier {
-	export type Config = ConfigFor<TSKindId.NestedTypeIdentifier>;
-	export interface Bound extends BoundOf<T.NestedTypeIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
-		readonly $type: T.NestedTypeIdentifier['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.NestedTypeIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: T.NestedTypeIdentifier['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<
-			this,
-			ParsedByKindId,
-			PortableQueryIds<PortableReads>,
-			KindMembers,
-			FixedTextKindId
-		>;
-		readonly $snapshot: () => Snapshot<T.NestedTypeIdentifier['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.NestedTypeIdentifier>;
-	export type LooseConfig = LooseConfigFor<TSKindId.NestedTypeIdentifier>;
-	export type BuildArgs = [config: ConfigOf<T.NestedTypeIdentifier>];
-	export type LooseArgs = [config: T.NestedTypeIdentifier.Loose];
-	export type Kind = TSKindId.NestedTypeIdentifier;
-}
 export namespace InterfaceDeclaration {
 	export type Config = ConfigFor<TSKindId.InterfaceDeclaration>;
 	export interface Bound extends BoundOf<T.InterfaceDeclaration, BoundByKindId>, NodeMethodsOf, HoldsSource {
@@ -22469,13 +22374,13 @@ export namespace ExtendsTypeClause {
 	}
 	export type Loose = LooseFor<TSKindId.ExtendsTypeClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ExtendsTypeClause>;
-	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Identifier | T.NestedTypeIdentifier | T.GenericType>>];
+	export type BuildArgs = [...children: NonEmptyArray<Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>];
 	export type LooseArgs =
 		| [
 				...children: NonEmptyArray<
 					| T.ExtendsTypeClause.Loose
 					| LooseValue<
-							T.Identifier | T.NestedTypeIdentifier | T.GenericType,
+							T.Identifier | T.QualifiedIdentifier | T.GenericType,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -22486,7 +22391,7 @@ export namespace ExtendsTypeClause {
 				children: Readonly<
 					NonEmptyArray<
 						LooseValue<
-							T.Identifier | T.NestedTypeIdentifier | T.GenericType,
+							T.Identifier | T.QualifiedIdentifier | T.GenericType,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap
@@ -26641,6 +26546,31 @@ export namespace FormalParametersElementsReceiverGroup {
 		| [value?: T.FormalParametersElementsReceiverGroup.Loose]
 		| T.FormalParametersElements.LooseArgs;
 	export type Kind = TSKindId.FormalParametersElementsReceiverGroup;
+}
+export namespace QualifiedIdentifier {
+	export type Config = ConfigFor<TSKindId.QualifiedIdentifier>;
+	export interface Bound extends BoundOf<T.QualifiedIdentifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.QualifiedIdentifier['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.QualifiedIdentifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.QualifiedIdentifier['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<
+			this,
+			ParsedByKindId,
+			PortableQueryIds<PortableReads>,
+			KindMembers,
+			FixedTextKindId
+		>;
+		readonly $snapshot: () => Snapshot<T.QualifiedIdentifier['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.QualifiedIdentifier>;
+	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedIdentifier>;
+	export type BuildArgs = [config: ConfigOf<T.QualifiedIdentifier>];
+	export type LooseArgs = [config: T.QualifiedIdentifier.Loose];
+	export type Kind = TSKindId.QualifiedIdentifier;
 }
 export namespace InterfaceBody {
 	export namespace Curly {

@@ -409,6 +409,7 @@ export const querySlots: QuerySlots = Object.freeze({
 	265: [['value', 0, undefined, '_value']],
 	266: [['value', 0, undefined, '_value']],
 	267: [['value', 0, undefined, '_value']],
+	268: [['type', 0, undefined, '_type']],
 	293: [['types', 0, undefined, '_type']]
 });
 
@@ -928,6 +929,9 @@ export const structure: StructureTable = Object.freeze({
 				'a built Type',
 				[1, 155, 157, 159, 160, 162, 163, 164, 167, 170, 172, 225, 265, 266, 267]
 			]
+		],
+		narrowings: [
+			['a pointer_type whose type is identifier / generic_type / qualified_type', [['type', [1, 157, 225], true]]]
 		],
 		config: ['type']
 	},
@@ -2026,6 +2030,14 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_type', 'type']],
 		single: [['_type', 'FieldDeclarationArm.type']],
 		nodeOnly: [['_type', 'FieldDeclarationArm.type', 'buildIdentifier(\u2026)', [1, 157, 159, 225]]],
+		folds: [
+			[
+				'_type',
+				'field_declaration_arm.type',
+				159,
+				['a pointer_type whose type is identifier / generic_type / qualified_type']
+			]
+		],
 		config: ['type']
 	},
 	260: {

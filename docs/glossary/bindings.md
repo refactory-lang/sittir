@@ -426,7 +426,7 @@ Generation refused over a grammar's committed grammar bindings: missing, or deri
 
 ### `packages/codegen/src/bindings/hash.ts::assertBindingsFresh`
 
-Codegen's check of a grammar's generated layer: it throws `StaleBindingsError` with the message `bindingsStaleness` gives, and passes when that gives none. `compileGrammar` runs it before it evaluates a package's top layer (`module.ts::assertPackageBindingsFresh`, with the hash `module.ts::loadBindingsHash` reads), so a stale layer is reported as stale and never evaluated. Compiling layer 1 alone (`unbound`) skips it, since that is the compile the inventory regenerates the layer from. The base grammar's own staleness is the generated-output freshness check's.
+Codegen's check of a grammar's generated layer: it throws `StaleBindingsError` with the message `bindingsStaleness` gives, and passes when that gives none. `generate.ts::compileForGeneration` runs it before it evaluates a package's top layer (`module.ts::assertPackageBindingsFresh`, with the hash `module.ts::loadBindingsHash` reads), so a stale layer is reported as stale and never evaluated. Compiling layer 1 alone (`unbound`) skips it, since that is the compile the inventory regenerates the layer from. The base grammar's own staleness is the generated-output freshness check's.
 
 ### `packages/codegen/src/bindings/hash.ts::bindingsStaleness`
 
@@ -434,7 +434,11 @@ Why a grammar's committed grammar bindings cannot be used, or nothing. The gramm
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsEdit`
 
-One grammar change at a patch position: a field of the member's name, or the bound name a symbol member is aliased to.
+One grammar change at a patch position: a field of the member's name. A reference shown under a bound name is a `merge`, not an edit.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsMerge`
+
+A fold the bindings derive: the display `name` and the kinds it covers, the path's first kind first. The printed layer writes it as one `merge` entry at that first kind, in place of an alias at every site a reference sits.
 
 ### `packages/codegen/src/bindings/grammar-bindings.ts::GrammarBindingsPatch`
 
@@ -580,9 +584,21 @@ The choices where a relaxed literal's display joins: for each rule, each choice 
 
 Whether a rule can produce a node shown as `display`: a symbol of that name, a named alias to it over content that admits the word, or a choice with an arm that does. It reads through precedence, through an optional in either form (`optionalContentOf`), since an optional produces what its content does, and through hidden rules, each entered once.
 
+### `packages/codegen/src/bindings/grammar-bindings.ts::differsInShape`
+
+Whether two kinds differ in the shape `mergeDifference` checks, over each kind's `mergeShapeOf` read from the model of the grammar compiled without its bindings: each slot's requiredness and multiplicity, then the template layout, slot names erased in both. A kind with no merge shape (the model holds no template layout for it, as for a supertype, a leaf or a kind with no record) differs from every kind, because the compile's fold check sees such a kind with the grammar's bindings applied, where it can be a compound whose template the unbound model never shows (java's `decimal_floating_point_literal` and `hex_floating_point_literal` are supertypes unbound and compounds with different arms bound). `sameShapeAs` asks it when it groups kinds by shape, so the kinds it proposes to merge are ones the compile-time merge check accepts.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::mergesOf`
+
+The merges the bindings propose, from the alias map (kind → shared display name): one `GrammarBindingsMerge` per display name, holding every kind that displays as it, in the alias map's order.
+
 ### `packages/codegen/src/bindings/grammar-bindings.ts::relaxedFamilyOf`
 
 The family of a literal split: the contextual keywords of the slot the claim names its kind by, read from the model (`ModelSlot::contextualKeywords`). A new contextual keyword has to stay a name wherever the whole family already is one, which is what `relaxSitesOf` looks for. A globally reserved word is not in the family: where one is admitted as a name (a property key), it never becomes a name elsewhere, so it says nothing about where the new keyword must stay one.
+
+### `packages/codegen/src/bindings/grammar-bindings.ts::mergeShapeOf`
+
+A kind's merge shape as the derivation compares it (`MergeShape`): its slots' requiredness and multiplicity with names erased, and its template layout with slot names erased (`withoutSlotNames`), both from the model record. Undefined when the record holds no template layout, so only compounds fold by shape. `differsInShape` compares two of them, and the residue for a path whose kinds stay apart says which reason holds.
 
 ### `packages/codegen/src/bindings/module.ts::bindingsModulePath`
 
@@ -1233,7 +1249,7 @@ The part of a node-model record the bindings read: each node's kind, model type,
 
 ### `packages/codegen/src/bindings/input.ts::slotModelOf`
 
-The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`accessor`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`.
+The slot model of a node-model record: per kind its slots, with each slot's kinds from its values (`slotKindsOf`), its property name as the record stamps it (`accessor`) and whether it stores a list (`isWrittenListStorage`, so a count is one value), a slot's terminals being the values it stores as terminal text, and an enum's members as `enumMembers`, with the record's omissions filled (`branch`, not required, single, `verbatim`, no members, no `variantOf`), and each kind's `shownAs` from `shownNames`, a fold display's `subtypes` its kinds other than its own forms (itself and its copies, which `routes.ts::formsOf` reaches through `splitFrom`), so a copy fold's source stays a concrete kind, and a compound's `templateLayout` as the record holds it.
 
 ### `packages/codegen/src/bindings/input.ts::renamedFromOf`
 
@@ -1671,7 +1687,7 @@ The entry stored at `file`, or nothing when there is none or its bytes are not a
 The store under `dir` for code whose digest is `reader`. A read's entry is `<dir>/<mode>/<sha256 of input>.json`. It answers when its `reader` is this digest and it holds a value; otherwise `run` answers and its value replaces the entry (`writeFileAtomic`), so each mode and input has one entry, the latest code's answer. A rejected `run` stores nothing, so a failure is never memoized. Two checkouts whose reader code differs replace each other's entry for the same input, each paying one child start.
 ### `packages/codegen/src/bindings/module.ts::assertPackageBindingsFresh`
 
-`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `compileGrammar` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `evaluatePackage` does not, so the tools that read a package while its grammar bindings are stale still evaluate it.
+`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `generate.ts::compileForGeneration` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `compileGrammar` and `evaluatePackage` do not, so the tools that read a package while its grammar bindings are stale still evaluate it.
 
 ### `packages/codegen/src/bindings/lead-facts.ts::headSite`
 

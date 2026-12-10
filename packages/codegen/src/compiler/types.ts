@@ -1,5 +1,5 @@
+import type { CycleRole } from '../dsl/rule-transforms.ts';
 import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
-import type { CopyFold } from './model/copy-folds.ts';
 import type { ChoicePartition } from './model/choice-partition.ts';
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
 import type { WhitespaceCollision } from '../dsl/whitespace.ts';
@@ -238,6 +238,7 @@ export interface LinkedGrammar {
 	readonly provenance?: KindProvenance;
 	readonly references: SymbolRef[];
 	readonly displayUnions?: DisplayUnions;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
@@ -250,6 +251,7 @@ export interface LinkedGrammar {
 	readonly terminalAliasWireIds?: ReadonlyMap<string, readonly number[]>;
 	readonly wordMatcher?: RegExp;
 	readonly splicedNames: ReadonlySet<string>;
+	readonly cycleSeats: ReadonlyMap<string, CycleRole>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 
@@ -270,6 +272,7 @@ export interface NormalizedGrammar {
 	readonly nodelessExtrasRun?: RegExp;
 	readonly lineEndings?: LineEndings;
 	readonly displayUnions?: DisplayUnions;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly parentAliasedKinds?: ReadonlySet<string>;
@@ -279,6 +282,7 @@ export interface NormalizedGrammar {
 	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
+	readonly cycleSeats?: ReadonlyMap<string, CycleRole>;
 }
 
 export interface SimplifiedGrammar {
@@ -286,6 +290,7 @@ export interface SimplifiedGrammar {
 	readonly root?: string;
 	readonly aliasStorages: ReadonlyMap<string, AliasStorage>;
 	readonly displayUnions?: DisplayUnions;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 	readonly topLevelAliasBodies?: Map<string, Rule<'link'>>;
 	readonly leafTextPatterns?: ReadonlyMap<string, string>;
 	readonly parentAliasedKinds?: ReadonlySet<string>;
@@ -311,6 +316,7 @@ export interface SimplifiedGrammar {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	readonly splicedNames: ReadonlySet<string>;
+	readonly cycleSeats: ReadonlyMap<string, CycleRole>;
 	readonly generatedIdTables: GeneratedIdTables;
 }
 
@@ -359,7 +365,6 @@ export interface NodeMap {
 	readonly refineForms?: ReadonlyMap<string, readonly LinkedRefineForm[]>;
 	readonly refineDefaults?: ReadonlyMap<string, string>;
 	scc?: SCCAnalysis;
-	copyFolds?: ReadonlyMap<string, CopyFold>;
 	readonly metadata: OpaqueFacts;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;

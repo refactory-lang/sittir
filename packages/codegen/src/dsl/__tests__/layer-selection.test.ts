@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { BINDINGS_FILE } from '../../bindings/facts.ts';
 import { REGENERATE_BINDINGS_COMMAND, StaleBindingsError } from '../../bindings/hash.ts';
 import { BINDINGS_MODULE, GRAMMAR_ENTRY, grammarPackage, layerPath, topLayerPath } from '../../grammars.ts';
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileForGeneration } from '../../generate.ts';
 import { evaluate } from '../evaluate.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { writeSittirGrammarPackage } from '../../__tests__/helpers/sittir-grammar.ts';
@@ -59,8 +59,8 @@ describe('the layer files', () => {
 	}, 60_000);
 });
 
-describe('compile', () => {
-	const compileFixture = (pkg: string) => compileGrammar({ package: { name: 'layered', dir: pkg, stable: false, displayName: undefined } });
+describe('the compile generation runs', () => {
+	const compileFixture = (pkg: string) => compileForGeneration({ package: { name: 'layered', dir: pkg, stable: false, displayName: undefined } });
 
 	function layeredPackage(module: string): string {
 		const pkg = fixturePackage();

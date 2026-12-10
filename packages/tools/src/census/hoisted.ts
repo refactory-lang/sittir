@@ -20,6 +20,7 @@ interface CensusNode {
 	readonly seated?: true;
 	readonly unbuildable?: true;
 	readonly builderPath?: readonly string[];
+	readonly foldedKinds?: readonly string[];
 	readonly slots?: readonly CensusSlot[];
 	readonly elementSeats?: readonly { readonly kind: string }[];
 }
@@ -47,7 +48,7 @@ export function hoistedCensus(model: CensusModel): HoistedCensus {
 		}
 		for (const seat of n.elementSeats ?? []) seatedSet.add(seat.kind);
 	}
-	for (const n of nodes) if (n.builderPath !== undefined) seatedSet.add(n.kind);
+	for (const n of nodes) if (n.builderPath !== undefined) for (const kind of [n.kind, ...(n.foldedKinds ?? [])]) seatedSet.add(kind);
 	return {
 		hoisted,
 		seated: hoisted.filter((k) => seatedSet.has(k)),

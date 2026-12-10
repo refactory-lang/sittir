@@ -199,6 +199,18 @@ fn grammar_nodes_agree<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(na
     nodes
 }
 
+/// A node under an `ERROR` root answers from its records the kind its read
+/// decides, as through its tree: a closure parameter, which the grammar
+/// shows as a kind it claims, and a keyword read as an identifier.
+#[test]
+fn a_node_under_an_error_root_answers_its_decided_kind_from_its_records() {
+    use sittir_core::nodes::Nodes as _;
+    for source in ["{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: |x| x, ..} => g\n}", "{\n  (a, ..) => a,\n  B(..) => c,\n  D{f: default, ..} => g\n}"] {
+        assert!(sittir_parity_tests::parsed_rust(source).nodes().kid(NodeIndex::ROOT).error(), "{source:?}: the root is an ERROR");
+        assert_eq!(nodes_agree::<_, sittir_rust::render::AnyNode>("rust", sittir_rust::RustGrammar, sittir_rust::render::options::defaults, source).map(|_| ()), Ok(()));
+    }
+}
+
 #[test]
 fn the_records_answer_every_node_as_the_tree_does() {
     let nodes = [

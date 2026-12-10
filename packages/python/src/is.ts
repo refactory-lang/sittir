@@ -22,14 +22,10 @@ export interface KindMembers {
 		| TSKindId.DecoratedDefinition
 		| TSKindId.MatchStatement;
 	[TSKindId.WithClause]: TSKindId.WithClauseBare | TSKindId.WithClauseParen;
-	[TSKindId.SplatPattern]:
-		| TSKindId.ListSplatPattern
-		| TSKindId.DictionarySplatPattern
-		| TSKindId.SplatPatternList
-		| TSKindId.SplatPatternDictionary;
+	[TSKindId.SplatPattern]: TSKindId.RestPattern | TSKindId.MapRestPattern;
 	[TSKindId.Parameter]:
-		| TSKindId.ListSplatPattern
-		| TSKindId.DictionarySplatPattern
+		| TSKindId.RestPattern
+		| TSKindId.MapRestPattern
 		| TSKindId.Identifier
 		| TSKindId.TypedParameter
 		| TSKindId.DefaultParameter
@@ -38,18 +34,18 @@ export interface KindMembers {
 		| TSKindId.KeywordSeparator
 		| TSKindId.PositionalSeparator;
 	[TSKindId.Pattern]:
-		| TSKindId.ListSplatPattern
+		| TSKindId.RestPattern
 		| TSKindId.Identifier
 		| TSKindId.Subscript
 		| TSKindId.Attribute
 		| TSKindId.TuplePattern
 		| TSKindId.ListPattern;
 	[TSKindId.Expression]:
-		| TSKindId.Lambda
+		| TSKindId.LambdaExpression
 		| TSKindId.ComparisonOperator
 		| TSKindId.NotOperator
 		| TSKindId.BooleanOperator
-		| TSKindId.ListSplatPattern
+		| TSKindId.RestPattern
 		| TSKindId.Await
 		| TSKindId.BinaryOperator
 		| TSKindId.Identifier
@@ -90,7 +86,7 @@ export interface KindMembers {
 		| TSKindId.NamedExpression
 		| TSKindId.AsPattern;
 	[TSKindId.PrimaryExpression]:
-		| TSKindId.ListSplatPattern
+		| TSKindId.RestPattern
 		| TSKindId.Await
 		| TSKindId.BinaryOperator
 		| TSKindId.Identifier
@@ -473,12 +469,6 @@ export interface IsGuards {
 	typedDefaultParameter<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypedDefaultParameter };
-	listSplatPattern<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ListSplatPattern };
-	dictionarySplatPattern<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DictionarySplatPattern };
 	asPattern<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.AsPattern };
@@ -497,18 +487,12 @@ export interface IsGuards {
 	comparisonOperator<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ComparisonOperator };
-	lambda<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Lambda };
 	lambdaWithinForInClause<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.LambdaWithinForInClause };
 	augmentedAssignment<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.AugmentedAssignment };
-	patternList<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PatternList };
 	readonly yield: {
 		<T extends { readonly $type: number } | number>(
 			v: T
@@ -838,9 +822,21 @@ export interface IsGuards {
 	names<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Names };
+	bareTuplePattern<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.BareTuplePattern };
+	restPattern<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RestPattern };
+	mapRestPattern<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.MapRestPattern };
 	asPatternTarget<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.AsPatternTarget };
+	lambdaExpression<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.LambdaExpression };
 	formatExpression<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.FormatExpression };
@@ -1002,7 +998,7 @@ export interface IsGuards {
 	readonly suite: {
 		<T extends { readonly $type: number } | number>(
 			v: T
-		): v is NarrowTo<T, TSKindId.Block | TSKindId.SuiteInline | TSKindId.SuiteBlock | TSKindId.SuiteEmpty>;
+		): v is NarrowTo<T, TSKindId.SuiteInline | TSKindId.SuiteBlock | TSKindId.SuiteEmpty>;
 		inline<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.SuiteInline };
@@ -1017,10 +1013,10 @@ export interface IsGuards {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.SplatPattern]>;
 		list<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.SplatPatternList };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RestPattern };
 		dictionary<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.SplatPatternDictionary };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.MapRestPattern };
 	};
 	readonly parameter: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.Parameter]>;
@@ -1038,7 +1034,7 @@ export interface IsGuards {
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypedDefaultParameter };
 		listSplat<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ListSplatPattern };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RestPattern };
 		tuple<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TuplePattern };
@@ -1048,7 +1044,7 @@ export interface IsGuards {
 		): v is NarrowTo<T, TSKindId.PositionalSeparator>;
 		dictionarySplat<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DictionarySplatPattern };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.MapRestPattern };
 	};
 	readonly pattern: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.Pattern]>;
@@ -1063,7 +1059,7 @@ export interface IsGuards {
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Attribute };
 		listSplat<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ListSplatPattern };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RestPattern };
 		tuple<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TuplePattern };
@@ -1084,7 +1080,7 @@ export interface IsGuards {
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.BooleanOperator };
 		lambda<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Lambda };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.LambdaExpression };
 		primary: IsGuards['primaryExpression'];
 		conditional<T extends { readonly $type: number } | number>(
 			v: T
@@ -1160,7 +1156,7 @@ export interface IsGuards {
 		ellipsis<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.Ellipsis>;
 		listSplat<T extends { readonly $type: number } | number>(
 			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ListSplatPattern };
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RestPattern };
 	};
 	readonly assignment: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.Assignment]>;
@@ -1336,8 +1332,8 @@ const _supertype_simpleStatement_ids = new Set<number>([
 ]);
 const _supertype_compoundStatement_ids = new Set<number>([156, 162, 163, 164, 167, 170, 179, 183, 159]);
 const _supertype_withClause_ids = new Set<number>([307, 308]);
-const _supertype_suite_ids = new Set<number>([185, 309, 310, 311]);
-const _supertype_splatPattern_ids = new Set<number>([206, 207, 301, 302]);
+const _supertype_suite_ids = new Set<number>([309, 310, 311]);
+const _supertype_splatPattern_ids = new Set<number>([206, 207]);
 const _supertype_parameter_ids = new Set<number>([206, 207, 1, 230, 204, 205, 202, 264, 263]);
 const _supertype_pattern_ids = new Set<number>([206, 1, 227, 226, 202, 203]);
 const _supertype_expression_ids = new Set<number>([
@@ -1475,24 +1471,22 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_SuiteInline_guard = _g(TSKindId.SuiteInline);
 	const _kind_SuiteBlock_guard = _g(TSKindId.SuiteBlock);
 	const _kind_SuiteEmpty_guard = _g(TSKindId.SuiteEmpty);
-	const _kind_SplatPatternList_guard = _g(TSKindId.SplatPatternList);
-	const _kind_SplatPatternDictionary_guard = _g(TSKindId.SplatPatternDictionary);
+	const _kind_RestPattern_guard = _g(TSKindId.RestPattern);
+	const _kind_MapRestPattern_guard = _g(TSKindId.MapRestPattern);
 	const _kind_Identifier_guard = _g(TSKindId.Identifier);
 	const _kind_TypedParameter_guard = _g(TSKindId.TypedParameter);
 	const _kind_DefaultParameter_guard = _g(TSKindId.DefaultParameter);
 	const _kind_TypedDefaultParameter_guard = _g(TSKindId.TypedDefaultParameter);
-	const _kind_ListSplatPattern_guard = _g(TSKindId.ListSplatPattern);
 	const _kind_TuplePattern_guard = _g(TSKindId.TuplePattern);
 	const _kind_KeywordSeparator_guard = _mg(TSKindId.KeywordSeparator);
 	const _kind_PositionalSeparator_guard = _mg(TSKindId.PositionalSeparator);
-	const _kind_DictionarySplatPattern_guard = _g(TSKindId.DictionarySplatPattern);
 	const _kind_Subscript_guard = _g(TSKindId.Subscript);
 	const _kind_Attribute_guard = _g(TSKindId.Attribute);
 	const _kind_ListPattern_guard = _g(TSKindId.ListPattern);
 	const _kind_ComparisonOperator_guard = _g(TSKindId.ComparisonOperator);
 	const _kind_NotOperator_guard = _g(TSKindId.NotOperator);
 	const _kind_BooleanOperator_guard = _g(TSKindId.BooleanOperator);
-	const _kind_Lambda_guard = _g(TSKindId.Lambda);
+	const _kind_LambdaExpression_guard = _g(TSKindId.LambdaExpression);
 	const _kind_ConditionalExpression_guard = _g(TSKindId.ConditionalExpression);
 	const _kind_NamedExpression_guard = _g(TSKindId.NamedExpression);
 	const _kind_AsPattern_guard = _g(TSKindId.AsPattern);
@@ -1588,7 +1582,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ParametersElements_guard = _g(TSKindId.ParametersElements);
 	const _kind_Patterns_guard = _g(TSKindId.Patterns);
 	const _kind_LambdaWithinForInClause_guard = _g(TSKindId.LambdaWithinForInClause);
-	const _kind_PatternList_guard = _g(TSKindId.PatternList);
 	const _kind_Slice_guard = _g(TSKindId.Slice);
 	const _kind_SplatType_guard = _g(TSKindId.SplatType);
 	const _kind_Type_guard = _g(TSKindId.Type);
@@ -1623,6 +1616,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_PrintArguments_guard = _g(TSKindId.PrintArguments);
 	const _kind_PrintChevronArguments_guard = _g(TSKindId.PrintChevronArguments);
 	const _kind_ComprehensionClauses_guard = _g(TSKindId.ComprehensionClauses);
+	const _kind_SplatPatternList_guard = _g(TSKindId.SplatPatternList);
+	const _kind_SplatPatternDictionary_guard = _g(TSKindId.SplatPatternDictionary);
 	const _kind_ComparisonOperatorComparator_guard = _g(TSKindId.ComparisonOperatorComparator);
 	const _kind_StringStart_guard = _g(TSKindId.StringStart);
 	const _kind_StringEnd_guard = _g(TSKindId.StringEnd);
@@ -1631,6 +1626,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_SuiteBlockClassDeclaration_guard = _g(TSKindId.SuiteBlockClassDeclaration);
 	const _kind_DecoratedDefinitionClassDeclaration_guard = _g(TSKindId.DecoratedDefinitionClassDeclaration);
 	const _kind_Names_guard = _g(TSKindId.Names);
+	const _kind_BareTuplePattern_guard = _g(TSKindId.BareTuplePattern);
 	const _kind_AsPatternTarget_guard = _g(TSKindId.AsPatternTarget);
 	const _kind_FormatExpression_guard = _g(TSKindId.FormatExpression);
 	const _kind_MethodDeclaration_guard = _g(TSKindId.MethodDeclaration);
@@ -1766,25 +1762,25 @@ export function guardsWith(test: KindTest): IsGuards {
 		empty: _kind_SuiteEmpty_guard
 	});
 	const _supertype_splatPattern_guard = _vg(_mg(195), {
-		list: _kind_SplatPatternList_guard,
-		dictionary: _kind_SplatPatternDictionary_guard
+		list: _kind_RestPattern_guard,
+		dictionary: _kind_MapRestPattern_guard
 	});
 	const _supertype_parameter_guard = _vg(_mg(200), {
 		identifier: _kind_Identifier_guard,
 		typed: _kind_TypedParameter_guard,
 		default: _kind_DefaultParameter_guard,
 		typedDefault: _kind_TypedDefaultParameter_guard,
-		listSplat: _kind_ListSplatPattern_guard,
+		listSplat: _kind_RestPattern_guard,
 		tuple: _kind_TuplePattern_guard,
 		keywordSeparator: _kind_KeywordSeparator_guard,
 		positionalSeparator: _kind_PositionalSeparator_guard,
-		dictionarySplat: _kind_DictionarySplatPattern_guard
+		dictionarySplat: _kind_MapRestPattern_guard
 	});
 	const _supertype_pattern_guard = _vg(_mg(201), {
 		identifier: _kind_Identifier_guard,
 		subscript: _kind_Subscript_guard,
 		attribute: _kind_Attribute_guard,
-		listSplat: _kind_ListSplatPattern_guard,
+		listSplat: _kind_RestPattern_guard,
 		tuple: _kind_TuplePattern_guard,
 		list: _kind_ListPattern_guard
 	});
@@ -1869,13 +1865,13 @@ export function guardsWith(test: KindTest): IsGuards {
 		parenthesized: _kind_ParenthesizedExpression_guard,
 		generator: _kind_GeneratorExpression_guard,
 		ellipsis: _kind_Ellipsis_guard,
-		listSplat: _kind_ListSplatPattern_guard
+		listSplat: _kind_RestPattern_guard
 	});
 	const _supertype_expression_guard = _vg(_mg(210), {
 		comparison: _kind_ComparisonOperator_guard,
 		not: _kind_NotOperator_guard,
 		boolean: _kind_BooleanOperator_guard,
-		lambda: _kind_Lambda_guard,
+		lambda: _kind_LambdaExpression_guard,
 		primary: _supertype_primaryExpression_guard,
 		conditional: _kind_ConditionalExpression_guard,
 		named: _kind_NamedExpression_guard,
@@ -1946,18 +1942,14 @@ export function guardsWith(test: KindTest): IsGuards {
 		listPattern: _kind_ListPattern_guard,
 		defaultParameter: _kind_DefaultParameter_guard,
 		typedDefaultParameter: _kind_TypedDefaultParameter_guard,
-		listSplatPattern: _kind_ListSplatPattern_guard,
-		dictionarySplatPattern: _kind_DictionarySplatPattern_guard,
 		asPattern: _kind_AsPattern_guard,
 		notOperator: _kind_NotOperator_guard,
 		booleanOperator: _kind_BooleanOperator_guard,
 		binaryOperator: _kind_BinaryOperator_guard,
 		unaryOperator: _kind_UnaryOperator_guard,
 		comparisonOperator: _kind_ComparisonOperator_guard,
-		lambda: _kind_Lambda_guard,
 		lambdaWithinForInClause: _kind_LambdaWithinForInClause_guard,
 		augmentedAssignment: _kind_AugmentedAssignment_guard,
-		patternList: _kind_PatternList_guard,
 		yield: _form_Yield_guard,
 		attribute: _kind_Attribute_guard,
 		subscript: _kind_Subscript_guard,
@@ -2061,7 +2053,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		suiteBlockClassDeclaration: _kind_SuiteBlockClassDeclaration_guard,
 		decoratedDefinitionClassDeclaration: _kind_DecoratedDefinitionClassDeclaration_guard,
 		names: _kind_Names_guard,
+		bareTuplePattern: _kind_BareTuplePattern_guard,
+		restPattern: _kind_RestPattern_guard,
+		mapRestPattern: _kind_MapRestPattern_guard,
 		asPatternTarget: _kind_AsPatternTarget_guard,
+		lambdaExpression: _kind_LambdaExpression_guard,
 		formatExpression: _kind_FormatExpression_guard,
 		methodDeclaration: _kind_MethodDeclaration_guard,
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),

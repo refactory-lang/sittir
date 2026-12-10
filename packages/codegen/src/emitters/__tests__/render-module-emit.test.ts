@@ -850,7 +850,7 @@ describe('node read facts', () => {
 		let structs = 0;
 		for (const n of model.nodeMap.nodes.values()) {
 			const holds = holdsText.get(rustNodeStructName(n));
-			if (holds === undefined) continue;
+			if (holds === undefined || n.foldedInto !== undefined) continue;
 			structs++;
 			const reads = /^kind = [\w:]+, text\b/.test(nodeArgs(n, ownId(n), ctx, storageNodeOf(n).slots));
 			expect(reads, n.kind).toBe(holds);

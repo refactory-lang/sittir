@@ -257,6 +257,18 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
 - Tree-sitter accepts every keyword in every order, in both places. Rustc accepts only `default const async unsafe extern` on a function, and only `unsafe extern` on an `fn` pointer type.
 - The paths are `declaration.function`, `declaration.function.signature`, `declaration.member.method` and `declaration.member.method.signature`, each with its five visibility refinements (24), and `type.function` (`unsafe` and `extern`).
 
+**The `default` keyword's field is `defaultness`** (the user, 2026-12-10, "defaultness, as rustc names it"). A `default` slot on the function would clash with the type and const parameters' `default` (`accessor-class-clash`), so the holders write `field('defaultness', 'default')` and build as `functionItem({ defaultness: true })`. The portable flag stays `default` through its claim.
+
+**Before the gate, measure removing the `_kw_` keyword rules** (the user, 2026-12-10, "Measure inside this PR"). Every `_kw_` rule is in its grammar's `inline` set (rust 12, typescript 18, python 4, java 18, go 1, csharp 12), so the parser has no symbol or kind id for any of them. They came in on 2026-04-21 so tree-sitter's field normalization would keep enrich's keyword fields intact; whether that is still needed is not checked. Today they hide a keyword's field from the bindings' `childFields`, which is how the `defaultness` rename came back as a wrap on `_kw_defaultness`. The measurement mints `field(kw, 'kw')` directly, regenerates all eight grammars, and compares `parser.c`, `grammar.json` and every generated output with Task 1c's own regeneration, kept as a temporary-index tree, with no stash and no ref. The diff comes to brainstorm before anything is kept, and Task 1c's commit waits on it.
+
+**Measured, 2026-12-10: the keyword rules stay.** A first run also removed the layer's field-over-text mint and wire's field-placeholder backing, so it was too coarse. The user had it rerun with only the keyword rules removed ("Rerun, keyword rules only (Recommended)"). Measured against the same base's snapshot:
+- `node-types.json` is identical for rust, typescript, python and go.
+- Java loses `elements` on `annotation_type_body`, `interface_body` and `modifiers`, and csharp loses it on `conversion_operator_declaration`. Each field's type includes keyword tokens (`abstract`, `default`, `final`, `;`, `checked`, `operator`). With the keywords as plain strings, tree-sitter's output drops the field, so the reason the rules came in still holds (not traced: the exact step).
+- Typescript refuses on `layer-not-enrich-fixpoint` (`export_statement_default_from`), and csharp on `content-collision` (`conversion_operator_declaration`).
+- Token ids renumber: rust 98, python 49, java 80.
+
+Task 1c keeps the rules.
+
 **Files:** `packages/rust/grammar.sittir.ts` (the three holders); `packages/rust/bindings.scm` (the 12 claims); `packages/tools/src/__tests__/reauthor-witness.test.ts`; the build tests beside rust's portable ones; rust's generated outputs.
 
 - [ ] **Before Step 1: a field over a seq of two or more named members, inside an optional group of two or more members, is dropped with no diagnostic.** It is a generator defect, so it comes first (brainstorm's call, 2026-12-09).
@@ -282,6 +294,7 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
     - the 12 claims at `bindings.scm` 11–15, 23–27 and 471–472;
     - 9 nodes in the expected trees of 3 upstream corpus files.
   - How each validator that compares a parse with an upstream corpus tree reads a kind the layer removed. If none can, stop for design.
+    - **Found (2026-12-10): no validator compares a parse with an upstream corpus tree.** `parseCorpus` (`corpus.ts`) reads an entry's expected tree only to skip it when the tree holds `ERROR` or `MISSING`, and `CorpusEntry` keeps the header and the input. So removing the kind breaks no comparison, and the task goes on (brainstorm's call, 2026-12-10).
   - The kinds whose ids shift when `function_modifiers` leaves rust's symbol table.
 - [ ] **Step 2: Red cases.**
   - Builds, through the interpreter in object and arena storage, each rendered and parsed back with the same kinds:

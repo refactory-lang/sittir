@@ -1,6 +1,6 @@
 /**
  * Type-level pin: a kind's `BuildArgs` row is the argument list of its
- * entry in the strict engine's builder table, at the top of the table and
+ * entry in the strict engine's builder namespace, at the top of the namespace and
  * at every sub-builder path. What is compared, and what counts as a
  * difference, is declared once in the shared support file.
  *

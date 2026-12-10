@@ -102,7 +102,7 @@ The model works out every fact computed from DSL-provided metadata and holds it 
 - `deriveSurface` works out, over the whole map, the `ir` surface (arm and form routes, sub-factories, the `ir` plan, flattened variant parents, alias wires), builder paths, exportedness, spliced envelopes and wrapper chains;
 - the same pass computes the record's facts an emitter computes today (the table below).
 
-**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads an option registration is stamped after `registerOptions`, at compile (§9): `configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite`, read `registeredOption`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
+**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads an option registration or a delimiter facet is stamped after both, at compile (§9): `configSlots`, and through it `soleSlot`, read `registeredOption`, `delimiterOf` and `delimiterRole`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
 - render rules from the node map's `normalizedRules`;
 - simplified rules from the compilation's `normalized.rules`, which assembly already passes as `simplifiedRules`.
 
@@ -133,8 +133,8 @@ The node's bag and the node map's bag go, and with them `surfaceOf`, `irSurfaceO
 
 Emitters read these facts from the model, and the factory map is built once, by the last pass (census §4, item 4).
 - A slot's `registered` and `optionDefault` are class facts already: `registeredOption` and `optionDefaultArm`, which `registerOptions` stamps at compile (§9).
-- `collectSitePreferences` reads the renderer's rules, so it runs after compile. It stamps a spacing site's resolved default and the compounds' `delimiterFacets`, and the record is written after it.
-- Which emitter modules each computation imports, and whether it reads a stamp `collectSitePreferences` writes, is measured first. A computation that reads such a stamp runs after it, not at the end of compile. A computation that can't move without pulling an emitter in is a stop for review.
+- `collectSitePreferences` reads the renderer's rules, so it runs after compile. It stamps nothing on the model: a list's delimiter and separator arms are registrations (§9), and the delimiter facets are stamped at compile.
+- The emitter functions each computation reaches move with it (census §9b): none is a member of a class, and none pulls in a further emitter value.
 
 **The record.** `node-model.json5` is the serialized node map. One serializer writes the map, each node, each slot and each value: every field, and every getter that takes no argument. It leaves out the ids and cycle guards (§1). It writes a reference to another node as that node's kind name, so the record has no cycle.
 - The ids it leaves out are named in one list beside the serializer. A test fails when a member of a model class is neither written nor in that list.
@@ -194,6 +194,8 @@ The compiler is its own TS project, `packages/codegen/tsconfig.compiler.json` (`
 `hoisted` (written by `group()`, by enrich's lifts and by link's `applyGroupOverrides`) decides model structure today. Normalize's `iterateInliningToFixedPoint` keeps a group un-inlined, so it seats as a node, and link reads it. The user's model is that the compiler inlines a group as tree-sitter does, and that groups are a surface view. Measured (`docs/superpowers/probes/2026-12-08-hoisted-groups-measurement.md`): every hoisted group on master is a node tree-sitter makes, a visible rule or a visible alias over a hidden symbol (python 42, rust 83, typescript 75 of 76, scm 8, regex 8). The one hidden group, typescript's `_formal_parameters_elements_set_accessor_signature`, goes with the setter change. Inlining the hidden hoisted groups as tree-sitter does moves no generated file and no validation row. So the compiler already inlines as tree-sitter does: a seated group is a node the parser makes. Hoisted groups stay seated (the user, 2026-12-08: "Settled: keep hoisting"). Hoisting is informed by two facts (the user, same day: "Hoisting is determine structurally", then "I think it was both hoisting is informed by whether a rule was inserted by enrich in order to disambiguate a choice etc"):
 - **Structure.** A group seats because the grammar the parser read holds it as a visible rule or a visible alias, and a hidden rule inlines as tree-sitter inlines it. No rule pass decides seating from a flag: normalize's exemption for `hoisted` and link's reads of it go, and removing the exemption moved nothing in the measurement. For normalize's and simplify's group inlining, a group is, structurally, a hidden rule whose body is a sequence or a repeat. A hidden rule that forwards to one symbol, an external scanner token's included, is not a group, and keeps its slot as on master. Every inlining path checks the cycle stamp first.
 - **A cycle.** A hidden rule whose reference sits in a cycle keeps a group, and the group seats, whether enrich made the cycle (enrich inserted the rule to tell a choice's arms apart) or the grammar did. The case: a recursive hidden `_chain` whose optional clause refers back to it, where enrich inserts `__chain_optional1` and link keeps its reference because it sits in the cycle. The cycle is a structural fact, found once and read by link, normalize and assembly alike. No rule pass reads enrich's provenance for it (the user, 2026-12-08: "We should probably insert a group structurally - whenever there is a cycle - sittir induced or otherwise"). One member seats per cycle: the one enrich's own insertion rule picks, the cycle's first optional slot, whether or not enrich ran on that grammar. One predicate, enrich's, serves both cases, and the cycle's other members inline (the user, 2026-12-08: "The first optional slot? Same rule that enrich uses to insert it?"). A cycle with no optional way out, where the way out is a repeat or a choice arm, holds every member: none inlines and none seats (the user, 2026-12-09: "Protect all, seat none"). On master both shapes stop at simplify's 16-pass limit.
+  - **Cycles that share members are cut together,** on the rules as they stand after overlays, so a member that an overlay takes out of every cycle keeps its authored group. First each cycle with no optional way out holds its members, and a held member cuts every cycle through it. Then the fewest seats that cut every cycle left seat, each at an optional slot. Where several sets are equally few, the set whose members enrich's predicate reaches first, in the order the grammar declares its rules, seats. So the seats and holds follow from the cycles, never from the order a search meets them: a cycle a hold already cuts seats nothing, and a member every remaining cycle passes through is the only seat. A search that meets more than 20,000 cycles in one group, or tries more than 20,000 sets of seats, holds every member of the group instead, with a warning. No shipped grammar has cycles that share members (a census of all eight, 2026-12-09).
+  - **An `inline:` entry that reaches itself through the `inline:` list is refused** with a blocking diagnostic, and the entry holds. Tree-sitter refuses an inlined rule that refers to itself (`Rule _a cannot be inlined because it contains a reference to itself`), and its generator panics on two entries that reach each other. So link reads the bodies the parser reads and counts only references from one listed rule to another. A rule outside the list stays a rule to the parser, so a cycle through it is ordinary recursion there, and the cut above handles it in the compiler's inlining.
 
 A visible group that `group()` wrote seats as a compound under its parent, with no top-level factory of its own, routed through its parent's sub-factories. That surface view comes from the authored mark: assembly and the model read `hoisted` as `group()`'s mark in the bag, as §1 lets them, and no rule pass reads it (the user, 2026-12-08: "Assembly reads the authored mark").
 
@@ -204,24 +206,32 @@ The phase's census lists every writer and reader of `hoisted` against these fact
 The emitted wiring moves out of `factories/build-table.ts` and `factories/combinators.ts` into `factories/overlays/`:
 - `routes.ts`: the `Routes` interface and the route functions `combinators.ts` holds;
 - `groups.ts`: the group namespaces `Ir` spells inline today;
-- `ir.ts`: `Ir` and `buildTable`.
+- `ir.ts`: `Ir` and `builderNamespace`, which builds an engine's builder namespace over its builder module.
 
-`factories/` keeps the plain builder tables: raw, loose, strict, records, objects and coerce.
+`factories/` keeps the builder modules: raw, loose, strict, records, objects and coerce.
 
 The types name the wiring as overlay:
-- a flat entry is `Table['buildX'] & Overlay.Routes<Table>['x']`;
-- a group is `ir.declaration: Overlay.Group<Table, 'declaration'>`.
+- a flat entry is `Builders['buildX'] & Overlay.Routes<Builders>['x']`;
+- a group is `ir.expression: Overlay.Group<Builders, 'expression'>`. Typescript's groups are `expression`, `primaryExpression`, `type`, `primaryType` and `layout`; `ir.declaration` is a `Routes` entry.
 
-The overlays stay generic over `Table`, so one table per engine is kept.
+The overlays stay generic over `Builders`, so each engine keeps its one builder module.
 
 | | today | after |
 |---|---|---|
 | export-default route | `ir.exportStatementDefaultDeclaration.class({…})` | unchanged |
-| supertype group | `ir.declaration.class({…})` | unchanged |
+| supertype group | `ir.expression.await({…})` | unchanged |
 | rust seat | `ir.expressionStatement.block({…})` | unchanged |
 | emitted files | `factories/build-table.ts`, `factories/combinators.ts` | `factories/overlays/{routes,groups,ir}.ts` |
 
 No call path changes, so there are no API rows (the user, 2026-12-07).
+
+**Names** (the user, 2026-12-10: "I just don't want there to be the misinterpretation that there are tables being read at run time"). The `ir` object an engine's `build` exposes is its builder namespace ("builder namespace"), and the flat per-mode modules are builder modules ("builder modules"). No name calls either one a table.
+- Codegen's emitter of the namespace is `emitters/overlays/builder-namespace.ts`, and codegen's `IrNamespace` is `BuilderNamespace`.
+- The generated `builderNamespace(builders)` builds the namespace, and `ir.ts` and `ir-strict.ts` import their module as `* as builders`.
+- The builder modules' types are `LooseBuilders`, `StrictBuilders` and `AnyBuilders`. The overlays' generic parameter is `Builders`, and codegen's list of engine modes is `BUILDER_MODES`.
+- `LanguageHooks.namespaces` loads an engine's builder namespace, and common's `loadNamespace` calls it. This is an API row in `@sittir/types`.
+- The errors read "failed to load the <mode> builder namespace of <language>" and "the builder namespace of an engine is read-only".
+- A table that code reads at run time keeps its name: the portable build table, wrap's `_wrapTable` and `_viewTable`, and the native seat tables.
 
 ## 8. The bindings compiler
 
@@ -239,12 +249,13 @@ The move, sized at 0ee8b04a3:
 
 **Option registration is the model's.**
 - `registerOptions` runs at compile, right after assembly. It reads the grammar's options block, which holds the layer's `preference()` declarations, and matches them against the choice candidates and the delimiter and separator sites.
-- It stamps `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, and `optionDefaultArm` on supertypes.
+- It stamps `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, `optionDefaultArm` on supertypes, and a list's declared arms, `resolvedDelimiterArm` and `resolvedSeparatorArm`. A separator site with no declared arm stamps nothing, so its list's separator is required (`separatorRequired`).
 - An option is registered before spacing sites exist. So a declaration that names both a candidate and a spacing site is refused (`option-declaration-candidate-and-spacing-site`).
+- Compile resolves the options block without the render rules' spacing sites. Where a pair ranks differently once every site is seen, the pass that sees every site refuses it (`option-address-invalid`).
 
 **Seam resolution is the renderer's.** `resolveRenderRules`, `stampStaticSpacing` and `collectSitePreferences` run from the emitters, over the node map's render table.
 - The derived facts (`spacing`, `arm`, `edgeLiterals`) and a whitespace arm's `default` and `origin` are fields of the render rules those passes produce.
-- `collectSitePreferences` registers nothing. It stamps a spacing site's resolved default and the compounds' `delimiterFacets` on the model, after compile and before the record is written.
+- `collectSitePreferences` registers and stamps nothing. It resolves every site, the spacing sites included, for the options emitter. `stampDelimiterFacets` runs at compile, after `registerOptions`.
 
 The modules stay in `compiler/model/`, inside the compiler's TS project, so they import no emitter. Not checked: whether any of them reads a rule's bag. The annotations gate (§5) answers that.
 

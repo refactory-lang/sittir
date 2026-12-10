@@ -9,7 +9,7 @@ import type { SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { isDepthText, INDENT_TEXT, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
 import type { SpacingAddress } from '../types/spacing.ts';
 import {
-	admittedIdsOf, displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
+	admittedIdsOf, displayIdsOf, isFixedTextLeaf, isLexicalToken, isTerminalNode, layoutNodeOf, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import { NEWLINE_KINDS, PREFERRED_NEWLINE, breakingKindsOfText, TIGHT_KINDS, layoutKindsOfText, leafEdgesOf } from '../compiler/model/layout-kinds.ts';
 import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import type { NodeMap } from '../compiler/types.ts';
@@ -573,7 +573,7 @@ function renderTypedDispatch(
 	const lines: string[] = [];
 
 	for (const node of payloadNodes) {
-		if (node.modelType !== 'alias') lines.push(...renderTypedKindFn(node, structsByKind, nodeMap, kindIdByKind, plan, armSeams, joins));
+		if (layoutNodeOf(node) === node) lines.push(...renderTypedKindFn(node, structsByKind, nodeMap, kindIdByKind, plan, armSeams, joins));
 	}
 	for (const literal of fixed.values()) lines.push(...renderFixedLiteralFn(literal));
 
@@ -1093,7 +1093,7 @@ export function emitRenderModule(
 	const structs: EmittedStruct[] = [];
 	for (const kind of [...templates.bodies.keys()].sort((a, b) => compareOrdinal(a, b))) {
 		const node = nodeMap.nodes.get(kind);
-		if (node !== undefined && node.modelType === 'alias') continue;
+		if (node !== undefined && layoutNodeOf(node) !== node) continue;
 		const body = templates.bodies.get(kind)!;
 		if (node !== undefined && writesDepth(body) && nodeRecordLayout(node, nodeMap) === undefined) {
 			throw emitShapeFailure({ code: 'depth-part-without-record', ownerKind: kind, message: `${kind} writes a depth part but is read with no record` });
@@ -1456,7 +1456,7 @@ function renderNodeSupport(
 } {
 	const projection = getNodeProjection(nodeMap);
 	const nodes = projection.nodes;
-	const owned = nodes.filter((node) => node.modelType !== 'alias');
+	const owned = nodes.filter((node) => layoutNodeOf(node) === node);
 
 	const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
 	const kidByKind = buildKindIdByKind(kindEntries);
@@ -4421,7 +4421,7 @@ function rustNodePrepareTraitName(node: AssembledNode): string {
 }
 
 export function rustNodeStructName(node: AssembledNode): string {
-	const own = storageNodeOf(node);
+	const own = layoutNodeOf(node);
 	if (own instanceof AssembledEnum) {
 		return enumTypeName(own);
 	}
@@ -4689,7 +4689,7 @@ function renderEnumType(node: AssembledEnum, kindEntries: readonly KindEnumEntry
 	if (ownId === undefined) throw new Error(`node.rs: enum kind '${node.kind}' has no kind id`);
 	lines.push(...nodeDeclaration(read, NODE_DERIVE_ENUM_KIND, enumKindArgs(ownId, read.ctx), 'enum', enumName));
 	for (const arm of arms) {
-		const folded = arm.ids.flatMap((id) => foldedTokens(read.ctx.folds, id, read.ctx.kindEntries)).map((id) => `folded(${read.ctx.names.kind(id)})`);
+		const folded = arm.ids.flatMap((id) => foldedTokens(read.ctx.folds, id, read.ctx.kindEntries, read.ctx.nodeMap)).map((id) => `folded(${read.ctx.names.kind(id)})`);
 		lines.push(`    #[kind(${[variantKindArgs(arm.ids, false, read.ctx), ...folded].join(', ')})]`);
 		lines.push(`    ${arm.variant},`);
 	}

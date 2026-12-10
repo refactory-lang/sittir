@@ -17,7 +17,7 @@ import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import type { NodeMapWithIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { builtTypeSurfaceOf } from '../factories.ts';
 import { collectPolymorphWires, seatedRowsOf } from '../overlays/polymorphs.ts';
-import { emitTables } from '../../__tests__/helpers/emit-tables.ts';
+import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { listRestParamType } from '../shared.ts';
 import { collectKindEntries } from '../kind-discriminant.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
@@ -186,40 +186,42 @@ function ambiguousNodeMap(): NodeMapWithIdTables {
 	});
 }
 
-describe('the builder table wiring', () => {
+describe('the builder namespace wiring', () => {
 	afterEach(() => {
 		vi.restoreAllMocks();
 	});
 
-	it('emits one combinator per sub-factory, applied once over the table either engine passes in', () => {
+	it('emits one combinator per sub-factory, applied once over the builder module either engine passes in', () => {
 		const { nodeMap } = polymorphNodeMap();
-		const { wiring, combinators } = emitTables(nodeMap);
+		const { wiring, combinators } = emitBuilderNamespace(nodeMap);
 
-		expect(wiring).toContain("import * as F from './raw.js';");
-		expect(wiring).toContain("import * as K from './combinators.js';");
-		expect(wiring).toContain('export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {');
+		expect(wiring).toContain("import * as F from '../raw.js';");
+		expect(wiring).toContain("import * as K from './routes.js';");
+		expect(combinators).toContain("import type * as Overlay from './groups.js';");
+		expect(combinators).toContain("readonly doc: Overlay.Routes<Builders>['comment$doc'];");
+		expect(wiring).toContain('export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {');
 
 		expect(combinators).toContain(
 			'export const comment$doc = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>'
 		);
-		expect(wiring).toContain("const comment$doc: Routes<Table>['comment$doc'] = K.comment$doc(F.buildComment, $at('buildCommentDoc'));");
+		expect(wiring).toContain("const comment$doc: Overlay.Routes<Builders>['comment$doc'] = K.comment$doc(F.buildComment, $at('buildCommentDoc'));");
 		expect(wiring).toContain(
-			"const comment: Routes<Table>['comment'] = Object.freeze(Object.assign(delegate($at('buildComment')), { doc: comment$doc, plain: comment$plain } as const));"
+			"const comment: Overlay.Routes<Builders>['comment'] = Object.freeze(Object.assign(delegate($at('buildComment')), { doc: comment$doc, plain: comment$plain } as const));"
 		);
 
 		expect(combinators).toContain('export const logic$and = <PF extends (config: never) => unknown>(parent: PF, value: unknown) =>');
-		expect(wiring).toContain("const logic$and: Routes<Table>['logic$and'] = K.logic$and($at('buildLogic'), TSKindId.AndKeyword);");
-		expect(wiring).toContain("const logic$or: Routes<Table>['logic$or'] = K.logic$or($at('buildLogic'), TSKindId.OrKeyword);");
+		expect(wiring).toContain("const logic$and: Overlay.Routes<Builders>['logic$and'] = K.logic$and($at('buildLogic'), TSKindId.AndKeyword);");
+		expect(wiring).toContain("const logic$or: Overlay.Routes<Builders>['logic$or'] = K.logic$or($at('buildLogic'), TSKindId.OrKeyword);");
 
-		expect(wiring).toContain("const annotated$plus: Routes<Table>['annotated$plus'] = K.annotated$plus($at('buildAnnotated'), TSKindId.PlusKeyword);");
+		expect(wiring).toContain("const annotated$plus: Overlay.Routes<Builders>['annotated$plus'] = K.annotated$plus($at('buildAnnotated'), TSKindId.PlusKeyword);");
 	});
 
 	it('seats a keyword arm\'s stored text instead of asking the caller for the keyword child', () => {
-		const { wiring, combinators } = emitTables(parameterlessArmNodeMap().nodeMap);
+		const { wiring, combinators } = emitBuilderNamespace(parameterlessArmNodeMap().nodeMap);
 
 		expect(combinators).toContain("\t(config: OmitEach<ArgsOf<PF>[0], 'content'>, options?: OptionsArg<PF>): ReturnType<PF> =>");
 		expect(combinators).toContain('{ ...config, content: value }');
-		expect(wiring).toContain("const pair$kwSelf: Routes<Table>['pair$kwSelf'] = K.pair$kwSelf($at('buildPair'), TSKindId.KwSelf);");
+		expect(wiring).toContain("const pair$kwSelf: Overlay.Routes<Builders>['pair$kwSelf'] = K.pair$kwSelf($at('buildPair'), TSKindId.KwSelf);");
 		expect(combinators).not.toContain('_c(child)');
 	});
 
@@ -227,7 +229,7 @@ describe('the builder table wiring', () => {
 		const { nodeMap } = ambiguousNodeMap();
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
-		emitTables(nodeMap);
+		emitBuilderNamespace(nodeMap);
 
 		expect(warn).toHaveBeenCalledWith(
 			'[codegen] twice: sub-factory same skipped (ambiguous): first, second'
@@ -259,7 +261,7 @@ describe('a single hoisted group flattens onto its parent', () => {
 			}
 		});
 		const seatKey = storageNodeOf(nodeMap.nodes.get('clause')!).slots.find((s) => s.values.length === 1)!.propertyName;
-		const { wiring, combinators, strict } = emitTables(nodeMap);
+		const { wiring, combinators, strict } = emitBuilderNamespace(nodeMap);
 		expect(combinators).toContain(`export const clause$flatten$${seatKey} =`);
 		expect(strict).toContain(
 			`export const clause$seated: Seat<T.Clause.BuildArgs, ReturnType<typeof F.buildClause>> = K.clause$flatten$${seatKey}(F.buildClause, F.buildClauseGroup);`
@@ -269,7 +271,7 @@ describe('a single hoisted group flattens onto its parent', () => {
 		expect(buildArgs).toContain(`WithoutGroup<`);
 		expect(buildArgs).toContain(`, ${groupKeys}> | (OmitEach<NonNullable<`);
 		expect(buildArgs).toContain(`, '${seatKey}'> & { readonly ${seatKey}?: never } & (T.ClauseGroup.BuildArgs[0] | NoneOf<${groupKeys}>))`);
-		expect(wiring).toContain("const clause: Routes<Table>['clause'] = $at('clause$seated');");
+		expect(wiring).toContain("const clause: Overlay.Routes<Builders>['clause'] = $at('clause$seated');");
 	});
 });
 
@@ -301,13 +303,13 @@ describe('a repeated hoisted group seats as an array of its configs', () => {
 				annotations: { hoisted: true }
 			}
 		});
-		const { wiring, combinators, strict } = emitTables(nodeMap);
+		const { wiring, combinators, strict } = emitBuilderNamespace(nodeMap);
 		expect(combinators).toContain('export const comparison$comparators =');
 		expect(combinators).toContain("comparators: seat.map((e) => (isConfig(e) ? _c(child)(e) : e))");
 		expect(strict).toContain(
 			'export const comparison$seated: Seat<T.Comparison.BuildArgs, ReturnType<typeof F.buildComparison>> = K.comparison$comparators(F.buildComparison, F.buildComparisonComparator);'
 		);
-		expect(wiring).toContain("const comparison: Routes<Table>['comparison'] = $at('comparison$seated');");
+		expect(wiring).toContain("const comparison: Overlay.Routes<Builders>['comparison'] = $at('comparison$seated');");
 		expect(seatedRows({ nodeMap, generatedIdTables }, 'comparison').buildArgs).toContain('{ comparators: ReadonlyArray<T.ComparisonComparator.BuildArgs[0]');
 	});
 });
@@ -341,7 +343,7 @@ describe('a repeated hoisted group on a spread-shaped parent seats through the r
 			},
 			literal: { type: PATTERN, value: '[0-9]+' }
 		});
-		const { combinators } = emitTables(nodeMap);
+		const { combinators } = emitBuilderNamespace(nodeMap);
 		expect(combinators).toContain('export const union$patterns =');
 		expect(combinators).toContain('_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)))');
 	});
@@ -381,7 +383,7 @@ describe('a mount route carries the seats of its own parent', () => {
 			},
 			literal: { type: PATTERN, value: '[0-9]+' }
 		});
-		const { wiring, strict } = emitTables(nodeMap);
+		const { wiring, strict } = emitBuilderNamespace(nodeMap);
 		expect(strict).toContain('export const clause$seated: ');
 		expect(wiring).toContain("K.clause$block($at('clause$seated'), ");
 		expect(wiring).not.toContain('K.clause$block(F.buildClause,');
@@ -417,7 +419,7 @@ describe('a visible wrapper declared flattened seats on its parent', () => {
 	it('builds the group from its own keys and passes the seat key, a hand-spelled wrapper, through to the parent', () => {
 		const { nodeMap } = wrapperGrammar();
 
-		const { combinators, strict } = emitTables(nodeMap);
+		const { combinators, strict } = emitBuilderNamespace(nodeMap);
 		expect(combinators).toMatch(/export const arm\$flatten\$match = <[^\n]*>\(parent: PF, child: CF\) =>\n/);
 		expect(combinators).toContain('if (key === "pattern" || key === "condition") {');
 		expect(combinators).not.toContain('key === "match"');
@@ -504,7 +506,7 @@ describe('a list takes its rest parameter by cardinality and options', () => {
 			},
 			literal: { type: PATTERN, value: '[0-9]+' }
 		});
-		const { loose } = emitTables(nodeMap);
+		const { loose } = emitBuilderNamespace(nodeMap);
 		expect(loose).toContain('export const items$seated: Seat<T.Items.LooseArgs, ');
 		const row = builtTypeSurfaceOf(nodeMap.nodes.get('items')!, nodeMap, collectKindEntries(nodeMap, generatedIdTables))!.looseArgs;
 		expect(row.startsWith('[options: ')).toBe(true);
@@ -528,9 +530,9 @@ describe('a keyword literal arm named by its text', () => {
 				word: { type: PATTERN, value: '[a-z]+' }
 			}
 		);
-		const { wiring } = emitTables(nodeMap);
-		expect(wiring).toContain("const junction$and: Routes<Table>['junction$and'] = K.junction$and($at('buildJunction'), TSKindId.AndKeyword);");
-		expect(wiring).toContain("const junction$or: Routes<Table>['junction$or'] = K.junction$or($at('buildJunction'), TSKindId.OrKeyword);");
+		const { wiring } = emitBuilderNamespace(nodeMap);
+		expect(wiring).toContain("const junction$and: Overlay.Routes<Builders>['junction$and'] = K.junction$and($at('buildJunction'), TSKindId.AndKeyword);");
+		expect(wiring).toContain("const junction$or: Overlay.Routes<Builders>['junction$or'] = K.junction$or($at('buildJunction'), TSKindId.OrKeyword);");
 	});
 
 	it('reports a keyword arm whose text names a node arm of the same owner as ambiguous', () => {
@@ -549,7 +551,7 @@ describe('a keyword literal arm named by its text', () => {
 			}
 		);
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-		const { wiring, combinators } = emitTables(nodeMap);
+		const { wiring, combinators } = emitBuilderNamespace(nodeMap);
 		expect(warn).toHaveBeenCalledWith(expect.stringMatching(/^\[codegen\] junction: sub-factory and skipped \(ambiguous\)/));
 		expect(wiring).not.toContain('junction$and');
 		expect(combinators).not.toContain('junction$and');
@@ -561,7 +563,7 @@ function positionalOptionNodeMap(withKind: boolean): NodeMapWithIdTables {
 	const kind: Rule<'evaluate'>[] = withKind
 		? [{ type: FIELD, name: 'kind', content: { type: CHOICE, members: [{ type: STRING, value: 'let' }, { type: STRING, value: 'var' }] } }]
 		: [];
-	const tables = assembledNodeMap({
+	const assembled = assembledNodeMap({
 		decl: {
 			type: SEQ,
 			members: [
@@ -572,26 +574,26 @@ function positionalOptionNodeMap(withKind: boolean): NodeMapWithIdTables {
 		},
 		word: { type: PATTERN, value: '[a-z]+' }
 	});
-	for (const slot of (tables.nodeMap.nodes.get('decl') as AbstractAssembledCompound).slots) {
+	for (const slot of (assembled.nodeMap.nodes.get('decl') as AbstractAssembledCompound).slots) {
 		if (slot.name === 'word') continue;
 		slot.registeredOption = 'choice';
 		slot.storageInfo = undefined;
 	}
-	return tables;
+	return assembled;
 }
 
 describe('an option route of a positional builder takes the builder\'s own arguments', () => {
 	it('passes its children through after the routed option', () => {
-		const { wiring, combinators } = emitTables(positionalOptionNodeMap(false).nodeMap);
+		const { wiring, combinators } = emitBuilderNamespace(positionalOptionNodeMap(false).nodeMap);
 		expect(combinators).toContain('(...children: readonly unknown[]): ReturnType<PF> => _s<ReturnType<PF>>(parent)({ operator: value }, ...children);');
-		expect(wiring).toContain("readonly decl$end: Seat<OmitLeadingOption<ArgsOf<Table['buildDecl']>, 'operator'>, ReturnType<Table['buildDecl']>>;");
+		expect(wiring).toContain("readonly decl$end: Seat<OmitLeadingOption<ArgsOf<Builders['buildDecl']>, 'operator'>, ReturnType<Builders['buildDecl']>>;");
 	});
 
 	it('splits the options the caller leads with and merges the routed option into them', () => {
-		const { wiring, combinators } = emitTables(positionalOptionNodeMap(true).nodeMap);
+		const { wiring, combinators } = emitBuilderNamespace(positionalOptionNodeMap(true).nodeMap);
 		expect(combinators).toContain('Object.keys(args[0] as object).every((k) => ["kind"].includes(k));');
 		expect(combinators).toContain('return _s<ReturnType<PF>>(parent)(_m(options, { operator: value }), ...children);');
 		expect(combinators).not.toContain('({ operator: value }, ...children)');
-		expect(wiring).toContain("readonly decl$stop: Seat<OmitLeadingOption<ArgsOf<Table['buildDecl']>, 'operator'>, ReturnType<Table['buildDecl']>>;");
+		expect(wiring).toContain("readonly decl$stop: Seat<OmitLeadingOption<ArgsOf<Builders['buildDecl']>, 'operator'>, ReturnType<Builders['buildDecl']>>;");
 	});
 });

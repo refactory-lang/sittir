@@ -75,7 +75,7 @@ export namespace MemberExpression {
 
 The bare builder takes `T.MemberExpression.Config`. Each form's builder returns `T.MemberExpression.Bound`, the same node type a read gives.
 
-Every form's config, and the bare builder's, is built from the kind's emitted `Config` (`ConfigFor<…>`), never from the structural `ConfigOf<T.X>`. A preference slot such as `using_declaration`'s `automaticSemicolon` stays in `options`, so `coerceToUsingDeclaration` and the strict builder table's `BuildArgs` row still match the builder.
+Every form's config, and the bare builder's, is built from the kind's emitted `Config` (`ConfigFor<…>`), never from the structural `ConfigOf<T.X>`. A preference slot such as `using_declaration`'s `automaticSemicolon` stays in `options`, so `coerceToUsingDeclaration` and the strict builder module's `BuildArgs` row still match the builder.
 
 ## A form selects a fixed-text node arm
 

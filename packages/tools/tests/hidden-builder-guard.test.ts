@@ -85,8 +85,8 @@ function routeOffences(compilation: Compilation): string[] {
 	return offences;
 }
 
-// Every callable reachable from a build table: a path for each function, recursing into namespace objects
-// and into a callable's own enumerable members (its strict and coerce forms, nested routes). The table is
+// Every callable reachable from a builder namespace: a path for each function, recursing into namespace objects
+// and into a callable's own enumerable members (its strict and coerce forms, nested routes). The namespace is
 // the engine's own, so a function is recorded under every path it is reached by.
 function callablePaths(root: unknown): string[][] {
 	const found: string[][] = [];

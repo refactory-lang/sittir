@@ -499,6 +499,8 @@ export interface LoadedNodeModel {
 	readonly admitsOnlyWhitespace: ReadonlySet<string>;
 	/** Whether a node is a relaxed keyword or a fixed name of the word, which reads as its display kind. */
 	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
+	readonly folds: ReadonlyMap<string, readonly string[]>;
+	readonly foldedKindIds: ReadonlyMap<string, number>;
 }
 
 export interface FlagTokens {
@@ -560,6 +562,8 @@ interface ParsedModelNode {
 	unit?: true;
 	renamedFrom?: string;
 	splitFrom?: string;
+	foldedKinds?: readonly string[];
+	kindId?: number;
 	slots?: ReadonlyArray<{
 		name: string;
 		accessor: string;
@@ -642,7 +646,9 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	delimiterFacets: {},
 	flagTokens: {},
 	admitsOnlyWhitespace: new Set(),
-	relaxes: () => false
+	relaxes: () => false,
+	folds: new Map(),
+	foldedKindIds: new Map()
 };
 
 export function readNodeModelFile(grammar: string): string | undefined {
@@ -752,7 +758,11 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const flagTokens: Record<string, FlagTokens> = {};
 	const admitsOnlyWhitespace = new Set<string>();
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
+	const folds = new Map<string, readonly string[]>();
+	const foldedKindIds = new Map<string, number>();
 	for (const node of nodes) {
+		if (node.foldedKinds !== undefined) folds.set(node.kind, node.foldedKinds);
+		if (node.kindId !== undefined) foldedKindIds.set(node.kind, node.kindId);
 		if (node.irKey !== undefined) irKeys[node.kind] = node.irKey;
 		if (node.builderPath !== undefined) builderPaths[node.kind] = node.builderPath;
 		if (node.builderPathAlternates !== undefined) builderPathAlternates[node.kind] = node.builderPathAlternates;
@@ -864,7 +874,9 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		delimiterFacets,
 		flagTokens,
 		admitsOnlyWhitespace,
-		relaxes: relaxesOf({ fixedNameLiterals: model.fixedNameLiterals, nodes })
+		relaxes: relaxesOf({ fixedNameLiterals: model.fixedNameLiterals, nodes }),
+		folds,
+		foldedKindIds
 	};
 }
 

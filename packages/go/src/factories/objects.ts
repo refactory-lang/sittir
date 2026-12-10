@@ -12,6 +12,8 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
@@ -19,7 +21,6 @@ import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	admitChildren,
-	rejectOutsideNarrowing,
 	checkDelimited,
 	hasSlot,
 	hoistedWith,
@@ -2549,7 +2550,12 @@ export function objectTypeArguments$with$typeElems(this: WithMembers, ...args: u
 	return callSetter(this, 'typeElems', args);
 }
 
-export function buildPointerType<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.PointerType.Bound;
+export function buildPointerType<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.PointerType; readonly type: () => FoldRead<V, {}, never> },
+	T.BoundByKindId
+>;
 export function buildPointerType(value: Admit<T.Type>): T.PointerType.Bound {
 	const _type = value;
 	const handle = currentHandle();
@@ -12095,14 +12101,6 @@ export function buildFieldDeclarationArm(
 	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
-	rejectOutsideNarrowing(
-		_type,
-		'FieldDeclarationArm.type',
-		TSKindId.PointerType,
-		'type',
-		[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
-		'a PointerType whose type is GenericType / Identifier / QualifiedType'
-	);
 	const node = {
 		$type: TSKindId.FieldDeclarationArm as const,
 		_type,

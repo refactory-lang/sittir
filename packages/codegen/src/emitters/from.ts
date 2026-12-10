@@ -6,8 +6,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound, FullForm } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { builtFromText } from './built-from-text.ts';
-import { hasOptionalElements, isBuilderTextLeaf, storageKindOfValue, isSupertypeCopy } from '../compiler/model/node-map.ts';
-import type { SlotNarrowing } from '../compiler/model/copy-folds.ts';
+import { foldedKindOf, hasOptionalElements, isBuilderTextLeaf, isSupertypeCopy } from '../compiler/model/node-map.ts';
 import { configKeysOf } from './surface/sub-factories.ts';
 import { bareInteriorText, bareNumberShape, interiorSlotGuards, kindNumberShape, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal, numericLeafFacts, numericLeafShape, numericSlotShape, type NumberShape } from './interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -77,6 +76,7 @@ import {
 	admitStatement,
 	fieldElementType,
 	childElementType,
+	looseFoldBuiltType,
 	kindEnumMemberDiscriminants,
 	keywordArmTextMapExpr,
 	separatedListSurface,
@@ -102,6 +102,7 @@ import {
 	AssembledEnum,
 	AssembledKeyword,
 	AssembledPunctuation,
+	isKindIdStored,
 	isNodeRef,
 	storageKindIdByNameOf,
 	storageKindOfRef,
@@ -212,7 +213,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'LooseValue', 'NonEmptyArray', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldRead', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 function emitFromFieldInputType(lines: string[]): void {
 	lines.push('/** Runtime-narrowed field input bag for generated from() helpers. */');
@@ -575,6 +576,7 @@ function emitBranchFrom(
 		`export function ${fn}<const I extends ${inputType}, ${generic}>(${
 			opt === '?' && required ? `...input: [input: ${spelledInput} | undefined${options}] & ${refuseUndeclared('I', inputType, loose)}` : inputParams(spelledInput, options)
 		}): ${type};`;
+	const foldBuilt = spelledType === undefined ? looseFoldBuiltType(node, { shape: canDirectFactoryCall ? 'value' : 'config', storage: nodeStorage }, 'I', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap)) : undefined;
 	const omittedType = spelledTypeWith('undefined');
 	const possiblyOmittedType = spelledTypeWith('O | undefined');
 	const publicOverloads =
@@ -584,9 +586,9 @@ function emitBranchFrom(
 					spelledOverload(optionsGeneric('_O', 'undefined'), ', options?: undefined', false, omittedType),
 					spelledOverload(suppliedGeneric, ', options?: O', false, possiblyOmittedType)
 				]
-			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${returnType};`];
+			: [`export function ${fn}<const I extends ${inputType}>(${inputParams(refused(refusal, numericRefusal), optionsParam)}): ${foldBuilt ?? returnType};`];
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
-	const config = spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose }) : undefined;
+	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParam === '' ? refusingParam('input', inputType, { optional: opt === '?', loose }) : undefined;
 	const head = `export function ${fn}`;
 	let declare = (body: readonly string[]): string[] =>
 		config === undefined
@@ -816,7 +818,22 @@ function emitRestParamFromResolver(
 	const inputType = `${tName}.LooseArgs`;
 	const freshVar = unwrapConfigKey === undefined ? source : '_elems';
 	const refusing = refusingParam('input', inputType, { rest: true, loose: looseRefusal(nodeMap) });
-	const seat = (body: readonly string[]): string => seatFunction(ctx, kind, fn, [refusing], { params: `...input: ${inputType}`, returnType, body });
+	const node = nodeMap.nodes.get(kind);
+	const listStorage = node === undefined ? undefined : storageNodeOf(node);
+	const canonical = listStorage instanceof AssembledList && listStorage.slots.length === 1 ? canonicalSeparatedListField(listStorage) : undefined;
+	const foldBuilt =
+		node === undefined || canonical === undefined
+			? undefined
+			: looseFoldBuiltType(node, { shape: 'items', slot: canonical, options: leadingOptions !== undefined, key: unwrapConfigKey }, 'A', returnType, nodeMap, kindEntries, (slot) => stringLeafTypesOf(slot, nodeMap));
+	const seat = (body: readonly string[]): string =>
+		foldBuilt === undefined
+			? seatFunction(ctx, kind, fn, [refusing], { params: `...input: ${inputType}`, returnType, body })
+			: withEmptyOverload(ctx, kind, `export function ${fn}`, [
+					`export function ${fn}<const A extends ${inputType}>(...input: A & ${refuseUndeclared('A', inputType, looseRefusal(nodeMap))}): ${foldBuilt};`,
+					`export function ${fn}(...input: ${inputType}): ${returnType} {`,
+					...body,
+					'}'
+				]).join('\n');
 	if (!hasNumericDiscriminant || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) {
 		return seat([...admit, ...split, ...unwrap, `  return ${buildCallExpr(freshVar)};`]);
 	}
@@ -1066,6 +1083,14 @@ export function transparentEnvelopeTextLeaves(node: AssembledNode, nodeMap: Node
 
 export function slotResolverKinds(field: { values: readonly NodeOrTerminal[] }, nodeMap: NodeMap): ReturnType<typeof classifyKindsForResolver> {
 	return classifyKindsForResolver(expandAndDedupeContentTypes(slotKindNames(field), nodeMap, storageKindIdByNameOf(field)), nodeMap);
+}
+
+function stringLeafTypesOf(slot: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
+	const leaves = slotResolverKinds(slot, nodeMap).leafKinds.flatMap((kind) => {
+		const leaf = nodeMap.nodes.get(kind);
+		return leaf === undefined || isKindIdStored(leaf) ? [] : [`T.${leaf.typeName}`];
+	});
+	return leaves.length === 0 ? undefined : leaves.join(' | ');
 }
 
 function buildSingleKindFastPath(
@@ -1440,12 +1465,10 @@ function bareSlotOf(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal
 	}
 }
 
-function bareSlotKinds(kind: string, nodeMap: NodeMap, narrowing?: readonly SlotNarrowing[]): readonly string[] | undefined {
+function bareSlotKinds(kind: string, nodeMap: NodeMap): readonly string[] | undefined {
 	const node = nodeMap.nodes.get(kind);
 	const slot = node === undefined ? undefined : bareSlotOf(node, nodeMap);
 	if (slot === undefined) return undefined;
-	const narrowed = narrowing?.find((each) => each.slot === slot.name);
-	if (narrowed !== undefined) return narrowed.kinds;
 	const slotKinds =
 		node !== undefined && storageNodeOf(node) instanceof AssembledList ? transparentContentKindNames(slotKindNames(slot), nodeMap) : slotKindNames(slot);
 	return expandAndDedupeContentTypes(slotKinds, nodeMap);
@@ -1465,21 +1488,20 @@ export function bareAcceptClosure(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
 ): Map<string, ReadonlySet<string>> {
-	const acceptedBy = (kind: string, seen: Set<string>, narrowing?: readonly SlotNarrowing[]): Set<string> => {
+	const acceptedBy = (kind: string, seen: Set<string>): Set<string> => {
 		const names = new Set<string>();
-		const visit = narrowing === undefined ? kind : `${kind} ${JSON.stringify(narrowing)}`;
-		if (seen.has(visit)) return names;
-		seen.add(visit);
+		if (seen.has(kind)) return names;
+		seen.add(kind);
 		const node = nodeMap.nodes.get(kind);
 		const slot = node === undefined ? undefined : bareSlotOf(node, nodeMap);
-		for (const admitted of bareSlotKinds(kind, nodeMap, narrowing) ?? []) {
+		for (const admitted of bareSlotKinds(kind, nodeMap) ?? []) {
 			names.add(admitted);
 			const admittedNode = nodeMap.nodes.get(admitted);
 			const admittedStorage = admittedNode === undefined ? undefined : storageNodeOf(admittedNode);
 			if (admittedStorage instanceof AssembledEnum) for (const member of admittedStorage.resolvedKinds) names.add(member);
 			if (storageNodeOf(admittedNode)?.foldsFixedWord === true) continue;
-			const narrowed = slot?.values.find((value) => value.narrowing !== undefined && storageKindOfValue(value) === admitted)?.narrowing;
-			for (const inner of acceptedBy(admitted, seen, narrowed)) names.add(inner);
+			const held = (slot?.values ?? []).flatMap((value) => (isNodeRef(value) && storageKindOfRef(value.node) === admitted ? [foldedKindOf(value)?.kind ?? admitted] : []));
+			for (const member of held.length === 0 ? [admitted] : new Set(held)) for (const inner of acceptedBy(member, seen)) names.add(inner);
 		}
 		return names;
 	};

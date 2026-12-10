@@ -95,8 +95,6 @@ export const querySlots: QuerySlots = Object.freeze({
 	133: [['content', 0, undefined, '_content']],
 	134: [['content', 0, undefined, '_content']],
 	159: [['toplevelStatements', 0, undefined, '_toplevel_statements']],
-	163: [['content', 0, undefined, '_content']],
-	164: [['content', 0, undefined, '_content']],
 	169: [['expression', 0, undefined, '_expression']],
 	170: [['content', 0, undefined, '_content']],
 	173: [
@@ -708,27 +706,6 @@ export const structure: StructureTable = Object.freeze({
 			['_toplevel_statements', 'Program.toplevelStatements', 'a built Statement / MethodDeclaration', [210, 304]]
 		],
 		lists: [['toplevelStatements', false, 0]]
-	},
-	163: {
-		kind: 'decimal_floating_point_literal',
-		required: [['_content', 'content']],
-		single: [['_content', 'DecimalFloatingPointLiteral.content']],
-		nodeOnly: [
-			[
-				'_content',
-				'DecimalFloatingPointLiteral.content',
-				'a built DecimalFloatingPointLiteralArm1 / DecimalFloatingPointLiteralArm2 / DecimalFloatingPointLiteralArm3 / DecimalFloatingPointLiteralArm4',
-				[122, 123, 307, 308]
-			]
-		],
-		config: ['content']
-	},
-	164: {
-		kind: 'hex_floating_point_literal',
-		required: [['_content', 'content']],
-		single: [['_content', 'HexFloatingPointLiteral.content']],
-		nodeOnly: [['_content', 'HexFloatingPointLiteral.content', 'buildHexFloatingPointLiteralArm1(\u2026)', [128, 129]]],
-		config: ['content']
 	},
 	169: {
 		kind: 'string_interpolation',

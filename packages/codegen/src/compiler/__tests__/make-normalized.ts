@@ -50,6 +50,7 @@ export function makeNormalized(
 		rules: simplifiedRules,
 		factoryInline: new Set(),
 		splicedNames: new Set(),
+		cycleSeats: new Map(),
 		word: null,
 		lineEndings: admittedLineEndings({ name: 'test', rules: stamped }, null),
 		...overrides

@@ -73,7 +73,7 @@ pub enum AnyNode {
     GenericType(GenericTypeNode),
     #[kind(kind::TYPE_ARGUMENTS)]
     TypeArguments(TypeArgumentsNode),
-    #[kind(kind::POINTER_TYPE)]
+    #[kind(display(kind::POINTER_TYPE))]
     PointerType(PointerTypeNode),
     #[kind(kind::ARRAY_TYPE)]
     ArrayType(ArrayTypeNode),
@@ -1734,7 +1734,7 @@ pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = TypeNodeRecord)]
 pub enum TypeNode {
-    #[kind(kind::IDENTIFIER, kind::GENERIC_TYPE, kind::QUALIFIED_TYPE, kind::POINTER_TYPE, kind::STRUCT_TYPE, kind::INTERFACE_TYPE, kind::ARRAY_TYPE, kind::SLICE_TYPE, kind::MAP_TYPE, kind::CHANNEL_TYPE_BIDIRECTIONAL, kind::CHANNEL_TYPE_SEND_ONLY, kind::CHANNEL_TYPE_RECEIVE_ONLY, kind::FUNCTION_TYPE, kind::NEGATED_TYPE, kind::_SIMPLE_TYPE, kind::CHANNEL_TYPE)]
+    #[kind(kind::IDENTIFIER, kind::GENERIC_TYPE, kind::QUALIFIED_TYPE, kind::STRUCT_TYPE, kind::INTERFACE_TYPE, kind::ARRAY_TYPE, kind::SLICE_TYPE, kind::MAP_TYPE, kind::CHANNEL_TYPE_BIDIRECTIONAL, kind::CHANNEL_TYPE_SEND_ONLY, kind::CHANNEL_TYPE_RECEIVE_ONLY, kind::FUNCTION_TYPE, kind::NEGATED_TYPE, kind::_SIMPLE_TYPE, kind::CHANNEL_TYPE, display(kind::POINTER_TYPE))]
     SimpleType(SimpleTypeNode),
     #[kind(kind::PARENTHESIZED_TYPE)]
     ParenthesizedType(ParenthesizedTypeNode),
@@ -1823,7 +1823,7 @@ pub enum SimpleTypeNode {
     GenericType(GenericTypeNode),
     #[kind(kind::QUALIFIED_TYPE)]
     QualifiedType(QualifiedTypeNode),
-    #[kind(kind::POINTER_TYPE)]
+    #[kind(display(kind::POINTER_TYPE))]
     PointerType(PointerTypeNode),
     #[kind(kind::STRUCT_TYPE)]
     StructType(StructTypeNode),
@@ -4110,7 +4110,7 @@ pub enum FunctionDeclarationReturnTypeNodeSlot {
     GenericType(GenericTypeNode),
     #[kind(kind::QUALIFIED_TYPE)]
     QualifiedType(QualifiedTypeNode),
-    #[kind(kind::POINTER_TYPE)]
+    #[kind(display(kind::POINTER_TYPE))]
     PointerType(PointerTypeNode),
     #[kind(kind::STRUCT_TYPE)]
     StructType(StructTypeNode),
@@ -7765,7 +7765,7 @@ impl ::sittir_core::render::Render for LiteralValueElementsItemNodeSlotRecord<'_
 #[derive(Debug, Clone, PartialEq, ::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = FieldDeclarationArmTypeNodeSlotRecord)]
 pub enum FieldDeclarationArmTypeNodeSlot {
-    #[kind(kind::POINTER_TYPE)]
+    #[kind(kind::_POINTER_TYPE_FIELD_DECLARATION_ARM, display(kind::POINTER_TYPE))]
     PointerType(PointerTypeNode),
     #[kind(kind::IDENTIFIER)]
     Identifier(IdentifierNode),

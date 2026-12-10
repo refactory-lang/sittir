@@ -1559,18 +1559,18 @@ export const structure: StructureTable = Object.freeze({
 		lists: [['elements', true, 0]]
 	},
 	243: {
-		kind: 'nested_identifier',
+		kind: 'qualified_identifier',
 		required: [
 			['_qualifier', 'qualifier'],
 			['_name', 'name']
 		],
 		single: [
-			['_qualifier', 'NestedIdentifier.qualifier'],
-			['_name', 'NestedIdentifier.name']
+			['_qualifier', 'QualifiedIdentifier.qualifier'],
+			['_name', 'QualifiedIdentifier.name']
 		],
 		nodeOnly: [
-			['_qualifier', 'NestedIdentifier.qualifier', 'buildIdentifier(\u2026)', [1, 243]],
-			['_name', 'NestedIdentifier.name', 'buildIdentifier(\u2026)', [1]]
+			['_qualifier', 'QualifiedIdentifier.qualifier', 'buildIdentifier(\u2026)', [1, 243]],
+			['_name', 'QualifiedIdentifier.name', 'buildIdentifier(\u2026)', [1]]
 		],
 		config: ['qualifier', 'name']
 	},
@@ -2356,22 +2356,6 @@ export const structure: StructureTable = Object.freeze({
 		config: ['name', 'value', 'terminator'],
 		options: ['terminator']
 	},
-	318: {
-		kind: 'nested_type_identifier',
-		required: [
-			['_qualifier', 'qualifier'],
-			['_name', 'name']
-		],
-		single: [
-			['_qualifier', 'NestedTypeIdentifier.qualifier'],
-			['_name', 'NestedTypeIdentifier.name']
-		],
-		nodeOnly: [
-			['_qualifier', 'NestedTypeIdentifier.qualifier', 'buildIdentifier(\u2026)', [1, 243]],
-			['_name', 'NestedTypeIdentifier.name', 'buildIdentifier(\u2026)', [1]]
-		],
-		config: ['qualifier', 'name']
-	},
 	319: {
 		kind: 'interface_declaration',
 		required: [
@@ -2392,14 +2376,14 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameters', [1, 371, 372, 391]],
-			['extendsTypeClause', 'InterfaceDeclaration.extendsTypeClause', 'a built ExtendsTypeClause', [1, 318, 320, 350]]
+			['extendsTypeClause', 'InterfaceDeclaration.extendsTypeClause', 'a built ExtendsTypeClause', [1, 243, 320, 350]]
 		],
 		config: ['name', 'typeParameters', 'extendsTypeClause', 'body']
 	},
 	320: {
 		kind: 'extends_type_clause',
 		nonEmpty: [['_type', 'extends_type_clause.children']],
-		nodeOnly: [['_type', 'ExtendsTypeClause.types', 'buildIdentifier(\u2026)', [1, 318, 350]]],
+		nodeOnly: [['_type', 'ExtendsTypeClause.types', 'buildIdentifier(\u2026)', [1, 243, 350]]],
 		lists: [['types', false, 0]]
 	},
 	321: {
@@ -2731,7 +2715,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type_arguments', 'GenericType.typeArguments']
 		],
 		nodeOnly: [
-			['_name', 'GenericType.name', 'buildIdentifier(\u2026)', [1, 318]],
+			['_name', 'GenericType.name', 'buildIdentifier(\u2026)', [1, 243]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [367]]
 		],
 		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [338, 367, 390]]],

@@ -35,7 +35,7 @@ describe('engine middleware', () => {
 		expect(events).toEqual(['outer:before', 'inner:before', 'inner:after', 'outer:after']);
 	});
 
-	it('keeps each builder of the build table one function, and the table read-only', async () => {
+	it('keeps each builder of the builder namespace one function, and the namespace read-only', async () => {
 		const engine = await createEngine(rust, { api: 'strict' });
 		engines.push(engine);
 		const node = engine.build.integerLiteral.decimal({ content: 255 });

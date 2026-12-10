@@ -357,6 +357,7 @@ type expression_assignment_compound_add$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -571,8 +572,9 @@ const expression_assignment_compound_add$174_right = (value: expression_assignme
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -834,6 +836,7 @@ type expression_assignment_compound_bitwise_and$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -1050,8 +1053,9 @@ const expression_assignment_compound_bitwise_and$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -1313,6 +1317,7 @@ type expression_assignment_compound_bitwise_or$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -1529,8 +1534,9 @@ const expression_assignment_compound_bitwise_or$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -1792,6 +1798,7 @@ type expression_assignment_compound_bitwise_xor$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -2008,8 +2015,9 @@ const expression_assignment_compound_bitwise_xor$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -2266,6 +2274,7 @@ type expression_assignment_compound_divide$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -2482,8 +2491,9 @@ const expression_assignment_compound_divide$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -2740,6 +2750,7 @@ type expression_assignment_compound_modulo$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -2956,8 +2967,9 @@ const expression_assignment_compound_modulo$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -3219,6 +3231,7 @@ type expression_assignment_compound_multiply$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -3435,8 +3448,9 @@ const expression_assignment_compound_multiply$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -3698,6 +3712,7 @@ type expression_assignment_compound_shift_left$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -3914,8 +3929,9 @@ const expression_assignment_compound_shift_left$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -4177,6 +4193,7 @@ type expression_assignment_compound_shift_right$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -4393,8 +4410,9 @@ const expression_assignment_compound_shift_right$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -4656,6 +4674,7 @@ type expression_assignment_compound_shift_right_unsigned$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -4872,8 +4891,9 @@ const expression_assignment_compound_shift_right_unsigned$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -5135,6 +5155,7 @@ type expression_assignment_compound_subtract$174_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -5351,8 +5372,9 @@ const expression_assignment_compound_subtract$174_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -5566,6 +5588,7 @@ type expression_binary_arithmetic_add$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -5780,8 +5803,9 @@ const expression_binary_arithmetic_add$175_left = (value: expression_binary_arit
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -5995,6 +6019,7 @@ type expression_binary_arithmetic_add$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -6209,8 +6234,9 @@ const expression_binary_arithmetic_add$175_right = (value: expression_binary_ari
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -6424,6 +6450,7 @@ type expression_binary_arithmetic_divide$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -6638,8 +6665,9 @@ const expression_binary_arithmetic_divide$175_left = (value: expression_binary_a
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -6853,6 +6881,7 @@ type expression_binary_arithmetic_divide$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -7067,8 +7096,9 @@ const expression_binary_arithmetic_divide$175_right = (value: expression_binary_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -7282,6 +7312,7 @@ type expression_binary_arithmetic_modulo$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -7496,8 +7527,9 @@ const expression_binary_arithmetic_modulo$175_left = (value: expression_binary_a
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -7711,6 +7743,7 @@ type expression_binary_arithmetic_modulo$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -7925,8 +7958,9 @@ const expression_binary_arithmetic_modulo$175_right = (value: expression_binary_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -8140,6 +8174,7 @@ type expression_binary_arithmetic_multiply$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -8354,8 +8389,9 @@ const expression_binary_arithmetic_multiply$175_left = (value: expression_binary
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -8569,6 +8605,7 @@ type expression_binary_arithmetic_multiply$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -8785,8 +8822,9 @@ const expression_binary_arithmetic_multiply$175_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -9000,6 +9038,7 @@ type expression_binary_arithmetic_subtract$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -9214,8 +9253,9 @@ const expression_binary_arithmetic_subtract$175_left = (value: expression_binary
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -9429,6 +9469,7 @@ type expression_binary_arithmetic_subtract$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -9645,8 +9686,9 @@ const expression_binary_arithmetic_subtract$175_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -9860,6 +9902,7 @@ type expression_binary_bitwise_and$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -10074,8 +10117,9 @@ const expression_binary_bitwise_and$175_left = (value: expression_binary_bitwise
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -10289,6 +10333,7 @@ type expression_binary_bitwise_and$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -10503,8 +10548,9 @@ const expression_binary_bitwise_and$175_right = (value: expression_binary_bitwis
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -10718,6 +10764,7 @@ type expression_binary_bitwise_or$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -10932,8 +10979,9 @@ const expression_binary_bitwise_or$175_left = (value: expression_binary_bitwise_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -11147,6 +11195,7 @@ type expression_binary_bitwise_or$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -11361,8 +11410,9 @@ const expression_binary_bitwise_or$175_right = (value: expression_binary_bitwise
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -11576,6 +11626,7 @@ type expression_binary_bitwise_xor$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -11790,8 +11841,9 @@ const expression_binary_bitwise_xor$175_left = (value: expression_binary_bitwise
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -12005,6 +12057,7 @@ type expression_binary_bitwise_xor$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -12219,8 +12272,9 @@ const expression_binary_bitwise_xor$175_right = (value: expression_binary_bitwis
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -12434,6 +12488,7 @@ type expression_binary_comparison_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -12648,8 +12703,9 @@ const expression_binary_comparison_equal$175_left = (value: expression_binary_co
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -12863,6 +12919,7 @@ type expression_binary_comparison_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -13077,8 +13134,9 @@ const expression_binary_comparison_equal$175_right = (value: expression_binary_c
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -13292,6 +13350,7 @@ type expression_binary_comparison_greater$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -13506,8 +13565,9 @@ const expression_binary_comparison_greater$175_left = (value: expression_binary_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -13721,6 +13781,7 @@ type expression_binary_comparison_greater$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -13935,8 +13996,9 @@ const expression_binary_comparison_greater$175_right = (value: expression_binary
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -14150,6 +14212,7 @@ type expression_binary_comparison_greater_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -14366,8 +14429,9 @@ const expression_binary_comparison_greater_equal$175_left = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -14581,6 +14645,7 @@ type expression_binary_comparison_greater_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -14797,8 +14862,9 @@ const expression_binary_comparison_greater_equal$175_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -15012,6 +15078,7 @@ type expression_binary_comparison_less$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -15226,8 +15293,9 @@ const expression_binary_comparison_less$175_left = (value: expression_binary_com
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -15441,6 +15509,7 @@ type expression_binary_comparison_less$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -15655,8 +15724,9 @@ const expression_binary_comparison_less$175_right = (value: expression_binary_co
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -15870,6 +15940,7 @@ type expression_binary_comparison_less_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -16086,8 +16157,9 @@ const expression_binary_comparison_less_equal$175_left = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -16301,6 +16373,7 @@ type expression_binary_comparison_less_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -16517,8 +16590,9 @@ const expression_binary_comparison_less_equal$175_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -16732,6 +16806,7 @@ type expression_binary_comparison_not_equal$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -16948,8 +17023,9 @@ const expression_binary_comparison_not_equal$175_left = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -17163,6 +17239,7 @@ type expression_binary_comparison_not_equal$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -17379,8 +17456,9 @@ const expression_binary_comparison_not_equal$175_right = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -17594,6 +17672,7 @@ type expression_binary_logical_and$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -17808,8 +17887,9 @@ const expression_binary_logical_and$175_left = (value: expression_binary_logical
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -18023,6 +18103,7 @@ type expression_binary_logical_and$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -18237,8 +18318,9 @@ const expression_binary_logical_and$175_right = (value: expression_binary_logica
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -18452,6 +18534,7 @@ type expression_binary_logical_or$175_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -18666,8 +18749,9 @@ const expression_binary_logical_or$175_left = (value: expression_binary_logical_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -18881,6 +18965,7 @@ type expression_binary_logical_or$175_right$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -19095,8 +19180,9 @@ const expression_binary_logical_or$175_right = (value: expression_binary_logical
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -19310,6 +19396,7 @@ type expression_binary_membership_instanceof$176_left$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -19526,8 +19613,9 @@ const expression_binary_membership_instanceof$176_left = (
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -19842,6 +19930,7 @@ type expression_call$192_arguments$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -20057,8 +20146,9 @@ const expression_call$192_arguments = (value: expression_call$192_arguments$Item
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -20272,6 +20362,7 @@ type expression_call$192_arguments$item$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -20486,8 +20577,9 @@ const expression_call$192_arguments$item = (value: expression_call$192_arguments
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -20724,6 +20816,7 @@ type expression_call_member$192_arguments$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -20939,8 +21032,9 @@ const expression_call_member$192_arguments = (value: expression_call_member$192_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -21154,6 +21248,7 @@ type expression_call_member$192_arguments$item$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -21368,8 +21463,9 @@ const expression_call_member$192_arguments$item = (value: expression_call_member
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -21684,6 +21780,7 @@ type expression_conditional$179_alternative$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -21898,8 +21995,9 @@ const expression_conditional$179_alternative = (value: expression_conditional$17
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -22113,6 +22211,7 @@ type expression_conditional$179_condition$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -22327,8 +22426,9 @@ const expression_conditional$179_condition = (value: expression_conditional$179_
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -22542,6 +22642,7 @@ type expression_conditional$179_consequence$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -22756,8 +22857,9 @@ const expression_conditional$179_consequence = (value: expression_conditional$17
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -22971,6 +23073,7 @@ type expression_interpolation$169_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23185,8 +23288,9 @@ const expression_interpolation$169_expression = (value: expression_interpolation
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -23402,6 +23506,7 @@ type expression_member$189_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23495,8 +23600,8 @@ const expression_member$189_object = (value: expression_member$189_object$Item) 
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191,
-					192, 194, 326, 327, 330, 331
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165,
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 327, 330, 331
 				]
 			)
 		)
@@ -23614,6 +23719,7 @@ type expression_member$319$192_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23707,8 +23813,8 @@ const expression_member$319$192_object = (value: expression_member$319$192_objec
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191,
-					192, 194, 326, 327, 330, 331
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 116, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165,
+					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 326, 327, 330, 331
 				]
 			)
 		)
@@ -23826,6 +23932,7 @@ type expression_member$326_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -23986,6 +24093,7 @@ type expression_member$327_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -24183,6 +24291,7 @@ type expression_member_reference$194_object$Item =
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
 	| Text<JavaMap, 'identifier.super'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| Text<JavaMap, 'type.primitive.boolean'>
@@ -24306,8 +24415,9 @@ const expression_member_reference$194_object = (value: expression_member_referen
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 161, 162, 163, 164, 165,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291, 292, 293, 294, 295, 326, 327, 330, 331
+					1, 2, 3, 4, 5, 6, 7, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 116, 120, 121, 122, 123, 124, 125, 126,
+					127, 128, 129, 161, 162, 163, 164, 165, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 288, 289, 290, 291,
+					292, 293, 294, 295, 307, 308, 326, 327, 330, 331
 				]
 			)
 		)
@@ -24482,6 +24592,7 @@ type expression_parenthesized$185_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -24696,8 +24807,9 @@ const expression_parenthesized$185_expression = (value: expression_parenthesized
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -25201,6 +25313,7 @@ type statement_block$211_statements$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -25501,8 +25614,9 @@ const statement_block$211_statements = (value: statement_block$211_statements$It
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 307, 308, 327, 330,
+					331, 334, 335
 				]
 			)
 		)
@@ -25865,6 +25979,7 @@ type statement_return$218_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -26079,8 +26194,9 @@ const statement_return$218_expression = (value: statement_return$218_expression$
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)
@@ -26294,6 +26410,7 @@ type statement_throw$221_expression$Item =
 	| 'this'
 	| Text<JavaMap, 'identifier'>
 	| Text<JavaMap, 'identifier.receiver'>
+	| Text<JavaMap, 'literal.number.float'>
 	| Text<JavaMap, 'literal.number.integer'>
 	| Text<JavaMap, 'literal.number.integer.hex'>
 	| number
@@ -26508,8 +26625,9 @@ const statement_throw$221_expression = (value: statement_throw$221_expression$It
 			seated(
 				value,
 				[
-					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 161, 162, 163, 164, 165, 172, 173, 174, 175, 176, 177, 179, 180, 181,
-					182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 327, 330, 331, 334, 335
+					1, 2, 3, 4, 5, 6, 7, 16, 115, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 161, 162, 163, 164, 165, 172,
+					173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 185, 186, 187, 189, 190, 191, 192, 194, 199, 307, 308, 327,
+					330, 331, 334, 335
 				]
 			)
 		)

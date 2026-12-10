@@ -12,12 +12,13 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import {
 	currentHandle,
 	admitChildren,
-	rejectOutsideNarrowing,
 	checkDelimited,
 	hoistedWith,
 	wrapHoisted,
@@ -2870,7 +2871,12 @@ function withTypeArguments(node: object, setter: string, args: readonly unknown[
 	throw new Error(`type_arguments has no $with.${setter}`);
 }
 
-export function buildPointerType<V extends Admit<T.Type>>(value: V & RefuseUndeclared<V>): T.PointerType.Bound;
+export function buildPointerType<V extends Admit<T.Type>>(
+	value: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.PointerType; readonly type: () => FoldRead<V, {}, never> },
+	T.BoundByKindId
+>;
 export function buildPointerType(value: Admit<T.Type>): T.PointerType.Bound {
 	const _type = value;
 	const handle = currentHandle();
@@ -14208,14 +14214,6 @@ export function buildFieldDeclarationArm(
 	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
-	rejectOutsideNarrowing(
-		_type,
-		'FieldDeclarationArm.type',
-		TSKindId.PointerType,
-		'type',
-		[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
-		'a PointerType whose type is GenericType / Identifier / QualifiedType'
-	);
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FieldDeclarationArm as const, { _type });
 	return arena.scope(() => {
@@ -14233,14 +14231,6 @@ function buildFieldDeclarationArm$patch(
 	const _type = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_arm', { type: _type });
-	rejectOutsideNarrowing(
-		_type,
-		'FieldDeclarationArm.type',
-		TSKindId.PointerType,
-		'type',
-		[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
-		'a PointerType whose type is GenericType / Identifier / QualifiedType'
-	);
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.FieldDeclarationArm as const, { _type });
 	return arena.scope(() => {

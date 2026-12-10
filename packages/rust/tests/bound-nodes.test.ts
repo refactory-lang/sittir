@@ -144,7 +144,7 @@ describe('the language facts an engine shares', () => {
 		expect(second.parse('fn f() {}\n').statements()).toHaveLength(1);
 	});
 
-	it('leave the builder tables of the package frozen at their source, and the builders they share unfrozen', async () => {
+	it('leave the builder modules of the package frozen at their source, and the builders they share unfrozen', async () => {
 		const { ir } = await import('../src/ir.ts');
 		const { ir: strictIr } = await import('../src/ir-strict.ts');
 		expect(Object.isFrozen(ir)).toBe(true);

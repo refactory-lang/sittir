@@ -72,7 +72,6 @@ export const records = {
 	ObjectAssignmentPatternNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
 	ArrayNode: { words: 3, elements: { word: 2, run: true } },
 	ArrayPatternNode: { words: 3, elements: { word: 2, run: true } },
-	NestedIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
 	ClassNode: {
 		words: 7,
 		decorator: { word: 2, run: true },
@@ -193,7 +192,6 @@ export const records = {
 	ModuleNode: { words: 4, name: { word: 2 }, body: { word: 3 } },
 	InternalModuleNode: { words: 4, name: { word: 2 }, body: { word: 3 } },
 	ImportAliasNode: { words: 5, name: { word: 2 }, value: { word: 3 }, terminator: { word: 4 } },
-	NestedTypeIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
 	InterfaceDeclarationNode: {
 		words: 6,
 		name: { word: 2 },
@@ -588,5 +586,6 @@ export const records = {
 	},
 	FormalParametersElementsReceiverGroupNode: { words: 3, elements: { word: 2 } },
 	TernaryQmarkNode: { words: 2 },
-	ErrorRecoveryNode: { words: 2 }
+	ErrorRecoveryNode: { words: 2 },
+	QualifiedIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } }
 } as const;

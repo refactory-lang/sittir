@@ -24,7 +24,7 @@ The engine object and its `EngineIdentity` are frozen, so no member can be reass
 
 ### `packages/common/src/create-engine.ts::scopeBuilders`
 
-A builder table run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder tables `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make.
+A builder namespace run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder namespaces `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make.
 
 ### `packages/common/src/create-engine.ts::settlerOf`
 
@@ -36,11 +36,11 @@ The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the 
 
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
-The builder table with every call, including its build middleware, run inside the engine's handle. Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
+The builder namespace with every call, including its build middleware, run inside the engine's handle. Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
 When build middleware is active, the wrapper caches by object and access path, so aliases of one callable report the path actually used. Repeated accesses through the same path retain their identity; with no build hooks, aliases keep their original shared wrapper identity. The hook receives the path and arguments and can observe, replace the result or throw. Raw generated builders invoked internally remain under the scope without generating duplicate public-call events.
 
-The builders are read-only: the tables they wrap are frozen where they are built, and a write, definition or deletion through the scoped table throws `the build table of an engine is read-only`. The wrapper's target is an empty stand-in that forwards every trap to the real table, because a proxy may not return a different value for a non-writable, non-configurable property of its own target, and the scoped value is different from the frozen one.
+The builders are read-only: the namespaces they wrap are frozen where they are built, and a write, definition or deletion through the scoped namespace throws `the build table of an engine is read-only`. The wrapper's target is an empty stand-in that forwards every trap to the real table, because a proxy may not return a different value for a non-writable, non-configurable property of its own target, and the scoped value is different from the frozen one.
 
 ### `packages/common/src/create-engine.ts::interceptorChain`
 
@@ -469,7 +469,7 @@ The kind membership table a `'runtime'` engine's structure verifier reads, with 
 
 ### `packages/common/src/verify-structure.ts::checkInput`
 
-`checkInput(row, args, declared)` checks the arguments a builder was called with against the kind's row, where `verifyStructure` checks the node that came out, because a built node holds neither a key the kind does not declare nor an item the builder dropped. `declared` is the config keys to check against and defaults to the row's own `config`. A refine form writes a node of its parent kind with its own narrowed config, so it passes its own key list: the parent's row would refuse the form's valid keys. A config-first kind's plain-object first argument whose key is outside `declared` plus the row's `options`, and does not start with `$`, throws `<kind>: undeclared config key '<key>'`. A kind whose builder takes its items spread (a row with `lists` and no `config`) is checked the way its coercer reads its arguments: a first argument that is a plain object, carries no `$type` and holds only option keys is the options bag and is skipped; a bag that holds at least one option key and another key, with more arguments following, throws `<kind>: undeclared option '<key>'`; and a sole remaining config object (a `$type` tag does not exempt it) that carries a list key is a keyed config, whose keys must be the row's list names or options, else `<kind>: undeclared config key '<key>'`. Any other plain object is read as a loose child and is not refused here: a lone object whose keys are not all options reaches the coercer's resolver, whose error names the keys that are neither slots nor options of the candidate kinds. A nested config or an options bag aimed at a child is checked by the child's own coercer, so the same rules hold at every hop. The list check reads the items the coercer would use: a spread coercer splits its leading options first and then unwraps a single array or keyed config, so the check does the same. Checking the container first would let `statementBlock.coerce({}, [statement, null])` drop the `null` before the raw builder could see it. Each `lists` entry that does not admit holes is read with `listInput`; an `undefined` or `null` item throws `<kind>.<property>: absent item at index <i>`. A list that admits holes is skipped. Input of any other shape (a string, a node, a coordinate) is not a config and passes.
+`checkInput(row, args, declared)` checks the arguments a builder was called with against the kind's row, where `verifyStructure` checks the node that came out, because a built node holds neither a key the kind does not declare nor an item the builder dropped. `declared` is the config keys to check against and defaults to the row's own `config`. A refine form writes a node of its parent kind with its own narrowed config, so it passes its own key list: the parent's row would refuse the form's valid keys. A config-first kind's plain-object first argument whose key is outside `declared` plus the row's `options`, and does not start with `$`, throws `<kind>: undeclared config key '<key>'`. A kind whose builder takes its items spread (a row with `lists` and no `config`) is checked the way its coercer reads its arguments: a first argument that is a plain object, carries no `$type` and holds only option keys is the options bag and is skipped; a bag that holds at least one option key and another key, with more arguments following, throws `<kind>: undeclared option '<key>'`; and a sole remaining config object (a `$type` tag does not exempt it) that carries a list key is a keyed config, whose keys must be the row's list names or options, else `<kind>: undeclared config key '<key>'`. Any other plain object is read as a loose child and is not refused here: a lone object whose keys are not all options reaches the coercer's resolver, whose error names the keys that are neither slots nor options of the candidate kinds. A nested config or an options bag aimed at a child is checked by the child's own coercer, so the same rules hold at every hop. The list check reads the items the coercer would use: a spread coercer splits its leading options first and then unwraps a single array or keyed config, so the check does the same. Checking the container first would let `statementBlock.coerce({}, [statement, null])` drop the `null` before the raw builder could see it. Each `lists` entry that does not admit holes is read with `listInput`; an `undefined` or `null` item throws `<kind>.<property>: absent item at index <i>`. A list that admits holes is skipped. A fold placed at a narrowed position is not checked here, since a positional argument and a `$with` value never reach a config key; `checkRow` checks the node the builder produced. Input of any other shape (a string, a node, a coordinate) is not a config and passes.
 
 ### `packages/common/src/verify-structure.ts::isConfigInput`
 
@@ -1497,7 +1497,7 @@ Whether a place row is a cell's (`CellPlaceRow`): three long and not the side ro
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 
-The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's. Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
+The writer check a record builder runs before it writes (`EngineHandle.verifyStored`): the stored values checked against the kind's structure row, as `verifyStructure` checks an object node's, with the table, where a fold stored at a narrowed slot finds the fold's row (`checkRow`). Only an engine in `verifyStructure: 'runtime'` mode has one. A built record's node is checked here, as it is written, so the walk after a build leaves it alone (`isArenaNode`).
 
 ### `packages/common/src/create-engine.ts::attempting`
 
@@ -1509,7 +1509,7 @@ A render handle whose text and save are the wrapped render's, written through `w
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`), each node of a fold it stores at a narrowed position (`checkFoldPlacement`, against the fold's own row in `table`), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/engine-scope.ts::dispatched`
 
@@ -1611,10 +1611,6 @@ Wraps a builder with its empty form, typed `EmptyForm<Empty, F>`.
 
 Stores a count slot's input as the whole number its record word holds. Absent (`undefined` or `null`) is 0. Anything that isn't a whole number from `least` to 2³²−1 is refused with an error naming the slot. `least` is 1 for a keyword the grammar repeats at least once (`repeat1`), else 0. Builders, a record's `$set` and an object node's `$with` all store through it, because the slot's type, `number`, admits values the word can't hold.
 
-### `packages/common/src/runtime.ts::rejectOutsideNarrowing`
-
-Refuses a value of `kind` whose `slot` holds a node outside `admitted`, throwing `<where> takes <expected>, not one whose <slot> is a node of kind <id>`. A value of another kind passes, and an array is checked item by item. The slot is read through its accessor, so a built node of either storage and a read node check alike. A builder holding a folded copy's source calls it for each slot the copy narrows, in every structure-verification mode, because the builder's parameter type admits every node of the source kind.
-
 ### `packages/common/src/portable/build.ts::PortableBuildContext`
 
 What the portable builder needs: the language, the build table, the builders, the kind-name lookup, and the reads-as test.
@@ -1665,7 +1661,7 @@ The language's name.
 
 ### `packages/common/src/portable/language-guard.ts::PortableLanguage::load`
 
-Loads the language's builder tables.
+Loads the language's builder namespaces.
 
 ### `packages/common/src/portable/runtime.ts::portableRuntimeTree`
 
@@ -1726,6 +1722,10 @@ The value a read states for a member an arm's `spelled` test names: the test's w
 ### `packages/common/src/portable/facts.ts::spelledValueIs`
 
 Whether a structure states a member as an arm's `spelled` test spells it: the word itself, or, for a test stamped `list`, a list holding that word and nothing else. Both builds pick a spelled arm with it, the interpreter's pick test and the generated build's, so `labels: ['default']` builds typescript's `default:` while `'default'`, `[]` and `['default', 'default']` take no spelled arm.
+
+### `packages/common/src/portable/facts.ts::seatHolds`
+
+Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
 
 ### `packages/common/src/portable/read.ts::PortableCarry`
 
@@ -1960,6 +1960,18 @@ Checks one object node: its row (`checkRow`) when its `$type` has one, then each
 ### `packages/common/src/verify-structure.ts::verifyBuilt`
 
 Walks one slot value. An array is walked item by item. An object is verified only when its source stamp is `Source.Factory` (`sourceOf`); a read node, a coordinate or an object already in `seen` is skipped, and a non-object passes.
+
+### `packages/common/src/verify-structure.ts::slotInput`
+
+The values a builder's arguments give one slot: the config key for a slot that arrives by key, else the list items as the generated builder finds them (`listInput`). The hoisted-kind check and the fold placement check read a slot's values through it.
+
+### `packages/common/src/verify-structure.ts::checkFoldPlacement`
+
+The run-time half of a fold position: a node of the fold stored at a slot that holds it narrowed must fit one of the grammar kinds the slot holds, read through the fold row's `narrowings`. Anything else placed there (another kind, a coordinate, text) is not its concern. A misfit throws naming the slot, the grammar kinds it holds, the fold and the first read that does not fit (`field_declaration.type: holds scoped_type_identifier, which this qualified_identifier is not: its name holds super`). It runs from `checkRow` on what a builder or a setter stores, so a positional argument and a `$with` value are checked as a config key is, and only in the `'runtime'` mode; the types refuse the same placement at compile time.
+
+### `packages/common/src/verify-structure.ts::readMisfit`
+
+Why one read of a placed fold node does not fit a narrowing, or `undefined` when it does. The read goes through the node's accessor, so it is the same in object and arena storage; an absent read fits unless the grammar kind requires it, and each item of a list read, a node or a kind id, must be a member of one of the admitted kinds.
 
 ### `packages/common/src/verify-structure.ts::checkArms`
 

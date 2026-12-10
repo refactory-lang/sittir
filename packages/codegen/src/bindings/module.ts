@@ -6,7 +6,7 @@ import { BINDINGS_MODULE, GRAMMAR_ENTRY, grammarPackageDir, type GrammarName, ty
 import { bindingsPathIn } from './facts.ts';
 import { assertBindingsFresh, REGENERATE_BINDINGS_COMMAND } from './hash.ts';
 import type { AbsentField, Split, SplitStep } from '../dsl/bind.ts';
-import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsPatch } from './grammar-bindings.ts';
+import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsMerge, GrammarBindingsPatch } from './grammar-bindings.ts';
 import { runPinned } from './read.ts';
 
 export const bindingsModulePath = (grammar: GrammarName): string => join(grammarPackageDir(grammar), BINDINGS_MODULE);
@@ -22,7 +22,7 @@ export async function assertPackageBindingsFresh(pkg: GrammarPackage): Promise<v
 }
 
 
-const editCall = (edit: GrammarBindingsEdit): string => ('field' in edit ? `field(${q(edit.field)})` : `alias(${q(edit.alias)})`);
+const editCall = (edit: GrammarBindingsEdit): string => `field(${q(edit.field)})`;
 
 const patchSet = (patches: readonly GrammarBindingsPatch[]): string => `{ ${patches.map((p) => `${q(p.path)}: ${editCall(p.edit)}`).join(', ')} }`;
 
@@ -104,10 +104,13 @@ function relaxSets(splits: readonly Split[]): Map<string, string> {
 	return new Map([...arms].map(([kind, paths]) => [kind, `{ ${[...paths].map(([path, added]) => `${q(path)}: ($, member) => ({ ...member, members: [...member.members, ${added.join(', ')}] })`).join(', ')} }`]));
 }
 
+const mergeSet = (m: GrammarBindingsMerge): string => `{ ".": merge(${q(m.name)}, [${m.kinds.map(q).join(', ')}]) }`;
+
 const leadSet = (l: Lead): string => `{ ".": lead(${[q(l.item), q(l.field), ...l.admits.map(matchCall)].join(', ')}) }`;
 
 function editEntries(bindings: GrammarBindings): string {
 	const sets = new Map([...bindings.patches].map(([kind, patches]) => [kind, patches.map(patchSet)]));
+	for (const m of bindings.merges) sets.set(m.kinds[0]!, [...(sets.get(m.kinds[0]!) ?? []), mergeSet(m)]);
 	for (const l of bindings.leads) sets.set(l.list, [...(sets.get(l.list) ?? []), leadSet(l)]);
 	for (const owner of new Set(bindings.splits.map((s) => s.owner)))
 		sets.set(owner, [...(sets.get(owner) ?? []), splitSet(bindings.splits.filter((s) => s.owner === owner))]);
@@ -125,10 +128,11 @@ function renamesData(renames: Readonly<Record<string, string>>): string {
 export function printBindingsModule(bindings: GrammarBindings, hash: string): string {
 	const edits = [...bindings.patches.values()].flat(2).map((p) => p.edit);
 	const helpers = [
-		...(edits.some((e) => 'alias' in e) || bindings.splits.length > 0 ? ['alias'] : []),
+		...(bindings.splits.length > 0 ? ['alias'] : []),
 		...(bindings.splits.some((s) => s.literal !== undefined) ? ['copy', 'edit'] : bindings.splits.some((s) => s.copies !== undefined) ? ['copy'] : []),
 		'enrich',
-		...(edits.some((e) => 'field' in e) ? ['field'] : []),
+		...(edits.length > 0 ? ['field'] : []),
+		...(bindings.merges.length > 0 ? ['merge'] : []),
 		...(bindings.leads.length > 0 ? ['lead'] : []),
 		...(bindings.leads.some((l) => l.admits.length > 0) ? ['match'] : []),
 		'wire'

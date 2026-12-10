@@ -2795,65 +2795,6 @@ function wrapArrayPattern$with(node: Held, setter: string, args: readonly unknow
 	throw new Error(`array_pattern has no $with.${setter}`);
 }
 
-export function wrapNestedIdentifier(data: T.NestedIdentifier, tree: TreeHandle): T.NestedIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.NestedIdentifier as const,
-		$with: undefined as unknown as object,
-		qualifier: O.objectNestedIdentifier$qualifier,
-		name: O.objectNestedIdentifier$name,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapNestedIdentifier$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: O.objectNestedIdentifier$with$qualifier,
-		name: O.objectNestedIdentifier$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NestedIdentifier.Parsed;
-}
-function wrapNestedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.NestedIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (v: NonNullable<T.NestedIdentifier['_qualifier']>) =>
-				rebuilt(node, handle, () =>
-					wrapNestedIdentifier(
-						{ ...$edited(data), _qualifier: admitSlot(handle, TSKindId.NestedIdentifier, 'qualifier', v) },
-						tree
-					)
-				)
-			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.NestedIdentifier['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapNestedIdentifier(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.NestedIdentifier, 'name', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`nested_identifier has no $with.${setter}`);
-}
-
 export function wrapClass(data: T.Class, tree: TreeHandle): T.Class.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -6936,68 +6877,6 @@ function wrapImportAlias$with(node: Held, setter: string, args: readonly unknown
 			);
 	}
 	throw new Error(`import_alias has no $with.${setter}`);
-}
-
-export function wrapNestedTypeIdentifier(
-	data: T.NestedTypeIdentifier,
-	tree: TreeHandle
-): T.NestedTypeIdentifier.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.NestedTypeIdentifier as const,
-		$with: undefined as unknown as object,
-		qualifier: O.objectNestedTypeIdentifier$qualifier,
-		name: O.objectNestedTypeIdentifier$name,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapNestedTypeIdentifier$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: O.objectNestedTypeIdentifier$with$qualifier,
-		name: O.objectNestedTypeIdentifier$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.NestedTypeIdentifier.Parsed;
-}
-function wrapNestedTypeIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.NestedTypeIdentifier;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (v: NonNullable<T.NestedTypeIdentifier['_qualifier']>) =>
-				rebuilt(node, handle, () =>
-					wrapNestedTypeIdentifier(
-						{ ...$edited(data), _qualifier: admitSlot(handle, TSKindId.NestedTypeIdentifier, 'qualifier', v) },
-						tree
-					)
-				)
-			);
-		case 'name':
-			return applySetter(args, (v: NonNullable<T.NestedTypeIdentifier['_name']>) =>
-				rebuilt(node, handle, () =>
-					wrapNestedTypeIdentifier(
-						{ ...$edited(data), _name: admitSlot(handle, TSKindId.NestedTypeIdentifier, 'name', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`nested_type_identifier has no $with.${setter}`);
 }
 
 export function wrapInterfaceDeclaration(
@@ -18888,6 +18767,65 @@ function wrapFormalParametersElementsReceiverGroup$elements$native(this: object)
 	return hydrateSlot<T.FormalParametersElements | undefined>(this, '_elements', tree);
 }
 
+export function wrapQualifiedIdentifier(data: T.QualifiedIdentifier, tree: TreeHandle): T.QualifiedIdentifier.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.QualifiedIdentifier as const,
+		$with: undefined as unknown as object,
+		qualifier: O.objectQualifiedIdentifier$qualifier,
+		name: O.objectQualifiedIdentifier$name,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapQualifiedIdentifier$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		qualifier: O.objectQualifiedIdentifier$with$qualifier,
+		name: O.objectQualifiedIdentifier$with$name,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedIdentifier.Parsed;
+}
+function wrapQualifiedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.QualifiedIdentifier;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'qualifier':
+			return applySetter(args, (v: NonNullable<T.QualifiedIdentifier['_qualifier']>) =>
+				rebuilt(node, handle, () =>
+					wrapQualifiedIdentifier(
+						{ ...$edited(data), _qualifier: admitSlot(handle, TSKindId.QualifiedIdentifier, 'qualifier', v) },
+						tree
+					)
+				)
+			);
+		case 'name':
+			return applySetter(args, (v: NonNullable<T.QualifiedIdentifier['_name']>) =>
+				rebuilt(node, handle, () =>
+					wrapQualifiedIdentifier(
+						{ ...$edited(data), _name: admitSlot(handle, TSKindId.QualifiedIdentifier, 'name', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`qualified_identifier has no $with.${setter}`);
+}
+
 export function wrapInterfaceBody(data: T.InterfaceBody, tree: TreeHandle): T.InterfaceBody.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -20596,38 +20534,6 @@ function viewArrayPattern(data: RecordPosition, tree: TreeHandle): T.ArrayPatter
 	node.$with = { elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ArrayPattern.Parsed;
-}
-
-function viewNestedIdentifier$qualifier(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.NestedIdentifier>(this, 2);
-}
-function viewNestedIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3);
-}
-function viewNestedIdentifier(data: RecordPosition, tree: TreeHandle): T.NestedIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.NestedIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		qualifier: viewNestedIdentifier$qualifier,
-		name: viewNestedIdentifier$name,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { qualifier: $with$qualifier, name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.NestedIdentifier.Parsed;
 }
 
 function viewClass$decorators(this: RecordHandle) {
@@ -22565,7 +22471,7 @@ function viewAbstractClassDeclaration(data: RecordPosition, tree: TreeHandle): T
 }
 
 function viewModule$name(this: RecordHandle) {
-	return viewSlot<T.String | T.Identifier | T.NestedIdentifier>(this, 2);
+	return viewSlot<T.String | T.Identifier | T.QualifiedIdentifier>(this, 2);
 }
 function viewModule$body(this: RecordHandle) {
 	return viewSlot<T.StatementBlock | undefined>(this, 3);
@@ -22597,7 +22503,7 @@ function viewModule(data: RecordPosition, tree: TreeHandle): T.Module.Parsed {
 }
 
 function viewInternalModule$name(this: RecordHandle) {
-	return viewSlot<T.String | T.Identifier | T.NestedIdentifier>(this, 2);
+	return viewSlot<T.String | T.Identifier | T.QualifiedIdentifier>(this, 2);
 }
 function viewInternalModule$body(this: RecordHandle) {
 	return viewSlot<T.StatementBlock | undefined>(this, 3);
@@ -22632,7 +22538,7 @@ function viewImportAlias$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
 function viewImportAlias$value(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.NestedIdentifier>(this, 3);
+	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 3);
 }
 function viewImportAlias$terminator(this: RecordHandle) {
 	return childSlot(this, 4);
@@ -22664,38 +22570,6 @@ function viewImportAlias(data: RecordPosition, tree: TreeHandle): T.ImportAlias.
 	return node as unknown as T.ImportAlias.Parsed;
 }
 
-function viewNestedTypeIdentifier$qualifier(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.NestedIdentifier>(this, 2);
-}
-function viewNestedTypeIdentifier$name(this: RecordHandle) {
-	return viewSlot<T.Identifier>(this, 3);
-}
-function viewNestedTypeIdentifier(data: RecordPosition, tree: TreeHandle): T.NestedTypeIdentifier.Parsed {
-	const node = {
-		$type: TSKindId.NestedTypeIdentifier as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		qualifier: viewNestedTypeIdentifier$qualifier,
-		name: viewNestedTypeIdentifier$name,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { qualifier: $with$qualifier, name: $with$name, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.NestedTypeIdentifier.Parsed;
-}
-
 function viewInterfaceDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2);
 }
@@ -22707,7 +22581,7 @@ function viewInterfaceDeclaration$extendsTypeClause(this: RecordHandle) {
 		viewSlot<T.ExtendsTypeClause | undefined>(this, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlots<T.Identifier | T.NestedTypeIdentifier | T.GenericType>(this, 2, true);
+				return viewSlots<T.Identifier | T.QualifiedIdentifier | T.GenericType>(this, 2, true);
 			}
 		],
 		true
@@ -22757,7 +22631,7 @@ function viewInterfaceDeclaration(data: RecordPosition, tree: TreeHandle): T.Int
 }
 
 function viewExtendsTypeClause$types(this: RecordHandle) {
-	return viewSlots<T.Identifier | T.NestedTypeIdentifier | T.GenericType>(this, 2, true);
+	return viewSlots<T.Identifier | T.QualifiedIdentifier | T.GenericType>(this, 2, true);
 }
 function viewExtendsTypeClause(data: RecordPosition, tree: TreeHandle): T.ExtendsTypeClause.Parsed {
 	const node = {
@@ -23743,7 +23617,7 @@ function viewConditionalType(data: RecordPosition, tree: TreeHandle): T.Conditio
 }
 
 function viewGenericType$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.NestedTypeIdentifier>(this, 2);
+	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 2);
 }
 function viewGenericType$typeArguments(this: RecordHandle) {
 	return hoistRead(viewSlot<T.TypeArguments>(this, 3), [listElementsHop('types', 'items')], true);
@@ -29004,6 +28878,38 @@ function viewFormalParametersElementsReceiverGroup(
 	return node as unknown as T.FormalParametersElementsReceiverGroup.Parsed;
 }
 
+function viewQualifiedIdentifier$qualifier(this: RecordHandle) {
+	return viewSlot<T.Identifier | T.QualifiedIdentifier>(this, 2);
+}
+function viewQualifiedIdentifier$name(this: RecordHandle) {
+	return viewSlot<T.Identifier>(this, 3);
+}
+function viewQualifiedIdentifier(data: RecordPosition, tree: TreeHandle): T.QualifiedIdentifier.Parsed {
+	const node = {
+		$type: TSKindId.QualifiedIdentifier as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		qualifier: viewQualifiedIdentifier$qualifier,
+		name: viewQualifiedIdentifier$name,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { qualifier: $with$qualifier, name: $with$name, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedIdentifier.Parsed;
+}
+
 function viewInterfaceBody$opening(this: RecordHandle) {
 	return childSlot(this, 2);
 }
@@ -29461,7 +29367,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapObjectAssignmentPattern(d as unknown as T.ObjectAssignmentPattern, t),
 	[TSKindId.Array]: (d, t) => wrapArray(d as unknown as T.Array, t),
 	[TSKindId.ArrayPattern]: (d, t) => wrapArrayPattern(d as unknown as T.ArrayPattern, t),
-	[TSKindId.NestedIdentifier]: (d, t) => wrapNestedIdentifier(d as unknown as T.NestedIdentifier, t),
 	[TSKindId.Class]: (d, t) => wrapClass(d as unknown as T.Class, t),
 	[TSKindId.ClassDeclaration]: (d, t) => wrapClassDeclaration(d as unknown as T.ClassDeclaration, t),
 	[TSKindId.ClassHeritage]: (d, t) => wrapClassHeritage(d as unknown as T.ClassHeritage, t),
@@ -29521,7 +29426,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Module]: (d, t) => wrapModule(d as unknown as T.Module, t),
 	[TSKindId.InternalModule]: (d, t) => wrapInternalModule(d as unknown as T.InternalModule, t),
 	[TSKindId.ImportAlias]: (d, t) => wrapImportAlias(d as unknown as T.ImportAlias, t),
-	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapNestedTypeIdentifier(d as unknown as T.NestedTypeIdentifier, t),
 	[TSKindId.InterfaceDeclaration]: (d, t) => wrapInterfaceDeclaration(d as unknown as T.InterfaceDeclaration, t),
 	[TSKindId.ExtendsTypeClause]: (d, t) => wrapExtendsTypeClause(d as unknown as T.ExtendsTypeClause, t),
 	[TSKindId.EnumDeclaration]: (d, t) => wrapEnumDeclaration(d as unknown as T.EnumDeclaration, t),
@@ -29712,6 +29616,8 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapFormalParametersElementsReceiver(d as unknown as T.FormalParametersElementsReceiver, t),
 	[TSKindId.FormalParametersElementsReceiverGroup]: (d, t) =>
 		wrapFormalParametersElementsReceiverGroup(d as unknown as T.FormalParametersElementsReceiverGroup, t),
+	[TSKindId.QualifiedIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
+	[TSKindId.NestedTypeIdentifier]: (d, t) => wrapQualifiedIdentifier(d as unknown as T.QualifiedIdentifier, t),
 	[TSKindId.InterfaceBody]: (d, t) => wrapInterfaceBody(d as unknown as T.InterfaceBody, t),
 	[TSKindId.UnescapedDoubleStringFragment]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.UnescapedSingleStringFragment]: (d, t) => wrapLeaf(d, t),
@@ -29768,7 +29674,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ObjectAssignmentPattern]: viewObjectAssignmentPattern,
 	[TSKindId.Array]: viewArray,
 	[TSKindId.ArrayPattern]: viewArrayPattern,
-	[TSKindId.NestedIdentifier]: viewNestedIdentifier,
 	[TSKindId.Class]: viewClass,
 	[TSKindId.ClassDeclaration]: viewClassDeclaration,
 	[TSKindId.ClassHeritage]: viewClassHeritage,
@@ -29820,7 +29725,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Module]: viewModule,
 	[TSKindId.InternalModule]: viewInternalModule,
 	[TSKindId.ImportAlias]: viewImportAlias,
-	[TSKindId.NestedTypeIdentifier]: viewNestedTypeIdentifier,
 	[TSKindId.InterfaceDeclaration]: viewInterfaceDeclaration,
 	[TSKindId.ExtendsTypeClause]: viewExtendsTypeClause,
 	[TSKindId.EnumDeclaration]: viewEnumDeclaration,
@@ -29961,6 +29865,8 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.ReceiverParameterDeclaration]: viewReceiverParameterDeclaration,
 	[TSKindId.FormalParametersElementsReceiver]: viewFormalParametersElementsReceiver,
 	[TSKindId.FormalParametersElementsReceiverGroup]: viewFormalParametersElementsReceiverGroup,
+	[TSKindId.QualifiedIdentifier]: viewQualifiedIdentifier,
+	[TSKindId.NestedTypeIdentifier]: viewQualifiedIdentifier,
 	[TSKindId.InterfaceBody]: viewInterfaceBody
 };
 

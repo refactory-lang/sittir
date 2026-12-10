@@ -1508,11 +1508,15 @@ What link makes of a hidden choice rule: `'enum'` (every member a literal),
 `'named-arms'` (a named-arm choice, left a polymorph), or `'supertype'`
 (every member, nested choices flattened, supertype-compatible).
 
+### `packages/codegen/src/dsl/rule-patterns.ts::optionalReferenceOf`
+
+The symbol an optional holds, seen through precedence and field wrappers: `optional(x)`, `optional(field(f, x))` and `field(f, optional(x))` all give `x`. It is built on `optionalContentOf`, the predicate enrich's clause hoist reads, so the cycle pick sees an optional slot as enrich does.
+
 ### `packages/codegen/src/dsl/rule-patterns.ts::hiddenChoiceClass`
 
 The one hidden-choice classification, used by link's
 `classifyHiddenChoiceRule` and by the automatic stamp's `isSupertypeOwner`.
-No class for a hoisted rule or a rule whose root is not a CHOICE (a
+No class for a rule whose root is not a CHOICE (a
 `PREC`-wrapped choice included). Otherwise `'enum'` when every top-level
 member is a literal (`isEnumMember`), `'named-arms'` when `namedArms` says so,
 `'supertype'` when every member of the flattened choice
@@ -1523,7 +1527,7 @@ sees the resolved rule, where it is gone, so both must classify the core alike
 (scm's `_group_expression`). `storageBodyOf` resolves a named alias's storage rule for the
 literal test; `namedArms` is supplied because link reads that fact from the
 raw rules. A declared supertype is link's own override and not part of this
-test.
+test. The automatic stamp's `isSupertypeOwner` withholds the class from a hoisted rule, which is the DSL layer reading its own stamp.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::ChoiceShape`
 
@@ -1997,14 +2001,17 @@ more members stay a ChoiceRule (enum-shaped). No annotations are attached.
 /**
  * Return the rule to inline for a hidden symbol target, or `null` if the
  * target should not be inlined. Takes the referring symbol and the
- * `InlineRefsCtx` (rules + `hoistedKinds`) and resolves the target itself.
+ * `InlineRefsCtx` (rules + `cycleSeats`) and resolves the target itself.
  * Two target shapes are inlined:
- *  - Hoisted hidden rules (`ctx.hoistedKinds`): inline the body (the
+ *  - A hidden rule whose body is a sequence and whose reference is not in an
+ *    inline cycle (not in `ctx.cycleSeats`): inline the body (the
  *    seq-with-fields) so the referrer's field walker sees the fields directly.
+ *    No rule's annotations decide it. A rule forwarding to one symbol, an
+ *    external's placeholder included, is not a group and keeps its slot.
  *  - Hidden MULTI helpers (body unwraps to a `repeat` / `repeat1`):
  *    inline the whole target rule so the wrapper survives and the
  *    walker marks the child slot as multi-valued.
- * All other hidden rules stay as-is — they are distinct structural
+ * A cycle member that seats or holds is never inlined. All other hidden rules stay as-is — they are distinct structural
  * nodes or dispatch points.
  */
 ```
@@ -6789,7 +6796,7 @@ Whether a kind is hidden on the generated surface, from the two parser symbol fl
 
 ### `packages/codegen/src/dsl/symbol-table.ts::seatedOf`
 
-A kind seats on its parent when its rule is `hoisted` and its content lands
+A kind seats on its parent when its rule is `hoisted`, or is the member picked for an inline cycle it sits in (`cycleRole` `seat`, from `LinkedGrammar.cycleSeats`; the role is authoritative for a cycle member), and its content lands
 in a node its parent emits. A kind the parser declares a supertype (`supertype` on its
 kind entry) has no node: its subtypes reach the parent's slot directly,
 the way any supertype's do, so there is nothing to seat. Typescript
@@ -6797,9 +6804,8 @@ the way any supertype's do, so there is nothing to seat. Typescript
 `export_statement`'s variants, both supertypes to the parser, so link
 classifies it a supertype and its node claims its arms.
 
-Link reads it to decide whether a hidden rule is left as a hoisted form
-(`classifyHiddenRule`), assemble to classify the kind before the node exists,
-and the node for `seated`, so all three read the same fact.
+Assemble reads it to classify the kind before the node exists, and the node for
+`seated`, so both read the same fact.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::supertypeArmsOf`
 
@@ -6969,11 +6975,11 @@ Removes a default alias from each step that carries it, unless another productio
 
 ### `packages/codegen/src/dsl/symbol-table.ts::predictSymbolTable`
 
-Predicts the parser's symbol table from the evaluated grammar by porting tree-sitter's preparation: live rules (`liveRuleNames`), interning, token extraction (the `word` rule first), single-use whole-rule token replacement, externals (a literal external is an anonymous token), extras, repeat expansion, flattening, reachability from the start rule and the extras (every external is reachable), default aliases and their clearing. Symbols are ordered terminals, externals, then non-inlined nonterminals, then the aliases no symbol displays as, sorted by name and namedness; ids follow that order from 1 and C names come from `sanitizeCIdentifier` with numeric suffixes on collision. Each symbol's name is its display name — its default alias when it has one — and its visible, named, supertype and aliased-non-terminal flags follow tree-sitter's metadata. A default alias replaces the symbol's metadata, so a declared supertype a default alias displays carries no supertype flag, as in parser.c's `ts_symbol_metadata` (python `_match_block`, shown as `match_block`). A reference that names no rule and no external is what tree-sitter rejects the grammar for; the prediction does not stop there. Such a reference stays an opaque nonterminal step (so the rule holding it keeps its class) that is never issued a symbol, and every such name is returned in `undefinedNames` beside the table of the names that are defined. `kindTableOfSymbolTable` turns the table into rows exactly as it turns parser.c's.
+Predicts the parser's symbol table from the evaluated grammar by porting tree-sitter's preparation: live rules (`liveRuleNames`), interning, token extraction (the `word` rule first), single-use whole-rule token replacement, externals (a literal external is an anonymous token), extras, repeat expansion, flattening, reachability from the start rule and the extras (every external is reachable), default aliases and their clearing. Symbols are ordered terminals, externals, then non-inlined nonterminals, then the aliases no symbol displays as, sorted by name and namedness; ids follow that order from 1 and C names come from `sanitizeCIdentifier` with numeric suffixes on collision. Each symbol's name is its display name — its default alias when it has one — and its visible, named, supertype and aliased-non-terminal flags follow tree-sitter's metadata. A default alias replaces the symbol's metadata, so a declared supertype a default alias displays carries no supertype flag, as in parser.c's `ts_symbol_metadata` (python `_match_block`, shown as `match_block`). A reference that names no rule and no external is what tree-sitter rejects the grammar for; the prediction does not stop there. Such a reference stays an opaque nonterminal step (so the rule holding it keeps its class) that is never issued a symbol, and every such name is returned in `undefinedNames` beside the table of the names that are defined. `kindTableOfSymbolTable` turns the table into rows exactly as it turns parser.c's. The folds are tree-sitter's symbol map: a symbol with a default alias maps onto the symbol whose own name and kind are the alias, else onto the least symbol with the same default alias; a terminal maps onto the first symbol with its name and kind, unless that symbol already maps onto it. Least is tree-sitter's symbol order — externals, then terminals, then nonterminals, each by index — not the id order, so a symbol can map onto a later id (typescript's string fragments onto the external `_template_chars`).
 
 ### `packages/codegen/src/dsl/symbol-table.ts::PredictedSymbolTable`
 
-A predicted symbol table, its predicted field table (`predictedFields`), and the names the grammar references that are neither rules nor externals. Tree-sitter rejects a grammar with any; the table still answers for every defined name, so enrich can classify a grammar before its undefined names are reported. `eofNotLast` lists the rules with a production that continues past the end of the input (`eofNotLastSites`).
+A predicted symbol table, its predicted field table (`predictedFields`), its folds (each public symbol id with the ids that map onto it), and the names the grammar references that are neither rules nor externals. Tree-sitter rejects a grammar with any; the table still answers for every defined name, so enrich can classify a grammar before its undefined names are reported. `eofNotLast` lists the rules with a production that continues past the end of the input (`eofNotLastSites`).
 
 ### `packages/codegen/src/dsl/symbol-table.ts::PredictedKinds`
 
@@ -7001,7 +7007,7 @@ The id tables `predictKindCatalog` predicts and the rows they hold, with the gra
 
 ### `packages/codegen/src/dsl/symbol-table.ts::predictKindCatalog`
 
-The id tables tree-sitter would generate for a grammar, and the kind-catalog rows they hold. The kind ids are `predictSymbolTable` turned into rows by `kindTableOfSymbolTable`, with the declared visible externals stamped as the parser catalog's are. The field ids are the predicted field names joined as the parser's are (`joinIdNames` with `deriveFieldRuntimeName`). The folds are empty. The rows leave out `lexicalRank`, which the prediction does not derive faithfully. A grammar with undefined names still gets the rows of its defined names; the names come back in `undefinedNames`, and an undefined name has no row.
+The id tables tree-sitter would generate for a grammar, and the kind-catalog rows they hold. The kind ids are `predictSymbolTable` turned into rows by `kindTableOfSymbolTable`, with the declared visible externals stamped as the parser catalog's are. The field ids are the predicted field names joined as the parser's are (`joinIdNames` with `deriveFieldRuntimeName`). The folds are `predictSymbolTable`'s, the ones parser.c's `ts_symbol_map` holds. The rows leave out `lexicalRank`, which the prediction does not derive faithfully. A grammar with undefined names still gets the rows of its defined names; the names come back in `undefinedNames`, and an undefined name has no row.
 
 ### `packages/codegen/src/dsl/symbol-table.ts::predictedKindsOf`
 
@@ -9220,6 +9226,10 @@ A rule's own id followed by the ids it absorbed (`absorbedIds`): every id that n
 ### `packages/codegen/src/dsl/rule-attrs.ts::spelledFieldsWithin`
 
 The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. A rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
+
+### `packages/codegen/src/dsl/annotations.ts::foldOf`
+
+The kinds a rule's annotations say its `merge` folds (the bag's `fold` entry, which `compiler/alias-envelopes.ts::copyFoldBodies` writes on the display's rule), or none. The one reader of that entry: assemble reads it to link each fold (`compiler/alias-envelopes.ts::linkFolds`), and the node map to name a fold's node by its display.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 

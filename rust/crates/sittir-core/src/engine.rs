@@ -3178,15 +3178,15 @@ impl<G: EngineGrammar> Engine<G> {
             Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
         };
         let refused = |writer: crate::arena::ParsedWriter<'_>, refusal: crate::arena::HydrateError| Self::given_back(refusal.describe(&G::kind_name), writer.abandon(entry));
+        let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
         let root = if root.is_error() {
-            let root = match crate::arena::hydrate_error(&mut tree.walk(), source, Some(read), grammar.surface_kinds(), &mut writer) {
+            let root = match crate::arena::hydrate_error(&mut tree.walk(), &ctx, Some(read), grammar.surface_kinds(), &mut writer) {
                 Ok(root) => root,
                 Err(refusal) => return Err(refused(writer, refusal)),
             };
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
             root
         } else {
-            let mut ctx = crate::read::ReadCtx::new(source, crate::types::TreeId(0), grammar.decided_kind()).with_read_options(&self.options);
             let (mut placed, mut apart) = (Vec::new(), Vec::new());
             let root = match crate::arena::hydrate_whole::<N>(&mut tree.walk(), &mut ctx, Some(read), grammar.surface_kinds(), G::named_kind, &mut writer, &mut placed, &mut apart) {
                 Ok(root) => root,

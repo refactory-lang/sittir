@@ -25,6 +25,6 @@ describe('loadNodeModel slot tables', () => {
 			node.text === '__init__' && node.childCount === 0 ? node : Array.from({ length: node.childCount }, (_, at) => named(node.child(at)!)).find((hit) => hit !== undefined);
 		const name = named(tree.root)!;
 		expect(name.grammarId).not.toBe(name.typeId);
-		expect(readIdentityOf((await loadNodeModel('python')).relaxes)(name)).toBe(name.typeId);
+		expect(readIdentityOf(await loadNodeModel('python'))(name)).toBe(name.typeId);
 	});
 });

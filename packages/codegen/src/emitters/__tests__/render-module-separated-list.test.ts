@@ -19,6 +19,7 @@ import { NO_JOINS } from '../../compiler/model/join-seams/index.ts';
 import { CHOICE, FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { preference } from '../../dsl/primitives/preference.ts';
+import { registerOptions } from '../../compiler/model/site-preferences.ts';
 import {
 	AssembledBranch,
 	AssembledPattern,
@@ -209,9 +210,11 @@ describe('buildTypedTemplateBody — separatedList ListView wiring', () => {
 			separator: { value: sepChoice, trailing: 'optional', leading: 'optional' }
 		};
 		const nodeMap = withGeneratedIdTables((kindEntries) => makeMemberNodeMap(rule, { separatorRule: sepChoice }, kindEntries)).nodeMap;
+		const options = { member_list: { 'member:/separator/kind': preference('semi') } } as never;
+		registerOptions({ nodeMap, kindEntries: collectGeneratedKindEntries(GENERATED_ID_TABLES), options });
 		const emitted = emitRenderModule('rust', emittedTemplates({ member_list: slot('member') }), nodeMap, GENERATED_ID_TABLES, {
 			renderRules: { rules: {} },
-			options: { member_list: { 'member:/separator/kind': preference('semi') } } as never,
+			options,
 			joins: NO_JOINS
 		}).nodeRs.contents;
 

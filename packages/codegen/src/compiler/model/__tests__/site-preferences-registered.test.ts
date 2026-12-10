@@ -55,7 +55,8 @@ describe('registerOptions — spelling sites', () => {
 
 	it('emit reads the registration and stamps none of its own', () => {
 		const { nodeMap, prefix } = withGeneratedIdTablesFixture(hexNodeMap);
-		collectSitePreferences({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0X') } } as never });
+		const collect = () => collectSitePreferences({ nodeMap, kindEntries: [], options: { hex: { 'prefix:': preference('0X') } } as never });
+		expect(collect).toThrow(/compile resolved 'undefined'/);
 		expect(prefix.registeredOption).toBeUndefined();
 		expect(prefix.optionDefaultArm).toBeUndefined();
 	});

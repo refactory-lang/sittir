@@ -1,0 +1,201 @@
+name: Corpus reference
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: The runner label every job runs on, which benchmarks.yml sets once
+        type: string
+        required: true
+      sittir-ref:
+        type: string
+        required: true
+      profile:
+        type: string
+        required: true
+      grammars:
+        description: The grammars to measure, space-separated; empty measures every grammar corpora.json pins
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  CARGO_NET_RETRY: '10'
+  CARGO_HTTP_MULTIPLEXING: 'false'
+
+jobs:
+  plan:
+    name: The grammars to measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      grammars: ${{ steps.grammars.outputs.grammars }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+      - id: grammars
+        shell: bash
+        env:
+          GRAMMARS: ${{ inputs.grammars }}
+        run: node scripts/ci/paired-refs/reference/fetch-corpora.mts --grammars "$GRAMMARS" >> "$GITHUB_OUTPUT"
+
+  measure:
+    name: ${{ matrix.grammar }}, copy ${{ matrix.copy }} (${{ inputs.runner }})
+    needs: plan
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 360
+    env:
+      # The addons the job builds, which the tree's fingerprint then covers.
+      # The regex corpus is derived from typescript's, so its job needs both.
+      GRAMMARS: ${{ matrix.grammar == 'regex' && 'typescript regex' || matrix.grammar }}
+    strategy:
+      fail-fast: false
+      matrix:
+        grammar: ${{ fromJSON(needs.plan.outputs.grammars) }}
+        copy: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+          cache: pnpm
+      - uses: ./.github/actions/rust-toolchain
+        with:
+          components: llvm-tools
+      - name: Resolve the commit
+        shell: bash
+        env:
+          FEATURE_REF: ${{ inputs.sittir-ref }}
+          MASTER_REF: ${{ inputs.sittir-ref }}
+          PROFILE: ${{ inputs.profile }}
+          ARENA: 'true'
+          CANDIDATES: ''
+          BUILD_PATH: ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/trees"
+          scripts/ci/paired-refs/resolve-refs.sh "$RUNNER_TEMP/corpus-reference"
+      # The copies build the same tree, so the first alone packs what it built,
+      # and typescript's alone is stored.
+      - name: Build sittir
+        shell: bash
+        env:
+          BUILD_STORE: 'true'
+          BUILD_STORE_OUTBOX: ${{ matrix.grammar == 'typescript' && matrix.copy == 1 && format('{0}/outbox', runner.temp) || '' }}
+        run: scripts/ci/paired-refs/build-trees.sh "$RUNNER_TEMP/corpus-reference" "$RUNNER_TEMP/trees" feature
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.grammar == 'typescript' && matrix.copy == 1
+        with:
+          name: corpus-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-feature
+          path: ${{ runner.temp }}/outbox/feature/
+          retention-days: 1
+          if-no-files-found: ignore
+      - name: Fingerprint the built tree
+        shell: bash
+        run: (cd "$RUNNER_TEMP/trees/feature" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/corpus-reference/before-feature.json" $GRAMMARS)
+      - name: Fetch the pinned corpus (read only, nothing run from it)
+        shell: bash
+        env:
+          GRAMMAR: ${{ matrix.grammar }}
+        run: node scripts/ci/paired-refs/reference/fetch-corpora.mts "$RUNNER_TEMP/corpus-reference/corpora" "$GRAMMAR"
+      - name: Derive the regex corpus from typescript's
+        if: matrix.grammar == 'regex'
+        shell: bash
+        env:
+          NODE_ENV: production
+        run: node scripts/ci/paired-refs/reference/derive-regex-corpus.mjs "$RUNNER_TEMP/trees/feature" "$RUNNER_TEMP/corpus-reference/corpora"
+      - name: Admit the files the parser accepts
+        shell: bash
+        env:
+          NODE_ENV: production
+          GRAMMAR: ${{ matrix.grammar }}
+        run: node scripts/ci/paired-refs/reference/admit.mjs "$RUNNER_TEMP/trees/feature" "$RUNNER_TEMP/corpus-reference/corpora" "$GRAMMAR"
+      - name: Build the tree-sitter walk probe on sittir's parser
+        shell: bash
+        env:
+          SITTIR_GRAMMAR: ${{ matrix.grammar }}
+          SITTIR_SRC: ${{ runner.temp }}/trees/feature/packages/${{ matrix.grammar }}/.sittir/src
+          CARGO_TARGET_DIR: ${{ runner.temp }}/walk-target
+        run: cargo build --release --manifest-path scripts/ci/paired-refs/reference/walk/Cargo.toml
+      - name: Measure each tool in alternating fresh processes
+        shell: bash
+        env:
+          WALK: ${{ runner.temp }}/walk-target/release/walk
+          GRAMMAR: ${{ matrix.grammar }}
+        run: node scripts/ci/paired-refs/reference/run.mts "$RUNNER_TEMP/corpus-reference/runs" "$RUNNER_TEMP/trees/feature" "$RUNNER_TEMP/corpus-reference/corpora" "$GRAMMAR" 2>&1 | tee "$RUNNER_TEMP/corpus-reference/run.log"
+      - name: Check the tree did not change during measurement
+        shell: bash
+        run: |
+          (cd "$RUNNER_TEMP/trees/feature" && node "$GITHUB_WORKSPACE/scripts/ci/arena-benchmark-report.mjs" capture "$RUNNER_TEMP/corpus-reference/after-feature.json" $GRAMMARS)
+          node scripts/ci/arena-benchmark-report.mjs verify "$RUNNER_TEMP/corpus-reference/before-feature.json" "$RUNNER_TEMP/corpus-reference/after-feature.json"
+      - name: Summarize this copy
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:packages
+          node packages/tools/dist/profile/reference-summary.js "$RUNNER_TEMP/corpus-reference/summary.md" "$RUNNER_TEMP/corpus-reference"
+      - name: Upload samples, manifests and fingerprints (not the corpus sources)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus-reference-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.grammar }}-copy-${{ matrix.copy }}
+          path: |
+            ${{ runner.temp }}/corpus-reference/
+            !${{ runner.temp }}/corpus-reference/corpora/*/**
+          retention-days: 30
+          if-no-files-found: warn
+
+  summarize:
+    name: Per-CPU medians over every copy
+    needs: measure
+    if: always()
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.12.0'
+          cache: pnpm
+      - name: Build the harness
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build:packages
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: corpus-reference-${{ github.run_id }}-${{ github.run_attempt }}-*-copy-*
+          path: ${{ runner.temp }}/copies
+      - name: Summarize every copy that finished
+        shell: bash
+        run: |
+          copies=()
+          for d in "$RUNNER_TEMP"/copies/*/; do [[ -f $d/runs/complete.json ]] && copies+=("$d"); done
+          mkdir -p "$RUNNER_TEMP/summary"
+          node packages/tools/dist/profile/reference-summary.js "$RUNNER_TEMP/summary/summary.md" "${copies[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corpus-reference-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/summary/
+          retention-days: 30
+          if-no-files-found: warn
+
+  store:
+    needs: measure
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/benchmark-store.yml
+    with:
+      prefix: corpus-reference-bundles-${{ github.run_id }}-${{ github.run_attempt }}-
+      trees: feature

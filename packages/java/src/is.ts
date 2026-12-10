@@ -11,13 +11,19 @@ import type { NarrowTo } from '@sittir/types';
 // KindMembers: each supertype and enum kind, mapped to the kind ids it holds for.
 export interface KindMembers {
 	[TSKindId.Literal]:
-		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.True
 		| TSKindId.False
 		| TSKindId.CharacterLiteral
@@ -25,6 +31,14 @@ export interface KindMembers {
 		| TSKindId.StringLiteralTextBlock
 		| TSKindId.NullLiteral;
 	[TSKindId.DecimalIntegerLiteral]: TSKindId.DecimalIntegerLiteralArm1 | TSKindId.DecimalIntegerLiteralArm2;
+	[TSKindId.DecimalFloatingPointLiteral]:
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2;
+	[TSKindId.HexFloatingPointLiteral]: TSKindId.HexFloatingPointLiteralArm1 | TSKindId.HexFloatingPointLiteralArm2;
 	[TSKindId.StringLiteral]: TSKindId.StringLiteralLine | TSKindId.StringLiteralTextBlock;
 	[TSKindId.EscapeSequence]:
 		| TSKindId.EscapeSequenceArm1
@@ -40,13 +54,19 @@ export interface KindMembers {
 		| TSKindId.TernaryExpression
 		| TSKindId.UpdateExpressionPostfix
 		| TSKindId.UpdateExpressionPrefix
-		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.True
 		| TSKindId.False
 		| TSKindId.CharacterLiteral
@@ -70,13 +90,19 @@ export interface KindMembers {
 		| TSKindId.SwitchExpression;
 	[TSKindId.UpdateExpression]: TSKindId.UpdateExpressionPostfix | TSKindId.UpdateExpressionPrefix;
 	[TSKindId.PrimaryExpression]:
-		| TSKindId.DecimalFloatingPointLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.OctalIntegerLiteral
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.True
 		| TSKindId.False
 		| TSKindId.CharacterLiteral
@@ -196,24 +222,6 @@ export interface IsGuards {
 	binaryIntegerLiteral<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.BinaryIntegerLiteral };
-	readonly decimalFloatingPointLiteral: {
-		<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteral };
-		arm1<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm1 };
-		arm2<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm2 };
-	};
-	readonly hexFloatingPointLiteral: {
-		<T extends { readonly $type: number } | number>(
-			v: T
-		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.HexFloatingPointLiteral };
-		arm1<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.HexFloatingPointLiteral };
-		arm2<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.HexFloatingPointLiteral };
-	};
 	characterLiteral<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.CharacterLiteral };
@@ -675,6 +683,12 @@ export interface IsGuards {
 	blockComment<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.BlockComment };
+	decimalFloatingPointLiteralArm1<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm1 };
+	decimalFloatingPointLiteralArm2<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm2 };
 	decimalFloatingPointLiteralArm3Arm1<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm3Arm1 };
@@ -793,24 +807,8 @@ export interface IsGuards {
 		binaryInteger<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.BinaryIntegerLiteral };
-		readonly decimalFloatingPoint: {
-			<T extends { readonly $type: number } | number>(
-				v: T
-			): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteral };
-			arm1<T extends { readonly $type: number } | number>(
-				v: T
-			): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm1 };
-			arm2<T extends { readonly $type: number } | number>(
-				v: T
-			): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm2 };
-		};
-		readonly hexFloatingPoint: {
-			<T extends { readonly $type: number } | number>(
-				v: T
-			): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.HexFloatingPointLiteral };
-			arm1<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.HexFloatingPointLiteral };
-			arm2<T extends { readonly $type: number }>(v: T): v is T & { readonly $type: TSKindId.HexFloatingPointLiteral };
-		};
+		decimalFloatingPoint: IsGuards['decimalFloatingPointLiteral'];
+		hexFloatingPoint: IsGuards['hexFloatingPointLiteral'];
 		true<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.True>;
 		false<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, TSKindId.False>;
 		character<T extends { readonly $type: number } | number>(
@@ -829,6 +827,30 @@ export interface IsGuards {
 		arm2<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalIntegerLiteralArm2 };
+	};
+	readonly decimalFloatingPointLiteral: {
+		<T extends { readonly $type: number } | number>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.DecimalFloatingPointLiteral]>;
+		arm1<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm1 };
+		arm2<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.DecimalFloatingPointLiteralArm2 };
+		arm3: IsGuards['decimalFloatingPointLiteralArm3'];
+		arm4: IsGuards['decimalFloatingPointLiteralArm4'];
+	};
+	readonly hexFloatingPointLiteral: {
+		<T extends { readonly $type: number } | number>(
+			v: T
+		): v is NarrowTo<T, KindMembers[TSKindId.HexFloatingPointLiteral]>;
+		arm1<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.HexFloatingPointLiteralArm1 };
+		arm2<T extends { readonly $type: number } | number>(
+			v: T
+		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.HexFloatingPointLiteralArm2 };
 	};
 	readonly stringLiteral: {
 		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.StringLiteral]>;
@@ -1169,25 +1191,27 @@ export interface IsGuards {
 	identifier<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.Identifier };
-	hexFloatingPointLiteralArm1<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.HexFloatingPointLiteralArm1 };
 	textBlockWhiteSpace<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TextBlockWhiteSpace };
 }
 
-const _supertype_literal_ids = new Set<number>([163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 330, 331, 16]);
+const _supertype_literal_ids = new Set<number>([
+	120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 330, 331, 16
+]);
 const _supertype_decimalIntegerLiteral_ids = new Set<number>([120, 121]);
+const _supertype_decimalFloatingPointLiteral_ids = new Set<number>([122, 123, 124, 125, 126, 127]);
+const _supertype_hexFloatingPointLiteral_ids = new Set<number>([128, 129]);
 const _supertype_stringLiteral_ids = new Set<number>([330, 331]);
 const _supertype_escapeSequence_ids = new Set<number>([130, 131, 132, 133, 134]);
 const _supertype_expression_ids = new Set<number>([
-	174, 175, 176, 177, 179, 334, 335, 163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 330, 331, 16, 186, 115, 327, 1, 185, 187,
-	189, 191, 192, 194, 183, 190, 180, 173, 199
+	174, 175, 176, 177, 179, 334, 335, 120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 330, 331, 16,
+	186, 115, 327, 1, 185, 187, 189, 191, 192, 194, 183, 190, 180, 173, 199
 ]);
 const _supertype_updateExpression_ids = new Set<number>([334, 335]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	163, 120, 121, 2, 3, 4, 164, 5, 6, 7, 330, 331, 16, 186, 115, 327, 1, 185, 187, 189, 191, 192, 194, 183, 190
+	120, 121, 2, 3, 4, 122, 123, 124, 125, 126, 127, 128, 129, 5, 6, 7, 330, 331, 16, 186, 115, 327, 1, 185, 187, 189,
+	191, 192, 194, 183, 190
 ]);
 const _supertype_statement_ids = new Set<number>([
 	242, 251, 252, 258, 275, 280, 276, 254, 212, 213, 230, 231, 232, 233, 211, 69, 214, 215, 216, 217, 218, 219, 199, 220,
@@ -1207,6 +1231,8 @@ const _supertype_layout_ids = new Set<number>([151, 152, 153, 154, 155, 156, 157
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Literal, _supertype_literal_ids],
 	[TSKindId.DecimalIntegerLiteral, _supertype_decimalIntegerLiteral_ids],
+	[TSKindId.DecimalFloatingPointLiteral, _supertype_decimalFloatingPointLiteral_ids],
+	[TSKindId.HexFloatingPointLiteral, _supertype_hexFloatingPointLiteral_ids],
 	[TSKindId.StringLiteral, _supertype_stringLiteral_ids],
 	[TSKindId.EscapeSequence, _supertype_escapeSequence_ids],
 	[TSKindId.Expression, _supertype_expression_ids],
@@ -1282,17 +1308,16 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_HexIntegerLiteral_guard = _g(TSKindId.HexIntegerLiteral);
 	const _kind_OctalIntegerLiteral_guard = _g(TSKindId.OctalIntegerLiteral);
 	const _kind_BinaryIntegerLiteral_guard = _g(TSKindId.BinaryIntegerLiteral);
-	const _kind_DecimalFloatingPointLiteralArm1_guard = _g(TSKindId.DecimalFloatingPointLiteralArm1);
-	const _kind_DecimalFloatingPointLiteralArm2_guard = _g(TSKindId.DecimalFloatingPointLiteralArm2);
-	const _kind_HexFloatingPointLiteralArm1_guard = _g(TSKindId.HexFloatingPointLiteralArm1);
-	const _kind_HexFloatingPointLiteral_guard = _g(TSKindId.HexFloatingPointLiteral);
-	const _kind_HexFloatingPointLiteralArm2_guard = _g(TSKindId.HexFloatingPointLiteralArm2);
 	const _kind_True_guard = _mg(TSKindId.True);
 	const _kind_False_guard = _mg(TSKindId.False);
 	const _kind_CharacterLiteral_guard = _g(TSKindId.CharacterLiteral);
 	const _kind_NullLiteral_guard = _mg(TSKindId.NullLiteral);
 	const _kind_DecimalIntegerLiteralArm1_guard = _g(TSKindId.DecimalIntegerLiteralArm1);
 	const _kind_DecimalIntegerLiteralArm2_guard = _g(TSKindId.DecimalIntegerLiteralArm2);
+	const _kind_DecimalFloatingPointLiteralArm1_guard = _g(TSKindId.DecimalFloatingPointLiteralArm1);
+	const _kind_DecimalFloatingPointLiteralArm2_guard = _g(TSKindId.DecimalFloatingPointLiteralArm2);
+	const _kind_HexFloatingPointLiteralArm1_guard = _g(TSKindId.HexFloatingPointLiteralArm1);
+	const _kind_HexFloatingPointLiteralArm2_guard = _g(TSKindId.HexFloatingPointLiteralArm2);
 	const _kind_StringLiteralLine_guard = _g(TSKindId.StringLiteralLine);
 	const _kind_StringLiteralTextBlock_guard = _g(TSKindId.StringLiteralTextBlock);
 	const _kind_EscapeSequenceArm1_guard = _g(TSKindId.EscapeSequenceArm1);
@@ -1461,14 +1486,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_FloatingPointType_guard = _mg(TSKindId.FloatingPointType);
 	const _kind_BooleanType_guard = _mg(TSKindId.BooleanType);
 	const _kind_TextBlockWhiteSpace_guard = _g(TSKindId.TextBlockWhiteSpace);
-	const _form_DecimalFloatingPointLiteral_guard = _vg(_g(TSKindId.DecimalFloatingPointLiteral), {
-		arm1: _kind_DecimalFloatingPointLiteralArm1_guard,
-		arm2: _kind_DecimalFloatingPointLiteralArm2_guard
-	});
-	const _form_HexFloatingPointLiteral_guard = _vg(_g(TSKindId.HexFloatingPointLiteral), {
-		arm1: _at(_kind_HexFloatingPointLiteral_guard, 'content', _kind_HexFloatingPointLiteralArm1_guard),
-		arm2: _at(_kind_HexFloatingPointLiteral_guard, 'content', _kind_HexFloatingPointLiteralArm2_guard)
-	});
 	const _form_CastExpression_guard = _vg(_g(TSKindId.CastExpression), {
 		arm: _at(_kind_CastExpression_guard, 'castExpressionArm', _kind_CastExpressionArm_guard)
 	});
@@ -1574,6 +1591,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm1: _kind_DecimalIntegerLiteralArm1_guard,
 		arm2: _kind_DecimalIntegerLiteralArm2_guard
 	});
+	const _supertype_hexFloatingPointLiteral_guard = _vg(_mg(164), {
+		arm1: _kind_HexFloatingPointLiteralArm1_guard,
+		arm2: _kind_HexFloatingPointLiteralArm2_guard
+	});
 	const _supertype_stringLiteral_guard = _vg(_mg(165), {
 		line: _kind_StringLiteralLine_guard,
 		textBlock: _kind_StringLiteralTextBlock_guard
@@ -1622,33 +1643,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		arm1: _kind_DecimalFloatingPointLiteralArm4Arm1_guard,
 		arm2: _kind_DecimalFloatingPointLiteralArm4Arm2_guard
 	});
-	const _supertype_literal_guard = _vg(_mg(161), {
-		decimalInteger: _supertype_decimalIntegerLiteral_guard,
-		hexInteger: _kind_HexIntegerLiteral_guard,
-		octalInteger: _kind_OctalIntegerLiteral_guard,
-		binaryInteger: _kind_BinaryIntegerLiteral_guard,
-		decimalFloatingPoint: _form_DecimalFloatingPointLiteral_guard,
-		hexFloatingPoint: _form_HexFloatingPointLiteral_guard,
-		true: _kind_True_guard,
-		false: _kind_False_guard,
-		character: _kind_CharacterLiteral_guard,
-		string: _supertype_stringLiteral_guard,
-		null: _kind_NullLiteral_guard
-	});
-	const _supertype_primaryExpression_guard = _vg(_mg(182), {
-		literal: _supertype_literal_guard,
-		class: _form_ClassLiteral_guard,
-		this: _kind_This_guard,
-		qualifiedThis: _kind_QualifiedThis_guard,
-		identifier: _kind_Identifier_guard,
-		parenthesized: _kind_ParenthesizedExpression_guard,
-		objectCreation: _form_ObjectCreationExpression_guard,
-		fieldAccess: _kind_FieldAccess_guard,
-		arrayAccess: _kind_ArrayAccess_guard,
-		methodInvocation: _form_MethodInvocation_guard,
-		methodReference: _form_MethodReference_guard,
-		arrayCreation: _form_ArrayCreationExpression_guard,
-		template: _kind_TemplateExpression_guard
+	const _supertype_decimalFloatingPointLiteral_guard = _vg(_mg(163), {
+		arm1: _kind_DecimalFloatingPointLiteralArm1_guard,
+		arm2: _kind_DecimalFloatingPointLiteralArm2_guard,
+		arm3: _supertype_decimalFloatingPointLiteralArm3_guard,
+		arm4: _supertype_decimalFloatingPointLiteralArm4_guard
 	});
 	const _supertype_statement_guard = _vg(_mg(210), {
 		declaration: _supertype_declaration_guard,
@@ -1673,6 +1672,34 @@ export function guardsWith(test: KindTest): IsGuards {
 		try: _supertype_tryStatement_guard,
 		tryWithResources: _kind_TryWithResourcesStatement_guard
 	});
+	const _supertype_literal_guard = _vg(_mg(161), {
+		decimalInteger: _supertype_decimalIntegerLiteral_guard,
+		hexInteger: _kind_HexIntegerLiteral_guard,
+		octalInteger: _kind_OctalIntegerLiteral_guard,
+		binaryInteger: _kind_BinaryIntegerLiteral_guard,
+		decimalFloatingPoint: _supertype_decimalFloatingPointLiteral_guard,
+		hexFloatingPoint: _supertype_hexFloatingPointLiteral_guard,
+		true: _kind_True_guard,
+		false: _kind_False_guard,
+		character: _kind_CharacterLiteral_guard,
+		string: _supertype_stringLiteral_guard,
+		null: _kind_NullLiteral_guard
+	});
+	const _supertype_primaryExpression_guard = _vg(_mg(182), {
+		literal: _supertype_literal_guard,
+		class: _form_ClassLiteral_guard,
+		this: _kind_This_guard,
+		qualifiedThis: _kind_QualifiedThis_guard,
+		identifier: _kind_Identifier_guard,
+		parenthesized: _kind_ParenthesizedExpression_guard,
+		objectCreation: _form_ObjectCreationExpression_guard,
+		fieldAccess: _kind_FieldAccess_guard,
+		arrayAccess: _kind_ArrayAccess_guard,
+		methodInvocation: _form_MethodInvocation_guard,
+		methodReference: _form_MethodReference_guard,
+		arrayCreation: _form_ArrayCreationExpression_guard,
+		template: _kind_TemplateExpression_guard
+	});
 	const _supertype_expression_guard = _vg(_mg(172), {
 		assignment: _kind_AssignmentExpression_guard,
 		binary: _kind_BinaryExpression_guard,
@@ -1689,8 +1716,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		program: _kind_Program_guard,
 		octalIntegerLiteral: _kind_OctalIntegerLiteral_guard,
 		binaryIntegerLiteral: _kind_BinaryIntegerLiteral_guard,
-		decimalFloatingPointLiteral: _form_DecimalFloatingPointLiteral_guard,
-		hexFloatingPointLiteral: _form_HexFloatingPointLiteral_guard,
 		characterLiteral: _kind_CharacterLiteral_guard,
 		stringInterpolation: _kind_StringInterpolation_guard,
 		multilineStringLiteralArm1: _kind_MultilineStringLiteralArm1_guard,
@@ -1810,6 +1835,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		compactConstructorDeclaration: _kind_CompactConstructorDeclaration_guard,
 		lineComment: _kind_LineComment_guard,
 		blockComment: _kind_BlockComment_guard,
+		decimalFloatingPointLiteralArm1: _kind_DecimalFloatingPointLiteralArm1_guard,
+		decimalFloatingPointLiteralArm2: _kind_DecimalFloatingPointLiteralArm2_guard,
 		decimalFloatingPointLiteralArm3Arm1: _kind_DecimalFloatingPointLiteralArm3Arm1_guard,
 		decimalFloatingPointLiteralArm3Arm2: _kind_DecimalFloatingPointLiteralArm3Arm2_guard,
 		hexFloatingPointLiteralArm2: _kind_HexFloatingPointLiteralArm2_guard,
@@ -1848,6 +1875,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		kind: (v: { readonly $type: number }, k: number): boolean => typeof v !== 'number' && test(v, _kinds(k)),
 		literal: _supertype_literal_guard,
 		decimalIntegerLiteral: _supertype_decimalIntegerLiteral_guard,
+		decimalFloatingPointLiteral: _supertype_decimalFloatingPointLiteral_guard,
+		hexFloatingPointLiteral: _supertype_hexFloatingPointLiteral_guard,
 		stringLiteral: _supertype_stringLiteral_guard,
 		escapeSequence: _supertype_escapeSequence_guard,
 		expression: _supertype_expression_guard,
@@ -1879,7 +1908,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		this: _kind_This_guard,
 		super: _kind_Super_guard,
 		identifier: _kind_Identifier_guard,
-		hexFloatingPointLiteralArm1: _kind_HexFloatingPointLiteralArm1_guard,
 		textBlockWhiteSpace: _kind_TextBlockWhiteSpace_guard
 	}) as unknown as IsGuards;
 }

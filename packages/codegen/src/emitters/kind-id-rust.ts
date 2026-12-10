@@ -11,7 +11,6 @@ import { layoutMemberKindIds, elementWrapperKindIds, listKindIds, rootKindIds, u
 import { innerRegions, namedExtras, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { displayClaimedIds } from './node-projection.ts';
 import { relaxedWordTexts } from '../compiler/model/reserved-wordsets.ts';
-import { isFoldedCopy } from '../compiler/model/copy-folds.ts';
 
 export interface EmitKindIdRustConfig extends InnerSideCtx {
 	grammar: string;
@@ -72,22 +71,11 @@ export function shownFolds(folds: TokenFolds, nodeMap: NodeMap, entries: readonl
 	return new Map(folds).set(word, [...new Set([...(folds.get(word) ?? []), ...relaxed])]);
 }
 
-export function foldedTokens(folds: TokenFolds, shown: number, entries: readonly KindEnumEntry[]): number[] {
-	return (folds.get(shown) ?? []).filter((raw) => entries.find((entry) => entry.id === raw)?.literalText !== undefined);
-}
-
-export function copyFoldsOf(nodeMap: NodeMap): TokenFolds {
-	const folds = new Map<number, number[]>();
-	for (const fold of nodeMap.copyFolds?.values() ?? []) {
-		if (!isFoldedCopy(fold)) continue;
-		const display = nodeMap.nodes.get(fold.source)!.kindId!;
-		folds.set(display, [...(folds.get(display) ?? []), fold.copyId]);
-	}
-	return folds;
-}
-
-export function foldedIds(folds: TokenFolds, nodeMap: NodeMap, shown: number, entries: readonly KindEnumEntry[]): number[] {
-	return [...foldedTokens(folds, shown, entries), ...(copyFoldsOf(nodeMap).get(shown) ?? [])];
+export function foldedTokens(folds: TokenFolds, shown: number, entries: readonly KindEnumEntry[], nodeMap: Pick<NodeMap, 'nodes'>): number[] {
+	return (folds.get(shown) ?? []).filter((raw) => {
+		const entry = entries.find((row) => row.id === raw);
+		return entry?.literalText !== undefined || (entry !== undefined && nodeMap.nodes.get(entry.kind)?.foldedInto !== undefined);
+	});
 }
 
 export interface DecidedKindCtx {
@@ -109,8 +97,8 @@ export function decidedKindOf(nodeMap: NodeMap, ctx: DecidedKindCtx): DecidedKin
 	const claimed = ascending(displayClaimedIds(nodeMap));
 	const claims = new Set(claimed);
 	const folds = shownFolds(ctx.folds, nodeMap, ctx.entries);
-	const folded = ascending([...folds.keys(), ...copyFoldsOf(nodeMap).keys()]).flatMap((display) => {
-		const grammarIds = claims.has(display) ? [] : ascending(foldedIds(folds, nodeMap, display, ctx.entries));
+	const folded = ascending(folds.keys()).flatMap((display) => {
+		const grammarIds = claims.has(display) ? [] : ascending(foldedTokens(folds, display, ctx.entries, nodeMap));
 		return grammarIds.length === 0 ? [] : [{ display, grammarIds }];
 	});
 	return {

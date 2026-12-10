@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { foldedSymbols } from '../compiler/generated-metadata.ts';
+import { deriveGeneratedIdTablesFromParserCSource, foldedSymbols } from '../compiler/generated-metadata.ts';
+import { evaluatePackage } from '../dsl/evaluate-package.ts';
+import { predictedIdTablesOf } from '../dsl/symbol-table.ts';
+import { FULL_PIPELINE_TIMEOUT } from './helpers/timeouts.ts';
 import { grammarPackage, sittirDirOf } from '../grammars.ts';
 
 const PINS: Record<string, number> = {
 	rust: 6,
 	typescript: 9,
-	python: 8,
+	python: 6,
 	scm: 4,
 	regex: 1
 };
@@ -19,5 +22,11 @@ describe('symbol fold census', () => {
 			const folds = [...foldedSymbols(parserC)].map(([raw, publicSymbol]) => `${raw} -> ${publicSymbol}`);
 			expect(folds.length, `${grammar} folds:\n${folds.join('\n')}`).toBe(pin);
 		});
+
+		it(`${grammar}: the predicted kind catalog folds the symbols the parser folds`, async () => {
+			const parserC = readFileSync(join(sittirDirOf(grammarPackage(grammar)), 'src', 'parser.c'), 'utf8');
+			const parsed = await deriveGeneratedIdTablesFromParserCSource(parserC, 'parser.c');
+			expect(predictedIdTablesOf(await evaluatePackage(grammarPackage(grammar))).folds).toEqual(parsed.folds);
+		}, FULL_PIPELINE_TIMEOUT);
 	}
 });

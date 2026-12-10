@@ -14,6 +14,8 @@ import type {
 	OmitEach,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import {
@@ -4708,119 +4710,6 @@ function withArrayPattern(node: object, setter: string, args: readonly unknown[]
 			);
 	}
 	throw new Error(`array_pattern has no $with.${setter}`);
-}
-
-export function buildNestedIdentifier<
-	QualifierSlot extends T.NestedIdentifier.Config['qualifier'],
-	NameSlot extends T.NestedIdentifier.Config['name']
->(
-	config: RefusingConfig<T.NestedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.NestedIdentifier.Bound;
-export function buildNestedIdentifier(config: T.NestedIdentifier.Config): T.NestedIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.NestedIdentifier, [config]);
-	const _qualifier = rejectReservedText(
-		config.qualifier,
-		'NestedIdentifier.qualifier',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _name = rejectReservedText(config.name, 'NestedIdentifier.name', TSKindId.Identifier, _reservedWordset_global);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'nested_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NestedIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.NestedIdentifier as const);
-		storeCell(arena, record, 2, _qualifier);
-		storeCell(arena, record, 3, _name);
-		const node = arena.view(record);
-		return node as unknown as T.NestedIdentifier.Bound;
-	});
-}
-
-function buildNestedIdentifier$patch(source: object, config: T.NestedIdentifier.Config): T.NestedIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.NestedIdentifier, [config]);
-	const _qualifier = rejectReservedText(
-		config.qualifier,
-		'NestedIdentifier.qualifier',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _name = rejectReservedText(config.name, 'NestedIdentifier.name', TSKindId.Identifier, _reservedWordset_global);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'nested_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NestedIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.NestedIdentifier as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
-		const node = arena.view(record);
-		return node as unknown as T.NestedIdentifier.Bound;
-	});
-}
-function buildNestedIdentifier$set(
-	source: object,
-	...[slot, input]: ['qualifier', Partial<T.NestedIdentifier.Config>] | ['name', Partial<T.NestedIdentifier.Config>]
-): T.NestedIdentifier.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'qualifier':
-			case 'name':
-				return buildNestedIdentifier$patch(source, { ...(inputs.config as T.NestedIdentifier.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'qualifier': {
-			const config = input;
-			const _qualifier = rejectReservedText(
-				config.qualifier,
-				'NestedIdentifier.qualifier',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.NestedIdentifier as const,
-				'nested_identifier',
-				0,
-				'qualifier',
-				_qualifier
-			) as unknown as T.NestedIdentifier.Bound;
-		}
-		case 'name': {
-			const config = input;
-			const _name = rejectReservedText(
-				config.name,
-				'NestedIdentifier.name',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.NestedIdentifier as const,
-				'nested_identifier',
-				1,
-				'name',
-				_name
-			) as unknown as T.NestedIdentifier.Bound;
-		}
-	}
-}
-function withNestedIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value: Admit<T.Identifier | T.NestedIdentifier>) =>
-				rebuilt(node, handle, () => buildNestedIdentifier$set(node, 'qualifier', { qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildNestedIdentifier$set(node, 'name', { name: value }))
-			);
-	}
-	throw new Error(`nested_identifier has no $with.${setter}`);
 }
 
 export function buildClass<
@@ -12047,7 +11936,7 @@ function withModule(node: object, setter: string, args: readonly unknown[]): unk
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.String | T.Identifier | T.NestedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildModule$set(node, 'name', { name: value }))
 			);
 		case 'body':
@@ -12143,7 +12032,7 @@ function withInternalModule(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.String | T.Identifier | T.NestedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildInternalModule$set(node, 'name', { name: value }))
 			);
 		case 'body':
@@ -12289,7 +12178,7 @@ function withImportAlias(node: object, setter: string, args: readonly unknown[])
 				rebuilt(node, handle, () => buildImportAlias$set(node, 'name', { name: value }))
 			);
 		case 'value':
-			return applySetter(args, (value: Admit<T.Identifier | T.NestedIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildImportAlias$set(node, 'value', { value: value }))
 			);
 		case 'terminator':
@@ -12298,137 +12187,6 @@ function withImportAlias(node: object, setter: string, args: readonly unknown[])
 			);
 	}
 	throw new Error(`import_alias has no $with.${setter}`);
-}
-
-export function buildNestedTypeIdentifier<
-	QualifierSlot extends T.NestedTypeIdentifier.Config['qualifier'],
-	NameSlot extends T.NestedTypeIdentifier.Config['name']
->(
-	config: RefusingConfig<T.NestedTypeIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.NestedTypeIdentifier.Bound;
-export function buildNestedTypeIdentifier(config: T.NestedTypeIdentifier.Config): T.NestedTypeIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.NestedTypeIdentifier, [config]);
-	const _qualifier = rejectReservedText(
-		config.qualifier,
-		'NestedTypeIdentifier.qualifier',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _name = rejectReservedText(
-		config.name,
-		'NestedTypeIdentifier.name',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'nested_type_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NestedTypeIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.NestedTypeIdentifier as const);
-		storeCell(arena, record, 2, _qualifier);
-		storeCell(arena, record, 3, _name);
-		const node = arena.view(record);
-		return node as unknown as T.NestedTypeIdentifier.Bound;
-	});
-}
-
-function buildNestedTypeIdentifier$patch(
-	source: object,
-	config: T.NestedTypeIdentifier.Config
-): T.NestedTypeIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.NestedTypeIdentifier, [config]);
-	const _qualifier = rejectReservedText(
-		config.qualifier,
-		'NestedTypeIdentifier.qualifier',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const _name = rejectReservedText(
-		config.name,
-		'NestedTypeIdentifier.name',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'nested_type_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.NestedTypeIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.NestedTypeIdentifier as const);
-		patchCell(arena, record, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
-		const node = arena.view(record);
-		return node as unknown as T.NestedTypeIdentifier.Bound;
-	});
-}
-function buildNestedTypeIdentifier$set(
-	source: object,
-	...[slot, input]:
-		| ['qualifier', Partial<T.NestedTypeIdentifier.Config>]
-		| ['name', Partial<T.NestedTypeIdentifier.Config>]
-): T.NestedTypeIdentifier.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'qualifier':
-			case 'name':
-				return buildNestedTypeIdentifier$patch(source, {
-					...(inputs.config as T.NestedTypeIdentifier.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'qualifier': {
-			const config = input;
-			const _qualifier = rejectReservedText(
-				config.qualifier,
-				'NestedTypeIdentifier.qualifier',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.NestedTypeIdentifier as const,
-				'nested_type_identifier',
-				0,
-				'qualifier',
-				_qualifier
-			) as unknown as T.NestedTypeIdentifier.Bound;
-		}
-		case 'name': {
-			const config = input;
-			const _name = rejectReservedText(
-				config.name,
-				'NestedTypeIdentifier.name',
-				TSKindId.Identifier,
-				_reservedWordset_global
-			);
-			return setSlot(
-				source,
-				TSKindId.NestedTypeIdentifier as const,
-				'nested_type_identifier',
-				1,
-				'name',
-				_name
-			) as unknown as T.NestedTypeIdentifier.Bound;
-		}
-	}
-}
-function withNestedTypeIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value: Admit<T.Identifier | T.NestedIdentifier>) =>
-				rebuilt(node, handle, () => buildNestedTypeIdentifier$set(node, 'qualifier', { qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildNestedTypeIdentifier$set(node, 'name', { name: value }))
-			);
-	}
-	throw new Error(`nested_type_identifier has no $with.${setter}`);
 }
 
 export function buildInterfaceDeclaration<
@@ -12721,10 +12479,10 @@ function withInterfaceDeclaration(node: object, setter: string, args: readonly u
 }
 
 export function buildExtendsTypeClause<
-	A extends NonEmptyArray<Admit<T.Identifier | T.NestedTypeIdentifier | T.GenericType>>
+	A extends NonEmptyArray<Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>
 >(...children: A & RefuseUndeclared<A>): T.ExtendsTypeClause.Bound;
 export function buildExtendsTypeClause(
-	...children: NonEmptyArray<Admit<T.Identifier | T.NestedTypeIdentifier | T.GenericType>>
+	...children: NonEmptyArray<Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>
 ): T.ExtendsTypeClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, children);
 	const _type = rejectReservedText(children, 'ExtendsTypeClause.types', TSKindId.Identifier, _reservedWordset_global);
@@ -12742,7 +12500,7 @@ export function buildExtendsTypeClause(
 
 function buildExtendsTypeClause$patch(
 	source: object,
-	...children: NonEmptyArray<Admit<T.Identifier | T.NestedTypeIdentifier | T.GenericType>>
+	...children: NonEmptyArray<Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>
 ): T.ExtendsTypeClause.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, children);
 	const _type = rejectReservedText(children, 'ExtendsTypeClause.types', TSKindId.Identifier, _reservedWordset_global);
@@ -12761,7 +12519,7 @@ function withExtendsTypeClause(node: object, setter: string, args: readonly unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'types':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Identifier | T.NestedTypeIdentifier | T.GenericType>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>) =>
 				rebuilt(node, handle, () => buildExtendsTypeClause$patch(node, ...restItems('types', vs)))
 			);
 	}
@@ -15836,7 +15594,7 @@ function withGenericType(node: object, setter: string, args: readonly unknown[])
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.NestedTypeIdentifier>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
 				rebuilt(node, handle, () => buildGenericType$set(node, 'name', { name: value }))
 			);
 		case 'typeArguments':
@@ -33083,6 +32841,141 @@ function leafErrorRecovery(
 	return node;
 }
 
+export function buildQualifiedIdentifier<
+	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'] = T.QualifiedIdentifier.Config['qualifier'],
+	NameSlot extends T.QualifiedIdentifier.Config['name'] = T.QualifiedIdentifier.Config['name']
+>(
+	config: RefusingConfig<T.QualifiedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.QualifiedIdentifier;
+		readonly qualifier: () => FoldRead<QualifierSlot, {}, never>;
+		readonly name: () => FoldRead<NameSlot, {}, never>;
+	},
+	T.BoundByKindId
+>;
+export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
+	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
+	const _qualifier = rejectReservedText(
+		config.qualifier,
+		'QualifiedIdentifier.qualifier',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const _name = rejectReservedText(
+		config.name,
+		'QualifiedIdentifier.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_identifier', { qualifier: _qualifier, name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedIdentifier as const, { _qualifier, _name });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.QualifiedIdentifier as const);
+		storeCell(arena, record, 2, _qualifier);
+		storeCell(arena, record, 3, _name);
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedIdentifier.Bound;
+	});
+}
+
+function buildQualifiedIdentifier$patch(
+	source: object,
+	config: T.QualifiedIdentifier.Config
+): T.QualifiedIdentifier.Bound {
+	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
+	const _qualifier = rejectReservedText(
+		config.qualifier,
+		'QualifiedIdentifier.qualifier',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const _name = rejectReservedText(
+		config.name,
+		'QualifiedIdentifier.name',
+		TSKindId.Identifier,
+		_reservedWordset_global
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_identifier', { qualifier: _qualifier, name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedIdentifier as const, { _qualifier, _name });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.QualifiedIdentifier as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'qualifier', _qualifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedIdentifier.Bound;
+	});
+}
+function buildQualifiedIdentifier$set(
+	source: object,
+	...[slot, input]:
+		| ['qualifier', Partial<T.QualifiedIdentifier.Config>]
+		| ['name', Partial<T.QualifiedIdentifier.Config>]
+): T.QualifiedIdentifier.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'qualifier':
+			case 'name':
+				return buildQualifiedIdentifier$patch(source, { ...(inputs.config as T.QualifiedIdentifier.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'qualifier': {
+			const config = input;
+			const _qualifier = rejectReservedText(
+				config.qualifier,
+				'QualifiedIdentifier.qualifier',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
+			return setSlot(
+				source,
+				TSKindId.QualifiedIdentifier as const,
+				'qualified_identifier',
+				0,
+				'qualifier',
+				_qualifier
+			) as unknown as T.QualifiedIdentifier.Bound;
+		}
+		case 'name': {
+			const config = input;
+			const _name = rejectReservedText(
+				config.name,
+				'QualifiedIdentifier.name',
+				TSKindId.Identifier,
+				_reservedWordset_global
+			);
+			return setSlot(
+				source,
+				TSKindId.QualifiedIdentifier as const,
+				'qualified_identifier',
+				1,
+				'name',
+				_name
+			) as unknown as T.QualifiedIdentifier.Bound;
+		}
+	}
+}
+function withQualifiedIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'qualifier':
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier>) =>
+				rebuilt(node, handle, () => buildQualifiedIdentifier$set(node, 'qualifier', { qualifier: value }))
+			);
+		case 'name':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildQualifiedIdentifier$set(node, 'name', { name: value }))
+			);
+	}
+	throw new Error(`qualified_identifier has no $with.${setter}`);
+}
+
 export function buildInterfaceBody<MembersSlot extends ConfigOf<T.InterfaceBody>['members']>(
 	config: RefusingConfig<
 		| (OmitEach<ConfigOf<T.InterfaceBody>, 'opening' | 'closing'> & {
@@ -33362,7 +33255,6 @@ export type FluentKindMap = {
 	object_assignment_pattern: T.ObjectAssignmentPattern.Bound;
 	array: T.Array.Bound;
 	array_pattern: T.ArrayPattern.Bound;
-	nested_identifier: T.NestedIdentifier.Bound;
 	class: T.Class.Bound;
 	class_declaration: T.ClassDeclaration.Bound;
 	class_heritage: T.ClassHeritage.Bound;
@@ -33426,7 +33318,6 @@ export type FluentKindMap = {
 	module: T.Module.Bound;
 	internal_module: T.InternalModule.Bound;
 	import_alias: T.ImportAlias.Bound;
-	nested_type_identifier: T.NestedTypeIdentifier.Bound;
 	interface_declaration: T.InterfaceDeclaration.Bound;
 	extends_type_clause: T.ExtendsTypeClause.Bound;
 	enum_declaration: T.EnumDeclaration.Bound;
@@ -33590,6 +33481,7 @@ export type FluentKindMap = {
 	formal_parameters_elements_receiver_group: T.FormalParametersElementsReceiverGroup.Bound;
 	_ternary_qmark: T.TernaryQmark;
 	__error_recovery: T.ErrorRecovery;
+	qualified_identifier: T.QualifiedIdentifier.Bound;
 	interface_body: T.InterfaceBody.Bound;
 	this_type: T.ThisType;
 };
@@ -33639,7 +33531,6 @@ export const _factoryMap = {
 	object_assignment_pattern: buildObjectAssignmentPattern,
 	array: buildArray,
 	array_pattern: buildArrayPattern,
-	nested_identifier: buildNestedIdentifier,
 	class: buildClass,
 	class_declaration: buildClassDeclaration,
 	class_heritage: buildClassHeritage,
@@ -33703,7 +33594,6 @@ export const _factoryMap = {
 	module: buildModule,
 	internal_module: buildInternalModule,
 	import_alias: buildImportAlias,
-	nested_type_identifier: buildNestedTypeIdentifier,
 	interface_declaration: buildInterfaceDeclaration,
 	extends_type_clause: buildExtendsTypeClause,
 	enum_declaration: buildEnumDeclaration,
@@ -33867,6 +33757,7 @@ export const _factoryMap = {
 	formal_parameters_elements_receiver_group: buildFormalParametersElementsReceiverGroup,
 	_ternary_qmark: buildTernaryQmark,
 	__error_recovery: buildErrorRecovery,
+	qualified_identifier: buildQualifiedIdentifier,
 	interface_body: buildInterfaceBody,
 	this_type: buildThisType
 } as const;
@@ -33931,7 +33822,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		240: withObjectAssignmentPattern,
 		241: withArray,
 		242: withArrayPattern,
-		243: withNestedIdentifier,
+		243: withQualifiedIdentifier,
 		244: withClass,
 		245: withClassDeclaration,
 		246: withClassHeritage,
@@ -33981,7 +33872,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		314: withModule,
 		315: withInternalModule,
 		317: withImportAlias,
-		318: withNestedTypeIdentifier,
 		319: withInterfaceDeclaration,
 		320: withExtendsTypeClause,
 		321: withEnumDeclaration,
@@ -34219,7 +34109,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		314: 4,
 		315: 4,
 		317: 5,
-		318: 4,
 		319: 6,
 		320: 3,
 		321: 5,
@@ -34457,7 +34346,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		314: 2,
 		315: 2,
 		317: 2,
-		318: 2,
 		319: 2,
 		320: 2,
 		321: 3,
@@ -34946,10 +34834,6 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_name'],
 			[3, false, '_value'],
 			[4, false, '_terminator']
-		],
-		318: [
-			[2, false, '_qualifier'],
-			[3, false, '_name']
 		],
 		319: [
 			[2, false, '_name'],

@@ -1,6 +1,6 @@
 /**
  * Type-level pin: a leaf's entry takes text and nothing else, at the top of
- * `ir` and under a parent alike, and is the same builder in the strict table.
+ * `ir` and under a parent alike, and is the same builder in the strict builder namespace.
  *
  * Compile-time only: `pnpm --filter @sittir/rust type-check`.
  */

@@ -312,7 +312,7 @@ pub fn named_fixed_pairs(name: &str) -> &'static [NamedFixedPair] {
         pair("abstract_method_signature_getter", "formal_parameters", "abstract class C { abstract get a(): number; }\n"),
         pair("method_signature_getter", "formal_parameters", "interface I { get a(): number; }\n"),
     ];
-    const PYTHON: [NamedFixedPair; 3] = [pair("_simple_statements", "newline", "x = 1\n"), pair("block_statement", "newline", "if a:\n    b\n"), pair("decorator", "newline", "@a\ndef f(): pass\n")];
+    const PYTHON: [NamedFixedPair; 3] = [pair("_simple_statements", "newline", "x = 1\n"), pair("block", "newline", "if a:\n    b\n"), pair("decorator", "newline", "@a\ndef f(): pass\n")];
     match name {
         "rust" => &RUST,
         "typescript" => &TYPESCRIPT,

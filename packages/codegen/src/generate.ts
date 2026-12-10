@@ -1,7 +1,9 @@
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
-import { compileGrammar, assertCompilation, type Compilation } from './compiler/compile.ts';
+import { compileGrammar, assertCompilation, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
+import { readsGrammarBindings } from './dsl/evaluate-package.ts';
+import { assertPackageBindingsFresh } from './bindings/module.ts';
 
 import { emitKindIdRust } from './emitters/kind-id-rust.ts';
 import { emitFieldIdRust } from './emitters/field-id-rust.ts';
@@ -10,7 +12,6 @@ import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from 
 import { emitDescriptor, emitIndex } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
-import { copyFoldDiagnostics } from './compiler/model/copy-folds.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
 import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
@@ -54,7 +55,7 @@ export interface GeneratedFiles {
 	factories: string;
 	factoriesRecords: string;
 	factoriesDispatch: string;
-	tableFiles: Readonly<Record<string, string>>;
+	builderNamespaceFiles: Readonly<Record<string, string>>;
 	wrap: string;
 	utils: string;
 	reparseHosts?: string;
@@ -190,7 +191,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 				scope: 'grammar',
 				grammar: cfg.grammar,
 				code,
-				severity: REFUSED_PORTABLE_CODES.has(code) ? 'error' : 'warning',
+				severity: REFUSED_PORTABLE_CODES.has(code) ? 'error' : code === 'portable-narrowing-intersected' ? 'info' : 'warning',
 				canProceed: !REFUSED_PORTABLE_CODES.has(code),
 				...(holder === undefined ? {} : { ownerKind: holder }),
 				...(slot === undefined ? {} : { slotName: slot }),
@@ -211,6 +212,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}: ${kinds[0]}'s pattern admits integer text the portable read does not parse, so a read of it can carry the node`
 								: code === 'portable-value-unshaped'
 									? `${path}: its $value is a number, but ${kinds[0]} has no number shape, so no read or build of it carries one`
+								: code === 'portable-narrowing-intersected'
+									? `${path}.${slot}: each of its kinds holds ${kinds[0]} under a different narrowing, so it takes only what every one admits: ${kinds.slice(1).join(' | ')}`
 								: code === 'portable-presence-unflagged'
 									? `${holder}'s slot ${slot} is a presence slot that a route seats as a slot; only a flag builds a presence slot, so claim it as a flag`
 								: code === 'portable-preset-stepless'
@@ -253,7 +256,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
 			factoriesDispatch: emitted.factoriesDispatch,
-			tableFiles: emitted.tableFiles,
+			builderNamespaceFiles: emitted.builderNamespaceFiles,
 			wrap: emitted.wrap,
 			utils: emitted.utils,
 			reparseHosts: emitted.reparseHosts,
@@ -269,7 +272,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableTable: portable?.build,
 			portableBuild: portableModule?.text,
 			portableTyped: portable?.typed,
-			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...copyFoldDiagnostics(nodeMap, cfg.grammar), ...vocabularyRecords, ...portableDiagnostics, ...emitDiagnostics],
+			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...emitDiagnostics],
 			is: emitted.is,
 			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
 			fieldIds: emitFieldIdRust(cfg.grammar, generatedIdTables),
@@ -290,8 +293,13 @@ function collectEvaluateSynthesizedKinds(raw: RawGrammar): ReadonlySet<string> {
 	return new Set([...raw.evaluateSynthesized].filter((kind) => raw.ruleCatalog.rootsByKind.has(kind)));
 }
 
+export async function compileForGeneration(cfg: CompileGrammarConfig): Promise<Compilation> {
+	if (readsGrammarBindings(cfg.package, cfg.evaluation)) await assertPackageBindingsFresh(cfg.package);
+	return compileGrammar(cfg);
+}
+
 async function compileFromPackage(pkg: GrammarPackage, cfg: GenerateConfig): Promise<Compilation> {
-	return compileGrammar({
+	return compileForGeneration({
 		package: pkg,
 		generatedIdTables: await loadPackageIdTables(pkg),
 		allowDiagnostics: cfg.allowDiagnostics

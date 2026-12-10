@@ -300,102 +300,6 @@ function wrapBinaryIntegerLiteral$with(node: Held, setter: string, args: readonl
 	throw new Error(`binary_integer_literal has no $with.${setter}`);
 }
 
-export function wrapDecimalFloatingPointLiteral(
-	data: T.DecimalFloatingPointLiteral,
-	tree: TreeHandle
-): T.DecimalFloatingPointLiteral.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.DecimalFloatingPointLiteral as const,
-		$with: undefined as unknown as object,
-		content: O.objectDecimalFloatingPointLiteral$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapDecimalFloatingPointLiteral$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectDecimalFloatingPointLiteral$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DecimalFloatingPointLiteral.Parsed;
-}
-function wrapDecimalFloatingPointLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.DecimalFloatingPointLiteral;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.DecimalFloatingPointLiteral['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapDecimalFloatingPointLiteral(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.DecimalFloatingPointLiteral, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`decimal_floating_point_literal has no $with.${setter}`);
-}
-
-export function wrapHexFloatingPointLiteral(
-	data: T.HexFloatingPointLiteral,
-	tree: TreeHandle
-): T.HexFloatingPointLiteral.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.HexFloatingPointLiteral as const,
-		$with: undefined as unknown as object,
-		content: O.objectHexFloatingPointLiteral$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapHexFloatingPointLiteral$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: O.objectHexFloatingPointLiteral$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.HexFloatingPointLiteral.Parsed;
-}
-function wrapHexFloatingPointLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.HexFloatingPointLiteral;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (v: NonNullable<T.HexFloatingPointLiteral['_content']>) =>
-				rebuilt(node, handle, () =>
-					wrapHexFloatingPointLiteral(
-						{ ...$edited(data), _content: admitSlot(handle, TSKindId.HexFloatingPointLiteral, 'content', v) },
-						tree
-					)
-				)
-			);
-	}
-	throw new Error(`hex_floating_point_literal has no $with.${setter}`);
-}
-
 export function wrapCharacterLiteral(data: T.CharacterLiteral, tree: TreeHandle): T.CharacterLiteral.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -11517,67 +11421,6 @@ function viewBinaryIntegerLiteral(data: RecordPosition, tree: TreeHandle): T.Bin
 	return node as unknown as T.BinaryIntegerLiteral.Parsed;
 }
 
-function viewDecimalFloatingPointLiteral$content(this: RecordHandle) {
-	return viewSlot<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>(this, 2);
-}
-function viewDecimalFloatingPointLiteral(data: RecordPosition, tree: TreeHandle): T.DecimalFloatingPointLiteral.Parsed {
-	const node = {
-		$type: TSKindId.DecimalFloatingPointLiteral as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewDecimalFloatingPointLiteral$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.DecimalFloatingPointLiteral.Parsed;
-}
-
-function viewHexFloatingPointLiteral$content(this: RecordHandle) {
-	return viewSlot<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>(this, 2);
-}
-function viewHexFloatingPointLiteral(data: RecordPosition, tree: TreeHandle): T.HexFloatingPointLiteral.Parsed {
-	const node = {
-		$type: TSKindId.HexFloatingPointLiteral as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		content: viewHexFloatingPointLiteral$content,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { content: $with$content, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.HexFloatingPointLiteral.Parsed;
-}
-
 function viewCharacterLiteral$content(this: RecordHandle) {
 	return viewSlot<string>(this, 2);
 }
@@ -18050,10 +17893,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Program]: (d, t) => wrapProgram(d as unknown as T.Program, t),
 	[TSKindId.OctalIntegerLiteral]: (d, t) => wrapOctalIntegerLiteral(d as unknown as T.OctalIntegerLiteral, t),
 	[TSKindId.BinaryIntegerLiteral]: (d, t) => wrapBinaryIntegerLiteral(d as unknown as T.BinaryIntegerLiteral, t),
-	[TSKindId.DecimalFloatingPointLiteral]: (d, t) =>
-		wrapDecimalFloatingPointLiteral(d as unknown as T.DecimalFloatingPointLiteral, t),
-	[TSKindId.HexFloatingPointLiteral]: (d, t) =>
-		wrapHexFloatingPointLiteral(d as unknown as T.HexFloatingPointLiteral, t),
 	[TSKindId.CharacterLiteral]: (d, t) => wrapCharacterLiteral(d as unknown as T.CharacterLiteral, t),
 	[TSKindId.StringInterpolation]: (d, t) => wrapStringInterpolation(d as unknown as T.StringInterpolation, t),
 	[TSKindId.MultilineStringLiteralArm1]: (d, t) =>
@@ -18255,8 +18094,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.Program]: viewProgram,
 	[TSKindId.OctalIntegerLiteral]: viewOctalIntegerLiteral,
 	[TSKindId.BinaryIntegerLiteral]: viewBinaryIntegerLiteral,
-	[TSKindId.DecimalFloatingPointLiteral]: viewDecimalFloatingPointLiteral,
-	[TSKindId.HexFloatingPointLiteral]: viewHexFloatingPointLiteral,
 	[TSKindId.CharacterLiteral]: viewCharacterLiteral,
 	[TSKindId.StringInterpolation]: viewStringInterpolation,
 	[TSKindId.MultilineStringLiteralArm1]: viewMultilineStringLiteralArm1,

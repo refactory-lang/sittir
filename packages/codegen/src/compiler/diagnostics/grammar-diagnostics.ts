@@ -9,6 +9,7 @@ import { buildInlinableKinds } from '../inline-sets.ts';
 import type { ParseKindCollisionDiagnostic } from '../../types/parsekind-collisions.ts';
 import { storageNodeOf, isTerminalNode, optionalFlankSlots, type AssembleWarning, type NamingEvent } from '../model/node-map.ts';
 import { registerOptions, undeclaredSeparatorSites, type SitePreferencesConfig } from '../model/site-preferences.ts';
+import { stampDelimiterFacets } from '../model/delimiter-facets.ts';
 import { makeSlotGroupingCollector } from '../simplify.ts';
 import { diagnoseRepeatedSeqGrouping, type SlotGroupingDiagnostic } from './slot-grouping.ts';
 import { isLiteralOnlyRule } from '../../dsl/rule-transforms.ts';
@@ -493,7 +494,7 @@ export function collectGrammarDiagnostics(input: {
 
 export const EXPECT_DIAGNOSTICS_STALE = 'expect-diagnostics-stale';
 
-export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable']);
+export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable', 'inline-list-cycle']);
 
 export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless']);
 
@@ -505,6 +506,7 @@ const UNEXPECTABLE_CODES: ReadonlySet<string> = new Set([
 	'kind-key-collision',
 	'groups-config-invalid',
 	'refine-config-invalid',
+	'inline-list-cycle',
 	'rule-cause-missing',
 	'rule-cause-mismatch',
 	'render-only-not-external',
@@ -664,6 +666,7 @@ export function collectGrammarDiagnosticsForGrammar(input: {
 	);
 	const nodeMap = guardPhase('assemble', rawGrammar.name, carried, () => assemble(AssembleCtx.from(normalized, compilerDiagnostics)));
 	registerOptions({ nodeMap, kindEntries, options: rawGrammar.options });
+	guardPhase('assemble', rawGrammar.name, carried, () => stampDelimiterFacets(nodeMap));
 	const slotGroupingDiagnostics = slotGroupingCollector.all;
 	const contentAliasDiagnostics = diagnoseContentAliasInjectivity({
 		grammar: rawGrammar.name,

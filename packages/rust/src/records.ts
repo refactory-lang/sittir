@@ -160,9 +160,6 @@ export const records = {
 	AbstractTypeNode: { words: 4, type_parameters: { word: 2 }, trait_: { word: 3 } },
 	DynamicTypeNode: { words: 3, trait_: { word: 2 } },
 	MacroInvocationNode: { words: 4, function: { word: 2 }, arguments: { word: 3 } },
-	ScopedIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
-	ScopedTypeIdentifierInExpressionPositionNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
-	ScopedTypeIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
 	UnaryExpressionNode: { words: 4, operator: { word: 2 }, argument: { word: 3 } },
 	TryExpressionNode: { words: 3, argument: { word: 2 } },
 	BinaryExpressionNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
@@ -432,5 +429,6 @@ export const records = {
 	ParametersElementsReceiverNode: { words: 4, receiver: { word: 2 }, parameters_elements_receiver_group: { word: 3 } },
 	ParametersElementsReceiverGroupNode: { words: 3, elements: { word: 2 } },
 	ErrorSentinelNode: { words: 2 },
+	QualifiedIdentifierNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
 	ClosureParameterNode: { words: 3, content: { word: 2 } }
 } as const;

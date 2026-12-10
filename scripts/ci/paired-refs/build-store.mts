@@ -261,7 +261,7 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		try {
 			gh(['release', 'view', RELEASE, ...repo]);
 		} catch {
-			const notes = 'Builds for the paired-refs, probe and oxc-reference benchmarks: release addons and compiled packages, one bundle per label of what it was built from. Written by benchmark-builds.yml and by the benchmarks that build. Not a product release.';
+			const notes = 'Builds for the paired-refs, probe and corpus-reference benchmarks: release addons and compiled packages, one bundle per label of what it was built from. Written by benchmark-builds.yml and by the benchmarks that build. Not a product release.';
 			gh(['release', 'create', RELEASE, ...repo, '--prerelease', '--title', 'Benchmark builds', '--notes', notes]);
 		}
 	} else if (action === 'prune') {

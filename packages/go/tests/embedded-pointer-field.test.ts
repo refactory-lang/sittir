@@ -3,40 +3,48 @@ import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import language from '../src/index.ts';
 
+type Loose = Record<string, (...args: unknown[]) => unknown>;
+
 const engineOf = (nodeStorage: 'arena' | 'object', verifyStructure: 'compileTimeOnly' | 'runtime') =>
 	sharedEngine(() => createEngine(language, { nodeStorage, verifyStructure }));
 
-const engines: [string, Awaited<ReturnType<typeof engineOf>>][] = [];
+const engines: [string, Awaited<ReturnType<typeof engineOf>>, 'compileTimeOnly' | 'runtime'][] = [];
 for (const nodeStorage of ['arena', 'object'] as const) {
 	for (const verifyStructure of ['compileTimeOnly', 'runtime'] as const) {
-		engines.push([`${nodeStorage}, ${verifyStructure}`, await engineOf(nodeStorage, verifyStructure)]);
+		engines.push([`${nodeStorage}, ${verifyStructure}`, await engineOf(nodeStorage, verifyStructure), verifyStructure]);
 	}
 }
 
 const tokens = (rendered: unknown): string => String(rendered).replace(/\s+/g, '');
+const SOURCE = 'package p\n\ntype S struct {\n\t*T\n}\n';
 
-describe.each(engines)('an embedded pointer field (%s)', (_, engine) => {
+describe.each(engines)('an embedded pointer field (%s)', (_, engine, verifyStructure) => {
+	const slicePointer = (build: Loose): unknown => build.pointerType!(build.sliceType!(build.identifier!('int')));
+	const parsedArm = () => {
+		const [arm] = [...engine.parse(SOURCE).$query().$descendants.ofType(engine.kinds.FieldDeclarationArm)];
+		return arm!;
+	};
+
 	it('reads `*T` as the pointer type it is', () => {
-		const parsed = engine.parse('package p\n\ntype S struct {\n\t*T\n}\n');
-		const [arm] = [...parsed.$query().$descendants.ofType(engine.kinds.FieldDeclarationArm)];
-		expect(arm!.type().$type).toBe(engine.kinds.PointerType);
+		expect(parsedArm().type().$type).toBe(engine.kinds.PointerType);
 	});
 
 	it('builds a pointer to a type name', () => {
 		const ir = engine.build;
 		expect(tokens(engine.render(ir.fieldDeclarationArm(ir.pointerType(ir.identifier('T')))))).toBe('*T');
+		expect(tokens(engine.render(parsedArm().$with.type(ir.pointerType(ir.identifier('U')))))).toBe('*U');
 	});
 
-	it('refuses a pointer to anything but a type name', () => {
-		const ir = engine.build;
-		expect(() => ir.fieldDeclarationArm(ir.pointerType(ir.sliceType(ir.identifier('int'))))).toThrow(/PointerType whose type is/);
-	});
-
-	it('refuses setting a parsed embedded field to a pointer to anything but a type name', () => {
-		const ir = engine.build;
-		const parsed = engine.parse('package p\n\ntype S struct {\n\t*T\n}\n');
-		const [arm] = [...parsed.$query().$descendants.ofType(engine.kinds.FieldDeclarationArm)];
-		expect(() => arm!.$with.type(ir.pointerType(ir.sliceType(ir.identifier('int'))))).toThrow(/PointerType whose type is/);
-		expect(tokens(engine.render(arm!.$with.type(ir.pointerType(ir.identifier('U')))))).toBe('*U');
-	});
+	if (verifyStructure === 'runtime') {
+		it('refuses a pointer to anything but a type name, naming the kind and the slot', () => {
+			const build = engine.build as unknown as Loose;
+			expect(() => build.fieldDeclarationArm!(slicePointer(build))).toThrow(/field_declaration_arm\.type[\s\S]*pointer_type[\s\S]*slice_type/);
+			expect(() => (parsedArm().$with as unknown as Loose).type!(slicePointer(build))).toThrow(/field_declaration_arm\.type[\s\S]*pointer_type[\s\S]*slice_type/);
+		});
+	} else {
+		it('does not check a pointer placed there', () => {
+			const build = engine.build as unknown as Loose;
+			expect(tokens(engine.render(build.fieldDeclarationArm!(slicePointer(build)) as never))).toBe('*[]int');
+		});
+	}
 });

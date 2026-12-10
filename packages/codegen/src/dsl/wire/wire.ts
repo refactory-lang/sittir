@@ -16,8 +16,10 @@ import { isAliasPlaceholder } from '../primitives/alias.ts';
 import { isRulePlaceholder, type RulePlaceholder } from '../primitives/rule.ts';
 import type { LeadPlaceholder } from '../primitives/lead.ts';
 import type { NarrowPlaceholder } from '../primitives/narrow.ts';
+import type { MergePlaceholder } from '../primitives/merge.ts';
 import type { RenamePlaceholder } from '../primitives/rename.ts';
 import type { NarrowEntry } from '../verbs/narrow.ts';
+import type { MergeEntry } from '../verbs/merge.ts';
 import type { RenameEntry } from '../verbs/rename.ts';
 import {
 	ABSENT_VARIANT_NAME,
@@ -74,6 +76,7 @@ export type PatchForm =
 	| 'lead'
 	| 'narrow'
 	| 'rename'
+	| 'merge'
 	| 'literal';
 
 export const SITE_EDITS_KEY = 'edits';
@@ -226,7 +229,7 @@ export const WIRE_ENTRY_ROLES = {
 	evaluatedBodies: 'outside',
 	layerBodies: 'undone',
 	pendingRules: 'undone',
-	layer: { name: 'outside', depth: 'outside', diagnostics: 'kept', narrows: 'undone', leads: 'undone', renames: 'undone', enrichedUpstream: 'outside' } satisfies WireEntryRoles<WireLayer>
+	layer: { name: 'outside', depth: 'outside', diagnostics: 'kept', narrows: 'undone', leads: 'undone', renames: 'undone', merges: 'undone', enrichedUpstream: 'outside' } satisfies WireEntryRoles<WireLayer>
 } as const satisfies { readonly [K in keyof WireContext]-?: WireEntryRole | Readonly<Record<string, WireEntryRole>> };
 
 export interface WireLayer {
@@ -236,6 +239,7 @@ export interface WireLayer {
 	readonly narrows: NarrowEntry[];
 	readonly leads: Lead[];
 	readonly renames: RenameEntry[];
+	readonly merges: MergeEntry[];
 	readonly enrichedUpstream?: EnrichedUpstream;
 }
 
@@ -1500,6 +1504,12 @@ export function wireQueueRename(entry: RenamePlaceholder): void {
 	if (currentContext?.layer === undefined || from === null || from === undefined)
 		throw new Error(`rename('${entry.to}'): a rename entry applies in a layer pass, as the '.' entry of a kind`);
 	currentContext.layer.renames.push({ from, to: entry.to });
+}
+
+export function wireQueueMerge(entry: MergePlaceholder): void {
+	if (currentContext?.layer === undefined)
+		throw new Error(`merge('${entry.name}'): a merge entry applies in a layer pass, as the '.' entry of a kind`);
+	currentContext.layer.merges.push({ name: entry.name, kinds: entry.kinds });
 }
 
 export function wireQueueNarrow(entry: NarrowPlaceholder, path: string): void {

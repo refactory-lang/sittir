@@ -141,7 +141,7 @@ export const _leafRe_buildDecimalFloatingPointLiteralArm4Arm1 = /^(?:0(?:(?:[eE]
 export const _leafRe_buildDecimalFloatingPointLiteralArm4Arm2 =
 	/^(?:(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?(?:(?:[eE])(?:(?:-|\+))?[0-9]+)?(?:[fFdD]))$/u;
 export const _leafRe_buildHexFloatingPointLiteralArm1 =
-	/^(?:(?:0x|0X)[A-Fa-f0-9]+(?:\.)?(?:(?:[pP])(?:(?:-|\+))?(?:0|(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?)(?:(?:[fFdD]))?)?)$/u;
+	/^(?:(?:0x|0X)[A-Fa-f0-9]+(?:\.)?(?:[pP])(?:(?:-|\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$/u;
 export const _leafRe_buildTextBlockWhiteSpace = /^(?:(?:[ \t\f]+))$/u;
 export const _slotRe_buildOctalIntegerLiteral_prefix = /^(?:0o|0O|0)$/u;
 export const _slotRe_buildOctalIntegerLiteral_content = /^(?:[0-7]+)$/u;
@@ -170,7 +170,7 @@ export const _slotRe_buildDecimalFloatingPointLiteralArm3Arm2_content2 =
 export const _slotRe_buildHexFloatingPointLiteralArm2_prefix = /^(?:0x|0X)$/u;
 export const _slotRe_buildHexFloatingPointLiteralArm2_content = /^(?:(?:[A-Fa-f0-9]+)?)$/u;
 export const _slotRe_buildHexFloatingPointLiteralArm2_content3 =
-	/^(?:[A-Fa-f0-9]+(?:(?:[pP])(?:(?:-|\+))?(?:0|(?:[1-9])(?:(?:_)?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*)?)(?:(?:[fFdD]))?)?)$/u;
+	/^(?:[A-Fa-f0-9]+(?:[pP])(?:(?:-|\+))?(?:[0-9]+)(?:(?:_+)(?:[0-9]+))*(?:(?:[fFdD]))?)$/u;
 export const _slotRe_buildEscapeSequenceArm1_content = /^(?:(?:[^xu0-7]))$/u;
 export const _slotRe_buildEscapeSequenceArm2_content = /^(?:(?:[0-7]{1,3}))$/u;
 export const _slotRe_buildEscapeSequenceArm3_content = /^(?:(?:x[0-9a-fA-F]{2}))$/u;
@@ -492,120 +492,6 @@ export function objectBinaryIntegerLiteral$with$content(this: WithMembers, ...ar
 }
 export function objectBinaryIntegerLiteral$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'suffix', args);
-}
-
-export function buildDecimalFloatingPointLiteral<
-	V extends Admit<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>
->(value: V & RefuseUndeclared<V>): T.DecimalFloatingPointLiteral.Bound;
-export function buildDecimalFloatingPointLiteral(
-	value: Admit<
-		| T.DecimalFloatingPointLiteralArm1
-		| T.DecimalFloatingPointLiteralArm2
-		| T.DecimalFloatingPointLiteralArm3
-		| T.DecimalFloatingPointLiteralArm4
-	>
-): T.DecimalFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'decimal_floating_point_literal', { content: _content });
-	const node = {
-		$type: TSKindId.DecimalFloatingPointLiteral as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectDecimalFloatingPointLiteral$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildDecimalFloatingPointLiteral$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectDecimalFloatingPointLiteral$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DecimalFloatingPointLiteral.Bound;
-}
-
-function buildDecimalFloatingPointLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(
-				args,
-				(
-					value: Admit<
-						| T.DecimalFloatingPointLiteralArm1
-						| T.DecimalFloatingPointLiteralArm2
-						| T.DecimalFloatingPointLiteralArm3
-						| T.DecimalFloatingPointLiteralArm4
-					>
-				) => rebuilt(node, handle, () => buildDecimalFloatingPointLiteral(value))
-			);
-	}
-	throw new Error(`decimal_floating_point_literal has no $with.${setter}`);
-}
-export function objectDecimalFloatingPointLiteral$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectDecimalFloatingPointLiteral$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildHexFloatingPointLiteral<
-	V extends Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>
->(value: V & RefuseUndeclared<V>): T.HexFloatingPointLiteral.Bound;
-export function buildHexFloatingPointLiteral(
-	value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>
-): T.HexFloatingPointLiteral.Bound {
-	const _content = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'hex_floating_point_literal', { content: _content });
-	const node = {
-		$type: TSKindId.HexFloatingPointLiteral as const,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		content: objectHexFloatingPointLiteral$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildHexFloatingPointLiteral$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { content: objectHexFloatingPointLiteral$with$content, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.HexFloatingPointLiteral.Bound;
-}
-
-function buildHexFloatingPointLiteral$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'content':
-			return applySetter(args, (value: Admit<T.HexFloatingPointLiteralArm1 | T.HexFloatingPointLiteralArm2>) =>
-				rebuilt(node, handle, () => buildHexFloatingPointLiteral(value))
-			);
-	}
-	throw new Error(`hex_floating_point_literal has no $with.${setter}`);
-}
-export function objectHexFloatingPointLiteral$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectHexFloatingPointLiteral$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
 }
 
 export const buildTrue: TSKindId.True = TSKindId.True;
@@ -11562,13 +11448,9 @@ export function objectDecimalFloatingPointLiteralArm4Arm2$view(
 	return node as unknown as T.DecimalFloatingPointLiteralArm4Arm2.Bound;
 }
 
-export function buildHexFloatingPointLiteralArm1<const N extends string | number | bigint>(
-	text: N & NumericLiteral<N, true>
-): LeafLiteral<T.HexFloatingPointLiteralArm1.Bound['$type']>;
 export function buildHexFloatingPointLiteralArm1(
-	text: string | number | bigint
+	text: string
 ): LeafLiteral<T.HexFloatingPointLiteralArm1.Bound['$type']> {
-	text = numberText(16, '0x', text);
 	if (typeof text !== 'string')
 		throw new Error(`hex_floating_point_literal_arm1: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`hex_floating_point_literal_arm1: text must be non-empty`);
@@ -11607,21 +11489,17 @@ export function objectHexFloatingPointLiteralArm1$view(
 }
 
 export function buildHexFloatingPointLiteralArm2<
-	const C extends WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>,
 	PrefixSlot extends T.HexFloatingPointLiteralArm2.Config['prefix'],
 	ContentSlot extends T.HexFloatingPointLiteralArm2.Config['content'],
 	Content3Slot extends T.HexFloatingPointLiteralArm2.Config['content3']
 >(
-	config: C &
-		NumericConfig<C, { content3: true }> &
-		RefuseUndeclared<C, WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>> &
-		RefusingConfig<
-			WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>,
-			{ prefix: PrefixSlot; content: ContentSlot; content3: Content3Slot }
-		>
+	config: RefusingConfig<
+		T.HexFloatingPointLiteralArm2.Config,
+		{ prefix: PrefixSlot; content: ContentSlot; content3: Content3Slot }
+	>
 ): T.HexFloatingPointLiteralArm2.Bound;
 export function buildHexFloatingPointLiteralArm2(
-	config: WidenSlots<T.HexFloatingPointLiteralArm2.Config, { content3: number | bigint }>
+	config: T.HexFloatingPointLiteralArm2.Config
 ): T.HexFloatingPointLiteralArm2.Bound {
 	currentHandle()?.admit?.(TSKindId.HexFloatingPointLiteralArm2, [config]);
 	const _prefix = config.prefix;
@@ -11634,7 +11512,7 @@ export function buildHexFloatingPointLiteralArm2(
 		throw new Error(`hex_floating_point_literal_arm2.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildHexFloatingPointLiteralArm2_content.test(_content))
 		throw new Error(`hex_floating_point_literal_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	const _content3 = numberText(16, '', config.content3);
+	const _content3 = config.content3;
 	if (typeof _content3 !== 'string')
 		throw new Error(`hex_floating_point_literal_arm2.content3: text must be a string: ${describeValue(_content3)}`);
 	if (!_slotRe_buildHexFloatingPointLiteralArm2_content3.test(_content3))
@@ -11693,7 +11571,7 @@ function buildHexFloatingPointLiteralArm2$with(node: Held, setter: string, args:
 				rebuilt(node, handle, () => buildHexFloatingPointLiteralArm2({ ...config, content: value }))
 			);
 		case 'content3':
-			return applySetter(args, (value: Admit<string | number | bigint>) =>
+			return applySetter(args, (value: Admit<string>) =>
 				rebuilt(node, handle, () => buildHexFloatingPointLiteralArm2({ ...config, content3: value }))
 			);
 	}
@@ -14495,8 +14373,6 @@ export type FluentKindMap = {
 	hex_integer_literal: T.HexIntegerLiteral;
 	octal_integer_literal: T.OctalIntegerLiteral.Bound;
 	binary_integer_literal: T.BinaryIntegerLiteral.Bound;
-	decimal_floating_point_literal: T.DecimalFloatingPointLiteral.Bound;
-	hex_floating_point_literal: T.HexFloatingPointLiteral.Bound;
 	true: T.True;
 	false: T.False;
 	character_literal: T.CharacterLiteral.Bound;
@@ -14685,8 +14561,6 @@ export const _factoryMap = {
 	hex_integer_literal: buildHexIntegerLiteral,
 	octal_integer_literal: buildOctalIntegerLiteral,
 	binary_integer_literal: buildBinaryIntegerLiteral,
-	decimal_floating_point_literal: buildDecimalFloatingPointLiteral,
-	hex_floating_point_literal: buildHexFloatingPointLiteral,
 	true: buildTrue,
 	false: buildFalse,
 	character_literal: buildCharacterLiteral,

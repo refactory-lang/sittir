@@ -19,14 +19,15 @@ Each generated package (`@sittir/rust`, `@sittir/typescript`, `@sittir/python`) 
 - `types.ts` — concrete interfaces, `TSKindId`, config/tree/from projections, unions
 - `factories/raw.ts` — plain strict builders
 - `factories/coerce.ts` — `.from()` coercers and per-field resolvers
-- `factories/loose.ts` / `factories/strict.ts` — the two flat builder tables: the default engine's (coercers) and the strict engine's (raw builders), each with its seated builders
-- `factories/combinators.ts` — one combinator per sub-factory, seat and refine form
-- `factories/build-table.ts` — the wiring written once over a table (`buildTable`), with its `Routes` and `Ir` types
-- `ir-strict.ts` — the strict engine's namespace, `buildTable` over the strict table
+- `factories/loose.ts` / `factories/strict.ts` — the two builder modules: the default engine's (coercers) and the strict engine's (raw builders), each with its seated builders
+- `factories/overlays/routes.ts` — one route function per sub-factory, seat and refine form, with the `Routes` type
+- `factories/overlays/groups.ts` — the group namespaces' types (`Groups`, `Group`)
+- `factories/overlays/ir.ts` — the wiring written once over a builder module (`builderNamespace`), with the `Ir` type
+- `ir-strict.ts` — the strict engine's namespace, `builderNamespace` over the strict builder module
 - `wrap.ts` — tree node → typed node hydration
 - `is.ts` — type guards (`is.*`, `isNode`, `isTree`, `assert.*`)
 - `utils.ts` — per-grammar client helpers
-- `ir.ts` — the default engine's short-name namespace, `buildTable` over the loose table
+- `ir.ts` — the default engine's short-name namespace, `builderNamespace` over the loose builder module
 - `consts.ts` — discoverable arrays/maps of kinds, keywords, operators
 - `engine.ts` / `backend.ts` / `hash.ts` — native-only `createEngine()`, backend selection, baked render-module hash
 - `portable/index.ts`, `portable/build.ts`, `portable/map.ts` — a bound grammar's portable surface, build table and grammar map (the map is not built into `dist`)
