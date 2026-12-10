@@ -14515,7 +14515,19 @@ The builder table files the emit run wrote, by path.
 
 ### `packages/codegen/src/emitters/ir.ts::irNamespaceOf`
 
-The namespace reference the IR module exposes for a node map, given how each member is referenced.
+The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `buildTable`.
+
+### `packages/codegen/src/emitters/ir.ts::IrNamespace`
+
+The result of `irNamespaceOf`.
+
+### `packages/codegen/src/emitters/ir.ts::IrNamespace::ref`
+
+The reference to the whole namespace.
+
+### `packages/codegen/src/emitters/ir.ts::IrNamespace::groups`
+
+The members reference of each group namespace, by group key; the `Groups` interface is emitted from their types.
 
 ### `packages/codegen/src/emitters/ir.ts::emitIrModule`
 
@@ -14553,6 +14565,26 @@ One of the builder surfaces, `loose` or `strict`.
 
 The generated table modules, one per builder surface, in emit order.
 
+### `packages/codegen/src/emitters/overlays/module.ts::OVERLAY_NAMESPACE`
+
+The name `factories/overlays/ir.ts` imports the group module under; the types it spells are written `Overlay.Routes<Table>` and `Overlay.Group<Table, K>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::GROUP_TYPE`
+
+The name of the emitted type that picks one group namespace by key, `Group<Table, K>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::GROUPS_TYPE`
+
+The name of the emitted interface that holds every group namespace, `Groups<Table>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::groupTypeOf`
+
+The type expression of a group namespace entry, `Overlay.Group<Table, key>`.
+
+### `packages/codegen/src/emitters/overlays/module.ts::propertyKey`
+
+A key as a property name, quoted when it is not an identifier.
+
 ### `packages/codegen/src/emitters/overlays/module.ts::irModuleOf`
 
 The IR module source file for a builder surface.
@@ -14572,6 +14604,10 @@ The value expression of the reference.
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::type`
 
 The type expression of the reference.
+
+### `packages/codegen/src/emitters/overlays/module.ts::Ref::usesTable`
+
+Whether the type expression names the `Table` parameter. Set where the reference is made and carried up through members and spreads, so an emitted interface can tell whether its own parameter is used without reading the type back. A path reference, resolved only after every chunk is declared, is marked as naming it: it spells a `Routes<Table>` lookup unless a member answers it, and it reaches no group namespace.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::local`
 

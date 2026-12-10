@@ -325,7 +325,8 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	const factoriesDir = join(outDir, 'factories');
 	rmSync(join(outDir, 'factories.ts'), { force: true });
 	rmSync(join(outDir, 'from.ts'), { force: true });
-	rmSync(join(factoriesDir, 'overlays'), { recursive: true, force: true });
+	rmSync(join(factoriesDir, 'build-table.ts'), { force: true });
+	rmSync(join(factoriesDir, 'combinators.ts'), { force: true });
 	rmSync(join(factoriesDir, 'bundle.ts'), { force: true });
 	rmSync(join(factoriesDir, 'index.ts'), { force: true });
 	await writeFile(join(factoriesDir, 'raw.ts'), result.factoriesDispatch);

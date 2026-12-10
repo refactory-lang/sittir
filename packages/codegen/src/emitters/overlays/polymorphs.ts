@@ -1137,7 +1137,7 @@ export function emitPolymorphsOverlay(
 		refAt: (name, path) => {
 			const key = String(pending.size);
 			pending.set(key, [name, ...path]);
-			return { value: [name, ...path].join('.'), type: `${PATH_MARK}${key}${PATH_MARK}` };
+			return { value: [name, ...path].join('.'), type: `${PATH_MARK}${key}${PATH_MARK}`, usesTable: true };
 		}
 	};
 	const chainedByKind = new Map<string, Map<string, string[]>>();
@@ -1254,7 +1254,7 @@ export function emitPolymorphsOverlay(
 			if (route.leaf === true) {
 				if (route.unbuildable === true) continue;
 				const id = kindDiscriminantExpr(child.kind, nodeMap, wires.kindEntries);
-				members.push({ key: name, ref: { value: id, type: `typeof ${id}` } });
+				members.push({ key: name, ref: { value: id, type: `typeof ${id}`, usesTable: false } });
 				continue;
 			}
 			const target = nestedParentKey === undefined ? variantRouteOf(child, isBlankVariantName(route.name) ? parent.key : `${parent.key}.${name}`) : defaultRoutes.get(nestedParentKey);

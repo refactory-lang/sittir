@@ -6,7 +6,7 @@
 //
 // The strict engine's builder table: an entry takes built nodes, never text to coerce.
 
-import { buildTable, type Ir } from './factories/build-table.js';
+import { buildTable, type Ir } from './factories/overlays/ir.js';
 import * as table from './factories/strict.js';
 
 export const ir: Ir<typeof table> = buildTable(table);

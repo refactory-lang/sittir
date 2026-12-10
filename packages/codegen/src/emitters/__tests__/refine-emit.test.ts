@@ -462,9 +462,9 @@ describe('builder tables — a refined kind carries its form factories', () => {
 			{ name: 'curly', selections: { 'opening:': '{', 'closing:': '}' } },
 			{ name: 'flow', selections: { 'opening:': '{|', 'closing:': '|}' } }
 		]);
-		expect(wiring).toContain("import * as F from './raw.js';");
+		expect(wiring).toContain("import * as F from '../raw.js';");
 		expect(wiring).toContain(
-			"const ifaceBody: Routes<Table>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: F.buildIfaceBodyCurly, flow: F.buildIfaceBodyFlow } as const));"
+			"const ifaceBody: Overlay.Routes<Table>['ifaceBody'] = Object.freeze(Object.assign(delegate($at('buildIfaceBody')), { curly: F.buildIfaceBodyCurly, flow: F.buildIfaceBodyFlow } as const));"
 		);
 		expect(wiring).toContain(
 			"readonly ifaceBody: Table['buildIfaceBody'] & { readonly curly: typeof F.buildIfaceBodyCurly; readonly flow: typeof F.buildIfaceBodyFlow };"

@@ -20,8 +20,9 @@ Each generated package (`@sittir/rust`, `@sittir/typescript`, `@sittir/python`) 
 - `factories/raw.ts` — plain strict builders
 - `factories/coerce.ts` — `.from()` coercers and per-field resolvers
 - `factories/loose.ts` / `factories/strict.ts` — the two flat builder tables: the default engine's (coercers) and the strict engine's (raw builders), each with its seated builders
-- `factories/combinators.ts` — one combinator per sub-factory, seat and refine form
-- `factories/build-table.ts` — the wiring written once over a table (`buildTable`), with its `Routes` and `Ir` types
+- `factories/overlays/routes.ts` — one route function per sub-factory, seat and refine form, with the `Routes` type
+- `factories/overlays/groups.ts` — the group namespaces' types (`Groups`, `Group`)
+- `factories/overlays/ir.ts` — the wiring written once over a table (`buildTable`), with the `Ir` type
 - `ir-strict.ts` — the strict engine's namespace, `buildTable` over the strict table
 - `wrap.ts` — tree node → typed node hydration
 - `is.ts` — type guards (`is.*`, `isNode`, `isTree`, `assert.*`)

@@ -6,14 +6,18 @@ import { irModulePath, emitIrModule, irNamespaceOf } from '../ir.ts';
 import {
 	ANY_TABLE_TYPE,
 	BUILDER_SURFACES,
+	GROUP_TYPE,
+	GROUPS_TYPE,
 	IR_TYPE,
 	localRef,
 	moduleRef,
+	OVERLAY_NAMESPACE,
 	ROUTES_TYPE,
 	TABLE_ACCESS,
 	TABLE_PARAM,
 	TABLE_TYPE,
 	usedImports,
+	propertyKey,
 	withMembers,
 	type BuilderSurface,
 	type Ref
@@ -80,20 +84,60 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 		if (member.factory === member.node.rawFactoryName) return moduleRef('F', member.factory);
 		return locals.has(member.factory) ? localRef(member.factory) : tableRefOf(member.node);
 	};
-	const namespace = irNamespaceOf(nodeMap, refOf);
+	const { ref: namespace, groups } = irNamespaceOf(nodeMap, refOf);
 	const wired = reached(new Map(chunks.map((chunk) => [chunk.name, chunk])), [namespace.value], (chunk) => chunk.decls.map((decl) => decl.value));
 	const seatedRoots = [...wired].flatMap((chunk) => BUILDER_SURFACES.flatMap((surface) => chunk.seated[surface]));
 	const seats = reached(new Map(chunks.map((chunk) => [`${chunk.name}$seated`, chunk])), seatedRoots, (chunk) => chunk.seated.strict);
 	const tabled = chunks.filter((chunk) => wired.has(chunk) || seats.has(chunk));
 	const decls: Decl[] = chunks.filter((chunk) => wired.has(chunk)).flatMap((chunk) => chunk.decls);
 	const generic = `<${TABLE_TYPE} extends ${ANY_TABLE_TYPE}>`;
-	const declarations = [
+	const combinatorLines = tabled.flatMap((chunk) => (chunk.combinators.length === 0 ? [] : [...chunk.combinators, '']));
+	const combinatorBody = combinatorLines.length === 0 ? [] : [...ERASED_HELPERS, ...combinatorLines];
+
+	const routesBody = [
 		`export type ${ANY_TABLE_TYPE} = ${BUILDER_SURFACES.map((surface) => `typeof ${tableTypeOf(surface)}`).join(' | ')};`,
 		'',
 		`export interface ${ROUTES_TYPE}${generic} {`,
 		...decls.map((decl) => `\treadonly ${decl.name}: ${decl.type};`),
 		'}',
 		'',
+		...combinatorBody
+	];
+	const routes = overlayFile(
+		[
+			"import type * as F from '../raw.js';",
+			...sittirTypesImport(routesBody),
+			"import { isGroupConfig } from '@sittir/common/utils';",
+			"import { TSKindId } from '../../types.js';",
+			"import type * as T from '../../types.js';",
+			`import type * as ${OVERLAY_NAMESPACE} from './groups.js';`
+		],
+		routesBody,
+		BUILDER_SURFACES.map((surface) => `import type * as ${tableTypeOf(surface)} from '../${surface}.js';`)
+	);
+
+	const groupsUseTable = [...groups.values()].some((members) => members.usesTable);
+	const groupsBody = [
+		`export type { ${ROUTES_TYPE} };`,
+		'',
+		`export interface ${GROUPS_TYPE}<${groupsUseTable ? '' : '_'}${TABLE_TYPE} extends ${ANY_TABLE_TYPE}> {`,
+		...[...groups].map(([key, members]) => `\treadonly ${propertyKey(key)}: ${members.type};`),
+		'}',
+		'',
+		`export type ${GROUP_TYPE}<${TABLE_TYPE} extends ${ANY_TABLE_TYPE}, K extends keyof ${GROUPS_TYPE}<${TABLE_TYPE}>> = ${GROUPS_TYPE}<${TABLE_TYPE}>[K];`
+	];
+	const groupsFile = overlayFile(
+		[
+			"import type * as F from '../raw.js';",
+			...sittirTypesImport(groupsBody),
+			"import type * as T from '../../types.js';",
+			`import type { ${ANY_TABLE_TYPE}, ${ROUTES_TYPE} } from './routes.js';`,
+			`import type * as ${OVERLAY_NAMESPACE} from './routes.js';`
+		],
+		groupsBody
+	);
+
+	const irBody = [
 		`export interface ${IR_TYPE}${generic} ${namespace.type}`,
 		'',
 		`export function buildTable${generic}(${TABLE_PARAM}: ${TABLE_TYPE}): ${IR_TYPE}<${TABLE_TYPE}> {`,
@@ -102,41 +146,19 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 		`\treturn ${namespace.value};`,
 		'}'
 	];
-	const buildTable = [
-		GENERATED_HEADER,
-		...usedImports(
-			[
-				"import * as F from './raw.js';",
-				"import * as K from './combinators.js';",
-				"import { delegate } from '@sittir/common/utils';",
-				...sittirTypesImport(declarations),
-				"import { TSKindId } from '../types.js';",
-				"import type * as T from '../types.js';"
-			],
-			declarations
-		),
-		...BUILDER_SURFACES.map((surface) => `import type * as ${tableTypeOf(surface)} from './${surface}.js';`),
-		'',
-		...declarations,
-		''
-	].join('\n');
-
-	const combinatorLines = tabled.flatMap((chunk) => (chunk.combinators.length === 0 ? [] : [...chunk.combinators, '']));
-	const combinatorBody = combinatorLines.length === 0 ? [] : [...ERASED_HELPERS, ...combinatorLines];
-	const combinators = [
-		GENERATED_HEADER,
-		...usedImports(
-			[
-				...sittirTypesImport(combinatorBody),
-				"import { isGroupConfig } from '@sittir/common/utils';",
-				"import { TSKindId } from '../types.js';",
-				"import type * as T from '../types.js';"
-			],
-			combinatorBody
-		),
-		'',
-		...combinatorBody
-	].join('\n');
+	const irFile = overlayFile(
+		[
+			"import * as F from '../raw.js';",
+			"import * as K from './routes.js';",
+			"import { delegate } from '@sittir/common/utils';",
+			...sittirTypesImport(irBody),
+			"import { TSKindId } from '../../types.js';",
+			"import type * as T from '../../types.js';",
+			`import type * as ${OVERLAY_NAMESPACE} from './groups.js';`,
+			`import type { ${ANY_TABLE_TYPE} } from './routes.js';`
+		],
+		irBody
+	);
 
 	const keyed = [...nodeMap.nodes.values()].filter((node) => node.rawFactoryName !== undefined && wires.coerceEmitted(node));
 	const tableOf = (surface: BuilderSurface): string => {
@@ -151,7 +173,7 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 				[
 					"import * as F from './raw.js';",
 					"import * as C from './coerce.js';",
-					"import * as K from './combinators.js';",
+					"import * as K from './overlays/routes.js';",
 					"import { withEmptyForm } from '@sittir/common/utils';",
 					...sittirTypesImport(seated),
 					"import type * as T from '../types.js';"
@@ -166,13 +188,18 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 	};
 
 	return {
-		'factories/combinators.ts': combinators,
-		'factories/build-table.ts': buildTable,
+		'factories/overlays/routes.ts': routes,
+		'factories/overlays/groups.ts': groupsFile,
+		'factories/overlays/ir.ts': irFile,
 		...Object.fromEntries(BUILDER_SURFACES.flatMap((surface) => [
 			[`factories/${surface}.ts`, tableOf(surface)],
 			[irModulePath(surface), emitIrModule(surface)]
 		]))
 	};
+}
+
+function overlayFile(imports: readonly string[], body: readonly string[], kept: readonly string[] = []): string {
+	return [GENERATED_HEADER, ...usedImports(imports, body), ...kept, '', ...body, ''].join('\n');
 }
 
 function tableTypeOf(surface: BuilderSurface): string {

@@ -17,8 +17,8 @@ export interface EmittedTables {
 export function emitTables(nodeMap: NodeMap): EmittedTables {
 	const { files } = builderTables({ nodeMap, wires: collectPolymorphWires(nodeMap) });
 	return {
-		wiring: files['factories/build-table.ts']!,
-		combinators: files['factories/combinators.ts']!,
+		wiring: ['routes', 'groups', 'ir'].map((name) => files[`factories/overlays/${name}.ts`]!).join('\n'),
+		combinators: files['factories/overlays/routes.ts']!,
 		loose: files['factories/loose.ts']!,
 		strict: files['factories/strict.ts']!
 	};

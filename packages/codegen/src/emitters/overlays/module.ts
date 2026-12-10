@@ -38,6 +38,7 @@ export function usedImports(imports: readonly string[], body: readonly string[])
 export interface Ref {
 	readonly value: string;
 	readonly type: string;
+	readonly usesTable: boolean;
 	readonly local?: string;
 	readonly members?: ReadonlyMap<string, Ref>;
 	readonly spreads?: readonly Ref[];
@@ -48,24 +49,31 @@ export type Member = { readonly key: string; readonly ref: Ref } | { readonly sp
 export const TABLE_PARAM = '$table';
 export const TABLE_TYPE = 'Table';
 export const TABLE_ACCESS = '$at';
+export const OVERLAY_NAMESPACE = 'Overlay';
 export const ROUTES_TYPE = 'Routes';
+export const GROUP_TYPE = 'Group';
+export const GROUPS_TYPE = 'Groups';
 export const IR_TYPE = 'Ir';
 export const ANY_TABLE_TYPE = 'AnyTable';
 
 export function tableRef(key: string): Ref {
-	return { value: `${TABLE_ACCESS}('${key}')`, type: `${TABLE_TYPE}['${key}']` };
+	return { value: `${TABLE_ACCESS}('${key}')`, type: `${TABLE_TYPE}['${key}']`, usesTable: true };
+}
+
+export function groupTypeOf(key: string): string {
+	return `${OVERLAY_NAMESPACE}.${GROUP_TYPE}<${TABLE_TYPE}, ${asciiJson(key)}>`;
 }
 
 export function moduleRef(namespace: string, name: string): Ref {
-	return { value: `${namespace}.${name}`, type: `typeof ${namespace}.${name}` };
+	return { value: `${namespace}.${name}`, type: `typeof ${namespace}.${name}`, usesTable: false };
 }
 
 export function routesType(steps: readonly string[]): string {
-	return `${ROUTES_TYPE}<${TABLE_TYPE}>${steps.map((step) => `['${step}']`).join('')}`;
+	return `${OVERLAY_NAMESPACE}.${ROUTES_TYPE}<${TABLE_TYPE}>${steps.map((step) => `['${step}']`).join('')}`;
 }
 
 export function localRef(name: string): Ref {
-	return { value: name, type: routesType([name]), local: name };
+	return { value: name, type: routesType([name]), usesTable: true, local: name };
 }
 
 export function memberAt(locals: ReadonlyMap<string, Ref>, ref: Ref, steps: readonly string[]): Ref | undefined {
@@ -79,7 +87,7 @@ export function memberAt(locals: ReadonlyMap<string, Ref>, ref: Ref, steps: read
 	return next === undefined ? undefined : memberAt(locals, next, rest);
 }
 
-function propertyKey(key: string): string {
+export function propertyKey(key: string): string {
 	return /^[A-Za-z_$][\w$]*$/.test(key) ? key : asciiJson(key);
 }
 
@@ -87,7 +95,8 @@ export function objectOf(members: readonly Member[]): Ref {
 	const values = members.map((member) => ('spread' in member ? `...${member.spread.value}` : `${propertyKey(member.key)}: ${member.ref.value}`));
 	const props = members.flatMap((member) => ('spread' in member ? [] : [`readonly ${propertyKey(member.key)}: ${member.ref.type}`]));
 	const types = [...(props.length === 0 ? [] : [`{ ${props.join('; ')} }`]), ...members.flatMap((member) => ('spread' in member ? [member.spread.type] : []))];
-	return { value: `{ ${values.join(', ')} } as const`, type: types.length === 0 ? '{}' : types.join(' & ') };
+	const usesTable = members.some((member) => ('spread' in member ? member.spread : member.ref).usesTable);
+	return { value: `{ ${values.join(', ')} } as const`, type: types.length === 0 ? '{}' : types.join(' & '), usesTable };
 }
 
 export function withMembers(callable: Ref | undefined, owned: boolean, members: readonly Member[]): Ref {
@@ -97,10 +106,11 @@ export function withMembers(callable: Ref | undefined, owned: boolean, members: 
 		members: new Map(members.flatMap((member): [string, Ref][] => ('spread' in member ? [] : [[member.key, member.ref]]))),
 		spreads: members.flatMap((member) => ('spread' in member ? [member.spread] : []))
 	};
-	if (callable === undefined) return { value: `Object.freeze(${object.value})`, type: object.type, ...tree };
+	if (callable === undefined) return { value: `Object.freeze(${object.value})`, type: object.type, usesTable: object.usesTable, ...tree };
 	return {
 		value: `Object.freeze(Object.assign(${owned ? callable.value : `delegate(${callable.value})`}, ${object.value}))`,
 		type: `${callable.type} & ${object.type}`,
+		usesTable: callable.usesTable || object.usesTable,
 		...tree
 	};
 }
