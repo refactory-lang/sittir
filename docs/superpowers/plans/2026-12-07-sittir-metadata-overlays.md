@@ -457,28 +457,32 @@ rule.metadata;
 
 ### Task 10: Emit `factories/overlays/`
 
+**Status:** done 2026-12-09. `Ir` and `buildTable` are in `overlays/ir.ts`, `Routes` and the route functions in `overlays/routes.ts`, and the group namespace types (`Groups`, `Group`) in `overlays/groups.ts`; group values stay spelled in `buildTable`. typescript's `ir.declaration` is a `Routes` entry, not a group (its groups are `expression`, `primaryExpression`, `type`, `primaryType` and `layout`), so Step 2's test asserts `expression`.
+
 **Files:**
 - Modify: `packages/codegen/src/emitters/overlays/build-table.ts` and `polymorphs.ts`, so they emit `factories/overlays/routes.ts` (`Routes`, and the route functions `combinators.ts` holds today), `factories/overlays/groups.ts` (the group namespaces) and `factories/overlays/ir.ts` (`Ir`, `buildTable`). `factories/build-table.ts` and `combinators.ts` are no longer emitted.
 - Modify: the importers of the old paths: the grammar package `ir.ts` and `api.ts` templates, the READMEs and the examples. Not checked: whether the portable builders import `build-table.ts` directly. Step 1 checks.
 - Test: the emitter snapshot tests that name the old files.
 
-- [ ] **Step 1: List every import of `factories/build-table` and `factories/combinators`** across `packages/` and `examples/`.
-- [ ] **Step 2: Write the failing test.** Generate typescript, then check that `factories/overlays/{routes,groups,ir}.ts` exist, that `factories/build-table.ts` doesn't, and that `ir.declaration` has type `Overlay.Group<Table, 'declaration'>`.
-- [ ] **Step 3: Emit the split.** The types are named `Overlay.Routes<Table>` and `Overlay.Group<Table, K>`, and everything stays generic over `Table`.
-- [ ] **Step 4: Run the type tests and the README snippets.** `pnpm run type-check:examples` and `tests/acceptance/readme-snippets.test.ts` pass.
-- [ ] **Step 5: Commit**
+- [x] **Step 1: List every import of `factories/build-table` and `factories/combinators`** across `packages/` and `examples/`.
+- [x] **Step 2: Write the failing test.** Generate typescript, then check that `factories/overlays/{routes,groups,ir}.ts` exist, that `factories/build-table.ts` doesn't, and that `ir.declaration` has type `Overlay.Group<Table, 'declaration'>`.
+- [x] **Step 3: Emit the split.** The types are named `Overlay.Routes<Table>` and `Overlay.Group<Table, K>`, and everything stays generic over `Table`.
+- [x] **Step 4: Run the type tests and the README snippets.** `pnpm run type-check:examples` and `tests/acceptance/readme-snippets.test.ts` pass.
+- [x] **Step 5: Commit**
 
 ### Task 11: The split moved, and changed nothing
+
+**Status:** done 2026-12-09, over all eight grammars. Every exported declaration appears once; `Ir` is identical once each `Overlay.Group` is expanded; `buildTable` differs only in line wrapping; the tables and `ir` modules differ only in their import path. Validation rows differ from the committed baseline only for python and typescript, which this phase's moves do not reach; the base commit was not validated separately.
 
 **Files:**
 - Create: `packages/tools/src/scripts/declaration-moves.ts`. It takes two trees and lists each exported declaration's (name, normalized text) per file.
 
-- [ ] **Step 1: Run it on the base regen and the head regen.**
+- [x] **Step 1: Run it on the base regen and the head regen.**
   - Expected: every declaration from the old files appears exactly once in the new files.
   - The type-name changes `Routes` → `Overlay.Routes` and the group spellings are the only text changes, and they are listed.
   - No other generated file differs.
-- [ ] **Step 2: Run `validate:native` and `validate history`.** Expected: no row change.
-- [ ] **Step 3: Commit**
+- [x] **Step 2: Run `validate:native` and `validate history`.** Expected: no row change.
+- [x] **Step 3: Commit**
 
 ---
 

@@ -48,7 +48,10 @@ export type Member = { readonly key: string; readonly ref: Ref } | { readonly sp
 export const TABLE_PARAM = '$table';
 export const TABLE_TYPE = 'Table';
 export const TABLE_ACCESS = '$at';
+export const OVERLAY_NAMESPACE = 'Overlay';
 export const ROUTES_TYPE = 'Routes';
+export const GROUP_TYPE = 'Group';
+export const GROUPS_TYPE = 'Groups';
 export const IR_TYPE = 'Ir';
 export const ANY_TABLE_TYPE = 'AnyTable';
 
@@ -56,12 +59,16 @@ export function tableRef(key: string): Ref {
 	return { value: `${TABLE_ACCESS}('${key}')`, type: `${TABLE_TYPE}['${key}']` };
 }
 
+export function groupTypeOf(key: string): string {
+	return `${OVERLAY_NAMESPACE}.${GROUP_TYPE}<${TABLE_TYPE}, ${asciiJson(key)}>`;
+}
+
 export function moduleRef(namespace: string, name: string): Ref {
 	return { value: `${namespace}.${name}`, type: `typeof ${namespace}.${name}` };
 }
 
 export function routesType(steps: readonly string[]): string {
-	return `${ROUTES_TYPE}<${TABLE_TYPE}>${steps.map((step) => `['${step}']`).join('')}`;
+	return `${OVERLAY_NAMESPACE}.${ROUTES_TYPE}<${TABLE_TYPE}>${steps.map((step) => `['${step}']`).join('')}`;
 }
 
 export function localRef(name: string): Ref {
@@ -79,7 +86,7 @@ export function memberAt(locals: ReadonlyMap<string, Ref>, ref: Ref, steps: read
 	return next === undefined ? undefined : memberAt(locals, next, rest);
 }
 
-function propertyKey(key: string): string {
+export function propertyKey(key: string): string {
 	return /^[A-Za-z_$][\w$]*$/.test(key) ? key : asciiJson(key);
 }
 
