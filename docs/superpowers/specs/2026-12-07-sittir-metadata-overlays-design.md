@@ -251,6 +251,7 @@ The move, sized at 0ee8b04a3:
 - `registerOptions` runs at compile, right after assembly. It reads the grammar's options block, which holds the layer's `preference()` declarations, and matches them against the choice candidates and the delimiter and separator sites.
 - It stamps `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, `optionDefaultArm` on supertypes, and a list's declared arms, `resolvedDelimiterArm` and `resolvedSeparatorArm`. A separator site with no declared arm stamps nothing, so its list's separator is required (`separatorRequired`).
 - An option is registered before spacing sites exist. So a declaration that names both a candidate and a spacing site is refused (`option-declaration-candidate-and-spacing-site`).
+- Compile resolves the options block without the render rules' spacing sites. Where a pair ranks differently once every site is seen, the pass that sees every site refuses it (`option-address-invalid`).
 
 **Seam resolution is the renderer's.** `resolveRenderRules`, `stampStaticSpacing` and `collectSitePreferences` run from the emitters, over the node map's render table.
 - The derived facts (`spacing`, `arm`, `edgeLiterals`) and a whitespace arm's `default` and `origin` are fields of the render rules those passes produce.

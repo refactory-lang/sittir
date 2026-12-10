@@ -575,10 +575,15 @@ Nothing is committed but the result, which is appended to the census note as its
 
 The two stamps that today land after compile move into compile, so every fact the model holds has one answer once `compileGrammar` returns.
 
+**Ruled** (design, 2026-12-10, on implement's report that compile's stamped list arm can differ from emit's): compile resolves the options block without the render rules' spacing sites, so typescript's `item:/separator` and `item:/separator/kind` both reach only the kind site there, and declaration order picks `comma` where emit, seeing every site, gives the preference-address spec's `semi`. Compile is the departure. The fix ranks a single root's pair as that spec's "Resolving: scope by site set" does ("Within a single root the rule degenerates to the longer path winning"), and refuses at emit any pair that only spacing sites rank. Plain depth for every tie is not taken, since the spec defines specificity "on the site set rather than on path length" for two roots. Resolving once at compile against every site would need the joins and `stampStaticSpacing` at compile, against §9's placement, so it isn't queued.
+
 **Files:**
 - Modify: `compiler/model/site-preferences.ts`.
   - `registerOptions` also stamps each resolved list site's arm: a delimiter site's onto the list's `resolvedDelimiterArm`, a separator site's onto `resolvedSeparatorArm`. It reads the same `resolveSitePreferences(config, false)` result it registers from, with undeclared separator sites left out (`isUndeclaredSeparator`), as `collectSitePreferences` does today.
   - `collectSitePreferences` stamps nothing: it returns the sites. `stampResolvedDefaults` goes.
+- Modify: `compiler/model/site-addresses.ts::resolveLabels`. Where two declarations reach the identical set of the sites a resolution sees, and one's address has the other's as its prefix (`isPrefixOf`, wildcards included), the longer one ranks after it and wins. The longer address's sites always lie within the shorter's, so compile and emit can't disagree on such a pair. A binding against a declaration keeps the glossary's rule, the declaration winning, and pairs from different roots keep today's order. `registerOptions`, the render-rule pass and `collectSitePreferences` all rank this way.
+- Modify: `site-preferences.ts::collectSitePreferences` refuses with `option-address-invalid`, naming both addresses, any site whose arm differs from the arm compile stamped (a list's delimiter or separator) or registered (a choice site). The message says the pair ranks only through spacing sites, which compile doesn't see, so one address must extend the other.
+- Scope (working standard 7): `registerOptions`' choice-site registrations have had the same two resolutions all along, so they are in the fix and in the test.
 - Modify: wherever `registerOptions` is called at compile (`compiler/diagnostics/grammar-diagnostics.ts::collectGrammarDiagnosticsForGrammar`, and the test helper `__tests__/helpers/linked.ts::assembleUnsurfaced`). `stampDelimiterFacets(nodeMap)` runs right after it.
 - Modify the glossary entries: `registerOptions`, `collectSitePreferences`, `stampResolvedDefaults` (delete), `stampDelimiterFacets`, `AssembledList::resolvedDelimiterArm`, `AssembledList::resolvedSeparatorArm`, `separatorRequired` ("stamped once resolution has run" becomes "stamped by `registerOptions`").
 - Test: `compiler/__tests__/compile-stamps.test.ts`.
@@ -587,14 +592,17 @@ The two stamps that today land after compile move into compile, so every fact th
   Expected: none. A reader there is a stop for review: it reads today's earlier answer.
 - [ ] **Step 2: Write the failing test.** After `compileGrammar` alone (no emit), for python and rust:
   - python `string_start`'s and rust `raw_string_literal_start`'s `configSlots` names are `['prefix']` (census §9a, item 1);
-  - for every list over the eight grammars, `resolvedDelimiterArm` and `resolvedSeparatorArm` equal what `collectSitePreferences` resolves for the list's sites after the renderer's rules exist.
+  - for every list over the eight grammars, `resolvedDelimiterArm` and `resolvedSeparatorArm` equal what `collectSitePreferences` resolves for the list's sites after the renderer's rules exist;
+  - implement's repro, as a unit test: typescript `object_type_content` with `'item:/separator': preference('comma')` beside `item:/separator/kind` resolves `semi` from compile alone and from emit. It is red before the ranking change;
+  - a two-root pair that ties at compile and differs only through spacing sites is refused at emit with `option-address-invalid`;
+  - over the eight grammars, every choice site's registered arm equals `collectSitePreferences`' arm.
 - [ ] **Step 3: Run it, and see it fail.**
   Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/compile-stamps.test.ts`
   Expected: FAIL. `configSlots` is `[]` for both kinds, and no list holds an arm.
 - [ ] **Step 4: Move the stamps.** As in Files.
 - [ ] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
 - [ ] **Step 6: Regen, compare, validate.** Task 15's commands.
-  Expected: no generated diff and no row moves. Today the surface reads `configSlots`' earlier answer for the two kinds and the emitters the later one (census §9a, item 1), so a diff in python `string_start`'s or rust `raw_string_literal_start`'s surface output is the earlier answer going away: a stop for review, with the diff.
+  Expected: no generated diff, no row moves and no refusal. A diff from a single-root tie that declaration order decides today, or a refusal in a committed grammar, stops for review. Today the surface reads `configSlots`' earlier answer for the two kinds and the emitters the later one (census §9a, item 1), so a diff in python `string_start`'s or rust `raw_string_literal_start`'s surface output is the earlier answer going away: a stop for review, with the diff.
 - [ ] **Step 7: Commit**
   ```bash
   git commit -m "refactor(codegen): a list's declared arms and the delimiter facets are stamped at compile"
