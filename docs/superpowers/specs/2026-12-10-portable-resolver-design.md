@@ -1,6 +1,6 @@
 # A portable resolver: scopes, declarations and references
 
-**Status:** draft for the user's review, 2026-12-10. Written by sittir-brainstorm. In review the same day, the user ruled where scope comes from (§ Scopes, declarations and references). It is the first spec of the shipped portable transforms. The user's picks the same day:
+**Status:** draft for the user's review, 2026-12-10. Written by sittir-brainstorm. In review the same day, the user ruled where scope comes from, and that a slot's name says its role (§ Scopes, declarations and references). It is the first spec of the shipped portable transforms. The user's picks the same day:
 - "A portable resolver": "sittir gains scopes, definitions and references, stated as vocabulary facts the way `function_scoped` already is, so one resolver serves every language";
 - "File, then project": the end state links imports to exports across a project's files through a per-language module adapter, built in two phases, a file's scopes, declarations and references first; members (`obj.method`) stay out, since they need types;
 - "Language servers + fixtures": over the corpus projects, every identifier must resolve to the declaration its language's own server names; annotated fixtures pin each scoping rule; regex and scm, which have no server, use fixtures only.
@@ -61,15 +61,17 @@ sittir works on syntax today, so each of these would work by spelling, and shado
 
 - **Scope comes from the vocabulary itself.** Each declaration is a scope for the declarations inside it, and so is each block (`statement.block`), the one scope that isn't a declaration. A file holds its top-level declarations, and its parent is its package's or module's scope, in the project tier. The user, 2026-12-10: "We know scope from the vocabulary itself"; "Declarations inside declarations are scoped to the declaration containing it".
 - **What else holds names is a declaration.** Lambdas, catch clauses, for-each loops, comprehensions, `if let` and match arms are declarations. Where one's path lives elsewhere, as `expression.lambda` does, the vocabulary aliases it into the declaration namespace, so it is still an expression where it's used. The user, the same day: "Arguably with the exception of block, the rest should be declarations…. (Or aliased to the declaration namespace)".
-- A **declaration** is a name a declaring slot holds: a function's `name`, a parameter's `name`, the names a variable's pattern binds, the names an import binds.
+- **A declaration is a path under a `declaration` level:** the host's, or a sub-grammar's mirror of it (`pattern.declaration.variable`, `type.declaration`), or a host path aliased into the host's (`expression.lambda`). No alias crosses a sub-grammar's boundary (the bindings spec §3.5, rule 2), so a pattern's or a type's own declarations sit in its mirror, not in the host's.
+- **A declaration's identity is its identifier-typed `name` slot**, in its parent (the user, 2026-12-10). A declaration whose names are a pattern (`let (a, b)`, a destructured parameter) declares the names its pattern binds. An import's declared name is its `name`, and the side it imports is a reference.
+- **A slot's name says its role** (the user, 2026-12-10). A slot that holds a reference is named for the declaration it references (`parameter`, `method`, `module`), or for its role where that varies: a call's target is its `callee`. The vocabulary renames plan's § D (`docs/superpowers/plans/2026-12-03-vocabulary-compiler-names.md`) holds the census of reference slots and their names. A qualified identifier's own `qualifier` and `name` spell it, as `$value` spells a bare one: the slot holding it says its role, so `namespace A.B {}` declares and `A.B.f()` refers.
 - A **reference** is any other name: an `identifier` in an expression, a type, or a pattern that reads. It resolves to the declarations of its name in the nearest scope that holds one visible at that point. Here a reference is a use of a name, not the vocabulary's `references` feature (`&x`).
 - An `ERROR` is opaque: names inside it are neither declarations nor references.
 
 ### The facts
 
 For each path, the vocabulary states:
-- **Declares**: which slots hold the names it declares. A name lands in the nearest enclosing declaration or block. A `function_scoped` declaration's name skips both and lands in the nearest function: a function, a method or a lambda (the user, 2026-12-10, "Nearest function"), so `for (var i = 0; …)` declares `i` in its function, not its loop.
-- **Namespace**: whether a declaration names a type, a value or both. A reference looks in the namespace of its position, so a name in a type is looked up among types. Rust's lifetimes, labels and macros are namespaces of their own.
+- **Where a name lands**: in the nearest enclosing declaration or block. A `function_scoped` declaration's name skips both and lands in the nearest function: a function, a method or a lambda (the user, 2026-12-10, "Nearest function"), so `for (var i = 0; …)` declares `i` in its function, not its loop.
+- **Namespace**, from the sub-grammars. A reference looks in the namespace of the level its identifier sits in: `type.identifier` among types, the host's `identifier` among values, a macro metavariable among metavariables, and a role-named slot in its role's (`label` among labels). A declaration's namespace is its path's: `declaration.type.*` and type parameters declare types, a TypeScript class or enum declares a type and a value, and Rust's lifetimes, labels and macros are namespaces of their own.
 - **Visible from**: from the declaration on, so each Rust `let` or Go `:=` shadows the one before; or in the whole scope, as a function declaration, a JavaScript `let` named in an earlier closure, Python's locals and a class's members are.
 - **Redirects**: `statement.global` binds its names in the file's scope, and `statement.nonlocal` in the nearest enclosing function's.
 - **Hidden from nested functions**: a Python class body, whose names its methods don't see.
@@ -151,7 +153,7 @@ The transform specs follow: the foundation and codemods, then lowerings, then tr
 1. **Words.** "Declaration" is what a name resolves to, the vocabulary's word; the language servers call it a definition. A "reference" is a use of a name, distinct from the `references` feature.
 2. **Rules differ by path, never by branch.** Where two languages give one path different rules, the vocabulary splits the path, adds a feature, or the language's bindings alias its kind to the path whose rule it follows, as the user ruled for Python's locals.
 3. **Native, one implementation.** The resolver runs in `sittir-core`, in both storages, for JavaScript through the engine and for Rust through the published crates.
-4. **Namespaces are facts.** A declaration names a type, a value or both, and a reference looks in its position's namespace.
+4. **Namespaces come from the sub-grammars.** A reference looks in its level's namespace, and a declaration's namespace is its path's.
 5. **No incremental update.** A resolution answers for one tree. After an edit, the caller resolves again. In the project tier each file keeps its own resolution, so an edit re-resolves that file and its links, not the project.
 6. **Unclassified is counted.** A name no role reaches is reported, never guessed.
 7. **The oracle runs in the corpus workflow**, with a floor per grammar that only rises, not on every push. The file tier checks same-file references only.
