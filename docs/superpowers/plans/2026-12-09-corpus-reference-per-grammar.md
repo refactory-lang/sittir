@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-corpus-reference-per-grammar-design.md` (approved by the user, 2026-12-09).
 
-**Status:** branch `tools/corpus-per-grammar`; Tasks 1–7 done; Task 8 next.
+**Status:** branch `tools/corpus-per-grammar`; Tasks 1–8 done, PR open. go has no section: its arena query fails (Task 8).
 
 **Executor:** sittir-tooling. **Reviewer:** sittir-brainstorm. All tasks are one PR, gated once on its final head. The merge needs the user's word.
 
@@ -185,10 +185,10 @@
 
 ### Task 8: The first full run
 
-- [ ] **Step 1:** Dispatch with every grammar.
+- [x] **Step 1:** Dispatch with every grammar. Run 48454902146 gave seven sections, not eight: all three go copies stop in the arena process, where `$query().$descendants` throws "the walk found node N, which its records do not name" on a parenthesized import (`package p\n\nimport (\n\t"x"\n)\n`). On the prometheus corpus arena storage fails on 723 of 747 files and object storage on none. The engine defect is fixed outside this plan, and go's section comes from a run with `grammars: go` after that.
   - **Expected:** 24 measure jobs and a summary with eight sections.
   - Report to brainstorm, which takes the eight grammars' fidelity, performance and RSS to the user:
     - each section's fidelity line;
     - the object and arena whole-read medians against the walk;
     - peak RSS.
-- [ ] **Step 2:** Open the PR, with `Owner: <executor>` on the first line. The body holds the API rows (none for the packages' public surface; the tools' changed exports are listed), the census, the fetch table and the run's summary. Tick each task here and its Status line.
+- [x] **Step 2:** Open the PR, with `Owner: <executor>` on the first line. The body holds the API rows (none for the packages' public surface; the tools' changed exports are listed), the census, the fetch table and the run's summary. Tick each task here and its Status line.
