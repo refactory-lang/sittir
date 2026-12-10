@@ -105,7 +105,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry-run }}
           PENDING: ${{ steps.changesets.outputs.hasChangesets }}
         run: |
-          unpublished=$(npx tsx packages/tools/src/scripts/unpublished-packages.ts)
+          unpublished=$(pnpm exec tsx packages/tools/src/scripts/unpublished-packages.ts)
           echo "Not on npm yet:"; echo "${unpublished:-  (none)}"
           if [ "$DRY_RUN" = "true" ] || { [ "$PENDING" != "true" ] && [ -n "$unpublished" ]; }; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
@@ -115,7 +115,7 @@ jobs:
       - name: Plan the native legs
         id: targets
         run: |
-          matrix=$(npx tsx packages/tools/src/scripts/native-targets.ts)
+          matrix=$(pnpm exec tsx packages/tools/src/scripts/native-targets.ts)
           echo "$matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
@@ -155,9 +155,9 @@ jobs:
       - name: Build the release binaries
         shell: bash
         run: |
-          grammars=$(npx tsx packages/tools/src/scripts/list-grammars.ts stable)
+          grammars=$(pnpm exec tsx packages/tools/src/scripts/list-grammars.ts stable)
           for crate in $grammars; do
-            npx tsx scripts/build-native.mts "${crate}" --release --target "${{ matrix.target }}" $NATIVE_BUILD_FLAGS
+            pnpm exec tsx scripts/build-native.mts "${crate}" --release --target "${{ matrix.target }}" $NATIVE_BUILD_FLAGS
           done
       # Every addon holds the stamp of the engine it was built against, and
       # build-native refused an engine copy that holds another, so a release
@@ -165,7 +165,7 @@ jobs:
       - name: Every addon is stamped with this commit
         shell: bash
         run: |
-          npx tsx packages/cli/src/cli.ts tool native-images --stamp packages/*/native/*.node \
+          pnpm exec tsx packages/cli/src/cli.ts tool native-images --stamp packages/*/native/*.node \
             | node -e 'let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => { const want = `@${process.env.GITHUB_SHA}`; let ok = true; for (const { image, stamp } of JSON.parse(s)) { if (stamp.endsWith(want)) console.log(`${image}: ${stamp}`); else { console.log(`::error::${image} holds ${stamp}, not a stamp of ${process.env.GITHUB_SHA}`); ok = false; } } process.exitCode = ok ? 0 : 1; });'
       # Each `.node` loads the engine and std copies built beside it.
       - name: Upload the binaries
@@ -209,11 +209,11 @@ jobs:
           path: release-bindings
           pattern: release-bindings-*
       - name: Make and fill the platform packages, and declare them on the grammar packages
-        run: npx tsx packages/tools/src/scripts/native-packages.ts assemble release-bindings
+        run: pnpm exec tsx packages/tools/src/scripts/native-packages.ts assemble release-bindings
       - name: Check every pack, and install and run the packages outside the workspace
         run: pnpm run check:published --release
       - name: Publish the platform packages
-        run: npx tsx packages/tools/src/scripts/native-packages.ts publish ${{ inputs.dry-run && '--dry-run' || '' }}
+        run: pnpm exec tsx packages/tools/src/scripts/native-packages.ts publish ${{ inputs.dry-run && '--dry-run' || '' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
