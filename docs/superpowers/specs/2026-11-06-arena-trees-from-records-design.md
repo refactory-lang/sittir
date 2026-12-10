@@ -140,7 +140,7 @@ These are the spike's numbers in ns/node (relative, loaded machine):
 | parse plus deep read (today) | 308 | 400 |
 | parse with hydration, tree dropped | 274 | 364 |
 
-A caller that parses and reads deep saves 12–15% of the time and 61% of the memory. A caller that parses and only renders untouched pays about twice today's parse. Arena storage is meant for read-heavy work, so the design keeps the eager path the maintainer chose, and these numbers are here for anyone who revisits that choice.
+A caller that parses and reads deep saves 12–15% of the time and 61% of the memory. A caller that parses and only renders untouched pays about twice today's parse. Arena storage is meant for read-heavy work, so the design keeps the eager path the maintainer chose, and these numbers are here for anyone who revisits that choice. The maintainer kept it on 2026-12-10 ("Planned trade stands"): measured then, arena's parse alone and its parse-then-render took 1.2–2.8× object storage's time, and every read of the tree 0.29–0.63×. Parse alone and parse-then-render are exempt from the rule that arena is never slower than object storage, and every other workflow keeps it.
 
 ## Tree lifetime
 

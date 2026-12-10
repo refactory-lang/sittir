@@ -387,6 +387,8 @@ Design's review the same day raised four more, which the user ruled:
 
 Brainstorm asked the same day what checks the comments inside an edited list's range, which the byte comparison no longer reaches once call 10 is withdrawn. The user: "Compare comments too (Recommended)" (§ Writing back), and then approved the spec ("Approve (Recommended)").
 
+From an arena audit the same day, the user queued a probe of arena memory under repeated list rebuilds, run before this spec's plan ("List-rebuild growth probe"). The arena only appends, so a transform that rebuilds lists grows memory until a whole chunk dies. The arena spec measured a plateau near 43–50× the live words for `$with` edits, but list rebuilds were never measured.
+
 
 
 1. **The foundation is approach A:** structures in and out, compared and written back in place, with the source as the template. B and C are the alternatives.

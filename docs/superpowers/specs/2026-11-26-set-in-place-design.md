@@ -1,6 +1,6 @@
 # `$set`: in-place edits that keep the source
 
-**Status:** Proposed. The maintainer set the direction on 2026-11-26 and answered questions 1, 2, 3, 5 and 7 on 2026-12-10 (§ Decided). Questions 4 and 6 were answered the same day, on the arena owner's costed proposal, with a third question on aborts (§ Decided). Open: a `$set` on a child that a `$with` copy shares with its original (§ Open). `$set` on slots is a prerequisite of the portable transforms (`2026-12-10-portable-transforms-design.md`, approved 2026-12-10).
+**Status:** Proposed. The maintainer set the direction on 2026-11-26 and answered questions 1, 2, 3, 5 and 7 on 2026-12-10 (§ Decided). Questions 4 and 6 were answered the same day, on the arena owner's costed proposal, with a third question on aborts (§ Decided). A `$set` on a child that a `$with` copy shares reaches both trees (§ Decided, 9). Every question is answered. `$set` on slots is a prerequisite of the portable transforms (`2026-12-10-portable-transforms-design.md`, approved 2026-12-10).
 
 ## Intent
 
@@ -35,9 +35,7 @@ The maintainer answered question 1 with "Nothing (Recommended)", and questions 2
 7. **A later reparse** parses the rendered text as a new tree, inside the transaction that stages the file (the portable transforms spec, § Writing back). What replaces the node API spec's `$commit()` through tree-sitter stays with that spec.
 
 4. **Caches keyed by node learn of a `$set` through one change count** ("One change count (Recommended)"). Every `$set` and every release moves the count arena views already check (`releaseCount`). Each cache keyed by node compares it on a hit and refills after a change, in both storages: `hoistRead`'s reads, the portable classifier's rendered text, an edit's `places` and the portable read's maps. Assigning the slot alone would leave them stale, and a cache held on an ancestor can't be reached from the node that was set.
-6. **A `$set` on a built node writes its record** ("Write the record (Recommended)"). The cell is rewritten in the record itself, and a list slot gets a new run, so there's no built list. A render and a read pay nothing with or without a `$set`, since a render prepares fresh and the slot cache checks the change count. Only text is interned, so equal records are never merged: a record is one node, which a `$with` copy may share with its original (§ Open).
+6. **A `$set` on a built node writes its record** ("Write the record (Recommended)"). The cell is rewritten in the record itself, and a list slot gets a new run, so there's no built list. A render and a read pay nothing with or without a `$set`, since a render prepares fresh and the slot cache checks the change count. Only text is interned, so equal records are never merged: a record is one node, which a `$with` copy may share with its original (9).
 8. **An abort undoes its `$set`s** ("Undo them (Recommended)"). Each `$set` logs the value it replaced, paid only when a set is made. A transaction that aborts, or a scope that closes without keeping its work, restores them, so the tree is as it was before.
 
-## Open, for the maintainer before a plan
-
-- **A child a `$with` copy shares.** A `$with` copy keeps its untouched cells (`Arena.keep`), so the original and the copy share child records. A `$set` on a shared child changes both, by any mechanism, while `$with` promises to leave its original as it was. The arena's owner is asking the maintainer.
+9. **A child a `$with` copy kept is one node in both trees** (the maintainer, 2026-12-10: "Yes, one node (Recommended)"). A `$with` copy keeps its untouched cells (`Arena.keep`), so the original and the copy share those child records, and a `$set` on one reaches both trees, as "a node is a reference" says. It costs nothing.

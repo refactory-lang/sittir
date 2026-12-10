@@ -244,6 +244,10 @@ One statistics module serves the paired summary and the reference summary.
 2. **Placement:** one runner, `sittir tool paired-refs` in `packages/tools`, grown from `bench-storage` (approach 1). The master reference is `scratchpad/wt-bench-master`, locked.
 3. **No stability study** (the user, later the same day: "no need to overthink no study just implement"). The runner is implemented through local A/B, the CI switch and the rest of Python without a study stop. The A/A control stays in every run, and its pairs build the noise-floor history that widens δ. That replaces § Order's first stage.
 
+## Decided (the user, 2026-12-10)
+
+- **Memory by class, with ceilings** ("Memory by class + ceilings", from an arena audit). The arena reports its bytes by class of chunk: read records, built records, sources and text entries, trivia and count tables. It keeps one counter per class, added to when a chunk opens and taken from when one is freed, with nothing per record. The memory rows report each class, and each row carries a memory ceiling set before it is measured, its value the user's. Then a retention problem, such as one kept string holding its whole source, shows as a class rising past its ceiling rather than as drift in external memory.
+
 ## Left to the builder
 
 - How the calibration picks the count (one timed probe batch, or a short doubling search).
