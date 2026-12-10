@@ -1,6 +1,6 @@
 # Portable transforms: the foundation and the everyday codemods
 
-**Status:** draft, 2026-12-10. A fork of sittir-brainstorm wrote it at the user's request ("can we parallelize and fork another agent to start on the other specs?"), and brainstorm reviewed it. The user's calls are open, and design reviews what touches the portable API. It's the second spec of the shipped portable transforms (the user, 2026-12-09: "shipped portable api transforms/codemods/lowerings"). It depends on the first, the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`), which is in review.
+**Status:** draft, 2026-12-10. A fork of sittir-brainstorm wrote it at the user's request ("can we parallelize and fork another agent to start on the other specs?"), and brainstorm reviewed it. The user ruled its calls the same day (§ Calls); design's review of what touches the portable API is pending. It's the second spec of the shipped portable transforms (the user, 2026-12-09: "shipped portable api transforms/codemods/lowerings"). It depends on the first, the portable resolver (`docs/superpowers/specs/2026-12-10-portable-resolver-design.md`), which is in review.
 
 ## Why
 
@@ -50,7 +50,7 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 - **Only what changed is written.** Every byte outside the slots a transform changes is written as it was read, comments and spacing included.
 - **Names only through the resolver.** A transform never finds, compares or chooses a name by its spelling.
 - **Every written file is checked.** It reparses to the tree the transform built, or it isn't written.
-- **Across a project.** A transform's changes to several files are staged in one `Project`, shown by `diff`, and saved all or none.
+- **Writes go through a transaction** (the user, 2026-12-10: "Yes, that", on "transaction/batch scoping?"). A transform never touches `$set` or the text. It hands its edits to a transaction, which reparses and checks every changed file and saves all or none. The caller scopes it: one per run by default, one per file or package, or several transforms chained in one. Today's `Project` (`staged`, `diff`, `save`) becomes it.
 - **Rename, inline and extract ship on the foundation,** in every grammar the resolver covers.
 - **Nothing when unused.** Parse, render and query pay nothing for transforms. A transform pays for:
   - one resolution;
@@ -73,7 +73,7 @@ Today a codemod is written per grammar, against the low-level surface, by spelli
 - **No transform code per language.** A transform that needs a branch on a language is two paths or a feature, as the resolver's rules are.
 - **No text outside the tree.** The written text is always a render of the edited tree, never a splice computed beside it.
 - **No re-lay of untouched gaps.**
-- **No partial write.** A run that refuses an edit writes nothing (call 7).
+- **No partial write.** A transaction that refuses an edit, or whose check fails, writes nothing, and no other transaction is touched (call 7).
 
 ## Approaches
 
@@ -137,7 +137,7 @@ flowchart LR
   returned -->|"compare with what was given"| sets["sets in place, at the changed slots only"]
   sets -->|"render: the source is the template"| text["new text"]
   text -->|"reparse and compare"| check{"same tree?"}
-  check -->|"yes"| staged["staged in the project: diff, then save all or none"]
+  check -->|"yes"| staged["staged in the transaction: diff, then save all or none"]
   check -->|"no"| refused["nothing written; the first difference reported"]
 ```
 
@@ -165,10 +165,10 @@ flowchart LR
 
 ### Writing back
 
-- **One resolution per run.** Every edit of a run is planned from one resolution, before any is applied. A second transform runs on the written result, after a reparse and a new resolution.
+- **One resolution per run.** Every edit of a run is planned from one resolution, before any is applied. A second transform in the same transaction runs on the first's result, after a reparse and a new resolution, and the two save together.
 - **The render writes the source as the template,** with only the set ranges filled by their new values (the set-in-place spec's render, extended from sides to slots).
 - **The check.** Each changed file is reparsed, and its projection must equal the projection of the tree the transform built. A file that differs is not written. The report names the file and the first path that differs. This is where a missing parenthesis or a form the grammar can't take is caught.
-- **The project.** Each changed file is a staged change in the run's `Project`: `diff()` shows it, and `save()` writes every file or none.
+- **The transaction.** Each changed file is a staged change in its transaction: `diff()` shows it, and `save()` writes every file of the transaction or none. A refused edit or a failed check aborts its own transaction only.
 - **Text edits for editors.** A run can also return each file's replaced ranges as text edits (an original offset, a length and the new text), read from the same list. They aren't a second source.
 
 ### Where it runs
@@ -366,7 +366,14 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 - **The oracle.** After a corpus rename, the language server's references for the new name are the old name's references. This runs in the corpus workflow, beside the resolver's, with a floor per grammar that only rises. Not checked: the run time.
 - **Cost.** A paired benchmark row times a rename over a corpus file: resolution, projection, sets, render and reparse. The parse, render and query rows don't move.
 
-## Calls for the user
+## Calls
+
+The user ruled every call on 2026-12-10:
+- call 1, "A: set in place (Recommended)". The user's note that the write-back "should be abstracted" is the transaction (§ Writing back), which the user confirmed ("Yes, that");
+- calls 5 and 7, by the same answer: the check and the all-or-none apply per transaction;
+- call 8, "Refuse, list sites (Recommended)";
+- calls 2–4, 6 and 9–14, "Approve as drafted (Recommended)".
+
 
 1. **The foundation is approach A:** structures in and out, compared and written back in place, with the source as the template. B and C are the alternatives.
 2. **`$set` on slots becomes this work's prerequisite.** The set-in-place spec's seven open questions come to you before this spec's plan: return value, what it admits, list slots, object storage, counts, the built list, and drafts.
@@ -374,7 +381,7 @@ Scope notes only. Each gets its own spec, in the order the queue gives: lowering
 4. **Replacing a whole match needs its holder's slot.** Either an in-place set can be keyed by the node itself, since each parsed node has one holder, or a match yields its holder and slot.
 5. **Every written file is reparsed and compared,** and a file that differs isn't written. That costs one reparse per changed file.
 6. **One resolution per run.** Edits are planned before any is applied, and a chained transform reparses and resolves first.
-7. **No partial write.** A refused edit stops the whole run, across the project, as `Project.save` writes all or none. The alternative is per file.
+7. **No partial write.** A refused edit stops its transaction: nothing of it is written, as `Project.save` writes all or none.
 8. **Rust's macro calls.** A rename refuses and lists the token sites spelled as the name, rather than renaming those tokens (a guess) or leaving them (a broken program).
 9. **Inline's values.** Literals and names inline at every reference. Any other value inlines only into a single reference in the same block, with no statement between the two, and is refused otherwise.
 10. **Lists in place.** A removed item takes its own line with it: its leading gap and the comments on its sides. An inserted item takes the gap the options give. Kept items and their gaps don't move. The alternative is today's `$edit` re-lay from options.
