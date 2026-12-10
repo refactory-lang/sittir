@@ -25,7 +25,7 @@ corpora = Path(sys.argv[3]).resolve()
 BATCHES = int(sys.argv[4]) if len(sys.argv) > 4 else 10
 ROUNDS = int(sys.argv[5]) if len(sys.argv) > 5 else 5
 TS_WALK = os.environ.get('TS_WALK')
-TREE_SITTER = re.search(r'^tree-sitter = "=([^"]+)"', (here / 'ts-walk' / 'Cargo.toml').read_text(), re.M).group(1)
+TREE_SITTER = re.search(r'^tree-sitter = "=([^"]+)"', (here / 'walk' / 'Cargo.toml').read_text(), re.M).group(1)
 TOOLS = ['object', 'arena', 'deep-read', 'oxfmt', 'oxlint'] + (['ts-walk'] if TS_WALK else [])
 OXLINT_FLAGS = ['--threads=1', '--silent', '--disable-nested-config', '--no-ignore']
 out.mkdir(parents=True, exist_ok=True)
