@@ -196,7 +196,7 @@ export function innerKinds(ctx: InnerSideCtx): ReadonlySet<string> {
 		const kinds = new Set<string>();
 		for (const [kind, node] of ctx.nodeMap.nodes) {
 			const nodeStorage = storageNodeOf(node);
-			if (nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite(ctx) !== undefined) kinds.add(kind);
+			if (nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...ctx, rules: ctx.nodeMap.normalizedRules }) !== undefined) kinds.add(kind);
 		}
 		return kinds;
 	});
@@ -206,7 +206,7 @@ export function innerRegions(ctx: InnerSideCtx): ReadonlyMap<number, readonly st
 	const regions = new Map<number, readonly string[]>();
 	for (const node of ctx.nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
-		const site = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.innerSite(ctx) : undefined;
+		const site = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.innerSite({ ...ctx, rules: ctx.nodeMap.normalizedRules }) : undefined;
 		if (site !== undefined && node.kindId !== undefined) regions.set(node.kindId, site.slots);
 	}
 	return new Map([...regions].sort(([a], [b]) => a - b));

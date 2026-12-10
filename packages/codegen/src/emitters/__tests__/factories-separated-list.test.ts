@@ -243,6 +243,7 @@ describe('factories emitter — separatedList', () => {
 				slots: [forwardingSlot]
 			})
 		);
+		nodeMap.normalizedRules['wrapper'] = MEMBER_ELEMENT_RENDER_RULE;
 		const emitted = emitFactories({ grammar: 'test', nodeMap, generatedIdTables });
 
 		const wrapperOverloads = [...emitted.matchAll(/^export function buildWrapper(<[^\n]*>)?\(([^\n]*)\): ReturnType<typeof _buildWrapper>;$/gm)].map(

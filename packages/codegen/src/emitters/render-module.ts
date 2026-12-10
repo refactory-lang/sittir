@@ -951,7 +951,7 @@ function buildTypedTemplateBody(
 				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 				return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
 			},
-			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite(joins)?.key === name
+			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
 		})
 	);
 	return lines;

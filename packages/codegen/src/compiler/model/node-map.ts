@@ -1236,7 +1236,7 @@ export interface KindIdentity {
 	readonly hidden: boolean;
 	readonly factoryName: string | undefined;
 	readonly irKey: string;
-	readonly annotations: RuleAnnotations | undefined;
+	readonly tokenForm: boolean;
 }
 
 export interface KindIdentityCtx extends KindFacts {
@@ -1266,7 +1266,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 		hidden,
 		factoryName: hidden ? undefined : (opts.factoryName ?? derived.factoryName),
 		irKey: opts.irKey ?? derived.irKey,
-		annotations: opts.annotations
+		tokenForm: tokenFormOf(opts.annotations)
 	};
 }
 
@@ -1300,13 +1300,8 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 		return kindIdOf(this);
 	}
 
-	get endTerminals(): readonly EdgeTerminal[] {
-		return ruleEdgeTerminals(this.rule, { edge: 'end' });
-	}
-
-	get leadingTerminals(): readonly EdgeTerminal[] {
-		return ruleEdgeTerminals(this.rule, { edge: 'start' });
-	}
+	readonly endTerminals: readonly EdgeTerminal[];
+	readonly leadingTerminals: readonly EdgeTerminal[];
 
 	get parameterless(): boolean {
 		return false;
@@ -1324,15 +1319,7 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 		return [];
 	}
 
-	get stampExpression(): string | undefined {
-		return undefined;
-	}
-
-	protected readonly rule: R;
-
-	get diagnosticRule(): R {
-		return this.rule;
-	}
+	readonly stampExpression: string | undefined = undefined;
 
 	userFacing: boolean = true;
 
@@ -1350,10 +1337,6 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 
 	grammarRoot: boolean = false;
 
-	get annotations(): RuleAnnotations | undefined {
-		return this.rule.annotations;
-	}
-
 	readonly tokenForm: boolean;
 
 	constructor(
@@ -1367,7 +1350,8 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			rowless?: RowlessDisplaySource;
 		}
 	) {
-		this.rule = rule;
+		this.endTerminals = ruleEdgeTerminals(rule, { edge: 'end' });
+		this.leadingTerminals = ruleEdgeTerminals(rule, { edge: 'start' });
 		this.wordMatcher = opts.wordMatcher;
 		({
 			kind: this.kind,
@@ -1381,9 +1365,9 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 			typeName: this.typeName,
 			hidden: this.hidden,
 			factoryName: this.factoryName,
-			irKey: this.irKey
+			irKey: this.irKey,
+			tokenForm: this.tokenForm
 		} = kindIdentityOf(kind, { ...opts, annotations: rule.annotations }));
-		this.tokenForm = tokenFormOf(rule.annotations);
 	}
 
 	get surfaceHidden(): boolean {
@@ -1817,7 +1801,7 @@ export interface SeparatorTextCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
 }
 
-export function separatorTextOfArm(arm: SeparatorTokenArm, owner: string, ctx: SeparatorTextCtx): string {
+export function separatorTextOfArm(arm: SeparatorCandidate, owner: string, ctx: SeparatorTextCtx): string {
 	if (arm.type === STRING) return arm.value;
 	const node = ctx.nodes.get(arm.name);
 	const storage = storageNodeOf(node);
@@ -1833,7 +1817,7 @@ export function separatorTextOfArm(arm: SeparatorTokenArm, owner: string, ctx: S
 }
 
 export function separatorCandidateTexts(list: AssembledList, ctx: SeparatorTextCtx): readonly { readonly name: string; readonly text: string }[] {
-	return list.separatorTokenArms.map((arm) => ({ name: arm.type === STRING ? arm.value : arm.name, text: separatorTextOfArm(arm, list.kind, ctx) }));
+	return list.separatorCandidates.map((arm) => ({ name: arm.type === STRING ? arm.value : arm.name, text: separatorTextOfArm(arm, list.kind, ctx) }));
 }
 
 export function isDepthLeaf(node: AssembledNode): boolean {
@@ -2218,9 +2202,18 @@ function templateTokensOf(rule: RenderRule): readonly TemplateToken[] {
 	return out;
 }
 
+interface CompoundSlotsCtx {
+	readonly slots: readonly AssembledNonterminal[];
+}
+
+function keywordConstructibleTextOf(rule: RenderRule, ctx: CompoundSlotsCtx): string | undefined {
+	const lead = rule.type === SEQ ? rule.members[0] : rule;
+	if (lead === undefined || lead.type !== STRING) return undefined;
+	return ctx.slots.every((slot) => !isRequired(slot)) ? lead.value : undefined;
+}
+
 export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRule> extends AssembledNodeBase<R> {
-	readonly simplifiedRule: SimplifiedRule;
-	readonly renderRule: RenderRule;
+	readonly keywordConstructibleText: string | undefined;
 	readonly variantChildKinds: readonly VariantChild[];
 	fullForm?: FullForm;
 	delimited?: Delimited;
@@ -2247,8 +2240,6 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		const factoryName =
 			opts.factoryName ?? (seated && kind.startsWith('_') ? `_${nameNode(kind).factoryName}` : undefined);
 		super(kind, rule, { ...opts, factoryName });
-		this.simplifiedRule = simplifiedRule;
-		this.renderRule = renderRule;
 		this.variantChildKinds = opts.variantChildKinds ?? [];
 		this.spelledFields = spelledFieldsWithin(simplifiedRule);
 		this.templateLayout = layoutOf(renderRule);
@@ -2316,6 +2307,8 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 
 			this._slots = Object.freeze([...byName.values()]);
 		}
+		this.keywordConstructibleText = keywordConstructibleTextOf(renderRule, { slots: this._slots });
+		this.#beside = slotsBesideEachOther(renderRule, { slots: this._slots });
 	}
 
 	override get slots(): readonly AssembledNonterminal[] {
@@ -2328,10 +2321,9 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return real.length > 0 || this._slots.every((slot) => slot.values.every(isFixedTextValue)) ? real : this._slots;
 	}
 
-	#beside: { readonly found: ReadonlySet<AssembledNonterminal>; readonly pairs: ReadonlyMap<AssembledNonterminal, ReadonlySet<AssembledNonterminal>> } | undefined;
+	readonly #beside: { readonly found: ReadonlySet<AssembledNonterminal>; readonly pairs: ReadonlyMap<AssembledNonterminal, ReadonlySet<AssembledNonterminal>> };
 
 	sittingBeside(slot: AssembledNonterminal): (other: AssembledNonterminal) => boolean {
-		this.#beside ??= slotsBesideEachOther(this.renderRule, { slots: this._slots });
 		const { found, pairs } = this.#beside;
 		return (other) => !found.has(slot) || !found.has(other) || pairs.get(slot)?.has(other) === true;
 	}
@@ -2341,21 +2333,13 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		return slots.length === 1 ? slots[0] : undefined;
 	}
 
-	get keywordConstructibleText(): string | undefined {
-		const r = this.renderRule;
-		const lead = r.type === SEQ ? r.members[0] : r;
-		if (lead === undefined || lead.type !== STRING) return undefined;
-		if (!this._slots.every((f) => !isRequired(f))) return undefined;
-		return lead.value;
-	}
-
-	innerSite(ctx: AdmitsOnlyTightCtx): InnerGap | undefined {
+	innerSite(ctx: InnerGapCtx): InnerGap | undefined {
 		return this.innerGaps(ctx).at(-1);
 	}
 
-	innerGaps(ctx: AdmitsOnlyTightCtx): readonly InnerGap[] {
+	innerGaps(ctx: InnerGapCtx): readonly InnerGap[] {
 		if (this.triviaInterior) return [];
-		const root = this.renderRule;
+		const root = ctx.rules[this.kind]!;
 		const owned = { owned: ownedSlotsOf(this._slots) };
 		if (!realizesEmpty(root, slotEmptiness(root, owned))) return [];
 		const occurrences: { readonly slot: AssembledNonterminal; readonly precedingTokens: number }[] = [];
@@ -2468,10 +2452,13 @@ export class AssembledBranch extends AbstractAssembledCompound {
 
 export class AssembledLexedPattern extends AbstractAssembledCompound {
 	readonly modelType = 'lexedPattern' as const;
-	readonly interiorTree: InteriorTree = interiorTreeOf(this.renderRule);
+	readonly interiorTree: InteriorTree;
+	readonly immediate: boolean;
 
-	get immediate(): boolean {
-		return this.renderRule.immediate === true;
+	constructor(kind: string, simplifiedRule: SimplifiedRule, renderRule: RenderRule, opts: CompoundOpts) {
+		super(kind, simplifiedRule, renderRule, opts);
+		this.interiorTree = interiorTreeOf(renderRule);
+		this.immediate = renderRule.immediate === true;
 	}
 }
 
@@ -2505,16 +2492,14 @@ export class AssembledEnvelope<
 export class AssembledPolymorph extends AssembledEnvelope<RenderRule, 'polymorph'> {
 	override readonly modelType = 'polymorph' as const;
 
-	get arms(): readonly SimplifiedRule[] {
-		const body = this.simplifiedRule;
-		return body.type === CHOICE ? body.members : [];
-	}
+	readonly arms: readonly string[];
+	readonly defaultArms: ReadonlySet<string>;
 
-	#defaultArms: ReadonlySet<SimplifiedRule> | undefined;
-
-	get defaultArms(): ReadonlySet<SimplifiedRule> {
-		this.#defaultArms ??= new Set(this.arms.filter((arm) => readBag(arm.annotations)?.default === true));
-		return this.#defaultArms;
+	constructor(kind: string, simplifiedRule: SimplifiedRule, renderRule: RenderRule, opts: CompoundOpts) {
+		super(kind, simplifiedRule, renderRule, opts);
+		const arms = simplifiedRule.type === CHOICE ? simplifiedRule.members.flatMap((arm) => (arm.type === SYMBOL ? [arm] : [])) : [];
+		this.arms = arms.map((arm) => arm.name);
+		this.defaultArms = new Set(arms.filter((arm) => readBag(arm.annotations)?.default === true).map((arm) => arm.name));
 	}
 }
 
@@ -2641,12 +2626,13 @@ export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx
 export abstract class AssembledLeaf<R extends AnyRule = RenderRule> extends AssembledNodeBase<R> {
 	freeText?: true;
 
-	get immediate(): boolean {
-		return 'immediate' in this.rule && this.rule.immediate === true;
-	}
+	readonly immediate: boolean;
+	readonly tokenized: boolean;
 
-	get tokenized(): boolean {
-		return 'tokenized' in this.rule && this.rule.tokenized === true;
+	constructor(kind: string, rule: R, opts: ConstructorParameters<typeof AssembledNodeBase>[2]) {
+		super(kind, rule, opts);
+		this.immediate = 'immediate' in rule && rule.immediate === true;
+		this.tokenized = 'tokenized' in rule && rule.tokenized === true;
 	}
 }
 
@@ -2664,29 +2650,22 @@ export class AssembledPattern extends AssembledLeaf<RenderRule> {
 		}
 	) {
 		super(kind, rule, opts);
-		this.#textPattern = opts.textPattern;
+		this.pattern = rule.type === PATTERN ? rule.value || undefined : undefined;
+		this.textPattern = opts.textPattern ?? this.pattern;
+		this.fixedLiteralText = rule.type === PATTERN ? undefined : collectFixedLiteral(rule, { tokenized: false, deterministic: false, wordMatcher: this.wordMatcher });
 	}
 
-	readonly #textPattern: string | undefined;
-
-	get pattern(): string | undefined {
-		return this.rule.type === PATTERN ? this.rule.value || undefined : undefined;
-	}
-
-	get textPattern(): string | undefined {
-		return this.#textPattern ?? this.pattern;
-	}
-
-	get fixedLiteralText(): string | undefined {
-		if (this.rule.type === PATTERN) return undefined;
-		return collectFixedLiteral(this.rule, { tokenized: false, deterministic: false, wordMatcher: this.wordMatcher });
-	}
+	readonly pattern: string | undefined;
+	readonly textPattern: string | undefined;
+	readonly fixedLiteralText: string | undefined;
 }
 
 export class AssembledKeyword extends AssembledLeaf<StringRule> {
 	readonly modelType = 'keyword' as const;
 	readonly resolvedKind?: string;
 	readonly resolvedKindId?: number;
+	readonly text: string;
+	override readonly stampExpression: string;
 
 	constructor(
 		kind: string,
@@ -2698,6 +2677,8 @@ export class AssembledKeyword extends AssembledLeaf<StringRule> {
 		}
 	) {
 		super(kind, rule, opts);
+		this.text = rule.value;
+		this.stampExpression = `${JSON.stringify(rule.value)} as const`;
 		if (rule.resolvedKindId !== undefined) {
 			this.resolvedKindId = rule.resolvedKindId;
 			this.resolvedKind = findKindEntryById({ entries: opts.kindEntries, id: rule.resolvedKindId })?.kind;
@@ -2708,20 +2689,12 @@ export class AssembledKeyword extends AssembledLeaf<StringRule> {
 		}
 	}
 
-	get text(): string {
-		return this.rule.value;
-	}
-
 	override get parameterless(): boolean {
 		return true;
 	}
 
 	override get storage(): KindStorage {
 		return 'kindId';
-	}
-
-	override get stampExpression(): string {
-		return `${JSON.stringify(this.rule.value)} as const`;
 	}
 
 }
@@ -2731,6 +2704,8 @@ export class AssembledPunctuation extends AssembledLeaf<StringRule> {
 	readonly unbuildable: boolean;
 	readonly resolvedKind?: string;
 	readonly resolvedKindId?: number;
+	readonly text: string;
+	override readonly stampExpression: string;
 
 	constructor(
 		kind: string,
@@ -2738,6 +2713,8 @@ export class AssembledPunctuation extends AssembledLeaf<StringRule> {
 		opts: KindFacts & { hidden?: boolean }
 	) {
 		super(kind, rule, { ...opts, hidden: opts.hidden ?? true });
+		this.text = rule.value;
+		this.stampExpression = `${JSON.stringify(rule.value)} as const`;
 		this.unbuildable = rule.value.includes('\0');
 		if (this.unbuildable) this.factoryName = undefined;
 		if (rule.resolvedKindId !== undefined) {
@@ -2758,13 +2735,6 @@ export class AssembledPunctuation extends AssembledLeaf<StringRule> {
 		return 'kindId';
 	}
 
-	override get stampExpression(): string {
-		return `${JSON.stringify(this.rule.value)} as const`;
-	}
-
-	get text(): string {
-		return this.rule.value;
-	}
 
 }
 
@@ -2798,6 +2768,8 @@ export function enumChoiceOf(simplified: RenderRule, ctx: EnumChoiceCtx): Choice
 
 export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
 	readonly modelType = 'enum' as const;
+	readonly values: string[];
+	override readonly immediate: boolean;
 	readonly resolvedKinds: readonly string[];
 	readonly resolvedKindIds: readonly number[];
 	readonly resolvedByText: ReadonlyMap<string, { readonly kind: string; readonly id: number }>;
@@ -2811,11 +2783,14 @@ export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
 		}
 	) {
 		super(kind, rule, opts);
+		const literalMembers = enumLiteralMembersOf(rule);
+		this.immediate = literalMembers.length > 0 && literalMembers.every((member) => member.immediate === true);
+		this.values = enumValuesOf(rule);
 		const resolved: string[] = [];
 		const resolvedIds: number[] = [];
 		const byText = new Map<string, { kind: string; id: number }>();
 		const textById = new Map<number, string>();
-		for (const member of this.literalMembers) {
+		for (const member of literalMembers) {
 			const text = literalTextOf(member);
 			if (text === undefined) continue;
 			const entry =
@@ -2844,18 +2819,6 @@ export class AssembledEnum extends AssembledLeaf<ChoiceRule> {
 		}
 	}
 
-	get literalMembers(): readonly RenderRule[] {
-		return enumLiteralMembersOf(this.rule);
-	}
-
-	override get immediate(): boolean {
-		return this.literalMembers.length > 0 && this.literalMembers.every((member) => member.immediate === true);
-	}
-
-	get values(): string[] {
-		return enumValuesOf(this.rule);
-	}
-
 	override get storage(): KindStorage {
 		return 'kindId';
 	}
@@ -2881,6 +2844,9 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 	}
 	readonly #subtypes: readonly NodeOrTerminal[];
 	readonly variantOwner: string;
+	readonly declared: boolean;
+	readonly subtypeParseNames: Readonly<Record<string, string>> | undefined;
+	readonly subtypeRestampPairs: ReadonlyArray<readonly [string, string]> | undefined;
 	transitiveParseKinds?: readonly NodeOrTerminal[];
 	optionDefaultArm?: string;
 
@@ -2891,6 +2857,11 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		opts: KindFacts
 	) {
 		super(kind, rule, { ...opts, hidden: true, rowless: 'supertype' });
+		this.declared = rule.type === SUPERTYPE && rule.declared === true;
+		const parseNames = rule.type === SUPERTYPE ? subtypeParseNamesOf(rule) : {};
+		this.subtypeParseNames = Object.keys(parseNames).length > 0 ? parseNames : undefined;
+		const restamps = rule.type === SUPERTYPE ? subtypeRestampPairsOf(rule) : [];
+		this.subtypeRestampPairs = restamps.length > 0 ? restamps : undefined;
 		this.variantOwner = copyBaseOf(opts.provenance?.splitFrom)(kind);
 		this.#subtypes = subtypes.map(
 			({ name, storageKindId, ...armFacts }): NodeOrTerminal => ({
@@ -2919,30 +2890,16 @@ export class AssembledSupertype extends AssembledNodeBase<SupertypeRule | Choice
 		return this.optionDefaultArm === undefined ? undefined : this.variantSubtypes?.find((ref) => ref.variant === this.optionDefaultArm);
 	}
 
-	get declared(): boolean {
-		return this.rule.type === SUPERTYPE && this.rule.declared === true;
-	}
-
 	get subtypeNames(): readonly string[] {
 		return this.#subtypes.filter(isNodeRef).map((v) => storageKindOfRef(v.node));
-	}
-
-	get subtypeParseNames(): Readonly<Record<string, string>> | undefined {
-		if (this.rule.type !== SUPERTYPE) return undefined;
-		const pairs = subtypeParseNamesOf(this.rule);
-		return Object.keys(pairs).length > 0 ? pairs : undefined;
-	}
-
-	get subtypeRestampPairs(): ReadonlyArray<readonly [string, string]> | undefined {
-		if (this.rule.type !== SUPERTYPE) return undefined;
-		const pairs = subtypeRestampPairsOf(this.rule);
-		return pairs.length > 0 ? pairs : undefined;
 	}
 }
 
 export type SeparatedListElementRule = SymbolRule | ChoiceRule;
 
 export type SeparatorTokenArm = StringRule | SymbolRule;
+
+export type SeparatorCandidate = Pick<StringRule, 'type' | 'value'> | Pick<SymbolRule, 'type' | 'name' | 'kindId'>;
 
 export interface SeparatorArms {
 	readonly tokens: readonly SeparatorTokenArm[];
@@ -2966,8 +2923,11 @@ export function separatorArmsOf(rule: Rule<'normalize'>): SeparatorArms {
 export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, 'list'> {
 	override readonly modelType = 'list' as const;
 	readonly elements: readonly NodeOrTerminal[];
-	readonly separatorRule: RenderRule | undefined;
-	readonly separatorTokenArms: readonly SeparatorTokenArm[];
+	readonly separatorCandidates: readonly SeparatorCandidate[];
+	readonly separatorCandidateKindNames: readonly string[];
+	readonly nonEmpty: boolean;
+	readonly terminatedSeparator: boolean;
+	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
 	resolvedSeparatorArm?: string;
 
@@ -3000,8 +2960,13 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 			{ ...ctx, stampArmFieldNamesAsParseName: true },
 			rule.multiplicity === 'nonEmptyArray' ? 'nonEmptyArray' : 'array'
 		);
-		this.separatorRule = separatorRule;
-		this.separatorTokenArms = separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens;
+		this.separatorCandidates = (separatorRule === undefined ? [] : separatorArmsOf(separatorRule).tokens).map(
+			(arm): SeparatorCandidate => (arm.type === STRING ? { type: STRING, value: arm.value } : { type: SYMBOL, name: arm.name, kindId: arm.kindId })
+		);
+		this.separatorCandidateKindNames = this.separatorCandidates.map((arm) => (arm.type === STRING ? arm.value : arm.name));
+		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
+		this.terminatedSeparator = rule.separator?.terminated === true;
+		this.separator = canonicalSeparatedListField(this).separator;
 	}
 
 	get leadingDelimiter(): 'mandatory' | 'optional' | 'none' {
@@ -3012,32 +2977,16 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		return canonicalSeparatedListField(this).trailingDelimiter;
 	}
 
-	get separatorCandidateKindNames(): readonly string[] {
-		return this.separatorTokenArms.map((arm) => (arm.type === STRING ? arm.value : arm.name));
-	}
-
 	override get parameterless(): boolean {
 		return false;
-	}
-
-	get nonEmpty(): boolean {
-		return this.rule.multiplicity === 'nonEmptyArray';
 	}
 
 	override argumentOptional(ctx: ArgumentOptionalCtx): boolean {
 		return !this.nonEmpty && super.argumentOptional(ctx);
 	}
 
-	get terminatedSeparator(): boolean {
-		return this.rule.separator?.terminated === true;
-	}
-
 	get singleElementNeedsTrailing(): boolean {
 		return this.terminatedSeparator && this.trailingDelimiter === 'optional';
-	}
-
-	get separator(): string | undefined {
-		return canonicalSeparatedListField(this).separator;
 	}
 }
 
@@ -3085,7 +3034,6 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	readonly hidden: boolean;
 	factoryName: string | undefined;
 	irKey: string;
-	readonly annotations: RuleAnnotations | undefined;
 	readonly tokenForm: boolean;
 	typeKey: string | undefined = undefined;
 	readonly metadata: OpaqueFacts = opaqueFacts({});
@@ -3102,8 +3050,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	#storageNode: T | undefined;
 
 	constructor(identity: KindIdentity, storageTypeId: number, table: ReadonlyMap<number, AssembledNode>) {
-		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, annotations: this.annotations } = identity);
-		this.tokenForm = tokenFormOf(this.annotations);
+		({ kind: this.kind, kindEntry: this.kindEntry, seated: this.seated, ownSurface: this.ownSurface, renamedFrom: this.renamedFrom, splitFrom: this.splitFrom, variantOf: this.variantOf, display: this.display, typeName: this.typeName, hidden: this.hidden, factoryName: this.factoryName, irKey: this.irKey, tokenForm: this.tokenForm } = identity);
 		this.storageTypeId = storageTypeId;
 		this.#table = table;
 	}
@@ -3192,6 +3139,10 @@ export const isNullableMultiplicity = (rule: RenderRule): boolean =>
 
 export interface AdmitsOnlyTightCtx {
 	readonly tight?: ReadonlyMap<RuleId, ReadonlySet<SeamRole>>;
+}
+
+export interface InnerGapCtx extends AdmitsOnlyTightCtx {
+	readonly rules: Readonly<Record<string, RenderRule>>;
 }
 
 export interface LeftmostWalkCtx extends AdmitsOnlyTightCtx {

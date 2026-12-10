@@ -43,6 +43,7 @@ function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): NodeMap
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { function_item: nameRenderRule },
 		externals: [],
 		word: undefined,
 		metadata: opaqueFacts({})
@@ -64,6 +65,7 @@ function makeRequiredChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { required_child_parent: parentRenderRule },
 		externals: [],
 		word: undefined,
 		metadata: opaqueFacts({})
@@ -90,6 +92,7 @@ function makeOptionalChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { optional_child_parent: parentRenderRule },
 		externals: [],
 		word: undefined,
 		metadata: opaqueFacts({})
@@ -116,6 +119,7 @@ function makeRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[])
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { repeated_child_parent: parentRenderRule },
 		externals: [],
 		word: undefined,
 		metadata: opaqueFacts({})
@@ -145,6 +149,7 @@ function makeOptionalRepeatedChildrenNodeMap(kindEntries: readonly GeneratedKind
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { optional_repeated_child_parent: parentRenderRule },
 		externals: [],
 		word: undefined,
 		metadata: opaqueFacts({})
@@ -163,6 +168,7 @@ function makeTokenOnlyChildrenNodeMap(kindEntries: readonly GeneratedKindEntry[]
 		grammarSha: 'test-sha',
 		rules: {},
 		nodes,
+		normalizedRules: { token_child_parent: parentRenderRule },
 		externals: [],
 		word: undefined,
 		metadata: opaqueFacts({})

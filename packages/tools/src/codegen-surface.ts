@@ -271,3 +271,11 @@ export async function compileGrammarOf(grammar: string, options: { readonly unbo
 }
 
 export const { storageNodeOf } = await load('modelNodeMap');
+
+export function assembledRuleOf(compilation: Compilation, node: AssembledNode): Compilation['normalized']['rules'][string] | undefined {
+	const storage = storageNodeOf(node);
+	if (storage.modelType === 'list') return compilation.normalized.rules[storage.kind];
+	const rule = compilation.nodeMap.normalizedRules[storage.kind];
+	if (rule !== undefined || (storage.modelType !== 'keyword' && storage.modelType !== 'punctuation')) return rule;
+	return { type: 'STRING', value: storage.text };
+}

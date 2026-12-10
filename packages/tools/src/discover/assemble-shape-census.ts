@@ -13,8 +13,8 @@
  *   assemble-shape-census [--grammar <g>] [--all-grammars] [--format table|json] [--view constructor|simplified|both]
  */
 
-import { buildNodeMap, storageNodeOf } from '../codegen-surface.ts';
-import type { AssembledNode } from '../codegen-surface.ts';
+import { assembledRuleOf, compileGrammarOf } from '../codegen-surface.ts';
+import type { AssembledNode, Compilation } from '../codegen-surface.ts';
 import { stableGrammars } from '@sittir/codegen/grammars';
 
 export interface AssembleShapeCensusOptions {
@@ -86,22 +86,20 @@ function bucketize(entries: Iterable<[string, unknown]>): ShapeBucket[] {
 	return [...buckets.values()].sort((a, b) => b.count - a.count || a.shape.localeCompare(b.shape));
 }
 
-function simplifiedRuleOf(node: AssembledNode): unknown {
-	return (node as { simplifiedRule?: unknown }).simplifiedRule;
-}
+const RULELESS_SIMPLIFIED: ReadonlySet<AssembledNode['modelType']> = new Set(['pattern', 'keyword', 'punctuation', 'enum', 'supertype', 'alias']);
 
 export function computeAssembleShapeCensus(
 	grammar: string,
-	nodes: ReadonlyMap<string, AssembledNode>,
+	compilation: Compilation,
 	view: string
 ): AssembleShapeCensus {
 	const byModelType: AssembleShapeCensus['byModelType'] = {};
 	const constructorEntries = new Map<string, [string, unknown][]>();
 	const simplifiedEntries = new Map<string, [string, unknown][]>();
-	for (const [kind, node] of nodes) {
+	for (const [kind, node] of compilation.nodeMap.nodes) {
 		const mt = node.modelType;
-		(constructorEntries.get(mt) ?? constructorEntries.set(mt, []).get(mt)!).push([kind, storageNodeOf(node).diagnosticRule]);
-		const simplified = simplifiedRuleOf(node);
+		(constructorEntries.get(mt) ?? constructorEntries.set(mt, []).get(mt)!).push([kind, assembledRuleOf(compilation, node)]);
+		const simplified = RULELESS_SIMPLIFIED.has(node.modelType) ? undefined : compilation.normalized.rules[kind];
 		if (simplified !== undefined) {
 			(simplifiedEntries.get(mt) ?? simplifiedEntries.set(mt, []).get(mt)!).push([kind, simplified]);
 		}
@@ -135,14 +133,14 @@ export async function run(opts: AssembleShapeCensusOptions): Promise<number> {
 	const grammars = opts.allGrammars ? stableGrammars() : [opts.grammar];
 	const results: AssembleShapeCensus[] = [];
 	for (const grammar of grammars) {
-		let nodes: ReadonlyMap<string, AssembledNode>;
+		let compilation: Compilation;
 		try {
-			nodes = (await buildNodeMap(grammar)).nodes;
+			compilation = await compileGrammarOf(grammar);
 		} catch (e) {
 			process.stderr.write(`${grammar}: ERROR building nodeMap -- ${(e as Error).message}\n`);
 			return 1;
 		}
-		results.push(computeAssembleShapeCensus(grammar, nodes, opts.view));
+		results.push(computeAssembleShapeCensus(grammar, compilation, opts.view));
 	}
 	if (opts.format === 'json') {
 		process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);

@@ -1,3 +1,4 @@
+import type { RenderRule } from '../../types/rule.ts';
 import { withGeneratedIdTablesNode, withParseName } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { describe, it, expect } from 'vitest';
 import { emitConsts } from '../consts.ts';
@@ -14,6 +15,8 @@ import {
 } from '../../compiler/model/node-map.ts';
 import { opaqueFacts } from '../../compiler/opaque-facts.ts';
 
+const BODY: RenderRule = { type: SYMBOL, name: 'x' };
+
 function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 	return {
 		name: 'test',
@@ -21,7 +24,7 @@ function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 		nodes: new Map(nodes),
 		nodeByRuleId: new Map(),
 		nodeByKindId: new Map(),
-		normalizedRules: {},
+		normalizedRules: Object.fromEntries(nodes.map(([kind]) => [kind, BODY])),
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
 		metadata: opaqueFacts({})
@@ -47,7 +50,7 @@ function field(
 describe('emitConsts', () => {
 	it('emits no kind lists, value lists or id tables', () => {
 		const nodeMap = makeNodeMap([
-			['function_item', withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('function_item', { type: SYMBOL, name: 'x' }, { type: SYMBOL, name: 'x' }, { kindEntries, slots: [] }))],
+			['function_item', withGeneratedIdTablesNode((kindEntries) => new AssembledBranch('function_item', BODY, BODY, { kindEntries, slots: [] }))],
 			['identifier', withGeneratedIdTablesNode((kindEntries) => new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries }))],
 			['fn', withGeneratedIdTablesNode((kindEntries) => new AssembledKeyword('fn', { type: STRING, value: 'fn' }, { kindEntries }))],
 			['+', withGeneratedIdTablesNode((kindEntries) => new AssembledPunctuation('+', { type: STRING, value: '+' }, { kindEntries }))],
@@ -68,8 +71,8 @@ describe('emitConsts', () => {
 		]);
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch(
 			'function_item',
-			{ type: SYMBOL, name: 'x' },
-			{ type: SYMBOL, name: 'x' },
+			BODY,
+			BODY,
 			{ kindEntries, slots: [modifiers] }
 		));
 		const nodeMap = makeNodeMap([['function_item', node]]);
@@ -89,8 +92,8 @@ describe('emitConsts', () => {
 		]);
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch(
 			'function_item',
-			{ type: SYMBOL, name: 'x' },
-			{ type: SYMBOL, name: 'x' },
+			BODY,
+			BODY,
 			{ kindEntries, slots: [modifiers] }
 		));
 		const nodeMap = makeNodeMap([['function_item', node]]);
@@ -101,8 +104,8 @@ describe('emitConsts', () => {
 	it('disambiguates bitflag const names when two kinds share a field name', () => {
 		const classNode = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch(
 			'class_declaration',
-			{ type: SYMBOL, name: 'x' },
-			{ type: SYMBOL, name: 'x' },
+			BODY,
+			BODY,
 			{ kindEntries,
 				slots: [
 					field('modifiers', [
@@ -114,8 +117,8 @@ describe('emitConsts', () => {
 		));
 		const methodNode = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch(
 			'method_definition',
-			{ type: SYMBOL, name: 'x' },
-			{ type: SYMBOL, name: 'x' },
+			BODY,
+			BODY,
 			{ kindEntries,
 				slots: [
 					field('modifiers', [
@@ -143,8 +146,8 @@ describe('emitConsts', () => {
 		]);
 		const node = withGeneratedIdTablesNode((kindEntries) => new AssembledBranch(
 			'visibility_modifier',
-			{ type: SYMBOL, name: 'x' },
-			{ type: SYMBOL, name: 'x' },
+			BODY,
+			BODY,
 			{ kindEntries, slots: [visibility] }
 		));
 		const nodeMap = makeNodeMap([['visibility_modifier', node]]);

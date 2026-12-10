@@ -18,7 +18,7 @@ import {
 	storageKindOfRef,
 	type AssembledNode,
 	type NodeOrTerminal,
-	type SeparatorTokenArm
+	type SeparatorCandidate
 } from './node-map.ts';
 import { spacingSitesOf, type EdgeArm, type RenderRules, type SeatedChild } from './render-rules.ts';
 import { readOptionsBlock, type OptionsConfig } from '../../dsl/wire/options-block.ts';
@@ -45,7 +45,7 @@ export type PreferenceSource = 'declared' | 'spacing' | 'delimiter' | 'separator
 export interface PreferenceArm {
 	readonly value: string;
 	readonly kind?: string;
-	readonly separatorArm?: SeparatorTokenArm;
+	readonly separatorArm?: SeparatorCandidate;
 }
 
 export interface SitePreference {
@@ -329,13 +329,13 @@ function registerSlot(nodeMap: NodeMap, site: SiteCandidate, arm: string, mode: 
 }
 
 function separatorArms(node: AssembledList, config: SitePreferencesConfig): PreferenceArm[] {
-	return node.separatorTokenArms.map((arm) => {
+	return node.separatorCandidates.map((arm) => {
 		const kind = separatorArmKind(arm, node, config);
 		return { value: kind, kind, separatorArm: arm };
 	});
 }
 
-function separatorArmKind(arm: SeparatorTokenArm, node: AssembledList, config: SitePreferencesConfig): string {
+function separatorArmKind(arm: SeparatorCandidate, node: AssembledList, config: SitePreferencesConfig): string {
 	if (arm.type === STRING) {
 		const name = tokenKind(arm.value, config);
 		if (name === undefined) throw emitShapeFailure({ code: 'separator-token-without-kind', message: `defaults: separator token '${arm.value}' of ${displayNameOf(node.kind, config.nodeMap)} has no kind in the catalog` });

@@ -119,7 +119,7 @@ describe('a merge folds its kinds into one display node', () => {
 	it('takes the join stamps of every kind together in the fold template, and keeps each kind its own slots', () => {
 		const { nodeMap } = assembleUnsurfaced(grammarOf(rules, true));
 		const [scoped, scopedType, display] = ['scoped', 'scoped_type', 'path'].map((kind) => storageNodeOf(nodeMap.nodes.get(kind)!) as AbstractAssembledCompound);
-		const separator = (node: AbstractAssembledCompound) => tokenRule(node.renderRule, '::')!;
+		const separator = (node: AbstractAssembledCompound) => tokenRule(nodeMap.normalizedRules[node.kind]!, '::')!;
 		const name = (node: AbstractAssembledCompound) => node.slots.find((slot) => slot.name === 'name')!;
 		const tokenJoins = { ...NO_JOINS, joinsNext: new Set([separator(scoped!).id!]), joinsPrevious: new Set([separator(scopedType!).id!]) };
 		expect(ruleJoinArm(tokenJoins, separator(display!))).toEqual({ previous: true, next: true });

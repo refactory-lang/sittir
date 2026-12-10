@@ -997,7 +997,7 @@ describe('every string a kind writes is stamped', () => {
 				const nodeStorage = storageNodeOf(node);
 				if (nodeStorage instanceof AbstractAssembledCompound && !(nodeStorage instanceof AssembledLexedPattern)) compounds.push(nodeStorage);
 			}
-			const unstamped = compounds.flatMap((node) => [...unstampedStrings(node.renderRule)].filter((text) => !RENDER_ONLY.has(text)).map((text) => `${node.kind} ${JSON.stringify(text)}`));
+			const unstamped = compounds.flatMap((node) => [...unstampedStrings(nodeMap.normalizedRules[node.kind]!)].filter((text) => !RENDER_ONLY.has(text)).map((text) => `${node.kind} ${JSON.stringify(text)}`));
 			expect(unstamped).toEqual([]);
 		}, 120_000);
 	}

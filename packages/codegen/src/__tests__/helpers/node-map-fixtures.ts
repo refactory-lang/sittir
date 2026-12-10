@@ -6,7 +6,7 @@
 import { CHOICE, FIELD, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import { LAYOUT_SUPERTYPE } from '../../dsl/primitives/spacing.ts';
 import { TIGHT_MEMBER } from '../../dsl/whitespace.ts';
-import type { SupertypeRule } from '../../types/rule.ts';
+import type { RenderRule, SupertypeRule } from '../../types/rule.ts';
 import { deriveSurface } from '../../emitters/surface/surface.ts';
 import {
 	AssembledBranch,
@@ -36,6 +36,8 @@ export function withParseName(fieldName: string, values: readonly NodeOrTerminal
 	return values.map((value) => ({ ...value, parseName: fieldName }));
 }
 
+const EMPTY_TEMPLATE: RenderRule = { type: SEQ, members: [] };
+
 export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 	const nodeMap: NodeMap = {
 		name: 'rust',
@@ -43,7 +45,7 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		nodes,
 		nodeByRuleId: new Map(),
 		nodeByKindId: new Map(),
-		normalizedRules: {},
+		normalizedRules: Object.fromEntries([...nodes.keys()].map((kind) => [kind, EMPTY_TEMPLATE])),
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
 		externals: [],
@@ -285,5 +287,5 @@ export function makeMinimalNodeMap(kindEntries: readonly GeneratedKindEntry[]): 
 		'_expression',
 		new AssembledSupertype('_expression', expressionRule, [{ name: 'identifier' }, { name: 'call_expression' }], { kindEntries })
 	);
-	return makeNodeMapWith(nodes);
+	return { ...makeNodeMapWith(nodes), normalizedRules: { call_expression: callRuleRender } };
 }

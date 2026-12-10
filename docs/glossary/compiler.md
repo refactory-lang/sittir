@@ -7574,3 +7574,7 @@ The link-time rules, as on the normalized grammar.
 ### `packages/codegen/src/compiler/types.ts::SimplifiedGrammar::references`
 
 The rule references, as on the normalized grammar.
+
+### `packages/codegen/src/compiler/simplify.ts::UniversalShapeCtx`
+
+The simplified rule table `assertUniversalShape` reads a node's body from.

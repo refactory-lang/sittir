@@ -1,6 +1,5 @@
 import type { NodeMap } from '../types.ts';
 import { AssembledEnum, AssembledPolymorph, AssembledSupertype, storageNodeOf, type AssembledNode } from './node-map.ts';
-import { SYMBOL } from '../../types/rule-types.ts';
 import { displayNameOf } from './display-name.ts';
 
 export type SupertypeMembers = ReadonlyMap<string, readonly string[]>;
@@ -64,6 +63,6 @@ function buildMembersMap(nodeMap: NodeMap, directMembers: (node: AssembledNode) 
 function unionMemberNames(node: AssembledNode): readonly string[] | null {
 	const nodeStorage = storageNodeOf(node);
 	if (nodeStorage instanceof AssembledSupertype) return nodeStorage.subtypeNames;
-	if (nodeStorage instanceof AssembledPolymorph) return nodeStorage.arms.flatMap((arm) => (arm.type === SYMBOL ? [arm.name] : []));
+	if (nodeStorage instanceof AssembledPolymorph) return nodeStorage.arms;
 	return null;
 }

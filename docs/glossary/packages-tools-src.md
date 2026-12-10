@@ -609,3 +609,7 @@ The build projects a non-dry `tsrs --build` would rebuild in a tree (this one un
 ### `packages/tools/src/built.ts::measureBuilt`
 
 Refuses a measurement that would time code other than what its sources say. The tool must run from built output, and every build the run loads must be current: the project holding the entry script (`process.argv[1]`, the CLI or a tools script) and the build project of each grammar the run loads, with their references (`staleBuilds`). A grammar the run does not load is not checked, so one package that fails to build stops only the measurements that load it. Callers pass the grammars they load: every stable grammar for `collect-baseline`; the one grammar for `trivia-timing`; none for `paired-refs`, whose gate checks each measured tree's builds itself (`buildProjects`). On success it sets `NODE_ENV` to `production` unless already set.
+
+### `packages/tools/src/codegen-surface.ts::assembledRuleOf`
+
+The rule a node was assembled from, read from the compilation's table: a list's simplified rule, any other kind's render rule. A keyword or punctuation the catalog supplies has no entry, and its rule is its own text. The discovery tools read it, since a node holds no rule.

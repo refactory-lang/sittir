@@ -56,7 +56,7 @@ function isTextContent(member: RenderRule, node: AbstractAssembledCompound, form
 	if (member.type === SYMBOL) return forms.isPattern(member.name);
 	if (isEnumContent(member)) return true;
 	if (member.type !== CHOICE || !(node instanceof AssembledPolymorph)) return false;
-	const arms = new Set(node.arms.flatMap((arm) => (arm.type === SYMBOL ? [arm.name] : [])));
+	const arms = new Set(node.arms);
 	return member.members.every((arm) => arm.type === SYMBOL && arms.has(arm.name) && forms.isText(arm.name));
 }
 
