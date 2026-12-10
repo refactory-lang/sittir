@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Usage: build-trees.sh <out-dir> <trees-dir> <tree>...
 # Prepares every named tree in turn (prepare-tree.sh), then puts every tree's
-# addons in place side by side (build-addon.sh). A release addon compiles on
+# addons in place side by side (build-addon.sh): those of the grammars GRAMMARS
+# names, space-separated, or of every stable grammar when it names none. A release addon compiles on
 # one core (codegen-units = 1), so addons built one after another leave the
 # other cores idle; but the largest peak at 5.5 GiB (typescript and rust on the
 # arm runner, the figure each log ends with), so each build at once is given
@@ -22,7 +23,8 @@ for name in "$@"; do
 		echo "::error::preparing $name failed"
 		exit 1
 	fi
-	for grammar in $(cd "$trees/$name" && pnpm exec tsx packages/tools/src/scripts/list-grammars.ts stable); do addons+=("$name $grammar"); done
+	grammars=${GRAMMARS:-$(cd "$trees/$name" && pnpm exec tsx packages/tools/src/scripts/list-grammars.ts stable)}
+	for grammar in $grammars; do addons+=("$name $grammar"); done
 done
 status=0
 sampler=

@@ -1,6 +1,6 @@
 //! Usage:
-//!   ts-walk timing <corpus-dir> <files.txt> <passes> <out.json>
-//!   ts-walk memory <corpus-dir> <files.txt> <out.json>
+//!   walk timing <corpus-dir> <files.txt> <passes> <out.json>
+//!   walk memory <corpus-dir> <files.txt> <out.json>
 //!
 //! What it would cost to copy each node of a tree-sitter tree into a flat
 //! table right after the parse, so the tree can be dropped. The rows are what
@@ -26,12 +26,14 @@ use std::time::Instant;
 use tree_sitter::{Parser, Tree};
 
 extern "C" {
-    fn tree_sitter_typescript() -> *const ();
+    fn sittir_walk_language() -> *const ();
     fn malloc(size: usize) -> *mut c_void;
     fn calloc(count: usize, size: usize) -> *mut c_void;
     fn realloc(ptr: *mut c_void, size: usize) -> *mut c_void;
     fn free(ptr: *mut c_void);
 }
+
+const GRAMMAR: &str = env!("SITTIR_GRAMMAR");
 
 #[derive(Clone, Copy, Default)]
 #[repr(C)]
@@ -137,7 +139,7 @@ unsafe extern "C" fn counting_free(ptr: *mut c_void) {
 
 fn parser() -> Parser {
     let mut parser = Parser::new();
-    parser.set_language(&unsafe { tree_sitter_language::LanguageFn::from_raw(tree_sitter_typescript) }.into()).expect("the TypeScript language loads");
+    parser.set_language(&unsafe { tree_sitter_language::LanguageFn::from_raw(sittir_walk_language) }.into()).expect("the language loads");
     parser
 }
 
@@ -192,7 +194,7 @@ fn timing(dir: &str, list: &str, passes: usize, out: &str) {
     std::fs::write(
         out,
         format!(
-            "{{\"mode\":\"timing\",\"files\":{},\"bytes\":{bytes},\"rowBytes\":{},\"visibleNodes\":{visible},\"namedNodes\":{named},\"errorOrMissingRows\":{errors},\"signature\":{{\"rows\":{visible},\"checksum\":\"{:016x}\"}},\"samples\":[{}]}}\n",
+            "{{\"mode\":\"timing\",\"grammar\":\"{GRAMMAR}\",\"files\":{},\"bytes\":{bytes},\"rowBytes\":{},\"visibleNodes\":{visible},\"namedNodes\":{named},\"errorOrMissingRows\":{errors},\"signature\":{{\"rows\":{visible},\"checksum\":\"{:016x}\"}},\"samples\":[{}]}}\n",
             sources.len(),
             std::mem::size_of::<Row>(),
             signature.unwrap_or_default(),
@@ -228,7 +230,7 @@ fn memory(dir: &str, list: &str, out: &str) {
     std::fs::write(
         out,
         format!(
-            "{{\"mode\":\"memory\",\"files\":{},\"bytes\":{bytes},\"rowBytes\":{},\"visibleNodes\":{visible},\"treeBytes\":{tree_bytes},\"treeAllocations\":{tree_allocations},\"largestTreeBytes\":{largest_tree},\"largestParsePeakBytes\":{largest_peak}}}\n",
+            "{{\"mode\":\"memory\",\"grammar\":\"{GRAMMAR}\",\"files\":{},\"bytes\":{bytes},\"rowBytes\":{},\"visibleNodes\":{visible},\"treeBytes\":{tree_bytes},\"treeAllocations\":{tree_allocations},\"largestTreeBytes\":{largest_tree},\"largestParsePeakBytes\":{largest_peak}}}\n",
             sources.len(),
             std::mem::size_of::<Row>()
         ),
@@ -241,6 +243,6 @@ fn main() {
     match args.get(1).map(String::as_str) {
         Some("timing") if args.len() == 6 => timing(&args[2], &args[3], args[4].parse().expect("passes"), &args[5]),
         Some("memory") if args.len() == 5 => memory(&args[2], &args[3], &args[4]),
-        _ => panic!("usage: ts-walk timing <corpus-dir> <files.txt> <passes> <out.json> | ts-walk memory <corpus-dir> <files.txt> <out.json>"),
+        _ => panic!("usage: walk timing <corpus-dir> <files.txt> <passes> <out.json> | walk memory <corpus-dir> <files.txt> <out.json>"),
     }
 }

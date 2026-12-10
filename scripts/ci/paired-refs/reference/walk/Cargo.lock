@@ -201,19 +201,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0af592be68c579aa78a16846bd19422978c3c52e438523d45ff5d1bff1f9d4a"
 
 [[package]]
-name = "ts-walk"
-version = "0.0.0"
-dependencies = [
- "cc",
- "tree-sitter",
- "tree-sitter-language",
-]
-
-[[package]]
 name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "walk"
+version = "0.0.0"
+dependencies = [
+ "cc",
+ "serde_json",
+ "tree-sitter",
+ "tree-sitter-language",
+]
 
 [[package]]
 name = "zmij"
