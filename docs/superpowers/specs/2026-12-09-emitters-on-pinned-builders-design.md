@@ -31,7 +31,7 @@ The portable build module already works this way, at full size.
 |---|---|
 | `boxed-payloads.ts::boxedPayloadsOf`, `nodeSizesOf`; `render-module.ts::exactSizeAssertions` | parses `pub struct` and `pub enum` declarations out of the emitted `node.rs` to size each type and pick the boxed payloads |
 | `render-module.ts::pruneUnreferencedBridges` | drops each `*_node_to_any` function the rendered text never calls |
-| `overlays/polymorphs.ts::referencedDecls`, `overlays/build-table.ts::tokens` | keeps the declarations whose names the emitted lines mention |
+| `overlays/polymorphs.ts::referencedDecls`, `overlays/builder-namespace.ts::tokens` | keeps the declarations whose names the emitted lines mention |
 | `factories.ts::FactoryEmitter::finalizeDispatch` | reads the exported builder names back out of the emitted `objects.ts` |
 | `factories.ts::renameUnusedConfigParam` | renames `config` to `_config` when the emitted body never mentions it |
 | `test.ts::emitTests` | rewrites an emitted `describe(` line to `describe.skip(` for a known failure |

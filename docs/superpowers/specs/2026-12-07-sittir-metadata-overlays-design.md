@@ -206,15 +206,15 @@ The phase's census lists every writer and reader of `hoisted` against these fact
 The emitted wiring moves out of `factories/build-table.ts` and `factories/combinators.ts` into `factories/overlays/`:
 - `routes.ts`: the `Routes` interface and the route functions `combinators.ts` holds;
 - `groups.ts`: the group namespaces `Ir` spells inline today;
-- `ir.ts`: `Ir` and `buildTable`.
+- `ir.ts`: `Ir` and `builderNamespace`, which builds an engine's builder namespace over its builder module.
 
-`factories/` keeps the plain builder tables: raw, loose, strict, records, objects and coerce.
+`factories/` keeps the builder modules: raw, loose, strict, records, objects and coerce.
 
 The types name the wiring as overlay:
-- a flat entry is `Table['buildX'] & Overlay.Routes<Table>['x']`;
-- a group is `ir.expression: Overlay.Group<Table, 'expression'>`. Typescript's groups are `expression`, `primaryExpression`, `type`, `primaryType` and `layout`; `ir.declaration` is a `Routes` entry.
+- a flat entry is `Builders['buildX'] & Overlay.Routes<Builders>['x']`;
+- a group is `ir.expression: Overlay.Group<Builders, 'expression'>`. Typescript's groups are `expression`, `primaryExpression`, `type`, `primaryType` and `layout`; `ir.declaration` is a `Routes` entry.
 
-The overlays stay generic over `Table`, so one table per engine is kept.
+The overlays stay generic over `Builders`, so each engine keeps its one builder module.
 
 | | today | after |
 |---|---|---|
@@ -224,6 +224,14 @@ The overlays stay generic over `Table`, so one table per engine is kept.
 | emitted files | `factories/build-table.ts`, `factories/combinators.ts` | `factories/overlays/{routes,groups,ir}.ts` |
 
 No call path changes, so there are no API rows (the user, 2026-12-07).
+
+**Names** (the user, 2026-12-10: "I just don't want there to be the misinterpretation that there are tables being read at run time"). The `ir` object an engine's `build` exposes is its builder namespace ("builder namespace"), and the flat per-mode modules are builder modules ("builder modules"). No name calls either one a table.
+- Codegen's emitter of the namespace is `emitters/overlays/builder-namespace.ts`, and codegen's `IrNamespace` is `BuilderNamespace`.
+- The generated `builderNamespace(builders)` builds the namespace, and `ir.ts` and `ir-strict.ts` import their module as `* as builders`.
+- The builder modules' types are `LooseBuilders`, `StrictBuilders` and `AnyBuilders`. The overlays' generic parameter is `Builders`, and codegen's list of engine modes is `BUILDER_MODES`.
+- `LanguageHooks.namespaces` loads an engine's builder namespace, and common's `loadNamespace` calls it. This is an API row in `@sittir/types`.
+- The errors read "failed to load the <mode> builder namespace of <language>" and "the builder namespace of an engine is read-only".
+- A table that code reads at run time keeps its name: the portable build table, wrap's `_wrapTable` and `_viewTable`, and the native seat tables.
 
 ## 8. The bindings compiler
 

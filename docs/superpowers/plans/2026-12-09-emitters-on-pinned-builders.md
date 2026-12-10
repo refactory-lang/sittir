@@ -286,9 +286,9 @@ The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emi
 
 The recipe, for `src/utils.ts` (`emitters/client-utils.ts`).
 
-### Task 12: The builder tables
+### Task 12: The builder namespace and the builder modules
 
-The recipe, for every file `overlays/build-table.ts::builderTables` returns (`src/factories/build-table.ts`, `src/factories/combinators.ts` and the rest Task 1 lists). Their writers are `overlays/build-table.ts`, `overlays/polymorphs.ts`, `overlays/refines.ts` and `overlays/module.ts`.
+The recipe, for every file `overlays/builder-namespace.ts` returns: `src/factories/overlays/{routes,groups,ir}.ts`, the builder modules `src/factories/loose.ts` and `strict.ts`, and `src/ir.ts` and `src/ir-strict.ts`. Their writers are `overlays/builder-namespace.ts`, `overlays/polymorphs.ts`, `overlays/refines.ts`, `overlays/module.ts` and `ir.ts` (`emitIrModule`).
 - **Facts from text, replaced:** each declaration's emit input carries `refs: readonly string[]`, the names its value refers to, set where the value is decided.
 - `referencedDecls` and `tokens` compute reachability over `refs`. The `REFERENCE` scans of emitted lines are deleted.
 
