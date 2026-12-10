@@ -351,16 +351,17 @@ export namespace Expression {
 	});
 });
 
+const kindOf = (name: string, path: string, parent: string, slots: readonly string[] = []): string =>
+	`export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> extends SubKindOf<V.${parent}<G>> {\n\treadonly $path: K;\n${slots.map((slot) => `\treadonly ${slot};\n`).join('')}}`;
+const alias = (name: string, target: string): string => `export type ${name}<G extends GrammarMap> = V.${target}<G>;`;
+
 describe('aliases', () => {
-	const kindOf = (name: string, path: string, parent: string): string =>
-		`export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> extends SubKindOf<V.${parent}<G>> {\n\treadonly $path: K;\n}`;
 	const BASE = {
 		'expression.ts': `export interface Expression<G extends GrammarMap, K extends Under<'expression'> = 'expression'> {\n\treadonly $path: K;\n}\nexport namespace Expression {\n${kindOf('Call', 'expression.call', 'Expression')}\n}\n`,
 		'statement.ts': `export interface Statement<G extends GrammarMap, K extends Under<'statement'> = 'statement'> {\n\treadonly $path: K;\n}\nexport namespace Statement {\n${kindOf('If', 'statement.if', 'Statement')}\n${kindOf('Block', 'statement.block', 'Statement')}\nexport namespace Block {\n${kindOf('Async', 'statement.block.async', 'Statement.Block')}\n}\n}\n`
 	};
 	const owned = (name: string, stub: string): Record<string, string> =>
 		feature(name.toLowerCase(), `export interface ${name} {\n\treadonly ${name.toLowerCase()}: true;\n}`, { 'expression.ts': `export namespace Expression {\n${stub}\n}\n` });
-	const alias = (name: string, target: string): string => `export type ${name}<G extends GrammarMap> = V.${target}<G>;`;
 	const issuesOf = (...stubs: readonly string[]): Promise<readonly string[]> => issues({ ...BASE, ...owned('Valued', stubs.join('\n')) });
 
 	it('reads an alias with its path, target and owner, and puts it in the level above it', async () => {
@@ -416,6 +417,50 @@ describe('aliases', () => {
 		const statement = BASE['statement.ts'].replace('export namespace Statement {\n', `export namespace Statement {\n${alias('Expression', 'Expression.Any')}\n`);
 		const found = await issues({ ...BASE, 'statement.ts': statement, ...owned('Valued', alias('Statement', 'Statement.Any')) });
 		expect(found).toContainEqual(expect.stringContaining('closes a cycle'));
+	});
+});
+
+describe('the sub-grammar boundaries', () => {
+	const root = (name: string, members: readonly string[]): string => {
+		const path = name.toLowerCase();
+		return `export interface ${name}<G extends GrammarMap, K extends Under<'${path}'> = '${path}'> {\n\treadonly $path: K;\n}\nexport namespace ${name} {\n${members.join('\n')}\n}\n`;
+	};
+	const beneath = (name: string, members: readonly string[]): string => `export namespace ${name} {\n${members.join('\n')}\n}`;
+	const expression = (...slots: readonly string[]): string =>
+		root('Expression', [
+			kindOf('Call', 'expression.call', 'Expression'),
+			beneath('Call', [kindOf('Macro', 'expression.call.macro', 'Expression.Call')]),
+			kindOf('Member', 'expression.member', 'Expression'),
+			kindOf('Assignment', 'expression.assignment', 'Expression', slots)
+		]);
+	const pattern = (...members: readonly string[]): string => root('Pattern', [kindOf('Rest', 'pattern.rest', 'Pattern'), ...members]);
+	const ROOTS = {
+		'clause.ts': root('Clause', [kindOf('Bounds', 'clause.bounds', 'Clause'), beneath('Bounds', [kindOf('Removed', 'clause.bounds.removed', 'Clause.Bounds')])]),
+		'expression.ts': expression(),
+		'identifier.ts': root('Identifier', [kindOf('Qualified', 'identifier.qualified', 'Identifier')]),
+		'pattern.ts': pattern(),
+		'type.ts': root('Type', [kindOf('Array', 'type.array', 'Type')])
+	};
+	const crossings = async (files: Readonly<Record<string, string>>): Promise<readonly string[]> => plan(await readVocabularySource(vocabulary({ ...ROOTS, ...files }))).crossings;
+
+	it('reports an alias whose target lies across a sub-grammar boundary, and not an alias of identifier beneath pattern', async () => {
+		expect(await crossings({ 'pattern.ts': pattern(alias('Member', 'Expression.Member'), alias('Identifier', 'Identifier.Any')) })).toEqual([
+			'pattern.member: its target expression.member lies across a sub-grammar boundary'
+		]);
+	});
+
+	it('reports a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an AnyWith type', async () => {
+		expect(await crossings({ 'expression.ts': expression('left: V.Expression.Any<G> | V.Pattern.Any<G>') })).toEqual([
+			'expression.assignment.left: its type spells kinds of expression and pattern outside an AnyWith type'
+		]);
+		expect(await crossings({ 'expression.ts': expression('right: V.Expression.Call.Macro<G> | V.Type.Any<G>') })).toEqual([
+			'expression.assignment.right: its type spells kinds of expression and type outside an AnyWith type'
+		]);
+	});
+
+	it('leaves a slot typed by an AnyWith type, and one that mixes a sub-grammar with a namespace of no level', async () => {
+		expect(await crossings({ 'expression.ts': expression('left: V.Pattern.AnyWithExpression<G>') })).toEqual([]);
+		expect(await crossings({ 'expression.ts': expression('right: V.Clause.Bounds.Removed<G> | V.Type.Any<G>') })).toEqual([]);
 	});
 });
 

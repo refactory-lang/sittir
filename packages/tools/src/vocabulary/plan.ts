@@ -1,5 +1,5 @@
 import { posix } from 'node:path';
-import { type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, isKind, lineageOf, namePaths, pathChildren } from '@sittir/codegen/bindings';
+import { ANY_WITH, type DeclaredKind, type Feature, type DeclaredSlot, type Synonyms, type VocabularyAlias, type VocabularySource, aliasTargets, byCodepoint, camel, declaredAliases, isKind, lineageOf, namePaths, pathChildren } from '@sittir/codegen/bindings';
 
 export interface Kind {
 	readonly qname: string;
@@ -24,6 +24,7 @@ export interface Plan {
 	readonly owned: ReadonlyMap<string, ReadonlyMap<string, Owned>>;
 	readonly flags: ReadonlyMap<string, ReadonlyMap<string, Feature | undefined>>;
 	readonly levels: ReadonlyMap<string, readonly string[]>;
+	readonly crossings: readonly string[];
 	readonly issues: readonly string[];
 	readonly notes: readonly string[];
 }
@@ -146,6 +147,7 @@ export function plan(source: VocabularySource): Plan {
 
 	const aliases = declaredAliases(source);
 	issues.push(...aliasIssues(aliases, kinds));
+	const crossings = crossingsOf(aliases, declarations, namePaths(declaredKinds.map(({ d }) => d)));
 	const levelArms = levels([...kinds.values()], aliases);
 	const shared = new Map<string, Feature>();
 	for (const feature of features.values()) {
@@ -158,7 +160,7 @@ export function plan(source: VocabularySource): Plan {
 		}
 	}
 
-	return { features, kinds, aliases, shared, owned, flags, levels: levelArms, issues, notes };
+	return { features, kinds, aliases, shared, owned, flags, levels: levelArms, crossings, issues, notes };
 }
 
 const topSegment = (path: string): string => path.replace(/\..*$/, '');
@@ -187,6 +189,31 @@ function aliasIssues(aliases: readonly VocabularyAlias[], kinds: ReadonlyMap<str
 		if ([alias.target, ...aliasTargets(alias.target, aliases)].some((at) => under(alias.path, at))) out.push(`${alias.path}: the alias to ${alias.target} closes a cycle; inclusion is a DAG`);
 	}
 	return out;
+}
+
+const HOST: ReadonlySet<string> = new Set(['declaration', 'expression', 'statement']);
+const SUB_GRAMMARS: ReadonlySet<string> = new Set(['macro', 'pattern', 'type']);
+
+const levelOf = (path: string): string | undefined => {
+	const root = topSegment(path);
+	return HOST.has(root) ? 'host' : SUB_GRAMMARS.has(root) ? root : undefined;
+};
+
+function crossingsOf(aliases: readonly VocabularyAlias[], declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>, pathOf: (name: string) => string): string[] {
+	const out: string[] = [];
+	for (const alias of aliases) {
+		const at = levelOf(alias.path);
+		const to = levelOf(alias.target);
+		if (at !== undefined && to !== undefined && at !== to) out.push(`${alias.path}: its target ${alias.target} lies across a sub-grammar boundary`);
+	}
+	for (const [path, byName] of declarations) {
+		for (const [name, list] of byName) {
+			const spelled = list.flatMap(({ slot }) => slot.references.filter((reference) => !lastPathSegment(reference).startsWith(ANY_WITH)));
+			const roots = [...new Set(spelled.map((reference) => topSegment(pathOf(reference))))].filter((root) => levelOf(root) !== undefined).sort(byCodepoint);
+			if (new Set(roots.map(levelOf)).size > 1) out.push(`${path}.${name}: its type spells kinds of ${roots.slice(0, -1).join(', ')} and ${roots.at(-1)} outside an AnyWith type`);
+		}
+	}
+	return out.sort(byCodepoint);
 }
 
 function restatedAt(path: string, lines: ReadonlyMap<string, readonly string[]>, declarations: ReadonlyMap<string, ReadonlyMap<string, readonly Declaration[]>>): string[] {
