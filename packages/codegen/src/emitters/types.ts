@@ -675,7 +675,7 @@ function emitKindIdEnumAndLookups(lines: string[], entries: KindEnumEntry[], nod
 	const literalTextById = new Map<number, string>();
 	for (const node of nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AssembledList) || nodeStorage.separatorRule === undefined) continue;
+		if (!(nodeStorage instanceof AssembledList) || nodeStorage.separatorCandidateKindNames.length === 0) continue;
 		for (const { name, text } of separatorCandidateTexts(nodeStorage, nodeMap)) {
 			const entry = findKindEntry(entries, name);
 			if (entry === undefined) continue;

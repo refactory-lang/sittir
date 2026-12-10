@@ -150,7 +150,7 @@ const referenceWalker = new RuleWalker<RenderRule>();
 
 export function stampTriviaInterior(nodeMap: NodeMap): void {
 	const referencers = new Map<string, Set<string>>();
-	for (const [kind, rule] of Object.entries(nodeMap.normalizedRules ?? {})) {
+	for (const [kind, rule] of Object.entries(nodeMap.normalizedRules)) {
 		referenceWalker.fold(rule, undefined, (_, r) => {
 			if (r.type === SYMBOL && r.name !== kind) referencers.set(r.name, (referencers.get(r.name) ?? new Set()).add(kind));
 			return undefined;

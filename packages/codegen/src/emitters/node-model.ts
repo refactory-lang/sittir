@@ -363,7 +363,7 @@ function serializeNode(node: AssembledNode, nodeMap: NodeMap, wires: PolymorphWi
 				...(node.singleElementNeedsTrailing ? { singleElementNeedsTrailing: true as const } : {}),
 				defaultDelimiter: declaredDelimiterDefault(node),
 				...(node.separator === undefined ? {} : { separator: node.separator }),
-				...(node.separatorRule === undefined ? {} : { separatorCandidates: [...node.separatorCandidateKindNames] }),
+				...(node.separatorCandidateKindNames.length === 0 ? {} : { separatorCandidates: [...node.separatorCandidateKindNames] }),
 				elementKinds: [...valueParseKindsOf({ values: node.elements })],
 				...seatsOfList(node, nodeMap, wires),
 				slots: node.slots.map((slot) => serializeSlot(node, slot, nodeMap, wires, factorySlots))

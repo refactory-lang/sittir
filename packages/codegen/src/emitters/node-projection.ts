@@ -280,7 +280,7 @@ export function layoutTokens(node: AbstractAssembledCompound, ctx: ReadFactsCtx,
 export function listItemSlot(node: AssembledNode): AssembledNonterminal | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledList)) return undefined;
-	const flagged = flankArgs(nodeStorage) !== undefined || nodeStorage.separatorRule !== undefined;
+	const flagged = flankArgs(nodeStorage) !== undefined || nodeStorage.separatorCandidateKindNames.length > 0;
 	return flagged ? canonicalSeparatedListField(nodeStorage) : undefined;
 }
 
@@ -553,7 +553,7 @@ function separatorCandidateIds(list: AssembledList, ctx: ReadFactsCtx): number[]
 }
 
 export function separatorKindArgs(list: AssembledList, ctx: ReadFactsCtx): string | undefined {
-	if (list.separatorRule === undefined) return undefined;
+	if (list.separatorCandidateKindNames.length === 0) return undefined;
 	const candidates = separatorCandidateIds(list, ctx).map((id) => tokenGroup(id, ctx));
 	return `candidates = [${candidates.join(', ')}]`;
 }

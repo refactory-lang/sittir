@@ -21,6 +21,7 @@ function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 		nodes: new Map(nodes),
 		nodeByRuleId: new Map(),
 		nodeByKindId: new Map(),
+		normalizedRules: {},
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
 		metadata: opaqueFacts({})

@@ -1915,6 +1915,7 @@ export function literalLeafText(rule: RenderRule): string | undefined {
 
 export interface WrittenWordCtx {
 	readonly nodes: ReadonlyMap<string, AssembledNode>;
+	readonly rules: Readonly<Record<string, RenderRule>>;
 	readonly field: string;
 }
 
@@ -1923,7 +1924,7 @@ export function writtenWordOf(kind: string, ctx: WrittenWordCtx): string | null 
 	const node = nodes.get(kind);
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
-	const members = renderRuleWalker.fold(nodeStorage.renderRule, [] as RenderRule[], (found, rule) => (rule.fieldName === field ? [...found, rule] : found));
+	const members = renderRuleWalker.fold(ctx.rules[nodeStorage.kind]!, [] as RenderRule[], (found, rule) => (rule.fieldName === field ? [...found, rule] : found));
 	if (members.length === 0) return undefined;
 	const words = new Set<string>();
 	const written = (rule: RenderRule): boolean => {
@@ -2468,7 +2469,7 @@ export function optionalFlankSlots(node: AssembledNode): readonly AssembledNonte
 }
 
 export function separatorRequired(list: AssembledList): boolean {
-	return list.separatorRule !== undefined && list.resolvedSeparatorArm === undefined;
+	return list.separatorCandidateKindNames.length > 0 && list.resolvedSeparatorArm === undefined;
 }
 
 export type SlotBearingCompound = AuthoredCompound | AssembledList;

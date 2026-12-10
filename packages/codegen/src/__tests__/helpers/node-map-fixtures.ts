@@ -43,6 +43,7 @@ export function makeNodeMapWith(nodes: Map<string, AssembledNode>): NodeMap {
 		nodes,
 		nodeByRuleId: new Map(),
 		nodeByKindId: new Map(),
+		normalizedRules: {},
 		slotByRuleId: new Map(),
 		signatures: { signatures: new Map() },
 		externals: [],

@@ -19,7 +19,7 @@ const CENSUS: Readonly<Record<string, Record<LeafSafety, number>>> = {
 
 async function censusOf(grammar: string): Promise<Record<LeafSafety, number>> {
 	const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });
-	const verdicts = delimitedLeafVerdicts(nodeMap.nodes, nodeMap.wordMatcher, {
+	const verdicts = delimitedLeafVerdicts({ nodes: nodeMap.nodes, rules: nodeMap.normalizedRules }, nodeMap.wordMatcher, {
 		word: nodeMap.word,
 		reserved: nodeMap.reserved,
 		externals: new Set(ruleListParts(nodeMap.externals ?? []).names)

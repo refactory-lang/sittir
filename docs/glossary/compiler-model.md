@@ -6463,3 +6463,11 @@ Whether a node is a copy folded into its own source: split from a kind (`splitFr
 
 The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`foldedKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet); any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
 
+
+### `packages/codegen/src/compiler/model/delimited.ts::RenderTable`
+
+The render rule of every kind, keyed by kind name: the node map's normalized rule table. A pass that needs another kind's rule reads it here rather than from that kind's node.
+
+### `packages/codegen/src/compiler/model/delimited.ts::ModelTrees`
+
+The nodes and their `RenderTable` together, which the delimiter, delimited-content and full-form passes take. They run during assembly, before the node map exists.

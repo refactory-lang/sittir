@@ -473,7 +473,7 @@ function withSpacedSeparator(rule: RenderRule, gap: Gap, resolver: DefaultResolv
 }
 
 export function spaceRenderRules(config: RenderRulesConfig, declared?: ReadonlyMap<string, DeclaredArm>): RenderRules {
-	const rules = config.nodeMap.normalizedRules ?? {};
+	const rules = config.nodeMap.normalizedRules;
 	const whitespaceKinds = whitespaceKindsOf(config.nodeMap);
 	const symbols = whitespaceSymbols(config.nodeMap, whitespaceKinds);
 	if (symbols === undefined) return { rules };

@@ -31,7 +31,7 @@ import type {
 } from '../types/rule.ts';
 import { subtypeParseNamesOf } from '../types/rule.ts';
 import { declaresWhitespace, layoutSymbolsOf } from './model/layout-kinds.ts';
-import { delimitedLeafVerdicts, stampDelimited } from './model/delimited.ts';
+import { delimitedLeafVerdicts, stampDelimited, type ModelTrees } from './model/delimited.ts';
 import { stampDelimiterTokens } from './model/delimiter-facets.ts';
 import { stampFullForms } from './model/full-form.ts';
 import { stampTriviaInterior } from './model/trivia.ts';
@@ -324,10 +324,11 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	}
 	for (const node of nodes.values()) if (node.modelType === 'alias') void node.storageNode;
 	stampWhitespaceBuilders(nodes);
-	stampDelimiterTokens(nodes);
-	stampFullForms(nodes, wordMatcherRegex);
-	stampDelimited(nodes, wordMatcherRegex, normalized.lineEndings.breaks.chars);
-	recordUnguardedDelimiters(nodes, ctx);
+	const trees = { nodes, rules: normalized.normalizedRules };
+	stampDelimiterTokens(trees);
+	stampFullForms(trees, wordMatcherRegex);
+	stampDelimited(trees, wordMatcherRegex, normalized.lineEndings.breaks.chars);
+	recordUnguardedDelimiters(trees, ctx);
 	resolveCollidingNames(nodes, ctx);
 	resolveIrKeys(nodes);
 	stampFactoryInline(nodes, ctx, stampSupertypeClosures(nodes));
@@ -430,11 +431,11 @@ function stampExternalRoles(nodeMap: NodeMap, ctx: AssembleCtx): void {
 const foldWalker = new RuleWalker<RenderRule>();
 
 function stampFixedWordFolds(nodeMap: NodeMap): void {
-	const layout = supertypeArmsOf([LAYOUT_SUPERTYPE], nodeMap.normalizedRules ?? {});
+	const layout = supertypeArmsOf([LAYOUT_SUPERTYPE], nodeMap.normalizedRules);
 	const isFixedWord = (rule: RenderRule): boolean => rule.type === SYMBOL && rule.nonterminal === false && rule.fieldName !== undefined && !layout.has(rule.name);
 	for (const node of nodeMap.nodes.values()) {
 		if (node.modelType === 'alias') continue;
-		if (node instanceof AbstractAssembledCompound) node.foldsFixedWord = foldWalker.fold(node.renderRule, false, (found, rule) => found || isFixedWord(rule));
+		if (node instanceof AbstractAssembledCompound) node.foldsFixedWord = foldWalker.fold(nodeMap.normalizedRules[node.kind]!, false, (found, rule) => found || isFixedWord(rule));
 	}
 }
 
@@ -1287,7 +1288,7 @@ function computeSignatures(_nodes: Map<string, AssembledNode>): SignaturePool {
 }
 
 export function recordUnguardedDelimiters(
-	nodes: ReadonlyMap<string, AssembledNode>,
+	trees: ModelTrees,
 	ctx: {
 		readonly grammar: Pick<AssembleCtx['grammar'], 'word' | 'reserved' | 'externals' | 'wordMatcher'>;
 		readonly assembleDiagnostics: AssembleDiagnosticsCollector;
@@ -1295,7 +1296,7 @@ export function recordUnguardedDelimiters(
 ): void {
 	const grammar = ctx.grammar;
 	const facts = { word: grammar.word, reserved: grammar.reserved, externals: new Set(ruleListParts(grammar.externals ?? []).names) };
-	for (const verdict of delimitedLeafVerdicts(nodes, grammar.wordMatcher, facts)) {
+	for (const verdict of delimitedLeafVerdicts(trees, grammar.wordMatcher, facts)) {
 		if (verdict.safety !== 'unguarded') continue;
 		ctx.assembleDiagnostics.assembleWarnings.record({
 			code: 'delimited-closer-unguarded',

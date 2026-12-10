@@ -138,7 +138,7 @@ function wrapperSlotOf(nodeMap: NodeMap, kind: string): AssembledNonterminal | u
 	if (slot === undefined || !holdsOnlyNodes(slot)) return undefined;
 	if (nodeStorage instanceof AssembledList) return slot;
 	const walk: Walk = { nodeMap, owned: nodeMap.slotByRuleId.get(kind), slot, slots: nodeStorage.slots, forms: nodeStorage instanceof AssembledPolymorph, slotSeen: false, failed: false };
-	visit(nodeStorage.renderRule, true, walk);
+	visit(nodeMap.normalizedRules[nodeStorage.kind]!, true, walk);
 	return walk.slotSeen && !walk.failed ? slot : undefined;
 }
 

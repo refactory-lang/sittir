@@ -232,7 +232,7 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 	}
 	for (const [kind, node] of ownLayouts(config.nodeMap)) {
 		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AssembledList) || nodeStorage.separatorRule === undefined) continue;
+		if (!(nodeStorage instanceof AssembledList) || nodeStorage.separatorCandidateKindNames.length === 0) continue;
 		const slot = nodeStorage.slots[0]?.name;
 		if (slot === undefined) continue;
 		const arms = separatorArms(nodeStorage, config);
