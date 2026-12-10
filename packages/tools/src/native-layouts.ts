@@ -151,7 +151,7 @@ function targetShell(container: string | undefined, mounts: readonly string[]): 
 		const volumes = mounts.flatMap((mount) => ['--volume', `${mount}:${mount}`]);
 		return run('docker', ['run', '--rm', '--user', user, '--env', 'HOME=/tmp', ...volumes, '--workdir', cwd, container, ...command], cwd, false);
 	};
-	const pnpm = ['npx', '--yes', pinnedPnpm()];
+	const pnpm = [...(container === undefined ? ['pnpm', 'dlx'] : ['npx', '--yes']), pinnedPnpm()];
 	return {
 		node: (cwd) => (args) => exec([container === undefined ? process.execPath : 'node', ...args], cwd, false),
 		install: (layout, cwd) => {
