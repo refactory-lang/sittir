@@ -82,6 +82,18 @@ These rows land on the rule-library branch, before this PR, because Go's and Jav
 | V10 | typescript | none: it follows V9. An ambient body holds declarations only (TS1036, TS1183, TS1221, TS1545, TS1546, TS1038) |
 | V11 | typescript | none: it follows V10. `module` takes only a string name (TS1540) |
 
+## Tooling that lands first (brainstorm's routing, 2026-12-10)
+
+The tooling changes these rows need go in one PR from `master`, each red first, and it merges before this PR opens (the user's rule: a separate PR only when the tooling changes). Then `master` merges into this branch before its gate.
+
+1. `fieldHoldsOnly` walks OPTIONAL: a flag capture on a field authored over an optional is renamed, so typescript's `import_statement` reads `type_only`, with no `type_keyword` beside it.
+2. Builders refuse `{**_}` where a fold is placed: the fold carries the parameter copy's facts. The refusal runs in exactly the mode typescript's reserved-word refusal runs, one rule for reserved words, at the cost of a wordset check only where a fold is placed into a reserved slot. It makes `_reservedWordset_pattern_capture_target` live; if it doesn't, that emit goes. The parse patch is on this branch (python's `reserved(...)`, under the user's 2026-12-04 exception).
+3. The `doc` anchor is stamped on the route's steps: the bindings' `.` anchors reach the table's steps as `first` (the generated-builders spec, "A slot reads through each form…"), so `def f():\n    "doc"\n    x` reads `doc: "doc"`, and the docstring leaves `statements`. N26's assertion is red until it lands.
+4. A token whose arms the kind's refinements pin, leaving exactly one arm, reads as no member on any path, and the base path builds that arm. With two or more arms left, nothing changes. N24 needs it: once Task 3 removed `field('attribute_kind')`, enrich minted `operator` over `choice('with', 'assert')`, and the base path still read it.
+   - First, a census across every grammar: each kind where the rule fires, and the member it removes. Anything beyond N24 is stop 6, reported with its rows.
+   - Red cases: `with` reads as the base path and `assert` as `.legacy`, neither with `operator`; each path builds its own token and round-trips; a kind with two arms left keeps its member.
+   - Validation history +0 −0 on every grammar. N24's test stays red on this branch until it lands.
+
 ## Global Constraints
 
 - **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.sittir/*`, `rust/crates/sittir-*/src/*`, `packages/types/src/vocabulary/augment.ts` and `features/index.ts`. Regenerate with `pnpm exec tsx packages/cli/src/cli.ts tool vocabulary-features --write && pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write && pnpm run regen:all`.
