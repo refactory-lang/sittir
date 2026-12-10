@@ -144,7 +144,7 @@ flowchart LR
 ### A transform
 
 - **A transform is a path to match and a rewrite.** The rewrite takes one match's structure, and the run's resolution. It returns a structure, the same one to leave the match alone, or nothing to skip it.
-- **A match's structure is its projection.** Every value read from the tree remembers its parsed node: the slots' values, list items and nested structures. How it remembers is left to the builder. A value returned as given is that parsed node, written as its source bytes. A new structure is built through the language's `portableBuild`.
+- **A match's structure is its projection.** Every object the runner projects remembers its parsed node, in a weak map the runner fills when it projects a match. A parse's own projection is unchanged, so parse, render and query pay nothing, and a match pays one entry per object of its projection. How a primitive leaf keeps its node is a call (§ Calls, design's review). A value returned as given is that parsed node, written as its source bytes. A new structure is built through the language's `portableBuild`.
 - **The comparison is by identity, then by slot.**
   - The same object is unchanged.
   - A new object of the same `$path` is compared slot by slot, recursively.
@@ -167,7 +167,7 @@ flowchart LR
 
 - **One resolution per run.** Every edit of a run is planned from one resolution, before any is applied. A second transform in the same transaction runs on the first's result, after a reparse and a new resolution, and the two save together.
 - **The render writes the source as the template,** with only the set ranges filled by their new values (the set-in-place spec's render, extended from sides to slots).
-- **The check.** Each changed file is reparsed, and its projection must equal the projection of the tree the transform built. A file that differs is not written. The report names the file and the first path that differs. This is where a missing parenthesis or a form the grammar can't take is caught.
+- **The check.** Each changed file is reparsed, and its projection must equal the projection of the tree the transform built. A node a projection keeps as itself (an error node, an unclaimed kind) compares by `$type` and source text. The written bytes outside the replaced ranges must equal the source, which catches a lost or doubled comment that no projection shows. A file that differs is not written. The report names the file and the first path that differs. This is where a missing parenthesis or a form the grammar can't take is caught.
 - **The transaction.** Each changed file is a staged change in its transaction: `diff()` shows it, and `save()` writes every file of the transaction or none. A refused edit or a failed check aborts its own transaction only.
 - **Text edits for editors.** A run can also return each file's replaced ranges as text edits (an original offset, a length and the new text), read from the same list. They aren't a second source.
 
@@ -231,7 +231,11 @@ def add(n):
 
 **Rust's macro calls.** A name inside `println!("{}", w)` is a token, not a reference, so the resolver doesn't see it, and a rename that leaves it unchanged breaks the program. Call 8 decides what happens.
 
-**Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` (the import/export standard proposed for the bindings spec, rules 2 and 3; not yet ruled).
+**Imports and exports.** Renaming an imported name's local side sets the binding's `name`. The other side is absent where the source wrote no rename, so the rename fills it with the old name, and `import { a }` becomes `import { a as b }` (the bindings spec §3.6, rules 2 and 3). Two forms can't be renamed that way, and the rename refuses them, naming the form:
+- python's `import a.b`, which declares `a`: `import a.b as c` declares `c` as `a.b` itself, a different binding;
+- java's single-type import, which has no rename.
+
+The refusal's word is left to the plan, with the report's format.
 
 ### Inline
 
@@ -385,7 +389,7 @@ The user ruled every call on 2026-12-10:
 8. **Rust's macro calls.** A rename refuses and lists the token sites spelled as the name, rather than renaming those tokens (a guess) or leaving them (a broken program).
 9. **Inline's values.** Literals and names inline at every reference. Any other value inlines only into a single reference in the same block, with no statement between the two, and is refused otherwise.
 10. **Lists in place.** A removed item takes its own line with it: its leading gap and the comments on its sides. An inserted item takes the gap the options give. Kept items and their gaps don't move. The alternative is today's `$edit` re-lay from options.
-11. **Parentheses.** A set into an operand slot wraps a value that binds looser, by the grammar's precedences stamped at generation. The alternative: the transform writes `expression.parenthesized`, and the check refuses a mismatch.
+11. **Parentheses.** A set into an operand slot wraps a value that binds looser, by the grammar's precedences stamped at generation. The alternative: the transform writes `expression.parenthesized`, and the check refuses a mismatch. It's new work: the portable build parenthesizes nothing by precedence today, so each operand slot's precedence is stamped at generation, and a set pays one comparison (design's review; the native render not checked).
 12. **Extract's limits in this version:**
     - one returned name;
     - no control flow leaving the run;
