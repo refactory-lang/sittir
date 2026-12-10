@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-corpus-reference-per-grammar-design.md` (approved by the user, 2026-12-09).
 
-**Status:** branch `tools/corpus-per-grammar`; Tasks 1–6 done; Task 7 next.
+**Status:** branch `tools/corpus-per-grammar`; Tasks 1–7 done; Task 8 next.
 
 **Executor:** sittir-tooling. **Reviewer:** sittir-brainstorm. All tasks are one PR, gated once on its final head. The merge needs the user's word.
 
@@ -179,7 +179,7 @@
 - Typescript's job alone packs and stores its bundles.
 
 - [x] **Step 1:** If `actionlint` is installed, run it on the changed workflows. Expected: no errors. (Not installed; the workflows were parsed as YAML only.)
-- [ ] **Step 2:** Commit, push the branch, and dispatch `benchmarks.yml` with `benchmark: corpus-reference` and `grammars: rust`.
+- [x] **Step 2:** Commit, push the branch, and dispatch `benchmarks.yml` with `benchmark: corpus-reference` and `grammars: rust`.
   - **Expected:** three rust jobs, each finishing with a summary section, and a `summarize` job with rust's section.
   - Report the run's URL and its summary to brainstorm. Hand CI watching to sittir-maint.
 

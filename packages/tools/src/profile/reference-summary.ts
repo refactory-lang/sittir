@@ -108,6 +108,7 @@ interface ReferenceRow {
 export interface ReferenceSummary {
 	readonly sittir: readonly string[];
 	readonly versions: Readonly<Record<string, string | undefined>>;
+	readonly copies: number;
 	readonly mismatches: readonly string[];
 	readonly corpora: readonly ReferenceCorpus[];
 	readonly rows: readonly ReferenceRow[];
@@ -176,6 +177,7 @@ export function referenceSummary(dirs: readonly string[]): ReferenceSummary {
 	const versions: Record<string, string | undefined> = {};
 	const corpora = admittedCorpora(dirs);
 	const differing = new Map<string, number>();
+	const copiesByCorpus = new Map<string, Set<number>>();
 	dirs.forEach((dir, copy) => {
 		const runs = join(dir, 'runs');
 		for (const receipt of readJson<ReferenceReceipt[]>(join(runs, 'receipts.json'))) {
@@ -186,6 +188,7 @@ export function referenceSummary(dirs: readonly string[]): ReferenceSummary {
 			rows.set(key, row);
 			if (row.files !== result.files || row.bytes !== result.bytes || row.commit !== result.commit) throw new Error(`${result.cpu} ${result.corpus}: corpus differs between copies`);
 			row.copies.add(copy);
+			copiesByCorpus.set(result.corpus, (copiesByCorpus.get(result.corpus) ?? new Set()).add(copy));
 			const processes = row.processes.get(tool) ?? new Map<string, ReferenceResult>();
 			row.processes.set(tool, processes.set(`${copy}:${receipt.round}`, result));
 			const family = `${result.corpus}\u0000${(STORAGES as readonly string[]).includes(tool) ? 'sittir' : tool}`;
@@ -301,7 +304,8 @@ export function referenceSummary(dirs: readonly string[]): ReferenceSummary {
 				mismatches.push(`${measured.corpus} tree-sitter memory differs between copies`);
 		}
 	const sittir = [...new Set(dirs.filter((dir) => existsSync(join(dir, 'refs.json'))).map((dir) => readJson<{ feature: string }>(join(dir, 'refs.json')).feature))].sort();
-	return { sittir, versions, mismatches, corpora: [...corpora.values()].sort((a, b) => (a.grammar < b.grammar ? -1 : 1)), rows: summary, treeSitterMemory };
+	const copies = Math.max(0, ...[...copiesByCorpus.values()].map((seen) => seen.size));
+	return { sittir, versions, copies, mismatches, corpora: [...corpora.values()].sort((a, b) => (a.grammar < b.grammar ? -1 : 1)), rows: summary, treeSitterMemory };
 }
 
 const cell = ({ ratio, range }: PairedRatio): string => `${ratio.toFixed(2)} [${range.low.toFixed(2)}, ${range.high.toFixed(2)}]`;
@@ -439,8 +443,7 @@ function memoryTable(memory: readonly TreeMemory[]): string[] {
 }
 
 export function referenceMarkdown(summary: ReferenceSummary): string {
-	const { versions, mismatches } = summary;
-	const copies = Math.max(0, ...summary.rows.map((row) => row.copies));
+	const { versions, copies, mismatches } = summary;
 	const builds = [...new Set(STORAGES.flatMap((storage) => versions[storage] ?? []))].sort().join(', ');
 	const tools = [
 		...(builds ? [`${builds} build`] : []),

@@ -16,6 +16,7 @@ interface Copy {
 	readonly arenaRendered?: string;
 	readonly walkNodes?: number;
 	readonly differingRenders?: number;
+	readonly cpu?: string;
 }
 
 const common = { cpu: 'test cpu', corpus: 'ts', commit: 'c'.repeat(40), files: 2, bytes: BYTES, node: 'v26' };
@@ -71,7 +72,7 @@ function writeCopy(copy: Copy, corpus: Corpus = TS, tools: readonly (typeof TOOL
 			for (const tool of tools) {
 				const result = `${corpus.name}-${tool}-${round}.json`;
 				receipts.push({ tool, corpus: corpus.name, round, result });
-				writeFileSync(join(runs, result), JSON.stringify({ ...resultOf(tool, copy), corpus: corpus.name }));
+				writeFileSync(join(runs, result), JSON.stringify({ ...resultOf(tool, copy), corpus: corpus.name, cpu: copy.cpu ?? common.cpu }));
 			}
 	writeFileSync(join(runs, 'receipts.json'), JSON.stringify(receipts));
 	if (corpus.admitted)
@@ -99,6 +100,11 @@ describe('the oxc speed reference summary', () => {
 		expect(markdown).toContain('| ts | parse | 200.0 | 100.0 | 0.50 [0.50, 0.50] | 1.00 [1.00, 1.00] | 0.20 [0.20, 0.20] | 0.40 [0.40, 0.40] |');
 		expect(markdown).toContain('Output differences: none.');
 		expect(markdown).toContain('| ts | 1000 | 4.0 | 4000.0 | 2000 | 2.00 | 0.0 | 32 | 125.00 | 1.0 | 2.0 |');
+	});
+
+	it('counts the copies of a corpus over every CPU they ran on', () => {
+		const dirs = [writeCopy({ rounds: 1, cpu: 'one' }), writeCopy({ rounds: 1, cpu: 'two' }), writeCopy({ rounds: 1, cpu: 'two' })];
+		expect(referenceMarkdown(referenceSummary(dirs))).toContain('; 3 copies.');
 	});
 
 	it('lists every output difference between storages, copies or tools, and exits 1 on any', () => {
