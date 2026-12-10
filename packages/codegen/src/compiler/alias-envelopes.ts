@@ -13,6 +13,7 @@ import {
 	AssembledSupertype,
 	aliasContentRefs,
 	concreteKindsOf,
+	foldedKindOf,
 	isAliasEnvelopeKind,
 	isMultiple,
 	isNamelessCopy,
@@ -105,6 +106,59 @@ export function linkFolds(nodes: ReadonlyMap<string, AssembledNode>, folds: Read
 		if (node !== undefined && node.modelType !== 'alias') linkFold(node, fold, nodes, idFolds);
 	}
 	linkCopyFolds(nodes);
+	const ctx: NodesCtx = { nodes };
+	const refused = [...nodes.values()].flatMap((display) => {
+		const kinds = display.foldedKinds;
+		const difference = kinds === undefined ? undefined : heldFoldDifference(kinds, ctx);
+		if (kinds === undefined || difference === undefined) return [];
+		return [
+			kinds.some((kind) => kind === display)
+				? copyRefusal({ copy: difference.kind, source: display, reason: difference.reason })
+				: mergeRefusal({ display, kinds: kinds.map((kind) => kind.kind), reason: difference.reason })
+		];
+	});
+	if (refused.length > 0) throw emitShapeFailures(refused);
+}
+
+function heldFoldKinds(slot: AssembledNonterminal | undefined, ctx: NodesCtx): ReadonlyMap<string, string> {
+	const held = new Map<string, Set<string>>();
+	for (const value of slot?.values ?? []) {
+		if (!isNodeRef(value)) continue;
+		const kind = foldedKindOf(value, ctx);
+		if (kind === undefined) continue;
+		const fold = isUnresolvedRef(value.node) ? value.node.name : value.node.kind;
+		held.set(fold, (held.get(fold) ?? new Set<string>()).add(kind.kind));
+	}
+	return new Map([...held].map(([fold, kinds]) => [fold, [...kinds].sort().join(', ')]));
+}
+
+function heldFoldDifference(kinds: readonly AssembledNode[], ctx: NodesCtx): { readonly kind: AssembledNode; readonly reason: string } | undefined {
+	for (const name of new Set(kinds.flatMap((kind) => storageNodeOf(kind).slots.map((slot) => slot.name)))) {
+		const held = kinds.map((kind) => [kind, heldFoldKinds(storageNodeOf(kind).slots.find((slot) => slot.name === name), ctx)] as const);
+		for (const fold of new Set(held.flatMap(([, folds]) => [...folds.keys()]))) {
+			const holding = held.flatMap(([kind, folds]) => (folds.has(fold) ? [[kind, folds.get(fold)!] as const] : []));
+			const [first, other] = [holding[0]!, holding.find(([, members]) => members !== holding[0]![1])];
+			if (other !== undefined)
+				return {
+					kind: other[0],
+					reason: `${first[0].kind} holds ${first[1]} of ${fold} in ${name} and ${other[0].kind} holds ${other[1]}, which the run-time check cannot tell apart: it places a node of ${fold} by its kind id alone`
+				};
+		}
+	}
+	return undefined;
+}
+
+function mergeRefusal({ display, kinds, reason }: { readonly display: AssembledNode; readonly kinds: readonly string[]; readonly reason: string }): EmitShapeFailure {
+	return { code: 'merge-shape-differs', ownerKind: display.kind, message: `merge '${display.kind}': ${reason}`, details: { merge: display.kind, kinds } };
+}
+
+function copyRefusal({ copy, source, reason }: { readonly copy: AssembledNode; readonly source: AssembledNode; readonly reason: string }): EmitShapeFailure {
+	return {
+		code: 'shown-copy-not-narrowing',
+		ownerKind: copy.kind,
+		message: `${copy.kind} is shown as ${source.kind} but does not narrow it: ${reason}; give it a visible name of its own with alias(copy(…), $.<name>)`,
+		details: { copy: copy.kind, source: source.kind }
+	};
 }
 
 function shapeOf(node: StorageNode): MergeShape {
@@ -207,15 +261,7 @@ function linkCopyFolds(nodes: ReadonlyMap<string, AssembledNode>): void {
 	const shown = shownCopiesOf(nodes);
 	const decisions = decideCopyFolds(nodes, shown);
 	const refused = [...decisions].flatMap(([kind, decision]) => ('refused' in decision ? [[shown.get(kind)!, decision.refused] as const] : []));
-	if (refused.length > 0)
-		throw emitShapeFailures(
-			refused.map(([{ copy, source }, reason]) => ({
-				code: 'shown-copy-not-narrowing',
-				ownerKind: copy.kind,
-				message: `${copy.kind} is shown as ${source.kind} but does not narrow it: ${reason}; give it a visible name of its own with alias(copy(…), $.<name>)`,
-				details: { copy: copy.kind, source: source.kind }
-			}))
-		);
+	if (refused.length > 0) throw emitShapeFailures(refused.map(([{ copy, source }, reason]) => copyRefusal({ copy, source, reason })));
 	for (const { copy, source } of shown.values()) {
 		copy.foldedInto = source;
 		copy.userFacing = false;
@@ -245,13 +291,7 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 			details: { merge: display.kind, kind: missing }
 		});
 	const leaf = kinds.find((member) => compoundOf(member) === undefined);
-	if (leaf !== undefined)
-		throw emitShapeFailure({
-			code: 'merge-shape-differs',
-			ownerKind: display.kind,
-			message: `merge '${display.kind}': '${leaf.kind}' is no compound, so it has no template to compare`,
-			details: { merge: display.kind, kinds: fold }
-		});
+	if (leaf !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: `'${leaf.kind}' is no compound, so it has no template to compare` }));
 	const first = kinds.find((kind) => kind.kindId !== undefined && kinds.every((other) => other === kind || idFolds.get(kind.kindId!)?.includes(other.kindId!) === true));
 	if (first === undefined)
 		throw emitShapeFailure({
@@ -262,13 +302,7 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 		});
 	for (const member of kinds) {
 		const difference = mergeDifference(shapeOf(first), shapeOf(member));
-		if (difference !== undefined)
-			throw emitShapeFailure({
-				code: 'merge-shape-differs',
-				ownerKind: display.kind,
-				message: `merge '${display.kind}': ${difference}`,
-				details: { merge: display.kind, kinds: fold }
-			});
+		if (difference !== undefined) throw emitShapeFailure(mergeRefusal({ display, kinds: fold, reason: difference }));
 		member.foldedInto = display;
 		member.userFacing = false;
 	}

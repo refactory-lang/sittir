@@ -7292,7 +7292,7 @@ Gives each fold's display the body of the first kind under it, reowned to the di
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFolds`
 
-Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
+Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. With every fold linked, it refuses a fold whose kinds hold different kinds of another fold in one slot (`heldFoldDifference`): `merge-shape-differs` for a `merge` (`mergeRefusal`), `shown-copy-not-narrowing` for a copy (`copyRefusal`). An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::kindDisplaysOf`
 
@@ -7337,6 +7337,22 @@ Decides, for each copy shown under its source's name, whether it folds into its 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
 
 Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped `foldedInto` its source and not user-facing (`node-map.ts::isFoldedCopy`), and the source's `foldedKinds` are the source followed by its copies, so the source is both the fold's display and one of its kinds. Each reference to the copy then names the source and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldKinds`
+
+What one slot holds of each fold it names: for each fold display a value references, the kinds under that fold the slot holds (`node-map.ts::foldedKindOf`), sorted and joined so two slots compare by text. A value that names no fold is left out, and a fold the slot reaches only through a supertype is not followed.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::heldFoldDifference`
+
+The first slot where the kinds of one fold hold different kinds of another fold (`heldFoldKinds`), with the kind that differs from the first kind holding it: the reason `linkFolds` refuses the fold. Only the kinds that hold the other fold in that slot are compared, since a kind holding none of it refuses a node of it by kind id. The run-time check (`common/src/verify-structure.ts::checkFoldPlacement`) places a node of a fold by its kind id alone, and a built node of a fold carries the id of the fold's first kind, so kinds that narrow another fold differently could not be told apart there; the shape stops generation instead.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::mergeRefusal`
+
+The `merge-shape-differs` failure of the fold `display` over `kinds`, with the reason its check gives: the one form of each refusal of a `merge`'s kinds.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::copyRefusal`
+
+The `shown-copy-not-narrowing` failure of a copy shown as `source`, with the reason its check gives and the fix, a visible name of its own (`alias(copy(…), $.<name>)`): the one form of each refusal of a copy fold.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 

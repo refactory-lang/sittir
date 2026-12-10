@@ -81,27 +81,38 @@ describe('a merge folds its kinds into one display node', () => {
 		expect(blockingCodes(raw)).toEqual(['merge-shape-differs']);
 	});
 
-	it('keeps in the display each member of another fold that its kinds hold', () => {
-		const raw = {
+	const nestedFolds = (outerA: unknown, outerB: unknown, rules: Record<string, unknown> = {}): RawGrammar =>
+		({
 			...predictedRawGrammarOf({
-				program: SEQ(ALIAS(SYM('outer_a'), 'outer'), ALIAS(SYM('outer_b'), 'outer')),
-				outer_a: SEQ(STRING('('), FIELD('inner', ALIAS(SYM('inner_a'), 'inner')), STRING(')')),
-				outer_b: SEQ(STRING('('), FIELD('inner', ALIAS(SYM('inner_b'), 'inner')), STRING(')')),
+				program: SEQ(ALIAS(SYM('outer_a'), 'outer'), ALIAS(SYM('outer_b'), 'outer'), ALIAS(SYM('inner_b'), 'inner')),
+				outer_a: SEQ(STRING('('), FIELD('inner', outerA), STRING(')')),
+				outer_b: SEQ(STRING('('), FIELD('inner', outerB), STRING(')')),
 				inner_a: SEQ(FIELD('value', SYM('word')), STRING('!')),
 				inner_b: SEQ(FIELD('value', SYM('digits')), STRING('!')),
 				word: PATTERN('[a-z]+'),
-				digits: PATTERN('[0-9]+')
+				digits: PATTERN('[0-9]+'),
+				...rules
 			}),
 			bindingEffects: [
 				{ kind: 'merge', name: 'inner', kinds: ['inner_a', 'inner_b'] },
 				{ kind: 'merge', name: 'outer', kinds: ['outer_a', 'outer_b'] }
 			]
-		} as RawGrammar;
-		const { nodeMap } = assembleUnsurfaced(raw);
+		}) as RawGrammar;
+	const innerOf = (kind: string) => ALIAS(SYM(kind), 'inner');
+
+	it('refuses kinds that hold different kinds of another fold in one slot, since the run-time check places a node of that fold by its kind id alone', () => {
+		expect(() => assembleUnsurfaced(nestedFolds(innerOf('inner_a'), innerOf('inner_b')))).toThrow(
+			"merge-shape-differs: merge 'outer': outer_a holds inner_a of inner in inner and outer_b holds inner_b, which the run-time check cannot tell apart: it places a node of inner by its kind id alone"
+		);
+	});
+
+	it('takes kinds where only some hold another fold in a slot, since a kind that holds none of it refuses its node by kind id', () => {
+		const { nodeMap } = assembleUnsurfaced(nestedFolds(innerOf('inner_a'), SYM('other'), { other: SEQ(FIELD('value', SYM('word')), STRING('?')) }));
 		hydrateSlotRefs(nodeMap);
+		expect(nodeMap.nodes.get('outer')!.foldedKinds?.map((kind) => kind.kind)).toEqual(['outer_a', 'outer_b']);
 		expect(heldBy(nodeMap, 'outer', 'inner')).toEqual([
 			['inner', 'inner_a'],
-			['inner', 'inner_b']
+			['other', undefined]
 		]);
 	});
 
@@ -222,6 +233,7 @@ describe('a copy shown as its source', () => {
 		const refusal = evaluateTempGrammar(upstream, config, { bindings }).then((raw) => assemblePredicted(raw));
 		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: left admits inner_b, which the source slot does not/);
 	});
+
 
 	describe('two copies of one source in one slot', () => {
 		const foldOf = async (pair: string) => {
