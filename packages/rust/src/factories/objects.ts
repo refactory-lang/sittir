@@ -3165,7 +3165,7 @@ export function objectTypeItem$with$trailingWhereClause(this: WithMembers, ...ar
 
 export function buildFunctionItem<
 	VisibilityModifierSlot extends T.FunctionItem.Config['visibilityModifier'],
-	FunctionModifiersSlot extends T.FunctionItem.Config['functionModifiers'],
+	ExternSlot extends T.FunctionItem.Config['extern'],
 	NameSlot extends T.FunctionItem.Config['name'],
 	TypeParametersSlot extends T.FunctionItem.Config['typeParameters'],
 	ParametersSlot extends T.FunctionItem.Config['parameters'],
@@ -3177,7 +3177,7 @@ export function buildFunctionItem<
 		T.FunctionItem.Config,
 		{
 			visibilityModifier: VisibilityModifierSlot;
-			functionModifiers: FunctionModifiersSlot;
+			extern: ExternSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
@@ -3194,7 +3194,11 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _function_modifiers = config.functionModifiers;
+	const _defaultness = strictBooleanStorage(config.defaultness);
+	const _const = strictBooleanStorage(config.const);
+	const _async = strictBooleanStorage(config.async);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -3217,7 +3221,11 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 	if (handle !== undefined)
 		admitChildren(handle, 'function_item', {
 			visibilityModifier: _visibility_modifier,
-			functionModifiers: _function_modifiers,
+			defaultness: _defaultness,
+			const: _const,
+			async: _async,
+			unsafe: _unsafe,
+			extern: _extern,
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
@@ -3228,7 +3236,11 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 	const node = {
 		$type: TSKindId.FunctionItem as const,
 		_visibility_modifier,
-		_function_modifiers,
+		_defaultness,
+		_const,
+		_async,
+		_unsafe,
+		_extern,
 		_name,
 		_type_parameters,
 		_parameters,
@@ -3238,7 +3250,11 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		visibilityModifier: objectFunctionItem$visibilityModifier,
-		functionModifiers: objectFunctionItem$functionModifiers,
+		defaultness: objectFunctionItem$defaultness,
+		const: objectFunctionItem$const,
+		async: objectFunctionItem$async,
+		unsafe: objectFunctionItem$unsafe,
+		extern: objectFunctionItem$extern,
 		name: objectFunctionItem$name,
 		typeParameters: objectFunctionItem$typeParameters,
 		parameters: objectFunctionItem$parameters,
@@ -3259,7 +3275,11 @@ export function buildFunctionItem(config: T.FunctionItem.Config): T.FunctionItem
 	};
 	node.$with = {
 		visibilityModifier: objectFunctionItem$with$visibilityModifier,
-		functionModifiers: objectFunctionItem$with$functionModifiers,
+		defaultness: objectFunctionItem$with$defaultness,
+		const: objectFunctionItem$with$const,
+		async: objectFunctionItem$with$async,
+		unsafe: objectFunctionItem$with$unsafe,
+		extern: objectFunctionItem$with$extern,
 		name: objectFunctionItem$with$name,
 		typeParameters: objectFunctionItem$with$typeParameters,
 		parameters: objectFunctionItem$with$parameters,
@@ -3295,9 +3315,25 @@ function buildFunctionItem$with(node: Held, setter: string, args: readonly unkno
 					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
-				rebuilt(node, handle, () => buildFunctionItem({ ...config, functionModifiers: value }))
+		case 'defaultness':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionItem.Config>['defaultness']>) =>
+				rebuilt(node, handle, () => buildFunctionItem({ ...config, defaultness: value }))
+			);
+		case 'const':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionItem.Config>['const']>) =>
+				rebuilt(node, handle, () => buildFunctionItem({ ...config, const: value }))
+			);
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionItem.Config>['async']>) =>
+				rebuilt(node, handle, () => buildFunctionItem({ ...config, async: value }))
+			);
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionItem.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildFunctionItem({ ...config, unsafe: value }))
+			);
+		case 'extern':
+			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
+				rebuilt(node, handle, () => buildFunctionItem({ ...config, extern: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.Metavariable>) =>
@@ -3409,8 +3445,20 @@ const objectFunctionItem$visibilityModifier$hops: readonly HoistHop[] = [objectH
 export function objectFunctionItem$visibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_visibility_modifier'), objectFunctionItem$visibilityModifier$hops, false);
 }
-export function objectFunctionItem$functionModifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function_modifiers');
+export function objectFunctionItem$defaultness(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._defaultness;
+}
+export function objectFunctionItem$const(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._const;
+}
+export function objectFunctionItem$async(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._async;
+}
+export function objectFunctionItem$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._unsafe;
+}
+export function objectFunctionItem$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_extern');
 }
 export function objectFunctionItem$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -3435,8 +3483,20 @@ export function objectFunctionItem$body(this: Held & Readonly<Record<string, unk
 export function objectFunctionItem$with$visibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'visibilityModifier', args);
 }
-export function objectFunctionItem$with$functionModifiers(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'functionModifiers', args);
+export function objectFunctionItem$with$defaultness(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'defaultness', args);
+}
+export function objectFunctionItem$with$const(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'const', args);
+}
+export function objectFunctionItem$with$async(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'async', args);
+}
+export function objectFunctionItem$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unsafe', args);
+}
+export function objectFunctionItem$with$extern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'extern', args);
 }
 export function objectFunctionItem$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -3459,7 +3519,7 @@ export function objectFunctionItem$with$body(this: WithMembers, ...args: unknown
 
 export function buildFunctionSignatureItem<
 	VisibilityModifierSlot extends T.FunctionSignatureItem.Config['visibilityModifier'],
-	FunctionModifiersSlot extends T.FunctionSignatureItem.Config['functionModifiers'],
+	ExternSlot extends T.FunctionSignatureItem.Config['extern'],
 	NameSlot extends T.FunctionSignatureItem.Config['name'],
 	TypeParametersSlot extends T.FunctionSignatureItem.Config['typeParameters'],
 	ParametersSlot extends T.FunctionSignatureItem.Config['parameters'],
@@ -3470,7 +3530,7 @@ export function buildFunctionSignatureItem<
 		T.FunctionSignatureItem.Config,
 		{
 			visibilityModifier: VisibilityModifierSlot;
-			functionModifiers: FunctionModifiersSlot;
+			extern: ExternSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
@@ -3486,7 +3546,11 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _function_modifiers = config.functionModifiers;
+	const _defaultness = strictBooleanStorage(config.defaultness);
+	const _const = strictBooleanStorage(config.const);
+	const _async = strictBooleanStorage(config.async);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -3508,7 +3572,11 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 	if (handle !== undefined)
 		admitChildren(handle, 'function_signature_item', {
 			visibilityModifier: _visibility_modifier,
-			functionModifiers: _function_modifiers,
+			defaultness: _defaultness,
+			const: _const,
+			async: _async,
+			unsafe: _unsafe,
+			extern: _extern,
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
@@ -3518,7 +3586,11 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 	const node = {
 		$type: TSKindId.FunctionSignatureItem as const,
 		_visibility_modifier,
-		_function_modifiers,
+		_defaultness,
+		_const,
+		_async,
+		_unsafe,
+		_extern,
 		_name,
 		_type_parameters,
 		_parameters,
@@ -3527,7 +3599,11 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		visibilityModifier: objectFunctionSignatureItem$visibilityModifier,
-		functionModifiers: objectFunctionSignatureItem$functionModifiers,
+		defaultness: objectFunctionSignatureItem$defaultness,
+		const: objectFunctionSignatureItem$const,
+		async: objectFunctionSignatureItem$async,
+		unsafe: objectFunctionSignatureItem$unsafe,
+		extern: objectFunctionSignatureItem$extern,
 		name: objectFunctionSignatureItem$name,
 		typeParameters: objectFunctionSignatureItem$typeParameters,
 		parameters: objectFunctionSignatureItem$parameters,
@@ -3547,7 +3623,11 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 	};
 	node.$with = {
 		visibilityModifier: objectFunctionSignatureItem$with$visibilityModifier,
-		functionModifiers: objectFunctionSignatureItem$with$functionModifiers,
+		defaultness: objectFunctionSignatureItem$with$defaultness,
+		const: objectFunctionSignatureItem$with$const,
+		async: objectFunctionSignatureItem$with$async,
+		unsafe: objectFunctionSignatureItem$with$unsafe,
+		extern: objectFunctionSignatureItem$with$extern,
 		name: objectFunctionSignatureItem$with$name,
 		typeParameters: objectFunctionSignatureItem$with$typeParameters,
 		parameters: objectFunctionSignatureItem$with$parameters,
@@ -3582,9 +3662,25 @@ function buildFunctionSignatureItem$with(node: Held, setter: string, args: reado
 					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
-				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, functionModifiers: value }))
+		case 'defaultness':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionSignatureItem.Config>['defaultness']>) =>
+				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, defaultness: value }))
+			);
+		case 'const':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionSignatureItem.Config>['const']>) =>
+				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, const: value }))
+			);
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionSignatureItem.Config>['async']>) =>
+				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, async: value }))
+			);
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionSignatureItem.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, unsafe: value }))
+			);
+		case 'extern':
+			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
+				rebuilt(node, handle, () => buildFunctionSignatureItem({ ...config, extern: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.Metavariable>) =>
@@ -3700,8 +3796,20 @@ export function objectFunctionSignatureItem$visibilityModifier(
 		false
 	);
 }
-export function objectFunctionSignatureItem$functionModifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function_modifiers');
+export function objectFunctionSignatureItem$defaultness(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._defaultness;
+}
+export function objectFunctionSignatureItem$const(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._const;
+}
+export function objectFunctionSignatureItem$async(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._async;
+}
+export function objectFunctionSignatureItem$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._unsafe;
+}
+export function objectFunctionSignatureItem$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_extern');
 }
 export function objectFunctionSignatureItem$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -3723,8 +3831,20 @@ export function objectFunctionSignatureItem$whereClause(this: Held & Readonly<Re
 export function objectFunctionSignatureItem$with$visibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'visibilityModifier', args);
 }
-export function objectFunctionSignatureItem$with$functionModifiers(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'functionModifiers', args);
+export function objectFunctionSignatureItem$with$defaultness(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'defaultness', args);
+}
+export function objectFunctionSignatureItem$with$const(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'const', args);
+}
+export function objectFunctionSignatureItem$with$async(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'async', args);
+}
+export function objectFunctionSignatureItem$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unsafe', args);
+}
+export function objectFunctionSignatureItem$with$extern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'extern', args);
 }
 export function objectFunctionSignatureItem$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -3740,82 +3860,6 @@ export function objectFunctionSignatureItem$with$returnType(this: WithMembers, .
 }
 export function objectFunctionSignatureItem$with$whereClause(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'whereClause', args);
-}
-
-export function buildFunctionModifiers<
-	A extends NonEmptyArray<
-		Admit<
-			| TSKindId.AsyncKeyword
-			| TSKindId.DefaultKeyword
-			| TSKindId.ConstKeyword
-			| TSKindId.UnsafeKeyword
-			| T.ExternModifier
-		>
-	>
->(...children: A & RefuseUndeclared<A>): T.FunctionModifiers.Bound;
-export function buildFunctionModifiers(
-	...children: NonEmptyArray<
-		Admit<
-			| TSKindId.AsyncKeyword
-			| TSKindId.DefaultKeyword
-			| TSKindId.ConstKeyword
-			| TSKindId.UnsafeKeyword
-			| T.ExternModifier
-		>
-	>
-): T.FunctionModifiers.Bound {
-	currentHandle()?.admit?.(TSKindId.FunctionModifiers, children);
-	const _modifier = children;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'function_modifiers', { modifiers: _modifier });
-	const node = {
-		$type: TSKindId.FunctionModifiers as const,
-		_modifier,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		modifiers: objectFunctionModifiers$modifiers,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildFunctionModifiers$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { modifiers: objectFunctionModifiers$with$modifiers, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FunctionModifiers.Bound;
-}
-
-function buildFunctionModifiers$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'modifiers':
-			return applySetter(
-				args,
-				(
-					...vs: NonEmptyArray<
-						Admit<
-							| TSKindId.AsyncKeyword
-							| TSKindId.DefaultKeyword
-							| TSKindId.ConstKeyword
-							| TSKindId.UnsafeKeyword
-							| T.ExternModifier
-						>
-					>
-				) => rebuilt(node, handle, () => buildFunctionModifiers(...restItems('modifiers', vs)))
-			);
-	}
-	throw new Error(`function_modifiers has no $with.${setter}`);
-}
-export function objectFunctionModifiers$modifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_modifier');
-}
-export function objectFunctionModifiers$with$modifiers(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'modifiers', args);
 }
 
 export function buildWhereClause<V extends Admit<T.WherePredicates>>(
@@ -10709,8 +10753,8 @@ export function buildClosureParameters(
 	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(children, [
 		[
 			[
-				332, 333, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 330, 1, 263, 315, 316, 318, 319, 324,
-				317, 325, 326, 321, 322, 300, 259, 435, 421, 422, 420, 387, 388
+				331, 332, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 329, 1, 262, 314, 315, 317, 318, 323,
+				316, 324, 325, 320, 321, 299, 258, 434, 420, 421, 419, 386, 387
 			],
 			(v: unknown) => buildClosureParameter(v as never)
 		]
@@ -18080,18 +18124,13 @@ export function objectFunctionTypeTraitForm$with$returnType(this: WithMembers, .
 
 export function buildFunctionTypeFnForm<
 	ForLifetimesSlot extends T.FunctionTypeFnForm.Config['forLifetimes'],
-	FunctionModifiersSlot extends T.FunctionTypeFnForm.Config['functionModifiers'],
+	ExternSlot extends T.FunctionTypeFnForm.Config['extern'],
 	ParametersSlot extends T.FunctionTypeFnForm.Config['parameters'],
 	ReturnTypeSlot extends T.FunctionTypeFnForm.Config['returnType']
 >(
 	config?: RefusingConfig<
 		Partial<T.FunctionTypeFnForm.Config>,
-		{
-			forLifetimes: ForLifetimesSlot;
-			functionModifiers: FunctionModifiersSlot;
-			parameters: ParametersSlot;
-			returnType: ReturnTypeSlot;
-		}
+		{ forLifetimes: ForLifetimesSlot; extern: ExternSlot; parameters: ParametersSlot; returnType: ReturnTypeSlot }
 	>
 ): T.FunctionTypeFnForm.Bound;
 export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Config> = {}): T.FunctionTypeFnForm.Bound {
@@ -18104,7 +18143,8 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 				: buildForLifetimes((buildLifetimes as unknown as (...items: never[]) => never)(...(v as never[]))),
 		TSKindId.ForLifetimes
 	);
-	const _function_modifiers = config.functionModifiers;
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _extern = config.extern;
 	const _parameters = orDefault(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
@@ -18114,20 +18154,23 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 	if (handle !== undefined)
 		admitChildren(handle, 'function_type_fn_form', {
 			forLifetimes: _for_lifetimes,
-			functionModifiers: _function_modifiers,
+			unsafe: _unsafe,
+			extern: _extern,
 			parameters: _parameters,
 			returnType: _return_type
 		});
 	const node = {
 		$type: TSKindId.FunctionTypeFnForm as const,
 		_for_lifetimes,
-		_function_modifiers,
+		_unsafe,
+		_extern,
 		_parameters,
 		_return_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		forLifetimes: objectFunctionTypeFnForm$forLifetimes,
-		functionModifiers: objectFunctionTypeFnForm$functionModifiers,
+		unsafe: objectFunctionTypeFnForm$unsafe,
+		extern: objectFunctionTypeFnForm$extern,
 		parameters: objectFunctionTypeFnForm$parameters,
 		returnType: objectFunctionTypeFnForm$returnType,
 		$render: objectRender,
@@ -18144,7 +18187,8 @@ export function buildFunctionTypeFnForm(config: Partial<T.FunctionTypeFnForm.Con
 	};
 	node.$with = {
 		forLifetimes: objectFunctionTypeFnForm$with$forLifetimes,
-		functionModifiers: objectFunctionTypeFnForm$with$functionModifiers,
+		unsafe: objectFunctionTypeFnForm$with$unsafe,
+		extern: objectFunctionTypeFnForm$with$extern,
 		parameters: objectFunctionTypeFnForm$with$parameters,
 		returnType: objectFunctionTypeFnForm$with$returnType,
 		[RECEIVER]: node
@@ -18187,9 +18231,13 @@ function buildFunctionTypeFnForm$with(node: Held, setter: string, args: readonly
 				],
 				TSKindId.ForLifetimes
 			);
-		case 'functionModifiers':
-			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
-				rebuilt(node, handle, () => buildFunctionTypeFnForm({ ...config, functionModifiers: value }))
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.FunctionTypeFnForm.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildFunctionTypeFnForm({ ...config, unsafe: value }))
+			);
+		case 'extern':
+			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
+				rebuilt(node, handle, () => buildFunctionTypeFnForm({ ...config, extern: value }))
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -18242,8 +18290,11 @@ const objectFunctionTypeFnForm$forLifetimes$hops: readonly HoistHop[] = [listEle
 export function objectFunctionTypeFnForm$forLifetimes(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_for_lifetimes'), objectFunctionTypeFnForm$forLifetimes$hops, true);
 }
-export function objectFunctionTypeFnForm$functionModifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function_modifiers');
+export function objectFunctionTypeFnForm$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._unsafe;
+}
+export function objectFunctionTypeFnForm$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_extern');
 }
 const objectFunctionTypeFnForm$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectFunctionTypeFnForm$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
@@ -18255,8 +18306,11 @@ export function objectFunctionTypeFnForm$returnType(this: Held & Readonly<Record
 export function objectFunctionTypeFnForm$with$forLifetimes(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'forLifetimes', args);
 }
-export function objectFunctionTypeFnForm$with$functionModifiers(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'functionModifiers', args);
+export function objectFunctionTypeFnForm$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unsafe', args);
+}
+export function objectFunctionTypeFnForm$with$extern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'extern', args);
 }
 export function objectFunctionTypeFnForm$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'parameters', args);
@@ -23642,7 +23696,7 @@ export function objectClosureParameter$with$content(this: WithMembers, ...args: 
 
 export function buildMethodDeclaration<
 	VisibilityModifierSlot extends T.MethodDeclaration.Config['visibilityModifier'],
-	FunctionModifiersSlot extends T.MethodDeclaration.Config['functionModifiers'],
+	ExternSlot extends T.MethodDeclaration.Config['extern'],
 	NameSlot extends T.MethodDeclaration.Config['name'],
 	TypeParametersSlot extends T.MethodDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.MethodDeclaration.Config['parameters'],
@@ -23654,7 +23708,7 @@ export function buildMethodDeclaration<
 		T.MethodDeclaration.Config,
 		{
 			visibilityModifier: VisibilityModifierSlot;
-			functionModifiers: FunctionModifiersSlot;
+			extern: ExternSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
@@ -23671,7 +23725,11 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _function_modifiers = config.functionModifiers;
+	const _defaultness = strictBooleanStorage(config.defaultness);
+	const _const = strictBooleanStorage(config.const);
+	const _async = strictBooleanStorage(config.async);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -23694,7 +23752,11 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 	if (handle !== undefined)
 		admitChildren(handle, 'method_declaration', {
 			visibilityModifier: _visibility_modifier,
-			functionModifiers: _function_modifiers,
+			defaultness: _defaultness,
+			const: _const,
+			async: _async,
+			unsafe: _unsafe,
+			extern: _extern,
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
@@ -23705,7 +23767,11 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 	const node = {
 		$type: TSKindId.MethodDeclaration as const,
 		_visibility_modifier,
-		_function_modifiers,
+		_defaultness,
+		_const,
+		_async,
+		_unsafe,
+		_extern,
 		_name,
 		_type_parameters,
 		_parameters,
@@ -23715,7 +23781,11 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		visibilityModifier: objectMethodDeclaration$visibilityModifier,
-		functionModifiers: objectMethodDeclaration$functionModifiers,
+		defaultness: objectMethodDeclaration$defaultness,
+		const: objectMethodDeclaration$const,
+		async: objectMethodDeclaration$async,
+		unsafe: objectMethodDeclaration$unsafe,
+		extern: objectMethodDeclaration$extern,
 		name: objectMethodDeclaration$name,
 		typeParameters: objectMethodDeclaration$typeParameters,
 		parameters: objectMethodDeclaration$parameters,
@@ -23736,7 +23806,11 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 	};
 	node.$with = {
 		visibilityModifier: objectMethodDeclaration$with$visibilityModifier,
-		functionModifiers: objectMethodDeclaration$with$functionModifiers,
+		defaultness: objectMethodDeclaration$with$defaultness,
+		const: objectMethodDeclaration$with$const,
+		async: objectMethodDeclaration$with$async,
+		unsafe: objectMethodDeclaration$with$unsafe,
+		extern: objectMethodDeclaration$with$extern,
 		name: objectMethodDeclaration$with$name,
 		typeParameters: objectMethodDeclaration$with$typeParameters,
 		parameters: objectMethodDeclaration$with$parameters,
@@ -23772,9 +23846,25 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
-				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, functionModifiers: value }))
+		case 'defaultness':
+			return applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['defaultness']>) =>
+				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, defaultness: value }))
+			);
+		case 'const':
+			return applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['const']>) =>
+				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, const: value }))
+			);
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['async']>) =>
+				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, async: value }))
+			);
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.MethodDeclaration.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, unsafe: value }))
+			);
+		case 'extern':
+			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
+				rebuilt(node, handle, () => buildMethodDeclaration({ ...config, extern: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.Metavariable>) =>
@@ -23886,8 +23976,20 @@ const objectMethodDeclaration$visibilityModifier$hops: readonly HoistHop[] = [ob
 export function objectMethodDeclaration$visibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_visibility_modifier'), objectMethodDeclaration$visibilityModifier$hops, false);
 }
-export function objectMethodDeclaration$functionModifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_function_modifiers');
+export function objectMethodDeclaration$defaultness(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._defaultness;
+}
+export function objectMethodDeclaration$const(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._const;
+}
+export function objectMethodDeclaration$async(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._async;
+}
+export function objectMethodDeclaration$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._unsafe;
+}
+export function objectMethodDeclaration$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_extern');
 }
 export function objectMethodDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -23912,8 +24014,20 @@ export function objectMethodDeclaration$body(this: Held & Readonly<Record<string
 export function objectMethodDeclaration$with$visibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'visibilityModifier', args);
 }
-export function objectMethodDeclaration$with$functionModifiers(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'functionModifiers', args);
+export function objectMethodDeclaration$with$defaultness(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'defaultness', args);
+}
+export function objectMethodDeclaration$with$const(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'const', args);
+}
+export function objectMethodDeclaration$with$async(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'async', args);
+}
+export function objectMethodDeclaration$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unsafe', args);
+}
+export function objectMethodDeclaration$with$extern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'extern', args);
 }
 export function objectMethodDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -23936,7 +24050,7 @@ export function objectMethodDeclaration$with$body(this: WithMembers, ...args: un
 
 export function buildSignatureMethodDeclaration<
 	VisibilityModifierSlot extends T.SignatureMethodDeclaration.Config['visibilityModifier'],
-	FunctionModifiersSlot extends T.SignatureMethodDeclaration.Config['functionModifiers'],
+	ExternSlot extends T.SignatureMethodDeclaration.Config['extern'],
 	NameSlot extends T.SignatureMethodDeclaration.Config['name'],
 	TypeParametersSlot extends T.SignatureMethodDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.SignatureMethodDeclaration.Config['parameters'],
@@ -23947,7 +24061,7 @@ export function buildSignatureMethodDeclaration<
 		T.SignatureMethodDeclaration.Config,
 		{
 			visibilityModifier: VisibilityModifierSlot;
-			functionModifiers: FunctionModifiersSlot;
+			extern: ExternSlot;
 			name: NameSlot;
 			typeParameters: TypeParametersSlot;
 			parameters: ParametersSlot;
@@ -23965,7 +24079,11 @@ export function buildSignatureMethodDeclaration(
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
-	const _function_modifiers = config.functionModifiers;
+	const _defaultness = strictBooleanStorage(config.defaultness);
+	const _const = strictBooleanStorage(config.const);
+	const _async = strictBooleanStorage(config.async);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -23987,7 +24105,11 @@ export function buildSignatureMethodDeclaration(
 	if (handle !== undefined)
 		admitChildren(handle, 'signature_method_declaration', {
 			visibilityModifier: _visibility_modifier,
-			functionModifiers: _function_modifiers,
+			defaultness: _defaultness,
+			const: _const,
+			async: _async,
+			unsafe: _unsafe,
+			extern: _extern,
 			name: _name,
 			typeParameters: _type_parameters,
 			parameters: _parameters,
@@ -23997,7 +24119,11 @@ export function buildSignatureMethodDeclaration(
 	const node = {
 		$type: TSKindId.SignatureMethodDeclaration as const,
 		_visibility_modifier,
-		_function_modifiers,
+		_defaultness,
+		_const,
+		_async,
+		_unsafe,
+		_extern,
 		_name,
 		_type_parameters,
 		_parameters,
@@ -24006,7 +24132,11 @@ export function buildSignatureMethodDeclaration(
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		visibilityModifier: objectSignatureMethodDeclaration$visibilityModifier,
-		functionModifiers: objectSignatureMethodDeclaration$functionModifiers,
+		defaultness: objectSignatureMethodDeclaration$defaultness,
+		const: objectSignatureMethodDeclaration$const,
+		async: objectSignatureMethodDeclaration$async,
+		unsafe: objectSignatureMethodDeclaration$unsafe,
+		extern: objectSignatureMethodDeclaration$extern,
 		name: objectSignatureMethodDeclaration$name,
 		typeParameters: objectSignatureMethodDeclaration$typeParameters,
 		parameters: objectSignatureMethodDeclaration$parameters,
@@ -24026,7 +24156,11 @@ export function buildSignatureMethodDeclaration(
 	};
 	node.$with = {
 		visibilityModifier: objectSignatureMethodDeclaration$with$visibilityModifier,
-		functionModifiers: objectSignatureMethodDeclaration$with$functionModifiers,
+		defaultness: objectSignatureMethodDeclaration$with$defaultness,
+		const: objectSignatureMethodDeclaration$with$const,
+		async: objectSignatureMethodDeclaration$with$async,
+		unsafe: objectSignatureMethodDeclaration$with$unsafe,
+		extern: objectSignatureMethodDeclaration$with$extern,
 		name: objectSignatureMethodDeclaration$with$name,
 		typeParameters: objectSignatureMethodDeclaration$with$typeParameters,
 		parameters: objectSignatureMethodDeclaration$with$parameters,
@@ -24061,9 +24195,25 @@ function buildSignatureMethodDeclaration$with(node: Held, setter: string, args: 
 					args.map((v) => wrapHoisted(v, (v: never) => buildVisibilityModifier(v), TSKindId.VisibilityModifier)),
 				TSKindId.VisibilityModifier
 			);
-		case 'functionModifiers':
-			return applySetter(args, (value?: Admit<T.FunctionModifiers>) =>
-				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, functionModifiers: value }))
+		case 'defaultness':
+			return applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['defaultness']>) =>
+				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, defaultness: value }))
+			);
+		case 'const':
+			return applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['const']>) =>
+				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, const: value }))
+			);
+		case 'async':
+			return applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['async']>) =>
+				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, async: value }))
+			);
+		case 'unsafe':
+			return applySetter(args, (value?: Admit<NonNullable<T.SignatureMethodDeclaration.Config>['unsafe']>) =>
+				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, unsafe: value }))
+			);
+		case 'extern':
+			return applySetter(args, (value?: Admit<T.ExternModifier>) =>
+				rebuilt(node, handle, () => buildSignatureMethodDeclaration({ ...config, extern: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier | T.Metavariable>) =>
@@ -24179,10 +24329,20 @@ export function objectSignatureMethodDeclaration$visibilityModifier(
 		false
 	);
 }
-export function objectSignatureMethodDeclaration$functionModifiers(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_function_modifiers');
+export function objectSignatureMethodDeclaration$defaultness(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._defaultness;
+}
+export function objectSignatureMethodDeclaration$const(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._const;
+}
+export function objectSignatureMethodDeclaration$async(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._async;
+}
+export function objectSignatureMethodDeclaration$unsafe(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._unsafe;
+}
+export function objectSignatureMethodDeclaration$extern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_extern');
 }
 export function objectSignatureMethodDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -24213,11 +24373,20 @@ export function objectSignatureMethodDeclaration$with$visibilityModifier(
 ): unknown {
 	return callSetter(this, 'visibilityModifier', args);
 }
-export function objectSignatureMethodDeclaration$with$functionModifiers(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'functionModifiers', args);
+export function objectSignatureMethodDeclaration$with$defaultness(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'defaultness', args);
+}
+export function objectSignatureMethodDeclaration$with$const(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'const', args);
+}
+export function objectSignatureMethodDeclaration$with$async(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'async', args);
+}
+export function objectSignatureMethodDeclaration$with$unsafe(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'unsafe', args);
+}
+export function objectSignatureMethodDeclaration$with$extern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'extern', args);
 }
 export function objectSignatureMethodDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -24262,7 +24431,6 @@ export type FluentKindMap = {
 	type_item: T.TypeItem.Bound;
 	function_item: T.FunctionItem.Bound;
 	function_signature_item: T.FunctionSignatureItem.Bound;
-	function_modifiers: T.FunctionModifiers.Bound;
 	where_clause: T.WhereClause.Bound;
 	where_predicate: T.WherePredicate.Bound;
 	trait_item: T.TraitItem.Bound;
@@ -24537,7 +24705,6 @@ export const _factoryMap = {
 	type_item: buildTypeItem,
 	function_item: buildFunctionItem,
 	function_signature_item: buildFunctionSignatureItem,
-	function_modifiers: buildFunctionModifiers,
 	where_clause: buildWhereClause,
 	where_predicate: buildWherePredicate,
 	trait_item: buildTraitItem,

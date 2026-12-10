@@ -33,7 +33,6 @@ export const buildStaticItem = dispatched(() => backend().buildStaticItem);
 export const buildTypeItem = dispatched(() => backend().buildTypeItem);
 export const buildFunctionItem = dispatched(() => backend().buildFunctionItem);
 export const buildFunctionSignatureItem = dispatched(() => backend().buildFunctionSignatureItem);
-export const buildFunctionModifiers = dispatched(() => backend().buildFunctionModifiers);
 export const buildWhereClause = dispatched(() => backend().buildWhereClause);
 export const buildWherePredicate = dispatched(() => backend().buildWherePredicate);
 export const buildTraitItem = dispatched(() => backend().buildTraitItem);
@@ -311,7 +310,6 @@ export const _factoryMap = {
 	type_item: buildTypeItem,
 	function_item: buildFunctionItem,
 	function_signature_item: buildFunctionSignatureItem,
-	function_modifiers: buildFunctionModifiers,
 	where_clause: buildWhereClause,
 	where_predicate: buildWherePredicate,
 	trait_item: buildTraitItem,

@@ -122,29 +122,36 @@ export const records = {
 		trailing_where_clause: { word: 7, width: 1, forms: 1, built: 7 }
 	},
 	FunctionItemNode: {
-		words: 10,
-		builtWords: 10,
-		visibility_modifier: { word: 2, width: 1, forms: 1, built: 2 },
-		function_modifiers: { word: 3, width: 1, forms: 1, built: 3 },
-		name: { word: 4, width: 1, forms: 1, built: 4 },
-		type_parameters: { word: 5, width: 1, forms: 1, built: 5 },
-		parameters: { word: 6, width: 1, forms: 1, built: 6 },
-		return_type: { word: 7, width: 1, forms: 3, built: 7 },
-		where_clause: { word: 8, width: 1, forms: 1, built: 8 },
-		body: { word: 9, width: 1, forms: 1, built: 9 }
+		words: 11,
+		builtWords: 11,
+		visibility_modifier: { word: 3, width: 1, forms: 1, built: 3 },
+		defaultness: { word: 2, bit: 0 },
+		const_: { word: 2, bit: 1 },
+		async_: { word: 2, bit: 2 },
+		unsafe_: { word: 2, bit: 3 },
+		extern_: { word: 4, width: 1, forms: 1, built: 4 },
+		name: { word: 5, width: 1, forms: 1, built: 5 },
+		type_parameters: { word: 6, width: 1, forms: 1, built: 6 },
+		parameters: { word: 7, width: 1, forms: 1, built: 7 },
+		return_type: { word: 8, width: 1, forms: 3, built: 8 },
+		where_clause: { word: 9, width: 1, forms: 1, built: 9 },
+		body: { word: 10, width: 1, forms: 1, built: 10 }
 	},
 	FunctionSignatureItemNode: {
-		words: 9,
-		builtWords: 9,
-		visibility_modifier: { word: 2, width: 1, forms: 1, built: 2 },
-		function_modifiers: { word: 3, width: 1, forms: 1, built: 3 },
-		name: { word: 4, width: 1, forms: 1, built: 4 },
-		type_parameters: { word: 5, width: 1, forms: 1, built: 5 },
-		parameters: { word: 6, width: 1, forms: 1, built: 6 },
-		return_type: { word: 7, width: 1, forms: 3, built: 7 },
-		where_clause: { word: 8, width: 1, forms: 1, built: 8 }
+		words: 10,
+		builtWords: 10,
+		visibility_modifier: { word: 3, width: 1, forms: 1, built: 3 },
+		defaultness: { word: 2, bit: 0 },
+		const_: { word: 2, bit: 1 },
+		async_: { word: 2, bit: 2 },
+		unsafe_: { word: 2, bit: 3 },
+		extern_: { word: 4, width: 1, forms: 1, built: 4 },
+		name: { word: 5, width: 1, forms: 1, built: 5 },
+		type_parameters: { word: 6, width: 1, forms: 1, built: 6 },
+		parameters: { word: 7, width: 1, forms: 1, built: 7 },
+		return_type: { word: 8, width: 1, forms: 3, built: 8 },
+		where_clause: { word: 9, width: 1, forms: 1, built: 9 }
 	},
-	FunctionModifiersNode: { words: 3, builtWords: 3, modifier: { word: 2, width: 1, run: 1, forms: 3, built: 2 } },
 	WhereClauseNode: { words: 3, builtWords: 3, where_predicates: { word: 2, width: 1, forms: 1, built: 2 } },
 	WherePredicateNode: {
 		words: 4,
@@ -766,12 +773,13 @@ export const records = {
 		return_type: { word: 5, width: 1, forms: 3, built: 5 }
 	},
 	FunctionTypeFnFormNode: {
-		words: 6,
-		builtWords: 6,
-		for_lifetimes: { word: 2, width: 1, forms: 1, built: 2 },
-		function_modifiers: { word: 3, width: 1, forms: 1, built: 3 },
-		parameters: { word: 4, width: 1, forms: 1, built: 4 },
-		return_type: { word: 5, width: 1, forms: 3, built: 5 }
+		words: 7,
+		builtWords: 7,
+		for_lifetimes: { word: 3, width: 1, forms: 1, built: 3 },
+		unsafe_: { word: 2, bit: 0 },
+		extern_: { word: 4, width: 1, forms: 1, built: 4 },
+		parameters: { word: 5, width: 1, forms: 1, built: 5 },
+		return_type: { word: 6, width: 1, forms: 3, built: 6 }
 	},
 	ModItemExternalNode: {
 		words: 4,

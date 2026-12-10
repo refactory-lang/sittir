@@ -13,3 +13,35 @@ fn main() {}
     (identifier)
     (parameters)
     (block)))
+
+================================================================================
+Impls with default functions, qualifiers in rustc's order
+================================================================================
+
+impl Foo {
+  default const fn bar() -> i32 {
+    // Make 'default' still works as an identifier
+    default.bar();
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (impl_item_body
+    (identifier)
+    (extension_declaration_body
+      (method_declaration
+        (identifier)
+        (parameters)
+        (primitive_type)
+        (block
+          (line_comment
+            (line_comment_regular))
+          (expression_statement
+            (expression_statement_with_semi
+              (call_expression
+                (field_expression
+                  (identifier)
+                  (identifier))
+                (arguments)))))))))

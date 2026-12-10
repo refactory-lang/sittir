@@ -37,8 +37,8 @@ describe('c.<slot>.is(flag) in a where condition', () => {
 	});
 
 	it('selects natively what the read holds: the lists declaring an async function', () => {
-		type Item = { readonly $type: number; functionModifiers?(): { modifiers(): readonly number[] } | undefined };
-		const isAsync = (item: Item): boolean => item.$type === TSKindId.FunctionItem && (item.functionModifiers?.()?.modifiers().includes(TSKindId.AsyncKeyword) ?? false);
+		type Item = { readonly $type: number; async?(): boolean };
+		const isAsync = (item: Item): boolean => item.$type === TSKindId.FunctionItem && item.async?.() === true;
 		const reference = [...lists()].filter((list) => (list as { declarations(): readonly Item[] }).declarations().some(isAsync)).map(textOf);
 		expect([...lists().where((c) => c.declarations.is('async'))].map(textOf)).toEqual(reference);
 		expect(reference).toEqual(['{ async fn x() {} }']);

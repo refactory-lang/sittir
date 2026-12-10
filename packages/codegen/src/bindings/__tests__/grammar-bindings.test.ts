@@ -14,7 +14,7 @@ import { compileWordMatcher } from '../../util/word-matcher.ts';
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 import { lead, type Split } from '../../dsl/bind.ts';
 import { match } from '../../dsl/primitives/narrow.ts';
-import { BINDINGS_MODULE, layerPath } from '../../grammars.ts';
+import { BINDINGS_MODULE, grammarPackageDir, layerPath } from '../../grammars.ts';
 import { slotModelOf } from '../input.ts';
 import {
 	type BindingFacts,
@@ -801,6 +801,62 @@ const EDITS: GrammarBindings['patches'] = new Map([
 	['let_item', [[{ path: '1', edit: { field: 'name' } }]]],
 	['call', [[{ path: '0/0', edit: { alias: 'callee' } }]]]
 ]);
+
+describe('a flag claimed by its token on a field that holds only the token', () => {
+	let flagBase: RawGrammar;
+	beforeAll(async () => {
+		const module = join(dir, 'flagged.mjs');
+		writeFileSync(
+			module,
+			`export default grammar({
+	name: 'flagtest',
+	rules: {
+		source_file: $ => repeat(choice($.fn_item, $.fn_kw, $.param)),
+		fn_item: $ => seq(optional(field('defaultness', 'default')), 'fn', field('name', $.identifier), ';'),
+		fn_kw: $ => seq(optional(field('defaultness', $._kw_defaultness)), 'fn', field('name', $.identifier), ';'),
+		_kw_defaultness: _ => 'default',
+		param: $ => seq(field('name', $.identifier), optional(seq('=', field('value', $.identifier))), ','),
+		identifier: _ => /[a-z]+/
+	}
+});
+`
+		);
+		flagBase = await evaluateSittirGrammar(module, 'flagtest');
+	}, 120_000);
+	const slot = (name: string, storage: string, extra: Partial<ModelSlot> = {}): ModelSlot => ({ name, propertyName: name, required: false, multiple: false, storage, kinds: [], terminals: [], ...extra });
+	const fnItem = node('fn_item', { slots: [slot('defaultness', 'boolean', { terminals: ['default'] }), slot('name', 'verbatim', { kinds: ['identifier'] })] });
+	const fnKw = node('fn_kw', { slots: fnItem.slots });
+	const param = node('param', { slots: [slot('name', 'verbatim', { kinds: ['identifier'] }), slot('default', 'verbatim', { kinds: ['identifier'] })] });
+	const patchesOf = (owner: string, model: SlotModel) =>
+		bind({
+			file: FILE,
+			facts: { claims: [claim('declaration.function', owner)], slots: [{ route: 'presence', owner, name: 'default', token: 'default', via: [], flag: true }], containers: [], templates: [], unclaimed: [] },
+			base: flagBase,
+			vocabSlots: new Map([['declaration.function', new Set(['default'])]]),
+			routes: { slots: NO_MEMBERS, vocabOf: new Map([[owner, 'declaration.function']]) },
+			model
+		}).bindings.patches;
+
+	it("names the field by the flag when no slot holds the flag's name", () => {
+		expect(patchesOf('fn_item', new Map([['fn_item', fnItem]])).get('fn_item')).toEqual([[{ path: '0/0', edit: { field: 'default' } }]]);
+	});
+
+	it("keeps the layer's name for the field when a slot of another value class holds the flag's name", () => {
+		expect(patchesOf('fn_item', new Map([['fn_item', fnItem], ['param', param]])).get('fn_item')).toBeUndefined();
+	});
+
+	it("keeps the layer's name for a field holding the token through a hidden keyword rule, when a slot of another value class holds the flag's name", () => {
+		expect(patchesOf('fn_kw', new Map([['fn_kw', fnKw]])).get('_kw_defaultness')).toEqual([[{ path: '.', edit: { field: 'default' } }]]);
+		expect(patchesOf('fn_kw', new Map([['fn_kw', fnKw], ['param', param]])).get('_kw_defaultness')).toBeUndefined();
+	});
+
+	it("keeps the committed flag renames that make no clash, and leaves rust's defaultness the layer's name beside the parameters' default", () => {
+		const bindingsOf = (grammar: string): string => readFileSync(join(grammarPackageDir(grammar), BINDINGS_MODULE), 'utf-8');
+		expect(bindingsOf('typescript')).toContain('method_definition_plain: { "5/0": field("generator") }');
+		expect(bindingsOf('rust')).not.toContain('_kw_defaultness');
+		expect(bindingsOf('rust')).toContain('type_parameter: { "2/0/1": field("default") }');
+	});
+});
 
 describe('printBindingsModule', () => {
 	it('prints a layer over grammar.sittir.ts: the hash and the renames as data, then each edit and lead as an entry', () => {

@@ -1881,13 +1881,89 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "function_modifiers",
+              "name": "defaultness",
               "content": {
                 "type": "SYMBOL",
-                "name": "function_modifiers"
+                "name": "_kw_defaultness"
               },
               "annotations": {
-                "fieldSource": "enriched"
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "const",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_const"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "async",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_async"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "unsafe",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_unsafe"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "extern",
+              "content": {
+                "type": "SYMBOL",
+                "name": "extern_modifier"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             },
             {
@@ -2011,13 +2087,89 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "function_modifiers",
+              "name": "defaultness",
               "content": {
                 "type": "SYMBOL",
-                "name": "function_modifiers"
+                "name": "_kw_defaultness"
               },
               "annotations": {
-                "fieldSource": "enriched"
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "const",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_const"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "async",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_async"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "unsafe",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_kw_unsafe"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "extern",
+              "content": {
+                "type": "SYMBOL",
+                "name": "extern_modifier"
+              },
+              "annotations": {
+                "fieldSource": "override"
               }
             },
             {
@@ -2112,7 +2264,7 @@
     },
     "function_modifiers": {
       "type": "FIELD",
-      "name": "modifier",
+      "name": "elements",
       "content": {
         "type": "REPEAT1",
         "content": {
@@ -2142,7 +2294,7 @@
         }
       },
       "annotations": {
-        "fieldSource": "override"
+        "fieldSource": "enriched"
       }
     },
     "where_clause": {
@@ -10301,8 +10453,7 @@
       }
     },
     "_kw_default": {
-      "type": "STRING",
-      "value": "default"
+      "type": "BLANK"
     },
     "_kw_const": {
       "type": "STRING",
@@ -12876,14 +13027,45 @@
                   "type": "SEQ",
                   "members": [
                     {
-                      "type": "CHOICE",
+                      "type": "SEQ",
                       "members": [
                         {
-                          "type": "SYMBOL",
-                          "name": "function_modifiers"
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "FIELD",
+                              "name": "unsafe",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "_kw_unsafe"
+                              },
+                              "annotations": {
+                                "fieldSource": "override"
+                              }
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
                         },
                         {
-                          "type": "BLANK"
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "FIELD",
+                              "name": "extern",
+                              "content": {
+                                "type": "SYMBOL",
+                                "name": "extern_modifier"
+                              },
+                              "annotations": {
+                                "fieldSource": "override"
+                              }
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -15503,6 +15685,10 @@
       "type": "STRING",
       "value": "_"
     },
+    "_kw_defaultness": {
+      "type": "STRING",
+      "value": "default"
+    },
     "array_expression_semi": {
       "type": "SEQ",
       "members": [
@@ -16336,11 +16522,6 @@
       "_pattern_without_range"
     ],
     [
-      "function_modifiers",
-      "foreign_mod_item_semi",
-      "foreign_mod_item_body"
-    ],
-    [
       "parameters",
       "tuple_struct_pattern"
     ],
@@ -16466,8 +16647,8 @@
     "_kw_static",
     "_kw_async",
     "_kw_move",
-    "_kw_default",
     "_kw_const",
+    "_kw_defaultness",
     "_kw_trailing_comma",
     "_kw_in",
     "_kw_operator",
@@ -16491,11 +16672,11 @@
     "comment",
     "_statement",
     "_pattern_no_top_alt",
+    "function_type",
     "array_expression",
     "reference_expression",
     "impl_item",
     "closure_expression",
-    "function_type",
     "mod_item",
     "or_pattern",
     "pointer_type",

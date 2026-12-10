@@ -704,7 +704,6 @@ export interface Ir<Table extends AnyTable> {
 	readonly typeItem: Table['buildTypeItem'];
 	readonly functionItem: Table['buildFunctionItem'];
 	readonly functionSignatureItem: Table['buildFunctionSignatureItem'];
-	readonly functionModifiers: Table['buildFunctionModifiers'];
 	readonly whereClause: Table['buildWhereClause'];
 	readonly wherePredicate: Table['buildWherePredicate'];
 	readonly traitItem: Table['buildTraitItem'];
@@ -1697,7 +1696,6 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		typeItem: $at('buildTypeItem'),
 		functionItem: $at('buildFunctionItem'),
 		functionSignatureItem: $at('buildFunctionSignatureItem'),
-		functionModifiers: $at('buildFunctionModifiers'),
 		whereClause: $at('buildWhereClause'),
 		wherePredicate: $at('buildWherePredicate'),
 		traitItem: $at('buildTraitItem'),

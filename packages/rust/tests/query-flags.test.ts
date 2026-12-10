@@ -13,12 +13,10 @@ import rust from '../src/index.ts';
 const slotOf = (kind: number, accessor: string) => ({ slots: { [kind]: hooks.querySlots[kind]!.find(([name]) => name === accessor)![1] } });
 
 describe('the query flag table', () => {
-	it('steps into function_modifiers for a keyword flag spelled there', () => {
-		expect(queryFlags[TSKindId.FunctionItem]!['async']).toEqual({
-			op: 'child',
-			...slotOf(TSKindId.FunctionItem, 'functionModifiers'),
-			of: { op: 'eq', text: 'async', ...slotOf(TSKindId.FunctionModifiers, 'modifiers') }
-		});
+	it("tests a function's keyword flag by the presence of the function's own slot for it, default by the slot rustc names defaultness", () => {
+		for (const [flag, slot] of [['default', 'defaultness'], ['const', 'const'], ['async', 'async'], ['unsafe', 'unsafe']] as const)
+			expect(queryFlags[TSKindId.FunctionItem]![flag]).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionItem, slot) });
+		expect(queryFlags[TSKindId.FunctionTypeFnForm]!['unsafe']).toEqual({ op: 'present', ...slotOf(TSKindId.FunctionTypeFnForm, 'unsafe') });
 	});
 
 	it('lowers a method\'s static on the method itself, and a function declares none', () => {

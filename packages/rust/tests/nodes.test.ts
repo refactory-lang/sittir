@@ -649,20 +649,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('function_modifiers', () => {
-		it('factory produces correct type', () => {
-			const node = ir.functionModifiers(TSKindId.AsyncKeyword as never);
-			expect(node.$type).toBe(TSKindId.FunctionModifiers);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.functionModifiers(TSKindId.AsyncKeyword as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('async');
-		});
-	});
-
 	describe('where_clause', () => {
 		it('factory produces correct type', () => {
 			const node = ir.whereClause();

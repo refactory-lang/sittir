@@ -7002,16 +7002,6 @@ export const build: PortableBuildTable = {
 									],
 									kind: 120,
 									presence: true
-								},
-								{
-									steps: [
-										{
-											key: 'optional',
-											optional: true
-										}
-									],
-									kind: 120,
-									presence: true
 								}
 							]
 						},
@@ -7505,16 +7495,6 @@ export const build: PortableBuildTable = {
 						},
 						optional: {
 							presets: [
-								{
-									steps: [
-										{
-											key: 'optional',
-											optional: true
-										}
-									],
-									kind: 120,
-									presence: true
-								},
 								{
 									steps: [
 										{
@@ -8026,16 +8006,6 @@ export const build: PortableBuildTable = {
 									],
 									kind: 120,
 									presence: true
-								},
-								{
-									steps: [
-										{
-											key: 'optional',
-											optional: true
-										}
-									],
-									kind: 120,
-									presence: true
 								}
 							]
 						},
@@ -8529,16 +8499,6 @@ export const build: PortableBuildTable = {
 						},
 						optional: {
 							presets: [
-								{
-									steps: [
-										{
-											key: 'optional',
-											optional: true
-										}
-									],
-									kind: 120,
-									presence: true
-								},
 								{
 									steps: [
 										{
@@ -41269,16 +41229,6 @@ export const build: PortableBuildTable = {
 					flags: {
 						abstract: {
 							presets: [
-								{
-									steps: [
-										{
-											key: 'abstract',
-											optional: true
-										}
-									],
-									kind: 133,
-									presence: true
-								},
 								{
 									steps: [
 										{
