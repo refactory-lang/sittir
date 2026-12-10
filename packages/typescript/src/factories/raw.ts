@@ -158,8 +158,6 @@ export const buildIndexTypeQuery = dispatched(() => backend().buildIndexTypeQuer
 export const buildLookupType = dispatched(() => backend().buildLookupType);
 export const buildMappedTypeClause = dispatched(() => backend().buildMappedTypeClause);
 export const buildLiteralType = dispatched(() => backend().buildLiteralType);
-export const buildExistentialType = O.buildExistentialType;
-export const buildFlowMaybeType = dispatched(() => backend().buildFlowMaybeType);
 export const buildParenthesizedType = dispatched(() => backend().buildParenthesizedType);
 export const buildTypeArguments = dispatched(() => backend().buildTypeArguments);
 export const buildObjectType = dispatched(() => backend().buildObjectType);
@@ -449,8 +447,6 @@ export const _factoryMap = {
 	lookup_type: buildLookupType,
 	mapped_type_clause: buildMappedTypeClause,
 	literal_type: buildLiteralType,
-	existential_type: buildExistentialType,
-	flow_maybe_type: buildFlowMaybeType,
 	parenthesized_type: buildParenthesizedType,
 	type_arguments: buildTypeArguments,
 	object_type: buildObjectType,

@@ -154,7 +154,7 @@ export interface KindMembers {
 		| TSKindId.IntegerDecimalLong
 		| TSKindId.IntegerDecimalImaginary
 		| TSKindId.IntegerDecimalPlain;
-	[318]:
+	[320]:
 		| TSKindId.SimpleStatements
 		| TSKindId.MethodDeclaration
 		| TSKindId.IfStatement
@@ -792,6 +792,9 @@ export interface IsGuards {
 	yieldFromClause<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.YieldFromClause };
+	execStatementGroup<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ExecStatementGroup };
 	typeParamTypeVar<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.TypeParamTypeVar };
@@ -1331,8 +1334,8 @@ const _supertype_simpleStatement_ids = new Set<number>([
 	139, 136, 140, 144, 146, 147, 150, 151, 152, 153, 154, 155, 175, 176, 177, 178
 ]);
 const _supertype_compoundStatement_ids = new Set<number>([156, 162, 163, 164, 167, 170, 179, 183, 159]);
-const _supertype_withClause_ids = new Set<number>([307, 308]);
-const _supertype_suite_ids = new Set<number>([309, 310, 311]);
+const _supertype_withClause_ids = new Set<number>([308, 309]);
+const _supertype_suite_ids = new Set<number>([310, 311, 312]);
 const _supertype_splatPattern_ids = new Set<number>([206, 207]);
 const _supertype_parameter_ids = new Set<number>([206, 207, 1, 230, 204, 205, 202, 264, 263]);
 const _supertype_pattern_ids = new Set<number>([206, 1, 227, 226, 202, 203]);
@@ -1344,19 +1347,19 @@ const _supertype_primaryExpression_ids = new Set<number>([
 	206, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70, 215, 226, 227,
 	229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63
 ]);
-const _supertype_assignment_ids = new Set<number>([303, 304, 305]);
+const _supertype_assignment_ids = new Set<number>([304, 305, 306]);
 const _supertype_escapeSequence_ids = new Set<number>([104, 105, 106, 107, 108, 109, 110]);
 const _supertype_integer_ids = new Set<number>([90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100]);
 const _supertype_float_ids = new Set<number>([101, 102, 103]);
 const _supertype_lineContinuation_ids = new Set<number>([111, 112]);
-const _supertype_typeParam_ids = new Set<number>([314, 315, 316]);
+const _supertype_typeParam_ids = new Set<number>([316, 317, 318]);
 const _supertype_integerHex_ids = new Set<number>([90, 91]);
 const _supertype_integerOctal_ids = new Set<number>([92, 93]);
 const _supertype_integerBinary_ids = new Set<number>([94, 95]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
-const _supertype_318_ids = new Set<number>([135, 359, 156, 162, 163, 164, 167, 317, 179, 321, 159]);
+const _supertype_320_ids = new Set<number>([135, 360, 156, 162, 163, 164, 167, 319, 179, 323, 159]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
@@ -1376,7 +1379,7 @@ const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.IntegerBinary, _supertype_integerBinary_ids],
 	[TSKindId.IntegerLegacyOctal, _supertype_integerLegacyOctal_ids],
 	[TSKindId.IntegerDecimal, _supertype_integerDecimal_ids],
-	[318, _supertype_318_ids]
+	[320, _supertype_320_ids]
 ]);
 const _single = new Map<number, ReadonlySet<number>>();
 function _kinds(kind: number): ReadonlySet<number> {
@@ -1619,6 +1622,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_SplatPatternList_guard = _g(TSKindId.SplatPatternList);
 	const _kind_SplatPatternDictionary_guard = _g(TSKindId.SplatPatternDictionary);
 	const _kind_ComparisonOperatorComparator_guard = _g(TSKindId.ComparisonOperatorComparator);
+	const _kind_ExecStatementGroup_guard = _g(TSKindId.ExecStatementGroup);
 	const _kind_StringStart_guard = _g(TSKindId.StringStart);
 	const _kind_StringEnd_guard = _g(TSKindId.StringEnd);
 	const _kind_ConstructorDeclaration_guard = _g(TSKindId.ConstructorDeclaration);
@@ -1807,28 +1811,28 @@ export function guardsWith(test: KindTest): IsGuards {
 		newline: _kind_LineContinuationNewline_guard,
 		nul: _kind_LineContinuationNul_guard
 	});
-	const _supertype_typeParam_guard = _vg(_mg(276), {
+	const _supertype_typeParam_guard = _vg(_mg(277), {
 		typeVar: _kind_TypeParamTypeVar_guard,
 		typeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		paramSpec: _kind_TypeParamParamSpec_guard
 	});
-	const _supertype_integerHex_guard = _vg(_mg(292), {
+	const _supertype_integerHex_guard = _vg(_mg(293), {
 		long: _kind_IntegerHexLong_guard,
 		plain: _kind_IntegerHexPlain_guard
 	});
-	const _supertype_integerOctal_guard = _vg(_mg(293), {
+	const _supertype_integerOctal_guard = _vg(_mg(294), {
 		long: _kind_IntegerOctalLong_guard,
 		plain: _kind_IntegerOctalPlain_guard
 	});
-	const _supertype_integerBinary_guard = _vg(_mg(294), {
+	const _supertype_integerBinary_guard = _vg(_mg(295), {
 		long: _kind_IntegerBinaryLong_guard,
 		plain: _kind_IntegerBinaryPlain_guard
 	});
-	const _supertype_integerLegacyOctal_guard = _vg(_mg(295), {
+	const _supertype_integerLegacyOctal_guard = _vg(_mg(296), {
 		long: _kind_IntegerLegacyOctalLong_guard,
 		plain: _kind_IntegerLegacyOctalPlain_guard
 	});
-	const _supertype_integerDecimal_guard = _vg(_mg(296), {
+	const _supertype_integerDecimal_guard = _vg(_mg(297), {
 		long: _kind_IntegerDecimalLong_guard,
 		imaginary: _kind_IntegerDecimalImaginary_guard,
 		plain: _kind_IntegerDecimalPlain_guard
@@ -2043,6 +2047,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		suiteEmpty: _kind_SuiteEmpty_guard,
 		comparisonOperatorComparator: _kind_ComparisonOperatorComparator_guard,
 		yieldFromClause: _kind_YieldFromClause_guard,
+		execStatementGroup: _kind_ExecStatementGroup_guard,
 		typeParamTypeVar: _kind_TypeParamTypeVar_guard,
 		typeParamTypeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		typeParamParamSpec: _kind_TypeParamParamSpec_guard,

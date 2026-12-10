@@ -241,7 +241,6 @@ export const buildStructItemUnit = dispatched(() => backend().buildStructItemUni
 export const buildAttributedFieldDeclaration = dispatched(() => backend().buildAttributedFieldDeclaration);
 export const buildAttributedEnumVariant = dispatched(() => backend().buildAttributedEnumVariant);
 export const buildAttributedParameter = dispatched(() => backend().buildAttributedParameter);
-export const buildAttributedTypeParameter = dispatched(() => backend().buildAttributedTypeParameter);
 export const buildArgument = dispatched(() => backend().buildArgument);
 export const buildAttributedOrderedField = dispatched(() => backend().buildAttributedOrderedField);
 export const buildTypeArgument = dispatched(() => backend().buildTypeArgument);
@@ -249,6 +248,7 @@ export const buildMatchBlockArms = dispatched(() => backend().buildMatchBlockArm
 export const buildWildcardPattern = O.buildWildcardPattern;
 export const buildArrayExpressionSemi = dispatched(() => backend().buildArrayExpressionSemi);
 export const buildArrayExpressionList = dispatched(() => backend().buildArrayExpressionList);
+export const buildAttributedTypeParameter = dispatched(() => backend().buildAttributedTypeParameter);
 export const buildFloatLiteral = dispatched(() => backend().buildFloatLiteral);
 export const buildStringContent = dispatched(() => backend().buildStringContent);
 export const buildRawStringLiteralContent = dispatched(() => backend().buildRawStringLiteralContent);
@@ -276,7 +276,10 @@ export const buildErrorSentinel = dispatched(() => backend().buildErrorSentinel)
 export const buildSelfModule = O.buildSelfModule;
 export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
 export const buildCrateVisibilityModifier = O.buildCrateVisibilityModifier;
+export const buildMacroType = dispatched(() => backend().buildMacroType);
 export const buildClosureParameter = dispatched(() => backend().buildClosureParameter);
+export const buildConstPattern = dispatched(() => backend().buildConstPattern);
+export const buildMacroPattern = dispatched(() => backend().buildMacroPattern);
 export const buildMethodDeclaration = dispatched(() => backend().buildMethodDeclaration);
 export const buildSignatureMethodDeclaration = dispatched(() => backend().buildSignatureMethodDeclaration);
 
@@ -513,7 +516,6 @@ export const _factoryMap = {
 	attributed_field_declaration: buildAttributedFieldDeclaration,
 	attributed_enum_variant: buildAttributedEnumVariant,
 	attributed_parameter: buildAttributedParameter,
-	attributed_type_parameter: buildAttributedTypeParameter,
 	argument: buildArgument,
 	attributed_ordered_field: buildAttributedOrderedField,
 	type_argument: buildTypeArgument,
@@ -521,6 +523,7 @@ export const _factoryMap = {
 	wildcard_pattern: buildWildcardPattern,
 	array_expression_semi: buildArrayExpressionSemi,
 	array_expression_list: buildArrayExpressionList,
+	attributed_type_parameter: buildAttributedTypeParameter,
 	float_literal: buildFloatLiteral,
 	string_content: buildStringContent,
 	raw_string_literal_content: buildRawStringLiteralContent,
@@ -548,7 +551,10 @@ export const _factoryMap = {
 	self_module: buildSelfModule,
 	qualified_identifier: buildQualifiedIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
+	macro_type: buildMacroType,
 	closure_parameter: buildClosureParameter,
+	const_pattern: buildConstPattern,
+	macro_pattern: buildMacroPattern,
 	method_declaration: buildMethodDeclaration,
 	signature_method_declaration: buildSignatureMethodDeclaration
 } as const;

@@ -468,7 +468,7 @@ export function buildExportSpecifier<
 >(config: RefusingConfig<T.ExportSpecifier.Config, { name: NameSlot; alias: AliasSlot }>): T.ExportSpecifier.Bound;
 export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.ExportSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifier, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ExportSpecifier['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		rejectKeywordText(
 			kindIdStorage<NonNullable<T.ExportSpecifier['_name']>>(config.name),
@@ -493,12 +493,12 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_specifier', { typeKeyword: _type_keyword, name: _name, alias: _alias });
+		admitChildren(handle, 'export_specifier', { typeOnly: _type_only, name: _name, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportSpecifier as const, { _type_keyword, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ExportSpecifier as const, { _type_only, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExportSpecifier as const);
-		storeCell(arena, record, 2, _type_keyword);
+		if (_type_only) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _name);
 		storeCell(arena, record, 4, _alias);
 		const node = arena.view(record);
@@ -508,7 +508,7 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 
 function buildExportSpecifier$patch(source: object, config: T.ExportSpecifier.Config): T.ExportSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifier, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ExportSpecifier['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		rejectKeywordText(
 			kindIdStorage<NonNullable<T.ExportSpecifier['_name']>>(config.name),
@@ -533,12 +533,12 @@ function buildExportSpecifier$patch(source: object, config: T.ExportSpecifier.Co
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_specifier', { typeKeyword: _type_keyword, name: _name, alias: _alias });
+		admitChildren(handle, 'export_specifier', { typeOnly: _type_only, name: _name, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportSpecifier as const, { _type_keyword, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ExportSpecifier as const, { _type_only, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportSpecifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
+		patchFlag(record, 2, 1, _type_only);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
@@ -548,30 +548,30 @@ function buildExportSpecifier$patch(source: object, config: T.ExportSpecifier.Co
 function buildExportSpecifier$set(
 	source: object,
 	...[slot, input]:
-		| ['typeKeyword', Partial<T.ExportSpecifier.Config>]
+		| ['typeOnly', Partial<T.ExportSpecifier.Config>]
 		| ['name', Partial<T.ExportSpecifier.Config>]
 		| ['alias', Partial<T.ExportSpecifier.Config>]
 ): T.ExportSpecifier.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'typeKeyword':
+			case 'typeOnly':
 			case 'name':
 			case 'alias':
 				return buildExportSpecifier$patch(source, { ...(inputs.config as T.ExportSpecifier.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'typeKeyword': {
+		case 'typeOnly': {
 			const config = input;
-			const _type_keyword = kindIdStorage<NonNullable<T.ExportSpecifier['_type_keyword']>>(config.typeKeyword);
+			const _type_only = strictBooleanStorage(config.typeOnly);
 			return setSlot(
 				source,
 				TSKindId.ExportSpecifier as const,
 				'export_specifier',
 				0,
-				'typeKeyword',
-				_type_keyword
+				'typeOnly',
+				_type_only
 			) as unknown as T.ExportSpecifier.Bound;
 		}
 		case 'name': {
@@ -623,9 +623,9 @@ function buildExportSpecifier$set(
 function withExportSpecifier(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExportSpecifier.Config>['typeKeyword']>) =>
-				rebuilt(node, handle, () => buildExportSpecifier$set(node, 'typeKeyword', { typeKeyword: value }))
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExportSpecifier.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildExportSpecifier$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<NonNullable<T.ExportSpecifier.Config>['name']>) =>
@@ -642,12 +642,12 @@ function withExportSpecifier(node: object, setter: string, args: readonly unknow
 export const buildImport: TSKindId.Import = TSKindId.Import;
 
 export function buildImportStatement<
-	FromClauseSlot extends T.ImportStatement.Config['fromClause'],
+	ModuleSpecifierSlot extends T.ImportStatement.Config['moduleSpecifier'],
 	ImportAttributeSlot extends T.ImportStatement.Config['importAttribute']
 >(
 	config: RefusingConfig<
 		T.ImportStatement.Config,
-		{ fromClause: FromClauseSlot; importAttribute: ImportAttributeSlot }
+		{ moduleSpecifier: ModuleSpecifierSlot; importAttribute: ImportAttributeSlot }
 	>,
 	options?: T.ImportStatement.Options
 ): T.ImportStatement.Bound;
@@ -656,8 +656,8 @@ export function buildImportStatement(
 	options?: T.ImportStatement.Options
 ): T.ImportStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportStatement['_type_keyword']>>(config.typeKeyword);
-	const _from_clause = config.fromClause;
+	const _type_keyword = strictBooleanStorage(config.typeKeyword);
+	const _module_specifier = config.moduleSpecifier;
 	const _import_attribute = config.importAttribute;
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
@@ -667,21 +667,21 @@ export function buildImportStatement(
 	if (handle !== undefined)
 		admitChildren(handle, 'import_statement', {
 			typeKeyword: _type_keyword,
-			fromClause: _from_clause,
+			moduleSpecifier: _module_specifier,
 			importAttribute: _import_attribute,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ImportStatement as const, {
 		_type_keyword,
-		_from_clause,
+		_module_specifier,
 		_import_attribute,
 		_terminator
 	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportStatement as const);
-		storeCell(arena, record, 2, _type_keyword);
-		storeCell(arena, record, 3, _from_clause);
+		if (_type_keyword) storeFlag(record.data, record.base + 2, 1);
+		storeCell(arena, record, 3, _module_specifier);
 		storeCell(arena, record, 4, _import_attribute);
 		storeCell(arena, record, 5, _terminator);
 		const node = arena.view(record);
@@ -695,8 +695,8 @@ function buildImportStatement$patch(
 	options?: T.ImportStatement.Options
 ): T.ImportStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportStatement['_type_keyword']>>(config.typeKeyword);
-	const _from_clause = config.fromClause;
+	const _type_keyword = strictBooleanStorage(config.typeKeyword);
+	const _module_specifier = config.moduleSpecifier;
 	const _import_attribute = config.importAttribute;
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
@@ -706,21 +706,21 @@ function buildImportStatement$patch(
 	if (handle !== undefined)
 		admitChildren(handle, 'import_statement', {
 			typeKeyword: _type_keyword,
-			fromClause: _from_clause,
+			moduleSpecifier: _module_specifier,
 			importAttribute: _import_attribute,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
 	handle?.verifyStored?.(TSKindId.ImportStatement as const, {
 		_type_keyword,
-		_from_clause,
+		_module_specifier,
 		_import_attribute,
 		_terminator
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'fromClause', _from_clause));
+		patchFlag(record, 2, 1, _type_keyword);
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'moduleSpecifier', _module_specifier));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'importAttribute', _import_attribute));
 		patchCell(arena, record, 5, 5, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
@@ -731,7 +731,7 @@ function buildImportStatement$set(
 	source: object,
 	...[slot, input]:
 		| ['typeKeyword', Partial<T.ImportStatement.Config>]
-		| ['fromClause', Partial<T.ImportStatement.Config>]
+		| ['moduleSpecifier', Partial<T.ImportStatement.Config>]
 		| ['importAttribute', Partial<T.ImportStatement.Config>]
 		| ['terminator', T.ImportStatement.Options]
 ): T.ImportStatement.Bound {
@@ -739,7 +739,7 @@ function buildImportStatement$set(
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'typeKeyword':
-			case 'fromClause':
+			case 'moduleSpecifier':
 			case 'importAttribute':
 				return buildImportStatement$patch(
 					source,
@@ -756,7 +756,7 @@ function buildImportStatement$set(
 	switch (slot) {
 		case 'typeKeyword': {
 			const config = input;
-			const _type_keyword = kindIdStorage<NonNullable<T.ImportStatement['_type_keyword']>>(config.typeKeyword);
+			const _type_keyword = strictBooleanStorage(config.typeKeyword);
 			return setSlot(
 				source,
 				TSKindId.ImportStatement as const,
@@ -766,16 +766,16 @@ function buildImportStatement$set(
 				_type_keyword
 			) as unknown as T.ImportStatement.Bound;
 		}
-		case 'fromClause': {
+		case 'moduleSpecifier': {
 			const config = input;
-			const _from_clause = config.fromClause;
+			const _module_specifier = config.moduleSpecifier;
 			return setSlot(
 				source,
 				TSKindId.ImportStatement as const,
 				'import_statement',
 				1,
-				'fromClause',
-				_from_clause
+				'moduleSpecifier',
+				_module_specifier
 			) as unknown as T.ImportStatement.Bound;
 		}
 		case 'importAttribute': {
@@ -814,9 +814,9 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 			return applySetter(args, (value?: Admit<NonNullable<T.ImportStatement.Config>['typeKeyword']>) =>
 				rebuilt(node, handle, () => buildImportStatement$set(node, 'typeKeyword', { typeKeyword: value }))
 			);
-		case 'fromClause':
+		case 'moduleSpecifier':
 			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>) =>
-				rebuilt(node, handle, () => buildImportStatement$set(node, 'fromClause', { fromClause: value }))
+				rebuilt(node, handle, () => buildImportStatement$set(node, 'moduleSpecifier', { moduleSpecifier: value }))
 			);
 		case 'importAttribute':
 			return applySetter(args, (value?: Admit<T.ImportAttribute>) =>
@@ -1026,7 +1026,7 @@ export function buildImportAttribute<ObjectSlot extends T.ImportAttribute.Config
 ): T.ImportAttribute.Bound;
 export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttribute, [config]);
-	const _attribute_kind = kindIdStorage<NonNullable<T.ImportAttribute['_attribute_kind']>>(config.attributeKind);
+	const _operator = kindIdStorage<NonNullable<T.ImportAttribute['_operator']>>(config.operator);
 	const _object = orDefault(
 		wrapHoisted(
 			config.object,
@@ -1037,13 +1037,12 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 		() => buildObject()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_attribute', { attributeKind: _attribute_kind, object: _object });
+	if (handle !== undefined) admitChildren(handle, 'import_attribute', { operator: _operator, object: _object });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportAttribute as const, { _attribute_kind, _object });
+	handle?.verifyStored?.(TSKindId.ImportAttribute as const, { _operator, _object });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportAttribute as const);
-		storeCell(arena, record, 2, _attribute_kind);
+		storeCell(arena, record, 2, _operator);
 		storeCell(arena, record, 3, _object);
 		const node = arena.view(record);
 		return node as unknown as T.ImportAttribute.Bound;
@@ -1052,7 +1051,7 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 
 function buildImportAttribute$patch(source: object, config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttribute, [config]);
-	const _attribute_kind = kindIdStorage<NonNullable<T.ImportAttribute['_attribute_kind']>>(config.attributeKind);
+	const _operator = kindIdStorage<NonNullable<T.ImportAttribute['_operator']>>(config.operator);
 	const _object = orDefault(
 		wrapHoisted(
 			config.object,
@@ -1063,13 +1062,12 @@ function buildImportAttribute$patch(source: object, config: T.ImportAttribute.Co
 		() => buildObject()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_attribute', { attributeKind: _attribute_kind, object: _object });
+	if (handle !== undefined) admitChildren(handle, 'import_attribute', { operator: _operator, object: _object });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportAttribute as const, { _attribute_kind, _object });
+	handle?.verifyStored?.(TSKindId.ImportAttribute as const, { _operator, _object });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportAttribute as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'attributeKind', _attribute_kind));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'object', _object));
 		const node = arena.view(record);
 		return node as unknown as T.ImportAttribute.Bound;
@@ -1077,27 +1075,27 @@ function buildImportAttribute$patch(source: object, config: T.ImportAttribute.Co
 }
 function buildImportAttribute$set(
 	source: object,
-	...[slot, input]: ['attributeKind', Partial<T.ImportAttribute.Config>] | ['object', Partial<T.ImportAttribute.Config>]
+	...[slot, input]: ['operator', Partial<T.ImportAttribute.Config>] | ['object', Partial<T.ImportAttribute.Config>]
 ): T.ImportAttribute.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'attributeKind':
+			case 'operator':
 			case 'object':
 				return buildImportAttribute$patch(source, { ...(inputs.config as T.ImportAttribute.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'attributeKind': {
+		case 'operator': {
 			const config = input;
-			const _attribute_kind = kindIdStorage<NonNullable<T.ImportAttribute['_attribute_kind']>>(config.attributeKind);
+			const _operator = kindIdStorage<NonNullable<T.ImportAttribute['_operator']>>(config.operator);
 			return setSlot(
 				source,
 				TSKindId.ImportAttribute as const,
 				'import_attribute',
 				0,
-				'attributeKind',
-				_attribute_kind
+				'operator',
+				_operator
 			) as unknown as T.ImportAttribute.Bound;
 		}
 		case 'object': {
@@ -1127,9 +1125,9 @@ function buildImportAttribute$set(
 function withImportAttribute(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'attributeKind':
-			return applySetter(args, (value: Admit<NonNullable<T.ImportAttribute.Config>['attributeKind']>) =>
-				rebuilt(node, handle, () => buildImportAttribute$set(node, 'attributeKind', { attributeKind: value }))
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportAttribute.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildImportAttribute$set(node, 'operator', { operator: value }))
 			);
 		case 'object':
 			return hoistedWith(
@@ -14328,21 +14326,24 @@ export function buildAsserts<V extends Admit<T.TypePredicate | T.Identifier | TS
 	value: V & RefuseUndeclared<V>
 ): T.Asserts.Bound;
 export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKindId.This>): T.Asserts.Bound {
-	const _value = rejectReservedText(
-		rejectKeywordText(kindIdStorage<NonNullable<T.Asserts['_value']>>(value), 'Asserts.value', TSKindId.Identifier, [
-			'this'
-		]),
-		'Asserts.value',
+	const _content = rejectReservedText(
+		rejectKeywordText(
+			kindIdStorage<NonNullable<T.Asserts['_content']>>(value),
+			'Asserts.content',
+			TSKindId.Identifier,
+			['this']
+		),
+		'Asserts.content',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'asserts', { value: _value });
+	if (handle !== undefined) admitChildren(handle, 'asserts', { content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Asserts as const, { _value });
+	handle?.verifyStored?.(TSKindId.Asserts as const, { _content });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Asserts as const);
-		storeCell(arena, record, 2, _value);
+		storeCell(arena, record, 2, _content);
 		const node = arena.view(record);
 		return node as unknown as T.Asserts.Bound;
 	});
@@ -14352,21 +14353,24 @@ function buildAsserts$patch(
 	source: object,
 	value: Admit<T.TypePredicate | T.Identifier | TSKindId.This>
 ): T.Asserts.Bound {
-	const _value = rejectReservedText(
-		rejectKeywordText(kindIdStorage<NonNullable<T.Asserts['_value']>>(value), 'Asserts.value', TSKindId.Identifier, [
-			'this'
-		]),
-		'Asserts.value',
+	const _content = rejectReservedText(
+		rejectKeywordText(
+			kindIdStorage<NonNullable<T.Asserts['_content']>>(value),
+			'Asserts.content',
+			TSKindId.Identifier,
+			['this']
+		),
+		'Asserts.content',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'asserts', { value: _value });
+	if (handle !== undefined) admitChildren(handle, 'asserts', { content: _content });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Asserts as const, { _value });
+	handle?.verifyStored?.(TSKindId.Asserts as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Asserts as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.Asserts.Bound;
 	});
@@ -14374,7 +14378,7 @@ function buildAsserts$patch(
 function withAsserts(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'value':
+		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate | T.Identifier | TSKindId.This>>) =>
 				rebuilt(node, handle, () => buildAsserts$patch(node, value))
 			);
@@ -14449,7 +14453,7 @@ function withAssertsAnnotation(node: object, setter: string, args: readonly unkn
 				node,
 				'asserts',
 				'_asserts',
-				'value',
+				'content',
 				false,
 				undefined,
 				handle,
@@ -16627,14 +16631,16 @@ function withIndexTypeQuery(node: object, setter: string, args: readonly unknown
 }
 
 export function buildLookupType<
-	TypeSlot extends T.LookupType.Config['type'],
+	ObjectTypeSlot extends T.LookupType.Config['objectType'],
 	IndexTypeSlot extends T.LookupType.Config['indexType']
->(config: RefusingConfig<T.LookupType.Config, { type: TypeSlot; indexType: IndexTypeSlot }>): T.LookupType.Bound;
+>(
+	config: RefusingConfig<T.LookupType.Config, { objectType: ObjectTypeSlot; indexType: IndexTypeSlot }>
+): T.LookupType.Bound;
 export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound {
 	currentHandle()?.admit?.(TSKindId.LookupType, [config]);
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.LookupType['_type']>>(config.type),
-		'LookupType.type',
+	const _object_type = rejectReservedText(
+		kindIdStorage<NonNullable<T.LookupType['_object_type']>>(config.objectType),
+		'LookupType.objectType',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -16645,12 +16651,12 @@ export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'lookup_type', { type: _type, indexType: _index_type });
+	if (handle !== undefined) admitChildren(handle, 'lookup_type', { objectType: _object_type, indexType: _index_type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.LookupType as const, { _type, _index_type });
+	handle?.verifyStored?.(TSKindId.LookupType as const, { _object_type, _index_type });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.LookupType as const);
-		storeCell(arena, record, 2, _type);
+		storeCell(arena, record, 2, _object_type);
 		storeCell(arena, record, 3, _index_type);
 		const node = arena.view(record);
 		return node as unknown as T.LookupType.Bound;
@@ -16659,9 +16665,9 @@ export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound
 
 function buildLookupType$patch(source: object, config: T.LookupType.Config): T.LookupType.Bound {
 	currentHandle()?.admit?.(TSKindId.LookupType, [config]);
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.LookupType['_type']>>(config.type),
-		'LookupType.type',
+	const _object_type = rejectReservedText(
+		kindIdStorage<NonNullable<T.LookupType['_object_type']>>(config.objectType),
+		'LookupType.objectType',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -16672,12 +16678,12 @@ function buildLookupType$patch(source: object, config: T.LookupType.Config): T.L
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'lookup_type', { type: _type, indexType: _index_type });
+	if (handle !== undefined) admitChildren(handle, 'lookup_type', { objectType: _object_type, indexType: _index_type });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.LookupType as const, { _type, _index_type });
+	handle?.verifyStored?.(TSKindId.LookupType as const, { _object_type, _index_type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookupType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'objectType', _object_type));
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'indexType', _index_type));
 		const node = arena.view(record);
 		return node as unknown as T.LookupType.Bound;
@@ -16685,22 +16691,22 @@ function buildLookupType$patch(source: object, config: T.LookupType.Config): T.L
 }
 function buildLookupType$set(
 	source: object,
-	...[slot, input]: ['type', Partial<T.LookupType.Config>] | ['indexType', Partial<T.LookupType.Config>]
+	...[slot, input]: ['objectType', Partial<T.LookupType.Config>] | ['indexType', Partial<T.LookupType.Config>]
 ): T.LookupType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'type':
+			case 'objectType':
 			case 'indexType':
 				return buildLookupType$patch(source, { ...(inputs.config as T.LookupType.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'type': {
+		case 'objectType': {
 			const config = input;
-			const _type = rejectReservedText(
-				kindIdStorage<NonNullable<T.LookupType['_type']>>(config.type),
-				'LookupType.type',
+			const _object_type = rejectReservedText(
+				kindIdStorage<NonNullable<T.LookupType['_object_type']>>(config.objectType),
+				'LookupType.objectType',
 				TSKindId.Identifier,
 				_reservedWordset_global
 			);
@@ -16709,8 +16715,8 @@ function buildLookupType$set(
 				TSKindId.LookupType as const,
 				'lookup_type',
 				0,
-				'type',
-				_type
+				'objectType',
+				_object_type
 			) as unknown as T.LookupType.Bound;
 		}
 		case 'indexType': {
@@ -16735,9 +16741,9 @@ function buildLookupType$set(
 function withLookupType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.LookupType.Config>['type']>) =>
-				rebuilt(node, handle, () => buildLookupType$set(node, 'type', { type: value }))
+		case 'objectType':
+			return applySetter(args, (value: Admit<NonNullable<T.LookupType.Config>['objectType']>) =>
+				rebuilt(node, handle, () => buildLookupType$set(node, 'objectType', { objectType: value }))
 			);
 		case 'indexType':
 			return applySetter(args, (value: Admit<NonNullable<T.LookupType.Config>['indexType']>) =>
@@ -16981,59 +16987,6 @@ function withLiteralType(node: object, setter: string, args: readonly unknown[])
 			);
 	}
 	throw new Error(`literal_type has no $with.${setter}`);
-}
-
-export const buildExistentialType: TSKindId.ExistentialType = TSKindId.ExistentialType;
-
-export function buildFlowMaybeType<V extends Admit<T.PrimaryType>>(
-	value: V & RefuseUndeclared<V>
-): T.FlowMaybeType.Bound;
-export function buildFlowMaybeType(value: Admit<T.PrimaryType>): T.FlowMaybeType.Bound {
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.FlowMaybeType['_type']>>(value),
-		'FlowMaybeType.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'flow_maybe_type', { type: _type });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FlowMaybeType as const, { _type });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.FlowMaybeType as const);
-		storeCell(arena, record, 2, _type);
-		const node = arena.view(record);
-		return node as unknown as T.FlowMaybeType.Bound;
-	});
-}
-
-function buildFlowMaybeType$patch(source: object, value: Admit<T.PrimaryType>): T.FlowMaybeType.Bound {
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.FlowMaybeType['_type']>>(value),
-		'FlowMaybeType.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'flow_maybe_type', { type: _type });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FlowMaybeType as const, { _type });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.FlowMaybeType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		const node = arena.view(record);
-		return node as unknown as T.FlowMaybeType.Bound;
-	});
-}
-function withFlowMaybeType(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType>>) =>
-				rebuilt(node, handle, () => buildFlowMaybeType$patch(node, value))
-			);
-	}
-	throw new Error(`flow_maybe_type has no $with.${setter}`);
 }
 
 export function buildParenthesizedType<V extends Admit<T.Type>>(
@@ -24047,7 +24000,7 @@ export function buildImportSpecifierName<NameSlot extends T.ImportSpecifierName.
 ): T.ImportSpecifierName.Bound;
 export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): T.ImportSpecifierName.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierName, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierName['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		config.name,
 		'ImportSpecifierName.name',
@@ -24055,12 +24008,12 @@ export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): 
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_specifier_name', { typeKeyword: _type_keyword, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'import_specifier_name', { typeOnly: _type_only, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierName as const, { _type_keyword, _name });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierName as const, { _type_only, _name });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportSpecifierName as const);
-		storeCell(arena, record, 2, _type_keyword);
+		if (_type_only) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _name);
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpecifierName.Bound;
@@ -24072,7 +24025,7 @@ function buildImportSpecifierName$patch(
 	config: T.ImportSpecifierName.Config
 ): T.ImportSpecifierName.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierName, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierName['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		config.name,
 		'ImportSpecifierName.name',
@@ -24080,12 +24033,12 @@ function buildImportSpecifierName$patch(
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_specifier_name', { typeKeyword: _type_keyword, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'import_specifier_name', { typeOnly: _type_only, name: _name });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierName as const, { _type_keyword, _name });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierName as const, { _type_only, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportSpecifierName as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
+		patchFlag(record, 2, 1, _type_only);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpecifierName.Bound;
@@ -24094,28 +24047,28 @@ function buildImportSpecifierName$patch(
 function buildImportSpecifierName$set(
 	source: object,
 	...[slot, input]:
-		| ['typeKeyword', Partial<T.ImportSpecifierName.Config>]
+		| ['typeOnly', Partial<T.ImportSpecifierName.Config>]
 		| ['name', Partial<T.ImportSpecifierName.Config>]
 ): T.ImportSpecifierName.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'typeKeyword':
+			case 'typeOnly':
 			case 'name':
 				return buildImportSpecifierName$patch(source, { ...(inputs.config as T.ImportSpecifierName.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'typeKeyword': {
+		case 'typeOnly': {
 			const config = input;
-			const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierName['_type_keyword']>>(config.typeKeyword);
+			const _type_only = strictBooleanStorage(config.typeOnly);
 			return setSlot(
 				source,
 				TSKindId.ImportSpecifierName as const,
 				'import_specifier_name',
 				0,
-				'typeKeyword',
-				_type_keyword
+				'typeOnly',
+				_type_only
 			) as unknown as T.ImportSpecifierName.Bound;
 		}
 		case 'name': {
@@ -24140,9 +24093,9 @@ function buildImportSpecifierName$set(
 function withImportSpecifierName(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierName.Config>['typeKeyword']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierName$set(node, 'typeKeyword', { typeKeyword: value }))
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierName.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierName$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -24158,7 +24111,7 @@ export function buildImportSpecifierAs<
 >(config: RefusingConfig<T.ImportSpecifierAs.Config, { name: NameSlot; alias: AliasSlot }>): T.ImportSpecifierAs.Bound;
 export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierAs['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		rejectKeywordText(
 			kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name),
@@ -24178,12 +24131,12 @@ export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.Im
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeKeyword: _type_keyword, name: _name, alias: _alias });
+		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, name: _name, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_keyword, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportSpecifierAs as const);
-		storeCell(arena, record, 2, _type_keyword);
+		if (_type_only) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _name);
 		storeCell(arena, record, 4, _alias);
 		const node = arena.view(record);
@@ -24193,7 +24146,7 @@ export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.Im
 
 function buildImportSpecifierAs$patch(source: object, config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierAs['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		rejectKeywordText(
 			kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name),
@@ -24213,12 +24166,12 @@ function buildImportSpecifierAs$patch(source: object, config: T.ImportSpecifierA
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeKeyword: _type_keyword, name: _name, alias: _alias });
+		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, name: _name, alias: _alias });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_keyword, _name, _alias });
+	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_only, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportSpecifierAs as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
+		patchFlag(record, 2, 1, _type_only);
 		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
 		patchCell(arena, record, 4, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
@@ -24228,30 +24181,30 @@ function buildImportSpecifierAs$patch(source: object, config: T.ImportSpecifierA
 function buildImportSpecifierAs$set(
 	source: object,
 	...[slot, input]:
-		| ['typeKeyword', Partial<T.ImportSpecifierAs.Config>]
+		| ['typeOnly', Partial<T.ImportSpecifierAs.Config>]
 		| ['name', Partial<T.ImportSpecifierAs.Config>]
 		| ['alias', Partial<T.ImportSpecifierAs.Config>]
 ): T.ImportSpecifierAs.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'typeKeyword':
+			case 'typeOnly':
 			case 'name':
 			case 'alias':
 				return buildImportSpecifierAs$patch(source, { ...(inputs.config as T.ImportSpecifierAs.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'typeKeyword': {
+		case 'typeOnly': {
 			const config = input;
-			const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierAs['_type_keyword']>>(config.typeKeyword);
+			const _type_only = strictBooleanStorage(config.typeOnly);
 			return setSlot(
 				source,
 				TSKindId.ImportSpecifierAs as const,
 				'import_specifier_as',
 				0,
-				'typeKeyword',
-				_type_keyword
+				'typeOnly',
+				_type_only
 			) as unknown as T.ImportSpecifierAs.Bound;
 		}
 		case 'name': {
@@ -24298,9 +24251,9 @@ function buildImportSpecifierAs$set(
 function withImportSpecifierAs(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierAs.Config>['typeKeyword']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'typeKeyword', { typeKeyword: value }))
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierAs.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierAs$set(node, 'typeOnly', { typeOnly: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['name']>) =>
@@ -33357,8 +33310,6 @@ export type FluentKindMap = {
 	lookup_type: T.LookupType.Bound;
 	mapped_type_clause: T.MappedTypeClause.Bound;
 	literal_type: T.LiteralType.Bound;
-	existential_type: T.ExistentialType;
-	flow_maybe_type: T.FlowMaybeType.Bound;
 	parenthesized_type: T.ParenthesizedType.Bound;
 	type_arguments: T.TypeArguments.Bound;
 	object_type: T.ObjectType.Bound;
@@ -33633,8 +33584,6 @@ export const _factoryMap = {
 	lookup_type: buildLookupType,
 	mapped_type_clause: buildMappedTypeClause,
 	literal_type: buildLiteralType,
-	existential_type: buildExistentialType,
-	flow_maybe_type: buildFlowMaybeType,
 	parenthesized_type: buildParenthesizedType,
 	type_arguments: buildTypeArguments,
 	object_type: buildObjectType,
@@ -33769,19 +33718,19 @@ export const builtViews: BuiltViews = Object.freeze({
 		2: withHashBangLine,
 		101: withEscapeSequence,
 		108: withPrivatePropertyIdentifier,
-		137: withCommentLine,
-		138: withCommentBlock,
-		139: withNumberHex,
-		140: withNumberFloatPoint,
-		141: withNumberFloatLeadingPoint,
-		142: withNumberFloatScientific,
-		143: withNumberLegacyOctal,
-		145: withNumberBinary,
-		146: withNumberOctal,
-		147: withNumberBigintHex,
-		148: withNumberBigintBinary,
-		149: withNumberBigintOctal,
-		150: withNumberBigintDecimal,
+		136: withCommentLine,
+		137: withCommentBlock,
+		138: withNumberHex,
+		139: withNumberFloatPoint,
+		140: withNumberFloatLeadingPoint,
+		141: withNumberFloatScientific,
+		142: withNumberLegacyOctal,
+		144: withNumberBinary,
+		145: withNumberOctal,
+		146: withNumberBigintHex,
+		147: withNumberBigintBinary,
+		148: withNumberBigintOctal,
+		149: withNumberBigintDecimal,
 		189: withProgram,
 		191: withNamespaceExport,
 		192: withExportClause,
@@ -33910,115 +33859,114 @@ export const builtViews: BuiltViews = Object.freeze({
 		359: withLookupType,
 		360: withMappedTypeClause,
 		361: withLiteralType,
-		364: withFlowMaybeType,
-		365: withParenthesizedType,
-		367: withTypeArguments,
-		368: withObjectType,
-		369: withCallSignature,
-		370: withPropertySignature,
-		371: withTypeParameters,
-		372: withTypeParameter,
-		373: withDefaultType,
-		374: withConstraint,
-		375: withConstructSignature,
-		377: withArrayType,
-		378: withTupleType,
-		379: withReadonlyType,
-		380: withUnionType,
-		381: withIntersectionType,
-		382: withFunctionType,
-		383: withExportSpecifiers,
-		384: withImportSpecifiers,
-		386: withFormalParametersElements,
-		387: withEnumBodyElementName,
-		389: withEnumBodyElements,
-		390: withTypes,
-		391: withTypeParametersElements,
-		392: withTupleTypeMembers,
-		393: withImportClauseGroup,
-		394: withCatchClauseGroup,
-		395: withGetAccessorSignature,
-		398: withAmbientDeclarationGlobal,
-		399: withAmbientDeclarationModule,
-		401: withForBinding,
-		402: withObjectTypeContent,
-		403: withLiteralTypeNegativeNumber,
-		405: withBinaryExpressionIn,
-		406: withBinaryExpressionDefault,
-		409: withClassBodyMemberMethod,
-		410: withClassBodyMemberMethodSig,
-		411: withClassBodyMemberDeclaration,
-		412: withIndexSignatureColon,
-		413: withIndexSignatureMappedTypeClause,
-		414: withImportStatementClauseFrom,
-		415: withYieldExpressionDelegate,
-		417: withImportSpecifierName,
-		418: withImportSpecifierAs,
-		419: withParenthesizedExpressionTyped,
-		420: withParenthesizedExpressionSequence,
-		422: withExportStatementEqualsExport,
-		423: withExportStatementNamespaceExport,
-		424: withCallExpressionCall,
-		425: withCallExpressionTemplateCall,
-		426: withCallExpressionMember,
-		427: withStringDouble,
-		428: withStringSingle,
-		429: withUpdateExpressionPostfix,
-		430: withUpdateExpressionPrefix,
-		431: withArrowFunctionParameter,
-		432: withClassHeritageExtendsClause,
-		433: withImportClauseDefaultImport,
-		434: withExportStatementDefaultFrom,
-		435: withExportStatementDefaultDeclaration,
-		436: withExportStatementDefaultFromStarFrom,
-		437: withExportStatementDefaultFromNsFrom,
-		438: withExportStatementDefaultFromClauseFrom,
-		439: withExportStatementDefaultDeclarationDefaultKw,
-		440: withExportStatementDefaultDeclarationDefaultKwValue,
-		441: withVariableDeclaratorPlain,
-		442: withVariableDeclaratorDefinite,
-		445: withForDeclarationVarKind,
-		446: withForDeclarationLetConstKind,
-		447: withForDeclarationUsingKind,
-		448: withForInitializerLetConstKind,
-		449: withForInitializerVarKind,
-		450: withForInitializerUsingKind,
-		453: withSetterParameters,
-		454: withSetterParameter,
-		464: withMethodDefinitionPlain,
-		465: withMethodDefinitionGetter,
-		466: withMethodDefinitionSetter,
-		467: withMethodSignaturePlain,
-		468: withMethodSignatureGetter,
-		469: withMethodSignatureSetter,
-		470: withAbstractMethodSignaturePlain,
-		471: withAbstractMethodSignatureGetter,
-		472: withAbstractMethodSignatureSetter,
-		473: withPublicFieldDefinitionPlain,
-		474: withPublicFieldDefinitionAccessor,
-		479: withConstructorDeclaration,
-		483: withReceiverParameterDeclaration,
-		485: withFormalParametersElementsReceiver,
-		486: withFormalParametersElementsReceiverGroup,
-		513: withInterfaceBody
+		363: withParenthesizedType,
+		365: withTypeArguments,
+		366: withObjectType,
+		367: withCallSignature,
+		368: withPropertySignature,
+		369: withTypeParameters,
+		370: withTypeParameter,
+		371: withDefaultType,
+		372: withConstraint,
+		373: withConstructSignature,
+		375: withArrayType,
+		376: withTupleType,
+		377: withReadonlyType,
+		378: withUnionType,
+		379: withIntersectionType,
+		380: withFunctionType,
+		381: withExportSpecifiers,
+		382: withImportSpecifiers,
+		384: withFormalParametersElements,
+		385: withEnumBodyElementName,
+		387: withEnumBodyElements,
+		388: withTypes,
+		389: withTypeParametersElements,
+		390: withTupleTypeMembers,
+		391: withImportClauseGroup,
+		392: withCatchClauseGroup,
+		393: withGetAccessorSignature,
+		396: withAmbientDeclarationGlobal,
+		397: withAmbientDeclarationModule,
+		399: withForBinding,
+		400: withObjectTypeContent,
+		401: withLiteralTypeNegativeNumber,
+		403: withBinaryExpressionIn,
+		404: withBinaryExpressionDefault,
+		407: withClassBodyMemberMethod,
+		408: withClassBodyMemberMethodSig,
+		409: withClassBodyMemberDeclaration,
+		410: withIndexSignatureColon,
+		411: withIndexSignatureMappedTypeClause,
+		412: withImportStatementClauseFrom,
+		413: withYieldExpressionDelegate,
+		415: withImportSpecifierName,
+		416: withImportSpecifierAs,
+		417: withParenthesizedExpressionTyped,
+		418: withParenthesizedExpressionSequence,
+		420: withExportStatementEqualsExport,
+		421: withExportStatementNamespaceExport,
+		422: withCallExpressionCall,
+		423: withCallExpressionTemplateCall,
+		424: withCallExpressionMember,
+		425: withStringDouble,
+		426: withStringSingle,
+		427: withUpdateExpressionPostfix,
+		428: withUpdateExpressionPrefix,
+		429: withArrowFunctionParameter,
+		430: withClassHeritageExtendsClause,
+		431: withImportClauseDefaultImport,
+		432: withExportStatementDefaultFrom,
+		433: withExportStatementDefaultDeclaration,
+		434: withExportStatementDefaultFromStarFrom,
+		435: withExportStatementDefaultFromNsFrom,
+		436: withExportStatementDefaultFromClauseFrom,
+		437: withExportStatementDefaultDeclarationDefaultKw,
+		438: withExportStatementDefaultDeclarationDefaultKwValue,
+		439: withVariableDeclaratorPlain,
+		440: withVariableDeclaratorDefinite,
+		443: withForDeclarationVarKind,
+		444: withForDeclarationLetConstKind,
+		445: withForDeclarationUsingKind,
+		446: withForInitializerLetConstKind,
+		447: withForInitializerVarKind,
+		448: withForInitializerUsingKind,
+		451: withSetterParameters,
+		452: withSetterParameter,
+		462: withMethodDefinitionPlain,
+		463: withMethodDefinitionGetter,
+		464: withMethodDefinitionSetter,
+		465: withMethodSignaturePlain,
+		466: withMethodSignatureGetter,
+		467: withMethodSignatureSetter,
+		468: withAbstractMethodSignaturePlain,
+		469: withAbstractMethodSignatureGetter,
+		470: withAbstractMethodSignatureSetter,
+		471: withPublicFieldDefinitionPlain,
+		472: withPublicFieldDefinitionAccessor,
+		477: withConstructorDeclaration,
+		481: withReceiverParameterDeclaration,
+		483: withFormalParametersElementsReceiver,
+		484: withFormalParametersElementsReceiverGroup,
+		511: withInterfaceBody
 	}),
 	words: Object.freeze({
 		2: 4,
 		101: 4,
 		108: 4,
+		136: 4,
 		137: 4,
-		138: 4,
-		139: 5,
-		140: 8,
+		138: 5,
+		139: 8,
+		140: 7,
 		141: 7,
-		142: 7,
-		143: 4,
+		142: 4,
+		144: 5,
 		145: 5,
-		146: 5,
+		146: 4,
 		147: 4,
 		148: 4,
 		149: 4,
-		150: 4,
 		189: 4,
 		191: 3,
 		192: 3,
@@ -34147,120 +34095,119 @@ export const builtViews: BuiltViews = Object.freeze({
 		359: 4,
 		360: 5,
 		361: 3,
-		364: 3,
+		363: 3,
 		365: 3,
-		367: 3,
-		368: 5,
-		369: 5,
+		366: 5,
+		367: 5,
+		368: 6,
+		369: 3,
 		370: 6,
 		371: 3,
-		372: 6,
-		373: 3,
-		374: 4,
-		375: 6,
+		372: 4,
+		373: 6,
+		375: 3,
+		376: 3,
 		377: 3,
-		378: 3,
-		379: 3,
-		380: 4,
-		381: 4,
-		382: 5,
-		383: 3,
+		378: 4,
+		379: 4,
+		380: 5,
+		381: 3,
+		382: 3,
 		384: 3,
-		386: 3,
+		385: 3,
 		387: 3,
+		388: 3,
 		389: 3,
 		390: 3,
 		391: 3,
-		392: 3,
+		392: 4,
 		393: 3,
-		394: 4,
-		395: 3,
-		398: 3,
-		399: 5,
+		396: 3,
+		397: 5,
+		399: 3,
+		400: 3,
 		401: 3,
-		402: 3,
-		403: 3,
-		405: 4,
-		406: 5,
-		409: 5,
-		410: 4,
-		411: 4,
-		412: 7,
-		413: 6,
-		414: 4,
-		415: 3,
+		403: 4,
+		404: 5,
+		407: 5,
+		408: 4,
+		409: 4,
+		410: 7,
+		411: 6,
+		412: 4,
+		413: 3,
+		415: 4,
+		416: 5,
 		417: 4,
-		418: 5,
-		419: 4,
-		420: 3,
-		422: 4,
+		418: 3,
+		420: 4,
+		421: 4,
+		422: 5,
 		423: 4,
 		424: 5,
-		425: 4,
-		426: 5,
-		427: 3,
-		428: 3,
-		429: 4,
+		425: 3,
+		426: 3,
+		427: 4,
+		428: 4,
+		429: 3,
 		430: 4,
-		431: 3,
-		432: 4,
+		431: 4,
+		432: 5,
 		433: 4,
-		434: 5,
+		434: 3,
 		435: 4,
-		436: 3,
-		437: 4,
+		436: 4,
+		437: 3,
 		438: 4,
-		439: 3,
+		439: 5,
 		440: 4,
-		441: 5,
-		442: 4,
-		445: 3,
-		446: 5,
-		447: 5,
+		443: 3,
+		444: 5,
+		445: 5,
+		446: 4,
+		447: 3,
 		448: 4,
-		449: 3,
-		450: 4,
-		453: 4,
-		454: 7,
-		464: 9,
-		465: 7,
-		466: 7,
-		467: 8,
-		468: 6,
+		451: 4,
+		452: 7,
+		462: 9,
+		463: 7,
+		464: 7,
+		465: 8,
+		466: 6,
+		467: 6,
+		468: 8,
 		469: 6,
-		470: 8,
-		471: 6,
-		472: 6,
-		473: 9,
-		474: 8,
-		479: 5,
-		483: 7,
-		485: 4,
-		486: 3,
-		513: 5
+		470: 6,
+		471: 9,
+		472: 8,
+		477: 5,
+		481: 7,
+		483: 4,
+		484: 3,
+		511: 5
 	}),
 	cells: Object.freeze({
 		2: 2,
 		101: 2,
 		108: 2,
+		136: 2,
 		137: 2,
 		138: 2,
 		139: 2,
 		140: 2,
 		141: 2,
 		142: 2,
-		143: 2,
+		144: 2,
 		145: 2,
 		146: 2,
 		147: 2,
 		148: 2,
 		149: 2,
-		150: 2,
 		189: 2,
 		191: 2,
 		192: 2,
-		193: 2,
-		197: 2,
+		193: 3,
+		197: 3,
 		198: 2,
 		200: 2,
 		201: 2,
@@ -34384,52 +34331,53 @@ export const builtViews: BuiltViews = Object.freeze({
 		359: 2,
 		360: 2,
 		361: 2,
-		364: 2,
+		363: 2,
 		365: 2,
+		366: 2,
 		367: 2,
-		368: 2,
+		368: 3,
 		369: 2,
 		370: 3,
 		371: 2,
-		372: 3,
-		373: 2,
-		374: 2,
-		375: 3,
+		372: 2,
+		373: 3,
+		375: 2,
+		376: 2,
 		377: 2,
 		378: 2,
 		379: 2,
 		380: 2,
 		381: 2,
 		382: 2,
-		383: 2,
 		384: 2,
-		386: 2,
+		385: 2,
 		387: 2,
+		388: 2,
 		389: 2,
 		390: 2,
 		391: 2,
 		392: 2,
 		393: 2,
-		394: 2,
-		395: 2,
-		398: 2,
+		396: 2,
+		397: 2,
 		399: 2,
+		400: 2,
 		401: 2,
-		402: 2,
 		403: 2,
-		405: 2,
-		406: 2,
+		404: 2,
+		407: 2,
+		408: 2,
 		409: 2,
-		410: 2,
-		411: 2,
-		412: 3,
-		413: 3,
-		414: 2,
-		415: 2,
+		410: 3,
+		411: 3,
+		412: 2,
+		413: 2,
+		415: 3,
+		416: 3,
 		417: 2,
 		418: 2,
-		419: 2,
 		420: 2,
+		421: 2,
 		422: 2,
 		423: 2,
 		424: 2,
@@ -34440,25 +34388,25 @@ export const builtViews: BuiltViews = Object.freeze({
 		429: 2,
 		430: 2,
 		431: 2,
-		432: 2,
+		432: 3,
 		433: 2,
-		434: 3,
+		434: 2,
 		435: 2,
 		436: 2,
 		437: 2,
 		438: 2,
 		439: 2,
 		440: 2,
-		441: 2,
-		442: 2,
-		445: 2,
+		443: 2,
+		444: 2,
+		445: 3,
 		446: 2,
-		447: 3,
-		448: 2,
-		449: 2,
-		450: 3,
-		453: 2,
-		454: 3,
+		447: 2,
+		448: 3,
+		451: 2,
+		452: 3,
+		462: 3,
+		463: 3,
 		464: 3,
 		465: 3,
 		466: 3,
@@ -34468,56 +34416,54 @@ export const builtViews: BuiltViews = Object.freeze({
 		470: 3,
 		471: 3,
 		472: 3,
-		473: 3,
-		474: 3,
-		479: 2,
-		483: 3,
-		485: 2,
-		486: 2,
-		513: 2
+		477: 2,
+		481: 3,
+		483: 2,
+		484: 2,
+		511: 2
 	}),
 	places: Object.freeze({
 		2: [[2, 2, 2, 4, 0, '_content']],
 		101: [[2, 2, 2, 4, 0, '_content']],
 		108: [[2, 2, 2, 4, 0, '_content']],
+		136: [[2, 2, 2, 4, 0, '_content']],
 		137: [[2, 2, 2, 4, 0, '_content']],
-		138: [[2, 2, 2, 4, 0, '_content']],
-		139: [
+		138: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content']
 		],
-		140: [
+		139: [
 			[2, 2, 2, 4, 0, '_integer'],
 			[4, 3, 2, 4, 0, '_fraction'],
 			[6, 4, 2, 4, 0, '_marker'],
 			[8, 5, 2, 4, 0, '_exponent_sign'],
 			[10, 6, 2, 4, 0, '_exponent']
 		],
-		141: [
+		140: [
 			[2, 2, 2, 4, 0, '_fraction'],
 			[4, 3, 2, 4, 0, '_marker'],
 			[6, 4, 2, 4, 0, '_exponent_sign'],
 			[8, 5, 2, 4, 0, '_exponent']
 		],
-		142: [
+		141: [
 			[2, 2, 2, 4, 0, '_integer'],
 			[4, 3, 2, 4, 0, '_marker'],
 			[6, 4, 2, 4, 0, '_exponent_sign'],
 			[8, 5, 2, 4, 0, '_exponent']
 		],
-		143: [[2, 2, 2, 4, 0, '_content']],
+		142: [[2, 2, 2, 4, 0, '_content']],
+		144: [
+			[2, 2, 2, 4, 0, '_radix_prefix'],
+			[4, 3, 2, 4, 0, '_content']
+		],
 		145: [
 			[2, 2, 2, 4, 0, '_radix_prefix'],
 			[4, 3, 2, 4, 0, '_content']
 		],
-		146: [
-			[2, 2, 2, 4, 0, '_radix_prefix'],
-			[4, 3, 2, 4, 0, '_content']
-		],
+		146: [[2, 2, 2, 4, 0, '_content']],
 		147: [[2, 2, 2, 4, 0, '_content']],
 		148: [[2, 2, 2, 4, 0, '_content']],
 		149: [[2, 2, 2, 4, 0, '_content']],
-		150: [[2, 2, 2, 4, 0, '_content']],
 		189: [
 			[2, 2, 1, 1, 0, '_shebang'],
 			[3, 3, 1, 3, 1, '_statements']
@@ -34525,13 +34471,13 @@ export const builtViews: BuiltViews = Object.freeze({
 		191: [[2, 2, 1, 3, 0, '_module_export_name']],
 		192: [[2, 2, 1, 1, 0, '_export_specifiers']],
 		193: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
+			[2, 0],
 			[3, 3, 1, 3, 0, '_name'],
 			[4, 4, 1, 3, 0, '_alias']
 		],
 		197: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
-			[3, 3, 1, 1, 0, '_from_clause'],
+			[2, 0],
+			[3, 3, 1, 1, 0, '_module_specifier'],
 			[4, 4, 1, 1, 0, '_import_attribute'],
 			[5, 5, 1, 2, 0, '_terminator']
 		],
@@ -34539,7 +34485,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		200: [[2, 2, 1, 1, 0, '_name']],
 		201: [[2, 2, 1, 1, 0, '_import_specifiers']],
 		203: [
-			[2, 2, 1, 2, 0, '_attribute_kind'],
+			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 1, 0, '_object']
 		],
 		205: [
@@ -34889,7 +34835,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		336: [[2, 2, 1, 3, 0, '_value']],
+		336: [[2, 2, 1, 3, 0, '_content']],
 		337: [[2, 2, 1, 1, 0, '_asserts']],
 		339: [
 			[2, 2, 1, 1, 0, '_name'],
@@ -34946,7 +34892,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		357: [[2, 2, 1, 3, 0, '_expression']],
 		358: [[2, 2, 1, 3, 0, '_type']],
 		359: [
-			[2, 2, 1, 3, 0, '_type'],
+			[2, 2, 1, 3, 0, '_object_type'],
 			[3, 3, 1, 3, 0, '_index_type']
 		],
 		360: [
@@ -34955,20 +34901,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 3, 0, '_alias']
 		],
 		361: [[2, 2, 1, 3, 0, '_content']],
-		364: [[2, 2, 1, 3, 0, '_type']],
-		365: [[2, 2, 1, 3, 0, '_type']],
-		367: [[2, 2, 1, 1, 0, '_types']],
-		368: [
+		363: [[2, 2, 1, 3, 0, '_type']],
+		365: [[2, 2, 1, 1, 0, '_types']],
+		366: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']
 		],
-		369: [
+		367: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_return_type']
 		],
-		370: [
+		368: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -34977,41 +34922,45 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 3],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		371: [[2, 2, 1, 1, 0, '_elements']],
-		372: [
+		369: [[2, 2, 1, 1, 0, '_elements']],
+		370: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_constraint'],
 			[5, 5, 1, 1, 0, '_default']
 		],
-		373: [[2, 2, 1, 3, 0, '_type']],
-		374: [
+		371: [[2, 2, 1, 3, 0, '_type']],
+		372: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_type']
 		],
-		375: [
+		373: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 1, 0, '_type']
 		],
+		375: [[2, 2, 1, 3, 0, '_type']],
+		376: [[2, 2, 1, 1, 0, '_tuple_type_members']],
 		377: [[2, 2, 1, 3, 0, '_type']],
-		378: [[2, 2, 1, 1, 0, '_tuple_type_members']],
-		379: [[2, 2, 1, 3, 0, '_type']],
+		378: [
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
+		],
+		379: [
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 3, 0, '_right']
+		],
 		380: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
-		381: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
-		],
-		382: [
 			[2, 2, 1, 1, 0, '_type_parameters'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 3, 0, '_return_type']
 		],
-		383: [
+		381: [
+			[2, 2, 1, 1, 1, '_item'],
+			['side', true, false]
+		],
+		382: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
@@ -35019,11 +34968,15 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		386: [
+		385: [[2, 2, 1, 1, 0, '_name']],
+		387: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		387: [[2, 2, 1, 1, 0, '_name']],
+		388: [
+			[2, 2, 1, 3, 1, '_item'],
+			['side', true, false]
+		],
 		389: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
@@ -35032,184 +34985,176 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		391: [
-			[2, 2, 1, 1, 1, '_item'],
-			['side', true, false]
-		],
+		391: [[2, 2, 1, 1, 0, '_content']],
 		392: [
-			[2, 2, 1, 3, 1, '_item'],
-			['side', true, false]
-		],
-		393: [[2, 2, 1, 1, 0, '_content']],
-		394: [
 			[2, 2, 1, 1, 0, '_parameter'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		395: [[2, 2, 1, 1, 0, '_type']],
-		398: [[2, 2, 1, 1, 0, '_body']],
-		399: [
+		393: [[2, 2, 1, 1, 0, '_type']],
+		396: [[2, 2, 1, 1, 0, '_body']],
+		397: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_type'],
 			[4, 4, 1, 18, 0, '_terminator']
 		],
-		401: [[2, 2, 1, 1, 0, '_name']],
-		402: [
+		399: [[2, 2, 1, 1, 0, '_name']],
+		400: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, true]
 		],
-		403: [[2, 2, 1, 1, 0, '_value']],
-		405: [
+		401: [[2, 2, 1, 1, 0, '_value']],
+		403: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 3, 0, '_right']
 		],
-		406: [
+		404: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_right']
 		],
-		409: [
+		407: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_method_definition'],
 			[4, 4, 1, 18, 0, '_terminator']
 		],
-		410: [
+		408: [
 			[2, 2, 1, 1, 0, '_method_signature'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		411: [
+		409: [
 			[2, 2, 1, 1, 0, '_member'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		412: [
+		410: [
 			[3, 3, 1, 2, 0, '_sign'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 3, 0, '_index_type'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		413: [
+		411: [
 			[3, 3, 1, 2, 0, '_sign'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_mapped_type_clause'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		414: [
+		412: [
 			[2, 2, 1, 1, 0, '_import_clause'],
 			[3, 3, 1, 1, 0, '_source']
 		],
-		415: [[2, 2, 1, 3, 0, '_expression']],
-		417: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
+		413: [[2, 2, 1, 3, 0, '_expression']],
+		415: [
+			[2, 0],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		418: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
+		416: [
+			[2, 0],
 			[3, 3, 1, 3, 0, '_name'],
 			[4, 4, 1, 1, 0, '_alias']
 		],
-		419: [
+		417: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		420: [[2, 2, 1, 1, 0, '_sequence_expression']],
-		422: [
+		418: [[2, 2, 1, 1, 0, '_sequence_expression']],
+		420: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 2, 0, '_terminator']
 		],
-		423: [
+		421: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 2, 0, '_terminator']
+		],
+		422: [
+			[2, 2, 1, 3, 0, '_function'],
+			[3, 3, 1, 1, 0, '_type_arguments'],
+			[4, 4, 1, 1, 0, '_arguments']
+		],
+		423: [
+			[2, 2, 1, 3, 0, '_function'],
+			[3, 3, 1, 1, 0, '_arguments']
 		],
 		424: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_type_arguments'],
 			[4, 4, 1, 1, 0, '_arguments']
 		],
-		425: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
-		],
-		426: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_type_arguments'],
-			[4, 4, 1, 1, 0, '_arguments']
-		],
-		427: [[2, 2, 1, 1, 1, '_elements']],
-		428: [[2, 2, 1, 1, 1, '_elements']],
-		429: [
+		425: [[2, 2, 1, 1, 1, '_elements']],
+		426: [[2, 2, 1, 1, 1, '_elements']],
+		427: [
 			[2, 2, 1, 3, 0, '_argument'],
 			[3, 3, 1, 2, 0, '_operator']
 		],
-		430: [
+		428: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_argument']
 		],
-		431: [[2, 2, 1, 1, 0, '_parameter']],
-		432: [
+		429: [[2, 2, 1, 1, 0, '_parameter']],
+		430: [
 			[2, 2, 1, 1, 0, '_extends_clause'],
 			[3, 3, 1, 1, 0, '_implements_clause']
 		],
-		433: [
+		431: [
 			[2, 2, 1, 1, 0, '_identifier'],
 			[3, 3, 1, 1, 0, '_import_clause_group']
 		],
-		434: [
+		432: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_content'],
 			[4, 4, 1, 2, 0, '_terminator']
 		],
-		435: [
+		433: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_content']
 		],
-		436: [[2, 2, 1, 1, 0, '_source']],
-		437: [
+		434: [[2, 2, 1, 1, 0, '_source']],
+		435: [
 			[2, 2, 1, 1, 0, '_namespace_export'],
 			[3, 3, 1, 1, 0, '_source']
 		],
-		438: [
+		436: [
 			[2, 2, 1, 1, 0, '_export_clause'],
 			[3, 3, 1, 1, 0, '_source']
 		],
-		439: [[2, 2, 1, 1, 0, '_content']],
-		440: [
+		437: [[2, 2, 1, 1, 0, '_content']],
+		438: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 2, 0, '_automatic_semicolon']
 		],
-		441: [
+		439: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type'],
 			[4, 4, 1, 3, 0, '_value']
 		],
-		442: [
+		440: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		445: [[2, 2, 1, 1, 0, '_declarators']],
+		443: [[2, 2, 1, 1, 0, '_declarators']],
+		444: [
+			[2, 2, 1, 2, 0, '_kind'],
+			[3, 3, 1, 1, 0, '_declarators'],
+			[4, 4, 1, 18, 0, '_terminator']
+		],
+		445: [
+			[2, 0],
+			[3, 3, 1, 1, 0, '_declarators'],
+			[4, 4, 1, 18, 0, '_terminator']
+		],
 		446: [
 			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 0, '_declarators'],
-			[4, 4, 1, 18, 0, '_terminator']
+			[3, 3, 1, 1, 1, '_declarators']
 		],
-		447: [
-			[2, 0],
-			[3, 3, 1, 1, 0, '_declarators'],
-			[4, 4, 1, 18, 0, '_terminator']
-		],
+		447: [[2, 2, 1, 1, 1, '_declarators']],
 		448: [
-			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 1, '_declarators']
-		],
-		449: [[2, 2, 1, 1, 1, '_declarators']],
-		450: [
 			[2, 0],
 			[3, 3, 1, 1, 1, '_declarators']
 		],
-		453: [
+		451: [
 			[2, 2, 1, 1, 0, '_parameter'],
 			[3, 3, 1, 18, 0, '_trailing_comma']
 		],
-		454: [
+		452: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35217,7 +35162,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 3, 0, '_pattern'],
 			[6, 6, 1, 1, 0, '_type']
 		],
-		464: [
+		462: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35231,7 +35176,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_return_type'],
 			[8, 8, 1, 1, 0, '_body']
 		],
-		465: [
+		463: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35239,7 +35184,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		466: [
+		464: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35247,7 +35192,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_parameter'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		467: [
+		465: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35260,21 +35205,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		468: [
+		466: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		469: [
+		467: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameter']
 		],
-		470: [
+		468: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
@@ -35284,19 +35229,19 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_parameters'],
 			[7, 7, 1, 1, 0, '_return_type']
 		],
-		471: [
+		469: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_type']
 		],
-		472: [
+		470: [
 			[3, 3, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_name'],
 			[5, 5, 1, 1, 0, '_parameter']
 		],
-		473: [
+		471: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[2, 0],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
@@ -35309,7 +35254,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[7, 7, 1, 1, 0, '_type'],
 			[8, 8, 1, 3, 0, '_value']
 		],
-		474: [
+		472: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35319,12 +35264,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_type'],
 			[7, 7, 1, 3, 0, '_value']
 		],
-		479: [
+		477: [
 			[2, 2, 1, 2, 0, '_accessibility_modifier'],
 			[3, 3, 1, 1, 0, '_parameters'],
 			[4, 4, 1, 1, 0, '_body']
 		],
-		483: [
+		481: [
 			[3, 3, 1, 1, 1, '_decorator'],
 			[4, 4, 1, 2, 0, '_accessibility_modifier'],
 			[2, 0],
@@ -35332,12 +35277,12 @@ export const builtViews: BuiltViews = Object.freeze({
 			[5, 5, 1, 1, 0, '_type'],
 			[6, 6, 1, 3, 0, '_value']
 		],
-		485: [
+		483: [
 			[2, 2, 1, 1, 0, '_receiver'],
 			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
 		],
-		486: [[2, 2, 1, 1, 0, '_elements']],
-		513: [
+		484: [[2, 2, 1, 1, 0, '_elements']],
+		511: [
 			[2, 2, 1, 2, 0, '_opening'],
 			[3, 3, 1, 1, 0, '_members'],
 			[4, 4, 1, 2, 0, '_closing']
@@ -35349,7 +35294,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		100: leafUnescapedSingleStringFragment,
 		106: leafRegexPattern,
 		107: leafRegexFlags,
-		144: leafNumberDecimal,
+		143: leafNumberDecimal,
 		175: leafTemplateChars,
 		176: leafTernaryQmark,
 		177: leafHtmlComment,

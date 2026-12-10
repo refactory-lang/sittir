@@ -1,6 +1,16 @@
 [
   {
     "scope": "grammar",
+    "code": "body-pattern-zero-match",
+    "severity": "warning",
+    "grammar": "rust",
+    "ownerKind": "_attributed_type_parameter",
+    "message": "groups: body-pattern '_attributed_type_parameter' matched no base-grammar position — the visible-group elevation it declares never fired, so its match sites keep their flat (un-elevated) shape.",
+    "proposal": "The pattern body must remain STRUCTURALLY IDENTICAL to the base-grammar sub-tree it targets. If the base grammar changed (or the entry's body was edited), re-align the body — or delete the entry if the pattern is obsolete.",
+    "canProceed": true
+  },
+  {
+    "scope": "grammar",
     "grammar": "rust",
     "code": "rule-reauthored-without-cause",
     "severity": "error",
@@ -127,44 +137,6 @@
         "interpretations": [
           "_primitive_type",
           "_pattern_without_range"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "rust",
-    "message": "conflict between _type, _attributed_type_parameter on '>' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "_type",
-          "_attributed_type_parameter"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "_type"
-        ],
-        [
-          "_attributed_type_parameter"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'impl'",
-          "'<'",
-          "metavariable"
-        ],
-        "lookahead": "'>'",
-        "interpretations": [
-          "_type",
-          "_attributed_type_parameter"
         ]
       }
     }
@@ -549,6 +521,38 @@
   {
     "scope": "grammar",
     "grammar": "rust",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.extension.conformance.trait: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "declaration.extension.trait: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "element.macro.token_repetition.kleene: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "vocabulary-disagreement",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "element.macro.token_repetition.pattern.kleene: routed, but its interface does not declare it"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
     "code": "portable-integer-partial",
     "severity": "warning",
     "canProceed": true,
@@ -585,7 +589,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "argument: arm 430 builds through its holder"
+    "message": "argument: arm 429 builds through its holder"
   },
   {
     "scope": "grammar",
@@ -634,14 +638,6 @@
     "severity": "warning",
     "canProceed": true,
     "message": "expression.lambda.parameters: declaration.parameter.receiver has no arm that fits parameters's seats"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "rust",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.name: expression.call.macro is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -873,7 +869,7 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.variable.name: statement.block.const is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
+    "message": "declaration.variable.name: statement.block is a path the slot's type admits that arm 206's seats don't place, though another arm of declaration.variable does"
   },
   {
     "scope": "grammar",
@@ -1249,7 +1245,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method: arm 483 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1257,7 +1253,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.private: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.private: arm 483 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1265,7 +1261,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.public: arm 483 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1273,7 +1269,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.internal: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.public.internal: arm 483 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1281,7 +1277,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.parent: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.public.parent: arm 483 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1289,7 +1285,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.public.restricted: arm 480 builds parameters through more than one form"
+    "message": "declaration.member.method.public.restricted: arm 483 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1297,7 +1293,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature: arm 485 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1305,7 +1301,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.private: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.private: arm 485 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1313,7 +1309,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public: arm 485 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1321,7 +1317,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.internal: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.internal: arm 485 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1329,7 +1325,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.parent: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.parent: arm 485 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1337,7 +1333,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "declaration.member.method.signature.public.restricted: arm 482 builds parameters through more than one form"
+    "message": "declaration.member.method.signature.public.restricted: arm 485 builds parameters through more than one form"
   },
   {
     "scope": "grammar",
@@ -1769,7 +1765,23 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "element.type_argument: arm 432 builds through its holder"
+    "message": "element.macro.token_repetition: kleene has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "element.macro.token_repetition.pattern: kleene has no exact set"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
+    "code": "portable-emit-unfit-slot",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "element.type_argument: arm 431 builds through its holder"
   },
   {
     "scope": "grammar",

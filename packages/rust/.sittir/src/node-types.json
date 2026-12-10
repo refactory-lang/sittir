@@ -96,10 +96,6 @@
         "named": true
       },
       {
-        "type": "metavariable",
-        "named": true
-      },
-      {
         "type": "parenthesized_expression",
         "named": true
       },
@@ -270,7 +266,7 @@
         "named": true
       },
       {
-        "type": "const_block",
+        "type": "const_pattern",
         "named": true
       },
       {
@@ -282,7 +278,7 @@
         "named": true
       },
       {
-        "type": "macro_invocation",
+        "type": "macro_pattern",
         "named": true
       },
       {
@@ -454,11 +450,7 @@
         "named": true
       },
       {
-        "type": "macro_invocation",
-        "named": true
-      },
-      {
-        "type": "metavariable",
+        "type": "macro_type",
         "named": true
       },
       {
@@ -1185,10 +1177,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -1408,10 +1396,6 @@
         },
         {
           "type": "lifetime_parameter",
-          "named": true
-        },
-        {
-          "type": "metavariable",
           "named": true
         },
         {
@@ -1878,10 +1862,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "parenthesized_expression",
             "named": true
           },
@@ -2312,6 +2292,22 @@
         "types": [
           {
             "type": "_type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "const_pattern",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
             "named": true
           }
         ]
@@ -3353,10 +3349,6 @@
           {
             "type": "identifier",
             "named": true
-          },
-          {
-            "type": "metavariable",
-            "named": true
           }
         ]
       },
@@ -3464,10 +3456,6 @@
         "types": [
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "metavariable",
             "named": true
           }
         ]
@@ -3854,7 +3842,7 @@
           }
         ]
       },
-      "trait_clause": {
+      "trait": {
         "multiple": false,
         "required": false,
         "types": [
@@ -3962,7 +3950,7 @@
     "type": "impl_item_semi",
     "named": true,
     "fields": {
-      "trait_clause": {
+      "trait": {
         "multiple": false,
         "required": false,
         "types": [
@@ -4543,6 +4531,36 @@
     }
   },
   {
+    "type": "macro_pattern",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "delim_token_tree",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "macro_rule",
     "named": true,
     "fields": {
@@ -4578,6 +4596,36 @@
         "types": [
           {
             "type": "macro_rule",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "macro_type",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "delim_token_tree",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "qualified_identifier",
             "named": true
           }
         ]
@@ -4829,10 +4877,6 @@
         "types": [
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "metavariable",
             "named": true
           }
         ]
@@ -5364,10 +5408,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -5531,10 +5571,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -5562,10 +5598,6 @@
           },
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "metavariable",
             "named": true
           },
           {
@@ -5605,10 +5637,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -5642,10 +5670,6 @@
           },
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "metavariable",
             "named": true
           },
           {
@@ -5990,10 +6014,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -6101,10 +6121,6 @@
         "types": [
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "metavariable",
             "named": true
           }
         ]
@@ -6576,7 +6592,7 @@
     "type": "token_repetition",
     "named": true,
     "fields": {
-      "operator": {
+      "kleene": {
         "multiple": false,
         "required": true,
         "types": [
@@ -6632,7 +6648,7 @@
     "type": "token_repetition_pattern",
     "named": true,
     "fields": {
-      "operator": {
+      "kleene": {
         "multiple": false,
         "required": true,
         "types": [
@@ -7635,10 +7651,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -7717,10 +7729,6 @@
             "named": true
           },
           {
-            "type": "metavariable",
-            "named": true
-          },
-          {
             "type": "qualified_identifier",
             "named": true
           },
@@ -7766,10 +7774,6 @@
           },
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "metavariable",
             "named": true
           },
           {
@@ -7859,10 +7863,6 @@
           },
           {
             "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "metavariable",
             "named": true
           },
           {
@@ -7993,10 +7993,6 @@
         },
         {
           "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "metavariable",
           "named": true
         },
         {

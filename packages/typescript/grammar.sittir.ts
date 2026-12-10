@@ -185,6 +185,23 @@ const TYPE_QUERY_CALL_WITNESSES = [
 	{ text: 'export type A = typeof f()["a"];\n', form: ['typeof', { symbol: 'identifier' }, { symbol: 'arguments' }], kind: 'type_query', production: TYPE_QUERY_CALL },
 	{ text: 'export let y: typeof f()\nexport let z = 1;\n', form: ['typeof', { symbol: 'identifier' }, { symbol: 'arguments' }], kind: 'type_query', production: TYPE_QUERY_CALL }
 ] as const;
+
+const FLOW_TYPEOF_MODIFIER = "TypeScript ImportDeclaration, ImportSpecifier and ExportSpecifier: the only modifier before an import clause or a specifier is `type`; `typeof` there is Flow's (tsc TS1005, TS1003)";
+const FLOW_TYPEOF_IMPORT_WITNESSES = [
+	{ text: "import typeof X from 'y';\n", form: ['import', 'typeof', { symbol: 'import_clause' }, { symbol: '_from_clause' }, { symbol: '_semicolon' }], kind: 'import_statement', production: FLOW_TYPEOF_MODIFIER }
+] as const;
+const FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES = [
+	{ text: "import { typeof X } from 'y';\n", form: ['typeof', { symbol: '_import_identifier' }], kind: 'import_specifier', production: FLOW_TYPEOF_MODIFIER }
+] as const;
+const FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES = [
+	{ text: 'export { typeof X };\n', form: ['typeof', { symbol: '_module_export_name' }], kind: 'export_specifier', production: FLOW_TYPEOF_MODIFIER }
+] as const;
+const FLOW_EXISTENTIAL_TYPE = "TypeScript Type: no type is `*`; Flow's existential type `*` reads in tsc as a JSDoc type, which only documentation comments take (tsc TS8020)";
+const FLOW_MAYBE_TYPE = "TypeScript Type: no type begins with `?`; Flow's maybe type `?T` is refused (tsc TS17020)";
+const FLOW_TYPE_WITNESSES = [
+	{ text: 'let x: Array<*>;\n', form: [{ symbol: 'existential_type' }], kind: 'primary_type', production: FLOW_EXISTENTIAL_TYPE },
+	{ text: 'let x: ?number;\n', form: [{ symbol: 'flow_maybe_type' }], kind: 'primary_type', production: FLOW_MAYBE_TYPE }
+] as const;
 const LEGACY_OCTAL_WITNESSES = [
 	{
 		text: 'let x = 0377;\n',
@@ -340,7 +357,6 @@ export default grammar(enrich(base), wire({
 		opting_type_annotation: { '"?:"/after': preference('space') },
 		for_statement: { '"("/before': preference('space'), '";"/after': preference('space'), '")"/after': preference('space') },
 		for_in_statement: { '"("/before': preference('space') },
-		flow_maybe_type: { '"?"/after': preference('tight') },
 		formal_parameters_elements_receiver_group: { '","/after': preference('space') },
 		yield_expression_delegate: { before: preference('tight'), '"*"/after': preference('space') },
 		receiver_parameter_declaration: { 'name:/after': preference('tight') },
@@ -385,7 +401,6 @@ export default grammar(enrich(base), wire({
 	edits: {
 		decorator: { 1: field('expression') },
 		decorator_parenthesized_expression: { 1: field('expression') },
-		asserts: { 1: field('value') },
 		type_query: { 1: field('expression') },
 		comment: {
 			'1/0/1': regex(/([^*]|\*+[^*\/])*\**/),
@@ -503,10 +518,6 @@ export default grammar(enrich(base), wire({
 			4: field('terminator')
 		},
 
-		import_attribute: {
-			0: field('attribute_kind')
-		},
-
 		index_signature: [
 			{
 				// Presence carrier for the bare `readonly` modifier: the
@@ -523,7 +534,7 @@ export default grammar(enrich(base), wire({
 			{ '2/0': variant('clause_from') },
 			{
 				1: field('type_keyword'),
-				2: field('from_clause'),
+				2: field('module_specifier'),
 				4: field('terminator')
 			}
 		],
@@ -549,7 +560,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		lookup_type: {
-			0: field('type'),
+			0: field('object_type'),
 			2: field('index_type')
 		},
 
@@ -733,7 +744,6 @@ export default grammar(enrich(base), wire({
 		abstract_class_declaration: { '5/0': field('heritage') },
 		import_require_clause: { 0: field('name') },
 		index_type_query: { 1: field('type') },
-		flow_maybe_type: { 1: field('type') },
 		array_type: { 0: field('type') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 		export_statement_equals_export: { 3: field('terminator') },
@@ -829,6 +839,10 @@ export default grammar(enrich(base), wire({
 		expression: reauthored('accepts-invalid-syntax', NAMESPACE_EXPRESSION_WITNESSES, ($, original) =>
 			choice(...original.members.filter((member: GrammarRule) => !(member.type === 'SYMBOL' && member.name === 'internal_module')))
 		),
+		import_statement: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_WITNESSES, ($, original) => edit(original, { '1/0': 'type' })),
+		import_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_IMPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
+		export_specifier: reauthored('accepts-invalid-syntax', FLOW_TYPEOF_EXPORT_SPECIFIER_WITNESSES, ($, original) => edit(original, { '0/0': 'type' })),
+		primary_type: reauthored('accepts-invalid-syntax', FLOW_TYPE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('existential_type'), match('flow_maybe_type')) })),
 		_type_query_call_expression: reauthored('accepts-invalid-syntax', TYPE_QUERY_CALL_WITNESSES, ($) => seq(field('function', $.import), field('arguments', $.arguments))),
 		abstract_method_signature: reauthored('accepts-invalid-syntax', ABSTRACT_METHOD_SIGNATURE_WITNESSES, ($, original) =>
 			accessorArms($, original, { override: 2, dropped: [], kind: 3, optional: 5, signature: 6 })
@@ -865,7 +879,7 @@ export default grammar(enrich(base), wire({
 						'accessor',
 						edit(original, {
 							1: optional(field('accessibility_modifier', $.accessibility_modifier)),
-							2: seq(optional(field('static', 'static')), optional(field('abstract', 'abstract')), optional(field('override', $.override_modifier)), field('accessor', 'accessor')),
+							2: seq(optional(field('static', 'static')), optional(field('abstract', 'abstract')), optional(field('override', $.override_modifier)), 'accessor'),
 							4: blank()
 						})
 					)

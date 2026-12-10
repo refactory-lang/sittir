@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "d11072400a81505dd06df9b66884ee63f3e4bbe01aaaaf0246d1b317885fb2b9";
+export const hash = "52ecae1e4b105afe23ab5f034eabaca5755fbcbc82e1dc871e2f841578ea5ae9";
 
 export const renames = {
 	module: "file",
@@ -103,6 +103,7 @@ export default grammar(
 			case_pattern_list: { "0/0": field("elements"), "1/0/0": field("elements"), "2/0": field("elements") },
 			class_definition: [{ "3": field("bases") }, { "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)), "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)) }],
 			class_pattern: { "0": field("type") },
+			complex_pattern: { "0": field("sign") },
 			conditional_expression: { "0": field("consequence") },
 			default_parameter: { "2": field("default") },
 			dictionary_splat_pattern: [{ "1": field("pattern") }, { ".": merge("map_rest_pattern", ["dictionary_splat_pattern", "splat_pattern_dictionary"]) }],

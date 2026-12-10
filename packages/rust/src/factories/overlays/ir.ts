@@ -207,6 +207,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly parametersElementsReceiver: Overlay.Routes<Builders>['parametersElementsReceiver'];
 	readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
+	readonly macroType: Builders['buildMacroType'];
+	readonly constPattern: Builders['buildConstPattern'];
+	readonly macroPattern: Builders['buildMacroPattern'];
 	readonly methodDeclaration: Builders['buildMethodDeclaration'];
 	readonly signatureMethodDeclaration: Builders['buildSignatureMethodDeclaration'];
 	readonly macroDefinition: Overlay.Routes<Builders>['macroDefinition'];
@@ -350,8 +353,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const useWildcard: Overlay.Routes<Builders>['useWildcard'] = $at('useWildcard$seated');
 	const visibilityModifierPubScopeInPath$self: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self'] =
 		K.visibilityModifierPubScopeInPath$self($at('buildVisibilityModifierPubScopeInPath'), TSKindId.SelfModule);
-	const visibilityModifierPubScopeInPath$metavariable: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable'] =
-		K.visibilityModifierPubScopeInPath$metavariable(F.buildVisibilityModifierPubScopeInPath, F.buildMetavariable);
 	const visibilityModifierPubScopeInPath$super: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$super'] =
 		K.visibilityModifierPubScopeInPath$super($at('buildVisibilityModifierPubScopeInPath'), TSKindId.Super);
 	const visibilityModifierPubScopeInPath$crate: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$crate'] =
@@ -365,7 +366,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		);
 	const visibilityModifierPubScopeInPath: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath'] = Object.freeze({
 		self: visibilityModifierPubScopeInPath$self,
-		metavariable: visibilityModifierPubScopeInPath$metavariable,
 		super: visibilityModifierPubScopeInPath$super,
 		crate: visibilityModifierPubScopeInPath$crate,
 		identifier: visibilityModifierPubScopeInPath$identifier,
@@ -384,11 +384,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		);
 	const visibilityModifierPubScope$inPath$self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'] =
 		K.visibilityModifierPubScope$inPath$self(F.buildVisibilityModifierPubScope, visibilityModifierPubScopeInPath.self);
-	const visibilityModifierPubScope$inPath$metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'] =
-		K.visibilityModifierPubScope$inPath$metavariable(
-			F.buildVisibilityModifierPubScope,
-			visibilityModifierPubScopeInPath.metavariable
-		);
 	const visibilityModifierPubScope$inPath$super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'] =
 		K.visibilityModifierPubScope$inPath$super(
 			F.buildVisibilityModifierPubScope,
@@ -416,7 +411,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		inPath: Object.freeze(
 			Object.assign(visibilityModifierPubScope$inPath, {
 				self: visibilityModifierPubScope$inPath$self,
-				metavariable: visibilityModifierPubScope$inPath$metavariable,
 				super: visibilityModifierPubScope$inPath$super,
 				crate: visibilityModifierPubScope$inPath$crate,
 				identifier: visibilityModifierPubScope$inPath$identifier,
@@ -436,11 +430,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.visibilityModifierPub$scope$inPath(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath);
 	const visibilityModifierPub$scope$inPath$self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'] =
 		K.visibilityModifierPub$scope$inPath$self(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath.self);
-	const visibilityModifierPub$scope$inPath$metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'] =
-		K.visibilityModifierPub$scope$inPath$metavariable(
-			F.buildVisibilityModifierPub,
-			visibilityModifierPubScope.inPath.metavariable
-		);
 	const visibilityModifierPub$scope$inPath$super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'] =
 		K.visibilityModifierPub$scope$inPath$super(F.buildVisibilityModifierPub, visibilityModifierPubScope.inPath.super);
 	const visibilityModifierPub$scope$inPath$crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'] =
@@ -464,7 +453,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				inPath: Object.freeze(
 					Object.assign(visibilityModifierPub$scope$inPath, {
 						self: visibilityModifierPub$scope$inPath$self,
-						metavariable: visibilityModifierPub$scope$inPath$metavariable,
 						super: visibilityModifierPub$scope$inPath$super,
 						crate: visibilityModifierPub$scope$inPath$crate,
 						identifier: visibilityModifierPub$scope$inPath$identifier,
@@ -494,11 +482,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.visibilityModifier$pub$scope$inPath(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath);
 	const visibilityModifier$pub$scope$inPath$self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$self'] =
 		K.visibilityModifier$pub$scope$inPath$self(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath.self);
-	const visibilityModifier$pub$scope$inPath$metavariable: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$metavariable'] =
-		K.visibilityModifier$pub$scope$inPath$metavariable(
-			F.buildVisibilityModifier,
-			visibilityModifierPub.scope.inPath.metavariable
-		);
 	const visibilityModifier$pub$scope$inPath$super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$super'] =
 		K.visibilityModifier$pub$scope$inPath$super(F.buildVisibilityModifier, visibilityModifierPub.scope.inPath.super);
 	const visibilityModifier$pub$scope$inPath$crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$crate'] =
@@ -526,7 +509,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 							inPath: Object.freeze(
 								Object.assign(visibilityModifier$pub$scope$inPath, {
 									self: visibilityModifier$pub$scope$inPath$self,
-									metavariable: visibilityModifier$pub$scope$inPath$metavariable,
 									super: visibilityModifier$pub$scope$inPath$super,
 									crate: visibilityModifier$pub$scope$inPath$crate,
 									identifier: visibilityModifier$pub$scope$inPath$identifier,
@@ -1072,6 +1054,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		parametersElementsReceiver: parametersElementsReceiver,
 		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
+		macroType: $at('buildMacroType'),
+		constPattern: $at('buildConstPattern'),
+		macroPattern: $at('buildMacroPattern'),
 		methodDeclaration: $at('buildMethodDeclaration'),
 		signatureMethodDeclaration: $at('buildSignatureMethodDeclaration'),
 		macroDefinition: macroDefinition,
@@ -1158,7 +1143,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		type: Object.freeze({
 			abstract: $at('buildAbstractType'),
 			reference: $at('buildReferenceType'),
-			metavariable: F.buildMetavariable,
 			pointer: pointerType,
 			generic: $at('buildGenericType'),
 			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
@@ -1167,7 +1151,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			array: $at('buildArrayType'),
 			function: functionType,
 			identifier: F.buildIdentifier,
-			macroInvocation: $at('buildMacroInvocation'),
+			macro: $at('buildMacroType'),
 			never: F.buildNeverType,
 			dynamic: $at('buildDynamicType'),
 			bounded: $at('buildBoundedType'),
@@ -1197,7 +1181,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			break: $at('buildBreakExpression'),
 			continue: $at('buildContinueExpression'),
 			index: $at('buildIndexExpression'),
-			metavariable: F.buildMetavariable,
 			closure: closureExpression,
 			parenthesized: $at('buildParenthesizedExpression'),
 			struct: $at('buildStructExpression'),

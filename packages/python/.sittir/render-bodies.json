@@ -1812,23 +1812,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "in_clause",
+					"test": "exec_statement_group",
 					"body": [
 						{
-							"kind": "seam",
-							"field": "in_keyword_before"
-						},
-						{
-							"kind": "text",
-							"text": "in"
-						},
-						{
-							"kind": "seam",
-							"field": "in_keyword_after"
-						},
-						{
 							"kind": "slot",
-							"name": "in_clause"
+							"name": "exec_statement_group"
 						}
 					]
 				}
@@ -1837,6 +1825,64 @@
 		{
 			"kind": "seam",
 			"field": "exec_statement_after"
+		}
+	],
+	"exec_statement_group": [
+		{
+			"kind": "seam",
+			"field": "exec_statement_group_before"
+		},
+		{
+			"kind": "text",
+			"text": "in"
+		},
+		{
+			"kind": "seam",
+			"field": "in_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "globals"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "locals",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "comma_before"
+						},
+						{
+							"kind": "text",
+							"text": ","
+						},
+						{
+							"kind": "seam",
+							"field": "comma_after"
+						},
+						{
+							"kind": "if",
+							"arms": [
+								{
+									"test": "locals",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "locals"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "exec_statement_group_after"
 		}
 	],
 	"expression_list": [

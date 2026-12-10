@@ -66,6 +66,11 @@ const MATCH_BLOCK_WITNESSES = [
 	}
 ] as const;
 
+const EXEC_PRODUCTION = 'Python 2 exec_stmt: `exec` expr [`in` test [`,` test]]: an exec takes at most a globals and a locals mapping';
+const EXEC_WITNESSES = [
+	{ text: 'exec code in a, b, c\n', form: ['exec', { symbol: 'identifier' }, 'in', { symbol: 'expression' }, ',', { symbol: 'expression' }, ',', { symbol: 'expression' }], kind: 'exec_statement', production: EXEC_PRODUCTION }
+] as const;
+
 const ASSERT_PRODUCTION = 'Python assert_stmt: `assert` expression [`,` expression]: an assert takes its condition and at most one message';
 const ASSERT_WITNESSES = [
 	{ text: 'assert a, b, c\n', form: ['assert', { symbol: 'expression' }, ',', { symbol: 'expression' }, ',', { symbol: 'expression' }], kind: 'assert_statement', production: ASSERT_PRODUCTION }
@@ -211,7 +216,8 @@ export default grammar(enrich(base), wire({
 				),
 				$.primary_expression
 			),
-		yield_from_clause: ($) => seq('from', $.expression)
+		yield_from_clause: ($) => seq('from', $.expression),
+		exec_statement_group: ($) => seq('in', field('globals', $.expression), optional($._exec_statement_group_optional1))
 	},
 	options: {
 		decorator: { '"@"/after': preference('tight') },
@@ -286,7 +292,7 @@ export default grammar(enrich(base), wire({
 		union_pattern: { '"|"/after': preference('space') },
 		union_type: { '"|"/after': preference('space') },
 		simple_pattern_negative: { '"-"/after': preference('tight') },
-		complex_pattern: { 'sign:/after': preference('tight') },
+		complex_pattern: { 'negative:/after': preference('tight') },
 		chevron: { '">>"/after': preference('space'), after: preference('tight') },
 
 		_labels: {
@@ -395,7 +401,7 @@ export default grammar(enrich(base), wire({
 		},
 
 		complex_pattern: {
-			0: field('sign'),
+			0: field('negative'),
 			1: field('real'),
 			2: field('operator'),
 			3: field('imaginary')
@@ -432,10 +438,6 @@ export default grammar(enrich(base), wire({
 			{ '2/0': variant('exception') },
 			{ 2: field('exception'), 4: field('body') }
 		],
-
-		exec_statement: {
-			2: field('in_clause')
-		},
 
 		for_in_clause: {
 			'5/0': field('trailing_comma')
@@ -548,6 +550,10 @@ export default grammar(enrich(base), wire({
 			const [hex, octal, binary, decimal] = original.content.members;
 			return token(choice(hex, octal, binary, seq('0', LEGACY_OCTAL_DIGITS, optional(/[Ll]/)), decimal));
 		}),
+		exec_statement: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($, original) =>
+			edit(original, { 2: optional(seq('in', field('globals', $.expression), optional($._exec_statement_group_optional1))) })
+		),
+		_exec_statement_group_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>
 			seq('assert', field('condition', $.expression), optional($._assert_statement_optional1))
 		),

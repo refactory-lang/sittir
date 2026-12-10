@@ -150,8 +150,6 @@ export {
 	coerceToLookupType as buildLookupType,
 	coerceToMappedTypeClause as buildMappedTypeClause,
 	coerceToLiteralType as buildLiteralType,
-	coerceToExistentialType as buildExistentialType,
-	coerceToFlowMaybeType as buildFlowMaybeType,
 	coerceToParenthesizedType as buildParenthesizedType,
 	coerceToTypeArguments as buildTypeArguments,
 	coerceToObjectType as buildObjectType,

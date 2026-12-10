@@ -135,19 +135,10 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "type_keyword",
+              "name": "type_only",
               "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "type"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "typeof"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_kw_type_keyword"
               },
               "annotations": {
                 "fieldSource": "override"
@@ -389,17 +380,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "type"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "typeof"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_kw_type_keyword"
               },
               {
                 "type": "BLANK"
@@ -412,7 +394,7 @@
         },
         {
           "type": "FIELD",
-          "name": "from_clause",
+          "name": "module_specifier",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -431,7 +413,7 @@
               },
               {
                 "type": "FIELD",
-                "name": "from_clause",
+                "name": "module_specifier",
                 "content": {
                   "type": "SYMBOL",
                   "name": "string"
@@ -604,24 +586,25 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "FIELD",
-          "name": "attribute_kind",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "with"
-              },
-              {
-                "type": "STRING",
-                "value": "assert"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "with",
+              "annotations": {
+                "variantOf": "import_attribute",
+                "definedBy": "enrich"
               }
-            ]
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
+            },
+            {
+              "type": "STRING",
+              "value": "assert",
+              "annotations": {
+                "variantOf": "import_attribute",
+                "definedBy": "enrich"
+              }
+            }
+          ]
         },
         {
           "type": "FIELD",
@@ -10060,28 +10043,36 @@
           "value": "asserts"
         },
         {
-          "type": "FIELD",
-          "name": "value",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "type_predicate"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "this"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "type_predicate",
+              "annotations": {
+                "variant": "type_predicate",
+                "variantOf": "asserts",
+                "definedBy": "enrich"
               }
-            ]
-          },
-          "annotations": {
-            "fieldSource": "override"
-          }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "identifier",
+              "annotations": {
+                "variant": "identifier",
+                "variantOf": "asserts",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "this",
+              "annotations": {
+                "variant": "this",
+                "variantOf": "asserts",
+                "definedBy": "enrich"
+              }
+            }
+          ]
         }
       ]
     },
@@ -10484,15 +10475,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "flow_maybe_type",
-          "annotations": {
-            "variant": "flow_maybe",
-            "variantOf": "primary_type",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
           "name": "type_query",
           "annotations": {
             "variant": "query",
@@ -10522,15 +10504,6 @@
           },
           "named": true,
           "value": "this_type"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "existential_type",
-          "annotations": {
-            "variant": "existential",
-            "variantOf": "primary_type",
-            "definedBy": "enrich"
-          }
         },
         {
           "type": "SYMBOL",
@@ -11215,7 +11188,7 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "type",
+          "name": "object_type",
           "content": {
             "type": "SYMBOL",
             "name": "primary_type"
@@ -11396,13 +11369,13 @@
           },
           {
             "type": "FIELD",
-            "name": "type",
+            "name": "primary_type",
             "content": {
               "type": "SYMBOL",
               "name": "primary_type"
             },
             "annotations": {
-              "fieldSource": "override"
+              "fieldSource": "enriched"
             }
           }
         ]
@@ -12241,10 +12214,6 @@
     "_kw_abstract": {
       "type": "STRING",
       "value": "abstract"
-    },
-    "_kw_accessor": {
-      "type": "STRING",
-      "value": "accessor"
     },
     "_kw_const": {
       "type": "STRING",
@@ -15613,7 +15582,7 @@
         "hoisted": true
       }
     },
-    "_kw_type": {
+    "_kw_type_keyword": {
       "type": "STRING",
       "value": "type"
     },
@@ -15659,19 +15628,10 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "type_keyword",
+              "name": "type_only",
               "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "type"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "typeof"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_kw_type_keyword"
               },
               "annotations": {
                 "fieldSource": "override"
@@ -15707,19 +15667,10 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "type_keyword",
+              "name": "type_only",
               "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": "type"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "typeof"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "_kw_type_keyword"
               },
               "annotations": {
                 "fieldSource": "override"
@@ -16195,6 +16146,10 @@
       "annotations": {
         "hoisted": true
       }
+    },
+    "_kw_type": {
+      "type": "STRING",
+      "value": "type"
     },
     "update_expression_postfix": {
       "type": "PREC_LEFT",
@@ -19791,15 +19746,8 @@
               ]
             },
             {
-              "type": "FIELD",
-              "name": "accessor",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_kw_accessor"
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
+              "type": "STRING",
+              "value": "accessor"
             }
           ]
         },
@@ -20647,10 +20595,6 @@
     [
       "_lhs_expression",
       "primary_type"
-    ],
-    [
-      "_lhs_expression",
-      "readonly_type"
     ],
     [
       "array",
@@ -22285,7 +22229,6 @@
     "_kw_readonly",
     "_kw_declare",
     "_kw_abstract",
-    "_kw_accessor",
     "_kw_const",
     "_kind",
     "__for_header_operator",
@@ -22294,6 +22237,7 @@
     "_kw_optional",
     "_kw_accessor_kind_get",
     "_kw_accessor_kind_set",
+    "_kw_type_keyword",
     "_kw_type",
     "_kw_disposable",
     "_kw_optional_chain",
@@ -22317,13 +22261,13 @@
     "_for_initializer",
     "method_definition",
     "method_signature",
+    "import_specifier",
     "abstract_method_signature",
     "public_field_definition",
     "export_statement",
     "for_declaration",
     "binary_expression",
     "index_signature",
-    "import_specifier",
     "parenthesized_expression",
     "call_expression",
     "string",

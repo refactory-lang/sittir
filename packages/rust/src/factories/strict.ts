@@ -238,7 +238,6 @@ export {
 	buildAttributedFieldDeclaration,
 	buildAttributedEnumVariant,
 	buildAttributedParameter,
-	buildAttributedTypeParameter,
 	buildArgument,
 	buildAttributedOrderedField,
 	buildTypeArgument,
@@ -246,6 +245,7 @@ export {
 	buildWildcardPattern,
 	buildArrayExpressionSemi,
 	buildArrayExpressionList,
+	buildAttributedTypeParameter,
 	buildFloatLiteral,
 	buildStringContent,
 	buildRawStringLiteralContent,
@@ -270,7 +270,10 @@ export {
 	buildSelfModule,
 	buildQualifiedIdentifier,
 	buildCrateVisibilityModifier,
+	buildMacroType,
 	buildClosureParameter,
+	buildConstPattern,
+	buildMacroPattern,
 	buildMethodDeclaration,
 	buildSignatureMethodDeclaration
 } from './raw.js';

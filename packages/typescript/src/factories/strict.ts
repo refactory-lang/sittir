@@ -150,8 +150,6 @@ export {
 	buildLookupType,
 	buildMappedTypeClause,
 	buildLiteralType,
-	buildExistentialType,
-	buildFlowMaybeType,
 	buildParenthesizedType,
 	buildTypeArguments,
 	buildObjectType,

@@ -15,7 +15,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly importClause: Overlay.Routes<Builders>['importClause'];
 	readonly namespaceImport: Builders['buildNamespaceImport'];
 	readonly namedImports: Builders['buildNamedImports'];
-	readonly importAttribute: Builders['buildImportAttribute'];
+	readonly importAttribute: Overlay.Routes<Builders>['importAttribute'];
 	readonly expressionStatement: Builders['buildExpressionStatement'];
 	readonly variableDeclaration: Builders['buildVariableDeclaration'];
 	readonly lexicalDeclaration: Builders['buildLexicalDeclaration'];
@@ -111,7 +111,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeAnnotation: Builders['buildTypeAnnotation'];
 	readonly typeQueryMemberExpressionInTypeAnnotation: Builders['buildTypeQueryMemberExpressionInTypeAnnotation'];
 	readonly typeQueryCallExpressionInTypeAnnotation: Builders['buildTypeQueryCallExpressionInTypeAnnotation'];
-	readonly asserts: Builders['buildAsserts'];
+	readonly asserts: Overlay.Routes<Builders>['asserts'];
 	readonly assertsAnnotation: Builders['buildAssertsAnnotation'];
 	readonly tupleParameter: Builders['buildTupleParameter'];
 	readonly optionalTupleParameter: Builders['buildOptionalTupleParameter'];
@@ -134,7 +134,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly lookupType: Builders['buildLookupType'];
 	readonly mappedTypeClause: Builders['buildMappedTypeClause'];
 	readonly literalType: Overlay.Routes<Builders>['literalType'];
-	readonly flowMaybeType: Builders['buildFlowMaybeType'];
 	readonly parenthesizedType: Builders['buildParenthesizedType'];
 	readonly typeArguments: Builders['buildTypeArguments'];
 	readonly objectType: Overlay.Routes<Builders>['objectType'];
@@ -252,7 +251,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly null: typeof F.buildNull;
 	readonly undefined: typeof F.buildUndefined;
 	readonly overrideModifier: typeof F.buildOverrideModifier;
-	readonly existentialType: typeof F.buildExistentialType;
 	readonly defaultCaseLabel: typeof F.buildDefaultCaseLabel;
 	readonly emptyMember: typeof F.buildEmptyMember;
 	readonly optionalChainMarker: typeof F.buildOptionalChainMarker;
@@ -382,6 +380,20 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			)
 		} as const)
 	);
+	const importAttribute$with: Overlay.Routes<Builders>['importAttribute$with'] = K.importAttribute$with(
+		$at('buildImportAttribute'),
+		TSKindId.WithKeyword
+	);
+	const importAttribute$assert: Overlay.Routes<Builders>['importAttribute$assert'] = K.importAttribute$assert(
+		$at('buildImportAttribute'),
+		TSKindId.AssertKeyword
+	);
+	const importAttribute: Overlay.Routes<Builders>['importAttribute'] = Object.freeze(
+		Object.assign(delegate($at('buildImportAttribute')), {
+			with: importAttribute$with,
+			assert: importAttribute$assert
+		} as const)
+	);
 	const catchClause: Overlay.Routes<Builders>['catchClause'] = $at('catchClause$seated');
 	const classHeritage$extendsClause: Overlay.Routes<Builders>['classHeritage$extendsClause'] =
 		K.classHeritage$extendsClause(F.buildClassHeritage, $at('buildClassHeritageExtendsClause'));
@@ -507,6 +519,22 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			ambient: ambientDeclaration$ambient,
 			global: ambientDeclaration$global,
 			module: $at('buildAmbientDeclarationModule')
+		} as const)
+	);
+	const asserts$typePredicate: Overlay.Routes<Builders>['asserts$typePredicate'] = K.asserts$typePredicate(
+		F.buildAsserts,
+		$at('buildTypePredicate')
+	);
+	const asserts$identifier: Overlay.Routes<Builders>['asserts$identifier'] = K.asserts$identifier(
+		F.buildAsserts,
+		$at('buildIdentifier')
+	);
+	const asserts$this: Overlay.Routes<Builders>['asserts$this'] = K.asserts$this($at('buildAsserts'), TSKindId.This);
+	const asserts: Overlay.Routes<Builders>['asserts'] = Object.freeze(
+		Object.assign(delegate($at('buildAsserts')), {
+			typePredicate: asserts$typePredicate,
+			identifier: asserts$identifier,
+			this: asserts$this
 		} as const)
 	);
 	const typeQueryMemberExpression$dot: Overlay.Routes<Builders>['typeQueryMemberExpression$dot'] =
@@ -1587,7 +1615,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		importClause: importClause,
 		namespaceImport: $at('buildNamespaceImport'),
 		namedImports: $at('buildNamedImports'),
-		importAttribute: $at('buildImportAttribute'),
+		importAttribute: importAttribute,
 		expressionStatement: $at('buildExpressionStatement'),
 		variableDeclaration: $at('buildVariableDeclaration'),
 		lexicalDeclaration: $at('buildLexicalDeclaration'),
@@ -1683,7 +1711,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeAnnotation: $at('buildTypeAnnotation'),
 		typeQueryMemberExpressionInTypeAnnotation: $at('buildTypeQueryMemberExpressionInTypeAnnotation'),
 		typeQueryCallExpressionInTypeAnnotation: $at('buildTypeQueryCallExpressionInTypeAnnotation'),
-		asserts: $at('buildAsserts'),
+		asserts: asserts,
 		assertsAnnotation: $at('buildAssertsAnnotation'),
 		tupleParameter: $at('buildTupleParameter'),
 		optionalTupleParameter: $at('buildOptionalTupleParameter'),
@@ -1706,7 +1734,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		lookupType: $at('buildLookupType'),
 		mappedTypeClause: $at('buildMappedTypeClause'),
 		literalType: literalType,
-		flowMaybeType: $at('buildFlowMaybeType'),
 		parenthesizedType: $at('buildParenthesizedType'),
 		typeArguments: $at('buildTypeArguments'),
 		objectType: objectType,
@@ -1824,7 +1851,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		null: F.buildNull,
 		undefined: F.buildUndefined,
 		overrideModifier: F.buildOverrideModifier,
-		existentialType: F.buildExistentialType,
 		defaultCaseLabel: F.buildDefaultCaseLabel,
 		emptyMember: F.buildEmptyMember,
 		optionalChainMarker: F.buildOptionalChainMarker,
@@ -1907,11 +1933,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			object: objectType,
 			array: $at('buildArrayType'),
 			tuple: $at('buildTupleType'),
-			flowMaybe: $at('buildFlowMaybeType'),
 			query: $at('buildTypeQuery'),
 			indexQuery: $at('buildIndexTypeQuery'),
 			this: F.buildThisType,
-			existential: F.buildExistentialType,
 			literal: literalType,
 			lookup: $at('buildLookupType'),
 			conditional: $at('buildConditionalType'),

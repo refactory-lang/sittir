@@ -275,7 +275,7 @@ const wrapExportClause$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
 	decorations: [
-		{ accessor: 'typeKeyword', storage: '_type_keyword', many: false },
+		{ accessor: 'typeOnly', storage: '_type_only', many: false },
 		{ accessor: 'alias', storage: '_alias', many: false }
 	]
 };
@@ -412,7 +412,7 @@ export function wrapExportSpecifier(data: T.ExportSpecifier, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.ExportSpecifier as const,
 		$with: undefined as unknown as object,
-		typeKeyword: O.objectExportSpecifier$typeKeyword,
+		typeOnly: O.objectExportSpecifier$typeOnly,
 		name: O.objectExportSpecifier$name,
 		alias: O.objectExportSpecifier$alias,
 		$render: objectRender,
@@ -432,7 +432,7 @@ export function wrapExportSpecifier(data: T.ExportSpecifier, tree: TreeHandle): 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeKeyword: O.objectExportSpecifier$with$typeKeyword,
+		typeOnly: O.objectExportSpecifier$with$typeOnly,
 		name: O.objectExportSpecifier$with$name,
 		alias: O.objectExportSpecifier$with$alias,
 		[RECEIVER]: node
@@ -445,11 +445,11 @@ function wrapExportSpecifier$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.ExportSpecifier;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (v: NonNullable<T.ExportSpecifier['_type_keyword']>) =>
+		case 'typeOnly':
+			return applySetter(args, (v: NonNullable<T.ExportSpecifier['_type_only']>) =>
 				rebuilt(node, handle, () =>
 					wrapExportSpecifier(
-						{ ...$edited(data), _type_keyword: admitSlot(handle, TSKindId.ExportSpecifier, 'typeKeyword', v) },
+						{ ...$edited(data), _type_only: admitSlot(handle, TSKindId.ExportSpecifier, 'typeOnly', v) },
 						tree
 					)
 				)
@@ -480,7 +480,7 @@ export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): 
 		$type: TSKindId.ImportStatement as const,
 		$with: undefined as unknown as object,
 		typeKeyword: O.objectImportStatement$typeKeyword,
-		fromClause: O.objectImportStatement$fromClause,
+		moduleSpecifier: O.objectImportStatement$moduleSpecifier,
 		importAttribute: O.objectImportStatement$importAttribute,
 		terminator: O.objectImportStatement$terminator,
 		$render: objectRender,
@@ -501,7 +501,7 @@ export function wrapImportStatement(data: T.ImportStatement, tree: TreeHandle): 
 	};
 	node.$with = {
 		typeKeyword: O.objectImportStatement$with$typeKeyword,
-		fromClause: O.objectImportStatement$with$fromClause,
+		moduleSpecifier: O.objectImportStatement$with$moduleSpecifier,
 		importAttribute: O.objectImportStatement$with$importAttribute,
 		terminator: O.objectImportStatement$with$terminator,
 		[RECEIVER]: node
@@ -523,11 +523,11 @@ function wrapImportStatement$with(node: Held, setter: string, args: readonly unk
 					)
 				)
 			);
-		case 'fromClause':
-			return applySetter(args, (v: NonNullable<T.ImportStatement['_from_clause']>) =>
+		case 'moduleSpecifier':
+			return applySetter(args, (v: NonNullable<T.ImportStatement['_module_specifier']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportStatement(
-						{ ...$edited(data), _from_clause: admitSlot(handle, TSKindId.ImportStatement, 'fromClause', v) },
+						{ ...$edited(data), _module_specifier: admitSlot(handle, TSKindId.ImportStatement, 'moduleSpecifier', v) },
 						tree
 					)
 				)
@@ -763,7 +763,7 @@ export function wrapImportAttribute(data: T.ImportAttribute, tree: TreeHandle): 
 		...data,
 		$type: TSKindId.ImportAttribute as const,
 		$with: undefined as unknown as object,
-		attributeKind: O.objectImportAttribute$attributeKind,
+		operator: O.objectImportAttribute$operator,
 		object: O.objectImportAttribute$object,
 		$render: objectRender,
 		toString: handleToString,
@@ -782,7 +782,7 @@ export function wrapImportAttribute(data: T.ImportAttribute, tree: TreeHandle): 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		attributeKind: O.objectImportAttribute$with$attributeKind,
+		operator: O.objectImportAttribute$with$operator,
 		object: O.objectImportAttribute$with$object,
 		[RECEIVER]: node
 	};
@@ -794,11 +794,11 @@ function wrapImportAttribute$with(node: Held, setter: string, args: readonly unk
 	const data = node[INPUT] as T.ImportAttribute;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'attributeKind':
-			return applySetter(args, (v: NonNullable<T.ImportAttribute['_attribute_kind']>) =>
+		case 'operator':
+			return applySetter(args, (v: NonNullable<T.ImportAttribute['_operator']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportAttribute(
-						{ ...$edited(data), _attribute_kind: admitSlot(handle, TSKindId.ImportAttribute, 'attributeKind', v) },
+						{ ...$edited(data), _operator: admitSlot(handle, TSKindId.ImportAttribute, 'operator', v) },
 						tree
 					)
 				)
@@ -8154,7 +8154,7 @@ export function wrapAsserts(data: T.Asserts, tree: TreeHandle): T.Asserts.Parsed
 		...data,
 		$type: TSKindId.Asserts as const,
 		$with: undefined as unknown as object,
-		value: O.objectAsserts$value,
+		content: O.objectAsserts$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -8171,7 +8171,7 @@ export function wrapAsserts(data: T.Asserts, tree: TreeHandle): T.Asserts.Parsed
 		[WITH]: wrapAsserts$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { value: O.objectAsserts$with$value, [RECEIVER]: node };
+	node.$with = { content: O.objectAsserts$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Asserts.Parsed;
 }
@@ -8180,10 +8180,10 @@ function wrapAsserts$with(node: Held, setter: string, args: readonly unknown[]):
 	const data = node[INPUT] as T.Asserts;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'value':
-			return applySetter(args, (v: NonNullable<T.Asserts['_value']>) =>
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.Asserts['_content']>) =>
 				rebuilt(node, handle, () =>
-					wrapAsserts({ ...$edited(data), _value: admitSlot(handle, TSKindId.Asserts, 'value', v) }, tree)
+					wrapAsserts({ ...$edited(data), _content: admitSlot(handle, TSKindId.Asserts, 'content', v) }, tree)
 				)
 			);
 	}
@@ -8227,7 +8227,7 @@ function wrapAssertsAnnotation$with(node: Held, setter: string, args: readonly u
 				node,
 				'asserts',
 				'_asserts',
-				'value',
+				'content',
 				false,
 				undefined,
 				handle,
@@ -9462,7 +9462,7 @@ export function wrapLookupType(data: T.LookupType, tree: TreeHandle): T.LookupTy
 		...data,
 		$type: TSKindId.LookupType as const,
 		$with: undefined as unknown as object,
-		type: O.objectLookupType$type,
+		objectType: O.objectLookupType$objectType,
 		indexType: O.objectLookupType$indexType,
 		$render: objectRender,
 		toString: handleToString,
@@ -9480,7 +9480,11 @@ export function wrapLookupType(data: T.LookupType, tree: TreeHandle): T.LookupTy
 		[WITH]: wrapLookupType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: O.objectLookupType$with$type, indexType: O.objectLookupType$with$indexType, [RECEIVER]: node };
+	node.$with = {
+		objectType: O.objectLookupType$with$objectType,
+		indexType: O.objectLookupType$with$indexType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.LookupType.Parsed;
 }
@@ -9489,10 +9493,13 @@ function wrapLookupType$with(node: Held, setter: string, args: readonly unknown[
 	const data = node[INPUT] as T.LookupType;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.LookupType['_type']>) =>
+		case 'objectType':
+			return applySetter(args, (v: NonNullable<T.LookupType['_object_type']>) =>
 				rebuilt(node, handle, () =>
-					wrapLookupType({ ...$edited(data), _type: admitSlot(handle, TSKindId.LookupType, 'type', v) }, tree)
+					wrapLookupType(
+						{ ...$edited(data), _object_type: admitSlot(handle, TSKindId.LookupType, 'objectType', v) },
+						tree
+					)
 				)
 			);
 		case 'indexType':
@@ -9618,48 +9625,6 @@ function wrapLiteralType$with(node: Held, setter: string, args: readonly unknown
 			);
 	}
 	throw new Error(`literal_type has no $with.${setter}`);
-}
-
-export function wrapFlowMaybeType(data: T.FlowMaybeType, tree: TreeHandle): T.FlowMaybeType.Parsed {
-	const handle = currentHandle();
-	const node = {
-		...data,
-		$type: TSKindId.FlowMaybeType as const,
-		$with: undefined as unknown as object,
-		type: O.objectFlowMaybeType$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
-		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
-		$engine: handle && objectEngine,
-		[TREE]: treeTokenOf(data) ?? null,
-		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
-		[HANDLE]: handle,
-		[READ_TREE]: tree,
-		[INPUT]: data,
-		[WITH]: wrapFlowMaybeType$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: O.objectFlowMaybeType$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FlowMaybeType.Parsed;
-}
-function wrapFlowMaybeType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const data = node[INPUT] as T.FlowMaybeType;
-	const tree = node[READ_TREE] as TreeHandle;
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (v: NonNullable<T.FlowMaybeType['_type']>) =>
-				rebuilt(node, handle, () =>
-					wrapFlowMaybeType({ ...$edited(data), _type: admitSlot(handle, TSKindId.FlowMaybeType, 'type', v) }, tree)
-				)
-			);
-	}
-	throw new Error(`flow_maybe_type has no $with.${setter}`);
 }
 
 export function wrapParenthesizedType(data: T.ParenthesizedType, tree: TreeHandle): T.ParenthesizedType.Parsed {
@@ -11151,7 +11116,7 @@ const wrapExportSpecifiers$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
 	decorations: [
-		{ accessor: 'typeKeyword', storage: '_type_keyword', many: false },
+		{ accessor: 'typeOnly', storage: '_type_only', many: false },
 		{ accessor: 'alias', storage: '_alias', many: false }
 	]
 };
@@ -13835,7 +13800,7 @@ export function wrapImportSpecifierName(data: T.ImportSpecifierName, tree: TreeH
 		...data,
 		$type: TSKindId.ImportSpecifierName as const,
 		$with: undefined as unknown as object,
-		typeKeyword: O.objectImportSpecifierName$typeKeyword,
+		typeOnly: O.objectImportSpecifierName$typeOnly,
 		name: O.objectImportSpecifierName$name,
 		$render: objectRender,
 		toString: handleToString,
@@ -13854,7 +13819,7 @@ export function wrapImportSpecifierName(data: T.ImportSpecifierName, tree: TreeH
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeKeyword: O.objectImportSpecifierName$with$typeKeyword,
+		typeOnly: O.objectImportSpecifierName$with$typeOnly,
 		name: O.objectImportSpecifierName$with$name,
 		[RECEIVER]: node
 	};
@@ -13866,11 +13831,11 @@ function wrapImportSpecifierName$with(node: Held, setter: string, args: readonly
 	const data = node[INPUT] as T.ImportSpecifierName;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (v: NonNullable<T.ImportSpecifierName['_type_keyword']>) =>
+		case 'typeOnly':
+			return applySetter(args, (v: NonNullable<T.ImportSpecifierName['_type_only']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportSpecifierName(
-						{ ...$edited(data), _type_keyword: admitSlot(handle, TSKindId.ImportSpecifierName, 'typeKeyword', v) },
+						{ ...$edited(data), _type_only: admitSlot(handle, TSKindId.ImportSpecifierName, 'typeOnly', v) },
 						tree
 					)
 				)
@@ -13894,7 +13859,7 @@ export function wrapImportSpecifierAs(data: T.ImportSpecifierAs, tree: TreeHandl
 		...data,
 		$type: TSKindId.ImportSpecifierAs as const,
 		$with: undefined as unknown as object,
-		typeKeyword: O.objectImportSpecifierAs$typeKeyword,
+		typeOnly: O.objectImportSpecifierAs$typeOnly,
 		name: O.objectImportSpecifierAs$name,
 		alias: O.objectImportSpecifierAs$alias,
 		$render: objectRender,
@@ -13914,7 +13879,7 @@ export function wrapImportSpecifierAs(data: T.ImportSpecifierAs, tree: TreeHandl
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeKeyword: O.objectImportSpecifierAs$with$typeKeyword,
+		typeOnly: O.objectImportSpecifierAs$with$typeOnly,
 		name: O.objectImportSpecifierAs$with$name,
 		alias: O.objectImportSpecifierAs$with$alias,
 		[RECEIVER]: node
@@ -13927,11 +13892,11 @@ function wrapImportSpecifierAs$with(node: Held, setter: string, args: readonly u
 	const data = node[INPUT] as T.ImportSpecifierAs;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_type_keyword']>) =>
+		case 'typeOnly':
+			return applySetter(args, (v: NonNullable<T.ImportSpecifierAs['_type_only']>) =>
 				rebuilt(node, handle, () =>
 					wrapImportSpecifierAs(
-						{ ...$edited(data), _type_keyword: admitSlot(handle, TSKindId.ImportSpecifierAs, 'typeKeyword', v) },
+						{ ...$edited(data), _type_only: admitSlot(handle, TSKindId.ImportSpecifierAs, 'typeOnly', v) },
 						tree
 					)
 				)
@@ -19022,7 +18987,7 @@ const viewExportClause$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
 	decorations: [
-		{ accessor: 'typeKeyword', storage: '_type_keyword', many: false },
+		{ accessor: 'typeOnly', storage: '_type_only', many: false },
 		{ accessor: 'alias', storage: '_alias', many: false }
 	]
 };
@@ -19090,8 +19055,8 @@ function viewExportClause(data: RecordPosition, tree: TreeHandle): T.ExportClaus
 	return node as unknown as T.ExportClause.Parsed;
 }
 
-function viewExportSpecifier$typeKeyword(this: RecordHandle) {
-	return childSlot(this, 2, 1, 2, 2);
+function viewExportSpecifier$typeOnly(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
 }
 function viewExportSpecifier$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.String | TSKindId.DefaultKeyword>(this, 3, 1, 3, 3);
@@ -19107,7 +19072,7 @@ function viewExportSpecifier(data: RecordPosition, tree: TreeHandle): T.ExportSp
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeKeyword: viewExportSpecifier$typeKeyword,
+		typeOnly: viewExportSpecifier$typeOnly,
 		name: viewExportSpecifier$name,
 		alias: viewExportSpecifier$alias,
 		$with: undefined as unknown as object,
@@ -19121,15 +19086,15 @@ function viewExportSpecifier(data: RecordPosition, tree: TreeHandle): T.ExportSp
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeKeyword: $with$typeKeyword, name: $with$name, alias: $with$alias, [RECEIVER]: node };
+	node.$with = { typeOnly: $with$typeOnly, name: $with$name, alias: $with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ExportSpecifier.Parsed;
 }
 
 function viewImportStatement$typeKeyword(this: RecordHandle) {
-	return childSlot(this, 2, 1, 2, 2);
+	return recordFlag(this, 2, 0);
 }
-function viewImportStatement$fromClause(this: RecordHandle) {
+function viewImportStatement$moduleSpecifier(this: RecordHandle) {
 	return viewSlot<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>(this, 3, 1, 1, 3);
 }
 function viewImportStatement$importAttribute(this: RecordHandle) {
@@ -19147,7 +19112,7 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		typeKeyword: viewImportStatement$typeKeyword,
-		fromClause: viewImportStatement$fromClause,
+		moduleSpecifier: viewImportStatement$moduleSpecifier,
 		importAttribute: viewImportStatement$importAttribute,
 		terminator: viewImportStatement$terminator,
 		$with: undefined as unknown as object,
@@ -19163,7 +19128,7 @@ function viewImportStatement(data: RecordPosition, tree: TreeHandle): T.ImportSt
 	};
 	node.$with = {
 		typeKeyword: $with$typeKeyword,
-		fromClause: $with$fromClause,
+		moduleSpecifier: $with$moduleSpecifier,
 		importAttribute: $with$importAttribute,
 		terminator: $with$terminator,
 		[RECEIVER]: node
@@ -19302,7 +19267,7 @@ function viewNamedImports(data: RecordPosition, tree: TreeHandle): T.NamedImport
 	return node as unknown as T.NamedImports.Parsed;
 }
 
-function viewImportAttribute$attributeKind(this: RecordHandle) {
+function viewImportAttribute$operator(this: RecordHandle) {
 	return childSlot(this, 2, 1, 2, 2);
 }
 function viewImportAttribute$object(this: RecordHandle) {
@@ -19327,7 +19292,7 @@ function viewImportAttribute(data: RecordPosition, tree: TreeHandle): T.ImportAt
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		attributeKind: viewImportAttribute$attributeKind,
+		operator: viewImportAttribute$operator,
 		object: viewImportAttribute$object,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -19340,7 +19305,7 @@ function viewImportAttribute(data: RecordPosition, tree: TreeHandle): T.ImportAt
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributeKind: $with$attributeKind, object: $with$object, [RECEIVER]: node };
+	node.$with = { operator: $with$operator, object: $with$object, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportAttribute.Parsed;
 }
@@ -23303,7 +23268,7 @@ function viewTypeQueryCallExpressionInTypeAnnotation(
 	return node as unknown as T.TypeQueryCallExpressionInTypeAnnotation.Parsed;
 }
 
-function viewAsserts$value(this: RecordHandle) {
+function viewAsserts$content(this: RecordHandle) {
 	return viewSlot<T.TypePredicate | T.Identifier | TSKindId.This>(this, 2, 1, 3, 2);
 }
 function viewAsserts(data: RecordPosition, tree: TreeHandle): T.Asserts.Parsed {
@@ -23314,7 +23279,7 @@ function viewAsserts(data: RecordPosition, tree: TreeHandle): T.Asserts.Parsed {
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		value: viewAsserts$value,
+		content: viewAsserts$content,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -23326,7 +23291,7 @@ function viewAsserts(data: RecordPosition, tree: TreeHandle): T.Asserts.Parsed {
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { value: $with$value, [RECEIVER]: node };
+	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.Asserts.Parsed;
 }
@@ -24064,7 +24029,7 @@ function viewIndexTypeQuery(data: RecordPosition, tree: TreeHandle): T.IndexType
 	return node as unknown as T.IndexTypeQuery.Parsed;
 }
 
-function viewLookupType$type(this: RecordHandle) {
+function viewLookupType$objectType(this: RecordHandle) {
 	return viewSlot<T.PrimaryType>(this, 2, 1, 3, 2);
 }
 function viewLookupType$indexType(this: RecordHandle) {
@@ -24078,7 +24043,7 @@ function viewLookupType(data: RecordPosition, tree: TreeHandle): T.LookupType.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		type: viewLookupType$type,
+		objectType: viewLookupType$objectType,
 		indexType: viewLookupType$indexType,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -24091,7 +24056,7 @@ function viewLookupType(data: RecordPosition, tree: TreeHandle): T.LookupType.Pa
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: $with$type, indexType: $with$indexType, [RECEIVER]: node };
+	node.$with = { objectType: $with$objectType, indexType: $with$indexType, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.LookupType.Parsed;
 }
@@ -24166,34 +24131,6 @@ function viewLiteralType(data: RecordPosition, tree: TreeHandle): T.LiteralType.
 	node.$with = { content: $with$content, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.LiteralType.Parsed;
-}
-
-function viewFlowMaybeType$type(this: RecordHandle) {
-	return viewSlot<T.PrimaryType>(this, 2, 1, 3, 2);
-}
-function viewFlowMaybeType(data: RecordPosition, tree: TreeHandle): T.FlowMaybeType.Parsed {
-	const node = {
-		$type: TSKindId.FlowMaybeType as const,
-		$tree: tree,
-		$at: data.$at,
-		$words: positionWords(data),
-		$cache: undefined as Record<number, unknown> | undefined,
-		$_layout: data.$_layout,
-		type: viewFlowMaybeType$type,
-		$with: undefined as unknown as object,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$query: data.$_layout === undefined ? undefined : handleQuery,
-		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$with = { type: $with$type, [RECEIVER]: node };
-	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
-	return node as unknown as T.FlowMaybeType.Parsed;
 }
 
 function viewParenthesizedType$type(this: RecordHandle) {
@@ -25005,7 +24942,7 @@ const viewExportSpecifiers$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
 	decorations: [
-		{ accessor: 'typeKeyword', storage: '_type_keyword', many: false },
+		{ accessor: 'typeOnly', storage: '_type_only', many: false },
 		{ accessor: 'alias', storage: '_alias', many: false }
 	]
 };
@@ -26645,8 +26582,8 @@ function viewYieldExpressionDelegate(data: RecordPosition, tree: TreeHandle): T.
 	return node as unknown as T.YieldExpressionDelegate.Parsed;
 }
 
-function viewImportSpecifierName$typeKeyword(this: RecordHandle) {
-	return childSlot(this, 2, 1, 2, 2);
+function viewImportSpecifierName$typeOnly(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
 }
 function viewImportSpecifierName$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3, 1, 1, 3);
@@ -26659,7 +26596,7 @@ function viewImportSpecifierName(data: RecordPosition, tree: TreeHandle): T.Impo
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeKeyword: viewImportSpecifierName$typeKeyword,
+		typeOnly: viewImportSpecifierName$typeOnly,
 		name: viewImportSpecifierName$name,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -26672,13 +26609,13 @@ function viewImportSpecifierName(data: RecordPosition, tree: TreeHandle): T.Impo
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeKeyword: $with$typeKeyword, name: $with$name, [RECEIVER]: node };
+	node.$with = { typeOnly: $with$typeOnly, name: $with$name, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpecifierName.Parsed;
 }
 
-function viewImportSpecifierAs$typeKeyword(this: RecordHandle) {
-	return childSlot(this, 2, 1, 2, 2);
+function viewImportSpecifierAs$typeOnly(this: RecordHandle) {
+	return recordFlag(this, 2, 0);
 }
 function viewImportSpecifierAs$name(this: RecordHandle) {
 	return viewSlot<T.Identifier | T.String | TSKindId.DefaultKeyword>(this, 3, 1, 3, 3);
@@ -26694,7 +26631,7 @@ function viewImportSpecifierAs(data: RecordPosition, tree: TreeHandle): T.Import
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		typeKeyword: viewImportSpecifierAs$typeKeyword,
+		typeOnly: viewImportSpecifierAs$typeOnly,
 		name: viewImportSpecifierAs$name,
 		alias: viewImportSpecifierAs$alias,
 		$with: undefined as unknown as object,
@@ -26708,7 +26645,7 @@ function viewImportSpecifierAs(data: RecordPosition, tree: TreeHandle): T.Import
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeKeyword: $with$typeKeyword, name: $with$name, alias: $with$alias, [RECEIVER]: node };
+	node.$with = { typeOnly: $with$typeOnly, name: $with$name, alias: $with$alias, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ImportSpecifierAs.Parsed;
 }
@@ -29221,9 +29158,6 @@ function $with$asserts(this: Received<RecordPosition>, ...args: unknown[]): unkn
 function $with$async(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.async'), _wrap, 'async', args);
 }
-function $with$attributeKind(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.attributeKind'), _wrap, 'attributeKind', args);
-}
 function $with$automaticSemicolon(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.automaticSemicolon'), _wrap, 'automaticSemicolon', args);
 }
@@ -29309,9 +29243,6 @@ function $with$formalParametersElementsReceiverGroup(this: Received<RecordPositi
 }
 function $with$fraction(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.fraction'), _wrap, 'fraction', args);
-}
-function $with$fromClause(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.fromClause'), _wrap, 'fromClause', args);
 }
 function $with$function(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.function'), _wrap, 'function', args);
@@ -29403,6 +29334,9 @@ function $with$methodSignature(this: Received<RecordPosition>, ...args: unknown[
 function $with$moduleExportName(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.moduleExportName'), _wrap, 'moduleExportName', args);
 }
+function $with$moduleSpecifier(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.moduleSpecifier'), _wrap, 'moduleSpecifier', args);
+}
 function $with$name(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.name'), _wrap, 'name', args);
 }
@@ -29411,6 +29345,9 @@ function $with$namespaceExport(this: Received<RecordPosition>, ...args: unknown[
 }
 function $with$object(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.object'), _wrap, 'object', args);
+}
+function $with$objectType(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.objectType'), _wrap, 'objectType', args);
 }
 function $with$operator(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.operator'), _wrap, 'operator', args);
@@ -29709,7 +29646,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.LookupType]: (d, t) => wrapLookupType(d as unknown as T.LookupType, t),
 	[TSKindId.MappedTypeClause]: (d, t) => wrapMappedTypeClause(d as unknown as T.MappedTypeClause, t),
 	[TSKindId.LiteralType]: (d, t) => wrapLiteralType(d as unknown as T.LiteralType, t),
-	[TSKindId.FlowMaybeType]: (d, t) => wrapFlowMaybeType(d as unknown as T.FlowMaybeType, t),
 	[TSKindId.ParenthesizedType]: (d, t) => wrapParenthesizedType(d as unknown as T.ParenthesizedType, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.ObjectType]: (d, t) => wrapObjectType(d as unknown as T.ObjectType, t),
@@ -30001,7 +29937,6 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.LookupType]: viewLookupType,
 	[TSKindId.MappedTypeClause]: viewMappedTypeClause,
 	[TSKindId.LiteralType]: viewLiteralType,
-	[TSKindId.FlowMaybeType]: viewFlowMaybeType,
 	[TSKindId.ParenthesizedType]: viewParenthesizedType,
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.ObjectType]: viewObjectType,

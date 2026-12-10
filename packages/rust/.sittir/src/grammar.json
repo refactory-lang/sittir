@@ -514,7 +514,7 @@
         },
         {
           "type": "FIELD",
-          "name": "operator",
+          "name": "kleene",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -796,7 +796,7 @@
         },
         {
           "type": "FIELD",
-          "name": "operator",
+          "name": "kleene",
           "content": {
             "type": "CHOICE",
             "members": [
@@ -1903,17 +1903,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "metavariable"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "identifier"
           }
         },
         {
@@ -2033,17 +2024,8 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "identifier"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "metavariable"
-              }
-            ]
+            "type": "SYMBOL",
+            "name": "identifier"
           }
         },
         {
@@ -3331,15 +3313,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "metavariable",
-          "annotations": {
-            "variant": "metavariable",
-            "variantOf": "_type",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
           "name": "pointer_type",
           "annotations": {
             "variant": "pointer",
@@ -3416,13 +3389,18 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "macro_invocation",
-          "annotations": {
-            "variant": "macro_invocation",
-            "variantOf": "_type",
-            "definedBy": "enrich"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "macro_invocation",
+            "annotations": {
+              "variant": "macro_invocation",
+              "variantOf": "_type",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "macro_type"
         },
         {
           "type": "SYMBOL",
@@ -4649,15 +4627,6 @@
           "name": "index_expression",
           "annotations": {
             "variant": "index",
-            "variantOf": "_expression_except_range",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "metavariable",
-          "annotations": {
-            "variant": "metavariable",
             "variantOf": "_expression_except_range",
             "definedBy": "enrich"
           }
@@ -8556,15 +8525,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "metavariable",
-          "annotations": {
-            "variant": "metavariable",
-            "variantOf": "_path",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
           "name": "super",
           "annotations": {
             "variant": "super",
@@ -9212,7 +9172,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_attributed_type_parameter"
+                "name": "_attributed_type_parameter_type_parameters"
               },
               "named": true,
               "value": "attributed_type_parameter"
@@ -9237,7 +9197,7 @@
                     "type": "ALIAS",
                     "content": {
                       "type": "SYMBOL",
-                      "name": "_attributed_type_parameter"
+                      "name": "_attributed_type_parameter_type_parameters"
                     },
                     "named": true,
                     "value": "attributed_type_parameter"
@@ -11874,10 +11834,6 @@
         "hoisted": true
       }
     },
-    "_kw_operator": {
-      "type": "STRING",
-      "value": ".."
-    },
     "_kw_trailing_comma": {
       "type": "STRING",
       "value": ","
@@ -12435,7 +12391,7 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "trait_clause",
+              "name": "trait",
               "content": {
                 "type": "CHOICE",
                 "members": [
@@ -12568,7 +12524,7 @@
           "members": [
             {
               "type": "FIELD",
-              "name": "trait_clause",
+              "name": "trait",
               "content": {
                 "type": "CHOICE",
                 "members": [
@@ -13151,6 +13107,10 @@
       "annotations": {
         "hoisted": true
       }
+    },
+    "_kw_operator": {
+      "type": "STRING",
+      "value": ".."
     },
     "range_expression_bounded": {
       "type": "PREC_LEFT",
@@ -14935,62 +14895,6 @@
         "hoisted": true
       }
     },
-    "_attributed_type_parameter": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "attribute_item"
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "metavariable",
-              "annotations": {
-                "variant": "metavariable",
-                "variantOf": "type_parameters_elements",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "type_parameter",
-              "annotations": {
-                "variant": "type_parameter",
-                "variantOf": "type_parameters_elements",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "lifetime_parameter",
-              "annotations": {
-                "variant": "lifetime_parameter",
-                "variantOf": "type_parameters_elements",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "SYMBOL",
-              "name": "const_parameter",
-              "annotations": {
-                "variant": "const_parameter",
-                "variantOf": "type_parameters_elements",
-                "definedBy": "enrich"
-              }
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "_argument": {
       "type": "SEQ",
       "members": [
@@ -15466,22 +15370,32 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "const_block",
-          "annotations": {
-            "variant": "const_block",
-            "variantOf": "_pattern",
-            "definedBy": "enrich"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "const_block",
+            "annotations": {
+              "variant": "const",
+              "variantOf": "_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "const_pattern"
         },
         {
-          "type": "SYMBOL",
-          "name": "macro_invocation",
-          "annotations": {
-            "variant": "macro_invocation",
-            "variantOf": "_pattern",
-            "definedBy": "enrich"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "macro_invocation",
+            "annotations": {
+              "variant": "macro",
+              "variantOf": "_pattern",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "macro_pattern"
         },
         {
           "type": "ALIAS",
@@ -15589,6 +15503,53 @@
         {
           "type": "STRING",
           "value": "]"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "_attributed_type_parameter_type_parameters": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "attribute_item"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "type_parameter",
+              "annotations": {
+                "variant": "type_parameter",
+                "variantOf": "type_parameters_elements",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "lifetime_parameter",
+              "annotations": {
+                "variant": "lifetime_parameter",
+                "variantOf": "type_parameters_elements",
+                "definedBy": "enrich"
+              }
+            },
+            {
+              "type": "SYMBOL",
+              "name": "const_parameter",
+              "annotations": {
+                "variant": "const_parameter",
+                "variantOf": "type_parameters_elements",
+                "definedBy": "enrich"
+              }
+            }
+          ]
         }
       ],
       "annotations": {
@@ -16321,10 +16282,6 @@
     [
       "_primitive_type",
       "_pattern_without_range"
-    ],
-    [
-      "_type",
-      "_attributed_type_parameter"
     ],
     [
       "_type",

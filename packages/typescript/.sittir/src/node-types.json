@@ -1050,14 +1050,6 @@
         "named": false
       },
       {
-        "type": "existential_type",
-        "named": true
-      },
-      {
-        "type": "flow_maybe_type",
-        "named": true
-      },
-      {
         "type": "generic_type",
         "named": true
       },
@@ -1914,25 +1906,24 @@
   {
     "type": "asserts",
     "named": true,
-    "fields": {
-      "value": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "this",
-            "named": true
-          },
-          {
-            "type": "type_predicate",
-            "named": true
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "this",
+          "named": true
+        },
+        {
+          "type": "type_predicate",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3495,11 +3486,6 @@
     }
   },
   {
-    "type": "existential_type",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "export_clause",
     "named": true,
     "fields": {
@@ -3555,16 +3541,12 @@
           }
         ]
       },
-      "type_keyword": {
+      "type_only": {
         "multiple": false,
         "required": false,
         "types": [
           {
             "type": "type",
-            "named": false
-          },
-          {
-            "type": "typeof",
             "named": false
           }
         ]
@@ -3953,22 +3935,6 @@
         "types": [
           {
             "type": "statement_block",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "flow_maybe_type",
-    "named": true,
-    "fields": {
-      "type": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "primary_type",
             "named": true
           }
         ]
@@ -5018,20 +4984,6 @@
     "type": "import_attribute",
     "named": true,
     "fields": {
-      "attribute_kind": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "assert",
-            "named": false
-          },
-          {
-            "type": "with",
-            "named": false
-          }
-        ]
-      },
       "object": {
         "multiple": false,
         "required": true,
@@ -5163,16 +5115,12 @@
           }
         ]
       },
-      "type_keyword": {
+      "type_only": {
         "multiple": false,
         "required": false,
         "types": [
           {
             "type": "type",
-            "named": false
-          },
-          {
-            "type": "typeof",
             "named": false
           }
         ]
@@ -5193,16 +5141,12 @@
           }
         ]
       },
-      "type_keyword": {
+      "type_only": {
         "multiple": false,
         "required": false,
         "types": [
           {
             "type": "type",
-            "named": false
-          },
-          {
-            "type": "typeof",
             "named": false
           }
         ]
@@ -5229,7 +5173,17 @@
     "type": "import_statement",
     "named": true,
     "fields": {
-      "from_clause": {
+      "import_attribute": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "import_attribute",
+            "named": true
+          }
+        ]
+      },
+      "module_specifier": {
         "multiple": false,
         "required": true,
         "types": [
@@ -5243,16 +5197,6 @@
           },
           {
             "type": "string",
-            "named": true
-          }
-        ]
-      },
-      "import_attribute": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "import_attribute",
             "named": true
           }
         ]
@@ -5277,10 +5221,6 @@
         "types": [
           {
             "type": "type",
-            "named": false
-          },
-          {
-            "type": "typeof",
             "named": false
           }
         ]
@@ -5853,7 +5793,7 @@
           }
         ]
       },
-      "type": {
+      "object_type": {
         "multiple": false,
         "required": true,
         "types": [
@@ -7431,16 +7371,6 @@
           {
             "type": "accessibility_modifier",
             "named": true
-          }
-        ]
-      },
-      "accessor": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "accessor",
-            "named": false
           }
         ]
       },

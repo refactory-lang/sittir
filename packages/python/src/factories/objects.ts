@@ -37,9 +37,9 @@ import {
 	hydrateStored,
 	holdBuiltItems,
 	storedElements,
-	elementsWith,
 	seatWith,
 	groupField,
+	elementsWith,
 	rebuilt,
 	refuseJSON,
 	nodeEquals,
@@ -3244,22 +3244,28 @@ export function objectNonlocalStatement$with$names(this: WithMembers, ...args: u
 
 export function buildExecStatement<
 	CodeSlot extends T.ExecStatement.Config['code'],
-	InClausesSlot extends T.ExecStatement.Config['inClauses']
->(config: RefusingConfig<T.ExecStatement.Config, { code: CodeSlot; inClauses: InClausesSlot }>): T.ExecStatement.Bound;
+	ExecStatementGroupSlot extends T.ExecStatement.Config['execStatementGroup']
+>(
+	config: RefusingConfig<T.ExecStatement.Config, { code: CodeSlot; execStatementGroup: ExecStatementGroupSlot }>
+): T.ExecStatement.Bound;
 export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
 	const _code = config.code;
-	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
+	const _exec_statement_group = config.execStatementGroup;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'exec_statement', { code: _code, inClauses: _in_clause });
+	if (handle !== undefined)
+		admitChildren(handle, 'exec_statement', { code: _code, execStatementGroup: _exec_statement_group });
 	const node = {
 		$type: TSKindId.ExecStatement as const,
 		_code,
-		_in_clause,
+		_exec_statement_group,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		code: objectExecStatement$code,
-		inClauses: objectExecStatement$inClauses,
+		execStatementGroup: objectExecStatement$execStatementGroup,
+		globals: _exec_statement_group === undefined ? undefined : objectExecStatement$globals,
+		locals: _exec_statement_group === undefined ? undefined : objectExecStatement$locals,
+		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -3272,7 +3278,13 @@ export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatem
 		[WITH]: buildExecStatement$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { code: objectExecStatement$with$code, inClauses: objectExecStatement$with$inClauses, [RECEIVER]: node };
+	node.$with = {
+		code: objectExecStatement$with$code,
+		execStatementGroup: objectExecStatement$with$execStatementGroup,
+		globals: objectExecStatement$with$globals,
+		locals: objectExecStatement$with$locals,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ExecStatement.Bound;
 }
@@ -3280,19 +3292,56 @@ export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatem
 function buildExecStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ExecStatement.Config;
+	const readGroup_execStatementGroup = () =>
+		(node as unknown as Readonly<Record<string, object | undefined>>)['_exec_statement_group'];
 	switch (setter) {
 		case 'code':
 			return applySetter(args, (value: Admit<T.String | T.Identifier>) =>
 				rebuilt(node, handle, () => buildExecStatement({ ...config, code: value }))
 			);
-		case 'inClauses':
-			return applySetter(
-				args,
-				(
-					...values: Admit<
-						Extract<NonNullable<NonNullable<T.ExecStatement.Config>['inClauses']>, readonly unknown[]>[number][]
-					>
-				) => rebuilt(node, handle, () => buildExecStatement({ ...config, inClauses: restItems('inClauses', values) }))
+		case 'execStatementGroup':
+			return applySetter(args, (value?: Admit<T.ExecStatementGroup>) =>
+				rebuilt(node, handle, () => buildExecStatement({ ...config, execStatementGroup: value }))
+			);
+		case 'globals':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					seatWith(
+						{
+							slot: 'execStatementGroup',
+							stored: '_exec_statement_group',
+							make: buildExecStatementGroup,
+							keys: [
+								{ name: 'globals', rest: false, required: true },
+								{ name: 'locals', rest: false }
+							]
+						},
+						'globals',
+						args,
+						(value?: Admit<T.ExecStatementGroup>) => buildExecStatement({ ...config, execStatementGroup: value }),
+						() => readGroup_execStatementGroup.call(node)
+					)
+				)
+			);
+		case 'locals':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					seatWith(
+						{
+							slot: 'execStatementGroup',
+							stored: '_exec_statement_group',
+							make: buildExecStatementGroup,
+							keys: [
+								{ name: 'globals', rest: false, required: true },
+								{ name: 'locals', rest: false }
+							]
+						},
+						'locals',
+						args,
+						(value?: Admit<T.ExecStatementGroup>) => buildExecStatement({ ...config, execStatementGroup: value }),
+						() => readGroup_execStatementGroup.call(node)
+					)
+				)
 			);
 	}
 	throw new Error(`exec_statement has no $with.${setter}`);
@@ -3300,14 +3349,26 @@ function buildExecStatement$with(node: Held, setter: string, args: readonly unkn
 export function objectExecStatement$code(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_code');
 }
-export function objectExecStatement$inClauses(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_in_clause');
+export function objectExecStatement$execStatementGroup(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exec_statement_group');
+}
+export function objectExecStatement$globals(this: Held): unknown {
+	return groupField(objectSlot(this, '_exec_statement_group') as object | undefined, 'globals');
+}
+export function objectExecStatement$locals(this: Held): unknown {
+	return groupField(objectSlot(this, '_exec_statement_group') as object | undefined, 'locals');
 }
 export function objectExecStatement$with$code(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'code', args);
 }
-export function objectExecStatement$with$inClauses(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'inClauses', args);
+export function objectExecStatement$with$execStatementGroup(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'execStatementGroup', args);
+}
+export function objectExecStatement$with$globals(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'globals', args);
+}
+export function objectExecStatement$with$locals(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'locals', args);
 }
 
 export function buildTypeAliasStatement<
@@ -15073,6 +15134,75 @@ export function objectYieldFromClause$with$expression(this: WithMembers, ...args
 	return callSetter(this, 'expression', args);
 }
 
+export function buildExecStatementGroup<
+	GlobalsSlot extends T.ExecStatementGroup.Config['globals'],
+	LocalsSlot extends T.ExecStatementGroup.Config['locals']
+>(
+	config: RefusingConfig<T.ExecStatementGroup.Config, { globals: GlobalsSlot; locals: LocalsSlot }>
+): T.ExecStatementGroup.Bound;
+export function buildExecStatementGroup(config: T.ExecStatementGroup.Config): T.ExecStatementGroup.Bound {
+	currentHandle()?.admit?.(TSKindId.ExecStatementGroup, [config]);
+	const _globals = kindIdStorage<NonNullable<T.ExecStatementGroup['_globals']>>(config.globals);
+	const _locals = kindIdStorage<NonNullable<T.ExecStatementGroup['_locals']>>(config.locals);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'exec_statement_group', { globals: _globals, locals: _locals });
+	const node = {
+		$type: TSKindId.ExecStatementGroup as const,
+		_globals,
+		_locals,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		globals: objectExecStatementGroup$globals,
+		locals: objectExecStatementGroup$locals,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildExecStatementGroup$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		globals: objectExecStatementGroup$with$globals,
+		locals: objectExecStatementGroup$with$locals,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExecStatementGroup.Bound;
+}
+
+function buildExecStatementGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.ExecStatementGroup.Config;
+	switch (setter) {
+		case 'globals':
+			return applySetter(args, (value: Admit<NonNullable<T.ExecStatementGroup.Config>['globals']>) =>
+				rebuilt(node, handle, () => buildExecStatementGroup({ ...config, globals: value }))
+			);
+		case 'locals':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExecStatementGroup.Config>['locals']>) =>
+				rebuilt(node, handle, () => buildExecStatementGroup({ ...config, locals: value }))
+			);
+	}
+	throw new Error(`exec_statement_group has no $with.${setter}`);
+}
+export function objectExecStatementGroup$globals(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_globals');
+}
+export function objectExecStatementGroup$locals(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_locals');
+}
+export function objectExecStatementGroup$with$globals(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'globals', args);
+}
+export function objectExecStatementGroup$with$locals(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'locals', args);
+}
+
 export function buildTypeParamTypeVar<
 	NameSlot extends T.TypeParamTypeVar.Config['name'],
 	BoundsSlot extends T.TypeParamTypeVar.Config['bounds']
@@ -17084,6 +17214,7 @@ export type FluentKindMap = {
 	suite_empty: T.SuiteEmpty.Bound;
 	comparison_operator_comparator: T.ComparisonOperatorComparator.Bound;
 	yield_from_clause: T.YieldFromClause.Bound;
+	exec_statement_group: T.ExecStatementGroup.Bound;
 	type_param_type_var: T.TypeParamTypeVar.Bound;
 	type_param_type_var_tuple: T.TypeParamTypeVarTuple.Bound;
 	type_param_param_spec: T.TypeParamParamSpec.Bound;
@@ -17293,6 +17424,7 @@ export const _factoryMap = {
 	suite_empty: buildSuiteEmpty,
 	comparison_operator_comparator: buildComparisonOperatorComparator,
 	yield_from_clause: buildYieldFromClause,
+	exec_statement_group: buildExecStatementGroup,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,

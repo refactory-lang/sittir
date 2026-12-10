@@ -184,6 +184,7 @@ export {
 	coerceToSuiteEmpty as buildSuiteEmpty,
 	coerceToComparisonOperatorComparator as buildComparisonOperatorComparator,
 	coerceToYieldFromClause as buildYieldFromClause,
+	coerceToExecStatementGroup as buildExecStatementGroup,
 	coerceToTypeParamTypeVar as buildTypeParamTypeVar,
 	coerceToTypeParamTypeVarTuple as buildTypeParamTypeVarTuple,
 	coerceToTypeParamParamSpec as buildTypeParamParamSpec,
@@ -230,6 +231,11 @@ export const matchStatement$seated: Seat<
 	T.MatchStatement.LooseArgs,
 	ReturnType<typeof C.coerceToMatchStatement>
 > = K.matchStatement$subject(C.coerceToMatchStatement, C.coerceToSubjects);
+
+export const execStatement$seated: Seat<
+	T.ExecStatement.LooseArgs,
+	ReturnType<typeof C.coerceToExecStatement>
+> = K.execStatement$flatten$execStatementGroup(C.coerceToExecStatement, C.coerceToExecStatementGroup);
 
 export const classPattern$seated: Seat<
 	T.ClassPattern.LooseArgs,

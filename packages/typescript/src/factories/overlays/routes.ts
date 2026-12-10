@@ -27,13 +27,13 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly default: Overlay.Routes<Builders>['namespaceExport$default'];
 	};
 	readonly importStatement$clauseFrom: <
-		const V extends OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'fromClause'> &
+		const V extends OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'moduleSpecifier'> &
 			ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'fromClause'> &
+				OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'moduleSpecifier'> &
 					ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildImportStatement']>
@@ -139,6 +139,18 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly namedImports: Overlay.Routes<Builders>['importClause$defaultImport$importClauseGroup$namedImports'];
 			};
 		};
+	};
+	readonly importAttribute$with: <const V extends OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildImportAttribute']>
+	) => ReturnType<Builders['buildImportAttribute']>;
+	readonly importAttribute$assert: <const V extends OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportAttribute']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildImportAttribute']>
+	) => ReturnType<Builders['buildImportAttribute']>;
+	readonly importAttribute: Builders['buildImportAttribute'] & {
+		readonly with: Overlay.Routes<Builders>['importAttribute$with'];
+		readonly assert: Overlay.Routes<Builders>['importAttribute$assert'];
 	};
 	readonly catchClause: Builders['catchClause$seated'];
 	readonly classHeritage$extendsClause: Seat<
@@ -306,6 +318,14 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration$ambient'];
 		readonly global: Overlay.Routes<Builders>['ambientDeclaration$global'];
 		readonly module: Builders['buildAmbientDeclarationModule'];
+	};
+	readonly asserts$typePredicate: Seat<ArgsOf<Builders['buildTypePredicate']>, ReturnType<typeof F.buildAsserts>>;
+	readonly asserts$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildAsserts>>;
+	readonly asserts$this: (options?: OptionsArg<Builders['buildAsserts']>) => ReturnType<Builders['buildAsserts']>;
+	readonly asserts: Builders['buildAsserts'] & {
+		readonly typePredicate: Overlay.Routes<Builders>['asserts$typePredicate'];
+		readonly identifier: Overlay.Routes<Builders>['asserts$identifier'];
+		readonly this: Overlay.Routes<Builders>['asserts$this'];
 	};
 	readonly typeQueryMemberExpression$dot: <
 		const V extends OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>
@@ -2039,7 +2059,7 @@ export const namespaceExport$default =
 export const importStatement$clauseFrom =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
-		config: OmitEach<ArgsOf<PF>[0], 'fromClause'> & ConfigObject<ArgsOf<CF>[0]>,
+		config: OmitEach<ArgsOf<PF>[0], 'moduleSpecifier'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> => {
 		const rest: Record<string, unknown> = {};
@@ -2048,7 +2068,7 @@ export const importStatement$clauseFrom =
 			if (key === 'importClause' || key === 'source') inner[key] = value;
 			else rest[key] = value;
 		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, fromClause: _c(child)(inner) } as never, options as never);
+		return _s<ReturnType<PF>>(parent)({ ...rest, moduleSpecifier: _c(child)(inner) } as never, options as never);
 	};
 
 export const importClauseGroup$namespaceImport =
@@ -2112,6 +2132,15 @@ export const importClause$defaultImport$importClauseGroup$namedImports =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const importAttribute$with =
+	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
+export const importAttribute$assert =
+	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>
+	(config: OmitEach<ArgsOf<PF>[0], 'operator'>, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)({ ...config, operator: value } as never, options as never);
 
 export const catchClause$flatten$catchClauseGroup =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -2264,6 +2293,19 @@ export const ambientDeclaration$global =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const asserts$typePredicate =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const asserts$identifier =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const asserts$this =
+	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
+	(options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(value as never, options as never);
 
 export const typeQueryMemberExpression$dot =
 	<PF extends (config: never) => unknown>(parent: PF, value: unknown) =>

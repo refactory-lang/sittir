@@ -551,7 +551,7 @@ export function buildExportSpecifier<
 >(config: RefusingConfig<T.ExportSpecifier.Config, { name: NameSlot; alias: AliasSlot }>): T.ExportSpecifier.Bound;
 export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.ExportSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportSpecifier, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ExportSpecifier['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		rejectKeywordText(
 			kindIdStorage<NonNullable<T.ExportSpecifier['_name']>>(config.name),
@@ -576,15 +576,15 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_specifier', { typeKeyword: _type_keyword, name: _name, alias: _alias });
+		admitChildren(handle, 'export_specifier', { typeOnly: _type_only, name: _name, alias: _alias });
 	const node = {
 		$type: TSKindId.ExportSpecifier as const,
-		_type_keyword,
+		_type_only,
 		_name,
 		_alias,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		typeKeyword: objectExportSpecifier$typeKeyword,
+		typeOnly: objectExportSpecifier$typeOnly,
 		name: objectExportSpecifier$name,
 		alias: objectExportSpecifier$alias,
 		$render: objectRender,
@@ -600,7 +600,7 @@ export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.Export
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeKeyword: objectExportSpecifier$with$typeKeyword,
+		typeOnly: objectExportSpecifier$with$typeOnly,
 		name: objectExportSpecifier$with$name,
 		alias: objectExportSpecifier$with$alias,
 		[RECEIVER]: node
@@ -613,9 +613,9 @@ function buildExportSpecifier$with(node: Held, setter: string, args: readonly un
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ExportSpecifier.Config;
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (value?: Admit<NonNullable<T.ExportSpecifier.Config>['typeKeyword']>) =>
-				rebuilt(node, handle, () => buildExportSpecifier({ ...config, typeKeyword: value }))
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExportSpecifier.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildExportSpecifier({ ...config, typeOnly: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<NonNullable<T.ExportSpecifier.Config>['name']>) =>
@@ -628,8 +628,8 @@ function buildExportSpecifier$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`export_specifier has no $with.${setter}`);
 }
-export function objectExportSpecifier$typeKeyword(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._type_keyword;
+export function objectExportSpecifier$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
 }
 export function objectExportSpecifier$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -637,8 +637,8 @@ export function objectExportSpecifier$name(this: Held & Readonly<Record<string, 
 export function objectExportSpecifier$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_alias');
 }
-export function objectExportSpecifier$with$typeKeyword(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeKeyword', args);
+export function objectExportSpecifier$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
 }
 export function objectExportSpecifier$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -650,12 +650,12 @@ export function objectExportSpecifier$with$alias(this: WithMembers, ...args: unk
 export const buildImport: TSKindId.Import = TSKindId.Import;
 
 export function buildImportStatement<
-	FromClauseSlot extends T.ImportStatement.Config['fromClause'],
+	ModuleSpecifierSlot extends T.ImportStatement.Config['moduleSpecifier'],
 	ImportAttributeSlot extends T.ImportStatement.Config['importAttribute']
 >(
 	config: RefusingConfig<
 		T.ImportStatement.Config,
-		{ fromClause: FromClauseSlot; importAttribute: ImportAttributeSlot }
+		{ moduleSpecifier: ModuleSpecifierSlot; importAttribute: ImportAttributeSlot }
 	>,
 	options?: T.ImportStatement.Options
 ): T.ImportStatement.Bound;
@@ -664,8 +664,8 @@ export function buildImportStatement(
 	options?: T.ImportStatement.Options
 ): T.ImportStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportStatement, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportStatement['_type_keyword']>>(config.typeKeyword);
-	const _from_clause = config.fromClause;
+	const _type_keyword = strictBooleanStorage(config.typeKeyword);
+	const _module_specifier = config.moduleSpecifier;
 	const _import_attribute = config.importAttribute;
 	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportStatement['_terminator']>>(options?.terminator, [
 		['\n', TSKindId.AutomaticSemicolon] as const,
@@ -675,20 +675,20 @@ export function buildImportStatement(
 	if (handle !== undefined)
 		admitChildren(handle, 'import_statement', {
 			typeKeyword: _type_keyword,
-			fromClause: _from_clause,
+			moduleSpecifier: _module_specifier,
 			importAttribute: _import_attribute,
 			terminator: _terminator
 		});
 	const node = {
 		$type: TSKindId.ImportStatement as const,
 		_type_keyword,
-		_from_clause,
+		_module_specifier,
 		_import_attribute,
 		_terminator,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		typeKeyword: objectImportStatement$typeKeyword,
-		fromClause: objectImportStatement$fromClause,
+		moduleSpecifier: objectImportStatement$moduleSpecifier,
 		importAttribute: objectImportStatement$importAttribute,
 		terminator: objectImportStatement$terminator,
 		$render: objectRender,
@@ -706,7 +706,7 @@ export function buildImportStatement(
 	};
 	node.$with = {
 		typeKeyword: objectImportStatement$with$typeKeyword,
-		fromClause: objectImportStatement$with$fromClause,
+		moduleSpecifier: objectImportStatement$with$moduleSpecifier,
 		importAttribute: objectImportStatement$with$importAttribute,
 		terminator: objectImportStatement$with$terminator,
 		[RECEIVER]: node
@@ -724,9 +724,9 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 			return applySetter(args, (value?: Admit<NonNullable<T.ImportStatement.Config>['typeKeyword']>) =>
 				rebuilt(node, handle, () => buildImportStatement({ ...config, typeKeyword: value }, options))
 			);
-		case 'fromClause':
+		case 'moduleSpecifier':
 			return applySetter(args, (value: Admit<T.ImportStatementClauseFrom | T.ImportRequireClause | T.String>) =>
-				rebuilt(node, handle, () => buildImportStatement({ ...config, fromClause: value }, options))
+				rebuilt(node, handle, () => buildImportStatement({ ...config, moduleSpecifier: value }, options))
 			);
 		case 'importAttribute':
 			return applySetter(args, (value?: Admit<T.ImportAttribute>) =>
@@ -742,8 +742,8 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 export function objectImportStatement$typeKeyword(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._type_keyword;
 }
-export function objectImportStatement$fromClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_from_clause');
+export function objectImportStatement$moduleSpecifier(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_module_specifier');
 }
 export function objectImportStatement$importAttribute(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_import_attribute');
@@ -754,8 +754,8 @@ export function objectImportStatement$terminator(this: Held & Readonly<Record<st
 export function objectImportStatement$with$typeKeyword(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'typeKeyword', args);
 }
-export function objectImportStatement$with$fromClause(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'fromClause', args);
+export function objectImportStatement$with$moduleSpecifier(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'moduleSpecifier', args);
 }
 export function objectImportStatement$with$importAttribute(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'importAttribute', args);
@@ -1004,7 +1004,7 @@ export function buildImportAttribute<ObjectSlot extends T.ImportAttribute.Config
 ): T.ImportAttribute.Bound;
 export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportAttribute, [config]);
-	const _attribute_kind = kindIdStorage<NonNullable<T.ImportAttribute['_attribute_kind']>>(config.attributeKind);
+	const _operator = kindIdStorage<NonNullable<T.ImportAttribute['_operator']>>(config.operator);
 	const _object = orDefault(
 		wrapHoisted(
 			config.object,
@@ -1015,15 +1015,14 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 		() => buildObject()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'import_attribute', { attributeKind: _attribute_kind, object: _object });
+	if (handle !== undefined) admitChildren(handle, 'import_attribute', { operator: _operator, object: _object });
 	const node = {
 		$type: TSKindId.ImportAttribute as const,
-		_attribute_kind,
+		_operator,
 		_object,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		attributeKind: objectImportAttribute$attributeKind,
+		operator: objectImportAttribute$operator,
 		object: objectImportAttribute$object,
 		$render: objectRender,
 		toString: handleToString,
@@ -1038,7 +1037,7 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		attributeKind: objectImportAttribute$with$attributeKind,
+		operator: objectImportAttribute$with$operator,
 		object: objectImportAttribute$with$object,
 		[RECEIVER]: node
 	};
@@ -1050,9 +1049,9 @@ function buildImportAttribute$with(node: Held, setter: string, args: readonly un
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ImportAttribute.Config;
 	switch (setter) {
-		case 'attributeKind':
-			return applySetter(args, (value: Admit<NonNullable<T.ImportAttribute.Config>['attributeKind']>) =>
-				rebuilt(node, handle, () => buildImportAttribute({ ...config, attributeKind: value }))
+		case 'operator':
+			return applySetter(args, (value: Admit<NonNullable<T.ImportAttribute.Config>['operator']>) =>
+				rebuilt(node, handle, () => buildImportAttribute({ ...config, operator: value }))
 			);
 		case 'object':
 			return hoistedWith(
@@ -1080,15 +1079,15 @@ function buildImportAttribute$with(node: Held, setter: string, args: readonly un
 	}
 	throw new Error(`import_attribute has no $with.${setter}`);
 }
-export function objectImportAttribute$attributeKind(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._attribute_kind;
+export function objectImportAttribute$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._operator;
 }
 const objectImportAttribute$object$hops: readonly HoistHop[] = [objectHop('properties', '_properties', true)];
 export function objectImportAttribute$object(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_object'), objectImportAttribute$object$hops, true);
 }
-export function objectImportAttribute$with$attributeKind(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'attributeKind', args);
+export function objectImportAttribute$with$operator(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'operator', args);
 }
 export function objectImportAttribute$with$object(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'object', args);
@@ -10686,22 +10685,25 @@ export function buildAsserts<V extends Admit<T.TypePredicate | T.Identifier | TS
 	value: V & RefuseUndeclared<V>
 ): T.Asserts.Bound;
 export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKindId.This>): T.Asserts.Bound {
-	const _value = rejectReservedText(
-		rejectKeywordText(kindIdStorage<NonNullable<T.Asserts['_value']>>(value), 'Asserts.value', TSKindId.Identifier, [
-			'this'
-		]),
-		'Asserts.value',
+	const _content = rejectReservedText(
+		rejectKeywordText(
+			kindIdStorage<NonNullable<T.Asserts['_content']>>(value),
+			'Asserts.content',
+			TSKindId.Identifier,
+			['this']
+		),
+		'Asserts.content',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'asserts', { value: _value });
+	if (handle !== undefined) admitChildren(handle, 'asserts', { content: _content });
 	const node = {
 		$type: TSKindId.Asserts as const,
-		_value,
+		_content,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		value: objectAsserts$value,
+		content: objectAsserts$content,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -10713,7 +10715,7 @@ export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKin
 		[WITH]: buildAsserts$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { value: objectAsserts$with$value, [RECEIVER]: node };
+	node.$with = { content: objectAsserts$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.Asserts.Bound;
 }
@@ -10721,18 +10723,18 @@ export function buildAsserts(value: Admit<T.TypePredicate | T.Identifier | TSKin
 function buildAsserts$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'value':
+		case 'content':
 			return applySetter(args, (value: Admit<NonNullable<T.TypePredicate | T.Identifier | TSKindId.This>>) =>
 				rebuilt(node, handle, () => buildAsserts(value))
 			);
 	}
 	throw new Error(`asserts has no $with.${setter}`);
 }
-export function objectAsserts$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_value');
+export function objectAsserts$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
 }
-export function objectAsserts$with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
+export function objectAsserts$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
 }
 
 export function buildAssertsAnnotation<V extends Admit<T.Asserts>>(
@@ -10801,7 +10803,7 @@ function buildAssertsAnnotation$with(node: Held, setter: string, args: readonly 
 				node,
 				'asserts',
 				'_asserts',
-				'value',
+				'content',
 				false,
 				undefined,
 				handle,
@@ -10817,7 +10819,7 @@ function buildAssertsAnnotation$with(node: Held, setter: string, args: readonly 
 	}
 	throw new Error(`asserts_annotation has no $with.${setter}`);
 }
-const objectAssertsAnnotation$asserts$hops: readonly HoistHop[] = [objectHop('value', '_value', false)];
+const objectAssertsAnnotation$asserts$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectAssertsAnnotation$asserts(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(objectSlot(this, '_asserts'), objectAssertsAnnotation$asserts$hops, false);
 }
@@ -12415,14 +12417,16 @@ export function objectIndexTypeQuery$with$type(this: WithMembers, ...args: unkno
 }
 
 export function buildLookupType<
-	TypeSlot extends T.LookupType.Config['type'],
+	ObjectTypeSlot extends T.LookupType.Config['objectType'],
 	IndexTypeSlot extends T.LookupType.Config['indexType']
->(config: RefusingConfig<T.LookupType.Config, { type: TypeSlot; indexType: IndexTypeSlot }>): T.LookupType.Bound;
+>(
+	config: RefusingConfig<T.LookupType.Config, { objectType: ObjectTypeSlot; indexType: IndexTypeSlot }>
+): T.LookupType.Bound;
 export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound {
 	currentHandle()?.admit?.(TSKindId.LookupType, [config]);
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.LookupType['_type']>>(config.type),
-		'LookupType.type',
+	const _object_type = rejectReservedText(
+		kindIdStorage<NonNullable<T.LookupType['_object_type']>>(config.objectType),
+		'LookupType.objectType',
 		TSKindId.Identifier,
 		_reservedWordset_global
 	);
@@ -12433,14 +12437,14 @@ export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'lookup_type', { type: _type, indexType: _index_type });
+	if (handle !== undefined) admitChildren(handle, 'lookup_type', { objectType: _object_type, indexType: _index_type });
 	const node = {
 		$type: TSKindId.LookupType as const,
-		_type,
+		_object_type,
 		_index_type,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		type: objectLookupType$type,
+		objectType: objectLookupType$objectType,
 		indexType: objectLookupType$indexType,
 		$render: objectRender,
 		toString: handleToString,
@@ -12454,7 +12458,11 @@ export function buildLookupType(config: T.LookupType.Config): T.LookupType.Bound
 		[WITH]: buildLookupType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { type: objectLookupType$with$type, indexType: objectLookupType$with$indexType, [RECEIVER]: node };
+	node.$with = {
+		objectType: objectLookupType$with$objectType,
+		indexType: objectLookupType$with$indexType,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.LookupType.Bound;
 }
@@ -12463,9 +12471,9 @@ function buildLookupType$with(node: Held, setter: string, args: readonly unknown
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.LookupType.Config;
 	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.LookupType.Config>['type']>) =>
-				rebuilt(node, handle, () => buildLookupType({ ...config, type: value }))
+		case 'objectType':
+			return applySetter(args, (value: Admit<NonNullable<T.LookupType.Config>['objectType']>) =>
+				rebuilt(node, handle, () => buildLookupType({ ...config, objectType: value }))
 			);
 		case 'indexType':
 			return applySetter(args, (value: Admit<NonNullable<T.LookupType.Config>['indexType']>) =>
@@ -12474,14 +12482,14 @@ function buildLookupType$with(node: Held, setter: string, args: readonly unknown
 	}
 	throw new Error(`lookup_type has no $with.${setter}`);
 }
-export function objectLookupType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
+export function objectLookupType$objectType(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_object_type');
 }
 export function objectLookupType$indexType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_index_type');
 }
-export function objectLookupType$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
+export function objectLookupType$with$objectType(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'objectType', args);
 }
 export function objectLookupType$with$indexType(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'indexType', args);
@@ -12656,59 +12664,6 @@ export function objectLiteralType$content(this: Held & Readonly<Record<string, u
 }
 export function objectLiteralType$with$content(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'content', args);
-}
-
-export const buildExistentialType: TSKindId.ExistentialType = TSKindId.ExistentialType;
-
-export function buildFlowMaybeType<V extends Admit<T.PrimaryType>>(
-	value: V & RefuseUndeclared<V>
-): T.FlowMaybeType.Bound;
-export function buildFlowMaybeType(value: Admit<T.PrimaryType>): T.FlowMaybeType.Bound {
-	const _type = rejectReservedText(
-		kindIdStorage<NonNullable<T.FlowMaybeType['_type']>>(value),
-		'FlowMaybeType.type',
-		TSKindId.Identifier,
-		_reservedWordset_global
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'flow_maybe_type', { type: _type });
-	const node = {
-		$type: TSKindId.FlowMaybeType as const,
-		_type,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		type: objectFlowMaybeType$type,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildFlowMaybeType$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { type: objectFlowMaybeType$with$type, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.FlowMaybeType.Bound;
-}
-
-function buildFlowMaybeType$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'type':
-			return applySetter(args, (value: Admit<NonNullable<T.PrimaryType>>) =>
-				rebuilt(node, handle, () => buildFlowMaybeType(value))
-			);
-	}
-	throw new Error(`flow_maybe_type has no $with.${setter}`);
-}
-export function objectFlowMaybeType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_type');
-}
-export function objectFlowMaybeType$with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
 }
 
 export function buildParenthesizedType<V extends Admit<T.Type>>(
@@ -14651,7 +14606,7 @@ const buildExportSpecifiers$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
 	decorations: [
-		{ accessor: 'typeKeyword', storage: '_type_keyword', many: false },
+		{ accessor: 'typeOnly', storage: '_type_only', many: false },
 		{ accessor: 'alias', storage: '_alias', many: false }
 	]
 };
@@ -18301,7 +18256,7 @@ export function buildImportSpecifierName<NameSlot extends T.ImportSpecifierName.
 ): T.ImportSpecifierName.Bound;
 export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): T.ImportSpecifierName.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierName, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierName['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		config.name,
 		'ImportSpecifierName.name',
@@ -18309,14 +18264,14 @@ export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): 
 		_reservedWordset_global
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'import_specifier_name', { typeKeyword: _type_keyword, name: _name });
+	if (handle !== undefined) admitChildren(handle, 'import_specifier_name', { typeOnly: _type_only, name: _name });
 	const node = {
 		$type: TSKindId.ImportSpecifierName as const,
-		_type_keyword,
+		_type_only,
 		_name,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		typeKeyword: objectImportSpecifierName$typeKeyword,
+		typeOnly: objectImportSpecifierName$typeOnly,
 		name: objectImportSpecifierName$name,
 		$render: objectRender,
 		toString: handleToString,
@@ -18331,7 +18286,7 @@ export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): 
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeKeyword: objectImportSpecifierName$with$typeKeyword,
+		typeOnly: objectImportSpecifierName$with$typeOnly,
 		name: objectImportSpecifierName$with$name,
 		[RECEIVER]: node
 	};
@@ -18343,9 +18298,9 @@ function buildImportSpecifierName$with(node: Held, setter: string, args: readonl
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ImportSpecifierName.Config;
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierName.Config>['typeKeyword']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierName({ ...config, typeKeyword: value }))
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierName.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierName({ ...config, typeOnly: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -18354,14 +18309,14 @@ function buildImportSpecifierName$with(node: Held, setter: string, args: readonl
 	}
 	throw new Error(`import_specifier_name has no $with.${setter}`);
 }
-export function objectImportSpecifierName$typeKeyword(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._type_keyword;
+export function objectImportSpecifierName$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
 }
 export function objectImportSpecifierName$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-export function objectImportSpecifierName$with$typeKeyword(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeKeyword', args);
+export function objectImportSpecifierName$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
 }
 export function objectImportSpecifierName$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -18373,7 +18328,7 @@ export function buildImportSpecifierAs<
 >(config: RefusingConfig<T.ImportSpecifierAs.Config, { name: NameSlot; alias: AliasSlot }>): T.ImportSpecifierAs.Bound;
 export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.ImportSpecifierAs.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportSpecifierAs, [config]);
-	const _type_keyword = kindIdStorage<NonNullable<T.ImportSpecifierAs['_type_keyword']>>(config.typeKeyword);
+	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = rejectReservedText(
 		rejectKeywordText(
 			kindIdStorage<NonNullable<T.ImportSpecifierAs['_name']>>(config.name),
@@ -18393,15 +18348,15 @@ export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.Im
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'import_specifier_as', { typeKeyword: _type_keyword, name: _name, alias: _alias });
+		admitChildren(handle, 'import_specifier_as', { typeOnly: _type_only, name: _name, alias: _alias });
 	const node = {
 		$type: TSKindId.ImportSpecifierAs as const,
-		_type_keyword,
+		_type_only,
 		_name,
 		_alias,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		typeKeyword: objectImportSpecifierAs$typeKeyword,
+		typeOnly: objectImportSpecifierAs$typeOnly,
 		name: objectImportSpecifierAs$name,
 		alias: objectImportSpecifierAs$alias,
 		$render: objectRender,
@@ -18417,7 +18372,7 @@ export function buildImportSpecifierAs(config: T.ImportSpecifierAs.Config): T.Im
 		[Symbol.dispose]: releaseNothing
 	};
 	node.$with = {
-		typeKeyword: objectImportSpecifierAs$with$typeKeyword,
+		typeOnly: objectImportSpecifierAs$with$typeOnly,
 		name: objectImportSpecifierAs$with$name,
 		alias: objectImportSpecifierAs$with$alias,
 		[RECEIVER]: node
@@ -18430,9 +18385,9 @@ function buildImportSpecifierAs$with(node: Held, setter: string, args: readonly 
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.ImportSpecifierAs.Config;
 	switch (setter) {
-		case 'typeKeyword':
-			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierAs.Config>['typeKeyword']>) =>
-				rebuilt(node, handle, () => buildImportSpecifierAs({ ...config, typeKeyword: value }))
+		case 'typeOnly':
+			return applySetter(args, (value?: Admit<NonNullable<T.ImportSpecifierAs.Config>['typeOnly']>) =>
+				rebuilt(node, handle, () => buildImportSpecifierAs({ ...config, typeOnly: value }))
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<NonNullable<T.ImportSpecifierAs.Config>['name']>) =>
@@ -18445,8 +18400,8 @@ function buildImportSpecifierAs$with(node: Held, setter: string, args: readonly 
 	}
 	throw new Error(`import_specifier_as has no $with.${setter}`);
 }
-export function objectImportSpecifierAs$typeKeyword(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._type_keyword;
+export function objectImportSpecifierAs$typeOnly(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._type_only;
 }
 export function objectImportSpecifierAs$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
@@ -18454,8 +18409,8 @@ export function objectImportSpecifierAs$name(this: Held & Readonly<Record<string
 export function objectImportSpecifierAs$alias(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_alias');
 }
-export function objectImportSpecifierAs$with$typeKeyword(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeKeyword', args);
+export function objectImportSpecifierAs$with$typeOnly(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeOnly', args);
 }
 export function objectImportSpecifierAs$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -24964,8 +24919,6 @@ export type FluentKindMap = {
 	lookup_type: T.LookupType.Bound;
 	mapped_type_clause: T.MappedTypeClause.Bound;
 	literal_type: T.LiteralType.Bound;
-	existential_type: T.ExistentialType;
-	flow_maybe_type: T.FlowMaybeType.Bound;
 	parenthesized_type: T.ParenthesizedType.Bound;
 	type_arguments: T.TypeArguments.Bound;
 	object_type: T.ObjectType.Bound;
@@ -25240,8 +25193,6 @@ export const _factoryMap = {
 	lookup_type: buildLookupType,
 	mapped_type_clause: buildMappedTypeClause,
 	literal_type: buildLiteralType,
-	existential_type: buildExistentialType,
-	flow_maybe_type: buildFlowMaybeType,
 	parenthesized_type: buildParenthesizedType,
 	type_arguments: buildTypeArguments,
 	object_type: buildObjectType,

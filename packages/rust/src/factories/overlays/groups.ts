@@ -33,7 +33,6 @@ export interface Groups<Builders extends AnyBuilders> {
 	readonly type: {
 		readonly abstract: Builders['buildAbstractType'];
 		readonly reference: Builders['buildReferenceType'];
-		readonly metavariable: typeof F.buildMetavariable;
 		readonly pointer: Overlay.Routes<Builders>['pointerType'];
 		readonly generic: Builders['buildGenericType'];
 		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
@@ -42,7 +41,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly array: Builders['buildArrayType'];
 		readonly function: Overlay.Routes<Builders>['functionType'];
 		readonly identifier: typeof F.buildIdentifier;
-		readonly macroInvocation: Builders['buildMacroInvocation'];
+		readonly macro: Builders['buildMacroType'];
 		readonly never: typeof F.buildNeverType;
 		readonly dynamic: Builders['buildDynamicType'];
 		readonly bounded: Builders['buildBoundedType'];
@@ -72,7 +71,6 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly break: Builders['buildBreakExpression'];
 		readonly continue: Builders['buildContinueExpression'];
 		readonly index: Builders['buildIndexExpression'];
-		readonly metavariable: typeof F.buildMetavariable;
 		readonly closure: Overlay.Routes<Builders>['closureExpression'];
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly struct: Builders['buildStructExpression'];

@@ -62,11 +62,9 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly object: Overlay.Routes<Builders>['objectType'];
 		readonly array: Builders['buildArrayType'];
 		readonly tuple: Builders['buildTupleType'];
-		readonly flowMaybe: Builders['buildFlowMaybeType'];
 		readonly query: Builders['buildTypeQuery'];
 		readonly indexQuery: Builders['buildIndexTypeQuery'];
 		readonly this: typeof F.buildThisType;
-		readonly existential: typeof F.buildExistentialType;
 		readonly literal: Overlay.Routes<Builders>['literalType'];
 		readonly lookup: Builders['buildLookupType'];
 		readonly conditional: Builders['buildConditionalType'];

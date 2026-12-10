@@ -30,7 +30,7 @@ export const records = {
 		builtWords: 5,
 		token_patterns: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		separator: { word: 3, width: 1, forms: 1, built: 3 },
-		operator: { word: 4, width: 1, forms: 2, built: 4 }
+		kleene: { word: 4, width: 1, forms: 2, built: 4 }
 	},
 	TokenRepetitionPatternTextNode: { words: 2, builtWords: 2 },
 	TokenRepetitionNode: {
@@ -38,7 +38,7 @@ export const records = {
 		builtWords: 5,
 		tokens: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
 		separator: { word: 3, width: 1, forms: 1, built: 3 },
-		operator: { word: 4, width: 1, forms: 2, built: 4 }
+		kleene: { word: 4, width: 1, forms: 2, built: 4 }
 	},
 	NonSpecialTokenNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	AttributeItemNode: { words: 3, builtWords: 3, attribute: { word: 2, width: 1, forms: 1, built: 2 } },
@@ -718,7 +718,7 @@ export const records = {
 		builtWords: 8,
 		unsafe_: { word: 2, bit: 0 },
 		type_parameters: { word: 3, width: 1, forms: 1, built: 3 },
-		trait_clause: { word: 4, width: 1, forms: 1, built: 4 },
+		trait_: { word: 4, width: 1, forms: 1, built: 4 },
 		type_: { word: 5, width: 1, forms: 3, built: 5 },
 		where_clause: { word: 6, width: 1, forms: 1, built: 6 },
 		body: { word: 7, width: 1, forms: 1, built: 7 }
@@ -728,7 +728,7 @@ export const records = {
 		builtWords: 7,
 		unsafe_: { word: 2, bit: 0 },
 		type_parameters: { word: 3, width: 1, forms: 1, built: 3 },
-		trait_clause: { word: 4, width: 1, forms: 1, built: 4 },
+		trait_: { word: 4, width: 1, forms: 1, built: 4 },
 		type_: { word: 5, width: 1, forms: 3, built: 5 },
 		where_clause: { word: 6, width: 1, forms: 1, built: 6 }
 	},
@@ -937,12 +937,6 @@ export const records = {
 		attribute_item: { word: 2, width: 1, forms: 1, built: 2 },
 		content: { word: 3, width: 1, forms: 3, built: 3 }
 	},
-	AttributedTypeParameterNode: {
-		words: 4,
-		builtWords: 4,
-		attribute_item: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
-		content: { word: 3, width: 1, forms: 1, built: 3 }
-	},
 	ArgumentNode: {
 		words: 4,
 		builtWords: 4,
@@ -970,6 +964,12 @@ export const records = {
 		length: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	ArrayExpressionListNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
+	AttributedTypeParameterNode: {
+		words: 4,
+		builtWords: 4,
+		attribute_item: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
+		content: { word: 3, width: 1, forms: 1, built: 3 }
+	},
 	FloatLiteralNode: { words: 2, builtWords: 2 },
 	StringContentNode: { words: 2, builtWords: 2 },
 	RawStringLiteralContentNode: { words: 2, builtWords: 2 },

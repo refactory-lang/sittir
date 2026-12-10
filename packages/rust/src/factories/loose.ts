@@ -239,7 +239,6 @@ export {
 	coerceToAttributedFieldDeclaration as buildAttributedFieldDeclaration,
 	coerceToAttributedEnumVariant as buildAttributedEnumVariant,
 	coerceToAttributedParameter as buildAttributedParameter,
-	coerceToAttributedTypeParameter as buildAttributedTypeParameter,
 	coerceToArgument as buildArgument,
 	coerceToAttributedOrderedField as buildAttributedOrderedField,
 	coerceToTypeArgument as buildTypeArgument,
@@ -247,6 +246,7 @@ export {
 	coerceToWildcardPattern as buildWildcardPattern,
 	coerceToArrayExpressionSemi as buildArrayExpressionSemi,
 	coerceToArrayExpressionList as buildArrayExpressionList,
+	coerceToAttributedTypeParameter as buildAttributedTypeParameter,
 	coerceToFloatLiteral as buildFloatLiteral,
 	coerceToStringContent as buildStringContent,
 	coerceToRawStringLiteralContent as buildRawStringLiteralContent,
@@ -271,7 +271,10 @@ export {
 	coerceToSelfModule as buildSelfModule,
 	coerceToQualifiedIdentifier as buildQualifiedIdentifier,
 	coerceToCrateVisibilityModifier as buildCrateVisibilityModifier,
+	coerceToMacroType as buildMacroType,
 	coerceToClosureParameter as buildClosureParameter,
+	coerceToConstPattern as buildConstPattern,
+	coerceToMacroPattern as buildMacroPattern,
 	coerceToMethodDeclaration as buildMethodDeclaration,
 	coerceToSignatureMethodDeclaration as buildSignatureMethodDeclaration
 } from './coerce.js';

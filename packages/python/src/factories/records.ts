@@ -26,8 +26,8 @@ import {
 	ownerView,
 	refuseParsedStub,
 	hydrateStored,
-	elementsWith,
 	seatWith,
+	elementsWith,
 	rebuilt,
 	refuseJSON,
 	nodeEquals,
@@ -3733,20 +3733,23 @@ function withNonlocalStatement(node: object, setter: string, args: readonly unkn
 
 export function buildExecStatement<
 	CodeSlot extends T.ExecStatement.Config['code'],
-	InClausesSlot extends T.ExecStatement.Config['inClauses']
->(config: RefusingConfig<T.ExecStatement.Config, { code: CodeSlot; inClauses: InClausesSlot }>): T.ExecStatement.Bound;
+	ExecStatementGroupSlot extends T.ExecStatement.Config['execStatementGroup']
+>(
+	config: RefusingConfig<T.ExecStatement.Config, { code: CodeSlot; execStatementGroup: ExecStatementGroupSlot }>
+): T.ExecStatement.Bound;
 export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
 	const _code = config.code;
-	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
+	const _exec_statement_group = config.execStatementGroup;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'exec_statement', { code: _code, inClauses: _in_clause });
+	if (handle !== undefined)
+		admitChildren(handle, 'exec_statement', { code: _code, execStatementGroup: _exec_statement_group });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExecStatement as const, { _code, _in_clause });
+	handle?.verifyStored?.(TSKindId.ExecStatement as const, { _code, _exec_statement_group });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExecStatement as const);
 		storeCell(arena, record, 2, _code);
-		storeList(arena, record, 3, _in_clause);
+		storeCell(arena, record, 3, _exec_statement_group);
 		const node = arena.view(record);
 		return node as unknown as T.ExecStatement.Bound;
 	});
@@ -3755,28 +3758,29 @@ export function buildExecStatement(config: T.ExecStatement.Config): T.ExecStatem
 function buildExecStatement$patch(source: object, config: T.ExecStatement.Config): T.ExecStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.ExecStatement, [config]);
 	const _code = config.code;
-	const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
+	const _exec_statement_group = config.execStatementGroup;
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'exec_statement', { code: _code, inClauses: _in_clause });
+	if (handle !== undefined)
+		admitChildren(handle, 'exec_statement', { code: _code, execStatementGroup: _exec_statement_group });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExecStatement as const, { _code, _in_clause });
+	handle?.verifyStored?.(TSKindId.ExecStatement as const, { _code, _exec_statement_group });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExecStatement as const);
 		patchCell(arena, record, 2, 2, carriedSlot(source, 'code', _code));
-		patchList(arena, record, 3, 3, _in_clause);
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'execStatementGroup', _exec_statement_group));
 		const node = arena.view(record);
 		return node as unknown as T.ExecStatement.Bound;
 	});
 }
 function buildExecStatement$set(
 	source: object,
-	...[slot, input]: ['code', Partial<T.ExecStatement.Config>] | ['inClauses', Partial<T.ExecStatement.Config>]
+	...[slot, input]: ['code', Partial<T.ExecStatement.Config>] | ['execStatementGroup', Partial<T.ExecStatement.Config>]
 ): T.ExecStatement.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'code':
-			case 'inClauses':
+			case 'execStatementGroup':
 				return buildExecStatement$patch(source, { ...(inputs.config as T.ExecStatement.Config), ...input });
 		}
 	}
@@ -3793,38 +3797,73 @@ function buildExecStatement$set(
 				_code
 			) as unknown as T.ExecStatement.Bound;
 		}
-		case 'inClauses': {
+		case 'execStatementGroup': {
 			const config = input;
-			const _in_clause = listStorage<NonNullable<T.ExecStatement['_in_clause']>>(config.inClauses ?? [], kindIdStorage);
+			const _exec_statement_group = config.execStatementGroup;
 			return setSlot(
 				source,
 				TSKindId.ExecStatement as const,
 				'exec_statement',
 				1,
-				'inClauses',
-				_in_clause
+				'execStatementGroup',
+				_exec_statement_group
 			) as unknown as T.ExecStatement.Bound;
 		}
 	}
 }
 function withExecStatement(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
+	const readGroup_execStatementGroup = () => builtInputs(node).config['execStatementGroup'] as object | undefined;
 	switch (setter) {
 		case 'code':
 			return applySetter(args, (value: Admit<T.String | T.Identifier>) =>
 				rebuilt(node, handle, () => buildExecStatement$set(node, 'code', { code: value }))
 			);
-		case 'inClauses':
-			return applySetter(
-				args,
-				(
-					...values: Admit<
-						Extract<NonNullable<NonNullable<T.ExecStatement.Config>['inClauses']>, readonly unknown[]>[number][]
-					>
-				) =>
-					rebuilt(node, handle, () =>
-						buildExecStatement$set(node, 'inClauses', { inClauses: restItems('inClauses', values) })
+		case 'execStatementGroup':
+			return applySetter(args, (value?: Admit<T.ExecStatementGroup>) =>
+				rebuilt(node, handle, () => buildExecStatement$set(node, 'execStatementGroup', { execStatementGroup: value }))
+			);
+		case 'globals':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					seatWith(
+						{
+							slot: 'execStatementGroup',
+							stored: '_exec_statement_group',
+							make: buildExecStatementGroup,
+							keys: [
+								{ name: 'globals', rest: false, required: true },
+								{ name: 'locals', rest: false }
+							]
+						},
+						'globals',
+						args,
+						(value?: Admit<T.ExecStatementGroup>) =>
+							buildExecStatement$set(node, 'execStatementGroup', { execStatementGroup: value }),
+						() => readGroup_execStatementGroup.call(node)
 					)
+				)
+			);
+		case 'locals':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					seatWith(
+						{
+							slot: 'execStatementGroup',
+							stored: '_exec_statement_group',
+							make: buildExecStatementGroup,
+							keys: [
+								{ name: 'globals', rest: false, required: true },
+								{ name: 'locals', rest: false }
+							]
+						},
+						'locals',
+						args,
+						(value?: Admit<T.ExecStatementGroup>) =>
+							buildExecStatement$set(node, 'execStatementGroup', { execStatementGroup: value }),
+						() => readGroup_execStatementGroup.call(node)
+					)
+				)
 			);
 	}
 	throw new Error(`exec_statement has no $with.${setter}`);
@@ -17298,6 +17337,102 @@ function withYieldFromClause(node: object, setter: string, args: readonly unknow
 	throw new Error(`yield_from_clause has no $with.${setter}`);
 }
 
+export function buildExecStatementGroup<
+	GlobalsSlot extends T.ExecStatementGroup.Config['globals'],
+	LocalsSlot extends T.ExecStatementGroup.Config['locals']
+>(
+	config: RefusingConfig<T.ExecStatementGroup.Config, { globals: GlobalsSlot; locals: LocalsSlot }>
+): T.ExecStatementGroup.Bound;
+export function buildExecStatementGroup(config: T.ExecStatementGroup.Config): T.ExecStatementGroup.Bound {
+	currentHandle()?.admit?.(TSKindId.ExecStatementGroup, [config]);
+	const _globals = kindIdStorage<NonNullable<T.ExecStatementGroup['_globals']>>(config.globals);
+	const _locals = kindIdStorage<NonNullable<T.ExecStatementGroup['_locals']>>(config.locals);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'exec_statement_group', { globals: _globals, locals: _locals });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ExecStatementGroup as const, { _globals, _locals });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ExecStatementGroup as const);
+		storeCell(arena, record, 2, _globals);
+		storeCell(arena, record, 3, _locals);
+		const node = arena.view(record);
+		return node as unknown as T.ExecStatementGroup.Bound;
+	});
+}
+
+function buildExecStatementGroup$patch(
+	source: object,
+	config: T.ExecStatementGroup.Config
+): T.ExecStatementGroup.Bound {
+	currentHandle()?.admit?.(TSKindId.ExecStatementGroup, [config]);
+	const _globals = kindIdStorage<NonNullable<T.ExecStatementGroup['_globals']>>(config.globals);
+	const _locals = kindIdStorage<NonNullable<T.ExecStatementGroup['_locals']>>(config.locals);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'exec_statement_group', { globals: _globals, locals: _locals });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ExecStatementGroup as const, { _globals, _locals });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ExecStatementGroup as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'globals', _globals));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'locals', _locals));
+		const node = arena.view(record);
+		return node as unknown as T.ExecStatementGroup.Bound;
+	});
+}
+function buildExecStatementGroup$set(
+	source: object,
+	...[slot, input]: ['globals', Partial<T.ExecStatementGroup.Config>] | ['locals', Partial<T.ExecStatementGroup.Config>]
+): T.ExecStatementGroup.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'globals':
+			case 'locals':
+				return buildExecStatementGroup$patch(source, { ...(inputs.config as T.ExecStatementGroup.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'globals': {
+			const config = input;
+			const _globals = kindIdStorage<NonNullable<T.ExecStatementGroup['_globals']>>(config.globals);
+			return setSlot(
+				source,
+				TSKindId.ExecStatementGroup as const,
+				'exec_statement_group',
+				0,
+				'globals',
+				_globals
+			) as unknown as T.ExecStatementGroup.Bound;
+		}
+		case 'locals': {
+			const config = input;
+			const _locals = kindIdStorage<NonNullable<T.ExecStatementGroup['_locals']>>(config.locals);
+			return setSlot(
+				source,
+				TSKindId.ExecStatementGroup as const,
+				'exec_statement_group',
+				1,
+				'locals',
+				_locals
+			) as unknown as T.ExecStatementGroup.Bound;
+		}
+	}
+}
+function withExecStatementGroup(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'globals':
+			return applySetter(args, (value: Admit<NonNullable<T.ExecStatementGroup.Config>['globals']>) =>
+				rebuilt(node, handle, () => buildExecStatementGroup$set(node, 'globals', { globals: value }))
+			);
+		case 'locals':
+			return applySetter(args, (value?: Admit<NonNullable<T.ExecStatementGroup.Config>['locals']>) =>
+				rebuilt(node, handle, () => buildExecStatementGroup$set(node, 'locals', { locals: value }))
+			);
+	}
+	throw new Error(`exec_statement_group has no $with.${setter}`);
+}
+
 export function buildTypeParamTypeVar<
 	NameSlot extends T.TypeParamTypeVar.Config['name'],
 	BoundsSlot extends T.TypeParamTypeVar.Config['bounds']
@@ -19723,6 +19858,7 @@ export type FluentKindMap = {
 	suite_empty: T.SuiteEmpty.Bound;
 	comparison_operator_comparator: T.ComparisonOperatorComparator.Bound;
 	yield_from_clause: T.YieldFromClause.Bound;
+	exec_statement_group: T.ExecStatementGroup.Bound;
 	type_param_type_var: T.TypeParamTypeVar.Bound;
 	type_param_type_var_tuple: T.TypeParamTypeVarTuple.Bound;
 	type_param_param_spec: T.TypeParamParamSpec.Bound;
@@ -19932,6 +20068,7 @@ export const _factoryMap = {
 	suite_empty: buildSuiteEmpty,
 	comparison_operator_comparator: buildComparisonOperatorComparator,
 	yield_from_clause: buildYieldFromClause,
+	exec_statement_group: buildExecStatementGroup,
 	type_param_type_var: buildTypeParamTypeVar,
 	type_param_type_var_tuple: buildTypeParamTypeVarTuple,
 	type_param_param_spec: buildTypeParamParamSpec,
@@ -20104,44 +20241,45 @@ export const builtViews: BuiltViews = Object.freeze({
 		272: withSubscripts,
 		273: withDictionaryElements,
 		274: withSliceGroup,
-		278: withTypeParams,
-		279: withTypeParamsItems,
-		280: withTuplePatternElements,
-		282: withTupleElements,
-		283: withExceptClauseExceptionAs,
-		284: withCaseTuplePattern,
-		285: withCaseListPattern,
-		286: withPrintArguments,
-		287: withPrintChevronArguments,
-		288: withPrintStatementChevron,
-		289: withPrintStatementPlain,
-		291: withComprehensionClauses,
-		297: withSimplePatternNegative,
-		298: withExceptClauseExceptionList,
-		299: withExceptClauseException,
-		300: withParenthesizedImportList,
-		303: withAssignmentEq,
-		304: withAssignmentType,
-		305: withAssignmentTyped,
-		306: withExpressionStatementTuple,
-		307: withWithClauseBare,
-		308: withWithClauseParen,
-		309: withSuiteInline,
-		310: withSuiteBlock,
-		311: withSuiteEmpty,
-		312: withComparisonOperatorComparator,
-		313: withYieldFromClause,
-		314: withTypeParamTypeVar,
-		315: withTypeParamTypeVarTuple,
-		316: withTypeParamParamSpec,
-		317: withConstructorDeclaration,
-		319: withBlockClassDeclaration,
-		320: withSuiteBlockClassDeclaration,
-		321: withDecoratedDefinitionClassDeclaration,
-		357: withAsPatternTarget,
-		358: withFormatExpression,
-		359: withMethodDeclaration,
-		360: withNames
+		279: withTypeParams,
+		280: withTypeParamsItems,
+		281: withTuplePatternElements,
+		283: withTupleElements,
+		284: withExceptClauseExceptionAs,
+		285: withCaseTuplePattern,
+		286: withCaseListPattern,
+		287: withPrintArguments,
+		288: withPrintChevronArguments,
+		289: withPrintStatementChevron,
+		290: withPrintStatementPlain,
+		292: withComprehensionClauses,
+		298: withSimplePatternNegative,
+		299: withExceptClauseExceptionList,
+		300: withExceptClauseException,
+		301: withParenthesizedImportList,
+		304: withAssignmentEq,
+		305: withAssignmentType,
+		306: withAssignmentTyped,
+		307: withExpressionStatementTuple,
+		308: withWithClauseBare,
+		309: withWithClauseParen,
+		310: withSuiteInline,
+		311: withSuiteBlock,
+		312: withSuiteEmpty,
+		313: withComparisonOperatorComparator,
+		314: withYieldFromClause,
+		315: withExecStatementGroup,
+		316: withTypeParamTypeVar,
+		317: withTypeParamTypeVarTuple,
+		318: withTypeParamParamSpec,
+		319: withConstructorDeclaration,
+		321: withBlockClassDeclaration,
+		322: withSuiteBlockClassDeclaration,
+		323: withDecoratedDefinitionClassDeclaration,
+		358: withAsPatternTarget,
+		359: withFormatExpression,
+		360: withMethodDeclaration,
+		361: withNames
 	}),
 	words: Object.freeze({
 		72: 4,
@@ -20284,44 +20422,45 @@ export const builtViews: BuiltViews = Object.freeze({
 		272: 3,
 		273: 3,
 		274: 3,
-		278: 3,
 		279: 3,
 		280: 3,
-		282: 3,
-		283: 4,
-		284: 3,
+		281: 3,
+		283: 3,
+		284: 4,
 		285: 3,
 		286: 3,
 		287: 3,
-		288: 4,
-		289: 3,
-		291: 3,
-		297: 3,
+		288: 3,
+		289: 4,
+		290: 3,
+		292: 3,
 		298: 3,
 		299: 3,
 		300: 3,
-		303: 4,
+		301: 3,
 		304: 4,
-		305: 5,
-		306: 3,
+		305: 4,
+		306: 5,
 		307: 3,
 		308: 3,
 		309: 3,
 		310: 3,
 		311: 3,
-		312: 4,
-		313: 3,
-		314: 4,
-		315: 3,
-		316: 3,
-		317: 7,
-		319: 3,
-		320: 3,
-		321: 4,
-		357: 3,
-		358: 6,
-		359: 8,
-		360: 3
+		312: 3,
+		313: 4,
+		314: 3,
+		315: 4,
+		316: 4,
+		317: 3,
+		318: 3,
+		319: 7,
+		321: 3,
+		322: 3,
+		323: 4,
+		358: 3,
+		359: 6,
+		360: 8,
+		361: 3
 	}),
 	cells: Object.freeze({
 		72: 2,
@@ -20464,10 +20603,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		272: 2,
 		273: 2,
 		274: 2,
-		278: 2,
 		279: 2,
 		280: 2,
-		282: 2,
+		281: 2,
 		283: 2,
 		284: 2,
 		285: 2,
@@ -20475,12 +20613,12 @@ export const builtViews: BuiltViews = Object.freeze({
 		287: 2,
 		288: 2,
 		289: 2,
-		291: 2,
-		297: 2,
+		290: 2,
+		292: 2,
 		298: 2,
 		299: 2,
 		300: 2,
-		303: 2,
+		301: 2,
 		304: 2,
 		305: 2,
 		306: 2,
@@ -20494,14 +20632,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		314: 2,
 		315: 2,
 		316: 2,
-		317: 3,
-		319: 2,
-		320: 2,
+		317: 2,
+		318: 2,
+		319: 3,
 		321: 2,
-		357: 2,
-		358: 3,
+		322: 2,
+		323: 2,
+		358: 2,
 		359: 3,
-		360: 2
+		360: 3,
+		361: 2
 	}),
 	places: Object.freeze({
 		72: [[2, 2, 2, 4, 0, '_content']],
@@ -20685,7 +20825,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		176: [[2, 2, 1, 1, 1, '_names']],
 		177: [
 			[2, 2, 1, 1, 0, '_code'],
-			[3, 3, 1, 3, 1, '_in_clause']
+			[3, 3, 1, 1, 0, '_exec_statement_group']
 		],
 		178: [
 			[2, 2, 1, 1, 0, '_name'],
@@ -20938,100 +21078,104 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		274: [[2, 2, 1, 3, 0, '_expression']],
-		278: [[2, 2, 1, 1, 0, '_items']],
-		279: [
-			[2, 2, 1, 1, 1, '_item'],
-			['side', true, false]
-		],
+		279: [[2, 2, 1, 1, 0, '_items']],
 		280: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		282: [
-			[2, 2, 1, 3, 1, '_item'],
+		281: [
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		283: [
-			[2, 2, 1, 3, 0, '_value'],
-			[3, 3, 1, 3, 0, '_alias']
-		],
-		284: [[2, 2, 1, 1, 0, '_elements']],
-		285: [[2, 2, 1, 1, 0, '_elements']],
-		286: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
+		284: [
+			[2, 2, 1, 3, 0, '_value'],
+			[3, 3, 1, 3, 0, '_alias']
+		],
+		285: [[2, 2, 1, 1, 0, '_elements']],
+		286: [[2, 2, 1, 1, 0, '_elements']],
 		287: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		288: [
+			[2, 2, 1, 3, 1, '_item'],
+			['side', true, false]
+		],
+		289: [
 			[2, 2, 1, 1, 0, '_chevron'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		289: [[2, 2, 1, 1, 0, '_arguments']],
-		291: [[2, 2, 1, 1, 1, '_content']],
-		297: [[2, 2, 1, 1, 0, '_value']],
-		298: [[2, 2, 1, 3, 1, '_value']],
-		299: [[2, 2, 1, 1, 0, '_content']],
-		300: [[2, 2, 1, 1, 0, '_import_list']],
-		303: [
+		290: [[2, 2, 1, 1, 0, '_arguments']],
+		292: [[2, 2, 1, 1, 1, '_content']],
+		298: [[2, 2, 1, 1, 0, '_value']],
+		299: [[2, 2, 1, 3, 1, '_value']],
+		300: [[2, 2, 1, 1, 0, '_content']],
+		301: [[2, 2, 1, 1, 0, '_import_list']],
+		304: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_value']
 		],
-		304: [
+		305: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		305: [
+		306: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type'],
 			[4, 4, 1, 3, 0, '_value']
 		],
-		306: [
+		307: [
 			[2, 2, 1, 3, 1, '_elements'],
 			['side', true, false]
 		],
-		307: [
+		308: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		308: [[2, 2, 1, 1, 0, '_with_items']],
-		309: [[2, 2, 1, 1, 0, '_statements']],
-		310: [[2, 2, 1, 1, 0, '_block']],
-		311: [[2, 2, 1, 2, 0, '_newline']],
-		312: [
+		309: [[2, 2, 1, 1, 0, '_with_items']],
+		310: [[2, 2, 1, 1, 0, '_statements']],
+		311: [[2, 2, 1, 1, 0, '_block']],
+		312: [[2, 2, 1, 2, 0, '_newline']],
+		313: [
 			[2, 2, 1, 2, 0, '_operators'],
 			[3, 3, 1, 3, 0, '_primary_expression']
 		],
-		313: [[2, 2, 1, 3, 0, '_expression']],
-		314: [
+		314: [[2, 2, 1, 3, 0, '_expression']],
+		315: [
+			[2, 2, 1, 3, 0, '_globals'],
+			[3, 3, 1, 3, 0, '_locals']
+		],
+		316: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_bounds']
 		],
-		315: [[2, 2, 1, 1, 0, '_name']],
-		316: [[2, 2, 1, 1, 0, '_name']],
-		317: [
+		317: [[2, 2, 1, 1, 0, '_name']],
+		318: [[2, 2, 1, 1, 0, '_name']],
+		319: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_type_parameters'],
 			[4, 4, 1, 1, 0, '_parameters'],
 			[5, 5, 1, 1, 0, '_return_type'],
 			[6, 6, 1, 1, 0, '_body']
 		],
-		319: [[2, 2, 1, 1, 1, '_statements']],
-		320: [[2, 2, 1, 1, 0, '_block_class_declaration']],
-		321: [
+		321: [[2, 2, 1, 1, 1, '_statements']],
+		322: [[2, 2, 1, 1, 0, '_block_class_declaration']],
+		323: [
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_definition']
 		],
-		357: [[2, 2, 1, 3, 0, '_content']],
-		358: [
+		358: [[2, 2, 1, 3, 0, '_content']],
+		359: [
 			[3, 3, 1, 3, 0, '_expression'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_type_conversion'],
 			[5, 5, 1, 1, 0, '_format_specifier']
 		],
-		359: [
+		360: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
@@ -21039,7 +21183,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_return_type'],
 			[7, 7, 1, 1, 0, '_body']
 		],
-		360: [
+		361: [
 			[2, 2, 1, 1, 1, '_name'],
 			['side', true, false]
 		]

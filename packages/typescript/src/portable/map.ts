@@ -151,7 +151,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -161,7 +160,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -179,7 +177,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -650,7 +647,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -709,7 +705,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -719,7 +714,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -737,7 +731,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -761,7 +754,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -771,7 +763,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -789,7 +780,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -808,9 +798,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'type'>;
 		};
 		readonly 'clause.export': {
-			readonly exportSpecifiers:
-				| V.Read<TypeScriptMap, 'clause.export.specifier'>
-				| V.Read<TypeScriptMap, 'clause.export.specifier.typeof'>;
+			readonly exportSpecifiers: V.Read<TypeScriptMap, 'clause.export.specifier'>;
 		};
 		readonly 'clause.export.namespace': {
 			readonly exportSpecifiers: never;
@@ -824,24 +812,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'moduleExportName'>;
 		};
 		readonly 'clause.export.specifier': {
-			readonly alias:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
-			readonly exportSpecifiers: never;
-			readonly name:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
-			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'clause.export.specifier.typeof': {
 			readonly alias:
 				| V.Read<TypeScriptMap, 'identifier'>
 				| V.Text<TypeScriptMap, 'identifier'>
@@ -878,7 +848,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -888,7 +857,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -906,7 +874,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -925,16 +892,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'types'>;
 		};
 		readonly 'clause.import.attribute': {
-			readonly attributeKind: 'assert' | 'with';
 			readonly object: V.Read<TypeScriptMap, 'expression.collection.object'>;
-			readonly $forms: V.Form<'attributeKind' | 'object'>;
+			readonly $forms: V.Form<'object' | 'operator'>;
 		};
 		readonly 'clause.import.names': {
 			readonly default: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
 			readonly specifiers:
 				| V.Read<TypeScriptMap, 'clause.import.namespace'>
-				| V.Read<TypeScriptMap, 'clause.import.specifier'>
-				| V.Read<TypeScriptMap, 'clause.import.specifier.typeof'>;
+				| V.Read<TypeScriptMap, 'clause.import.specifier'>;
 		};
 		readonly 'clause.import.namespace': {
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -956,17 +921,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.StringSingle.Parsed;
 			readonly $forms: V.Form<'name', 'alias'> | V.Form<'alias' | 'name'>;
 		};
-		readonly 'clause.import.specifier.typeof': {
-			readonly alias: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
-			readonly name:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| 'default'
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
-			readonly $forms: V.Form<'name', 'alias'> | V.Form<'alias' | 'name'>;
-		};
 		readonly 'clause.mapped_type': {
 			readonly alias:
 				| V.Read<TypeScriptMap, 'identifier'>
@@ -974,7 +928,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -984,7 +937,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -1002,7 +954,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -1025,7 +976,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -1035,7 +985,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -1053,7 +1002,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -1122,7 +1070,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -1132,7 +1079,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -1152,7 +1098,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -1289,7 +1234,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -1364,7 +1308,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -1374,7 +1317,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -1394,7 +1336,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -1550,7 +1491,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -1740,7 +1680,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -1930,7 +1869,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -2120,7 +2058,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -2581,7 +2518,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -2591,7 +2527,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -2609,7 +2544,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -2901,7 +2835,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -2911,7 +2844,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -2929,7 +2861,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -3221,7 +3152,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -3231,7 +3161,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -3249,7 +3178,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -3541,7 +3469,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -3551,7 +3478,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -3569,7 +3495,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -3856,7 +3781,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -3866,7 +3790,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -3884,7 +3807,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -4042,7 +3964,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -4052,7 +3973,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -4070,7 +3990,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -4228,7 +4147,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -4238,7 +4156,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -4256,7 +4173,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -4414,7 +4330,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -4424,7 +4339,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -4442,7 +4356,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -4615,7 +4528,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -4625,7 +4537,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -4645,7 +4556,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -4782,7 +4692,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -4992,7 +4901,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -5002,7 +4910,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -5022,7 +4929,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -5159,7 +5065,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -5369,7 +5274,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -5379,7 +5283,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -5399,7 +5302,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -5536,7 +5438,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -5746,7 +5647,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -5756,7 +5656,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -5776,7 +5675,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -5913,7 +5811,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -6118,7 +6015,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -6128,7 +6024,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -6148,7 +6043,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -6317,7 +6211,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -6327,7 +6220,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -6347,7 +6239,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -6516,7 +6407,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -6526,7 +6416,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -6546,7 +6435,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -6715,7 +6603,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -6725,7 +6612,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -6745,7 +6631,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -6914,7 +6799,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -6924,7 +6808,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -6944,7 +6827,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7113,7 +6995,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -7123,7 +7004,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -7143,7 +7023,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7312,7 +7191,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -7322,7 +7200,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -7342,7 +7219,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7511,7 +7387,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -7521,7 +7396,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -7541,7 +7415,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -7704,7 +7577,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -7714,7 +7586,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -7732,7 +7603,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8138,7 +8008,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -8197,7 +8066,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -8207,7 +8075,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -8227,7 +8094,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8504,7 +8370,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -8563,7 +8428,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -8573,7 +8437,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -8593,7 +8456,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -8870,7 +8732,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -8929,7 +8790,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -8939,7 +8799,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -8959,7 +8818,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -9236,7 +9094,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -9295,7 +9152,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -9305,7 +9161,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -9325,7 +9180,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -9487,7 +9341,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -9497,7 +9350,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -9515,7 +9367,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -9806,7 +9657,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -9816,7 +9666,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -9834,7 +9683,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10125,7 +9973,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -10135,7 +9982,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -10153,7 +9999,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -10564,7 +10409,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -10884,7 +10728,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -11204,7 +11047,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -11524,7 +11366,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -11724,7 +11565,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -11734,7 +11574,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -11752,7 +11591,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -12038,7 +11876,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -12048,7 +11885,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -12068,7 +11904,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -12225,7 +12060,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -12235,7 +12069,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -12255,7 +12088,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -12412,7 +12244,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -12422,7 +12253,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -12442,7 +12272,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -12599,7 +12428,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -12609,7 +12437,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -12629,7 +12456,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13350,7 +13176,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -13360,7 +13185,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -13380,7 +13204,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13537,7 +13360,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -13547,7 +13369,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -13567,7 +13388,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13724,7 +13544,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -13734,7 +13553,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -13754,7 +13572,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -13911,7 +13728,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -13921,7 +13737,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -13941,7 +13756,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14542,7 +14356,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -14552,7 +14365,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -14572,7 +14384,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14605,7 +14416,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -14615,7 +14425,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -14633,7 +14442,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14658,7 +14466,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -14668,7 +14475,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -14686,7 +14492,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14710,7 +14515,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -14720,7 +14524,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -14738,7 +14541,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14767,7 +14569,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -14777,7 +14578,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -14795,7 +14595,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -14935,7 +14734,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -15118,7 +14916,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -15302,7 +15099,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -15365,7 +15161,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -15375,7 +15170,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -15393,7 +15187,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -15569,7 +15362,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -15579,7 +15371,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -15597,7 +15388,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -15773,7 +15563,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -15783,7 +15572,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -15801,7 +15589,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -15977,7 +15764,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -15987,7 +15773,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16005,7 +15790,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16181,7 +15965,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -16191,7 +15974,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16209,7 +15991,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16370,7 +16151,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -16380,7 +16160,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16398,7 +16177,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16429,7 +16207,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -16439,7 +16216,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16457,7 +16233,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16598,7 +16373,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -16608,7 +16382,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16626,7 +16399,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16651,7 +16423,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -16661,7 +16432,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16679,7 +16449,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16711,7 +16480,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -16721,7 +16489,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16739,7 +16506,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -16955,7 +16721,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -16965,7 +16730,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -16983,7 +16747,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -17600,14 +17363,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.generic'>
 				| V.Read<TypeScriptMap, 'type.index_query'>
 				| V.Read<TypeScriptMap, 'type.infer'>
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -17624,7 +17385,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -17651,7 +17411,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -17661,7 +17420,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -17679,7 +17437,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -17705,7 +17462,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -17715,7 +17471,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -17733,7 +17488,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -27442,7 +27196,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -27452,7 +27205,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -27470,7 +27222,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -27682,7 +27433,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -27692,7 +27442,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -27710,7 +27459,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -27790,7 +27538,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -27800,7 +27547,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -27818,7 +27564,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -27979,7 +27724,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -27989,7 +27733,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -28007,7 +27750,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -28225,7 +27967,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -28235,7 +27976,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -28253,7 +27993,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -28408,7 +28147,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -28418,7 +28156,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -28436,7 +28173,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -28724,7 +28460,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -28734,7 +28469,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -28752,7 +28486,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -28784,7 +28517,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -28794,7 +28526,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -28812,7 +28543,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -29467,7 +29197,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -29477,7 +29206,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -29497,7 +29225,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -29634,7 +29361,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -29829,7 +29555,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -29839,7 +29564,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -29857,7 +29581,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -30157,7 +29880,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -30167,7 +29889,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -30187,7 +29908,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -30324,7 +30044,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -30657,7 +30376,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -30667,7 +30385,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -30685,7 +30402,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -33090,7 +32806,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -33887,7 +33602,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -34396,7 +34110,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -34571,7 +34284,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -34627,17 +34339,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly $forms: V.Form<'condition' | 'statements'>;
 		};
 		readonly 'statement.import': {
-			readonly fromClause:
-				| V.Read<TypeScriptMap, 'clause.import.require'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
 			readonly importAttribute: V.Read<TypeScriptMap, 'clause.import.attribute'>;
 			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
 			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 		};
 		readonly 'statement.import.alias': {
-			readonly fromClause: never;
 			readonly importAttribute: never;
 			readonly importClause: never;
 			readonly name: V.Read<TypeScriptMap, 'identifier'> | V.Text<TypeScriptMap, 'identifier'>;
@@ -34647,16 +34353,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Text<TypeScriptMap, 'identifier'>
 				| V.Read<TypeScriptMap, 'identifier.qualified'>;
 			readonly $forms: V.Form<'name' | 'value'>;
-		};
-		readonly 'statement.import.typeof': {
-			readonly fromClause:
-				| V.Read<TypeScriptMap, 'clause.import.require'>
-				| V.Read<TypeScriptMap, 'literal.string'>
-				| T.StringDouble.Parsed
-				| T.StringSingle.Parsed;
-			readonly importAttribute: V.Read<TypeScriptMap, 'clause.import.attribute'>;
-			readonly importClause: V.Read<TypeScriptMap, 'clause.import.names'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'> | T.StringDouble.Parsed | T.StringSingle.Parsed;
 		};
 		readonly 'statement.labeled': {
 			readonly body:
@@ -35343,7 +35039,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -35522,7 +35217,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -35832,7 +35526,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -36160,7 +35853,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -36357,7 +36049,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -36971,7 +36662,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -37146,7 +36836,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'statement.if'>
 				| V.Read<TypeScriptMap, 'statement.import'>
 				| V.Read<TypeScriptMap, 'statement.import.alias'>
-				| V.Read<TypeScriptMap, 'statement.import.typeof'>
 				| V.Read<TypeScriptMap, 'statement.labeled'>
 				| V.Read<TypeScriptMap, 'statement.loop.counted'>
 				| V.Read<TypeScriptMap, 'statement.loop.do_while'>
@@ -37207,13 +36896,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.generic'>
 				| V.Read<TypeScriptMap, 'type.index_query'>
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37230,7 +36917,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37253,7 +36939,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37263,7 +36948,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37281,7 +36965,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37303,7 +36986,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37313,7 +36995,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37331,7 +37012,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37353,7 +37033,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37363,7 +37042,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37381,7 +37059,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37403,7 +37080,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37413,7 +37089,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37431,7 +37106,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37448,9 +37122,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
 			readonly $forms: V.Form<'alternative' | 'consequence' | 'left' | 'right'>;
-		};
-		readonly 'type.existential': {
-			readonly $text: PortableTexts['type.existential'];
 		};
 		readonly 'type.function': {
 			readonly parameters:
@@ -37470,7 +37141,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37480,7 +37150,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Read<TypeScriptMap, 'type.predicate'>
@@ -37500,7 +37169,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37538,7 +37206,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37548,7 +37215,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37566,7 +37232,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37596,7 +37261,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37606,7 +37270,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37624,7 +37287,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37657,13 +37319,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.generic'>
 				| V.Read<TypeScriptMap, 'type.index_query'>
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37680,7 +37340,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37704,7 +37363,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37714,7 +37372,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37732,7 +37389,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37757,7 +37413,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37767,7 +37422,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37785,7 +37439,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37807,7 +37460,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37817,7 +37469,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37835,7 +37486,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37887,7 +37537,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -37897,7 +37546,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -37915,7 +37563,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -37931,96 +37578,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.LiteralType.Parsed
 				| T.TypeQueryCallExpressionInTypeAnnotation.Parsed
 				| T.TypeQueryMemberExpressionInTypeAnnotation.Parsed;
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.array'>
-				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
-				| V.Read<TypeScriptMap, 'type.generic'>
-				| V.Read<TypeScriptMap, 'type.index_query'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
-				| V.Read<TypeScriptMap, 'type.object'>
-				| V.Read<TypeScriptMap, 'type.parenthesized'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Read<TypeScriptMap, 'type.query'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.tuple'>
-				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed;
-			readonly $forms: V.Form<'indexType' | 'type'>;
-		};
-		readonly 'type.nullable': {
-			readonly type:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Read<TypeScriptMap, 'identifier.qualified'>
-				| V.Read<TypeScriptMap, 'type.array'>
-				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
-				| V.Read<TypeScriptMap, 'type.generic'>
-				| V.Read<TypeScriptMap, 'type.index_query'>
-				| V.Read<TypeScriptMap, 'type.intersection'>
-				| V.Read<TypeScriptMap, 'type.literal'>
-				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
-				| V.Read<TypeScriptMap, 'type.object'>
-				| V.Read<TypeScriptMap, 'type.parenthesized'>
-				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
-				| V.Text<TypeScriptMap, 'type.primitive.floating.float64'>
-				| V.Text<TypeScriptMap, 'type.primitive.never'>
-				| V.Text<TypeScriptMap, 'type.primitive.object'>
-				| V.Text<TypeScriptMap, 'type.primitive.string'>
-				| V.Text<TypeScriptMap, 'type.primitive.symbol'>
-				| V.Text<TypeScriptMap, 'type.primitive.unchecked'>
-				| V.Text<TypeScriptMap, 'type.primitive.unknown'>
-				| V.Text<TypeScriptMap, 'type.primitive.void'>
-				| V.Read<TypeScriptMap, 'type.query'>
-				| V.Text<TypeScriptMap, 'type.receiver'>
-				| V.Read<TypeScriptMap, 'type.template'>
-				| V.Read<TypeScriptMap, 'type.tuple'>
-				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
-				| 'any'
-				| 'boolean'
-				| 'const'
-				| 'never'
-				| 'number'
-				| 'object'
-				| 'string'
-				| 'symbol'
-				| 'this'
-				| 'unique symbol'
-				| 'unknown'
-				| 'void'
-				| T.LiteralType.Parsed;
-			readonly $forms: V.Form<'type'>;
+			readonly $forms: V.Form<'indexType' | 'objectType'>;
 		};
 		readonly 'type.object': {
 			readonly closing: '|}' | '}';
@@ -38063,7 +37621,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38073,7 +37630,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -38091,7 +37647,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38116,7 +37671,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38126,7 +37680,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -38144,7 +37697,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38193,7 +37745,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38203,7 +37754,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -38221,7 +37771,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38242,13 +37791,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.predicate.asserts': {
 			readonly name: never;
 			readonly type: never;
-			readonly value:
-				| V.Read<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier'>
-				| V.Text<TypeScriptMap, 'identifier.receiver'>
-				| V.Read<TypeScriptMap, 'type.predicate'>
-				| 'this';
-			readonly $forms: V.Form<'value'>;
+			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'type.primitive': {
 			readonly $text: PortableTexts['type.primitive'];
@@ -38300,7 +37843,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38310,7 +37852,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -38328,7 +37869,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38356,7 +37896,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38366,7 +37905,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -38384,7 +37922,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38416,7 +37953,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38426,7 +37962,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.optional'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
@@ -38446,7 +37981,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38470,7 +38004,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38480,7 +38013,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -38498,7 +38030,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38520,7 +38051,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'identifier.qualified'>
 				| V.Read<TypeScriptMap, 'type.array'>
 				| V.Read<TypeScriptMap, 'type.conditional'>
-				| V.Text<TypeScriptMap, 'type.existential'>
 				| V.Read<TypeScriptMap, 'type.function'>
 				| V.Read<TypeScriptMap, 'type.function.constructor'>
 				| V.Read<TypeScriptMap, 'type.generic'>
@@ -38530,7 +38060,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.intersection'>
 				| V.Read<TypeScriptMap, 'type.literal'>
 				| V.Read<TypeScriptMap, 'type.lookup'>
-				| V.Read<TypeScriptMap, 'type.nullable'>
 				| V.Read<TypeScriptMap, 'type.object'>
 				| V.Read<TypeScriptMap, 'type.parenthesized'>
 				| V.Text<TypeScriptMap, 'type.primitive.boolean'>
@@ -38548,7 +38077,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| V.Read<TypeScriptMap, 'type.template'>
 				| V.Read<TypeScriptMap, 'type.tuple'>
 				| V.Read<TypeScriptMap, 'type.union'>
-				| '*'
 				| 'any'
 				| 'boolean'
 				| 'const'
@@ -38600,7 +38128,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'clause.export': TSKindId.ExportClause;
 			readonly 'clause.export.namespace': TSKindId.NamespaceExport;
 			readonly 'clause.export.specifier': TSKindId.ExportSpecifier;
-			readonly 'clause.export.specifier.typeof': TSKindId.ExportSpecifier;
 			readonly 'clause.extends': TSKindId.ExtendsClause;
 			readonly 'clause.extends.type': TSKindId.ExtendsTypeClause;
 			readonly 'clause.implements': TSKindId.ImplementsClause;
@@ -38609,7 +38136,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'clause.import.namespace': TSKindId.NamespaceImport;
 			readonly 'clause.import.require': TSKindId.ImportRequireClause;
 			readonly 'clause.import.specifier': TSKindId.ImportSpecifierAs | TSKindId.ImportSpecifierName;
-			readonly 'clause.import.specifier.typeof': TSKindId.ImportSpecifierAs | TSKindId.ImportSpecifierName;
 			readonly 'clause.mapped_type': TSKindId.MappedTypeClause;
 			readonly 'comment.block': TSKindId.CommentBlock;
 			readonly 'comment.block.doc': TSKindId.CommentBlock;
@@ -38864,7 +38390,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'statement.if': TSKindId.IfStatement;
 			readonly 'statement.import': TSKindId.ImportStatement;
 			readonly 'statement.import.alias': TSKindId.ImportAlias;
-			readonly 'statement.import.typeof': TSKindId.ImportStatement;
 			readonly 'statement.labeled': TSKindId.LabeledStatement;
 			readonly 'statement.loop.counted': TSKindId.ForStatement;
 			readonly 'statement.loop.do_while': TSKindId.DoStatement;
@@ -38878,7 +38403,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'statement.try': TSKindId.TryStatement;
 			readonly 'type.array': TSKindId.ArrayType;
 			readonly 'type.conditional': TSKindId.ConditionalType;
-			readonly 'type.existential': TSKindId.ExistentialType;
 			readonly 'type.function': TSKindId.FunctionType;
 			readonly 'type.function.constructor': TSKindId.ConstructorType;
 			readonly 'type.generic': TSKindId.GenericType;
@@ -38888,7 +38412,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly 'type.intersection': TSKindId.IntersectionType;
 			readonly 'type.literal': TSKindId.LiteralType;
 			readonly 'type.lookup': TSKindId.LookupType;
-			readonly 'type.nullable': TSKindId.FlowMaybeType;
 			readonly 'type.object': TSKindId.ObjectType;
 			readonly 'type.optional': TSKindId.OptionalType;
 			readonly 'type.parenthesized': TSKindId.ParenthesizedType;
@@ -38925,7 +38448,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.export': never;
 		readonly 'clause.export.namespace': never;
 		readonly 'clause.export.specifier': 'typeOnly';
-		readonly 'clause.export.specifier.typeof': 'typeOnly';
 		readonly 'clause.extends': never;
 		readonly 'clause.extends.type': never;
 		readonly 'clause.implements': never;
@@ -38934,7 +38456,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'clause.import.namespace': never;
 		readonly 'clause.import.require': never;
 		readonly 'clause.import.specifier': 'typeOnly';
-		readonly 'clause.import.specifier.typeof': 'typeOnly';
 		readonly 'clause.mapped_type': never;
 		readonly 'comment.block': never;
 		readonly 'comment.block.doc': never;
@@ -39307,7 +38828,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.if': never;
 		readonly 'statement.import': 'typeOnly';
 		readonly 'statement.import.alias': never;
-		readonly 'statement.import.typeof': 'typeOnly';
 		readonly 'statement.labeled': never;
 		readonly 'statement.loop.counted': never;
 		readonly 'statement.loop.do_while': never;
@@ -39321,7 +38841,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'statement.try': never;
 		readonly 'type.array': never;
 		readonly 'type.conditional': never;
-		readonly 'type.existential': never;
 		readonly 'type.function': never;
 		readonly 'type.function.constructor': 'abstract';
 		readonly 'type.generic': never;
@@ -39331,7 +38850,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.intersection': never;
 		readonly 'type.literal': never;
 		readonly 'type.lookup': never;
-		readonly 'type.nullable': never;
 		readonly 'type.object': never;
 		readonly 'type.optional': never;
 		readonly 'type.parenthesized': never;
@@ -39359,13 +38877,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 	readonly decided: {
 		readonly 'attribute.call': { readonly function: 'attribute.member' };
 		readonly 'attribute.member': { readonly object: 'attribute.member' };
+		readonly 'clause.export': { readonly exportSpecifiers: 'clause.export.specifier' };
 		readonly 'clause.export.namespace': { readonly moduleExportName: 'literal.string' };
 		readonly 'clause.export.specifier': { readonly alias: 'literal.string'; readonly name: 'literal.string' };
-		readonly 'clause.export.specifier.typeof': { readonly alias: 'literal.string'; readonly name: 'literal.string' };
 		readonly 'clause.import.attribute': { readonly object: 'expression.collection.object' };
 		readonly 'clause.import.require': { readonly source: 'literal.string' };
 		readonly 'clause.import.specifier': { readonly name: 'literal.string' };
-		readonly 'clause.import.specifier.typeof': { readonly name: 'literal.string' };
 		readonly 'declaration.function': {
 			readonly receiver: 'declaration.parameter.receiver';
 			readonly typeParameters: 'declaration.type_parameter';
@@ -39458,11 +38975,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly source: 'literal.string';
 		};
 		readonly 'statement.import.alias': { readonly value: 'identifier.qualified' };
-		readonly 'statement.import.typeof': {
-			readonly importAttribute: 'clause.import.attribute';
-			readonly importClause: 'clause.import.names';
-			readonly source: 'literal.string';
-		};
 		readonly 'statement.loop.do_while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.loop.while': { readonly condition: 'expression.parenthesized' };
 		readonly 'statement.scope': { readonly object: 'expression.parenthesized' };
@@ -39478,7 +38990,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.generic': { readonly name: 'identifier.qualified' };
 		readonly 'type.import': { readonly source: 'literal.string' };
-		readonly 'type.predicate.asserts': { readonly value: 'type.predicate' };
 		readonly 'type.template': { readonly elements: 'element.template.substitution' };
 	};
 	readonly narrowings: {};
@@ -39584,7 +39095,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -39594,7 +39104,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -39918,7 +39427,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -39955,7 +39464,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -39972,7 +39480,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -39982,7 +39489,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -40006,7 +39512,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -40016,7 +39521,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -40035,18 +39539,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 		};
-		readonly 'clause.export': {
-			readonly exportSpecifiers: {
-				readonly 'clause.export.specifier': 'specifier';
-				readonly 'clause.export.specifier.typeof': 'typeof';
-			};
-		};
 		readonly 'clause.export.namespace': { readonly moduleExportName: { readonly 'literal.string': 'string' } };
 		readonly 'clause.export.specifier': {
-			readonly alias: { readonly 'literal.string': 'string' };
-			readonly name: { readonly 'literal.string': 'string' };
-		};
-		readonly 'clause.export.specifier.typeof': {
 			readonly alias: { readonly 'literal.string': 'string' };
 			readonly name: { readonly 'literal.string': 'string' };
 		};
@@ -40058,7 +39552,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -40068,7 +39561,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -40091,17 +39583,14 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly specifiers: {
 				readonly 'clause.import.namespace': 'namespace';
 				readonly 'clause.import.specifier': 'specifier';
-				readonly 'clause.import.specifier.typeof': 'typeof';
 			};
 		};
 		readonly 'clause.import.specifier': { readonly name: { readonly 'literal.string': 'string' } };
-		readonly 'clause.import.specifier.typeof': { readonly name: { readonly 'literal.string': 'string' } };
 		readonly 'clause.mapped_type': {
 			readonly alias: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -40111,7 +39600,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -40133,7 +39621,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -40143,7 +39630,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -40194,7 +39680,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -40204,7 +39689,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -40302,7 +39786,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -40339,7 +39823,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -40365,7 +39848,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -40375,7 +39857,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -40487,7 +39968,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -40524,7 +40005,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -40629,7 +40109,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -40666,7 +40146,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -40771,7 +40250,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -40808,7 +40287,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -40913,7 +40391,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -40950,7 +40428,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -41258,7 +40735,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -41268,7 +40744,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -41485,7 +40960,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -41495,7 +40969,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -41712,7 +41185,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -41722,7 +41194,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -41939,7 +41410,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -41949,7 +41419,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -42161,7 +41630,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -42171,7 +41639,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -42289,7 +41756,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -42299,7 +41765,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -42417,7 +41882,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -42427,7 +41891,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -42545,7 +42008,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -42555,7 +42017,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -42685,7 +42146,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -42695,7 +42155,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -42793,7 +42252,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -42830,7 +42289,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -42955,7 +42413,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -42965,7 +42422,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -43063,7 +42519,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -43100,7 +42556,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -43225,7 +42680,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -43235,7 +42689,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -43333,7 +42786,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -43370,7 +42823,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -43495,7 +42947,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -43505,7 +42956,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -43603,7 +43053,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -43640,7 +43090,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -43760,7 +43209,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -43770,7 +43218,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -43897,7 +43344,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -43907,7 +43353,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -44034,7 +43479,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -44044,7 +43488,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -44171,7 +43614,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -44181,7 +43623,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -44308,7 +43749,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -44318,7 +43758,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -44445,7 +43884,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -44455,7 +43893,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -44582,7 +44019,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -44592,7 +44028,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -44719,7 +44154,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -44729,7 +44163,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -44854,7 +44287,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -44864,7 +44296,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -45155,7 +44586,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -45192,7 +44623,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -45209,7 +44639,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -45219,7 +44648,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -45418,7 +44846,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -45455,7 +44883,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -45472,7 +44899,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -45482,7 +44908,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -45681,7 +45106,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -45718,7 +45143,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -45735,7 +45159,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -45745,7 +45168,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -45944,7 +45366,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -45981,7 +45403,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -45998,7 +45419,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -46008,7 +45428,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -46133,7 +45552,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -46143,7 +45561,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -46360,7 +45777,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -46370,7 +45786,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -46587,7 +46002,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -46597,7 +46011,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -46894,7 +46307,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -46931,7 +46344,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -47129,7 +46541,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -47166,7 +46578,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -47364,7 +46775,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -47401,7 +46812,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -47599,7 +47009,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -47636,7 +47046,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -47754,7 +47163,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -47764,7 +47172,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -47976,7 +47383,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -47986,7 +47392,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -48106,7 +47511,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -48116,7 +47520,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -48236,7 +47639,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -48246,7 +47648,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -48366,7 +47767,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -48376,7 +47776,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -48904,7 +48303,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -48914,7 +48312,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -49034,7 +48431,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49044,7 +48440,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -49164,7 +48559,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49174,7 +48568,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -49294,7 +48687,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49304,7 +48696,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -49745,7 +49136,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49755,7 +49145,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -49788,7 +49177,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49798,7 +49186,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -49822,7 +49209,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49832,7 +49218,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -49854,7 +49239,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49864,7 +49248,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -49888,7 +49271,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -49898,7 +49280,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -49996,7 +49377,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -50033,7 +49414,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -50127,7 +49507,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -50164,7 +49544,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -50258,7 +49637,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -50295,7 +49674,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -50314,7 +49692,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -50324,7 +49701,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -50457,7 +49833,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -50467,7 +49842,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -50600,7 +49974,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -50610,7 +49983,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -50743,7 +50115,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -50753,7 +50124,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -50886,7 +50256,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -50896,7 +50265,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51019,7 +50387,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51029,7 +50396,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51058,7 +50424,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51068,7 +50433,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51174,7 +50538,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51184,7 +50547,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51208,7 +50570,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51218,7 +50579,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51246,7 +50606,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51256,7 +50615,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51381,7 +50739,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51391,7 +50748,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51807,14 +51163,12 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.generic': 'generic';
 				readonly 'type.index_query': 'index_query';
 				readonly 'type.infer': 'infer';
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51838,7 +51192,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51848,7 +51201,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -51872,7 +51224,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -51882,7 +51233,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -58869,7 +58219,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -58879,7 +58228,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -59032,7 +58380,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -59042,7 +58389,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -59100,7 +58446,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -59110,7 +58455,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -59229,7 +58573,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -59239,7 +58582,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -59395,7 +58737,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -59405,7 +58746,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -59523,7 +58863,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -59533,7 +58872,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -59747,7 +59085,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -59757,7 +59094,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -59786,7 +59122,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -59796,7 +59131,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -60280,7 +59614,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -60290,7 +59623,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -60388,7 +59720,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -60425,7 +59757,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -60539,7 +59870,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -60549,7 +59879,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -60771,7 +60100,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -60781,7 +60109,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -60879,7 +60206,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -60916,7 +60243,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -61127,7 +60453,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -61137,7 +60462,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -62770,7 +62094,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -62807,7 +62131,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -63269,7 +62592,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -63306,7 +62629,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -63635,7 +62957,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -63672,7 +62994,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -63763,7 +63084,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -63800,7 +63121,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -63814,13 +63134,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 		};
-		readonly 'statement.import': {
-			readonly fromClause: { readonly 'clause.import.require': 'require'; readonly 'literal.string': 'string' };
-		};
 		readonly 'statement.import.alias': { readonly value: { readonly 'identifier.qualified': 'qualified' } };
-		readonly 'statement.import.typeof': {
-			readonly fromClause: { readonly 'clause.import.require': 'require'; readonly 'literal.string': 'string' };
-		};
 		readonly 'statement.labeled': {
 			readonly body: {
 				readonly 'expression.assignment': 'assignment';
@@ -64305,7 +63619,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -64342,7 +63656,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -64435,7 +63748,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -64472,7 +63785,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -64660,7 +63972,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -64697,7 +64009,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -64898,7 +64209,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -64935,7 +64246,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -65041,7 +64351,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -65078,7 +64388,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -65481,7 +64790,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -65518,7 +64827,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -65609,7 +64917,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'expression.unary.negation': 'negation';
 				readonly 'expression.unary.not': 'not';
 				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.typeof': 'unary.typeof';
+				readonly 'expression.unary.typeof': 'typeof';
 				readonly 'expression.unary.void': 'void';
 				readonly 'expression.update.decrement': 'decrement';
 				readonly 'expression.update.increment': 'increment';
@@ -65646,7 +64954,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
 				readonly 'statement.import.alias': 'alias';
-				readonly 'statement.import.typeof': 'import.typeof';
 				readonly 'statement.labeled': 'labeled';
 				readonly 'statement.loop.counted': 'counted';
 				readonly 'statement.loop.do_while': 'do_while';
@@ -65665,13 +64972,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.generic': 'generic';
 				readonly 'type.index_query': 'index_query';
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65694,7 +64999,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65704,7 +65008,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65726,7 +65029,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65736,7 +65038,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65758,7 +65059,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65768,7 +65068,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65790,7 +65089,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65800,7 +65098,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65831,7 +65128,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65841,7 +65137,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.predicate': 'predicate';
 				readonly 'type.predicate.asserts': 'asserts';
@@ -65874,7 +65169,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65884,7 +65178,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65909,7 +65202,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65919,7 +65211,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65943,13 +65234,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.generic': 'generic';
 				readonly 'type.index_query': 'index_query';
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -65972,7 +65261,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -65982,7 +65270,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66006,7 +65293,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66016,7 +65302,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66038,7 +65323,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66048,7 +65332,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66093,7 +65376,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66103,7 +65385,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66116,62 +65397,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.primitive.void': 'void';
 				readonly 'type.query': 'query';
 				readonly 'type.readonly': 'readonly';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.union': 'union';
-			};
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
-				readonly 'type.generic': 'generic';
-				readonly 'type.index_query': 'index_query';
-				readonly 'type.intersection': 'intersection';
-				readonly 'type.literal': 'literal';
-				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.query': 'query';
-				readonly 'type.receiver': 'receiver';
-				readonly 'type.template': 'template';
-				readonly 'type.tuple': 'tuple';
-				readonly 'type.union': 'union';
-			};
-		};
-		readonly 'type.nullable': {
-			readonly type: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'type.array': 'array';
-				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
-				readonly 'type.generic': 'generic';
-				readonly 'type.index_query': 'index_query';
-				readonly 'type.intersection': 'intersection';
-				readonly 'type.literal': 'literal';
-				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
-				readonly 'type.parenthesized': 'parenthesized';
-				readonly 'type.primitive.boolean': 'boolean';
-				readonly 'type.primitive.floating.float64': 'float64';
-				readonly 'type.primitive.never': 'never';
-				readonly 'type.primitive.object': 'primitive.object';
-				readonly 'type.primitive.string': 'string';
-				readonly 'type.primitive.symbol': 'symbol';
-				readonly 'type.primitive.unchecked': 'unchecked';
-				readonly 'type.primitive.unknown': 'unknown';
-				readonly 'type.primitive.void': 'void';
-				readonly 'type.query': 'query';
 				readonly 'type.receiver': 'receiver';
 				readonly 'type.template': 'template';
 				readonly 'type.tuple': 'tuple';
@@ -66210,7 +65435,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66220,7 +65444,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66244,7 +65467,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66254,7 +65476,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66290,7 +65511,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66300,7 +65520,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66319,9 +65538,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.union': 'union';
 			};
 		};
-		readonly 'type.predicate.asserts': {
-			readonly value: { readonly 'identifier.receiver': 'receiver'; readonly 'type.predicate': 'predicate' };
-		};
 		readonly 'type.query': {
 			readonly expression: {
 				readonly 'expression.instantiation': 'instantiation';
@@ -66335,7 +65551,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66345,7 +65560,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66369,7 +65583,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66379,7 +65592,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66411,7 +65623,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66421,7 +65632,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66446,7 +65656,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66456,7 +65665,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';
@@ -66478,7 +65686,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'type.array': 'array';
 				readonly 'type.conditional': 'conditional';
-				readonly 'type.existential': 'existential';
 				readonly 'type.function': 'function';
 				readonly 'type.function.constructor': 'constructor';
 				readonly 'type.generic': 'generic';
@@ -66488,7 +65695,6 @@ export interface TypeScriptMap extends V.GrammarMap {
 				readonly 'type.intersection': 'intersection';
 				readonly 'type.literal': 'literal';
 				readonly 'type.lookup': 'lookup';
-				readonly 'type.nullable': 'nullable';
 				readonly 'type.parenthesized': 'parenthesized';
 				readonly 'type.primitive.boolean': 'boolean';
 				readonly 'type.primitive.floating.float64': 'float64';

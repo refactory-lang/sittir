@@ -151,6 +151,7 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly list: Overlay.Routes<Builders>['exceptClause$exception$list'];
 		};
 	};
+	readonly execStatement: Builders['execStatement$seated'];
 	readonly classPattern: Builders['classPattern$seated'];
 	readonly floatPoint: Builders['floatPoint$seated'];
 	readonly floatLeadingPoint: Builders['floatLeadingPoint$seated'];
@@ -3578,7 +3579,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly continue: typeof F.buildContinueStatement;
 		readonly global: Builders['buildGlobalStatement'];
 		readonly nonlocal: Builders['buildNonlocalStatement'];
-		readonly exec: Builders['buildExecStatement'];
+		readonly exec: Overlay.Routes<Builders>['execStatement'];
 		readonly typeAlias: Builders['buildTypeAliasStatement'];
 	};
 	readonly expression: {
@@ -3768,6 +3769,22 @@ export const exceptClause$exception$list =
 	): ReturnType<PF> => {
 		const { exception: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, exception: _c(child)(...seated) } as never, options as never);
+	};
+
+export const execStatement$flatten$execStatementGroup =
+	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(config?: unknown, options?: unknown): ReturnType<PF> => {
+		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		let seated = false;
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'globals' || key === 'locals') {
+				inner[key] = value;
+				seated = seated || value !== undefined;
+			} else rest[key] = value;
+		}
+		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, execStatementGroup: _c(child)(inner) } : rest, options);
 	};
 
 export const classPattern$arguments = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(

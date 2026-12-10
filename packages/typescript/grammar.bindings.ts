@@ -3,7 +3,7 @@
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "88d12671c7c580b840bb5f9d1f9581a9f66e3a4ee9d4116af6948a9e83a6c542";
+export const hash = "f6b848e5cac0d00dd891329bc9fe3d38340d3c7cf6c9be49a6c134eea069eb05";
 
 export const renames = {
 	program: "file",
@@ -82,7 +82,6 @@ export const renames = {
 	template_literal_type: "template_type",
 	index_type_query: "index_query_type",
 	asserts: "asserts_predicate_type",
-	flow_maybe_type: "nullable_type",
 	string: "string_literal",
 	escape_sequence: "escape_string_literal",
 	template_string: "interpolated_string_literal",
@@ -130,12 +129,15 @@ export default grammar(
 			as_expression: { "2": field("type") },
 			call_expression_member: { "1": field("optional_chain") },
 			export_clause: { "1/0": field("export_specifiers") },
+			export_specifier: { "0/0": field("type_only") },
 			export_statement_default_from: { "1": field("type_only") },
 			export_statement_equals_export: { "2": field("value") },
 			for_in_statement: { "1/0": field("async") },
 			for_initializer_using_kind: { "0/0": field("async"), "1": field("disposable") },
 			generator_function: { "2": field("generator") },
 			generator_function_declaration: { "2": field("generator") },
+			import_specifier_as: { "0/0": field("type_only") },
+			import_specifier_name: { "0/0": field("type_only") },
 			index_signature_mapped_type_clause: { "2": field("mapped_type_clause") },
 			instantiation_expression: { "0": field("function") },
 			method_definition_plain: { "5/0": field("generator") },

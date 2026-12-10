@@ -183,6 +183,7 @@ export {
 	buildSuiteEmpty,
 	buildComparisonOperatorComparator,
 	buildYieldFromClause,
+	buildExecStatementGroup,
 	buildTypeParamTypeVar,
 	buildTypeParamTypeVarTuple,
 	buildTypeParamParamSpec,
@@ -229,6 +230,11 @@ export const matchStatement$seated: Seat<
 	T.MatchStatement.BuildArgs,
 	ReturnType<typeof F.buildMatchStatement>
 > = K.matchStatement$subject(F.buildMatchStatement, F.buildSubjects);
+
+export const execStatement$seated: Seat<
+	T.ExecStatement.BuildArgs,
+	ReturnType<typeof F.buildExecStatement>
+> = K.execStatement$flatten$execStatementGroup(F.buildExecStatement, F.buildExecStatementGroup);
 
 export const classPattern$seated: Seat<
 	T.ClassPattern.BuildArgs,

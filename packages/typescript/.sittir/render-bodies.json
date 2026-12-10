@@ -792,7 +792,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value"
+			"name": "content"
 		},
 		{
 			"kind": "seam",
@@ -2497,11 +2497,15 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_keyword",
+					"test": "type_only",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "type_keyword"
+							"name": "type_only"
+						},
+						{
+							"kind": "seam",
+							"field": "type_only_after"
 						}
 					]
 				}
@@ -3016,32 +3020,6 @@
 		{
 			"kind": "seam",
 			"field": "finally_clause_after"
-		}
-	],
-	"flow_maybe_type": [
-		{
-			"kind": "seam",
-			"field": "flow_maybe_type_before"
-		},
-		{
-			"kind": "text",
-			"text": "?"
-		},
-		{
-			"kind": "seam",
-			"field": "qmark_after"
-		},
-		{
-			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": true,
-				"next": true
-			}
-		},
-		{
-			"kind": "seam",
-			"field": "flow_maybe_type_after"
 		}
 	],
 	"for_binding": [
@@ -4292,11 +4270,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "attribute_kind"
-		},
-		{
-			"kind": "seam",
-			"field": "attribute_kind_after"
+			"name": "operator"
 		},
 		{
 			"kind": "slot",
@@ -4434,11 +4408,15 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_keyword",
+					"test": "type_only",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "type_keyword"
+							"name": "type_only"
+						},
+						{
+							"kind": "seam",
+							"field": "type_only_after"
 						}
 					]
 				}
@@ -4478,11 +4456,15 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "type_keyword",
+					"test": "type_only",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "type_keyword"
+							"name": "type_only"
+						},
+						{
+							"kind": "seam",
+							"field": "type_only_after"
 						}
 					]
 				}
@@ -4531,8 +4513,16 @@
 					"test": "type_keyword",
 					"body": [
 						{
+							"kind": "seam",
+							"field": "type_keyword_before"
+						},
+						{
 							"kind": "slot",
 							"name": "type_keyword"
+						},
+						{
+							"kind": "seam",
+							"field": "type_keyword_after"
 						}
 					]
 				}
@@ -4540,7 +4530,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "from_clause"
+			"name": "module_specifier"
 		},
 		{
 			"kind": "if",
@@ -5174,7 +5164,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type"
+			"name": "object_type"
 		},
 		{
 			"kind": "seam",
@@ -7535,7 +7525,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "accessor_before"
+			"field": "accessor_keyword_before"
 		},
 		{
 			"kind": "text",
@@ -7543,7 +7533,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "accessor_after"
+			"field": "accessor_keyword_after"
 		},
 		{
 			"kind": "slot",

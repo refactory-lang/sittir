@@ -44,7 +44,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly dictionarySplat: Builders['buildDictionarySplat'];
 	readonly globalStatement: Builders['buildGlobalStatement'];
 	readonly nonlocalStatement: Builders['buildNonlocalStatement'];
-	readonly execStatement: Builders['buildExecStatement'];
+	readonly execStatement: Overlay.Routes<Builders>['execStatement'];
 	readonly typeAliasStatement: Builders['buildTypeAliasStatement'];
 	readonly classDefinition: Builders['buildClassDefinition'];
 	readonly typeParameter: Builders['buildTypeParameter'];
@@ -294,6 +294,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			)
 		} as const)
 	);
+	const execStatement: Overlay.Routes<Builders>['execStatement'] = $at('execStatement$seated');
 	const classPattern: Overlay.Routes<Builders>['classPattern'] = $at('classPattern$seated');
 	const floatPoint: Overlay.Routes<Builders>['floatPoint'] = $at('floatPoint$seated');
 	const floatLeadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'] = $at('floatLeadingPoint$seated');
@@ -2398,7 +2399,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		continue: F.buildContinueStatement,
 		global: $at('buildGlobalStatement'),
 		nonlocal: $at('buildNonlocalStatement'),
-		exec: $at('buildExecStatement'),
+		exec: execStatement,
 		typeAlias: $at('buildTypeAliasStatement')
 	} as const);
 	const expression: Overlay.Routes<Builders>['expression'] = Object.freeze({
@@ -2449,7 +2450,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		dictionarySplat: $at('buildDictionarySplat'),
 		globalStatement: $at('buildGlobalStatement'),
 		nonlocalStatement: $at('buildNonlocalStatement'),
-		execStatement: $at('buildExecStatement'),
+		execStatement: execStatement,
 		typeAliasStatement: $at('buildTypeAliasStatement'),
 		classDefinition: $at('buildClassDefinition'),
 		typeParameter: $at('buildTypeParameter'),

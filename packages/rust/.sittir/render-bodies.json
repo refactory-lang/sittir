@@ -1790,6 +1790,28 @@
 			"field": "const_parameter_after"
 		}
 	],
+	"const_pattern": [
+		{
+			"kind": "seam",
+			"field": "const_block_before"
+		},
+		{
+			"kind": "text",
+			"text": "const"
+		},
+		{
+			"kind": "seam",
+			"field": "const_keyword_after"
+		},
+		{
+			"kind": "slot",
+			"name": "body"
+		},
+		{
+			"kind": "seam",
+			"field": "const_block_after"
+		}
+	],
 	"continue_expression": [
 		{
 			"kind": "seam",
@@ -3696,11 +3718,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "trait_clause",
+					"test": "trait",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "trait_clause"
+							"name": "trait"
 						}
 					]
 				}
@@ -3838,11 +3860,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "trait_clause",
+					"test": "trait",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "trait_clause"
+							"name": "trait"
 						}
 					]
 				}
@@ -4749,6 +4771,36 @@
 			"field": "macro_invocation_after"
 		}
 	],
+	"macro_pattern": [
+		{
+			"kind": "seam",
+			"field": "macro_invocation_before"
+		},
+		{
+			"kind": "slot",
+			"name": "function"
+		},
+		{
+			"kind": "seam",
+			"field": "bang_before"
+		},
+		{
+			"kind": "text",
+			"text": "!"
+		},
+		{
+			"kind": "seam",
+			"field": "bang_after"
+		},
+		{
+			"kind": "slot",
+			"name": "arguments"
+		},
+		{
+			"kind": "seam",
+			"field": "macro_invocation_after"
+		}
+	],
 	"macro_rule": [
 		{
 			"kind": "seam",
@@ -4791,6 +4843,36 @@
 		{
 			"kind": "seam",
 			"field": "macro_rules_after"
+		}
+	],
+	"macro_type": [
+		{
+			"kind": "seam",
+			"field": "macro_invocation_before"
+		},
+		{
+			"kind": "slot",
+			"name": "function"
+		},
+		{
+			"kind": "seam",
+			"field": "bang_before"
+		},
+		{
+			"kind": "text",
+			"text": "!"
+		},
+		{
+			"kind": "seam",
+			"field": "bang_after"
+		},
+		{
+			"kind": "slot",
+			"name": "arguments"
+		},
+		{
+			"kind": "seam",
+			"field": "macro_invocation_after"
 		}
 	],
 	"match_arm_block_ending": [
@@ -7327,7 +7409,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "kleene"
 		},
 		{
 			"kind": "seam",
@@ -7394,7 +7476,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "kleene"
 		},
 		{
 			"kind": "seam",

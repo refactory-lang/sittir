@@ -137,6 +137,33 @@ const BREAK_OPERAND_MISREAD = [
 	{ text: 'fn f() { loop { break (1); } }\n', form: ['(', { symbol: 'integer_literal' }, ')'], kind: 'parenthesized_expression', read: 'call_expression' }
 ] as const;
 
+const METAVARIABLE_OUTSIDE_MACRO =
+	"Rust reference Macros By Example: a metavariable `$name` is a token of a macro matcher or transcriber, which only a macro's token trees hold; no Type, Expression, Path, function name or GenericParam begins with `$` (rustc: expected type, expression or identifier, found `$`)";
+
+const TYPE_METAVARIABLE_WITNESSES = [
+	{ text: 'type T = $x;\n', form: [{ symbol: 'metavariable' }], kind: '_type', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const EXPRESSION_METAVARIABLE_WITNESSES = [
+	{ text: 'fn f() { $f(); }\n', form: [{ symbol: 'metavariable' }, { symbol: 'arguments' }], kind: 'call_expression', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const PATH_METAVARIABLE_WITNESSES = [
+	{ text: 'use $p::a;\n', form: [{ symbol: 'metavariable' }, '::', { symbol: 'identifier' }], kind: 'scoped_identifier', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const FUNCTION_NAME_METAVARIABLE_WITNESSES = [
+	{ text: 'fn $f() {}\n', form: ['fn', { symbol: 'metavariable' }, { symbol: 'parameters' }, { symbol: 'block' }], kind: 'function_item', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const SIGNATURE_NAME_METAVARIABLE_WITNESSES = [
+	{ text: 'trait T { fn $f(); }\n', form: ['fn', { symbol: 'metavariable' }, { symbol: 'parameters' }, ';'], kind: 'function_signature_item', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
+const TYPE_PARAMETER_METAVARIABLE_WITNESSES = [
+	{ text: 'fn f<$t>() {}\n', form: ['<', { symbol: 'metavariable' }, '>'], kind: 'type_parameters', production: METAVARIABLE_OUTSIDE_MACRO }
+] as const;
+
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'rust',
@@ -370,12 +397,12 @@ export default grammar(enrich(base), wire({
 
 		token_repetition: {
 			4: field('separator'),
-			5: field('operator')
+			5: field('kleene')
 		},
 
 		token_repetition_pattern: {
 			4: field('separator'),
-			5: field('operator')
+			5: field('kleene')
 		},
 
 		field_initializer_list: {
@@ -667,7 +694,11 @@ export default grammar(enrich(base), wire({
 
 		// `self` at a path's root names the current module; everywhere else
 		// it is the receiver. The alias gives the module reading its own kind.
-		_path: { '0': alias('self_module') }
+		_path: { '0': alias('self_module') },
+
+		_type: { '(macro_invocation)': alias('macro_type') },
+
+		type_parameters: { 'elements:/item:': narrow.except(match('attributed_type_parameter', [match('metavariable')])) }
 	},
 	expectDiagnostics: {
 		'unclassifiable-shape': ['_let_chain'],
@@ -694,7 +725,9 @@ export default grammar(enrich(base), wire({
 		_pattern_without_range: vocabulary(() =>
 			edit(copy.base('_pattern', { name: '_pattern_without_range' }), {
 				'.': narrow.except(match('or_pattern'), match('range_pattern')),
-				'-1': alias('wildcard_pattern')
+				'-1': alias('wildcard_pattern'),
+				'(macro_invocation)': alias('macro_pattern'),
+				'(const_block)': alias('const_pattern')
 			})
 		),
 
@@ -849,6 +882,13 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
+		_type: reauthored('accepts-invalid-syntax', TYPE_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		_expression_except_range: reauthored('accepts-invalid-syntax', EXPRESSION_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		_path: reauthored('accepts-invalid-syntax', PATH_METAVARIABLE_WITNESSES, ($, original) => edit(original, { '.': narrow.except(match('metavariable')) })),
+		function_item: reauthored('accepts-invalid-syntax', FUNCTION_NAME_METAVARIABLE_WITNESSES, ($, original) => edit(original, { 'name:': narrow.except(match('metavariable')) })),
+		function_signature_item: reauthored('accepts-invalid-syntax', SIGNATURE_NAME_METAVARIABLE_WITNESSES, ($, original) => edit(original, { 'name:': narrow.except(match('metavariable')) })),
+		type_parameters: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_METAVARIABLE_WITNESSES, ($, original) => original),
+
 		_impl_item_unsafe_marker: vocabulary(($) => 'unsafe'),
 		impl_item: reauthored('ambiguity', ($) =>
 			seq(
@@ -857,7 +897,7 @@ export default grammar(enrich(base), wire({
 				optional(field('type_parameters', $.type_parameters)),
 				optional(
 					field(
-						'trait_clause',
+						'trait',
 						choice(
 							seq(field('trait', choice($._type_identifier, $.scoped_type_identifier, $.generic_type)), 'for'),
 							seq('!', field('trait', choice($._type_identifier, $.scoped_type_identifier, $.generic_type)), 'for')

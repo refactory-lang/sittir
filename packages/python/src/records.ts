@@ -143,7 +143,7 @@ export const records = {
 		words: 4,
 		builtWords: 4,
 		code: { word: 2, width: 1, forms: 1, built: 2 },
-		in_clause: { word: 3, width: 1, run: 1, forms: 3, built: 3 }
+		exec_statement_group: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	TypeAliasStatementNode: {
 		words: 5,
@@ -634,6 +634,12 @@ export const records = {
 		primary_expression: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	YieldFromClauseNode: { words: 3, builtWords: 3, expression: { word: 2, width: 1, forms: 3, built: 2 } },
+	ExecStatementGroupNode: {
+		words: 4,
+		builtWords: 4,
+		globals: { word: 2, width: 1, forms: 3, built: 2 },
+		locals: { word: 3, width: 1, forms: 3, built: 3 }
+	},
 	TypeParamTypeVarNode: {
 		words: 4,
 		builtWords: 4,

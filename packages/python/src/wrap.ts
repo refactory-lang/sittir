@@ -2723,7 +2723,10 @@ export function wrapExecStatement(data: T.ExecStatement, tree: TreeHandle): T.Ex
 		$type: TSKindId.ExecStatement as const,
 		$with: undefined as unknown as object,
 		code: O.objectExecStatement$code,
-		inClauses: O.objectExecStatement$inClauses,
+		execStatementGroup: O.objectExecStatement$execStatementGroup,
+		globals: data._exec_statement_group === undefined ? undefined : O.objectExecStatement$globals,
+		locals: data._exec_statement_group === undefined ? undefined : O.objectExecStatement$locals,
+		$has: hasSlot,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -2742,7 +2745,9 @@ export function wrapExecStatement(data: T.ExecStatement, tree: TreeHandle): T.Ex
 	};
 	node.$with = {
 		code: O.objectExecStatement$with$code,
-		inClauses: O.objectExecStatement$with$inClauses,
+		execStatementGroup: O.objectExecStatement$with$execStatementGroup,
+		globals: O.objectExecStatement$with$globals,
+		locals: O.objectExecStatement$with$locals,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
@@ -2752,6 +2757,8 @@ function wrapExecStatement$with(node: Held, setter: string, args: readonly unkno
 	const handle = node[HANDLE];
 	const data = node[INPUT] as T.ExecStatement;
 	const tree = node[READ_TREE] as TreeHandle;
+	const readGroup_execStatementGroup = () =>
+		hydrateSlot<T.ExecStatementGroup | undefined>(node, '_exec_statement_group', tree);
 	switch (setter) {
 		case 'code':
 			return applySetter(args, (v: NonNullable<T.ExecStatement['_code']>) =>
@@ -2759,15 +2766,69 @@ function wrapExecStatement$with(node: Held, setter: string, args: readonly unkno
 					wrapExecStatement({ ...$edited(data), _code: admitSlot(handle, TSKindId.ExecStatement, 'code', v) }, tree)
 				)
 			);
-		case 'inClauses':
-			return applySetter(args, (...v: NonNullable<T.ExecStatement['_in_clause']>[number][]) =>
+		case 'execStatementGroup':
+			return applySetter(args, (v: NonNullable<T.ExecStatement['_exec_statement_group']>) =>
 				rebuilt(node, handle, () =>
 					wrapExecStatement(
 						{
 							...$edited(data),
-							_in_clause: admitSlot(handle, TSKindId.ExecStatement, 'inClauses', restItems('inClauses', v))
+							_exec_statement_group: admitSlot(handle, TSKindId.ExecStatement, 'execStatementGroup', v)
 						},
 						tree
+					)
+				)
+			);
+		case 'globals':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					seatWith(
+						{
+							slot: 'execStatementGroup',
+							stored: '_exec_statement_group',
+							make: RAW.buildExecStatementGroup,
+							keys: [
+								{ name: 'globals', rest: false, required: true },
+								{ name: 'locals', rest: false }
+							]
+						},
+						'globals',
+						args,
+						(v: NonNullable<T.ExecStatement['_exec_statement_group']>) =>
+							wrapExecStatement(
+								{
+									...$edited(data),
+									_exec_statement_group: admitSlot(handle, TSKindId.ExecStatement, 'execStatementGroup', v)
+								},
+								tree
+							),
+						() => readGroup_execStatementGroup.call(node)
+					)
+				)
+			);
+		case 'locals':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					seatWith(
+						{
+							slot: 'execStatementGroup',
+							stored: '_exec_statement_group',
+							make: RAW.buildExecStatementGroup,
+							keys: [
+								{ name: 'globals', rest: false, required: true },
+								{ name: 'locals', rest: false }
+							]
+						},
+						'locals',
+						args,
+						(v: NonNullable<T.ExecStatement['_exec_statement_group']>) =>
+							wrapExecStatement(
+								{
+									...$edited(data),
+									_exec_statement_group: admitSlot(handle, TSKindId.ExecStatement, 'execStatementGroup', v)
+								},
+								tree
+							),
+						() => readGroup_execStatementGroup.call(node)
 					)
 				)
 			);
@@ -12058,6 +12119,65 @@ function wrapYieldFromClause$with(node: Held, setter: string, args: readonly unk
 	throw new Error(`yield_from_clause has no $with.${setter}`);
 }
 
+export function wrapExecStatementGroup(data: T.ExecStatementGroup, tree: TreeHandle): T.ExecStatementGroup.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.ExecStatementGroup as const,
+		$with: undefined as unknown as object,
+		globals: O.objectExecStatementGroup$globals,
+		locals: O.objectExecStatementGroup$locals,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapExecStatementGroup$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		globals: O.objectExecStatementGroup$with$globals,
+		locals: O.objectExecStatementGroup$with$locals,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.ExecStatementGroup.Parsed;
+}
+function wrapExecStatementGroup$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ExecStatementGroup;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'globals':
+			return applySetter(args, (v: NonNullable<T.ExecStatementGroup['_globals']>) =>
+				rebuilt(node, handle, () =>
+					wrapExecStatementGroup(
+						{ ...$edited(data), _globals: admitSlot(handle, TSKindId.ExecStatementGroup, 'globals', v) },
+						tree
+					)
+				)
+			);
+		case 'locals':
+			return applySetter(args, (v: NonNullable<T.ExecStatementGroup['_locals']>) =>
+				rebuilt(node, handle, () =>
+					wrapExecStatementGroup(
+						{ ...$edited(data), _locals: admitSlot(handle, TSKindId.ExecStatementGroup, 'locals', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`exec_statement_group has no $with.${setter}`);
+}
+
 export function wrapTypeParamTypeVar(data: T.TypeParamTypeVar, tree: TreeHandle): T.TypeParamTypeVar.Parsed {
 	const handle = currentHandle();
 	const node = {
@@ -14947,8 +15067,14 @@ function viewNonlocalStatement(data: RecordPosition, tree: TreeHandle): T.Nonloc
 function viewExecStatement$code(this: RecordHandle) {
 	return viewSlot<T.String | T.Identifier>(this, 2, 1, 1, 2);
 }
-function viewExecStatement$inClauses(this: RecordHandle) {
-	return viewSlots<T.Expression>(this, 3, 1, 1, 3, 3);
+function viewExecStatement$execStatementGroup(this: RecordHandle) {
+	return viewSlot<T.ExecStatementGroup | undefined>(this, 3, 1, 1, 3);
+}
+function viewExecStatement$globals(this: RecordHandle) {
+	return groupField(viewSlot<T.ExecStatementGroup | undefined>(this, 3, 1, 1, 3), 'globals');
+}
+function viewExecStatement$locals(this: RecordHandle) {
+	return groupField(viewSlot<T.ExecStatementGroup | undefined>(this, 3, 1, 1, 3), 'locals');
 }
 function viewExecStatement(data: RecordPosition, tree: TreeHandle): T.ExecStatement.Parsed {
 	const node = {
@@ -14959,8 +15085,11 @@ function viewExecStatement(data: RecordPosition, tree: TreeHandle): T.ExecStatem
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		code: viewExecStatement$code,
-		inClauses: viewExecStatement$inClauses,
+		execStatementGroup: viewExecStatement$execStatementGroup,
+		globals: undefined as typeof viewExecStatement$globals | undefined,
+		locals: undefined as typeof viewExecStatement$locals | undefined,
 		$with: undefined as unknown as object,
+		$has: hasSlot,
 		$render: handleRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -14971,8 +15100,16 @@ function viewExecStatement(data: RecordPosition, tree: TreeHandle): T.ExecStatem
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { code: $with$code, inClauses: $with$inClauses, [RECEIVER]: node };
+	node.$with = {
+		code: $with$code,
+		execStatementGroup: $with$execStatementGroup,
+		globals: $with$globals,
+		locals: $with$locals,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.globals = recordPresent(node, 3, 1, 1, 3) ? viewExecStatement$globals : undefined;
+	node.locals = recordPresent(node, 3, 1, 1, 3) ? viewExecStatement$locals : undefined;
 	return node as unknown as T.ExecStatement.Parsed;
 }
 
@@ -20839,6 +20976,38 @@ function viewYieldFromClause(data: RecordPosition, tree: TreeHandle): T.YieldFro
 	return node as unknown as T.YieldFromClause.Parsed;
 }
 
+function viewExecStatementGroup$globals(this: RecordHandle) {
+	return viewSlot<T.Expression>(this, 2, 1, 3, 2);
+}
+function viewExecStatementGroup$locals(this: RecordHandle) {
+	return viewSlot<T.Expression | undefined>(this, 3, 1, 3, 3);
+}
+function viewExecStatementGroup(data: RecordPosition, tree: TreeHandle): T.ExecStatementGroup.Parsed {
+	const node = {
+		$type: TSKindId.ExecStatementGroup as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		globals: viewExecStatementGroup$globals,
+		locals: viewExecStatementGroup$locals,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { globals: $with$globals, locals: $with$locals, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	return node as unknown as T.ExecStatementGroup.Parsed;
+}
+
 function viewTypeParamTypeVar$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 2, 1, 1, 2);
 }
@@ -21764,6 +21933,9 @@ function $with$elseClause(this: Received<RecordPosition>, ...args: unknown[]): u
 function $with$exception(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.exception'), _wrap, 'exception', args);
 }
+function $with$execStatementGroup(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.execStatementGroup'), _wrap, 'execStatementGroup', args);
+}
 function $with$exponent(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.exponent'), _wrap, 'exponent', args);
 }
@@ -21788,6 +21960,9 @@ function $with$fraction(this: Received<RecordPosition>, ...args: unknown[]): unk
 function $with$function(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.function'), _wrap, 'function', args);
 }
+function $with$globals(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.globals'), _wrap, 'globals', args);
+}
 function $with$group(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.group'), _wrap, 'group', args);
 }
@@ -21805,9 +21980,6 @@ function $with$imaginary(this: Received<RecordPosition>, ...args: unknown[]): un
 }
 function $with$importList(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.importList'), _wrap, 'importList', args);
-}
-function $with$inClauses(this: Received<RecordPosition>, ...args: unknown[]): unknown {
-	return rowWith(receiverOf(this, '$with.inClauses'), _wrap, 'inClauses', args);
 }
 function $with$index(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.index'), _wrap, 'index', args);
@@ -21832,6 +22004,9 @@ function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown
 }
 function $with$level(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.level'), _wrap, 'level', args);
+}
+function $with$locals(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.locals'), _wrap, 'locals', args);
 }
 function $with$marker(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.marker'), _wrap, 'marker', args);
@@ -22179,6 +22354,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.ComparisonOperatorComparator]: (d, t) =>
 		wrapComparisonOperatorComparator(d as unknown as T.ComparisonOperatorComparator, t),
 	[TSKindId.YieldFromClause]: (d, t) => wrapYieldFromClause(d as unknown as T.YieldFromClause, t),
+	[TSKindId.ExecStatementGroup]: (d, t) => wrapExecStatementGroup(d as unknown as T.ExecStatementGroup, t),
 	[TSKindId.TypeParamTypeVar]: (d, t) => wrapTypeParamTypeVar(d as unknown as T.TypeParamTypeVar, t),
 	[TSKindId.TypeParamTypeVarTuple]: (d, t) => wrapTypeParamTypeVarTuple(d as unknown as T.TypeParamTypeVarTuple, t),
 	[TSKindId.TypeParamParamSpec]: (d, t) => wrapTypeParamParamSpec(d as unknown as T.TypeParamParamSpec, t),
@@ -22376,6 +22552,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.SuiteEmpty]: viewSuiteEmpty,
 	[TSKindId.ComparisonOperatorComparator]: viewComparisonOperatorComparator,
 	[TSKindId.YieldFromClause]: viewYieldFromClause,
+	[TSKindId.ExecStatementGroup]: viewExecStatementGroup,
 	[TSKindId.TypeParamTypeVar]: viewTypeParamTypeVar,
 	[TSKindId.TypeParamTypeVarTuple]: viewTypeParamTypeVarTuple,
 	[TSKindId.TypeParamParamSpec]: viewTypeParamParamSpec,

@@ -98,10 +98,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly visibilityModifierPubScopeInPath$self: (
 		options?: OptionsArg<Builders['buildVisibilityModifierPubScopeInPath']>
 	) => ReturnType<Builders['buildVisibilityModifierPubScopeInPath']>;
-	readonly visibilityModifierPubScopeInPath$metavariable: Seat<
-		ArgsOf<typeof F.buildMetavariable>,
-		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
-	>;
 	readonly visibilityModifierPubScopeInPath$super: (
 		options?: OptionsArg<Builders['buildVisibilityModifierPubScopeInPath']>
 	) => ReturnType<Builders['buildVisibilityModifierPubScopeInPath']>;
@@ -118,7 +114,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifierPubScopeInPath: {
 		readonly self: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self'];
-		readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable'];
 		readonly super: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$super'];
 		readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$crate'];
 		readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$identifier'];
@@ -139,10 +134,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifierPubScope$inPath$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self']>,
-		ReturnType<typeof F.buildVisibilityModifierPubScope>
-	>;
-	readonly visibilityModifierPubScope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$super: Seat<
@@ -167,7 +158,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$crate'];
 		readonly inPath: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath'] & {
 			readonly self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'];
-			readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'];
 			readonly super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'];
 			readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate'];
 			readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier'];
@@ -194,7 +184,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<
 			Overlay.Routes<Builders>['visibilityModifierPubScope$inPath'] & {
 				readonly self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'];
 				readonly super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'];
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate'];
 				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier'];
@@ -205,10 +194,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifierPub$scope$inPath$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self']>,
-		ReturnType<typeof F.buildVisibilityModifierPub>
-	>;
-	readonly visibilityModifierPub$scope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$super: Seat<
@@ -234,7 +219,6 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$crate'];
 			readonly inPath: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
 				readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
 				readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
 				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
@@ -257,7 +241,6 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$crate'];
 				readonly inPath: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
 					readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
-					readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
 					readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
 					readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
 					readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
@@ -283,7 +266,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<
 			Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
 				readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
 				readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
 				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
 				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
@@ -294,10 +276,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly visibilityModifier$pub$scope$inPath$self: Seat<
 		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self']>,
-		ReturnType<typeof F.buildVisibilityModifier>
-	>;
-	readonly visibilityModifier$pub$scope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$super: Seat<
@@ -325,7 +303,6 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$crate'];
 				readonly inPath: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath'] & {
 					readonly self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$self'];
-					readonly metavariable: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$metavariable'];
 					readonly super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$super'];
 					readonly crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$crate'];
 					readonly identifier: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$identifier'];
@@ -382,29 +359,29 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly parametersElements: Builders['parametersElements$seated'];
 	readonly implItemBody$positiveClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 				}
 			>,
 		options?: OptionsArg<Builders['buildImplItemBody']>
 	) => ReturnType<Builders['buildImplItemBody']>;
 	readonly implItemBody$negativeClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 				}
 			>,
 		options?: OptionsArg<Builders['buildImplItemBody']>
@@ -414,29 +391,29 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly negativeClause: Overlay.Routes<Builders>['implItemBody$negativeClause'];
 	};
 	readonly implItemSemi$positiveClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 				}
 			>,
 		options?: OptionsArg<Builders['buildImplItemSemi']>
 	) => ReturnType<Builders['buildImplItemSemi']>;
 	readonly implItemSemi$negativeClause: <
-		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
+			trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'trait'> & {
+					trait: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 				}
 			>,
 		options?: OptionsArg<Builders['buildImplItemSemi']>
@@ -929,10 +906,6 @@ export const visibilityModifierPubScopeInPath$self =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
-export const visibilityModifierPubScopeInPath$metavariable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const visibilityModifierPubScopeInPath$super =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -967,10 +940,6 @@ export const visibilityModifierPubScope$inPath =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const visibilityModifierPubScope$inPath$self =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const visibilityModifierPubScope$inPath$metavariable =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -1012,10 +981,6 @@ export const visibilityModifierPub$scope$inPath =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const visibilityModifierPub$scope$inPath$self =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const visibilityModifierPub$scope$inPath$metavariable =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -1065,10 +1030,6 @@ export const visibilityModifier$pub$scope$inPath =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const visibilityModifier$pub$scope$inPath$self =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const visibilityModifier$pub$scope$inPath$metavariable =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -1218,40 +1179,28 @@ export const parametersElements$items = <
 
 export const implItemBody$positiveClause =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 	};
 export const implItemBody$negativeClause =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 	};
 
 export const implItemSemi$positiveClause =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 	};
 export const implItemSemi$negativeClause =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'traitClause'> & { traitClause: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { traitClause: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, traitClause: _c(child)(seated) } as never, options as never);
+	(config: OmitEach<ArgsOf<PF>[0], 'trait'> & { trait: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
+		const { trait: seated, ...rest } = config;
+		return _s<ReturnType<PF>>(parent)({ ...rest, trait: _c(child)(seated) } as never, options as never);
 	};
 
 export const matchArmWithComma$flatten$match =

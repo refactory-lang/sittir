@@ -1896,11 +1896,13 @@
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "_exec_statement_optional1",
-              "annotations": {
-                "symbolSource": "group-lift"
-              }
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_exec_statement_group"
+              },
+              "named": true,
+              "value": "exec_statement_group"
             },
             {
               "type": "BLANK"
@@ -2825,7 +2827,7 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_kw_sign"
+                  "name": "_kw_negative"
                 },
                 {
                   "type": "BLANK"
@@ -6648,57 +6650,6 @@
         "hoisted": true
       }
     },
-    "_exec_statement_optional1": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "in"
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "in_clause",
-              "content": {
-                "type": "SYMBOL",
-                "name": "expression"
-              },
-              "annotations": {
-                "fieldSource": "override"
-              }
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "in_clause",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "expression"
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ],
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "types": {
       "type": "SEQ",
       "members": [
@@ -7268,6 +7219,26 @@
           "annotations": {
             "variantOf": "_augmented_assignment_operator",
             "definedBy": "enrich"
+          }
+        }
+      ]
+    },
+    "_exec_statement_group_optional1": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "FIELD",
+          "name": "locals",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         }
       ]
@@ -9205,7 +9176,7 @@
         "hoisted": true
       }
     },
-    "_kw_sign": {
+    "_kw_negative": {
       "type": "STRING",
       "value": "-"
     },
@@ -9833,6 +9804,41 @@
         {
           "type": "SYMBOL",
           "name": "expression"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "_exec_statement_group": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "in"
+        },
+        {
+          "type": "FIELD",
+          "name": "globals",
+          "content": {
+            "type": "SYMBOL",
+            "name": "expression"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_exec_statement_group_optional1"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ],
       "annotations": {
@@ -10496,10 +10502,9 @@
     "_except_clause_exception_as_optional1",
     "_raise_statement_optional1",
     "_function_definition_optional1",
-    "_exec_statement_optional1",
     "_kw_async",
     "_augmented_assignment_operator",
-    "_kw_sign",
+    "_kw_negative",
     "_kw_trailing_comma",
     "_kw_debug",
     "_compound_statement_class_definition",

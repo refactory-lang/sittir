@@ -250,9 +250,8 @@
 (throw_statement) @statement.throw
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
-(import_statement type_keyword: "typeof") @statement.import.typeof
-(import_statement from_clause: (import_statement_clause_from source: (_) @source))
-(import_statement from_clause: (import_statement_clause_from (import_clause) @importClause))
+(import_statement module_specifier: (import_statement_clause_from source: (_) @source))
+(import_statement module_specifier: (import_statement_clause_from (import_clause) @importClause))
 (export_statement) @statement.export
 (export_statement_default_declaration (export_statement_default_declaration_default_kw)) @statement.export.default
 (export_statement_default_from (export_statement_default_from_star_from)) @statement.export.all
@@ -303,15 +302,12 @@
 (namespace_import) @clause.import.namespace
 (import_specifier) @clause.import.specifier
 (import_specifier_name type_keyword: "type" @typeOnly)
-(import_specifier_name type_keyword: "typeof") @clause.import.specifier.typeof
 (import_specifier_as type_keyword: "type" @typeOnly)
-(import_specifier_as type_keyword: "typeof") @clause.import.specifier.typeof
 (import_attribute) @clause.import.attribute
 (import_alias) @statement.import.alias
 (namespace_export) @clause.export.namespace
 (export_specifier) @clause.export.specifier
 (export_specifier type_keyword: "type" @typeOnly)
-(export_specifier type_keyword: "typeof") @clause.export.specifier.typeof
 (mapped_type_clause) @clause.mapped_type
 ; type annotations are transparent wrappers: the annotated member takes the type
 ((constraint ["extends" ":"] @dropped) (#set! reason "the owning grammar rule determines the bounds introducer"))
@@ -492,8 +488,6 @@
 (template_literal_type) @type.template
 (index_type_query) @type.index_query
 (asserts) @type.predicate.asserts
-(existential_type) @type.existential
-(flow_maybe_type) @type.maybe
 
 ; ── literal ────────────────────────────────────────────────────────────────────
 (string) @literal.string

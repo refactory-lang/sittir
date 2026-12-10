@@ -23,15 +23,15 @@ export const records = {
 	ExportSpecifierNode: {
 		words: 5,
 		builtWords: 5,
-		type_keyword: { word: 2, width: 1, forms: 2, built: 2 },
+		type_only: { word: 2, bit: 0 },
 		name: { word: 3, width: 1, forms: 3, built: 3 },
 		alias: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	ImportStatementNode: {
 		words: 6,
 		builtWords: 6,
-		type_keyword: { word: 2, width: 1, forms: 2, built: 2 },
-		from_clause: { word: 3, width: 1, forms: 1, built: 3 },
+		type_keyword: { word: 2, bit: 0 },
+		module_specifier: { word: 3, width: 1, forms: 1, built: 3 },
 		import_attribute: { word: 4, width: 1, forms: 1, built: 4 },
 		terminator: { word: 5, width: 1, forms: 2, built: 5 }
 	},
@@ -41,7 +41,7 @@ export const records = {
 	ImportAttributeNode: {
 		words: 4,
 		builtWords: 4,
-		attribute_kind: { word: 2, width: 1, forms: 2, built: 2 },
+		operator: { word: 2, width: 1, forms: 2, built: 2 },
 		object: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ExpressionStatementNode: {
@@ -530,7 +530,7 @@ export const records = {
 		function: { word: 2, width: 1, forms: 3, built: 2 },
 		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	AssertsNode: { words: 3, builtWords: 3, value: { word: 2, width: 1, forms: 3, built: 2 } },
+	AssertsNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	AssertsAnnotationNode: { words: 3, builtWords: 3, asserts: { word: 2, width: 1, forms: 1, built: 2 } },
 	TupleParameterNode: {
 		words: 4,
@@ -609,7 +609,7 @@ export const records = {
 	LookupTypeNode: {
 		words: 4,
 		builtWords: 4,
-		type_: { word: 2, width: 1, forms: 3, built: 2 },
+		object_type: { word: 2, width: 1, forms: 3, built: 2 },
 		index_type: { word: 3, width: 1, forms: 3, built: 3 }
 	},
 	MappedTypeClauseNode: {
@@ -620,7 +620,6 @@ export const records = {
 		alias: { word: 4, width: 1, forms: 3, built: 4 }
 	},
 	LiteralTypeNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
-	FlowMaybeTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	ParenthesizedTypeNode: { words: 3, builtWords: 3, type_: { word: 2, width: 1, forms: 3, built: 2 } },
 	TypeArgumentsNode: { words: 3, builtWords: 3, types: { word: 2, width: 1, forms: 1, built: 2 } },
 	ObjectTypeNode: {
@@ -872,13 +871,13 @@ export const records = {
 	ImportSpecifierNameNode: {
 		words: 4,
 		builtWords: 4,
-		type_keyword: { word: 2, width: 1, forms: 2, built: 2 },
+		type_only: { word: 2, bit: 0 },
 		name: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	ImportSpecifierAsNode: {
 		words: 5,
 		builtWords: 5,
-		type_keyword: { word: 2, width: 1, forms: 2, built: 2 },
+		type_only: { word: 2, bit: 0 },
 		name: { word: 3, width: 1, forms: 3, built: 3 },
 		alias: { word: 4, width: 1, forms: 1, built: 4 }
 	},

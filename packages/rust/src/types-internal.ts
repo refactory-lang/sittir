@@ -71,7 +71,6 @@ export type TokenPattern =
 
 export type UseClause =
 	| SelfModule
-	| Metavariable
 	| Super
 	| Crate
 	| Identifier
@@ -106,7 +105,6 @@ export type ExpressionExceptRange =
 	| BreakExpression
 	| ContinueExpression
 	| IndexExpression
-	| Metavariable
 	| ClosureExpression
 	| ParenthesizedExpression
 	| StructExpression
@@ -156,7 +154,6 @@ export type ScopedIdentifier = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
-		| Metavariable
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
@@ -170,7 +167,6 @@ export type ScopedTypeIdentifierInExpressionPosition = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
-		| Metavariable
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
@@ -184,7 +180,6 @@ export type ScopedTypeIdentifier = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly qualifier: () =>
 		| TSKindId.SelfModule
-		| Metavariable
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
