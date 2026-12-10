@@ -6479,3 +6479,40 @@ The literals a compound's render rule places directly under each field, keyed by
 ### `packages/codegen/src/compiler/model/node-map.ts::TaggedLiteral`
 
 A literal carrying a tag that names its kind.
+
+### `packages/codegen/src/compiler/model/node-map.ts::InteriorMember`
+
+One member of a lexed kind's template as its interior needs it: a literal, a nested sequence, a field with the shape that fills it, or a member that is none of these, kept by type so the refusal can name it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::InteriorTree`
+
+The members of a lexed kind's template, or the root's type when the root is not a sequence.
+
+### `packages/codegen/src/compiler/model/node-map.ts::interiorMembersOf`
+
+Records each member of a sequence as an `InteriorMember`. A nested sequence is an optional group: the token-interior pass splices every nested sequence that names a part or holds no pattern and composes the rest into slots (`compiler/token-interior.ts::flattenSeqs`), so one that survives is the arm of an optional group.
+
+### `packages/codegen/src/compiler/model/node-map.ts::interiorTreeOf`
+
+The `InteriorTree` of a render rule.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledLexedPattern::interiorTree`
+
+The kind's template as `InteriorMember`s, recorded when the node is built. It holds names and texts and no rule; the emitter joins it to the slots.
+
+### `packages/codegen/src/compiler/model/node-map.ts::TemplateToken`
+
+One string or terminal symbol of a compound's template, with its grammar id when link stamped one. `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out.
+
+### `packages/codegen/src/compiler/model/node-map.ts::collectTemplateTokens`
+
+Walks a render rule's members and content, collecting its `TemplateToken`s under the fields met on the way.
+
+### `packages/codegen/src/compiler/model/node-map.ts::templateTokensOf`
+
+The `TemplateToken`s of a render rule, in the order it writes them.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::templateTokens`
+
+Every string and terminal symbol the compound's template writes, recorded when the node is built. Which of them are fixed tokens depends on the slots a record prints, so `emitters/node-projection.ts::layoutTokens` decides that.
+

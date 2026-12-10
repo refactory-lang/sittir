@@ -1,7 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
-import { CHOICE, PATTERN, SEQ, STRING } from '../types/rule-types.ts'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING } from '../types/rule-types.ts'; // @rule-type-consts
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import type { RenderRule } from '../types/rule.ts';
 import { escapeRegexLiteral } from '../util/word-matcher.ts';
 import {
 	AbstractAssembledCompound, AssembledLexedPattern,
@@ -12,7 +11,8 @@ import {
 	isRequired,
 	storageKindOfRef,
 	storageNodeOf,
-	type AssembledNode
+	type AssembledNode,
+	type InteriorMember
 } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { lexedContentSlot, ownTextLeaf, resolveSingleFieldFactorySlot, slotLiteralValues, type LooseRefusal } from './shared.ts';
@@ -115,10 +115,6 @@ function flattenNodes(nodes: readonly InteriorNode[]): InteriorEntry[] {
 	return nodes.flatMap((node) => ('group' in node ? flattenNodes(node.group) : [node]));
 }
 
-function attrsOf(rule: RenderRule): { readonly fieldName?: string; readonly value?: string } {
-	return rule as never;
-}
-
 function literalTexts(entry: InteriorEntry): readonly string[] {
 	if ('lit' in entry) return [entry.lit];
 	if ('flag' in entry) return [entry.text];
@@ -164,49 +160,42 @@ function unsupported(kind: string, why: string): never {
 	});
 }
 
-type RenderMember = RenderRule & { readonly content?: RenderRule; readonly members?: readonly RenderRule[] };
-
-function groupMembers(member: RenderMember): readonly RenderRule[] | undefined {
-	return member.type === SEQ ? member.members : undefined;
-}
-
-function walkInterior(node: AbstractAssembledCompound, members: readonly RenderRule[]): InteriorNode[] {
+function walkInterior(node: AbstractAssembledCompound, members: readonly InteriorMember[]): InteriorNode[] {
 	const out: InteriorNode[] = [];
 	for (const member of members) {
-		const { fieldName, value } = attrsOf(member);
-		if (fieldName === undefined) {
-			if (member.type === STRING && value !== undefined) {
-				out.push({ lit: value });
-				continue;
-			}
-			const inner = groupMembers(member as RenderMember);
-			if (inner === undefined) unsupported(node.kind, `member of type ${member.type} is neither template text nor a slot`);
-			out.push({ group: walkInterior(node, inner) });
+		if ('lit' in member) {
+			out.push({ lit: member.lit });
 			continue;
 		}
-		const slot = node.slots.find((s) => s.name === fieldName);
-		if (slot === undefined) unsupported(node.kind, `member '${fieldName}' names no slot of the kind`);
+		if ('group' in member) {
+			out.push({ group: walkInterior(node, member.group) });
+			continue;
+		}
+		if (!('field' in member)) unsupported(node.kind, `member of type ${member.type} is neither template text nor a slot`);
+		const { field, value } = member;
+		const slot = node.slots.find((s) => s.name === field);
+		if (slot === undefined) unsupported(node.kind, `member '${field}' names no slot of the kind`);
 		if (member.type === PATTERN && value !== undefined) out.push({ slot: slot.name, pattern: value, ...(isRequired(slot) ? {} : { optional: true as const }) });
 		else if (member.type === STRING && value !== undefined) out.push({ flag: slot.name, text: value });
 		else if (member.type === CHOICE && slot.values.length > 0 && slot.values.every(isPatternValue)) {
 			out.push({ slot: slot.name, pattern: slot.values[0]!.pattern, optional: true });
 		} else if (member.type === CHOICE) {
 			out.push({ enum: slot.name, values: [...new Set(slotLiteralValues(slot))], optional: !isRequired(slot) });
-		} else unsupported(node.kind, `member '${fieldName}' of type ${member.type} is not a pattern, a literal or an enum of literals`);
+		} else unsupported(node.kind, `member '${field}' of type ${member.type} is not a pattern, a literal or an enum of literals`);
 	}
 	return out;
 }
 
-function interiorTreeOf(node: AssembledNode): InteriorNode[] | undefined {
+function interiorNodesOf(node: AssembledNode): InteriorNode[] | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (!(nodeStorage instanceof AssembledLexedPattern)) return undefined;
-	const rule = nodeStorage.renderRule;
-	if (rule.type !== SEQ) unsupported(node.kind, `its render rule is a ${rule.type}, not a sequence of literals and slots`);
-	return walkInterior(nodeStorage, rule.members);
+	const tree = nodeStorage.interiorTree;
+	if ('rootType' in tree) unsupported(node.kind, `its render rule is a ${tree.rootType}, not a sequence of literals and slots`);
+	return walkInterior(nodeStorage, tree);
 }
 
 export function interiorOf(node: AssembledNode): NodeInterior | undefined {
-	const tree = interiorTreeOf(node);
+	const tree = interiorNodesOf(node);
 	const nodeStorage = storageNodeOf(node);
 	if (tree === undefined || !(nodeStorage instanceof AbstractAssembledCompound)) return undefined;
 	const entries = flattenNodes(tree);
@@ -229,7 +218,7 @@ const interiorBody = (tree: readonly InteriorNode[]): string => tree.map(interio
 export function wholeTextPattern(node: AssembledNode): string | undefined {
 	const nodeStorage = storageNodeOf(node);
 	if (nodeStorage instanceof AssembledPattern) return nodeStorage.textPattern;
-	const tree = interiorTreeOf(node);
+	const tree = interiorNodesOf(node);
 	return tree === undefined ? undefined : interiorBody(tree);
 }
 
@@ -240,7 +229,7 @@ export interface AffixedInterior {
 
 export function affixedInterior(node: AssembledNode): AffixedInterior | undefined {
 	const own = ownTextLeaf(node);
-	const tree = own === undefined ? undefined : interiorTreeOf(node);
+	const tree = own === undefined ? undefined : interiorNodesOf(node);
 	if (own === undefined || tree === undefined) return undefined;
 	const expected: readonly InteriorNode[] = [
 		...(own.open === '' ? [] : [{ lit: own.open }]),
@@ -266,7 +255,7 @@ export function affixedInterior(node: AssembledNode): AffixedInterior | undefine
 }
 
 export function optionalGroupPeers(node: AssembledNode, slotName: string): readonly string[] | undefined {
-	const tree = interiorTreeOf(node);
+	const tree = interiorNodesOf(node);
 	const group = tree === undefined ? undefined : groupsOf(tree).find((members) => members.includes(slotName));
 	return group?.filter((name) => name !== slotName);
 }

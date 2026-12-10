@@ -12971,11 +12971,11 @@ The anchored regex literal of each pattern and enum slot in a lexed kind's inter
 
 ### `packages/codegen/src/emitters/interior.ts::walkInterior`
 
-Turns the members of a lexed kind's render rule into interior nodes: an entry for a literal, flag, enum or slot, and a group node for a nested sequence, walked recursively.
+Resolves a lexed kind's `interiorTree` against its slots: an entry for a literal, flag, enum or slot, and a group node for a nested sequence, walked recursively. A member that is none of these, or names no slot, is refused here, when the interior is asked for, not when the node is built.
 
-### `packages/codegen/src/emitters/interior.ts::groupMembers`
+### `packages/codegen/src/emitters/interior.ts::interiorNodesOf`
 
-The members of a nested sequence member, which is an optional group of interior members. The render rule carries no optional marker here: the token-interior pass splices every nested sequence that names a part or holds no pattern and composes the rest into slots (`compiler/token-interior.ts::flattenSeqs`), so a nested sequence that survives to the render rule is, by construction, the arm of an optional group and the regex wraps it as one.
+The resolved interior of a lexed kind, or `undefined` for any other node.
 
 ### `packages/codegen/src/emitters/interior.ts::interiorNodePattern`
 

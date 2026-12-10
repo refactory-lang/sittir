@@ -2164,6 +2164,60 @@ export function taggedLiteralsOf(rule: RenderRule): ReadonlyMap<string, readonly
 	return out;
 }
 
+export type InteriorMember =
+	| { readonly lit: string }
+	| { readonly group: readonly InteriorMember[] }
+	| { readonly field: string; readonly type: RenderRule['type']; readonly value?: string }
+	| { readonly type: RenderRule['type'] };
+
+export type InteriorTree = readonly InteriorMember[] | { readonly rootType: RenderRule['type'] };
+
+function interiorMembersOf(members: readonly RenderRule[]): readonly InteriorMember[] {
+	return members.map((member): InteriorMember => {
+		const { fieldName, value } = member as { readonly fieldName?: string; readonly value?: string };
+		if (fieldName !== undefined) return { field: fieldName, type: member.type, ...(value === undefined ? {} : { value }) };
+		if (member.type === STRING && value !== undefined) return { lit: value };
+		return member.type === SEQ ? { group: interiorMembersOf(member.members) } : { type: member.type };
+	});
+}
+
+function interiorTreeOf(rule: RenderRule): InteriorTree {
+	return rule.type === SEQ ? interiorMembersOf(rule.members) : { rootType: rule.type };
+}
+
+export type TemplateToken =
+	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number }
+	| { readonly type: typeof SYMBOL; readonly within: readonly string[]; readonly field?: string; readonly name: string; readonly literal?: string; readonly kindId?: number };
+
+interface TemplateWalkCtx {
+	readonly within: readonly string[];
+	readonly out: TemplateToken[];
+}
+
+function collectTemplateTokens(rule: RenderRule, ctx: TemplateWalkCtx): void {
+	const field = (rule as { readonly fieldName?: string }).fieldName;
+	const within = field === undefined ? ctx.within : [...ctx.within, field];
+	switch (rule.type) {
+		case STRING:
+			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId });
+			return;
+		case SYMBOL:
+			if (rule.nonterminal === false) ctx.out.push({ type: SYMBOL, within, field, name: rule.name, literal: rule.literal, kindId: rule.kindId });
+			return;
+		default: {
+			const inner = rule as { readonly members?: readonly RenderRule[]; readonly content?: RenderRule };
+			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, out: ctx.out });
+			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, out: ctx.out });
+		}
+	}
+}
+
+function templateTokensOf(rule: RenderRule): readonly TemplateToken[] {
+	const out: TemplateToken[] = [];
+	collectTemplateTokens(rule, { within: [], out });
+	return out;
+}
+
 export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRule> extends AssembledNodeBase<R> {
 	readonly simplifiedRule: SimplifiedRule;
 	readonly renderRule: RenderRule;
@@ -2177,6 +2231,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 	delimiterOf?: string;
 	readonly spelledFields: Readonly<Record<string, string>>;
 	readonly templateLayout: unknown;
+	readonly templateTokens: readonly TemplateToken[];
 	readonly fieldTaggedLiterals: ReadonlyMap<string, readonly TaggedLiteral[]>;
 
 	protected readonly _slots: readonly AssembledNonterminal[];
@@ -2197,6 +2252,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		this.variantChildKinds = opts.variantChildKinds ?? [];
 		this.spelledFields = spelledFieldsWithin(simplifiedRule);
 		this.templateLayout = layoutOf(renderRule);
+		this.templateTokens = templateTokensOf(renderRule);
 		this.fieldTaggedLiterals = (new.target as Function) === AssembledLexedPattern ? new Map() : taggedLiteralsOf(renderRule);
 		if (opts.slots !== undefined) {
 			this._slots = Object.freeze([...opts.slots]);
@@ -2412,6 +2468,7 @@ export class AssembledBranch extends AbstractAssembledCompound {
 
 export class AssembledLexedPattern extends AbstractAssembledCompound {
 	readonly modelType = 'lexedPattern' as const;
+	readonly interiorTree: InteriorTree = interiorTreeOf(this.renderRule);
 
 	get immediate(): boolean {
 		return this.renderRule.immediate === true;
