@@ -40,7 +40,7 @@ flowchart LR
 ## Non-goals
 
 - No formatter references for the other languages (rustfmt, ruff, gofmt, google-java-format, csharpier). A grammar can gain one later.
-- No gate: the runs report, as today's does.
+- No gate: the runs report. A render that differs from its source is a fidelity figure, not a failure; today's summary failed on one. A difference between storages, rounds or copies, or a deep-read or walk node-count mismatch, still fails the run.
 - The paired A/B runner's small corpora (`corpus-<grammar>.json`) do not change.
 
 ## Anti-goals

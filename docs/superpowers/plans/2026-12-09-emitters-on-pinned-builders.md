@@ -1,0 +1,388 @@
+# Emitters on the Pinned Builders Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Every generated `.ts` and `.rs` file comes out of an emitter that runs in the pinned child process and builds its module through the pinned grammar builders, with every generated file byte-identical to today's.
+
+**Architecture:**
+- **The generator** computes each module's emit input: plain data, from the NodeMap.
+- **The pinned child** gets a new mode, `emit`. It picks the module's emitter from a table typed by module key, builds the module through `@sittir/typescript`'s or `@sittir/rust`'s builders from the pinned build, renders it with the pinned engine, and returns the text.
+- **Order of work:** modules move over one group per PR, smallest first. Rust comes after `@sittir/rust` joins the pin. Before any of that, two censuses report the files and the constructs the builders can't yet express.
+
+**Tech Stack:** TypeScript (ESM, `.ts` imports), tsx, the pinned child process (`bindings/read.ts`, `bindings/pinned-reader.child.ts`), the pinned build (`bootstrap.json`, `sittir bootstrap`), oxfmt, vitest, tsrs.
+
+**Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
+
+**Status:** Tasks 1–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. Each PR ticks its task and this line.
+
+## Global Constraints
+
+**Output**
+- Byte-identical, in every generated file of all eight grammars. TypeScript is compared as written, after oxfmt; Rust is compared as written.
+
+**Emitters**
+- **No fallback.** An emitter never falls back to a string, a parsed snippet or a verbatim node.
+- **No facts in the emitter.** An emitter never reaches the NodeMap, and decides no fact its emit input doesn't state.
+- **The split rule.** Everything in a module that depends on what it is generated from (the grammar, or the vocabulary or source file a tool generates from) comes from its emit input. What every module of its kind spells the same way is the emitter's own.
+- **Builders.** Emitters use the pinned engine's default builders, wrapped by `pinnedGapsOf`, as the portable emitter does.
+
+**Emit inputs**
+- Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
+- They never hold the source text of a construct: a type, an expression or a statement.
+- Their modules import nothing from `@sittir/*`. Shared types come in by relative path, as `bindings/portable-emit-input.ts` does today.
+
+**Gaps**
+- A construct the pinned builders can't express, or a Rust layout the pinned renderer can't reproduce, is `emit-pinned-gap`. It halts generation.
+- The fix lands in the grammar package on master, then a pin bump. Nothing works around it.
+
+**Generation**
+- Generated source stays ASCII.
+- No generation step reads facts back out of generated text. The one exception is the bundle hash, over `node.rs` and `options.rs` as written.
+- The `emit` memo keeps one entry per output file.
+
+**Repo rules**
+- Hand-written source under `packages/codegen/src/` and `packages/tools/src/` carries no explanatory comments.
+- Every new exported declaration gets its `docs/glossary/` entry in the same PR, and `sittir tool glossary-keys` must not rise.
+- No spec, plan, PR or task numbers in code, comments or docs.
+- Generated files are never hand-edited.
+
+**Verification** (every PR, the working standards' three-way rule): targeted probes; `pnpm run validate:native` then `pnpm run validate:history`, every row unchanged; `pnpm test`, any new failure isolated by stash-and-rerun.
+
+## Review Focus
+
+1. **A module with nothing to say for a grammar.** Examples: `consts.ts` with no interiors or bitflags, `kinds.ts` or `reparse-hosts.ts` absent. The emitter must write exactly today's text, or no file where today there is none. Tested by the recipe's step 6 (an empty-input case) and Task 6.
+2. **Non-ASCII text in a fact**, such as a grammar literal or a regex pattern. It must escape exactly as today's string emitter escapes it, `\u` form included. Tested in Task 8.
+3. **A gap mid-run.** `emit-pinned-gap` halts generation before any file is written, so no grammar is left half-regenerated. Tested in Task 5.
+4. **A memo slot written by another branch.** Worktrees share the main checkout's `scratchpad/bootstrap/<sha>/reads`. An entry whose input hash differs re-runs the emitter; it never returns the other branch's text. Tested in Task 5.
+5. **A grammar without bindings.** It has no portable modules, so its portable files are removed as today, never emitted empty. Tested in Task 17.
+
+---
+
+## The module recipe
+
+Tasks 6–23 each move one group of modules. Each follows these steps, with the names its task gives.
+
+- [ ] **Step 1: Baseline.** From the branch base:
+  - Run `SITTIR_REGEN_FORCE=1 pnpm run regen:all`, then `git status --porcelain -- packages rust`. Expected: empty.
+  - For each of the eight grammars, time a cold run: `/usr/bin/time -p pnpm exec tsx packages/cli/src/cli.ts gen --grammar <g> --all --output packages/<g>/src`.
+  - Run `pnpm run validate:native` for the `validate:history` baseline.
+- [ ] **Step 2: The emit input type.** In `packages/codegen/src/emitters/inputs/<group>.ts`, declare `<Name>EmitInput` for each module, following the split rule. Add each module key to `EmitInputs` (Task 5).
+- [ ] **Step 3: Write the failing fact test.** In `packages/codegen/src/emitters/__tests__/<group>-input.test.ts`:
+  - `<name>EmitInput(<fixture>)` equals a literal expected input.
+  - The fixture is the node map the emitter's string tests use today. The assertions are the facts those tests assert.
+  - Run `pnpm exec vitest run packages/codegen/src/emitters/__tests__/<group>-input.test.ts`. Expected: FAIL, `<name>EmitInput` is not defined.
+- [ ] **Step 4: The generator side, still writing strings.**
+  - Replace `emit<Name>(…): string` with `<name>EmitInput(…): <Name>EmitInput` in the emitter's file, and `<name>Text(input: <Name>EmitInput): string`.
+  - `<name>Text` reads only the input: that proves the input carries every fact.
+  - Run the fact test. Expected: PASS.
+  - Regenerate as in step 1. Expected: `git status --porcelain -- packages rust` empty.
+  - Commit: `refactor(codegen): <group> reads its emit input`.
+- [ ] **Step 5: The emitter.** In `packages/codegen/src/emitters/pinned/<group>.ts`, write `emit<Name>: PinnedEmitter<'<key>'>` and register it in `EMITTERS` (Task 5). It builds the module root through the builders it is given.
+- [ ] **Step 6: The spelling test.** In `packages/codegen/src/emitters/pinned/__tests__/<group>.test.ts`, run the emitter through the pinned build (Task 5's `emitThroughPin`).
+  - **A small input:** the rendered text equals the literal text `<name>Text` gives for it.
+  - **The empty input** (Review Focus 1): the same check on an input with nothing to say.
+- [ ] **Step 7: Wire it.**
+  - In `packages/codegen/src/generate.ts`, the module's text comes from `(await emitGenerated(grammar, { module: '<key>', file, input })).text`.
+  - Delete `<name>Text`, and the string-assertion tests that steps 3 and 6 now cover.
+- [ ] **Step 8: Gate.**
+  - `pnpm run type-check:pinned-types` exits 0.
+  - Regenerate as in step 1. Expected: `git status --porcelain -- packages rust` empty in all eight grammars.
+  - `pnpm run validate:native && pnpm run validate:history`: every row unchanged.
+  - `pnpm test`: no new failure.
+  - Time each grammar's cold run as in step 1, and record both times per grammar in the PR body.
+  - `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`: no rise.
+- [ ] **Step 9: A gap stops the task.** If step 8 halts on `emit-pinned-gap`:
+  - Leave the branch as it is and report the module, the construct and the pin to sittir-brainstorm.
+  - The fix lands upstream in its own PR, then a pin bump as in Task 4. The task resumes on the new pin.
+- [ ] **Step 10: Commit and PR.**
+  - Commit: `refactor(codegen): <group> through the pinned builders`.
+  - Tick the task in this plan and update the Status line.
+  - Open the PR from a new branch off `master`.
+
+A file Task 1's census lists that no task below names goes to the task that moves its writer.
+
+---
+
+### Task 1: Census of the generated files
+
+Report only, before any code. The report goes to sittir-brainstorm and into this task's notes.
+
+**Files:**
+- Modify: this plan (Task 1's notes)
+
+- [ ] **Step 1: List the files.** For each grammar in `allGrammars()`, list every `.ts` and `.rs` file under `generatedRootsFor(grammar)` (`packages/codegen/src/scripts/generated-manifest.ts`). Leave out napi's `index.d.ts` and loader. Add the three tools generators' outputs:
+  - `packages/types/src/vocabulary/*` from `packages/tools/src/vocabulary`;
+  - `packages/codegen/src/grammar-shapes/grammar-shape.*.ts`;
+  - `examples/*.generated.ts`.
+- [ ] **Step 2: Name each file's writer.** For each file, name the emitter code that writes it today (`generate.ts` and `run-codegen.ts` show which result field each comes from). Give its line count per grammar and the task below it belongs to.
+- [ ] **Step 3: List the emit order.** List the modules whose emit input needs another module's facts:
+  - `src/factories/raw.ts` needs `src/factories/objects.ts`'s builder names;
+  - `src/render/hash.rs` and `src/hash.ts` need `src/render/node.rs` and `src/render/options.rs`;
+  - any other the census finds.
+- [ ] **Step 4: Report.** Send the table to sittir-brainstorm, and paste it here under "Task 1 notes".
+
+### Task 2: The pin moves to master and holds `@sittir/rust`
+
+Its own PR, gated as a pin bump.
+
+**Files:**
+- Modify: `bootstrap.json` (`sha`: the PR's base commit on master, full 40 digits)
+- Modify: `packages/codegen/src/bootstrap/bootstrap.ts` (`BOOTSTRAP_PACKAGES = ['scm', 'typescript', 'rust'] as const`)
+- Modify: `packages/codegen/src/bootstrap/pinned.ts` (`PinnedBuild.rust: typeof import('@sittir/rust')`, imported from `packages/rust/dist/index.js`)
+- Modify: `.github/actions/bootstrap/action.yml` (the description names the three packages)
+- Modify: `docs/glossary/bootstrap.md` (`BOOTSTRAP_PACKAGES`, `PinnedBuild`)
+- Test: `packages/codegen/src/bootstrap/__tests__/bootstrap.test.ts`, `packages/codegen/src/bootstrap/__tests__/pinned.test.ts`
+
+**Interfaces:**
+- Produces: `PinnedBuild.rust`, which later tasks use for `@sittir/rust`'s pinned engine.
+
+- [ ] **Step 1: Write the failing tests.**
+  - `bootstrapSteps(sha, dir)` includes `pnpm -C packages/rust run build` and `pnpm -C rust/crates/sittir-rust run build`.
+  - `isBootstrapped(dir)` is false for a marker naming only `scm typescript`.
+  - In `pinned.test.ts`, the probe loads `pinned.rust`.
+- [ ] **Step 2: Run them.** `pnpm exec vitest run packages/codegen/src/bootstrap`. Expected: FAIL on all three.
+- [ ] **Step 3: Implement the package list and `PinnedBuild.rust`.**
+- [ ] **Step 4: Build and check.**
+  - `pnpm exec tsx packages/cli/src/cli.ts bootstrap`: it builds the new pin.
+  - The bootstrap tests pass.
+  - `pnpm exec vitest run packages/codegen/src/bindings` passes. The bindings read to the same facts, patterns and round trip.
+  - `SITTIR_REGEN_FORCE=1 pnpm run regen:all` leaves `git status --porcelain -- packages rust` empty.
+- [ ] **Step 5: Commit and PR.** `build(bootstrap): the pin moves to master and holds @sittir/rust`. Removing the old pin's tree under `scratchpad/bootstrap/` is the user's call. Say so in the PR body.
+
+### Task 3: Census of pinned gaps
+
+A diagnostic tool plus its report, before any emitter is written.
+
+**Files:**
+- Create: `packages/tools/src/census/rebuild-gaps.ts`
+- Create: `packages/cli/src/commands/tool/rebuild-gaps.ts`
+- Modify: `packages/cli/src/commands/tool/index.ts` (register in `toolModules`)
+- Modify: `packages/tools/src/index.ts` (`export { run as rebuildGaps, type RebuildGapsOptions }`)
+- Modify: `docs/glossary/`, `docs/cli-command-glossary.md` (regenerated)
+- Test: `packages/tools/tests/rebuild-gaps.test.ts`
+
+**Interfaces:**
+- Produces: `run(opts: RebuildGapsOptions): Promise<number>`, with `RebuildGapsOptions { grammar?: GrammarName; file?: string; json?: boolean }`.
+- Produces: `gapsOf(items: readonly RebuildItem[], rebuild: (item: RebuildItem) => RebuiltItem): RebuildReport`. Its totals reconcile: `items === equal + refused.length + differing.length`. The types:
+  - `RebuildItem { readonly file: string; readonly index: number; readonly language: 'typescript' | 'rust'; readonly source: string }`
+  - `RebuiltItem = { readonly rendered: string } | { readonly refused: string }`
+  - `RebuildReport { readonly items: number; readonly equal: number; readonly refused: readonly { file: string; index: number; message: string }[]; readonly differing: readonly { file: string; index: number; line: number; expected: string; actual: string }[] }`
+
+- [ ] **Step 1: Write the failing tests.** Drive `gapsOf` with a fake `rebuild`:
+  - an item whose render equals its source counts as `equal`;
+  - an item whose rebuild throws is listed in `refused` with the thrown message;
+  - a `.rs` item whose render differs is listed in `differing` with its first differing line;
+  - totals reconcile.
+- [ ] **Step 2: Run them.** `pnpm exec vitest run packages/tools/tests/rebuild-gaps.test.ts`. Expected: FAIL.
+- [ ] **Step 3: Implement.**
+  - **The unit** is each top-level item of each file Task 1 lists, parsed with the typescript engine for `.ts` and the rust engine for `.rs`.
+  - **The rebuild** goes through the builders from the item's own parse, as the factory round-trip validator rebuilds a fixture (`validate/common.ts::buildFactoryNodeFromReference`), with the item's trivia.
+  - **The comparison** for `.ts` is `formatSource` of the rendered item against `formatSource` of the item's source; for `.rs`, exact bytes.
+  - Follow the tool conventions in `.claude/project-workflow.md` ("Diagnostic tools").
+- [ ] **Step 4: Run the tests.** Expected: PASS. Then the tools build, lint, glossary keys and CLI glossary.
+- [ ] **Step 5: Run the census.** Run `pnpm exec tsx packages/cli/src/cli.ts tool rebuild-gaps --grammar <g> --json` for all eight grammars, on this task's branch (based on master after Task 2 merged).
+  - The report names the workspace commit and the pin.
+  - It lists any change to `packages/{common,typescript,rust}` or `rust/crates/sittir-{core,typescript,rust}` between them (`git diff --stat <pin>..HEAD -- …`).
+- [ ] **Step 6: Report.** Send sittir-brainstorm the gaps grouped by construct, with item counts and files, and the Rust layout differences grouped by construct. Paste the summary under "Task 3 notes". Commit and PR the tool: `feat(tools): rebuild-gaps census`.
+
+### Task 4: Close the census's gaps upstream
+
+Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here when the report lands.
+- Each fix lands in the grammar package on master (a builder, the renderer or a layout option), through the grammar workflow, with its own gates.
+- After the last fix, one pin bump as in Task 2, without the package-list change.
+- A gap whose upstream fix the user rules out is recorded here, and its module stays out of the migration until it is ruled on.
+
+### Task 5: The `emit` mode
+
+The portable build emitter moves in as its first module. `portable/build.ts` stays byte-identical in all eight grammars.
+
+**Files:**
+- Create: `packages/codegen/src/emitters/inputs/index.ts`
+- Move: `packages/codegen/src/bindings/portable-emit-input.ts` → `packages/codegen/src/emitters/inputs/portable-build.ts`
+- Create: `packages/codegen/src/emitters/pinned/index.ts`
+- Move: `packages/codegen/src/emitters/overlays/portable/emit/build.ts` → `packages/codegen/src/emitters/pinned/portable-build.ts`
+- Move: `packages/codegen/src/emitters/overlays/portable/emit/engine.ts` → `packages/codegen/src/emitters/pinned/engine.ts`, which gains `pinnedRustEngine` and `PinnedRustBuilders`
+- Move: `packages/codegen/src/emitters/overlays/portable/emit/__tests__/*` → `packages/codegen/src/emitters/pinned/__tests__/`
+- Modify: `packages/codegen/src/bindings/read.ts` (the mode `emit` replaces `portableBuild`; `EMITTERS_ENTRY` replaces `EMITTER_ENTRY`; `emitModule`)
+- Modify: `packages/codegen/src/bindings/pinned-reader.child.ts` (`READS.emit`)
+- Modify: `packages/codegen/src/bindings/pinned-memo.ts` (the `slot` argument)
+- Modify: `packages/codegen/src/generate.ts` (`emitGenerated`; the portable build module through it)
+- Modify: `packages/codegen/tsconfig.json` (exclude `src/emitters/pinned`)
+- Modify: `packages/codegen/tsconfig.pinned-types.json` (include `src/emitters/pinned` and `src/emitters/inputs`)
+- Modify: every occurrence of `portable-emit-pinned-gap` (search the repo), which becomes `emit-pinned-gap`
+- Modify: `docs/glossary/` (rekey the moved declarations; entries for the new ones)
+- Test: `packages/codegen/src/bindings/__tests__/pinned-memo.test.ts`, `packages/codegen/src/emitters/pinned/__tests__/emit-mode.test.ts`
+
+**Interfaces:**
+- Produces, in `packages/codegen/src/emitters/inputs/index.ts`:
+  - `interface EmitInputs { 'src/portable/build.ts': PortableEmitInput<PortableBuildTable> }`. Module keys are paths relative to the grammar package or crate; each later task adds its keys.
+  - `type EmitModule = keyof EmitInputs`
+  - `interface EmitRequest<M extends EmitModule = EmitModule> { readonly module: M; readonly file: string; readonly input: EmitInputs[M] }`, where `file` is the repo-relative output path.
+  - `type EmitCode = PortableEmitCode` (with `'emit-pinned-gap'` in place of `'portable-emit-pinned-gap'`)
+  - `interface EmitDiagnostic { readonly code: EmitCode; readonly module: EmitModule; readonly message: string; readonly path?: string; readonly slot?: string }`
+  - `interface EmitOutput { readonly text?: string; readonly diagnostics: readonly EmitDiagnostic[] }`. `text` is absent when a gap stopped the module.
+- Produces, in `packages/codegen/src/emitters/pinned/index.ts`:
+  - `type PinnedEmitter<M extends EmitModule> = (build: M extends \`${string}.rs\` ? PinnedRustBuilders : PinnedBuilders, input: EmitInputs[M], pin: string) => EmitBuilt`
+  - `interface EmitBuilt { readonly root: object; readonly diagnostics: readonly EmitDiagnostic[] }`
+  - `const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> }`
+  - `emitInProcess<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput>`. It opens the engine of the key's language for the call and disposes it, as the portable emitter does now. A `PinnedGap` becomes an `emit-pinned-gap` diagnostic, with `text` absent.
+- Produces, in `packages/codegen/src/bindings/read.ts`:
+  - `emitModule<M extends EmitModule>(request: EmitRequest<M>): Promise<EmitOutput>`, which is `runPinned('emit', request)` with memo slot `request.file`.
+- Produces, in `packages/codegen/src/bindings/pinned-memo.ts`:
+  - `PinnedMemo.read<T>(mode: string, input: string, run: () => Promise<T>, slot?: string): Promise<T>`. With a slot, the entry is `<mode>/<sha256(slot)>.json` and holds `{ reader, input: sha256(input), value }`. A hit needs both to match; a miss overwrites the entry.
+- Produces, in `packages/codegen/src/generate.ts`:
+  - `emitGenerated<M extends EmitModule>(grammar: string, request: EmitRequest<M>): Promise<Emitted>`, with `interface Emitted { readonly text: string; readonly diagnostics: readonly EmitDiagnostic[] }`.
+  - It throws `GrammarDiagnosticError` with `emit-pinned-gap` (`severity: 'error'`, `canProceed: false`) when `text` is absent or any diagnostic has that code.
+  - It returns the other diagnostics, which `generate()` reports as it reports the portable module's today.
+- Produces, in `packages/codegen/src/emitters/pinned/__tests__/support.ts`:
+  - `emitThroughPin<M extends EmitModule>(module: M, input: EmitInputs[M]): Promise<EmitOutput>`. It runs `emitInProcess` in a child process under `tsconfig.pinned.json`, as `ascii-text.test.ts` runs its probe.
+
+- [ ] **Step 1: Write the failing memo tests.**
+  - Two reads with inputs `a` then `b` under one slot leave exactly one file in `<dir>/emit/`, and the second runs its `run`.
+  - A third read with `b` returns the stored value without running. This covers Review Focus 4.
+  - A read whose stored `reader` differs re-runs.
+- [ ] **Step 2: Write the failing emit-mode tests.**
+  - `emitThroughPin('src/portable/build.ts', <a small PortableEmitInput>)` returns the text today's `portableBuild` mode returns for it.
+  - An emitter that throws `PinnedGap` yields `{ diagnostics: [{ code: 'emit-pinned-gap', … }] }` with no `text`.
+  - `generate()` for a grammar whose emit reports a gap rejects before `run-codegen.ts` writes any file (Review Focus 3).
+- [ ] **Step 2b: Keep the typescript red case.** `emitters/pinned/__tests__/builders.test-d.ts` moves with the directory. It still fails `pnpm run type-check:pinned-types` if its `@ts-expect-error` is removed: the misspelled slot is a type error under the pin.
+- [ ] **Step 3: Run them.** `pnpm exec vitest run packages/codegen/src/bindings packages/codegen/src/emitters/pinned`. Expected: FAIL.
+- [ ] **Step 4: Implement the Interfaces above.** Do the moves with `git mv` so history follows. The `readerDigest` entries are `pinned-reader.child.ts` and `emitters/pinned/index.ts`.
+- [ ] **Step 5: Gate.** As the recipe's step 8. Also, after two regenerations with an emitter edit between them, `scratchpad/bootstrap/<sha>/reads/emit/` holds one file per emitted output file.
+- [ ] **Step 6: Commit and PR.** `refactor(codegen): the emit mode, with the portable build as its first module`.
+
+### Task 6: Small modules
+
+The recipe, for:
+
+| module key | written today by | emit input |
+|---|---|---|
+| `vitest.config.ts` | `emitters/config.ts::emitConfig` | `ConfigEmitInput` |
+| `src/index.ts`, `src/descriptor.ts` | `emitters/index-file.ts::emitIndex`, `emitDescriptor` | `IndexEmitInput`, `DescriptorEmitInput` |
+| `src/reparse-hosts.ts` | `emitters/reparse-hosts.ts::emitReparseHosts` | `ReparseHostsEmitInput` |
+| `src/ir.ts`, `src/ir-strict.ts`, `src/factories/loose.ts`, `src/factories/strict.ts` | the writers Task 1 names | one input per module |
+
+Review Focus 1: a grammar without reparse hosts still writes no `reparse-hosts.ts`. The input is absent, and no emit is requested.
+
+### Task 7: The engine modules
+
+The recipe, for `src/render-engine.ts`, `src/api.ts` and `src/backend.ts` (`emitters/engine.ts::emitRenderEngine`, `emitApi`, `emitBackend`).
+
+### Task 8: Consts and options
+
+The recipe, for `src/consts.ts` (`emitters/consts.ts`, `emitters/interior.ts`) and `src/options.ts` (`emitters/options.ts`).
+- **Review Focus 2:** the fact test includes a token interior whose regex holds a non-ASCII character. The spelling test asserts the same `\u` escape today's `asciiJson` writes.
+- **The bitflag dedupe** (`seen` by const name) and the sort happen in `constsEmitInput`.
+
+### Task 9: Type guards
+
+The recipe, for `src/is.ts` (`emitters/is.ts`, `emitters/membership.ts`).
+
+### Task 10: The type modules
+
+The recipe, for `src/types.ts`, `src/types-internal.ts` and `src/kinds.ts` (`emitters/types.ts::emitTypesModules`, `emitters/kind-discriminant.ts`).
+
+### Task 11: Client utils
+
+The recipe, for `src/utils.ts` (`emitters/client-utils.ts`).
+
+### Task 12: The builder tables
+
+The recipe, for every file `overlays/build-table.ts::builderTables` returns (`src/factories/build-table.ts`, `src/factories/combinators.ts` and the rest Task 1 lists). Their writers are `overlays/build-table.ts`, `overlays/polymorphs.ts`, `overlays/refines.ts` and `overlays/module.ts`.
+- **Facts from text, replaced:** each declaration's emit input carries `refs: readonly string[]`, the names its value refers to, set where the value is decided.
+- `referencedDecls` and `tokens` compute reachability over `refs`. The `REFERENCE` scans of emitted lines are deleted.
+
+### Task 13: Coercers
+
+The recipe, for `src/factories/coerce.ts` (`emitters/from.ts`).
+
+### Task 14: The factory modules
+
+The recipe, for:
+- `src/factories/objects.ts` and `src/factories/records.ts`: `emitters/factories.ts`, `record-construction.ts`, `boundary-arms.ts`, `built-from-text.ts`, `envelope-claims.ts`, `factory-map.ts`, `surface/*`;
+- then `src/factories/raw.ts`.
+
+**Facts from text, replaced:**
+- `raw.ts`'s emit input lists the builder names and forms (`function` or `const`) from `objects.ts`'s emit input. `finalizeDispatch` no longer reads `objects`.
+- Each builder's parameters are structured: `{ name, type, optional, default? }`. Whether a body reads `config` is a field, so `renameUnusedConfigParam`, `declarationParams`, `relax` and the signature `.replace` calls are deleted. The same goes for the optional rewrite in `shared.ts`.
+
+May split into two PRs (objects and records, then raw) if the diff passes review size.
+
+### Task 15: Wrap
+
+The recipe, for `src/wrap.ts` (`emitters/wrap.ts`, `node-members.ts`, `node-projection.ts`, `node-projection-cache.ts`, `node-common.ts`).
+
+### Task 16: Node tests
+
+The recipe, for `tests/nodes.test.ts` (`emitters/test.ts::emitTests`).
+- **Facts from text, replaced:** each test block's emit input carries `knownFailure?: string`.
+- When it is set, the emitter writes the `// known-failing:` comment and `describe.skip`. The line rewrite is deleted.
+
+### Task 17: The portable modules
+
+The recipe, for:
+- `src/portable/index.ts` (`overlays/portable/surface.ts`);
+- `src/portable/table.ts` (the build table, `overlays/portable/index.ts`);
+- `src/portable/map.ts`, `.sittir/portable.typed.ts` and the fits test (`overlays/portable/typed.ts`, `overlays/portable/grammar-map.ts`).
+
+Review Focus 5: a grammar without bindings requests no portable emit, and its portable files are removed as `run-codegen.ts` removes them today. A test runs `generate()` for such a grammar and asserts no `emit` request names a portable module.
+
+### Task 18: Small Rust modules
+
+The recipe, on `@sittir/rust`'s pinned builders, for:
+- `src/render/kind_ids.rs` (`emitters/kind-id-rust.ts`);
+- `src/render/field_ids.rs` (`emitters/field-id-rust.ts`);
+- `src/render/mod.rs` (`render-module.ts::libRsContents`);
+- `build.rs` and `src/lib.rs` (`emitters/native-crate.ts::nativeCrateFiles`, whose `Cargo.toml` and `package.json` stay strings as data files).
+
+Each spelling test compares exact bytes, comments and inner attributes included.
+
+The first Rust emitter adds rust's red case in `emitters/pinned/__tests__/rust-builders.test-d.ts`: a misspelled slot in an `@sittir/rust` builder call is a type error under `pnpm run type-check:pinned-types`.
+
+### Task 19: Render options
+
+The recipe, for `src/render/options.rs` (`emitters/render-options-rs.ts`).
+
+### Task 20: The render module
+
+The recipe, for `src/render/node.rs`, then `src/render/hash.rs`, `packages/<g>/src/hash.ts` and `packages/<g>/src/records.ts`. The writers are `render-module.ts`, `render-body.ts`, `boxed-payloads.ts`, `record-layout.ts` and `render-module-paths.ts`.
+
+**Facts from text, replaced:**
+- **Declarations.** `node.rs`'s emit input carries every struct and enum, with field and variant types as `RustTypeInput { readonly name: string; readonly args: readonly RustTypeInput[] }`.
+- **Sizes and boxing.** `boxedPayloadsOf(declarations, payloads)` and `nodeSizesOf(declarations)` take the declarations from that input, and `declarationsOf(nodeRs)` is deleted. `renderNodeSupport` runs once: it decides the declarations, then the boxing over them, with no unboxed text pass.
+- **Size assertions.** `exactSizeAssertions` takes `nodeSizesOf`'s map.
+- **Bridges.** The input lists only the `*_node_to_any` bridges a call names, and `pruneUnreferencedBridges` is deleted.
+- **The bundle hash.** `computeBundleHash` runs over the texts `emitGenerated` returns for `node.rs` and `options.rs`. `hash.rs` and `hash.ts` are emitted after them, with the hash as their input.
+
+### Task 21: Grammar shapes
+
+The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`grammar-shapes/emit-grammar-shape.ts`). Module key: `grammar-shape.ts`. The gate is the shapes regenerated byte-identical, in place of the grammar regeneration.
+
+### Task 22: The vocabulary generator
+
+The recipe, for the modules `packages/tools/src/vocabulary/index.ts::generate` writes. Module keys: `vocabulary/<file>`.
+
+The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`). The gate is its regenerated files byte-identical.
+
+### Task 23: Factory-source rebuilds
+
+The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-source.ts`). Module key: `examples/rebuild.ts`. The emit input is the rebuild's calls and configs as data. The gate is `pnpm run gen:examples` byte-identical, then `pnpm run type-check:generated-examples`.
+
+### Task 24: Only emitted text reaches a `.ts` or `.rs` file
+
+**Files:**
+- Modify: `packages/codegen/src/run-codegen.ts` (`writeModule`, `writeData`)
+- Modify: `packages/codegen/src/generate.ts` (`Emitted.text` is `EmittedText`)
+- Modify: the tools generators' writes
+- Delete: the string helpers no caller is left with. Find them with infigraph's `detect_dead_code`.
+- Test: `packages/codegen/src/__tests__/emitted-text.test-d.ts`
+
+**Interfaces:**
+- Produces: `type EmittedText = string & { readonly [emittedBrand]: true }`. Only `emitGenerated` makes one.
+- Produces: `writeModule(path: \`${string}.ts\` | \`${string}.rs\`, content: EmittedText): Promise<void>` and `writeData(path: string, content: string): Promise<void>`.
+
+- [ ] **Step 1: Write the failing type test.**
+  - `writeModule('x.ts', 'text')` is a type error (`// @ts-expect-error`).
+  - `writeModule('x.ts', (await emitGenerated(…)).text)` type-checks.
+- [ ] **Step 2: Implement.** Every `.ts` and `.rs` write moves to `writeModule`. A remaining string-built module is a type error, which can't happen once Tasks 6–23 are done.
+- [ ] **Step 3: Gate.** As the recipe's step 8, plus `pnpm run type-check`. Then commit and PR: `refactor(codegen): only emitted text reaches a generated module`.
