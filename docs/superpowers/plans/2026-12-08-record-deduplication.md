@@ -216,7 +216,7 @@ The position takes a row's `inner` word when the row holds no entries inside it,
 
 ### Task 11: Links go where a TextRef is enough
 
-**Status:** not started.
+**Status:** done on `perf/dedup-phase3-cells` with no change, not pushed; its gates run on the PR's final head. Task 10's test (`packages/rust/tests/placement-parity.test.ts`) classifies all 36 placement paths as identity (24) or identity and occurrence (12), none as text, kind and span only, and passes at Task 9's head. So no link goes, since a link stays wherever the placed node's identity or occurrence is observed (spec, § Links), and no `$equals` changes. Step 2's tests have no path to cover: Task 6's read leaf placed under a built holder keeps its link, which retains the read's holder, as Task 6 recorded. `linked`, `LINK_WORDS`, `built_write.rs`, `decodeLinkedLeaf`, `#copyCells`, `#placesOf` and `#widthOf` are unchanged.
 
 **Files:** `arena/cell.rs` (`linked`, `LINK_WORDS`), `arena/built_write.rs`, `packages/common/src/record-cell.ts` (`decodeLinkedLeaf`), `packages/common/src/built-arena.ts` (`#copyCells`, `#placesOf`, `#widthOf`)
 
