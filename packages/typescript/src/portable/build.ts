@@ -128537,10 +128537,10 @@ const identifier$9 = (input: PathInput<TypeScriptMap, 'identifier'>) => {
 };
 const identifier_qualified$243 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.nestedIdentifier> => {
+): ReturnType<typeof b.qualifiedIdentifier> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
-	return b.nestedIdentifier({
+	return b.qualifiedIdentifier({
 		qualifier:
 			input.qualifier === undefined
 				? missing('identifier.qualified.qualifier')
@@ -128550,10 +128550,10 @@ const identifier_qualified$243 = (
 };
 const identifier_qualified$318 = (
 	input: PathInput<TypeScriptMap, 'identifier.qualified', 'qualified'>
-): ReturnType<typeof b.nestedTypeIdentifier> => {
+): ReturnType<typeof b.qualifiedIdentifier> => {
 	const unroutedSlot = unroutedIn(input, ['name', 'qualifier']);
 	if (unroutedSlot !== undefined) return unrouted('identifier.qualified', unroutedSlot);
-	return b.nestedTypeIdentifier({
+	return b.qualifiedIdentifier({
 		qualifier:
 			input.qualifier === undefined
 				? missing('identifier.qualified.qualifier')

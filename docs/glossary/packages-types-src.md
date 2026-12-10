@@ -296,7 +296,7 @@ The surface of a tree-bound node: the same computation as `BoundOf` with childre
 
 ### `packages/types/src/node-surface.ts::Admit`
 
-What an input admits where it names a node: each member with a numeric `$type` becomes the object `{ readonly $type: Id } & NodeMarker` of that kind, written out in place so a hover shows it flat. Both arms are facts of the object at run time, the ones `isNode` tests: every node holds a source stamp, set where a builder, a read or a validator's copy creates it, and every object read from a parse also holds its tree's token, a parsed leaf included. `Renderable`, what `engine.render` takes, is defined as `Admit` of a bare `$type`, so the two cannot drift apart. Arrays and tuples are mapped element by element, and everything else (leaf text, kind ids, brands, config objects) is unchanged. It distributes over unions. A built node, a parsed node and an edited node (a draft) all pass by kind with no structural comparison, so nesting a draft into a builder or a parent's slot cannot exceed the checker's depth. A storage-shaped object is refused, because the storage interfaces are internal and hold neither arm; so is a structured clone or a JSON copy of a parsed node, which leaves its tree behind. Builder parameters, strict config fields, setters and the generated coercers' internals all admit through it. By itself it cannot refuse an untyped node, since TypeScript admits a plain `number` into any numeric enum; a function that admits a node adds `RefuseUndeclared` over the value it infers. The loose surface applies it to each node arm where that arm enters the widening (the passthrough of `TagEachArm`, `LooseOrConfigBag` and the depth and cycle cut-offs, a leaf's node arm, a kind enum's node arm), never to a widened value as a whole: a kind-tagged config (`{ $type: Name } & <config>`) also carries a numeric `$type`, and for a kind without fields it is the same type as that kind's storage, so only the place a node arm is introduced can tell the two apart.
+What an input admits where it names a node: each member with a numeric `$type` becomes the object `{ readonly $type: Id } & NodeMarker` of that kind, written out in place so a hover shows it flat, plus the reads a narrowing record narrows (`AdmitNode`). A node that already carries a fold narrowing (`NarrowingMember`, which `Narrowed` sets on what a fold builder returns) is kept whole, which makes `Admit` idempotent on it: a setter's value is admitted twice, once by `ConfigFieldValue` and once by the setter, and a second pass that collapsed it would drop the reads the first kept. Both arms are facts of the object at run time, the ones `isNode` tests: every node holds a source stamp, set where a builder, a read or a validator's copy creates it, and every object read from a parse also holds its tree's token, a parsed leaf included. `Renderable`, what `engine.render` takes, is defined as `Admit` of a bare `$type`, so the two cannot drift apart. Arrays and tuples are mapped element by element, and everything else (leaf text, kind ids, brands, config objects) is unchanged. It distributes over unions. A built node, a parsed node and an edited node (a draft) all pass by kind with no structural comparison beyond a fold position's narrowed reads, so nesting a draft into a builder or a parent's slot cannot exceed the checker's depth. A storage-shaped object is refused, because the storage interfaces are internal and hold neither arm; so is a structured clone or a JSON copy of a parsed node, which leaves its tree behind. Builder parameters, strict config fields, setters and the generated coercers' internals all admit through it. By itself it cannot refuse an untyped node, since TypeScript admits a plain `number` into any numeric enum; a function that admits a node adds `RefuseUndeclared` over the value it infers. The loose surface applies it to each node arm where that arm enters the widening (the passthrough of `TagEachArm`, `LooseOrConfigBag` and the depth and cycle cut-offs, a leaf's node arm, a kind enum's node arm), never to a widened value as a whole: a kind-tagged config (`{ $type: Name } & <config>`) also carries a numeric `$type`, and for a kind without fields it is the same type as that kind's storage, so only the place a node arm is introduced can tell the two apart.
 
 ### `packages/types/src/node-surface.ts::ValueSetter`
 
@@ -508,7 +508,7 @@ The minimum count a query plan requires.
 
 ### `packages/types/src/engine-api.ts::StructureRow`
 
-One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
+One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text), `folds` (a node of a fold the slot stores fits one of the grammar kinds the slot holds, read through the fold's own `narrowings`) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
 
 ### `packages/types/src/engine-api.ts::NodeMethods::$render`
 
@@ -950,9 +950,9 @@ Type-level only. The refusal list `{ readonly refused: … }` that `RefuseUndecl
 
 The numeric kind id a node carries at runtime, the `$type` property. `NarrowTo` narrows a wide node type to one kind by intersecting it with `$type: D`; the alias emits no code.
 
-### `packages/types/src/node-surface.ts::Admit::$type`
+### `packages/types/src/node-surface.ts::AdmitNode::$type`
 
-The numeric kind id a node carries at runtime, the `$type` property. `Admit` requires that existing numeric tag on a value and attaches the node marker; the alias emits no code.
+The numeric kind id a node carries at runtime, the `$type` property. `AdmitNode` keeps that existing numeric tag on each node `Admit` takes and attaches the node marker beside it; the alias emits no code.
 
 ### `packages/types/src/node-surface.ts::RefuseNumericFirst`
 
@@ -1013,6 +1013,42 @@ The refusals a row adds to `RefusingInput`: `RefuseLoneEmptyList` and `RefuseNum
 ### `packages/types/src/node-surface.ts::LeafLiteral`
 
 The type a leaf builder returns (`LeafLiteral<T.Identifier.Bound['$type']>` in a generated factory). It carries the source mark (`HoldsSource`), so a slot admits it (`Admit`) as it admits a built node of the kind, and nothing a placed node has: no `$trivia`, `$equals`, `$with` or `toString`. The read type of the slot keeps the kind's `.Bound` members, which is where trivia is written.
+
+### `packages/types/src/node-surface.ts::FoldRead`
+
+The read a fold builder's result gives for one slot, from the value its caller passed. A fold is one kind standing for several grammar kinds, and a position narrows its slot type to the grammar kind it holds, so the builder's result has to say exactly what it was given for a position to take it or refuse it. A keyword's text (`'super'`) reads as the kind id the slot stores it under, which `Texts` maps; any other text reads as `Leaf`, the leaf the slot's resolver builds from text (`never` for a strict builder, whose inputs are never text); a node reads as itself, and `SupertypeSurface` then resolves it to its bound form. It distributes over `V`, so a union-typed value reads as the union of its members' reads: a widened `'Y' | 'super'` reads as `Identifier | Super`, and a position that takes only an identifier refuses it. The strict and the loose fold builders both read through it, so the two surfaces agree on what a slot was given.
+
+### `packages/types/src/node-surface.ts::FoldReadEach`
+
+`FoldRead` over each item of a list `A`. The list is the alias's own type parameter, so the mapped type stays homomorphic and a tuple keeps its arity: a `readonly [X, ...Y[]]` reads as a non-empty tuple of reads, which a position typed `NonEmptyArray<…>` still takes.
+
+### `packages/types/src/node-surface.ts::AfterOptions`
+
+The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor an array: the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names.
+
+### `packages/types/src/node-surface.ts::InConfigHead`
+
+The items of a loose list builder's arguments when they come as one config holding them under the list's key `Key` (`{ elements: [...] }`, or a single item under it), as the generated builder unwraps a lone config head at run time; a lone array is its own items. With no key (`never`) the arguments are the items.
+
+### `packages/types/src/node-surface.ts::FoldItems`
+
+A loose fold list builder's read of its list: the items it was given, past a leading options object (`AfterOptions`) and out of a lone config head (`InConfigHead`) as the generated builder finds them at run time, each read as `FoldRead` reads a value. The loose builder of a list fold (python's `bare_tuple_pattern`) returns its elements through it, so a tuple rebuilt from a parsed case tuple's case patterns is still a case tuple where a `case_clause` takes one, and a tuple of plain patterns is refused there.
+
+### `packages/types/src/node-surface.ts::FoldBuilt`
+
+The return of a fold's loose builder for input `I`. The builder hands back a node of its own kind unchanged, so such an input reads as itself; any other input builds `Built`, the record `FoldRead` and `FoldItems` describe. An input typed `never` (a cast) says nothing about what was given, so it returns `Widest`, the builder's declared result, where a distributive conditional over it would collapse to `never`. The strict builder needs no such wrapper: its type parameters are the slot values themselves.
+
+### `packages/types/src/node-surface.ts::AdmitNode`
+
+`Admit`'s collapse of one node type to what an input checks: `{ readonly $type: Id } & NodeMarker`, plus each read the type narrows (`NarrowedKeys`), admitted in turn. A plain node type declares no narrowed reads and collapses to its kind alone; a narrowing record (rust's `ScopedTypeIdentifier`, a `qualified_identifier` whose `name()` is an identifier) keeps the reads it narrows, so the position that names it still refuses a fold whose reads do not fit. Arrays and tuples map item by item, and any other value passes unchanged.
+
+### `packages/types/src/node-surface.ts::NarrowingMember`
+
+`Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.
+
+### `packages/types/src/node-surface.ts::FoldGiven`
+
+What a fold's loose list builder was given, as `FoldBuilt` reads it: the one argument past a leading options object (`AfterOptions`) when `Options`, else the arguments as given. Given a node of its own kind, alone or after an options object, the builder hands it back unchanged (python's `bareTuplePattern({ delimiter: undefined }, tuple)` returns `tuple`), so its return is that node's type, not a new list holding it.
 
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 

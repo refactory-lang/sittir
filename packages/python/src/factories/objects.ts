@@ -12,6 +12,8 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
@@ -5809,102 +5811,6 @@ export function objectTypedDefaultParameter$with$default(this: WithMembers, ...a
 	return callSetter(this, 'default', args);
 }
 
-export function buildListSplatPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute>>(
-	value: V & RefuseUndeclared<V>
-): T.ListSplatPattern.Bound;
-export function buildListSplatPattern(
-	value: Admit<T.Identifier | T.Subscript | T.Attribute>
-): T.ListSplatPattern.Bound {
-	const _pattern = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'list_splat_pattern', { pattern: _pattern });
-	const node = {
-		$type: TSKindId.ListSplatPattern as const,
-		_pattern,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		pattern: objectListSplatPattern$pattern,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildListSplatPattern$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { pattern: objectListSplatPattern$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ListSplatPattern.Bound;
-}
-
-function buildListSplatPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (value: Admit<T.Identifier | T.Subscript | T.Attribute>) =>
-				rebuilt(node, handle, () => buildListSplatPattern(value))
-			);
-	}
-	throw new Error(`list_splat_pattern has no $with.${setter}`);
-}
-export function objectListSplatPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_pattern');
-}
-export function objectListSplatPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'pattern', args);
-}
-
-export function buildDictionarySplatPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute>>(
-	value: V & RefuseUndeclared<V>
-): T.DictionarySplatPattern.Bound;
-export function buildDictionarySplatPattern(
-	value: Admit<T.Identifier | T.Subscript | T.Attribute>
-): T.DictionarySplatPattern.Bound {
-	const _pattern = value;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'dictionary_splat_pattern', { pattern: _pattern });
-	const node = {
-		$type: TSKindId.DictionarySplatPattern as const,
-		_pattern,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		pattern: objectDictionarySplatPattern$pattern,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildDictionarySplatPattern$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { pattern: objectDictionarySplatPattern$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.DictionarySplatPattern.Bound;
-}
-
-function buildDictionarySplatPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (value: Admit<T.Identifier | T.Subscript | T.Attribute>) =>
-				rebuilt(node, handle, () => buildDictionarySplatPattern(value))
-			);
-	}
-	throw new Error(`dictionary_splat_pattern has no $with.${setter}`);
-}
-export function objectDictionarySplatPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_pattern');
-}
-export function objectDictionarySplatPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'pattern', args);
-}
-
 export function buildAsPattern<
 	ExpressionSlot extends T.AsPattern.Config['expression'],
 	AliasSlot extends T.AsPattern.Config['alias']
@@ -6326,219 +6232,6 @@ export function objectComparisonOperator$with$comparators(this: WithMembers, ...
 	return callSetter(this, 'comparators', args);
 }
 
-export function buildLambda<
-	ParametersSlot extends T.Lambda.Config['parameters'],
-	BodySlot extends T.Lambda.Config['body']
->(config: RefusingConfig<T.Lambda.Config, { parameters: ParametersSlot; body: BodySlot }>): T.Lambda.Bound;
-export function buildLambda(config: T.Lambda.Config): T.Lambda.Bound {
-	currentHandle()?.admit?.(TSKindId.Lambda, [config]);
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildLambdaParameters(
-						(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.LambdaParameters
-	);
-	const _body = kindIdStorage<NonNullable<T.Lambda['_body']>>(config.body);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'lambda', { parameters: _parameters, body: _body });
-	const node = {
-		$type: TSKindId.Lambda as const,
-		_parameters,
-		_body,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		parameters: objectLambda$parameters,
-		body: objectLambda$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildLambda$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { parameters: objectLambda$with$parameters, body: objectLambda$with$body, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.Lambda.Bound;
-}
-
-function buildLambda$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.Lambda.Config;
-	switch (setter) {
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'parametersElements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.LambdaParameters as const, optional: true, make: buildLambdaParameters },
-								(value?: Admit<NonNullable<T.Lambda.Config>['parameters']>) =>
-									buildLambda({ ...config, parameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildLambdaParameters(
-									(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.LambdaParameters
-			);
-		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.Lambda.Config>['body']>) =>
-				rebuilt(node, handle, () => buildLambda({ ...config, body: value }))
-			);
-	}
-	throw new Error(`lambda has no $with.${setter}`);
-}
-const objectLambda$parameters$hops: readonly HoistHop[] = [listElementsHop('parametersElements', 'items')];
-export function objectLambda$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectLambda$parameters$hops, true);
-}
-export function objectLambda$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_body');
-}
-export function objectLambda$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
-}
-export function objectLambda$with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-
-export function buildLambdaWithinForInClause<
-	ParametersSlot extends T.LambdaWithinForInClause.Config['parameters'],
-	BodySlot extends T.LambdaWithinForInClause.Config['body']
->(
-	config: RefusingConfig<T.LambdaWithinForInClause.Config, { parameters: ParametersSlot; body: BodySlot }>
-): T.LambdaWithinForInClause.Bound;
-export function buildLambdaWithinForInClause(
-	config: T.LambdaWithinForInClause.Config
-): T.LambdaWithinForInClause.Bound {
-	currentHandle()?.admit?.(TSKindId.LambdaWithinForInClause, [config]);
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildLambdaParameters(
-						(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.LambdaParameters
-	);
-	const _body = kindIdStorage<NonNullable<T.LambdaWithinForInClause['_body']>>(config.body);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'lambda_within_for_in_clause', { parameters: _parameters, body: _body });
-	const node = {
-		$type: TSKindId.LambdaWithinForInClause as const,
-		_parameters,
-		_body,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		parameters: objectLambdaWithinForInClause$parameters,
-		body: objectLambdaWithinForInClause$body,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildLambdaWithinForInClause$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		parameters: objectLambdaWithinForInClause$with$parameters,
-		body: objectLambdaWithinForInClause$with$body,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.LambdaWithinForInClause.Bound;
-}
-
-function buildLambdaWithinForInClause$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.LambdaWithinForInClause.Config;
-	switch (setter) {
-		case 'parameters':
-			return hoistedWith(
-				node,
-				'parameters',
-				'_parameters',
-				'parametersElements',
-				true,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...args: unknown[]) =>
-						rebuilt(node, handle, () =>
-							listSlotWith(
-								args,
-								{ kind: TSKindId.LambdaParameters as const, optional: true, make: buildLambdaParameters },
-								(value?: Admit<NonNullable<T.LambdaWithinForInClause.Config>['parameters']>) =>
-									buildLambdaWithinForInClause({ ...config, parameters: value })
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) => [
-					((v: readonly never[]) =>
-						v.length === 0
-							? undefined
-							: buildLambdaParameters(
-									(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(args)
-				],
-				TSKindId.LambdaParameters
-			);
-		case 'body':
-			return applySetter(args, (value: Admit<NonNullable<T.LambdaWithinForInClause.Config>['body']>) =>
-				rebuilt(node, handle, () => buildLambdaWithinForInClause({ ...config, body: value }))
-			);
-	}
-	throw new Error(`lambda_within_for_in_clause has no $with.${setter}`);
-}
-const objectLambdaWithinForInClause$parameters$hops: readonly HoistHop[] = [
-	listElementsHop('parametersElements', 'items')
-];
-export function objectLambdaWithinForInClause$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectLambdaWithinForInClause$parameters$hops, true);
-}
-export function objectLambdaWithinForInClause$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_body');
-}
-export function objectLambdaWithinForInClause$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
-}
-export function objectLambdaWithinForInClause$with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-
 export function buildAugmentedAssignment<
 	LeftSlot extends T.AugmentedAssignment.Config['left'],
 	RightSlot extends T.AugmentedAssignment.Config['right']
@@ -6621,129 +6314,6 @@ export function objectAugmentedAssignment$with$operator(this: WithMembers, ...ar
 }
 export function objectAugmentedAssignment$with$right(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'right', args);
-}
-
-export function buildPatternList<A extends NonEmptyArray<Admit<T.Pattern>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildPatternList>;
-export function buildPatternList<A extends NonEmptyArray<Admit<T.Pattern>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildPatternList>;
-export function buildPatternList(...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern>)[]) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern>>;
-	return _buildPatternList(elements, options);
-}
-function _buildPatternList(
-	elements: NonEmptyArray<Admit<T.Pattern>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
-): T.PatternList.Bound {
-	currentHandle()?.admit?.(TSKindId.PatternList, elements);
-	const _elements = elements;
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error('pattern_list: one element always spells its trailing separator, so its delimiter is never None');
-	const listedLength = storedElements(_elements).length;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'pattern_list', { elements: _elements });
-	const node = {
-		$type: TSKindId.PatternList as const,
-		_elements,
-		_delimiter,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		elements: objectPatternList$elements,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: _delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: elements,
-		[OPTIONS]: options,
-		[WITH]: buildPatternList$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		elements: objectPatternList$with$elements,
-		delimiter: objectPatternList$with$delimiter,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_elements');
-	return node as unknown as T.PatternList.Bound;
-}
-
-function buildPatternList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	switch (setter) {
-		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern>>) =>
-				rebuilt(node, handle, () =>
-					buildPatternList(
-						vs.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options,
-						...vs
-					)
-				)
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
-				rebuilt(node, handle, () => buildPatternList({ ...options, delimiter: v }, ...elements))
-			);
-	}
-	throw new Error(`pattern_list has no $with.${setter}`);
-}
-export function objectPatternList$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
-}
-export function objectPatternList$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
-}
-export function objectPatternList$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
 }
 
 export function buildYield<V extends Admit<T.YieldFromClause | T.Expression | T.ExpressionList>>(
@@ -11289,151 +10859,6 @@ export function objectTuplePatternElements$with$delimiter(this: WithMembers, ...
 	return callSetter(this, 'delimiter', args);
 }
 
-export function buildCasePatternList<A extends NonEmptyArray<Admit<T.CasePattern>>>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildCasePatternList>;
-export function buildCasePatternList<A extends NonEmptyArray<Admit<T.CasePattern>>>(
-	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildCasePatternList>;
-export function buildCasePatternList(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.CasePattern>)[]
-) {
-	const _optsFirst =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		!Array.isArray(args[0]) &&
-		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
-	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.CasePattern>>;
-	return _buildCasePatternList(elements, options);
-}
-function _buildCasePatternList(
-	elements: NonEmptyArray<Admit<T.CasePattern>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
-): T.CasePatternList.Bound {
-	currentHandle()?.admit?.(TSKindId.CasePatternList, elements);
-	const _elements = elements;
-	const _delimiter = options.delimiter;
-	if (elements.length === 1 && _delimiter === Delimiter.None)
-		throw new Error(
-			'case_pattern_list: one element always spells its trailing separator, so its delimiter is never None'
-		);
-	const listedLength = storedElements(_elements).length;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'case_pattern_list', { elements: _elements });
-	const node = {
-		$type: TSKindId.CasePatternList as const,
-		_elements,
-		_delimiter,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		elements: objectCasePatternList$elements,
-		length: listedLength,
-		at: LIST_METHODS.at,
-		concat: LIST_METHODS.concat,
-		entries: LIST_METHODS.entries,
-		every: LIST_METHODS.every,
-		filter: LIST_METHODS.filter,
-		find: LIST_METHODS.find,
-		findIndex: LIST_METHODS.findIndex,
-		findLast: LIST_METHODS.findLast,
-		findLastIndex: LIST_METHODS.findLastIndex,
-		flat: LIST_METHODS.flat,
-		flatMap: LIST_METHODS.flatMap,
-		forEach: LIST_METHODS.forEach,
-		includes: LIST_METHODS.includes,
-		indexOf: LIST_METHODS.indexOf,
-		join: LIST_METHODS.join,
-		keys: LIST_METHODS.keys,
-		lastIndexOf: LIST_METHODS.lastIndexOf,
-		map: LIST_METHODS.map,
-		reduce: LIST_METHODS.reduce,
-		reduceRight: LIST_METHODS.reduceRight,
-		slice: LIST_METHODS.slice,
-		some: LIST_METHODS.some,
-		toReversed: LIST_METHODS.toReversed,
-		toSorted: LIST_METHODS.toSorted,
-		toLocaleString: LIST_METHODS.toLocaleString,
-		toSpliced: LIST_METHODS.toSpliced,
-		values: LIST_METHODS.values,
-		with: LIST_METHODS.with,
-		delimiter: _delimiter ?? undefined,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[Symbol.iterator]: listIterator,
-		[Symbol.isConcatSpreadable]: true,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: elements,
-		[OPTIONS]: options,
-		[WITH]: buildCasePatternList$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		elements: objectCasePatternList$with$elements,
-		delimiter: objectCasePatternList$with$delimiter,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	holdBuiltItems(node, '_elements');
-	return node as unknown as T.CasePatternList.Bound;
-}
-
-function buildCasePatternList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.CasePattern>>;
-	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	switch (setter) {
-		case 'elements':
-			return hoistedWith(
-				node,
-				'elements',
-				'_elements',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern>>) =>
-						rebuilt(node, handle, () =>
-							buildCasePatternList(
-								vs.length === 1 && options.delimiter === Delimiter.None
-									? { ...options, delimiter: undefined }
-									: options,
-								...vs
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildCasePattern(v), TSKindId.CasePattern)),
-				TSKindId.CasePattern
-			);
-		case 'delimiter':
-			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
-				rebuilt(node, handle, () => buildCasePatternList({ ...options, delimiter: v }, ...elements))
-			);
-	}
-	throw new Error(`case_pattern_list has no $with.${setter}`);
-}
-const objectCasePatternList$elements$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
-export function objectCasePatternList$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_elements'), objectCasePatternList$elements$hops, true);
-}
-export function objectCasePatternList$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
-}
-export function objectCasePatternList$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
-}
-
 export function buildTupleElements<
 	A extends NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildTupleElements>;
@@ -14566,110 +13991,6 @@ export function objectParenthesizedImportList$with$importList(this: WithMembers,
 	return callSetter(this, 'importList', args);
 }
 
-export function buildSplatPatternList<V extends Admit<T.Identifier | TSKindId.Underscore>>(
-	value: V & RefuseUndeclared<V>
-): T.SplatPatternList.Bound;
-export function buildSplatPatternList(value: Admit<T.Identifier | TSKindId.Underscore>): T.SplatPatternList.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.SplatPatternList['_pattern']>>(value),
-		'SplatPatternList.pattern',
-		TSKindId.Identifier,
-		['_']
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'splat_pattern_list', { pattern: _pattern });
-	const node = {
-		$type: TSKindId.SplatPatternList as const,
-		_pattern,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		pattern: objectSplatPatternList$pattern,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildSplatPatternList$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { pattern: objectSplatPatternList$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SplatPatternList.Bound;
-}
-
-function buildSplatPatternList$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Identifier | TSKindId.Underscore>>) =>
-				rebuilt(node, handle, () => buildSplatPatternList(value))
-			);
-	}
-	throw new Error(`splat_pattern_list has no $with.${setter}`);
-}
-export function objectSplatPatternList$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_pattern');
-}
-export function objectSplatPatternList$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'pattern', args);
-}
-
-export function buildSplatPatternDictionary<V extends Admit<T.Identifier | TSKindId.Underscore>>(
-	value: V & RefuseUndeclared<V>
-): T.SplatPatternDictionary.Bound;
-export function buildSplatPatternDictionary(
-	value: Admit<T.Identifier | TSKindId.Underscore>
-): T.SplatPatternDictionary.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.SplatPatternDictionary['_pattern']>>(value),
-		'SplatPatternDictionary.pattern',
-		TSKindId.Identifier,
-		['_']
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'splat_pattern_dictionary', { pattern: _pattern });
-	const node = {
-		$type: TSKindId.SplatPatternDictionary as const,
-		_pattern,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		pattern: objectSplatPatternDictionary$pattern,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildSplatPatternDictionary$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { pattern: objectSplatPatternDictionary$with$pattern, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.SplatPatternDictionary.Bound;
-}
-
-function buildSplatPatternDictionary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'pattern':
-			return applySetter(args, (value: Admit<NonNullable<T.Identifier | TSKindId.Underscore>>) =>
-				rebuilt(node, handle, () => buildSplatPatternDictionary(value))
-			);
-	}
-	throw new Error(`splat_pattern_dictionary has no $with.${setter}`);
-}
-export function objectSplatPatternDictionary$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_pattern');
-}
-export function objectSplatPatternDictionary$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'pattern', args);
-}
-
 export function buildAssignmentEq<
 	NameSlot extends T.AssignmentEq.Config['name'],
 	ValueSlot extends T.AssignmentEq.Config['value']
@@ -16826,6 +16147,261 @@ export function objectNames$with$delimiter(this: WithMembers, ...args: unknown[]
 	return callSetter(this, 'delimiter', args);
 }
 
+export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
+	...elements: A & RefuseUndeclared<A>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	...elements: A & RefuseUndeclared<A>
+): SupertypeSurface<
+	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<A, {}, never> },
+	T.BoundByKindId
+>;
+export function buildBareTuplePattern(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern | T.CasePattern>)[]
+) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>;
+	return _buildBareTuplePattern(elements, options);
+}
+function _buildBareTuplePattern(
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.BareTuplePattern.Bound {
+	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
+	const _elements = elements;
+	const _delimiter = options.delimiter;
+	if (elements.length === 1 && _delimiter === Delimiter.None)
+		throw new Error(
+			'bare_tuple_pattern: one element always spells its trailing separator, so its delimiter is never None'
+		);
+	const listedLength = storedElements(_elements).length;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'bare_tuple_pattern', { elements: _elements });
+	const node = {
+		$type: TSKindId.BareTuplePattern as const,
+		_elements,
+		_delimiter,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		elements: objectBareTuplePattern$elements,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: _delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: elements,
+		[OPTIONS]: options,
+		[WITH]: buildBareTuplePattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		elements: objectBareTuplePattern$with$elements,
+		delimiter: objectBareTuplePattern$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdBuiltItems(node, '_elements');
+	return node as unknown as T.BareTuplePattern.Bound;
+}
+
+function buildBareTuplePattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>;
+	const options = node[OPTIONS] as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	switch (setter) {
+		case 'elements':
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>) =>
+				rebuilt(node, handle, () =>
+					buildBareTuplePattern(
+						vs.length === 1 && options.delimiter === Delimiter.None ? { ...options, delimiter: undefined } : options,
+						...vs
+					)
+				)
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+				rebuilt(node, handle, () => buildBareTuplePattern({ ...options, delimiter: v }, ...elements))
+			);
+	}
+	throw new Error(`bare_tuple_pattern has no $with.${setter}`);
+}
+export function objectBareTuplePattern$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_elements');
+}
+export function objectBareTuplePattern$with$elements(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'elements', args);
+}
+export function objectBareTuplePattern$with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'delimiter', args);
+}
+
+export function buildRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
+	value: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.RestPattern;
+		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
+	},
+	T.BoundByKindId
+>;
+export function buildRestPattern(
+	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
+): T.RestPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.RestPattern['_pattern']>>(value),
+		'RestPattern.pattern',
+		TSKindId.Identifier,
+		['_']
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'rest_pattern', { pattern: _pattern });
+	const node = {
+		$type: TSKindId.RestPattern as const,
+		_pattern,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		pattern: objectRestPattern$pattern,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildRestPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { pattern: objectRestPattern$with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RestPattern.Bound;
+}
+
+function buildRestPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'pattern':
+			return applySetter(
+				args,
+				(value: Admit<NonNullable<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>) =>
+					rebuilt(node, handle, () => buildRestPattern(value))
+			);
+	}
+	throw new Error(`rest_pattern has no $with.${setter}`);
+}
+export function objectRestPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_pattern');
+}
+export function objectRestPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'pattern', args);
+}
+
+export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
+	value: V & RefuseUndeclared<V>
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.MapRestPattern;
+		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
+	},
+	T.BoundByKindId
+>;
+export function buildMapRestPattern(
+	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
+): T.MapRestPattern.Bound {
+	const _pattern = rejectKeywordText(
+		kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value),
+		'MapRestPattern.pattern',
+		TSKindId.Identifier,
+		['_']
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
+	const node = {
+		$type: TSKindId.MapRestPattern as const,
+		_pattern,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		pattern: objectMapRestPattern$pattern,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildMapRestPattern$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { pattern: objectMapRestPattern$with$pattern, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.MapRestPattern.Bound;
+}
+
+function buildMapRestPattern$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'pattern':
+			return applySetter(
+				args,
+				(value: Admit<NonNullable<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>) =>
+					rebuilt(node, handle, () => buildMapRestPattern(value))
+			);
+	}
+	throw new Error(`map_rest_pattern has no $with.${setter}`);
+}
+export function objectMapRestPattern$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_pattern');
+}
+export function objectMapRestPattern$with$pattern(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'pattern', args);
+}
+
 export function buildAsPatternTarget<V extends Admit<T.Expression>>(
 	value: V & RefuseUndeclared<V>
 ): T.AsPatternTarget.Bound;
@@ -16870,6 +16446,120 @@ export function objectAsPatternTarget$content(this: Held & Readonly<Record<strin
 }
 export function objectAsPatternTarget$with$content(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'content', args);
+}
+
+export function buildLambdaExpression<
+	ParametersSlot extends T.LambdaExpression.Config['parameters'] = undefined,
+	BodySlot extends T.LambdaExpression.Config['body'] = T.LambdaExpression.Config['body']
+>(
+	config: RefusingConfig<T.LambdaExpression.Config, { parameters: ParametersSlot; body: BodySlot }>
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.LambdaExpression;
+		readonly parameters: () => FoldRead<ParametersSlot, {}, never>;
+		readonly body: () => FoldRead<BodySlot, {}, never>;
+	},
+	T.BoundByKindId
+>;
+export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
+	currentHandle()?.admit?.(TSKindId.LambdaExpression, [config]);
+	const _parameters = wrapHoisted(
+		config.parameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildLambdaParameters(
+						(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.LambdaParameters
+	);
+	const _body = kindIdStorage<NonNullable<T.LambdaExpression['_body']>>(config.body);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'lambda_expression', { parameters: _parameters, body: _body });
+	const node = {
+		$type: TSKindId.LambdaExpression as const,
+		_parameters,
+		_body,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		parameters: objectLambdaExpression$parameters,
+		body: objectLambdaExpression$body,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildLambdaExpression$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		parameters: objectLambdaExpression$with$parameters,
+		body: objectLambdaExpression$with$body,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.LambdaExpression.Bound;
+}
+
+function buildLambdaExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.LambdaExpression.Config;
+	switch (setter) {
+		case 'parameters':
+			return hoistedWith(
+				node,
+				'parameters',
+				'_parameters',
+				'parametersElements',
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.LambdaParameters as const, optional: true, make: buildLambdaParameters },
+								(value?: Admit<NonNullable<T.LambdaExpression.Config>['parameters']>) =>
+									buildLambdaExpression({ ...config, parameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: buildLambdaParameters(
+									(buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+								))(args)
+				],
+				TSKindId.LambdaParameters
+			);
+		case 'body':
+			return applySetter(args, (value: Admit<NonNullable<T.LambdaExpression.Config>['body']>) =>
+				rebuilt(node, handle, () => buildLambdaExpression({ ...config, body: value }))
+			);
+	}
+	throw new Error(`lambda_expression has no $with.${setter}`);
+}
+const objectLambdaExpression$parameters$hops: readonly HoistHop[] = [listElementsHop('parametersElements', 'items')];
+export function objectLambdaExpression$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(objectSlot(this, '_parameters'), objectLambdaExpression$parameters$hops, true);
+}
+export function objectLambdaExpression$body(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_body');
+}
+export function objectLambdaExpression$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
+}
+export function objectLambdaExpression$with$body(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'body', args);
 }
 
 export function buildFormatExpression<
@@ -17283,18 +16973,13 @@ export type FluentKindMap = {
 	list_pattern: T.ListPattern.Bound;
 	default_parameter: T.DefaultParameter.Bound;
 	typed_default_parameter: T.TypedDefaultParameter.Bound;
-	list_splat_pattern: T.ListSplatPattern.Bound;
-	dictionary_splat_pattern: T.DictionarySplatPattern.Bound;
 	as_pattern: T.AsPattern.Bound;
 	not_operator: T.NotOperator.Bound;
 	boolean_operator: T.BooleanOperator.Bound;
 	binary_operator: T.BinaryOperator.Bound;
 	unary_operator: T.UnaryOperator.Bound;
 	comparison_operator: T.ComparisonOperator.Bound;
-	lambda: T.Lambda.Bound;
-	lambda_within_for_in_clause: T.LambdaWithinForInClause.Bound;
 	augmented_assignment: T.AugmentedAssignment.Bound;
-	pattern_list: T.PatternList.Bound;
 	yield: T.Yield.Bound;
 	attribute: T.Attribute.Bound;
 	subscript: T.Subscript.Bound;
@@ -17352,7 +17037,6 @@ export type FluentKindMap = {
 	type_params: T.TypeParams.Bound;
 	type_params_items: T.TypeParamsItems.Bound;
 	tuple_pattern_elements: T.TuplePatternElements.Bound;
-	case_pattern_list: T.CasePatternList.Bound;
 	tuple_elements: T.TupleElements.Bound;
 	except_clause_exception_as: T.ExceptClauseExceptionAs.Bound;
 	case_tuple_pattern: T.CaseTuplePattern.Bound;
@@ -17389,8 +17073,6 @@ export type FluentKindMap = {
 	except_clause_exception_list: T.ExceptClauseExceptionList.Bound;
 	except_clause_exception: T.ExceptClauseException.Bound;
 	parenthesized_import_list: T.ParenthesizedImportList.Bound;
-	splat_pattern_list: T.SplatPatternList.Bound;
-	splat_pattern_dictionary: T.SplatPatternDictionary.Bound;
 	assignment_eq: T.AssignmentEq.Bound;
 	assignment_type: T.AssignmentType.Bound;
 	assignment_typed: T.AssignmentTyped.Bound;
@@ -17422,7 +17104,11 @@ export type FluentKindMap = {
 	suite_block_class_declaration: T.SuiteBlockClassDeclaration.Bound;
 	decorated_definition_class_declaration: T.DecoratedDefinitionClassDeclaration.Bound;
 	names: T.Names.Bound;
+	bare_tuple_pattern: T.BareTuplePattern.Bound;
+	rest_pattern: T.RestPattern.Bound;
+	map_rest_pattern: T.MapRestPattern.Bound;
 	as_pattern_target: T.AsPatternTarget.Bound;
+	lambda_expression: T.LambdaExpression.Bound;
 	format_expression: T.FormatExpression.Bound;
 	method_declaration: T.MethodDeclaration.Bound;
 };
@@ -17496,18 +17182,13 @@ export const _factoryMap = {
 	list_pattern: buildListPattern,
 	default_parameter: buildDefaultParameter,
 	typed_default_parameter: buildTypedDefaultParameter,
-	list_splat_pattern: buildListSplatPattern,
-	dictionary_splat_pattern: buildDictionarySplatPattern,
 	as_pattern: buildAsPattern,
 	not_operator: buildNotOperator,
 	boolean_operator: buildBooleanOperator,
 	binary_operator: buildBinaryOperator,
 	unary_operator: buildUnaryOperator,
 	comparison_operator: buildComparisonOperator,
-	lambda: buildLambda,
-	lambda_within_for_in_clause: buildLambdaWithinForInClause,
 	augmented_assignment: buildAugmentedAssignment,
-	pattern_list: buildPatternList,
 	yield: buildYield,
 	attribute: buildAttribute,
 	subscript: buildSubscript,
@@ -17565,7 +17246,6 @@ export const _factoryMap = {
 	type_params: buildTypeParams,
 	type_params_items: buildTypeParamsItems,
 	tuple_pattern_elements: buildTuplePatternElements,
-	case_pattern_list: buildCasePatternList,
 	tuple_elements: buildTupleElements,
 	except_clause_exception_as: buildExceptClauseExceptionAs,
 	case_tuple_pattern: buildCaseTuplePattern,
@@ -17602,8 +17282,6 @@ export const _factoryMap = {
 	except_clause_exception_list: buildExceptClauseExceptionList,
 	except_clause_exception: buildExceptClauseException,
 	parenthesized_import_list: buildParenthesizedImportList,
-	splat_pattern_list: buildSplatPatternList,
-	splat_pattern_dictionary: buildSplatPatternDictionary,
 	assignment_eq: buildAssignmentEq,
 	assignment_type: buildAssignmentType,
 	assignment_typed: buildAssignmentTyped,
@@ -17635,7 +17313,11 @@ export const _factoryMap = {
 	suite_block_class_declaration: buildSuiteBlockClassDeclaration,
 	decorated_definition_class_declaration: buildDecoratedDefinitionClassDeclaration,
 	names: buildNames,
+	bare_tuple_pattern: buildBareTuplePattern,
+	rest_pattern: buildRestPattern,
+	map_rest_pattern: buildMapRestPattern,
 	as_pattern_target: buildAsPatternTarget,
+	lambda_expression: buildLambdaExpression,
 	format_expression: buildFormatExpression,
 	method_declaration: buildMethodDeclaration
 } as const;

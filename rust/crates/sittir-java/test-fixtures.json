@@ -38465,12 +38465,9 @@
                                           "_value": {
                                             "$type": 185,
                                             "_expression": {
-                                              "$type": 163,
-                                              "_content": {
-                                                "$type": 122,
-                                                "_content": "2",
-                                                "_content2": "0"
-                                              }
+                                              "$type": 122,
+                                              "_content": "2",
+                                              "_content2": "0"
                                             }
                                           }
                                         }
@@ -38533,7 +38530,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (class_declaration name: (identifier) body: (class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))))))",
+    "expectedReparseTree": "(program toplevel_statements: (class_declaration name: (identifier) body: (class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))))))",
     "expectedSourceOut": "\nclass Test { int i ; static final int ZERO = 0 ; void main ( ) { int a = switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; } ; } }\n",
     "grammar": "java",
     "kind": "roundtrip",
@@ -38655,12 +38652,9 @@
                                       "_value": {
                                         "$type": 185,
                                         "_expression": {
-                                          "$type": 163,
-                                          "_content": {
-                                            "$type": 122,
-                                            "_content": "2",
-                                            "_content2": "0"
-                                          }
+                                          "$type": 122,
+                                          "_content": "2",
+                                          "_content2": "0"
                                         }
                                       }
                                     }
@@ -38721,7 +38715,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))))))",
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))))))",
     "expectedSourceOut": "class Test { int i ; static final int ZERO = 0 ; void main ( ) { int a = switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; } ; } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -38841,12 +38835,9 @@
                                     "_value": {
                                       "$type": 185,
                                       "_expression": {
-                                        "$type": 163,
-                                        "_content": {
-                                          "$type": 122,
-                                          "_content": "2",
-                                          "_content2": "0"
-                                        }
+                                        "$type": 122,
+                                        "_content": "2",
+                                        "_content2": "0"
                                       }
                                     }
                                   }
@@ -38902,7 +38893,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))))",
+    "expectedReparseTree": "(class_body class_body_declarations: (field_declaration type: (integral_type) declarator: (variable_declarator name: (identifier))) class_body_declarations: (field_declaration modifiers: (modifiers) type: (integral_type) declarator: (variable_declarator name: (identifier) value: (decimal_integer_literal_arm1))) class_body_declarations: (method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))))",
     "expectedSourceOut": "{ int i ; static final int ZERO = 0 ; void main ( ) { int a = switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; } ; } }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39100,12 +39091,9 @@
                       "_value": {
                         "$type": 185,
                         "_expression": {
-                          "$type": 163,
-                          "_content": {
-                            "$type": 122,
-                            "_content": "2",
-                            "_content2": "0"
-                          }
+                          "$type": 122,
+                          "_content": "2",
+                          "_content2": "0"
                         }
                       }
                     }
@@ -39144,7 +39132,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))",
+    "expectedReparseTree": "(variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))",
     "expectedSourceOut": "a = switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39249,12 +39237,9 @@
                                 "_value": {
                                   "$type": 185,
                                   "_expression": {
-                                    "$type": 163,
-                                    "_content": {
-                                      "$type": 122,
-                                      "_content": "2",
-                                      "_content2": "0"
-                                    }
+                                    "$type": 122,
+                                    "_content": "2",
+                                    "_content2": "0"
                                   }
                                 }
                               }
@@ -39308,7 +39293,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))))",
+    "expectedReparseTree": "(method_declaration return_type: (void_type) name: (identifier) parameters: (formal_parameters_list) body: (block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))))",
     "expectedSourceOut": "void main ( ) { int a = switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; } ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39407,12 +39392,9 @@
                               "_value": {
                                 "$type": 185,
                                 "_expression": {
-                                  "$type": 163,
-                                  "_content": {
-                                    "$type": 122,
-                                    "_content": "2",
-                                    "_content2": "0"
-                                  }
+                                  "$type": 122,
+                                  "_content": "2",
+                                  "_content2": "0"
                                 }
                               }
                             }
@@ -39456,7 +39438,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))",
+    "expectedReparseTree": "(block statements: (local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))))))",
     "expectedSourceOut": "{ int a = switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; } ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39530,12 +39512,9 @@
                           "_value": {
                             "$type": 185,
                             "_expression": {
-                              "$type": 163,
-                              "_content": {
-                                "$type": 122,
-                                "_content": "2",
-                                "_content2": "0"
-                              }
+                              "$type": 122,
+                              "_content": "2",
+                              "_content2": "0"
                             }
                           }
                         }
@@ -39577,7 +39556,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))",
+    "expectedReparseTree": "(local_variable_declaration type: (integral_type) declarator: (variable_declarator name: (identifier) value: (switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))))",
     "expectedSourceOut": "int a = switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; } ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39642,12 +39621,9 @@
                     "_value": {
                       "$type": 185,
                       "_expression": {
-                        "$type": 163,
-                        "_content": {
-                          "$type": 122,
-                          "_content": "2",
-                          "_content2": "0"
-                        }
+                        "$type": 122,
+                        "_content": "2",
+                        "_content2": "0"
                       }
                     }
                   }
@@ -39685,7 +39661,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))",
+    "expectedReparseTree": "(switch_expression condition: (parenthesized_expression expression: (identifier)) body: (switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2)))))",
     "expectedSourceOut": "switch ( i ) { case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39725,12 +39701,9 @@
     "input": {
       "$type": 185,
       "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "2",
-          "_content2": "0"
-        }
+        "$type": 122,
+        "_content": "2",
+        "_content2": "0"
       }
     },
     "kind": "render",
@@ -39739,7 +39712,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
+    "expectedReparseTree": "(parenthesized_expression expression: (decimal_floating_point_literal_arm1))",
     "expectedSourceOut": "( 2.0 )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39802,12 +39775,9 @@
                   "_value": {
                     "$type": 185,
                     "_expression": {
-                      "$type": 163,
-                      "_content": {
-                        "$type": 122,
-                        "_content": "2",
-                        "_content2": "0"
-                      }
+                      "$type": 122,
+                      "_content": "2",
+                      "_content2": "0"
                     }
                   }
                 }
@@ -39837,7 +39807,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))",
+    "expectedReparseTree": "(switch_block (switch_rule switch_label: (switch_label (switch_label_arm expression: (identifier) expression: (decimal_integer_literal_arm2))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2))) (switch_rule switch_label: (switch_label) (expression_statement expression: (decimal_integer_literal_arm2))))",
     "expectedSourceOut": "{ case ZERO , 1 -> 6 ; case ( int ) ( 2.0 ) -> 7 ; default -> 8 ; }",
     "grammar": "java",
     "kind": "roundtrip",
@@ -39915,12 +39885,9 @@
               "_value": {
                 "$type": 185,
                 "_expression": {
-                  "$type": 163,
-                  "_content": {
-                    "$type": 122,
-                    "_content": "2",
-                    "_content2": "0"
-                  }
+                  "$type": 122,
+                  "_content": "2",
+                  "_content2": "0"
                 }
               }
             }
@@ -39934,7 +39901,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))) (expression_statement expression: (decimal_integer_literal_arm2)))",
+    "expectedReparseTree": "(switch_rule switch_label: (switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))) (expression_statement expression: (decimal_integer_literal_arm2)))",
     "expectedSourceOut": "case ( int ) ( 2.0 ) -> 7 ;",
     "grammar": "java",
     "kind": "roundtrip",
@@ -40025,12 +39992,9 @@
             "_value": {
               "$type": 185,
               "_expression": {
-                "$type": 163,
-                "_content": {
-                  "$type": 122,
-                  "_content": "2",
-                  "_content2": "0"
-                }
+                "$type": 122,
+                "_content": "2",
+                "_content2": "0"
               }
             }
           }
@@ -40043,7 +40007,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1))))))",
+    "expectedReparseTree": "(switch_label (switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1)))))",
     "expectedSourceOut": "case ( int ) ( 2.0 )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -40119,12 +40083,9 @@
           "_value": {
             "$type": 185,
             "_expression": {
-              "$type": 163,
-              "_content": {
-                "$type": 122,
-                "_content": "2",
-                "_content2": "0"
-              }
+              "$type": 122,
+              "_content": "2",
+              "_content2": "0"
             }
           }
         }
@@ -40136,7 +40097,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1)))))",
+    "expectedReparseTree": "(switch_label_arm expression: (cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1))))",
     "expectedSourceOut": "case ( int ) ( 2.0 )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -40231,12 +40192,9 @@
       "_value": {
         "$type": 185,
         "_expression": {
-          "$type": 163,
-          "_content": {
-            "$type": 122,
-            "_content": "2",
-            "_content2": "0"
-          }
+          "$type": 122,
+          "_content": "2",
+          "_content2": "0"
         }
       }
     },
@@ -40246,7 +40204,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(cast_expression type: (integral_type) value: (parenthesized_expression expression: (float_number_literal (decimal_floating_point_literal_arm1))))",
+    "expectedReparseTree": "(cast_expression type: (integral_type) value: (parenthesized_expression expression: (decimal_floating_point_literal_arm1)))",
     "expectedSourceOut": "( int ) ( 2.0 )",
     "grammar": "java",
     "kind": "roundtrip",
@@ -40254,32 +40212,6 @@
     "sourceIn": "(int)(2.0)",
     "wrappedOffset": 23,
     "wrappedText": "class _H { Object _r = ( int ) ( 2.0 ); }"
-  },
-  {
-    "expectedOutput": "2.0",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "2",
-        "_content2": "0"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int)(2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "2.0",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "2.0",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (2.0); }"
   },
   {
     "expectedOutput": "2.0",
@@ -66259,1276 +66191,6 @@
     "wrappedText": "class _H { Object _r = 0B1000; }"
   },
   {
-    "expectedOutput": "\n4.23e9 ; 4.23e-9 ; 4.23e+9 ; 40.3e6 ; 40.3e-6 ; 1.234 ; 0.123456 ; .12345 ; 1e4 ; 0.2e-2 ; 0.0e-4 ; .2e-2 ; 0x5.4 ; 0x5.4p-10 ;\n",
-    "grammar": "java",
-    "input": {
-      "$errors": [],
-      "$type": 159,
-      "_toplevel_statements": [
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "4",
-              "_content2": "23e9"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "4",
-              "_content2": "23e-9"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "4",
-              "_content2": "23e+9"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "40",
-              "_content2": "3e6"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "40",
-              "_content2": "3e-6"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "1",
-              "_content2": "234"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "0",
-              "_content2": "123456"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 123,
-              "_content": "12345"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 125,
-              "_content": "1e",
-              "_content2": "4"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "0",
-              "_content2": "2e-2"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 122,
-              "_content": "0",
-              "_content2": "0e-4"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 163,
-            "_content": {
-              "$type": 123,
-              "_content": "2e-2"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 164,
-            "_content": {
-              "$type": 129,
-              "_content": "5",
-              "_content3": "4",
-              "_prefix": "0x"
-            }
-          }
-        },
-        {
-          "$type": 212,
-          "_expression": {
-            "$type": 164,
-            "_content": {
-              "$type": 129,
-              "_content": "5",
-              "_content3": "4p-10",
-              "_prefix": "0x"
-            }
-          }
-        }
-      ]
-    },
-    "kind": "render",
-    "pattern": "program",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm2))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm3_arm2))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1))) toplevel_statements: (expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm2))) toplevel_statements: (expression_statement expression: (float_number_literal (hex_floating_point_literal_arm2))) toplevel_statements: (expression_statement expression: (float_number_literal (hex_floating_point_literal_arm2))))",
-    "expectedSourceOut": "\n4.23e9 ; 4.23e-9 ; 4.23e+9 ; 40.3e6 ; 40.3e-6 ; 1.234 ; 0.123456 ; .12345 ; 1e4 ; 0.2e-2 ; 0.0e-4 ; .2e-2 ; 0x5.4 ; 0x5.4p-10 ;\n",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "program",
-    "sourceIn": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n",
-    "wrappedOffset": 0,
-    "wrappedText": "\n4.23e9 ; 4.23e-9 ; 4.23e+9 ; 40.3e6 ; 40.3e-6 ; 1.234 ; 0.123456 ; .12345 ; 1e4 ; 0.2e-2 ; 0.0e-4 ; .2e-2 ; 0x5.4 ; 0x5.4p-10 ;\n"
-  },
-  {
-    "expectedOutput": "4.23e9 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "4",
-          "_content2": "23e9"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "4.23e9 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "4.23e9;",
-    "wrappedOffset": 0,
-    "wrappedText": "4.23e9 ;\n"
-  },
-  {
-    "expectedOutput": "4.23e-9 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "4",
-          "_content2": "23e-9"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "4.23e-9 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "4.23e-9;",
-    "wrappedOffset": 0,
-    "wrappedText": "4.23e-9 ;\n"
-  },
-  {
-    "expectedOutput": "4.23e+9 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "4",
-          "_content2": "23e+9"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "4.23e+9 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "4.23e+9;",
-    "wrappedOffset": 0,
-    "wrappedText": "4.23e+9 ;\n"
-  },
-  {
-    "expectedOutput": "40.3e6 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "40",
-          "_content2": "3e6"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "40.3e6 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "40.3e6;",
-    "wrappedOffset": 0,
-    "wrappedText": "40.3e6 ;\n"
-  },
-  {
-    "expectedOutput": "40.3e-6 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "40",
-          "_content2": "3e-6"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "40.3e-6 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "40.3e-6;",
-    "wrappedOffset": 0,
-    "wrappedText": "40.3e-6 ;\n"
-  },
-  {
-    "expectedOutput": "1.234 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "1",
-          "_content2": "234"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "1.234 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "1.234;",
-    "wrappedOffset": 0,
-    "wrappedText": "1.234 ;\n"
-  },
-  {
-    "expectedOutput": "0.123456 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "0",
-          "_content2": "123456"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "0.123456 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "0.123456;",
-    "wrappedOffset": 0,
-    "wrappedText": "0.123456 ;\n"
-  },
-  {
-    "expectedOutput": ".12345 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 123,
-          "_content": "12345"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm2)))",
-    "expectedSourceOut": ".12345 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": ".12345;",
-    "wrappedOffset": 0,
-    "wrappedText": ".12345 ;\n"
-  },
-  {
-    "expectedOutput": "1e4 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 125,
-          "_content": "1e",
-          "_content2": "4"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm3_arm2)))",
-    "expectedSourceOut": "1e4 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "1e4;",
-    "wrappedOffset": 0,
-    "wrappedText": "1e4 ;\n"
-  },
-  {
-    "expectedOutput": "0.2e-2 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "0",
-          "_content2": "2e-2"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "0.2e-2 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "0.2e-2;",
-    "wrappedOffset": 0,
-    "wrappedText": "0.2e-2 ;\n"
-  },
-  {
-    "expectedOutput": "0.0e-4 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 122,
-          "_content": "0",
-          "_content2": "0e-4"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm1)))",
-    "expectedSourceOut": "0.0e-4 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "0.0e-4;",
-    "wrappedOffset": 0,
-    "wrappedText": "0.0e-4 ;\n"
-  },
-  {
-    "expectedOutput": ".2e-2 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 163,
-        "_content": {
-          "$type": 123,
-          "_content": "2e-2"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (decimal_floating_point_literal_arm2)))",
-    "expectedSourceOut": ".2e-2 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": ".2e-2;",
-    "wrappedOffset": 0,
-    "wrappedText": ".2e-2 ;\n"
-  },
-  {
-    "expectedOutput": "0x5.4 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 164,
-        "_content": {
-          "$type": 129,
-          "_content": "5",
-          "_content3": "4",
-          "_prefix": "0x"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (hex_floating_point_literal_arm2)))",
-    "expectedSourceOut": "0x5.4 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "0x5.4;",
-    "wrappedOffset": 0,
-    "wrappedText": "0x5.4 ;\n"
-  },
-  {
-    "expectedOutput": "0x5.4p-10 ;",
-    "grammar": "java",
-    "input": {
-      "$type": 212,
-      "_expression": {
-        "$type": 164,
-        "_content": {
-          "$type": 129,
-          "_content": "5",
-          "_content3": "4p-10",
-          "_prefix": "0x"
-        }
-      }
-    },
-    "kind": "render",
-    "pattern": "expression_statement",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (float_number_literal (hex_floating_point_literal_arm2)))",
-    "expectedSourceOut": "0x5.4p-10 ;",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "expression_statement",
-    "sourceIn": "0x5.4p-10;",
-    "wrappedOffset": 0,
-    "wrappedText": "0x5.4p-10 ;\n"
-  },
-  {
-    "expectedOutput": "4.23e9",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "4",
-        "_content2": "23e9"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "4.23e9",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "4.23e9",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (4.23e9); }"
-  },
-  {
-    "expectedOutput": "4.23e-9",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "4",
-        "_content2": "23e-9"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "4.23e-9",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "4.23e-9",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (4.23e-9); }"
-  },
-  {
-    "expectedOutput": "4.23e+9",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "4",
-        "_content2": "23e+9"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "4.23e+9",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "4.23e+9",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (4.23e+9); }"
-  },
-  {
-    "expectedOutput": "40.3e6",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "40",
-        "_content2": "3e6"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "40.3e6",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "40.3e6",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (40.3e6); }"
-  },
-  {
-    "expectedOutput": "40.3e-6",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "40",
-        "_content2": "3e-6"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "40.3e-6",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "40.3e-6",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (40.3e-6); }"
-  },
-  {
-    "expectedOutput": "1.234",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "1",
-        "_content2": "234"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "1.234",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "1.234",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (1.234); }"
-  },
-  {
-    "expectedOutput": "0.123456",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "0",
-        "_content2": "123456"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "0.123456",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "0.123456",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (0.123456); }"
-  },
-  {
-    "expectedOutput": ".12345",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 123,
-        "_content": "12345"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm2))",
-    "expectedSourceOut": ".12345",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": ".12345",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (.12345); }"
-  },
-  {
-    "expectedOutput": "1e4",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 125,
-        "_content": "1e",
-        "_content2": "4"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm3_arm2))",
-    "expectedSourceOut": "1e4",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "1e4",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (1e4); }"
-  },
-  {
-    "expectedOutput": "0.2e-2",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "0",
-        "_content2": "2e-2"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "0.2e-2",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "0.2e-2",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (0.2e-2); }"
-  },
-  {
-    "expectedOutput": "0.0e-4",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 122,
-        "_content": "0",
-        "_content2": "0e-4"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm1))",
-    "expectedSourceOut": "0.0e-4",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": "0.0e-4",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (0.0e-4); }"
-  },
-  {
-    "expectedOutput": ".2e-2",
-    "grammar": "java",
-    "input": {
-      "$type": 163,
-      "_content": {
-        "$type": 123,
-        "_content": "2e-2"
-      }
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (decimal_floating_point_literal_arm2))",
-    "expectedSourceOut": ".2e-2",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal",
-    "sourceIn": ".2e-2",
-    "wrappedOffset": 24,
-    "wrappedText": "class _H { Object _r = (.2e-2); }"
-  },
-  {
-    "expectedOutput": "4.23e9",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "4",
-      "_content2": "23e9"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "4.23e9",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "4.23e9",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 4.23e9; }"
-  },
-  {
-    "expectedOutput": "4.23e-9",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "4",
-      "_content2": "23e-9"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "4.23e-9",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "4.23e-9",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 4.23e-9; }"
-  },
-  {
-    "expectedOutput": "4.23e+9",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "4",
-      "_content2": "23e+9"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "4.23e+9",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "4.23e+9",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 4.23e+9; }"
-  },
-  {
-    "expectedOutput": "40.3e6",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "40",
-      "_content2": "3e6"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "40.3e6",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "40.3e6",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 40.3e6; }"
-  },
-  {
-    "expectedOutput": "40.3e-6",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "40",
-      "_content2": "3e-6"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "40.3e-6",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "40.3e-6",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 40.3e-6; }"
-  },
-  {
-    "expectedOutput": "1.234",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "1",
-      "_content2": "234"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "1.234",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "1.234",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 1.234; }"
-  },
-  {
-    "expectedOutput": "0.123456",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "0",
-      "_content2": "123456"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "0.123456",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "0.123456",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 0.123456; }"
-  },
-  {
-    "expectedOutput": "0.2e-2",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "0",
-      "_content2": "2e-2"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "0.2e-2",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "0.2e-2",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 0.2e-2; }"
-  },
-  {
-    "expectedOutput": "0.0e-4",
-    "grammar": "java",
-    "input": {
-      "$type": 122,
-      "_content": "0",
-      "_content2": "0e-4"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
-    "expectedSourceOut": "0.0e-4",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm1",
-    "sourceIn": "0.0e-4",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 0.0e-4; }"
-  },
-  {
-    "expectedOutput": ".12345",
-    "grammar": "java",
-    "input": {
-      "$type": 123,
-      "_content": "12345"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm2",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm2)",
-    "expectedSourceOut": ".12345",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm2",
-    "sourceIn": ".12345",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = .12345; }"
-  },
-  {
-    "expectedOutput": ".2e-2",
-    "grammar": "java",
-    "input": {
-      "$type": 123,
-      "_content": "2e-2"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm2",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm2)",
-    "expectedSourceOut": ".2e-2",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm2",
-    "sourceIn": ".2e-2",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = .2e-2; }"
-  },
-  {
-    "expectedOutput": "1e4",
-    "grammar": "java",
-    "input": {
-      "$type": 125,
-      "_content": "1e",
-      "_content2": "4"
-    },
-    "kind": "render",
-    "pattern": "decimal_floating_point_literal_arm3_arm2",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(decimal_floating_point_literal_arm3_arm2)",
-    "expectedSourceOut": "1e4",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "decimal_floating_point_literal_arm3_arm2",
-    "sourceIn": "1e4",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 1e4; }"
-  },
-  {
-    "expectedOutput": "0x5.4",
-    "grammar": "java",
-    "input": {
-      "$type": 164,
-      "_content": {
-        "$type": 129,
-        "_content": "5",
-        "_content3": "4",
-        "_prefix": "0x"
-      }
-    },
-    "kind": "render",
-    "pattern": "hex_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (hex_floating_point_literal_arm2))",
-    "expectedSourceOut": "0x5.4",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "hex_floating_point_literal",
-    "sourceIn": "0x5.4",
-    "wrappedOffset": 0,
-    "wrappedText": "0x5.4;\n"
-  },
-  {
-    "expectedOutput": "0x5.4p-10",
-    "grammar": "java",
-    "input": {
-      "$type": 164,
-      "_content": {
-        "$type": 129,
-        "_content": "5",
-        "_content3": "4p-10",
-        "_prefix": "0x"
-      }
-    },
-    "kind": "render",
-    "pattern": "hex_floating_point_literal",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(float_number_literal (hex_floating_point_literal_arm2))",
-    "expectedSourceOut": "0x5.4p-10",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "hex_floating_point_literal",
-    "sourceIn": "0x5.4p-10",
-    "wrappedOffset": 0,
-    "wrappedText": "0x5.4p-10;\n"
-  },
-  {
-    "expectedOutput": "0x5.4",
-    "grammar": "java",
-    "input": {
-      "$type": 129,
-      "_content": "5",
-      "_content3": "4",
-      "_prefix": "0x"
-    },
-    "kind": "render",
-    "pattern": "hex_floating_point_literal_arm2",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(hex_floating_point_literal_arm2)",
-    "expectedSourceOut": "0x5.4",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "hex_floating_point_literal_arm2",
-    "sourceIn": "0x5.4",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 0x5.4; }"
-  },
-  {
-    "expectedOutput": "0x5.4p-10",
-    "grammar": "java",
-    "input": {
-      "$type": 129,
-      "_content": "5",
-      "_content3": "4p-10",
-      "_prefix": "0x"
-    },
-    "kind": "render",
-    "pattern": "hex_floating_point_literal_arm2",
-    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4;\n0x5.4p-10;\n"
-  },
-  {
-    "edits": [],
-    "expectedReparseTree": "(hex_floating_point_literal_arm2)",
-    "expectedSourceOut": "0x5.4p-10",
-    "grammar": "java",
-    "kind": "roundtrip",
-    "pattern": "hex_floating_point_literal_arm2",
-    "sourceIn": "0x5.4p-10",
-    "wrappedOffset": 23,
-    "wrappedText": "class _H { Object _r = 0x5.4p-10; }"
-  },
-  {
     "expectedOutput": "\ntrue ; false ;\n",
     "grammar": "java",
     "input": {
@@ -75140,5 +73802,827 @@
     "sourceIn": "x",
     "wrappedOffset": 4,
     "wrappedText": "int x;\n"
+  },
+  {
+    "expectedOutput": "\n4.23e9 ; 4.23e-9 ; 4.23e+9 ; 40.3e6 ; 40.3e-6 ; 1.234 ; 0.123456 ; .12345 ; 1e4 ; 0.2e-2 ; 0.0e-4 ; .2e-2 ; 0x5.4p0 ; 0x5.4p-10 ;\n",
+    "grammar": "java",
+    "input": {
+      "$errors": [],
+      "$type": 159,
+      "_toplevel_statements": [
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "4",
+            "_content2": "23e9"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "4",
+            "_content2": "23e-9"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "4",
+            "_content2": "23e+9"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "40",
+            "_content2": "3e6"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "40",
+            "_content2": "3e-6"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "1",
+            "_content2": "234"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "0",
+            "_content2": "123456"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 123,
+            "_content": "12345"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 125,
+            "_content": "1e",
+            "_content2": "4"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "0",
+            "_content2": "2e-2"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 122,
+            "_content": "0",
+            "_content2": "0e-4"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 123,
+            "_content": "2e-2"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 129,
+            "_content": "5",
+            "_content3": "4p0",
+            "_prefix": "0x"
+          }
+        },
+        {
+          "$type": 212,
+          "_expression": {
+            "$type": 129,
+            "_content": "5",
+            "_content3": "4p-10",
+            "_prefix": "0x"
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm2)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm3_arm2)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm1)) toplevel_statements: (expression_statement expression: (decimal_floating_point_literal_arm2)) toplevel_statements: (expression_statement expression: (hex_floating_point_literal_arm2)) toplevel_statements: (expression_statement expression: (hex_floating_point_literal_arm2)))",
+    "expectedSourceOut": "\n4.23e9 ; 4.23e-9 ; 4.23e+9 ; 40.3e6 ; 40.3e-6 ; 1.234 ; 0.123456 ; .12345 ; 1e4 ; 0.2e-2 ; 0.0e-4 ; .2e-2 ; 0x5.4p0 ; 0x5.4p-10 ;\n",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\n4.23e9 ; 4.23e-9 ; 4.23e+9 ; 40.3e6 ; 40.3e-6 ; 1.234 ; 0.123456 ; .12345 ; 1e4 ; 0.2e-2 ; 0.0e-4 ; .2e-2 ; 0x5.4p0 ; 0x5.4p-10 ;\n"
+  },
+  {
+    "expectedOutput": "4.23e9 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "4",
+        "_content2": "23e9"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "4.23e9 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "4.23e9;",
+    "wrappedOffset": 0,
+    "wrappedText": "4.23e9 ;\n"
+  },
+  {
+    "expectedOutput": "4.23e-9 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "4",
+        "_content2": "23e-9"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "4.23e-9 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "4.23e-9;",
+    "wrappedOffset": 0,
+    "wrappedText": "4.23e-9 ;\n"
+  },
+  {
+    "expectedOutput": "4.23e+9 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "4",
+        "_content2": "23e+9"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "4.23e+9 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "4.23e+9;",
+    "wrappedOffset": 0,
+    "wrappedText": "4.23e+9 ;\n"
+  },
+  {
+    "expectedOutput": "40.3e6 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "40",
+        "_content2": "3e6"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "40.3e6 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "40.3e6;",
+    "wrappedOffset": 0,
+    "wrappedText": "40.3e6 ;\n"
+  },
+  {
+    "expectedOutput": "40.3e-6 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "40",
+        "_content2": "3e-6"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "40.3e-6 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "40.3e-6;",
+    "wrappedOffset": 0,
+    "wrappedText": "40.3e-6 ;\n"
+  },
+  {
+    "expectedOutput": "1.234 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "1",
+        "_content2": "234"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "1.234 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "1.234;",
+    "wrappedOffset": 0,
+    "wrappedText": "1.234 ;\n"
+  },
+  {
+    "expectedOutput": "0.123456 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "0",
+        "_content2": "123456"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "0.123456 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "0.123456;",
+    "wrappedOffset": 0,
+    "wrappedText": "0.123456 ;\n"
+  },
+  {
+    "expectedOutput": ".12345 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 123,
+        "_content": "12345"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm2))",
+    "expectedSourceOut": ".12345 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": ".12345;",
+    "wrappedOffset": 0,
+    "wrappedText": ".12345 ;\n"
+  },
+  {
+    "expectedOutput": "1e4 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 125,
+        "_content": "1e",
+        "_content2": "4"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm3_arm2))",
+    "expectedSourceOut": "1e4 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "1e4;",
+    "wrappedOffset": 0,
+    "wrappedText": "1e4 ;\n"
+  },
+  {
+    "expectedOutput": "0.2e-2 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "0",
+        "_content2": "2e-2"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "0.2e-2 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "0.2e-2;",
+    "wrappedOffset": 0,
+    "wrappedText": "0.2e-2 ;\n"
+  },
+  {
+    "expectedOutput": "0.0e-4 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 122,
+        "_content": "0",
+        "_content2": "0e-4"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm1))",
+    "expectedSourceOut": "0.0e-4 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "0.0e-4;",
+    "wrappedOffset": 0,
+    "wrappedText": "0.0e-4 ;\n"
+  },
+  {
+    "expectedOutput": ".2e-2 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 123,
+        "_content": "2e-2"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (decimal_floating_point_literal_arm2))",
+    "expectedSourceOut": ".2e-2 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": ".2e-2;",
+    "wrappedOffset": 0,
+    "wrappedText": ".2e-2 ;\n"
+  },
+  {
+    "expectedOutput": "0x5.4p0 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 129,
+        "_content": "5",
+        "_content3": "4p0",
+        "_prefix": "0x"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (hex_floating_point_literal_arm2))",
+    "expectedSourceOut": "0x5.4p0 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "0x5.4p0;",
+    "wrappedOffset": 0,
+    "wrappedText": "0x5.4p0 ;\n"
+  },
+  {
+    "expectedOutput": "0x5.4p-10 ;",
+    "grammar": "java",
+    "input": {
+      "$type": 212,
+      "_expression": {
+        "$type": 129,
+        "_content": "5",
+        "_content3": "4p-10",
+        "_prefix": "0x"
+      }
+    },
+    "kind": "render",
+    "pattern": "expression_statement",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(expression_statement expression: (hex_floating_point_literal_arm2))",
+    "expectedSourceOut": "0x5.4p-10 ;",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "expression_statement",
+    "sourceIn": "0x5.4p-10;",
+    "wrappedOffset": 0,
+    "wrappedText": "0x5.4p-10 ;\n"
+  },
+  {
+    "expectedOutput": "4.23e9",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "4",
+      "_content2": "23e9"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "4.23e9",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "4.23e9",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 4.23e9; }"
+  },
+  {
+    "expectedOutput": "4.23e-9",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "4",
+      "_content2": "23e-9"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "4.23e-9",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "4.23e-9",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 4.23e-9; }"
+  },
+  {
+    "expectedOutput": "4.23e+9",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "4",
+      "_content2": "23e+9"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "4.23e+9",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "4.23e+9",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 4.23e+9; }"
+  },
+  {
+    "expectedOutput": "40.3e6",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "40",
+      "_content2": "3e6"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "40.3e6",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "40.3e6",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 40.3e6; }"
+  },
+  {
+    "expectedOutput": "40.3e-6",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "40",
+      "_content2": "3e-6"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "40.3e-6",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "40.3e-6",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 40.3e-6; }"
+  },
+  {
+    "expectedOutput": "1.234",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "1",
+      "_content2": "234"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "1.234",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "1.234",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 1.234; }"
+  },
+  {
+    "expectedOutput": "0.123456",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "0",
+      "_content2": "123456"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "0.123456",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "0.123456",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 0.123456; }"
+  },
+  {
+    "expectedOutput": "0.2e-2",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "0",
+      "_content2": "2e-2"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "0.2e-2",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "0.2e-2",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 0.2e-2; }"
+  },
+  {
+    "expectedOutput": "0.0e-4",
+    "grammar": "java",
+    "input": {
+      "$type": 122,
+      "_content": "0",
+      "_content2": "0e-4"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm1)",
+    "expectedSourceOut": "0.0e-4",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm1",
+    "sourceIn": "0.0e-4",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 0.0e-4; }"
+  },
+  {
+    "expectedOutput": ".12345",
+    "grammar": "java",
+    "input": {
+      "$type": 123,
+      "_content": "12345"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm2",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm2)",
+    "expectedSourceOut": ".12345",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm2",
+    "sourceIn": ".12345",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = .12345; }"
+  },
+  {
+    "expectedOutput": ".2e-2",
+    "grammar": "java",
+    "input": {
+      "$type": 123,
+      "_content": "2e-2"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm2",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm2)",
+    "expectedSourceOut": ".2e-2",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm2",
+    "sourceIn": ".2e-2",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = .2e-2; }"
+  },
+  {
+    "expectedOutput": "1e4",
+    "grammar": "java",
+    "input": {
+      "$type": 125,
+      "_content": "1e",
+      "_content2": "4"
+    },
+    "kind": "render",
+    "pattern": "decimal_floating_point_literal_arm3_arm2",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(decimal_floating_point_literal_arm3_arm2)",
+    "expectedSourceOut": "1e4",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "decimal_floating_point_literal_arm3_arm2",
+    "sourceIn": "1e4",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 1e4; }"
+  },
+  {
+    "expectedOutput": "0x5.4p0",
+    "grammar": "java",
+    "input": {
+      "$type": 129,
+      "_content": "5",
+      "_content3": "4p0",
+      "_prefix": "0x"
+    },
+    "kind": "render",
+    "pattern": "hex_floating_point_literal_arm2",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(hex_floating_point_literal_arm2)",
+    "expectedSourceOut": "0x5.4p0",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "hex_floating_point_literal_arm2",
+    "sourceIn": "0x5.4p0",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 0x5.4p0; }"
+  },
+  {
+    "expectedOutput": "0x5.4p-10",
+    "grammar": "java",
+    "input": {
+      "$type": 129,
+      "_content": "5",
+      "_content3": "4p-10",
+      "_prefix": "0x"
+    },
+    "kind": "render",
+    "pattern": "hex_floating_point_literal_arm2",
+    "source": "\n4.23e9;\n4.23e-9;\n4.23e+9;\n40.3e6;\n40.3e-6;\n1.234;\n0.123456;\n.12345;\n1e4;\n0.2e-2;\n0.0e-4;\n.2e-2;\n0x5.4p0;\n0x5.4p-10;\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(hex_floating_point_literal_arm2)",
+    "expectedSourceOut": "0x5.4p-10",
+    "grammar": "java",
+    "kind": "roundtrip",
+    "pattern": "hex_floating_point_literal_arm2",
+    "sourceIn": "0x5.4p-10",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { Object _r = 0x5.4p-10; }"
   }
 ]

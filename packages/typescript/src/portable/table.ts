@@ -144,8 +144,6 @@ export const build: PortableBuildTable = {
 		namedImports: 'forwarded',
 		namespaceExport: 'direct',
 		namespaceImport: 'forwarded',
-		nestedIdentifier: 'config',
-		nestedTypeIdentifier: 'config',
 		newExpression: 'config',
 		nonNullExpression: 'direct',
 		'number.decimal': 'text',
@@ -180,6 +178,7 @@ export const build: PortableBuildTable = {
 		propertySignature: 'config',
 		publicFieldDefinitionAccessor: 'config',
 		publicFieldDefinitionPlain: 'config',
+		qualifiedIdentifier: 'config',
 		readonlyType: 'direct',
 		receiverParameterDeclaration: 'config',
 		regex: 'config',
@@ -35122,7 +35121,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 243,
-					builder: 'nestedIdentifier',
+					builder: 'qualifiedIdentifier',
 					slots: [
 						{
 							name: 'qualifier',
@@ -35184,12 +35183,13 @@ export const build: PortableBuildTable = {
 						[314, 'name'],
 						[315, 'name'],
 						[317, 'value'],
-						[318, 'qualifier']
+						[318, 'qualifier'],
+						[243, 'qualifier']
 					]
 				},
 				{
 					kind: 318,
-					builder: 'nestedTypeIdentifier',
+					builder: 'qualifiedIdentifier',
 					slots: [
 						{
 							name: 'qualifier',
@@ -43181,5 +43181,8 @@ export const build: PortableBuildTable = {
 		'UndefinedValue',
 		'UnionTypes',
 		'Visibility'
-	]
+	],
+	folds: {
+		'243': [318]
+	}
 };

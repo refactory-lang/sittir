@@ -15,6 +15,7 @@ export const build: PortableBuildTable = {
 		attribute: 'config',
 		augmentedAssignment: 'config',
 		await: 'direct',
+		bareTuplePattern: 'elements',
 		binaryOperator: 'config',
 		block: 'spread',
 		blockClassDeclaration: 'spread',
@@ -24,7 +25,6 @@ export const build: PortableBuildTable = {
 		caseClause: 'config',
 		caseListPattern: 'forwarded',
 		casePattern: 'direct',
-		casePatternList: 'elements',
 		caseTuplePattern: 'forwarded',
 		chevron: 'direct',
 		classDefinition: 'config',
@@ -49,7 +49,6 @@ export const build: PortableBuildTable = {
 		dictionaryComprehension: 'config',
 		dictionaryElements: 'elements',
 		dictionarySplat: 'direct',
-		dictionarySplatPattern: 'direct',
 		dottedName: 'config',
 		elifClause: 'config',
 		elseClause: 'direct',
@@ -109,15 +108,14 @@ export const build: PortableBuildTable = {
 		keywordArgument: 'config',
 		keywordPattern: 'config',
 		'keywordPattern.negative': 'config',
-		lambda: 'config',
+		lambdaExpression: 'config',
 		lambdaParameters: 'forwarded',
-		lambdaWithinForInClause: 'config',
 		list: 'forwarded',
 		listComprehension: 'config',
 		listPattern: 'forwarded',
 		listPatternCasePatterns: 'elements',
 		listSplat: 'direct',
-		listSplatPattern: 'direct',
+		mapRestPattern: 'direct',
 		matchBlock: 'spread',
 		matchStatement: 'config',
 		memberType: 'config',
@@ -132,7 +130,6 @@ export const build: PortableBuildTable = {
 		parametersElements: 'elements',
 		parenthesizedExpression: 'direct',
 		parenthesizedListSplat: 'direct',
-		patternList: 'elements',
 		patterns: 'elements',
 		printArguments: 'elements',
 		printChevronArguments: 'elements',
@@ -141,6 +138,7 @@ export const build: PortableBuildTable = {
 		printStatementPlain: 'forwarded',
 		raiseStatement: 'config',
 		relativeImport: 'config',
+		restPattern: 'direct',
 		returnStatement: 'direct',
 		set: 'forwarded',
 		setComprehension: 'config',
@@ -149,8 +147,6 @@ export const build: PortableBuildTable = {
 		simpleStatements: 'forwarded',
 		simpleStatementsElements: 'elements',
 		slice: 'config',
-		splatPatternDictionary: 'direct',
-		splatPatternList: 'direct',
 		splatType: 'direct',
 		string: 'config',
 		stringContent: 'spread',
@@ -392,8 +388,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -821,8 +816,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -1860,8 +1854,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -2020,8 +2013,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -2329,8 +2321,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -2753,8 +2744,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -2913,8 +2903,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -3291,8 +3280,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -3451,8 +3439,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -3784,8 +3771,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -3944,8 +3930,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -4334,8 +4319,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -4494,8 +4478,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -12227,14 +12210,13 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 219,
-					builder: 'lambda',
+					builder: 'lambdaExpression',
 					slots: [
 						{
 							name: 'parameters',
 							steps: [
 								{
 									key: 'parameters',
-									stored: '_parameters',
 									optional: true
 								}
 							],
@@ -12324,14 +12306,13 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 220,
-					builder: 'lambdaWithinForInClause',
+					builder: 'lambdaExpression',
 					slots: [
 						{
 							name: 'parameters',
 							steps: [
 								{
 									key: 'parameters',
-									stored: '_parameters',
 									optional: true
 								}
 							],
@@ -12420,7 +12401,8 @@ export const build: PortableBuildTable = {
 					],
 					holders: [
 						[220, 'body'],
-						[249, 'iterables']
+						[249, 'iterables'],
+						[219, 'body']
 					]
 				}
 			]
@@ -15987,7 +15969,8 @@ export const build: PortableBuildTable = {
 						[280, 'items'],
 						[303, 'name'],
 						[304, 'name'],
-						[305, 'name']
+						[305, 'name'],
+						[223, 'elements']
 					]
 				},
 				{
@@ -16215,7 +16198,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 206,
-					builder: 'listSplatPattern',
+					builder: 'restPattern',
 					slots: [
 						{
 							name: 'pattern',
@@ -16329,13 +16312,15 @@ export const build: PortableBuildTable = {
 						[306, 'elements'],
 						[312, 'primaryExpression'],
 						[313, 'expression'],
+						[223, 'elements'],
 						[357, 'content'],
+						[219, 'body'],
 						[358, 'expression']
 					]
 				},
 				{
 					kind: 301,
-					builder: 'splatPatternList',
+					builder: 'restPattern',
 					slots: [
 						{
 							name: 'pattern',
@@ -16387,7 +16372,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 207,
-					builder: 'dictionarySplatPattern',
+					builder: 'mapRestPattern',
 					slots: [
 						{
 							name: 'pattern',
@@ -16427,7 +16412,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 302,
-					builder: 'splatPatternDictionary',
+					builder: 'mapRestPattern',
 					slots: [
 						{
 							name: 'pattern',
@@ -16607,7 +16592,8 @@ export const build: PortableBuildTable = {
 						[280, 'items'],
 						[303, 'name'],
 						[304, 'name'],
-						[305, 'name']
+						[305, 'name'],
+						[223, 'elements']
 					]
 				},
 				{
@@ -16715,7 +16701,7 @@ export const build: PortableBuildTable = {
 			arms: [
 				{
 					kind: 223,
-					builder: 'patternList',
+					builder: 'bareTuplePattern',
 					slots: [
 						{
 							name: 'elements',
@@ -16775,7 +16761,7 @@ export const build: PortableBuildTable = {
 				},
 				{
 					kind: 281,
-					builder: 'casePatternList',
+					builder: 'bareTuplePattern',
 					slots: [
 						{
 							name: 'elements',
@@ -17734,8 +17720,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -17900,8 +17885,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -18330,8 +18314,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -18496,8 +18479,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -19115,8 +19097,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -19281,8 +19262,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -19686,8 +19666,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -19852,8 +19831,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -20574,8 +20552,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -21010,8 +20987,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -21176,8 +21152,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -21336,8 +21311,7 @@ export const build: PortableBuildTable = {
 								{
 									key: 'block',
 									stored: '_block',
-									builder: 'block',
-									kinds: [185]
+									builder: 'block'
 								},
 								{
 									key: 'statements',
@@ -22451,5 +22425,11 @@ export const build: PortableBuildTable = {
 		'VariadicTypeParameters',
 		'WildcardImports',
 		'WildcardPatterns'
-	]
+	],
+	folds: {
+		'206': [301],
+		'207': [302],
+		'219': [220],
+		'223': [281]
+	}
 };

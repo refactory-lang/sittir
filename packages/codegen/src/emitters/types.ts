@@ -4,7 +4,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { findOwnKindEntry, modelKindOfEntry, treeNameOf } from '../dsl/symbol-table.ts';
 import type { AssembledAlias, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { isWordOrBuilderTextLeaf, isBuilderlessPunctuationLeaf, isSupertypeCopy, isNamelessCopy, isDeclaredSupertype } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, foldedKindOf, isBuilderlessPunctuationLeaf, isDeclaredSupertype, isFoldedCopy, isNamelessCopy, isNodeRef, isSupertypeCopy, isUnresolvedRef, isWordOrBuilderTextLeaf, surfaceNodeOf, type NodeOrTerminal } from '../compiler/model/node-map.ts';
 import { layoutTokenKindsOf } from '../compiler/model/layout-kinds.ts';
 import { AbstractAssembledCompound, isFixedTextLeaf, isKindIdStored, separatorCandidateTexts, storageNodeOf } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -263,8 +263,9 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	const refineInfos = collectRefineKindInfos(nodeMap);
 
 	const internalLines: string[] = [];
-	const emittedSupertypes = emitSupertypeUnionDeclarations(lines, internalLines, supertypes, nodeMap, generatedTypes);
+	const emittedSupertypes = emitSupertypeUnionDeclarations(lines, internalLines, supertypes, nodeMap, generatedTypes, kindEntries);
 	emitSupertypeNamespaces(lines, internalLines, emittedSupertypes);
+	const narrowingNames = emitFoldNarrowings(internalLines, nodeMap, generatedTypes, kindEntries);
 
 	collectAndEmitTokenTypeAliases(lines, nodeMap, generatedTypes, kindEntries);
 
@@ -437,10 +438,10 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		lines.splice(sittirImportIndex + 1, 0, `import type { ERROR_KIND_ID } from '@sittir/common/error-kind';`);
 	}
 	if (/\bT\.[A-Za-z_]/.test(body)) {
-		lines.splice(sittirImportIndex + 1, 0, `import type * as T from './types.js';`);
+		lines.splice(sittirImportIndex + 1, 0, `import type * as T from './types-internal.js';`);
 	}
 	const bodyText = lines.slice(sittirImportIndex + 1).join('\n');
-	const internalNames = [...new Set(emittedSupertypes.filter((st) => st.internal).map((st) => st.typeName))].filter((name) =>
+	const internalNames = [...new Set([...emittedSupertypes.filter((st) => st.internal).map((st) => st.typeName), ...narrowingNames])].filter((name) =>
 		new RegExp(`(?<![.\\w])${name}\\b(?!\\s*=\\s*\\d)`).test(bodyText)
 	);
 	if (internalNames.length > 0) {
@@ -470,9 +471,11 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 function internalModule(internalLines: readonly string[], publicTypeNames: readonly string[]): string {
 	const body = internalLines.join('\n');
 	const used = [...publicTypeNames, 'TSKindId'].filter((name) => new RegExp(`(?<![.\\w])${name}\\b(?!\\s*=)`).test(body));
+	const vocabulary = VOCABULARY_IMPORTS.filter((name) => new RegExp(`(?<![.\\w])${importLocalName(name)}\\b`).test(body));
 	return [
 		GENERATED_HEADER,
 		'',
+		...(vocabulary.length > 0 ? [`import type { ${vocabulary.join(', ')} } from '@sittir/types';`] : []),
 		...(used.length > 0 ? [`import type { ${used.join(', ')} } from './types.js';`] : []),
 		"export type * from './types.js';",
 		'',
@@ -579,6 +582,7 @@ function collectNodesByCategory(nodeMap: NodeMap): NodeCategories {
 	const leafValueMap = new Map<string, string[]>();
 
 	for (const [kind, node] of nodeMap.nodes) {
+		if (node.foldedInto !== undefined) continue;
 		const storage = storageNodeOf(node);
 		switch (storage.modelType) {
 			case 'envelope':
@@ -779,6 +783,7 @@ function emitOptionsHints(
 	const kindRoots = new Map((hints?.roots ?? []).filter((root) => !root.label).map((root) => [root.name, root]));
 	const homes = new Map<string, { kind: string; typeName: string; root: HintRoot; internal: boolean }[]>();
 	for (const { kind, typeName, internal } of kinds) {
+		if (nodeMap.nodes.get(kind)?.foldedInto !== undefined) continue;
 		const root = kindRoots.get(displayNameOf(kind, nodeMap));
 		if (root === undefined || typeName === undefined || !generatedTypes.has(typeName)) continue;
 		const previous = homes.get(root.name) ?? [];
@@ -839,8 +844,10 @@ function emitSupertypeUnionDeclarations(
 	internalLines: string[],
 	supertypes: { kind: string; subtypes: string[] }[],
 	nodeMap: NodeMap,
-	generatedTypes: Set<string>
+	generatedTypes: Set<string>,
+	kindEntries: readonly KindEnumEntry[]
 ): EmittedSupertype[] {
+	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const emitted: EmittedSupertype[] = [];
 	if (supertypes.length === 0) return emitted;
 	lines.push('// Supertype unions');
@@ -867,7 +874,8 @@ function emitSupertypeUnionDeclarations(
 			}
 			return { sub, typeName: n.typeName, token: isBuilderlessPunctuationLeaf(n) };
 		});
-		const members = resolvedSubs.filter((r) => r.token || generatedTypes.has(r.typeName)).map((r) => r.typeName);
+		const narrowed = foldPositionTypes(supertypeRefsOf(nodeMap.nodes.get(st.kind)), narrowing, nodeMap, kindEntries, '');
+		const members = [...new Set(resolvedSubs.filter((r) => r.token || generatedTypes.has(r.typeName)).flatMap((r) => narrowed.get(r.typeName) ?? [r.typeName]))];
 		if (members.length === 0) {
 			throw new Error(
 				`types: supertype '${st.kind}' has no resolvable member types after filtering. ` +
@@ -1067,18 +1075,19 @@ function emitInterface(
 	kindEntries: readonly KindEnumEntry[]
 ): void {
 	const slots = storageNodeOf(node).slots;
+	const narrowing = foldNarrowingsOf(nodeMap, kindEntries);
 	const storageElementOf = (s: AssembledNonterminal): string =>
-		withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion), kindEntries));
+		withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion, narrowing, kindEntries), kindEntries, narrowing));
 	lines.push(`export interface ${node.typeName} {`);
 	lines.push(`  readonly $type: ${kindDiscriminant};`);
 
 	if (slots.length > 0) {
 		for (const f of slots) {
-			const typeExpr = fieldTypeExpr(f, nodeMap, lookupUnion);
+			const typeExpr = fieldTypeExpr(f, nodeMap, lookupUnion, narrowing, kindEntries);
 			const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 			const opt =
 				isRequired(f) || storageInfo.kind === 'boolean' || isListStorage(f, nodeMap) ? '' : '?';
-			const storageType = storageFieldTypeExpr(f, nodeMap, typeExpr, kindEntries);
+			const storageType = storageFieldTypeExpr(f, nodeMap, typeExpr, kindEntries, narrowing);
 			if (isListStorage(f, nodeMap)) {
 				lines.push(`  readonly ${f.storageKey}${opt}: ${slotListTypeOf(f, storageElementOf, 'readonly')};`);
 			} else {
@@ -1094,27 +1103,111 @@ function emitInterface(
 		if (aliasContentTypeExpr(node, nodeMap, kindEntries) !== undefined) {
 			lines.push(`  readonly __aliasContent__?: ${node.typeName}.Types;`);
 		}
-		for (const f of slots) {
-			const typeExpr = fieldTypeExpr(f, nodeMap, lookupUnion);
-			const storageInfo = resolveFieldStorageInfo(f, nodeMap);
-			const propName = f.propertyName;
-			const storageType = storageFieldTypeExpr(f, nodeMap, typeExpr, kindEntries);
-			const opt = isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? '' : '?';
-			const chain = wrapperChainFor(nodeMap, node.kind, f.name);
-			if (chain !== undefined) {
-				lines.push(`  readonly ${propName}: () => ${hoistedReadItemsType(chain, f, nodeMap, lookupUnion) ?? hoistedReadType(chain, f, nodeMap, storageElementOf)};`);
-			} else if (isListStorage(f, nodeMap)) {
-				lines.push(`  readonly ${propName}: () => ${slotListTypeOf(f, storageElementOf, 'readonly')};`);
-			} else if (hasBlankArm(f)) {
-				lines.push(`  readonly ${propName}: () => ${slotSetter(f, `T.${node.typeName}.Options`, nodeMap, kindEntries).input} | undefined;`);
-			} else {
-				lines.push(`  readonly ${propName}: () => ${spelledReadType(f) ?? storageType}${opt ? ' | undefined' : ''};`);
-			}
-		}
+		for (const f of slots) lines.push(`  readonly ${f.propertyName}: () => ${readTypeOf(node, f, nodeMap, lookupUnion, kindEntries, narrowing)};`);
 	}
 
 	lines.push('}');
 	lines.push('');
+}
+
+function readTypeOf(
+	node: StructuralNode,
+	f: AssembledNonterminal,
+	nodeMap: NodeMap,
+	lookupUnion: LookupUnion | undefined,
+	kindEntries: readonly KindEnumEntry[],
+	narrowing: Pick<ReadonlySet<AssembledNode>, 'has'> | undefined,
+	prefix = ''
+): string {
+	const storageElementOf = (s: AssembledNonterminal): string => withHoles(s, storageFieldTypeExpr(s, nodeMap, fieldTypeExpr(s, nodeMap, lookupUnion, narrowing, kindEntries, prefix), kindEntries, narrowing, prefix));
+	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
+	const chain = wrapperChainFor(nodeMap, node.kind, f.name);
+	if (chain !== undefined) return hoistedReadItemsType(chain, f, nodeMap, lookupUnion, prefix) ?? hoistedReadType(chain, f, nodeMap, storageElementOf);
+	if (isListStorage(f, nodeMap)) return slotListTypeOf(f, storageElementOf, 'readonly');
+	if (hasBlankArm(f)) return `${slotSetter(f, `T.${surfaceNodeOf(node).typeName}.Options`, nodeMap, kindEntries, undefined, narrowing).input} | undefined`;
+	const opt = isRequired(f) || storageInfo.kind === 'boolean' || storageInfo.kind === 'count' ? '' : ' | undefined';
+	return `${spelledReadType(f) ?? storageFieldTypeExpr(f, nodeMap, fieldTypeExpr(f, nodeMap, lookupUnion, narrowing, kindEntries, prefix), kindEntries, narrowing, prefix)}${opt}`;
+}
+
+export type FoldNarrowing = Pick<ReadonlySet<AssembledNode>, 'has'>;
+
+const foldNarrowings = new WeakMap<NodeMap, ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: string])[]>>();
+const settlingFoldNarrowings = new WeakSet<NodeMap>();
+
+export function foldNarrowingsOf(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<AssembledNode, readonly (readonly [accessor: string, read: string])[]> {
+	const cached = foldNarrowings.get(nodeMap);
+	if (cached !== undefined) return cached;
+	if (settlingFoldNarrowings.has(nodeMap)) throw new Error('types: a slot type asked for the fold narrowings while they were being settled; pass the narrowing being settled through.');
+	settlingFoldNarrowings.add(nodeMap);
+	try {
+		let narrowing: ReadonlySet<AssembledNode> = new Set([...nodeMap.nodes.values()].filter((node) => node.foldedInto !== undefined && isSlotBearingCompound(node) && isSlotBearingCompound(node.foldedInto)));
+		for (;;) {
+			const slots = new Map([...narrowing].map((member) => [member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing)] as const));
+			const kept = new Set([...narrowing].filter((member) => slots.get(member)!.length > 0));
+			if (kept.size === narrowing.size) {
+				foldNarrowings.set(nodeMap, slots);
+				return slots;
+			}
+			narrowing = kept;
+		}
+	} finally {
+		settlingFoldNarrowings.delete(nodeMap);
+	}
+}
+
+function narrowedSlotsOf(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix = ''): (readonly [accessor: string, read: string])[] {
+	const fold = member.foldedInto;
+	if (fold === undefined) return [];
+	const foldStorage = storageNodeOf(fold);
+	const memberStorage = storageNodeOf(member);
+	if (!isSlotBearingCompound(foldStorage) || !isSlotBearingCompound(memberStorage)) return [];
+	return foldStorage.slots.flatMap((slot) => {
+		const own = memberStorage.slots.find((held) => held.name === slot.name);
+		const read = own === undefined ? 'undefined' : readTypeOf(foldStorage, own, nodeMap, undefined, kindEntries, narrowing);
+		if (read === readTypeOf(foldStorage, slot, nodeMap, undefined, kindEntries, narrowing)) return [];
+		return [[slot.propertyName, own === undefined || prefix === '' ? read : readTypeOf(foldStorage, own, nodeMap, undefined, kindEntries, narrowing, prefix)] as const];
+	});
+}
+
+function emitFoldNarrowings(internalLines: string[], nodeMap: NodeMap, generatedTypes: ReadonlySet<string>, kindEntries: readonly KindEnumEntry[]): string[] {
+	const names: string[] = [];
+	for (const [member, slots] of foldNarrowingsOf(nodeMap, kindEntries)) {
+		if (isFoldedCopy(member)) continue;
+		if (generatedTypes.has(member.typeName)) throw new Error(`types: the narrowing of '${member.kind}' under its fold collides with the type '${member.typeName}'.`);
+		internalLines.push(`export type ${member.typeName} = ${narrowingTypeText(member, slots, nodeMap, kindEntries)};`, '');
+		names.push(member.typeName);
+	}
+	return names;
+}
+
+export function foldPositionsOf(values: readonly NodeOrTerminal[], narrowing: FoldNarrowing): ReadonlyMap<AssembledNode, readonly AssembledNode[]> {
+	const byFold = new Map<AssembledNode, AssembledNode[] | null>();
+	for (const value of values) {
+		if (!isNodeRef(value) || isUnresolvedRef(value.node) || value.node.foldedKinds === undefined) continue;
+		const fold = value.node;
+		const member = foldedKindOf(value);
+		const held = byFold.get(fold);
+		byFold.set(fold, member === undefined || !narrowing.has(member) || held === null ? null : [...(held ?? []), member]);
+	}
+	return new Map([...byFold].flatMap(([fold, members]) => (members === null ? [] : [[fold, members] as const])));
+}
+
+export function foldPositionTypes(
+	values: readonly NodeOrTerminal[],
+	narrowing: FoldNarrowing,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[],
+	prefix: string
+): ReadonlyMap<string, readonly string[]> {
+	return new Map([...foldPositionsOf(values, narrowing)].map(([fold, members]) => [`${prefix}${fold.typeName}`, members.map((member) => foldMemberTypeText(member, nodeMap, kindEntries, narrowing, prefix))] as const));
+}
+
+function foldMemberTypeText(member: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], narrowing: FoldNarrowing, prefix: string): string {
+	return isFoldedCopy(member) ? narrowingTypeText(member, narrowedSlotsOf(member, nodeMap, kindEntries, narrowing, prefix), nodeMap, kindEntries) : `${prefix}${member.typeName}`;
+}
+
+function narrowingTypeText(member: AssembledNode, slots: readonly (readonly [accessor: string, read: string])[], nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
+	return `{ readonly $type: ${kindDiscriminantExpr(member.foldedInto!.kind, nodeMap, kindEntries)}; ${slots.map(([accessor, read]) => `readonly ${accessor}: () => ${read}`).join('; ')} }`;
 }
 
 function emitSlotHints(
@@ -1182,7 +1275,14 @@ function _fieldTypeParts(field: AssembledNonterminal, nodeMap?: NodeMap): string
 	});
 }
 
-function fieldTypeExpr(field: AssembledNonterminal, nodeMap?: NodeMap, lookupUnion?: LookupUnion): string {
+function fieldTypeExpr(
+	field: AssembledNonterminal,
+	nodeMap?: NodeMap,
+	lookupUnion?: LookupUnion,
+	narrowing?: Pick<ReadonlySet<AssembledNode>, 'has'>,
+	kindEntries?: readonly KindEnumEntry[],
+	prefix = ''
+): string {
 	const litVals = slotLiteralValues(field);
 	const kinds = slotKindNames(field);
 
@@ -1198,17 +1298,37 @@ function fieldTypeExpr(field: AssembledNonterminal, nodeMap?: NodeMap, lookupUni
 		if (comp.kind === 'literal') {
 			parts.push(asciiJson(comp.value));
 		} else if (comp.kind === 'nodeKind') {
-			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, ''));
+			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix));
 		} else {
 			missingKindTypes.set(comp.rawKind, comp.value);
-			parts.push(comp.value);
+			parts.push(`${prefix}${comp.value}`);
 		}
 	}
-	const deduped = [...new Set(parts)];
-	const alias = lookupUnion?.(deduped);
+	const plain = [...new Set(parts)];
+	const deduped = narrowedParts(plain, field, narrowing, nodeMap, kindEntries, prefix);
+	const alias = deduped.length === plain.length && deduped.every((part, i) => part === plain[i]) ? lookupUnion?.(deduped) : undefined;
 	if (alias) return alias;
 	return deduped.join(' | ');
 }
+
+function narrowedParts(
+	parts: readonly string[],
+	field: AssembledNonterminal,
+	narrowing: Pick<ReadonlySet<AssembledNode>, 'has'> | undefined,
+	nodeMap: NodeMap,
+	kindEntries: readonly KindEnumEntry[] | undefined,
+	prefix: string
+): string[] {
+	if (narrowing !== undefined && kindEntries === undefined) throw new Error('types: a slot type narrowed at its fold positions needs the kind entries to write them.');
+	const narrowed = narrowing === undefined ? undefined : foldPositionTypes(field.values, narrowing, nodeMap, kindEntries!, prefix);
+	return [...new Set(parts.flatMap((part) => narrowed?.get(part) ?? [part]))];
+}
+
+function supertypeRefsOf(node: AssembledNode | undefined): readonly NodeOrTerminal[] {
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AssembledSupertype ? nodeStorage.subtypes : [];
+}
+
 
 function stringUnion(values: readonly string[]): string {
 	return values.length === 0 ? 'never' : values.map((value) => asciiJson(value)).join(' | ');
@@ -1244,7 +1364,9 @@ function storageFieldTypeExpr(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
 	typeExpr: string,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	narrowing?: Pick<ReadonlySet<AssembledNode>, 'has'>,
+	prefix = ''
 ): string {
 	const storageInfo = resolveFieldStorageInfo(f, nodeMap);
 	if (storageInfo.kind === 'boolean') {
@@ -1258,7 +1380,7 @@ function storageFieldTypeExpr(
 		return hasBlankArm(f) ? `${ids} | ${BLANK_KIND_ID}` : ids;
 	}
 	if (storageInfo.kind === 'mixedEnum') {
-		return mixedEnumStorageTypeExpr(f, nodeMap, kindEntries) ?? typeExpr;
+		return mixedEnumStorageTypeExpr(f, nodeMap, kindEntries, narrowing, prefix) ?? typeExpr;
 	}
 	return typeExpr;
 }
@@ -1266,7 +1388,9 @@ function storageFieldTypeExpr(
 function mixedEnumStorageTypeExpr(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	narrowing?: Pick<ReadonlySet<AssembledNode>, 'has'>,
+	prefix = ''
 ): string | undefined {
 	const parts: string[] = [];
 	for (const comp of fieldTypeComponents(f, nodeMap)) {
@@ -1276,13 +1400,13 @@ function mixedEnumStorageTypeExpr(
 				findKindEntryForLiteral(kindEntries, comp.value);
 			parts.push(entry ? kindIdRef(entry) : asciiJson(comp.value));
 		} else if (comp.kind === 'nodeKind') {
-			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, ''));
+			parts.push(nodeTypeText(comp.rawKind, comp.value, nodeMap, prefix));
 		} else {
 			missingKindTypes.set(comp.rawKind, comp.value);
-			parts.push(comp.value);
+			parts.push(`${prefix}${comp.value}`);
 		}
 	}
-	return [...new Set(parts)].join(' | ');
+	return narrowedParts([...new Set(parts)], f, narrowing, nodeMap, kindEntries, prefix).join(' | ');
 }
 
 function fieldInputHintTypeExpr(
@@ -1367,9 +1491,10 @@ function hoistedReadItemsType(
 	chain: WrapperChain,
 	field: AssembledNonterminal,
 	nodeMap: NodeMap,
-	lookupUnion?: LookupUnion
+	lookupUnion?: LookupUnion,
+	prefix = ''
 ): string | undefined {
-	const items = hoistedItemsType(chain, field, nodeMap, lookupUnion);
+	const items = hoistedItemsType(chain, field, nodeMap, lookupUnion, undefined, prefix);
 	return items === undefined || isRequired(field) ? items : `${items} | undefined`;
 }
 
@@ -1383,7 +1508,8 @@ function hoistedItemsType(
 	field: AssembledNonterminal,
 	nodeMap: NodeMap,
 	lookupUnion?: LookupUnion,
-	inputKinds?: readonly KindEnumEntry[]
+	inputKinds?: readonly KindEnumEntry[],
+	prefix = ''
 ): string | undefined {
 	const last = chain.slots[chain.slots.length - 1];
 	if (last === undefined || isMultiple(last)) return undefined;
@@ -1393,7 +1519,7 @@ function hoistedItemsType(
 	const itemSlot = listStorage instanceof AssembledList ? listStorage.slots.find((slot) => isMultiple(slot)) : undefined;
 	if (itemSlot === undefined) return undefined;
 	const element = (slot: AssembledNonterminal): string =>
-		(inputKinds === undefined ? undefined : fieldInputHintTypeExpr(slot, list!.kind, nodeMap, inputKinds)) ?? fieldTypeExpr(slot, nodeMap, lookupUnion);
+		(inputKinds === undefined ? undefined : fieldInputHintTypeExpr(slot, list!.kind, nodeMap, inputKinds)) ?? fieldTypeExpr(slot, nodeMap, lookupUnion, undefined, undefined, prefix);
 	return hoistedListType(itemSlot, element, isRequired(field) && chain.slots.every(isRequired));
 }
 

@@ -46,7 +46,7 @@ import type {
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
-import type * as T from './types.js';
+import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { PortableQueryIds } from '@sittir/common/portable';
 
@@ -2371,7 +2371,12 @@ export interface FieldDeclaration {
 	};
 	readonly names: () => readonly Identifier[];
 	readonly type: () => Type | undefined;
-	readonly fieldDeclarationArm: () => PointerType | Identifier | QualifiedType | GenericType | undefined;
+	readonly fieldDeclarationArm: () =>
+		| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+		| Identifier
+		| QualifiedType
+		| GenericType
+		| undefined;
 	readonly tag: () => RawStringLiteral | InterpretedStringLiteral | undefined;
 }
 
@@ -4589,14 +4594,22 @@ export interface FieldDeclarationListGroup {
 
 export interface FieldDeclarationArm {
 	readonly $type: TSKindId.FieldDeclarationArm;
-	readonly _type: PointerType | Identifier | QualifiedType | GenericType;
+	readonly _type:
+		| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+		| Identifier
+		| QualifiedType
+		| GenericType;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>;
 	};
-	readonly type: () => PointerType | Identifier | QualifiedType | GenericType;
+	readonly type: () =>
+		| { readonly $type: TSKindId.PointerType; readonly type: () => Identifier | QualifiedType | GenericType }
+		| Identifier
+		| QualifiedType
+		| GenericType;
 }
 
 export interface InterfaceTypeGroup {

@@ -7,8 +7,8 @@ const rs = await rust.createEngine();
 export function rebuildSpliceLoose() {
 	return rs.build.sourceFile({
 		statements: [rs.build.useDeclaration({
-			argument: rs.build.scopedIdentifier({
-				qualifier: rs.build.scopedIdentifier({
+			argument: rs.build.qualifiedIdentifier({
+				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: rs.kinds.Crate,
 					name: "types",
 				}),
@@ -49,8 +49,8 @@ export function rebuildSpliceLoose() {
 				})),
 			}).$trivia.leading(rs.build.lineComment.docOuter(" `start_pos` or `end_pos` isn't a UTF-8 char boundary.\n"))],
 		}), rs.build.implItemBody.positiveClause({
-			traitClause: rs.build.scopedTypeIdentifier({
-				qualifier: rs.build.scopedIdentifier({
+			traitClause: rs.build.qualifiedIdentifier({
+				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: "std",
 					name: "fmt",
 				}),
@@ -68,8 +68,8 @@ export function rebuildSpliceLoose() {
 						type: rs.build.referenceType({
 							exclusive: true,
 							type: rs.build.genericType({
-								type: rs.build.scopedTypeIdentifier({
-									qualifier: rs.build.scopedIdentifier({
+								type: rs.build.qualifiedIdentifier({
+									qualifier: rs.build.qualifiedIdentifier({
 										qualifier: "std",
 										name: "fmt",
 									}),
@@ -80,8 +80,8 @@ export function rebuildSpliceLoose() {
 						}),
 					}))],
 				}),
-				returnType: rs.build.scopedTypeIdentifier({
-					qualifier: rs.build.scopedIdentifier({
+				returnType: rs.build.qualifiedIdentifier({
+					qualifier: rs.build.qualifiedIdentifier({
 						qualifier: "std",
 						name: "fmt",
 					}),
@@ -92,7 +92,7 @@ export function rebuildSpliceLoose() {
 						subject: rs.kinds.Self,
 						body: [rs.build.matchArmBlockEnding({
 							pattern: rs.build.structPattern({
-								type: rs.build.scopedTypeIdentifier({
+								type: rs.build.qualifiedIdentifier({
 									qualifier: "SpliceError",
 									name: "InvalidRange",
 								}),
@@ -113,7 +113,7 @@ export function rebuildSpliceLoose() {
 							}),
 						}), rs.build.matchArmWithComma({
 							pattern: rs.build.structPattern({
-								type: rs.build.scopedTypeIdentifier({
+								type: rs.build.qualifiedIdentifier({
 									qualifier: "SpliceError",
 									name: "OutOfBounds",
 								}),
@@ -132,7 +132,7 @@ export function rebuildSpliceLoose() {
 							}),
 						}), rs.build.lastMatchArm({
 							pattern: rs.build.structPattern({
-								type: rs.build.scopedTypeIdentifier({
+								type: rs.build.qualifiedIdentifier({
 									qualifier: "SpliceError",
 									name: "NonCharBoundary",
 								}),
@@ -156,8 +156,8 @@ export function rebuildSpliceLoose() {
 				}),
 			}),
 		}), rs.build.implItemBody.positiveClause({
-			traitClause: rs.build.scopedTypeIdentifier({
-				qualifier: rs.build.scopedIdentifier({
+			traitClause: rs.build.qualifiedIdentifier({
+				qualifier: rs.build.qualifiedIdentifier({
 					qualifier: "std",
 					name: "error",
 				}),
@@ -215,7 +215,7 @@ export function rebuildSpliceLoose() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
-										name: rs.build.scopedTypeIdentifierInExpressionPosition({
+										name: rs.build.qualifiedIdentifier({
 											qualifier: "SpliceError",
 											name: "InvalidRange",
 										}),
@@ -251,7 +251,7 @@ export function rebuildSpliceLoose() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
-										name: rs.build.scopedTypeIdentifierInExpressionPosition({
+										name: rs.build.qualifiedIdentifier({
 											qualifier: "SpliceError",
 											name: "OutOfBounds",
 										}),
@@ -307,7 +307,7 @@ export function rebuildSpliceLoose() {
 								statements: [rs.build.expressionStatement.withSemi(rs.build.returnExpression(rs.build.callExpression({
 									function: "Err",
 									arguments: rs.build.structExpression({
-										name: rs.build.scopedTypeIdentifierInExpressionPosition({
+										name: rs.build.qualifiedIdentifier({
 											qualifier: "SpliceError",
 											name: "NonCharBoundary",
 										}),
@@ -377,7 +377,7 @@ export function rebuildSpliceLoose() {
 					mutable: true,
 					name: "buf",
 					value: rs.build.callExpression({
-						function: rs.build.scopedIdentifier({
+						function: rs.build.qualifiedIdentifier({
 							qualifier: "String",
 							name: "from",
 						}),

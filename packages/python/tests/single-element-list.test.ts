@@ -3,7 +3,7 @@ import { createEngine } from '@sittir/common';
 import { Delimiter } from '@sittir/common/utils';
 import { is } from '../src/is.ts';
 import python from '../src/index.ts';
-import type { ExpressionList, PatternList } from '../src/types.ts';
+import type { ExpressionList, BareTuplePattern } from '../src/types.ts';
 
 const engine = await createEngine(python);
 const { build } = engine;
@@ -93,14 +93,14 @@ describe('an expression list', () => {
 
 describe('a pattern list', () => {
 	it('renders the separator that makes one element a list', () => {
-		const list = build.patternList(x());
-		expect(is.patternList(list)).toBe(true);
+		const list = build.bareTuplePattern(x());
+		expect(is.bareTuplePattern(list)).toBe(true);
 		expect(list.$render()).toBe('x,');
 	});
 
 	it('renders no trailing separator after several elements unless asked', () => {
-		expect(build.patternList(x(), y()).$render()).toBe('x, y');
-		expect(build.patternList({ delimiter: Delimiter.Trailing }, x(), y()).$render()).toBe('x, y,');
+		expect(build.bareTuplePattern(x(), y()).$render()).toBe('x, y');
+		expect(build.bareTuplePattern({ delimiter: Delimiter.Trailing }, x(), y()).$render()).toBe('x, y,');
 	});
 
 	it.each([
@@ -108,7 +108,7 @@ describe('a pattern list', () => {
 		['x, y = a\n', ['x', 'y']],
 		['x, y, = a\n', ['x', 'y']]
 	])('reads %j as one flat list and renders it unchanged', (source, elements) => {
-		const list = parsedList<PatternList.Parsed>(source, is.patternList);
+		const list = parsedList<BareTuplePattern.Parsed>(source, is.bareTuplePattern);
 		expect(list.elements().map((element) => String(engine.render(element)))).toEqual(elements);
 		expect(engine.parse(source).$render()).toBe(source);
 	});

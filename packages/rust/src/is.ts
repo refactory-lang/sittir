@@ -54,14 +54,13 @@ export interface KindMembers {
 	[TSKindId.StructItem]: TSKindId.StructItemBrace | TSKindId.StructItemTuple | TSKindId.StructItemUnit;
 	[TSKindId.ImplItem]: TSKindId.ImplItemBody | TSKindId.ImplItemSemi;
 	[TSKindId.Type]:
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.AbstractType
 		| TSKindId.ReferenceType
 		| TSKindId.Metavariable
 		| TSKindId.PointerTypeConst
 		| TSKindId.PointerTypeMut
 		| TSKindId.GenericType
-		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.TupleType
 		| TSKindId.UnitType
 		| TSKindId.ArrayType
@@ -93,7 +92,7 @@ export interface KindMembers {
 	[TSKindId.FunctionType]: TSKindId.FunctionTypeTraitForm | TSKindId.FunctionTypeFnForm;
 	[TSKindId.PointerType]: TSKindId.PointerTypeConst | TSKindId.PointerTypeMut;
 	[TSKindId.Expression]:
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.UnaryExpression
 		| TSKindId.ReferenceExpressionRawConst
 		| TSKindId.ReferenceExpressionRawMut
@@ -173,7 +172,7 @@ export interface KindMembers {
 	[TSKindId.MatchArm]: TSKindId.MatchArmWithComma | TSKindId.MatchArmBlockEnding;
 	[TSKindId.ClosureExpression]: TSKindId.ClosureExpressionBlock | TSKindId.ClosureExpressionExpr;
 	[TSKindId.Pattern]:
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.StringLiteral
 		| TSKindId.RawStringLiteral
 		| TSKindId.CharLiteralEscapedSimple
@@ -266,7 +265,7 @@ export interface KindMembers {
 		| TSKindId.EscapeSequenceUnicodeBraced
 		| TSKindId.EscapeSequenceHex;
 	[TSKindId.PatternNoTopAlt]:
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.StringLiteral
 		| TSKindId.RawStringLiteral
 		| TSKindId.CharLiteralEscapedSimple
@@ -306,7 +305,7 @@ export interface KindMembers {
 		| TSKindId.CharLiteralEscapedUnicodeBraced
 		| TSKindId.CharLiteralEscapedHex;
 	[434]:
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.StringLiteral
 		| TSKindId.RawStringLiteral
 		| TSKindId.CharLiteralEscapedSimple
@@ -686,9 +685,6 @@ export interface IsGuards {
 	macroInvocation<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.MacroInvocation };
-	scopedIdentifier<T extends { readonly $type: number } | number>(
-		v: T
-	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ScopedIdentifier };
 	scopedTypeIdentifierInExpressionPosition<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & {
@@ -1200,6 +1196,9 @@ export interface IsGuards {
 	parametersElementsReceiverGroup<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ParametersElementsReceiverGroup };
+	qualifiedIdentifier<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.QualifiedIdentifier };
 	closureParameter<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ClosureParameter };
@@ -1689,8 +1688,8 @@ const _supertype_foreignModItem_ids = new Set<number>([396, 397]);
 const _supertype_structItem_ids = new Set<number>([423, 424, 425]);
 const _supertype_implItem_ids = new Set<number>([378, 379]);
 const _supertype_type_ids = new Set<number>([
-	263, 255, 252, 131, 389, 390, 246, 265, 243, 244, 240, 383, 384, 1, 259, 254, 256, 248, 218, 59, 60, 61, 62, 63, 64,
-	65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75
+	263, 255, 252, 131, 389, 390, 246, 243, 244, 240, 383, 384, 1, 259, 254, 256, 248, 218, 59, 60, 61, 62, 63, 64, 65,
+	66, 67, 68, 69, 70, 71, 72, 73, 74, 75
 ]);
 const _supertype_functionType_ids = new Set<number>([383, 384]);
 const _supertype_pointerType_ids = new Set<number>([389, 390]);
@@ -1983,7 +1982,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ReferenceType_guard = _g(TSKindId.ReferenceType);
 	const _kind_AbstractType_guard = _g(TSKindId.AbstractType);
 	const _kind_DynamicType_guard = _g(TSKindId.DynamicType);
-	const _kind_ScopedIdentifier_guard = _g(TSKindId.ScopedIdentifier);
 	const _kind_ScopedTypeIdentifierInExpressionPosition_guard = _g(TSKindId.ScopedTypeIdentifierInExpressionPosition);
 	const _kind_ScopedTypeIdentifier_guard = _g(TSKindId.ScopedTypeIdentifier);
 	const _kind_UnaryExpression_guard = _g(TSKindId.UnaryExpression);
@@ -2080,6 +2078,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AttributedParameterReceiver_guard = _g(TSKindId.AttributedParameterReceiver);
 	const _kind_ParametersElementsReceiver_guard = _g(TSKindId.ParametersElementsReceiver);
 	const _kind_ParametersElementsReceiverGroup_guard = _g(TSKindId.ParametersElementsReceiverGroup);
+	const _kind_QualifiedIdentifier_guard = _g(TSKindId.QualifiedIdentifier);
 	const _kind_ClosureParameter_guard = _g(TSKindId.ClosureParameter);
 	const _kind_MethodDeclaration_guard = _g(TSKindId.MethodDeclaration);
 	const _kind_SignatureMethodDeclaration_guard = _g(TSKindId.SignatureMethodDeclaration);
@@ -2352,7 +2351,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		abstractType: _kind_AbstractType_guard,
 		dynamicType: _kind_DynamicType_guard,
 		macroInvocation: _kind_MacroInvocation_guard,
-		scopedIdentifier: _kind_ScopedIdentifier_guard,
 		scopedTypeIdentifierInExpressionPosition: _kind_ScopedTypeIdentifierInExpressionPosition_guard,
 		scopedTypeIdentifier: _kind_ScopedTypeIdentifier_guard,
 		unaryExpression: _kind_UnaryExpression_guard,
@@ -2519,6 +2517,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		attributedParameterReceiver: _kind_AttributedParameterReceiver_guard,
 		parametersElementsReceiver: _kind_ParametersElementsReceiver_guard,
 		parametersElementsReceiverGroup: _kind_ParametersElementsReceiverGroup_guard,
+		qualifiedIdentifier: _kind_QualifiedIdentifier_guard,
 		closureParameter: _kind_ClosureParameter_guard,
 		methodDeclaration: _kind_MethodDeclaration_guard,
 		signatureMethodDeclaration: _kind_SignatureMethodDeclaration_guard,

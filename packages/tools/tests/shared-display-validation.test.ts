@@ -7,24 +7,21 @@ import { disposeNativeEngines } from '../src/validate/common.ts';
 
 afterAll(disposeNativeEngines);
 
-it('keeps both physical Python lambda factories in the from validation universe', async () => {
-	const ordinary = vi.spyOn(_fromMap, 'lambda');
-	const restricted = vi.spyOn(_fromMap, 'lambda_within_for_in_clause');
+it('validates both Python lambda kinds through the one factory of the fold they are merged into', async () => {
+	const fold = vi.spyOn(_fromMap, 'lambda_expression');
 	const result = await validateFrom('python');
-	expect(ordinary).toHaveBeenCalledWith(expect.objectContaining({ $type: TSKindId.Lambda }));
-	expect(restricted).toHaveBeenCalledWith(expect.objectContaining({ $type: TSKindId.LambdaWithinForInClause }));
-	ordinary.mockRestore();
-	restricted.mockRestore();
+	expect(fold).toHaveBeenCalledWith(expect.objectContaining({ $type: TSKindId.LambdaExpression }));
+	fold.mockRestore();
 	expect(result.errors).toEqual([]);
-	expect(result.total).toBe(185);
-	expect(result.pass).toBe(185);
+	expect(result.total).toBe(182);
+	expect(result.pass).toBe(182);
 	expect(result.excluded.filter((entry) => entry.kind === 'lambda_expression')).toEqual([]);
 }, 120000);
 
-it('checks both physical Python lambda templates behind their shared display', () => {
+it('checks the Python lambda fold\'s template', () => {
 	const result = validateTemplateCoverage('python');
 	expect(result.issues).toEqual([]);
-	expect(result.total).toBe(158);
-	expect(result.pass).toBe(158);
+	expect(result.total).toBe(154);
+	expect(result.pass).toBe(154);
 	expect(result.excluded.filter((entry) => entry.entry === 'lambda_expression')).toEqual([]);
 });

@@ -48,7 +48,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly objectAssignmentPattern: Builders['buildObjectAssignmentPattern'];
 	readonly array: Builders['buildArray'];
 	readonly arrayPattern: Builders['buildArrayPattern'];
-	readonly nestedIdentifier: Builders['buildNestedIdentifier'];
 	readonly class: Builders['buildClass'];
 	readonly classDeclaration: Builders['buildClassDeclaration'];
 	readonly classHeritage: Overlay.Routes<Builders>['classHeritage'];
@@ -98,7 +97,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly module: Builders['buildModule'];
 	readonly internalModule: Builders['buildInternalModule'];
 	readonly importAlias: Builders['buildImportAlias'];
-	readonly nestedTypeIdentifier: Builders['buildNestedTypeIdentifier'];
 	readonly interfaceDeclaration: Builders['buildInterfaceDeclaration'];
 	readonly extendsTypeClause: Builders['buildExtendsTypeClause'];
 	readonly enumDeclaration: Builders['buildEnumDeclaration'];
@@ -217,6 +215,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly formalParametersElementsReceiver: Overlay.Routes<Builders>['formalParametersElementsReceiver'];
+	readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 	readonly interfaceBody: Overlay.Routes<Builders>['interfaceBody'];
 	readonly declaration: Overlay.Routes<Builders>['declaration'];
 	readonly importSpecifier: Overlay.Routes<Builders>['importSpecifier'];
@@ -1621,7 +1620,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		objectAssignmentPattern: $at('buildObjectAssignmentPattern'),
 		array: $at('buildArray'),
 		arrayPattern: $at('buildArrayPattern'),
-		nestedIdentifier: $at('buildNestedIdentifier'),
 		class: $at('buildClass'),
 		classDeclaration: $at('buildClassDeclaration'),
 		classHeritage: classHeritage,
@@ -1671,7 +1669,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		module: $at('buildModule'),
 		internalModule: $at('buildInternalModule'),
 		importAlias: $at('buildImportAlias'),
-		nestedTypeIdentifier: $at('buildNestedTypeIdentifier'),
 		interfaceDeclaration: $at('buildInterfaceDeclaration'),
 		extendsTypeClause: $at('buildExtendsTypeClause'),
 		enumDeclaration: $at('buildEnumDeclaration'),
@@ -1790,6 +1787,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		constructorDeclaration: $at('buildConstructorDeclaration'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		formalParametersElementsReceiver: formalParametersElementsReceiver,
+		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 		interfaceBody: interfaceBody,
 		declaration: declaration,
 		importSpecifier: importSpecifier,
@@ -1904,7 +1902,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		primaryType: Object.freeze({
 			parenthesized: $at('buildParenthesizedType'),
 			identifier: F.buildIdentifier,
-			nestedIdentifier: $at('buildNestedTypeIdentifier'),
+			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			generic: $at('buildGenericType'),
 			object: objectType,
 			array: $at('buildArrayType'),

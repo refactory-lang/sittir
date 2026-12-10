@@ -6261,66 +6261,6 @@
 			"field": "namespace_import_after"
 		}
 	],
-	"nested_identifier": [
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_before"
-		},
-		{
-			"kind": "slot",
-			"name": "qualifier"
-		},
-		{
-			"kind": "seam",
-			"field": "dot_before"
-		},
-		{
-			"kind": "text",
-			"text": "."
-		},
-		{
-			"kind": "seam",
-			"field": "dot_after"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_after"
-		}
-	],
-	"nested_type_identifier": [
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_before"
-		},
-		{
-			"kind": "slot",
-			"name": "qualifier"
-		},
-		{
-			"kind": "seam",
-			"field": "dot_before"
-		},
-		{
-			"kind": "text",
-			"text": "."
-		},
-		{
-			"kind": "seam",
-			"field": "dot_after"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_after"
-		}
-	],
 	"new_expression": [
 		{
 			"kind": "seam",
@@ -7860,6 +7800,36 @@
 		{
 			"kind": "seam",
 			"field": "public_field_definition_plain_after"
+		}
+	],
+	"qualified_identifier": [
+		{
+			"kind": "seam",
+			"field": "qualified_identifier_before"
+		},
+		{
+			"kind": "slot",
+			"name": "qualifier"
+		},
+		{
+			"kind": "seam",
+			"field": "dot_before"
+		},
+		{
+			"kind": "text",
+			"text": "."
+		},
+		{
+			"kind": "seam",
+			"field": "dot_after"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "qualified_identifier_after"
 		}
 	],
 	"readonly_type": [

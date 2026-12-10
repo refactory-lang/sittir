@@ -5701,6 +5701,46 @@
 			"field": "pointer_type_mut_after"
 		}
 	],
+	"qualified_identifier": [
+		{
+			"kind": "seam",
+			"field": "qualified_identifier_before"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "qualifier",
+					"body": [
+						{
+							"kind": "slot",
+							"name": "qualifier"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "colon_colon_before"
+		},
+		{
+			"kind": "text",
+			"text": "::"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_colon_after"
+		},
+		{
+			"kind": "slot",
+			"name": "name"
+		},
+		{
+			"kind": "seam",
+			"field": "qualified_identifier_after"
+		}
+	],
 	"qualified_type": [
 		{
 			"kind": "seam",
@@ -6370,126 +6410,6 @@
 		{
 			"kind": "seam",
 			"field": "return_expression_after"
-		}
-	],
-	"scoped_identifier": [
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_before"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "qualifier",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "qualifier"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "colon_colon_before"
-		},
-		{
-			"kind": "text",
-			"text": "::"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_colon_after"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_after"
-		}
-	],
-	"scoped_type_identifier": [
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_before"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "qualifier",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "qualifier"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "colon_colon_before"
-		},
-		{
-			"kind": "text",
-			"text": "::"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_colon_after"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_after"
-		}
-	],
-	"scoped_type_identifier_in_expression_position": [
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_before"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "qualifier",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "qualifier"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "colon_colon_before"
-		},
-		{
-			"kind": "text",
-			"text": "::"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_colon_after"
-		},
-		{
-			"kind": "slot",
-			"name": "name"
-		},
-		{
-			"kind": "seam",
-			"field": "qualified_identifier_after"
 		}
 	],
 	"scoped_use_list": [

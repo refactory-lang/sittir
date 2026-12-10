@@ -922,25 +922,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('nested_identifier', () => {
-		it('factory produces correct type', () => {
-			const node = ir.nestedIdentifier({
-				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.NestedIdentifier);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.nestedIdentifier({
-				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('class', () => {
 		it('factory produces correct type', () => {
 			const node = ir.class({ body: [TSKindId.EmptyMember as never] });
@@ -2186,25 +2167,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				},
 				{ terminator: TSKindId.AutomaticSemicolon }
 			);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('nested_type_identifier', () => {
-		it('factory produces correct type', () => {
-			const node = ir.nestedTypeIdentifier({
-				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.NestedTypeIdentifier);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.nestedTypeIdentifier({
-				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -5636,6 +5598,25 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.formalParametersElementsReceiver({
 				receiver: { $type: TSKindId.ReceiverParameterDeclaration, decorators: [] } as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('qualified_identifier', () => {
+		it('factory produces correct type', () => {
+			const node = ir.qualifiedIdentifier({
+				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.QualifiedIdentifier);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.qualifiedIdentifier({
+				qualifier: { $type: TSKindId.Identifier, text: 'test' } as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);

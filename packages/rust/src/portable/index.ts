@@ -445,7 +445,7 @@ export interface PortableIds {
 		| TSKindId.ReferenceExpressionRawConst
 		| TSKindId.ReferenceExpressionRawMut
 		| TSKindId.ReturnExpression
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -531,7 +531,7 @@ export interface PortableIds {
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -600,7 +600,7 @@ export interface PortableIds {
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -610,7 +610,7 @@ export interface PortableIds {
 	'identifier.lifetime': TSKindId.Lifetime;
 	'identifier.metavariable': TSKindId.Metavariable;
 	'identifier.qualified':
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition;
 	'identifier.receiver': TSKindId.Self;
@@ -734,7 +734,7 @@ export interface PortableIds {
 		| TSKindId.RefPattern
 		| TSKindId.ReferencePattern
 		| TSKindId.RemainingFieldPattern
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -760,7 +760,7 @@ export interface PortableIds {
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -894,7 +894,7 @@ export interface PortableIds {
 		| TSKindId.ReferenceExpressionRawConst
 		| TSKindId.ReferenceExpressionRawMut
 		| TSKindId.ReturnExpression
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -1037,7 +1037,7 @@ export interface PortableIds {
 		| TSKindId.ReferenceExpressionRawConst
 		| TSKindId.ReferenceExpressionRawMut
 		| TSKindId.ReturnExpression
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -1105,7 +1105,7 @@ export interface PortableIds {
 		| TSKindId.PointerTypeMut
 		| TSKindId.QualifiedType
 		| TSKindId.ReferenceType
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -1134,7 +1134,7 @@ export interface PortableIds {
 		| TSKindId.Label
 		| TSKindId.Lifetime
 		| TSKindId.Metavariable
-		| TSKindId.ScopedIdentifier
+		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
 		| TSKindId.Self
@@ -5757,7 +5757,7 @@ const table: PortableTable = {
 				TSKindId.ReferenceExpressionRawConst,
 				TSKindId.ReferenceExpressionRawMut,
 				TSKindId.ReturnExpression,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -5867,7 +5867,7 @@ const table: PortableTable = {
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -5962,7 +5962,7 @@ const table: PortableTable = {
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -5976,7 +5976,7 @@ const table: PortableTable = {
 		'identifier.metavariable': { ids: [TSKindId.Metavariable], exact: true },
 		'identifier.qualified': {
 			ids: [
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition
 			],
@@ -6137,7 +6137,7 @@ const table: PortableTable = {
 				TSKindId.RefPattern,
 				TSKindId.ReferencePattern,
 				TSKindId.RemainingFieldPattern,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -6175,7 +6175,7 @@ const table: PortableTable = {
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -6325,7 +6325,7 @@ const table: PortableTable = {
 				TSKindId.ReferenceExpressionRawConst,
 				TSKindId.ReferenceExpressionRawMut,
 				TSKindId.ReturnExpression,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -6504,7 +6504,7 @@ const table: PortableTable = {
 				TSKindId.ReferenceExpressionRawConst,
 				TSKindId.ReferenceExpressionRawMut,
 				TSKindId.ReturnExpression,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -6594,7 +6594,7 @@ const table: PortableTable = {
 				TSKindId.PointerTypeMut,
 				TSKindId.QualifiedType,
 				TSKindId.ReferenceType,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -6628,7 +6628,7 @@ const table: PortableTable = {
 				TSKindId.Label,
 				TSKindId.Lifetime,
 				TSKindId.Metavariable,
-				TSKindId.ScopedIdentifier,
+				TSKindId.QualifiedIdentifier,
 				TSKindId.ScopedTypeIdentifier,
 				TSKindId.ScopedTypeIdentifierInExpressionPosition,
 				TSKindId.Self,
@@ -6944,7 +6944,7 @@ const table: PortableTable = {
 				within: [],
 				test: [
 					{ up: 0, via: [], plan: { op: 'is', types: [245], slots: { '276': 0 } } },
-					{ up: 0, via: [{ slots: { '276': 0 } }], plan: { op: 'is', types: [263], slots: { '245': 0 } } }
+					{ up: 0, via: [{ slots: { '276': 0 } }], plan: { op: 'is', types: [263, 265, 264], slots: { '245': 0 } } }
 				]
 			},
 			{
@@ -8409,7 +8409,7 @@ const table: PortableTable = {
 		[TSKindId.RemainingFieldPattern]: [{ path: 'pattern.struct.rest', within: [], test: [] }],
 		[TSKindId.RemovedTraitBound]: [{ path: 'clause.bounds.removed', within: [], test: [] }],
 		[TSKindId.ReturnExpression]: [{ path: 'statement.return', within: [], test: [] }],
-		[TSKindId.ScopedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
+		[TSKindId.QualifiedIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.ScopedTypeIdentifier]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.ScopedTypeIdentifierInExpressionPosition]: [{ path: 'identifier.qualified', within: [], test: [] }],
 		[TSKindId.ScopedUseList]: [{ path: 'clause.import.list.scoped', within: [], test: [] }],

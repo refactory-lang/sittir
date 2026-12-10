@@ -2367,7 +2367,7 @@ choice, and a built value nests the same way a read one does.
 
 What `compoundModelTypeFor` reads besides the rule: the kind table (alias
 displays and hidden storage) and `variantParents`, the kinds whose arms are
-registered variants, which keeps a fielded leaf-shaped choice a polymorph.
+registered variants, which keeps a fielded leaf-shaped choice a polymorph, and `folds`, the displays a `merge` declares, which are never alias envelopes.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::branchClassFor`
 
@@ -4560,6 +4560,8 @@ surface-hidden (`surfaceHiddenOf`: a supertype storage such as python
 and container is made by the reader from the node's grammar symbol.
 ```
 
+A display a `merge` declares as a fold (`CompoundModelTypeCtx.folds`) is not an alias envelope: it is a node of its own over several kinds.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeOf`
 
 ```text
@@ -5167,7 +5169,7 @@ Stamps the options a grammar declares onto its model, once per compile, right af
 
 It resolves over the sites that exist before render rules: the choice candidates, the list delimiter sites and the separator sites. Spacing sites need the render rules, which the emitter builds from the join seams and the whitespace texts, so an address naming only spacing sites is skipped here (`requireHit` false). The emitter's own resolution sees every site and registers nothing; a declaration that names both a candidate and a spacing site is refused there (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`), which is the one case where the two resolutions could rank declarations differently.
 
-Everything after assemble reads this stamp: the grammar diagnostics, the copy-fold check (`copy-folds.ts::stampCopyFolds`), the render rules' literal-slot seams (`render-rules.ts::literalSlotOf`), the surface and every emitter.
+Everything after assemble reads this stamp: the grammar diagnostics, the render rules' literal-slot seams (`render-rules.ts::literalSlotOf`), the surface and every emitter.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`
 
@@ -5523,7 +5525,7 @@ The fields the compound's form spells as one fixed word, by the kind that spells
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias`
 
-An alias over a visible kind. It holds its identity (kind, type name, factory and `ir` names, provenance), model type `alias`, its storage kind id, and the per-kind facts it declares; it holds no shape and redeclares no fact derived from its storage's rule or shape. Every such read goes to its storage node.
+An alias over a visible kind. It holds its identity (kind, type name, factory and `ir` names, provenance), model type `alias`, its storage kind id, and the per-kind facts it declares, among them `foldedInto` and `foldedKinds`, always undefined, since `merge` folds only rules; it holds no shape and redeclares no fact derived from its storage's rule or shape. Every such read goes to its storage node.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledAlias::storageNode`
 
@@ -5609,9 +5611,25 @@ The id of a kind's catalog row.
 
 `coerceTo<TypeName>`, when the kind has a factory.
 
-### `packages/codegen/src/compiler/model/node-map.ts::NodeRef::narrowing`
+### `packages/codegen/src/compiler/model/node-map.ts::surfaceNodeOf`
 
-The slots a folded copy narrows (`copy-folds.ts::SlotNarrowing`), on a reference `copy-folds.ts::stampCopyFolds` moved from the copy to its source. The holder's builder refuses a source node whose slot holds a kind outside them (`emitters/factories.ts::narrowingLines`).
+The node a kind is built and typed as on the surface: the fold a kind is under (`foldedInto`), else the kind itself. An alias is never under a fold, so it is its own surface node.
+
+### `packages/codegen/src/compiler/model/node-map.ts::layoutNodeOf`
+
+The node whose rule lays a kind out: an alias's storage (`storageNodeOf`), the fold a folded kind is under (`surfaceNodeOf`), else the kind itself. A kind owns its layout when this is the kind: the render module emits its typed render function, struct and token tables, render rules give it kind edges, and site preferences address it. A folded kind and an alias render through the node it returns.
+
+### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
+
+The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display in the node map of the caller's context (`NodesCtx`), and holds no fold without one.
+
+### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeStorageIdOf`
+
+The storage kind id an alias-site reference records. At a fold's display it is the reference's own kind id, the kind under the fold the site holds (`foldedKindOf` reads it back). Everywhere else it is the alias's id (`aliasedToId`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::templateLayout`
+
+The structure of the compound's template: its render rule's fixed tokens and slot multiplicities (`layoutOf`). The fold check compares it between a fold's kinds, the node model writes it on each compound's record, and the bindings derivation reads it from the record of the grammar compiled without its bindings to choose which kinds to merge, so all three read one derivation.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::hasArmEdgeSeams`
 
@@ -5944,38 +5962,6 @@ Every keyword some slot value relaxes into the word.
 ### `packages/codegen/src/compiler/model/reserved-wordsets.ts::relaxedWordTexts`
 
 The texts a keyword token read as the word may have: the relaxed keywords of the slots and the names the grammar fixes on the word.
-
-### `packages/codegen/src/compiler/model/copy-folds.ts::stampCopyFolds`
-
-Decides, once and after slot refs are hydrated, whether each copy shown under its source's name folds into its source, and applies the folds. A copy is shown under its source's name when a slot holds a reference to it whose parse kind is the source's (`node-map.ts::NodeRef::copyOf`); a supertype copy and a copy whose kind id implies its text are left to `node-map.ts::isNamelessCopy`.
-
-A copy folds only when it and its source are compounds, no supertype lists the copy, it has the source's slots in order, its layout is the source's (the render rules match once each slot's content is replaced by its name and multiplicity), no slot is an option where the source slot is not, and each slot admits only kinds the source slot admits. Kinds are compared as concrete kinds; a held copy that folds counts as its source, and one that narrows its own source refuses the fold.
-
-A fold moves each holder's reference to the source, carrying the copy's `SlotNarrowing`s and clearing the slot's storage facts so they re-derive. A slot is one reference per source, so folded copies of one source in one slot share one narrowing: the source unnarrowed when the slot also holds the source or a copy narrows nothing; else, when the copies narrow the same slots of the source and differ in at most one, their narrowing with that slot's kinds united (dropped when the union is everything the source slot admits). Copies whose narrowings name different slots, or differ in more than one, have no shared narrowing: each is refused (`it shares <holder>.<slot> with another copy of <source>, and ...`), and the decisions run again with those refusals fixed until no new one appears, since a refused copy can change what another copy's fold admits. It renames each rule symbol naming the copy to the source, drops the copy from the display unions (an entry left holding only its display goes), and removes the copy from the node map and its indexes. The parser keeps the copy; the read decides its id as the source's (`emitters/kind-id-rust.ts::decidedKindOf`). Every decision is stamped in `NodeMap::copyFolds`, and a second call does nothing.
-
-### `packages/codegen/src/compiler/model/copy-folds.ts::CopyFold`
-
-The decision `stampCopyFolds` stamps for a copy shown under its source's name, keyed by the copy's kind in `NodeMap::copyFolds`: a `FoldedCopy` or a `RefusedCopy`.
-
-### `packages/codegen/src/compiler/model/copy-folds.ts::FoldedCopy`
-
-A copy that folds into its source: the `copy` kind and its parser id `copyId`, the `source` kind, and the slots the copy narrows (`SlotNarrowing`), empty when each of its slots admits what the source slot admits. The copy is gone from the node map; `emitters/kind-id-rust.ts::copyFoldsOf` reads `copyId` for the decided kind.
-
-### `packages/codegen/src/compiler/model/copy-folds.ts::RefusedCopy`
-
-A copy shown under its source's name that stays its own kind, with the first fold condition it fails (`refused`). `copyFoldDiagnostics` reports each one.
-
-### `packages/codegen/src/compiler/model/copy-folds.ts::SlotNarrowing`
-
-One slot a folded copy narrows: the source slot's name, and the concrete kinds the copy's slot admits, sorted, fewer than the source slot admits. A holder's reference to the source carries the list (`node-map.ts::NodeRef::narrowing`), and its builder refuses a value outside it (`emitters/factories.ts::narrowingLines`).
-
-### `packages/codegen/src/compiler/model/copy-folds.ts::isFoldedCopy`
-
-Whether a copy's decision folds it into its source.
-
-### `packages/codegen/src/compiler/model/copy-folds.ts::copyFoldDiagnostics`
-
-A `shown-copy-not-narrowing` warning for each copy shown under its source's name that does not fold (`RefusedCopy`), naming the condition it fails and the fix: a visible name of its own (`alias(copy(…), $.<name>)`). The diagnostic ceilings count these warnings, and the count may only fall.
 
 ### `packages/codegen/src/compiler/model/slot-kinds.ts::expandAndDedupeContentTypes`
 
@@ -6469,4 +6455,12 @@ Whether the alias's rule is a token form, stamped from its bag when the alias is
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledPolymorph::defaultArms`
 
 The arms of the polymorph their author flagged `default`, read once from their bags.
+
+### `packages/codegen/src/compiler/model/node-map.ts::isFoldedCopy`
+
+Whether a node is a copy folded into its own source: split from a kind (`splitFrom`) and stamped `foldedInto` that kind, as `compiler/alias-envelopes.ts::linkCopyFolds` stamps a copy shown under its source's name. Such a copy has no name of its own anywhere in the generated code: its narrowing is written inline at each position (`emitters/types.ts::foldMemberTypeText`), the structure table names it by what it holds (`emitters/factories.ts::narrowingNameOf`), and its kind row is left out of the kind names (`emitters/kind-discriminant.ts::isUncarriedCopyEntry`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::storageKindOfValue`
+
+The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`foldedKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet); any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
 

@@ -85,10 +85,11 @@ describe('the portable build table', () => {
 		expect(tables[grammar].table.paths['identifier.qualified']!.root).toBe(false);
 	});
 
-	it('keys a rust qualified type identifier by the type slots that admit it alone', () => {
+	it("keys a rust qualified type identifier by the type slots that admit it alone, and builds every kind of the fold through the fold's builder", () => {
 		const typed = armOf('rust', 'identifier.qualified', rust.kinds.ScopedTypeIdentifier);
 		expect(typed.holders).toContainEqual([rust.kinds.ReferenceType, 'type']);
-		expect(armOf('rust', 'identifier.qualified', rust.kinds.ScopedIdentifier).holders).not.toContainEqual([rust.kinds.ReferenceType, 'type']);
+		expect(armOf('rust', 'identifier.qualified', rust.kinds.QualifiedIdentifier).holders).not.toContainEqual([rust.kinds.ReferenceType, 'type']);
+		expect(new Set(armsOf('rust', 'identifier.qualified').map((arm) => arm.builder))).toEqual(new Set(['qualifiedIdentifier']));
 	});
 
 	it('keys python list patterns by holder, with no hidden kind', () => {
@@ -375,12 +376,22 @@ describe('the portable build table', () => {
 	});
 
 	const expectedDiagnostics: Readonly<Record<keyof typeof languages, readonly string[]>> = {
-		python: ['portable-value-unshaped literal.number.integer.imaginary'],
-		rust: ['portable-integer-partial literal.number.integer.binary', 'portable-integer-partial literal.number.integer.hex', 'portable-integer-partial literal.number.integer.octal'],
+		python: [
+			'portable-narrowing-intersected pattern.list.elements',
+			'portable-narrowing-intersected pattern.tuple.bare.elements',
+			'portable-narrowing-intersected pattern.tuple.elements',
+			'portable-value-unshaped literal.number.integer.imaginary'
+		],
+		rust: [
+			'portable-integer-partial literal.number.integer.binary',
+			'portable-integer-partial literal.number.integer.hex',
+			'portable-integer-partial literal.number.integer.octal',
+			'portable-narrowing-intersected pattern.expression.call.construct.type'
+		],
 		typescript: []
 	};
 
-	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: the pick leaves no codegen diagnostic but the named integer reads', (grammar) => {
+	it.each(Object.keys(languages) as (keyof typeof languages)[])('%s: the pick leaves no codegen diagnostic but the integer reads and the intersected narrowings named here', (grammar) => {
 		const diagnostics = JSON.parse(readFileSync(new URL(`../../${grammar}/.sittir/grammar-diagnostics.json`, import.meta.url), 'utf8')) as
 			| readonly { readonly code: string; readonly message: string }[]
 			| { readonly diagnostics: readonly { readonly code: string; readonly message: string }[] };

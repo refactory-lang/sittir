@@ -996,19 +996,20 @@ export function isWrapChildrenKind(
 	const nodeStorage = storageNodeOf(node);
 	const compound = nodeStorage instanceof AbstractAssembledCompound;
 	if (!compound && !(nodeStorage instanceof AssembledList)) return false;
-	if (!node.rawFactoryName) return false;
+	if (!node.rawFactoryName || node.foldedInto !== undefined) return false;
 	if (node.surfaceHidden && !node.userFacing) return false;
 	if (!hasCatalogEntry(kindEntries, kind)) return false;
 	return nodeStorage instanceof AssembledList || classifyChildFactorySurface(node, nodeMap) !== null;
 }
 
-export type WrapEmission = 'emit' | Exclude<ParserSymbolEmission, 'emit'>;
+export type WrapEmission = 'emit' | Exclude<ParserSymbolEmission, 'emit'> | 'skip-folded-kind';
 
 export function classifyWrapEmission(
 	kind: string,
-	_node: AssembledNode,
+	node: AssembledNode,
 	context: ParserSymbolDispatchContext
 ): WrapEmission {
+	if (node.foldedInto !== undefined) return 'skip-folded-kind';
 	const parserSymbolEmission = classifyParserSymbolEmission(kind, context);
 	if (parserSymbolEmission !== 'emit') return parserSymbolEmission;
 	return 'emit';
@@ -1176,12 +1177,16 @@ export function plainParams(params: string): RefusingParams {
 	return { typeParams: '', params };
 }
 
+export function refusingTypeParam(rest: boolean): string {
+	return rest ? 'A' : 'V';
+}
+
 export function refusingParam(
 	label: string,
 	type: string,
 	shape: { readonly optional?: boolean; readonly rest?: boolean; readonly loose?: LooseRefusal; readonly numeric?: string } = {}
 ): RefusingParams {
-	const typeParam = shape.rest ? 'A' : 'V';
+	const typeParam = refusingTypeParam(shape.rest === true);
 	const refusal = refuseUndeclared(typeParam, shape.loose === undefined ? undefined : type, shape.loose);
 	const generic: SeatGeneric = shape.rest ? 'Seat' : shape.optional ? 'OptionalConfigSeat' : 'ConfigSeat';
 	return {

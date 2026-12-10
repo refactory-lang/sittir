@@ -556,6 +556,33 @@
   {
     "scope": "grammar",
     "grammar": "python",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "elements",
+    "message": "pattern.list.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "elements",
+    "message": "pattern.tuple.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "elements",
+    "message": "pattern.tuple.bare.elements: each of its kinds holds pattern.rest under a different narrowing, so it takes only what every one admits: ListSplatPattern & SplatPatternList"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,

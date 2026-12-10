@@ -72,9 +72,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly abstractType: Builders['buildAbstractType'];
 	readonly dynamicType: Builders['buildDynamicType'];
 	readonly macroInvocation: Builders['buildMacroInvocation'];
-	readonly scopedIdentifier: Builders['buildScopedIdentifier'];
-	readonly scopedTypeIdentifierInExpressionPosition: Builders['buildScopedTypeIdentifierInExpressionPosition'];
-	readonly scopedTypeIdentifier: Builders['buildScopedTypeIdentifier'];
 	readonly unaryExpression: Builders['buildUnaryExpression'];
 	readonly tryExpression: Builders['buildTryExpression'];
 	readonly binaryExpression: Builders['buildBinaryExpression'];
@@ -209,6 +206,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly extensionDeclarationBody: Builders['buildExtensionDeclarationBody'];
 	readonly receiverParameterDeclaration: Builders['buildReceiverParameterDeclaration'];
 	readonly parametersElementsReceiver: Overlay.Routes<Builders>['parametersElementsReceiver'];
+	readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 	readonly methodDeclaration: Builders['buildMethodDeclaration'];
 	readonly signatureMethodDeclaration: Builders['buildSignatureMethodDeclaration'];
 	readonly macroDefinition: Overlay.Routes<Builders>['macroDefinition'];
@@ -363,7 +361,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const visibilityModifierPubScopeInPath$scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$scopedIdentifier'] =
 		K.visibilityModifierPubScopeInPath$scopedIdentifier(
 			F.buildVisibilityModifierPubScopeInPath,
-			$at('buildScopedIdentifier')
+			$at('buildQualifiedIdentifier')
 		);
 	const visibilityModifierPubScopeInPath: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath'] = Object.freeze({
 		self: visibilityModifierPubScopeInPath$self,
@@ -939,9 +937,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		abstractType: $at('buildAbstractType'),
 		dynamicType: $at('buildDynamicType'),
 		macroInvocation: $at('buildMacroInvocation'),
-		scopedIdentifier: $at('buildScopedIdentifier'),
-		scopedTypeIdentifierInExpressionPosition: $at('buildScopedTypeIdentifierInExpressionPosition'),
-		scopedTypeIdentifier: $at('buildScopedTypeIdentifier'),
 		unaryExpression: $at('buildUnaryExpression'),
 		tryExpression: $at('buildTryExpression'),
 		binaryExpression: $at('buildBinaryExpression'),
@@ -1076,6 +1071,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		extensionDeclarationBody: $at('buildExtensionDeclarationBody'),
 		receiverParameterDeclaration: $at('buildReceiverParameterDeclaration'),
 		parametersElementsReceiver: parametersElementsReceiver,
+		qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 		methodDeclaration: $at('buildMethodDeclaration'),
 		signatureMethodDeclaration: $at('buildSignatureMethodDeclaration'),
 		macroDefinition: macroDefinition,
@@ -1165,7 +1161,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			metavariable: F.buildMetavariable,
 			pointer: pointerType,
 			generic: $at('buildGenericType'),
-			scopedIdentifier: $at('buildScopedTypeIdentifier'),
+			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			tuple: $at('buildTupleType'),
 			unit: F.buildUnitType,
 			array: $at('buildArrayType'),
@@ -1190,7 +1186,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			yield: $at('buildYieldExpression'),
 			identifier: F.buildIdentifier,
 			self: F.buildSelf,
-			scopedIdentifier: $at('buildScopedIdentifier'),
+			qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 			genericFunction: $at('buildGenericFunction'),
 			await: $at('buildAwaitExpression'),
 			field: $at('buildFieldExpression'),

@@ -3,7 +3,6 @@
 import {
 	restItems,
 	admitSlot,
-	rejectOutsideNarrowing,
 	markEdited as $edited,
 	RECEIVER,
 	carryParsedTree,
@@ -9929,17 +9928,7 @@ function wrapFieldDeclarationArm$with(node: Held, setter: string, args: readonly
 			return applySetter(args, (v: NonNullable<T.FieldDeclarationArm['_type']>) =>
 				rebuilt(node, handle, () =>
 					wrapFieldDeclarationArm(
-						{
-							...$edited(data),
-							_type: rejectOutsideNarrowing(
-								admitSlot(handle, TSKindId.FieldDeclarationArm, 'type', v),
-								'FieldDeclarationArm.type',
-								TSKindId.PointerType,
-								'type',
-								[TSKindId.GenericType, TSKindId.Identifier, TSKindId.QualifiedType],
-								'a PointerType whose type is GenericType / Identifier / QualifiedType'
-							)
-						},
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.FieldDeclarationArm, 'type', v) },
 						tree
 					)
 				)
@@ -11813,7 +11802,15 @@ function viewFieldDeclaration$fieldDeclarationArm(this: RecordHandle) {
 		viewSlot<T.FieldDeclarationArm | undefined>(this, 4, 1, 1, 4),
 		[
 			function (this: RecordHandle) {
-				return viewSlot<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(this, 2, 1, 1, 2);
+				return viewSlot<
+					| {
+							readonly $type: TSKindId.PointerType;
+							readonly type: () => T.Identifier | T.QualifiedType | T.GenericType;
+					  }
+					| T.Identifier
+					| T.QualifiedType
+					| T.GenericType
+				>(this, 2, 1, 1, 2);
 			}
 		],
 		false
@@ -15984,7 +15981,12 @@ function viewFieldDeclarationListGroup(data: RecordPosition, tree: TreeHandle): 
 }
 
 function viewFieldDeclarationArm$type(this: RecordHandle) {
-	return viewSlot<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(this, 2, 1, 1, 2);
+	return viewSlot<
+		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+	>(this, 2, 1, 1, 2);
 }
 function viewFieldDeclarationArm(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationArm.Parsed {
 	const node = {
@@ -16605,6 +16607,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.GenericType]: (d, t) => wrapGenericType(d as unknown as T.GenericType, t),
 	[TSKindId.TypeArguments]: (d, t) => wrapTypeArguments(d as unknown as T.TypeArguments, t),
 	[TSKindId.PointerType]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
+	[268]: (d, t) => wrapPointerType(d as unknown as T.PointerType, t),
 	[TSKindId.ArrayType]: (d, t) => wrapArrayType(d as unknown as T.ArrayType, t),
 	[TSKindId.ImplicitLengthArrayType]: (d, t) =>
 		wrapImplicitLengthArrayType(d as unknown as T.ImplicitLengthArrayType, t),
@@ -16781,6 +16784,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.GenericType]: viewGenericType,
 	[TSKindId.TypeArguments]: viewTypeArguments,
 	[TSKindId.PointerType]: viewPointerType,
+	[268]: viewPointerType,
 	[TSKindId.ArrayType]: viewArrayType,
 	[TSKindId.ImplicitLengthArrayType]: viewImplicitLengthArrayType,
 	[TSKindId.SliceType]: viewSliceType,

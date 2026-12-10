@@ -573,6 +573,15 @@
   {
     "scope": "grammar",
     "grammar": "rust",
+    "code": "portable-narrowing-intersected",
+    "severity": "info",
+    "canProceed": true,
+    "slotName": "type",
+    "message": "pattern.expression.call.construct.type: each of its kinds holds identifier.qualified under a different narrowing, so it takes only what every one admits: ScopedIdentifier & ScopedTypeIdentifier"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "rust",
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,

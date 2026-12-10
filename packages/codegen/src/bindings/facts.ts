@@ -215,6 +215,7 @@ export interface ModelNode {
 	readonly spells: readonly string[];
 	readonly spelledFields?: Readonly<Record<string, string>>;
 	readonly list?: ModelList;
+	readonly templateLayout?: unknown;
 }
 
 export type ListDelimiter = 'mandatory' | 'optional' | 'none';

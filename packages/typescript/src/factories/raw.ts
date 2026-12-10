@@ -51,7 +51,6 @@ export const buildAssignmentPattern = dispatched(() => backend().buildAssignment
 export const buildObjectAssignmentPattern = dispatched(() => backend().buildObjectAssignmentPattern);
 export const buildArray = dispatched(() => backend().buildArray);
 export const buildArrayPattern = dispatched(() => backend().buildArrayPattern);
-export const buildNestedIdentifier = dispatched(() => backend().buildNestedIdentifier);
 export const buildClass = dispatched(() => backend().buildClass);
 export const buildClassDeclaration = dispatched(() => backend().buildClassDeclaration);
 export const buildClassHeritage = dispatched(() => backend().buildClassHeritage);
@@ -117,7 +116,6 @@ export const buildAbstractClassDeclaration = dispatched(() => backend().buildAbs
 export const buildModule = dispatched(() => backend().buildModule);
 export const buildInternalModule = dispatched(() => backend().buildInternalModule);
 export const buildImportAlias = dispatched(() => backend().buildImportAlias);
-export const buildNestedTypeIdentifier = dispatched(() => backend().buildNestedTypeIdentifier);
 export const buildInterfaceDeclaration = dispatched(() => backend().buildInterfaceDeclaration);
 export const buildExtendsTypeClause = dispatched(() => backend().buildExtendsTypeClause);
 export const buildEnumDeclaration = dispatched(() => backend().buildEnumDeclaration);
@@ -299,6 +297,7 @@ export const buildFormalParametersElementsReceiverGroup = dispatched(
 );
 export const buildTernaryQmark = dispatched(() => backend().buildTernaryQmark);
 export const buildErrorRecovery = dispatched(() => backend().buildErrorRecovery);
+export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
 export const buildInterfaceBody = dispatched(() => backend().buildInterfaceBody);
 export const buildInterfaceBodyCurly = dispatched(() => backend().buildInterfaceBodyCurly);
 export const buildInterfaceBodyFlow = dispatched(() => backend().buildInterfaceBodyFlow);
@@ -349,7 +348,6 @@ export const _factoryMap = {
 	object_assignment_pattern: buildObjectAssignmentPattern,
 	array: buildArray,
 	array_pattern: buildArrayPattern,
-	nested_identifier: buildNestedIdentifier,
 	class: buildClass,
 	class_declaration: buildClassDeclaration,
 	class_heritage: buildClassHeritage,
@@ -413,7 +411,6 @@ export const _factoryMap = {
 	module: buildModule,
 	internal_module: buildInternalModule,
 	import_alias: buildImportAlias,
-	nested_type_identifier: buildNestedTypeIdentifier,
 	interface_declaration: buildInterfaceDeclaration,
 	extends_type_clause: buildExtendsTypeClause,
 	enum_declaration: buildEnumDeclaration,
@@ -577,6 +574,7 @@ export const _factoryMap = {
 	formal_parameters_elements_receiver_group: buildFormalParametersElementsReceiverGroup,
 	_ternary_qmark: buildTernaryQmark,
 	__error_recovery: buildErrorRecovery,
+	qualified_identifier: buildQualifiedIdentifier,
 	interface_body: buildInterfaceBody,
 	this_type: buildThisType
 } as const;

@@ -8,6 +8,8 @@ export declare const TreeMember: unique symbol;
 
 /** The member a node holds its source stamp under. Type-only: no value of it is exported. */
 export declare const SourceMember: unique symbol;
+/** The type-only key a fold's narrowed surface carries its narrowing under, so a node of it resolves to the same narrowing under another surface map. Nothing holds it at run time. */
+export declare const NarrowingMember: unique symbol;
 
 /** The brand a `Snapshot` carries. Type-only: no value of it is exported. */
 export declare const SnapshotBrand: unique symbol;
@@ -132,17 +134,61 @@ type SlotConfig<Self, K extends keyof SlotHintsOf<Self>> =
 	SlotHintsOf<Self>[K] extends SlotHint<unknown, boolean, boolean, infer C> ? C : never;
 type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : { [I in keyof R]: R[I] | C };
 
+type NodeMarkerKeys = keyof HoldsSource | keyof HoldsTree;
+type NarrowedKeys<R> = [Extract<Exclude<keyof R, '$type' | NodeMarkerKeys>, `_${string}` | `$${string}` | symbol | number>] extends [never] ? Exclude<keyof R, '$type' | NodeMarkerKeys> : never;
+type Narrowed<S, R, K extends keyof R, ByKindId> = Omit<S, K> & { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] } & { readonly [NarrowingMember]?: Admit<R> };
+
 type Resolve<R, ByKindId> = R extends number
 	? R
-	: R extends readonly unknown[]
-		? { [I in keyof R]: Resolve<R[I], ByKindId> }
+	: R extends NodeMarker & { $render(): string; readonly [NarrowingMember]?: infer N }
+		? unknown extends N
+			? R extends { readonly $type: infer Id }
+				? Id extends keyof ByKindId
+					? ByKindId[Id]
+					: R
+				: R
+			: Resolve<N, ByKindId>
+		: R extends readonly unknown[]
+			? { [I in keyof R]: Resolve<R[I], ByKindId> }
 		: R extends { readonly $type: infer Id }
 			? Id extends keyof ByKindId
-				? ByKindId[Id]
+				? [NarrowedKeys<R>] extends [never]
+					? ByKindId[Id]
+					: Narrowed<ByKindId[Id], R, NarrowedKeys<R>, ByKindId>
 				: R
 			: R;
 
 export type SupertypeSurface<S, ByKindId> = Resolve<S, ByKindId>;
+
+/** A fold builder's read of one slot value it was given: a keyword's text as the kind id `Texts` maps it to, other text as the leaf `Leaf` it builds, and a node as itself. */
+export type FoldRead<V, Texts, Leaf> = V extends keyof Texts ? Texts[V] : V extends string ? Leaf : V;
+type FoldReadEach<A, Texts, Leaf> = { readonly [K in keyof A]: FoldRead<A[K], Texts, Leaf> };
+type AfterOptions<A, Options extends boolean> = Options extends false
+	? A
+	: A extends readonly [infer Head, ...infer Rest]
+		? Head extends { readonly $type: unknown } | string | readonly unknown[]
+			? A
+			: Rest
+		: A;
+type InConfigHead<A, Key extends PropertyKey> = [Key] extends [never]
+	? A
+	: A extends readonly [infer Only]
+		? Only extends readonly unknown[]
+			? Only
+			: Only extends { readonly $type: unknown } | string
+				? A
+				: Only extends { readonly [P in Key]: infer Items }
+					? Items extends readonly unknown[]
+						? Items
+						: readonly [Items]
+					: A
+		: A;
+/** A fold builder's read of its list from the arguments it was given: past a leading options object when `Options`, out of a lone config holding them under `Key`, each item read as `FoldRead` reads a value. */
+export type FoldItems<A, Texts, Leaf, Options extends boolean = false, Key extends PropertyKey = never> = FoldReadEach<InConfigHead<AfterOptions<A, Options>, Key>, Texts, Leaf>;
+/** The one value a fold builder was given for its list, past a leading options object when `Options`; the arguments as given when there are more. */
+export type FoldGiven<A, Options extends boolean = false> = AfterOptions<A, Options> extends readonly [infer Only] ? Only : A;
+/** What a fold builder returns for input `I`: `I` itself when it is already the fold's node `Id`, else `Built`; `Widest` when nothing is known of the input. */
+export type FoldBuilt<I, Id, Built, Widest> = [I] extends [never] ? Widest : I extends { readonly $type: Id } ? I : Built;
 
 /** The parameter lists of every overload of a setter; the pattern lists the most overloads a setter carries, and a source with fewer matches it with repeats. */
 type SetterParameters<Setter> = Setter extends {
@@ -194,12 +240,20 @@ type Storage<N> = Remap<N, MethodKeys<N> | '__slotHints__'>;
 type PublicStorage<N> = Remap<N, MethodKeys<N> | '__slotHints__' | Extract<keyof N, `_${string}`>>;
 
 export type Admit<V> = V extends unknown
-	? V extends { readonly $type: infer Id extends number }
-		? { readonly $type: Id } & NodeMarker
-		: V extends readonly unknown[]
-			? { [I in keyof V]: Admit<V[I]> }
+	? V extends NodeMarker & { readonly [NarrowingMember]?: infer N }
+		? unknown extends N
+			? AdmitNode<V>
 			: V
+		: AdmitNode<V>
 	: never;
+
+type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
+	? [NarrowedKeys<V>] extends [never]
+		? { readonly $type: Id } & NodeMarker
+		: { readonly $type: Id } & NodeMarker & { readonly [P in NarrowedKeys<V>]: V[P] extends () => infer X ? () => Admit<X> : never }
+	: V extends readonly unknown[]
+		? { [I in keyof V]: Admit<V[I]> }
+		: V;
 
 type NodeMarker = HoldsSource | HoldsTree;
 

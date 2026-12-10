@@ -2105,6 +2105,10 @@ After an entry, an `outside` key whose value is no longer the same object, or wh
 
 Queues a rename entry for the layer's whole-grammar phase, as a `verbs/rename.ts::RenameEntry` from the kind whose callback is running. Outside a layer pass the entry has no phase to run in, so it throws.
 
+### `packages/codegen/src/dsl/wire/wire.ts::wireQueueMerge`
+
+Queues a `merge` entry for the layer's whole-grammar phase, where `applyMerges` shows the kinds as the display. It is the same queue `wireQueueRename` feeds, applied before the renames.
+
 ### `packages/codegen/src/dsl/wire/wire.ts::factoryInlineNamesOf`
 
 The kinds a config's own `factoryInline:` callback names, evaluated with the runtime's symbols (`layerSymbols`) under `withStringGlobalShim`; none when the config has no such callback. It needs a DSL runtime, so it is read only when a layer has renames (`layer.ts::evaluatedLayer`), never by `evaluatedConfig`, which a wire outside a runtime calls.

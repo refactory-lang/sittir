@@ -38,7 +38,7 @@ export function rebuildKeywordOpenersPythonLoose() {
 			condition: py.build.parenthesizedExpression("x"),
 		})), py.build.simpleStatements(py.build.deleteStatement(py.build.parenthesizedExpression("x"))), py.build.simpleStatements(py.build.assignmentEq({
 			name: "g",
-			value: py.build.lambda({
+			value: py.build.lambdaExpression({
 				body: py.build.parenthesizedExpression("x"),
 			}),
 		})), py.build.simpleStatements(py.build.assignmentEq({

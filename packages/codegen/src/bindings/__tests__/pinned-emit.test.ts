@@ -12,7 +12,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { passStatement: 'nullary' },
 				paths: { 'statement.pass': { root: true, arms: [{ kind: 1, builder: 'passStatement', when: [], slots: [], presets: [], flags: {} }] } }
@@ -26,7 +26,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text.startsWith(`${GENERATED_HEADER}\n`)).toBe(true);
@@ -44,7 +45,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { passStatement: 'nullary', breakStatement: 'nullary' },
 				paths: {
@@ -67,7 +68,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics.map(({ code, path }) => [code, path])).toEqual([['portable-emit-unfit-slot', 'statement.jump']]);
 		expect(text).toContain('const statement_pass$1 = ');
@@ -79,7 +81,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { exampleStatement: 'config', other: 'nullary' },
 				paths: {
@@ -109,8 +111,8 @@ describe('the pinned child emits a portable build module', () => {
 			},
 			slots: {
 				'statement.expression': {
-					expression: { paths: ['expression.await'], texts: [], unmapped: [], string: false, scalars: [], optional: false },
-					label: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true }
+					expression: { paths: ['expression.await'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] },
+					label: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] }
 				}
 			},
 			viewed: ['expression.await'],
@@ -121,7 +123,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics.map(({ code, path }) => [code, path])).toEqual([['portable-emit-unfit-slot', 'statement.expression']]);
 		expect(text).not.toContain('statement_expression');
@@ -132,7 +135,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { lineContinuation: 'config' },
 				paths: { 'element.continuation': { root: true, arms: [{ kind: 2, builder: 'lineContinuation', when: [], slots: [], presets: [{ steps: [{ key: 'text' }], text: "\\'" }], flags: {} }] } }
@@ -146,7 +149,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("b.lineContinuation({ text: '\\\\\\'' })");
@@ -157,7 +161,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { string: 'config' },
 				paths: {
@@ -176,7 +180,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("b.string({ prefix: 'f' })");
@@ -187,7 +192,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { root: 'config', holder: 'config', leaf: 'text' },
 				paths: {
@@ -215,7 +220,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at child.flat.value passes the step at child, which is mounted, not a plain slot', path: 'element.mounted' }]);
 	}, 60_000);
@@ -225,7 +231,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { root: 'config', holder: 'config', leaf: 'text' },
 				paths: {
@@ -253,7 +259,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', message: 'a preset at items.flat.value is one item of a list', path: 'element.listed' }]);
 	}, 60_000);
@@ -266,14 +273,14 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { array: 'spread' },
 				paths: {
 					'expression.collection.list': { root: true, arms: [{ kind: 1, builder: 'array', when: [], slots: [{ name: 'elements', steps: [{ key: 'elements' }], multiple: true, seats: [{ at: [1, 'elements'], kinds: [7, 9] }] }], presets: [], flags: {} }] }
 				}
 			},
-			slots: { 'expression.collection.list': { elements: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true } } },
+			slots: { 'expression.collection.list': { elements: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] } } },
 			viewed: [],
 			textPaths: [],
 			textInputs: [],
@@ -282,7 +289,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes,
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("import type { TypeScriptNode } from '../types.js';");
@@ -301,7 +309,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { block: 'config', blockBody: 'spread' },
 				paths: {
@@ -325,8 +333,8 @@ describe('the pinned child emits a portable build module', () => {
 			},
 			slots: {
 				'statement.block': {
-					statements: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true },
-					label: { paths: [], texts: ['a', 'b'], unmapped: [], string: false, scalars: [], optional: true }
+					statements: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] },
+					label: { paths: [], texts: ['a', 'b'], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] }
 				}
 			},
 			viewed: [],
@@ -337,7 +345,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain('const statements$first = (input.statements ?? [])[0];');
@@ -355,7 +364,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { dottedName: 'config', lambdaParameters: 'forwarded' },
 				paths: {
@@ -382,11 +391,11 @@ describe('the pinned child emits a portable build module', () => {
 			},
 			slots: {
 				'identifier.qualified': {
-					qualifier: { paths: ['identifier.qualified'], texts: [], unmapped: [], string: true, scalars: [], optional: true },
-					name: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false },
-					marker: { paths: [], texts: ['*'], unmapped: [], string: false, scalars: [], optional: true },
-					note: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: true },
-					tag: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true }
+					qualifier: { paths: ['identifier.qualified'], texts: [], unmapped: [], string: true, scalars: [], optional: true, narrowed: [] },
+					name: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] },
+					marker: { paths: [], texts: ['*'], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] },
+					note: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: true, narrowed: [] },
+					tag: { paths: [], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] }
 				}
 			},
 			viewed: ['identifier.qualified'],
@@ -397,7 +406,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).not.toContain('identifier_qualified$5({ name: value })');
@@ -415,7 +425,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'rust',
 			map: 'RustMap',
 			node: 'RustNode',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { tokenBinding: 'config' },
 				paths: {
@@ -434,7 +444,7 @@ describe('the pinned child emits a portable build module', () => {
 					}
 				}
 			},
-			slots: { 'element.macro.token_binding': { fragment: { paths: ['element.macro.fragment'], texts: ['block', 'expr'], unmapped: [], string: false, scalars: [], optional: false } } },
+			slots: { 'element.macro.token_binding': { fragment: { paths: ['element.macro.fragment'], texts: ['block', 'expr'], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 			viewed: [],
 			textPaths: ['element.macro.fragment'],
 			textInputs: [],
@@ -443,7 +453,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("type element_macro_token_binding$3_fragment$Item = 'block' | 'expr' | Text<RustMap, 'element.macro.fragment'>;");
@@ -456,7 +467,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { numberDecimal: 'text', numberBigint: 'direct' },
 				paths: {
@@ -479,7 +490,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("if (typeof input.$value === 'bigint') return literal_number$6(input);");
@@ -495,7 +507,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table,
 			slots: {},
 			viewed: [],
@@ -506,7 +518,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		} as never);
 
 	it('writes a base prefix into its own slot beside the digits', async () => {
@@ -529,12 +542,12 @@ describe('the pinned child emits a portable build module', () => {
 	it('narrows text to the fixed choices of a direct builder\'s seat, and refuses any other', async () => {
 		const route = { name: 'content', steps: [{ key: 'content' }], multiple: false, seats: [{ at: [4, 'content'], kinds: [], text: true }] };
 		const table = { builders: { escape: 'direct' }, paths: { 'literal.character': { root: true, arms: [{ kind: 4, builder: 'escape', when: [], slots: [route], presets: [], flags: {} }] } } };
-		const slots = { 'literal.character': { content: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false } } };
+		const slots = { 'literal.character': { content: { paths: [], texts: [], unmapped: [], string: true, scalars: [], optional: false, narrowed: [] } } };
 		const { text } = await runPinned('portableBuild', {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table,
 			slots,
 			viewed: ['literal.character'],
@@ -546,6 +559,7 @@ describe('the pinned child emits a portable build module', () => {
 			facts: {},
 			holes: [],
 			decided: {},
+			narrowings: {},
 			textChoices: { '4 content': ['n', 't'] }
 		} as never);
 		expect(text).toContain("case 'n':");
@@ -558,7 +572,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { returnStatement: 'config', integer: 'text', float: 'text' },
 				paths: {
@@ -589,7 +603,7 @@ describe('the pinned child emits a portable build module', () => {
 			},
 			slots: {
 				'statement.return': {
-					expression: { paths: ['literal.number.float', 'literal.number.integer'], texts: [], unmapped: [], string: false, scalars: ['bigint', 'number'], optional: false }
+					expression: { paths: ['literal.number.float', 'literal.number.integer'], texts: [], unmapped: [], string: false, scalars: ['bigint', 'number'], optional: false, narrowed: [] }
 				}
 			},
 			viewed: ['literal.number.float', 'literal.number.integer'],
@@ -600,7 +614,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		const lines = text.split('\n').map((line) => line.trim());
@@ -618,7 +633,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { unaryOperator: 'config', expressionStatement: 'config' },
 				paths: {
@@ -637,7 +652,7 @@ describe('the pinned child emits a portable build module', () => {
 					}
 				}
 			},
-			slots: { 'expression.unary': { operator: { paths: [], texts: [], unmapped: [], string: false, scalars: ['bigint', 'number'], optional: false } } },
+			slots: { 'expression.unary': { operator: { paths: [], texts: [], unmapped: [], string: false, scalars: ['bigint', 'number'], optional: false, narrowed: [] } } },
 			viewed: [],
 			textPaths: [],
 			textInputs: [],
@@ -646,7 +661,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		const lines = text.split('\n').map((line) => line.trim());
@@ -659,7 +675,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypeScriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { numberFloatPoint: 'config', numberFloatScientific: 'config' },
 				options: { numberFloatScientific: ['marker'] },
@@ -697,7 +713,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("import { decimalSpelling } from '@sittir/common/portable/utils';");
@@ -715,7 +732,7 @@ describe('the pinned child emits a portable build module', () => {
 				grammar: 'python',
 				node: 'PythonNode',
 				map: 'PythonMap',
-				imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+				imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 				table: {
 					builders: { call: 'config', argumentList: 'config', argumentListElements: 'elements', generatorExpression: 'nullary' },
 					paths: {
@@ -723,7 +740,7 @@ describe('the pinned child emits a portable build module', () => {
 						'expression.generator': { root: false, arms: [{ kind: 2, builder: 'generatorExpression', when: [], slots: [], presets: [], flags: {} }] }
 					}
 				},
-				slots: { 'expression.call': { arguments: { paths: [...paths], texts: [], unmapped: [], string: false, scalars: [], optional: false } } },
+				slots: { 'expression.call': { arguments: { paths: [...paths], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 				viewed: [...paths],
 				textPaths: [],
 				textInputs: [],
@@ -732,7 +749,8 @@ describe('the pinned child emits a portable build module', () => {
 				flags: {},
 				facts: {},
 				holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 			});
 		const within: readonly PortableContainer[] = [{ builder: 'argumentList', key: 'arguments' }, { builder: 'argumentListElements', key: 'items' }];
 		const listed = await run([{ at: [1, 'arguments'], kinds: [2] }, { at: [3, 'items'], kinds: [4], within, many: true }], ['expression.generator']);
@@ -757,7 +775,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: { builders: { stringFragment: 'text' }, paths: { 'literal.string.text': { root: true, arms: [{ kind: 1, builder: 'stringFragment', when: [], slots: [], presets: [], flags: {} }] } } },
 			slots: {},
 			viewed: [],
@@ -768,7 +786,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-				decided: {}
+				decided: {},
+			narrowings: {}
 		});
 		expect(text.includes("return b.stringFragment(typeof input === 'string' ? input : input.$value);")).toBe(built);
 		expect(diagnostics.map(({ code }) => code)).toEqual(built ? [] : ['portable-emit-unfit-slot']);
@@ -782,7 +801,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { functionDefinition: 'config', block: 'nullary', dottedName: 'nullary' },
 				paths: {
@@ -791,7 +810,7 @@ describe('the pinned child emits a portable build module', () => {
 					'identifier.qualified': { root: false, arms: [{ kind: 8, builder: 'dottedName', when: [], slots: [], presets: [], flags: {} }] }
 				}
 			},
-			slots: { 'declaration.function': { body: { paths: [...viewed], texts: [], unmapped: [], string: false, scalars: [], optional: false } } },
+			slots: { 'declaration.function': { body: { paths: [...viewed], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 			viewed: [...viewed],
 			textPaths: [],
 			textInputs: [],
@@ -800,7 +819,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: { 'declaration.function': { body: 'statement.block' } }
+			narrowings: {},
+		decided: { 'declaration.function': { body: 'statement.block' } }
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain('const declaration_function$1_body = (');
@@ -810,12 +830,12 @@ describe('the pinned child emits a portable build module', () => {
 		expect(text.includes('case undefined:')).toBe(switched);
 	}, 60_000);
 
-	const exact = (optional: boolean) => ({ paths: ['statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional });
+	const exact = (optional: boolean) => ({ paths: ['statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional, narrowed: [] });
 	const functionWithBody: PinnedInput<'portableBuild'> = {
 		grammar: 'python',
 		node: 'PythonNode',
 		map: 'PythonMap',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js' },
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 		table: {
 			builders: { functionDefinition: 'config', block: 'nullary' },
 			paths: {
@@ -835,6 +855,7 @@ describe('the pinned child emits a portable build module', () => {
 		flags: {},
 		facts: {},
 		holes: [],
+		narrowings: {},
 		decided: { 'declaration.function': { body: 'statement.block' } }
 	};
 
@@ -863,7 +884,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { functionDefinition: 'config', block: 'nullary', suiteBlock: 'forwarded', expressionStatement: 'direct', string: 'nullary', typeParams: 'forwarded', typeParamsItems: 'elements', typeVar: 'nullary', formalParameters: 'forwarded', formalParametersElements: 'elements', requiredParameter: 'nullary' },
 				paths: {
@@ -876,10 +897,10 @@ describe('the pinned child emits a portable build module', () => {
 			},
 			slots: {
 				'declaration.function': {
-					body: { paths: ['statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional: false },
-					doc: { paths: ['literal.string'], texts: [], unmapped: [], string: false, scalars: [], optional: true },
-					typeParameters: { paths: ['declaration.type_parameter'], texts: [], unmapped: [], string: false, scalars: [], optional: true },
-					parameters: { paths: ['declaration.parameter'], texts: [], unmapped: [], string: false, scalars: [], optional: false }
+					body: { paths: ['statement.block'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] },
+					doc: { paths: ['literal.string'], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] },
+					typeParameters: { paths: ['declaration.type_parameter'], texts: [], unmapped: [], string: false, scalars: [], optional: true, narrowed: [] },
+					parameters: { paths: ['declaration.parameter'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] }
 				}
 			},
 			viewed: ['statement.block', 'literal.string', 'declaration.type_parameter', 'declaration.parameter'],
@@ -890,6 +911,7 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
+			narrowings: {},
 			decided: { 'declaration.function': { body: 'statement.block', doc: 'literal.string', typeParameters: 'declaration.type_parameter', parameters: 'declaration.parameter' } }
 		});
 	const body: PortableSlotRoute = { name: 'body', steps: [{ key: 'body' }], multiple: false, list: false, seats: [{ at: [1, 'body'], kinds: [7] }] };
@@ -957,12 +979,12 @@ describe('the pinned child emits a portable build module', () => {
 
 	it("picks an arm by the render options' variant as the interpreter does: by whether the texts its slots hold are ones the arm's seats spell", async () => {
 		const statements = (seats: readonly PortableSeat[]): PortableSlotRoute => ({ name: 'statements', steps: [{ key: 'statements' }], multiple: true, list: true, seats });
-		const set = (paths: readonly string[], string: boolean) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional: false });
+		const set = (paths: readonly string[], string: boolean) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional: false, narrowed: [] });
 		const { text, diagnostics } = await runPinned('portableBuild', {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { functionDefinition: 'config', suiteInline: 'config', block: 'config', identifier: 'text' },
 				paths: {
@@ -995,7 +1017,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("if ((value.statements ?? []).every((item) => typeof item !== 'string' || ['pass'].includes(item))) return statement_block$308(value);");
@@ -1006,7 +1029,7 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it('places an arm whose seats set flags on it in the seat that sets the flags the input states, and builds it without them, as the interpreter does', async () => {
-		const set = (paths: readonly string[], string = false) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional: false });
+		const set = (paths: readonly string[], string = false) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional: false, narrowed: [] });
 		const statements: PortableSlotRoute = {
 			name: 'statements',
 			steps: [{ key: 'statements' }],
@@ -1021,7 +1044,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'rust',
 			node: 'RustNode',
 			map: 'RustMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { block: 'config', expressionStatement: 'config', macroInvocation: 'config', identifier: 'text' },
 				paths: {
@@ -1041,7 +1064,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: { 'expression.call.macro': ['terminated'] },
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		const { statement, expression } = (await imported(text)) as {
@@ -1055,14 +1079,14 @@ describe('the pinned child emits a portable build module', () => {
 	}, 60_000);
 
 	it("picks an arm by the kinds a slot builds, sends a path the arm's kinds test excludes to another arm, and reports no unplaced arm for that path", async () => {
-		const set = (paths: readonly string[]) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional: false });
+		const set = (paths: readonly string[]) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] });
 		const expression = (kind: number, kinds: readonly number[]): PortableSlotRoute => ({ name: 'expression', steps: [{ key: 'expression' }], multiple: false, list: false, seats: [{ at: [kind, 'expression'], kinds }] });
 		const nullary = (kind: number, builder: string) => ({ root: true, arms: [{ kind, builder, when: [], slots: [], presets: [], flags: {} }] });
 		const { text, diagnostics } = await runPinned('portableBuild', {
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { parenthesizedSequence: 'config', parenthesizedExpression: 'config', sequenceExpression: 'nullary', awaitExpression: 'nullary' },
 				paths: {
@@ -1086,7 +1110,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain('[272].includes(expression_parenthesized$417_expression$kind(input.expression) ?? -1)');
@@ -1102,7 +1127,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { unaryExpression: 'config', intLiteral: 'direct', floatLiteral: 'direct' },
 				paths: {
@@ -1120,7 +1145,7 @@ describe('the pinned child emits a portable build module', () => {
 					}
 				}
 			},
-			slots: { 'expression.unary': { operand: { paths: ['literal.number'], texts: [], unmapped: [], string: false, scalars: [], optional: false } } },
+			slots: { 'expression.unary': { operand: { paths: ['literal.number'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 			viewed: ['expression.unary', 'literal.number'],
 			textPaths: [],
 			textInputs: [],
@@ -1129,7 +1154,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("if (typeof input.$value === 'bigint') return unnumbered('literal.number', 'bigint');");
@@ -1149,7 +1175,7 @@ describe('the pinned child emits a portable build module', () => {
 			grammar: 'typescript',
 			node: 'TypescriptNode',
 			map: 'TypeScriptMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { parameterDeclaration: 'config', qualifiedType: 'nullary', typeIdentifier: 'nullary' },
 				paths: {
@@ -1161,7 +1187,7 @@ describe('the pinned child emits a portable build module', () => {
 					'type.primitive.boolean': { root: false, arms: [{ kind: 41, builder: 'typeIdentifier', when: [], slots: [], presets: [], flags: {} }] }
 				}
 			},
-			slots: { 'declaration.parameter': { type: { paths: ['identifier.qualified', 'type.primitive.boolean'], texts: [], unmapped: [], string: false, scalars: [], optional: false } } },
+			slots: { 'declaration.parameter': { type: { paths: ['identifier.qualified', 'type.primitive.boolean'], texts: [], unmapped: [], string: false, scalars: [], optional: false, narrowed: [] } } },
 			viewed: ['declaration.parameter', 'identifier.qualified', 'type.primitive.boolean'],
 			textPaths: [],
 			textInputs: [],
@@ -1170,7 +1196,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: {},
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("case 'identifier.qualified':");
@@ -1202,12 +1229,12 @@ describe('the pinned child emits a portable build module', () => {
 			]
 		};
 		const method = (facts: readonly PortableSpelledFact[], slots: readonly PortableSlotRoute[] = []) => [{ kind: 361, builder: 'functionDefinition', when: [], slots, presets: [], flags: {}, facts }];
-		const set = (paths: readonly string[], optional = true, string = false) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional });
+		const set = (paths: readonly string[], optional = true, string = false) => ({ paths, texts: [], unmapped: [], string, scalars: [], optional, narrowed: [] });
 		const { text: module, diagnostics } = await runPinned('portableBuild', {
 			grammar: 'python',
 			node: 'PythonNode',
 			map: 'PythonMap',
-			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js' },
+			imports: { vocabulary: '@sittir/types/vocabulary', builders: './builders.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: './nodes.js', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 			table: {
 				builders: { functionDefinition: 'config', decoratedDefinition: 'config', decorator: 'config', identifier: 'text', attribute: 'config', block: 'config' },
 				paths: {
@@ -1249,7 +1276,8 @@ describe('the pinned child emits a portable build module', () => {
 			flags: {},
 			facts: { 'declaration.method': ['override', 'static'], 'declaration.property.getter': ['getter', 'override'], 'declaration.property.setter': ['setter'] },
 			holes: [],
-			decided: {}
+			decided: {},
+			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
 		type Build = (input: object) => unknown;
@@ -1290,7 +1318,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 	const word = (holder: number, key: string): PortableSeat => ({ ...seat(holder, key, [1]), leaf: 'identifier', texts: [1] });
 	const route = (name: string, steps: readonly PortableSlotStep[], seats: readonly PortableSeat[], more: Partial<PortableSlotRoute> = {}): PortableSlotRoute => ({ name, steps, multiple: false, seats, ...more });
 	const arm = (kind: number, builder: string, slots: readonly PortableSlotRoute[], more: Partial<PortableBuildArm> = {}): PortableBuildArm => ({ kind, builder, when: [], slots, presets: [], flags: {}, ...more });
-	const exact = (paths: readonly string[], optional = false) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional });
+	const exact = (paths: readonly string[], optional = false) => ({ paths, texts: [], unmapped: [], string: false, scalars: [], optional, narrowed: [] });
 	const CALL = 10;
 	const MEMBER = 20;
 	const table: PortableBuildTable = {
@@ -1316,7 +1344,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		grammar: 'g',
 		map: 'GMap',
 		node: 'GNode',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js' },
+		imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types' },
 		table,
 		slots: {
 			'expression.call.member': { function: exact(['expression.member']), typeArguments: exact(['identifier'], true) },
@@ -1330,7 +1358,8 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		flags: {},
 		facts: {},
 		holes: [],
-		decided: {}
+		decided: {},
+		narrowings: {}
 	};
 
 	it('builds a structure in the whole route through the mount, with the routes that reach through it, and a built node in the slot itself', async () => {

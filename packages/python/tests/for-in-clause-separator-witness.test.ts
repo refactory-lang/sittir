@@ -19,7 +19,7 @@ describe('for_in_clause right side — a bare-tuple iterable', () => {
 	const clause = comprehension.clauses()[0] as ForInClause;
 
 	it('holds the two lambdas alone: the field-tagged `,` is punctuation', () => {
-		expect(clause.iterables().map((iterable) => iterable.$type)).toEqual([py.kinds.LambdaWithinForInClause, py.kinds.LambdaWithinForInClause]);
+		expect(clause.iterables().map((iterable) => iterable.$type)).toEqual([py.kinds.LambdaExpression, py.kinds.LambdaExpression]);
 	});
 
 	it('renders back to its source', () => {

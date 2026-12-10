@@ -103,7 +103,12 @@ export interface PortableIds {
 		| TSKindId.CastExpression
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.EscapeSequenceArm1
@@ -113,7 +118,8 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
 		| TSKindId.FieldAccess
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.InstanceofExpression
@@ -207,7 +213,12 @@ export interface PortableIds {
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.EscapeSequenceArm1
@@ -216,7 +227,8 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -256,7 +268,12 @@ export interface PortableIds {
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.EscapeSequenceArm1
@@ -265,7 +282,8 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -282,13 +300,27 @@ export interface PortableIds {
 	'literal.null': TSKindId.NullLiteral;
 	'literal.number':
 		| TSKindId.BinaryIntegerLiteral
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.OctalIntegerLiteral;
-	'literal.number.float': TSKindId.DecimalFloatingPointLiteral | TSKindId.HexFloatingPointLiteral;
+	'literal.number.float':
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2;
 	'literal.number.integer':
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.DecimalIntegerLiteralArm1
@@ -322,7 +354,12 @@ export interface PortableIds {
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.EscapeSequenceArm1
@@ -332,7 +369,8 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
 		| TSKindId.FieldAccess
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.MethodInvocationArm
@@ -366,7 +404,12 @@ export interface PortableIds {
 		| TSKindId.BinaryIntegerLiteral
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.EscapeSequenceArm1
@@ -375,7 +418,8 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm4
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
@@ -412,7 +456,12 @@ export interface PortableIds {
 		| TSKindId.ConstantDeclaration
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.ContinueStatement
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.DoStatement
@@ -429,7 +478,8 @@ export interface PortableIds {
 		| TSKindId.FieldDeclaration
 		| TSKindId.ForStatement
 		| TSKindId.FormalParameter
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.IfStatement
@@ -512,7 +562,12 @@ export interface PortableIds {
 		| TSKindId.CastExpression
 		| TSKindId.CharacterLiteral
 		| TSKindId.ClassLiteral
-		| TSKindId.DecimalFloatingPointLiteral
+		| TSKindId.DecimalFloatingPointLiteralArm1
+		| TSKindId.DecimalFloatingPointLiteralArm2
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm3Arm2
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm1
+		| TSKindId.DecimalFloatingPointLiteralArm4Arm2
 		| TSKindId.DecimalIntegerLiteralArm1
 		| TSKindId.DecimalIntegerLiteralArm2
 		| TSKindId.EscapeSequenceArm1
@@ -522,7 +577,8 @@ export interface PortableIds {
 		| TSKindId.EscapeSequenceArm5
 		| TSKindId.False
 		| TSKindId.FieldAccess
-		| TSKindId.HexFloatingPointLiteral
+		| TSKindId.HexFloatingPointLiteralArm1
+		| TSKindId.HexFloatingPointLiteralArm2
 		| TSKindId.HexIntegerLiteral
 		| TSKindId.Identifier
 		| TSKindId.InstanceofExpression
@@ -2615,7 +2671,12 @@ const table: PortableTable = {
 				TSKindId.CastExpression,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassLiteral,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.EscapeSequenceArm1,
@@ -2625,7 +2686,8 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
 				TSKindId.FieldAccess,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.Identifier,
 				TSKindId.InstanceofExpression,
@@ -2736,7 +2798,12 @@ const table: PortableTable = {
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassLiteral,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.EscapeSequenceArm1,
@@ -2745,7 +2812,8 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm4,
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
@@ -2799,7 +2867,12 @@ const table: PortableTable = {
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassLiteral,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.EscapeSequenceArm1,
@@ -2808,7 +2881,8 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm4,
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
@@ -2829,17 +2903,32 @@ const table: PortableTable = {
 		'literal.number': {
 			ids: [
 				TSKindId.BinaryIntegerLiteral,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.OctalIntegerLiteral
 			],
 			exact: true
 		},
 		'literal.number.float': {
-			ids: [TSKindId.DecimalFloatingPointLiteral, TSKindId.HexFloatingPointLiteral],
+			ids: [
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2
+			],
 			exact: true
 		},
 		'literal.number.integer': {
@@ -2888,7 +2977,12 @@ const table: PortableTable = {
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassLiteral,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.EscapeSequenceArm1,
@@ -2898,7 +2992,8 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
 				TSKindId.FieldAccess,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.Identifier,
 				TSKindId.MethodInvocationArm,
@@ -2942,7 +3037,12 @@ const table: PortableTable = {
 				TSKindId.BinaryIntegerLiteral,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassLiteral,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.EscapeSequenceArm1,
@@ -2951,7 +3051,8 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm4,
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.MultilineStringFragment,
 				TSKindId.NullLiteral,
@@ -2993,7 +3094,12 @@ const table: PortableTable = {
 				TSKindId.ConstantDeclaration,
 				TSKindId.ConstructorDeclaration,
 				TSKindId.ContinueStatement,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.DoStatement,
@@ -3010,7 +3116,8 @@ const table: PortableTable = {
 				TSKindId.FieldDeclaration,
 				TSKindId.ForStatement,
 				TSKindId.FormalParameter,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.Identifier,
 				TSKindId.IfStatement,
@@ -3103,7 +3210,12 @@ const table: PortableTable = {
 				TSKindId.CastExpression,
 				TSKindId.CharacterLiteral,
 				TSKindId.ClassLiteral,
-				TSKindId.DecimalFloatingPointLiteral,
+				TSKindId.DecimalFloatingPointLiteralArm1,
+				TSKindId.DecimalFloatingPointLiteralArm2,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm3Arm2,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm1,
+				TSKindId.DecimalFloatingPointLiteralArm4Arm2,
 				TSKindId.DecimalIntegerLiteralArm1,
 				TSKindId.DecimalIntegerLiteralArm2,
 				TSKindId.EscapeSequenceArm1,
@@ -3113,7 +3225,8 @@ const table: PortableTable = {
 				TSKindId.EscapeSequenceArm5,
 				TSKindId.False,
 				TSKindId.FieldAccess,
-				TSKindId.HexFloatingPointLiteral,
+				TSKindId.HexFloatingPointLiteralArm1,
+				TSKindId.HexFloatingPointLiteralArm2,
 				TSKindId.HexIntegerLiteral,
 				TSKindId.Identifier,
 				TSKindId.InstanceofExpression,
@@ -3471,7 +3584,12 @@ const table: PortableTable = {
 			}
 		],
 		[TSKindId.ContinueStatement]: [{ path: 'statement.continue', within: [], test: [] }],
-		[TSKindId.DecimalFloatingPointLiteral]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.DecimalFloatingPointLiteralArm1]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.DecimalFloatingPointLiteralArm2]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.DecimalFloatingPointLiteralArm3Arm1]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.DecimalFloatingPointLiteralArm3Arm2]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.DecimalFloatingPointLiteralArm4Arm1]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.DecimalFloatingPointLiteralArm4Arm2]: [{ path: 'literal.number.float', within: [], test: [] }],
 		[TSKindId.DecimalIntegerLiteralArm1]: [{ path: 'literal.number.integer', within: [], test: [] }],
 		[TSKindId.DecimalIntegerLiteralArm2]: [{ path: 'literal.number.integer', within: [], test: [] }],
 		[TSKindId.DoStatement]: [{ path: 'statement.loop.do_while', within: [], test: [] }],
@@ -3542,7 +3660,8 @@ const table: PortableTable = {
 		[TSKindId.ForStatement]: [{ path: 'statement.loop.counted', within: [], test: [] }],
 		[TSKindId.FormalParameter]: [{ path: 'declaration.parameter', within: [], test: [] }],
 		[TSKindId.GenericType]: [{ path: 'type.generic', within: [], test: [] }],
-		[TSKindId.HexFloatingPointLiteral]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.HexFloatingPointLiteralArm1]: [{ path: 'literal.number.float', within: [], test: [] }],
+		[TSKindId.HexFloatingPointLiteralArm2]: [{ path: 'literal.number.float', within: [], test: [] }],
 		[TSKindId.HexIntegerLiteral]: [{ path: 'literal.number.integer.hex', within: [], test: [] }],
 		[TSKindId.Identifier]: [{ path: 'identifier', within: [], test: [] }],
 		[TSKindId.IfStatement]: [{ path: 'statement.if', within: [], test: [] }],

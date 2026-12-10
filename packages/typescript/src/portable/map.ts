@@ -38808,7 +38808,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 			readonly file: TSKindId.Program;
 			readonly identifier: TSKindId.DefaultKeyword | TSKindId.Identifier | TSKindId.PrivatePropertyIdentifier;
 			readonly 'identifier.qualified':
-				| TSKindId.NestedIdentifier
+				| TSKindId.QualifiedIdentifier
 				| TSKindId.NestedTypeIdentifier
 				| TSKindId.TypeQueryMemberExpression
 				| TSKindId.TypeQueryMemberExpressionInTypeAnnotation;
@@ -39481,6 +39481,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.predicate.asserts': { readonly value: 'type.predicate' };
 		readonly 'type.template': { readonly elements: 'element.template.substitution' };
 	};
+	readonly narrowings: {};
 	readonly tails: {
 		readonly 'attribute.call': {
 			readonly arguments: {

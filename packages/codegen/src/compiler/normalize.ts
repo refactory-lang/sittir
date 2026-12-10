@@ -45,7 +45,7 @@ import { absorbAlignedIds, absorbIds, armsCanFactor, factoredSeqOf, nonPositionF
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { collectGeneratedKindEntries } from '../dsl/symbol-table.ts';
-import { aliasEnvelopeStorages, withAliasEnvelopeEntries } from './alias-envelopes.ts';
+import { aliasEnvelopeStorages, copyFoldBodies, foldStorages, withAliasEnvelopeEntries } from './alias-envelopes.ts';
 
 export class NormalizeCtx extends BaseCtx<'link'> {
 	readonly inlineKinds: ReadonlySet<string>;
@@ -288,6 +288,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		nodelessExtrasRun: linked.nodelessExtrasRun,
 		lineEndings: linked.lineEndings,
 		displayUnions: linked.displayUnions,
+		folds: linked.folds,
 		topLevelAliasBodies: linked.topLevelAliasBodies,
 		leafTextPatterns: linked.leafTextPatterns,
 		externalRoles: linked.externalRoles,
@@ -341,7 +342,10 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		}
 	}
 
-	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word);
+	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word, linked.folds, linked.displayUnions);
+	const folds = foldStorages(simplifiedRules, linked.folds);
+	copyFoldBodies(simplifiedRules, folds);
+	copyFoldBodies(normalizedRules, folds);
 
 	return {
 		name: linked.name,
@@ -362,6 +366,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		nodelessExtrasRun: linked.nodelessExtrasRun,
 		lineEndings: linked.lineEndings,
 		displayUnions: linked.displayUnions,
+		folds: linked.folds,
 		topLevelAliasBodies: linked.topLevelAliasBodies,
 		aliasStorages,
 		leafTextPatterns: withAliasEnvelopeEntries(linked.leafTextPatterns, aliasStorages),

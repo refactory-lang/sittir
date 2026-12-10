@@ -623,6 +623,7 @@ export interface PortableIds {
 	'statement.return': TSKindId.ReturnStatement;
 	'statement.switch': TSKindId.ExpressionSwitchStatement | TSKindId.TypeSwitchStatement;
 	type:
+		| 268
 		| TSKindId.ArrayType
 		| TSKindId.FunctionType
 		| TSKindId.GenericType
@@ -639,7 +640,7 @@ export interface PortableIds {
 	'type.identifier': TSKindId.Identifier | TSKindId.QualifiedType;
 	'type.object': TSKindId.StructType;
 	'type.parenthesized': TSKindId.ParenthesizedType;
-	'type.pointer': TSKindId.PointerType;
+	'type.pointer': 268 | TSKindId.PointerType;
 }
 
 export interface PortableTexts {
@@ -2898,6 +2899,7 @@ const table: PortableTable = {
 		'statement.switch': { ids: [TSKindId.ExpressionSwitchStatement, TSKindId.TypeSwitchStatement], exact: true },
 		type: {
 			ids: [
+				268,
 				TSKindId.ArrayType,
 				TSKindId.FunctionType,
 				TSKindId.GenericType,
@@ -2918,9 +2920,10 @@ const table: PortableTable = {
 		'type.identifier': { ids: [TSKindId.Identifier, TSKindId.QualifiedType], exact: true, targets: ['identifier'] },
 		'type.object': { ids: [TSKindId.StructType], exact: true },
 		'type.parenthesized': { ids: [TSKindId.ParenthesizedType], exact: true },
-		'type.pointer': { ids: [TSKindId.PointerType], exact: true }
+		'type.pointer': { ids: [268, TSKindId.PointerType], exact: true }
 	},
 	entries: {
+		[268]: [{ path: 'type.pointer', within: [], test: [] }],
 		[TSKindId.ArrayType]: [{ path: 'type.array', within: [], test: [] }],
 		[TSKindId.AssignmentStatement]: [
 			{

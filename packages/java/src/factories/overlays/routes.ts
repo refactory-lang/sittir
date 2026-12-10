@@ -9,22 +9,6 @@ import type * as StrictBuilders from '../strict.js';
 export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
 export interface Routes<Builders extends AnyBuilders> {
-	readonly decimalFloatingPointLiteral: Builders['buildDecimalFloatingPointLiteral'] & {
-		readonly arm1: Builders['buildDecimalFloatingPointLiteralArm1'];
-		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm2;
-	};
-	readonly hexFloatingPointLiteral$arm1: Seat<
-		ArgsOf<Builders['buildHexFloatingPointLiteralArm1']>,
-		ReturnType<typeof F.buildHexFloatingPointLiteral>
-	>;
-	readonly hexFloatingPointLiteral$arm2: Seat<
-		ArgsOf<Builders['buildHexFloatingPointLiteralArm2']>,
-		ReturnType<typeof F.buildHexFloatingPointLiteral>
-	>;
-	readonly hexFloatingPointLiteral: Builders['buildHexFloatingPointLiteral'] & {
-		readonly arm1: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm1'];
-		readonly arm2: Overlay.Routes<Builders>['hexFloatingPointLiteral$arm2'];
-	};
 	readonly multilineStringLiteralArm1$arm1: Seat<
 		ArgsOf<typeof F.buildEscapeSequenceArm1>,
 		ReturnType<typeof F.buildMultilineStringLiteralArm1>
@@ -469,6 +453,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly arm1: typeof F.buildDecimalIntegerLiteralArm1;
 		readonly arm2: typeof F.buildDecimalIntegerLiteralArm2;
 	};
+	readonly hexFloatingPointLiteral: typeof F.buildHexFloatingPointLiteralArm1 & {
+		readonly arm1: typeof F.buildHexFloatingPointLiteralArm1;
+		readonly arm2: Builders['buildHexFloatingPointLiteralArm2'];
+	};
 	readonly stringLiteral: Builders['buildStringLiteralLine'] & {
 		readonly line: Builders['buildStringLiteralLine'];
 		readonly textBlock: Builders['buildStringLiteralTextBlock'];
@@ -516,6 +504,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly decimalFloatingPointLiteralArm4: typeof F.buildDecimalFloatingPointLiteralArm4Arm1 & {
 		readonly arm1: typeof F.buildDecimalFloatingPointLiteralArm4Arm1;
 		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm4Arm2;
+	};
+	readonly decimalFloatingPointLiteral: typeof F.buildDecimalFloatingPointLiteralArm2 & {
+		readonly arm1: Builders['buildDecimalFloatingPointLiteralArm1'];
+		readonly arm2: typeof F.buildDecimalFloatingPointLiteralArm2;
+		readonly arm3: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm3'];
+		readonly arm4: Overlay.Routes<Builders>['decimalFloatingPointLiteralArm4'];
 	};
 	readonly literal: {
 		readonly decimalInteger: Overlay.Routes<Builders>['decimalIntegerLiteral'];
@@ -1138,15 +1132,6 @@ const _built = (v: unknown): boolean => typeof v === 'object' && v !== null && '
 // bare-text call must keep its one-argument arity.
 const _fwd = <R>(f: unknown, arg: unknown, options: unknown): R =>
 	options === undefined ? _s<R>(f)(arg) : _s<R>(f)(arg, options);
-
-export const hexFloatingPointLiteral$arm1 =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const hexFloatingPointLiteral$arm2 =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const multilineStringLiteralArm1$arm1 =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

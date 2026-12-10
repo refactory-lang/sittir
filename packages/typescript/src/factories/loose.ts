@@ -49,7 +49,6 @@ export {
 	coerceToObjectAssignmentPattern as buildObjectAssignmentPattern,
 	coerceToArray as buildArray,
 	coerceToArrayPattern as buildArrayPattern,
-	coerceToNestedIdentifier as buildNestedIdentifier,
 	coerceToClass as buildClass,
 	coerceToClassDeclaration as buildClassDeclaration,
 	coerceToClassHeritage as buildClassHeritage,
@@ -113,7 +112,6 @@ export {
 	coerceToModule as buildModule,
 	coerceToInternalModule as buildInternalModule,
 	coerceToImportAlias as buildImportAlias,
-	coerceToNestedTypeIdentifier as buildNestedTypeIdentifier,
 	coerceToInterfaceDeclaration as buildInterfaceDeclaration,
 	coerceToExtendsTypeClause as buildExtendsTypeClause,
 	coerceToEnumDeclaration as buildEnumDeclaration,
@@ -274,6 +272,7 @@ export {
 	coerceToReceiverParameterDeclaration as buildReceiverParameterDeclaration,
 	coerceToFormalParametersElementsReceiver as buildFormalParametersElementsReceiver,
 	coerceToFormalParametersElementsReceiverGroup as buildFormalParametersElementsReceiverGroup,
+	coerceToQualifiedIdentifier as buildQualifiedIdentifier,
 	coerceToInterfaceBody as buildInterfaceBody,
 	coerceToThisType as buildThisType
 } from './coerce.js';
