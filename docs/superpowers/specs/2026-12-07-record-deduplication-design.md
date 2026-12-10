@@ -91,6 +91,8 @@ One resolver, in Rust and in TypeScript, resolves every TextRef:
 
 A leaf's kind takes steps 1 and 2. Its span in its source takes the offset besides, and no pool lookup. JavaScript reads a source entry's bytes through its `SourceText`, one per pool entry, as today.
 
+The native query behind `$query()`, `$descendants` among its walks, names each leaf it yields by its holder, its site and its TextRef, where it named the holder, the site, the start, the end and the kind. So the leaf's span, kind and source come from its TextRef, one resolution per leaf, and never from a lookup through its holder (the user, 2026-12-10, "(a) Query passes TextRef", over an arena-side map from holder to source entry). It changes what a native addon export returns, an API change the dedup PR lists.
+
 The resolver gives original or constructed bytes. It applies no replacement range (§ Rendering).
 
 ### Records and spans
