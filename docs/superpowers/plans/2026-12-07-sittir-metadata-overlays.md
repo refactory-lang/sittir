@@ -27,7 +27,7 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 - Phase 2 is Tasks 7–8, one PR on `feat/metadata-rule-bag`. Task 7 is done. Task 8 is carried whole in this PR, as the user chose on 2026-12-08: 8a (one bag, `annotations`) is done, and 8b's first part (`coOptional` and the render keys become fields) is done, both with byte-identical generated output. 8b is done as well: the rule bag is an opaque brand the rule passes carry unread, and assembly reads it through the arm facts. The generated moves are the `definedBy: "enrich"` labels in `grammar.json` and nine polymorph parents in `node-model.json5`; `parser.c`, factories, types and the crates are byte-identical. Phase 2 merged as 1db3245b2.
 - Phase 3 is Tasks 9 and 9b: the measurement (done 2026-12-08), then hoisting from structure and cycles, merged as 7ff32e9e8 (2026-12-09).
 - Phase 4 is Tasks 10–11.
-- Phase 5, the bindings compiler, is Task 12.
+- Phase 5, the bindings compiler, is Task 12: done.
 - Phase 6, render seams and preferences, is Task 13: a sizing.
 - Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17.
 
@@ -492,6 +492,8 @@ Starts after the rule-library branch has merged. Spec §8 sizes it.
 
 ### Task 12: `bindings/` leaves the compiler's project
 
+**Status:** done. Two things differ from the files below. The assert is in `generate.ts::compileForGeneration`, which `generate` and `run-codegen.ts`'s gated compile both call: `gen` compiles in `run-codegen.ts` and hands that compilation to `generate`, so an assert only beside `generate`'s own compile would never run for it. `src/scripts/verify-manifests-cli.ts` also leaves the compiler's project, since it imports the manifest script.
+
 **Files:**
 - Modify: `packages/codegen/tsconfig.compiler.json`. `exclude` gains `src/bindings` and `src/scripts/generated-manifest.ts`, and loses the per-file `src/bindings/*` entries.
 - Modify: `compiler/compile.ts:45–46`. The `assertPackageBindingsFresh` call and its `bound` guard go.
@@ -499,19 +501,19 @@ Starts after the rule-library branch has merged. Spec §8 sizes it.
 - Modify: the layering gate. `bindings/**` joins the allowed readers, and the `grammar-bindings.ts` and `input.ts` allowlist goes.
 - Test: `packages/codegen/src/__tests__/compiler-project.test.ts`, which gains `expect(project.exclude).toContain('src/bindings')`.
 
-- [ ] **Step 1: Add the assertion, and see it fail**
+- [x] **Step 1: Add the assertion, and see it fail**
 
 Run: `pnpm exec vitest run packages/codegen/src/__tests__/compiler-project.test.ts`
 Expected: FAIL on `src/bindings`.
 
-- [ ] **Step 2: List `compileGrammar`'s callers** (`search` with `regex=true` for `compileGrammar\(`). Each one other than `generate.ts` loses the freshness assert. Name each in the PR, saying whether the generated-output check covers it.
-- [ ] **Step 3: Move the call, and widen the exclude and the gate**
-- [ ] **Step 4: Run the compiler project, the gate and the suite; regen and validate**
+- [x] **Step 2: List `compileGrammar`'s callers** (`search` with `regex=true` for `compileGrammar\(`). Each one other than `generate.ts` loses the freshness assert. Name each in the PR, saying whether the generated-output check covers it.
+- [x] **Step 3: Move the call, and widen the exclude and the gate**
+- [x] **Step 4: Run the compiler project, the gate and the suite; regen and validate**
 
 Run: `pnpm --dir packages/codegen exec tsrs -p tsconfig.compiler.json && pnpm exec vitest run packages/codegen packages/tools && pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
 Expected: tsrs exit 0, and the suite has the base's failures only. The status is empty, and `validate history` shows no row change.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git commit -m "build(codegen): the bindings compiler leaves the compiler's project; generate asserts bindings freshness"

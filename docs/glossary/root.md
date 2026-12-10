@@ -930,6 +930,10 @@ cuts them (the expected tree is not kept).
 
 The directory that holds `grammar`'s corpus: its fetched upstream files (`upstreamCorpusDir`) and its sittir-authored entries (`localCorpusPath`), both derived from it. Generation reads no corpus for a grammar without one (`join-seams/index.ts::corpusSourcesOf`).
 
+### `packages/codegen/src/generate.ts::compileForGeneration`
+
+The compile whose result generation emits from: `compileGrammar`, after refusing stale grammar bindings for a package it reads them from (`bindings/module.ts::assertPackageBindingsFresh`). `generate` and `run-codegen.ts`'s gated compile both go through it, since the latter hands its compilation to the former. A caller of `compileGrammar` itself does not get the check.
+
 ### `packages/codegen/src/generate.ts::generate`
 
 ```text

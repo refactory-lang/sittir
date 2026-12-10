@@ -6,10 +6,10 @@ import { OXFMT_EFFECTIVE_CONFIG } from './oxfmt-config.ts';
 
 import { validateRenderableFromNodeMap, formatRenderableReport } from './validate/renderable.ts';
 
-import { generate } from './generate.ts';
+import { compileForGeneration, generate } from './generate.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
-import { compileGrammar, type Compilation } from './compiler/compile.ts';
+import type { Compilation } from './compiler/compile.ts';
 import {
 	GrammarDiagnosticError,
 	blockedRecords,
@@ -193,7 +193,7 @@ export function missingTranspileDiagnostics(pkg: GrammarPackage): GrammarDiagnos
 async function gatedCompilation(pkg: GrammarPackage, allowDiagnostics: ReadonlySet<string>): Promise<GatedCompilation> {
 	const missing = blockedRecords(missingTranspileDiagnostics(pkg), undefined, allowDiagnostics);
 	if (missing.length > 0) return { records: missing, blocked: missing };
-	const gated = await compileGrammar({
+	const gated = await compileForGeneration({
 		package: pkg,
 		allowDiagnostics,
 		evaluation: { checkGeneratedLayers: true }
