@@ -80,7 +80,7 @@ function main(argv: readonly string[]): void {
 		const to = after.get(name) ?? [];
 		const places = `${from.map((d) => d.file).join(' ') || '(none)'} -> ${to.map((d) => d.file).join(' ') || '(none)'}`;
 		const same = from.length === to.length && from.every((d, i) => d.text === to[i]!.text);
-		console.log(`${same ? 'same' : 'DIFF'}\t${name}\t${places}`);
+		console.log(`${same ? 'text-identical' : 'DIFF'}\t${name}\t${places}`);
 		if (!same && from.length === 1 && to.length === 1) {
 			for (const line of changedLines(from[0]!.text, to[0]!.text)) console.log(`\t${line}`);
 		}
