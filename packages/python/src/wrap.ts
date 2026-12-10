@@ -17673,7 +17673,7 @@ function viewForInClause$target(this: RecordHandle) {
 	return viewSlot<T.Pattern | T.PatternList>(this, 3, 1, 1, 3);
 }
 function viewForInClause$iterables(this: RecordHandle) {
-	return viewSlots<T.Expression | T.LambdaWithinForInClause>(this, 4, 1, 1, 3, 4);
+	return viewSlots<T.Expression | T.LambdaExpression>(this, 4, 1, 1, 3, 4);
 }
 function viewForInClause$trailingComma(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 5, 1, 18, 5));
@@ -21503,7 +21503,7 @@ function viewLambdaExpression$parameters(this: RecordHandle) {
 	);
 }
 function viewLambdaExpression$body(this: RecordHandle) {
-	return viewSlot<T.Expression | T.LambdaWithinForInClause>(this, 3, 1, 3, 3);
+	return viewSlot<T.Expression | T.LambdaExpression>(this, 3, 1, 3, 3);
 }
 function viewLambdaExpression$parameters$native(this: RecordHandle) {
 	return viewSlot<T.LambdaParameters | undefined>(this, 2, 1, 1, 2);

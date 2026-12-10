@@ -2,12 +2,12 @@
 
 import type { NonEmptyArray } from '@sittir/types';
 import type {
-	LambdaParameters,
 	ExpressionList,
 	CasePattern,
 	Yield,
 	Attribute,
 	Subscript,
+	LambdaExpression,
 	Identifier,
 	Pattern,
 	Expression,
@@ -15,7 +15,7 @@ import type {
 } from './types.js';
 export type * from './types.js';
 
-export type ExpressionWithinForInClause = Expression | LambdaWithinForInClause;
+export type ExpressionWithinForInClause = Expression | LambdaExpression;
 
 export type RightHandSide = Expression | ExpressionList | PatternList | Yield;
 
@@ -43,16 +43,7 @@ export type DictionarySplatPattern = {
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
-export type Lambda = {
-	readonly $type: TSKindId.LambdaExpression;
-	readonly parameters: () => LambdaParameters | undefined;
-	readonly body: () => Expression;
-};
-
-export type LambdaWithinForInClause = {
-	readonly $type: TSKindId.LambdaExpression;
-	readonly parameters: () => LambdaParameters | undefined;
-};
+export type Lambda = { readonly $type: TSKindId.LambdaExpression; readonly body: () => Expression };
 
 export type PatternList = {
 	readonly $type: TSKindId.BareTuplePattern;

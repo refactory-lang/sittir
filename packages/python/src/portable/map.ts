@@ -4,7 +4,6 @@ import type {
 	CasePatternList,
 	DictionarySplatPattern,
 	Lambda,
-	LambdaWithinForInClause,
 	ListSplatPattern,
 	PatternList,
 	SplatPatternDictionary,
@@ -935,7 +934,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
 				| SupertypeSurface<Lambda, T.ParsedByKindId>
-				| SupertypeSurface<LambdaWithinForInClause, T.ParsedByKindId>
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15331,6 +15330,7 @@ export interface PythonMap extends V.GrammarMap {
 				| T.FloatScientific.Parsed
 				| T.GeneratorExpression.Parsed
 				| SupertypeSurface<Lambda, T.ParsedByKindId>
+				| T.LambdaExpression.Parsed
 				| T.ListComprehension.Parsed
 				| T.NamedExpression.Parsed
 				| T.NotOperator.Parsed
@@ -15351,117 +15351,230 @@ export interface PythonMap extends V.GrammarMap {
 				| '/'
 				| T.DefaultParameter.Parsed
 				| T.TypedDefaultParameter.Parsed;
-			readonly $forms: V.Form<
-				never,
-				never,
-				{
-					readonly body:
-						| V.Read<PythonMap, 'expression.assignment'>
-						| V.Read<PythonMap, 'expression.await'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
-						| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
-						| V.Read<PythonMap, 'expression.binary.bitwise.and'>
-						| V.Read<PythonMap, 'expression.binary.bitwise.or'>
-						| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
-						| V.Read<PythonMap, 'expression.binary.comparison.chain'>
-						| V.Read<PythonMap, 'expression.binary.comparison.equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.greater'>
-						| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.less'>
-						| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
-						| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-						| V.Read<PythonMap, 'expression.binary.identity.is'>
-						| V.Read<PythonMap, 'expression.binary.identity.is_not'>
-						| V.Read<PythonMap, 'expression.binary.logical.and'>
-						| V.Read<PythonMap, 'expression.binary.logical.or'>
-						| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
-						| V.Read<PythonMap, 'expression.binary.membership.in'>
-						| V.Read<PythonMap, 'expression.binary.membership.not_in'>
-						| V.Read<PythonMap, 'expression.binary.shift.left'>
-						| V.Read<PythonMap, 'expression.binary.shift.right'>
-						| V.Read<PythonMap, 'expression.call'>
-						| V.Read<PythonMap, 'expression.call.member'>
-						| V.Read<PythonMap, 'expression.collection.list'>
-						| V.Read<PythonMap, 'expression.collection.map'>
-						| V.Read<PythonMap, 'expression.collection.set'>
-						| V.Read<PythonMap, 'expression.collection.tuple'>
-						| V.Read<PythonMap, 'expression.comprehension.generator'>
-						| V.Read<PythonMap, 'expression.comprehension.list'>
-						| V.Read<PythonMap, 'expression.comprehension.map'>
-						| V.Read<PythonMap, 'expression.comprehension.set'>
-						| V.Read<PythonMap, 'expression.conditional'>
-						| V.Read<PythonMap, 'expression.lambda'>
-						| V.Read<PythonMap, 'expression.member'>
-						| V.Read<PythonMap, 'expression.parenthesized'>
-						| V.Read<PythonMap, 'expression.subscript'>
-						| V.Read<PythonMap, 'expression.unary.bitwise_not'>
-						| V.Read<PythonMap, 'expression.unary.negation'>
-						| V.Read<PythonMap, 'expression.unary.not'>
-						| V.Read<PythonMap, 'expression.unary.plus'>
-						| V.Read<PythonMap, 'identifier'>
-						| V.Read<PythonMap, 'literal.boolean.false'>
-						| V.Read<PythonMap, 'literal.boolean.true'>
-						| V.Read<PythonMap, 'literal.ellipsis'>
-						| V.Read<PythonMap, 'literal.null'>
-						| V.Read<PythonMap, 'literal.number.float'>
-						| V.Read<PythonMap, 'literal.number.float.leading_point'>
-						| V.Read<PythonMap, 'literal.number.float.scientific'>
-						| V.Read<PythonMap, 'literal.number.integer'>
-						| V.Read<PythonMap, 'literal.number.integer.big'>
-						| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-						| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-						| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-						| V.Read<PythonMap, 'literal.number.integer.binary'>
-						| V.Read<PythonMap, 'literal.number.integer.hex'>
-						| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-						| V.Read<PythonMap, 'literal.number.integer.octal'>
-						| V.Read<PythonMap, 'literal.string'>
-						| V.Read<PythonMap, 'literal.string.bytes'>
-						| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-						| V.Read<PythonMap, 'literal.string.bytes.raw'>
-						| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.concatenated'>
-						| V.Read<PythonMap, 'literal.string.interpolated'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-						| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-						| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-						| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.multiline'>
-						| V.Read<PythonMap, 'literal.string.raw'>
-						| V.Read<PythonMap, 'literal.string.raw.multiline'>
-						| V.Read<PythonMap, 'literal.string.unicode'>
-						| V.Read<PythonMap, 'pattern.rest'>
-						| V.Unmapped<'python:as_pattern'>
-						| T.Attribute.Parsed
-						| T.Await.Parsed
-						| T.BinaryOperator.Parsed
-						| T.BooleanOperator.Parsed
-						| T.Call.Parsed
-						| T.ComparisonOperator.Parsed
-						| T.ConditionalExpression.Parsed
-						| T.FloatLeadingPoint.Parsed
-						| T.FloatPoint.Parsed
-						| T.FloatScientific.Parsed
-						| T.GeneratorExpression.Parsed
-						| T.ListComprehension.Parsed
-						| T.NamedExpression.Parsed
-						| T.NotOperator.Parsed
-						| T.ParenthesizedExpression.Parsed
-						| T.SetComprehension.Parsed
-						| T.String.Parsed
-						| T.Subscript.Parsed
-						| T.UnaryOperator.Parsed;
-				}
-			>;
+			readonly $forms:
+				| V.Form<
+						never,
+						never,
+						{
+							readonly body:
+								| V.Read<PythonMap, 'expression.assignment'>
+								| V.Read<PythonMap, 'expression.await'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+								| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+								| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+								| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+								| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+								| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+								| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.less'>
+								| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+								| V.Read<PythonMap, 'expression.binary.identity.is'>
+								| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+								| V.Read<PythonMap, 'expression.binary.logical.and'>
+								| V.Read<PythonMap, 'expression.binary.logical.or'>
+								| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+								| V.Read<PythonMap, 'expression.binary.membership.in'>
+								| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+								| V.Read<PythonMap, 'expression.binary.shift.left'>
+								| V.Read<PythonMap, 'expression.binary.shift.right'>
+								| V.Read<PythonMap, 'expression.call'>
+								| V.Read<PythonMap, 'expression.call.member'>
+								| V.Read<PythonMap, 'expression.collection.list'>
+								| V.Read<PythonMap, 'expression.collection.map'>
+								| V.Read<PythonMap, 'expression.collection.set'>
+								| V.Read<PythonMap, 'expression.collection.tuple'>
+								| V.Read<PythonMap, 'expression.comprehension.generator'>
+								| V.Read<PythonMap, 'expression.comprehension.list'>
+								| V.Read<PythonMap, 'expression.comprehension.map'>
+								| V.Read<PythonMap, 'expression.comprehension.set'>
+								| V.Read<PythonMap, 'expression.conditional'>
+								| V.Read<PythonMap, 'expression.lambda'>
+								| V.Read<PythonMap, 'expression.member'>
+								| V.Read<PythonMap, 'expression.parenthesized'>
+								| V.Read<PythonMap, 'expression.subscript'>
+								| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+								| V.Read<PythonMap, 'expression.unary.negation'>
+								| V.Read<PythonMap, 'expression.unary.not'>
+								| V.Read<PythonMap, 'expression.unary.plus'>
+								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'literal.boolean.false'>
+								| V.Read<PythonMap, 'literal.boolean.true'>
+								| V.Read<PythonMap, 'literal.ellipsis'>
+								| V.Read<PythonMap, 'literal.null'>
+								| V.Read<PythonMap, 'literal.number.float'>
+								| V.Read<PythonMap, 'literal.number.float.leading_point'>
+								| V.Read<PythonMap, 'literal.number.float.scientific'>
+								| V.Read<PythonMap, 'literal.number.integer'>
+								| V.Read<PythonMap, 'literal.number.integer.big'>
+								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+								| V.Read<PythonMap, 'literal.number.integer.binary'>
+								| V.Read<PythonMap, 'literal.number.integer.hex'>
+								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+								| V.Read<PythonMap, 'literal.number.integer.octal'>
+								| V.Read<PythonMap, 'literal.string'>
+								| V.Read<PythonMap, 'literal.string.bytes'>
+								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+								| V.Read<PythonMap, 'literal.string.bytes.raw'>
+								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.concatenated'>
+								| V.Read<PythonMap, 'literal.string.interpolated'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.multiline'>
+								| V.Read<PythonMap, 'literal.string.raw'>
+								| V.Read<PythonMap, 'literal.string.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.unicode'>
+								| V.Read<PythonMap, 'pattern.rest'>
+								| V.Unmapped<'python:as_pattern'>
+								| T.Attribute.Parsed
+								| T.Await.Parsed
+								| T.BinaryOperator.Parsed
+								| T.BooleanOperator.Parsed
+								| T.Call.Parsed
+								| T.ComparisonOperator.Parsed
+								| T.ConditionalExpression.Parsed
+								| T.FloatLeadingPoint.Parsed
+								| T.FloatPoint.Parsed
+								| T.FloatScientific.Parsed
+								| T.GeneratorExpression.Parsed
+								| T.ListComprehension.Parsed
+								| T.NamedExpression.Parsed
+								| T.NotOperator.Parsed
+								| T.ParenthesizedExpression.Parsed
+								| T.SetComprehension.Parsed
+								| T.String.Parsed
+								| T.Subscript.Parsed
+								| T.UnaryOperator.Parsed;
+						}
+				  >
+				| V.Form<
+						never,
+						never,
+						{
+							readonly body:
+								| V.Read<PythonMap, 'expression.assignment'>
+								| V.Read<PythonMap, 'expression.await'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+								| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+								| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+								| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+								| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+								| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+								| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+								| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.less'>
+								| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+								| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+								| V.Read<PythonMap, 'expression.binary.identity.is'>
+								| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+								| V.Read<PythonMap, 'expression.binary.logical.and'>
+								| V.Read<PythonMap, 'expression.binary.logical.or'>
+								| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+								| V.Read<PythonMap, 'expression.binary.membership.in'>
+								| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+								| V.Read<PythonMap, 'expression.binary.shift.left'>
+								| V.Read<PythonMap, 'expression.binary.shift.right'>
+								| V.Read<PythonMap, 'expression.call'>
+								| V.Read<PythonMap, 'expression.call.member'>
+								| V.Read<PythonMap, 'expression.collection.list'>
+								| V.Read<PythonMap, 'expression.collection.map'>
+								| V.Read<PythonMap, 'expression.collection.set'>
+								| V.Read<PythonMap, 'expression.collection.tuple'>
+								| V.Read<PythonMap, 'expression.comprehension.generator'>
+								| V.Read<PythonMap, 'expression.comprehension.list'>
+								| V.Read<PythonMap, 'expression.comprehension.map'>
+								| V.Read<PythonMap, 'expression.comprehension.set'>
+								| V.Read<PythonMap, 'expression.conditional'>
+								| V.Read<PythonMap, 'expression.lambda'>
+								| V.Read<PythonMap, 'expression.member'>
+								| V.Read<PythonMap, 'expression.parenthesized'>
+								| V.Read<PythonMap, 'expression.subscript'>
+								| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+								| V.Read<PythonMap, 'expression.unary.negation'>
+								| V.Read<PythonMap, 'expression.unary.not'>
+								| V.Read<PythonMap, 'expression.unary.plus'>
+								| V.Read<PythonMap, 'identifier'>
+								| V.Read<PythonMap, 'literal.boolean.false'>
+								| V.Read<PythonMap, 'literal.boolean.true'>
+								| V.Read<PythonMap, 'literal.ellipsis'>
+								| V.Read<PythonMap, 'literal.null'>
+								| V.Read<PythonMap, 'literal.number.float'>
+								| V.Read<PythonMap, 'literal.number.float.leading_point'>
+								| V.Read<PythonMap, 'literal.number.float.scientific'>
+								| V.Read<PythonMap, 'literal.number.integer'>
+								| V.Read<PythonMap, 'literal.number.integer.big'>
+								| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+								| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+								| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+								| V.Read<PythonMap, 'literal.number.integer.binary'>
+								| V.Read<PythonMap, 'literal.number.integer.hex'>
+								| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+								| V.Read<PythonMap, 'literal.number.integer.octal'>
+								| V.Read<PythonMap, 'literal.string'>
+								| V.Read<PythonMap, 'literal.string.bytes'>
+								| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+								| V.Read<PythonMap, 'literal.string.bytes.raw'>
+								| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.concatenated'>
+								| V.Read<PythonMap, 'literal.string.interpolated'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+								| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+								| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+								| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.multiline'>
+								| V.Read<PythonMap, 'literal.string.raw'>
+								| V.Read<PythonMap, 'literal.string.raw.multiline'>
+								| V.Read<PythonMap, 'literal.string.unicode'>
+								| V.Read<PythonMap, 'pattern.rest'>
+								| V.Unmapped<'python:as_pattern'>
+								| T.Attribute.Parsed
+								| T.Await.Parsed
+								| T.BinaryOperator.Parsed
+								| T.BooleanOperator.Parsed
+								| T.Call.Parsed
+								| T.ComparisonOperator.Parsed
+								| T.ConditionalExpression.Parsed
+								| T.FloatLeadingPoint.Parsed
+								| T.FloatPoint.Parsed
+								| T.FloatScientific.Parsed
+								| T.GeneratorExpression.Parsed
+								| T.LambdaExpression.Parsed
+								| T.ListComprehension.Parsed
+								| T.NamedExpression.Parsed
+								| T.NotOperator.Parsed
+								| T.ParenthesizedExpression.Parsed
+								| T.SetComprehension.Parsed
+								| T.String.Parsed
+								| T.Subscript.Parsed
+								| T.UnaryOperator.Parsed;
+						}
+				  >;
 		};
 		readonly 'expression.member': {
 			readonly object:
@@ -22848,12 +22961,6 @@ export interface PythonMap extends V.GrammarMap {
 		};
 		readonly 'clause.comprehension.for': {
 			readonly iterables: {
-				readonly 'expression.lambda':
-					| Exclude<PythonMap['nodes']['expression.lambda'], { readonly $type: Lambda['$type'] }>
-					| SupertypeSurface<Lambda, T.BoundByKindId>
-					| SupertypeSurface<Lambda, T.ParsedByKindId>
-					| SupertypeSurface<LambdaWithinForInClause, T.BoundByKindId>
-					| SupertypeSurface<LambdaWithinForInClause, T.ParsedByKindId>;
 				readonly 'pattern.rest':
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>

@@ -16,7 +16,7 @@ export function verifyStructure(value: unknown, table: StructureTable, membershi
 
 function verifyNode(node: Record<string, unknown>, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
 	const row = typeof node.$type === 'number' ? table[node.$type] : undefined;
-	if (row !== undefined) checkRow(node, row, membership);
+	if (row !== undefined) checkRow(node, row, membership, table);
 	for (const [key, child] of Object.entries(node)) {
 		if (!key.startsWith('$')) verifyBuilt(child, table, membership, seen);
 	}
@@ -40,17 +40,12 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 	for (const value of values) rejectForeignKind(value, label, expected, kinds, membership);
 }
 
-export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: NamedMembership, table?: StructureTable): void {
+export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: NamedMembership): void {
 	const head = args[0];
 	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
 	else if (row.lists !== undefined) checkSpreadKeys(row, args);
 	if (membership !== undefined) {
 		for (const [property] of row.hoisted ?? []) checkHoisted(row, property, slotInput(row, args, property), membership);
-		if (table !== undefined) {
-			for (const [property, label, fold, held] of row.folds ?? []) {
-				for (const value of slotInput(row, args, property).flat()) checkFoldPlacement(value, label, fold, table[fold], held, membership);
-			}
-		}
 	}
 	for (const [slot, holes, arrival] of row.lists ?? []) {
 		if (holes) continue;
@@ -128,7 +123,7 @@ function listInput(args: readonly unknown[], slot: string, arrival: 'key' | numb
 	return isConfigInput(only) && slot in only ? (Array.isArray(only[slot]) ? (only[slot] as readonly unknown[]) : [only[slot]]) : rest;
 }
 
-export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership): void {
+export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
 	for (const [storage, slot] of row.required ?? []) {
 		if (node[storage] === undefined || node[storage] === null) throw new Error(`Missing required slot '${slot}' on ${row.kind}`);
 	}
@@ -143,6 +138,9 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 	for (const [storage, label, expected, kinds] of row.nodeOnly ?? []) {
 		const value = rejectNonNode(rejectBareText(node[storage], label, expected), label, expected);
 		if (kinds !== undefined) rejectForeignKind(value, label, expected, kinds, membership);
+	}
+	for (const [storage, label, fold, held] of row.folds ?? []) {
+		for (const value of [node[storage]].flat()) checkFoldPlacement(value, label, fold, table[fold], held, membership);
 	}
 	for (const [storage, label] of row.booleans ?? []) {
 		requireScalar(rejectBareText(node[storage], label, 'a boolean'), label, 'a boolean', (value) => typeof value === 'boolean');

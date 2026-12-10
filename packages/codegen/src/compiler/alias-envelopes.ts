@@ -7,7 +7,28 @@ import type { DisplayUnions } from './types.ts';
 import { withOwnAnnotations } from '../dsl/annotations.ts';
 import { absorbAlignedIds, reownRuleIds, withKindFacts } from '../dsl/rule-attrs.ts';
 import { mergeDifference, type MergeShape } from './merge-shape.ts';
-import { AbstractAssembledCompound, AssembledList, aliasContentRefs, isAliasEnvelopeKind, isMultiple, isRequired, isUnresolvedRef, type AssembledNode, type AssembledNonterminal, type NodeOrTerminal, type StorageNode, type UnresolvedRef } from './model/node-map.ts';
+import {
+	AbstractAssembledCompound,
+	AssembledList,
+	AssembledSupertype,
+	aliasContentRefs,
+	concreteKindsOf,
+	isAliasEnvelopeKind,
+	isMultiple,
+	isNamelessCopy,
+	isNodeRef,
+	isRequired,
+	isUnresolvedRef,
+	storageKindOfRef,
+	storageKindOfValue,
+	storageNodeOf,
+	type AssembledNode,
+	type AssembledNonterminal,
+	type NodeBackedRef,
+	type NodeOrTerminal,
+	type StorageNode,
+	type UnresolvedRef
+} from './model/node-map.ts';
 
 export interface AliasStorage {
 	readonly name: string;
@@ -82,6 +103,130 @@ export function linkFolds(nodes: ReadonlyMap<string, AssembledNode>, folds: Read
 		const node = nodes.get(kind);
 		if (node !== undefined && node.modelType !== 'alias') linkFold(node, fold, nodes, idFolds);
 	}
+	linkCopyFolds(nodes);
+}
+
+function shapeOf(node: StorageNode): MergeShape {
+	return {
+		kind: node.kind,
+		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })),
+		...(node instanceof AbstractAssembledCompound ? { template: node.templateLayout } : {})
+	};
+}
+
+interface ShownCopy {
+	readonly copy: StorageNode;
+	readonly source: StorageNode;
+}
+
+type CopyDecision = { readonly narrows: boolean } | { readonly refused: string };
+
+function* slotRefsOf(nodes: ReadonlyMap<string, AssembledNode>): Generator<readonly [AssembledNonterminal, NodeBackedRef]> {
+	for (const node of nodes.values()) {
+		if (node.modelType === 'alias') continue;
+		for (const slot of node.slots) for (const value of slot.values) if (isNodeRef(value)) yield [slot, value];
+	}
+}
+
+function shownCopiesOf(nodes: ReadonlyMap<string, AssembledNode>): ReadonlyMap<string, ShownCopy> {
+	const shown = new Map<string, ShownCopy>();
+	for (const [, ref] of slotRefsOf(nodes)) {
+		if (ref.copyOf === undefined) continue;
+		const [copy, source] = [nodes.get(storageKindOfRef(ref.node)), nodes.get(ref.copyOf)];
+		if (copy === undefined || source === undefined || copy.modelType === 'alias' || source.modelType === 'alias') continue;
+		if (copy.splitFrom !== ref.copyOf || copy.surfaceHidden || isNamelessCopy(copy) || ref.parseKindId !== source.kindId) continue;
+		shown.set(copy.kind, { copy, source });
+	}
+	return shown;
+}
+
+function compoundOf(node: StorageNode): AbstractAssembledCompound | undefined {
+	return node instanceof AbstractAssembledCompound ? node : undefined;
+}
+
+function supertypeListing(kind: string, nodes: ReadonlyMap<string, AssembledNode>): string | undefined {
+	return [...nodes.values()].find((node) => {
+		const nodeStorage = storageNodeOf(node);
+		return nodeStorage instanceof AssembledSupertype && nodeStorage.subtypeNames.includes(kind);
+	})?.kind;
+}
+
+function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: ReadonlyMap<string, ShownCopy>): ReadonlyMap<string, CopyDecision> {
+	const decisions = new Map<string, CopyDecision>();
+	const deciding = new Set<string>();
+	const admitted = (slot: AssembledNonterminal): { readonly kinds: ReadonlySet<string>; readonly nested?: string } => {
+		const kinds = new Set<string>();
+		let nested: string | undefined;
+		for (const value of slot.values) {
+			const stored = storageKindOfValue(value);
+			if (stored === undefined) continue;
+			const decision = shown.has(stored) ? decide(stored) : undefined;
+			const folds = decision !== undefined && 'narrows' in decision;
+			if (folds && decision.narrows) nested = stored;
+			const kind = folds ? shown.get(stored)!.source.kind : stored;
+			const concrete = nodes.has(kind) ? concreteKindsOf(kind, { nodes }) : [];
+			for (const each of concrete.length === 0 ? [kind] : concrete) kinds.add(each);
+		}
+		return nested === undefined ? { kinds } : { kinds, nested };
+	};
+	const decisionOf = ({ copy, source }: ShownCopy): CopyDecision => {
+		const [ours, theirs] = [compoundOf(copy), compoundOf(source)];
+		if (ours === undefined || theirs === undefined) return { refused: 'it is not a compound like its source' };
+		const listing = supertypeListing(copy.kind, nodes);
+		if (listing !== undefined) return { refused: `the supertype ${listing} lists it` };
+		const difference = mergeDifference(shapeOf(source), shapeOf(copy));
+		if (difference !== undefined) return { refused: `its shape is not the source shape: ${difference}` };
+		let narrows = false;
+		for (const slot of ours.slots) {
+			const own = admitted(slot);
+			if (own.nested !== undefined) return { refused: `${slot.name} holds ${own.nested}, a copy that narrows its own source` };
+			const whole = admitted(theirs.slots.find((each) => each.name === slot.name)!).kinds;
+			const extra = [...own.kinds].filter((kind) => !whole.has(kind));
+			if (extra.length > 0) return { refused: `${slot.name} admits ${extra.sort().join(', ')}, which the source slot does not` };
+			narrows ||= own.kinds.size < whole.size;
+		}
+		return { narrows };
+	};
+	function decide(kind: string): CopyDecision {
+		const known = decisions.get(kind);
+		if (known !== undefined) return known;
+		if (deciding.has(kind)) return { refused: 'it holds itself' };
+		deciding.add(kind);
+		const decision = decisionOf(shown.get(kind)!);
+		deciding.delete(kind);
+		decisions.set(kind, decision);
+		return decision;
+	}
+	for (const kind of shown.keys()) decide(kind);
+	return decisions;
+}
+
+function linkCopyFolds(nodes: ReadonlyMap<string, AssembledNode>): void {
+	const shown = shownCopiesOf(nodes);
+	const decisions = decideCopyFolds(nodes, shown);
+	const refused = [...decisions].flatMap(([kind, decision]) => ('refused' in decision ? [[shown.get(kind)!, decision.refused] as const] : []));
+	if (refused.length > 0)
+		throw emitShapeFailures(
+			refused.map(([{ copy, source }, reason]) => ({
+				code: 'shown-copy-not-narrowing',
+				ownerKind: copy.kind,
+				message: `${copy.kind} is shown as ${source.kind} but does not narrow it: ${reason}; give it a visible name of its own with alias(copy(…), $.<name>)`,
+				details: { copy: copy.kind, source: source.kind }
+			}))
+		);
+	for (const { copy, source } of shown.values()) {
+		copy.foldedInto = source;
+		copy.userFacing = false;
+		source.foldedKinds = [...(source.foldedKinds ?? [source]), copy];
+	}
+	for (const [, ref] of slotRefsOf(nodes)) {
+		const fold = shown.get(storageKindOfRef(ref.node));
+		if (fold === undefined) continue;
+		const held = ref as { node: AssembledNode | UnresolvedRef; copyOf?: string };
+		held.node = isUnresolvedRef(ref.node) ? { kind: 'unresolved-ref', name: fold.source.kind } : fold.source;
+		delete held.copyOf;
+		delete ref.storage;
+	}
 }
 
 function linkFold(display: StorageNode, fold: readonly string[], nodes: ReadonlyMap<string, AssembledNode>, idFolds: ReadonlyMap<number, readonly number[]>): void {
@@ -105,11 +250,6 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 			message: `merge '${display.kind}': the parser shows ${fold.join(', ')} as more than one symbol`,
 			details: { merge: display.kind, kinds: fold }
 		});
-	const shapeOf = (node: StorageNode): MergeShape => ({
-		kind: node.kind,
-		slots: node.slots.map((slot) => ({ name: slot.name, required: isRequired(slot), multiple: isMultiple(slot) })),
-		...(node instanceof AbstractAssembledCompound ? { template: node.templateLayout } : {})
-	});
 	for (const member of kinds) {
 		const difference = mergeDifference(shapeOf(first), shapeOf(member));
 		if (difference !== undefined)

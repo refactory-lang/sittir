@@ -8,6 +8,7 @@ describeFoldRebuild(python, [
 	['map_rest_pattern', 'def f(**rest):\n    pass\n'],
 	['lambda_expression', '[a for a in lambda: b]\n'],
 	['lambda_expression', 'f = lambda: b\n'],
+	['lambda_expression', 'lambda x, y: x\n'],
 	['bare_tuple_pattern', 'match x:\n    case a, b:\n        pass\n'],
 	['bare_tuple_pattern', 'a, b = c\n']
 ]);

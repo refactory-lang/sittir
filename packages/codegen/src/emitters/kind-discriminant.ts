@@ -2,8 +2,7 @@ import type { KindParserMetadata, NodeMap } from '../compiler/types.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import { collectGeneratedKindEntries, findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, modelKindOfEntry, orderKindEntries } from '../dsl/symbol-table.ts';
-import { kindIdText, isNamelessCopy } from '../compiler/model/node-map.ts';
-import { isFoldedCopy } from '../compiler/model/copy-folds.ts';
+import { kindIdText, isFoldedCopy, isNamelessCopy } from '../compiler/model/node-map.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
 import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/common/error-kind';
 
@@ -47,7 +46,7 @@ export function isHiddenCopyEntry(entry: GeneratedKindEntry): boolean {
 }
 
 export function isUncarriedCopyEntry(entry: GeneratedKindEntry, nodeMap: NodeMap): boolean {
-	return isHiddenCopyEntry(entry) || isFoldedCopy(nodeMap.copyFolds?.get(entry.kind));
+	return isHiddenCopyEntry(entry) || isFoldedCopy(nodeMap.nodes.get(entry.kind));
 }
 
 export function kindIdRef(entry: KindEnumEntry): string {

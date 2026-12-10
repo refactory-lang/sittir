@@ -7272,7 +7272,7 @@ Adds the envelope entries for a grammar's aliases.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFold`
 
-Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind's slots and template structure must be the first's (`mergeDifference` over the slots and `templateLayout`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
+Links one `merge(name, kinds)` fold to its display node. Every kind must be a rule of the grammar, a node that is not an alias (else `merge-kind-missing`), and the parser must show them as one symbol: one of them, the first, has the kind id the parser's folds map every other onto (else `merge-kinds-not-one-symbol`). Each kind's slots and template structure must be the first's (`mergeDifference` over each kind's `shapeOf`, else `merge-shape-differs`). It stamps each kind `foldedInto` the display and not user-facing, the display's `foldedKinds`, the first's kind entry on the display when it has none, and each display slot with the values every kind holds in its slot of that name (`withHeldValues`). The errors are emit-shape failures, raised at compile time.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::valueKey`
 
@@ -7292,7 +7292,7 @@ Gives each fold's display the body of the first kind under it, reowned to the di
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::linkFolds`
 
-Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
+Links every fold in the node map: each node whose rule metadata names a `fold` goes through `linkFold`, then every copy shown under its source's name through `linkCopyFolds`, so one site decides, checks and stamps every fold. An alias is never a fold. Assemble runs it after `markUserFacing`, so the kinds a fold leaves not user-facing stay that way, and then points each folded kind's id at its fold in `nodeByKindId`.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::kindDisplaysOf`
 
@@ -7301,6 +7301,42 @@ The grammar's display unions as `foldDisplays` reads them: one item per display 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::storageCountFailure`
 
 The one `alias-envelope-storage-count` failure, for an alias rule with several storages and for an undeclared use-site fold alike: it names the display and its storages, and proposes the `merge` that would declare the fold.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::shapeOf`
+
+The merge shape (`merge-shape.ts::MergeShape`) of a node: its slots by name, requiredness and arity, and a compound's `templateLayout`. Both fold checks compare these with `mergeDifference`: `linkFold` each of a `merge`'s kinds against the first, `decideCopyFolds` a copy against its source.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::ShownCopy`
+
+A copy shown under its source's name (`shownCopiesOf`), with that source.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::CopyDecision`
+
+What `decideCopyFolds` decides for a copy shown under its source's name: it folds, and whether it narrows the source (a slot of it admits fewer kinds than the source's slot of that name), or it is refused, with the first condition it fails.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::slotRefsOf`
+
+Each node reference a slot holds, with the slot, over every node but an alias, whose slots are its storage's.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::shownCopiesOf`
+
+The copies shown under their source's name, by copy. A slot shows a copy as its source when its reference to the copy names the source (`node-map.ts::NodeRef::copyOf`) and is parsed as the source's kind id, and the copy is split from that source (`splitFrom`), visible, and not left to `node-map.ts::isNamelessCopy` (a supertype copy, or a copy whose kind id implies its text). Neither side is an alias.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::compoundOf`
+
+A node as a compound, or undefined: a shown copy folds only where it and its source are compounds.
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::supertypeListing`
+
+The supertype that lists a kind among its subtypes, if any. A copy a supertype lists is refused as a fold (`decideCopyFolds`).
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::decideCopyFolds`
+
+Decides, for each copy shown under its source's name, whether it folds into its source (`CopyDecision`). A copy folds only when it and its source are compounds (`compoundOf`), no supertype lists it (`supertypeListing`), its shape is the source's (`mergeDifference` over `shapeOf`, the check a `merge`'s kinds take), and no slot widens the source: each slot admits only kinds the source's slot of that name admits. Kinds are compared as concrete kinds (`node-map.ts::concreteKindsOf`). A copy a slot holds counts as its source when it folds, and one that narrows its own source refuses the fold of the copy holding it. A copy reached again while it is being decided holds itself; it counts as its own kind there, so the copy holding it is refused for admitting it. These two refusals keep a copy's narrowing from ever referring to itself, so its type can be written inline (`emitters/types.ts::foldMemberTypeText`). An option on the copy needs no check here: an address naming a kind under a fold names no site (`option-address-invalid`).
+
+### `packages/codegen/src/compiler/alias-envelopes.ts::linkCopyFolds`
+
+Folds each copy shown under its source's name into its source: the copy half of `linkFolds`. A refused copy (`decideCopyFolds`) stops generation with a `shown-copy-not-narrowing` failure naming the condition it fails and the fix, a visible name of its own (`alias(copy(…), $.<name>)`), as a `merge` the check refuses does. A folded copy stays a kind: it is stamped `foldedInto` its source and not user-facing (`node-map.ts::isFoldedCopy`), and the source's `foldedKinds` are the source followed by its copies, so the source is both the fold's display and one of its kinds. Each reference to the copy then names the source and keeps the copy's kind id, so `node-map.ts::foldedKindOf` gives the copy and the slot is a fold position narrowed to it: its type is the source narrowed inline to what the copy holds, and in the `'runtime'` mode `common/src/verify-structure.ts::checkRow` checks a node stored there. The reference's `copyOf` and cached storage go; the storage re-derives from the source. The source's slots stay its own, since no slot of the copy widens them, and the source's display union, which shows the copy as the source, stays, so the bindings model reads the copy as the source's kind.
 
 ### `packages/codegen/src/compiler/link.ts::ApplyGroupOverridesArgs`
 
@@ -7448,13 +7484,9 @@ One empty choice in the evaluated rules: the rule that holds it (`ownerKind`) an
 
 One pattern with flags in the evaluated grammar: the rule that holds it (`ownerKind`, absent for a pattern in the extras or a reserved word set), its path, and its flags. `canonicalGrammar` stamps them as `RawGrammar.flaggedPatterns`; `flaggedPatternRecords` refuses each.
 
-### `packages/codegen/src/compiler/types.ts::NodeMap::copyFolds`
-
-The decision for each copy shown under its source's name (`model/copy-folds.ts::CopyFold`), keyed by the copy's kind, stamped once by `stampCopyFolds` after slot refs are hydrated and before the `ir` surface is stamped.
-
 ### `packages/codegen/src/compiler/compile.ts::completeNodeMap`
 
-The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported), the copies shown under their source's name fold where they narrow it (`model/copy-folds.ts::stampCopyFolds`), and its reserved wordsets are stamped (`stampReservedWordsets`) on the folded map. `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
+The steps that finish the node map a passed diagnosis collected: its slot references are hydrated (`hydrateSlotRefs`, with `droppedKinds` as the names whose absence is already reported) and its reserved wordsets are stamped (`stampReservedWordsets`). `compileGrammar` runs them before it returns, and the surface-side check runs them for a diagnosis that is not compiled further.
 
 ### `packages/codegen/src/compiler/fold-displays.ts::KindDisplay`
 

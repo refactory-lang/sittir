@@ -111115,8 +111115,49 @@ export const build: PortableBuildTable = {
 			]
 		},
 		'type.pointer': {
-			root: true,
+			root: false,
 			arms: [
+				{
+					kind: 268,
+					builder: 'pointerType',
+					slots: [
+						{
+							name: 'type',
+							steps: [
+								{
+									key: 'type'
+								}
+							],
+							multiple: false,
+							list: false,
+							seats: [
+								{
+									at: [268, 'type'],
+									kinds: [1, 157, 225],
+									leaf: 'identifier',
+									texts: [1],
+									pattern: {
+										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
+										flags: 'u'
+									}
+								}
+							]
+						}
+					],
+					presets: [],
+					flags: {},
+					when: [
+						{
+							slot: 'type',
+							kinds: [1, 157, 225]
+						},
+						{
+							absent: [],
+							required: ['type']
+						}
+					],
+					holders: [[259, 'type']]
+				},
 				{
 					kind: 159,
 					builder: 'pointerType',
@@ -114199,9 +114240,46 @@ export const build: PortableBuildTable = {
 					flags: {},
 					when: [
 						{
+							slot: 'type',
+							kinds: [1, 155, 156, 157, 159, 160, 162, 163, 164, 170, 171, 172, 225, 260, 265, 266, 267]
+						},
+						{
 							absent: [],
 							required: ['type']
 						}
+					],
+					holders: [
+						[144, 'returnType'],
+						[145, 'returnType'],
+						[149, 'type'],
+						[150, 'type'],
+						[151, 'type'],
+						[153, 'type'],
+						[155, 'type'],
+						[159, 'type'],
+						[160, 'element'],
+						[161, 'element'],
+						[162, 'element'],
+						[164, 'type'],
+						[166, 'type'],
+						[168, 'returnType'],
+						[169, 'types'],
+						[170, 'key'],
+						[170, 'value'],
+						[172, 'result'],
+						[203, 'types'],
+						[215, 'type'],
+						[216, 'type'],
+						[217, 'type'],
+						[222, 'returnType'],
+						[249, 'items'],
+						[254, 'type'],
+						[255, 'type'],
+						[264, 'type'],
+						[265, 'value'],
+						[266, 'value'],
+						[267, 'value'],
+						[293, 'types']
 					]
 				}
 			],
@@ -114306,5 +114384,8 @@ export const build: PortableBuildTable = {
 		'Visibility',
 		'WildcardImports',
 		'WildcardPatterns'
-	]
+	],
+	folds: {
+		'159': [268]
+	}
 };

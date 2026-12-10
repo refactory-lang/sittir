@@ -5330,7 +5330,7 @@ export function resolveForInClause_iterables(
 	value: T.ForInClause.LooseConfig['iterables']
 ): Admit<T.ForInClause['_iterables']> {
 	return listStorage(
-		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Expression | T.LambdaWithinForInClause>(_v, _K7, _K8)),
+		_resolveKindEnumItems(value, [], (_v) => _resolveMany<T.Expression | T.LambdaExpression>(_v, _K7, _K8)),
 		(item) => coerceMixedEnumStorage(item, [])
 	) as Admit<T.ForInClause['_iterables']>;
 }
@@ -9044,7 +9044,7 @@ export function resolveLambdaExpression_body(
 	value: T.LambdaExpression.LooseConfig['body']
 ): Admit<T.LambdaExpression['_body']> {
 	return coerceMixedEnumStorage(
-		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.LambdaWithinForInClause>(value, _K7, _K8)),
+		_resolveKindEnum(value, [], () => _resolveOne<T.Expression | T.LambdaExpression>(value, _K7, _K8)),
 		[]
 	);
 }

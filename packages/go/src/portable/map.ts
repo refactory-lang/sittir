@@ -5611,7 +5611,35 @@ export interface GoMap extends V.GrammarMap {
 				| V.Unmapped<'go:interface_type_group'>
 				| V.Unmapped<'go:map_type'>
 				| T.ArrayType.Parsed;
-			readonly $forms: V.Form<'type'>;
+			readonly $forms:
+				| V.Form<
+						never,
+						never,
+						{
+							readonly type:
+								| V.Read<GoMap, 'identifier'>
+								| V.Read<GoMap, 'identifier.qualified'>
+								| V.Read<GoMap, 'type.generic'>;
+						}
+				  >
+				| V.Form<
+						never,
+						never,
+						{
+							readonly type:
+								| V.Read<GoMap, 'identifier'>
+								| V.Read<GoMap, 'identifier.qualified'>
+								| V.Read<GoMap, 'type.array'>
+								| V.Read<GoMap, 'type.function'>
+								| V.Read<GoMap, 'type.generic'>
+								| V.Read<GoMap, 'type.object'>
+								| V.Read<GoMap, 'type.parenthesized'>
+								| V.Read<GoMap, 'type.pointer'>
+								| V.Unmapped<'go:interface_type_group'>
+								| V.Unmapped<'go:map_type'>
+								| T.ArrayType.Parsed;
+						}
+				  >;
 		};
 	};
 	readonly inputs: {
@@ -5778,7 +5806,7 @@ export interface GoMap extends V.GrammarMap {
 			readonly 'type.generic': TSKindId.GenericType;
 			readonly 'type.object': TSKindId.StructType;
 			readonly 'type.parenthesized': TSKindId.ParenthesizedType;
-			readonly 'type.pointer': TSKindId.PointerType;
+			readonly 'type.pointer': 268 | TSKindId.PointerType;
 		},
 		T.BoundByKindId,
 		T.ParsedByKindId

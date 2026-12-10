@@ -55,9 +55,9 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			booleans: [['_async', 'ForInClause.async']],
 			kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [BLANK_KIND_ID, ...ids('comma')]]],
 			folds: [
-				['target', 'for_in_clause.target', node('rest_pattern').kindId!, ['list_splat_pattern']],
-				['target', 'for_in_clause.target', node('bare_tuple_pattern').kindId!, ['pattern_list']],
-				['iterables', 'for_in_clause.iterables', node('rest_pattern').kindId!, ['list_splat_pattern']]
+				['_target', 'for_in_clause.target', node('rest_pattern').kindId!, ['list_splat_pattern']],
+				['_target', 'for_in_clause.target', node('bare_tuple_pattern').kindId!, ['pattern_list']],
+				['_iterables', 'for_in_clause.iterables', node('rest_pattern').kindId!, ['list_splat_pattern']]
 			],
 			config: ['async', 'target', 'iterables', 'trailingComma'],
 			lists: [['iterables', false, 'key']],
@@ -96,8 +96,8 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			nonEmpty: [['_elements', 'expression_list.elements']],
 			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression', [node('expression').kindId!]]],
 			folds: [
-				['elements', 'expression_list.elements', node('lambda_expression').kindId!, ['lambda']],
-				['elements', 'expression_list.elements', node('rest_pattern').kindId!, ['list_splat_pattern']]
+				['_elements', 'expression_list.elements', node('lambda_expression').kindId!, ['lambda']],
+				['_elements', 'expression_list.elements', node('rest_pattern').kindId!, ['list_splat_pattern']]
 			],
 			lists: [['elements', false, 0]]
 		});

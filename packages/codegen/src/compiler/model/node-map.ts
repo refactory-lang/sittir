@@ -1,5 +1,4 @@
 import type { VariantChild } from './variant-children.ts';
-import type { SlotNarrowing } from './copy-folds.ts';
 import type { ExternalRole } from '../../types/ir.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type {
@@ -256,7 +255,6 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFac
 	readonly immediate?: boolean;
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
-	readonly narrowing?: readonly SlotNarrowing[];
 	readonly final?: true;
 	readonly relaxedKeywords?: readonly string[];
 	readonly reservedWordsets?: readonly string[];
@@ -1865,6 +1863,10 @@ export function isAuthoredSupertype(node: AssembledNode | undefined): boolean {
 
 export function isSupertypeCopy(node: AssembledNode | undefined): boolean {
 	return isDeclaredSupertype(node) && node.splitFrom !== undefined;
+}
+
+export function isFoldedCopy(node: AssembledNode | undefined): boolean {
+	return node?.splitFrom !== undefined && node.foldedInto?.kind === node.splitFrom;
 }
 
 export function isNamelessCopy(node: AssembledNode | undefined): boolean {

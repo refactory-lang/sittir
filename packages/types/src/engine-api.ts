@@ -265,8 +265,8 @@ export interface StructureRow {
 	readonly arms?: readonly (readonly [holds: readonly (readonly [storageKey: string, slot: string])[], needs: readonly string[]])[];
 	/** `[propertyName, label, expected, kinds]`: a value a hoisted slot's setter or builder takes, when it is a node, is one of `kinds` (membership): the hoisted content and each wrapper on the slot's chain. */
 	readonly hoisted?: readonly (readonly [propertyName: string, label: string, expected: string, kinds: readonly number[]])[];
-	/** `[propertyName, label, fold, held]`: a value placed at the slot that is a node of the fold `fold` fits one of the grammar kinds `held` names, as the fold's row reads them (`narrowings`). */
-	readonly folds?: readonly (readonly [propertyName: string, label: string, fold: number, held: readonly string[]])[];
+	/** `[storageKey, label, fold, held]`: a node of the fold `fold` that the slot stores fits one of the grammar kinds `held` names, as the fold's row reads them (`narrowings`). A copy shown as its source has no name of its own, so it is named by what it holds: `a pointer_type whose type is identifier / qualified_type / generic_type`. */
+	readonly folds?: readonly (readonly [storageKey: string, label: string, fold: number, held: readonly string[]])[];
 	/** On a fold's row, `[name, reads]` for each grammar kind under it that narrows it: a node of the fold fits that grammar kind when every `[accessor, kinds, required]` read is a node or kind id of one of `kinds` (membership), and is absent only when not `required`. */
 	readonly narrowings?: readonly (readonly [name: string, reads: readonly (readonly [accessor: string, kinds: readonly number[], required: boolean])[]])[];
 	/** The config keys the kind declares; only a kind whose builder takes a config first has it. */

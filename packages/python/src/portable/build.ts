@@ -8,7 +8,6 @@ import type {
 	CasePatternList,
 	DictionarySplatPattern,
 	Lambda,
-	LambdaWithinForInClause,
 	ListSplatPattern,
 	PatternList,
 	SplatPatternDictionary,
@@ -2646,7 +2645,7 @@ type clause_comprehension_for$249_iterables$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['narrowings']['clause.comprehension.for']['iterables']['expression.lambda']
+	| PythonMap['nodes']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -90473,7 +90472,7 @@ const expression_lambda$219 = (
 };
 const expression_lambda$220 = (
 	input: PathInput<PythonMap, 'expression.lambda', 'lambda'>
-): SupertypeSurface<LambdaWithinForInClause, BoundByKindId> => {
+): ReturnType<typeof b.lambdaExpression> => {
 	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
 	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];

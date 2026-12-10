@@ -56,7 +56,6 @@ import type {
 	ListSplatPattern,
 	DictionarySplatPattern,
 	Lambda,
-	LambdaWithinForInClause,
 	PatternList,
 	CasePatternList,
 	SplatPatternList,
@@ -4619,7 +4618,7 @@ export interface ForInClause {
 	readonly $type: TSKindId.ForInClause;
 	readonly _async: boolean;
 	readonly _target: Pattern | PatternList;
-	readonly _iterables: NonEmptyArray<Expression | LambdaWithinForInClause>;
+	readonly _iterables: NonEmptyArray<Expression | LambdaExpression>;
 	readonly _trailing_comma?: TSKindId.Comma | 0;
 	readonly __slotNames__?: {
 		readonly _async: 'async';
@@ -4648,7 +4647,7 @@ export interface ForInClause {
 	};
 	readonly async: () => boolean;
 	readonly target: () => Pattern | PatternList;
-	readonly iterables: () => NonEmptyArray<Expression | LambdaWithinForInClause>;
+	readonly iterables: () => NonEmptyArray<Expression | LambdaExpression>;
 	readonly trailingComma: () => NonNullable<T.ForInClause.Options>['trailingComma'] | undefined;
 }
 
@@ -6300,7 +6299,7 @@ export interface AsPatternTarget {
 export interface LambdaExpression {
 	readonly $type: TSKindId.LambdaExpression;
 	readonly _parameters?: LambdaParameters;
-	readonly _body: Expression | LambdaWithinForInClause;
+	readonly _body: Expression | LambdaExpression;
 	readonly __slotNames__?: {
 		readonly _parameters: 'parameters';
 		readonly _body: 'body';
@@ -6326,7 +6325,7 @@ export interface LambdaExpression {
 		};
 	};
 	readonly parameters: () => readonly Parameter[] | undefined;
-	readonly body: () => Expression | LambdaWithinForInClause;
+	readonly body: () => Expression | LambdaExpression;
 }
 
 export interface FormatExpression {

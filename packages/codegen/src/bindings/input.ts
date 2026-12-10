@@ -189,6 +189,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 	const spells = spelledTokens(grammar.rules ?? {}, new Set(grammar.supertypes ?? []));
 	const reserved = new Set(record.reservedWordsets?.[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
+	const splitFromOf = new Map(nodesOf(record).map((n) => [n.kind, n.splitFrom] as const));
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
 			kind: n.kind,
@@ -214,7 +215,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: n.subtypes ?? n.foldedKinds ?? [],
+			subtypes: n.subtypes ?? n.foldedKinds?.filter((kind) => kind !== n.kind && splitFromOf.get(kind) !== n.kind) ?? [],
 			elementKinds: n.modelType === 'list' ? (n.slots ?? []).filter((s) => s.multiple === true).flatMap(slotKindsOf) : [],
 			enumMembers: n.members ?? [],
 			text: n.text ?? null,

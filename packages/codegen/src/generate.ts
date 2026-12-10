@@ -10,7 +10,6 @@ import { grammarPackage, isStableGrammar, REPO_ROOT, type GrammarPackage } from 
 import { emitDescriptor, emitIndex } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
-import { copyFoldDiagnostics } from './compiler/model/copy-folds.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
 import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
@@ -271,7 +270,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableTable: portable?.build,
 			portableBuild: portableModule?.text,
 			portableTyped: portable?.typed,
-			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...copyFoldDiagnostics(nodeMap, cfg.grammar), ...vocabularyRecords, ...portableDiagnostics, ...emitDiagnostics],
+			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...emitDiagnostics],
 			is: emitted.is,
 			kindIds: emitKindIdRust({ grammar: cfg.grammar, nodeMap, tight: joins.tight, generatedIdTables }),
 			fieldIds: emitFieldIdRust(cfg.grammar, generatedIdTables),
