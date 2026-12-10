@@ -389,6 +389,8 @@ Brainstorm asked the same day what checks the comments inside an edited list's r
 
 From an arena audit the same day, the user queued a probe of arena memory under repeated list rebuilds, run before this spec's plan ("List-rebuild growth probe"). The arena only appends, so a transform that rebuilds lists grows memory until a whole chunk dies. The arena spec measured a plateau near 43–50× the live words for `$with` edits, but list rebuilds were never measured.
 
+The probe (`docs/superpowers/probes/2026-12-10-list-rebuild-growth/`) found one long list settling near the square of its length: rebuilding the items of a 3000-item list one per step holds 177 MiB, where one copy takes 0.27 MiB. Many short lists settle as the arena spec found (100 roots of 100 items, 57×). Reordering alone costs nothing, so the copy is not the cause: each step's new list run shares its chunk with the rebuilt item, which outlives it, and a chunk is freed only when nothing in it is live. So list runs get chunks of their own: the writer keeps one open chunk for list runs and one for everything else, and a superseded run frees its chunk whole (the user, 2026-12-10: "1", then "Go with 1 as is"). It lands in its own PR ahead of this plan's list tasks, and that PR's first task reruns the probe's long-list shape as its failing measurement. A run stays as it is, a length word and a full cell per item. An offset per item would name only items in the run's own chunk, which a list's items rarely are, and shrinking runs would only scale the level, not end its growth with the square of the length.
+
 
 
 1. **The foundation is approach A:** structures in and out, compared and written back in place, with the source as the template. B and C are the alternatives.
