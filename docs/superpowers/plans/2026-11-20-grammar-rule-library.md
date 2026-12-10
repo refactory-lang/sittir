@@ -282,6 +282,7 @@ The rule is the builder-exclusions spec's "Order" (the user, 2026-12-05). Design
     - the 12 claims at `bindings.scm` 11–15, 23–27 and 471–472;
     - 9 nodes in the expected trees of 3 upstream corpus files.
   - How each validator that compares a parse with an upstream corpus tree reads a kind the layer removed. If none can, stop for design.
+    - **Found (2026-12-10): no validator compares a parse with an upstream corpus tree.** `parseCorpus` (`corpus.ts`) reads an entry's expected tree only to skip it when the tree holds `ERROR` or `MISSING`, and `CorpusEntry` keeps the header and the input. So removing the kind breaks no comparison, and the task goes on (brainstorm's call, 2026-12-10).
   - The kinds whose ids shift when `function_modifiers` leaves rust's symbol table.
 - [ ] **Step 2: Red cases.**
   - Builds, through the interpreter in object and arena storage, each rendered and parsed back with the same kinds:

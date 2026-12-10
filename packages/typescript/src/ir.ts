@@ -6,7 +6,7 @@
 //
 // The default engine's builder table: an entry takes loose input and coerces it.
 
-import { buildTable, type Ir } from './factories/build-table.js';
+import { buildTable, type Ir } from './factories/overlays/ir.js';
 import * as table from './factories/loose.js';
 
 export const ir: Ir<typeof table> = buildTable(table);

@@ -98,6 +98,17 @@ describe('factory ergonomics', () => {
 		});
 	});
 
+	describe('overlay files', () => {
+		it('emits the wiring under factories/overlays and names a group entry through Overlay.Group', async () => {
+			const { existsSync, readFileSync } = await import('node:fs');
+			const { resolve } = await import('node:path');
+			const factories = (path: string) => resolve(import.meta.dirname, '../../../typescript/src/factories', path);
+			for (const name of ['routes', 'groups', 'ir']) expect(existsSync(factories(`overlays/${name}.ts`))).toBe(true);
+			for (const name of ['build-table', 'combinators']) expect(existsSync(factories(`${name}.ts`))).toBe(false);
+			expect(readFileSync(factories('overlays/ir.ts'), 'utf-8')).toContain("readonly expression: Overlay.Group<Table, 'expression'>;");
+		});
+	});
+
 	describe('examples cleanup contract', () => {
 		it('gives each engine its own table, the coercer under the default engine and the raw builder under the strict one', async () => {
 			const { readFileSync } = await import('node:fs');
@@ -107,7 +118,7 @@ describe('factory ergonomics', () => {
 			expect(generated('factories/strict.ts')).toMatch(/export \{[^}]*\bbuildSourceFile,[^}]*\} from '\.\/raw\.js';/);
 			expect(generated('ir.ts')).toContain("import * as table from './factories/loose.js';");
 			expect(generated('ir-strict.ts')).toContain("import * as table from './factories/strict.js';");
-			expect(generated('factories/build-table.ts')).not.toContain('from: FR.');
+			expect(generated('factories/overlays/ir.ts')).not.toContain('from: FR.');
 		});
 	});
 });
