@@ -1,6 +1,6 @@
 # Every emitter writes through the pinned grammar builders
 
-**Status:** draft for review, 2026-12-09. Written by sittir-brainstorm. Two choices here are the user's picks the same day:
+**Status:** approved by the user, 2026-12-09 ("Approve"), with the calls listed for review. Written by sittir-brainstorm. Two choices here are the user's picks the same day:
 - the surface: "Pinned grammar builders";
 - the boundary: "A: facts here, writer in child". The box's "writer" is called the emitter below.
 
