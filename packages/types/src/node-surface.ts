@@ -185,6 +185,8 @@ type InConfigHead<A, Key extends PropertyKey> = [Key] extends [never]
 		: A;
 /** A fold builder's read of its list from the arguments it was given: past a leading options object when `Options`, out of a lone config holding them under `Key`, each item read as `FoldRead` reads a value. */
 export type FoldItems<A, Texts, Leaf, Options extends boolean = false, Key extends PropertyKey = never> = FoldReadEach<InConfigHead<AfterOptions<A, Options>, Key>, Texts, Leaf>;
+/** The one value a fold builder was given for its list, past a leading options object when `Options`; the arguments as given when there are more. */
+export type FoldGiven<A, Options extends boolean = false> = AfterOptions<A, Options> extends readonly [infer Only] ? Only : A;
 /** What a fold builder returns for input `I`: `I` itself when it is already the fold's node `Id`, else `Built`; `Widest` when nothing is known of the input. */
 export type FoldBuilt<I, Id, Built, Widest> = [I] extends [never] ? Widest : I extends { readonly $type: Id } ? I : Built;
 

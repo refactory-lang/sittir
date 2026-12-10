@@ -1091,7 +1091,7 @@ The shared primary render, reparse and AST verification for read, factory and IR
 
 An optional profile records read-reference materialization, recursive round-trip construction, primary rendering and reparsing. The separate storage-check construction, candidate enumeration and AST/storage comparisons remain in total validator time. Raw and IR constructors currently produce object-backed built nodes for either parsed storage setting. A case builds its children bottom-up before its root; when the root's build refuses, the children built for the case are disposed (`disposeBuilt`), since no root holds them.
 
-Builds a node through the factory surface (raw builders, or the `ir` binding) from each corpus candidate's read, then checks two things apart. Its storage is compared with the read's (`compareNodeStorage`): the `factory-storage` and `ir-storage` rows. The built node is rendered and reparsed through `renderReparse`, its AST compared with the source's: the `render` result, the `built-render-parse` row. The render runs whether or not storage matched, so a storage defect and a render defect never hide each other. Both builds are given the read tree, so every child is built through its own factory: the storage comparison reads nested content the factory built, never the read's own children, and a builder is never handed a `materialize` copy. Only a candidate whose kind has no factory is skipped. A factory that throws, the kind's own or a child's, fails the candidate: the error is recorded, the storage comparison has nothing to compare, and the render still runs.
+Builds a node through the factory surface (raw builders, or the `ir` binding) from each corpus candidate's read, then checks two things apart. Its storage is compared with the read's (`compareNodeStorage`): the `factory-storage` and `ir-storage` rows. The built node is rendered and reparsed through `renderReparse`, its AST compared with the source's: the `render` result, the `built-render-parse` row. The render runs whether or not storage matched, so a storage defect and a render defect never hide each other. Both builds are given the read tree, so every child is built through its own factory: the storage comparison reads nested content the factory built, never the read's own children, and a builder is never handed a `materialize` copy. A candidate rebuilds through its fold's display when its kind is under a fold, and only a candidate whose builder is no fold and has no factory is skipped: a fold with no builder fails the candidate, since its display is the one way to build its kinds. A factory that throws, the kind's own or a child's, fails the candidate: the error is recorded, the storage comparison has nothing to compare, and the render still runs.
 
 Each candidate tested is one case of its kind, and `total` and `casesByKind` are read from that one count (`KindCases`). The render counts the built nodes it renders the same way, taking a case back out when the kind has no reparse host or the render is excluded.
 
@@ -1169,7 +1169,7 @@ Loads the grammar's generated `reparse-hosts.ts` once; `wrapForReparse` reads it
 
 ### `packages/tools/src/validate/factory-storage.ts::loadFactoryModuleForGrammar`
 
-Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, and the wrapped read (`readNodeOf`). Every artifact is required, so a missing module, a module without its declared exports, or a failing types or wrap module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
+Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, the folds the node model records, and the wrapped read (`readNodeOf`). A node whose display is a fold rebuilds through the display's builder, and a fold with no builder fails its row, where any other kind with none is skipped; a copy shown as its source is a fold though its display and storage names are one. Every artifact is required, so a missing module, a module without its declared exports, or a failing types or wrap module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
 
 ### `packages/tools/src/validate/factory-storage.ts::buildFactoryUntypedNode`
 
@@ -1637,6 +1637,10 @@ The node that covers a given span.
 ### `packages/tools/src/validate/factory-storage.ts::FactoryStorageResult`
 
 The result of the factory-storage check.
+
+### `packages/tools/src/validate/factory-storage.ts::FactoryArtifacts`
+
+Everything factory storage validates one grammar against, as `loadFactoryModuleForGrammar` loads it: the raw factory map, the node model's calling conventions and slot metadata (shapes, field aliases, fields, slots, derived slots), the parser's kind name for each kind id, the name a node of each kind id rebuilds through (the display, for a kind under a fold), the folds the node model records, and the wrapped read.
 
 ### `packages/tools/src/validate/from.ts::FromValidationError`
 

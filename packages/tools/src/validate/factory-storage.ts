@@ -354,6 +354,7 @@ interface FactoryArtifacts {
 	readonly derivedSlots: Record<string, ReadonlySet<string>>;
 	readonly kindNameFromId: (id: number) => string | undefined;
 	readonly rebuildNameFromId: (id: number) => string | undefined;
+	readonly folds: ReadonlyMap<string, readonly string[]>;
 	readonly readNode: Awaited<ReturnType<typeof readNodeOf>>;
 }
 
@@ -366,6 +367,7 @@ async function loadFactoryModuleForGrammar(grammar: string): Promise<FactoryArti
 		const storageNameFromId = await loadStorageKindNameFromId(grammar);
 		const displayNameFromId = await loadKindNameFromId(grammar);
 		return {
+			folds: model.folds,
 			rebuildNameFromId: (id: number) => {
 				const display = displayNameFromId(id);
 				return model.folds.has(display) ? display : storageNameFromId(id);
@@ -473,7 +475,7 @@ export async function validateFactoryStorage(
 
 	const loaded = await loadFactoryModuleForGrammar(grammar);
 	if ('importFailure' in loaded) return failedRun(grammar, [{ kind: '(factory-module-load)', message: loaded.importFailure }]);
-	const { factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, derivedSlots, kindNameFromId, rebuildNameFromId, readNode } = loaded;
+	const { factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, derivedSlots, kindNameFromId, rebuildNameFromId, folds, readNode } = loaded;
 
 	const accessorOf = await loadSlotAccessorOf(grammar);
 	const surface = options.surface === 'ir' ? await loadIrSurface(grammar) : undefined;
@@ -589,8 +591,8 @@ export async function validateFactoryStorage(
 
 				const builder = rebuildNameFromId(cand.node.$type) ?? kind;
 				if (factoryMap[builder] === undefined) {
-					if (builder === kind) skips.push({ entry: entry.name, kind, reason: 'no-factory-data', input: inputSource });
-					else errors.push({ kind, entry: entry.name, message: `rebuild: ${builder} has no builder`, input: inputSource });
+					if (folds.has(builder)) errors.push({ kind, entry: entry.name, message: `rebuild: ${builder} has no builder`, input: inputSource });
+					else skips.push({ entry: entry.name, kind, reason: 'no-factory-data', input: inputSource });
 					continue;
 				}
 				const factoryData = buildFactoryUntypedNode(
@@ -624,7 +626,7 @@ export async function validateFactoryStorage(
 				const buildInner = (node: Record<string, unknown>): unknown => {
 					const innerKind = typeof node.$type === 'number' ? rebuildNameFromId(node.$type) : undefined;
 					if (innerKind === undefined) return null;
-					if (factoryMap[innerKind] === undefined && innerKind !== kindNameFromId(node.$type as number)) throw new Error(`${innerKind} has no builder`);
+					if (factoryMap[innerKind] === undefined && folds.has(innerKind)) throw new Error(`${innerKind} has no builder`);
 					const child = buildFactoryNodeFromReference(
 						node,
 						innerKind,

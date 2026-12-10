@@ -73,6 +73,38 @@ describe('a merge folds its kinds into one display node', () => {
 		expect(blockingCodes(grammarOf({ ...rules, scoped_type: qualified('.', 'type_word') }, true))).toEqual(['merge-shape-differs']);
 	});
 
+	it('refuses a kind that is no compound, since it has no template to compare', () => {
+		const raw = {
+			...predictedRawGrammarOf({ program: SEQ(ALIAS(SYM('letter'), 'joined'), ALIAS(SYM('digits'), 'joined')), letter: STRING('a'), digits: PATTERN('[0-9]+') }),
+			bindingEffects: [{ kind: 'merge', name: 'joined', kinds: ['letter', 'digits'] }]
+		} as RawGrammar;
+		expect(blockingCodes(raw)).toEqual(['merge-shape-differs']);
+	});
+
+	it('keeps in the display each member of another fold that its kinds hold', () => {
+		const raw = {
+			...predictedRawGrammarOf({
+				program: SEQ(ALIAS(SYM('outer_a'), 'outer'), ALIAS(SYM('outer_b'), 'outer')),
+				outer_a: SEQ(STRING('('), FIELD('inner', ALIAS(SYM('inner_a'), 'inner')), STRING(')')),
+				outer_b: SEQ(STRING('('), FIELD('inner', ALIAS(SYM('inner_b'), 'inner')), STRING(')')),
+				inner_a: SEQ(FIELD('value', SYM('word')), STRING('!')),
+				inner_b: SEQ(FIELD('value', SYM('digits')), STRING('!')),
+				word: PATTERN('[a-z]+'),
+				digits: PATTERN('[0-9]+')
+			}),
+			bindingEffects: [
+				{ kind: 'merge', name: 'inner', kinds: ['inner_a', 'inner_b'] },
+				{ kind: 'merge', name: 'outer', kinds: ['outer_a', 'outer_b'] }
+			]
+		} as RawGrammar;
+		const { nodeMap } = assembleUnsurfaced(raw);
+		hydrateSlotRefs(nodeMap);
+		expect(heldBy(nodeMap, 'outer', 'inner')).toEqual([
+			['inner', 'inner_a'],
+			['inner', 'inner_b']
+		]);
+	});
+
 	it('takes the join stamps of every kind together in the fold template, and keeps each kind its own slots', () => {
 		const { nodeMap } = assembleUnsurfaced(grammarOf(rules, true));
 		const [scoped, scopedType, display] = ['scoped', 'scoped_type', 'path'].map((kind) => storageNodeOf(nodeMap.nodes.get(kind)!) as AbstractAssembledCompound);
@@ -178,6 +210,17 @@ describe('a copy shown as its source', () => {
 		const refusal = assembledWith(holder, "seq('(', field('left', choice($.word, $.other, $.pair)), optional(field('right', $.word)), ')')");
 		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: /);
 		await expect(refusal).rejects.toThrow(reason);
+	});
+
+	it('is refused when it holds another kind of a fold than its source slot holds', async () => {
+		const upstream = {
+			extras: '/\\s/',
+			rules: `holder: ($) => seq('h', $.pair), pair: ($) => seq('(', field('left', $.inner_a), ')'), inner_a: ($) => seq(field('value', $.word), '!'), inner_b: ($) => seq(field('value', $.num), '!'), num: () => /[0-9]+/, other: ($) => seq('o', $.pair, $.inner_b), source: ($) => repeat(choice($.holder, $.other))`
+		};
+		const config = `rules: { holder: ($) => seq('h', field('pair', replace(copy($.pair), 'left:', $.inner_b))) }`;
+		const bindings = `edits: { inner_a: { '.': merge('inner', ['inner_a', 'inner_b']) } }`;
+		const refusal = evaluateTempGrammar(upstream, config, { bindings }).then((raw) => assemblePredicted(raw));
+		await expect(refusal).rejects.toThrow(/shown-copy-not-narrowing: _pair_holder is shown as pair but does not narrow it: left admits inner_b, which the source slot does not/);
 	});
 
 	describe('two copies of one source in one slot', () => {

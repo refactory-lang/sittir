@@ -1046,6 +1046,10 @@ The return of a fold's loose builder for input `I`. The builder hands back a nod
 
 `Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.
 
+### `packages/types/src/node-surface.ts::FoldGiven`
+
+What a fold's loose list builder was given, as `FoldBuilt` reads it: the one argument past a leading options object (`AfterOptions`) when `Options`, else the arguments as given. Given a node of its own kind, alone or after an options object, the builder hands it back unchanged (python's `bareTuplePattern({ delimiter: undefined }, tuple)` returns `tuple`), so its return is that node's type, not a new list holding it.
+
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
 The single-slot entries of a structure row, as storage key and label pairs.

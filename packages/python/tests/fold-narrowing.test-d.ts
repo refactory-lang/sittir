@@ -28,3 +28,12 @@ export function aCaseTupleTakesTheCasePatternsItIsGiven(): void {
 	// @ts-expect-error a tuple of plain patterns is no case pattern
 	py.build.caseClause({ pattern: py.build.bareTuplePattern(py.build.listPattern()), body: clause.body()[0]!.body() });
 }
+
+export function aTupleGivenAfterOptionsComesBackAsItIs(): void {
+	const old = py.build.bareTuplePattern(py.build.identifier('a'), py.build.identifier('b'));
+	const same: typeof old = py.build.bareTuplePattern({ delimiter: undefined }, old);
+	void same;
+	// @ts-expect-error its first element is an identifier, not the tuple it was given
+	const child: typeof old = py.build.bareTuplePattern({ delimiter: undefined }, old).elements()[0]!;
+	void child;
+}

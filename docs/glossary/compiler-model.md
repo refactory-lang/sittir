@@ -5621,7 +5621,7 @@ The node whose rule lays a kind out: an alias's storage (`storageNodeOf`), the f
 
 ### `packages/codegen/src/compiler/model/node-map.ts::foldedKindOf`
 
-The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold.
+The kind under a fold that a slot value holds: the fold's kind whose kind id is the value's `storageKindId`. A value that holds a fold at a position holds one of its kinds, and that kind is what the position narrows the fold to. Undefined for a value that holds no fold. A value whose reference is not resolved yet finds its display in the node map of the caller's context (`NodesCtx`), and holds no fold without one.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::aliasEnvelopeStorageIdOf`
 
@@ -6459,4 +6459,8 @@ The arms of the polymorph their author flagged `default`, read once from their b
 ### `packages/codegen/src/compiler/model/node-map.ts::isFoldedCopy`
 
 Whether a node is a copy folded into its own source: split from a kind (`splitFrom`) and stamped `foldedInto` that kind, as `compiler/alias-envelopes.ts::linkCopyFolds` stamps a copy shown under its source's name. Such a copy has no name of its own anywhere in the generated code: its narrowing is written inline at each position (`emitters/types.ts::foldMemberTypeText`), the structure table names it by what it holds (`emitters/factories.ts::narrowingNameOf`), and its kind row is left out of the kind names (`emitters/kind-discriminant.ts::isUncarriedCopyEntry`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::storageKindOfValue`
+
+The kind a slot value is stored as. A node reference holding a fold is stored as the kind under the fold it holds (`foldedKindOf`, which needs the caller's context, a `NodesCtx`, while the reference is not resolved yet); any other node reference as its storage kind (`storageKindOfRef`). A terminal is stored as the kind it resolved to, else its value. Only a terminal can give `undefined`, so a node reference always has a storage kind.
 

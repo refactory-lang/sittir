@@ -1562,7 +1562,7 @@ export function looseFoldBuiltType(
 				: refusedConfigSlots(input.storage, nodeMap).map((slot) => ({ slot, param: `(${typeParam} extends { readonly $type: unknown } | string ? ${typeParam} : ${valueAt(slot, typeParam)})` }));
 	const built = foldBuiltType(node, reads, nodeMap, kindEntries, stringRead);
 	if (built === undefined) return undefined;
-	const given = input.shape === 'items' ? `(${typeParam} extends readonly [infer Only] ? Only : ${typeParam})` : typeParam;
+	const given = input.shape === 'items' ? `FoldGiven<${typeParam}, ${input.options}>` : typeParam;
 	return `FoldBuilt<${given}, ${kindDiscriminantExpr(node.kind, nodeMap, kindEntries)}, ${built}, ${widest}>`;
 }
 

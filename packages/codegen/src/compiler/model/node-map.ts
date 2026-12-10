@@ -691,8 +691,9 @@ export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | 
 	return node?.foldedInto ?? node;
 }
 
-export function foldedKindOf(ref: NodeBackedRef): AssembledNode | undefined {
-	return isUnresolvedRef(ref.node) ? undefined : ref.node.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
+export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+	const display = isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
+	return display?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
 }
 
 export function sourceKindOfRef(ref: NodeBackedRef): string {
@@ -708,11 +709,11 @@ export function isSurfaceHiddenIn(kind: string, ctx: NodesCtx): boolean {
 	return node === undefined ? surfaceHiddenOf(undefined, kind) : node.surfaceHidden;
 }
 
-export function storageKindOfValue(value: NodeBackedRef): string;
-export function storageKindOfValue(value: NodeOrTerminal): string | undefined;
-export function storageKindOfValue(value: NodeOrTerminal): string | undefined {
+export function storageKindOfValue(value: NodeBackedRef, ctx?: NodesCtx): string;
+export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined;
+export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined {
 	if (isNodeRef(value)) {
-		return foldedKindOf(value)?.kind ?? storageKindOfRef(value.node);
+		return foldedKindOf(value, ctx)?.kind ?? storageKindOfRef(value.node);
 	}
 	return value.resolvedKind ?? value.value;
 }

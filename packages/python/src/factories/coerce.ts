@@ -20,6 +20,7 @@ import type {
 	SupertypeSurface,
 	FoldRead,
 	FoldItems,
+	FoldGiven,
 	FoldBuilt
 } from '@sittir/types';
 import {
@@ -8841,7 +8842,7 @@ export function coerceToNames(...input: T.Names.LooseArgs): ReturnType<typeof F.
 export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
 ): FoldBuilt<
-	A extends readonly [infer Only] ? Only : A,
+	FoldGiven<A, true>,
 	TSKindId.BareTuplePattern,
 	SupertypeSurface<
 		{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldItems<A, {}, T.Identifier, true> },

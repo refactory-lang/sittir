@@ -12,6 +12,24 @@ afterEach(async () => {
 	vi.resetModules();
 });
 
+describe('a fold with no builder fails the row', () => {
+	it("fails go's pointer copy, whose fold is shown under its own name, instead of skipping it", async () => {
+		const path = grammarModulePath('go', 'factories/raw.ts');
+		if (path === undefined) throw new Error('go has no factories/raw.ts');
+		mocked.push(path);
+		vi.doMock(path, async (importOriginal) => {
+			const actual = await importOriginal<{ _factoryMap: Record<string, unknown> }>();
+			const { pointer_type: _removed, ...rest } = actual._factoryMap;
+			return { ...actual, _factoryMap: rest };
+		});
+		vi.resetModules();
+		const { validateFactoryStorage } = await import('../src/validate/factory-storage.ts');
+		const result = await validateFactoryStorage('go');
+		expect(result.skips.filter((skip) => skip.kind === 'pointer_type')).toEqual([]);
+		expect(result.errors.some((error) => error.message === 'rebuild: pointer_type has no builder')).toBe(true);
+	}, 120000);
+});
+
 describe('a rebuild that changes the text under a kind fails the row', () => {
 	it('names the kind, the text read and the text rebuilt', async () => {
 		const path = grammarModulePath('regex', 'factories/raw.ts');

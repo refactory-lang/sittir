@@ -26,6 +26,7 @@ import {
 	type AssembledNonterminal,
 	type NodeBackedRef,
 	type NodeOrTerminal,
+	type NodesCtx,
 	type StorageNode,
 	type UnresolvedRef
 } from './model/node-map.ts';
@@ -154,11 +155,12 @@ function supertypeListing(kind: string, nodes: ReadonlyMap<string, AssembledNode
 function decideCopyFolds(nodes: ReadonlyMap<string, AssembledNode>, shown: ReadonlyMap<string, ShownCopy>): ReadonlyMap<string, CopyDecision> {
 	const decisions = new Map<string, CopyDecision>();
 	const deciding = new Set<string>();
+	const ctx: NodesCtx = { nodes };
 	const admitted = (slot: AssembledNonterminal): { readonly kinds: ReadonlySet<string>; readonly nested?: string } => {
 		const kinds = new Set<string>();
 		let nested: string | undefined;
 		for (const value of slot.values) {
-			const stored = storageKindOfValue(value);
+			const stored = storageKindOfValue(value, ctx);
 			if (stored === undefined) continue;
 			const decision = shown.has(stored) ? decide(stored) : undefined;
 			const folds = decision !== undefined && 'narrows' in decision;
@@ -242,6 +244,14 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 			message: `merge '${display.kind}': '${missing}' is no rule of the grammar`,
 			details: { merge: display.kind, kind: missing }
 		});
+	const leaf = kinds.find((member) => compoundOf(member) === undefined);
+	if (leaf !== undefined)
+		throw emitShapeFailure({
+			code: 'merge-shape-differs',
+			ownerKind: display.kind,
+			message: `merge '${display.kind}': '${leaf.kind}' is no compound, so it has no template to compare`,
+			details: { merge: display.kind, kinds: fold }
+		});
 	const first = kinds.find((kind) => kind.kindId !== undefined && kinds.every((other) => other === kind || idFolds.get(kind.kindId!)?.includes(other.kindId!) === true));
 	if (first === undefined)
 		throw emitShapeFailure({
@@ -273,8 +283,8 @@ function linkFold(display: StorageNode, fold: readonly string[], nodes: Readonly
 
 function valueKey(value: NodeOrTerminal): string {
 	if ('value' in value && typeof value.value === 'string') return `t:${value.value}`;
-	const node = (value as { readonly node?: AssembledNode | UnresolvedRef }).node;
-	return node === undefined ? '?' : isUnresolvedRef(node) ? `u:${node.name}` : `n:${node.kind}`;
+	const { node, storageKindId } = value as { readonly node?: AssembledNode | UnresolvedRef; readonly storageKindId?: number };
+	return node === undefined ? '?' : `${isUnresolvedRef(node) ? `u:${node.name}` : `n:${node.kind}`}#${storageKindId ?? ''}`;
 }
 
 function withHeldValues(slot: AssembledNonterminal, held: readonly NodeOrTerminal[]): AssembledNonterminal {
