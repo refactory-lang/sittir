@@ -173,7 +173,7 @@ function kindFlagsOf(
 			(root ? KIND_ROOT : 0) |
 			(flanks?.has('before') === true ? KIND_FLANK_BEFORE : 0) |
 			(flanks?.has('after') === true ? KIND_FLANK_AFTER : 0) |
-			([entry.kind, entry.symbolName, entry.parseName].some((name) => name !== undefined && joins.joinsNextKinds.has(name)) ? KIND_JOINS_NEXT : 0) |
+			(joins.joinsNextKinds.has(model) ? KIND_JOINS_NEXT : 0) |
 			(terminatorOnlyKinds(nodeMap).has(model) ? KIND_TERMINATOR_ONLY : 0);
 		if (bits !== 0) flags.set(entry.id, (flags.get(entry.id) ?? 0) | bits);
 	}

@@ -3,7 +3,7 @@
 		"source": "c256744812f6e438ecde0b48a036a1dd25b8e48e499b0365d2ca3ee1c7d4c584",
 		"wasm": "5e563dd2b1c278777a0321755c392fd957fdd24dc282c5923edda0e69e268272"
 	},
-	"inputs": "b098b91d45560012e8f2d2d74c874288a1d0fc2dbbf119ee0ded66545ab7c095",
+	"inputs": "e47196f8d8de73db74922fa1984c537e71e5b998038ee96fcef1c30ed2a860da",
 	"seams": [
 		{"seam":"_parameters:members.1/content/members.1","next":"proven"},
 		{"seam":"argument_list:members.1","next":"proven"},
@@ -44,17 +44,16 @@
 		{"pair":"{{","proof":"proven"}
 	],
 	"joinsNextKinds": [
-		"*",
-		"_parameters",
-		"_simple_statement",
 		"import_from_statement",
 		"keyword_separator",
 		"lambda_parameters",
+		"lbrace",
 		"parameter",
 		"parameters_elements",
 		"simple_statements_elements",
-		"wildcard_import",
-		"{"
+		"star",
+		"star2",
+		"wildcard_import"
 	],
 	"blocked": [],
 	"tight": [

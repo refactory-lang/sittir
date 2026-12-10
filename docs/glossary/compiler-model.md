@@ -5779,7 +5779,7 @@ The join facts a render reads: `joinsNext` and `joinsPrevious` without the rule 
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::JoinInputs`
 
-The parts of a `JoinSeamInput` other than the parser that the derivation reads: the external roles and bodies, the word matcher, the whitespace, the line-ended kinds, the corpus sources and the token rules. `joinInputsHash` hashes them into the stamp beside the parser record, so a change to any of them re-derives the facts. The derivation's own code is not in the stamp; the fresh-derive test catches a code change that moves the facts.
+The parts of a `JoinSeamInput` other than the parser that the derivation reads: the external roles and bodies, the word matcher, the whitespace, the line-ended kinds, the corpus sources, the token rules and the generated kind entries, which name the model kind each parser symbol is read as. `joinInputsHash` hashes them into the stamp beside the parser record, so a change to any of them re-derives the facts. The derivation's own code is not in the stamp; the fresh-derive test catches a code change that moves the facts.
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::tokenRulesOf`
 
@@ -5792,6 +5792,35 @@ The tight and disagreeing records of every witnessed seam. A seam with no insepa
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::corpusSourcesOf`
 
 The corpus sources the derivation's witnesses read for `grammar` (`loadCorpusEntries`). A grammar with no corpus directory (`corpusDir`) gets none, and generation says so in one warning naming the grammar and the path, so a wrong path is visible. The empty corpus is still an input in the join stamp, so adding a corpus re-derives the facts. The validators keep throwing on a grammar with no corpus entries.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::kindsJoiningNext`
+
+The model kinds whose last token can join the token written after them, the facts' `joinsNextKinds`. Two routes, each keyed by `modelKindOfEntry`:
+
+- **By spelling.** Every kind entry spelled with the stamped token text (`literalText`) of an anonymous symbol in `joining`, the symbols of the kept checks. Joining is lexical, so a twin that a lexical state keeps under its own symbol (rust's `slash2` beside `slash`) joins as the analysed one does, though no seam of its own was checked.
+- **By name.** Every entry whose kind, symbol or parse name is one of these, its last punctuation literal lexing as a joining symbol:
+  - a non-lexical rule ending in such a literal;
+  - the value of an alias over such a rule.
+
+A rule or alias that no entry carries, such as a helper with no kind id, keys nothing.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::JoinSeamInput`
+
+What `deriveJoinSeams` reads, built by `joinSeamInputOf`: the built parser, the evaluated rules, the `JoinInputs` (external roles and bodies, word matcher, whitespace, line-ended kinds, corpus sources, token rules, generated kind entries) and `spliced`, which answers whether a rule name has no node of its own in the model.
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::joinSeamInputOf`
+
+Builds a grammar's `JoinSeamInput` from its node map, evaluated rules and id tables. It throws when the id tables hold no built parser. What it collects:
+
+- the external roles, from the nodes that declare one;
+- the evaluated bodies of the parser's symbol externals;
+- the model's word matcher, whitespace and line-terminated kinds;
+- the corpus sources: none, with a warning, when the grammar has no corpus;
+- the generated kind entries, and the token rules read from them (`tokenRulesOf`).
+
+### `packages/codegen/src/compiler/model/join-seams/index.ts::joinInputsHash`
+
+The sha256 of the `JoinInputs` in canonical form (`canonical`), so the order in which their maps and sets were filled in does not move it. It is the stamp's `inputs` part (`joinStampOf`).
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::WitnessKind`
 
