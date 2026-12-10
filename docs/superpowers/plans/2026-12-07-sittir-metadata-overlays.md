@@ -527,9 +527,10 @@ git commit -m "build(codegen): the bindings compiler leaves the compiler's proje
 
 - [x] **Step 1: List what moves and what stays.** Cover `resolveRenderRules`' seam resolution, `stampStaticSpacing` and `collectSitePreferences`, with every caller and every compiler-side importer of `render-rules.ts` and `site-preferences.ts`. For each export, say which ones read the options block and which compiler passes use them.
 - [x] **Step 2: Place the passes.** This was first proposed as a move to `emitters/surface/`, with the stamps in a map bag. It was placed again on 2026-12-08 under spec §1's amended line and §9: option registration is the model's, at compile; seam resolution is the renderer's; the stamps stay on the model.
-- [ ] **Step 3: Report to brainstorm.** The report is the placement below. Any tasks left in the phase are written from the ruling on it.
+- [x] **Step 3: Report to brainstorm.** The report is the placement below. Any tasks left in the phase are written from the ruling on it.
   - **Ruled (brainstorm, 2026-12-08):** the gate check stays. The annotations gate's import matcher runs over `site-preferences.ts`, `site-addresses.ts` and `render-rules.ts` without its directory exemption, together with a scan for direct `.annotations` reads. The phase closes on a clean report, and a bag read found there is a finding for review, not a pass.
   - **First run (design, 2026-12-08, on the rule-bag branch):** the three modules are clean once Phase 2's render-rule fields land. The one finding is Phase 2's: the arm facts were moved out of the model into a DSL reader that 11 files call. §3 keeps them on the model, so Phase 2 moves them back to stamps before it merges. The check is rerun after that.
+  - **Rerun (implement, 2026-12-10, master `70489f2d3`):** clean. `render-rules.ts`, `site-preferences.ts` and `site-addresses.ts` import nothing from `dsl/annotations.ts` and name neither `annotations` nor `ruleMetadata`. The phase closes with the placement below; no task is added. Only the three modules' own text was checked, not what their imports read.
 
 **Placement** (design, 2026-12-08, against spec §9; read from master `db926947c` and the rule-library branch's `registerOptions`; nothing run).
 
