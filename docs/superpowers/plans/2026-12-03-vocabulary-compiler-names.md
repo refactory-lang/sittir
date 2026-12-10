@@ -28,12 +28,12 @@
 
 ## Open before handoff
 
-These wait on the user's rulings: the modifier rows (§ O) on items 1–6, and § D's names on item 7.
-1. **The parameter `?`.** The user approved the path `declaration.parameter.optional` (2026-12-09: "Path") before the kind line. Under that line an optional parameter stands wherever a parameter does, so `?` is a yes/no modifier in `$modifiers`, and typescript's `exclusions:` refuses its initializer (TS1015). Confirm the modifier.
+Items 1, 4 and 5 are ruled (the user, 2026-12-10). The modifier rows (§ O) wait on items 2, 3 and 6, and § D's names on item 7.
+1. **The parameter `?` is a yes/no modifier in `$modifiers`** (the user, 2026-12-10: "$modifiers (Recommended)", replacing the 12-09 "Path"). An optional parameter stands wherever a parameter does, so `function f(x?: number)` reads `declaration.parameter` with `optional`, and typescript's `exclusions:` refuses its initializer (TS1015).
 2. **Paths that only narrow their own slots** are yes/no modifiers under the same line, so they would move to `$modifiers`, their narrowing to their feature or their grammar's `exclusions:`: `declaration.variable.definite` (its name an identifier, its type required, no initializer), `element.tuple.member.optional` (its name admits no rest pattern), `expression.yield.delegate` (it requires its operand), and, not checked, `declaration.module.external`. The spec states none of them until a census lists every such path and the move is confirmed.
 3. **The getter and the setter** are kinds by the 2026-12-08 ruling. They change no parent's eligibility, so the kind line alone would make them two values of an accessor's direction, kept in the path.
-4. **The private name on a member access.** The declarations take the access level `private_name` (O1); a member access (`this.#x`) keeps the modifier `privateName`. One spelling for both?
-5. **CLAUDE.md** says "a path holds slots, options (a slot bound to a preference) and flags"; under the ruling it would read "and modifiers", if the user asks for that edit.
+4. **The private name keeps both spellings** (the user, 2026-12-10: "Keep both (Recommended)"): the declarations take the access level `private_name` in their path (O1), and a member access (`this.#x`) keeps the modifier `privateName` in `$modifiers`.
+5. **CLAUDE.md** says "a path holds slots, options (a slot bound to a preference) and modifiers" (the user, 2026-12-10: "Say 'modifiers' (Recommended)"), where it said "flags".
 6. **The operator census.** That no operator changes a parent's eligibility is not checked. A constructor's `parameters` names `V.Pattern.Rest.Map<G>` (`features/methods/classes/declaration.ts`), and a mapping pattern admits `**rest` where a sequence pattern admits `*rest`, so `pattern.rest.map` may be a kind.
 7. **The role names of § D.** Sittir-brainstorm proposed them from the census, D1's `callee` excepted, which the user picked. Each is an API row. The import and export rows wait for the standard the user asked for (§ D, Review).
 
