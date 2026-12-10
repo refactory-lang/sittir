@@ -12,7 +12,7 @@
 
 use sittir_core::arena::side::{NodeFacts, RunEntry, SideRecord};
 use sittir_core::arena::site::CellSite;
-use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar};
+use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, RecordCells, RecordGrammar};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::types::KindId;
@@ -58,15 +58,10 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(nam
             }
             if keeps_every_row {
                 for cell in shape.cells {
-                    let held = arena.words(holder, shape.words).expect("a record")[cell.word as usize];
-                    let items: Vec<u32> = match cell.run {
-                        None => vec![held],
-                        Some(_) if held == 0 => Vec::new(),
-                        Some(width) => ListCell::of_word(CellWord(held), arena).expect("a list").items(arena, width).expect("its items").map(|item| item[0]).collect(),
-                    };
-                    for (item, value) in (0..).zip(items) {
+                    let words = arena.words(holder, shape.words).expect("a record");
+                    for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, *cell)) {
                         let site = CellSite { word: cell.word, item };
-                        let leaf = matches!(Cell::decode(CellWord(value), arena).expect("a cell"), Cell::Leaf { .. });
+                        let leaf = matches!(Cell::decode(value, arena).expect("a cell"), Cell::Leaf { .. });
                         if leaf && side.at_site != Some(site) && !rows.iter().any(|&(_, _, described)| described == Some(site)) {
                             found.push(format!("{name}: a record of {} that keeps its rows names a leaf in its {} at item {item} that no row describes, {}", G::kind_name(kind), cell.key, at(&source)));
                         }

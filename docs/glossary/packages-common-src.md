@@ -981,7 +981,7 @@ The top-level segments of a union of vocabulary paths: each path's first segment
 
 ### `packages/common/src/record-cell.ts::cellFormatOf`
 
-The layout a record's words are read with, taken from the constants the addon exports (`CELL_FORM_*`, `CELL_BLANK_UNIT`, `TEXT_REF_*`, `ARENA_CHUNK_SHIFT` and `SIDE_FIELD_*`, napi consts over the native codec's own constants). The Rust codec is the one source of each value. JavaScript reads them from the binary it talks to and names none itself, so a value the codec renumbers can't drift on the JavaScript side. An addon built without the `arena` feature exports none of them, and the answer is `undefined`: that is how the engine learns the addon has no record codec. The decoder's logic is pinned against the codec by the shared fixture `rust/crates/sittir-core/src/arena/cell-forms.json`, which a Rust test encodes and decodes and a TypeScript test decodes.
+The layout a record's words are read with, taken from the constants the addon exports (`CELL_BLANK_UNIT`, `TEXT_REF_*`, `ARENA_CHUNK_SHIFT` and `SIDE_FIELD_*`, napi consts over the native codec's own constants). The Rust codec is the one source of each value. JavaScript reads them from the binary it talks to and names none itself, so a value the codec renumbers can't drift on the JavaScript side. An addon built without the `arena` feature exports none of them, and the answer is `undefined`: that is how the engine learns the addon has no record codec. The decoder's logic is pinned against the codec by the shared fixture `rust/crates/sittir-core/src/arena/cell-forms.json`, which a Rust test encodes and decodes and a TypeScript test decodes.
 
 ### `packages/common/src/record-cell.ts::RecordCodecConstants`
 
@@ -989,7 +989,7 @@ The required numeric codec exports supplied by each native addon. JavaScript val
 
 ### `packages/common/src/record-cell.ts::CellFormat`
 
-The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the slot forms (`forms`), the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read's own side record's `source` field (`sideSource`), a read record's `read` field (`sideRead`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). Slot capacities remain literal arguments from generated accessors rather than runtime format lookups.
+The checked JavaScript decoder format derived from native codec exports. A cell is one word, an address above two edge bits, and what the address names is told by the kind of chunk it lies in, so the format holds no cell tags. It carries the chunk-0 offset a built blank arm's cell names (`blankUnit`), a `TextRef`'s head (`textRef`: the bits of its length field, the reserved length `whole` of a `TextRef` naming its pool entry's whole text, and the reserved length `extended` of one whose length takes a word of its own), the inline-record header size, packed chunk addressing, ordered side fields, the mask bit of the one that holds a parsed record's span (`sideAt`, a `TextRef` whose head gives its words, `SideSpanField`), the way to a parsed record's run and to the site of its own node's cell (`sideRun`, `SideRunFormat`), the fields of a side record of rows (`sideRows`, `SideRowFields`), the side codes key words hold (`sideCodes`, `SideCodes`), a read's own side record's `source` field (`sideSource`), a read record's `read` field (`sideRead`), the layout of a read's list of replaced ranges (`sideReplaced`: its mask bit, the words of one entry, and its key word's side bits, slot bit and site shift), the head of a pool entry (`sourceEntry`: its bytes, one word holding the entry's length), the header's layout codes (`layout`, `HeaderLayoutFormat`), and the header bit a released record holds (`released`, the native `RECORD_RELEASED`: the top bit, above the kind, flag and layout codes, which every header reader masks out). A slot's word remains a literal argument from generated accessors rather than a runtime format lookup.
 
 ### `packages/common/src/record-cell.ts::RecordCell`
 
@@ -1106,15 +1106,15 @@ The one read of a node's provenance, public through `@sittir/common`: the stamp 
 
 ### `packages/common/src/record-view.ts::recordSlot`
 
-Reads a scalar using emitted literal word, width and optional inline capacity. The slot's bounded word slice and packed address go to the shared decoder; no runtime layout descriptor is read. The resulting coordinate, leaf, unit or child is mapped to the same read data as the object path.
+Reads a one-cell slot at its emitted literal word, the same word in a parsed and a built record. The cell's word goes to the shared decoder; no runtime layout descriptor is read. The resulting coordinate, leaf, unit or child is mapped to the same read data as the object path.
 
 ### `packages/common/src/record-view.ts::recordSlots`
 
-Reads a list cell using emitted word, cell width and run stride. An absent stride admits the scalar form as zero or one item. The shared cell decoder preserves coordinate, leaf and child semantics.
+Reads a slot's items at its emitted word: with `run`, the list the cell names, each item's one-word cell decoded in turn; without, the one-cell slot as zero or one item. The shared cell decoder preserves coordinate, leaf and child semantics.
 
 ### `packages/common/src/record-view.ts::recordLength`
 
-Reads the item count using emitted numeric cell arguments without hydrating items. A scalar cell counts as zero when absent and one otherwise.
+Reads a slot's item count at its emitted word without hydrating items: with `run`, the length of the list its cell names; without, zero for an absent cell and one otherwise.
 
 ### `packages/common/src/record-view.ts::recordFlag`
 
@@ -1486,6 +1486,14 @@ The built text of the `TextRef` at an address, a builder's or native's: its addr
 ### `packages/common/src/built-arena.ts::Arena::textOfBuilt`
 
 The text of a built text: the text it carries, else the text its `TextRef` names (`textOf`).
+
+### `packages/common/src/built-arena.ts::CellPlaceRow`
+
+The place row of a slot held in a cell, `[word, run, storageKey]`: the cell's word, whether it names a list's run, and the slot's storage key. It shares its length with the side row (`['side', delimiter, separator]`), so a reader tells the two apart by the side row's tag (`isCellPlace`), never by length.
+
+### `packages/common/src/built-arena.ts::isCellPlace`
+
+Whether a place row is a cell's (`CellPlaceRow`): three long and not the side row. The finders that look a slot up by word or storage key take only cell rows through it.
 
 ### `packages/common/src/create-engine.ts::storedVerifierOf`
 

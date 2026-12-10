@@ -572,7 +572,7 @@ fn structure(ident: &Ident, attrs: &KindAttrs, data: &DataStruct) -> syn::Result
             _ => None,
         })
         .collect();
-    let record = crate::record::checks(ident, attrs.words, attrs.built_words, &stamped)?;
+    let record = crate::record::checks(ident, attrs.words, &stamped)?;
     let fields_trait = match &attrs.fields {
         Some(name) => crate::fields::fields_trait(ident, name, &fields)?,
         None => TokenStream::new(),
@@ -1230,7 +1230,7 @@ mod tests {
     fn envelope(list: bool) -> syn::DeriveInput {
         let extra = if list { ", content_list" } else { "" };
         syn::parse_str(&format!(
-            "#[node(kind = kind::ELEMENT_BINDING_EXPRESSION, display, content = content, words = 5, built_words = 3{extra})]
+            "#[node(kind = kind::ELEMENT_BINDING_EXPRESSION, display, content = content, words = 3{extra})]
             pub struct ElementBindingExpressionNode {{
                 #[wire(key = \"$_layout\")]
                 #[layout]
@@ -1238,7 +1238,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = \"_content\")]
-                #[slot(word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }}"
         ))
@@ -1344,7 +1344,7 @@ mod tests {
     #[test]
     fn a_count_slot_decodes_through_the_checked_count_with_its_least() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::IMPORT_PREFIX, words = 3, built_words = 3)]
+            #[node(kind = kind::IMPORT_PREFIX, words = 3)]
             pub struct ImportPrefixNode {
                 #[wire(key = "$_layout")]
                 #[layout]

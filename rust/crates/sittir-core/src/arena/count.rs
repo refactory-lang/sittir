@@ -22,7 +22,7 @@
 
 use std::sync::Arc;
 
-use super::cell::{built_cells, flag, header_of, parsed_cell_walk, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
+use super::cell::{flag, header_of, parsed_cell_walk, record_cells, Cell, CellWord, ListCell, Lists, ParsedCell, RELEASED};
 use super::memory::ChunkMem;
 use super::side::{RowFields, RunEntry, SideFacts, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, NewChunk, RecordShape, ARENA_RELEASED};
@@ -638,7 +638,7 @@ impl ArenaChunks {
     fn drop_items(&mut self, at: Address, walk: &mut Releasing) -> Result<(), ArenaError> {
         let mut items = std::mem::take(&mut walk.items);
         items.clear();
-        items.extend(ListCell::of_run(at, self)?.items(self, 1)?.map(|item| CellWord(item[0])));
+        items.extend(ListCell::of_run(at, self)?.cells(self)?);
         for &item in &items {
             self.drop_cell(item.address(), walk)?;
         }
@@ -722,8 +722,8 @@ impl ArenaChunks {
         let shape: RecordShape = (self.shape)(kind).ok_or(malformed("released record kind", u32::from(kind.0)))?;
         let mut cells = std::mem::take(&mut walk.cells);
         cells.clear();
-        built_cells(self, at, shape, Lists::Runs, |cell, _, word| {
-            cells.push((cell.run.is_some(), word));
+        record_cells(self, at, shape, Lists::Runs, |cell, _, word| {
+            cells.push((cell.run, word));
             Ok(())
         })?;
         let side = super::borrowed::side_of(self, at)?;
@@ -821,19 +821,18 @@ mod tests {
     use super::*;
     use crate::arena::cell::header;
     use crate::arena::{CellShape, ChunkMem};
-    use crate::record::form;
 
     const PAIR: KindId = KindId(5);
     const LEAF: KindId = KindId(6);
 
     fn shape(kind: KindId) -> Option<RecordShape> {
         const CELLS: &[CellShape] = &[
-            CellShape { word: 2, width: 1, run: None, forms: form::NODE, built: 2, key: "_child", ..CellShape::BARE },
-            CellShape { word: 3, width: 1, run: Some(1), forms: form::NODE, built: 3, key: "_items", ..CellShape::BARE },
+            CellShape { word: 2, run: false, key: "_child", ..CellShape::BARE },
+            CellShape { word: 3, run: true, key: "_items", ..CellShape::BARE },
         ];
         match kind {
-            PAIR => Some(RecordShape { words: 4, built_words: 4, cells: CELLS, ..RecordShape::BARE }),
-            LEAF => Some(RecordShape { words: 2, built_words: 2, cells: &[], ..RecordShape::BARE }),
+            PAIR => Some(RecordShape { words: 4, cells: CELLS, ..RecordShape::BARE }),
+            LEAF => Some(RecordShape { words: 2, cells: &[], ..RecordShape::BARE }),
             _ => None,
         }
     }

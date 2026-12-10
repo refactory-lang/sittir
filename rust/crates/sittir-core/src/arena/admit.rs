@@ -13,11 +13,11 @@ use crate::record::HEADER_WORDS;
 use crate::types::{FieldId, KindId, NodeId};
 
 /// Where a record of one kind keeps its cells: its width in words, parsed
-/// and built, and each slot's cell, by the stamps its node type carries.
+/// and built alike, and each slot's cell, by the stamps its node type
+/// carries.
 #[derive(Debug, Clone, Copy)]
 pub struct RecordShape {
     pub words: u32,
-    pub built_words: u32,
     pub cells: &'static [CellShape],
     /// Each cell and presence slot, in the order the kind's render body
     /// writes their slots.
@@ -32,7 +32,7 @@ pub struct RecordShape {
 
 impl RecordShape {
     /// No cells and no render-body facts, for a struct update to fill.
-    pub const BARE: Self = Self { words: 0, built_words: 0, cells: &[], order: &[], edges: [&[], &[]], own_text: false };
+    pub const BARE: Self = Self { words: 0, cells: &[], order: &[], edges: [&[], &[]], own_text: false };
 }
 
 /// A slot a kind's render body writes: an index into `RecordShape::cells`,
@@ -70,17 +70,14 @@ pub enum EdgePart {
     GuardedByKind { slot: BodySlot, kinds: &'static [KindId], token: KindId },
 }
 
-/// One slot's cell in a record: in a parsed record, its first word and
-/// width, the forms it holds (`record::form`), and for a list (one word
-/// naming its run) the width of each item's cell in its run; in a built record, its one word. `key` is
-/// the slot's wire key, which a refusal of the slot names.
+/// One slot's cell in a record, parsed or built: the word that holds it,
+/// and whether the slot is a list, its cell naming a run of item cells, one
+/// word each. `key` is the slot's wire key, which a refusal of the slot
+/// names.
 #[derive(Debug, Clone, Copy)]
 pub struct CellShape {
     pub word: u32,
-    pub width: u32,
-    pub run: Option<u32>,
-    pub forms: u8,
-    pub built: u32,
+    pub run: bool,
     pub key: &'static str,
     /// Whether this slot shows an anonymous unit kind as a named node, given
     /// the parser's named fact for a kind: a token its grammar aliases to a
@@ -92,7 +89,7 @@ pub struct CellShape {
 
 impl CellShape {
     /// No listed kinds and no field, for a struct update to fill.
-    pub const BARE: Self = Self { word: 0, width: 0, run: None, forms: 0, built: 0, key: "", listed: |_, _| false, field: None };
+    pub const BARE: Self = Self { word: 0, run: false, key: "", listed: |_, _| false, field: None };
 
     /// Whether this slot shows a child of `kind` as named, given the parser's
     /// named fact for a kind: a named kind, or one the slot lists (`listed`).
@@ -128,7 +125,7 @@ impl<N: RecordCells + ?Sized> RecordCells for Box<N> {
 /// An `ERROR` node a built record holds is a leaf with a header-only record.
 impl RecordCells for crate::verbatim::VerbatimNode {
     fn shape(kind: KindId) -> Option<RecordShape> {
-        (kind == KindId::ERROR).then_some(RecordShape { words: HEADER_WORDS, built_words: HEADER_WORDS, cells: &[], ..RecordShape::BARE })
+        (kind == KindId::ERROR).then_some(RecordShape { words: HEADER_WORDS, cells: &[], ..RecordShape::BARE })
     }
 }
 
@@ -195,9 +192,9 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
         }
         *walk = Walked::Entered;
         pending.push(Step::Leave(at, kind));
-        arena.words(at, record.built_words.max(HEADER_WORDS))?;
+        arena.words(at, record.words.max(HEADER_WORDS))?;
         side.read_over(arena, super::borrowed::side_of(arena, at)?)?;
-        super::cell::built_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
+        super::cell::record_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
             match Cell::decode(word, arena)? {
                 Cell::Child { at: child, .. } if arena.read_record(child) => linked.push(NodeId::record(child.0)),
                 Cell::Child { kind, at: child, .. } => pending.push(Step::Enter(child, kind)),
@@ -224,7 +221,6 @@ mod tests {
     use super::*;
     use crate::arena::built_image::{built_cell, BuiltImage};
     use crate::arena::{header, ArenaChunks, BuiltWriter, TextRef, CHUNK_WORDS, MAX_BUILT_CHUNKS};
-    use crate::record::form;
     use crate::slot::ChangedEdges;
 
     const PAIR: KindId = KindId(7);
@@ -236,17 +232,17 @@ mod tests {
     /// words 2 and 3; a list the cell naming its run, at word 2; a leaf is
     /// its header.
     fn shape(kind: KindId) -> Option<RecordShape> {
-        const PAIR_CELLS: &[CellShape] = &[CellShape { word: 2, width: 3, run: None, forms: form::NODE, built: 2, key: "_child", ..CellShape::BARE }];
+        const PAIR_CELLS: &[CellShape] = &[CellShape { word: 2, run: false, key: "_child", ..CellShape::BARE }];
         const FORK_CELLS: &[CellShape] = &[
-            CellShape { word: 2, width: 3, run: None, forms: form::NODE, built: 2, key: "_first", ..CellShape::BARE },
-            CellShape { word: 5, width: 3, run: None, forms: form::NODE, built: 3, key: "_second", ..CellShape::BARE },
+            CellShape { word: 2, run: false, key: "_first", ..CellShape::BARE },
+            CellShape { word: 3, run: false, key: "_second", ..CellShape::BARE },
         ];
-        const LIST_CELLS: &[CellShape] = &[CellShape { word: 2, width: 1, run: Some(3), forms: form::NODE, built: 2, key: "_items", ..CellShape::BARE }];
+        const LIST_CELLS: &[CellShape] = &[CellShape { word: 2, run: true, key: "_items", ..CellShape::BARE }];
         match kind {
-            PAIR => Some(RecordShape { words: 5, built_words: 3, cells: PAIR_CELLS, ..RecordShape::BARE }),
-            FORK => Some(RecordShape { words: 8, built_words: 4, cells: FORK_CELLS, ..RecordShape::BARE }),
-            LIST => Some(RecordShape { words: 3, built_words: 3, cells: LIST_CELLS, ..RecordShape::BARE }),
-            LEAF => Some(RecordShape { words: HEADER_WORDS, built_words: HEADER_WORDS, cells: &[], ..RecordShape::BARE }),
+            PAIR => Some(RecordShape { words: 3, cells: PAIR_CELLS, ..RecordShape::BARE }),
+            FORK => Some(RecordShape { words: 4, cells: FORK_CELLS, ..RecordShape::BARE }),
+            LIST => Some(RecordShape { words: 3, cells: LIST_CELLS, ..RecordShape::BARE }),
+            LEAF => Some(RecordShape { words: HEADER_WORDS, cells: &[], ..RecordShape::BARE }),
             _ => None,
         }
     }

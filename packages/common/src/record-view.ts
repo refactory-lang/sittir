@@ -193,56 +193,53 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 	}
 }
 
-/** The value of the one-cell slot whose parsed cell is at `word`, `width` words holding `forms`, and whose built cell is `built`, of the record `holder` is at, as read data. */
-export function recordSlot(holder: RecordPosition, word: number, width: number, forms: number, built: number): unknown {
-	return cellData(holder, slotCell(holder, word, built), word, 0);
+/** The value of the one-cell slot whose cell is at `word` of the record `holder` is at, as read data. */
+export function recordSlot(holder: RecordPosition, word: number): unknown {
+	return cellData(holder, slotCell(holder, word), word, 0);
 }
 
-export function recordPresent(holder: RecordPosition, word: number, width: number, forms: number, built: number): boolean {
-	return slotCell(holder, word, built).form !== 'absent';
+export function recordPresent(holder: RecordPosition, word: number): boolean {
+	return slotCell(holder, word).form !== 'absent';
 }
 
-function builtLayout(holder: RecordPosition): Arena | undefined {
+function slotCell(holder: RecordPosition, word: number): RecordCell {
+	const { words, start, records } = holderWords(holder, word + 1);
+	return decodeCell(records, words[start + word]!);
+}
+
+/** The list the cell at `word` of a holder names. */
+function listOf(holder: RecordPosition, word: number): { readonly records: RecordWords; readonly run: number; readonly len: number } {
+	const { words, start, records } = holderWords(holder, word + 1);
+	const runs = builtArena(holder) ?? records;
+	return { records: runs, ...decodeListCell(runs, words[start + word]!) };
+}
+
+function builtArena(holder: RecordPosition): Arena | undefined {
 	const arena = holder.$tree.arena;
 	return arena === undefined || arena.parsed(holder.$at) ? undefined : arena;
-}
-
-function slotCell(holder: RecordPosition, word: number, built: number): RecordCell {
-	const at = builtLayout(holder) === undefined ? word : built;
-	const { words, start, records } = holderWords(holder, at + 1);
-	return decodeCell(records, words[start + at]!);
-}
-
-/** The list one word of a holder names: the built cell `built` of a built record, else the parsed cell at `word`. */
-function listOf(holder: RecordPosition, word: number, built: number): { readonly records: RecordWords; readonly run: number; readonly len: number } {
-	const arena = builtLayout(holder);
-	const at = arena === undefined ? word : built;
-	const { words, start, records } = holderWords(holder, at + 1);
-	const runs = arena ?? records;
-	return { records: runs, ...decodeListCell(runs, words[start + at]!) };
 }
 
 function itemData(holder: RecordPosition, cell: RecordCell, word: number, item: number): unknown {
 	return cell.form === 'absent' ? null : cellData(holder, cell, word, item);
 }
 
-/** The items of the list slot whose parsed cell is at `word`, each item's cell `run` words holding `forms`, and whose built cell is `built`, of the record `holder` is at, each as read data. */
-export function recordSlots(holder: RecordPosition, word: number, width: number, run: number | undefined, forms: number, built: number, hydrate?: (value: unknown) => unknown): readonly unknown[] {
+/** The items of the slot whose cell is at `word` of the record `holder` is at, a list's when `run` says its cell names a run of item cells, each as read data. */
+export function recordSlots(holder: RecordPosition, word: number, run: boolean, hydrate?: (value: unknown) => unknown): readonly unknown[] {
 	const mapped = (value: unknown): unknown => hydrate === undefined ? value : hydrate(value);
-	if (run === undefined) {
-		const value = recordSlot(holder, word, width, forms, built);
+	if (!run) {
+		const value = recordSlot(holder, word);
 		return value === undefined ? [] : [mapped(value)];
 	}
-	const list = listOf(holder, word, built);
+	const list = listOf(holder, word);
 	if (list.len === 0) return [];
 	const items = wordsAt(list.records, list.run, list.len);
 	return Array.from({ length: list.len }, (_, n) => mapped(itemData(holder, decodeCell(list.records, items.words[items.start + n]!), word, n)));
 }
 
-/** The number of items the list slot whose parsed cell is at `word` and whose built cell is `built` of the record `holder` is at holds. */
-export function recordLength(holder: RecordPosition, word: number, width: number, run: number | undefined, forms: number, built: number): number {
-	if (run === undefined) return recordPresent(holder, word, width, forms, built) ? 1 : 0;
-	return listOf(holder, word, built).len;
+/** The number of items the slot whose cell is at `word` of the record `holder` is at holds, a list's when `run` says its cell names a run of item cells. */
+export function recordLength(holder: RecordPosition, word: number, run: boolean): number {
+	if (!run) return recordPresent(holder, word) ? 1 : 0;
+	return listOf(holder, word).len;
 }
 
 /** How many times the counted keyword whose word is at the generated `word` offset of the record `holder` is at occurs. */

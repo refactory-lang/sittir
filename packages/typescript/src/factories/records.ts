@@ -155,8 +155,8 @@ function buildProgram$patch(source: object, config: Partial<T.Program.Config> = 
 	handle?.verifyStored?.(TSKindId.Program as const, { _shebang, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Program as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'shebang', _shebang));
-		patchList(arena, record, 3, 3, _statements);
+		patchCell(arena, record, 2, carriedSlot(source, 'shebang', _shebang));
+		patchList(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.Program.Bound;
 	});
@@ -267,7 +267,7 @@ function buildHashBangLine$patch(source: object, input: string, affix: boolean =
 	handle?.verifyStored?.(TSKindId.HashBangLine as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.HashBangLine as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.HashBangLine.Bound;
 	});
@@ -333,7 +333,7 @@ function buildNamespaceExport$patch(
 	handle?.verifyStored?.(TSKindId.NamespaceExport as const, { _module_export_name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamespaceExport as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'moduleExportName', _module_export_name));
+		patchCell(arena, record, 2, carriedSlot(source, 'moduleExportName', _module_export_name));
 		const node = arena.view(record);
 		return node as unknown as T.NamespaceExport.Bound;
 	});
@@ -414,7 +414,7 @@ function _buildExportClause$patch(source: object, value?: Admit<T.ExportSpecifie
 	handle?.verifyStored?.(TSKindId.ExportClause as const, { _export_specifiers });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'exportSpecifiers', _export_specifiers));
+		patchCell(arena, record, 2, carriedSlot(source, 'exportSpecifiers', _export_specifiers));
 		const node = arena.view(record);
 		return node as unknown as T.ExportClause.Bound;
 	});
@@ -536,9 +536,9 @@ function buildExportSpecifier$patch(source: object, config: T.ExportSpecifier.Co
 	handle?.verifyStored?.(TSKindId.ExportSpecifier as const, { _type_keyword, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportSpecifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.ExportSpecifier.Bound;
 	});
@@ -717,10 +717,10 @@ function buildImportStatement$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'fromClause', _from_clause));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'importAttribute', _import_attribute));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
+		patchCell(arena, record, 3, carriedSlot(source, 'fromClause', _from_clause));
+		patchCell(arena, record, 4, carriedSlot(source, 'importAttribute', _import_attribute));
+		patchCell(arena, record, 5, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ImportStatement.Bound;
 	});
@@ -858,7 +858,7 @@ function buildImportClause$patch(
 	handle?.verifyStored?.(TSKindId.ImportClause as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ImportClause.Bound;
 	});
@@ -899,7 +899,7 @@ function buildNamespaceImport$patch(source: object, value: Admit<T.Identifier>):
 	handle?.verifyStored?.(TSKindId.NamespaceImport as const, { _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamespaceImport as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.NamespaceImport.Bound;
 	});
@@ -978,7 +978,7 @@ function _buildNamedImports$patch(source: object, value?: Admit<T.ImportSpecifie
 	handle?.verifyStored?.(TSKindId.NamedImports as const, { _import_specifiers });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NamedImports as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'importSpecifiers', _import_specifiers));
+		patchCell(arena, record, 2, carriedSlot(source, 'importSpecifiers', _import_specifiers));
 		const node = arena.view(record);
 		return node as unknown as T.NamedImports.Bound;
 	});
@@ -1067,8 +1067,8 @@ function buildImportAttribute$patch(source: object, config: T.ImportAttribute.Co
 	handle?.verifyStored?.(TSKindId.ImportAttribute as const, { _attribute_kind, _object });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportAttribute as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'attributeKind', _attribute_kind));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 2, carriedSlot(source, 'attributeKind', _attribute_kind));
+		patchCell(arena, record, 3, carriedSlot(source, 'object', _object));
 		const node = arena.view(record);
 		return node as unknown as T.ImportAttribute.Bound;
 	});
@@ -1210,8 +1210,8 @@ function buildExpressionStatement$patch(
 	handle?.verifyStored?.(TSKindId.ExpressionStatement as const, { _expression, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExpressionStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ExpressionStatement.Bound;
 	});
@@ -1343,8 +1343,8 @@ function buildVariableDeclaration$patch(source: object, ...args: unknown[]): T.V
 	handle?.verifyStored?.(TSKindId.VariableDeclaration as const, { _declarators, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.VariableDeclaration as const);
-		patchList(arena, record, 2, 2, _declarators);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchList(arena, record, 2, _declarators);
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.VariableDeclaration.Bound;
 	});
@@ -1462,9 +1462,9 @@ function buildLexicalDeclaration$patch(
 	handle?.verifyStored?.(TSKindId.LexicalDeclaration as const, { _kind, _declarators, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LexicalDeclaration as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'kind', _kind));
-		patchList(arena, record, 3, 3, _declarators);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'kind', _kind));
+		patchList(arena, record, 3, _declarators);
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.LexicalDeclaration.Bound;
 	});
@@ -1606,8 +1606,8 @@ function buildUsingDeclaration$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UsingDeclaration as const);
 		patchFlag(record, 2, 1, _async);
-		patchList(arena, record, 3, 3, _declarators);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchList(arena, record, 3, _declarators);
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.UsingDeclaration.Bound;
 	});
@@ -1758,8 +1758,8 @@ function buildStatementBlock$patch(source: object, ...args: unknown[]): T.Statem
 	handle?.verifyStored?.(TSKindId.StatementBlock as const, { _statements, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StatementBlock as const);
-		patchList(arena, record, 2, 2, _statements);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchList(arena, record, 2, _statements);
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.StatementBlock.Bound;
 	});
@@ -1898,7 +1898,7 @@ function buildElseClause$patch(
 	handle?.verifyStored?.(TSKindId.ElseClause as const, { _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ElseClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ElseClause.Bound;
 	});
@@ -1983,9 +1983,9 @@ function buildIfStatement$patch(source: object, config: T.IfStatement.Config): T
 	handle?.verifyStored?.(TSKindId.IfStatement as const, { _condition, _consequence, _alternative });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IfStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'consequence', _consequence));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'alternative', _alternative));
+		patchCell(arena, record, 2, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 3, carriedSlot(source, 'consequence', _consequence));
+		patchCell(arena, record, 4, carriedSlot(source, 'alternative', _alternative));
 		const node = arena.view(record);
 		return node as unknown as T.IfStatement.Bound;
 	});
@@ -2148,8 +2148,8 @@ function buildSwitchStatement$patch(source: object, config: T.SwitchStatement.Co
 	handle?.verifyStored?.(TSKindId.SwitchStatement as const, { _value, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SwitchStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.SwitchStatement.Bound;
 	});
@@ -2323,10 +2323,10 @@ function buildForStatement$patch(source: object, config: T.ForStatement.Config):
 	handle?.verifyStored?.(TSKindId.ForStatement as const, { _initializer, _condition, _increment, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'initializer', _initializer));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'increment', _increment));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'initializer', _initializer));
+		patchCell(arena, record, 3, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 4, carriedSlot(source, 'increment', _increment));
+		patchCell(arena, record, 5, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForStatement.Bound;
 	});
@@ -2506,10 +2506,10 @@ function buildForInStatement$patch(source: object, config: T.ForInStatement.Conf
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForInStatement as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'target', _target));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'iterable', _iterable));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'target', _target));
+		patchCell(arena, record, 4, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 5, carriedSlot(source, 'iterable', _iterable));
+		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ForInStatement.Bound;
 	});
@@ -2662,8 +2662,8 @@ function buildWhileStatement$patch(source: object, config: T.WhileStatement.Conf
 	handle?.verifyStored?.(TSKindId.WhileStatement as const, { _condition, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.WhileStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.WhileStatement.Bound;
 	});
@@ -2771,9 +2771,9 @@ function buildDoStatement$patch(
 	handle?.verifyStored?.(TSKindId.DoStatement as const, { _body, _condition, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DoStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.DoStatement.Bound;
 	});
@@ -2905,9 +2905,9 @@ function buildTryStatement$patch(source: object, config: Partial<T.TryStatement.
 	handle?.verifyStored?.(TSKindId.TryStatement as const, { _body, _handlers, _finalizer });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TryStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'handlers', _handlers));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'finalizer', _finalizer));
+		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'handlers', _handlers));
+		patchCell(arena, record, 4, carriedSlot(source, 'finalizer', _finalizer));
 		const node = arena.view(record);
 		return node as unknown as T.TryStatement.Bound;
 	});
@@ -3032,8 +3032,8 @@ function buildWithStatement$patch(source: object, config: T.WithStatement.Config
 	handle?.verifyStored?.(TSKindId.WithStatement as const, { _object, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.WithStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.WithStatement.Bound;
 	});
@@ -3133,8 +3133,8 @@ function buildBreakStatement$patch(
 	handle?.verifyStored?.(TSKindId.BreakStatement as const, { _label, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BreakStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'label', _label));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.BreakStatement.Bound;
 	});
@@ -3241,8 +3241,8 @@ function buildContinueStatement$patch(
 	handle?.verifyStored?.(TSKindId.ContinueStatement as const, { _label, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ContinueStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'label', _label));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ContinueStatement.Bound;
 	});
@@ -3345,7 +3345,7 @@ function buildDebuggerStatement$patch(
 	handle?.verifyStored?.(TSKindId.DebuggerStatement as const, { _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DebuggerStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.DebuggerStatement.Bound;
 	});
@@ -3446,8 +3446,8 @@ function buildReturnStatement$patch(
 	handle?.verifyStored?.(TSKindId.ReturnStatement as const, { _expression, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ReturnStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ReturnStatement.Bound;
 	});
@@ -3575,8 +3575,8 @@ function buildThrowStatement$patch(
 	handle?.verifyStored?.(TSKindId.ThrowStatement as const, { _expression, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ThrowStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ThrowStatement.Bound;
 	});
@@ -3693,8 +3693,8 @@ function buildLabeledStatement$patch(source: object, config: T.LabeledStatement.
 	handle?.verifyStored?.(TSKindId.LabeledStatement as const, { _label, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LabeledStatement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'label', _label));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'label', _label));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.LabeledStatement.Bound;
 	});
@@ -3789,7 +3789,7 @@ function buildSwitchBody$patch(
 	handle?.verifyStored?.(TSKindId.SwitchBody as const, { _cases });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SwitchBody as const);
-		patchList(arena, record, 2, 2, _cases);
+		patchList(arena, record, 2, _cases);
 		const node = arena.view(record);
 		return node as unknown as T.SwitchBody.Bound;
 	});
@@ -3846,8 +3846,8 @@ function buildSwitchCase$patch(source: object, config: T.SwitchCase.Config): T.S
 	handle?.verifyStored?.(TSKindId.SwitchCase as const, { _labels, _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SwitchCase as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'labels', _labels));
-		patchList(arena, record, 3, 3, _statements);
+		patchCell(arena, record, 2, carriedSlot(source, 'labels', _labels));
+		patchList(arena, record, 3, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SwitchCase.Bound;
 	});
@@ -3951,7 +3951,7 @@ function buildSwitchDefault$patch(
 	handle?.verifyStored?.(TSKindId.SwitchDefault as const, { _statements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SwitchDefault as const);
-		patchList(arena, record, 2, 2, _statements);
+		patchList(arena, record, 2, _statements);
 		const node = arena.view(record);
 		return node as unknown as T.SwitchDefault.Bound;
 	});
@@ -4007,8 +4007,8 @@ function buildCatchClause$patch(source: object, config: Partial<T.CatchClause.Co
 	handle?.verifyStored?.(TSKindId.CatchClause as const, { _catch_clause_group, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CatchClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'catchClauseGroup', _catch_clause_group));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'catchClauseGroup', _catch_clause_group));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.CatchClause.Bound;
 	});
@@ -4175,7 +4175,7 @@ function _buildFinallyClause$patch(source: object, value?: Admit<T.StatementBloc
 	handle?.verifyStored?.(TSKindId.FinallyClause as const, { _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FinallyClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.FinallyClause.Bound;
 	});
@@ -4229,7 +4229,7 @@ function buildYieldExpression$patch(
 	handle?.verifyStored?.(TSKindId.YieldExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.YieldExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.YieldExpression.Bound;
 	});
@@ -4288,7 +4288,7 @@ function buildObject$patch(
 	handle?.verifyStored?.(TSKindId.Object as const, { _properties });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Object as const);
-		patchList(arena, record, 2, 2, _properties);
+		patchList(arena, record, 2, _properties);
 		const node = arena.view(record);
 		return node as unknown as T.Object.Bound;
 	});
@@ -4347,7 +4347,7 @@ function buildObjectPattern$patch(
 	handle?.verifyStored?.(TSKindId.ObjectPattern as const, { _properties });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectPattern as const);
-		patchList(arena, record, 2, 2, _properties);
+		patchList(arena, record, 2, _properties);
 		const node = arena.view(record);
 		return node as unknown as T.ObjectPattern.Bound;
 	});
@@ -4406,8 +4406,8 @@ function buildAssignmentPattern$patch(source: object, config: T.AssignmentPatter
 	handle?.verifyStored?.(TSKindId.AssignmentPattern as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssignmentPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentPattern.Bound;
 	});
@@ -4529,8 +4529,8 @@ function buildObjectAssignmentPattern$patch(
 	handle?.verifyStored?.(TSKindId.ObjectAssignmentPattern as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectAssignmentPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.ObjectAssignmentPattern.Bound;
 	});
@@ -4645,7 +4645,7 @@ function buildArray$patch(
 	handle?.verifyStored?.(TSKindId.Array as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Array as const);
-		patchList(arena, record, 2, 2, _elements);
+		patchList(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.Array.Bound;
 	});
@@ -4694,7 +4694,7 @@ function buildArrayPattern$patch(
 	handle?.verifyStored?.(TSKindId.ArrayPattern as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayPattern as const);
-		patchList(arena, record, 2, 2, _elements);
+		patchList(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayPattern.Bound;
 	});
@@ -4753,8 +4753,8 @@ function buildNestedIdentifier$patch(source: object, config: T.NestedIdentifier.
 	handle?.verifyStored?.(TSKindId.NestedIdentifier as const, { _qualifier, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NestedIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'qualifier', _qualifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.NestedIdentifier.Bound;
 	});
@@ -4933,11 +4933,11 @@ function buildClass$patch(source: object, config: Partial<T.Class.Config> = {}):
 	handle?.verifyStored?.(TSKindId.Class as const, { _decorator, _name, _type_parameters, _heritage, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Class as const);
-		patchList(arena, record, 2, 2, _decorator);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'heritage', _heritage));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
+		patchList(arena, record, 2, _decorator);
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'heritage', _heritage));
+		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.Class.Bound;
 	});
@@ -5278,12 +5278,12 @@ function buildClassDeclaration$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassDeclaration as const);
-		patchList(arena, record, 2, 2, _decorator);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'heritage', _heritage));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'terminator', _terminator));
+		patchList(arena, record, 2, _decorator);
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'heritage', _heritage));
+		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 7, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ClassDeclaration.Bound;
 	});
@@ -5573,7 +5573,7 @@ function buildClassHeritage$patch(
 	handle?.verifyStored?.(TSKindId.ClassHeritage as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassHeritage as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ClassHeritage.Bound;
 	});
@@ -5714,11 +5714,11 @@ function buildFunctionExpression$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionExpression as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 7, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionExpression.Bound;
 	});
@@ -6075,12 +6075,12 @@ function buildFunctionDeclaration$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionDeclaration as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 8, 8, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 7, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 8, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionDeclaration.Bound;
 	});
@@ -6438,11 +6438,11 @@ function buildGeneratorFunction$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GeneratorFunction as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 7, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.GeneratorFunction.Bound;
 	});
@@ -6799,12 +6799,12 @@ function buildGeneratorFunctionDeclaration$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GeneratorFunctionDeclaration as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'body', _body));
-		patchCell(arena, record, 8, 8, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 7, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 8, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.GeneratorFunctionDeclaration.Bound;
 	});
@@ -7096,8 +7096,8 @@ function buildArrowFunction$patch(source: object, config: T.ArrowFunction.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrowFunction as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ArrowFunction.Bound;
 	});
@@ -7257,9 +7257,9 @@ function buildNewExpression$patch(source: object, config: T.NewExpression.Config
 	handle?.verifyStored?.(TSKindId.NewExpression as const, { _function, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NewExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 4, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.NewExpression.Bound;
 	});
@@ -7411,7 +7411,7 @@ function buildAwaitExpression$patch(source: object, value: Admit<T.Expression>):
 	handle?.verifyStored?.(TSKindId.AwaitExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AwaitExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.AwaitExpression.Bound;
 	});
@@ -7495,9 +7495,9 @@ function buildMemberExpression$patch(
 	handle?.verifyStored?.(TSKindId.MemberExpression as const, { _object, _operator, _property });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MemberExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'property', _property));
+		patchCell(arena, record, 2, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, carriedSlot(source, 'property', _property));
 		const node = arena.view(record);
 		return node as unknown as T.MemberExpression.Bound;
 	});
@@ -7688,9 +7688,9 @@ function buildSubscriptExpression$patch(
 	handle?.verifyStored?.(TSKindId.SubscriptExpression as const, { _object, _optional_chain, _index });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SubscriptExpression as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, carriedSlot(source, 'object', _object));
 		patchFlag(record, 2, 1, _optional_chain);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'index', _index));
+		patchCell(arena, record, 4, carriedSlot(source, 'index', _index));
 		const node = arena.view(record);
 		return node as unknown as T.SubscriptExpression.Bound;
 	});
@@ -7853,7 +7853,7 @@ function buildLhsExpression$patch(
 	handle?.verifyStored?.(TSKindId.LhsExpression as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LhsExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.LhsExpression.Bound;
 	});
@@ -7928,8 +7928,8 @@ function buildAssignmentExpression$patch(
 	handle?.verifyStored?.(TSKindId.AssignmentExpression as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssignmentExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.AssignmentExpression.Bound;
 	});
@@ -8059,9 +8059,9 @@ function buildAugmentedAssignmentExpression$patch(
 	handle?.verifyStored?.(TSKindId.AugmentedAssignmentExpression as const, { _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AugmentedAssignmentExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.AugmentedAssignmentExpression.Bound;
 	});
@@ -8193,7 +8193,7 @@ function buildSpreadElement$patch(source: object, value: Admit<T.Expression>): T
 	handle?.verifyStored?.(TSKindId.SpreadElement as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SpreadElement as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.SpreadElement.Bound;
 	});
@@ -8289,9 +8289,9 @@ function buildTernaryExpression$patch(source: object, config: T.TernaryExpressio
 	handle?.verifyStored?.(TSKindId.TernaryExpression as const, { _condition, _consequence, _alternative });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TernaryExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'condition', _condition));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'consequence', _consequence));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'alternative', _alternative));
+		patchCell(arena, record, 2, carriedSlot(source, 'condition', _condition));
+		patchCell(arena, record, 3, carriedSlot(source, 'consequence', _consequence));
+		patchCell(arena, record, 4, carriedSlot(source, 'alternative', _alternative));
 		const node = arena.view(record);
 		return node as unknown as T.TernaryExpression.Bound;
 	});
@@ -8425,8 +8425,8 @@ function buildUnaryExpression$patch(source: object, config: T.UnaryExpression.Co
 	handle?.verifyStored?.(TSKindId.UnaryExpression as const, { _operator, _argument });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnaryExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'argument', _argument));
+		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 3, carriedSlot(source, 'argument', _argument));
 		const node = arena.view(record);
 		return node as unknown as T.UnaryExpression.Bound;
 	});
@@ -8530,7 +8530,7 @@ function buildSequenceExpression$patch(
 	handle?.verifyStored?.(TSKindId.SequenceExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SequenceExpression as const);
-		patchList(arena, record, 2, 2, _expression);
+		patchList(arena, record, 2, _expression);
 		const node = arena.view(record);
 		return node as unknown as T.SequenceExpression.Bound;
 	});
@@ -8683,7 +8683,7 @@ function buildEscapeSequence$patch(
 	handle?.verifyStored?.(TSKindId.EscapeSequence as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EscapeSequence as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.EscapeSequence.Bound;
 	});
@@ -8731,7 +8731,7 @@ function buildTemplateString$patch(
 	handle?.verifyStored?.(TSKindId.TemplateString as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TemplateString as const);
-		patchList(arena, record, 2, 2, _elements);
+		patchList(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TemplateString.Bound;
 	});
@@ -8787,7 +8787,7 @@ function buildTemplateSubstitution$patch(
 	handle?.verifyStored?.(TSKindId.TemplateSubstitution as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TemplateSubstitution as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.TemplateSubstitution.Bound;
 	});
@@ -8833,8 +8833,8 @@ function buildRegex$patch(source: object, config: T.Regex.Config): T.Regex.Bound
 	handle?.verifyStored?.(TSKindId.Regex as const, { _pattern, _flags });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Regex as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'pattern', _pattern));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'flags', _flags));
+		patchCell(arena, record, 2, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 3, carriedSlot(source, 'flags', _flags));
 		const node = arena.view(record);
 		return node as unknown as T.Regex.Bound;
 	});
@@ -9044,7 +9044,7 @@ function buildPrivatePropertyIdentifier$patch(
 	handle?.verifyStored?.(TSKindId.PrivatePropertyIdentifier as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PrivatePropertyIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.PrivatePropertyIdentifier.Bound;
 	});
@@ -9113,7 +9113,7 @@ function buildArguments$patch(
 	handle?.verifyStored?.(TSKindId.Arguments as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Arguments as const);
-		patchList(arena, record, 2, 2, _elements);
+		patchList(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.Arguments.Bound;
 	});
@@ -9165,7 +9165,7 @@ function buildDecorator$patch(
 	handle?.verifyStored?.(TSKindId.Decorator as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Decorator as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.Decorator.Bound;
 	});
@@ -9256,8 +9256,8 @@ function buildDecoratorMemberExpression$patch(
 	handle?.verifyStored?.(TSKindId.DecoratorMemberExpression as const, { _object, _property });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DecoratorMemberExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'property', _property));
+		patchCell(arena, record, 2, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, carriedSlot(source, 'property', _property));
 		const node = arena.view(record);
 		return node as unknown as T.DecoratorMemberExpression.Bound;
 	});
@@ -9435,9 +9435,9 @@ function buildDecoratorCallExpression$patch(
 	handle?.verifyStored?.(TSKindId.DecoratorCallExpression as const, { _function, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DecoratorCallExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 4, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.DecoratorCallExpression.Bound;
 	});
@@ -9614,7 +9614,7 @@ function buildClassBody$patch(source: object, ...children: Admit<T.ClassBodyMemb
 	handle?.verifyStored?.(TSKindId.ClassBody as const, { _members });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassBody as const);
-		patchList(arena, record, 2, 2, _members);
+		patchList(arena, record, 2, _members);
 		const node = arena.view(record);
 		return node as unknown as T.ClassBody.Bound;
 	});
@@ -9661,7 +9661,7 @@ function buildFormalParameters$patch(
 	handle?.verifyStored?.(TSKindId.FormalParameters as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FormalParameters as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'elements', _elements));
+		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
 		const node = arena.view(record);
 		return node as unknown as T.FormalParameters.Bound;
 	});
@@ -9747,8 +9747,8 @@ function _buildClassStaticBlock$patch(
 	handle?.verifyStored?.(TSKindId.ClassStaticBlock as const, { _terminator, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassStaticBlock as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'terminator', _terminator));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ClassStaticBlock.Bound;
 	});
@@ -9905,7 +9905,7 @@ function buildRestPattern$patch(
 	handle?.verifyStored?.(TSKindId.RestPattern as const, { _lhs_expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RestPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'lhsExpression', _lhs_expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'lhsExpression', _lhs_expression));
 		const node = arena.view(record);
 		return node as unknown as T.RestPattern.Bound;
 	});
@@ -9977,8 +9977,8 @@ function buildPair$patch(source: object, config: T.Pair.Config): T.Pair.Bound {
 	handle?.verifyStored?.(TSKindId.Pair as const, { _key, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Pair as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'key', _key));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, carriedSlot(source, 'key', _key));
+		patchCell(arena, record, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.Pair.Bound;
 	});
@@ -10061,8 +10061,8 @@ function buildPairPattern$patch(source: object, config: T.PairPattern.Config): T
 	handle?.verifyStored?.(TSKindId.PairPattern as const, { _key, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PairPattern as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'key', _key));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, carriedSlot(source, 'key', _key));
+		patchCell(arena, record, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.PairPattern.Bound;
 	});
@@ -10158,7 +10158,7 @@ function buildComputedPropertyName$patch(source: object, value: Admit<T.Expressi
 	handle?.verifyStored?.(TSKindId.ComputedPropertyName as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ComputedPropertyName as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.ComputedPropertyName.Bound;
 	});
@@ -10209,7 +10209,7 @@ function buildNonNullExpression$patch(source: object, value: Admit<T.Expression>
 	handle?.verifyStored?.(TSKindId.NonNullExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NonNullExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.NonNullExpression.Bound;
 	});
@@ -10346,11 +10346,11 @@ function buildFunctionSignature$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionSignature as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 7, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionSignature.Bound;
 	});
@@ -10618,7 +10618,7 @@ function buildDecoratorParenthesizedExpression$patch(
 	handle?.verifyStored?.(TSKindId.DecoratorParenthesizedExpression as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DecoratorParenthesizedExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.DecoratorParenthesizedExpression.Bound;
 	});
@@ -10689,8 +10689,8 @@ function buildTypeAssertion$patch(source: object, config: T.TypeAssertion.Config
 	handle?.verifyStored?.(TSKindId.TypeAssertion as const, { _type_arguments, _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeAssertion as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 3, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.TypeAssertion.Bound;
 	});
@@ -10834,8 +10834,8 @@ function buildAsExpression$patch(source: object, config: T.AsExpression.Config):
 	handle?.verifyStored?.(TSKindId.AsExpression as const, { _expression, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AsExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.AsExpression.Bound;
 	});
@@ -10960,8 +10960,8 @@ function buildSatisfiesExpression$patch(
 	handle?.verifyStored?.(TSKindId.SatisfiesExpression as const, { _expression, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SatisfiesExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.SatisfiesExpression.Bound;
 	});
@@ -11092,8 +11092,8 @@ function buildInstantiationExpression$patch(
 	handle?.verifyStored?.(TSKindId.InstantiationExpression as const, { _function, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InstantiationExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.InstantiationExpression.Bound;
 	});
@@ -11237,8 +11237,8 @@ function buildImportRequireClause$patch(
 	handle?.verifyStored?.(TSKindId.ImportRequireClause as const, { _name, _source });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportRequireClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'source', _source));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
 		return node as unknown as T.ImportRequireClause.Bound;
 	});
@@ -11332,7 +11332,7 @@ function buildExtendsClause$patch(
 	handle?.verifyStored?.(TSKindId.ExtendsClause as const, { _types });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExtendsClause as const);
-		patchList(arena, record, 2, 2, _types);
+		patchList(arena, record, 2, _types);
 		const node = arena.view(record);
 		return node as unknown as T.ExtendsClause.Bound;
 	});
@@ -11410,8 +11410,8 @@ function buildExtendsClauseSingle$patch(
 	handle?.verifyStored?.(TSKindId.ExtendsClauseSingle as const, { _value, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExtendsClauseSingle as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.ExtendsClauseSingle.Bound;
 	});
@@ -11540,7 +11540,7 @@ function buildImplementsClause$patch(
 	handle?.verifyStored?.(TSKindId.ImplementsClause as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImplementsClause as const);
-		patchList(arena, record, 2, 2, _type);
+		patchList(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.ImplementsClause.Bound;
 	});
@@ -11586,7 +11586,7 @@ function buildAmbientDeclaration$patch(
 	handle?.verifyStored?.(TSKindId.AmbientDeclaration as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AmbientDeclaration as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.AmbientDeclaration.Bound;
 	});
@@ -11741,11 +11741,11 @@ function buildAbstractClassDeclaration$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractClassDeclaration as const);
-		patchList(arena, record, 2, 2, _decorator);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'heritage', _heritage));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
+		patchList(arena, record, 2, _decorator);
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'heritage', _heritage));
+		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractClassDeclaration.Bound;
 	});
@@ -12012,8 +12012,8 @@ function buildModule$patch(source: object, config: T.Module.Config): T.Module.Bo
 	handle?.verifyStored?.(TSKindId.Module as const, { _name, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Module as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.Module.Bound;
 	});
@@ -12089,8 +12089,8 @@ function buildInternalModule$patch(source: object, config: T.InternalModule.Conf
 	handle?.verifyStored?.(TSKindId.InternalModule as const, { _name, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InternalModule as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.InternalModule.Bound;
 	});
@@ -12203,9 +12203,9 @@ function buildImportAlias$patch(
 	handle?.verifyStored?.(TSKindId.ImportAlias as const, { _name, _value, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportAlias as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ImportAlias.Bound;
 	});
@@ -12356,8 +12356,8 @@ function buildNestedTypeIdentifier$patch(
 	handle?.verifyStored?.(TSKindId.NestedTypeIdentifier as const, { _qualifier, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NestedTypeIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'qualifier', _qualifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.NestedTypeIdentifier.Bound;
 	});
@@ -12542,10 +12542,10 @@ function buildInterfaceDeclaration$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InterfaceDeclaration as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'extendsTypeClause', _extends_type_clause));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 4, carriedSlot(source, 'extendsTypeClause', _extends_type_clause));
+		patchCell(arena, record, 5, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.InterfaceDeclaration.Bound;
 	});
@@ -12752,7 +12752,7 @@ function buildExtendsTypeClause$patch(
 	handle?.verifyStored?.(TSKindId.ExtendsTypeClause as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExtendsTypeClause as const);
-		patchList(arena, record, 2, 2, _type);
+		patchList(arena, record, 2, _type);
 		const node = arena.view(record);
 		return node as unknown as T.ExtendsTypeClause.Bound;
 	});
@@ -12823,8 +12823,8 @@ function buildEnumDeclaration$patch(source: object, config: T.EnumDeclaration.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumDeclaration as const);
 		patchFlag(record, 2, 1, _const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.EnumDeclaration.Bound;
 	});
@@ -13009,7 +13009,7 @@ function _buildEnumBody$patch(source: object, value?: Admit<T.EnumBodyElements>)
 	handle?.verifyStored?.(TSKindId.EnumBody as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumBody as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'elements', _elements));
+		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
 		const node = arena.view(record);
 		return node as unknown as T.EnumBody.Bound;
 	});
@@ -13091,8 +13091,8 @@ function buildEnumAssignment$patch(source: object, config: T.EnumAssignment.Conf
 	handle?.verifyStored?.(TSKindId.EnumAssignment as const, { _name, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumAssignment as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.EnumAssignment.Bound;
 	});
@@ -13265,10 +13265,10 @@ function buildTypeAliasDeclaration$patch(
 	handle?.verifyStored?.(TSKindId.TypeAliasDeclaration as const, { _name, _type_parameters, _value, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeAliasDeclaration as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 4, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 5, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.TypeAliasDeclaration.Bound;
 	});
@@ -13535,13 +13535,13 @@ function buildRequiredParameter$patch(source: object, config: T.RequiredParamete
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RequiredParameter as const);
-		patchList(arena, record, 3, 3, _decorator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchList(arena, record, 3, _decorator);
+		patchCell(arena, record, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
 		patchFlag(record, 2, 2, _readonly);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 5, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 7, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.RequiredParameter.Bound;
 	});
@@ -13849,13 +13849,13 @@ function buildOptionalParameter$patch(source: object, config: T.OptionalParamete
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OptionalParameter as const);
-		patchList(arena, record, 3, 3, _decorator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchList(arena, record, 3, _decorator);
+		patchCell(arena, record, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
 		patchFlag(record, 2, 2, _readonly);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 5, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 7, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.OptionalParameter.Bound;
 	});
@@ -14093,7 +14093,7 @@ function buildOmittingTypeAnnotation$patch(source: object, value: Admit<T.Type>)
 	handle?.verifyStored?.(TSKindId.OmittingTypeAnnotation as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OmittingTypeAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.OmittingTypeAnnotation.Bound;
 	});
@@ -14144,7 +14144,7 @@ function buildAddingTypeAnnotation$patch(source: object, value: Admit<T.Type>): 
 	handle?.verifyStored?.(TSKindId.AddingTypeAnnotation as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AddingTypeAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.AddingTypeAnnotation.Bound;
 	});
@@ -14195,7 +14195,7 @@ function buildOptingTypeAnnotation$patch(source: object, value: Admit<T.Type>): 
 	handle?.verifyStored?.(TSKindId.OptingTypeAnnotation as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OptingTypeAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.OptingTypeAnnotation.Bound;
 	});
@@ -14244,7 +14244,7 @@ function buildTypeAnnotation$patch(source: object, value: Admit<T.Type>): T.Type
 	handle?.verifyStored?.(TSKindId.TypeAnnotation as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TypeAnnotation.Bound;
 	});
@@ -14313,8 +14313,8 @@ function buildTypeQueryMemberExpressionInTypeAnnotation$patch(
 	handle?.verifyStored?.(TSKindId.TypeQueryMemberExpressionInTypeAnnotation as const, { _object, _property });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeQueryMemberExpressionInTypeAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'property', _property));
+		patchCell(arena, record, 2, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, carriedSlot(source, 'property', _property));
 		const node = arena.view(record);
 		return node as unknown as T.TypeQueryMemberExpressionInTypeAnnotation.Bound;
 	});
@@ -14462,8 +14462,8 @@ function buildTypeQueryCallExpressionInTypeAnnotation$patch(
 	handle?.verifyStored?.(TSKindId.TypeQueryCallExpressionInTypeAnnotation as const, { _function, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeQueryCallExpressionInTypeAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.TypeQueryCallExpressionInTypeAnnotation.Bound;
 	});
@@ -14608,7 +14608,7 @@ function buildAsserts$patch(
 	handle?.verifyStored?.(TSKindId.Asserts as const, { _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Asserts as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.Asserts.Bound;
 	});
@@ -14678,7 +14678,7 @@ function _buildAssertsAnnotation$patch(source: object, value: Admit<T.Asserts>):
 	handle?.verifyStored?.(TSKindId.AssertsAnnotation as const, { _asserts });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AssertsAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'asserts', _asserts));
+		patchCell(arena, record, 2, carriedSlot(source, 'asserts', _asserts));
 		const node = arena.view(record);
 		return node as unknown as T.AssertsAnnotation.Bound;
 	});
@@ -14739,8 +14739,8 @@ function buildTupleParameter$patch(source: object, config: T.TupleParameter.Conf
 	handle?.verifyStored?.(TSKindId.TupleParameter as const, { _name, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TupleParameter as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TupleParameter.Bound;
 	});
@@ -14865,8 +14865,8 @@ function buildOptionalTupleParameter$patch(
 	handle?.verifyStored?.(TSKindId.OptionalTupleParameter as const, { _name, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OptionalTupleParameter as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.OptionalTupleParameter.Bound;
 	});
@@ -14983,7 +14983,7 @@ function buildOptionalType$patch(source: object, value: Admit<T.Type>): T.Option
 	handle?.verifyStored?.(TSKindId.OptionalType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.OptionalType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.OptionalType.Bound;
 	});
@@ -15032,7 +15032,7 @@ function buildRestType$patch(source: object, value: Admit<T.Type>): T.RestType.B
 	handle?.verifyStored?.(TSKindId.RestType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.RestType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.RestType.Bound;
 	});
@@ -15138,9 +15138,9 @@ function buildConstructorType$patch(source: object, config: T.ConstructorType.Co
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstructorType as const);
 		patchFlag(record, 2, 1, _abstract);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ConstructorType.Bound;
 	});
@@ -15353,7 +15353,7 @@ function buildTemplateType$patch(source: object, value: Admit<T.PrimaryType | T.
 	handle?.verifyStored?.(TSKindId.TemplateType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TemplateType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TemplateType.Bound;
 	});
@@ -15401,7 +15401,7 @@ function buildTemplateLiteralType$patch(
 	handle?.verifyStored?.(TSKindId.TemplateLiteralType as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TemplateLiteralType as const);
-		patchList(arena, record, 2, 2, _elements);
+		patchList(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.TemplateLiteralType.Bound;
 	});
@@ -15458,8 +15458,8 @@ function buildInferType$patch(source: object, config: T.InferType.Config): T.Inf
 	handle?.verifyStored?.(TSKindId.InferType as const, { _name, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InferType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.InferType.Bound;
 	});
@@ -15619,10 +15619,10 @@ function buildConditionalType$patch(source: object, config: T.ConditionalType.Co
 	handle?.verifyStored?.(TSKindId.ConditionalType as const, { _left, _right, _consequence, _alternative });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConditionalType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'consequence', _consequence));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'alternative', _alternative));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 4, carriedSlot(source, 'consequence', _consequence));
+		patchCell(arena, record, 5, carriedSlot(source, 'alternative', _alternative));
 		const node = arena.view(record);
 		return node as unknown as T.ConditionalType.Bound;
 	});
@@ -15782,8 +15782,8 @@ function buildGenericType$patch(source: object, config: T.GenericType.Config): T
 	handle?.verifyStored?.(TSKindId.GenericType as const, { _name, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GenericType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.GenericType.Bound;
 	});
@@ -15932,8 +15932,8 @@ function buildTypePredicate$patch(source: object, config: T.TypePredicate.Config
 	handle?.verifyStored?.(TSKindId.TypePredicate as const, { _name, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypePredicate as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.TypePredicate.Bound;
 	});
@@ -16071,7 +16071,7 @@ function _buildTypePredicateAnnotation$patch(
 	handle?.verifyStored?.(TSKindId.TypePredicateAnnotation as const, { _type_predicate });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypePredicateAnnotation as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typePredicate', _type_predicate));
+		patchCell(arena, record, 2, carriedSlot(source, 'typePredicate', _type_predicate));
 		const node = arena.view(record);
 		return node as unknown as T.TypePredicateAnnotation.Bound;
 	});
@@ -16168,9 +16168,9 @@ function buildTypeQueryMemberExpression$patch(
 	handle?.verifyStored?.(TSKindId.TypeQueryMemberExpression as const, { _object, _operator, _property });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeQueryMemberExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'object', _object));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'property', _property));
+		patchCell(arena, record, 2, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, carriedSlot(source, 'property', _property));
 		const node = arena.view(record);
 		return node as unknown as T.TypeQueryMemberExpression.Bound;
 	});
@@ -16338,9 +16338,9 @@ function buildTypeQuerySubscriptExpression$patch(
 	handle?.verifyStored?.(TSKindId.TypeQuerySubscriptExpression as const, { _object, _optional_chain, _index });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeQuerySubscriptExpression as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'object', _object));
+		patchCell(arena, record, 3, carriedSlot(source, 'object', _object));
 		patchFlag(record, 2, 1, _optional_chain);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'index', _index));
+		patchCell(arena, record, 4, carriedSlot(source, 'index', _index));
 		const node = arena.view(record);
 		return node as unknown as T.TypeQuerySubscriptExpression.Bound;
 	});
@@ -16500,7 +16500,7 @@ function _buildTypeQueryCallExpression$patch(
 	handle?.verifyStored?.(TSKindId.TypeQueryCallExpression as const, { _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeQueryCallExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.TypeQueryCallExpression.Bound;
 	});
@@ -16614,8 +16614,8 @@ function buildTypeQueryInstantiationExpression$patch(
 	handle?.verifyStored?.(TSKindId.TypeQueryInstantiationExpression as const, { _function, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeQueryInstantiationExpression as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
 		const node = arena.view(record);
 		return node as unknown as T.TypeQueryInstantiationExpression.Bound;
 	});
@@ -16789,7 +16789,7 @@ function buildTypeQuery$patch(
 	handle?.verifyStored?.(TSKindId.TypeQuery as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeQuery as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.TypeQuery.Bound;
 	});
@@ -16852,7 +16852,7 @@ function buildIndexTypeQuery$patch(source: object, value: Admit<T.PrimaryType>):
 	handle?.verifyStored?.(TSKindId.IndexTypeQuery as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IndexTypeQuery as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.IndexTypeQuery.Bound;
 	});
@@ -16919,8 +16919,8 @@ function buildLookupType$patch(source: object, config: T.LookupType.Config): T.L
 	handle?.verifyStored?.(TSKindId.LookupType as const, { _type, _index_type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LookupType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'indexType', _index_type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, carriedSlot(source, 'indexType', _index_type));
 		const node = arena.view(record);
 		return node as unknown as T.LookupType.Bound;
 	});
@@ -17046,9 +17046,9 @@ function buildMappedTypeClause$patch(source: object, config: T.MappedTypeClause.
 	handle?.verifyStored?.(TSKindId.MappedTypeClause as const, { _name, _type, _alias });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MappedTypeClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.MappedTypeClause.Bound;
 	});
@@ -17196,7 +17196,7 @@ function buildLiteralType$patch(
 	handle?.verifyStored?.(TSKindId.LiteralType as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LiteralType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.LiteralType.Bound;
 	});
@@ -17262,7 +17262,7 @@ function buildFlowMaybeType$patch(source: object, value: Admit<T.PrimaryType>): 
 	handle?.verifyStored?.(TSKindId.FlowMaybeType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FlowMaybeType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.FlowMaybeType.Bound;
 	});
@@ -17313,7 +17313,7 @@ function buildParenthesizedType$patch(source: object, value: Admit<T.Type>): T.P
 	handle?.verifyStored?.(TSKindId.ParenthesizedType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ParenthesizedType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedType.Bound;
 	});
@@ -17391,7 +17391,7 @@ function _buildTypeArguments$patch(source: object, value: Admit<T.Types>): T.Typ
 	handle?.verifyStored?.(TSKindId.TypeArguments as const, { _types });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeArguments as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'types', _types));
+		patchCell(arena, record, 2, carriedSlot(source, 'types', _types));
 		const node = arena.view(record);
 		return node as unknown as T.TypeArguments.Bound;
 	});
@@ -17515,9 +17515,9 @@ function buildObjectType$patch(
 	handle?.verifyStored?.(TSKindId.ObjectType as const, { _opening, _members, _closing });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'opening', _opening));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'members', _members));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'closing', _closing));
+		patchCell(arena, record, 2, carriedSlot(source, 'opening', _opening));
+		patchCell(arena, record, 3, carriedSlot(source, 'members', _members));
+		patchCell(arena, record, 4, carriedSlot(source, 'closing', _closing));
 		const node = arena.view(record);
 		return node as unknown as T.ObjectType.Bound;
 	});
@@ -17726,9 +17726,9 @@ function buildCallSignature$patch(source: object, config: Partial<T.CallSignatur
 	handle?.verifyStored?.(TSKindId.CallSignature as const, { _type_parameters, _parameters, _return_type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallSignature as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 3, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 4, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.CallSignature.Bound;
 	});
@@ -17967,13 +17967,13 @@ function buildPropertySignature$patch(source: object, config: T.PropertySignatur
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PropertySignature as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
 		patchFlag(record, 2, 4, _readonly);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		patchFlag(record, 2, 8, _optional);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.PropertySignature.Bound;
 	});
@@ -18209,7 +18209,7 @@ function _buildTypeParameters$patch(source: object, value: Admit<T.TypeParameter
 	handle?.verifyStored?.(TSKindId.TypeParameters as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameters as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'elements', _elements));
+		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameters.Bound;
 	});
@@ -18296,9 +18296,9 @@ function buildTypeParameter$patch(source: object, config: T.TypeParameter.Config
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParameter as const);
 		patchFlag(record, 2, 1, _const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'constraint', _constraint));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'default', _default));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'constraint', _constraint));
+		patchCell(arena, record, 5, carriedSlot(source, 'default', _default));
 		const node = arena.view(record);
 		return node as unknown as T.TypeParameter.Bound;
 	});
@@ -18443,7 +18443,7 @@ function buildDefaultType$patch(source: object, value: Admit<T.Type>): T.Default
 	handle?.verifyStored?.(TSKindId.DefaultType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.DefaultType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.DefaultType.Bound;
 	});
@@ -18508,8 +18508,8 @@ function buildConstraint$patch(
 	handle?.verifyStored?.(TSKindId.Constraint as const, { _operator, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Constraint as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.Constraint.Bound;
 	});
@@ -18663,9 +18663,9 @@ function buildConstructSignature$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstructSignature as const);
 		patchFlag(record, 2, 1, _abstract);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 4, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ConstructSignature.Bound;
 	});
@@ -18886,7 +18886,7 @@ function buildArrayType$patch(source: object, value: Admit<T.PrimaryType>): T.Ar
 	handle?.verifyStored?.(TSKindId.ArrayType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
@@ -18967,7 +18967,7 @@ function _buildTupleType$patch(source: object, value?: Admit<T.TupleTypeMembers>
 	handle?.verifyStored?.(TSKindId.TupleType as const, { _tuple_type_members });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TupleType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'tupleTypeMembers', _tuple_type_members));
+		patchCell(arena, record, 2, carriedSlot(source, 'tupleTypeMembers', _tuple_type_members));
 		const node = arena.view(record);
 		return node as unknown as T.TupleType.Bound;
 	});
@@ -19041,7 +19041,7 @@ function buildReadonlyType$patch(source: object, value: Admit<T.Type>): T.Readon
 	handle?.verifyStored?.(TSKindId.ReadonlyType as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ReadonlyType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ReadonlyType.Bound;
 	});
@@ -19108,8 +19108,8 @@ function buildUnionType$patch(source: object, config: T.UnionType.Config): T.Uni
 	handle?.verifyStored?.(TSKindId.UnionType as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UnionType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.UnionType.Bound;
 	});
@@ -19229,8 +19229,8 @@ function buildIntersectionType$patch(source: object, config: T.IntersectionType.
 	handle?.verifyStored?.(TSKindId.IntersectionType as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IntersectionType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.IntersectionType.Bound;
 	});
@@ -19383,9 +19383,9 @@ function buildFunctionType$patch(source: object, config: T.FunctionType.Config):
 	handle?.verifyStored?.(TSKindId.FunctionType as const, { _type_parameters, _parameters, _return_type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FunctionType as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 3, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 4, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.FunctionType.Bound;
 	});
@@ -19620,7 +19620,7 @@ function _buildExportSpecifiers$patch(
 	handle?.verifyStored?.(TSKindId.ExportSpecifiers as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportSpecifiers as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ExportSpecifiers.Bound;
@@ -19762,7 +19762,7 @@ function _buildImportSpecifiers$patch(
 	handle?.verifyStored?.(TSKindId.ImportSpecifiers as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportSpecifiers as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpecifiers.Bound;
@@ -19891,7 +19891,7 @@ function _buildFormalParametersElements$patch(
 	handle?.verifyStored?.(TSKindId.FormalParametersElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FormalParametersElements as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.FormalParametersElements.Bound;
@@ -19993,7 +19993,7 @@ function buildEnumBodyElementName$patch(
 	handle?.verifyStored?.(TSKindId.EnumBodyElementName as const, { _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumBodyElementName as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.EnumBodyElementName.Bound;
 	});
@@ -20065,7 +20065,7 @@ function _buildEnumBodyElements$patch(
 	handle?.verifyStored?.(TSKindId.EnumBodyElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.EnumBodyElements as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.EnumBodyElements.Bound;
@@ -20188,7 +20188,7 @@ function _buildTypes$patch(
 	handle?.verifyStored?.(TSKindId.Types as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.Types as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.Types.Bound;
@@ -20318,7 +20318,7 @@ function _buildTypeParametersElements$patch(
 	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TypeParametersElements as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TypeParametersElements.Bound;
@@ -20465,7 +20465,7 @@ function _buildTupleTypeMembers$patch(
 	handle?.verifyStored?.(TSKindId.TupleTypeMembers as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.TupleTypeMembers as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, undefined);
 		const node = arena.view(record);
 		return node as unknown as T.TupleTypeMembers.Bound;
@@ -20575,7 +20575,7 @@ function buildImportClauseGroup$patch(
 	handle?.verifyStored?.(TSKindId.ImportClauseGroup as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportClauseGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ImportClauseGroup.Bound;
 	});
@@ -20634,8 +20634,8 @@ function buildCatchClauseGroup$patch(source: object, config: T.CatchClauseGroup.
 	handle?.verifyStored?.(TSKindId.CatchClauseGroup as const, { _parameter, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CatchClauseGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'parameter', _parameter));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'parameter', _parameter));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.CatchClauseGroup.Bound;
 	});
@@ -20746,7 +20746,7 @@ function buildGetAccessorSignature$patch(
 	handle?.verifyStored?.(TSKindId.GetAccessorSignature as const, { _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.GetAccessorSignature as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.GetAccessorSignature.Bound;
 	});
@@ -20863,7 +20863,7 @@ function _buildAmbientDeclarationGlobal$patch(
 	handle?.verifyStored?.(TSKindId.AmbientDeclarationGlobal as const, { _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AmbientDeclarationGlobal as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.AmbientDeclarationGlobal.Bound;
 	});
@@ -20951,9 +20951,9 @@ function buildAmbientDeclarationModule$patch(
 	handle?.verifyStored?.(TSKindId.AmbientDeclarationModule as const, { _name, _type, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AmbientDeclarationModule as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.AmbientDeclarationModule.Bound;
 	});
@@ -21081,7 +21081,7 @@ function buildForBinding$patch(
 	handle?.verifyStored?.(TSKindId.ForBinding as const, { _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForBinding as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ForBinding.Bound;
 	});
@@ -21225,7 +21225,7 @@ function _buildObjectTypeContent$patch(
 	handle?.verifyStored?.(TSKindId.ObjectTypeContent as const, { _item });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ObjectTypeContent as const);
-		patchList(arena, record, 2, 2, _item);
+		patchList(arena, record, 2, _item);
 		patchListOptions(arena, record, _delimiter, _separator);
 		const node = arena.view(record);
 		return node as unknown as T.ObjectTypeContent.Bound;
@@ -21409,7 +21409,7 @@ function buildCommentLine$patch(source: object, input: string, affix: boolean = 
 	handle?.verifyStored?.(TSKindId.CommentLine as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CommentLine as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.CommentLine.Bound;
 	});
@@ -21470,7 +21470,7 @@ function buildCommentBlock$patch(source: object, input: string, affix: boolean =
 	handle?.verifyStored?.(TSKindId.CommentBlock as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CommentBlock as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		checkDelimited(handle, node, _delimited_buildCommentBlock, [_content]);
 		return node as unknown as T.CommentBlock.Bound;
@@ -21515,7 +21515,7 @@ function buildLiteralTypeNegativeNumber$patch(
 	handle?.verifyStored?.(TSKindId.LiteralTypeNegativeNumber as const, { _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.LiteralTypeNegativeNumber as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.LiteralTypeNegativeNumber.Bound;
 	});
@@ -21583,8 +21583,8 @@ function buildNumberHex$patch(
 	handle?.verifyStored?.(TSKindId.NumberHex as const, { _radix_prefix, _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberHex as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberHex.Bound;
 	});
@@ -21800,11 +21800,11 @@ function buildNumberFloatPoint$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberFloatPoint as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'integer', _integer));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'fraction', _fraction));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 2, carriedSlot(source, 'integer', _integer));
+		patchCell(arena, record, 3, carriedSlot(source, 'fraction', _fraction));
+		patchCell(arena, record, 4, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 5, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 6, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.NumberFloatPoint.Bound;
 	});
@@ -22022,10 +22022,10 @@ function buildNumberFloatLeadingPoint$patch(
 	handle?.verifyStored?.(TSKindId.NumberFloatLeadingPoint as const, { _fraction, _marker, _exponent_sign, _exponent });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberFloatLeadingPoint as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'fraction', _fraction));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 2, carriedSlot(source, 'fraction', _fraction));
+		patchCell(arena, record, 3, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 5, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.NumberFloatLeadingPoint.Bound;
 	});
@@ -22217,10 +22217,10 @@ function buildNumberFloatScientific$patch(
 	handle?.verifyStored?.(TSKindId.NumberFloatScientific as const, { _integer, _marker, _exponent_sign, _exponent });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberFloatScientific as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'integer', _integer));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'marker', _marker));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'exponent', _exponent));
+		patchCell(arena, record, 2, carriedSlot(source, 'integer', _integer));
+		patchCell(arena, record, 3, carriedSlot(source, 'marker', _marker));
+		patchCell(arena, record, 4, carriedSlot(source, 'exponentSign', _exponent_sign));
+		patchCell(arena, record, 5, carriedSlot(source, 'exponent', _exponent));
 		const node = arena.view(record);
 		return node as unknown as T.NumberFloatScientific.Bound;
 	});
@@ -22399,7 +22399,7 @@ function buildNumberLegacyOctal$patch(
 	handle?.verifyStored?.(TSKindId.NumberLegacyOctal as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberLegacyOctal as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberLegacyOctal.Bound;
 	});
@@ -22509,8 +22509,8 @@ function buildNumberBinary$patch(
 	handle?.verifyStored?.(TSKindId.NumberBinary as const, { _radix_prefix, _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberBinary as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberBinary.Bound;
 	});
@@ -22633,8 +22633,8 @@ function buildNumberOctal$patch(
 	handle?.verifyStored?.(TSKindId.NumberOctal as const, { _radix_prefix, _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberOctal as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'radixPrefix', _radix_prefix));
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberOctal.Bound;
 	});
@@ -22756,7 +22756,7 @@ function buildNumberBigintHex$patch(
 	handle?.verifyStored?.(TSKindId.NumberBigintHex as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberBigintHex as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberBigintHex.Bound;
 	});
@@ -22826,7 +22826,7 @@ function buildNumberBigintBinary$patch(
 	handle?.verifyStored?.(TSKindId.NumberBigintBinary as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberBigintBinary as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberBigintBinary.Bound;
 	});
@@ -22896,7 +22896,7 @@ function buildNumberBigintOctal$patch(
 	handle?.verifyStored?.(TSKindId.NumberBigintOctal as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberBigintOctal as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberBigintOctal.Bound;
 	});
@@ -22966,7 +22966,7 @@ function buildNumberBigintDecimal$patch(
 	handle?.verifyStored?.(TSKindId.NumberBigintDecimal as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.NumberBigintDecimal as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.NumberBigintDecimal.Bound;
 	});
@@ -23038,8 +23038,8 @@ function buildBinaryExpressionIn$patch(
 	handle?.verifyStored?.(TSKindId.BinaryExpressionIn as const, { _left, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BinaryExpressionIn as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.BinaryExpressionIn.Bound;
 	});
@@ -23171,9 +23171,9 @@ function buildBinaryExpressionDefault$patch(
 	handle?.verifyStored?.(TSKindId.BinaryExpressionDefault as const, { _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.BinaryExpressionDefault as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'left', _left));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'right', _right));
+		patchCell(arena, record, 2, carriedSlot(source, 'left', _left));
+		patchCell(arena, record, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 4, carriedSlot(source, 'right', _right));
 		const node = arena.view(record);
 		return node as unknown as T.BinaryExpressionDefault.Bound;
 	});
@@ -23336,9 +23336,9 @@ function buildClassBodyMemberMethod$patch(
 	handle?.verifyStored?.(TSKindId.ClassBodyMemberMethod as const, { _decorator, _method_definition, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassBodyMemberMethod as const);
-		patchList(arena, record, 2, 2, _decorator);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'methodDefinition', _method_definition));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchList(arena, record, 2, _decorator);
+		patchCell(arena, record, 3, carriedSlot(source, 'methodDefinition', _method_definition));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ClassBodyMemberMethod.Bound;
 	});
@@ -23508,8 +23508,8 @@ function buildClassBodyMemberMethodSig$patch(
 	handle?.verifyStored?.(TSKindId.ClassBodyMemberMethodSig as const, { _method_signature, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassBodyMemberMethodSig as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'methodSignature', _method_signature));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'methodSignature', _method_signature));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ClassBodyMemberMethodSig.Bound;
 	});
@@ -23619,8 +23619,8 @@ function buildClassBodyMemberDeclaration$patch(
 	handle?.verifyStored?.(TSKindId.ClassBodyMemberDeclaration as const, { _member, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassBodyMemberDeclaration as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'member', _member));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'member', _member));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ClassBodyMemberDeclaration.Bound;
 	});
@@ -23777,11 +23777,11 @@ function buildIndexSignatureColon$patch(
 	handle?.verifyStored?.(TSKindId.IndexSignatureColon as const, { _sign, _readonly, _name, _index_type, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IndexSignatureColon as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'sign', _sign));
+		patchCell(arena, record, 3, carriedSlot(source, 'sign', _sign));
 		patchFlag(record, 2, 1, _readonly);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'indexType', _index_type));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, carriedSlot(source, 'indexType', _index_type));
+		patchCell(arena, record, 6, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.IndexSignatureColon.Bound;
 	});
@@ -23977,10 +23977,10 @@ function buildIndexSignatureMappedTypeClause$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.IndexSignatureMappedTypeClause as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'sign', _sign));
+		patchCell(arena, record, 3, carriedSlot(source, 'sign', _sign));
 		patchFlag(record, 2, 1, _readonly);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'mappedTypeClause', _mapped_type_clause));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'mappedTypeClause', _mapped_type_clause));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.IndexSignatureMappedTypeClause.Bound;
 	});
@@ -24124,8 +24124,8 @@ function buildImportStatementClauseFrom$patch(
 	handle?.verifyStored?.(TSKindId.ImportStatementClauseFrom as const, { _import_clause, _source });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportStatementClauseFrom as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'importClause', _import_clause));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'source', _source));
+		patchCell(arena, record, 2, carriedSlot(source, 'importClause', _import_clause));
+		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
 		return node as unknown as T.ImportStatementClauseFrom.Bound;
 	});
@@ -24266,7 +24266,7 @@ function buildYieldExpressionDelegate$patch(
 	handle?.verifyStored?.(TSKindId.YieldExpressionDelegate as const, { _expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.YieldExpressionDelegate as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
 		const node = arena.view(record);
 		return node as unknown as T.YieldExpressionDelegate.Bound;
 	});
@@ -24327,8 +24327,8 @@ function buildImportSpecifierName$patch(
 	handle?.verifyStored?.(TSKindId.ImportSpecifierName as const, { _type_keyword, _name });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportSpecifierName as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpecifierName.Bound;
 	});
@@ -24460,9 +24460,9 @@ function buildImportSpecifierAs$patch(source: object, config: T.ImportSpecifierA
 	handle?.verifyStored?.(TSKindId.ImportSpecifierAs as const, { _type_keyword, _name, _alias });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportSpecifierAs as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'alias', _alias));
+		patchCell(arena, record, 2, carriedSlot(source, 'typeKeyword', _type_keyword));
+		patchCell(arena, record, 3, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'alias', _alias));
 		const node = arena.view(record);
 		return node as unknown as T.ImportSpecifierAs.Bound;
 	});
@@ -24606,8 +24606,8 @@ function buildParenthesizedExpressionTyped$patch(
 	handle?.verifyStored?.(TSKindId.ParenthesizedExpressionTyped as const, { _expression, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ParenthesizedExpressionTyped as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'expression', _expression));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'expression', _expression));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedExpressionTyped.Bound;
 	});
@@ -24758,7 +24758,7 @@ function _buildParenthesizedExpressionSequence$patch(
 	handle?.verifyStored?.(TSKindId.ParenthesizedExpressionSequence as const, { _sequence_expression });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ParenthesizedExpressionSequence as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'sequenceExpression', _sequence_expression));
+		patchCell(arena, record, 2, carriedSlot(source, 'sequenceExpression', _sequence_expression));
 		const node = arena.view(record);
 		return node as unknown as T.ParenthesizedExpressionSequence.Bound;
 	});
@@ -24845,8 +24845,8 @@ function buildExportStatementEqualsExport$patch(
 	handle?.verifyStored?.(TSKindId.ExportStatementEqualsExport as const, { _value, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementEqualsExport as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementEqualsExport.Bound;
 	});
@@ -24976,8 +24976,8 @@ function buildExportStatementNamespaceExport$patch(
 	handle?.verifyStored?.(TSKindId.ExportStatementNamespaceExport as const, { _name, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementNamespaceExport as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementNamespaceExport.Bound;
 	});
@@ -25151,9 +25151,9 @@ function buildCallExpressionCall$patch(
 	handle?.verifyStored?.(TSKindId.CallExpressionCall as const, { _function, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpressionCall as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 4, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.CallExpressionCall.Bound;
 	});
@@ -25369,8 +25369,8 @@ function buildCallExpressionTemplateCall$patch(
 	handle?.verifyStored?.(TSKindId.CallExpressionTemplateCall as const, { _function, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpressionTemplateCall as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.CallExpressionTemplateCall.Bound;
 	});
@@ -25565,9 +25565,9 @@ function buildCallExpressionMember$patch(
 	handle?.verifyStored?.(TSKindId.CallExpressionMember as const, { _function, _type_arguments, _arguments });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.CallExpressionMember as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'function', _function));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'typeArguments', _type_arguments));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'arguments', _arguments));
+		patchCell(arena, record, 2, carriedSlot(source, 'function', _function));
+		patchCell(arena, record, 3, carriedSlot(source, 'typeArguments', _type_arguments));
+		patchCell(arena, record, 4, carriedSlot(source, 'arguments', _arguments));
 		const node = arena.view(record);
 		return node as unknown as T.CallExpressionMember.Bound;
 	});
@@ -25748,7 +25748,7 @@ function buildStringDouble$patch(
 	handle?.verifyStored?.(TSKindId.StringDouble as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StringDouble as const);
-		patchList(arena, record, 2, 2, _elements);
+		patchList(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.StringDouble.Bound;
 	});
@@ -25796,7 +25796,7 @@ function buildStringSingle$patch(
 	handle?.verifyStored?.(TSKindId.StringSingle as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.StringSingle as const);
-		patchList(arena, record, 2, 2, _elements);
+		patchList(arena, record, 2, _elements);
 		const node = arena.view(record);
 		return node as unknown as T.StringSingle.Bound;
 	});
@@ -25859,8 +25859,8 @@ function buildUpdateExpressionPostfix$patch(
 	handle?.verifyStored?.(TSKindId.UpdateExpressionPostfix as const, { _argument, _operator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UpdateExpressionPostfix as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'argument', _argument));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 2, carriedSlot(source, 'argument', _argument));
+		patchCell(arena, record, 3, carriedSlot(source, 'operator', _operator));
 		const node = arena.view(record);
 		return node as unknown as T.UpdateExpressionPostfix.Bound;
 	});
@@ -25974,8 +25974,8 @@ function buildUpdateExpressionPrefix$patch(
 	handle?.verifyStored?.(TSKindId.UpdateExpressionPrefix as const, { _operator, _argument });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.UpdateExpressionPrefix as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'operator', _operator));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'argument', _argument));
+		patchCell(arena, record, 2, carriedSlot(source, 'operator', _operator));
+		patchCell(arena, record, 3, carriedSlot(source, 'argument', _argument));
 		const node = arena.view(record);
 		return node as unknown as T.UpdateExpressionPrefix.Bound;
 	});
@@ -26079,7 +26079,7 @@ function buildArrowFunctionParameter$patch(source: object, value: Admit<T.Identi
 	handle?.verifyStored?.(TSKindId.ArrowFunctionParameter as const, { _parameter });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrowFunctionParameter as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'parameter', _parameter));
+		patchCell(arena, record, 2, carriedSlot(source, 'parameter', _parameter));
 		const node = arena.view(record);
 		return node as unknown as T.ArrowFunctionParameter.Bound;
 	});
@@ -26166,8 +26166,8 @@ function buildClassHeritageExtendsClause$patch(
 	handle?.verifyStored?.(TSKindId.ClassHeritageExtendsClause as const, { _extends_clause, _implements_clause });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ClassHeritageExtendsClause as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'extendsClause', _extends_clause));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'implementsClause', _implements_clause));
+		patchCell(arena, record, 2, carriedSlot(source, 'extendsClause', _extends_clause));
+		patchCell(arena, record, 3, carriedSlot(source, 'implementsClause', _implements_clause));
 		const node = arena.view(record);
 		return node as unknown as T.ClassHeritageExtendsClause.Bound;
 	});
@@ -26350,8 +26350,8 @@ function buildImportClauseDefaultImport$patch(
 	handle?.verifyStored?.(TSKindId.ImportClauseDefaultImport as const, { _identifier, _import_clause_group });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ImportClauseDefaultImport as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'identifier', _identifier));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'importClauseGroup', _import_clause_group));
+		patchCell(arena, record, 2, carriedSlot(source, 'identifier', _identifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'importClauseGroup', _import_clause_group));
 		const node = arena.view(record);
 		return node as unknown as T.ImportClauseDefaultImport.Bound;
 	});
@@ -26517,8 +26517,8 @@ function buildExportStatementDefaultFrom$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementDefaultFrom as const);
 		patchFlag(record, 2, 1, _type_only);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementDefaultFrom.Bound;
 	});
@@ -26662,8 +26662,8 @@ function buildExportStatementDefaultDeclaration$patch(
 	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclaration as const, { _decorator, _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementDefaultDeclaration as const);
-		patchList(arena, record, 2, 2, _decorator);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'content', _content));
+		patchList(arena, record, 2, _decorator);
+		patchCell(arena, record, 3, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementDefaultDeclaration.Bound;
 	});
@@ -26789,7 +26789,7 @@ function buildExportStatementDefaultFromStarFrom$patch(
 	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromStarFrom as const, { _source });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromStarFrom as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'source', _source));
+		patchCell(arena, record, 2, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementDefaultFromStarFrom.Bound;
 	});
@@ -26854,8 +26854,8 @@ function buildExportStatementDefaultFromNsFrom$patch(
 	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromNsFrom as const, { _namespace_export, _source });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromNsFrom as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'namespaceExport', _namespace_export));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'source', _source));
+		patchCell(arena, record, 2, carriedSlot(source, 'namespaceExport', _namespace_export));
+		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementDefaultFromNsFrom.Bound;
 	});
@@ -26990,8 +26990,8 @@ function buildExportStatementDefaultFromClauseFrom$patch(
 	handle?.verifyStored?.(TSKindId.ExportStatementDefaultFromClauseFrom as const, { _export_clause, _source });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementDefaultFromClauseFrom as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'exportClause', _export_clause));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'source', _source));
+		patchCell(arena, record, 2, carriedSlot(source, 'exportClause', _export_clause));
+		patchCell(arena, record, 3, carriedSlot(source, 'source', _source));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementDefaultFromClauseFrom.Bound;
 	});
@@ -27132,7 +27132,7 @@ function buildExportStatementDefaultDeclarationDefaultKw$patch(
 	handle?.verifyStored?.(TSKindId.ExportStatementDefaultDeclarationDefaultKw as const, { _content });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementDefaultDeclarationDefaultKw as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'content', _content));
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementDefaultDeclarationDefaultKw.Bound;
 	});
@@ -27219,8 +27219,8 @@ function buildExportStatementDefaultDeclarationDefaultKwValue$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ExportStatementDefaultDeclarationDefaultKwValue as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'value', _value));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'automaticSemicolon', _automatic_semicolon));
+		patchCell(arena, record, 2, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 3, carriedSlot(source, 'automaticSemicolon', _automatic_semicolon));
 		const node = arena.view(record);
 		return node as unknown as T.ExportStatementDefaultDeclarationDefaultKwValue.Bound;
 	});
@@ -27369,9 +27369,9 @@ function buildVariableDeclaratorPlain$patch(
 	handle?.verifyStored?.(TSKindId.VariableDeclaratorPlain as const, { _name, _type, _value });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.VariableDeclaratorPlain as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.VariableDeclaratorPlain.Bound;
 	});
@@ -27526,8 +27526,8 @@ function buildVariableDeclaratorDefinite$patch(
 	handle?.verifyStored?.(TSKindId.VariableDeclaratorDefinite as const, { _name, _type });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.VariableDeclaratorDefinite as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 2, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 3, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.VariableDeclaratorDefinite.Bound;
 	});
@@ -27671,7 +27671,7 @@ function _buildForDeclarationVarKind$patch(source: object, value: Admit<T.ForBin
 	handle?.verifyStored?.(TSKindId.ForDeclarationVarKind as const, { _declarators });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForDeclarationVarKind as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'declarators', _declarators));
+		patchCell(arena, record, 2, carriedSlot(source, 'declarators', _declarators));
 		const node = arena.view(record);
 		return node as unknown as T.ForDeclarationVarKind.Bound;
 	});
@@ -27761,9 +27761,9 @@ function buildForDeclarationLetConstKind$patch(
 	handle?.verifyStored?.(TSKindId.ForDeclarationLetConstKind as const, { _kind, _declarators, _terminator });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForDeclarationLetConstKind as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'kind', _kind));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'declarators', _declarators));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 2, carriedSlot(source, 'kind', _kind));
+		patchCell(arena, record, 3, carriedSlot(source, 'declarators', _declarators));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ForDeclarationLetConstKind.Bound;
 	});
@@ -27928,8 +27928,8 @@ function buildForDeclarationUsingKind$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForDeclarationUsingKind as const);
 		patchFlag(record, 2, 1, _async);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'declarators', _declarators));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'terminator', _terminator));
+		patchCell(arena, record, 3, carriedSlot(source, 'declarators', _declarators));
+		patchCell(arena, record, 4, carriedSlot(source, 'terminator', _terminator));
 		const node = arena.view(record);
 		return node as unknown as T.ForDeclarationUsingKind.Bound;
 	});
@@ -28073,8 +28073,8 @@ function buildForInitializerLetConstKind$patch(
 	handle?.verifyStored?.(TSKindId.ForInitializerLetConstKind as const, { _kind, _declarators });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForInitializerLetConstKind as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'kind', _kind));
-		patchList(arena, record, 3, 3, _declarators);
+		patchCell(arena, record, 2, carriedSlot(source, 'kind', _kind));
+		patchList(arena, record, 3, _declarators);
 		const node = arena.view(record);
 		return node as unknown as T.ForInitializerLetConstKind.Bound;
 	});
@@ -28172,7 +28172,7 @@ function buildForInitializerVarKind$patch(
 	handle?.verifyStored?.(TSKindId.ForInitializerVarKind as const, { _declarators });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForInitializerVarKind as const);
-		patchList(arena, record, 2, 2, _declarators);
+		patchList(arena, record, 2, _declarators);
 		const node = arena.view(record);
 		return node as unknown as T.ForInitializerVarKind.Bound;
 	});
@@ -28226,7 +28226,7 @@ function buildForInitializerUsingKind$patch(
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ForInitializerUsingKind as const);
 		patchFlag(record, 2, 1, _async);
-		patchList(arena, record, 3, 3, _declarators);
+		patchList(arena, record, 3, _declarators);
 		const node = arena.view(record);
 		return node as unknown as T.ForInitializerUsingKind.Bound;
 	});
@@ -28377,8 +28377,8 @@ function _buildSetterParameters$patch(
 	handle?.verifyStored?.(TSKindId.SetterParameters as const, { _parameter, _trailing_comma });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SetterParameters as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'parameter', _parameter));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'trailingComma', _trailing_comma));
+		patchCell(arena, record, 2, carriedSlot(source, 'parameter', _parameter));
+		patchCell(arena, record, 3, carriedSlot(source, 'trailingComma', _trailing_comma));
 		const node = arena.view(record);
 		return node as unknown as T.SetterParameters.Bound;
 	});
@@ -28528,12 +28528,12 @@ function buildSetterParameter$patch(source: object, config: T.SetterParameter.Co
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.SetterParameter as const);
-		patchList(arena, record, 3, 3, _decorator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchList(arena, record, 3, _decorator);
+		patchCell(arena, record, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
 		patchFlag(record, 2, 2, _readonly);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'pattern', _pattern));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 5, carriedSlot(source, 'pattern', _pattern));
+		patchCell(arena, record, 6, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.SetterParameter.Bound;
 	});
@@ -28870,18 +28870,18 @@ function buildMethodDefinitionPlain$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodDefinitionPlain as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
 		patchFlag(record, 2, 4, _readonly);
 		patchFlag(record, 2, 8, _async);
 		patchFlag(record, 2, 16, _generator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		patchFlag(record, 2, 32, _optional);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
-		patchCell(arena, record, 8, 8, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 8, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MethodDefinitionPlain.Bound;
 	});
@@ -29290,12 +29290,12 @@ function buildMethodDefinitionGetter$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodDefinitionGetter as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MethodDefinitionGetter.Bound;
 	});
@@ -29520,12 +29520,12 @@ function buildMethodDefinitionSetter$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodDefinitionSetter as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameter', _parameter));
+		patchCell(arena, record, 6, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.MethodDefinitionSetter.Bound;
 	});
@@ -29832,17 +29832,17 @@ function buildMethodSignaturePlain$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodSignaturePlain as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
 		patchFlag(record, 2, 4, _readonly);
 		patchFlag(record, 2, 8, _async);
 		patchFlag(record, 2, 16, _generator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		patchFlag(record, 2, 32, _optional);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.MethodSignaturePlain.Bound;
 	});
@@ -30225,11 +30225,11 @@ function buildMethodSignatureGetter$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodSignatureGetter as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.MethodSignatureGetter.Bound;
 	});
@@ -30428,11 +30428,11 @@ function buildMethodSignatureSetter$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.MethodSignatureSetter as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _override);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameter', _parameter));
 		const node = arena.view(record);
 		return node as unknown as T.MethodSignatureSetter.Bound;
 	});
@@ -30702,14 +30702,14 @@ function buildAbstractMethodSignaturePlain$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractMethodSignaturePlain as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
 		patchFlag(record, 2, 2, _generator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
 		patchFlag(record, 2, 4, _optional);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'typeParameters', _type_parameters));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'returnType', _return_type));
+		patchCell(arena, record, 5, carriedSlot(source, 'typeParameters', _type_parameters));
+		patchCell(arena, record, 6, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 7, carriedSlot(source, 'returnType', _return_type));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractMethodSignaturePlain.Bound;
 	});
@@ -31039,10 +31039,10 @@ function buildAbstractMethodSignatureGetter$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractMethodSignatureGetter as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractMethodSignatureGetter.Bound;
 	});
@@ -31220,10 +31220,10 @@ function buildAbstractMethodSignatureSetter$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.AbstractMethodSignatureSetter as const);
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'parameter', _parameter));
+		patchCell(arena, record, 4, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 5, carriedSlot(source, 'parameter', _parameter));
 		const node = arena.view(record);
 		return node as unknown as T.AbstractMethodSignatureSetter.Bound;
 	});
@@ -31488,17 +31488,17 @@ function buildPublicFieldDefinitionPlain$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PublicFieldDefinitionPlain as const);
-		patchList(arena, record, 3, 3, _decorator);
+		patchList(arena, record, 3, _decorator);
 		patchFlag(record, 2, 1, _declare);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 2, _static);
 		patchFlag(record, 2, 4, _abstract);
 		patchFlag(record, 2, 8, _override);
 		patchFlag(record, 2, 16, _readonly);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'optionality', _optionality));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 8, 8, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 5, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 6, carriedSlot(source, 'optionality', _optionality));
+		patchCell(arena, record, 7, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 8, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.PublicFieldDefinitionPlain.Bound;
 	});
@@ -31897,14 +31897,14 @@ function buildPublicFieldDefinitionAccessor$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.PublicFieldDefinitionAccessor as const);
-		patchList(arena, record, 3, 3, _decorator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchList(arena, record, 3, _decorator);
+		patchCell(arena, record, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _static);
 		patchFlag(record, 2, 2, _abstract);
 		patchFlag(record, 2, 4, _override);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'name', _name));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 7, 7, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 5, carriedSlot(source, 'name', _name));
+		patchCell(arena, record, 6, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 7, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.PublicFieldDefinitionAccessor.Bound;
 	});
@@ -32328,9 +32328,9 @@ function buildConstructorDeclaration$patch(
 	handle?.verifyStored?.(TSKindId.ConstructorDeclaration as const, { _accessibility_modifier, _parameters, _body });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ConstructorDeclaration as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'parameters', _parameters));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'body', _body));
+		patchCell(arena, record, 2, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchCell(arena, record, 3, carriedSlot(source, 'parameters', _parameters));
+		patchCell(arena, record, 4, carriedSlot(source, 'body', _body));
 		const node = arena.view(record);
 		return node as unknown as T.ConstructorDeclaration.Bound;
 	});
@@ -32552,12 +32552,12 @@ function buildReceiverParameterDeclaration$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ReceiverParameterDeclaration as const);
-		patchList(arena, record, 3, 3, _decorator);
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
+		patchList(arena, record, 3, _decorator);
+		patchCell(arena, record, 4, carriedSlot(source, 'accessibilityModifier', _accessibility_modifier));
 		patchFlag(record, 2, 1, _override);
 		patchFlag(record, 2, 2, _readonly);
-		patchCell(arena, record, 5, 5, carriedSlot(source, 'type', _type));
-		patchCell(arena, record, 6, 6, carriedSlot(source, 'value', _value));
+		patchCell(arena, record, 5, carriedSlot(source, 'type', _type));
+		patchCell(arena, record, 6, carriedSlot(source, 'value', _value));
 		const node = arena.view(record);
 		return node as unknown as T.ReceiverParameterDeclaration.Bound;
 	});
@@ -32805,11 +32805,10 @@ function buildFormalParametersElementsReceiver$patch(
 	});
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FormalParametersElementsReceiver as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'receiver', _receiver));
+		patchCell(arena, record, 2, carriedSlot(source, 'receiver', _receiver));
 		patchCell(
 			arena,
 			record,
-			3,
 			3,
 			carriedSlot(source, 'formalParametersElementsReceiverGroup', _formal_parameters_elements_receiver_group)
 		);
@@ -32966,7 +32965,7 @@ function _buildFormalParametersElementsReceiverGroup$patch(
 	handle?.verifyStored?.(TSKindId.FormalParametersElementsReceiverGroup as const, { _elements });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.FormalParametersElementsReceiverGroup as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'elements', _elements));
+		patchCell(arena, record, 2, carriedSlot(source, 'elements', _elements));
 		const node = arena.view(record);
 		return node as unknown as T.FormalParametersElementsReceiverGroup.Bound;
 	});
@@ -33179,9 +33178,9 @@ function buildInterfaceBody$patch(
 	handle?.verifyStored?.(TSKindId.InterfaceBody as const, { _opening, _members, _closing });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.InterfaceBody as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'opening', _opening));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'members', _members));
-		patchCell(arena, record, 4, 4, carriedSlot(source, 'closing', _closing));
+		patchCell(arena, record, 2, carriedSlot(source, 'opening', _opening));
+		patchCell(arena, record, 3, carriedSlot(source, 'members', _members));
+		patchCell(arena, record, 4, carriedSlot(source, 'closing', _closing));
 		const node = arena.view(record);
 		return node as unknown as T.InterfaceBody.Bound;
 	});
@@ -34589,874 +34588,874 @@ export const builtViews: BuiltViews = Object.freeze({
 		513: 2
 	}),
 	places: Object.freeze({
-		2: [[2, 2, 1, 4, 0, '_content']],
-		101: [[2, 2, 1, 4, 0, '_content']],
-		108: [[2, 2, 1, 4, 0, '_content']],
-		137: [[2, 2, 1, 4, 0, '_content']],
-		138: [[2, 2, 1, 4, 0, '_content']],
+		2: [[2, false, '_content']],
+		101: [[2, false, '_content']],
+		108: [[2, false, '_content']],
+		137: [[2, false, '_content']],
+		138: [[2, false, '_content']],
 		139: [
-			[2, 2, 1, 4, 0, '_radix_prefix'],
-			[3, 3, 1, 4, 0, '_content']
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
 		],
 		140: [
-			[2, 2, 1, 4, 0, '_integer'],
-			[3, 3, 1, 4, 0, '_fraction'],
-			[4, 4, 1, 4, 0, '_marker'],
-			[5, 5, 1, 4, 0, '_exponent_sign'],
-			[6, 6, 1, 4, 0, '_exponent']
+			[2, false, '_integer'],
+			[3, false, '_fraction'],
+			[4, false, '_marker'],
+			[5, false, '_exponent_sign'],
+			[6, false, '_exponent']
 		],
 		141: [
-			[2, 2, 1, 4, 0, '_fraction'],
-			[3, 3, 1, 4, 0, '_marker'],
-			[4, 4, 1, 4, 0, '_exponent_sign'],
-			[5, 5, 1, 4, 0, '_exponent']
+			[2, false, '_fraction'],
+			[3, false, '_marker'],
+			[4, false, '_exponent_sign'],
+			[5, false, '_exponent']
 		],
 		142: [
-			[2, 2, 1, 4, 0, '_integer'],
-			[3, 3, 1, 4, 0, '_marker'],
-			[4, 4, 1, 4, 0, '_exponent_sign'],
-			[5, 5, 1, 4, 0, '_exponent']
+			[2, false, '_integer'],
+			[3, false, '_marker'],
+			[4, false, '_exponent_sign'],
+			[5, false, '_exponent']
 		],
-		143: [[2, 2, 1, 4, 0, '_content']],
+		143: [[2, false, '_content']],
 		145: [
-			[2, 2, 1, 4, 0, '_radix_prefix'],
-			[3, 3, 1, 4, 0, '_content']
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
 		],
 		146: [
-			[2, 2, 1, 4, 0, '_radix_prefix'],
-			[3, 3, 1, 4, 0, '_content']
+			[2, false, '_radix_prefix'],
+			[3, false, '_content']
 		],
-		147: [[2, 2, 1, 4, 0, '_content']],
-		148: [[2, 2, 1, 4, 0, '_content']],
-		149: [[2, 2, 1, 4, 0, '_content']],
-		150: [[2, 2, 1, 4, 0, '_content']],
+		147: [[2, false, '_content']],
+		148: [[2, false, '_content']],
+		149: [[2, false, '_content']],
+		150: [[2, false, '_content']],
 		189: [
-			[2, 2, 1, 1, 0, '_shebang'],
-			[3, 3, 1, 3, 1, '_statements']
+			[2, false, '_shebang'],
+			[3, true, '_statements']
 		],
-		191: [[2, 2, 1, 3, 0, '_module_export_name']],
-		192: [[2, 2, 1, 1, 0, '_export_specifiers']],
+		191: [[2, false, '_module_export_name']],
+		192: [[2, false, '_export_specifiers']],
 		193: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
-			[3, 3, 1, 3, 0, '_name'],
-			[4, 4, 1, 3, 0, '_alias']
+			[2, false, '_type_keyword'],
+			[3, false, '_name'],
+			[4, false, '_alias']
 		],
 		197: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
-			[3, 3, 1, 1, 0, '_from_clause'],
-			[4, 4, 1, 1, 0, '_import_attribute'],
-			[5, 5, 1, 2, 0, '_terminator']
+			[2, false, '_type_keyword'],
+			[3, false, '_from_clause'],
+			[4, false, '_import_attribute'],
+			[5, false, '_terminator']
 		],
-		198: [[2, 2, 1, 1, 0, '_content']],
-		200: [[2, 2, 1, 1, 0, '_name']],
-		201: [[2, 2, 1, 1, 0, '_import_specifiers']],
+		198: [[2, false, '_content']],
+		200: [[2, false, '_name']],
+		201: [[2, false, '_import_specifiers']],
 		203: [
-			[2, 2, 1, 2, 0, '_attribute_kind'],
-			[3, 3, 1, 1, 0, '_object']
+			[2, false, '_attribute_kind'],
+			[3, false, '_object']
 		],
 		205: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_expression'],
+			[3, false, '_terminator']
 		],
 		206: [
-			[2, 2, 1, 1, 1, '_declarators'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, true, '_declarators'],
+			[3, false, '_terminator']
 		],
 		207: [
-			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 1, '_declarators'],
-			[4, 4, 1, 2, 0, '_terminator']
+			[2, false, '_kind'],
+			[3, true, '_declarators'],
+			[4, false, '_terminator']
 		],
 		208: [
 			[2, 0],
-			[3, 3, 1, 1, 1, '_declarators'],
-			[4, 4, 1, 2, 0, '_terminator']
+			[3, true, '_declarators'],
+			[4, false, '_terminator']
 		],
 		210: [
-			[2, 2, 1, 3, 1, '_statements'],
-			[3, 3, 1, 18, 0, '_terminator']
+			[2, true, '_statements'],
+			[3, false, '_terminator']
 		],
-		211: [[2, 2, 1, 3, 0, '_body']],
+		211: [[2, false, '_body']],
 		212: [
-			[2, 2, 1, 1, 0, '_condition'],
-			[3, 3, 1, 1, 0, '_consequence'],
-			[4, 4, 1, 1, 0, '_alternative']
+			[2, false, '_condition'],
+			[3, false, '_consequence'],
+			[4, false, '_alternative']
 		],
 		213: [
-			[2, 2, 1, 1, 0, '_value'],
-			[3, 3, 1, 1, 0, '_body']
+			[2, false, '_value'],
+			[3, false, '_body']
 		],
 		214: [
-			[2, 2, 1, 3, 0, '_initializer'],
-			[3, 3, 1, 3, 0, '_condition'],
-			[4, 4, 1, 3, 0, '_increment'],
-			[5, 5, 1, 3, 0, '_body']
+			[2, false, '_initializer'],
+			[3, false, '_condition'],
+			[4, false, '_increment'],
+			[5, false, '_body']
 		],
 		215: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_target'],
-			[4, 4, 1, 2, 0, '_operator'],
-			[5, 5, 1, 3, 0, '_iterable'],
-			[6, 6, 1, 3, 0, '_body']
+			[3, false, '_target'],
+			[4, false, '_operator'],
+			[5, false, '_iterable'],
+			[6, false, '_body']
 		],
 		217: [
-			[2, 2, 1, 1, 0, '_condition'],
-			[3, 3, 1, 3, 0, '_body']
+			[2, false, '_condition'],
+			[3, false, '_body']
 		],
 		218: [
-			[2, 2, 1, 3, 0, '_body'],
-			[3, 3, 1, 1, 0, '_condition'],
-			[4, 4, 1, 18, 0, '_terminator']
+			[2, false, '_body'],
+			[3, false, '_condition'],
+			[4, false, '_terminator']
 		],
 		219: [
-			[2, 2, 1, 1, 0, '_body'],
-			[3, 3, 1, 1, 0, '_handlers'],
-			[4, 4, 1, 1, 0, '_finalizer']
+			[2, false, '_body'],
+			[3, false, '_handlers'],
+			[4, false, '_finalizer']
 		],
 		220: [
-			[2, 2, 1, 1, 0, '_object'],
-			[3, 3, 1, 3, 0, '_body']
+			[2, false, '_object'],
+			[3, false, '_body']
 		],
 		221: [
-			[2, 2, 1, 1, 0, '_label'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_label'],
+			[3, false, '_terminator']
 		],
 		222: [
-			[2, 2, 1, 1, 0, '_label'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_label'],
+			[3, false, '_terminator']
 		],
-		223: [[2, 2, 1, 2, 0, '_terminator']],
+		223: [[2, false, '_terminator']],
 		224: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_expression'],
+			[3, false, '_terminator']
 		],
 		225: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_expression'],
+			[3, false, '_terminator']
 		],
 		227: [
-			[2, 2, 1, 1, 0, '_label'],
-			[3, 3, 1, 3, 0, '_body']
+			[2, false, '_label'],
+			[3, false, '_body']
 		],
-		228: [[2, 2, 1, 1, 1, '_cases']],
+		228: [[2, true, '_cases']],
 		229: [
-			[2, 2, 1, 3, 0, '_labels'],
-			[3, 3, 1, 3, 1, '_statements']
+			[2, false, '_labels'],
+			[3, true, '_statements']
 		],
-		230: [[2, 2, 1, 3, 1, '_statements']],
+		230: [[2, true, '_statements']],
 		231: [
-			[2, 2, 1, 1, 0, '_catch_clause_group'],
-			[3, 3, 1, 1, 0, '_body']
+			[2, false, '_catch_clause_group'],
+			[3, false, '_body']
 		],
-		232: [[2, 2, 1, 1, 0, '_body']],
-		236: [[2, 2, 1, 3, 0, '_expression']],
-		237: [[2, 2, 1, 1, 1, '_properties']],
-		238: [[2, 2, 1, 1, 1, '_properties']],
+		232: [[2, false, '_body']],
+		236: [[2, false, '_expression']],
+		237: [[2, true, '_properties']],
+		238: [[2, true, '_properties']],
 		239: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_right']
 		],
 		240: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_right']
 		],
-		241: [[2, 2, 1, 3, 1, '_elements']],
-		242: [[2, 2, 1, 1, 1, '_elements']],
+		241: [[2, true, '_elements']],
+		242: [[2, true, '_elements']],
 		243: [
-			[2, 2, 1, 1, 0, '_qualifier'],
-			[3, 3, 1, 1, 0, '_name']
+			[2, false, '_qualifier'],
+			[3, false, '_name']
 		],
 		244: [
-			[2, 2, 1, 1, 1, '_decorator'],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_heritage'],
-			[6, 6, 1, 1, 0, '_body']
+			[2, true, '_decorator'],
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_heritage'],
+			[6, false, '_body']
 		],
 		245: [
-			[2, 2, 1, 1, 1, '_decorator'],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_heritage'],
-			[6, 6, 1, 1, 0, '_body'],
-			[7, 7, 1, 18, 0, '_terminator']
+			[2, true, '_decorator'],
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_heritage'],
+			[6, false, '_body'],
+			[7, false, '_terminator']
 		],
-		246: [[2, 2, 1, 1, 0, '_content']],
+		246: [[2, false, '_content']],
 		247: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_parameters'],
-			[6, 6, 1, 1, 0, '_return_type'],
-			[7, 7, 1, 1, 0, '_body']
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_body']
 		],
 		248: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_parameters'],
-			[6, 6, 1, 1, 0, '_return_type'],
-			[7, 7, 1, 1, 0, '_body'],
-			[8, 8, 1, 18, 0, '_terminator']
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_body'],
+			[8, false, '_terminator']
 		],
 		249: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_parameters'],
-			[6, 6, 1, 1, 0, '_return_type'],
-			[7, 7, 1, 1, 0, '_body']
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_body']
 		],
 		250: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_parameters'],
-			[6, 6, 1, 1, 0, '_return_type'],
-			[7, 7, 1, 1, 0, '_body'],
-			[8, 8, 1, 18, 0, '_terminator']
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_body'],
+			[8, false, '_terminator']
 		],
 		251: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_content'],
-			[4, 4, 1, 3, 0, '_body']
+			[3, false, '_content'],
+			[4, false, '_body']
 		],
 		256: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_type_arguments'],
-			[4, 4, 1, 1, 0, '_arguments']
+			[2, false, '_function'],
+			[3, false, '_type_arguments'],
+			[4, false, '_arguments']
 		],
-		257: [[2, 2, 1, 3, 0, '_expression']],
+		257: [[2, false, '_expression']],
 		258: [
-			[2, 2, 1, 3, 0, '_object'],
-			[3, 3, 1, 2, 0, '_operator'],
-			[4, 4, 1, 1, 0, '_property']
+			[2, false, '_object'],
+			[3, false, '_operator'],
+			[4, false, '_property']
 		],
 		259: [
-			[3, 3, 1, 3, 0, '_object'],
+			[3, false, '_object'],
 			[2, 0],
-			[4, 4, 1, 3, 0, '_index']
+			[4, false, '_index']
 		],
-		260: [[2, 2, 1, 3, 0, '_content']],
+		260: [[2, false, '_content']],
 		261: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_right']
 		],
 		263: [
-			[2, 2, 1, 1, 0, '_left'],
-			[3, 3, 1, 2, 0, '_operator'],
-			[4, 4, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_operator'],
+			[4, false, '_right']
 		],
-		266: [[2, 2, 1, 3, 0, '_expression']],
+		266: [[2, false, '_expression']],
 		267: [
-			[2, 2, 1, 3, 0, '_condition'],
-			[3, 3, 1, 3, 0, '_consequence'],
-			[4, 4, 1, 3, 0, '_alternative']
+			[2, false, '_condition'],
+			[3, false, '_consequence'],
+			[4, false, '_alternative']
 		],
 		269: [
-			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 1, 3, 0, '_argument']
+			[2, false, '_operator'],
+			[3, false, '_argument']
 		],
-		271: [[2, 2, 1, 3, 1, '_expression']],
-		273: [[2, 2, 1, 1, 1, '_elements']],
-		274: [[2, 2, 1, 3, 0, '_expression']],
+		271: [[2, true, '_expression']],
+		273: [[2, true, '_elements']],
+		274: [[2, false, '_expression']],
 		275: [
-			[2, 2, 1, 1, 0, '_pattern'],
-			[3, 3, 1, 1, 0, '_flags']
+			[2, false, '_pattern'],
+			[3, false, '_flags']
 		],
-		283: [[2, 2, 1, 3, 1, '_elements']],
-		284: [[2, 2, 1, 1, 0, '_expression']],
+		283: [[2, true, '_elements']],
+		284: [[2, false, '_expression']],
 		285: [
-			[2, 2, 1, 3, 0, '_object'],
-			[3, 3, 1, 1, 0, '_property']
+			[2, false, '_object'],
+			[3, false, '_property']
 		],
 		286: [
-			[2, 2, 1, 1, 0, '_function'],
-			[3, 3, 1, 1, 0, '_type_arguments'],
-			[4, 4, 1, 1, 0, '_arguments']
+			[2, false, '_function'],
+			[3, false, '_type_arguments'],
+			[4, false, '_arguments']
 		],
-		287: [[2, 2, 1, 3, 1, '_members']],
-		288: [[2, 2, 1, 1, 0, '_elements']],
+		287: [[2, true, '_members']],
+		288: [[2, false, '_elements']],
 		289: [
-			[2, 2, 1, 18, 0, '_terminator'],
-			[3, 3, 1, 1, 0, '_body']
+			[2, false, '_terminator'],
+			[3, false, '_body']
 		],
-		291: [[2, 2, 1, 3, 0, '_lhs_expression']],
+		291: [[2, false, '_lhs_expression']],
 		293: [
-			[2, 2, 1, 1, 0, '_key'],
-			[3, 3, 1, 3, 0, '_value']
+			[2, false, '_key'],
+			[3, false, '_value']
 		],
 		294: [
-			[2, 2, 1, 1, 0, '_key'],
-			[3, 3, 1, 1, 0, '_value']
+			[2, false, '_key'],
+			[3, false, '_value']
 		],
-		296: [[2, 2, 1, 3, 0, '_expression']],
-		299: [[2, 2, 1, 3, 0, '_expression']],
+		296: [[2, false, '_expression']],
+		299: [[2, false, '_expression']],
 		302: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_parameters'],
-			[6, 6, 1, 1, 0, '_return_type'],
-			[7, 7, 1, 2, 0, '_terminator']
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_return_type'],
+			[7, false, '_terminator']
 		],
-		303: [[2, 2, 1, 1, 0, '_expression']],
+		303: [[2, false, '_expression']],
 		304: [
-			[2, 2, 1, 1, 0, '_type_arguments'],
-			[3, 3, 1, 3, 0, '_expression']
+			[2, false, '_type_arguments'],
+			[3, false, '_expression']
 		],
 		305: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 3, 0, '_type']
+			[2, false, '_expression'],
+			[3, false, '_type']
 		],
 		306: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 3, 0, '_type']
+			[2, false, '_expression'],
+			[3, false, '_type']
 		],
 		307: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_type_arguments']
+			[2, false, '_function'],
+			[3, false, '_type_arguments']
 		],
 		308: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_source']
+			[2, false, '_name'],
+			[3, false, '_source']
 		],
-		309: [[2, 2, 1, 1, 1, '_types']],
+		309: [[2, true, '_types']],
 		310: [
-			[2, 2, 1, 3, 0, '_value'],
-			[3, 3, 1, 1, 0, '_type_arguments']
+			[2, false, '_value'],
+			[3, false, '_type_arguments']
 		],
-		311: [[2, 2, 1, 3, 1, '_type']],
-		312: [[2, 2, 1, 1, 0, '_content']],
+		311: [[2, true, '_type']],
+		312: [[2, false, '_content']],
 		313: [
-			[2, 2, 1, 1, 1, '_decorator'],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_type_parameters'],
-			[5, 5, 1, 1, 0, '_heritage'],
-			[6, 6, 1, 1, 0, '_body']
+			[2, true, '_decorator'],
+			[3, false, '_name'],
+			[4, false, '_type_parameters'],
+			[5, false, '_heritage'],
+			[6, false, '_body']
 		],
 		314: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_body']
+			[2, false, '_name'],
+			[3, false, '_body']
 		],
 		315: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_body']
+			[2, false, '_name'],
+			[3, false, '_body']
 		],
 		317: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_value'],
-			[4, 4, 1, 2, 0, '_terminator']
+			[2, false, '_name'],
+			[3, false, '_value'],
+			[4, false, '_terminator']
 		],
 		318: [
-			[2, 2, 1, 1, 0, '_qualifier'],
-			[3, 3, 1, 1, 0, '_name']
+			[2, false, '_qualifier'],
+			[3, false, '_name']
 		],
 		319: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type_parameters'],
-			[4, 4, 1, 1, 0, '_extends_type_clause'],
-			[5, 5, 1, 1, 0, '_body']
+			[2, false, '_name'],
+			[3, false, '_type_parameters'],
+			[4, false, '_extends_type_clause'],
+			[5, false, '_body']
 		],
-		320: [[2, 2, 1, 1, 1, '_type']],
+		320: [[2, true, '_type']],
 		321: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_body']
+			[3, false, '_name'],
+			[4, false, '_body']
 		],
-		322: [[2, 2, 1, 1, 0, '_elements']],
+		322: [[2, false, '_elements']],
 		323: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 3, 0, '_value']
+			[2, false, '_name'],
+			[3, false, '_value']
 		],
 		324: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type_parameters'],
-			[4, 4, 1, 3, 0, '_value'],
-			[5, 5, 1, 2, 0, '_terminator']
+			[2, false, '_name'],
+			[3, false, '_type_parameters'],
+			[4, false, '_value'],
+			[5, false, '_terminator']
 		],
 		327: [
-			[3, 3, 1, 1, 1, '_decorator'],
-			[4, 4, 1, 2, 0, '_accessibility_modifier'],
+			[3, true, '_decorator'],
+			[4, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[5, 5, 1, 1, 0, '_name'],
-			[6, 6, 1, 1, 0, '_type'],
-			[7, 7, 1, 3, 0, '_value']
+			[5, false, '_name'],
+			[6, false, '_type'],
+			[7, false, '_value']
 		],
 		328: [
-			[3, 3, 1, 1, 1, '_decorator'],
-			[4, 4, 1, 2, 0, '_accessibility_modifier'],
+			[3, true, '_decorator'],
+			[4, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[5, 5, 1, 3, 0, '_name'],
-			[6, 6, 1, 1, 0, '_type'],
-			[7, 7, 1, 3, 0, '_value']
+			[5, false, '_name'],
+			[6, false, '_type'],
+			[7, false, '_value']
 		],
-		330: [[2, 2, 1, 3, 0, '_type']],
-		331: [[2, 2, 1, 3, 0, '_type']],
-		332: [[2, 2, 1, 3, 0, '_type']],
-		333: [[2, 2, 1, 3, 0, '_type']],
+		330: [[2, false, '_type']],
+		331: [[2, false, '_type']],
+		332: [[2, false, '_type']],
+		333: [[2, false, '_type']],
 		334: [
-			[2, 2, 1, 3, 0, '_object'],
-			[3, 3, 1, 1, 0, '_property']
+			[2, false, '_object'],
+			[3, false, '_property']
 		],
 		335: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
+			[2, false, '_function'],
+			[3, false, '_arguments']
 		],
-		336: [[2, 2, 1, 3, 0, '_value']],
-		337: [[2, 2, 1, 1, 0, '_asserts']],
+		336: [[2, false, '_value']],
+		337: [[2, false, '_asserts']],
 		339: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type']
+			[2, false, '_name'],
+			[3, false, '_type']
 		],
 		340: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type']
+			[2, false, '_name'],
+			[3, false, '_type']
 		],
-		341: [[2, 2, 1, 3, 0, '_type']],
-		342: [[2, 2, 1, 3, 0, '_type']],
+		341: [[2, false, '_type']],
+		342: [[2, false, '_type']],
 		344: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_type_parameters'],
-			[4, 4, 1, 1, 0, '_parameters'],
-			[5, 5, 1, 3, 0, '_type']
+			[3, false, '_type_parameters'],
+			[4, false, '_parameters'],
+			[5, false, '_type']
 		],
-		346: [[2, 2, 1, 3, 0, '_type']],
-		347: [[2, 2, 1, 1, 1, '_elements']],
+		346: [[2, false, '_type']],
+		347: [[2, true, '_elements']],
 		348: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 3, 0, '_type']
+			[2, false, '_name'],
+			[3, false, '_type']
 		],
 		349: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right'],
-			[4, 4, 1, 3, 0, '_consequence'],
-			[5, 5, 1, 3, 0, '_alternative']
+			[2, false, '_left'],
+			[3, false, '_right'],
+			[4, false, '_consequence'],
+			[5, false, '_alternative']
 		],
 		350: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type_arguments']
+			[2, false, '_name'],
+			[3, false, '_type_arguments']
 		],
 		351: [
-			[2, 2, 1, 3, 0, '_name'],
-			[3, 3, 1, 3, 0, '_type']
+			[2, false, '_name'],
+			[3, false, '_type']
 		],
-		352: [[2, 2, 1, 1, 0, '_type_predicate']],
+		352: [[2, false, '_type_predicate']],
 		353: [
-			[2, 2, 1, 3, 0, '_object'],
-			[3, 3, 1, 2, 0, '_operator'],
-			[4, 4, 1, 1, 0, '_property']
+			[2, false, '_object'],
+			[3, false, '_operator'],
+			[4, false, '_property']
 		],
 		354: [
-			[3, 3, 1, 3, 0, '_object'],
+			[3, false, '_object'],
 			[2, 0],
-			[4, 4, 1, 3, 0, '_index']
+			[4, false, '_index']
 		],
-		355: [[2, 2, 1, 1, 0, '_arguments']],
+		355: [[2, false, '_arguments']],
 		356: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_type_arguments']
+			[2, false, '_function'],
+			[3, false, '_type_arguments']
 		],
-		357: [[2, 2, 1, 3, 0, '_expression']],
-		358: [[2, 2, 1, 3, 0, '_type']],
+		357: [[2, false, '_expression']],
+		358: [[2, false, '_type']],
 		359: [
-			[2, 2, 1, 3, 0, '_type'],
-			[3, 3, 1, 3, 0, '_index_type']
+			[2, false, '_type'],
+			[3, false, '_index_type']
 		],
 		360: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 3, 0, '_type'],
-			[4, 4, 1, 3, 0, '_alias']
+			[2, false, '_name'],
+			[3, false, '_type'],
+			[4, false, '_alias']
 		],
-		361: [[2, 2, 1, 3, 0, '_content']],
-		364: [[2, 2, 1, 3, 0, '_type']],
-		365: [[2, 2, 1, 3, 0, '_type']],
-		367: [[2, 2, 1, 1, 0, '_types']],
+		361: [[2, false, '_content']],
+		364: [[2, false, '_type']],
+		365: [[2, false, '_type']],
+		367: [[2, false, '_types']],
 		368: [
-			[2, 2, 1, 2, 0, '_opening'],
-			[3, 3, 1, 1, 0, '_members'],
-			[4, 4, 1, 2, 0, '_closing']
+			[2, false, '_opening'],
+			[3, false, '_members'],
+			[4, false, '_closing']
 		],
 		369: [
-			[2, 2, 1, 1, 0, '_type_parameters'],
-			[3, 3, 1, 1, 0, '_parameters'],
-			[4, 4, 1, 1, 0, '_return_type']
+			[2, false, '_type_parameters'],
+			[3, false, '_parameters'],
+			[4, false, '_return_type']
 		],
 		370: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[2, 2],
-			[4, 4, 1, 1, 0, '_name'],
+			[4, false, '_name'],
 			[2, 3],
-			[5, 5, 1, 1, 0, '_type']
+			[5, false, '_type']
 		],
-		371: [[2, 2, 1, 1, 0, '_elements']],
+		371: [[2, false, '_elements']],
 		372: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_name'],
-			[4, 4, 1, 1, 0, '_constraint'],
-			[5, 5, 1, 1, 0, '_default']
+			[3, false, '_name'],
+			[4, false, '_constraint'],
+			[5, false, '_default']
 		],
-		373: [[2, 2, 1, 3, 0, '_type']],
+		373: [[2, false, '_type']],
 		374: [
-			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 1, 3, 0, '_type']
+			[2, false, '_operator'],
+			[3, false, '_type']
 		],
 		375: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_type_parameters'],
-			[4, 4, 1, 1, 0, '_parameters'],
-			[5, 5, 1, 1, 0, '_type']
+			[3, false, '_type_parameters'],
+			[4, false, '_parameters'],
+			[5, false, '_type']
 		],
-		377: [[2, 2, 1, 3, 0, '_type']],
-		378: [[2, 2, 1, 1, 0, '_tuple_type_members']],
-		379: [[2, 2, 1, 3, 0, '_type']],
+		377: [[2, false, '_type']],
+		378: [[2, false, '_tuple_type_members']],
+		379: [[2, false, '_type']],
 		380: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_right']
 		],
 		381: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_right']
 		],
 		382: [
-			[2, 2, 1, 1, 0, '_type_parameters'],
-			[3, 3, 1, 1, 0, '_parameters'],
-			[4, 4, 1, 3, 0, '_return_type']
+			[2, false, '_type_parameters'],
+			[3, false, '_parameters'],
+			[4, false, '_return_type']
 		],
 		383: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
 		384: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
 		386: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
-		387: [[2, 2, 1, 1, 0, '_name']],
+		387: [[2, false, '_name']],
 		389: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
 		390: [
-			[2, 2, 1, 3, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
 		391: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
 		392: [
-			[2, 2, 1, 3, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, false]
 		],
-		393: [[2, 2, 1, 1, 0, '_content']],
+		393: [[2, false, '_content']],
 		394: [
-			[2, 2, 1, 1, 0, '_parameter'],
-			[3, 3, 1, 1, 0, '_type']
+			[2, false, '_parameter'],
+			[3, false, '_type']
 		],
-		395: [[2, 2, 1, 1, 0, '_type']],
-		398: [[2, 2, 1, 1, 0, '_body']],
+		395: [[2, false, '_type']],
+		398: [[2, false, '_body']],
 		399: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 3, 0, '_type'],
-			[4, 4, 1, 18, 0, '_terminator']
+			[2, false, '_name'],
+			[3, false, '_type'],
+			[4, false, '_terminator']
 		],
-		401: [[2, 2, 1, 1, 0, '_name']],
+		401: [[2, false, '_name']],
 		402: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, true, '_item'],
 			['side', true, true]
 		],
-		403: [[2, 2, 1, 1, 0, '_value']],
+		403: [[2, false, '_value']],
 		405: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_right']
 		],
 		406: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 2, 0, '_operator'],
-			[4, 4, 1, 3, 0, '_right']
+			[2, false, '_left'],
+			[3, false, '_operator'],
+			[4, false, '_right']
 		],
 		409: [
-			[2, 2, 1, 1, 1, '_decorator'],
-			[3, 3, 1, 1, 0, '_method_definition'],
-			[4, 4, 1, 18, 0, '_terminator']
+			[2, true, '_decorator'],
+			[3, false, '_method_definition'],
+			[4, false, '_terminator']
 		],
 		410: [
-			[2, 2, 1, 1, 0, '_method_signature'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_method_signature'],
+			[3, false, '_terminator']
 		],
 		411: [
-			[2, 2, 1, 1, 0, '_member'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_member'],
+			[3, false, '_terminator']
 		],
 		412: [
-			[3, 3, 1, 2, 0, '_sign'],
+			[3, false, '_sign'],
 			[2, 0],
-			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 3, 0, '_index_type'],
-			[6, 6, 1, 1, 0, '_type']
+			[4, false, '_name'],
+			[5, false, '_index_type'],
+			[6, false, '_type']
 		],
 		413: [
-			[3, 3, 1, 2, 0, '_sign'],
+			[3, false, '_sign'],
 			[2, 0],
-			[4, 4, 1, 1, 0, '_mapped_type_clause'],
-			[5, 5, 1, 1, 0, '_type']
+			[4, false, '_mapped_type_clause'],
+			[5, false, '_type']
 		],
 		414: [
-			[2, 2, 1, 1, 0, '_import_clause'],
-			[3, 3, 1, 1, 0, '_source']
+			[2, false, '_import_clause'],
+			[3, false, '_source']
 		],
-		415: [[2, 2, 1, 3, 0, '_expression']],
+		415: [[2, false, '_expression']],
 		417: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
-			[3, 3, 1, 1, 0, '_name']
+			[2, false, '_type_keyword'],
+			[3, false, '_name']
 		],
 		418: [
-			[2, 2, 1, 2, 0, '_type_keyword'],
-			[3, 3, 1, 3, 0, '_name'],
-			[4, 4, 1, 1, 0, '_alias']
+			[2, false, '_type_keyword'],
+			[3, false, '_name'],
+			[4, false, '_alias']
 		],
 		419: [
-			[2, 2, 1, 3, 0, '_expression'],
-			[3, 3, 1, 1, 0, '_type']
+			[2, false, '_expression'],
+			[3, false, '_type']
 		],
-		420: [[2, 2, 1, 1, 0, '_sequence_expression']],
+		420: [[2, false, '_sequence_expression']],
 		422: [
-			[2, 2, 1, 3, 0, '_value'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_value'],
+			[3, false, '_terminator']
 		],
 		423: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 2, 0, '_terminator']
+			[2, false, '_name'],
+			[3, false, '_terminator']
 		],
 		424: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_type_arguments'],
-			[4, 4, 1, 1, 0, '_arguments']
+			[2, false, '_function'],
+			[3, false, '_type_arguments'],
+			[4, false, '_arguments']
 		],
 		425: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_arguments']
+			[2, false, '_function'],
+			[3, false, '_arguments']
 		],
 		426: [
-			[2, 2, 1, 3, 0, '_function'],
-			[3, 3, 1, 1, 0, '_type_arguments'],
-			[4, 4, 1, 1, 0, '_arguments']
+			[2, false, '_function'],
+			[3, false, '_type_arguments'],
+			[4, false, '_arguments']
 		],
-		427: [[2, 2, 1, 1, 1, '_elements']],
-		428: [[2, 2, 1, 1, 1, '_elements']],
+		427: [[2, true, '_elements']],
+		428: [[2, true, '_elements']],
 		429: [
-			[2, 2, 1, 3, 0, '_argument'],
-			[3, 3, 1, 2, 0, '_operator']
+			[2, false, '_argument'],
+			[3, false, '_operator']
 		],
 		430: [
-			[2, 2, 1, 2, 0, '_operator'],
-			[3, 3, 1, 3, 0, '_argument']
+			[2, false, '_operator'],
+			[3, false, '_argument']
 		],
-		431: [[2, 2, 1, 1, 0, '_parameter']],
+		431: [[2, false, '_parameter']],
 		432: [
-			[2, 2, 1, 1, 0, '_extends_clause'],
-			[3, 3, 1, 1, 0, '_implements_clause']
+			[2, false, '_extends_clause'],
+			[3, false, '_implements_clause']
 		],
 		433: [
-			[2, 2, 1, 1, 0, '_identifier'],
-			[3, 3, 1, 1, 0, '_import_clause_group']
+			[2, false, '_identifier'],
+			[3, false, '_import_clause_group']
 		],
 		434: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_content'],
-			[4, 4, 1, 2, 0, '_terminator']
+			[3, false, '_content'],
+			[4, false, '_terminator']
 		],
 		435: [
-			[2, 2, 1, 1, 1, '_decorator'],
-			[3, 3, 1, 1, 0, '_content']
+			[2, true, '_decorator'],
+			[3, false, '_content']
 		],
-		436: [[2, 2, 1, 1, 0, '_source']],
+		436: [[2, false, '_source']],
 		437: [
-			[2, 2, 1, 1, 0, '_namespace_export'],
-			[3, 3, 1, 1, 0, '_source']
+			[2, false, '_namespace_export'],
+			[3, false, '_source']
 		],
 		438: [
-			[2, 2, 1, 1, 0, '_export_clause'],
-			[3, 3, 1, 1, 0, '_source']
+			[2, false, '_export_clause'],
+			[3, false, '_source']
 		],
-		439: [[2, 2, 1, 1, 0, '_content']],
+		439: [[2, false, '_content']],
 		440: [
-			[2, 2, 1, 3, 0, '_value'],
-			[3, 3, 1, 2, 0, '_automatic_semicolon']
+			[2, false, '_value'],
+			[3, false, '_automatic_semicolon']
 		],
 		441: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type'],
-			[4, 4, 1, 3, 0, '_value']
+			[2, false, '_name'],
+			[3, false, '_type'],
+			[4, false, '_value']
 		],
 		442: [
-			[2, 2, 1, 1, 0, '_name'],
-			[3, 3, 1, 1, 0, '_type']
+			[2, false, '_name'],
+			[3, false, '_type']
 		],
-		445: [[2, 2, 1, 1, 0, '_declarators']],
+		445: [[2, false, '_declarators']],
 		446: [
-			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 0, '_declarators'],
-			[4, 4, 1, 18, 0, '_terminator']
+			[2, false, '_kind'],
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
 		],
 		447: [
 			[2, 0],
-			[3, 3, 1, 1, 0, '_declarators'],
-			[4, 4, 1, 18, 0, '_terminator']
+			[3, false, '_declarators'],
+			[4, false, '_terminator']
 		],
 		448: [
-			[2, 2, 1, 2, 0, '_kind'],
-			[3, 3, 1, 1, 1, '_declarators']
+			[2, false, '_kind'],
+			[3, true, '_declarators']
 		],
-		449: [[2, 2, 1, 1, 1, '_declarators']],
+		449: [[2, true, '_declarators']],
 		450: [
 			[2, 0],
-			[3, 3, 1, 1, 1, '_declarators']
+			[3, true, '_declarators']
 		],
 		453: [
-			[2, 2, 1, 1, 0, '_parameter'],
-			[3, 3, 1, 18, 0, '_trailing_comma']
+			[2, false, '_parameter'],
+			[3, false, '_trailing_comma']
 		],
 		454: [
-			[3, 3, 1, 1, 1, '_decorator'],
-			[4, 4, 1, 2, 0, '_accessibility_modifier'],
+			[3, true, '_decorator'],
+			[4, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[5, 5, 1, 3, 0, '_pattern'],
-			[6, 6, 1, 1, 0, '_type']
+			[5, false, '_pattern'],
+			[6, false, '_type']
 		],
 		464: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[2, 2],
 			[2, 3],
 			[2, 4],
-			[4, 4, 1, 1, 0, '_name'],
+			[4, false, '_name'],
 			[2, 5],
-			[5, 5, 1, 1, 0, '_type_parameters'],
-			[6, 6, 1, 1, 0, '_parameters'],
-			[7, 7, 1, 1, 0, '_return_type'],
-			[8, 8, 1, 1, 0, '_body']
+			[5, false, '_type_parameters'],
+			[6, false, '_parameters'],
+			[7, false, '_return_type'],
+			[8, false, '_body']
 		],
 		465: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_type'],
-			[6, 6, 1, 1, 0, '_body']
+			[4, false, '_name'],
+			[5, false, '_type'],
+			[6, false, '_body']
 		],
 		466: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameter'],
-			[6, 6, 1, 1, 0, '_body']
+			[4, false, '_name'],
+			[5, false, '_parameter'],
+			[6, false, '_body']
 		],
 		467: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[2, 2],
 			[2, 3],
 			[2, 4],
-			[4, 4, 1, 1, 0, '_name'],
+			[4, false, '_name'],
 			[2, 5],
-			[5, 5, 1, 1, 0, '_type_parameters'],
-			[6, 6, 1, 1, 0, '_parameters'],
-			[7, 7, 1, 1, 0, '_return_type']
+			[5, false, '_type_parameters'],
+			[6, false, '_parameters'],
+			[7, false, '_return_type']
 		],
 		468: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_type']
+			[4, false, '_name'],
+			[5, false, '_type']
 		],
 		469: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameter']
+			[4, false, '_name'],
+			[5, false, '_parameter']
 		],
 		470: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[4, 4, 1, 1, 0, '_name'],
+			[4, false, '_name'],
 			[2, 2],
-			[5, 5, 1, 1, 0, '_type_parameters'],
-			[6, 6, 1, 1, 0, '_parameters'],
-			[7, 7, 1, 1, 0, '_return_type']
+			[5, false, '_type_parameters'],
+			[6, false, '_parameters'],
+			[7, false, '_return_type']
 		],
 		471: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
-			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_type']
+			[4, false, '_name'],
+			[5, false, '_type']
 		],
 		472: [
-			[3, 3, 1, 2, 0, '_accessibility_modifier'],
+			[3, false, '_accessibility_modifier'],
 			[2, 0],
-			[4, 4, 1, 1, 0, '_name'],
-			[5, 5, 1, 1, 0, '_parameter']
+			[4, false, '_name'],
+			[5, false, '_parameter']
 		],
 		473: [
-			[3, 3, 1, 1, 1, '_decorator'],
+			[3, true, '_decorator'],
 			[2, 0],
-			[4, 4, 1, 2, 0, '_accessibility_modifier'],
+			[4, false, '_accessibility_modifier'],
 			[2, 1],
 			[2, 2],
 			[2, 3],
 			[2, 4],
-			[5, 5, 1, 1, 0, '_name'],
-			[6, 6, 1, 2, 0, '_optionality'],
-			[7, 7, 1, 1, 0, '_type'],
-			[8, 8, 1, 3, 0, '_value']
+			[5, false, '_name'],
+			[6, false, '_optionality'],
+			[7, false, '_type'],
+			[8, false, '_value']
 		],
 		474: [
-			[3, 3, 1, 1, 1, '_decorator'],
-			[4, 4, 1, 2, 0, '_accessibility_modifier'],
+			[3, true, '_decorator'],
+			[4, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
 			[2, 2],
-			[5, 5, 1, 1, 0, '_name'],
-			[6, 6, 1, 1, 0, '_type'],
-			[7, 7, 1, 3, 0, '_value']
+			[5, false, '_name'],
+			[6, false, '_type'],
+			[7, false, '_value']
 		],
 		479: [
-			[2, 2, 1, 2, 0, '_accessibility_modifier'],
-			[3, 3, 1, 1, 0, '_parameters'],
-			[4, 4, 1, 1, 0, '_body']
+			[2, false, '_accessibility_modifier'],
+			[3, false, '_parameters'],
+			[4, false, '_body']
 		],
 		483: [
-			[3, 3, 1, 1, 1, '_decorator'],
-			[4, 4, 1, 2, 0, '_accessibility_modifier'],
+			[3, true, '_decorator'],
+			[4, false, '_accessibility_modifier'],
 			[2, 0],
 			[2, 1],
-			[5, 5, 1, 1, 0, '_type'],
-			[6, 6, 1, 3, 0, '_value']
+			[5, false, '_type'],
+			[6, false, '_value']
 		],
 		485: [
-			[2, 2, 1, 1, 0, '_receiver'],
-			[3, 3, 1, 1, 0, '_formal_parameters_elements_receiver_group']
+			[2, false, '_receiver'],
+			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		486: [[2, 2, 1, 1, 0, '_elements']],
+		486: [[2, false, '_elements']],
 		513: [
-			[2, 2, 1, 2, 0, '_opening'],
-			[3, 3, 1, 1, 0, '_members'],
-			[4, 4, 1, 2, 0, '_closing']
+			[2, false, '_opening'],
+			[3, false, '_members'],
+			[4, false, '_closing']
 		]
 	} as const),
 	leaves: Object.freeze({

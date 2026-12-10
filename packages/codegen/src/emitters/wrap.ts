@@ -217,8 +217,8 @@ function placeIn(places: RecordPlaces, storageKey: string): RecordPlace {
 
 function cellArgs(place: RecordPlace, list = false): string {
 	if ('bit' in place || 'count' in place) throw new Error(`emitWrap: the presence word ${place.word} is not a cell`);
-	if (!list && place.run !== undefined) throw new Error(`emitWrap: the list cell at word ${place.word} is read as one item`);
-	return `${place.word}, ${place.width}, ${list ? `${place.run ?? 'undefined'}, ` : ''}${place.forms}, ${place.built}`;
+	if (!list && place.run) throw new Error(`emitWrap: the list cell at word ${place.word} is read as one item`);
+	return list ? `${place.word}, ${place.run}` : `${place.word}`;
 }
 
 interface SlotAccessorConfig {
@@ -453,7 +453,7 @@ function handleReadExpr({ slot, config }: AccessorSlot, places: RecordPlaces): s
 	const place = placeIn(places, slot.storageKey);
 	if ('count' in place) return `recordCount(this, ${place.word})`;
 	if ('bit' in place) return `recordFlag(this, ${place.word}, ${place.bit})`;
-	if (!storesNodes(config.storageInfo)) return place.run === undefined ? blankForRead(config.blank, `childSlot(this, ${cellArgs(place)})`) : `childItems(this, ${cellArgs(place, true)})`;
+	if (!storesNodes(config.storageInfo)) return place.run ? `childItems(this, ${cellArgs(place, true)})` : blankForRead(config.blank, `childSlot(this, ${cellArgs(place)})`);
 	if (slot.arity === 'many') return `viewSlots<${config.elemType}>(this, ${cellArgs(place, true)})`;
 	const args = cellArgs(place);
 	const spellings = spelledReadOf(config.source)?.spellings;
@@ -914,11 +914,11 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			'export function hydrate<T>(value: T, tree: TreeHandle, depth?: number): ParsedOfData<T> {',
 			'  return hydrateWith(value, tree, _wrap, depth) as ParsedOfData<T>;',
 			'}',
-			'function viewSlot<T>(view: RecordHandle, word: number, width: number, forms: number, built: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {',
-			'  return childSlot(view, word, width, forms, built, _wrap, spellings) as ParsedOfData<T>;',
+			'function viewSlot<T>(view: RecordHandle, word: number, spellings?: Readonly<Record<string, string>>): ParsedOfData<T> {',
+			'  return childSlot(view, word, _wrap, spellings) as ParsedOfData<T>;',
 			'}',
-			'function viewSlots<T>(view: RecordHandle, word: number, width: number, run: number | undefined, forms: number, built: number): readonly ParsedOfData<T>[] {',
-			'  return childItems(view, word, width, run, forms, built, _wrap) as readonly ParsedOfData<T>[];',
+			'function viewSlots<T>(view: RecordHandle, word: number, run: boolean): readonly ParsedOfData<T>[] {',
+			'  return childItems(view, word, run, _wrap) as readonly ParsedOfData<T>[];',
 			'}',
 			''
 		];

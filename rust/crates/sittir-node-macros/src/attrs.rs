@@ -55,8 +55,6 @@ pub struct KindAttrs {
     pub edged: bool,
     /// On a struct: the words of its record, which codegen stamps.
     pub words: Option<u32>,
-    /// On a struct: the words of its built record, one per cell.
-    pub built_words: Option<u32>,
     /// On a struct: the name of its fields trait, which codegen stamps and
     /// its render body is generic over.
     pub fields: Option<Ident>,
@@ -148,25 +146,20 @@ fn slot_names(input: ParseStream) -> syn::Result<Vec<Ident>> {
     Ok(Punctuated::<Ident, Token![,]>::parse_terminated_with(&content, Ident::parse_any)?.into_iter().collect())
 }
 
-/// A slot's record cell, as codegen stamps it on `#[slot(…)]`: `word` and
-/// `width` (and `run`, a list's words an item), or, for a presence, `word`
-/// and `bit` (a boolean slot) or `word` and `count` (a count slot, the whole
-/// word, with `least` the smallest count it takes). All absent on a slot with
-/// no stamp.
+/// A slot's record cell, as codegen stamps it on `#[slot(…)]`: `word` (and
+/// `run` for a list, its cell naming the run of its items' cells), or, for a
+/// presence, `word` and `bit` (a boolean slot) or `word` and `count` (a count
+/// slot, the whole word, with `least` the smallest count it takes). All
+/// absent on a slot with no stamp.
 #[derive(Default)]
 pub struct CellStamp {
     pub word: Option<u32>,
-    pub width: Option<u32>,
-    pub run: Option<u32>,
+    pub run: bool,
     pub bit: Option<u32>,
     pub count: bool,
     /// A count slot's smallest count: 1 for a keyword the grammar repeats at
     /// least once, else 0.
     pub least: u32,
-    /// The forms the cell holds in a parsed record (`record::form`).
-    pub forms: Option<u8>,
-    /// The cell's one word in a built record.
-    pub built: Option<u32>,
 }
 
 impl CellStamp {
@@ -338,7 +331,6 @@ pub fn kind_attrs(attrs: &[Attribute]) -> syn::Result<KindAttrs> {
                 "codec_only" => out.codec_only = true,
                 "edged" => out.edged = true,
                 "words" => out.words = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
-                "built_words" => out.built_words = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
                 "fields" => out.fields = Some(meta.value()?.parse()?),
                 "prepare" => out.prepare = Some(meta.value()?.parse()?),
                 "view" => out.view = Some(meta.value()?.parse()?),
@@ -372,13 +364,10 @@ pub fn slot_attrs(attrs: &[Attribute]) -> syn::Result<Option<SlotAttrs>> {
             "capture" => out.capture = Some(meta.value()?.parse()?),
             "scalar" => out.scalar = true,
             "word" => out.cell.word = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
-            "width" => out.cell.width = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
-            "run" => out.cell.run = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
+            "run" => out.cell.run = true,
             "bit" => out.cell.bit = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "count" => out.cell.count = true,
             "least" => out.cell.least = meta.value()?.parse::<LitInt>()?.base10_parse()?,
-            "forms" => out.cell.forms = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
-            "built" => out.cell.built = Some(meta.value()?.parse::<LitInt>()?.base10_parse()?),
             "seated" => out.seated = true,
             "defaulted" => out.defaulted = true,
             "delimiter" => out.delimiter = true,

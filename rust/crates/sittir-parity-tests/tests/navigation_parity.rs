@@ -29,7 +29,7 @@
 
 use sittir_core::arena::side::SideRecord;
 use sittir_core::arena::site::{node_site, CellSite, SiteRows};
-use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, NodeSite, RecordCells, RecordGrammar};
+use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, NodeSite, RecordCells, RecordGrammar};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, Records};
 use sittir_core::nodes::{Kid, Nodes, Step, Visit};
 use sittir_core::options::{ResolvedOptions, Side};
@@ -228,15 +228,9 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
         visited += 1;
         let words = arena.words(holder, shape.words).expect("a record");
         let own = side_of(arena, holder).at_site;
-        for cell in shape.cells {
-            let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
-            let values: Vec<&[u32]> = match cell.run {
-                None => vec![held],
-                Some(_) if held[0] == 0 => Vec::new(),
-                Some(width) => ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").collect(),
-            };
-            for (item, value) in (0..).zip(values) {
-                let index = match Cell::decode(CellWord(value[0]), arena).expect("a cell") {
+        for &cell in shape.cells {
+            for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
+                let index = match Cell::decode(value, arena).expect("a cell") {
                     Cell::Child { at, .. } => runs.index_of(at).ok(),
                     held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if own != Some(CellSite { word: cell.word, item }) => {
                         let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item), &mut sites) {

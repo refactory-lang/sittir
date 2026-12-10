@@ -180,34 +180,27 @@ impl<'a, T> RecordCtx<'a, T> {
     }
 
     /// The cell of the slot of shape `shape` in `words`, the words of the
-    /// record at `at`: its stamped parsed cell, or in the built arena its
-    /// one built word.
+    /// record at `at`: its stamped word's.
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` for a stamp past the record's words, else
     /// what decoding the cell refuses.
     pub fn slot_cell(self, words: &[u32], at: Address, shape: CellShape) -> Result<Cell, ArenaError> {
-        let word = if self.node.is_none() { shape.built } else { shape.word };
-        let cell = self.cell(*words.get(word as usize).ok_or(malformed("cell word", word))?)?;
+        let cell = self.cell(*words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?)?;
         self.named(at, shape.word, 0, cell)
     }
 
-    /// The list of the slot of shape `shape` in `words`, and the words each
-    /// of its items' cells takes.
-    pub(super) fn slot_list(self, words: &[u32], shape: CellShape) -> Result<(ListCell, u32), ArenaError> {
-        if self.node.is_none() {
-            let word = *words.get(shape.built as usize).ok_or(malformed("cell word", shape.built))?;
-            return Ok((ListCell::of_word(CellWord(word), self.arena)?, 1));
-        }
+    /// The list of the slot of shape `shape` in `words`.
+    pub(super) fn slot_list(self, words: &[u32], shape: CellShape) -> Result<ListCell, ArenaError> {
         let word = *words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?;
-        Ok((ListCell::of_word(CellWord(word), self.arena)?, shape.run.ok_or(malformed("list run width", shape.word))?))
+        ListCell::of_word(CellWord(word), self.arena)
     }
 
     /// The cell item `at` of a list slot of shape `shape` of the record at
-    /// `holder` holds: its run's `item` words.
-    pub(super) fn item_cell(self, item: &[u32], holder: Address, shape: CellShape, at: u32) -> Result<Cell, ArenaError> {
-        let cell = self.cell(*item.first().ok_or(malformed("cell width", 0))?)?;
+    /// `holder` holds: its run's `item` word.
+    pub(super) fn item_cell(self, item: CellWord, holder: Address, shape: CellShape, at: u32) -> Result<Cell, ArenaError> {
+        let cell = self.cell(item.0)?;
         self.named(holder, shape.word, at, cell)
     }
 
@@ -776,7 +769,6 @@ pub struct RecordItems<'a, T, V, const ADJACENT: bool = false> {
     holder: PrepPlace,
     record: Address,
     shape: CellShape,
-    run: u32,
     list: ListCell,
     view: std::marker::PhantomData<fn() -> V>,
 }
@@ -797,9 +789,9 @@ impl<'a, T, V, const ADJACENT: bool> RecordItems<'a, T, V, ADJACENT> {
     ///
     /// What decoding the list's cell or reaching its run refuses.
     pub fn of_shape(ctx: RecordCtx<'a, T>, holder: PrepPlace, record: Address, words: &[u32], shape: CellShape) -> Result<Self, ArenaError> {
-        let (list, run) = ctx.slot_list(words, shape)?;
-        let _run = list.items(ctx.arena, run)?;
-        Ok(Self { ctx, holder, record, shape, run, list, view: std::marker::PhantomData })
+        let list = ctx.slot_list(words, shape)?;
+        let _run = list.cells(ctx.arena)?;
+        Ok(Self { ctx, holder, record, shape, list, view: std::marker::PhantomData })
     }
 
     /// The list, refused when it holds no item: a `repeat1` slot of
@@ -826,7 +818,7 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> crate::view::Sl
     fn item(&self, index: usize) -> Option<Self::Item> {
         let item = u32::try_from(index).ok().filter(|&item| item < self.list.len)?;
         let site = Site { holder: self.holder, word: self.shape.word, item: ItemIndex(item) };
-        Some(match self.list.items(self.ctx.arena, self.run) {
+        Some(match self.list.cells(self.ctx.arena) {
             Ok(mut items) => RecordSlot::of_cell(self.ctx, site, self.shape.key, self.ctx.item_cell(items.nth(index)?, self.record, self.shape, item)),
             Err(refused) => RecordSlot { ctx: self.ctx, site, key: self.shape.key, cell: SlotCell::Refused(refused) },
         })
@@ -894,8 +886,8 @@ mod tests {
         Site { holder: Place::record(Address(1)).into(), word: 2, item: ItemIndex(item) }
     }
 
-    const SLOT: CellShape = CellShape { word: 2, width: 3, run: None, forms: crate::record::form::NODE, built: 2, key: "_slot", ..CellShape::BARE };
-    const LIST: CellShape = CellShape { word: 2, width: 1, run: Some(3), forms: crate::record::form::NODE, built: 2, key: "_items", ..CellShape::BARE };
+    const SLOT: CellShape = CellShape { word: 2, run: false, key: "_slot", ..CellShape::BARE };
+    const LIST: CellShape = CellShape { word: 2, run: true, key: "_items", ..CellShape::BARE };
 
     fn holding(cell: u32) -> [u32; 3] {
         [0, 0, cell]

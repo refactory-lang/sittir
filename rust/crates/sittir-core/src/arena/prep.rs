@@ -534,8 +534,7 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
         let view = prep.view(self.key.node)?;
         let word = self.shape.word;
         let record = self.key.at.ok_or(malformed("slot word", word))?;
-        let reach = if view.node().is_none() { self.shape.built + 1 } else { word + self.shape.width };
-        let words = view.words(record, reach)?;
+        let words = view.words(record, word + 1)?;
         let place = self.key.place;
         let item = |cell: Cell, item: u32| -> Result<Option<Item>, ArenaError> {
             let site = Site { holder: place, word, item: ItemIndex(item) };
@@ -545,7 +544,7 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
             };
             let cell = match cell {
                 Cell::Absent => match prep.prepared.node(place).and_then(|node| node.slot(word)).and_then(|slot| slot.unit) {
-                    Some(kind) if self.shape.run.is_none() => Cell::Unit { kind },
+                    Some(kind) if !self.shape.run => Cell::Unit { kind },
                     _ => return Ok(None),
                 },
                 cell => cell,
@@ -553,13 +552,13 @@ impl<T, N, const ADJACENT: bool> SlotAt<'_, T, N, ADJACENT> {
             let at = CellAt { cell, node: self.key.node, site: Some(site) };
             Ok(Some(Item { at, site, row: view.cell_row(cell)?, unit }))
         };
-        if self.shape.run.is_none() {
+        if !self.shape.run {
             return Ok(Items::One([item(view.slot_cell(words, record, self.shape)?, 0)?]));
         }
-        let (list, run) = view.slot_list(words, self.shape)?;
-        list.items(view.arena(), run)?
+        view.slot_list(words, self.shape)?
+            .cells(view.arena())?
             .zip(0..)
-            .map(|(words, at)| item(view.item_cell(words, record, self.shape, at)?, at))
+            .map(|(cell, at)| item(view.item_cell(cell, record, self.shape, at)?, at))
             .collect::<Result<_, _>>()
             .map(Items::Many)
     }
@@ -850,12 +849,12 @@ pub fn own_seat<T>(prep: &RecordPrep<'_, T>, at: CellAt, kind: KindId, table: &[
 }
 
 /// A wrapper record's seat through its content (`SeatTarget` of a wrapper):
-/// the content at the `width`-word slot at `word`, of node type `C`. A parsed
+/// the content at the slot at `word`, of node type `C`. A parsed
 /// content's seat (`coord_seat`) fills the wrapper's own edges; a built
 /// one's is its type's.
 #[must_use]
 pub fn seat_through<T, C: PrepareRecord<T>>(prep: &RecordPrep<'_, T>, at: CellAt, claims: fn(KindId) -> bool, cell: super::CellShape, table: &[Option<SiteId>], ctx: &RenderContext<'_>) -> Option<(Site<PrepPlace>, Edges, SiteId)> {
-    if cell.run.is_some() { return None; }
+    if cell.run { return None; }
     let key = RecordKey::of(prep, at, claims).ok()?;
     let slot = SlotAt::<T, C> { key, shape: cell, node: PhantomData };
     let content = *slot.present(prep).first()?;

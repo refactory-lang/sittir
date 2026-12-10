@@ -209,6 +209,24 @@ pub fn edge_and_malformed_sources(name: &str) -> Vec<String> {
     sources
 }
 
+/// The cells the slot `cell` of a record whose words are `words` holds: its
+/// one cell, or each item's cell of the list its cell names, none for an
+/// empty list.
+///
+/// # Panics
+///
+/// On a list cell or run the arena refuses.
+#[cfg(feature = "arena")]
+#[must_use]
+pub fn slot_cells(arena: &dyn sittir_core::arena::ArenaRead, words: &[u32], cell: sittir_core::arena::CellShape) -> Vec<sittir_core::arena::CellWord> {
+    use sittir_core::arena::{CellWord, ListCell};
+    let held = CellWord(words[cell.word as usize]);
+    if !cell.run {
+        return vec![held];
+    }
+    ListCell::of_word(held, arena).expect("a list").cells(arena).expect("its items").collect()
+}
+
 /// The children the cells of the parsed record at `at` name, in its
 /// cells' order, list items in turn: `shape` lays out a record of each
 /// kind. None for a record of a kind with no shape.
@@ -219,19 +237,13 @@ pub fn edge_and_malformed_sources(name: &str) -> Vec<String> {
 #[cfg(feature = "arena")]
 #[must_use]
 pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> Vec<sittir_core::arena::Address> {
-    use sittir_core::arena::{header_of, Cell, CellWord, ListCell};
+    use sittir_core::arena::{header_of, Cell};
     let Some(shape) = shape(header_of(arena.words(at, 1).expect("a header")[0]).0) else { return Vec::new() };
     let words = arena.words(at, shape.words).expect("a record");
     let mut children = Vec::new();
-    for cell in shape.cells {
-        let held = words[cell.word as usize];
-        let values: Vec<u32> = match cell.run {
-            None => vec![held],
-            Some(_) if held == 0 => Vec::new(),
-            Some(width) => ListCell::of_word(CellWord(held), arena).expect("a list").items(arena, width).expect("its items").map(|item| item[0]).collect(),
-        };
-        for value in values {
-            if let Cell::Child { at: child, .. } = Cell::decode(CellWord(value), arena).expect("a cell") {
+    for &cell in shape.cells {
+        for value in slot_cells(arena, words, cell) {
+            if let Cell::Child { at: child, .. } = Cell::decode(value, arena).expect("a cell") {
                 children.push(child);
             }
         }

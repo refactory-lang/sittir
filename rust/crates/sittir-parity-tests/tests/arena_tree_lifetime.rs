@@ -487,7 +487,7 @@ fn a_call_reads_a_node_and_its_children_and_makes_one_backer_per_source() {
 /// row describes at its cell's site (`NodeSite::Leaf`), which names it.
 fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
     use sittir_core::arena::site::{node_site, row_sites, site_name, site_row, CellSite, RowSites, SiteRows};
-    use sittir_core::arena::{ArenaRead, Cell, CellWord, ListCell, NodeSite};
+    use sittir_core::arena::{ArenaRead, Cell, NodeSite};
     let mut kept = 0;
     for source in fixture_sources(name) {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
@@ -515,16 +515,10 @@ fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: Hydrate
             }
             let shape = G::shape(arena.header_kind(holder).expect("a header")).expect("a record shape");
             let words = arena.words(holder, shape.words).expect("a record");
-            for cell in shape.cells {
-                let held = words[cell.word as usize];
-                let items: Vec<u32> = match cell.run {
-                    None => vec![held],
-                    Some(_) if held == 0 => Vec::new(),
-                    Some(width) => ListCell::of_word(CellWord(held), arena).expect("a list").items(arena, width).expect("its items").map(|item| item[0]).collect(),
-                };
-                for (item, value) in (0..).zip(items) {
+            for &cell in shape.cells {
+                for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
                     let site = CellSite { word: cell.word, item };
-                    if sites.iter().any(|&(_, described)| described == site) || !matches!(Cell::decode(CellWord(value), arena), Ok(Cell::Leaf { .. })) {
+                    if sites.iter().any(|&(_, described)| described == site) || !matches!(Cell::decode(value, arena), Ok(Cell::Leaf { .. })) {
                         continue;
                     }
                     let id = sittir_core::types::NodeId::leaf(holder.0, cell.word, item);

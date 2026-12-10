@@ -365,9 +365,7 @@ fn site_cell(arena: &dyn ArenaRead, holder: Address, word: u32, item: u32) -> Re
     }
     let held = CellWord(arena.word(holder.offset(word).ok_or(malformed("link site word", word))?)?);
     if held.0 != 0 && arena.chunk_kind(held.address().chunk()) == Some(ChunkKind::Words) {
-        let list = ListCell::of_word(held, arena)?;
-        let found = list.items(arena, 1)?.nth(item as usize).and_then(|item| item.first().copied());
-        return found.map(CellWord).ok_or(malformed("link site item", item));
+        return ListCell::of_word(held, arena)?.cells(arena)?.nth(item as usize).ok_or(malformed("link site item", item));
     }
     if item != 0 {
         return Err(malformed("link site item", item));
@@ -397,9 +395,8 @@ impl ListCell {
     }
 
     /// The list a list cell `word` names in `arena`: its run's address,
-    /// whose first word is the list's length, each item's cell after it (a
-    /// built record's one word, a parsed record's its slot's run); word 0
-    /// for an empty list.
+    /// whose first word is the list's length, each item's one-word cell
+    /// after it; word 0 for an empty list.
     ///
     /// # Errors
     ///
@@ -427,13 +424,31 @@ impl ListCell {
         }
         Ok(ListCell { run: run.offset(1).ok_or(malformed("list run address", run.0))?, len })
     }
+
+    /// Each item's cell, one word, read from the run in `arena`.
+    ///
+    /// # Errors
+    ///
+    /// What reading the run refuses.
+    pub fn cells(self, arena: &dyn ArenaRead) -> Result<impl ExactSizeIterator<Item = CellWord> + DoubleEndedIterator + '_, ArenaError> {
+        Ok(self.run_words(arena, 1)?.iter().map(|&word| CellWord(word)))
+    }
+
     /// Each item's `item_width` words, read from the run in `arena`.
+    ///
+    /// # Errors
+    ///
+    /// What reading the run refuses, and `ArenaError::Malformed` for an item
+    /// of no words or a run whose word count overflows.
     pub fn items(self, arena: &dyn ArenaRead, item_width: u32) -> Result<std::slice::ChunksExact<'_, u32>, ArenaError> {
+        Ok(self.run_words(arena, item_width)?.chunks_exact(item_width.max(1) as usize))
+    }
+
+    fn run_words(self, arena: &dyn ArenaRead, item_width: u32) -> Result<&[u32], ArenaError> {
         if self.len == 0 {
-            return Ok([].chunks_exact(item_width.max(1) as usize));
+            return Ok(&[]);
         }
-        let total = run_words(self.len, item_width)?;
-        Ok(arena.words(self.run, total)?.chunks_exact(item_width as usize))
+        arena.words(self.run, run_words(self.len, item_width)?)
     }
 }
 
@@ -456,20 +471,20 @@ pub(super) enum Lists {
     Runs,
 }
 
-/// Visits each cell of the built record at `at`, of shape `record`, with its
-/// slot's shape, its item and its word, undecoded: a slot's one word as item
-/// 0, and a list slot's as `lists` says.
+/// Visits each cell of the record at `at`, parsed or built, of shape
+/// `record`, with its slot's shape, its item and its word, undecoded: a
+/// slot's one word as item 0, and a list slot's as `lists` says.
 ///
 /// # Errors
 ///
 /// What reading the record or a run refuses, and `ArenaError::Malformed`
 /// for a cell word past the record or a list cell `ListCell::of_word`
 /// refuses; and what `visit` refuses.
-pub(super) fn built_cells(arena: &dyn ArenaRead, at: Address, record: RecordShape, lists: Lists, mut visit: impl FnMut(CellShape, u32, CellWord) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
-    let words = arena.words(at, record.built_words.max(HEADER_WORDS))?;
+pub(super) fn record_cells(arena: &dyn ArenaRead, at: Address, record: RecordShape, lists: Lists, mut visit: impl FnMut(CellShape, u32, CellWord) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
+    let words = arena.words(at, record.words.max(HEADER_WORDS))?;
     for &shape in record.cells {
-        let word = CellWord(*words.get(shape.built as usize).ok_or(malformed("cell word", shape.built))?);
-        if shape.run.is_none() {
+        let word = CellWord(*words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?);
+        if !shape.run {
             visit(shape, 0, word)?;
             continue;
         }
@@ -478,8 +493,8 @@ pub(super) fn built_cells(arena: &dyn ArenaRead, at: Address, record: RecordShap
             visit(shape, 0, word)?;
             continue;
         }
-        for (item, n) in ListCell::of_word(word, arena)?.items(arena, 1)?.zip(0..) {
-            visit(shape, n, CellWord(item[0]))?;
+        for (item, n) in ListCell::of_word(word, arena)?.cells(arena)?.zip(0..) {
+            visit(shape, n, item)?;
         }
     }
     Ok(())
@@ -494,9 +509,9 @@ pub(super) enum ParsedCell {
     Run(Address),
 }
 
-/// Visits each cell of the parsed record at `at`, of shape `record`, a
-/// record header's kind field taking `bits` bits: a slot's one cell as item
-/// 0, and a list slot's run, then each of its items' cells.
+/// Visits each cell of the parsed record at `at`, of shape `record`: a
+/// slot's one cell as item 0, and a list slot's run, then each of its items'
+/// cells.
 ///
 /// # Errors
 ///
@@ -504,21 +519,17 @@ pub(super) enum ParsedCell {
 /// `ArenaError::Malformed` for a cell word past the record; and what
 /// `visit` refuses.
 pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, mut visit: impl FnMut(ParsedCell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
-    let words = arena.words(at, record.words.max(HEADER_WORDS))?;
-    for &shape in record.cells {
-        let word = CellWord(*words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?);
-        let Some(width) = shape.run else {
-            visit(ParsedCell::Cell(shape, 0, Cell::decode(word, arena)?))?;
-            continue;
-        };
-        if let Some(run) = run_of(word)? {
-            visit(ParsedCell::Run(run))?;
+    record_cells(arena, at, record, Lists::Runs, |shape, _, word| {
+        if !shape.run {
+            return visit(ParsedCell::Cell(shape, 0, Cell::decode(word, arena)?));
         }
-        for (item, n) in ListCell::of_word(word, arena)?.items(arena, width)?.zip(0..) {
-            visit(ParsedCell::Cell(shape, n, Cell::decode(CellWord(item[0]), arena)?))?;
+        let Some(run) = run_of(word)? else { return Ok(()) };
+        visit(ParsedCell::Run(run))?;
+        for (item, n) in ListCell::of_run(run, arena)?.cells(arena)?.zip(0..) {
+            visit(ParsedCell::Cell(shape, n, Cell::decode(item, arena)?))?;
         }
-    }
-    Ok(())
+        Ok(())
+    })
 }
 
 fn run_words(len: u32, item_width: u32) -> Result<u32, ArenaError> {
@@ -534,7 +545,6 @@ mod tests {
     use super::*;
     use crate::arena::built_image::{built_cell, BuiltImage};
     use crate::arena::{Arena, TextRef};
-    use crate::record::form;
 
     #[test]
     fn a_layout_written_onto_a_released_header_keeps_its_kind_and_released_bit() {
@@ -559,11 +569,11 @@ mod tests {
     #[test]
     fn a_built_records_cells_are_walked_a_list_slots_as_its_items_or_as_the_cell_naming_its_run() {
         const CELLS: &[CellShape] = &[
-            CellShape { word: 2, width: 3, run: None, forms: form::NODE, built: 2, key: "_child", ..CellShape::BARE },
-            CellShape { word: 5, width: 1, run: Some(3), forms: form::NODE, built: 3, key: "_items", ..CellShape::BARE },
-            CellShape { word: 6, width: 3, run: None, forms: form::NODE, built: 4, key: "_unset", ..CellShape::BARE },
+            CellShape { word: 2, run: false, key: "_child", ..CellShape::BARE },
+            CellShape { word: 3, run: true, key: "_items", ..CellShape::BARE },
+            CellShape { word: 4, run: false, key: "_unset", ..CellShape::BARE },
         ];
-        let record = RecordShape { words: 9, built_words: 5, cells: CELLS, ..RecordShape::BARE };
+        let record = RecordShape { words: 5, cells: CELLS, ..RecordShape::BARE };
         let mut image = BuiltImage::new();
         let leaf = image.record(KindId(6), HEADER_WORDS, &[]);
         let child = built_cell(leaf, ChangedEdges { leading: true, trailing: false });
@@ -573,7 +583,7 @@ mod tests {
         let empty = image.record(KindId(5), 5, &[(2, child)]);
         let walk = |at: Address, lists: Lists| {
             let mut cells = Vec::new();
-            built_cells(&image, at, record, lists, |shape, item, word| {
+            record_cells(&image, at, record, lists, |shape, item, word| {
                 cells.push((shape.key, item, word.0));
                 Ok(())
             })
@@ -799,7 +809,7 @@ mod tests {
         let named = |name: &str| fixture_cell(cells.iter().find(|entry| entry["name"] == name).unwrap_or_else(|| panic!("{name} in the fixture")));
         let entry = &fixture_entries(&fixture, "lists")[1];
         let list = ListCell::of_word(CellWord(fixture_number(entry, "word")), &image).expect("a list");
-        let read: Vec<Cell> = list.items(&image, 1).expect("its run").map(|item| Cell::decode(CellWord(item[0]), &image).expect("an item")).collect();
+        let read: Vec<Cell> = list.cells(&image).expect("its run").map(|item| Cell::decode(item, &image).expect("an item")).collect();
         assert_eq!(read, [named("a slice leaf in a list"), named("a missing leaf: a zero-length slice at its position")]);
     }
 
@@ -807,6 +817,7 @@ mod tests {
     fn an_empty_list_has_no_run() {
         let arena = Arena::new();
         assert_eq!(ListCell::of_word(CellWord(0), &arena), Ok(ListCell::EMPTY));
+        assert_eq!(ListCell::EMPTY.cells(&arena).expect("no run").len(), 0);
         assert_eq!(ListCell::EMPTY.items(&arena, 3).expect("no run").len(), 0);
     }
 
@@ -816,6 +827,7 @@ mod tests {
         let empty = arena.push(&[0]).expect("room");
         assert!(ListCell::of_word(CellWord(empty.0 << 2 | 1), &arena).is_err(), "a list cell marks no changed edges");
         assert!(ListCell::of_word(ListCell::word(empty).expect("a list cell"), &arena).is_err(), "a run of no items");
+        assert!(ListCell { run: Address(1), len: 1_000 }.cells(&arena).is_err());
         assert!(ListCell { run: Address(1), len: 1_000 }.items(&arena, 3).is_err());
         assert!(ListCell { run: Address(1), len: u32::MAX }.items(&arena, 3).is_err());
         assert!(ListCell { run: Address(1), len: 1 }.items(&arena, 0).is_err());

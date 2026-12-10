@@ -3,7 +3,7 @@
 //! cell gives at that site.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{coordinate_cell, header_of, text_span, Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar, RecordSink};
+use sittir_core::arena::{coordinate_cell, header_of, text_span, Address, ArenaChunks, ArenaError, ArenaRead, Cell, HydrateNode, RecordCells, RecordGrammar, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::slot::NodeCoordinate;
@@ -17,15 +17,8 @@ fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, holder: Address) -> Vec<(u32,
     let words = arena.words(holder, shape.words).expect("a record");
     let mut cells = Vec::new();
     for &cell in shape.cells {
-        match cell.run {
-            None => cells.push((cell.word, 0, Cell::decode(CellWord(words[cell.word as usize]), arena).expect("a cell"))),
-            Some(_) if words[cell.word as usize] == 0 => {}
-            Some(width) => {
-                let items = ListCell::of_word(CellWord(words[cell.word as usize]), arena).expect("a list").items(arena, width).expect("items");
-                for (item, value) in (0..).zip(items) {
-                    cells.push((cell.word, item, Cell::decode(CellWord(value[0]), arena).expect("an item")));
-                }
-            }
+        for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
+            cells.push((cell.word, item, Cell::decode(value, arena).expect("a cell")));
         }
     }
     cells

@@ -546,7 +546,7 @@ mod tests {
         let Cell::Child { at, .. } = held else { panic!("a pair is a child cell, not {held:?}") };
         let words = chunks.words(at, 5).expect("its words").to_vec();
         let side = if words[1] == 0 { SideRecord::default() } else { SideRecord::read(chunks, Address(words[1])).expect("its side record") };
-        let items = ListCell::of_word(CellWord(words[4]), chunks).expect("a list").items(chunks, 1).expect("its run").map(|item| decode(chunks, CellWord(item[0]))).collect();
+        let items = ListCell::of_word(CellWord(words[4]), chunks).expect("a list").cells(chunks).expect("its run").map(|item| decode(chunks, item)).collect();
         (chunks.header_kind(at).expect("a kind"), side, words[2], decode(chunks, CellWord(words[3])), items)
     }
 
@@ -745,7 +745,7 @@ mod tests {
         let limit = crate::types::NodeId::SITE_ITEMS;
         let mut items: Vec<SlotValue<Name>> = (0..limit).map(|_| name("a", None)).collect();
         let list = write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &items, "_items").expect("its last item is named");
-        assert_eq!(ListCell::of_word(list, &chunks).expect("a list").items(&chunks, 1).expect("its run").count(), limit as usize);
+        assert_eq!(ListCell::of_word(list, &chunks).expect("a list").cells(&chunks).expect("its run").count(), limit as usize);
         let text: Vec<VerbatimNode> = (0..=limit).map(|_| VerbatimNode { text: "a".to_owned(), kind: KindId::BLANK }).collect();
         assert!(write_list(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), &text, "_items").is_ok(), "text has no node name");
         items.push(name("a", None));

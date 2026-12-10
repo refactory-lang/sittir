@@ -75,7 +75,7 @@ import { interiorOf } from './interior.ts';
 import { ENVELOPE_PINS, assertEnvelopeExtrasPinned, type EnvelopeClaims, type EnvelopePin } from './envelope-claims.ts';
 import { boxedPayloadsOf, nodeSizesOf, PAYLOAD_CEILING_BYTES } from './boxed-payloads.ts';
 import { getNodeProjection } from './node-projection-cache.ts';
-import { RECORD_HEADER_WORDS, STORED, recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
+import { RECORD_HEADER_WORDS, recordArgs, recordLayoutOf, slotRecordForm, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { acceptedNodeKinds } from './node-common.ts';
 import {
 	slotLiteralValues,
@@ -1338,10 +1338,10 @@ function recordsTs(lang: GrammarName, records: ReadonlyMap<string, RecordLayout>
 					? `word: ${place.word}, count: true`
 					: 'bit' in place
 					? `word: ${place.word}, bit: ${place.bit}`
-					: `word: ${place.word}, width: ${place.width}${place.run === undefined ? '' : `, run: ${place.run}`}, forms: ${place.forms}, built: ${place.built}`;
+					: `word: ${place.word}${place.run ? ', run: true' : ''}`;
 			return ` ${place.field}: { ${at} },`;
 		});
-		return `\t${name}: {${[` words: ${layout.words}, builtWords: ${layout.builtWords},`, ...places].join('')} },`;
+		return `\t${name}: {${[` words: ${layout.words},`, ...places].join('')} },`;
 	});
 	return `${generatedHeader(lang)}
 //
@@ -3567,68 +3567,12 @@ function recordLayoutOfSlots(
 	verbatim: boolean
 ): RecordLayout {
 	return recordLayoutOf([
-		...printedSlots.map(({ slot }) => {
-			const shape = nodeSlotShapeOf(slot, nodeMap);
-			return {
-				field: rustFieldIdent(slot.storageName),
-				form: slotRecordForm(shape.tag === 'presence', slotStoredOf(slot, shape, nodeMap), isMultiple(slot))
-			};
-		}),
-		...(verbatim ? [{ field: VERBATIM_FIELD, form: slotRecordForm(false, STORED.text, false) }] : [])
+		...printedSlots.map(({ slot }) => ({
+			field: rustFieldIdent(slot.storageName),
+			form: slotRecordForm(nodeSlotShapeOf(slot, nodeMap).tag === 'presence', isMultiple(slot))
+		})),
+		...(verbatim ? [{ field: VERBATIM_FIELD, form: slotRecordForm(false, false) }] : [])
 	]);
-}
-
-const storedByNode = new WeakMap<NodeMap, Map<AssembledNode, number>>();
-
-function storedOfNode(node: AssembledNode, nodeMap: NodeMap): number {
-	let cache = storedByNode.get(nodeMap);
-	if (cache === undefined) {
-		cache = new Map();
-		storedByNode.set(nodeMap, cache);
-	}
-	const cached = cache.get(node);
-	if (cached !== undefined) return cached;
-	const nodeStorage = storageNodeOf(node);
-	const stored =
-		isFixedTextLeaf(node) || nodeStorage instanceof AssembledEnum
-			? STORED.unit
-			: nodeStorage instanceof AssembledSupertype
-				? collectEffectiveSupertypeNodeShape(nodeStorage, nodeMap).subtypes.reduce((all, { subNode }) => all | storedOfNode(subNode, nodeMap), 0)
-				: isTextLeaf(node)
-					? STORED.leaf
-					: STORED.record;
-	cache.set(node, stored);
-	return stored;
-}
-
-function storedOfKinds(kinds: readonly string[], nodeMap: NodeMap): number {
-	return expandConcreteNodeKinds(kinds, nodeMap).reduce((all, { node }) => all | storedOfNode(node, nodeMap), 0);
-}
-
-function slotStoredOf(slot: AssembledNonterminal, shape: NodeSlotShape, nodeMap: NodeMap): number {
-	switch (shape.tag) {
-		case 'presence':
-			return 0;
-		case 'text':
-			return STORED.text;
-		case 'kind':
-			return storedOfKinds([shape.kind], nodeMap);
-		case 'supertype': {
-			const node = nodeMap.nodes.get(shape.supertypeKind);
-			if (node === undefined) throw new Error(`render-module: ${slot.name} is typed by the supertype ${shape.supertypeKind}, which has no node`);
-			return storedOfNode(node, nodeMap);
-		}
-		case 'union': {
-			const { kinds, literals } = choiceArmsOf(slot, nodeMap);
-			return storedOfKinds(kinds, nodeMap) | (literals.length > 0 ? STORED.unit : 0) | (hasBlankArm(slot) ? STORED.blank : 0);
-		}
-		case 'any': {
-			const { nodes, literals } = getNodeProjection(nodeMap);
-			return nodes.reduce((all, node) => all | storedOfNode(node, nodeMap), literals.length > 0 ? STORED.unit : 0);
-		}
-		default:
-			return assertNever(shape);
-	}
 }
 
 const recordLayouts = new WeakMap<NodeMap, Map<AssembledNode, RecordLayout>>();
@@ -3734,7 +3678,7 @@ function renderNodeDataStruct(
 		defaulted: defaulted.some(({ ident }) => ident === field),
 		...delimitedPrepareFlags(node, slot)
 	});
-	lines.push(...nodeDeclaration(read, NODE_DERIVE, `${nodeArgs(node, ownId, read.ctx, printedSlots.map(({ slot }) => slot))}, words = ${layout.words}, built_words = ${layout.builtWords}${bodyFactsArg(node, templateBody, printedSlots, placeOf, slotModel, read.ctx)}, fields = ${rustNodeFieldsTraitName(node)}, prepare = ${rustNodePrepareTraitName(node)}, ${viewArg(structName)}, prepare_fn = ${rustTypedPrepareFnName(node.typeName)}${seatThroughArg(node, nodeMap, plan)}${facetArg(node, nodeMap)}`, 'struct', structName));
+	lines.push(...nodeDeclaration(read, NODE_DERIVE, `${nodeArgs(node, ownId, read.ctx, printedSlots.map(({ slot }) => slot))}, words = ${layout.words}${bodyFactsArg(node, templateBody, printedSlots, placeOf, slotModel, read.ctx)}, fields = ${rustNodeFieldsTraitName(node)}, prepare = ${rustNodePrepareTraitName(node)}, ${viewArg(structName)}, prepare_fn = ${rustTypedPrepareFnName(node.typeName)}${seatThroughArg(node, nodeMap, plan)}${facetArg(node, nodeMap)}`, 'struct', structName));
 	if (displayIds.length > 0) lines.push(...renderKindField());
 	if (isCompoundOf(node)) {
 		lines.push(...renderLayoutField());

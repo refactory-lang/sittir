@@ -147,11 +147,13 @@ table(
 );
 
 const LAYOUTS = ['agree', 'placement', 'width', 'two-word text cell', 'no shape'];
-table(
-	'Parsed and built record layouts',
-	['grammar corpus', ...LAYOUTS.map((layout) => `${layout}: kinds / records`)],
-	lines.map((t) => [label(t), ...LAYOUTS.map((layout) => `${n(t.textref.kind_layouts[layout] ?? 0)} / ${n(t.textref.record_layouts[layout] ?? 0)}`)])
-);
+const layoutLines = lines.filter((t) => t.textref.kind_layouts !== undefined);
+if (layoutLines.length > 0)
+	table(
+		'Parsed and built record layouts',
+		['grammar corpus', ...LAYOUTS.map((layout) => `${layout}: kinds / records`)],
+		layoutLines.map((t) => [label(t), ...LAYOUTS.map((layout) => `${n(t.textref.kind_layouts[layout] ?? 0)} / ${n(t.textref.record_layouts[layout] ?? 0)}`)])
+	);
 
 const VALUE_BITS = 30;
 const fits = (t, form, kindBits, lengthBits) => {

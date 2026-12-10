@@ -262,15 +262,6 @@ export declare function backerParity(engine: object, source: string): BackerPari
  */
 export declare const CELL_BLANK_UNIT: number
 
-export declare const CELL_FORM_BLANK: number
-
-/** r" The forms a slot's `forms` stamp names (`record::form`). */
-export declare const CELL_FORM_NODE: number
-
-export declare const CELL_FORM_TEXT: number
-
-export declare const CELL_FORM_UNIT: number
-
 /** A child's position under its parent as JavaScript holds it: a whole number. */
 export type ChildPosition = number
 

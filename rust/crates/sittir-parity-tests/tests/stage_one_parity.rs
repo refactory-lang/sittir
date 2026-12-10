@@ -4,7 +4,7 @@
 
 use sittir_core::arena::side::{RunEntry, SideRecord};
 use sittir_core::arena::site::{site_row, CellSite};
-use sittir_core::arena::{header_of, text_span, Address, ArenaRead, BodySlot, Cell, CellWord, EdgePart, HydrateNode, ListCell, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
+use sittir_core::arena::{header_of, text_span, Address, ArenaRead, BodySlot, Cell, EdgePart, HydrateNode, NodeSite, Placed, RecordCells, RecordGrammar, RecordShape};
 use sittir_core::engine::{Backing, Descendant, Engine, EngineGrammar, ParsedTree, Records};
 use sittir_core::layout::SlotLayout;
 use sittir_core::options::ResolvedOptions;
@@ -38,16 +38,9 @@ fn cells_of<N: RecordCells>(arena: &dyn ArenaRead, at: Address) -> Vec<(CellSite
     let shape = N::shape(kind).expect("a record shape");
     let words = arena.words(at, shape.words).expect("a record");
     let mut cells = Vec::new();
-    for cell in shape.cells {
-        let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
-        match cell.run {
-            None => cells.push((CellSite { word: cell.word, item: 0 }, Cell::decode(CellWord(held[0]), arena).expect("a cell"))),
-            Some(width) if held[0] != 0 => {
-                for (item, value) in (0..).zip(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items")) {
-                    cells.push((CellSite { word: cell.word, item }, Cell::decode(CellWord(value[0]), arena).expect("an item")));
-                }
-            }
-            Some(_) => {}
+    for &cell in shape.cells {
+        for (item, value) in (0..).zip(sittir_parity_tests::slot_cells(arena, words, cell)) {
+            cells.push((CellSite { word: cell.word, item }, Cell::decode(value, arena).expect("a cell")));
         }
     }
     cells
@@ -468,11 +461,8 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
             let shape = N::shape(kind).expect("a record shape");
             let words = arena.words(site.holder, shape.words).expect("a record");
             let cell = *shape.cells.iter().find(|cell| cell.word == site.word).expect("the site's cell");
-            let held = &words[cell.word as usize..(cell.word + cell.width) as usize];
-            let value = match cell.run {
-                None => Cell::decode(CellWord(held[0]), arena),
-                Some(width) => Cell::decode(CellWord(ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").nth(site.item.0 as usize).expect("the site's item")[0]), arena),
-            };
+            let held = sittir_parity_tests::slot_cells(arena, words, cell);
+            let value = Cell::decode(*held.get(site.item.0 as usize).expect("the site's item"), arena);
             match value.expect("a cell") {
                 Cell::Leaf { kind, text, .. } => (kind, text_span(arena.text_ref_at(text).expect("a leaf's TextRef"))),
                 unit => (unit.kind().expect("a unit's kind"), None),

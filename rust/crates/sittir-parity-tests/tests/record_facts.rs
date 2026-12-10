@@ -9,7 +9,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::arena::side::SideRecord;
-use sittir_core::arena::{header_of, Address, ArenaRead, Cell, CellWord, HydrateNode, ListCell, RecordCells, RecordGrammar};
+use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, RecordCells, RecordGrammar};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
 use sittir_core::types::KindId;
@@ -50,14 +50,9 @@ fn facts_against_slots<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(na
             let holder_kind = kind_of(arena, holder);
             let shape = N::shape(holder_kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {holder_kind:?}, a kind with no record shape"));
             for cell in shape.cells {
-                let held = arena.words(holder, shape.words).expect("a record")[cell.word as usize];
-                let items: Vec<u32> = match cell.run {
-                    None => vec![held],
-                    Some(_) if held == 0 => Vec::new(),
-                    Some(width) => ListCell::of_word(CellWord(held), arena).expect("a list").items(arena, width).expect("its items").map(|item| item[0]).collect(),
-                };
-                for value in items {
-                    let Ok(Cell::Child { at, .. }) = Cell::decode(CellWord(value), arena) else { continue };
+                let words = arena.words(holder, shape.words).expect("a record");
+                for value in sittir_parity_tests::slot_cells(arena, words, *cell) {
+                    let Ok(Cell::Child { at, .. }) = Cell::decode(value, arena) else { continue };
                     let side = side_of(arena, at);
                     let Some(facts) = side.node else { continue };
                     let kind = kind_of(arena, at);

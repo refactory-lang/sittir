@@ -17,7 +17,7 @@ export {
 	targetSuffix
 } from './native-binding.ts';
 export { addressOf, cellFormatOf, chunkOf, decodeCell, decodeLinkedLeaf, decodeListCell, decodeSideAtSite, decodeSideDelimiter, decodeSideRead, decodeSideSource, decodeSideSpan, wordOf } from './record-cell.ts';
-export type { CellFormat, CellForms, RecordCell, RecordCodecConstants, RecordListCell, SideField, SideSpan, TextRefFormat } from './record-cell.ts';
+export type { CellFormat, RecordCell, RecordCodecConstants, RecordListCell, SideField, SideSpan, TextRefFormat } from './record-cell.ts';
 export { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
 export { Arena, builtCell, unitCell } from './built-arena.ts';
 export type { HostPlatform, NativeBindingSpec } from './native-binding.ts';

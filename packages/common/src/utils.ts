@@ -392,9 +392,9 @@ export function setSlot(source: object, kind: number, kindName: string, at: numb
 		const place = arena.placeAt(kind, at);
 		if (place.length === 1) patchCount(record, place[0], value);
 		else if (place.length === 2) patchFlag(record, place[0], 2 ** place[1], value);
-		else if (place.length === 6) {
-			if (place[4] === 0) patchCell(arena, record, place[1], place[0], carriedSlot(source, accessor, value));
-			else patchList(arena, record, place[1], place[0], value as readonly unknown[]);
+		else if (place[0] !== 'side') {
+			if (!place[1]) patchCell(arena, record, place[0], carriedSlot(source, accessor, value));
+			else patchList(arena, record, place[0], value as readonly unknown[]);
 		}
 		arena.carry(source, record, at);
 		return arena.view(record);
@@ -936,21 +936,21 @@ export function hydrateSlotWith(node: object, key: string, tree: TreeHandle, wra
 	return hydrateSlotBy(node, key, (value) => hydrateWith(value, tree, wrap));
 }
 
-export function childSlot(node: RecordHandle, word: number, width: number, forms: number, built: number, wrap?: WrapNode, spellings?: Readonly<Record<string, string>>): unknown {
+export function childSlot(node: RecordHandle, word: number, wrap?: WrapNode, spellings?: Readonly<Record<string, string>>): unknown {
 	const cache = cacheOf(node);
 	const uncached = spellings !== undefined && readingStored();
 	if (!uncached && word in cache) return cache[word];
-	const value = recordSlot(node, word, width, forms, built);
+	const value = recordSlot(node, word);
 	const child = wrap === undefined ? value : hydrateWith(value, node.$tree, wrap);
 	if (uncached) return child;
 	undoIfFillFails(cache, word, undefined);
 	return (cache[word] = spelledMember(child, spellings));
 }
 
-export function childItems(node: RecordHandle, word: number, width: number, run: number | undefined, forms: number, built: number, wrap?: WrapNode): readonly unknown[] {
+export function childItems(node: RecordHandle, word: number, run: boolean, wrap?: WrapNode): readonly unknown[] {
 	const cache = cacheOf(node);
 	if (word in cache) return cache[word] as readonly unknown[];
-	const items = recordSlots(node, word, width, run, forms, built, wrap === undefined ? undefined : (item) => hydrateWith(item, node.$tree, wrap));
+	const items = recordSlots(node, word, run, wrap === undefined ? undefined : (item) => hydrateWith(item, node.$tree, wrap));
 	undoIfFillFails(cache, word, undefined);
 	return (cache[word] = Object.freeze(items)) as readonly unknown[];
 }

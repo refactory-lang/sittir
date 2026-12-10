@@ -8,10 +8,6 @@ export type CellSite = readonly [word: number, item: number];
 
 /** The record codec's constants as an addon built with the `arena` feature exports them. */
 export interface RecordCodecConstants {
-	readonly CELL_FORM_NODE: number;
-	readonly CELL_FORM_UNIT: number;
-	readonly CELL_FORM_TEXT: number;
-	readonly CELL_FORM_BLANK: number;
 	readonly CELL_BLANK_UNIT: number;
 	readonly TEXT_REF_LENGTH_BITS: number;
 	readonly TEXT_REF_WHOLE: number;
@@ -136,15 +132,6 @@ export interface SideCodes {
 	readonly inner: number;
 }
 
-/** The forms a parsed cell holds, as a slot's `forms` stamp names them. */
-export interface CellForms {
-	readonly node: number;
-	readonly unit: number;
-	readonly text: number;
-	/** Not a form: the slot admits a choice's blank arm, which a read takes for no child, so its cell never holds absent. */
-	readonly blank: number;
-}
-
 export interface SideRunFormat {
 	readonly fixed: readonly (SideField | SideSpanField)[];
 	readonly slots: SideField;
@@ -163,9 +150,8 @@ export interface TextRefFormat {
 	readonly extended: number;
 }
 
-/** The forms, address packing and side record layout a record's words are read with. */
+/** The address packing and side record layout a record's words are read with. */
 export interface CellFormat {
-	readonly forms: CellForms;
 	/** The chunk-0 offset a built blank arm's cell names: apart from word 0, an unset slot, and from every unit's kind. */
 	readonly blankUnit: number;
 	readonly textRef: TextRefFormat;
@@ -243,10 +229,6 @@ export interface RecordListCell {
 }
 
 const CODEC_KEYS = [
-	'CELL_FORM_NODE',
-	'CELL_FORM_UNIT',
-	'CELL_FORM_TEXT',
-	'CELL_FORM_BLANK',
 	'CELL_BLANK_UNIT',
 	'TEXT_REF_LENGTH_BITS',
 	'TEXT_REF_WHOLE',
@@ -343,7 +325,6 @@ export function cellFormatOf(native: object): CellFormat | undefined {
 		{ bit: codec.SIDE_FIELD_READ, words: codec.SIDE_WORDS_READ }
 	];
 	return {
-		forms: { node: codec.CELL_FORM_NODE, unit: codec.CELL_FORM_UNIT, text: codec.CELL_FORM_TEXT, blank: codec.CELL_FORM_BLANK },
 		blankUnit: codec.CELL_BLANK_UNIT,
 		textRef: { lengthBits: codec.TEXT_REF_LENGTH_BITS, whole: codec.TEXT_REF_WHOLE, extended: codec.TEXT_REF_EXTENDED },
 		kindBits: codec.KIND_BITS,

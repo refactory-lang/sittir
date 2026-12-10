@@ -299,7 +299,13 @@ export type BuiltPlaceRow =
 	| readonly [word: number]
 	| readonly [word: number, bit: number]
 	| readonly [side: 'side', delimiter: boolean, separator: boolean]
-	| readonly [word: number, built: number, width: number, forms: number, run: number, storageKey: string];
+	| readonly [word: number, run: boolean, storageKey: string];
+
+type CellPlaceRow = Extract<BuiltPlaceRow, readonly [number, boolean, string]>;
+
+function isCellPlace(row: BuiltPlaceRow): row is CellPlaceRow {
+	return row.length === 3 && row[0] !== 'side';
+}
 
 export interface BuiltViews {
 	readonly withs: Readonly<Record<number, BuiltWith>>;
@@ -947,7 +953,7 @@ export class Arena {
 		const source = record.copyOfParsed;
 		if (source === undefined) return;
 		const kind = headerKind(record.data[record.base]!, this.format);
-		const place = this.#placesOf(kind).find((row) => row.length === 6 && row[0] === word);
+		const place = this.#placesOf(kind).find((row) => isCellPlace(row) && row[0] === word);
 		if (place === undefined) throw new Error(`a kind ${kind} record keeps no cell at word ${word}`);
 		this.#carryPlace(source, record, place);
 	}
@@ -968,15 +974,15 @@ export class Arena {
 			if (recordFlag(source, word, bit)) storeFlag(record.data, record.base + word, 2 ** bit);
 			return;
 		}
-		if (place.length === 3) {
+		if (place[0] === 'side') {
 			const [, delimiter, separator] = place;
 			storeListOptions(this, record, delimiter ? recordDelimiter(source) : undefined, separator ? recordSeparator(source) : undefined);
 			return;
 		}
-		const [word, built, width, forms, run] = place;
+		const [word, run] = place;
 		const read = (value: unknown): unknown => (typeof value === 'object' && value !== null ? carryTree(source, value) : value);
-		if (run === 0) storeCell(this, record, built, read(recordSlot(source, word, width, forms, built)));
-		else storeList(this, record, built, recordSlots(source, word, width, run, forms, built, read));
+		if (!run) storeCell(this, record, word, read(recordSlot(source, word)));
+		else storeList(this, record, word, recordSlots(source, word, true, read));
 	}
 
 	/** The words of a run of `length` one-word cells after its length word, which it holds. */
@@ -1193,7 +1199,7 @@ export class Arena {
 	/** The bytes of the node at the packed `site` of the record a parse left at `node`: a leaf's from its cell, a unit's, which its cell keeps no span of, from the source (`unitSpan`). */
 	#siteSpan(key: number, node: number, site: number): ByteSpan {
 		const [word, item] = unpackedSite(site, this.format.nodeId);
-		const cell = this.#parsedCellAt(node, this.#cellPlace(this.kindAt(node), word), item);
+		const cell = this.#cellAt(node, this.#cellPlace(this.kindAt(node), word), item);
 		if (cell?.form === 'unit') return this.#unitSpan(key);
 		if (cell?.form === 'leaf') return this.textRefSpan(cell.text);
 		throw new Error(`the site at word ${word}, item ${item} of the record at ${node} names no leaf or unit`);
@@ -1441,7 +1447,7 @@ export class Arena {
 
 	/** The stamped word of the cell a record of `kind` holds `slot` in. */
 	#slotWord(kind: number, slot: string): number {
-		const place = this.#placesOf(kind).find((row): row is Extract<BuiltPlaceRow, { readonly length: 6 }> => row.length === 6 && row[5] === slot);
+		const place = this.#placesOf(kind).find((row): row is CellPlaceRow => isCellPlace(row) && row[2] === slot);
 		if (place === undefined) throw new Error(`a record writer does not write slot ${slot}, which a record of kind ${kind} has no cell for`);
 		return place[0];
 	}
@@ -1480,8 +1486,7 @@ export class Arena {
 	readUnitSides(key: number): UnitSidesWire[] {
 		const { node, site } = keyName(key, this.format.nodeId);
 		if (site !== 0) return [];
-		const parsed = this.parsed(node);
-		const rows = parsed ? this.#siteRows(node) : this.#sitesOf(node);
+		const rows = this.parsed(node) ? this.#siteRows(node) : this.#sitesOf(node);
 		if (rows.length === 0) return [];
 		const kind = this.kindAt(node);
 		const units: { slot: string; item: number; leading?: WireNode[]; trailing?: WireNode[] }[] = [];
@@ -1489,8 +1494,8 @@ export class Arena {
 		for (const [key, cell] of rows) {
 			const { word, item, side } = siteOfKey(key, this.format);
 			const place = this.#cellPlace(kind, word);
-			if (!this.#holdsUnit(node, place, item, parsed)) continue;
-			if (last?.word !== word || last.item !== item) units.push({ slot: place[5], item });
+			if (!this.#holdsUnit(node, place, item)) continue;
+			if (last?.word !== word || last.item !== item) units.push({ slot: place[2], item });
 			last = { word, item };
 			units[units.length - 1]![side] = cell === 0 ? [] : this.#rowEntries(cell);
 		}
@@ -1535,11 +1540,11 @@ export class Arena {
 		return { $node: at, $span: coordinate.$span, $type: coordinate.$type } as WireNode;
 	}
 
-	/** The cell `place` names in the read's record at `at`, at `item` of a list; none past the list's items. */
-	#parsedCellAt(at: number, place: Extract<BuiltPlaceRow, { readonly length: 6 }>, item: number): RecordCell | undefined {
-		const [word, , , , run] = place;
+	/** The cell `place` names in the record at `at`, at `item` of a list; none past the list's items. */
+	#cellAt(at: number, place: CellPlaceRow, item: number): RecordCell | undefined {
+		const [word, run] = place;
 		const cell = this.words(at, word + 1)[wordOf(at, this.format) + word]!;
-		if (run === 0) return item === 0 ? decodeCell(this, cell) : undefined;
+		if (!run) return item === 0 ? decodeCell(this, cell) : undefined;
 		const list = decodeListCell(this, cell);
 		if (item >= list.len) return undefined;
 		return decodeCell(this, this.words(list.run, list.len)[wordOf(list.run, this.format) + item]!);
@@ -1678,20 +1683,15 @@ export class Arena {
 	}
 
 	/** The place row of the cell a record of `kind` holds at the stamped word `word`. */
-	#cellPlace(kind: number, word: number): Extract<BuiltPlaceRow, { readonly length: 6 }> {
-		const place = this.#placesOf(kind).find((row): row is Extract<BuiltPlaceRow, { readonly length: 6 }> => row.length === 6 && row[0] === word);
+	#cellPlace(kind: number, word: number): CellPlaceRow {
+		const place = this.#placesOf(kind).find((row): row is CellPlaceRow => isCellPlace(row) && row[0] === word);
 		if (place === undefined) throw new Error(`a kind ${kind} record holds no cell at word ${word}, so a site there names no unit`);
 		return place;
 	}
 
-	/** Whether the cell `place` names in the record at `at`, at `item` of a list, is a unit's, decoded as its record's origin writes it. */
-	#holdsUnit(at: number, place: Extract<BuiltPlaceRow, { readonly length: 6 }>, item: number, parsed = this.parsed(at)): boolean {
-		if (parsed) return this.#parsedCellAt(at, place, item)?.form === 'unit';
-		const [, built, , , run] = place;
-		const cell = this.words(at, built + 1)[wordOf(at, this.format) + built]!;
-		if (run === 0) return item === 0 && decodeCell(this, cell).form === 'unit';
-		const list = decodeListCell(this, cell);
-		return item < list.len && decodeCell(this, this.words(list.run, list.len)[wordOf(list.run, this.format) + item]!).form === 'unit';
+	/** Whether the cell `place` names in the record at `at`, at `item` of a list, is a unit's. */
+	#holdsUnit(at: number, place: CellPlaceRow, item: number): boolean {
+		return this.#cellAt(at, place, item)?.form === 'unit';
 	}
 
 	/** The handle of the compound record at `at`. */
@@ -2260,26 +2260,26 @@ function keptAt(record: BuiltDraft, word: number, value: unknown): boolean {
 	return kept !== undefined && word in kept && kept[word] === value;
 }
 
-function patchedAt(arena: Arena, record: BuiltDraft, cell: number, word: number, list: boolean): void {
-	arena.dropCell(record.data[record.base + cell]!, list);
-	record.data[record.base + cell] = 0;
+function patchedAt(arena: Arena, record: BuiltDraft, word: number, list: boolean): void {
+	arena.dropCell(record.data[record.base + word]!, list);
+	record.data[record.base + word] = 0;
 	(record.patched ??= []).push(word);
 }
 
-export function patchCell(arena: Arena, record: BuiltDraft, cell: number, word: number, value: unknown): void {
+export function patchCell(arena: Arena, record: BuiltDraft, word: number, value: unknown): void {
 	if (keptAt(record, word, value)) return arena.keep(record, word);
-	patchedAt(arena, record, cell, word, false);
-	storeCell(arena, record, cell, value);
+	patchedAt(arena, record, word, false);
+	storeCell(arena, record, word, value);
 }
 
-export function patchList(arena: Arena, record: BuiltDraft, cell: number, word: number, items: readonly unknown[]): void {
+export function patchList(arena: Arena, record: BuiltDraft, word: number, items: readonly unknown[]): void {
 	const kept = record.kept?.[word];
 	if (Array.isArray(kept) && kept.length === items.length && items.every((item, n) => item === kept[n])) {
-		if (record.copyOfParsed !== undefined) storeList(arena, record, cell, items);
+		if (record.copyOfParsed !== undefined) storeList(arena, record, word, items);
 		return;
 	}
-	patchedAt(arena, record, cell, word, true);
-	storeList(arena, record, cell, items);
+	patchedAt(arena, record, word, true);
+	storeList(arena, record, word, items);
 }
 
 export function patchCount(record: BuiltDraft, word: number, value: unknown): void {

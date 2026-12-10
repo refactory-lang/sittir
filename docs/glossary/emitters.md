@@ -10885,7 +10885,7 @@ The value a parsed node's `$with` setter writes into its slot, through `admitSlo
 
 ### `packages/codegen/src/emitters/wrap.ts::cellArgs`
 
-Formats the canonical place as literal numeric arguments. A scalar carries word, width and inline capacity; a list carries word, width, run stride and optional scalar fallback capacity. Slot accessors, list lengths and owner views share this formatting and never consult layout descriptors at runtime. Presence bits use the separate flag helper.
+Formats a cell's place as the literal arguments a slot reader takes: its word, and for a list whether its cell names a run. Slot accessors, list lengths and owner views share this formatting and never consult layout descriptors at runtime. A presence bit or count is no cell and is refused here; their readers take the word and bit themselves.
 
 ### `packages/codegen/src/emitters/wrap.ts::listOptionSetters`
 
@@ -13671,9 +13671,10 @@ naming the site.
 ### `packages/codegen/src/emitters/render-module.ts::recordsTs`
 
 `records.ts` for a grammar: `RECORD_HEADER_WORDS` and `records`, each struct's
-words and its fields' places by Rust field name, the same numbers
-`node.rs` stamps. JavaScript reads a record through these literal offsets
-and never computes one.
+words and its fields' places by Rust field name (a cell's word, with
+`run: true` for a list's; a presence's word and bit; a count's word), the
+same numbers `node.rs` stamps. JavaScript reads a record through these
+literal offsets and never computes one.
 
 ### `packages/codegen/src/emitters/render-module.ts::prepareEdgesLine`
 
@@ -13756,7 +13757,7 @@ The canonical record layout of a compound, cached per assembled node map and sha
 
 ### `packages/codegen/src/emitters/render-module.ts::recordLayoutOfSlots`
 
-Places the struct's ordered storage slots using their canonical shape and arity. The enclosing node-layout pass supplies each scalar slot's proven bounded-child capacity; this helper formats those facts and delegates placement to recordLayoutOf. It performs no independent recursion analysis.
+Places a struct's printed storage slots, and the verbatim text of a node with an interior, through `recordLayoutOf`. Each slot's form comes from whether its shape is a presence and whether it repeats (`slotRecordForm`): a presence is a bit, a repeated one a count; any other slot is a one-word cell, a repeated one's naming a run.
 
 ### `packages/codegen/src/emitters/render-module.ts::recordLayouts`
 
@@ -13773,8 +13774,8 @@ A presence word holds 32 presence bits, one word of the `u32` arena.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordForm`
 
-What a slot needs in its record: a presence `bit`, a `count` word, or a `cell` of `width`
-words, with a `run` of words per item for a list.
+What a slot needs in its record: a presence `bit`, a `count` word, or a one-word
+`cell`, with `run` for a list's, which names the run of its items' cells.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordField`
 
@@ -13783,7 +13784,7 @@ form.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordPlace`
 
-A placed field's literal word and bit, its word alone for a count, or word and width with an optional list stride or bounded-child inline capacity. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and eager builders consume the same place.
+A placed field: a presence's word and bit, a count's word, or a cell's word with `run` saying whether it names a list's run. The layout pass stamps the facts once; generated Rust attributes, TypeScript accessors and builders consume the same place.
 
 ### `packages/codegen/src/emitters/record-layout.ts::RecordLayout`
 
@@ -13791,13 +13792,13 @@ A struct's record: its `words` and each placed slot.
 
 ### `packages/codegen/src/emitters/record-layout.ts::slotRecordForm`
 
-The physical slot form from its canonical shape, arity and optional proven child capacity. A presence is a bit; captured text takes four words; a generic node cell takes five. A list takes two words and a separate run. A bounded scalar reserves the inline header plus the largest admitted child record, with at least five words for the lazy-coordinate, leaf and parsed-link forms.
+A slot's form from whether it is a presence and whether it repeats: a presence is a bit, a repeated one a count word; any other slot takes a one-word cell, a repeated one's naming the run of its items' cells.
 
 ### `packages/codegen/src/emitters/record-layout.ts::recordLayoutOf`
 
 The one derivation of a struct's record layout. The presence bits fill words
 from `RECORD_HEADER_WORDS`, 32 to a word, each count slot takes the next
-word, and each cell follows in slot order. Codegen is the single source of every word, width and bit: Rust reads
+word, and each cell takes the next word, in slot order. Codegen is the single source of every word and bit: Rust reads
 them from each slot's `#[slot(…)]` and the struct's `#[node(words = …)]`,
 JavaScript from `records.ts`, and neither computes one. A slot's one
 attribute holds its read facts and its layout together.
@@ -13813,7 +13814,11 @@ in the cell that holds it. A field added later lands by the same split.
 
 ### `packages/codegen/src/emitters/record-layout.ts::recordArgs`
 
-Formats the canonical place as the derive reads it: word and bit for a presence, otherwise word and width, with a list's run stride or a bounded scalar's inline capacity. All values are stamps, and the derive only checks their fit.
+Formats a place as the derive reads it on a slot: word and bit for a presence, word and `count` for a count, otherwise the cell's word, with `run` for a list's. All values are stamps, and the derive only checks their fit.
+
+### `packages/codegen/src/emitters/record-layout.ts::firstCell`
+
+The word of a record's first cell, past its presence and count words; the record's words for a record with no cell. The record views table keeps it per kind (`BuiltViews.cells`).
 
 ### `packages/codegen/src/emitters/node-model-read.ts::module`
 
@@ -13857,7 +13862,7 @@ What a record builder's tail is made from, the facts the object builder's litera
 
 ### `packages/codegen/src/emitters/record-construction.ts::slotStore`
 
-The store a slot's place takes: a presence bit sets its flag, a run writes a list, an inline place copies a bounded compound, and any other place writes one cell. The offset and the mask or stride are literals from the layout.
+The store a slot's place takes: a count writes its word, a presence bit sets its flag, a list writes its run and the cell naming it, and any other place writes one cell. The word and the mask are literals from the layout.
 
 ### `packages/codegen/src/emitters/factories.ts::Backend`
 

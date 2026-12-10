@@ -7,4 +7,4 @@
 // (packages/regex/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "20b67687ee806a2df33f787d99280cf967118fd30fa1505cde9dd8221ff8771f";
+pub const RENDER_MODULE_HASH: &str = "18bc1d669d63c7bd076ea92559338464223a67607a96816a6e42ddd9efc60f7a";

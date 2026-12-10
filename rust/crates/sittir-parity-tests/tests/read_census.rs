@@ -73,7 +73,6 @@ struct Tally {
     run_records: Count,
     rows: BTreeMap<String, Count>,
     cells: BTreeMap<String, Count>,
-    cell_shapes: BTreeMap<String, Count>,
     leaf_cells: BTreeMap<String, Count>,
     unit_cells: BTreeMap<String, Count>,
     /// The unit cells that keep no row: a unit read as its kind alone,
@@ -126,10 +125,6 @@ struct TextRefCensus {
     /// Leaf cells by `holder kind id\tslot key`, then by the id of the kind
     /// each holds: ids, since several rules can show one name.
     slot_leaf_kinds: BTreeMap<String, BTreeMap<String, u64>>,
-    /// Parsed records by how their kind's parsed layout compares with its
-    /// built one (`layout_agreement`), and the kinds with a shape so, once.
-    record_layouts: BTreeMap<&'static str, u64>,
-    kind_layouts: BTreeMap<&'static str, u64>,
     /// Leaf cells, and captured-text cells, by `form\tlength bits\toffset
     /// bits`: the bits a span's length takes, and the bits its start takes
     /// counted from its holder's start.
@@ -285,20 +280,6 @@ fn length_bucket(len: u32) -> &'static str {
     }
 }
 
-/// How a kind's parsed record layout compares with its built one: `agree`
-/// when every cell is one word at one place in both and the records are as
-/// wide, else the first difference.
-fn layout_agreement(shape: sittir_core::arena::RecordShape) -> &'static str {
-    if shape.cells.iter().any(|cell| cell.width > 1 || cell.run.is_some_and(|item| item > 1)) {
-        "two-word text cell"
-    } else if shape.words.max(2) != shape.built_words.max(2) {
-        "width"
-    } else if shape.cells.iter().any(|cell| cell.word != cell.built) {
-        "placement"
-    } else {
-        "agree"
-    }
-}
 
 /// The form of a cell that names a row.
 #[derive(Clone, Copy)]
@@ -355,11 +336,6 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
     SHAPES.with(|shapes| *shapes.borrow_mut() = Some(N::shape));
     let model = ListModel::of(name);
     let mut tally = Tally { grammar: name.to_string(), corpus: corpus.to_string(), ..Tally::default() };
-    for kind in (1..KindId::ERROR.0).map(KindId) {
-        if let Some(shape) = N::shape(kind) {
-            *tally.textref.kind_layouts.entry(layout_agreement(shape)).or_default() += 1;
-        }
-    }
     tally.textref.leaves = std::env::var("SITTIR_CENSUS_LEAVES").ok().map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("the leaf dump opens")));
     tally.textref.reads = std::env::var("SITTIR_CENSUS_READS").ok().map(|path| std::io::BufWriter::new(std::fs::File::create(path).expect("the read dump opens")));
     for (index, (label, source)) in sources.iter().enumerate() {
@@ -447,7 +423,6 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
     let header_only = record_shape.is_none_or(|shape| shape.cells.is_empty());
     tally.records.add(u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
     note_allocation(tally, u64::from(record_shape.map_or(2, |shape| shape.words.max(2))));
-    *tally.textref.record_layouts.entry(record_shape.map_or("no shape", layout_agreement)).or_default() += 1;
     if header_only {
         tally.records_header_only += 1;
     }
@@ -491,34 +466,31 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G
     let holder_start = side.at.and_then(text_span).map_or(0, |span| span.start);
     if let Some(shape) = record_shape {
         let record = arena.words(at, shape.words.max(2)).expect("a record");
-        let cell_words: u32 = shape.cells.iter().map(|cell| if cell.run.is_some() { 1 } else { cell.width }).sum();
+        let cell_words = u32::try_from(shape.cells.len()).expect("a record's cells fit a word count");
         tally.record_gap_words += u64::from(shape.words.max(2) - 2 - cell_words);
         for &cell in shape.cells {
-            let words = &record[cell.word as usize..(cell.word + cell.width) as usize];
-            match cell.run {
-                None => {
-                    count_cell(words, cell, CellSite { word: cell.word, item: 0 }, (at, holder_start), arena, grammar, tally, pending, "", &mut named, &mut own);
+            let word = CellWord(record[cell.word as usize]);
+            if !cell.run {
+                count_cell(word, cell, CellSite { word: cell.word, item: 0 }, (at, holder_start), arena, grammar, tally, pending, "", &mut named, &mut own);
+                continue;
+            }
+            tally.list_cells.add(1);
+            let list = ListCell::of_word(word, arena).expect("a list cell");
+            if list.len > 0 {
+                tally.list_runs.add(1 + u64::from(list.len));
+                note_allocation(tally, 1 + u64::from(list.len));
+            }
+            let mut items = Vec::new();
+            for (n, item) in (0..).zip(list.cells(arena).expect("list items")) {
+                match count_cell(item, cell, CellSite { word: cell.word, item: n }, (at, holder_start), arena, grammar, tally, pending, "item ", &mut named, &mut own) {
+                    Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
+                    Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
+                    None => {}
                 }
-                Some(item_width) => {
-                    tally.list_cells.add(1);
-                    let list = ListCell::of_word(CellWord(words[0]), arena).expect("a list cell");
-                    if list.len > 0 {
-                        tally.list_runs.add(1 + u64::from(list.len) * u64::from(item_width));
-                        note_allocation(tally, 1 + u64::from(list.len) * u64::from(item_width));
-                    }
-                    let mut items = Vec::new();
-                    for (n, item) in (0..).zip(list.items(arena, item_width).expect("list items")) {
-                        match count_cell(item, cell, CellSite { word: cell.word, item: n }, (at, holder_start), arena, grammar, tally, pending, "item ", &mut named, &mut own) {
-                            Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
-                            Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
-                            None => {}
-                        }
-                    }
-                    items.sort_unstable();
-                    if !items.is_empty() {
-                        lists.push(items);
-                    }
-                }
+            }
+            items.sort_unstable();
+            if !items.is_empty() {
+                lists.push(items);
             }
         }
     }
@@ -685,9 +657,8 @@ enum Item {
 }
 
 #[allow(clippy::too_many_arguments, reason = "a cell fills the tally, the pending records and the named rows of its record")]
-fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, site: CellSite, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
-    let width = words.len() as u64;
-    let cell = Cell::decode(CellWord(words[0]), arena).expect("a parsed cell");
+fn count_cell<G: EngineGrammar>(word: CellWord, shape: sittir_core::arena::CellShape, site: CellSite, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
+    let cell = Cell::decode(word, arena).expect("a parsed cell");
     let row = match cell {
         Cell::Leaf { .. } | Cell::Unit { .. } => site_row(arena, holder, site).ok(),
         _ => None,
@@ -702,7 +673,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
         Cell::Absent => "absent",
         Cell::Leaf { kind, text, .. } => {
             let span = span_of(text);
-            tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(width);
+            tally.leaf_cells.entry(kind_name(grammar, kind)).or_default().add(1);
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             count_span_bits(tally, "leaf", (span.start, span.end), holder_start);
@@ -738,9 +709,9 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             "child"
         }
         Cell::Unit { kind } => {
-            tally.unit_cells.entry(kind_name(grammar, kind)).or_default().add(width);
+            tally.unit_cells.entry(kind_name(grammar, kind)).or_default().add(1);
             if row.is_none() {
-                tally.units_row_less.add(width);
+                tally.units_row_less.add(1);
             }
             if let Some(row) = row {
                 tally.largest_row = tally.largest_row.max(row);
@@ -754,8 +725,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
         }
         _ => "other",
     };
-    tally.cells.entry(format!("{place}{form}")).or_default().add(width);
-    tally.cell_shapes.entry(format!("{place}{}/{}/{form}", shape.forms, width)).or_default().add(width);
+    tally.cells.entry(format!("{place}{form}")).or_default().add(1);
     item
 }
 

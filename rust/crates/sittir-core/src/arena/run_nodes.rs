@@ -537,19 +537,19 @@ impl<'a> Walk<'a> {
                 BodySlot::Cell(cell) => {
                     let cell = *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
                     let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
-                    match cell.run {
-                        None => names_child(Cell::decode(CellWord(held), arena)?, CellSite { word: cell.word, item: 0 }),
-                        Some(_) if held == 0 => false,
-                        Some(width) => {
-                            let mut found = false;
-                            for (value, item) in ListCell::of_word(CellWord(held), arena)?.items(arena, width)?.zip(0..) {
-                                if names_child(Cell::decode(CellWord(value[0]), arena)?, CellSite { word: cell.word, item }) {
-                                    found = true;
-                                    break;
-                                }
+                    if !cell.run {
+                        names_child(Cell::decode(CellWord(held), arena)?, CellSite { word: cell.word, item: 0 })
+                    } else if held == 0 {
+                        false
+                    } else {
+                        let mut found = false;
+                        for (value, item) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.zip(0..) {
+                            if names_child(Cell::decode(value, arena)?, CellSite { word: cell.word, item }) {
+                                found = true;
+                                break;
                             }
-                            found
                         }
+                        found
                     }
                 }
             };
@@ -674,18 +674,14 @@ impl<'a> Walk<'a> {
                     BodySlot::Cell(cell) => {
                         let cell = *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
                         let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
-                        match cell.run {
-                            None => {
-                                if !self.list_cell(at, cell, 0, Cell::decode(CellWord(held), arena)?, &mut rest, &mut seen, visit)? {
-                                    return Ok(false);
-                                }
+                        if !cell.run {
+                            if !self.list_cell(at, cell, 0, Cell::decode(CellWord(held), arena)?, &mut rest, &mut seen, visit)? {
+                                return Ok(false);
                             }
-                            Some(_) if held == 0 => {}
-                            Some(width) => {
-                                for (item, value) in ListCell::of_word(CellWord(held), arena)?.items(arena, width)?.enumerate() {
-                                    if !self.list_cell(at, cell, item, Cell::decode(CellWord(value[0]), arena)?, &mut rest, &mut seen, visit)? {
-                                        return Ok(false);
-                                    }
+                        } else if held != 0 {
+                            for (item, value) in ListCell::of_word(CellWord(held), arena)?.cells(arena)?.enumerate() {
+                                if !self.list_cell(at, cell, item, Cell::decode(value, arena)?, &mut rest, &mut seen, visit)? {
+                                    return Ok(false);
                                 }
                             }
                         }
@@ -1018,15 +1014,14 @@ impl<'a> Walk<'a> {
             BodySlot::Cell(cell) => *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?,
         };
         let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
-        let decoded = match cell.run {
-            None => Cell::decode(CellWord(held), arena)?,
-            Some(width) => {
-                let mut items = ListCell::of_word(CellWord(held), arena)?.items(arena, width)?;
-                match if side == Side::Before { items.next() } else { items.next_back() } {
-                    Some(item) => Cell::decode(CellWord(item[0]), arena)?,
-                    None => Cell::Absent,
-                }
+        let decoded = if cell.run {
+            let mut items = ListCell::of_word(CellWord(held), arena)?.cells(arena)?;
+            match if side == Side::Before { items.next() } else { items.next_back() } {
+                Some(item) => Cell::decode(item, arena)?,
+                None => Cell::Absent,
             }
+        } else {
+            Cell::decode(CellWord(held), arena)?
         };
         Ok(match decoded {
             Cell::Absent | Cell::Unit { kind: KindId::BLANK } => SlotEdge::Absent,

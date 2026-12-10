@@ -253,7 +253,7 @@ impl RowFields {
     ///
     /// What reading the run refuses.
     pub fn row_cells(arena: &dyn ArenaRead, cell: CellWord) -> Result<impl Iterator<Item = CellWord> + '_, ArenaError> {
-        Ok(super::ListCell::of_word(cell, arena)?.items(arena, 1)?.map(|item| CellWord(item[0])))
+        super::ListCell::of_word(cell, arena)?.cells(arena)
     }
 
     /// The row of `cells` placed through `space` as a run, held once by the

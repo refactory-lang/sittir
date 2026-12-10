@@ -1,5 +1,5 @@
 //! A node type's direct hydration, `sittir_core::arena::HydrateNode`, and
-//! what its values are stored as, `sittir_core::record::Stored`. The walk
+//! whether its values can be a choice's blank arm, `sittir_core::record::Stored`. The walk
 //! routes each child by the type's own router (`__route`), the one its typed
 //! read routes by, and writes each slot's cell from its stamps: a struct's
 //! record its slots fill, a text leaf held whole, a choice its variant's
@@ -24,10 +24,10 @@ fn gated(items: &TokenStream) -> TokenStream {
     quote!(::sittir_core::records_codec! { #items })
 }
 
-fn stored_impl(ident: &Ident, stored: &TokenStream) -> TokenStream {
+fn stored_impl(ident: &Ident, blank: &TokenStream) -> TokenStream {
     quote! {
         impl ::sittir_core::record::Stored for #ident {
-            const STORED: u8 = #stored;
+            const BLANK: bool = #blank;
         }
     }
 }
@@ -74,7 +74,7 @@ fn words_of(ident: &Ident, attrs: &KindAttrs) -> syn::Result<u32> {
 /// A struct's `Stored`, and its walk as its body kind reads it.
 pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
     let leaf = attrs.text.is_some();
-    let stored = stored_impl(ident, &if leaf { quote!(::sittir_core::record::stored::LEAF) } else { quote!(::sittir_core::record::stored::RECORD) });
+    let stored = stored_impl(ident, &quote!(false));
     if !leaf && attrs.words.is_none() {
         return Ok(stored);
     }
@@ -319,15 +319,17 @@ pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> 
     if codec_only {
         return TokenStream::new();
     }
-    let arms = variants.iter().map(|variant| match (variant.payload, &variant.first) {
-        _ if variant.blank => quote!(::sittir_core::record::stored::BLANK),
-        _ if variant.verbatim || variant.error => quote!(0),
-        _ if variant.text.is_some() => quote!(::sittir_core::record::stored::TEXT),
-        (Some(payload), _) if variant.index.is_some() => quote!(<#payload as ::sittir_core::record::Stored>::STORED),
-        (None, Some(_)) => quote!(::sittir_core::record::stored::UNIT),
-        _ => quote!(0),
-    });
-    let stored = stored_impl(ident, &quote!(0 #(| #arms)*));
+    let blank = variants
+        .iter()
+        .filter_map(|variant| match variant.payload {
+            _ if variant.blank => Some(quote!(true)),
+            _ if variant.verbatim || variant.error || variant.text.is_some() => None,
+            Some(payload) if variant.index.is_some() => Some(quote!(<#payload as ::sittir_core::record::Stored>::BLANK)),
+            _ => None,
+        })
+        .reduce(|blank, arm| quote!(#blank || #arm))
+        .unwrap_or_else(|| quote!(false));
+    let stored = stored_impl(ident, &blank);
     let mut fns = Vec::new();
     let mut table = Vec::new();
     for variant in variants {
@@ -392,7 +394,7 @@ pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> 
 /// An enum kind's `Stored`, a unit, and its walk: the member its node
 /// spells, at the node's row.
 pub fn members(ident: &Ident) -> TokenStream {
-    let stored = stored_impl(ident, &quote!(::sittir_core::record::stored::UNIT));
+    let stored = stored_impl(ident, &quote!(false));
     let hydrate = gated(&quote! {
         impl ::sittir_core::arena::HydrateNode for #ident {
             fn hydrate(

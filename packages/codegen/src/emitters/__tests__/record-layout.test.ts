@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { FORM, RECORD_HEADER_WORDS, STORED, recordArgs, recordLayoutOf, slotRecordForm } from '../record-layout.ts';
+import { RECORD_HEADER_WORDS, firstCell, recordArgs, recordLayoutOf, slotRecordForm } from '../record-layout.ts';
 
 describe('recordLayoutOf', () => {
-	it('places the presence bits in words after the header, then each cell in field order, one word each, with one built word', () => {
+	it('places the presence bits in words after the header, then each cell in field order, one word each', () => {
 		const layout = recordLayoutOf([
-			{ field: 'pattern', form: slotRecordForm(false, STORED.record, false) },
-			{ field: 'mutable', form: slotRecordForm(true, 0, false) },
-			{ field: 'items', form: slotRecordForm(false, STORED.record | STORED.unit, true) },
-			{ field: 'text', form: slotRecordForm(false, STORED.text, false) }
+			{ field: 'pattern', form: slotRecordForm(false, false) },
+			{ field: 'mutable', form: slotRecordForm(true, false) },
+			{ field: 'items', form: slotRecordForm(false, true) },
+			{ field: 'text', form: slotRecordForm(false, false) }
 		]);
 		expect(layout.places).toEqual([
-			{ field: 'pattern', word: RECORD_HEADER_WORDS + 1, forms: FORM.node, width: 1, built: RECORD_HEADER_WORDS + 1 },
+			{ field: 'pattern', word: RECORD_HEADER_WORDS + 1, run: false },
 			{ field: 'mutable', word: RECORD_HEADER_WORDS, bit: 0 },
-			{ field: 'items', word: RECORD_HEADER_WORDS + 2, forms: FORM.node | FORM.unit, width: 1, run: 1, built: RECORD_HEADER_WORDS + 2 },
-			{ field: 'text', word: RECORD_HEADER_WORDS + 3, forms: FORM.text, width: 1, built: RECORD_HEADER_WORDS + 3 }
+			{ field: 'items', word: RECORD_HEADER_WORDS + 2, run: true },
+			{ field: 'text', word: RECORD_HEADER_WORDS + 3, run: false }
 		]);
 		expect(layout.words).toBe(RECORD_HEADER_WORDS + 4);
-		expect(layout.builtWords).toBe(RECORD_HEADER_WORDS + 4);
+		expect(firstCell(layout)).toBe(RECORD_HEADER_WORDS + 1);
 	});
 
 	it('opens a new presence word every 32 bits', () => {
@@ -25,31 +25,31 @@ describe('recordLayoutOf', () => {
 		expect(layout.places.at(31)).toEqual({ field: 'k31', word: RECORD_HEADER_WORDS, bit: 31 });
 		expect(layout.places.at(32)).toEqual({ field: 'k32', word: RECORD_HEADER_WORDS + 1, bit: 0 });
 		expect(layout.words).toBe(RECORD_HEADER_WORDS + 2);
-		expect(layout.builtWords).toBe(RECORD_HEADER_WORDS + 2);
+		expect(firstCell(layout)).toBe(layout.words);
 	});
 
 	it('gives a record with no fields its header alone', () => {
-		expect(recordLayoutOf([])).toEqual({ words: RECORD_HEADER_WORDS, builtWords: RECORD_HEADER_WORDS, places: [] });
+		expect(recordLayoutOf([])).toEqual({ words: RECORD_HEADER_WORDS, places: [] });
 	});
 
-	it("names a child's record from a node cell, and a list of them holds their cells", () => {
-		const layout = recordLayoutOf([{ field: 'child', form: slotRecordForm(false, STORED.record, false) }]);
-		expect(layout).toEqual({ words: 3, builtWords: 3, places: [{ field: 'child', word: 2, forms: FORM.node, width: 1, built: 2 }] });
-		expect(recordArgs(layout.places[0]!)).toBe('word = 2, width = 1, forms = 1, built = 2');
-		expect(slotRecordForm(false, STORED.record, true)).toEqual({ tag: 'cell', forms: FORM.node, width: 1, run: 1 });
+	it("names a child's record from a cell, and a list of them from a cell naming the run of their cells", () => {
+		const layout = recordLayoutOf([{ field: 'child', form: slotRecordForm(false, false) }]);
+		expect(layout).toEqual({ words: 3, places: [{ field: 'child', word: 2, run: false }] });
+		expect(recordArgs(layout.places[0]!)).toBe('word = 2');
+		expect(slotRecordForm(false, true)).toEqual({ tag: 'cell', run: true });
 	});
 
-	it('takes one word for a cell of any forms, captured text included, and a blank arm adds no width', () => {
-		expect(slotRecordForm(false, STORED.unit | STORED.blank, false)).toEqual({ tag: 'cell', forms: FORM.unit | FORM.blank, width: 1 });
-		expect(slotRecordForm(false, STORED.record | STORED.leaf | STORED.unit, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.unit, width: 1 });
-		expect(slotRecordForm(false, STORED.leaf | STORED.text, false)).toEqual({ tag: 'cell', forms: FORM.node | FORM.text, width: 1 });
+	it('counts a keyword a slot repeats in a word of its own', () => {
+		expect(slotRecordForm(true, true)).toEqual({ tag: 'count' });
+		expect(recordLayoutOf([{ field: 'dots', form: slotRecordForm(true, true) }]).places).toEqual([{ field: 'dots', word: RECORD_HEADER_WORDS, count: true }]);
 	});
 });
 
 describe('recordArgs', () => {
-	it('spells a cell, a list cell and a bit as the derive reads them on a slot', () => {
-		expect(recordArgs({ field: 'a', word: 3, forms: FORM.node, width: 3, built: 2 })).toBe('word = 3, width = 3, forms = 1, built = 2');
-		expect(recordArgs({ field: 'a', word: 8, forms: FORM.node, width: 1, run: 3, built: 3 })).toBe('word = 8, width = 1, run = 3, forms = 1, built = 3');
+	it('spells a cell, a list cell, a count and a bit as the derive reads them on a slot', () => {
+		expect(recordArgs({ field: 'a', word: 3, run: false })).toBe('word = 3');
+		expect(recordArgs({ field: 'a', word: 8, run: true })).toBe('word = 8, run');
+		expect(recordArgs({ field: 'a', word: 4, count: true })).toBe('word = 4, count');
 		expect(recordArgs({ field: 'a', word: 2, bit: 7 })).toBe('word = 2, bit = 7');
 	});
 });

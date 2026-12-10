@@ -21,7 +21,7 @@ use super::side::{NodeFacts, RunEntry};
 use super::site::CellSite;
 use super::{Address, ArenaError, CellShape, CellWord, ListCell, RecordSpace, SideRecord, TextRef};
 use crate::read::{Elided, ReadCtx, ReadError, ReadNode, ReadSlot, SlotSite};
-use crate::record::{stored, Stored, HEADER_WORDS};
+use crate::record::{Stored, HEADER_WORDS};
 use crate::slot::SlotValue;
 use crate::types::{KindId, NodeIndex, Span};
 use crate::NonEmptyVec;
@@ -84,14 +84,14 @@ pub struct Draft {
 }
 
 impl Draft {
-    /// Where the `width` words from word `word` of the record lie.
+    /// Where word `word` of the record lies.
     ///
     /// # Errors
     ///
-    /// `ArenaError::Malformed` for words past the record's.
-    fn place(self, word: u32, width: u32) -> Result<Address, ArenaError> {
+    /// `ArenaError::Malformed` for a word past the record's.
+    fn place(self, word: u32) -> Result<Address, ArenaError> {
         let malformed = ArenaError::Malformed { what: "cell word", word };
-        if word.checked_add(width).is_none_or(|end| end > self.words) {
+        if word >= self.words {
             return Err(malformed);
         }
         self.at.offset(word).ok_or(malformed)
@@ -1024,9 +1024,7 @@ impl<'a> Hydration<'a> {
             self.note_unit(draft, value, shape.word, 0);
         }
         let word = value.map(|value| self.held(draft, value, CellSite { word: shape.word, item: 0 }, shape)).transpose()?.unwrap_or(CellWord(0));
-        let out = self.tree.words_mut(draft.place(shape.word, shape.width)?, shape.width)?;
-        out[0] = word.0;
-        out[1..].fill(0);
+        self.tree.words_mut(draft.place(shape.word)?, 1)?[0] = word.0;
         Ok(())
     }
 
@@ -1044,9 +1042,8 @@ impl<'a> Hydration<'a> {
         if len == 0 {
             return Ok(());
         }
-        let width = shape.run.ok_or(ArenaError::Malformed { what: "list run width", word: shape.word })?;
-        let words = len.checked_mul(width).and_then(|cells| cells.checked_add(1)).ok_or(ArenaError::Full)?;
-        let cell = draft.place(shape.word, 1)?;
+        let words = len.checked_add(1).ok_or(ArenaError::Full)?;
+        let cell = draft.place(shape.word)?;
         let items: Vec<Option<Hydrated>> = items.collect();
         for (at, item) in items.iter().enumerate() {
             if let Some(item) = *item {
@@ -1061,10 +1058,7 @@ impl<'a> Hydration<'a> {
         self.tree.words_mut(run, words)?[0] = len;
         for (at, item) in (0..).zip(items) {
             let held = item.map(|item| self.held(draft, item, CellSite { word: shape.word, item: at }, shape)).transpose()?.unwrap_or(CellWord(0));
-            let start = (1 + at * width) as usize;
-            let out = &mut self.tree.words_mut(run, words)?[start..start + width as usize];
-            out[0] = held.0;
-            out[1..].fill(0);
+            self.tree.words_mut(run, words)?[1 + at as usize] = held.0;
         }
         self.tree.words_mut(cell, 1)?[0] = ListCell::word(run)?.0;
         Ok(())
@@ -1238,7 +1232,7 @@ impl<'a> Hydration<'a> {
     /// A word past the record's.
     pub fn flag(&mut self, draft: Draft, word: u32, bit: u32, present: bool) -> Result<(), HydrateError> {
         if present {
-            self.tree.words_mut(draft.place(word, 1)?, 1)?[0] |= 1 << bit;
+            self.tree.words_mut(draft.place(word)?, 1)?[0] |= 1 << bit;
         }
         Ok(())
     }
@@ -1250,7 +1244,7 @@ impl<'a> Hydration<'a> {
     ///
     /// A word past the record's.
     pub fn count(&mut self, draft: Draft, word: u32, count: u32) -> Result<(), HydrateError> {
-        self.tree.words_mut(draft.place(word, 1)?, 1)?[0] = count;
+        self.tree.words_mut(draft.place(word)?, 1)?[0] = count;
         Ok(())
     }
 
@@ -1321,7 +1315,7 @@ impl<'a> Hydration<'a> {
             self.tree.names_read();
         }
         if side != Address::NONE {
-            self.tree.words_mut(draft.place(1, 1)?, 1)?[0] = side.0;
+            self.tree.words_mut(draft.place(1)?, 1)?[0] = side.0;
         }
         Ok(Hydrated::Record { kind, at: draft.at })
     }
@@ -1504,7 +1498,7 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for Option<SlotValue<T, A>> {
         one(held, at, || hydrate_value::<T>(cursor, ctx, records, shape))
     }
     fn finish_held(held: Self::Held, _: SlotSite, shape: CellShape, holder: Draft, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
-        let value = held.or_else(|| (T::STORED & stored::BLANK != 0).then_some(Hydrated::BLANK));
+        let value = held.or_else(|| T::BLANK.then_some(Hydrated::BLANK));
         records.cell(holder, shape, value)
     }
 }

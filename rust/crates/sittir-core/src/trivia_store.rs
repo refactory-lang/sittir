@@ -1302,18 +1302,18 @@ mod tests {
     #[cfg(feature = "arena")]
     const HOLDER: KindId = KindId(2);
 
-    /// A holder's record: a single slot at word 2 and one at word 7.
+    /// A holder's record: a single slot at word 2 and one at word 3.
     #[cfg(feature = "arena")]
     fn holder_shape(kind: KindId) -> Option<crate::arena::RecordShape> {
         const CELLS: &[crate::arena::CellShape] = &[
-            crate::arena::CellShape { word: 2, width: 1, run: None, forms: crate::record::form::NODE, built: 2, key: "unit", ..crate::arena::CellShape::BARE },
-            crate::arena::CellShape { word: 7, width: 1, run: None, forms: crate::record::form::NODE, built: 3, key: "leaf", ..crate::arena::CellShape::BARE },
+            crate::arena::CellShape { word: 2, run: false, key: "unit", ..crate::arena::CellShape::BARE },
+            crate::arena::CellShape { word: 3, run: false, key: "leaf", ..crate::arena::CellShape::BARE },
         ];
-        (kind == HOLDER).then_some(crate::arena::RecordShape { words: 8, built_words: 4, cells: CELLS, ..crate::arena::RecordShape::BARE })
+        (kind == HOLDER).then_some(crate::arena::RecordShape { words: 4, cells: CELLS, ..crate::arena::RecordShape::BARE })
     }
 
     /// A built record of `store`'s arena of `holder_shape`'s kind, a unit
-    /// in its slot at word 2 and its slot at word 7 empty.
+    /// in its slot at word 2 and its slot at word 3 empty.
     #[cfg(feature = "arena")]
     fn holder<T>(store: &TriviaStore<T>) -> Address {
         let mut chunks = store.built_mut();
@@ -1337,7 +1337,7 @@ mod tests {
         let site = |holder, word| Place::site(Site { holder, word, item: ItemIndex(0) });
         write(&store, site(one, 2), TriviaSide::Trailing, &[entry("// b")]).expect("kept");
         write(&store, site(one, 2), TriviaSide::Leading, &[entry("// a")]).expect("kept");
-        write(&store, site(one, 7), TriviaSide::Leading, &[entry("// leaf")]).expect("kept");
+        write(&store, site(one, 3), TriviaSide::Leading, &[entry("// leaf")]).expect("kept");
         write(&store, site(other, 2), TriviaSide::Leading, &[entry("// other")]).expect("kept");
         assert_eq!(
             store.units(one, &*store.built()).expect("read"),
@@ -1351,10 +1351,10 @@ mod tests {
     #[cfg(feature = "arena")]
     fn list_holder_shape(kind: KindId) -> Option<crate::arena::RecordShape> {
         const CELLS: &[crate::arena::CellShape] = &[
-            crate::arena::CellShape { word: 2, width: 1, run: Some(3), forms: crate::record::form::NODE, built: 2, key: "units", ..crate::arena::CellShape::BARE },
-            crate::arena::CellShape { word: 3, width: 1, run: None, forms: crate::record::form::NODE, built: 3, key: "unit", ..crate::arena::CellShape::BARE },
+            crate::arena::CellShape { word: 2, run: true, key: "units", ..crate::arena::CellShape::BARE },
+            crate::arena::CellShape { word: 3, run: false, key: "unit", ..crate::arena::CellShape::BARE },
         ];
-        (kind == HOLDER).then_some(crate::arena::RecordShape { words: 4, built_words: 4, cells: CELLS, ..crate::arena::RecordShape::BARE })
+        (kind == HOLDER).then_some(crate::arena::RecordShape { words: 4, cells: CELLS, ..crate::arena::RecordShape::BARE })
     }
 
     #[cfg(feature = "arena")]

@@ -7,7 +7,7 @@ use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
 use sittir_core::arena::side::{run_entries_decoded, RunEntry, SideRecord};
-use sittir_core::arena::{coordinate_cell, header, prepare_root, text_span, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, CellWord, ListCell, RecordCells, RecordShape, RecordSink};
+use sittir_core::arena::{coordinate_cell, header, prepare_root, text_span, Address, ArenaError, ArenaRead, ArenaChunks, BuiltWriter, Cell, CellAt, CellWord, RecordCells, RecordShape, RecordSink};
 use sittir_core::engine::{Engine, EngineGrammar, ReadSources, SourceRecords};
 use sittir_core::prepare::RenderContext;
 use sittir_core::render::ThroughTemplates;
@@ -328,13 +328,13 @@ fn linked(chunks: &mut ArenaChunks, store: &RustStore, coordinate: &NodeCoordina
 /// each of its single cells holds, its list cells replaced by `list`.
 fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list: Option<&[u32]>) -> Address {
     let shape = shape_of(chunks, at);
-    let mut words = vec![0; shape.built_words as usize];
+    let mut words = vec![0; shape.words as usize];
     let kind = chunks_kind(chunks, at);
     words[0] = header(kind, 0);
     for &cell in shape.cells {
-        if cell.run.is_some() {
+        if cell.run {
             if let Some(list) = list {
-                words[cell.built as usize] = BuiltWriter::new(chunks).run(list).expect("a run").0;
+                words[cell.word as usize] = BuiltWriter::new(chunks).run(list).expect("a run").0;
             }
             continue;
         }
@@ -342,7 +342,7 @@ fn rebuilt_record(chunks: &mut ArenaChunks, store: &RustStore, at: Address, list
         let parsed = Cell::decode(CellWord(arena.words(at, shape.words).expect("a record")[cell.word as usize]), arena).expect("a cell");
         if !matches!(parsed, Cell::Absent) {
             let linked_at = held(chunks, at, cell.word, 0, parsed);
-            words[cell.built as usize] = linked(chunks, store, &linked_at);
+            words[cell.word as usize] = linked(chunks, store, &linked_at);
         }
     }
     BuiltWriter::new(chunks).record(&words, true).expect("a built record")
@@ -359,16 +359,10 @@ fn lists_of(built: &ArenaChunks, root: Address, items: usize) -> Vec<(Address, V
     for at in sittir_parity_tests::records_under(built, root, <RustNode as RecordCells>::shape) {
         let Some(shape) = <RustNode as RecordCells>::shape(chunks_kind(built, at)) else { continue };
         let words = built.words(at, shape.words).expect("a record");
-        for &cell in shape.cells {
-            let Some(width) = cell.run else { continue };
-            let word = words[cell.word as usize];
-            if word == 0 {
-                continue;
-            }
-            let list = ListCell::of_word(sittir_core::arena::CellWord(word), built).expect("a list");
-            if list.len as usize == items {
-                let held = list.items(built, width).expect("items").map(|item| Cell::decode(CellWord(item[0]), built).expect("an item")).collect();
-                lists.push((at, held));
+        for &cell in shape.cells.iter().filter(|cell| cell.run) {
+            let held = sittir_parity_tests::slot_cells(built, words, cell);
+            if !held.is_empty() && held.len() == items {
+                lists.push((at, held.into_iter().map(|item| Cell::decode(item, built).expect("an item")).collect()));
             }
         }
     }
@@ -405,7 +399,7 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
         let mut chunks = engine.written().built_mut();
         let lists = lists_of(&chunks, root, items);
         let (first, first_items) = lists.first().expect("a list").clone();
-        let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run.is_some()).expect("a list cell").word;
+        let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run).expect("a list cell").word;
         let link = |chunks: &mut ArenaChunks, holder: Address, item: usize, value: Cell| {
             let coordinate = held(chunks, holder, list_word, u32::try_from(item).expect("an item"), value);
             linked(chunks, &store, &coordinate)

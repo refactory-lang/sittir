@@ -53,15 +53,12 @@ pub(crate) fn held(ty: &Type) -> Option<(&Type, TokenStream)> {
     slot_parts(inner_of(item, "Option").unwrap_or(item))
 }
 
-/// A slot's stamped cell, parsed and built, as `CellShape` spells it.
+/// A slot's stamped cell as `CellShape` spells it.
 pub(crate) fn cell_shape(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> syn::Result<TokenStream> {
     let (name, cell) = (field.ident, &slot.cell);
     let key = field.key.as_ref().ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its wire key (`#[wire(key = …)]`)")))?;
     let word = cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its record cell (`word = …`)")))?;
-    let built = cell.built.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its built cell (`built = …`)")))?;
-    let forms = cell.forms.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its cell's forms (`forms = …`)")))?;
-    let width = cell.width.unwrap_or(1);
-    let run = cell.run.map_or_else(|| quote!(::core::option::Option::None), |run| quote!(::core::option::Option::Some(#run)));
+    let run = cell.run;
     let listed = match (slot.listed.as_slice(), held(field.ty)) {
         ([], Some((node, _))) => quote!(<#node as ::sittir_core::arena::RecordCells>::listed),
         ([], None) => quote!(::sittir_core::arena::CellShape::BARE.listed),
@@ -69,7 +66,7 @@ pub(crate) fn cell_shape(field: &Field<'_>, slot: &crate::attrs::SlotAttrs) -> s
         (own, None) => quote!(|kind, _| [#(#own),*].contains(&kind)),
     };
     let slot_field = slot_field(slot);
-    Ok(quote!(::sittir_core::arena::CellShape { word: #word, width: #width, run: #run, forms: #forms, built: #built, key: #key, listed: #listed, field: #slot_field }))
+    Ok(quote!(::sittir_core::arena::CellShape { word: #word, run: #run, key: #key, listed: #listed, field: #slot_field }))
 }
 
 /// The field the grammar gives a slot, as an `Option<FieldId>`.
@@ -113,15 +110,10 @@ struct ViewField {
 fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Option<&Ident>) -> syn::Result<ViewField> {
     let (name, ty) = (field.ident, field.ty);
     let assoc = camel(name);
-    let cell_at = |slot: &crate::attrs::SlotAttrs| -> syn::Result<(u32, usize, usize)> {
-        let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its record cell (`word = …`)")))?;
-        let width = slot.cell.width.unwrap_or(1);
-        Ok((word, word as usize, (word + width) as usize))
+    let cell_at = |slot: &crate::attrs::SlotAttrs| -> syn::Result<u32> {
+        slot.cell.word.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a record slot without its record cell (`word = …`)")))
     };
-    let shape_of = |slot: &crate::attrs::SlotAttrs| -> syn::Result<(u32, TokenStream)> {
-        let (word, _, _) = cell_at(slot)?;
-        Ok((word, cell_shape(field, slot)?))
-    };
+    let shape_of = |slot: &crate::attrs::SlotAttrs| -> syn::Result<(u32, TokenStream)> { Ok((cell_at(slot)?, cell_shape(field, slot)?)) };
     let shape = shape(field)?;
     Ok(match (&field.role, shape) {
         (Role::Layout, Shape::Layout(_)) => ViewField {
@@ -151,7 +143,9 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
         }
         (Role::Slot(slot), Shape::Items) => {
             let (_, shape) = shape_of(slot)?;
-            slot.cell.run.ok_or_else(|| syn::Error::new_spanned(name, format!("`{name}` is a list without its run (`run = …`)")))?;
+            if !slot.cell.run {
+                return Err(syn::Error::new_spanned(name, format!("`{name}` is a list without its run (`run`)")));
+            }
             let (node, adjacent) = held(ty).ok_or_else(|| syn::Error::new_spanned(ty, "a list slot holds `SlotValue<…>` items"))?;
             let view = view_of(node);
             let items = quote!(::sittir_core::arena::RecordItems<'a, #trivia, #view, #adjacent>);
@@ -206,7 +200,7 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
             }
         }
         (Role::Slot(slot), Shape::Value) if slot.cell.count => {
-            let (_, at, _) = cell_at(slot)?;
+            let at = cell_at(slot)? as usize;
             ViewField {
                 member: quote!(#name: u32,),
                 init: quote!(#name: words[#at],),
@@ -214,7 +208,7 @@ fn view_field(owner: &Ident, field: &Field<'_>, trivia: &TokenStream, facet: Opt
             }
         }
         (Role::Slot(slot), Shape::Value) if slot.cell.bit.is_some() => {
-            let (_, at, _) = cell_at(slot)?;
+            let at = cell_at(slot)? as usize;
             let bit = slot.cell.bit.unwrap_or(0);
             ViewField {
                 member: quote!(#name: bool,),
@@ -287,8 +281,8 @@ pub(crate) fn record_trivia(ident: &Ident, fields: &[Field<'_>]) -> syn::Result<
 /// over it; none for a struct with no stamped record or no fields trait.
 pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
     let Some(view) = &attrs.view else { return Ok(TokenStream::new()) };
-    let (Some(words), Some(built_words), Some(fields_trait), Some(kind)) = (attrs.words, attrs.built_words, &attrs.fields, &attrs.kind) else {
-        return Err(syn::Error::new_spanned(view, format!("`{ident}` names a record view, so it has a record, built and parsed, a kind and a fields trait")));
+    let (Some(words), Some(fields_trait), Some(kind)) = (attrs.words, &attrs.fields, &attrs.kind) else {
+        return Err(syn::Error::new_spanned(view, format!("`{ident}` names a record view, so it has a record, a kind and a fields trait")));
     };
     let trivia = record_trivia(ident, fields)?;
     let displays = &attrs.displays;
@@ -379,7 +373,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
                     ),
                     _ => return ::core::result::Result::Err(#refused),
                 };
-                let (words, side) = ::sittir_core::arena::record_of(ctx, at, if ctx.node().is_none() { #built_words } else { #words }, kind)?;
+                let (words, side) = ::sittir_core::arena::record_of(ctx, at, #words, kind)?;
                 let place = ::sittir_core::arena::place_of(ctx, at)?;
                 let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side), side.sides);
                 ::core::result::Result::Ok(Self {
@@ -466,7 +460,7 @@ pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn:
         let (node, _) = held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content holds a `SlotValue<…>`"))?;
         quote!(#accepts.then(|| <#node as ::sittir_core::arena::RecordCells>::shape(kind)).flatten())
     } else {
-        quote!(#accepts.then_some(::sittir_core::arena::RecordShape { words: #words, built_words: #built_words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text }))
+        quote!(#accepts.then_some(::sittir_core::arena::RecordShape { words: #words, cells: &[#(#cells),*], order: &[#(#order),*], edges: [&[#(#before),*], &[#(#after),*]], own_text: #own_text }))
     };
     let refusal = format!(
         "`{ident}`, of kind `{}`, has a record of {words} words, header included, past `sittir_core::types::NodeId::SITE_WORDS`, the most words a record takes in arena storage, where a node's name gives a cell's word `NodeId::WORD_BITS` bits: give the kind fewer cells, or widen `NodeId::WORD_BITS`",
@@ -680,7 +674,7 @@ mod tests {
     #[test]
     fn a_struct_s_view_reads_its_record_its_presences_lists_and_settings_when_built_and_a_child_when_read() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::BLOCK, item = statements, words = 7, built_words = 5, fields = BlockFields, view = BlockNodeRecord, prepare_fn = prepare_block)]
+            #[node(kind = kind::BLOCK, item = statements, words = 5, fields = BlockFields, view = BlockNodeRecord, prepare_fn = prepare_block)]
             pub struct BlockNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -691,16 +685,16 @@ mod tests {
                 #[slot(presence = kind::ASYNC, word = 2, bit = 3)]
                 pub r#async: bool,
                 #[wire(key = "_label")]
-                #[slot(field = field::LABEL, word = 3, width = 3, forms = 1, built = 3)]
+                #[slot(field = field::LABEL, word = 3)]
                 pub label: Option<SlotValue<LabelNode>>,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 6, width = 1, run = 3, forms = 1, built = 4)]
+                #[slot(field = field::STATEMENTS, word = 4, run)]
                 pub statements: Vec<SlotValue<StatementNode, true>>,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
                 pub delimiter: Option<Delimiter>,
                 #[wire(key = "_statements_separator_space")]
-                #[space(slot = 6, side = after, site = options::SITE_X)]
+                #[space(slot = 4, side = after, site = options::SITE_X)]
                 pub statements_separator_space: Option<KindId>,
             }
         })
@@ -708,25 +702,25 @@ mod tests {
         assert!(has(&out, "::sittir_core::records_codec! { #[doc = \"A record of `BlockNode`, read in place.\"] #[derive(Clone, Copy)] pub struct BlockNodeRecord<'a> {"));
         assert!(has(&out, "impl ::sittir_core::arena::HasRecord for BlockNode { type Record<'a> = BlockNodeRecord<'a>; }"));
         assert!(has(&out, "fn claims(kind: ::sittir_core::types::KindId) -> bool { (kind == kind::BLOCK) }"));
-        assert!(has(&out, "let (words, side) = ::sittir_core::arena::record_of(ctx, at, if ctx.node().is_none() { 5u32 } else { 7u32 }, kind)?;"));
+        assert!(has(&out, "let (words, side) = ::sittir_core::arena::record_of(ctx, at, 5u32, kind)?;"));
         assert!(has(&out, "ctx.child(at)?, at, changed,"));
         assert!(has(&out, "let layout = ::sittir_core::arena::RecordLayout::new(ctx, place, site, side.edges.unwrap_or_default(), ::sittir_core::arena::held_changed(site.is_some(), held, &side), side.sides);"));
         assert!(has(&out, "__layout: layout, __words: words, __at: at,"));
         assert!(has(&out, "r#async: (words[2usize] >> 3u32) & 1 != 0,"));
-        assert!(has(&out, r#"statements: ::sittir_core::arena::RecordItems::of_shape(ctx, place, at, words, ::sittir_core::arena::CellShape { word: 6u32, width: 1u32, run: ::core::option::Option::Some(3u32), forms: 1u8, built: 4u32, key: "_statements", listed: <StatementNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::STATEMENTS) })?,"#));
+        assert!(has(&out, r#"statements: ::sittir_core::arena::RecordItems::of_shape(ctx, place, at, words, ::sittir_core::arena::CellShape { word: 4u32, run: true, key: "_statements", listed: <StatementNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::STATEMENTS) })?,"#));
         assert!(has(&out, "delimiter: layout.delimiter(side.delimiter),"));
-        assert!(has(&out, "statements_separator_space: layout.space(6u32, false, side.slots.iter().find(|slot| slot.word == 6u32).and_then(|slot| slot.space_after)),"));
+        assert!(has(&out, "statements_separator_space: layout.space(4u32, false, side.slots.iter().find(|slot| slot.word == 4u32).and_then(|slot| slot.space_after)),"));
         assert!(has(&out, "impl<'a> BlockFields for BlockNodeRecord<'a> {"));
         assert!(has(&out, "fn layout(&self) -> Self::Layout<'_> { self.__layout }"));
         assert!(has(&out, "type Label<'b> = ::sittir_core::arena::RecordSlot<'a, <Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia, <LabelNode as ::sittir_core::arena::HasRecord>::Record<'a>, false> where Self: 'b;"));
-        assert!(has(&out, r#"let site = ::sittir_core::trivia_store::Site { holder: self.__layout.place(), word: 3u32, item: ::sittir_core::types::ItemIndex(0) }; ::sittir_core::arena::RecordSlot::of_shape(self.__layout.context(), site, self.__words, self.__at, ::sittir_core::arena::CellShape { word: 3u32, width: 3u32, run: ::core::option::Option::None, forms: 1u8, built: 3u32, key: "_label", listed: <LabelNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::LABEL) })"#));
+        assert!(has(&out, r#"let site = ::sittir_core::trivia_store::Site { holder: self.__layout.place(), word: 3u32, item: ::sittir_core::types::ItemIndex(0) }; ::sittir_core::arena::RecordSlot::of_shape(self.__layout.context(), site, self.__words, self.__at, ::sittir_core::arena::CellShape { word: 3u32, run: false, key: "_label", listed: <LabelNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::LABEL) })"#));
         assert!(has(&out, "::sittir_core::arena::RecordItems<'a, <Option<Box<NodeLayout>> as ::sittir_core::arena::LayoutField>::Trivia, <StatementNode as ::sittir_core::arena::HasRecord>::Record<'a>, true>"));
     }
 
     #[test]
     fn a_repeat1_list_s_view_refuses_an_empty_run_naming_its_owner() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::BLOCK, words = 3, built_words = 3, fields = BlockFields, view = BlockNodeRecord, prepare_fn = prepare_block)]
+            #[node(kind = kind::BLOCK, words = 3, fields = BlockFields, view = BlockNodeRecord, prepare_fn = prepare_block)]
             pub struct BlockNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -734,18 +728,18 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_statements")]
-                #[slot(field = field::STATEMENTS, word = 2, width = 1, run = 3, forms = 1, built = 2)]
+                #[slot(field = field::STATEMENTS, word = 2, run)]
                 pub statements: ::sittir_core::NonEmptyVec<SlotValue<StatementNode>>,
             }
         })
         .expect("expands");
-        assert!(has(&out, r#"statements: ::sittir_core::arena::RecordItems::of_shape(ctx, place, at, words, ::sittir_core::arena::CellShape { word: 2u32, width: 1u32, run: ::core::option::Option::Some(3u32), forms: 1u8, built: 2u32, key: "_statements", listed: <StatementNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::STATEMENTS) })?.non_empty("BlockNode")?,"#));
+        assert!(has(&out, r#"statements: ::sittir_core::arena::RecordItems::of_shape(ctx, place, at, words, ::sittir_core::arena::CellShape { word: 2u32, run: true, key: "_statements", listed: <StatementNode as ::sittir_core::arena::RecordCells>::listed, field: ::core::option::Option::Some(field::STATEMENTS) })?.non_empty("BlockNode")?,"#));
     }
 
     #[test]
     fn an_envelope_over_a_list_is_a_view_of_the_lists_record() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::ELEMENT_BINDING_EXPRESSION, display, content = content, content_list, words = 5, built_words = 3, fields = ElementBindingFields, view = ElementBindingNodeRecord, prepare_fn = prepare_element_binding)]
+            #[node(kind = kind::ELEMENT_BINDING_EXPRESSION, display, content = content, content_list, words = 3, fields = ElementBindingFields, view = ElementBindingNodeRecord, prepare_fn = prepare_element_binding)]
             pub struct ElementBindingNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -753,7 +747,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_content")]
-                #[slot(word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(word = 2)]
                 pub content: SlotValue<ArgumentsNode>,
             }
         })
@@ -768,7 +762,7 @@ mod tests {
     #[test]
     fn a_list_shown_as_an_envelope_accepts_its_record_but_does_not_claim_it() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::ARGUMENTS, shown_as = [kind::ELEMENT_BINDING_EXPRESSION], words = 5, built_words = 3, fields = ArgumentsFields, view = ArgumentsNodeRecord, prepare_fn = prepare_arguments)]
+            #[node(kind = kind::ARGUMENTS, shown_as = [kind::ELEMENT_BINDING_EXPRESSION], words = 3, fields = ArgumentsFields, view = ArgumentsNodeRecord, prepare_fn = prepare_arguments)]
             pub struct ArgumentsNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -776,7 +770,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_item")]
-                #[slot(word = 2, width = 3, forms = 1, built = 2, run = 2)]
+                #[slot(word = 2, run)]
                 pub item: Vec<SlotValue<ItemNode>>,
             }
         })
@@ -791,7 +785,7 @@ mod tests {
     #[test]
     fn a_plain_list_keeps_the_default_accepts_and_writes_through_the_shared_body() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::ARGUMENTS, words = 5, built_words = 3, fields = ArgumentsFields, view = ArgumentsNodeRecord, prepare_fn = prepare_arguments)]
+            #[node(kind = kind::ARGUMENTS, words = 3, fields = ArgumentsFields, view = ArgumentsNodeRecord, prepare_fn = prepare_arguments)]
             pub struct ArgumentsNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -799,7 +793,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_item")]
-                #[slot(word = 2, width = 3, forms = 1, built = 2, run = 2)]
+                #[slot(word = 2, run)]
                 pub item: Vec<SlotValue<ItemNode>>,
             }
         })
@@ -814,7 +808,7 @@ mod tests {
     fn a_struct_s_order_places_its_flag_and_refuses_a_slot_left_out() {
         let with = |order: proc_macro2::TokenStream| -> syn::DeriveInput {
             parse_quote! {
-                #[node(kind = kind::REFERENCE, words = 7, built_words = 4, order = #order, edges = ([token(kind::AMP)], [slot(target)]), fields = ReferenceFields, view = ReferenceNodeRecord, prepare_fn = prepare_reference)]
+                #[node(kind = kind::REFERENCE, words = 4, order = #order, edges = ([token(kind::AMP)], [slot(target)]), fields = ReferenceFields, view = ReferenceNodeRecord, prepare_fn = prepare_reference)]
                 pub struct ReferenceNode {
                     #[wire(key = "$_layout")]
                     #[layout]
@@ -825,7 +819,7 @@ mod tests {
                     #[slot(field = field::EXCLUSIVE, presence = kind::MUT, word = 2, bit = 0)]
                     pub exclusive: bool,
                     #[wire(key = "_target")]
-                    #[slot(field = field::TARGET, word = 3, width = 3, forms = 1, built = 3)]
+                    #[slot(field = field::TARGET, word = 3)]
                     pub target: SlotValue<TargetNode>,
                 }
             }
@@ -840,7 +834,7 @@ mod tests {
     #[test]
     fn an_edge_part_under_an_arm_its_slot_s_kind_picks_carries_those_kinds() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::REFERENCE, words = 5, built_words = 3, order = [target], edges = ([guarded(target, kind::AMP, &[kind::NAME])], [slot(target, &[kind::BLOCK, kind::NAME])]), fields = ReferenceFields, view = ReferenceNodeRecord, prepare_fn = prepare_reference)]
+            #[node(kind = kind::REFERENCE, words = 3, order = [target], edges = ([guarded(target, kind::AMP, &[kind::NAME])], [slot(target, &[kind::BLOCK, kind::NAME])]), fields = ReferenceFields, view = ReferenceNodeRecord, prepare_fn = prepare_reference)]
             pub struct ReferenceNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -848,7 +842,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_target")]
-                #[slot(field = field::TARGET, word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(field = field::TARGET, word = 2)]
                 pub target: SlotValue<TargetNode>,
             }
         })
@@ -860,7 +854,7 @@ mod tests {
     #[test]
     fn a_struct_shown_as_a_display_claims_it_and_keeps_the_kind_its_cell_names() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::FUNCTION_ITEM, displays = [kind::METHOD], words = 5, built_words = 3, fields = FunctionItemFields, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item)]
+            #[node(kind = kind::FUNCTION_ITEM, displays = [kind::METHOD], words = 3, fields = FunctionItemFields, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item)]
             pub struct FunctionItemNode {
                 #[wire(key = "$type")]
                 pub kind: KindId,
@@ -870,14 +864,14 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_name")]
-                #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(field = field::NAME, word = 2)]
                 pub name: SlotValue<NameNode>,
             }
         })
         .expect("expands");
         let claims = "(kind == kind::FUNCTION_ITEM || kind == kind::METHOD)";
         assert!(has(&out, &format!("fn claims(kind: ::sittir_core::types::KindId) -> bool {{ {claims} }}")));
-        assert!(has(&out, &format!("{claims}.then_some(::sittir_core::arena::RecordShape {{ words: 5u32, built_words: 3u32,")));
+        assert!(has(&out, &format!("{claims}.then_some(::sittir_core::arena::RecordShape {{ words: 3u32, cells:")));
         assert!(has(&out, &format!("::sittir_core::arena::Cell::Child {{ kind, at, changed }} if {claims} =>")));
         assert!(has(&out, "__layout: layout, __words: words, __at: at, kind: kind,"));
         assert!(has(&out, "fn kind(&self) -> KindId { self.kind }"));
@@ -887,7 +881,7 @@ mod tests {
     #[test]
     fn a_struct_s_record_width_is_refused_when_it_builds_past_the_words_a_node_name_gives_a_cell() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::FUNCTION_ITEM, words = 33, built_words = 3, fields = FunctionItemFields, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item)]
+            #[node(kind = kind::FUNCTION_ITEM, words = 33, fields = FunctionItemFields, view = FunctionItemNodeRecord, prepare_fn = prepare_function_item)]
             pub struct FunctionItemNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -895,7 +889,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_name")]
-                #[slot(field = field::NAME, word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(field = field::NAME, word = 2)]
                 pub name: SlotValue<NameNode>,
             }
         })
@@ -909,24 +903,24 @@ mod tests {
     #[test]
     fn a_view_with_no_child_keeps_no_words() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 8, built_words = 5, fields = DecimalFields, view = DecimalNodeRecord, prepare_fn = prepare_decimal)]
+            #[node(kind = kind::DECIMAL, interior = "(?<whole>[0-9]+)(?<suffix>[a-z]+)?", words = 5, fields = DecimalFields, view = DecimalNodeRecord, prepare_fn = prepare_decimal)]
             pub struct DecimalNode {
                 #[wire(key = "$_layout")]
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_whole")]
-                #[slot(capture = "whole", word = 2, width = 1, forms = 4, built = 2)]
+                #[slot(capture = "whole", word = 2)]
                 pub whole: String,
                 #[wire(key = "_suffix")]
-                #[slot(capture = "suffix", word = 4, width = 1, forms = 4, built = 3)]
+                #[slot(capture = "suffix", word = 3)]
                 pub suffix: Option<String>,
                 #[wire(key = "$verbatim")]
-                #[slot(word = 6, width = 1, forms = 4, built = 4)]
+                #[slot(word = 4)]
                 pub verbatim: Option<String>,
             }
         })
         .expect("expands");
-        assert!(has(&out, r#"whole: ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, width: 1u32, run: ::core::option::Option::None, forms: 4u8, built: 2u32, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)?,"#));
+        assert!(has(&out, r#"whole: ctx.cell_text(ctx.slot_cell(words, at, ::sittir_core::arena::CellShape { word: 2u32, run: false, key: "_whole", listed: ::sittir_core::arena::CellShape::BARE.listed, field: ::core::option::Option::None })?)?,"#));
         assert!(has(&out, "::sittir_core::arena::Cell::Absent => ::core::option::Option::None, cell => ::core::option::Option::Some(ctx.cell_text(cell)?),"));
         assert!(!has(&out, "__words: &'a [u32]"));
     }
@@ -934,7 +928,7 @@ mod tests {
     #[test]
     fn a_text_leaf_s_view_reads_a_parsed_or_a_built_leaf_through_its_text_ref() {
         let out = expand(&parse_quote! {
-            #[node(kind = kind::IDENTIFIER, text, words = 2, built_words = 2, fields = IdentifierFields, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
+            #[node(kind = kind::IDENTIFIER, text, words = 2, fields = IdentifierFields, view = IdentifierNodeRecord, prepare_fn = prepare_identifier)]
             pub struct IdentifierNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -1035,7 +1029,7 @@ mod tests {
     #[test]
     fn a_struct_with_no_view_stamp_has_no_view_and_a_stamped_one_needs_its_record() {
         let unstamped = expand(&parse_quote! {
-            #[node(kind = kind::PAIR, words = 5, built_words = 3, fields = PairFields)]
+            #[node(kind = kind::PAIR, words = 3, fields = PairFields)]
             pub struct PairNode {
                 #[wire(key = "$_layout")]
                 #[layout]
@@ -1043,7 +1037,7 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_key")]
-                #[slot(field = field::KEY, word = 2, width = 3, forms = 1, built = 2)]
+                #[slot(field = field::KEY, word = 2)]
                 pub key: SlotValue<KeyNode>,
             }
         })
@@ -1057,6 +1051,6 @@ mod tests {
                 pub layout: Option<Box<NodeLayout>>,
             }
         });
-        assert!(unrecorded.contains("has a record, built and parsed, a kind and a fields trait"), "{unrecorded}");
+        assert!(unrecorded.contains("has a record, a kind and a fields trait"), "{unrecorded}");
     }
 }

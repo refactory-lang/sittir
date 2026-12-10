@@ -494,7 +494,6 @@ dependencies = [
  "serde_json",
  "sittir-core",
  "sittir-csharp",
- "sittir-go",
  "sittir-java",
  "sittir-python",
  "sittir-regex",

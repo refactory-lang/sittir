@@ -35,11 +35,13 @@ fn cell_word(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> Option
     let (shape, words) = shape_of(arena, holder, shape)?;
     let cell: CellShape = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("cell site word", site.word))?;
     let held = CellWord(*words.get(cell.word as usize).ok_or(malformed("cell word", cell.word))?);
-    match cell.run {
-        None if site.item == 0 => Ok(Some(held)),
-        None => Err(malformed("cell site item", site.item)),
-        Some(width) => Ok(ListCell::of_word(held, arena)?.items(arena, width)?.nth(site.item as usize).map(|item| CellWord(item[0]))),
+    if cell.run {
+        return Ok(ListCell::of_word(held, arena)?.cells(arena)?.nth(site.item as usize));
     }
+    if site.item != 0 {
+        return Err(malformed("cell site item", site.item));
+    }
+    Ok(Some(held))
 }
 
 /// The cell at `site` of the read's record at `holder`, the record's shape
@@ -49,8 +51,7 @@ pub(crate) fn parsed_cell(arena: &dyn ArenaRead, holder: Address, shape: fn(Kind
 }
 
 /// The row of its run that describes the cell at `site` of the read's
-/// record at `holder`, whose header gives its kind `bits` bits: 1 for the
-/// record's own node.
+/// record at `holder`: 1 for the record's own node.
 ///
 /// # Errors
 ///
@@ -78,7 +79,7 @@ pub fn holds_unit(arena: &dyn ArenaRead, holder: Address, shape: fn(KindId) -> O
         return Err(malformed("cell site word", site.word));
     }
     let mut unit = false;
-    super::cell::built_cells(arena, holder, record, super::cell::Lists::Items, |cell, item, word| {
+    super::cell::record_cells(arena, holder, record, super::cell::Lists::Items, |cell, item, word| {
         if cell.word == site.word && item == site.item {
             unit = matches!(Cell::decode(word, arena)?, Cell::Unit { .. });
         }
@@ -272,18 +273,17 @@ mod tests {
     use crate::arena::built_image::{built_cell, BuiltImage};
     use crate::arena::side::{NodeFacts, RunEntry, SideRecord};
     use crate::arena::{NodeSite, TextRef};
-    use crate::record::form;
     use crate::slot::ChangedEdges;
     use crate::types::{NodeId, Span};
 
     const HOLDER: KindId = KindId(20);
     const CELLS: &[CellShape] = &[
-        CellShape { word: 2, width: 1, run: None, forms: form::NODE, built: 2, key: "_content", ..CellShape::BARE },
-        CellShape { word: 3, width: 1, run: None, forms: form::NODE, built: 3, key: "_name", ..CellShape::BARE },
+        CellShape { word: 2, run: false, key: "_content", ..CellShape::BARE },
+        CellShape { word: 3, run: false, key: "_name", ..CellShape::BARE },
     ];
 
     fn shape(kind: KindId) -> Option<RecordShape> {
-        (kind == HOLDER).then_some(RecordShape { words: 4, built_words: 4, cells: CELLS, ..RecordShape::BARE })
+        (kind == HOLDER).then_some(RecordShape { words: 4, cells: CELLS, ..RecordShape::BARE })
     }
 
     #[test]

@@ -6,111 +6,41 @@
 export const RECORD_HEADER_WORDS = 2;
 
 export const records = {
-	ProgramNode: { words: 3, builtWords: 3, definitions: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
-	EscapeSequenceNode: {
-		words: 4,
-		builtWords: 4,
-		content: { word: 2, width: 1, forms: 4, built: 2 },
-		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
-	},
-	IdentifierNode: { words: 2, builtWords: 2 },
-	ImmediateIdentifierNode: { words: 2, builtWords: 2 },
-	CaptureNode: { words: 3, builtWords: 3, name: { word: 2, width: 1, forms: 1, built: 2 } },
-	StringNode: { words: 3, builtWords: 3, string_content: { word: 2, width: 1, forms: 1, built: 2 } },
-	ImmediateStringNode: { words: 3, builtWords: 3, string_content: { word: 2, width: 1, forms: 1, built: 2 } },
-	StringContentNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
-	StringContentTextNode: { words: 2, builtWords: 2 },
-	ParametersNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
-	CommentNode: {
-		words: 4,
-		builtWords: 4,
-		content: { word: 2, width: 1, forms: 4, built: 2 },
-		verbatim: { word: 3, width: 1, forms: 4, built: 3 }
-	},
-	ListNode: {
-		words: 4,
-		builtWords: 4,
-		definitions: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
-		elements: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
-	},
-	GroupingNode: {
-		words: 4,
-		builtWords: 4,
-		grouping_group: { word: 2, width: 1, run: 1, forms: 1, built: 2 },
-		elements: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
-	},
-	MissingNodeNode: {
-		words: 4,
-		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
-		elements: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
-	},
-	AnonymousNodeNode: {
-		words: 4,
-		builtWords: 4,
-		name: { word: 2, width: 1, forms: 3, built: 2 },
-		elements: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
-	},
-	FieldDefinitionNode: {
-		words: 4,
-		builtWords: 4,
-		name: { word: 2, width: 1, forms: 1, built: 2 },
-		definition: { word: 3, width: 1, forms: 1, built: 3 }
-	},
-	NegatedFieldNode: { words: 3, builtWords: 3, identifier: { word: 2, width: 1, forms: 1, built: 2 } },
-	PredicateNode: {
-		words: 6,
-		builtWords: 6,
-		prefix: { word: 2, width: 1, forms: 2, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 },
-		type_: { word: 4, width: 1, forms: 2, built: 4 },
-		parameters: { word: 5, width: 1, forms: 1, built: 5 }
-	},
-	ListElementQuantifierNode: { words: 3, builtWords: 3, quantifier: { word: 2, width: 1, forms: 2, built: 2 } },
-	GroupExpressionArmNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 1, built: 2 },
-		right: { word: 3, width: 1, forms: 1, built: 3 }
-	},
-	NamedNodeExpressionArmNode: {
-		words: 4,
-		builtWords: 4,
-		left: { word: 2, width: 1, forms: 1, built: 2 },
-		right: { word: 3, width: 1, forms: 1, built: 3 }
-	},
-	GroupingGroupNode: {
-		words: 4,
-		builtWords: 4,
-		group_expression: { word: 3, width: 1, forms: 1, built: 3 },
-		anchor: { word: 2, bit: 0 }
-	},
-	NamedNodePlainNode: {
-		words: 5,
-		builtWords: 5,
-		name: { word: 2, width: 1, forms: 3, built: 2 },
-		named_node_group: { word: 3, width: 1, forms: 1, built: 3 },
-		elements: { word: 4, width: 1, run: 1, forms: 1, built: 4 }
-	},
+	ProgramNode: { words: 3, definitions: { word: 2, run: true } },
+	EscapeSequenceNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	IdentifierNode: { words: 2 },
+	ImmediateIdentifierNode: { words: 2 },
+	CaptureNode: { words: 3, name: { word: 2 } },
+	StringNode: { words: 3, string_content: { word: 2 } },
+	ImmediateStringNode: { words: 3, string_content: { word: 2 } },
+	StringContentNode: { words: 3, content: { word: 2, run: true } },
+	StringContentTextNode: { words: 2 },
+	ParametersNode: { words: 3, elements: { word: 2, run: true } },
+	CommentNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
+	ListNode: { words: 4, definitions: { word: 2, run: true }, elements: { word: 3, run: true } },
+	GroupingNode: { words: 4, grouping_group: { word: 2, run: true }, elements: { word: 3, run: true } },
+	MissingNodeNode: { words: 4, name: { word: 2 }, elements: { word: 3, run: true } },
+	AnonymousNodeNode: { words: 4, name: { word: 2 }, elements: { word: 3, run: true } },
+	FieldDefinitionNode: { words: 4, name: { word: 2 }, definition: { word: 3 } },
+	NegatedFieldNode: { words: 3, identifier: { word: 2 } },
+	PredicateNode: { words: 6, prefix: { word: 2 }, name: { word: 3 }, type_: { word: 4 }, parameters: { word: 5 } },
+	ListElementQuantifierNode: { words: 3, quantifier: { word: 2 } },
+	GroupExpressionArmNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
+	NamedNodeExpressionArmNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
+	GroupingGroupNode: { words: 4, group_expression: { word: 3 }, anchor: { word: 2, bit: 0 } },
+	NamedNodePlainNode: { words: 5, name: { word: 2 }, named_node_group: { word: 3 }, elements: { word: 4, run: true } },
 	NamedNodeSupertypedNode: {
 		words: 6,
-		builtWords: 6,
-		supertype: { word: 2, width: 1, forms: 1, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 },
-		named_node_group: { word: 4, width: 1, forms: 1, built: 4 },
-		elements: { word: 5, width: 1, run: 1, forms: 1, built: 5 }
+		supertype: { word: 2 },
+		name: { word: 3 },
+		named_node_group: { word: 4 },
+		elements: { word: 5, run: true }
 	},
-	NamedNodeGroupChildrenNode: {
-		words: 4,
-		builtWords: 4,
-		anchor: { word: 2, bit: 0 },
-		named_node_expressions: { word: 3, width: 1, run: 1, forms: 1, built: 3 }
-	},
+	NamedNodeGroupChildrenNode: { words: 4, anchor: { word: 2, bit: 0 }, named_node_expressions: { word: 3, run: true } },
 	NamedNodeGroupAnchoredLastNode: {
 		words: 5,
-		builtWords: 5,
 		anchor: { word: 2, bit: 0 },
-		named_node_expressions: { word: 3, width: 1, run: 1, forms: 1, built: 3 },
-		last: { word: 4, width: 1, forms: 1, built: 4 }
+		named_node_expressions: { word: 3, run: true },
+		last: { word: 4 }
 	}
 } as const;

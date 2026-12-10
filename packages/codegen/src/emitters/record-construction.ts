@@ -4,7 +4,7 @@ import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompo
 import type { NodeMap } from '../compiler/types.ts';
 import { builtWithLines, receivedMembers, triviaSides, type HeldRead, type SetterEntry, type TriviaPositions, type TriviaSide } from './node-members.ts';
 
-import { firstBuiltCell, type RecordLayout, type RecordPlace } from './record-layout.ts';
+import { firstCell, type RecordLayout, type RecordPlace } from './record-layout.ts';
 import { VERBATIM_FIELD, nodeRecordLayout } from './render-module.ts';
 import { rustFieldIdent } from '../util/rust-identifier.ts';
 
@@ -88,15 +88,15 @@ interface PlacedSlot {
 function slotStore({ place, local }: PlacedSlot): string {
 	if ('count' in place) return `  storeCount(record.data, record.base + ${place.word}, ${local});`;
 	if ('bit' in place) return `  if (${local}) storeFlag(record.data, record.base + ${place.word}, ${2 ** place.bit});`;
-	if (place.run !== undefined) return `  storeList(arena, record, ${place.built}, ${local});`;
-	return `  storeCell(arena, record, ${place.built}, ${local});`;
+	if (place.run) return `  storeList(arena, record, ${place.word}, ${local});`;
+	return `  storeCell(arena, record, ${place.word}, ${local});`;
 }
 
 function slotPatch({ place, local, accessor }: PlacedSlot): string {
 	if ('count' in place) return `  patchCount(record, ${place.word}, ${local});`;
 	if ('bit' in place) return `  patchFlag(record, ${place.word}, ${2 ** place.bit}, ${local});`;
-	if (place.run !== undefined) return `  patchList(arena, record, ${place.built}, ${place.word}, ${local});`;
-	return `  patchCell(arena, record, ${place.built}, ${place.word}, carriedSlot(source, ${asciiJson(accessor)}, ${local}));`;
+	if (place.run) return `  patchList(arena, record, ${place.word}, ${local});`;
+	return `  patchCell(arena, record, ${place.word}, carriedSlot(source, ${asciiJson(accessor)}, ${local}));`;
 }
 
 export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: BuiltViewTable): RecordParts {
@@ -223,9 +223,9 @@ export class BuiltViewTable {
 	width(node: ViewKind, layout: RecordLayout): void {
 		const kindId = viewKindId(node);
 		const known = this.#widths.get(kindId);
-		if (known !== undefined && known !== layout.builtWords) throw new Error(`record views: ${node.kind} has record builders of ${known} and ${layout.builtWords} words`);
-		this.#widths.set(kindId, layout.builtWords);
-		this.#cells.set(kindId, firstBuiltCell(layout));
+		if (known !== undefined && known !== layout.words) throw new Error(`record views: ${node.kind} has record builders of ${known} and ${layout.words} words`);
+		this.#widths.set(kindId, layout.words);
+		this.#cells.set(kindId, firstCell(layout));
 	}
 
 	requireWith(node: ViewKind): void {
@@ -265,7 +265,7 @@ export class BuiltViewTable {
 
 function placeRow(place: RecordPlace, storageKey: string): string {
 	if ('count' in place) return `[${place.word}]`;
-	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.built}, ${place.width}, ${place.forms}, ${place.run ?? 0}, ${asciiJson(storageKey)}]`;
+	return 'bit' in place ? `[${place.word}, ${place.bit}]` : `[${place.word}, ${place.run}, ${asciiJson(storageKey)}]`;
 }
 
 function viewKindId(node: ViewKind): number {
