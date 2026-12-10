@@ -27,6 +27,13 @@ class Stride(unittest.TestCase):
         self.assertEqual(fetch.stride([30], 25), 1)
 
 
+class License(unittest.TestCase):
+    def test_finds_the_first_license_name_in_any_case(self):
+        self.assertEqual(fetch.license_file({'license.md', 'COPYING', 'a.ts'}), 'license.md')
+        self.assertEqual(fetch.license_file({'LICENSE.txt', 'LICENSE'}), 'LICENSE')
+        self.assertIsNone(fetch.license_file({'a.ts'}))
+
+
 class Write(unittest.TestCase):
     def write(self, blobs):
         with tempfile.TemporaryDirectory() as tmp:

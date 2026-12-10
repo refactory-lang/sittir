@@ -36,6 +36,10 @@ def stride(sizes, cap):
     return k
 
 
+def license_file(root):
+    return next((name for wanted in LICENSES for name in sorted(root) if name.casefold() == wanted.casefold()), None)
+
+
 def write_corpus(corpus, blobs):
     files = []
     skipped = []
@@ -99,7 +103,7 @@ def fetch(pin, out):
         rule += f", except {', '.join(pin['exclude'])} files"
     if every > 1:
         rule += f'; every {every}th in path order, to stay within {CAP} bytes'
-    manifest = {**pin, 'rule': rule, 'stride': every, 'licenseFile': next((f for f in LICENSES if f in root), None), 'files': files, 'skipped': skipped}
+    manifest = {**pin, 'rule': rule, 'stride': every, 'licenseFile': license_file(root), 'files': files, 'skipped': skipped}
     (out / f'{name}.json').write_text(json.dumps(manifest, indent=1) + '\n')
     print(f"{name} {commit[:12]}: {len(files)} files, {sum(f['bytes'] for f in files) / 2**20:.2f} MiB, stride {every}, {len(skipped)} skipped", flush=True)
 
