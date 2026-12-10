@@ -1,15 +1,97 @@
 [
   {
-    "name": "matter.js",
-    "url": "https://github.com/project-chip/matter.js",
-    "commit": "2078d664893df6538a656c2f55686076c043f645",
-    "license": "Apache-2.0"
-  },
-  {
     "name": "next.js",
     "url": "https://github.com/vercel/next.js",
     "commit": "4e5335a00314be7fbb2aace5e9be56a88e64e5a8",
     "tag": "v16.4.5",
-    "license": "MIT"
+    "license": "MIT",
+    "grammar": "typescript",
+    "extensions": [
+      ".ts",
+      ".mts",
+      ".cts"
+    ],
+    "exclude": [
+      ".d.ts",
+      ".d.mts",
+      ".d.cts"
+    ]
+  },
+  {
+    "name": "tokio",
+    "url": "https://github.com/tokio-rs/tokio",
+    "commit": "b53b2001ed2ccfd9b87e32a0c6da1a1eebdc80b8",
+    "tag": "tokio-1.54.1",
+    "license": "MIT",
+    "grammar": "rust",
+    "extensions": [
+      ".rs"
+    ],
+    "exclude": []
+  },
+  {
+    "name": "django",
+    "url": "https://github.com/django/django",
+    "commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+    "tag": "6.1.4",
+    "license": "BSD-3-Clause",
+    "grammar": "python",
+    "extensions": [
+      ".py"
+    ],
+    "exclude": []
+  },
+  {
+    "name": "prometheus",
+    "url": "https://github.com/prometheus/prometheus",
+    "commit": "e2e28adeee2c5883d000fc82aca6008cfbf7e96d",
+    "tag": "v3.16.0",
+    "license": "Apache-2.0",
+    "grammar": "go",
+    "extensions": [
+      ".go"
+    ],
+    "exclude": []
+  },
+  {
+    "name": "guava",
+    "url": "https://github.com/google/guava",
+    "commit": "309d377f8178f54af3e2cf893c3c4d2014e537c5",
+    "tag": "v33.8.0",
+    "license": "Apache-2.0",
+    "grammar": "java",
+    "extensions": [
+      ".java"
+    ],
+    "exclude": []
+  },
+  {
+    "name": "aspnetcore",
+    "url": "https://github.com/dotnet/aspnetcore",
+    "commit": "eaa350d1b3433cb72cdc1c80529274914e73374e",
+    "tag": "v11.0.1",
+    "license": "MIT",
+    "grammar": "csharp",
+    "extensions": [
+      ".cs"
+    ],
+    "exclude": []
+  },
+  {
+    "name": "nvim-treesitter",
+    "url": "https://github.com/nvim-treesitter/nvim-treesitter",
+    "commit": "42fc28ba918343ebfd5565147a42a26580579482",
+    "tag": "v0.10.0",
+    "license": "Apache-2.0",
+    "grammar": "scm",
+    "extensions": [
+      ".scm"
+    ],
+    "exclude": []
+  },
+  {
+    "name": "next.js-regex",
+    "grammar": "regex",
+    "derivedFrom": "next.js"
   }
 ]

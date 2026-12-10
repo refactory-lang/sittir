@@ -1,0 +1,51 @@
+import hashlib, importlib.util, tempfile, unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location('fetch_corpora', Path(__file__).resolve().parent / 'fetch-corpora.py')
+fetch = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fetch)
+
+
+class Kept(unittest.TestCase):
+    def test_keeps_by_extension_inside_the_corpus(self):
+        self.assertTrue(fetch.kept('src/a.rs', ['.rs'], []))
+        for path, extensions, exclude in [
+            ('node_modules/x/a.rs', ['.rs'], []),
+            ('../a.rs', ['.rs'], []),
+            ('/a.rs', ['.rs'], []),
+            ('a.d.ts', ['.ts'], ['.d.ts']),
+        ]:
+            self.assertFalse(fetch.kept(path, extensions, exclude), path)
+
+
+class Stride(unittest.TestCase):
+    def test_takes_the_least_stride_under_the_cap(self):
+        self.assertEqual(fetch.stride([10, 10, 10, 10], 25), 2)
+        self.assertEqual(fetch.stride([10, 10], 25), 1)
+
+    def test_a_single_file_over_the_cap_is_kept(self):
+        self.assertEqual(fetch.stride([30], 25), 1)
+
+
+class Write(unittest.TestCase):
+    def write(self, blobs):
+        with tempfile.TemporaryDirectory() as tmp:
+            corpus = Path(tmp).resolve() / 'c'
+            files, skipped = fetch.write_corpus(corpus, blobs)
+            return files, skipped, {p.relative_to(corpus).as_posix(): p.read_bytes() for p in corpus.rglob('*') if p.is_file()}
+
+    def test_keeps_the_first_of_two_paths_differing_only_in_case(self):
+        files, skipped, written = self.write([('A/x.cs', b'one'), ('a/x.cs', b'two')])
+        self.assertEqual([f['path'] for f in files], ['A/x.cs'])
+        self.assertEqual(skipped, [{'path': 'a/x.cs', 'reason': 'case collision with A/x.cs'}])
+        self.assertEqual(written, {'A/x.cs': b'one'})
+        self.assertEqual(files[0], {'path': 'A/x.cs', 'bytes': 3, 'sha256': hashlib.sha256(b'one').hexdigest()})
+
+    def test_skips_a_file_that_is_not_utf8(self):
+        files, skipped, written = self.write([('bad.py', b'\xff\xfe')])
+        self.assertEqual((files, written), ([], {}))
+        self.assertEqual(skipped, [{'path': 'bad.py', 'reason': 'not UTF-8'}])
+
+
+if __name__ == '__main__':
+    unittest.main()
