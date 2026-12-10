@@ -9227,9 +9227,9 @@ A rule's own id followed by the ids it absorbed (`absorbedIds`): every id that n
 
 The fields a rule's form spells as one fixed word, by the kind that spells each: its own `spelledFields` and those of each member of a sequence or choice. A rule with a field gives only its own: what lies under a field belongs to that slot's content, not to the kind. `compiler/model/node-map.ts::AbstractAssembledCompound` stamps the result on the node as `spelledFields`.
 
-### `packages/codegen/src/dsl/rule-metadata.ts::foldOf`
+### `packages/codegen/src/dsl/annotations.ts::foldOf`
 
-The kinds a rule's metadata says its `merge` folds, or none. The read seam for the fold, beside `aliasStorageOf`: link reads it to link the fold (`compiler/alias-envelopes.ts::linkFold`) and the node map to name a fold's node by its display.
+The kinds a rule's annotations say its `merge` folds (the bag's `fold` entry, which `compiler/alias-envelopes.ts::copyFoldBodies` writes on the display's rule), or none. The one reader of that entry: assemble reads it to link each fold (`compiler/alias-envelopes.ts::linkFolds`), and the node map to name a fold's node by its display.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::fieldThrough`
 

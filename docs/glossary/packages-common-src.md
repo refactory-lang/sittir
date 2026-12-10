@@ -1663,6 +1663,10 @@ The value a read states for a member an arm's `spelled` test names: the test's w
 
 Whether a structure states a member as an arm's `spelled` test spells it: the word itself, or, for a test stamped `list`, a list holding that word and nothing else. Both builds pick a spelled arm with it, the interpreter's pick test and the generated build's, so `labels: ['default']` builds typescript's `default:` while `'default'`, `[]` and `['default', 'default']` take no spelled arm.
 
+### `packages/common/src/portable/facts.ts::seatHolds`
+
+Whether a seat holds a node of kind id `kind`: the seat lists the kind, or the kind is a fold whose members (the build table's `folds`) include one the seat lists. The portable build places a value by `seatTakes` first and falls back to the first seat that holds its kind, so a fold's node finds the seat of the kind it builds as.
+
 ### `packages/common/src/portable/read.ts::PortableCarry`
 
 What a read carries past the structure: unclaimed, a scalar or text, or a set of flags.

@@ -14221,6 +14221,10 @@ The fold positions among a slot's values: for each fold the values reference, th
 
 `foldPositionsOf` by type name: each fold's type name maps to the type names of the narrowing records its position holds. A slot type, a supertype union and the factories' value types replace the fold's name with these, so a position names the narrowing of the grammar kind it holds.
 
+### `packages/codegen/src/emitters/types.ts::foldNarrowingsOf`
+
+The narrowing of each kind under a fold: for a slot-bearing kind folded into a slot-bearing display, by accessor, the read type of each of the display's slots where the kind's own read differs from the display's (`narrowedSlotsOf`; a slot the kind lacks reads `undefined`). A kind whose reads all equal the display's has none. The reads count the narrowings themselves (a slot holding a narrowed kind reads its narrowing), so the set is settled to a fixed point: a kind left with no narrowed slot drops out and the rest are read again. It is cached per node map, and a slot type asked for while the set is being settled throws, since that caller must pass the narrowing being settled through. `emitFoldNarrowings` writes each as an internal type named for the kind: the fold's `$type` and each narrowed accessor's read.
+
 ### `packages/codegen/src/emitters/boundary-arms.ts::BoundarySide`
 
 Which side of a kind a boundary arm applies to: before or after the kind's own text.
@@ -15064,6 +15068,10 @@ A supertype's subtype names with each supertype copy replaced by the copy's own 
 ### `packages/codegen/src/emitters/shared.ts::nodeTypeText`
 
 The type a node slot value prints as: a supertype copy narrowed (`narrowedTypeText`), else the kind's type name under `prefix`, or the kind's quoted name when the type name is no identifier. The slot printers of the types and factories emitters share it.
+
+### `packages/codegen/src/emitters/shared.ts::refusingTypeParam`
+
+The name of the type parameter a refusing parameter infers its value as: `A` for a rest parameter, else `V`. `refusingParam` declares it, and a fold builder's return type (`factories.ts::foldBuiltType`, through `foldReadsOf` and the separated-list builder) reads the same parameter, which is how a fold builder returns the type of its input.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isNamelessCopy`
 

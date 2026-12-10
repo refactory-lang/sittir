@@ -950,9 +950,9 @@ Type-level only. The refusal list `{ readonly refused: … }` that `RefuseUndecl
 
 The numeric kind id a node carries at runtime, the `$type` property. `NarrowTo` narrows a wide node type to one kind by intersecting it with `$type: D`; the alias emits no code.
 
-### `packages/types/src/node-surface.ts::Admit::$type`
+### `packages/types/src/node-surface.ts::AdmitNode::$type`
 
-The numeric kind id a node carries at runtime, the `$type` property. `Admit` requires that existing numeric tag on a value and attaches the node marker; the alias emits no code.
+The numeric kind id a node carries at runtime, the `$type` property. `AdmitNode` keeps that existing numeric tag on each node `Admit` takes and attaches the node marker beside it; the alias emits no code.
 
 ### `packages/types/src/node-surface.ts::RefuseNumericFirst`
 
@@ -1041,6 +1041,10 @@ The return of a fold's loose builder for input `I`. The builder hands back a nod
 ### `packages/types/src/node-surface.ts::AdmitNode`
 
 `Admit`'s collapse of one node type to what an input checks: `{ readonly $type: Id } & NodeMarker`, plus each read the type narrows (`NarrowedKeys`), admitted in turn. A plain node type declares no narrowed reads and collapses to its kind alone; a narrowing record (rust's `ScopedTypeIdentifier`, a `qualified_identifier` whose `name()` is an identifier) keeps the reads it narrows, so the position that names it still refuses a fold whose reads do not fit. Arrays and tuples map item by item, and any other value passes unchanged.
+
+### `packages/types/src/node-surface.ts::NarrowingMember`
+
+`Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.
 
 ### `packages/types/src/engine-api.ts::StructureRow::single`
 
