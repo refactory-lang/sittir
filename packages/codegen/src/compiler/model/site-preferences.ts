@@ -23,7 +23,6 @@ import { spacingSitesOf, type EdgeArm, type RenderRules, type SeatedChild } from
 import { readOptionsBlock, type OptionsConfig } from '../../dsl/wire/options-block.ts';
 import { addressSegments, addressSites, matchAddress, resolveLabels } from './site-addresses.ts';
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
-import { stampDelimiterFacets } from './delimiter-facets.ts';
 import type { PreferenceSegment } from '../../dsl/primitives/preference-path.ts';
 import type { SpacingAddress } from '../../types/spacing.ts';
 import { displayNameOf, displayNameOfEntry, displayOfParserName, displayedKinds } from './display-name.ts';
@@ -94,14 +93,18 @@ interface ResolvedPreferences {
 }
 
 export function registerOptions(config: SitePreferencesConfig): void {
-	for (const { site, arm, mode } of resolveSitePreferences(config, false).registrations) registerSlot(config.nodeMap, site, arm, mode);
+	const { sites, registrations } = resolveSitePreferences(config, false);
+	for (const { site, arm, mode } of registrations) registerSlot(config.nodeMap, site, arm, mode);
+	for (const site of sites) {
+		const nodeStorage = storageNodeOf(config.nodeMap.nodes.get(site.kind));
+		if (!(nodeStorage instanceof AssembledList) || isUndeclaredSeparator(site)) continue;
+		if (site.source === 'delimiter') nodeStorage.resolvedDelimiterArm = site.defaultArm;
+		else if (site.source === 'separator') nodeStorage.resolvedSeparatorArm = site.defaultArm;
+	}
 }
 
 export function collectSitePreferences(config: SitePreferencesConfig): SitePreference[] {
-	const sites = resolveSitePreferences(config, true).sites.filter((site) => !isUndeclaredSeparator(site));
-	stampResolvedDefaults(sites, config.nodeMap);
-	stampDelimiterFacets(config.nodeMap);
-	return sites;
+	return resolveSitePreferences(config, true).sites.filter((site) => !isUndeclaredSeparator(site));
 }
 
 export function undeclaredSeparatorSites(config: SitePreferencesConfig): SitePreference[] {
@@ -187,15 +190,6 @@ function resolveSitePreferences(config: SitePreferencesConfig, requireHit: boole
 		});
 	}
 	return withDeclaredArms(out, candidates, config, requireHit);
-}
-
-function stampResolvedDefaults(sites: readonly SitePreference[], nodeMap: NodeMap): void {
-	for (const site of sites) {
-		const nodeStorage = storageNodeOf(nodeMap.nodes.get(site.kind));
-		if (!(nodeStorage instanceof AssembledList)) continue;
-		if (site.source === 'delimiter') nodeStorage.resolvedDelimiterArm = site.defaultArm;
-		else if (site.source === 'separator') nodeStorage.resolvedSeparatorArm = site.defaultArm;
-	}
 }
 
 function withDeclaredArms(

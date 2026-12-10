@@ -2766,7 +2766,7 @@ flank, so each one is a blocking `field-optional-delimiter` record.
 ### `packages/codegen/src/compiler/model/node-map.ts::separatorRequired`
 
 Whether a list's separator must be passed at construction: it has a
-separator site (`separatorRule`) and site preferences stamped no default arm
+separator site (`separatorRule`) and `registerOptions` stamped no default arm
 (`resolvedSeparatorArm`), which is the case for an undeclared separator
 floored as `separator-default-undeclared`. The factory's options type, its
 runtime throw, the loose coercer's rest parameter and the polymorph seat
@@ -3180,7 +3180,7 @@ separator as a required input. The grammar reports it as a blocking
 the same resolution. A declared arm no site admits is a build error
 (`withDeclaredArms`).
 
-It registers no option. A choice slot was registered at compile time
+It registers no option and stamps nothing: it returns the sites. A choice slot was registered at compile time
 (`registerOptions`); the choice site returned for it carries the arm the
 emitter's resolution gives, which equals the registration's because a
 declaration naming both a candidate and a spacing site is refused.
@@ -4308,18 +4308,6 @@ arm's stamped `variant` name, falling back to its resolved `kind`.
 The arms of a choice site with the kind each resolves to, shared by slot choices and supertype variant choices.
 ```
 
-### `packages/codegen/src/compiler/model/site-preferences.ts::stampResolvedDefaults`
-
-Writes each resolved list site's arm back onto the model: a list's
-`resolvedDelimiterArm` and `resolvedSeparatorArm`. A choice slot's
-`optionDefaultArm` is the compile-time registration's (`registerOptions`)
-and is not written here.
-
-The factory reads the stamp rather than the options block, so the arm it
-bakes in and the arm the renderer resolves have one source. Resolution runs
-before the emitters walk the model, and a slot with no stamp is one no option
-addressed.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registeredOption`
 
 Whether an `options:` declaration registered this slot as a spelling site: a slot whose values are literal text with no kind ids, such as `0x` and `0X`. A registered slot is no longer part of the configuration a caller supplies; its value is an option that defaults to `optionDefaultArm`.
@@ -4344,14 +4332,14 @@ arm. The factory map resolves it to the default's kind id with the same
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::resolvedDelimiterArm`
 
-The delimiter member an option declared for this list, stamped once
-resolution has run. Absent when nothing addressed it, which the factory reads
+The delimiter member an option declared for this list, stamped by
+`registerOptions`. Absent when nothing addressed it, which the factory reads
 as `Delimiter.None`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::resolvedSeparatorArm`
 
-The separator token an option declared for this list, stamped once resolution
-has run. A list that chooses its separator per instance and has no stamp is a
+The separator token an option declared for this list, stamped by
+`registerOptions`. A list that chooses its separator per instance and has no stamp is a
 build error naming the arms it admits.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::innerSite`
@@ -5163,7 +5151,7 @@ The arms of a list's separator site: for each separator token arm, its catalog k
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::registerOptions`
 
-Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
+Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. It also stamps each list delimiter and separator site's resolved arm onto the list (`resolvedDelimiterArm`, `resolvedSeparatorArm`); an undeclared separator gets none. `stampDelimiterFacets` runs right after it, so a compiled model answers `configSlots` one way. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
 
 It resolves over the sites that exist before render rules: the choice candidates, the list delimiter sites and the separator sites. Spacing sites need the render rules, which the emitter builds from the join seams and the whitespace texts, so an address naming only spacing sites is skipped here (`requireHit` false). The emitter's own resolution sees every site and registers nothing; a declaration that names both a candidate and a spacing site is refused there (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`), which is the one case where the two resolutions could rank declarations differently.
 
@@ -5687,7 +5675,7 @@ The kinds that own a delimiter: the set of node kinds a delimiter token is attac
 
 ### `packages/codegen/src/compiler/model/delimiter-facets.ts::stampDelimiterFacets`
 
-Stamps each compound of the node map with its delimiter facets, free-text facet and preference.
+Stamps each compound of the node map with its delimiter facets, free-text facet and preference, and each delimiter token's slots with their `delimiterRole`. It runs at compile, right after `registerOptions`; `configSlots` of a delimiter token reads the roles.
 
 ### `packages/codegen/src/compiler/model/delimiter-facets.ts::stampDelimiterTokens`
 
