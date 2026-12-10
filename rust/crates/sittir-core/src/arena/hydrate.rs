@@ -154,6 +154,10 @@ pub struct Hydration<'a> {
     /// The grammar's named kinds (`EngineGrammar::named_kind`), by which a
     /// leaf's slot shows its named flag (`CellShape::shows_named`).
     named_kind: fn(KindId) -> bool,
+    /// The slot of the cell the child a walk is about to hydrate goes to,
+    /// with that child's descendant index (`hydrate_value`): the record that
+    /// child opens takes it (`OpenRun::cell`).
+    slot: Option<(CellShape, NodeIndex)>,
 }
 
 
@@ -315,6 +319,10 @@ struct OpenRun {
     numbered: bool,
     /// The site of the cell naming the record's own node, if one does.
     at_site: Option<CellSite>,
+    /// The slot of the cell its holder names the record in, where its walk
+    /// was handed one (`Hydration::draft`), which states the record's field
+    /// (`OpenRun::states`).
+    cell: Option<CellShape>,
     /// Each child record a cell of the record names, with the cell's site,
     /// in the order the walk writes the cells.
     named: Vec<(CellSite, Address)>,
@@ -337,7 +345,7 @@ impl OpenRun {
     /// whose walk ended, emptied.
     fn reopened(spare: Option<OpenRun>, at: Address, entering: Option<(NodeIndex, NodeFacts)>, own: i32, within: bool) -> OpenRun {
         let Some(mut run) = spare else {
-            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new(), ordered: Vec::new() };
+            return OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), entries: Vec::new(), rows: Vec::new(), last: None, early: Vec::new(), beside: Vec::new(), passes: Vec::new(), met: Vec::new(), depth: own, own, within, units: Vec::new(), numbers: Vec::new(), numbered: false, at_site: None, cell: None, named: Vec::new(), apart: Vec::new(), tops: Vec::new(), sorted: Vec::new(), ordered: Vec::new() };
         };
         run.entries.clear();
         run.rows.clear();
@@ -349,7 +357,25 @@ impl OpenRun {
         run.numbers.clear();
         run.named.clear();
         run.apart.clear();
-        OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), last: None, depth: own, own, within, numbered: false, at_site: None, ..run }
+        OpenRun { at, index: entering.map(|(index, _)| index), facts: entering.map(|(_, facts)| facts), last: None, depth: own, own, within, numbered: false, at_site: None, cell: None, ..run }
+    }
+
+    /// Whether the record's slot and its kind state every fact of its node,
+    /// `facts`, so its side record keeps none: a record its walk was handed
+    /// the slot of (`cell`), under no extra or `ERROR`, of the kind its
+    /// facts name, `kind`, with no alias, no extra, `MISSING` or abutting
+    /// token and holding no error, its field its slot's and its named flag
+    /// its kind's (`EngineGrammar::named_kind`), so that a record met with
+    /// no slot in hand states it too.
+    fn states(&self, facts: NodeFacts, kind: KindId, held_by_error: bool, named_kind: fn(KindId) -> bool) -> bool {
+        self.cell.is_some_and(|cell| {
+            !(self.within || held_by_error)
+                && facts.alias.is_none()
+                && !(facts.extra || facts.missing || facts.holds_error || facts.abuts_next)
+                && facts.kind == kind
+                && facts.field == cell.field
+                && facts.named == named_kind(kind)
+        })
     }
 
     /// Whether the entry at `entry` is written: a row the run holds or a
@@ -821,7 +847,7 @@ impl<'a> Hydration<'a> {
     /// A hydration into `tree` whose walks hold no extra: `hydrate_into`
     /// makes the one a walk writes records through.
     pub(crate) fn new(tree: &'a mut dyn HydrateInto) -> Self {
-        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: "", apart: Vec::new(), places: false, spare: Vec::new(), starts: None, named_kind: |_| false }
+        Self { tree, extras: None, open: Vec::new(), met: None, entering: None, met_at: None, read: None, kinds: None, errors: Vec::new(), stamp: None, placed: Vec::new(), text: "", apart: Vec::new(), places: false, spare: Vec::new(), starts: None, named_kind: |_| false, slot: None }
     }
 
     /// The levels a node of `kind` opens (1), closes (-1) or neither, as
@@ -876,7 +902,13 @@ impl<'a> Hydration<'a> {
         if kind == KindId::ERROR {
             return Err(ArenaError::Malformed { what: "record header", word: u32::from(kind.0) }.into());
         }
-        self.open_record(kind, words)
+        let node = self.entering.map(|(index, _)| index).or(self.met_at);
+        let cell = self.slot.take().filter(|&(_, child)| node == Some(child)).map(|(cell, _)| cell);
+        let draft = self.open_record(kind, words)?;
+        if let Some(open) = self.open.last_mut() {
+            open.cell = cell;
+        }
+        Ok(draft)
     }
 
     /// `draft`, for any kind a header holds: an `ERROR`'s record is the
@@ -1278,7 +1310,8 @@ impl<'a> Hydration<'a> {
                     }
                 }
                 let entries = run.written_run();
-                let record = SideRecord { at, parent, held_by_error, node: run.facts, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side.clone() };
+                let node = run.facts.filter(|&facts| !run.states(facts, kind, held_by_error, self.named_kind));
+                let record = SideRecord { at, parent, held_by_error, node, read: self.read, depth: run.depth, run: entries, at_site: run.at_site, ..side.clone() };
                 let at = record.write_in(&mut *self.tree);
                 run.entries = record.run;
                 self.spare.push(run);
@@ -1365,9 +1398,13 @@ impl<T: HydrateNode> HydrateNode for Box<T> {
     }
 }
 
-/// The child the cursor is on, as its holder's slot holds it.
-fn hydrate_value<T: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, records: &mut Hydration<'_>) -> Result<Hydrated, HydrateError> {
-    let value = crate::stack::grown(|| T::hydrate(cursor, ctx, &mut *records))?;
+/// The child the cursor is on, as its holder's slot of shape `shape` holds
+/// it: the record the child opens takes the slot (`Hydration::draft`).
+fn hydrate_value<T: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, records: &mut Hydration<'_>, shape: CellShape) -> Result<Hydrated, HydrateError> {
+    records.slot = Some((shape, crate::read::index_of(cursor)));
+    let value = crate::stack::grown(|| T::hydrate(cursor, ctx, &mut *records));
+    records.slot = None;
+    let value = value?;
     records.took(&value);
     Ok(value)
 }
@@ -1382,7 +1419,7 @@ fn hydrate_value<T: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<
 ///
 /// `unwrapped` when every child is an entry, and what meeting a child or
 /// hydrating the content refuses.
-pub fn hydrate_wrapped<T: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, records: &mut Hydration<'_>, unwrapped: HydrateError) -> Result<Hydrated, HydrateError> {
+pub fn hydrate_wrapped<T: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, records: &mut Hydration<'_>, shape: CellShape, unwrapped: HydrateError) -> Result<Hydrated, HydrateError> {
     if !cursor.goto_first_child() {
         return Err(unwrapped);
     }
@@ -1394,7 +1431,7 @@ pub fn hydrate_wrapped<T: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Re
         };
         if content.is_none() && !child.entry() {
             ctx.at = Some(child);
-            content = Some(hydrate_value::<T>(cursor, ctx, records));
+            content = Some(hydrate_value::<T>(cursor, ctx, records, shape));
         } else if let Err(refusal) = records.meet_under(cursor, child.count) {
             break Err(refusal);
         }
@@ -1424,13 +1461,14 @@ fn missing(at: SlotSite) -> HydrateError {
 pub trait HydrateSlot: ReadSlot {
     type Held;
     fn held() -> Self::Held;
-    /// Takes the child the cursor is on into `held`.
+    /// Takes the child the cursor is on into `held`, for the cell of the
+    /// slot of shape `shape`.
     ///
     /// # Errors
     ///
     /// A second child of a single slot, and what the child's hydration
     /// refuses.
-    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, records: &mut Hydration<'_>) -> Result<(), HydrateError>;
+    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, shape: CellShape, records: &mut Hydration<'_>) -> Result<(), HydrateError>;
     fn separator_held(held: &mut Self::Held, tagged: bool) {
         let _ = (held, tagged);
     }
@@ -1448,8 +1486,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for SlotValue<T, A> {
     fn held() -> Self::Held {
         None
     }
-    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
-        one(held, at, || hydrate_value::<T>(cursor, ctx, records))
+    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, shape: CellShape, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
+        one(held, at, || hydrate_value::<T>(cursor, ctx, records, shape))
     }
     fn finish_held(held: Self::Held, at: SlotSite, shape: CellShape, holder: Draft, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
         let value = held.ok_or_else(|| missing(at))?;
@@ -1464,8 +1502,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for Option<SlotValue<T, A>> {
     fn held() -> Self::Held {
         None
     }
-    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
-        one(held, at, || hydrate_value::<T>(cursor, ctx, records))
+    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, shape: CellShape, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
+        one(held, at, || hydrate_value::<T>(cursor, ctx, records, shape))
     }
     fn finish_held(held: Self::Held, _: SlotSite, shape: CellShape, holder: Draft, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
         let value = held.or_else(|| (T::STORED & stored::BLANK != 0).then_some(Hydrated::BLANK));
@@ -1478,8 +1516,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for Vec<SlotValue<T, A>> {
     fn held() -> Self::Held {
         Vec::new()
     }
-    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, _: SlotSite, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
-        held.push(hydrate_value::<T>(cursor, ctx, records)?);
+    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, _: SlotSite, shape: CellShape, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
+        held.push(hydrate_value::<T>(cursor, ctx, records, shape)?);
         Ok(())
     }
     fn finish_held(held: Self::Held, _: SlotSite, shape: CellShape, holder: Draft, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
@@ -1492,8 +1530,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<SlotValue<T, A>>
     fn held() -> Self::Held {
         Vec::new()
     }
-    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
-        <Vec<SlotValue<T, A>> as HydrateSlot>::take_held(held, cursor, ctx, at, records)
+    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, shape: CellShape, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
+        <Vec<SlotValue<T, A>> as HydrateSlot>::take_held(held, cursor, ctx, at, shape, records)
     }
     fn finish_held(held: Self::Held, at: SlotSite, shape: CellShape, holder: Draft, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
         if held.is_empty() {
@@ -1508,8 +1546,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for Vec<Option<SlotValue<T, A>>>
     fn held() -> Self::Held {
         Elided::default()
     }
-    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, _: SlotSite, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
-        held.push(hydrate_value::<T>(cursor, ctx, records)?);
+    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, _: SlotSite, shape: CellShape, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
+        held.push(hydrate_value::<T>(cursor, ctx, records, shape)?);
         Ok(())
     }
     fn separator_held(held: &mut Self::Held, tagged: bool) {
@@ -1525,8 +1563,8 @@ impl<T: HydrateNode, const A: bool> HydrateSlot for NonEmptyVec<Option<SlotValue
     fn held() -> Self::Held {
         Elided::default()
     }
-    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
-        <Vec<Option<SlotValue<T, A>>> as HydrateSlot>::take_held(held, cursor, ctx, at, records)
+    fn take_held(held: &mut Self::Held, cursor: &mut TreeCursor<'_>, ctx: &mut ReadCtx<'_>, at: SlotSite, shape: CellShape, records: &mut Hydration<'_>) -> Result<(), HydrateError> {
+        <Vec<Option<SlotValue<T, A>>> as HydrateSlot>::take_held(held, cursor, ctx, at, shape, records)
     }
     fn separator_held(held: &mut Self::Held, tagged: bool) {
         held.separator(tagged);

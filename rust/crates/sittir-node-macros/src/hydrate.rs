@@ -138,7 +138,7 @@ fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result
         starts.push(quote!(let mut #acc = <#ty as ::sittir_core::arena::HydrateSlot>::held();));
         takes.push(quote! {
             __rt::Route::Slot { slot: #id, .. } => {
-                if let ::core::result::Result::Err(refusal) = <#ty as ::sittir_core::arena::HydrateSlot>::take_held(&mut #acc, cursor, ctx, #site, records) {
+                if let ::core::result::Result::Err(refusal) = <#ty as ::sittir_core::arena::HydrateSlot>::take_held(&mut #acc, cursor, ctx, #site, #shape, records) {
                     break 'walk ::core::result::Result::Err(refusal);
                 }
                 true
@@ -300,7 +300,7 @@ fn envelope(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Resu
     }
     let words = words_of(ident, attrs)?;
     let shape = crate::views::cell_shape(field, slot)?;
-    let content = quote!(let __content = ::sittir_core::arena::hydrate_wrapped::<#inner>(cursor, ctx, records, __rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into()););
+    let content = quote!(let __content = ::sittir_core::arena::hydrate_wrapped::<#inner>(cursor, ctx, records, #shape, __rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into()););
     let start = record_start(words);
     let end = record_end(&quote!(::core::option::Option::None), &quote!(::core::option::Option::None));
     Ok(quote! {

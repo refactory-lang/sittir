@@ -806,7 +806,9 @@ pub struct SideRecord {
     /// Whether a parsed record lies under an `ERROR`, whose interior no
     /// view names: navigation rooted at it is refused.
     pub held_by_error: bool,
-    /// A parsed node's navigation facts.
+    /// A parsed node's navigation facts; none where the slot naming its
+    /// record and its kind state them, as `RunNodes` then reads them from
+    /// the record's header, that slot and the kind.
     pub node: Option<NodeFacts>,
     /// A read's own side record: the address of its source's entry.
     pub source: Option<u32>,

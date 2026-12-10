@@ -448,7 +448,8 @@ fn holder_of<G: RecordGrammar, N: RecordCells>(arena: &dyn ArenaRead, site: Node
     match site {
         NodeSite::Record(at) => {
             let side = side_of(arena, at);
-            (side.node.expect("a parsed record's facts").kind, side.at.and_then(text_span))
+            let kind = side.node.map_or_else(|| header_of(arena.words(at, 1).expect("a header")[0], G::KIND_BITS).0, |facts| facts.kind);
+            (kind, side.at.and_then(text_span))
         }
         NodeSite::Row { holder, word } => {
             let mut at = 0;
