@@ -564,6 +564,16 @@
   {
     "scope": "grammar",
     "grammar": "python",
+    "code": "portable-pick-undecided",
+    "severity": "warning",
+    "canProceed": true,
+    "ownerKind": "bare_tuple_pattern",
+    "slotName": "elements",
+    "message": "pattern.rest: nothing picks among list_splat_pattern, splat_pattern_list in bare_tuple_pattern's slot elements"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
     "code": "portable-narrowing-intersected",
     "severity": "info",
     "canProceed": true,
@@ -594,22 +604,6 @@
     "code": "portable-emit-unplaced-arm",
     "severity": "warning",
     "canProceed": true,
-    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "python",
-    "code": "portable-emit-unplaced-arm",
-    "severity": "warning",
-    "canProceed": true,
     "message": "pattern.rest.map.pattern: expression.member is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
   },
   {
@@ -619,6 +613,22 @@
     "severity": "warning",
     "canProceed": true,
     "message": "pattern.rest.map.pattern: expression.subscript is a path the slot's type admits that arm 303's seats don't place, though another arm of pattern.rest.map does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.rest.pattern: expression.member is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-unplaced-arm",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "pattern.rest.pattern: expression.subscript is a path the slot's type admits that arm 302's seats don't place, though another arm of pattern.rest does"
   },
   {
     "scope": "grammar",
@@ -906,7 +916,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.bytes.raw: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.bytes.raw: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",
@@ -914,7 +924,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.bytes.raw.multiline: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.bytes.raw.multiline: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",
@@ -962,7 +972,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.raw: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.raw: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",
@@ -970,7 +980,7 @@
     "code": "portable-emit-unfit-slot",
     "severity": "warning",
     "canProceed": true,
-    "message": "literal.string.raw.multiline: arm 253's content slot is a list or has more than one seat"
+    "message": "literal.string.raw.multiline: arm 252's content slot is a list or has more than one seat"
   },
   {
     "scope": "grammar",

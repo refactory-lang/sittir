@@ -4245,11 +4245,11 @@ function wrapClassPattern$with(node: Held, setter: string, args: readonly unknow
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
+							: (RAW.buildClassPatternArguments as unknown as (...items: never[]) => never)(
 									...(v.map((item) => wrapHoisted(item, RAW.buildCasePattern, TSKindId.CasePattern)) as never[])
 								))(args)
 				],
-				TSKindId.ListPatternCasePatterns
+				TSKindId.ClassPatternArguments
 			);
 	}
 	throw new Error(`class_pattern has no $with.${setter}`);
@@ -4257,7 +4257,7 @@ function wrapClassPattern$with(node: Held, setter: string, args: readonly unknow
 
 function wrapClassPattern$arguments$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlot<T.ListPatternCasePatterns | undefined>(this, '_arguments', tree);
+	return hydrateSlot<T.ClassPatternArguments | undefined>(this, '_arguments', tree);
 }
 
 export function wrapComplexPattern(data: T.ComplexPattern, tree: TreeHandle): T.ComplexPattern.Parsed {
@@ -8292,31 +8292,16 @@ function wrapListPatternCasePatterns$with(node: Held, setter: string, args: read
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
 		case 'items':
-			return hoistedWith(
-				node,
-				'items',
-				'_item',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...v: NonEmptyArray<NonNullable<T.ListPatternCasePatterns['_item']>[number]>) =>
-						rebuilt(node, handle, () =>
-							wrapListPatternCasePatterns(
-								{
-									...$edited(data),
-									_item: admitSlot(handle, TSKindId.ListPatternCasePatterns, 'items', restItems('items', v))
-								},
-								tree
-							)
-						)
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildCasePattern(v), TSKindId.CasePattern)),
-				TSKindId.CasePattern
+			return applySetter(args, (...v: NonEmptyArray<NonNullable<T.ListPatternCasePatterns['_item']>[number]>) =>
+				rebuilt(node, handle, () =>
+					wrapListPatternCasePatterns(
+						{
+							...$edited(data),
+							_item: admitSlot(handle, TSKindId.ListPatternCasePatterns, 'items', restItems('items', v))
+						},
+						tree
+					)
+				)
 			);
 		case 'delimiter':
 			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
@@ -8324,11 +8309,6 @@ function wrapListPatternCasePatterns$with(node: Held, setter: string, args: read
 			);
 	}
 	throw new Error(`list_pattern_case_patterns has no $with.${setter}`);
-}
-
-function wrapListPatternCasePatterns$items$native(this: object) {
-	const tree = (this as Held)[READ_TREE]!;
-	return hydrateSlots<T.CasePattern>(this, '_item', tree);
 }
 
 function wrapDictPatternElements$listRead(this: object): readonly unknown[] {
@@ -9186,11 +9166,20 @@ function wrapCaseTuplePattern$with(node: Held, setter: string, args: readonly un
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.CaseTuplePattern['_elements']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapCaseTuplePattern(
-								{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseTuplePattern, 'elements', v) },
-								tree
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.ListPatternCasePatterns as const,
+									optional: true,
+									make: RAW.buildListPatternCasePatterns
+								},
+								(v: NonNullable<T.CaseTuplePattern['_elements']>) =>
+									wrapCaseTuplePattern(
+										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseTuplePattern, 'elements', v) },
+										tree
+									)
 							)
 						)
 					),
@@ -9199,9 +9188,7 @@ function wrapCaseTuplePattern$with(node: Held, setter: string, args: readonly un
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-									...(v.map((item) => wrapHoisted(item, RAW.buildCasePattern, TSKindId.CasePattern)) as never[])
-								))(args)
+							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.ListPatternCasePatterns
 			);
@@ -9299,11 +9286,20 @@ function wrapCaseListPattern$with(node: Held, setter: string, args: readonly unk
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (v: NonNullable<T.CaseListPattern['_elements']>) =>
+					applySetter(args, (...args: unknown[]) =>
 						rebuilt(node, handle, () =>
-							wrapCaseListPattern(
-								{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseListPattern, 'elements', v) },
-								tree
+							listSlotWith(
+								args,
+								{
+									kind: TSKindId.ListPatternCasePatterns as const,
+									optional: true,
+									make: RAW.buildListPatternCasePatterns
+								},
+								(v: NonNullable<T.CaseListPattern['_elements']>) =>
+									wrapCaseListPattern(
+										{ ...$edited(data), _elements: admitSlot(handle, TSKindId.CaseListPattern, 'elements', v) },
+										tree
+									)
 							)
 						)
 					),
@@ -9312,9 +9308,7 @@ function wrapCaseListPattern$with(node: Held, setter: string, args: readonly unk
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-									...(v.map((item) => wrapHoisted(item, RAW.buildCasePattern, TSKindId.CasePattern)) as never[])
-								))(args)
+							: (RAW.buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.ListPatternCasePatterns
 			);
@@ -9736,6 +9730,122 @@ function wrapPrintStatementPlain$with(node: Held, setter: string, args: readonly
 function wrapPrintStatementPlain$arguments$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<T.PrintArguments>(this, '_arguments', tree);
+}
+
+function wrapClassPatternArguments$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+export function wrapClassPatternArguments(
+	data: T.ClassPatternArguments,
+	tree: TreeHandle
+): T.ClassPatternArguments.Parsed {
+	const handle = currentHandle();
+	const listedLength = storedElements(data._item).length;
+	const node = {
+		...data,
+		$type: TSKindId.ClassPatternArguments as const,
+		$with: undefined as unknown as object,
+		items: O.objectClassPatternArguments$items,
+		length: listedLength,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: (data as { readonly _delimiter?: unknown })._delimiter ?? undefined,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapClassPatternArguments$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		items: O.objectClassPatternArguments$with$items,
+		delimiter: O.objectClassPatternArguments$with$delimiter,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	holdReadItems(node, wrapClassPatternArguments$listRead);
+	return node as unknown as T.ClassPatternArguments.Parsed;
+}
+function wrapClassPatternArguments$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.ClassPatternArguments;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'items':
+			return hoistedWith(
+				node,
+				'items',
+				'_item',
+				'content',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...v: NonEmptyArray<NonNullable<T.ClassPatternArguments['_item']>[number]>) =>
+						rebuilt(node, handle, () =>
+							wrapClassPatternArguments(
+								{
+									...$edited(data),
+									_item: admitSlot(handle, TSKindId.ClassPatternArguments, 'items', restItems('items', v))
+								},
+								tree
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildCasePattern(v), TSKindId.CasePattern)),
+				TSKindId.CasePattern
+			);
+		case 'delimiter':
+			return applySetter(args, (v: NonNullable<{ delimiter?: Delimiter.None | Delimiter.Trailing }['delimiter']>) =>
+				rebuilt(node, handle, () => wrapClassPatternArguments({ ...$edited(data), _delimiter: v }, tree))
+			);
+	}
+	throw new Error(`class_pattern_arguments has no $with.${setter}`);
+}
+
+function wrapClassPatternArguments$items$native(this: object) {
+	const tree = (this as Held)[READ_TREE]!;
+	return hydrateSlots<T.CasePattern>(this, '_item', tree);
 }
 
 export function wrapComprehensionClauses(
@@ -15635,7 +15745,6 @@ function viewCasePattern(data: RecordPosition, tree: TreeHandle): T.CasePattern.
 function viewSimplePattern$content(this: RecordHandle) {
 	return viewSlot<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -15724,7 +15833,6 @@ function viewCaseAsPattern(data: RecordPosition, tree: TreeHandle): T.CaseAsPatt
 function viewUnionPattern$left(this: RecordHandle) {
 	return viewSlot<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -15745,7 +15853,6 @@ function viewUnionPattern$left(this: RecordHandle) {
 function viewUnionPattern$right(this: RecordHandle) {
 	return viewSlot<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -15866,7 +15973,6 @@ function viewDictPattern(data: RecordPosition, tree: TreeHandle): T.DictPattern.
 function viewKeyValuePattern$key(this: RecordHandle) {
 	return viewSlot<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -15930,7 +16036,6 @@ function viewKeywordPattern$name(this: RecordHandle) {
 function viewKeywordPattern$pattern(this: RecordHandle) {
 	return viewSlot<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -15979,7 +16084,7 @@ function viewClassPattern$type(this: RecordHandle) {
 }
 function viewClassPattern$arguments(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ListPatternCasePatterns | undefined>(this, 3, 1, 1, 3),
+		viewSlot<T.ClassPatternArguments | undefined>(this, 3, 1, 1, 3),
 		[
 			function (this: RecordHandle) {
 				return viewSlots<T.CasePattern>(this, 2, 1, 1, 1, 2);
@@ -15992,7 +16097,7 @@ function viewClassPattern$arguments(this: RecordHandle) {
 	);
 }
 function viewClassPattern$arguments$native(this: RecordHandle) {
-	return viewSlot<T.ListPatternCasePatterns | undefined>(this, 3, 1, 1, 3);
+	return viewSlot<T.ClassPatternArguments | undefined>(this, 3, 1, 1, 3);
 }
 function viewClassPattern(data: RecordPosition, tree: TreeHandle): T.ClassPattern.Parsed {
 	const node = {
@@ -18525,18 +18630,7 @@ function viewArgumentListElements(data: RecordPosition, tree: TreeHandle): T.Arg
 }
 
 function viewListPatternCasePatterns$items(this: RecordHandle) {
-	return hoistRead(
-		viewSlots<T.CasePattern>(this, 2, 1, 1, 1, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>(this, 2, 1, 1, 2);
-			}
-		],
-		true
-	);
-}
-function viewListPatternCasePatterns$items$native(this: RecordHandle) {
-	return viewSlots<T.CasePattern>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.CasePattern | T.RestPattern>(this, 2, 1, 1, 1, 2);
 }
 function viewListPatternCasePatterns$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -18602,7 +18696,7 @@ function viewListPatternCasePatterns(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewDictPatternElements$items(this: RecordHandle) {
-	return viewSlots<T.KeyValuePattern | T.SplatPattern>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.KeyValuePattern | T.MapRestPattern>(this, 2, 1, 1, 1, 2);
 }
 function viewDictPatternElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -19130,14 +19224,7 @@ function viewExceptClauseExceptionAs(data: RecordPosition, tree: TreeHandle): T.
 function viewCaseTuplePattern$elements(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ListPatternCasePatterns | undefined>(this, 2, 1, 1, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.CasePattern>(this, 2, 1, 1, 1, 2);
-			},
-			function (this: RecordHandle) {
-				return viewSlot<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>(this, 2, 1, 1, 2);
-			}
-		],
+		[listElementsHop(undefined, 'items')],
 		true
 	);
 }
@@ -19211,14 +19298,7 @@ function viewCaseTuplePattern(data: RecordPosition, tree: TreeHandle): T.CaseTup
 function viewCaseListPattern$elements(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ListPatternCasePatterns | undefined>(this, 2, 1, 1, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.CasePattern>(this, 2, 1, 1, 1, 2);
-			},
-			function (this: RecordHandle) {
-				return viewSlot<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>(this, 2, 1, 1, 2);
-			}
-		],
+		[listElementsHop(undefined, 'items')],
 		true
 	);
 }
@@ -19539,6 +19619,83 @@ function viewPrintStatementPlain(data: RecordPosition, tree: TreeHandle): T.Prin
 	node.delimiter = listOption(listView.list, 'delimiter', undefined) ?? undefined;
 	holdReadItems(node, viewPrintStatementPlain$listRead);
 	return node as unknown as T.PrintStatementPlain.Parsed;
+}
+
+function viewClassPatternArguments$items(this: RecordHandle) {
+	return hoistRead(
+		viewSlots<T.CasePattern>(this, 2, 1, 1, 1, 2),
+		[
+			function (this: RecordHandle) {
+				return viewSlot<T.CaseAsPattern | T.KeywordPattern | T.SimplePattern>(this, 2, 1, 1, 2);
+			}
+		],
+		true
+	);
+}
+function viewClassPatternArguments$items$native(this: RecordHandle) {
+	return viewSlots<T.CasePattern>(this, 2, 1, 1, 1, 2);
+}
+function viewClassPatternArguments$listRead(this: object): readonly unknown[] {
+	return listItems(ownerElements(this, 'items'), undefined);
+}
+function viewClassPatternArguments(data: RecordPosition, tree: TreeHandle): T.ClassPatternArguments.Parsed {
+	const node = {
+		$type: TSKindId.ClassPatternArguments as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		items: viewClassPatternArguments$items,
+		length: 0,
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: undefined as unknown,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { items: $with$items, delimiter: $with$delimiter, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.length = recordLength(node, 2, 1, 1, 1, 2);
+	node.delimiter = recordDelimiter(node) ?? undefined;
+	holdReadItems(node, viewClassPatternArguments$listRead);
+	return node as unknown as T.ClassPatternArguments.Parsed;
 }
 
 function viewComprehensionClauses$contents(this: RecordHandle) {
@@ -21515,7 +21672,7 @@ function viewNames(data: RecordPosition, tree: TreeHandle): T.Names.Parsed {
 }
 
 function viewBareTuplePattern$elements(this: RecordHandle) {
-	return viewSlots<T.Pattern | T.CasePattern>(this, 2, 1, 1, 1, 2);
+	return viewSlots<T.Pattern | T.CasePattern | T.RestPattern>(this, 2, 1, 1, 1, 2);
 }
 function viewBareTuplePattern$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'elements'), undefined);
@@ -22311,6 +22468,7 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.PrintChevronArguments]: (d, t) => wrapPrintChevronArguments(d as unknown as T.PrintChevronArguments, t),
 	[TSKindId.PrintStatementChevron]: (d, t) => wrapPrintStatementChevron(d as unknown as T.PrintStatementChevron, t),
 	[TSKindId.PrintStatementPlain]: (d, t) => wrapPrintStatementPlain(d as unknown as T.PrintStatementPlain, t),
+	[TSKindId.ClassPatternArguments]: (d, t) => wrapClassPatternArguments(d as unknown as T.ClassPatternArguments, t),
 	[TSKindId.ComprehensionClauses]: (d, t) => wrapComprehensionClauses(d as unknown as T.ComprehensionClauses, t),
 	[TSKindId.IntegerHexLong]: (d, t) => wrapIntegerHexLong(d as unknown as T.IntegerHexLong, t),
 	[TSKindId.IntegerHexPlain]: (d, t) => wrapIntegerHexPlain(d as unknown as T.IntegerHexPlain, t),
@@ -22517,6 +22675,7 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.PrintChevronArguments]: viewPrintChevronArguments,
 	[TSKindId.PrintStatementChevron]: viewPrintStatementChevron,
 	[TSKindId.PrintStatementPlain]: viewPrintStatementPlain,
+	[TSKindId.ClassPatternArguments]: viewClassPatternArguments,
 	[TSKindId.ComprehensionClauses]: viewComprehensionClauses,
 	[TSKindId.IntegerHexLong]: viewIntegerHexLong,
 	[TSKindId.IntegerHexPlain]: viewIntegerHexPlain,
@@ -22878,13 +23037,6 @@ export const nativeSlots: NativeSlots = Object.freeze({
 				: wrapTypes$items$native.call(this);
 		}
 	}),
-	[TSKindId.ListPatternCasePatterns]: Object.freeze({
-		items(this: object) {
-			return isRecordPosition(this)
-				? viewListPatternCasePatterns$items$native.call(this as unknown as RecordHandle)
-				: wrapListPatternCasePatterns$items$native.call(this);
-		}
-	}),
 	[TSKindId.TypeParams]: Object.freeze({
 		items(this: object) {
 			return isRecordPosition(this)
@@ -22923,6 +23075,13 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return isRecordPosition(this)
 				? viewPrintStatementPlain$arguments$native.call(this as unknown as RecordHandle)
 				: wrapPrintStatementPlain$arguments$native.call(this);
+		}
+	}),
+	[TSKindId.ClassPatternArguments]: Object.freeze({
+		items(this: object) {
+			return isRecordPosition(this)
+				? viewClassPatternArguments$items$native.call(this as unknown as RecordHandle)
+				: wrapClassPatternArguments$items$native.call(this);
 		}
 	}),
 	[TSKindId.ParenthesizedImportList]: Object.freeze({

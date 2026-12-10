@@ -278,8 +278,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.struct.field'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Read<PythonMap, 'pattern.tuple.bare'>
@@ -17555,8 +17553,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.struct.field'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
@@ -17719,8 +17715,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.struct.field'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
@@ -17776,8 +17770,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.struct.field'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
@@ -17841,7 +17833,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.struct.field'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
@@ -17921,7 +17912,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.map'>
 								| V.Read<PythonMap, 'pattern.or'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.rest.map'>
 								| V.Read<PythonMap, 'pattern.struct.field'>
 								| V.Read<PythonMap, 'pattern.tuple'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
@@ -17938,10 +17928,7 @@ export interface PythonMap extends V.GrammarMap {
 				  >;
 		};
 		readonly 'pattern.map': {
-			readonly elements:
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
-				| V.Unmapped<'python:key_value_pattern'>;
+			readonly elements: V.Read<PythonMap, 'pattern.rest.map'> | V.Unmapped<'python:key_value_pattern'>;
 		};
 		readonly 'pattern.or': {
 			readonly left:
@@ -17986,8 +17973,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
@@ -18040,8 +18025,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
@@ -18118,8 +18101,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.list'>
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
-				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
 				| '_'
@@ -18180,7 +18161,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.struct.field'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
@@ -18260,7 +18240,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.map'>
 								| V.Read<PythonMap, 'pattern.or'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.rest.map'>
 								| V.Read<PythonMap, 'pattern.struct.field'>
 								| V.Read<PythonMap, 'pattern.tuple'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
@@ -18324,7 +18303,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'pattern.map'>
 				| V.Read<PythonMap, 'pattern.or'>
 				| V.Read<PythonMap, 'pattern.rest'>
-				| V.Read<PythonMap, 'pattern.rest.map'>
 				| V.Read<PythonMap, 'pattern.struct.field'>
 				| V.Read<PythonMap, 'pattern.tuple'>
 				| V.Text<PythonMap, 'pattern.wildcard'>
@@ -18405,7 +18383,6 @@ export interface PythonMap extends V.GrammarMap {
 								| V.Read<PythonMap, 'pattern.map'>
 								| V.Read<PythonMap, 'pattern.or'>
 								| V.Read<PythonMap, 'pattern.rest'>
-								| V.Read<PythonMap, 'pattern.rest.map'>
 								| V.Read<PythonMap, 'pattern.struct.field'>
 								| V.Read<PythonMap, 'pattern.tuple'>
 								| V.Text<PythonMap, 'pattern.wildcard'>
@@ -22747,6 +22724,7 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'literal.string.interpolated.raw': { readonly elements: 'expression.interpolation' };
 		readonly 'literal.string.interpolated.raw.multiline': { readonly elements: 'expression.interpolation' };
 		readonly 'pattern.expression.call.construct': { readonly type: 'identifier.qualified' };
+		readonly 'pattern.map': { readonly elements: 'pattern.rest.map' };
 		readonly 'statement.match': { readonly arms: 'clause.case.match' };
 		readonly 'statement.resource': { readonly resources: 'element.resource' };
 		readonly 'statement.try': { readonly handlers: 'clause.catch' };
@@ -22776,14 +22754,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
 			readonly pattern: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
 				readonly 'pattern.tuple.bare':
 					| Exclude<PythonMap['nodes']['pattern.tuple.bare'], { readonly $type: CasePatternList['$type'] }>
 					| SupertypeSurface<CasePatternList, T.BoundByKindId>
@@ -24576,40 +24546,6 @@ export interface PythonMap extends V.GrammarMap {
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
 			};
 		};
-		readonly 'pattern.as': {
-			readonly pattern: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
-			};
-		};
-		readonly 'pattern.expression.call.construct': {
-			readonly arguments: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
-			};
-			readonly fields: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
-			};
-		};
 		readonly 'pattern.list': {
 			readonly elements: {
 				readonly 'pattern.rest':
@@ -24634,52 +24570,10 @@ export interface PythonMap extends V.GrammarMap {
 							},
 							T.ParsedByKindId
 					  >;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
 			};
 		};
 		readonly 'pattern.map': {
 			readonly elements: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
-			};
-		};
-		readonly 'pattern.or': {
-			readonly left: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
-			};
-			readonly right: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
-			};
-		};
-		readonly 'pattern.struct.field': {
-			readonly pattern: {
-				readonly 'pattern.rest':
-					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: SplatPatternList['$type'] }>
-					| SupertypeSurface<SplatPatternList, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternList, T.ParsedByKindId>;
 				readonly 'pattern.rest.map':
 					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
 					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
@@ -24710,10 +24604,6 @@ export interface PythonMap extends V.GrammarMap {
 							},
 							T.ParsedByKindId
 					  >;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
 			};
 		};
 		readonly 'pattern.tuple.bare': {
@@ -24740,10 +24630,6 @@ export interface PythonMap extends V.GrammarMap {
 							},
 							T.ParsedByKindId
 					  >;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: SplatPatternDictionary['$type'] }>
-					| SupertypeSurface<SplatPatternDictionary, T.BoundByKindId>
-					| SupertypeSurface<SplatPatternDictionary, T.ParsedByKindId>;
 			};
 		};
 		readonly 'statement.assert': {
@@ -25292,9 +25178,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
-				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.struct.field': 'field';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.tuple.bare': 'bare';
@@ -38489,9 +38374,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
-				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.struct.field': 'field';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
@@ -38629,9 +38513,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
-				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.struct.field': 'field';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
@@ -38677,9 +38560,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
-				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.struct.field': 'field';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
@@ -38729,16 +38611,13 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
 				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.struct.field': 'field';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 			};
-		};
-		readonly 'pattern.map': {
-			readonly elements: { readonly 'pattern.rest': 'rest'; readonly 'pattern.rest.map': 'map' };
 		};
 		readonly 'pattern.or': {
 			readonly left: {
@@ -38781,9 +38660,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
-				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 			};
@@ -38827,9 +38705,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
-				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 			};
@@ -38881,9 +38758,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
-				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
 			};
@@ -38932,9 +38808,9 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
 				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.struct.field': 'field';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';
@@ -38984,9 +38860,9 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'pattern.complex.subtract': 'subtract';
 				readonly 'pattern.expression.call.construct': 'construct';
 				readonly 'pattern.list': 'list';
+				readonly 'pattern.map': 'map';
 				readonly 'pattern.or': 'or';
 				readonly 'pattern.rest': 'rest';
-				readonly 'pattern.rest.map': 'rest.map';
 				readonly 'pattern.struct.field': 'field';
 				readonly 'pattern.tuple': 'tuple';
 				readonly 'pattern.wildcard': 'wildcard';

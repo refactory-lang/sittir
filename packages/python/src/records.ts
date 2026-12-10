@@ -451,6 +451,7 @@ export const records = {
 		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
 	PrintStatementPlainNode: { words: 3, builtWords: 3, arguments: { word: 2, width: 1, forms: 1, built: 2 } },
+	ClassPatternArgumentsNode: { words: 3, builtWords: 3, item: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	ComprehensionClausesNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	IntegerHexLongNode: {
 		words: 10,

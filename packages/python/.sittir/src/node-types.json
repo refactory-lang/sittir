@@ -482,20 +482,6 @@
     ]
   },
   {
-    "type": "splat_pattern",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "map_rest_pattern",
-        "named": true
-      },
-      {
-        "type": "rest_pattern",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "type_param",
     "named": true,
     "subtypes": [
@@ -1398,7 +1384,7 @@
         "required": false,
         "types": [
           {
-            "type": "list_pattern_case_patterns",
+            "type": "class_pattern_arguments",
             "named": true
           }
         ]
@@ -1409,6 +1395,22 @@
         "types": [
           {
             "type": "dotted_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "class_pattern_arguments",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "case_pattern",
             "named": true
           }
         ]
@@ -1937,7 +1939,7 @@
             "named": true
           },
           {
-            "type": "splat_pattern",
+            "type": "map_rest_pattern",
             "named": true
           }
         ]
@@ -2999,10 +3001,6 @@
             "named": true
           },
           {
-            "type": "splat_pattern",
-            "named": true
-          },
-          {
             "type": "string",
             "named": true
           },
@@ -3122,10 +3120,6 @@
           },
           {
             "type": "simple_pattern_negative",
-            "named": true
-          },
-          {
-            "type": "splat_pattern",
             "named": true
           },
           {
@@ -3262,6 +3256,10 @@
         "types": [
           {
             "type": "case_pattern",
+            "named": true
+          },
+          {
+            "type": "rest_pattern",
             "named": true
           }
         ]
@@ -4004,10 +4002,6 @@
         },
         {
           "type": "simple_pattern_negative",
-          "named": true
-        },
-        {
-          "type": "splat_pattern",
           "named": true
         },
         {
@@ -4914,10 +4908,6 @@
             "named": true
           },
           {
-            "type": "splat_pattern",
-            "named": true
-          },
-          {
             "type": "string",
             "named": true
           },
@@ -4985,10 +4975,6 @@
           },
           {
             "type": "simple_pattern_negative",
-            "named": true
-          },
-          {
-            "type": "splat_pattern",
             "named": true
           },
           {

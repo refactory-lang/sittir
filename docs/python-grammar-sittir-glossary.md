@@ -446,10 +446,11 @@ one splat and is now a parenthesized expression.
 				// (KNOWN_ISSUES).
 				//
 				// The full `_simple_pattern` reconstruction (base body verbatim except
-				// arms 3/4) is deliberate: a numeric-key transform would flat-broadcast
-				// across the choice. Arm ORDER must stay identical — the patches
-				// entry `_simple_pattern: [..., { '11': variant('negative') }]` composes
-				// on top of this body and addresses the negative-literal arm by index.
+				// arms 3/4, and without `splat_pattern`, which only the sequence and
+				// mapping lists hold) is deliberate: a numeric-key transform would
+				// flat-broadcast across the choice. Arm ORDER must stay identical — the
+				// patches entry `_simple_pattern: [{ '10': … }, { '10/2': variant('negative') }]`
+				// composes on top of this body and addresses the negative-literal arm by index.
 ```
 
 ```text
@@ -722,6 +723,8 @@ shrinks.
   factory-storage and ir-storage all regress. missing detector: 'alias-shape' ← a repeated slot whose
   every arm is a hidden terminal.
 - `_simple_pattern` (declared `'alias-shape'`, unverified: no detector): without it `from` loses a case.
+  Its second cause, `accepts-invalid-syntax`, is witnessed: a star or double-star pattern is no case pattern
+  of its own (PEP 634), so `*name` sits only in the sequence lists and `**name` only in the mapping list.
   missing detector: 'alias-shape' ← an alias spanning part of a seq, or a restructure that changes the parse.
 - `patch-without-cause` on `list_comprehension`, `dictionary_comprehension`,
   `set_comprehension` and `generator_expression`: their

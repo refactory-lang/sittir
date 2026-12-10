@@ -22,7 +22,6 @@ export interface KindMembers {
 		| TSKindId.DecoratedDefinition
 		| TSKindId.MatchStatement;
 	[TSKindId.WithClause]: TSKindId.WithClauseBare | TSKindId.WithClauseParen;
-	[TSKindId.SplatPattern]: TSKindId.RestPattern | TSKindId.MapRestPattern;
 	[TSKindId.Parameter]:
 		| TSKindId.RestPattern
 		| TSKindId.MapRestPattern
@@ -681,6 +680,9 @@ export interface IsGuards {
 	printStatementPlain<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.PrintStatementPlain };
+	classPatternArguments<T extends { readonly $type: number } | number>(
+		v: T
+	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ClassPatternArguments };
 	comprehensionClauses<T extends { readonly $type: number } | number>(
 		v: T
 	): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.ComprehensionClauses };
@@ -1013,7 +1015,9 @@ export interface IsGuards {
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.SuiteEmpty };
 	};
 	readonly splatPattern: {
-		<T extends { readonly $type: number } | number>(v: T): v is NarrowTo<T, KindMembers[TSKindId.SplatPattern]>;
+		<T extends { readonly $type: number } | number>(
+			v: T
+		): v is NarrowTo<T, TSKindId.RestPattern | TSKindId.MapRestPattern>;
 		list<T extends { readonly $type: number } | number>(
 			v: T
 		): v is Extract<T, { readonly $type: number }> & { readonly $type: TSKindId.RestPattern };
@@ -1336,16 +1340,16 @@ const _supertype_simpleStatement_ids = new Set<number>([
 const _supertype_compoundStatement_ids = new Set<number>([156, 162, 163, 164, 167, 170, 179, 183, 159]);
 const _supertype_withClause_ids = new Set<number>([308, 309]);
 const _supertype_suite_ids = new Set<number>([310, 311, 312]);
-const _supertype_splatPattern_ids = new Set<number>([206, 207]);
-const _supertype_parameter_ids = new Set<number>([206, 207, 1, 230, 204, 205, 202, 264, 263]);
-const _supertype_pattern_ids = new Set<number>([206, 1, 227, 226, 202, 203]);
+const _supertype_splatPattern_ids = new Set<number>([205, 206]);
+const _supertype_parameter_ids = new Set<number>([205, 206, 1, 229, 203, 204, 201, 263, 262]);
+const _supertype_pattern_ids = new Set<number>([205, 1, 226, 225, 201, 202]);
 const _supertype_expression_ids = new Set<number>([
-	219, 218, 212, 213, 206, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-	70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 251, 148, 208
+	218, 217, 211, 212, 205, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
+	70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148, 207
 ]);
 const _supertype_primaryExpression_ids = new Set<number>([
-	206, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70, 215, 226, 227,
-	229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63
+	205, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69, 70, 214, 225, 226,
+	228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63
 ]);
 const _supertype_assignment_ids = new Set<number>([304, 305, 306]);
 const _supertype_escapeSequence_ids = new Set<number>([104, 105, 106, 107, 108, 109, 110]);
@@ -1359,12 +1363,11 @@ const _supertype_integerBinary_ids = new Set<number>([94, 95]);
 const _supertype_integerLegacyOctal_ids = new Set<number>([96, 97]);
 const _supertype_integerDecimal_ids = new Set<number>([98, 99, 100]);
 const _supertype_layout_ids = new Set<number>([128, 129, 130, 121, 131, 132]);
-const _supertype_320_ids = new Set<number>([135, 360, 156, 162, 163, 164, 167, 319, 179, 323, 159]);
+const _supertype_320_ids = new Set<number>([135, 361, 156, 162, 163, 164, 167, 319, 179, 323, 159]);
 
 const _members = new Map<number, ReadonlySet<number>>([
 	[TSKindId.Statement, _supertype_statement_ids],
 	[TSKindId.WithClause, _supertype_withClause_ids],
-	[TSKindId.SplatPattern, _supertype_splatPattern_ids],
 	[TSKindId.Parameter, _supertype_parameter_ids],
 	[TSKindId.Pattern, _supertype_pattern_ids],
 	[TSKindId.Expression, _supertype_expression_ids],
@@ -1618,6 +1621,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TupleElements_guard = _g(TSKindId.TupleElements);
 	const _kind_PrintArguments_guard = _g(TSKindId.PrintArguments);
 	const _kind_PrintChevronArguments_guard = _g(TSKindId.PrintChevronArguments);
+	const _kind_ClassPatternArguments_guard = _g(TSKindId.ClassPatternArguments);
 	const _kind_ComprehensionClauses_guard = _g(TSKindId.ComprehensionClauses);
 	const _kind_SplatPatternList_guard = _g(TSKindId.SplatPatternList);
 	const _kind_SplatPatternDictionary_guard = _g(TSKindId.SplatPatternDictionary);
@@ -1765,11 +1769,11 @@ export function guardsWith(test: KindTest): IsGuards {
 		block: _kind_SuiteBlock_guard,
 		empty: _kind_SuiteEmpty_guard
 	});
-	const _supertype_splatPattern_guard = _vg(_mg(195), {
+	const _supertype_splatPattern_guard = _vg(_sg(_supertype_splatPattern_ids), {
 		list: _kind_RestPattern_guard,
 		dictionary: _kind_MapRestPattern_guard
 	});
-	const _supertype_parameter_guard = _vg(_mg(200), {
+	const _supertype_parameter_guard = _vg(_mg(199), {
 		identifier: _kind_Identifier_guard,
 		typed: _kind_TypedParameter_guard,
 		default: _kind_DefaultParameter_guard,
@@ -1780,7 +1784,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		positionalSeparator: _kind_PositionalSeparator_guard,
 		dictionarySplat: _kind_MapRestPattern_guard
 	});
-	const _supertype_pattern_guard = _vg(_mg(201), {
+	const _supertype_pattern_guard = _vg(_mg(200), {
 		identifier: _kind_Identifier_guard,
 		subscript: _kind_Subscript_guard,
 		attribute: _kind_Attribute_guard,
@@ -1788,12 +1792,12 @@ export function guardsWith(test: KindTest): IsGuards {
 		tuple: _kind_TuplePattern_guard,
 		list: _kind_ListPattern_guard
 	});
-	const _supertype_assignment_guard = _vg(_mg(221), {
+	const _supertype_assignment_guard = _vg(_mg(220), {
 		eq: _kind_AssignmentEq_guard,
 		type: _kind_AssignmentType_guard,
 		typed: _kind_AssignmentTyped_guard
 	});
-	const _supertype_escapeSequence_guard = _vg(_mg(257), {
+	const _supertype_escapeSequence_guard = _vg(_mg(256), {
 		unicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
 		unicodeWide: _kind_EscapeSequenceUnicodeWide_guard,
 		hex: _kind_EscapeSequenceHex_guard,
@@ -1802,7 +1806,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		simple: _kind_EscapeSequenceSimple_guard,
 		named: _kind_EscapeSequenceNamed_guard
 	});
-	const _supertype_float_guard = _vg(_mg(261), {
+	const _supertype_float_guard = _vg(_mg(260), {
 		point: _kind_FloatPoint_guard,
 		leadingPoint: _kind_FloatLeadingPoint_guard,
 		scientific: _kind_FloatScientific_guard
@@ -1811,7 +1815,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		newline: _kind_LineContinuationNewline_guard,
 		nul: _kind_LineContinuationNul_guard
 	});
-	const _supertype_typeParam_guard = _vg(_mg(277), {
+	const _supertype_typeParam_guard = _vg(_mg(276), {
 		typeVar: _kind_TypeParamTypeVar_guard,
 		typeVarTuple: _kind_TypeParamTypeVarTuple_guard,
 		paramSpec: _kind_TypeParamParamSpec_guard
@@ -1837,14 +1841,14 @@ export function guardsWith(test: KindTest): IsGuards {
 		imaginary: _kind_IntegerDecimalImaginary_guard,
 		plain: _kind_IntegerDecimalPlain_guard
 	});
-	const _supertype_integer_guard = _vg(_mg(260), {
+	const _supertype_integer_guard = _vg(_mg(259), {
 		hex: _supertype_integerHex_guard,
 		octal: _supertype_integerOctal_guard,
 		binary: _supertype_integerBinary_guard,
 		legacyOctal: _supertype_integerLegacyOctal_guard,
 		decimal: _supertype_integerDecimal_guard
 	});
-	const _supertype_primaryExpression_guard = _vg(_mg(211), {
+	const _supertype_primaryExpression_guard = _vg(_mg(210), {
 		await: _kind_Await_guard,
 		binary: _kind_BinaryOperator_guard,
 		identifier: _kind_Identifier_guard,
@@ -1871,7 +1875,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		ellipsis: _kind_Ellipsis_guard,
 		listSplat: _kind_RestPattern_guard
 	});
-	const _supertype_expression_guard = _vg(_mg(210), {
+	const _supertype_expression_guard = _vg(_mg(209), {
 		comparison: _kind_ComparisonOperator_guard,
 		not: _kind_NotOperator_guard,
 		boolean: _kind_BooleanOperator_guard,
@@ -2010,6 +2014,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		printChevronArguments: _kind_PrintChevronArguments_guard,
 		printStatementChevron: _kind_PrintStatementChevron_guard,
 		printStatementPlain: _kind_PrintStatementPlain_guard,
+		classPatternArguments: _kind_ClassPatternArguments_guard,
 		comprehensionClauses: _kind_ComprehensionClauses_guard,
 		integerHexLong: _kind_IntegerHexLong_guard,
 		integerHexPlain: _kind_IntegerHexPlain_guard,

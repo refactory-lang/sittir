@@ -2434,15 +2434,6 @@
           },
           {
             "type": "SYMBOL",
-            "name": "splat_pattern",
-            "annotations": {
-              "variant": "splat_pattern",
-              "variantOf": "_simple_pattern",
-              "definedBy": "enrich"
-            }
-          },
-          {
-            "type": "SYMBOL",
             "name": "union_pattern",
             "annotations": {
               "variant": "union_pattern",
@@ -2793,10 +2784,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "list_pattern_case_patterns",
-                "annotations": {
-                  "symbolSource": "group-lift"
-                }
+                "name": "class_pattern_arguments"
               },
               {
                 "type": "BLANK"
@@ -6807,8 +6795,22 @@
           "type": "FIELD",
           "name": "item",
           "content": {
-            "type": "SYMBOL",
-            "name": "case_pattern"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "case_pattern"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "splat_pattern_list"
+                },
+                "named": true,
+                "value": "rest_pattern"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "enriched"
@@ -6827,8 +6829,22 @@
                 "type": "FIELD",
                 "name": "item",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "case_pattern"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "case_pattern"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "splat_pattern_list"
+                      },
+                      "named": true,
+                      "value": "rest_pattern"
+                    }
+                  ]
                 },
                 "annotations": {
                   "fieldSource": "enriched"
@@ -6876,8 +6892,17 @@
                 }
               },
               {
-                "type": "SYMBOL",
-                "name": "splat_pattern"
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "splat_pattern_dictionary",
+                  "annotations": {
+                    "variant": "dictionary",
+                    "variantOf": "splat_pattern"
+                  }
+                },
+                "named": true,
+                "value": "map_rest_pattern"
               }
             ]
           },
@@ -6913,8 +6938,17 @@
                       }
                     },
                     {
-                      "type": "SYMBOL",
-                      "name": "splat_pattern"
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "splat_pattern_dictionary",
+                        "annotations": {
+                          "variant": "dictionary",
+                          "variantOf": "splat_pattern"
+                        }
+                      },
+                      "named": true,
+                      "value": "map_rest_pattern"
                     }
                   ]
                 },
@@ -7464,8 +7498,22 @@
               "type": "FIELD",
               "name": "elements",
               "content": {
-                "type": "SYMBOL",
-                "name": "case_pattern"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "case_pattern"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "splat_pattern_list"
+                    },
+                    "named": true,
+                    "value": "rest_pattern"
+                  }
+                ]
               },
               "annotations": {
                 "fieldSource": "override"
@@ -7486,8 +7534,22 @@
                 "type": "FIELD",
                 "name": "elements",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "case_pattern"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "case_pattern"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "splat_pattern_list"
+                      },
+                      "named": true,
+                      "value": "rest_pattern"
+                    }
+                  ]
                 },
                 "annotations": {
                   "fieldSource": "override"
@@ -7507,8 +7569,22 @@
               "type": "FIELD",
               "name": "elements",
               "content": {
-                "type": "SYMBOL",
-                "name": "case_pattern"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "case_pattern"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "splat_pattern_list"
+                    },
+                    "named": true,
+                    "value": "rest_pattern"
+                  }
+                ]
               },
               "annotations": {
                 "fieldSource": "override"
@@ -7914,6 +7990,57 @@
     "_wildcard_pattern": {
       "type": "STRING",
       "value": "_"
+    },
+    "class_pattern_arguments": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "item",
+          "content": {
+            "type": "SYMBOL",
+            "name": "case_pattern"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "FIELD",
+                "name": "item",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "case_pattern"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": ","
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        }
+      ]
     },
     "comprehension_clauses": {
       "type": "FIELD",

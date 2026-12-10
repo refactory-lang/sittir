@@ -26,7 +26,9 @@ import {
 	vocabulary,
 	enrich,
 	wire,
-	edit
+	edit,
+	narrow,
+	match
 } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const ANY_CASE_EITHER_ORDER = { case: true, order: true } as const;
@@ -69,6 +71,19 @@ const MATCH_BLOCK_WITNESSES = [
 const EXEC_PRODUCTION = 'Python 2 exec_stmt: `exec` expr [`in` test [`,` test]]: an exec takes at most a globals and a locals mapping';
 const EXEC_WITNESSES = [
 	{ text: 'exec code in a, b, c\n', form: ['exec', { symbol: 'identifier' }, 'in', { symbol: 'expression' }, ',', { symbol: 'expression' }, ',', { symbol: 'expression' }], kind: 'exec_statement', production: EXEC_PRODUCTION }
+] as const;
+
+const SPLAT_PRODUCTION =
+	'Python match statement (PEP 634): a star pattern `*name` is only an element of a sequence pattern, and a double-star pattern `**name` only the last entry of a mapping pattern (CPython: invalid syntax)';
+const SPLAT_OUTSIDE_SEQUENCE_WITNESSES = [
+	{ text: 'match x:\n    case C(*a):\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case [**a]:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case *a:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case {"k": *a}:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
+	{ text: 'match x:\n    case *a | b:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION }
+] as const;
+const SPLAT_IN_MAPPING_WITNESSES = [
+	{ text: 'match x:\n    case {*a}: pass\n', form: ['{', { symbol: 'splat_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION }
 ] as const;
 
 const ASSERT_PRODUCTION = 'Python assert_stmt: `assert` expression [`,` expression]: an assert takes its condition and at most one message';
@@ -392,8 +407,12 @@ export default grammar(enrich(base), wire({
 
 		class_pattern: {
 			0: field('name'),
-			2: field('arguments')
+			2: ($) => field('arguments', optional($.class_pattern_arguments))
 		},
+
+		list_pattern_case_patterns: { 'item:': ($) => choice($.case_pattern, $.splat_pattern_list) },
+
+		dict_pattern: { 'elements:/item:': narrow.except(match('splat_pattern_list')) },
 
 		comparison_operator: {
 			0: field('left'),
@@ -415,8 +434,8 @@ export default grammar(enrich(base), wire({
 
 		// See docs/python-grammar-sittir-glossary.md::_simple_pattern
 		_simple_pattern: [
-			{ '11': ($) => choice($.integer, $.float, seq('-', field('value', choice($.integer, $.float)))) },
-			{ '11/2': variant('negative') }
+			{ '10': ($) => choice($.integer, $.float, seq('-', field('value', choice($.integer, $.float)))) },
+			{ '10/2': variant('negative') }
 		],
 
 		constrained_type: {
@@ -599,7 +618,7 @@ export default grammar(enrich(base), wire({
 			[{ text: '(x) = y\n', form: ['(', { symbol: 'pattern' }, ')'], kind: 'tuple_pattern', meaning: 'Binds the entire value, rather than unpacking a one-element tuple (#550).' }],
 			($, original) => edit(original, { 1: field('elements', optional(alias($._tuple_pattern_elements, $.tuple_pattern_elements))) })
 		),
-		case_pattern_list: vocabulary(($) => tupleElements(field('item', $.case_pattern))),
+		case_pattern_list: vocabulary(($) => tupleElements(field('item', choice($.case_pattern, $.splat_pattern_list)))),
 		case_clause: reauthored(
 			'semantic-gap',
 			[
@@ -673,12 +692,11 @@ export default grammar(enrich(base), wire({
 			choice(prec(1, $.print_statement_chevron), prec(-3, prec.dynamic(-1, $.print_statement_plain)))
 		),
 		// See docs/python-grammar-sittir-glossary.md::_simple_pattern
-		_simple_pattern: reauthored('alias-shape', ($) =>
+		_simple_pattern: reauthored([['alias-shape'], ['accepts-invalid-syntax', SPLAT_OUTSIDE_SEQUENCE_WITNESSES]], ($) =>
 			prec(
 				1,
 				choice(
 					$.class_pattern,
-					$.splat_pattern,
 					$.union_pattern,
 					$.case_list_pattern,
 					$.case_tuple_pattern,
@@ -696,6 +714,9 @@ export default grammar(enrich(base), wire({
 			)
 		),
 
-		_wildcard_pattern: vocabulary(($) => '_')
+		_wildcard_pattern: vocabulary(($) => '_'),
+
+		class_pattern_arguments: vocabulary(($) => seq(field('item', $.case_pattern), repeat(seq(',', field('item', $.case_pattern))), optional(','))),
+		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => original)
 	}
 }));

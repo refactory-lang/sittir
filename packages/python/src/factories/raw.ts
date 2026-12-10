@@ -148,6 +148,7 @@ export const buildPrintChevronArguments = dispatched(() => backend().buildPrintC
 export const buildPrintStatementChevron = dispatched(() => backend().buildPrintStatementChevron);
 export const buildPrintStatementPlain = dispatched(() => backend().buildPrintStatementPlain);
 export const buildWildcardPattern = O.buildWildcardPattern;
+export const buildClassPatternArguments = dispatched(() => backend().buildClassPatternArguments);
 export const buildComprehensionClauses = dispatched(() => backend().buildComprehensionClauses);
 export const buildIntegerHexLong = dispatched(() => backend().buildIntegerHexLong);
 export const buildIntegerHexPlain = dispatched(() => backend().buildIntegerHexPlain);
@@ -359,6 +360,7 @@ export const _factoryMap = {
 	print_statement_chevron: buildPrintStatementChevron,
 	print_statement_plain: buildPrintStatementPlain,
 	wildcard_pattern: buildWildcardPattern,
+	class_pattern_arguments: buildClassPatternArguments,
 	comprehension_clauses: buildComprehensionClauses,
 	integer_hex_long: buildIntegerHexLong,
 	integer_hex_plain: buildIntegerHexPlain,

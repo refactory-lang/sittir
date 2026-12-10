@@ -821,6 +821,12 @@
 			"field": "class_pattern_after"
 		}
 	],
+	"class_pattern_arguments": [
+		{
+			"kind": "slot",
+			"name": "item"
+		}
+	],
 	"collection_elements": [
 		{
 			"kind": "slot",

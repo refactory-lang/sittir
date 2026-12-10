@@ -145,6 +145,7 @@ export {
 	buildPrintStatementChevron,
 	buildPrintStatementPlain,
 	buildWildcardPattern,
+	buildClassPatternArguments,
 	buildComprehensionClauses,
 	buildIntegerHexLong,
 	buildIntegerHexPlain,
@@ -235,11 +236,6 @@ export const execStatement$seated: Seat<
 	T.ExecStatement.BuildArgs,
 	ReturnType<typeof F.buildExecStatement>
 > = K.execStatement$flatten$execStatementGroup(F.buildExecStatement, F.buildExecStatementGroup);
-
-export const classPattern$seated: Seat<
-	T.ClassPattern.BuildArgs,
-	ReturnType<typeof F.buildClassPattern>
-> = K.classPattern$arguments(F.buildClassPattern, F.buildListPatternCasePatterns);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.BuildArgs,

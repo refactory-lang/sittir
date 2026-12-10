@@ -152,7 +152,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		};
 	};
 	readonly execStatement: Builders['execStatement$seated'];
-	readonly classPattern: Builders['classPattern$seated'];
 	readonly floatPoint: Builders['floatPoint$seated'];
 	readonly floatLeadingPoint: Builders['floatLeadingPoint$seated'];
 	readonly slice: Builders['slice$seated'];
@@ -249,41 +248,13 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly keywordPattern$classPattern: <
 		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
+			ConfigObject<ArgsOf<Builders['buildClassPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildKeywordPattern']>
-	) => ReturnType<Builders['buildKeywordPattern']>;
-	readonly keywordPattern$list: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Builders['buildRestPattern']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Builders['buildRestPattern']>[0];
-				}
-			>,
-		options?: OptionsArg<Builders['buildKeywordPattern']>
-	) => ReturnType<Builders['buildKeywordPattern']>;
-	readonly keywordPattern$dictionary: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
-			pattern: ArgsOf<Builders['buildMapRestPattern']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildKeywordPattern']>[0], 'pattern'> & {
-					pattern: ArgsOf<Builders['buildMapRestPattern']>[0];
-				}
+					ConfigObject<ArgsOf<Builders['buildClassPattern']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildKeywordPattern']>
 	) => ReturnType<Builders['buildKeywordPattern']>;
@@ -687,8 +658,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildKeywordPattern']>;
 	readonly keywordPattern: Builders['buildKeywordPattern'] & {
 		readonly classPattern: Overlay.Routes<Builders>['keywordPattern$classPattern'];
-		readonly list: Overlay.Routes<Builders>['keywordPattern$list'];
-		readonly dictionary: Overlay.Routes<Builders>['keywordPattern$dictionary'];
 		readonly unionPattern: Overlay.Routes<Builders>['keywordPattern$unionPattern'];
 		readonly caseListPattern: Overlay.Routes<Builders>['keywordPattern$caseListPattern'];
 		readonly caseTuplePattern: Overlay.Routes<Builders>['keywordPattern$caseTuplePattern'];
@@ -728,12 +697,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly wildcardPattern: Overlay.Routes<Builders>['keywordPattern$wildcardPattern'];
 	};
 	readonly simplePattern$classPattern: Seat<
-		ArgsOf<Overlay.Routes<Builders>['classPattern']>,
-		ReturnType<typeof F.buildSimplePattern>
-	>;
-	readonly simplePattern$list: Seat<ArgsOf<Builders['buildRestPattern']>, ReturnType<typeof F.buildSimplePattern>>;
-	readonly simplePattern$dictionary: Seat<
-		ArgsOf<Builders['buildMapRestPattern']>,
+		ArgsOf<Builders['buildClassPattern']>,
 		ReturnType<typeof F.buildSimplePattern>
 	>;
 	readonly simplePattern$unionPattern: Seat<
@@ -859,8 +823,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly simplePattern: Builders['buildSimplePattern'] & {
 		readonly classPattern: Overlay.Routes<Builders>['simplePattern$classPattern'];
-		readonly list: Overlay.Routes<Builders>['simplePattern$list'];
-		readonly dictionary: Overlay.Routes<Builders>['simplePattern$dictionary'];
 		readonly unionPattern: Overlay.Routes<Builders>['simplePattern$unionPattern'];
 		readonly caseListPattern: Overlay.Routes<Builders>['simplePattern$caseListPattern'];
 		readonly caseTuplePattern: Overlay.Routes<Builders>['simplePattern$caseTuplePattern'];
@@ -913,14 +875,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly casePattern$keywordPattern$classPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['keywordPattern$classPattern']>,
-		ReturnType<typeof F.buildCasePattern>
-	>;
-	readonly casePattern$keywordPattern$list: Seat<
-		ArgsOf<Overlay.Routes<Builders>['keywordPattern$list']>,
-		ReturnType<typeof F.buildCasePattern>
-	>;
-	readonly casePattern$keywordPattern$dictionary: Seat<
-		ArgsOf<Overlay.Routes<Builders>['keywordPattern$dictionary']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
 	readonly casePattern$keywordPattern$unionPattern: Seat<
@@ -1081,14 +1035,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$classPattern']>,
 		ReturnType<typeof F.buildCasePattern>
 	>;
-	readonly casePattern$simplePattern$list: Seat<
-		ArgsOf<Overlay.Routes<Builders>['simplePattern$list']>,
-		ReturnType<typeof F.buildCasePattern>
-	>;
-	readonly casePattern$simplePattern$dictionary: Seat<
-		ArgsOf<Overlay.Routes<Builders>['simplePattern$dictionary']>,
-		ReturnType<typeof F.buildCasePattern>
-	>;
 	readonly casePattern$simplePattern$unionPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$unionPattern']>,
 		ReturnType<typeof F.buildCasePattern>
@@ -1247,8 +1193,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly caseAsPattern: Overlay.Routes<Builders>['casePattern$caseAsPattern'];
 		readonly keywordPattern: Overlay.Routes<Builders>['casePattern$keywordPattern'] & {
 			readonly classPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$classPattern'];
-			readonly list: Overlay.Routes<Builders>['casePattern$keywordPattern$list'];
-			readonly dictionary: Overlay.Routes<Builders>['casePattern$keywordPattern$dictionary'];
 			readonly unionPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$unionPattern'];
 			readonly caseListPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseListPattern'];
 			readonly caseTuplePattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseTuplePattern'];
@@ -1289,8 +1233,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		};
 		readonly simplePattern: Overlay.Routes<Builders>['casePattern$simplePattern'] & {
 			readonly classPattern: Overlay.Routes<Builders>['casePattern$simplePattern$classPattern'];
-			readonly list: Overlay.Routes<Builders>['casePattern$simplePattern$list'];
-			readonly dictionary: Overlay.Routes<Builders>['casePattern$simplePattern$dictionary'];
 			readonly unionPattern: Overlay.Routes<Builders>['casePattern$simplePattern$unionPattern'];
 			readonly caseListPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseListPattern'];
 			readonly caseTuplePattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseTuplePattern'];
@@ -1332,39 +1274,13 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly keyValuePattern$classPattern: <
 		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
+			ConfigObject<ArgsOf<Builders['buildClassPattern']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Builders>['classPattern']>[0]>
-			>,
-		options?: OptionsArg<Builders['buildKeyValuePattern']>
-	) => ReturnType<Builders['buildKeyValuePattern']>;
-	readonly keyValuePattern$list: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Builders['buildRestPattern']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & { key: ArgsOf<Builders['buildRestPattern']>[0] }
-			>,
-		options?: OptionsArg<Builders['buildKeyValuePattern']>
-	) => ReturnType<Builders['buildKeyValuePattern']>;
-	readonly keyValuePattern$dictionary: <
-		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
-			key: ArgsOf<Builders['buildMapRestPattern']>[0];
-		}
-	>(
-		config: V &
-			RefuseUndeclared<
-				V,
-				OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
-					key: ArgsOf<Builders['buildMapRestPattern']>[0];
-				}
+					ConfigObject<ArgsOf<Builders['buildClassPattern']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildKeyValuePattern']>
 	) => ReturnType<Builders['buildKeyValuePattern']>;
@@ -1760,8 +1676,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildKeyValuePattern']>;
 	readonly keyValuePattern: Builders['buildKeyValuePattern'] & {
 		readonly classPattern: Overlay.Routes<Builders>['keyValuePattern$classPattern'];
-		readonly list: Overlay.Routes<Builders>['keyValuePattern$list'];
-		readonly dictionary: Overlay.Routes<Builders>['keyValuePattern$dictionary'];
 		readonly unionPattern: Overlay.Routes<Builders>['keyValuePattern$unionPattern'];
 		readonly caseListPattern: Overlay.Routes<Builders>['keyValuePattern$caseListPattern'];
 		readonly caseTuplePattern: Overlay.Routes<Builders>['keyValuePattern$caseTuplePattern'];
@@ -3787,18 +3701,6 @@ export const execStatement$flatten$execStatementGroup =
 		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, execStatementGroup: _c(child)(inner) } : rest, options);
 	};
 
-export const classPattern$arguments = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
-	parent: PF,
-	child: CF
-) => {
-	return (config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['arguments'];
-		if (!Array.isArray(seat)) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(parent, { ..._o(config), arguments: _c(child)(...seat) }, options);
-	};
-};
-
 export const floatPoint$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	(...args: readonly unknown[]): R =>
@@ -3838,24 +3740,6 @@ export const keywordPattern$classPattern =
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(inner) } as never, options as never);
-	};
-export const keywordPattern$list =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { pattern: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
-	};
-export const keywordPattern$dictionary =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'pattern'> & { pattern: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { pattern: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, pattern: _c(child)(seated) } as never, options as never);
 	};
 export const keywordPattern$unionPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -4126,14 +4010,6 @@ export const simplePattern$classPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const simplePattern$list =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const simplePattern$dictionary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const simplePattern$unionPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -4279,14 +4155,6 @@ export const casePattern$keywordPattern$classPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const casePattern$keywordPattern$list =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const casePattern$keywordPattern$dictionary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const casePattern$keywordPattern$unionPattern =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -4416,14 +4284,6 @@ export const casePattern$keywordPattern$decimal$plain =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 export const casePattern$simplePattern$classPattern =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const casePattern$simplePattern$list =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-export const casePattern$simplePattern$dictionary =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -4566,18 +4426,6 @@ export const keyValuePattern$classPattern =
 			else rest[key] = value;
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(inner) } as never, options as never);
-	};
-export const keyValuePattern$list =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { key: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(seated) } as never, options as never);
-	};
-export const keyValuePattern$dictionary =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'key'> & { key: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { key: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, key: _c(child)(seated) } as never, options as never);
 	};
 export const keyValuePattern$unionPattern =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>

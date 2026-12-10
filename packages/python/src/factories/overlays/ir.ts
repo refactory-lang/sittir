@@ -62,7 +62,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly dictPattern: Builders['buildDictPattern'];
 	readonly keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'];
 	readonly keywordPattern: Overlay.Routes<Builders>['keywordPattern'];
-	readonly classPattern: Overlay.Routes<Builders>['classPattern'];
+	readonly classPattern: Builders['buildClassPattern'];
 	readonly complexPattern: Builders['buildComplexPattern'];
 	readonly parametersElements: Builders['buildParametersElements'];
 	readonly patterns: Builders['buildPatterns'];
@@ -130,6 +130,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly printChevronArguments: Builders['buildPrintChevronArguments'];
 	readonly printStatementChevron: Builders['buildPrintStatementChevron'];
 	readonly printStatementPlain: Builders['buildPrintStatementPlain'];
+	readonly classPatternArguments: Builders['buildClassPatternArguments'];
 	readonly comprehensionClauses: Builders['buildComprehensionClauses'];
 	readonly integerHexLong: Builders['buildIntegerHexLong'];
 	readonly integerHexPlain: Builders['buildIntegerHexPlain'];
@@ -295,7 +296,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const execStatement: Overlay.Routes<Builders>['execStatement'] = $at('execStatement$seated');
-	const classPattern: Overlay.Routes<Builders>['classPattern'] = $at('classPattern$seated');
 	const floatPoint: Overlay.Routes<Builders>['floatPoint'] = $at('floatPoint$seated');
 	const floatLeadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'] = $at('floatLeadingPoint$seated');
 	const slice: Overlay.Routes<Builders>['slice'] = $at('slice$seated');
@@ -409,15 +409,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const keywordPattern$classPattern: Overlay.Routes<Builders>['keywordPattern$classPattern'] =
-		K.keywordPattern$classPattern($at('buildKeywordPattern'), classPattern);
-	const keywordPattern$list: Overlay.Routes<Builders>['keywordPattern$list'] = K.keywordPattern$list(
-		$at('buildKeywordPattern'),
-		$at('buildRestPattern')
-	);
-	const keywordPattern$dictionary: Overlay.Routes<Builders>['keywordPattern$dictionary'] = K.keywordPattern$dictionary(
-		$at('buildKeywordPattern'),
-		$at('buildMapRestPattern')
-	);
+		K.keywordPattern$classPattern($at('buildKeywordPattern'), $at('buildClassPattern'));
 	const keywordPattern$unionPattern: Overlay.Routes<Builders>['keywordPattern$unionPattern'] =
 		K.keywordPattern$unionPattern($at('buildKeywordPattern'), $at('buildUnionPattern'));
 	const keywordPattern$caseListPattern: Overlay.Routes<Builders>['keywordPattern$caseListPattern'] =
@@ -515,8 +507,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const keywordPattern: Overlay.Routes<Builders>['keywordPattern'] = Object.freeze(
 		Object.assign(delegate($at('buildKeywordPattern')), {
 			classPattern: keywordPattern$classPattern,
-			list: keywordPattern$list,
-			dictionary: keywordPattern$dictionary,
 			unionPattern: keywordPattern$unionPattern,
 			caseListPattern: keywordPattern$caseListPattern,
 			caseTuplePattern: keywordPattern$caseTuplePattern,
@@ -564,15 +554,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const simplePattern$classPattern: Overlay.Routes<Builders>['simplePattern$classPattern'] =
-		K.simplePattern$classPattern(F.buildSimplePattern, classPattern);
-	const simplePattern$list: Overlay.Routes<Builders>['simplePattern$list'] = K.simplePattern$list(
-		F.buildSimplePattern,
-		$at('buildRestPattern')
-	);
-	const simplePattern$dictionary: Overlay.Routes<Builders>['simplePattern$dictionary'] = K.simplePattern$dictionary(
-		F.buildSimplePattern,
-		$at('buildMapRestPattern')
-	);
+		K.simplePattern$classPattern(F.buildSimplePattern, $at('buildClassPattern'));
 	const simplePattern$unionPattern: Overlay.Routes<Builders>['simplePattern$unionPattern'] =
 		K.simplePattern$unionPattern(F.buildSimplePattern, $at('buildUnionPattern'));
 	const simplePattern$caseListPattern: Overlay.Routes<Builders>['simplePattern$caseListPattern'] =
@@ -678,8 +660,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const simplePattern: Overlay.Routes<Builders>['simplePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildSimplePattern')), {
 			classPattern: simplePattern$classPattern,
-			list: simplePattern$list,
-			dictionary: simplePattern$dictionary,
 			unionPattern: simplePattern$unionPattern,
 			caseListPattern: simplePattern$caseListPattern,
 			caseTuplePattern: simplePattern$caseTuplePattern,
@@ -738,10 +718,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const casePattern$keywordPattern$classPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$classPattern'] =
 		K.casePattern$keywordPattern$classPattern(F.buildCasePattern, keywordPattern.classPattern);
-	const casePattern$keywordPattern$list: Overlay.Routes<Builders>['casePattern$keywordPattern$list'] =
-		K.casePattern$keywordPattern$list(F.buildCasePattern, keywordPattern.list);
-	const casePattern$keywordPattern$dictionary: Overlay.Routes<Builders>['casePattern$keywordPattern$dictionary'] =
-		K.casePattern$keywordPattern$dictionary(F.buildCasePattern, keywordPattern.dictionary);
 	const casePattern$keywordPattern$unionPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$unionPattern'] =
 		K.casePattern$keywordPattern$unionPattern(F.buildCasePattern, keywordPattern.unionPattern);
 	const casePattern$keywordPattern$caseListPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseListPattern'] =
@@ -808,10 +784,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.casePattern$keywordPattern$decimal$plain(F.buildCasePattern, keywordPattern.decimal.plain);
 	const casePattern$simplePattern$classPattern: Overlay.Routes<Builders>['casePattern$simplePattern$classPattern'] =
 		K.casePattern$simplePattern$classPattern(F.buildCasePattern, simplePattern.classPattern);
-	const casePattern$simplePattern$list: Overlay.Routes<Builders>['casePattern$simplePattern$list'] =
-		K.casePattern$simplePattern$list(F.buildCasePattern, simplePattern.list);
-	const casePattern$simplePattern$dictionary: Overlay.Routes<Builders>['casePattern$simplePattern$dictionary'] =
-		K.casePattern$simplePattern$dictionary(F.buildCasePattern, simplePattern.dictionary);
 	const casePattern$simplePattern$unionPattern: Overlay.Routes<Builders>['casePattern$simplePattern$unionPattern'] =
 		K.casePattern$simplePattern$unionPattern(F.buildCasePattern, simplePattern.unionPattern);
 	const casePattern$simplePattern$caseListPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseListPattern'] =
@@ -882,8 +854,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			keywordPattern: Object.freeze(
 				Object.assign(casePattern$keywordPattern, {
 					classPattern: casePattern$keywordPattern$classPattern,
-					list: casePattern$keywordPattern$list,
-					dictionary: casePattern$keywordPattern$dictionary,
 					unionPattern: casePattern$keywordPattern$unionPattern,
 					caseListPattern: casePattern$keywordPattern$caseListPattern,
 					caseTuplePattern: casePattern$keywordPattern$caseTuplePattern,
@@ -936,8 +906,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			simplePattern: Object.freeze(
 				Object.assign(casePattern$simplePattern, {
 					classPattern: casePattern$simplePattern$classPattern,
-					list: casePattern$simplePattern$list,
-					dictionary: casePattern$simplePattern$dictionary,
 					unionPattern: casePattern$simplePattern$unionPattern,
 					caseListPattern: casePattern$simplePattern$caseListPattern,
 					caseTuplePattern: casePattern$simplePattern$caseTuplePattern,
@@ -990,13 +958,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		} as const)
 	);
 	const keyValuePattern$classPattern: Overlay.Routes<Builders>['keyValuePattern$classPattern'] =
-		K.keyValuePattern$classPattern($at('buildKeyValuePattern'), classPattern);
-	const keyValuePattern$list: Overlay.Routes<Builders>['keyValuePattern$list'] = K.keyValuePattern$list(
-		$at('buildKeyValuePattern'),
-		$at('buildRestPattern')
-	);
-	const keyValuePattern$dictionary: Overlay.Routes<Builders>['keyValuePattern$dictionary'] =
-		K.keyValuePattern$dictionary($at('buildKeyValuePattern'), $at('buildMapRestPattern'));
+		K.keyValuePattern$classPattern($at('buildKeyValuePattern'), $at('buildClassPattern'));
 	const keyValuePattern$unionPattern: Overlay.Routes<Builders>['keyValuePattern$unionPattern'] =
 		K.keyValuePattern$unionPattern($at('buildKeyValuePattern'), $at('buildUnionPattern'));
 	const keyValuePattern$caseListPattern: Overlay.Routes<Builders>['keyValuePattern$caseListPattern'] =
@@ -1088,8 +1050,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildKeyValuePattern')), {
 			classPattern: keyValuePattern$classPattern,
-			list: keyValuePattern$list,
-			dictionary: keyValuePattern$dictionary,
 			unionPattern: keyValuePattern$unionPattern,
 			caseListPattern: keyValuePattern$caseListPattern,
 			caseTuplePattern: keyValuePattern$caseTuplePattern,
@@ -2468,7 +2428,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		dictPattern: $at('buildDictPattern'),
 		keyValuePattern: keyValuePattern,
 		keywordPattern: keywordPattern,
-		classPattern: classPattern,
+		classPattern: $at('buildClassPattern'),
 		complexPattern: $at('buildComplexPattern'),
 		parametersElements: $at('buildParametersElements'),
 		patterns: $at('buildPatterns'),
@@ -2536,6 +2496,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		printChevronArguments: $at('buildPrintChevronArguments'),
 		printStatementChevron: $at('buildPrintStatementChevron'),
 		printStatementPlain: $at('buildPrintStatementPlain'),
+		classPatternArguments: $at('buildClassPatternArguments'),
 		comprehensionClauses: $at('buildComprehensionClauses'),
 		integerHexLong: $at('buildIntegerHexLong'),
 		integerHexPlain: $at('buildIntegerHexPlain'),

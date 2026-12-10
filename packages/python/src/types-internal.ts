@@ -52,7 +52,7 @@ export type PatternList = {
 
 export type CasePatternList = {
 	readonly $type: TSKindId.BareTuplePattern;
-	readonly elements: () => NonEmptyArray<CasePattern>;
+	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList>;
 };
 
 export type SplatPatternList = {

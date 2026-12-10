@@ -285,7 +285,7 @@
 (splat_pattern_dictionary) @pattern.splat.dictionary
 (splat_pattern_dictionary name: (_) @pattern)
 (class_pattern name: (_) @type) @pattern.expression.call.construct
-(class_pattern arguments: (list_pattern_case_patterns item: (_) @arguments item: (case_pattern (keyword_pattern)) @fields))
+(class_pattern arguments: (class_pattern_arguments item: (_) @arguments item: (case_pattern (keyword_pattern)) @fields))
 (keyword_pattern value: (_) @pattern) @pattern.struct.field
 (wildcard_pattern) @pattern.wildcard
 (complex_pattern) @pattern.complex

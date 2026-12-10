@@ -4972,7 +4972,6 @@ function withCasePattern(node: object, setter: string, args: readonly unknown[])
 export function buildSimplePattern<
 	V extends Admit<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -4993,7 +4992,6 @@ export function buildSimplePattern<
 export function buildSimplePattern(
 	value: Admit<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -5028,7 +5026,6 @@ function buildSimplePattern$patch(
 	source: object,
 	value: Admit<
 		| T.ClassPattern
-		| T.SplatPattern
 		| T.UnionPattern
 		| T.CaseListPattern
 		| T.CaseTuplePattern
@@ -5068,7 +5065,6 @@ function withSimplePattern(node: object, setter: string, args: readonly unknown[
 					value: Admit<
 						NonNullable<
 							| T.ClassPattern
-							| T.SplatPattern
 							| T.UnionPattern
 							| T.CaseListPattern
 							| T.CaseTuplePattern
@@ -5331,11 +5327,11 @@ export function buildDictPattern(): T.EmptyDictPattern;
 export function buildDictPattern<V extends Admit<T.DictPatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
-export function buildDictPattern<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>>(
+export function buildDictPattern<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPattern>;
-export function buildDictPattern<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>>(
+export function buildDictPattern<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
@@ -5684,10 +5680,10 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
+				: (buildClassPatternArguments as unknown as (...items: never[]) => never)(
 						...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
 					),
-		TSKindId.ListPatternCasePatterns
+		TSKindId.ClassPatternArguments
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, arguments: _arguments });
@@ -5710,10 +5706,10 @@ function buildClassPattern$patch(source: object, config: T.ClassPattern.Config):
 		(v: readonly never[]) =>
 			v.length === 0
 				? undefined
-				: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
+				: (buildClassPatternArguments as unknown as (...items: never[]) => never)(
 						...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
 					),
-		TSKindId.ListPatternCasePatterns
+		TSKindId.ClassPatternArguments
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_pattern', { type: _type, arguments: _arguments });
@@ -5759,10 +5755,10 @@ function buildClassPattern$set(
 				(v: readonly never[]) =>
 					v.length === 0
 						? undefined
-						: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
+						: (buildClassPatternArguments as unknown as (...items: never[]) => never)(
 								...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
 							),
-				TSKindId.ListPatternCasePatterns
+				TSKindId.ClassPatternArguments
 			);
 			return setSlot(
 				source,
@@ -5801,11 +5797,11 @@ function withClassPattern(node: object, setter: string, args: readonly unknown[]
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
+							: (buildClassPatternArguments as unknown as (...items: never[]) => never)(
 									...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
 								))(args)
 				],
-				TSKindId.ListPatternCasePatterns
+				TSKindId.ClassPatternArguments
 			);
 	}
 	throw new Error(`class_pattern has no $with.${setter}`);
@@ -6644,8 +6640,8 @@ export function buildAsPattern(config: T.AsPattern.Config): T.AsPattern.Bound {
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
+				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148, 207
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6669,8 +6665,8 @@ function buildAsPattern$patch(source: object, config: T.AsPattern.Config): T.AsP
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 		[
 			[
-				218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
+				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148, 207
 			],
 			(v: unknown) => buildAsPatternTarget(v as never)
 		]
@@ -6717,8 +6713,8 @@ function buildAsPattern$set(
 			const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
 				[
 					[
-						218, 212, 213, 219, 262, 214, 1, 253, 252, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68,
-						69, 70, 215, 226, 227, 229, 238, 243, 241, 244, 239, 245, 240, 247, 246, 63, 206, 251, 148, 208
+						217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68,
+						69, 70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 205, 250, 148, 207
 					],
 					(v: unknown) => buildAsPatternTarget(v as never)
 				]
@@ -11443,15 +11439,15 @@ function withArgumentListElements(node: object, setter: string, args: readonly u
 	throw new Error(`argument_list_elements has no $with.${setter}`);
 }
 
-export function buildListPatternCasePatterns<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
-export function buildListPatternCasePatterns<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
 export function buildListPatternCasePatterns(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.CasePattern>)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.CasePattern | T.RestPattern>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -11460,11 +11456,13 @@ export function buildListPatternCasePatterns(
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.CasePattern>>;
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
+		Admit<T.CasePattern | T.RestPattern>
+	>;
 	return _buildListPatternCasePatterns(elements, options);
 }
 function _buildListPatternCasePatterns(
-	elements: NonEmptyArray<Admit<T.CasePattern>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
@@ -11485,7 +11483,7 @@ function _buildListPatternCasePatterns(
 
 function _buildListPatternCasePatterns$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.CasePattern>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
@@ -11506,7 +11504,7 @@ function _buildListPatternCasePatterns$patch(
 function _buildListPatternCasePatterns$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.CasePattern>>]
+		| ['items', NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.ListPatternCasePatterns.Bound {
 	if (!patchesByCopy(source)) {
@@ -11519,10 +11517,11 @@ function _buildListPatternCasePatterns$set(
 					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
 				);
 			case 'delimiter':
-				return _buildListPatternCasePatterns$patch(source, inputs.elements as NonEmptyArray<Admit<T.CasePattern>>, {
-					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
-					...input
-				});
+				return _buildListPatternCasePatterns$patch(
+					source,
+					inputs.elements as NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>,
+					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
+				);
 		}
 	}
 	switch (slot) {
@@ -11557,23 +11556,8 @@ function withListPatternCasePatterns(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return hoistedWith(
-				node,
-				'items',
-				'_item',
-				'content',
-				false,
-				undefined,
-				handle,
-				args,
-				(args) =>
-					applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern>>) =>
-						rebuilt(node, handle, () => _buildListPatternCasePatterns$set(node, 'items', vs))
-					),
-				undefined,
-				(args: readonly never[]) =>
-					args.map((v) => wrapHoisted(v, (v: never) => buildCasePattern(v), TSKindId.CasePattern)),
-				TSKindId.CasePattern
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>) =>
+				rebuilt(node, handle, () => _buildListPatternCasePatterns$set(node, 'items', vs))
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
@@ -11583,15 +11567,15 @@ function withListPatternCasePatterns(node: object, setter: string, args: readonl
 	throw new Error(`list_pattern_case_patterns has no $with.${setter}`);
 }
 
-export function buildDictPatternElements<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>>(
+export function buildDictPatternElements<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPatternElements>;
-export function buildDictPatternElements<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>>(
+export function buildDictPatternElements<A extends NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.KeyValuePattern | T.SplatPattern>)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.KeyValuePattern | T.MapRestPattern>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -11601,12 +11585,12 @@ export function buildDictPatternElements(
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
 	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
-		Admit<T.KeyValuePattern | T.SplatPattern>
+		Admit<T.KeyValuePattern | T.MapRestPattern>
 	>;
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
-	elements: NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>,
+	elements: NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -11627,7 +11611,7 @@ function _buildDictPatternElements(
 
 function _buildDictPatternElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>,
+	elements: NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -11648,7 +11632,7 @@ function _buildDictPatternElements$patch(
 function _buildDictPatternElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>]
+		| ['items', NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
 ): T.DictPatternElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -11663,7 +11647,7 @@ function _buildDictPatternElements$set(
 			case 'delimiter':
 				return _buildDictPatternElements$patch(
 					source,
-					inputs.elements as NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>,
+					inputs.elements as NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>,
 					{ ...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input }
 				);
 		}
@@ -11700,7 +11684,7 @@ function withDictPatternElements(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'items':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.KeyValuePattern | T.SplatPattern>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.KeyValuePattern | T.MapRestPattern>>) =>
 				rebuilt(node, handle, () => _buildDictPatternElements$set(node, 'items', vs))
 			);
 		case 'delimiter':
@@ -12535,11 +12519,11 @@ export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern<V extends Admit<T.ListPatternCasePatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
 export function buildCaseTuplePattern(...args: unknown[]) {
@@ -12618,17 +12602,21 @@ function withCaseTuplePattern(node: object, setter: string, args: readonly unkno
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ListPatternCasePatterns>>) =>
-						rebuilt(node, handle, () => _buildCaseTuplePattern$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ListPatternCasePatterns as const, optional: true, make: buildListPatternCasePatterns },
+								(value?: Admit<NonNullable<T.ListPatternCasePatterns>>) => _buildCaseTuplePattern$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-									...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
-								))(args)
+							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.ListPatternCasePatterns
 			);
@@ -12640,11 +12628,11 @@ export function buildCaseListPattern(): T.EmptyCaseListPattern;
 export function buildCaseListPattern<V extends Admit<T.ListPatternCasePatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+export function buildCaseListPattern<A extends NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+export function buildCaseListPattern<A extends NonEmptyArray<Admit<T.CasePattern | T.RestPattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
 export function buildCaseListPattern(...args: unknown[]) {
@@ -12723,17 +12711,21 @@ function withCaseListPattern(node: object, setter: string, args: readonly unknow
 				handle,
 				args,
 				(args) =>
-					applySetter(args, (value?: Admit<NonNullable<T.ListPatternCasePatterns>>) =>
-						rebuilt(node, handle, () => _buildCaseListPattern$patch(node, value))
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								args,
+								{ kind: TSKindId.ListPatternCasePatterns as const, optional: true, make: buildListPatternCasePatterns },
+								(value?: Admit<NonNullable<T.ListPatternCasePatterns>>) => _buildCaseListPattern$patch(node, value)
+							)
+						)
 					),
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
 						v.length === 0
 							? undefined
-							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-									...(v.map((item) => wrapHoisted(item, buildCasePattern, TSKindId.CasePattern)) as never[])
-								))(args)
+							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
 				TSKindId.ListPatternCasePatterns
 			);
@@ -13259,6 +13251,146 @@ function withPrintStatementPlain(node: object, setter: string, args: readonly un
 }
 
 export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
+
+export function buildClassPatternArguments<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildClassPatternArguments>;
+export function buildClassPatternArguments<A extends NonEmptyArray<Admit<T.CasePattern>>>(
+	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildClassPatternArguments>;
+export function buildClassPatternArguments(
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.CasePattern>)[]
+) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.CasePattern>>;
+	return _buildClassPatternArguments(elements, options);
+}
+function _buildClassPatternArguments(
+	elements: NonEmptyArray<Admit<T.CasePattern>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.ClassPatternArguments.Bound {
+	currentHandle()?.admit?.(TSKindId.ClassPatternArguments, elements);
+	const _item = elements;
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'class_pattern_arguments', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ClassPatternArguments as const, { _item });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ClassPatternArguments as const);
+		storeList(arena, record, 2, _item);
+		storeListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ClassPatternArguments.Bound;
+	});
+}
+
+function _buildClassPatternArguments$patch(
+	source: object,
+	elements: NonEmptyArray<Admit<T.CasePattern>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
+): T.ClassPatternArguments.Bound {
+	currentHandle()?.admit?.(TSKindId.ClassPatternArguments, elements);
+	const _item = elements;
+	const _delimiter = options.delimiter;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'class_pattern_arguments', { items: _item });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ClassPatternArguments as const, { _item });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.ClassPatternArguments as const);
+		patchList(arena, record, 2, 2, _item);
+		patchListOptions(arena, record, _delimiter, undefined);
+		const node = arena.view(record);
+		return node as unknown as T.ClassPatternArguments.Bound;
+	});
+}
+function _buildClassPatternArguments$set(
+	source: object,
+	...[slot, input]:
+		| ['items', NonEmptyArray<Admit<T.CasePattern>>]
+		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing }]
+): T.ClassPatternArguments.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'items':
+				return _buildClassPatternArguments$patch(
+					source,
+					input,
+					inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }
+				);
+			case 'delimiter':
+				return _buildClassPatternArguments$patch(source, inputs.elements as NonEmptyArray<Admit<T.CasePattern>>, {
+					...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing }),
+					...input
+				});
+		}
+	}
+	switch (slot) {
+		case 'items': {
+			const elements = input;
+			const _item = elements;
+			return setSlot(
+				source,
+				TSKindId.ClassPatternArguments as const,
+				'class_pattern_arguments',
+				0,
+				'items',
+				_item
+			) as unknown as T.ClassPatternArguments.Bound;
+		}
+		case 'delimiter': {
+			const options = { ...(listSettingsOf(source) as { delimiter?: Delimiter.None | Delimiter.Trailing }), ...input };
+			const _delimiter = options.delimiter;
+			const handle = currentHandle();
+			const arena = engineArenaOf(handle);
+			return arena.scope(() => {
+				const record = arena.copy(source, TSKindId.ClassPatternArguments as const, 1);
+				patchListOptions(arena, record, _delimiter, undefined);
+				arena.carry(source, record, 1);
+				const node = arena.view(record);
+				return node as unknown as T.ClassPatternArguments.Bound;
+			});
+		}
+	}
+}
+function withClassPatternArguments(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'items':
+			return hoistedWith(
+				node,
+				'items',
+				'_item',
+				'content',
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...vs: NonEmptyArray<Admit<T.CasePattern>>) =>
+						rebuilt(node, handle, () => _buildClassPatternArguments$set(node, 'items', vs))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildCasePattern(v), TSKindId.CasePattern)),
+				TSKindId.CasePattern
+			);
+		case 'delimiter':
+			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
+				rebuilt(node, handle, () => _buildClassPatternArguments$set(node, 'delimiter', { delimiter: v }))
+			);
+	}
+	throw new Error(`class_pattern_arguments has no $with.${setter}`);
+}
 
 export function buildComprehensionClauses<A extends NonEmptyArray<Admit<T.ForInClause | T.IfClause>>>(
 	...children: A & RefuseUndeclared<A>
@@ -18739,13 +18871,13 @@ function withNames(node: object, setter: string, args: readonly unknown[]): unkn
 	throw new Error(`names has no $with.${setter}`);
 }
 
-export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
+export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.RestPattern>>>(
 	...elements: A & RefuseUndeclared<A>
 ): SupertypeSurface<
 	{ readonly $type: TSKindId.BareTuplePattern; readonly elements: () => FoldRead<A, {}, never> },
 	T.BoundByKindId
 >;
-export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern>>>(
+export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.RestPattern>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing }>,
 	...elements: A & RefuseUndeclared<A>
 ): SupertypeSurface<
@@ -18753,7 +18885,7 @@ export function buildBareTuplePattern<A extends NonEmptyArray<Admit<T.Pattern | 
 	T.BoundByKindId
 >;
 export function buildBareTuplePattern(
-	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern | T.CasePattern>)[]
+	...args: ({ delimiter?: Delimiter.None | Delimiter.Trailing } | Admit<T.Pattern | T.CasePattern | T.RestPattern>)[]
 ) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -18762,11 +18894,13 @@ export function buildBareTuplePattern(
 		!('$type' in (args[0] as object)) &&
 		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Trailing };
-	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>;
+	const elements = (_optsFirst ? args.slice(1) : args) as unknown as NonEmptyArray<
+		Admit<T.Pattern | T.CasePattern | T.RestPattern>
+	>;
 	return _buildBareTuplePattern(elements, options);
 }
 function _buildBareTuplePattern(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.RestPattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
@@ -18791,7 +18925,7 @@ function _buildBareTuplePattern(
 
 function _buildBareTuplePattern$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.RestPattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
@@ -18819,7 +18953,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 		case 'elements': {
 			const inputs = builtInputs(node);
 			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing };
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.CasePattern>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.RestPattern>>) =>
 				rebuilt(node, handle, () =>
 					_buildBareTuplePattern$patch(
 						node,
@@ -18831,7 +18965,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 		}
 		case 'delimiter': {
 			const inputs = builtInputs(node);
-			const elements = inputs.elements as NonEmptyArray<Admit<T.Pattern | T.CasePattern>>;
+			const elements = inputs.elements as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.RestPattern>>;
 			const options = inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing };
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing) =>
 				rebuilt(node, handle, () => _buildBareTuplePattern$patch(node, elements, { ...options, delimiter: v }))
@@ -19820,6 +19954,7 @@ export type FluentKindMap = {
 	print_statement_chevron: T.PrintStatementChevron.Bound;
 	print_statement_plain: T.PrintStatementPlain.Bound;
 	wildcard_pattern: T.WildcardPattern;
+	class_pattern_arguments: T.ClassPatternArguments.Bound;
 	comprehension_clauses: T.ComprehensionClauses.Bound;
 	integer_hex_long: T.IntegerHexLong.Bound;
 	integer_hex_plain: T.IntegerHexPlain.Bound;
@@ -20030,6 +20165,7 @@ export const _factoryMap = {
 	print_statement_chevron: buildPrintStatementChevron,
 	print_statement_plain: buildPrintStatementPlain,
 	wildcard_pattern: buildWildcardPattern,
+	class_pattern_arguments: buildClassPatternArguments,
 	comprehension_clauses: buildComprehensionClauses,
 	integer_hex_long: buildIntegerHexLong,
 	integer_hex_plain: buildIntegerHexPlain,
@@ -20179,79 +20315,80 @@ export const builtViews: BuiltViews = Object.freeze({
 		192: withDictPattern,
 		193: withKeyValuePattern,
 		194: withKeywordPattern,
-		196: withClassPattern,
-		197: withComplexPattern,
-		198: withParametersElements,
-		199: withPatterns,
-		202: withTuplePattern,
-		203: withListPattern,
-		204: withDefaultParameter,
-		205: withTypedDefaultParameter,
-		206: withRestPattern,
-		207: withMapRestPattern,
-		208: withAsPattern,
-		212: withNotOperator,
-		213: withBooleanOperator,
-		214: withBinaryOperator,
-		215: withUnaryOperator,
-		218: withComparisonOperator,
-		219: withLambdaExpression,
-		222: withAugmentedAssignment,
-		223: withBareTuplePattern,
-		225: withYield,
-		226: withAttribute,
-		227: withSubscript,
-		228: withSlice,
-		229: withCall,
-		230: withTypedParameter,
-		231: withType,
-		232: withSplatType,
-		233: withGenericType,
-		234: withUnionType,
-		235: withConstrainedType,
-		236: withMemberType,
-		237: withKeywordArgument,
-		238: withList,
-		239: withSet,
-		240: withTuple,
-		241: withDictionary,
-		242: withPair,
-		243: withListComprehension,
-		244: withDictionaryComprehension,
-		245: withSetComprehension,
-		246: withGeneratorExpression,
-		247: withParenthesizedExpression,
-		248: withCollectionElements,
-		249: withForInClause,
-		250: withIfClause,
-		251: withConditionalExpression,
-		252: withConcatenatedString,
-		253: withString,
-		254: withStringContent,
-		255: withInterpolation,
-		259: withFormatSpecifier,
-		262: withAwait,
-		265: withSimpleStatementsElements,
-		266: withSubjects,
-		267: withWithClauseWithItems,
-		268: withTypes,
-		269: withArgumentListElements,
-		270: withListPatternCasePatterns,
-		271: withDictPatternElements,
-		272: withSubscripts,
-		273: withDictionaryElements,
-		274: withSliceGroup,
-		279: withTypeParams,
-		280: withTypeParamsItems,
-		281: withTuplePatternElements,
-		283: withTupleElements,
-		284: withExceptClauseExceptionAs,
-		285: withCaseTuplePattern,
-		286: withCaseListPattern,
-		287: withPrintArguments,
-		288: withPrintChevronArguments,
-		289: withPrintStatementChevron,
-		290: withPrintStatementPlain,
+		195: withClassPattern,
+		196: withComplexPattern,
+		197: withParametersElements,
+		198: withPatterns,
+		201: withTuplePattern,
+		202: withListPattern,
+		203: withDefaultParameter,
+		204: withTypedDefaultParameter,
+		205: withRestPattern,
+		206: withMapRestPattern,
+		207: withAsPattern,
+		211: withNotOperator,
+		212: withBooleanOperator,
+		213: withBinaryOperator,
+		214: withUnaryOperator,
+		217: withComparisonOperator,
+		218: withLambdaExpression,
+		221: withAugmentedAssignment,
+		222: withBareTuplePattern,
+		224: withYield,
+		225: withAttribute,
+		226: withSubscript,
+		227: withSlice,
+		228: withCall,
+		229: withTypedParameter,
+		230: withType,
+		231: withSplatType,
+		232: withGenericType,
+		233: withUnionType,
+		234: withConstrainedType,
+		235: withMemberType,
+		236: withKeywordArgument,
+		237: withList,
+		238: withSet,
+		239: withTuple,
+		240: withDictionary,
+		241: withPair,
+		242: withListComprehension,
+		243: withDictionaryComprehension,
+		244: withSetComprehension,
+		245: withGeneratorExpression,
+		246: withParenthesizedExpression,
+		247: withCollectionElements,
+		248: withForInClause,
+		249: withIfClause,
+		250: withConditionalExpression,
+		251: withConcatenatedString,
+		252: withString,
+		253: withStringContent,
+		254: withInterpolation,
+		258: withFormatSpecifier,
+		261: withAwait,
+		264: withSimpleStatementsElements,
+		265: withSubjects,
+		266: withWithClauseWithItems,
+		267: withTypes,
+		268: withArgumentListElements,
+		269: withListPatternCasePatterns,
+		270: withDictPatternElements,
+		271: withSubscripts,
+		272: withDictionaryElements,
+		273: withSliceGroup,
+		278: withTypeParams,
+		279: withTypeParamsItems,
+		280: withTuplePatternElements,
+		282: withTupleElements,
+		283: withExceptClauseExceptionAs,
+		284: withCaseTuplePattern,
+		285: withCaseListPattern,
+		286: withPrintArguments,
+		287: withPrintChevronArguments,
+		288: withPrintStatementChevron,
+		289: withPrintStatementPlain,
+		291: withClassPatternArguments,
 		292: withComprehensionClauses,
 		298: withSimplePatternNegative,
 		299: withExceptClauseExceptionList,
@@ -20276,10 +20413,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		321: withBlockClassDeclaration,
 		322: withSuiteBlockClassDeclaration,
 		323: withDecoratedDefinitionClassDeclaration,
-		358: withAsPatternTarget,
-		359: withFormatExpression,
-		360: withMethodDeclaration,
-		361: withNames
+		359: withAsPatternTarget,
+		360: withFormatExpression,
+		361: withMethodDeclaration,
+		362: withNames
 	}),
 	words: Object.freeze({
 		72: 4,
@@ -20360,58 +20497,59 @@ export const builtViews: BuiltViews = Object.freeze({
 		192: 3,
 		193: 4,
 		194: 4,
-		196: 4,
-		197: 6,
+		195: 4,
+		196: 6,
+		197: 3,
 		198: 3,
-		199: 3,
+		201: 3,
 		202: 3,
-		203: 3,
-		204: 4,
-		205: 5,
+		203: 4,
+		204: 5,
+		205: 3,
 		206: 3,
-		207: 3,
-		208: 4,
-		212: 3,
+		207: 4,
+		211: 3,
+		212: 5,
 		213: 5,
-		214: 5,
-		215: 4,
+		214: 4,
+		217: 4,
 		218: 4,
-		219: 4,
-		222: 5,
-		223: 3,
-		225: 3,
+		221: 5,
+		222: 3,
+		224: 3,
+		225: 4,
 		226: 4,
-		227: 4,
-		228: 5,
+		227: 5,
+		228: 4,
 		229: 4,
-		230: 4,
+		230: 3,
 		231: 3,
-		232: 3,
+		232: 4,
 		233: 4,
 		234: 4,
 		235: 4,
 		236: 4,
-		237: 4,
+		237: 3,
 		238: 3,
 		239: 3,
 		240: 3,
-		241: 3,
+		241: 4,
 		242: 4,
 		243: 4,
 		244: 4,
 		245: 4,
-		246: 4,
+		246: 3,
 		247: 3,
-		248: 3,
-		249: 6,
-		250: 3,
-		251: 5,
-		252: 3,
-		253: 5,
-		254: 3,
-		255: 6,
-		259: 3,
-		262: 3,
+		248: 6,
+		249: 3,
+		250: 5,
+		251: 3,
+		252: 5,
+		253: 3,
+		254: 6,
+		258: 3,
+		261: 3,
+		264: 3,
 		265: 3,
 		266: 3,
 		267: 3,
@@ -20421,18 +20559,18 @@ export const builtViews: BuiltViews = Object.freeze({
 		271: 3,
 		272: 3,
 		273: 3,
-		274: 3,
+		278: 3,
 		279: 3,
 		280: 3,
-		281: 3,
-		283: 3,
-		284: 4,
+		282: 3,
+		283: 4,
+		284: 3,
 		285: 3,
 		286: 3,
 		287: 3,
-		288: 3,
-		289: 4,
-		290: 3,
+		288: 4,
+		289: 3,
+		291: 3,
 		292: 3,
 		298: 3,
 		299: 3,
@@ -20457,10 +20595,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		321: 3,
 		322: 3,
 		323: 4,
-		358: 3,
-		359: 6,
-		360: 8,
-		361: 3
+		359: 3,
+		360: 6,
+		361: 8,
+		362: 3
 	}),
 	cells: Object.freeze({
 		72: 2,
@@ -20541,25 +20679,26 @@ export const builtViews: BuiltViews = Object.freeze({
 		192: 2,
 		193: 2,
 		194: 2,
-		196: 2,
-		197: 3,
+		195: 2,
+		196: 3,
+		197: 2,
 		198: 2,
-		199: 2,
+		201: 2,
 		202: 2,
 		203: 2,
 		204: 2,
 		205: 2,
 		206: 2,
 		207: 2,
-		208: 2,
+		211: 2,
 		212: 2,
 		213: 2,
 		214: 2,
-		215: 2,
+		217: 2,
 		218: 2,
-		219: 2,
+		221: 2,
 		222: 2,
-		223: 2,
+		224: 2,
 		225: 2,
 		226: 2,
 		227: 2,
@@ -20583,16 +20722,16 @@ export const builtViews: BuiltViews = Object.freeze({
 		245: 2,
 		246: 2,
 		247: 2,
-		248: 2,
-		249: 3,
+		248: 3,
+		249: 2,
 		250: 2,
 		251: 2,
 		252: 2,
 		253: 2,
-		254: 2,
-		255: 3,
-		259: 2,
-		262: 2,
+		254: 3,
+		258: 2,
+		261: 2,
+		264: 2,
 		265: 2,
 		266: 2,
 		267: 2,
@@ -20602,10 +20741,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		271: 2,
 		272: 2,
 		273: 2,
-		274: 2,
+		278: 2,
 		279: 2,
 		280: 2,
-		281: 2,
+		282: 2,
 		283: 2,
 		284: 2,
 		285: 2,
@@ -20613,7 +20752,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		287: 2,
 		288: 2,
 		289: 2,
-		290: 2,
+		291: 2,
 		292: 2,
 		298: 2,
 		299: 2,
@@ -20638,10 +20777,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		321: 2,
 		322: 2,
 		323: 2,
-		358: 2,
-		359: 3,
+		359: 2,
 		360: 3,
-		361: 2
+		361: 3,
+		362: 2
 	}),
 	places: Object.freeze({
 		72: [[2, 2, 2, 4, 0, '_content']],
@@ -20874,179 +21013,183 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_pattern']
 		],
-		196: [
+		195: [
 			[2, 2, 1, 1, 0, '_type'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		197: [
+		196: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_real'],
 			[4, 4, 1, 2, 0, '_operator'],
 			[5, 5, 1, 1, 0, '_imaginary']
 		],
-		198: [
+		197: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		199: [
+		198: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
+		201: [[2, 2, 1, 1, 0, '_elements']],
 		202: [[2, 2, 1, 1, 0, '_elements']],
-		203: [[2, 2, 1, 1, 0, '_elements']],
-		204: [
+		203: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_default']
 		],
-		205: [
+		204: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type'],
 			[4, 4, 1, 3, 0, '_default']
 		],
+		205: [[2, 2, 1, 3, 0, '_pattern']],
 		206: [[2, 2, 1, 3, 0, '_pattern']],
-		207: [[2, 2, 1, 3, 0, '_pattern']],
-		208: [
+		207: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 1, 0, '_alias']
 		],
-		212: [[2, 2, 1, 3, 0, '_argument']],
+		211: [[2, 2, 1, 3, 0, '_argument']],
+		212: [
+			[2, 2, 1, 3, 0, '_left'],
+			[3, 3, 1, 2, 0, '_operator'],
+			[4, 4, 1, 3, 0, '_right']
+		],
 		213: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_right']
 		],
 		214: [
-			[2, 2, 1, 3, 0, '_left'],
-			[3, 3, 1, 2, 0, '_operator'],
-			[4, 4, 1, 3, 0, '_right']
-		],
-		215: [
 			[2, 2, 1, 2, 0, '_operator'],
 			[3, 3, 1, 3, 0, '_argument']
 		],
-		218: [
+		217: [
 			[2, 2, 1, 3, 0, '_left'],
 			[3, 3, 1, 1, 1, '_comparators']
 		],
-		219: [
+		218: [
 			[2, 2, 1, 1, 0, '_parameters'],
 			[3, 3, 1, 3, 0, '_body']
 		],
-		222: [
+		221: [
 			[2, 2, 1, 1, 0, '_left'],
 			[3, 3, 1, 2, 0, '_operator'],
 			[4, 4, 1, 3, 0, '_right']
 		],
-		223: [
+		222: [
 			[2, 2, 1, 1, 1, '_elements'],
 			['side', true, false]
 		],
-		225: [[2, 2, 1, 3, 0, '_content']],
-		226: [
+		224: [[2, 2, 1, 3, 0, '_content']],
+		225: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 1, 0, '_property']
 		],
-		227: [
+		226: [
 			[2, 2, 1, 3, 0, '_object'],
 			[3, 3, 1, 1, 0, '_index']
 		],
-		228: [
+		227: [
 			[2, 2, 1, 3, 0, '_start'],
 			[3, 3, 1, 3, 0, '_stop'],
 			[4, 4, 1, 1, 0, '_step']
 		],
-		229: [
+		228: [
 			[2, 2, 1, 3, 0, '_function'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		230: [
+		229: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type']
 		],
-		231: [[2, 2, 1, 3, 0, '_content']],
-		232: [[2, 2, 1, 1, 0, '_type']],
-		233: [
+		230: [[2, 2, 1, 3, 0, '_content']],
+		231: [[2, 2, 1, 1, 0, '_type']],
+		232: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 1, 0, '_type_parameter']
 		],
-		234: [
+		233: [
 			[2, 2, 1, 1, 0, '_left'],
 			[3, 3, 1, 1, 0, '_right']
 		],
-		235: [
+		234: [
 			[2, 2, 1, 1, 0, '_base_type'],
 			[3, 3, 1, 1, 0, '_constraint']
 		],
-		236: [
+		235: [
 			[2, 2, 1, 1, 0, '_qualifier'],
 			[3, 3, 1, 1, 0, '_name']
 		],
-		237: [
+		236: [
 			[2, 2, 1, 1, 0, '_name'],
 			[3, 3, 1, 3, 0, '_value']
 		],
+		237: [[2, 2, 1, 1, 0, '_elements']],
 		238: [[2, 2, 1, 1, 0, '_elements']],
 		239: [[2, 2, 1, 1, 0, '_elements']],
 		240: [[2, 2, 1, 1, 0, '_elements']],
-		241: [[2, 2, 1, 1, 0, '_elements']],
-		242: [
+		241: [
 			[2, 2, 1, 3, 0, '_key'],
 			[3, 3, 1, 3, 0, '_value']
 		],
-		243: [
+		242: [
 			[2, 2, 1, 3, 0, '_body'],
 			[3, 3, 1, 1, 0, '_clauses']
 		],
-		244: [
+		243: [
 			[2, 2, 1, 1, 0, '_body'],
+			[3, 3, 1, 1, 0, '_clauses']
+		],
+		244: [
+			[2, 2, 1, 3, 0, '_body'],
 			[3, 3, 1, 1, 0, '_clauses']
 		],
 		245: [
 			[2, 2, 1, 3, 0, '_body'],
 			[3, 3, 1, 1, 0, '_clauses']
 		],
-		246: [
-			[2, 2, 1, 3, 0, '_body'],
-			[3, 3, 1, 1, 0, '_clauses']
-		],
-		247: [[2, 2, 1, 3, 0, '_expression']],
-		248: [
+		246: [[2, 2, 1, 3, 0, '_expression']],
+		247: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		249: [
+		248: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_target'],
 			[4, 4, 1, 3, 1, '_iterables'],
 			[5, 5, 1, 18, 0, '_trailing_comma']
 		],
-		250: [[2, 2, 1, 3, 0, '_condition']],
-		251: [
+		249: [[2, 2, 1, 3, 0, '_condition']],
+		250: [
 			[2, 2, 1, 3, 0, '_consequence'],
 			[3, 3, 1, 3, 0, '_condition'],
 			[4, 4, 1, 3, 0, '_alternative']
 		],
-		252: [[2, 2, 1, 1, 1, '_string']],
-		253: [
+		251: [[2, 2, 1, 1, 1, '_string']],
+		252: [
 			[2, 2, 1, 1, 0, '_string_start'],
 			[3, 3, 1, 1, 1, '_content'],
 			[4, 4, 1, 1, 0, '_string_end']
 		],
-		254: [[2, 2, 1, 3, 1, '_elements']],
-		255: [
+		253: [[2, 2, 1, 3, 1, '_elements']],
+		254: [
 			[3, 3, 1, 3, 0, '_expression'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_type_conversion'],
 			[5, 5, 1, 1, 0, '_format_specifier']
 		],
-		259: [[2, 2, 1, 1, 1, '_elements']],
-		262: [[2, 2, 1, 3, 0, '_expression']],
-		265: [
+		258: [[2, 2, 1, 1, 1, '_elements']],
+		261: [[2, 2, 1, 3, 0, '_expression']],
+		264: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		266: [
+		265: [
 			[2, 2, 1, 3, 1, '_elements'],
+			['side', true, false]
+		],
+		266: [
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		267: [
@@ -21054,11 +21197,11 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		268: [
-			[2, 2, 1, 1, 1, '_item'],
+			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		269: [
-			[2, 2, 1, 3, 1, '_item'],
+			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
 		270: [
@@ -21066,50 +21209,50 @@ export const builtViews: BuiltViews = Object.freeze({
 			['side', true, false]
 		],
 		271: [
-			[2, 2, 1, 1, 1, '_item'],
-			['side', true, false]
-		],
-		272: [
 			[2, 2, 1, 3, 1, '_elements'],
 			['side', true, false]
 		],
-		273: [
+		272: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		274: [[2, 2, 1, 3, 0, '_expression']],
-		279: [[2, 2, 1, 1, 0, '_items']],
+		273: [[2, 2, 1, 3, 0, '_expression']],
+		278: [[2, 2, 1, 1, 0, '_items']],
+		279: [
+			[2, 2, 1, 1, 1, '_item'],
+			['side', true, false]
+		],
 		280: [
 			[2, 2, 1, 1, 1, '_item'],
 			['side', true, false]
 		],
-		281: [
-			[2, 2, 1, 1, 1, '_item'],
-			['side', true, false]
-		],
-		283: [
+		282: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
-		284: [
+		283: [
 			[2, 2, 1, 3, 0, '_value'],
 			[3, 3, 1, 3, 0, '_alias']
 		],
+		284: [[2, 2, 1, 1, 0, '_elements']],
 		285: [[2, 2, 1, 1, 0, '_elements']],
-		286: [[2, 2, 1, 1, 0, '_elements']],
+		286: [
+			[2, 2, 1, 3, 1, '_item'],
+			['side', true, false]
+		],
 		287: [
 			[2, 2, 1, 3, 1, '_item'],
 			['side', true, false]
 		],
 		288: [
-			[2, 2, 1, 3, 1, '_item'],
-			['side', true, false]
-		],
-		289: [
 			[2, 2, 1, 1, 0, '_chevron'],
 			[3, 3, 1, 1, 0, '_arguments']
 		],
-		290: [[2, 2, 1, 1, 0, '_arguments']],
+		289: [[2, 2, 1, 1, 0, '_arguments']],
+		291: [
+			[2, 2, 1, 1, 1, '_item'],
+			['side', true, false]
+		],
 		292: [[2, 2, 1, 1, 1, '_content']],
 		298: [[2, 2, 1, 1, 0, '_value']],
 		299: [[2, 2, 1, 3, 1, '_value']],
@@ -21168,14 +21311,14 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 2, 1, 1, 1, '_decorator'],
 			[3, 3, 1, 1, 0, '_definition']
 		],
-		358: [[2, 2, 1, 3, 0, '_content']],
-		359: [
+		359: [[2, 2, 1, 3, 0, '_content']],
+		360: [
 			[3, 3, 1, 3, 0, '_expression'],
 			[2, 0],
 			[4, 4, 1, 1, 0, '_type_conversion'],
 			[5, 5, 1, 1, 0, '_format_specifier']
 		],
-		360: [
+		361: [
 			[2, 0],
 			[3, 3, 1, 1, 0, '_name'],
 			[4, 4, 1, 1, 0, '_type_parameters'],
@@ -21183,7 +21326,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, 6, 1, 1, 0, '_return_type'],
 			[7, 7, 1, 1, 0, '_body']
 		],
-		361: [
+		362: [
 			[2, 2, 1, 1, 1, '_name'],
 			['side', true, false]
 		]

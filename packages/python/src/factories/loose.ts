@@ -146,6 +146,7 @@ export {
 	coerceToPrintStatementChevron as buildPrintStatementChevron,
 	coerceToPrintStatementPlain as buildPrintStatementPlain,
 	coerceToWildcardPattern as buildWildcardPattern,
+	coerceToClassPatternArguments as buildClassPatternArguments,
 	coerceToComprehensionClauses as buildComprehensionClauses,
 	coerceToIntegerHexLong as buildIntegerHexLong,
 	coerceToIntegerHexPlain as buildIntegerHexPlain,
@@ -236,11 +237,6 @@ export const execStatement$seated: Seat<
 	T.ExecStatement.LooseArgs,
 	ReturnType<typeof C.coerceToExecStatement>
 > = K.execStatement$flatten$execStatementGroup(C.coerceToExecStatement, C.coerceToExecStatementGroup);
-
-export const classPattern$seated: Seat<
-	T.ClassPattern.LooseArgs,
-	ReturnType<typeof C.coerceToClassPattern>
-> = K.classPattern$arguments(C.coerceToClassPattern, C.coerceToListPatternCasePatterns);
 
 export const floatPoint$seated: Seat<
 	T.FloatPoint.LooseArgs,

@@ -25,13 +25,13 @@ export const triviaFacts = Object.freeze({
 	]),
 	innerKinds: INNER_SITES,
 	rebuildWrappers: new Set<number>([
-		90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 265, 266, 267, 268, 269, 270,
-		271, 272, 273, 274, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316,
-		317, 318, 322, 358
+		90, 91, 92, 93, 94, 95, 96, 97, 98, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 264, 265, 266, 267, 268, 269,
+		270, 271, 272, 273, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316,
+		317, 318, 322, 359
 	]),
 	listKinds: new Set<number>([
-		141, 186, 198, 199, 223, 223, 248, 265, 266, 267, 268, 269, 270, 271, 272, 273, 280, 281, 282, 283, 287, 288, 307,
-		308, 361
+		141, 186, 197, 198, 222, 222, 247, 264, 265, 266, 267, 268, 269, 270, 271, 272, 279, 280, 281, 282, 286, 287, 291,
+		307, 308, 362
 	]),
 	layout: new Set<number>([111, 112, 121, 122, 123, 128, 129, 130, 131, 132]),
 	innerRegions: new Map<number, readonly string[]>([
@@ -40,15 +40,15 @@ export const triviaFacts = Object.freeze({
 		[171, ['_elements']],
 		[182, ['_arguments']],
 		[192, ['_elements']],
+		[201, ['_elements']],
 		[202, ['_elements']],
-		[203, ['_elements']],
-		[238, ['_elements']],
+		[237, ['_elements']],
+		[239, ['_elements']],
 		[240, ['_elements']],
-		[241, ['_elements']],
-		[285, ['_elements']],
-		[286, ['_elements']]
+		[284, ['_elements']],
+		[285, ['_elements']]
 	]),
-	namedUnits: new Set<number>([63, 68, 69, 70, 112, 120, 121, 122, 123, 143, 153, 154, 155, 258, 263, 264, 291]),
+	namedUnits: new Set<number>([63, 68, 69, 70, 112, 120, 121, 122, 123, 143, 153, 154, 155, 257, 262, 263, 290]),
 	whitespace: Object.freeze({
 		run: /^(?:[\x09-\x0D\x20\f\uFEFF\u2060\u200B]+)$/u,
 		kindIdByText: Object.freeze({ '': 128, ' ': 129, '\t': 130, '\n': 121, '\n\n': 131, '\n\n\n': 132 })
@@ -318,119 +318,123 @@ export const querySlots: QuerySlots = Object.freeze({
 		['name', 0, undefined, '_name'],
 		['pattern', 1, undefined, '_pattern']
 	],
-	196: [
+	195: [
 		['type', 0, undefined, '_type'],
 		['arguments', 1, undefined, '_arguments']
 	],
-	197: [
+	196: [
 		['sign', 0, '-', '_sign', 49],
 		['real', 1, undefined, '_real'],
 		['operator', 2, undefined, '_operator'],
 		['imaginary', 3, undefined, '_imaginary']
 	],
+	197: [['items', 0, undefined, '_item']],
 	198: [['items', 0, undefined, '_item']],
-	199: [['items', 0, undefined, '_item']],
+	201: [['elements', 0, undefined, '_elements']],
 	202: [['elements', 0, undefined, '_elements']],
-	203: [['elements', 0, undefined, '_elements']],
-	204: [
+	203: [
 		['name', 0, undefined, '_name'],
 		['default', 1, undefined, '_default']
 	],
-	205: [
+	204: [
 		['name', 0, undefined, '_name'],
 		['type', 1, undefined, '_type'],
 		['default', 2, undefined, '_default']
 	],
+	205: [['pattern', 0, undefined, '_pattern']],
 	206: [['pattern', 0, undefined, '_pattern']],
-	207: [['pattern', 0, undefined, '_pattern']],
-	208: [
+	207: [
 		['expression', 0, undefined, '_expression'],
 		['alias', 1, undefined, '_alias']
 	],
-	212: [['argument', 0, undefined, '_argument']],
+	211: [['argument', 0, undefined, '_argument']],
+	212: [
+		['left', 0, undefined, '_left'],
+		['operator', 1, undefined, '_operator'],
+		['right', 2, undefined, '_right']
+	],
 	213: [
 		['left', 0, undefined, '_left'],
 		['operator', 1, undefined, '_operator'],
 		['right', 2, undefined, '_right']
 	],
 	214: [
-		['left', 0, undefined, '_left'],
-		['operator', 1, undefined, '_operator'],
-		['right', 2, undefined, '_right']
-	],
-	215: [
 		['operator', 0, undefined, '_operator'],
 		['argument', 1, undefined, '_argument']
 	],
-	218: [
+	217: [
 		['left', 0, undefined, '_left'],
 		['comparators', 1, undefined, '_comparators']
+	],
+	218: [
+		['parameters', 0, undefined, '_parameters'],
+		['body', 1, undefined, '_body']
 	],
 	219: [
 		['parameters', 0, undefined, '_parameters'],
 		['body', 1, undefined, '_body']
 	],
-	220: [
-		['parameters', 0, undefined, '_parameters'],
-		['body', 1, undefined, '_body']
-	],
-	222: [
+	221: [
 		['left', 0, undefined, '_left'],
 		['operator', 1, undefined, '_operator'],
 		['right', 2, undefined, '_right']
 	],
-	223: [['elements', 0, undefined, '_elements']],
-	225: [['content', 0, undefined, '_content']],
-	226: [
+	222: [['elements', 0, undefined, '_elements']],
+	224: [['content', 0, undefined, '_content']],
+	225: [
 		['object', 0, undefined, '_object'],
 		['property', 1, undefined, '_property']
 	],
-	227: [
+	226: [
 		['object', 0, undefined, '_object'],
 		['index', 1, undefined, '_index']
 	],
-	228: [
+	227: [
 		['start', 0, undefined, '_start'],
 		['stop', 1, undefined, '_stop'],
 		['step', 2, undefined, '_step']
 	],
-	229: [
+	228: [
 		['function', 0, undefined, '_function'],
 		['arguments', 1, undefined, '_arguments']
 	],
-	230: [
+	229: [
 		['name', 0, undefined, '_name'],
 		['type', 1, undefined, '_type']
 	],
-	231: [['content', 0, undefined, '_content']],
-	232: [['type', 0, undefined, '_type']],
-	233: [
+	230: [['content', 0, undefined, '_content']],
+	231: [['type', 0, undefined, '_type']],
+	232: [
 		['name', 0, undefined, '_name'],
 		['typeParameter', 1, undefined, '_type_parameter']
 	],
-	234: [
+	233: [
 		['left', 0, undefined, '_left'],
 		['right', 1, undefined, '_right']
 	],
-	235: [
+	234: [
 		['baseType', 0, undefined, '_base_type'],
 		['constraint', 1, undefined, '_constraint']
 	],
-	236: [
+	235: [
 		['qualifier', 0, undefined, '_qualifier'],
 		['name', 1, undefined, '_name']
 	],
-	237: [
+	236: [
 		['name', 0, undefined, '_name'],
 		['value', 1, undefined, '_value']
 	],
+	237: [['elements', 0, undefined, '_elements']],
 	238: [['elements', 0, undefined, '_elements']],
 	239: [['elements', 0, undefined, '_elements']],
 	240: [['elements', 0, undefined, '_elements']],
-	241: [['elements', 0, undefined, '_elements']],
-	242: [
+	241: [
 		['key', 0, undefined, '_key'],
 		['value', 1, undefined, '_value']
+	],
+	242: [
+		['body', 0, undefined, '_body'],
+		['clauses', 1, undefined, '_clauses']
 	],
 	243: [
 		['body', 0, undefined, '_body'],
@@ -444,67 +448,64 @@ export const querySlots: QuerySlots = Object.freeze({
 		['body', 0, undefined, '_body'],
 		['clauses', 1, undefined, '_clauses']
 	],
-	246: [
-		['body', 0, undefined, '_body'],
-		['clauses', 1, undefined, '_clauses']
-	],
-	247: [['expression', 0, undefined, '_expression']],
-	248: [['items', 0, undefined, '_item']],
-	249: [
+	246: [['expression', 0, undefined, '_expression']],
+	247: [['items', 0, undefined, '_item']],
+	248: [
 		['async', 0, 'async', '_async', 73],
 		['target', 1, undefined, '_target'],
 		['iterables', 2, undefined, '_iterables'],
 		['trailingComma', 3, undefined, '_trailing_comma', undefined, true]
 	],
-	250: [['condition', 0, undefined, '_condition']],
-	251: [
+	249: [['condition', 0, undefined, '_condition']],
+	250: [
 		['consequence', 0, undefined, '_consequence'],
 		['condition', 1, undefined, '_condition'],
 		['alternative', 2, undefined, '_alternative']
 	],
-	252: [['strings', 0, undefined, '_string']],
-	253: [
+	251: [['strings', 0, undefined, '_string']],
+	252: [
 		['stringStart', 0, undefined, '_string_start'],
 		['contents', 1, undefined, '_content'],
 		['stringEnd', 2, undefined, '_string_end']
 	],
-	254: [['elements', 0, undefined, '_elements']],
-	255: [
+	253: [['elements', 0, undefined, '_elements']],
+	254: [
 		['expression', 0, undefined, '_expression'],
 		['debug', 1, '=', '_debug', 40],
 		['typeConversion', 2, undefined, '_type_conversion'],
 		['formatSpecifier', 3, undefined, '_format_specifier']
 	],
-	259: [['elements', 0, undefined, '_elements']],
-	262: [['expression', 0, undefined, '_expression']],
-	265: [['items', 0, undefined, '_item']],
-	266: [['elements', 0, undefined, '_elements']],
+	258: [['elements', 0, undefined, '_elements']],
+	261: [['expression', 0, undefined, '_expression']],
+	264: [['items', 0, undefined, '_item']],
+	265: [['elements', 0, undefined, '_elements']],
+	266: [['items', 0, undefined, '_item']],
 	267: [['items', 0, undefined, '_item']],
 	268: [['items', 0, undefined, '_item']],
 	269: [['items', 0, undefined, '_item']],
 	270: [['items', 0, undefined, '_item']],
-	271: [['items', 0, undefined, '_item']],
-	272: [['elements', 0, undefined, '_elements']],
-	273: [['items', 0, undefined, '_item']],
-	274: [['expression', 0, undefined, '_expression']],
-	279: [['items', 0, undefined, '_items']],
+	271: [['elements', 0, undefined, '_elements']],
+	272: [['items', 0, undefined, '_item']],
+	273: [['expression', 0, undefined, '_expression']],
+	278: [['items', 0, undefined, '_items']],
+	279: [['items', 0, undefined, '_item']],
 	280: [['items', 0, undefined, '_item']],
-	281: [['items', 0, undefined, '_item']],
-	282: [['elements', 0, undefined, '_elements']],
-	283: [['items', 0, undefined, '_item']],
-	284: [
+	281: [['elements', 0, undefined, '_elements']],
+	282: [['items', 0, undefined, '_item']],
+	283: [
 		['value', 0, undefined, '_value'],
 		['alias', 1, undefined, '_alias']
 	],
+	284: [['elements', 0, undefined, '_elements']],
 	285: [['elements', 0, undefined, '_elements']],
-	286: [['elements', 0, undefined, '_elements']],
+	286: [['items', 0, undefined, '_item']],
 	287: [['items', 0, undefined, '_item']],
-	288: [['items', 0, undefined, '_item']],
-	289: [
+	288: [
 		['chevron', 0, undefined, '_chevron'],
 		['arguments', 1, undefined, '_arguments']
 	],
-	290: [['arguments', 0, undefined, '_arguments']],
+	289: [['arguments', 0, undefined, '_arguments']],
+	291: [['items', 0, undefined, '_item']],
 	292: [['contents', 0, undefined, '_content']],
 	298: [['value', 0, undefined, '_value']],
 	299: [['values', 0, undefined, '_value']],
@@ -559,14 +560,14 @@ export const querySlots: QuerySlots = Object.freeze({
 		['decorators', 0, undefined, '_decorator'],
 		['definition', 1, undefined, '_definition']
 	],
-	358: [['content', 0, undefined, '_content']],
-	359: [
+	359: [['content', 0, undefined, '_content']],
+	360: [
 		['expression', 0, undefined, '_expression'],
 		['debug', 1, '=', '_debug', 40],
 		['typeConversion', 2, undefined, '_type_conversion'],
 		['formatSpecifier', 3, undefined, '_format_specifier']
 	],
-	360: [
+	361: [
 		['async', 0, 'async', '_async', 73],
 		['name', 1, undefined, '_name'],
 		['typeParameters', 2, undefined, '_type_parameters'],
@@ -574,7 +575,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['returnType', 4, undefined, '_return_type'],
 		['body', 5, undefined, '_body']
 	],
-	361: [['names', 0, undefined, '_name']]
+	362: [['names', 0, undefined, '_name']]
 });
 
 export const structure: StructureTable = Object.freeze({
@@ -822,15 +823,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: '_simple_statements',
 		required: [['_statements', 'statements']],
 		single: [['_statements', 'SimpleStatements.statements']],
-		nodeOnly: [['_statements', 'SimpleStatements.statements', 'a built SimpleStatementsElements', [265]]],
+		nodeOnly: [['_statements', 'SimpleStatements.statements', 'a built SimpleStatementsElements', [264]]],
 		config: ['statements']
 	},
 	136: {
 		kind: 'import_statement',
 		required: [['_names', 'names']],
 		single: [['_names', 'ImportStatement.names']],
-		nodeOnly: [['_names', 'ImportStatement.names', 'a built Names', [361]]],
-		hoisted: [['names', 'ImportStatement.names', 'a built Names', [1, 142, 187, 361]]],
+		nodeOnly: [['_names', 'ImportStatement.names', 'a built Names', [362]]],
+		hoisted: [['names', 'ImportStatement.names', 'a built Names', [1, 142, 187, 362]]],
 		config: ['names']
 	},
 	137: { kind: 'import_prefix', config: ['dots'], lists: [['dots', false, 'key']] },
@@ -899,7 +900,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_content', 'content']],
 		single: [['_content', 'PrintStatement.content']],
 		nodeOnly: [
-			['_content', 'PrintStatement.content', 'a built PrintStatementChevron / PrintStatementPlain', [289, 290]]
+			['_content', 'PrintStatement.content', 'a built PrintStatementChevron / PrintStatementPlain', [288, 289]]
 		],
 		config: ['content']
 	},
@@ -907,10 +908,10 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'chevron',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'Chevron.expression']],
-		nodeOnly: [['_expression', 'Chevron.expression', 'a built Expression', [210]]],
+		nodeOnly: [['_expression', 'Chevron.expression', 'a built Expression', [209]]],
 		folds: [
-			['_expression', 'chevron.expression', 219, ['lambda']],
-			['_expression', 'chevron.expression', 206, ['list_splat_pattern']]
+			['_expression', 'chevron.expression', 218, ['lambda']],
+			['_expression', 'chevron.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression']
 	},
@@ -922,14 +923,14 @@ export const structure: StructureTable = Object.freeze({
 			['_message', 'AssertStatement.message']
 		],
 		nodeOnly: [
-			['_condition', 'AssertStatement.condition', 'a built Expression', [210]],
-			['_message', 'AssertStatement.message', 'a built Expression', [210]]
+			['_condition', 'AssertStatement.condition', 'a built Expression', [209]],
+			['_message', 'AssertStatement.message', 'a built Expression', [209]]
 		],
 		folds: [
-			['_condition', 'assert_statement.condition', 219, ['lambda']],
-			['_condition', 'assert_statement.condition', 206, ['list_splat_pattern']],
-			['_message', 'assert_statement.message', 219, ['lambda']],
-			['_message', 'assert_statement.message', 206, ['list_splat_pattern']]
+			['_condition', 'assert_statement.condition', 218, ['lambda']],
+			['_condition', 'assert_statement.condition', 205, ['list_splat_pattern']],
+			['_message', 'assert_statement.message', 218, ['lambda']],
+			['_message', 'assert_statement.message', 205, ['list_splat_pattern']]
 		],
 		config: ['condition', 'message']
 	},
@@ -942,12 +943,12 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'ExpressionStatement.content',
 				'a built Expression / ExpressionStatementTuple / Assignment / AugmentedAssignment / Yield',
-				[210, 221, 222, 225, 307]
+				[209, 220, 221, 224, 307]
 			]
 		],
 		folds: [
-			['_content', 'expression_statement.content', 219, ['lambda']],
-			['_content', 'expression_statement.content', 206, ['list_splat_pattern']]
+			['_content', 'expression_statement.content', 218, ['lambda']],
+			['_content', 'expression_statement.content', 205, ['list_splat_pattern']]
 		],
 		config: ['content']
 	},
@@ -963,11 +964,11 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_left', 'NamedExpression.left', 'buildIdentifier(\u2026)', [1]],
-			['_right', 'NamedExpression.right', 'a built Expression', [210]]
+			['_right', 'NamedExpression.right', 'a built Expression', [209]]
 		],
 		folds: [
-			['_right', 'named_expression.right', 219, ['lambda']],
-			['_right', 'named_expression.right', 206, ['list_splat_pattern']]
+			['_right', 'named_expression.right', 218, ['lambda']],
+			['_right', 'named_expression.right', 205, ['list_splat_pattern']]
 		],
 		config: ['left', 'right']
 	},
@@ -981,10 +982,10 @@ export const structure: StructureTable = Object.freeze({
 	150: {
 		kind: 'return_statement',
 		single: [['_expressions', 'ReturnStatement.expressions']],
-		nodeOnly: [['_expressions', 'ReturnStatement.expressions', 'a built Expression / ExpressionList', [186, 210]]],
+		nodeOnly: [['_expressions', 'ReturnStatement.expressions', 'a built Expression / ExpressionList', [186, 209]]],
 		folds: [
-			['_expressions', 'return_statement.expressions', 219, ['lambda']],
-			['_expressions', 'return_statement.expressions', 206, ['list_splat_pattern']]
+			['_expressions', 'return_statement.expressions', 218, ['lambda']],
+			['_expressions', 'return_statement.expressions', 205, ['list_splat_pattern']]
 		],
 		config: ['expressions']
 	},
@@ -992,10 +993,10 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'delete_statement',
 		required: [['_expressions', 'expressions']],
 		single: [['_expressions', 'DeleteStatement.expressions']],
-		nodeOnly: [['_expressions', 'DeleteStatement.expressions', 'a built Expression / ExpressionList', [186, 210]]],
+		nodeOnly: [['_expressions', 'DeleteStatement.expressions', 'a built Expression / ExpressionList', [186, 209]]],
 		folds: [
-			['_expressions', 'delete_statement.expressions', 219, ['lambda']],
-			['_expressions', 'delete_statement.expressions', 206, ['list_splat_pattern']]
+			['_expressions', 'delete_statement.expressions', 218, ['lambda']],
+			['_expressions', 'delete_statement.expressions', 205, ['list_splat_pattern']]
 		],
 		config: ['expressions']
 	},
@@ -1006,14 +1007,14 @@ export const structure: StructureTable = Object.freeze({
 			['_cause', 'RaiseStatement.cause']
 		],
 		nodeOnly: [
-			['_expressions', 'RaiseStatement.expressions', 'a built Expression / ExpressionList', [186, 210]],
-			['_cause', 'RaiseStatement.cause', 'a built Expression', [210]]
+			['_expressions', 'RaiseStatement.expressions', 'a built Expression / ExpressionList', [186, 209]],
+			['_cause', 'RaiseStatement.cause', 'a built Expression', [209]]
 		],
 		folds: [
-			['_expressions', 'raise_statement.expressions', 219, ['lambda']],
-			['_expressions', 'raise_statement.expressions', 206, ['list_splat_pattern']],
-			['_cause', 'raise_statement.cause', 219, ['lambda']],
-			['_cause', 'raise_statement.cause', 206, ['list_splat_pattern']]
+			['_expressions', 'raise_statement.expressions', 218, ['lambda']],
+			['_expressions', 'raise_statement.expressions', 205, ['list_splat_pattern']],
+			['_cause', 'raise_statement.cause', 218, ['lambda']],
+			['_cause', 'raise_statement.cause', 205, ['list_splat_pattern']]
 		],
 		config: ['expressions', 'cause']
 	},
@@ -1029,13 +1030,13 @@ export const structure: StructureTable = Object.freeze({
 			['_alternative', 'IfStatement.alternative']
 		],
 		nodeOnly: [
-			['_condition', 'IfStatement.condition', 'a built Expression', [210]],
+			['_condition', 'IfStatement.condition', 'a built Expression', [209]],
 			['_consequence', 'IfStatement.consequence', 'a built Suite', [310, 311, 312]],
 			['_alternative', 'IfStatement.alternative', 'a built ElifClause / ElseClause', [157, 158]]
 		],
 		folds: [
-			['_condition', 'if_statement.condition', 219, ['lambda']],
-			['_condition', 'if_statement.condition', 206, ['list_splat_pattern']]
+			['_condition', 'if_statement.condition', 218, ['lambda']],
+			['_condition', 'if_statement.condition', 205, ['list_splat_pattern']]
 		],
 		config: ['condition', 'consequence', 'alternative']
 	},
@@ -1051,13 +1052,13 @@ export const structure: StructureTable = Object.freeze({
 			['_alternative', 'ElifClause.alternative']
 		],
 		nodeOnly: [
-			['_condition', 'ElifClause.condition', 'a built Expression', [210]],
+			['_condition', 'ElifClause.condition', 'a built Expression', [209]],
 			['_consequence', 'ElifClause.consequence', 'a built Suite', [310, 311, 312]],
 			['_alternative', 'ElifClause.alternative', 'a built ElifClause / ElseClause', [157, 158]]
 		],
 		folds: [
-			['_condition', 'elif_clause.condition', 219, ['lambda']],
-			['_condition', 'elif_clause.condition', 206, ['list_splat_pattern']]
+			['_condition', 'elif_clause.condition', 218, ['lambda']],
+			['_condition', 'elif_clause.condition', 205, ['list_splat_pattern']]
 		],
 		config: ['condition', 'consequence', 'alternative']
 	},
@@ -1079,11 +1080,11 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'MatchStatement.body']
 		],
 		nodeOnly: [
-			['_subject', 'MatchStatement.subject', 'a built Subjects', [266]],
+			['_subject', 'MatchStatement.subject', 'a built Subjects', [265]],
 			['_body', 'MatchStatement.body', 'a built MatchBlock', [160]]
 		],
 		hoisted: [
-			['subject', 'MatchStatement.subject', 'a built Subjects', [210, 266]],
+			['subject', 'MatchStatement.subject', 'a built Subjects', [209, 265]],
 			['body', 'MatchStatement.body', 'a built MatchBlock', [160, 161]]
 		],
 		config: ['subject', 'body']
@@ -1105,12 +1106,12 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'CaseClause.body']
 		],
 		nodeOnly: [
-			['_pattern', 'CaseClause.pattern', 'a built CasePattern / BareTuplePattern', [188, 223]],
-			['_guard', 'CaseClause.guard', 'a built IfClause', [250]],
+			['_pattern', 'CaseClause.pattern', 'a built CasePattern / BareTuplePattern', [188, 222]],
+			['_guard', 'CaseClause.guard', 'a built IfClause', [249]],
 			['_body', 'CaseClause.body', 'a built Suite', [310, 311, 312]]
 		],
-		hoisted: [['guard', 'CaseClause.guard', 'a built IfClause', [210, 250]]],
-		folds: [['_pattern', 'case_clause.pattern', 223, ['case_pattern_list']]],
+		hoisted: [['guard', 'CaseClause.guard', 'a built IfClause', [209, 249]]],
+		folds: [['_pattern', 'case_clause.pattern', 222, ['case_pattern_list']]],
 		config: ['pattern', 'guard', 'body']
 	},
 	162: {
@@ -1127,17 +1128,17 @@ export const structure: StructureTable = Object.freeze({
 			['_alternative', 'ForStatement.alternative']
 		],
 		nodeOnly: [
-			['_target', 'ForStatement.target', 'a built Pattern / BareTuplePattern', [201, 223]],
-			['_iterable', 'ForStatement.iterable', 'a built Expression / ExpressionList', [186, 210]],
+			['_target', 'ForStatement.target', 'a built Pattern / BareTuplePattern', [200, 222]],
+			['_iterable', 'ForStatement.iterable', 'a built Expression / ExpressionList', [186, 209]],
 			['_body', 'ForStatement.body', 'a built Suite', [310, 311, 312]],
 			['_alternative', 'ForStatement.alternative', 'a built ElseClause', [158]]
 		],
 		booleans: [['_async', 'ForStatement.async']],
 		folds: [
-			['_target', 'for_statement.target', 206, ['list_splat_pattern']],
-			['_target', 'for_statement.target', 223, ['pattern_list']],
-			['_iterable', 'for_statement.iterable', 219, ['lambda']],
-			['_iterable', 'for_statement.iterable', 206, ['list_splat_pattern']]
+			['_target', 'for_statement.target', 205, ['list_splat_pattern']],
+			['_target', 'for_statement.target', 222, ['pattern_list']],
+			['_iterable', 'for_statement.iterable', 218, ['lambda']],
+			['_iterable', 'for_statement.iterable', 205, ['list_splat_pattern']]
 		],
 		config: ['async', 'target', 'iterable', 'body', 'alternative']
 	},
@@ -1153,13 +1154,13 @@ export const structure: StructureTable = Object.freeze({
 			['_alternative', 'WhileStatement.alternative']
 		],
 		nodeOnly: [
-			['_condition', 'WhileStatement.condition', 'a built Expression', [210]],
+			['_condition', 'WhileStatement.condition', 'a built Expression', [209]],
 			['_body', 'WhileStatement.body', 'a built Suite', [310, 311, 312]],
 			['_alternative', 'WhileStatement.alternative', 'a built ElseClause', [158]]
 		],
 		folds: [
-			['_condition', 'while_statement.condition', 219, ['lambda']],
-			['_condition', 'while_statement.condition', 206, ['list_splat_pattern']]
+			['_condition', 'while_statement.condition', 218, ['lambda']],
+			['_condition', 'while_statement.condition', 205, ['list_splat_pattern']]
 		],
 		config: ['condition', 'body', 'alternative']
 	},
@@ -1192,7 +1193,7 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ExceptClause.body', 'a built Suite', [310, 311, 312]]
 		],
 		booleans: [['_group', 'ExceptClause.group']],
-		hoisted: [['exception', 'ExceptClause.exception', 'a built ExceptClauseException', [210, 284, 299, 300]]],
+		hoisted: [['exception', 'ExceptClause.exception', 'a built ExceptClauseException', [209, 283, 299, 300]]],
 		config: ['group', 'exception', 'body']
 	},
 	166: {
@@ -1223,10 +1224,10 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'with_item',
 		required: [['_value', 'value']],
 		single: [['_value', 'WithItem.value']],
-		nodeOnly: [['_value', 'WithItem.value', 'a built Expression', [210]]],
+		nodeOnly: [['_value', 'WithItem.value', 'a built Expression', [209]]],
 		folds: [
-			['_value', 'with_item.value', 219, ['lambda']],
-			['_value', 'with_item.value', 206, ['list_splat_pattern']]
+			['_value', 'with_item.value', 218, ['lambda']],
+			['_value', 'with_item.value', 205, ['list_splat_pattern']]
 		],
 		config: ['value']
 	},
@@ -1246,42 +1247,42 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'FunctionDefinition.name', 'buildIdentifier(\u2026)', [1]],
-			['_type_parameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [279]],
+			['_type_parameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [278]],
 			['_parameters', 'FunctionDefinition.parameters', 'a built Parameters', [171]],
-			['_return_type', 'FunctionDefinition.returnType', 'a built Type', [231]],
+			['_return_type', 'FunctionDefinition.returnType', 'a built Type', [230]],
 			['_body', 'FunctionDefinition.body', 'a built Suite', [310, 311, 312]]
 		],
 		booleans: [['_async', 'FunctionDefinition.async']],
 		hoisted: [
-			['typeParameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [277, 279, 280]],
-			['parameters', 'FunctionDefinition.parameters', 'a built Parameters', [171, 198, 200]],
-			['returnType', 'FunctionDefinition.returnType', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]
+			['typeParameters', 'FunctionDefinition.typeParameters', 'a built TypeParams', [276, 278, 279]],
+			['parameters', 'FunctionDefinition.parameters', 'a built Parameters', [171, 197, 199]],
+			['returnType', 'FunctionDefinition.returnType', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 	},
 	171: {
 		kind: 'parameters',
 		single: [['_elements', 'Parameters.elements']],
-		nodeOnly: [['_elements', 'Parameters.elements', 'a built ParametersElements', [198]]],
-		hoisted: [['elements', 'Parameters.elements', 'a built ParametersElements', [198, 200]]],
+		nodeOnly: [['_elements', 'Parameters.elements', 'a built ParametersElements', [197]]],
+		hoisted: [['elements', 'Parameters.elements', 'a built ParametersElements', [197, 199]]],
 		config: ['elements']
 	},
 	172: {
 		kind: 'lambda_parameters',
 		required: [['_parameters_elements', 'parametersElements']],
 		single: [['_parameters_elements', 'LambdaParameters.parametersElements']],
-		nodeOnly: [['_parameters_elements', 'LambdaParameters.parametersElements', 'a built ParametersElements', [198]]],
-		hoisted: [['parametersElements', 'LambdaParameters.parametersElements', 'a built ParametersElements', [198, 200]]],
+		nodeOnly: [['_parameters_elements', 'LambdaParameters.parametersElements', 'a built ParametersElements', [197]]],
+		hoisted: [['parametersElements', 'LambdaParameters.parametersElements', 'a built ParametersElements', [197, 199]]],
 		config: ['parametersElements']
 	},
 	173: {
 		kind: 'list_splat',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'ListSplat.expression']],
-		nodeOnly: [['_expression', 'ListSplat.expression', 'a built Expression', [210]]],
+		nodeOnly: [['_expression', 'ListSplat.expression', 'a built Expression', [209]]],
 		folds: [
-			['_expression', 'list_splat.expression', 219, ['lambda']],
-			['_expression', 'list_splat.expression', 206, ['list_splat_pattern']]
+			['_expression', 'list_splat.expression', 218, ['lambda']],
+			['_expression', 'list_splat.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression']
 	},
@@ -1289,10 +1290,10 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'dictionary_splat',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'DictionarySplat.expression']],
-		nodeOnly: [['_expression', 'DictionarySplat.expression', 'a built Expression', [210]]],
+		nodeOnly: [['_expression', 'DictionarySplat.expression', 'a built Expression', [209]]],
 		folds: [
-			['_expression', 'dictionary_splat.expression', 219, ['lambda']],
-			['_expression', 'dictionary_splat.expression', 206, ['list_splat_pattern']]
+			['_expression', 'dictionary_splat.expression', 218, ['lambda']],
+			['_expression', 'dictionary_splat.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression']
 	},
@@ -1316,7 +1317,7 @@ export const structure: StructureTable = Object.freeze({
 			['_exec_statement_group', 'ExecStatement.execStatementGroup']
 		],
 		nodeOnly: [
-			['_code', 'ExecStatement.code', 'buildIdentifier(\u2026)', [1, 253]],
+			['_code', 'ExecStatement.code', 'buildIdentifier(\u2026)', [1, 252]],
 			['_exec_statement_group', 'ExecStatement.execStatementGroup', 'a built ExecStatementGroup', [315]]
 		],
 		config: ['code', 'execStatementGroup']
@@ -1334,12 +1335,12 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'TypeAliasStatement.name', 'buildIdentifier(\u2026)', [1]],
-			['_type_parameters', 'TypeAliasStatement.typeParameters', 'a built TypeParams', [279]],
-			['_value', 'TypeAliasStatement.value', 'a built Type', [231]]
+			['_type_parameters', 'TypeAliasStatement.typeParameters', 'a built TypeParams', [278]],
+			['_value', 'TypeAliasStatement.value', 'a built Type', [230]]
 		],
 		hoisted: [
-			['typeParameters', 'TypeAliasStatement.typeParameters', 'a built TypeParams', [277, 279, 280]],
-			['value', 'TypeAliasStatement.value', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]
+			['typeParameters', 'TypeAliasStatement.typeParameters', 'a built TypeParams', [276, 278, 279]],
+			['value', 'TypeAliasStatement.value', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]
 		],
 		config: ['name', 'typeParameters', 'value']
 	},
@@ -1357,7 +1358,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'ClassDefinition.name', 'buildIdentifier(\u2026)', [1]],
-			['_type_parameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [279]],
+			['_type_parameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [278]],
 			['_bases', 'ClassDefinition.bases', 'a built ArgumentList', [182]],
 			[
 				'_body',
@@ -1366,15 +1367,15 @@ export const structure: StructureTable = Object.freeze({
 				[310, 312, 322]
 			]
 		],
-		hoisted: [['typeParameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [277, 279, 280]]],
+		hoisted: [['typeParameters', 'ClassDefinition.typeParameters', 'a built TypeParams', [276, 278, 279]]],
 		config: ['name', 'typeParameters', 'bases', 'body']
 	},
 	180: {
 		kind: 'type_parameter',
 		required: [['_types', 'types']],
 		single: [['_types', 'TypeParameter.types']],
-		nodeOnly: [['_types', 'TypeParameter.types', 'a built Types', [268]]],
-		hoisted: [['types', 'TypeParameter.types', 'a built Types', [210, 231, 232, 233, 234, 235, 236, 268]]],
+		nodeOnly: [['_types', 'TypeParameter.types', 'a built Types', [267]]],
+		hoisted: [['types', 'TypeParameter.types', 'a built Types', [209, 230, 231, 232, 233, 234, 235, 267]]],
 		config: ['types']
 	},
 	181: {
@@ -1389,8 +1390,8 @@ export const structure: StructureTable = Object.freeze({
 	182: {
 		kind: 'argument_list',
 		single: [['_arguments', 'ArgumentList.arguments']],
-		nodeOnly: [['_arguments', 'ArgumentList.arguments', 'a built ArgumentListElements', [269]]],
-		hoisted: [['arguments', 'ArgumentList.arguments', 'a built ArgumentListElements', [173, 174, 181, 210, 237, 269]]],
+		nodeOnly: [['_arguments', 'ArgumentList.arguments', 'a built ArgumentListElements', [268]]],
+		hoisted: [['arguments', 'ArgumentList.arguments', 'a built ArgumentListElements', [173, 174, 181, 209, 236, 268]]],
 		config: ['arguments']
 	},
 	183: {
@@ -1402,7 +1403,7 @@ export const structure: StructureTable = Object.freeze({
 			['_decorator', 'DecoratedDefinition.decorators', 'a built Decorator', [184]],
 			['_definition', 'DecoratedDefinition.definition', 'a built ClassDefinition / FunctionDefinition', [170, 179]]
 		],
-		hoisted: [['decorators', 'DecoratedDefinition.decorators', 'a built Decorator', [184, 210]]],
+		hoisted: [['decorators', 'DecoratedDefinition.decorators', 'a built Decorator', [184, 209]]],
 		config: ['decorators', 'definition'],
 		lists: [['decorators', false, 'key']]
 	},
@@ -1410,10 +1411,10 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'decorator',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'Decorator.expression']],
-		nodeOnly: [['_expression', 'Decorator.expression', 'a built Expression', [210]]],
+		nodeOnly: [['_expression', 'Decorator.expression', 'a built Expression', [209]]],
 		folds: [
-			['_expression', 'decorator.expression', 219, ['lambda']],
-			['_expression', 'decorator.expression', 206, ['list_splat_pattern']]
+			['_expression', 'decorator.expression', 218, ['lambda']],
+			['_expression', 'decorator.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression']
 	},
@@ -1425,10 +1426,10 @@ export const structure: StructureTable = Object.freeze({
 	186: {
 		kind: 'expression_list',
 		nonEmpty: [['_elements', 'expression_list.elements']],
-		nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression', [210]]],
+		nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression', [209]]],
 		folds: [
-			['_elements', 'expression_list.elements', 219, ['lambda']],
-			['_elements', 'expression_list.elements', 206, ['list_splat_pattern']]
+			['_elements', 'expression_list.elements', 218, ['lambda']],
+			['_elements', 'expression_list.elements', 205, ['list_splat_pattern']]
 		],
 		lists: [['elements', false, 0]]
 	},
@@ -1462,13 +1463,9 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_content',
 				'SimplePattern.content',
-				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 285, 286, 291, 298]
+				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
 			]
-		],
-		folds: [
-			['_content', '_simple_pattern.content', 206, ['splat_pattern_list']],
-			['_content', '_simple_pattern.content', 207, ['splat_pattern_dictionary']]
 		],
 		config: ['content']
 	},
@@ -1503,29 +1500,23 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_left',
 				'UnionPattern.left',
-				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 285, 286, 291, 298]
+				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
 			],
 			[
 				'_right',
 				'UnionPattern.right',
-				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 285, 286, 291, 298]
+				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
 			]
-		],
-		folds: [
-			['_left', 'union_pattern.left', 206, ['splat_pattern_list']],
-			['_left', 'union_pattern.left', 207, ['splat_pattern_dictionary']],
-			['_right', 'union_pattern.right', 206, ['splat_pattern_list']],
-			['_right', 'union_pattern.right', 207, ['splat_pattern_dictionary']]
 		],
 		config: ['left', 'right']
 	},
 	192: {
 		kind: 'dict_pattern',
 		single: [['_elements', 'DictPattern.elements']],
-		nodeOnly: [['_elements', 'DictPattern.elements', 'a built DictPatternElements', [271]]],
-		hoisted: [['elements', 'DictPattern.elements', 'a built DictPatternElements', [193, 195, 271]]],
+		nodeOnly: [['_elements', 'DictPattern.elements', 'a built DictPatternElements', [270]]],
+		hoisted: [['elements', 'DictPattern.elements', 'a built DictPatternElements', [193, 206, 270]]],
 		config: ['elements']
 	},
 	193: {
@@ -1542,16 +1533,12 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_key',
 				'KeyValuePattern.key',
-				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 285, 286, 291, 298]
+				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
 			],
 			['_value', 'KeyValuePattern.value', 'a built CasePattern', [188]]
 		],
 		hoisted: [['value', 'KeyValuePattern.value', 'a built CasePattern', [188, 189, 190, 194]]],
-		folds: [
-			['_key', 'key_value_pattern.key', 206, ['splat_pattern_list']],
-			['_key', 'key_value_pattern.key', 207, ['splat_pattern_dictionary']]
-		],
 		config: ['key', 'value']
 	},
 	194: {
@@ -1569,17 +1556,13 @@ export const structure: StructureTable = Object.freeze({
 			[
 				'_pattern',
 				'KeywordPattern.pattern',
-				'a built ClassPattern / SplatPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
-				[68, 69, 70, 187, 191, 192, 195, 196, 197, 252, 253, 260, 261, 285, 286, 291, 298]
+				'a built ClassPattern / UnionPattern / CaseListPattern / CaseTuplePattern / DictPattern / String / ConcatenatedString / Integer / Float / SimplePatternNegative / ComplexPattern / DottedName',
+				[68, 69, 70, 187, 191, 192, 195, 196, 251, 252, 259, 260, 284, 285, 290, 298]
 			]
-		],
-		folds: [
-			['_pattern', 'keyword_pattern.pattern', 206, ['splat_pattern_list']],
-			['_pattern', 'keyword_pattern.pattern', 207, ['splat_pattern_dictionary']]
 		],
 		config: ['name', 'pattern']
 	},
-	196: {
+	195: {
 		kind: 'class_pattern',
 		required: [['_type', 'type']],
 		single: [
@@ -1588,12 +1571,12 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_type', 'ClassPattern.type', 'a built DottedName', [187]],
-			['_arguments', 'ClassPattern.arguments', 'a built ListPatternCasePatterns', [270]]
+			['_arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [291]]
 		],
-		hoisted: [['arguments', 'ClassPattern.arguments', 'a built ListPatternCasePatterns', [188, 189, 190, 194, 270]]],
+		hoisted: [['arguments', 'ClassPattern.arguments', 'a built ClassPatternArguments', [188, 189, 190, 194, 291]]],
 		config: ['type', 'arguments']
 	},
-	197: {
+	196: {
 		kind: 'complex_pattern',
 		required: [
 			['_real', 'real'],
@@ -1605,45 +1588,45 @@ export const structure: StructureTable = Object.freeze({
 			['_imaginary', 'ComplexPattern.imaginary']
 		],
 		nodeOnly: [
-			['_real', 'ComplexPattern.real', 'a built Integer / Float', [260, 261]],
-			['_imaginary', 'ComplexPattern.imaginary', 'a built Integer / Float', [260, 261]]
+			['_real', 'ComplexPattern.real', 'a built Integer / Float', [259, 260]],
+			['_imaginary', 'ComplexPattern.imaginary', 'a built Integer / Float', [259, 260]]
 		],
 		booleans: [['_sign', 'ComplexPattern.sign']],
 		kindIds: [['_operator', 'ComplexPattern.operator', [48, 49]]],
 		config: ['sign', 'real', 'operator', 'imaginary']
 	},
-	198: {
+	197: {
 		kind: 'parameters_elements',
 		nonEmpty: [['_item', 'parameters_elements.elements']],
-		nodeOnly: [['_item', 'ParametersElements.items', 'a built Parameter', [200]]],
+		nodeOnly: [['_item', 'ParametersElements.items', 'a built Parameter', [199]]],
 		folds: [
-			['_item', 'parameters_elements.elements', 206, ['list_splat_pattern']],
-			['_item', 'parameters_elements.elements', 207, ['dictionary_splat_pattern']]
+			['_item', 'parameters_elements.elements', 205, ['list_splat_pattern']],
+			['_item', 'parameters_elements.elements', 206, ['dictionary_splat_pattern']]
 		],
 		lists: [['items', false, 0]]
 	},
-	199: {
+	198: {
 		kind: 'patterns',
 		nonEmpty: [['_item', 'patterns.elements']],
-		nodeOnly: [['_item', 'Patterns.items', 'a built Pattern', [201]]],
-		folds: [['_item', 'patterns.elements', 206, ['list_splat_pattern']]],
+		nodeOnly: [['_item', 'Patterns.items', 'a built Pattern', [200]]],
+		folds: [['_item', 'patterns.elements', 205, ['list_splat_pattern']]],
 		lists: [['items', false, 0]]
 	},
-	202: {
+	201: {
 		kind: 'tuple_pattern',
 		single: [['_elements', 'TuplePattern.elements']],
-		nodeOnly: [['_elements', 'TuplePattern.elements', 'a built TuplePatternElements', [281]]],
-		hoisted: [['elements', 'TuplePattern.elements', 'a built TuplePatternElements', [201, 281]]],
+		nodeOnly: [['_elements', 'TuplePattern.elements', 'a built TuplePatternElements', [280]]],
+		hoisted: [['elements', 'TuplePattern.elements', 'a built TuplePatternElements', [200, 280]]],
+		config: ['elements']
+	},
+	202: {
+		kind: 'list_pattern',
+		single: [['_elements', 'ListPattern.elements']],
+		nodeOnly: [['_elements', 'ListPattern.elements', 'a built Patterns', [198]]],
+		hoisted: [['elements', 'ListPattern.elements', 'a built Patterns', [198, 200]]],
 		config: ['elements']
 	},
 	203: {
-		kind: 'list_pattern',
-		single: [['_elements', 'ListPattern.elements']],
-		nodeOnly: [['_elements', 'ListPattern.elements', 'a built Patterns', [199]]],
-		hoisted: [['elements', 'ListPattern.elements', 'a built Patterns', [199, 201]]],
-		config: ['elements']
-	},
-	204: {
 		kind: 'default_parameter',
 		required: [
 			['_name', 'name'],
@@ -1654,16 +1637,16 @@ export const structure: StructureTable = Object.freeze({
 			['_default', 'DefaultParameter.default']
 		],
 		nodeOnly: [
-			['_name', 'DefaultParameter.name', 'buildIdentifier(\u2026)', [1, 202]],
-			['_default', 'DefaultParameter.default', 'a built Expression', [210]]
+			['_name', 'DefaultParameter.name', 'buildIdentifier(\u2026)', [1, 201]],
+			['_default', 'DefaultParameter.default', 'a built Expression', [209]]
 		],
 		folds: [
-			['_default', 'default_parameter.default', 219, ['lambda']],
-			['_default', 'default_parameter.default', 206, ['list_splat_pattern']]
+			['_default', 'default_parameter.default', 218, ['lambda']],
+			['_default', 'default_parameter.default', 205, ['list_splat_pattern']]
 		],
 		config: ['name', 'default']
 	},
-	205: {
+	204: {
 		kind: 'typed_default_parameter',
 		required: [
 			['_name', 'name'],
@@ -1677,39 +1660,39 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'TypedDefaultParameter.name', 'buildIdentifier(\u2026)', [1]],
-			['_type', 'TypedDefaultParameter.type', 'a built Type', [231]],
-			['_default', 'TypedDefaultParameter.default', 'a built Expression', [210]]
+			['_type', 'TypedDefaultParameter.type', 'a built Type', [230]],
+			['_default', 'TypedDefaultParameter.default', 'a built Expression', [209]]
 		],
-		hoisted: [['type', 'TypedDefaultParameter.type', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]],
+		hoisted: [['type', 'TypedDefaultParameter.type', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]],
 		folds: [
-			['_default', 'typed_default_parameter.default', 219, ['lambda']],
-			['_default', 'typed_default_parameter.default', 206, ['list_splat_pattern']]
+			['_default', 'typed_default_parameter.default', 218, ['lambda']],
+			['_default', 'typed_default_parameter.default', 205, ['list_splat_pattern']]
 		],
 		config: ['name', 'type', 'default']
 	},
-	206: {
+	205: {
 		kind: 'rest_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'RestPattern.pattern']],
-		nodeOnly: [['_pattern', 'RestPattern.pattern', 'buildIdentifier(\u2026)', [1, 226, 227]]],
+		nodeOnly: [['_pattern', 'RestPattern.pattern', 'buildIdentifier(\u2026)', [1, 225, 226]]],
 		narrowings: [
-			['list_splat_pattern', [['pattern', [1, 226, 227], true]]],
+			['list_splat_pattern', [['pattern', [1, 225, 226], true]]],
 			['splat_pattern_list', [['pattern', [1, 89], true]]]
 		],
 		config: ['pattern']
 	},
-	207: {
+	206: {
 		kind: 'map_rest_pattern',
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'MapRestPattern.pattern']],
-		nodeOnly: [['_pattern', 'MapRestPattern.pattern', 'buildIdentifier(\u2026)', [1, 226, 227]]],
+		nodeOnly: [['_pattern', 'MapRestPattern.pattern', 'buildIdentifier(\u2026)', [1, 225, 226]]],
 		narrowings: [
-			['dictionary_splat_pattern', [['pattern', [1, 226, 227], true]]],
+			['dictionary_splat_pattern', [['pattern', [1, 225, 226], true]]],
 			['splat_pattern_dictionary', [['pattern', [1, 89], true]]]
 		],
 		config: ['pattern']
 	},
-	208: {
+	207: {
 		kind: 'as_pattern',
 		required: [
 			['_expression', 'expression'],
@@ -1720,27 +1703,27 @@ export const structure: StructureTable = Object.freeze({
 			['_alias', 'AsPattern.alias']
 		],
 		nodeOnly: [
-			['_expression', 'AsPattern.expression', 'a built Expression', [210]],
-			['_alias', 'AsPattern.alias', 'a built AsPatternTarget', [358]]
+			['_expression', 'AsPattern.expression', 'a built Expression', [209]],
+			['_alias', 'AsPattern.alias', 'a built AsPatternTarget', [359]]
 		],
 		folds: [
-			['_expression', 'as_pattern.expression', 219, ['lambda']],
-			['_expression', 'as_pattern.expression', 206, ['list_splat_pattern']]
+			['_expression', 'as_pattern.expression', 218, ['lambda']],
+			['_expression', 'as_pattern.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression', 'alias']
 	},
-	212: {
+	211: {
 		kind: 'not_operator',
 		required: [['_argument', 'argument']],
 		single: [['_argument', 'NotOperator.argument']],
-		nodeOnly: [['_argument', 'NotOperator.argument', 'a built Expression', [210]]],
+		nodeOnly: [['_argument', 'NotOperator.argument', 'a built Expression', [209]]],
 		folds: [
-			['_argument', 'not_operator.argument', 219, ['lambda']],
-			['_argument', 'not_operator.argument', 206, ['list_splat_pattern']]
+			['_argument', 'not_operator.argument', 218, ['lambda']],
+			['_argument', 'not_operator.argument', 205, ['list_splat_pattern']]
 		],
 		config: ['argument']
 	},
-	213: {
+	212: {
 		kind: 'boolean_operator',
 		required: [
 			['_left', 'left'],
@@ -1752,19 +1735,19 @@ export const structure: StructureTable = Object.freeze({
 			['_right', 'BooleanOperator.right']
 		],
 		nodeOnly: [
-			['_left', 'BooleanOperator.left', 'a built Expression', [210]],
-			['_right', 'BooleanOperator.right', 'a built Expression', [210]]
+			['_left', 'BooleanOperator.left', 'a built Expression', [209]],
+			['_right', 'BooleanOperator.right', 'a built Expression', [209]]
 		],
 		kindIds: [['_operator', 'BooleanOperator.operator', [51, 52]]],
 		folds: [
-			['_left', 'boolean_operator.left', 219, ['lambda']],
-			['_left', 'boolean_operator.left', 206, ['list_splat_pattern']],
-			['_right', 'boolean_operator.right', 219, ['lambda']],
-			['_right', 'boolean_operator.right', 206, ['list_splat_pattern']]
+			['_left', 'boolean_operator.left', 218, ['lambda']],
+			['_left', 'boolean_operator.left', 205, ['list_splat_pattern']],
+			['_right', 'boolean_operator.right', 218, ['lambda']],
+			['_right', 'boolean_operator.right', 205, ['list_splat_pattern']]
 		],
 		config: ['left', 'operator', 'right']
 	},
-	214: {
+	213: {
 		kind: 'binary_operator',
 		required: [
 			['_left', 'left'],
@@ -1776,42 +1759,42 @@ export const structure: StructureTable = Object.freeze({
 			['_right', 'BinaryOperator.right']
 		],
 		nodeOnly: [
-			['_left', 'BinaryOperator.left', 'a built PrimaryExpression', [211]],
-			['_right', 'BinaryOperator.right', 'a built PrimaryExpression', [211]]
+			['_left', 'BinaryOperator.left', 'a built PrimaryExpression', [210]],
+			['_right', 'BinaryOperator.right', 'a built PrimaryExpression', [210]]
 		],
 		kindIds: [['_operator', 'BinaryOperator.operator', [8, 9, 35, 44, 45, 48, 49, 53, 54, 55, 56, 57, 58]]],
 		folds: [
-			['_left', 'binary_operator.left', 206, ['list_splat_pattern']],
-			['_right', 'binary_operator.right', 206, ['list_splat_pattern']]
+			['_left', 'binary_operator.left', 205, ['list_splat_pattern']],
+			['_right', 'binary_operator.right', 205, ['list_splat_pattern']]
 		],
 		config: ['left', 'operator', 'right']
 	},
-	215: {
+	214: {
 		kind: 'unary_operator',
 		required: [
 			['_operator', 'operator'],
 			['_argument', 'argument']
 		],
 		single: [['_argument', 'UnaryOperator.argument']],
-		nodeOnly: [['_argument', 'UnaryOperator.argument', 'a built PrimaryExpression', [211]]],
+		nodeOnly: [['_argument', 'UnaryOperator.argument', 'a built PrimaryExpression', [210]]],
 		kindIds: [['_operator', 'UnaryOperator.operator', [48, 49, 59]]],
-		folds: [['_argument', 'unary_operator.argument', 206, ['list_splat_pattern']]],
+		folds: [['_argument', 'unary_operator.argument', 205, ['list_splat_pattern']]],
 		config: ['operator', 'argument']
 	},
-	218: {
+	217: {
 		kind: 'comparison_operator',
 		required: [['_left', 'left']],
 		single: [['_left', 'ComparisonOperator.left']],
 		nonEmpty: [['_comparators', 'comparison_operator.comparators']],
 		nodeOnly: [
-			['_left', 'ComparisonOperator.left', 'a built PrimaryExpression', [211]],
+			['_left', 'ComparisonOperator.left', 'a built PrimaryExpression', [210]],
 			['_comparators', 'ComparisonOperator.comparators', 'a built ComparisonOperatorComparator', [313]]
 		],
-		folds: [['_left', 'comparison_operator.left', 206, ['list_splat_pattern']]],
+		folds: [['_left', 'comparison_operator.left', 205, ['list_splat_pattern']]],
 		config: ['left', 'comparators'],
 		lists: [['comparators', false, 'key']]
 	},
-	219: {
+	218: {
 		kind: 'lambda_expression',
 		required: [['_body', 'body']],
 		single: [
@@ -1820,14 +1803,14 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172]],
-			['_body', 'LambdaExpression.body', 'a built Expression / LambdaExpression', [210, 219]]
+			['_body', 'LambdaExpression.body', 'a built Expression / LambdaExpression', [209, 218]]
 		],
-		hoisted: [['parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172, 198, 200]]],
-		folds: [['_body', 'lambda_expression.body', 206, ['list_splat_pattern']]],
-		narrowings: [['lambda', [['body', [63, 68, 69, 70, 210], true]]]],
+		hoisted: [['parameters', 'LambdaExpression.parameters', 'a built LambdaParameters', [172, 197, 199]]],
+		folds: [['_body', 'lambda_expression.body', 205, ['list_splat_pattern']]],
+		narrowings: [['lambda', [['body', [63, 68, 69, 70, 209], true]]]],
 		config: ['parameters', 'body']
 	},
-	222: {
+	221: {
 		kind: 'augmented_assignment',
 		required: [
 			['_left', 'left'],
@@ -1839,46 +1822,47 @@ export const structure: StructureTable = Object.freeze({
 			['_right', 'AugmentedAssignment.right']
 		],
 		nodeOnly: [
-			['_left', 'AugmentedAssignment.left', 'a built Pattern / BareTuplePattern', [201, 223]],
+			['_left', 'AugmentedAssignment.left', 'a built Pattern / BareTuplePattern', [200, 222]],
 			[
 				'_right',
 				'AugmentedAssignment.right',
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
-				[186, 210, 223, 225]
+				[186, 209, 222, 224]
 			]
 		],
 		kindIds: [['_operator', 'AugmentedAssignment.operator', [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88]]],
 		folds: [
-			['_left', 'augmented_assignment.left', 206, ['list_splat_pattern']],
-			['_left', 'augmented_assignment.left', 223, ['pattern_list']],
-			['_right', 'augmented_assignment.right', 219, ['lambda']],
-			['_right', 'augmented_assignment.right', 206, ['list_splat_pattern']],
-			['_right', 'augmented_assignment.right', 223, ['pattern_list']]
+			['_left', 'augmented_assignment.left', 205, ['list_splat_pattern']],
+			['_left', 'augmented_assignment.left', 222, ['pattern_list']],
+			['_right', 'augmented_assignment.right', 218, ['lambda']],
+			['_right', 'augmented_assignment.right', 205, ['list_splat_pattern']],
+			['_right', 'augmented_assignment.right', 222, ['pattern_list']]
 		],
 		config: ['left', 'operator', 'right']
 	},
-	223: {
+	222: {
 		kind: 'bare_tuple_pattern',
 		nonEmpty: [['_elements', 'bare_tuple_pattern.elements']],
-		nodeOnly: [['_elements', 'BareTuplePattern.elements', 'a built Pattern / CasePattern', [188, 201]]],
-		folds: [['_elements', 'bare_tuple_pattern.elements', 206, ['list_splat_pattern']]],
+		nodeOnly: [
+			['_elements', 'BareTuplePattern.elements', 'a built Pattern / CasePattern / RestPattern', [188, 200, 205]]
+		],
 		narrowings: [
-			['pattern_list', [['elements', [201], true]]],
-			['case_pattern_list', [['elements', [188], true]]]
+			['pattern_list', [['elements', [200], true]]],
+			['case_pattern_list', [['elements', [188, 205], true]]]
 		],
 		lists: [['elements', false, 0]]
 	},
-	225: {
+	224: {
 		kind: 'yield',
 		single: [['_content', 'Yield.content']],
-		nodeOnly: [['_content', 'Yield.content', 'a built YieldFromClause / Expression / ExpressionList', [186, 210, 314]]],
+		nodeOnly: [['_content', 'Yield.content', 'a built YieldFromClause / Expression / ExpressionList', [186, 209, 314]]],
 		folds: [
-			['_content', 'yield.content', 219, ['lambda']],
-			['_content', 'yield.content', 206, ['list_splat_pattern']]
+			['_content', 'yield.content', 218, ['lambda']],
+			['_content', 'yield.content', 205, ['list_splat_pattern']]
 		],
 		config: ['content']
 	},
-	226: {
+	225: {
 		kind: 'attribute',
 		required: [
 			['_object', 'object'],
@@ -1889,13 +1873,13 @@ export const structure: StructureTable = Object.freeze({
 			['_property', 'Attribute.property']
 		],
 		nodeOnly: [
-			['_object', 'Attribute.object', 'a built PrimaryExpression', [211]],
+			['_object', 'Attribute.object', 'a built PrimaryExpression', [210]],
 			['_property', 'Attribute.property', 'buildIdentifier(\u2026)', [1]]
 		],
-		folds: [['_object', 'attribute.object', 206, ['list_splat_pattern']]],
+		folds: [['_object', 'attribute.object', 205, ['list_splat_pattern']]],
 		config: ['object', 'property']
 	},
-	227: {
+	226: {
 		kind: 'subscript',
 		required: [
 			['_object', 'object'],
@@ -1906,14 +1890,14 @@ export const structure: StructureTable = Object.freeze({
 			['_index', 'Subscript.index']
 		],
 		nodeOnly: [
-			['_object', 'Subscript.object', 'a built PrimaryExpression', [211]],
-			['_index', 'Subscript.index', 'a built Subscripts', [272]]
+			['_object', 'Subscript.object', 'a built PrimaryExpression', [210]],
+			['_index', 'Subscript.index', 'a built Subscripts', [271]]
 		],
-		hoisted: [['index', 'Subscript.index', 'a built Subscripts', [210, 228, 272]]],
-		folds: [['_object', 'subscript.object', 206, ['list_splat_pattern']]],
+		hoisted: [['index', 'Subscript.index', 'a built Subscripts', [209, 227, 271]]],
+		folds: [['_object', 'subscript.object', 205, ['list_splat_pattern']]],
 		config: ['object', 'index']
 	},
-	228: {
+	227: {
 		kind: 'slice',
 		single: [
 			['_start', 'Slice.start'],
@@ -1921,19 +1905,19 @@ export const structure: StructureTable = Object.freeze({
 			['_step', 'Slice.step']
 		],
 		nodeOnly: [
-			['_start', 'Slice.start', 'a built Expression', [210]],
-			['_stop', 'Slice.stop', 'a built Expression', [210]],
-			['_step', 'Slice.step', 'a built SliceGroup', [274]]
+			['_start', 'Slice.start', 'a built Expression', [209]],
+			['_stop', 'Slice.stop', 'a built Expression', [209]],
+			['_step', 'Slice.step', 'a built SliceGroup', [273]]
 		],
 		folds: [
-			['_start', 'slice.start', 219, ['lambda']],
-			['_start', 'slice.start', 206, ['list_splat_pattern']],
-			['_stop', 'slice.stop', 219, ['lambda']],
-			['_stop', 'slice.stop', 206, ['list_splat_pattern']]
+			['_start', 'slice.start', 218, ['lambda']],
+			['_start', 'slice.start', 205, ['list_splat_pattern']],
+			['_stop', 'slice.stop', 218, ['lambda']],
+			['_stop', 'slice.stop', 205, ['list_splat_pattern']]
 		],
 		config: ['start', 'stop', 'step']
 	},
-	229: {
+	228: {
 		kind: 'call',
 		required: [
 			['_function', 'function'],
@@ -1944,13 +1928,13 @@ export const structure: StructureTable = Object.freeze({
 			['_arguments', 'Call.arguments']
 		],
 		nodeOnly: [
-			['_function', 'Call.function', 'a built PrimaryExpression', [211]],
-			['_arguments', 'Call.arguments', 'a built GeneratorExpression / ArgumentList', [182, 246]]
+			['_function', 'Call.function', 'a built PrimaryExpression', [210]],
+			['_arguments', 'Call.arguments', 'a built GeneratorExpression / ArgumentList', [182, 245]]
 		],
-		folds: [['_function', 'call.function', 206, ['list_splat_pattern']]],
+		folds: [['_function', 'call.function', 205, ['list_splat_pattern']]],
 		config: ['function', 'arguments']
 	},
-	230: {
+	229: {
 		kind: 'typed_parameter',
 		required: [
 			['_name', 'name'],
@@ -1961,17 +1945,17 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'TypedParameter.type']
 		],
 		nodeOnly: [
-			['_name', 'TypedParameter.name', 'buildIdentifier(\u2026)', [1, 206, 207]],
-			['_type', 'TypedParameter.type', 'a built Type', [231]]
+			['_name', 'TypedParameter.name', 'buildIdentifier(\u2026)', [1, 205, 206]],
+			['_type', 'TypedParameter.type', 'a built Type', [230]]
 		],
-		hoisted: [['type', 'TypedParameter.type', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]],
+		hoisted: [['type', 'TypedParameter.type', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]],
 		folds: [
-			['_name', 'typed_parameter.name', 206, ['list_splat_pattern']],
-			['_name', 'typed_parameter.name', 207, ['dictionary_splat_pattern']]
+			['_name', 'typed_parameter.name', 205, ['list_splat_pattern']],
+			['_name', 'typed_parameter.name', 206, ['dictionary_splat_pattern']]
 		],
 		config: ['name', 'type']
 	},
-	231: {
+	230: {
 		kind: 'type',
 		required: [['_content', 'content']],
 		single: [['_content', 'Type.content']],
@@ -1980,23 +1964,23 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'Type.content',
 				'a built Expression / SplatType / GenericType / UnionType / ConstrainedType / MemberType',
-				[210, 232, 233, 234, 235, 236]
+				[209, 231, 232, 233, 234, 235]
 			]
 		],
 		folds: [
-			['_content', 'type.content', 219, ['lambda']],
-			['_content', 'type.content', 206, ['list_splat_pattern']]
+			['_content', 'type.content', 218, ['lambda']],
+			['_content', 'type.content', 205, ['list_splat_pattern']]
 		],
 		config: ['content']
 	},
-	232: {
+	231: {
 		kind: 'splat_type',
 		required: [['_type', 'type']],
 		single: [['_type', 'SplatType.type']],
-		nodeOnly: [['_type', 'SplatType.type', 'buildIdentifier(\u2026)', [1, 233]]],
+		nodeOnly: [['_type', 'SplatType.type', 'buildIdentifier(\u2026)', [1, 232]]],
 		config: ['type']
 	},
-	233: {
+	232: {
 		kind: 'generic_type',
 		required: [
 			['_name', 'name'],
@@ -2015,12 +1999,12 @@ export const structure: StructureTable = Object.freeze({
 				'typeParameter',
 				'GenericType.typeParameter',
 				'a built TypeParameter',
-				[180, 210, 231, 232, 233, 234, 235, 236, 268]
+				[180, 209, 230, 231, 232, 233, 234, 235, 267]
 			]
 		],
 		config: ['name', 'typeParameter']
 	},
-	234: {
+	233: {
 		kind: 'union_type',
 		required: [
 			['_left', 'left'],
@@ -2031,16 +2015,16 @@ export const structure: StructureTable = Object.freeze({
 			['_right', 'UnionType.right']
 		],
 		nodeOnly: [
-			['_left', 'UnionType.left', 'a built Type', [231]],
-			['_right', 'UnionType.right', 'a built Type', [231]]
+			['_left', 'UnionType.left', 'a built Type', [230]],
+			['_right', 'UnionType.right', 'a built Type', [230]]
 		],
 		hoisted: [
-			['left', 'UnionType.left', 'a built Type', [210, 231, 232, 233, 234, 235, 236]],
-			['right', 'UnionType.right', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]
+			['left', 'UnionType.left', 'a built Type', [209, 230, 231, 232, 233, 234, 235]],
+			['right', 'UnionType.right', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]
 		],
 		config: ['left', 'right']
 	},
-	235: {
+	234: {
 		kind: 'constrained_type',
 		required: [
 			['_base_type', 'baseType'],
@@ -2051,16 +2035,16 @@ export const structure: StructureTable = Object.freeze({
 			['_constraint', 'ConstrainedType.constraint']
 		],
 		nodeOnly: [
-			['_base_type', 'ConstrainedType.baseType', 'a built Type', [231]],
-			['_constraint', 'ConstrainedType.constraint', 'a built Type', [231]]
+			['_base_type', 'ConstrainedType.baseType', 'a built Type', [230]],
+			['_constraint', 'ConstrainedType.constraint', 'a built Type', [230]]
 		],
 		hoisted: [
-			['baseType', 'ConstrainedType.baseType', 'a built Type', [210, 231, 232, 233, 234, 235, 236]],
-			['constraint', 'ConstrainedType.constraint', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]
+			['baseType', 'ConstrainedType.baseType', 'a built Type', [209, 230, 231, 232, 233, 234, 235]],
+			['constraint', 'ConstrainedType.constraint', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]
 		],
 		config: ['baseType', 'constraint']
 	},
-	236: {
+	235: {
 		kind: 'member_type',
 		required: [
 			['_qualifier', 'qualifier'],
@@ -2071,13 +2055,13 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'MemberType.name']
 		],
 		nodeOnly: [
-			['_qualifier', 'MemberType.qualifier', 'a built Type', [231]],
+			['_qualifier', 'MemberType.qualifier', 'a built Type', [230]],
 			['_name', 'MemberType.name', 'buildIdentifier(\u2026)', [1]]
 		],
-		hoisted: [['qualifier', 'MemberType.qualifier', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]],
+		hoisted: [['qualifier', 'MemberType.qualifier', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]],
 		config: ['qualifier', 'name']
 	},
-	237: {
+	236: {
 		kind: 'keyword_argument',
 		required: [
 			['_name', 'name'],
@@ -2089,44 +2073,44 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'KeywordArgument.name', 'buildIdentifier(\u2026)', [1]],
-			['_value', 'KeywordArgument.value', 'a built Expression', [210]]
+			['_value', 'KeywordArgument.value', 'a built Expression', [209]]
 		],
 		folds: [
-			['_value', 'keyword_argument.value', 219, ['lambda']],
-			['_value', 'keyword_argument.value', 206, ['list_splat_pattern']]
+			['_value', 'keyword_argument.value', 218, ['lambda']],
+			['_value', 'keyword_argument.value', 205, ['list_splat_pattern']]
 		],
 		config: ['name', 'value']
 	},
-	238: {
+	237: {
 		kind: 'list',
 		single: [['_elements', 'List.elements']],
-		nodeOnly: [['_elements', 'List.elements', 'a built CollectionElements', [248]]],
-		hoisted: [['elements', 'List.elements', 'a built CollectionElements', [173, 181, 210, 225, 248]]],
+		nodeOnly: [['_elements', 'List.elements', 'a built CollectionElements', [247]]],
+		hoisted: [['elements', 'List.elements', 'a built CollectionElements', [173, 181, 209, 224, 247]]],
 		config: ['elements']
 	},
-	239: {
+	238: {
 		kind: 'set',
 		required: [['_elements', 'elements']],
 		single: [['_elements', 'Set.elements']],
-		nodeOnly: [['_elements', 'Set.elements', 'a built CollectionElements', [248]]],
-		hoisted: [['elements', 'Set.elements', 'a built CollectionElements', [173, 181, 210, 225, 248]]],
+		nodeOnly: [['_elements', 'Set.elements', 'a built CollectionElements', [247]]],
+		hoisted: [['elements', 'Set.elements', 'a built CollectionElements', [173, 181, 209, 224, 247]]],
+		config: ['elements']
+	},
+	239: {
+		kind: 'tuple',
+		single: [['_elements', 'Tuple.elements']],
+		nodeOnly: [['_elements', 'Tuple.elements', 'a built TupleElements', [282]]],
+		hoisted: [['elements', 'Tuple.elements', 'a built TupleElements', [173, 181, 209, 224, 282]]],
 		config: ['elements']
 	},
 	240: {
-		kind: 'tuple',
-		single: [['_elements', 'Tuple.elements']],
-		nodeOnly: [['_elements', 'Tuple.elements', 'a built TupleElements', [283]]],
-		hoisted: [['elements', 'Tuple.elements', 'a built TupleElements', [173, 181, 210, 225, 283]]],
+		kind: 'dictionary',
+		single: [['_elements', 'Dictionary.elements']],
+		nodeOnly: [['_elements', 'Dictionary.elements', 'a built DictionaryElements', [272]]],
+		hoisted: [['elements', 'Dictionary.elements', 'a built DictionaryElements', [174, 241, 272]]],
 		config: ['elements']
 	},
 	241: {
-		kind: 'dictionary',
-		single: [['_elements', 'Dictionary.elements']],
-		nodeOnly: [['_elements', 'Dictionary.elements', 'a built DictionaryElements', [273]]],
-		hoisted: [['elements', 'Dictionary.elements', 'a built DictionaryElements', [174, 242, 273]]],
-		config: ['elements']
-	},
-	242: {
 		kind: 'pair',
 		required: [
 			['_key', 'key'],
@@ -2137,18 +2121,18 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'Pair.value']
 		],
 		nodeOnly: [
-			['_key', 'Pair.key', 'a built Expression', [210]],
-			['_value', 'Pair.value', 'a built Expression', [210]]
+			['_key', 'Pair.key', 'a built Expression', [209]],
+			['_value', 'Pair.value', 'a built Expression', [209]]
 		],
 		folds: [
-			['_key', 'pair.key', 219, ['lambda']],
-			['_key', 'pair.key', 206, ['list_splat_pattern']],
-			['_value', 'pair.value', 219, ['lambda']],
-			['_value', 'pair.value', 206, ['list_splat_pattern']]
+			['_key', 'pair.key', 218, ['lambda']],
+			['_key', 'pair.key', 205, ['list_splat_pattern']],
+			['_value', 'pair.value', 218, ['lambda']],
+			['_value', 'pair.value', 205, ['list_splat_pattern']]
 		],
 		config: ['key', 'value']
 	},
-	243: {
+	242: {
 		kind: 'list_comprehension',
 		required: [
 			['_body', 'body'],
@@ -2159,17 +2143,17 @@ export const structure: StructureTable = Object.freeze({
 			['_clauses', 'ListComprehension.clauses']
 		],
 		nodeOnly: [
-			['_body', 'ListComprehension.body', 'a built Expression', [210]],
+			['_body', 'ListComprehension.body', 'a built Expression', [209]],
 			['_clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [292]]
 		],
-		hoisted: [['clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [249, 250, 292]]],
+		hoisted: [['clauses', 'ListComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 292]]],
 		folds: [
-			['_body', 'list_comprehension.body', 219, ['lambda']],
-			['_body', 'list_comprehension.body', 206, ['list_splat_pattern']]
+			['_body', 'list_comprehension.body', 218, ['lambda']],
+			['_body', 'list_comprehension.body', 205, ['list_splat_pattern']]
 		],
 		config: ['body', 'clauses']
 	},
-	244: {
+	243: {
 		kind: 'dictionary_comprehension',
 		required: [
 			['_body', 'body'],
@@ -2180,13 +2164,13 @@ export const structure: StructureTable = Object.freeze({
 			['_clauses', 'DictionaryComprehension.clauses']
 		],
 		nodeOnly: [
-			['_body', 'DictionaryComprehension.body', 'a built Pair', [242]],
+			['_body', 'DictionaryComprehension.body', 'a built Pair', [241]],
 			['_clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [292]]
 		],
-		hoisted: [['clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [249, 250, 292]]],
+		hoisted: [['clauses', 'DictionaryComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 292]]],
 		config: ['body', 'clauses']
 	},
-	245: {
+	244: {
 		kind: 'set_comprehension',
 		required: [
 			['_body', 'body'],
@@ -2197,17 +2181,17 @@ export const structure: StructureTable = Object.freeze({
 			['_clauses', 'SetComprehension.clauses']
 		],
 		nodeOnly: [
-			['_body', 'SetComprehension.body', 'a built Expression', [210]],
+			['_body', 'SetComprehension.body', 'a built Expression', [209]],
 			['_clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [292]]
 		],
-		hoisted: [['clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [249, 250, 292]]],
+		hoisted: [['clauses', 'SetComprehension.clauses', 'a built ComprehensionClauses', [248, 249, 292]]],
 		folds: [
-			['_body', 'set_comprehension.body', 219, ['lambda']],
-			['_body', 'set_comprehension.body', 206, ['list_splat_pattern']]
+			['_body', 'set_comprehension.body', 218, ['lambda']],
+			['_body', 'set_comprehension.body', 205, ['list_splat_pattern']]
 		],
 		config: ['body', 'clauses']
 	},
-	246: {
+	245: {
 		kind: 'generator_expression',
 		required: [
 			['_body', 'body'],
@@ -2218,28 +2202,28 @@ export const structure: StructureTable = Object.freeze({
 			['_clauses', 'GeneratorExpression.clauses']
 		],
 		nodeOnly: [
-			['_body', 'GeneratorExpression.body', 'a built Expression', [210]],
+			['_body', 'GeneratorExpression.body', 'a built Expression', [209]],
 			['_clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [292]]
 		],
-		hoisted: [['clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [249, 250, 292]]],
+		hoisted: [['clauses', 'GeneratorExpression.clauses', 'a built ComprehensionClauses', [248, 249, 292]]],
 		folds: [
-			['_body', 'generator_expression.body', 219, ['lambda']],
-			['_body', 'generator_expression.body', 206, ['list_splat_pattern']]
+			['_body', 'generator_expression.body', 218, ['lambda']],
+			['_body', 'generator_expression.body', 205, ['list_splat_pattern']]
 		],
 		config: ['body', 'clauses']
 	},
-	247: {
+	246: {
 		kind: 'parenthesized_expression',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'ParenthesizedExpression.expression']],
-		nodeOnly: [['_expression', 'ParenthesizedExpression.expression', 'a built Expression / Yield', [210, 225]]],
+		nodeOnly: [['_expression', 'ParenthesizedExpression.expression', 'a built Expression / Yield', [209, 224]]],
 		folds: [
-			['_expression', 'parenthesized_expression.expression', 219, ['lambda']],
-			['_expression', 'parenthesized_expression.expression', 206, ['list_splat_pattern']]
+			['_expression', 'parenthesized_expression.expression', 218, ['lambda']],
+			['_expression', 'parenthesized_expression.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression']
 	},
-	248: {
+	247: {
 		kind: 'collection_elements',
 		nonEmpty: [['_item', 'collection_elements.elements']],
 		nodeOnly: [
@@ -2247,47 +2231,47 @@ export const structure: StructureTable = Object.freeze({
 				'_item',
 				'CollectionElements.items',
 				'a built Expression / Yield / ListSplat / ParenthesizedListSplat',
-				[173, 181, 210, 225]
+				[173, 181, 209, 224]
 			]
 		],
 		folds: [
-			['_item', 'collection_elements.elements', 219, ['lambda']],
-			['_item', 'collection_elements.elements', 206, ['list_splat_pattern']]
+			['_item', 'collection_elements.elements', 218, ['lambda']],
+			['_item', 'collection_elements.elements', 205, ['list_splat_pattern']]
 		],
 		lists: [['items', false, 0]]
 	},
-	249: {
+	248: {
 		kind: 'for_in_clause',
 		required: [['_target', 'target']],
 		single: [['_target', 'ForInClause.target']],
 		nonEmpty: [['_iterables', 'for_in_clause.iterables']],
 		nodeOnly: [
-			['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', [201, 223]],
-			['_iterables', 'ForInClause.iterables', 'a built Expression / LambdaExpression', [210, 219]]
+			['_target', 'ForInClause.target', 'a built Pattern / BareTuplePattern', [200, 222]],
+			['_iterables', 'ForInClause.iterables', 'a built Expression / LambdaExpression', [209, 218]]
 		],
 		booleans: [['_async', 'ForInClause.async']],
 		kindIds: [['_trailing_comma', 'ForInClause.trailingComma', [0, 6]]],
 		folds: [
-			['_target', 'for_in_clause.target', 206, ['list_splat_pattern']],
-			['_target', 'for_in_clause.target', 223, ['pattern_list']],
-			['_iterables', 'for_in_clause.iterables', 206, ['list_splat_pattern']]
+			['_target', 'for_in_clause.target', 205, ['list_splat_pattern']],
+			['_target', 'for_in_clause.target', 222, ['pattern_list']],
+			['_iterables', 'for_in_clause.iterables', 205, ['list_splat_pattern']]
 		],
 		config: ['async', 'target', 'iterables', 'trailingComma'],
 		lists: [['iterables', false, 'key']],
 		options: ['trailingComma']
 	},
-	250: {
+	249: {
 		kind: 'if_clause',
 		required: [['_condition', 'condition']],
 		single: [['_condition', 'IfClause.condition']],
-		nodeOnly: [['_condition', 'IfClause.condition', 'a built Expression', [210]]],
+		nodeOnly: [['_condition', 'IfClause.condition', 'a built Expression', [209]]],
 		folds: [
-			['_condition', 'if_clause.condition', 219, ['lambda']],
-			['_condition', 'if_clause.condition', 206, ['list_splat_pattern']]
+			['_condition', 'if_clause.condition', 218, ['lambda']],
+			['_condition', 'if_clause.condition', 205, ['list_splat_pattern']]
 		],
 		config: ['condition']
 	},
-	251: {
+	250: {
 		kind: 'conditional_expression',
 		required: [
 			['_consequence', 'consequence'],
@@ -2300,27 +2284,27 @@ export const structure: StructureTable = Object.freeze({
 			['_alternative', 'ConditionalExpression.alternative']
 		],
 		nodeOnly: [
-			['_consequence', 'ConditionalExpression.consequence', 'a built Expression', [210]],
-			['_condition', 'ConditionalExpression.condition', 'a built Expression', [210]],
-			['_alternative', 'ConditionalExpression.alternative', 'a built Expression', [210]]
+			['_consequence', 'ConditionalExpression.consequence', 'a built Expression', [209]],
+			['_condition', 'ConditionalExpression.condition', 'a built Expression', [209]],
+			['_alternative', 'ConditionalExpression.alternative', 'a built Expression', [209]]
 		],
 		folds: [
-			['_consequence', 'conditional_expression.consequence', 219, ['lambda']],
-			['_consequence', 'conditional_expression.consequence', 206, ['list_splat_pattern']],
-			['_condition', 'conditional_expression.condition', 219, ['lambda']],
-			['_condition', 'conditional_expression.condition', 206, ['list_splat_pattern']],
-			['_alternative', 'conditional_expression.alternative', 219, ['lambda']],
-			['_alternative', 'conditional_expression.alternative', 206, ['list_splat_pattern']]
+			['_consequence', 'conditional_expression.consequence', 218, ['lambda']],
+			['_consequence', 'conditional_expression.consequence', 205, ['list_splat_pattern']],
+			['_condition', 'conditional_expression.condition', 218, ['lambda']],
+			['_condition', 'conditional_expression.condition', 205, ['list_splat_pattern']],
+			['_alternative', 'conditional_expression.alternative', 218, ['lambda']],
+			['_alternative', 'conditional_expression.alternative', 205, ['list_splat_pattern']]
 		],
 		config: ['consequence', 'condition', 'alternative']
 	},
-	252: {
+	251: {
 		kind: 'concatenated_string',
 		nonEmpty: [['_string', 'concatenated_string.children']],
-		nodeOnly: [['_string', 'ConcatenatedString.strings', 'a built String', [253]]],
+		nodeOnly: [['_string', 'ConcatenatedString.strings', 'a built String', [252]]],
 		lists: [['strings', false, 0]]
 	},
-	253: {
+	252: {
 		kind: 'string',
 		required: [
 			['_string_start', 'stringStart'],
@@ -2332,13 +2316,13 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_string_start', 'String.stringStart', 'a built StringStart', [124]],
-			['_content', 'String.contents', 'a built Interpolation / StringContent', [254, 255]],
+			['_content', 'String.contents', 'a built Interpolation / StringContent', [253, 254]],
 			['_string_end', 'String.stringEnd', 'a built StringEnd', [127]]
 		],
 		config: ['stringStart', 'contents', 'stringEnd'],
 		lists: [['contents', false, 'key']]
 	},
-	254: {
+	253: {
 		kind: 'string_content',
 		nonEmpty: [['_elements', 'string_content.children']],
 		nodeOnly: [
@@ -2346,12 +2330,12 @@ export const structure: StructureTable = Object.freeze({
 				'_elements',
 				'StringContent.elements',
 				'buildEscapeInterpolation(\u2026) / buildStringFragment(\u2026)',
-				[125, 126, 257, 258]
+				[125, 126, 256, 257]
 			]
 		],
 		lists: [['elements', false, 0]]
 	},
-	255: {
+	254: {
 		kind: 'interpolation',
 		required: [['_expression', 'expression']],
 		single: [
@@ -2364,33 +2348,33 @@ export const structure: StructureTable = Object.freeze({
 				'_expression',
 				'Interpolation.expression',
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
-				[186, 210, 223, 225]
+				[186, 209, 222, 224]
 			],
 			['_type_conversion', 'Interpolation.typeConversion', 'buildTypeConversion(\u2026)', [66]],
-			['_format_specifier', 'Interpolation.formatSpecifier', 'a built FormatSpecifier', [259]]
+			['_format_specifier', 'Interpolation.formatSpecifier', 'a built FormatSpecifier', [258]]
 		],
 		booleans: [['_debug', 'Interpolation.debug']],
 		folds: [
-			['_expression', 'interpolation.expression', 219, ['lambda']],
-			['_expression', 'interpolation.expression', 206, ['list_splat_pattern']],
-			['_expression', 'interpolation.expression', 223, ['pattern_list']]
+			['_expression', 'interpolation.expression', 218, ['lambda']],
+			['_expression', 'interpolation.expression', 205, ['list_splat_pattern']],
+			['_expression', 'interpolation.expression', 222, ['pattern_list']]
 		],
 		config: ['expression', 'debug', 'typeConversion', 'formatSpecifier']
 	},
-	259: {
+	258: {
 		kind: 'format_specifier',
-		nodeOnly: [['_elements', 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)', [65, 359]]],
+		nodeOnly: [['_elements', 'FormatSpecifier.elements', 'buildFormatSpecifierText(\u2026)', [65, 360]]],
 		lists: [['elements', false, 0]]
 	},
-	262: {
+	261: {
 		kind: 'await',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'Await.expression']],
-		nodeOnly: [['_expression', 'Await.expression', 'a built PrimaryExpression', [211]]],
-		folds: [['_expression', 'await.expression', 206, ['list_splat_pattern']]],
+		nodeOnly: [['_expression', 'Await.expression', 'a built PrimaryExpression', [210]]],
+		folds: [['_expression', 'await.expression', 205, ['list_splat_pattern']]],
 		config: ['expression']
 	},
-	265: {
+	264: {
 		kind: 'simple_statements_elements',
 		nonEmpty: [['_item', 'simple_statements_elements.elements']],
 		nodeOnly: [
@@ -2403,29 +2387,29 @@ export const structure: StructureTable = Object.freeze({
 		],
 		lists: [['items', false, 0]]
 	},
-	266: {
+	265: {
 		kind: 'subjects',
 		nonEmpty: [['_elements', 'subjects.elements']],
-		nodeOnly: [['_elements', 'Subjects.elements', 'a built Expression', [210]]],
+		nodeOnly: [['_elements', 'Subjects.elements', 'a built Expression', [209]]],
 		folds: [
-			['_elements', 'subjects.elements', 219, ['lambda']],
-			['_elements', 'subjects.elements', 206, ['list_splat_pattern']]
+			['_elements', 'subjects.elements', 218, ['lambda']],
+			['_elements', 'subjects.elements', 205, ['list_splat_pattern']]
 		],
 		lists: [['elements', false, 0]]
 	},
-	267: {
+	266: {
 		kind: 'with_clause_with_items',
 		nonEmpty: [['_item', 'with_clause_with_items.elements']],
 		nodeOnly: [['_item', 'WithClauseWithItems.items', 'a built WithItem', [169]]],
 		lists: [['items', false, 0]]
 	},
-	268: {
+	267: {
 		kind: 'types',
 		nonEmpty: [['_item', 'types.elements']],
-		nodeOnly: [['_item', 'Types.items', 'a built Type', [231]]],
+		nodeOnly: [['_item', 'Types.items', 'a built Type', [230]]],
 		lists: [['items', false, 0]]
 	},
-	269: {
+	268: {
 		kind: 'argument_list_elements',
 		nonEmpty: [['_item', 'argument_list_elements.elements']],
 		nodeOnly: [
@@ -2433,79 +2417,77 @@ export const structure: StructureTable = Object.freeze({
 				'_item',
 				'ArgumentListElements.items',
 				'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument',
-				[173, 174, 181, 210, 237]
+				[173, 174, 181, 209, 236]
 			]
 		],
 		folds: [
-			['_item', 'argument_list_elements.elements', 219, ['lambda']],
-			['_item', 'argument_list_elements.elements', 206, ['list_splat_pattern']]
+			['_item', 'argument_list_elements.elements', 218, ['lambda']],
+			['_item', 'argument_list_elements.elements', 205, ['list_splat_pattern']]
 		],
+		lists: [['items', false, 0]]
+	},
+	269: {
+		kind: 'list_pattern_case_patterns',
+		nonEmpty: [['_item', 'list_pattern_case_patterns.elements']],
+		nodeOnly: [['_item', 'ListPatternCasePatterns.items', 'a built CasePattern / RestPattern', [188, 205]]],
+		folds: [['_item', 'list_pattern_case_patterns.elements', 205, ['splat_pattern_list']]],
 		lists: [['items', false, 0]]
 	},
 	270: {
-		kind: 'list_pattern_case_patterns',
-		nonEmpty: [['_item', 'list_pattern_case_patterns.elements']],
-		nodeOnly: [['_item', 'ListPatternCasePatterns.items', 'a built CasePattern', [188]]],
+		kind: 'dict_pattern_elements',
+		nonEmpty: [['_item', 'dict_pattern_elements.elements']],
+		nodeOnly: [['_item', 'DictPatternElements.items', 'a built KeyValuePattern / MapRestPattern', [193, 206]]],
+		folds: [['_item', 'dict_pattern_elements.elements', 206, ['splat_pattern_dictionary']]],
 		lists: [['items', false, 0]]
 	},
 	271: {
-		kind: 'dict_pattern_elements',
-		nonEmpty: [['_item', 'dict_pattern_elements.elements']],
-		nodeOnly: [['_item', 'DictPatternElements.items', 'a built KeyValuePattern / SplatPattern', [193, 195]]],
-		folds: [
-			['_item', 'dict_pattern_elements.elements', 206, ['splat_pattern_list']],
-			['_item', 'dict_pattern_elements.elements', 207, ['splat_pattern_dictionary']]
-		],
-		lists: [['items', false, 0]]
-	},
-	272: {
 		kind: 'subscripts',
 		nonEmpty: [['_elements', 'subscripts.elements']],
-		nodeOnly: [['_elements', 'Subscripts.elements', 'a built Expression / Slice', [210, 228]]],
+		nodeOnly: [['_elements', 'Subscripts.elements', 'a built Expression / Slice', [209, 227]]],
 		folds: [
-			['_elements', 'subscripts.elements', 219, ['lambda']],
-			['_elements', 'subscripts.elements', 206, ['list_splat_pattern']]
+			['_elements', 'subscripts.elements', 218, ['lambda']],
+			['_elements', 'subscripts.elements', 205, ['list_splat_pattern']]
 		],
 		lists: [['elements', false, 0]]
 	},
-	273: {
+	272: {
 		kind: 'dictionary_elements',
 		nonEmpty: [['_item', 'dictionary_elements.elements']],
-		nodeOnly: [['_item', 'DictionaryElements.items', 'a built Pair / DictionarySplat', [174, 242]]],
+		nodeOnly: [['_item', 'DictionaryElements.items', 'a built Pair / DictionarySplat', [174, 241]]],
 		lists: [['items', false, 0]]
 	},
-	274: {
+	273: {
 		kind: 'slice_group',
 		single: [['_expression', 'SliceGroup.expression']],
-		nodeOnly: [['_expression', 'SliceGroup.expression', 'a built Expression', [210]]],
+		nodeOnly: [['_expression', 'SliceGroup.expression', 'a built Expression', [209]]],
 		folds: [
-			['_expression', 'slice_group.expression', 219, ['lambda']],
-			['_expression', 'slice_group.expression', 206, ['list_splat_pattern']]
+			['_expression', 'slice_group.expression', 218, ['lambda']],
+			['_expression', 'slice_group.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression']
 	},
-	279: {
+	278: {
 		kind: 'type_params',
 		required: [['_items', 'items']],
 		single: [['_items', 'TypeParams.items']],
-		nodeOnly: [['_items', 'TypeParams.items', 'a built TypeParamsItems', [280]]],
-		hoisted: [['items', 'TypeParams.items', 'a built TypeParamsItems', [277, 280]]],
+		nodeOnly: [['_items', 'TypeParams.items', 'a built TypeParamsItems', [279]]],
+		hoisted: [['items', 'TypeParams.items', 'a built TypeParamsItems', [276, 279]]],
 		config: ['items']
 	},
-	280: {
+	279: {
 		kind: 'type_params_items',
 		nonEmpty: [['_item', 'type_params_items.elements']],
-		nodeOnly: [['_item', 'TypeParamsItems.items', 'a built TypeParam', [277]]],
+		nodeOnly: [['_item', 'TypeParamsItems.items', 'a built TypeParam', [276]]],
 		lists: [['items', false, 0]]
 	},
-	281: {
+	280: {
 		kind: 'tuple_pattern_elements',
 		nonEmpty: [['_item', 'tuple_pattern_elements.elements']],
-		nodeOnly: [['_item', 'TuplePatternElements.items', 'a built Pattern', [201]]],
-		folds: [['_item', 'tuple_pattern_elements.elements', 206, ['list_splat_pattern']]],
+		nodeOnly: [['_item', 'TuplePatternElements.items', 'a built Pattern', [200]]],
+		folds: [['_item', 'tuple_pattern_elements.elements', 205, ['list_splat_pattern']]],
 		lists: [['items', false, 0]]
 	},
-	283: {
+	282: {
 		kind: 'tuple_elements',
 		nonEmpty: [['_item', 'tuple_elements.elements']],
 		nodeOnly: [
@@ -2513,16 +2495,16 @@ export const structure: StructureTable = Object.freeze({
 				'_item',
 				'TupleElements.items',
 				'a built Expression / Yield / ListSplat / ParenthesizedListSplat',
-				[173, 181, 210, 225]
+				[173, 181, 209, 224]
 			]
 		],
 		folds: [
-			['_item', 'tuple_elements.elements', 219, ['lambda']],
-			['_item', 'tuple_elements.elements', 206, ['list_splat_pattern']]
+			['_item', 'tuple_elements.elements', 218, ['lambda']],
+			['_item', 'tuple_elements.elements', 205, ['list_splat_pattern']]
 		],
 		lists: [['items', false, 0]]
 	},
-	284: {
+	283: {
 		kind: 'except_clause_exception_as',
 		required: [['_value', 'value']],
 		single: [
@@ -2530,52 +2512,52 @@ export const structure: StructureTable = Object.freeze({
 			['_alias', 'ExceptClauseExceptionAs.alias']
 		],
 		nodeOnly: [
-			['_value', 'ExceptClauseExceptionAs.value', 'a built Expression', [210]],
-			['_alias', 'ExceptClauseExceptionAs.alias', 'a built Expression', [210]]
+			['_value', 'ExceptClauseExceptionAs.value', 'a built Expression', [209]],
+			['_alias', 'ExceptClauseExceptionAs.alias', 'a built Expression', [209]]
 		],
 		folds: [
-			['_value', 'except_clause_exception_as.value', 219, ['lambda']],
-			['_value', 'except_clause_exception_as.value', 206, ['list_splat_pattern']],
-			['_alias', 'except_clause_exception_as.alias', 219, ['lambda']],
-			['_alias', 'except_clause_exception_as.alias', 206, ['list_splat_pattern']]
+			['_value', 'except_clause_exception_as.value', 218, ['lambda']],
+			['_value', 'except_clause_exception_as.value', 205, ['list_splat_pattern']],
+			['_alias', 'except_clause_exception_as.alias', 218, ['lambda']],
+			['_alias', 'except_clause_exception_as.alias', 205, ['list_splat_pattern']]
 		],
 		config: ['value', 'alias']
 	},
-	285: {
+	284: {
 		kind: 'case_tuple_pattern',
 		single: [['_elements', 'CaseTuplePattern.elements']],
-		nodeOnly: [['_elements', 'CaseTuplePattern.elements', 'a built ListPatternCasePatterns', [270]]],
-		hoisted: [['elements', 'CaseTuplePattern.elements', 'a built ListPatternCasePatterns', [188, 189, 190, 194, 270]]],
+		nodeOnly: [['_elements', 'CaseTuplePattern.elements', 'a built ListPatternCasePatterns', [269]]],
+		hoisted: [['elements', 'CaseTuplePattern.elements', 'a built ListPatternCasePatterns', [188, 205, 269]]],
+		config: ['elements']
+	},
+	285: {
+		kind: 'case_list_pattern',
+		single: [['_elements', 'CaseListPattern.elements']],
+		nodeOnly: [['_elements', 'CaseListPattern.elements', 'a built ListPatternCasePatterns', [269]]],
+		hoisted: [['elements', 'CaseListPattern.elements', 'a built ListPatternCasePatterns', [188, 205, 269]]],
 		config: ['elements']
 	},
 	286: {
-		kind: 'case_list_pattern',
-		single: [['_elements', 'CaseListPattern.elements']],
-		nodeOnly: [['_elements', 'CaseListPattern.elements', 'a built ListPatternCasePatterns', [270]]],
-		hoisted: [['elements', 'CaseListPattern.elements', 'a built ListPatternCasePatterns', [188, 189, 190, 194, 270]]],
-		config: ['elements']
-	},
-	287: {
 		kind: 'print_arguments',
 		nonEmpty: [['_item', 'print_arguments.elements']],
-		nodeOnly: [['_item', 'PrintArguments.items', 'a built Expression', [210]]],
+		nodeOnly: [['_item', 'PrintArguments.items', 'a built Expression', [209]]],
 		folds: [
-			['_item', 'print_arguments.elements', 219, ['lambda']],
-			['_item', 'print_arguments.elements', 206, ['list_splat_pattern']]
+			['_item', 'print_arguments.elements', 218, ['lambda']],
+			['_item', 'print_arguments.elements', 205, ['list_splat_pattern']]
+		],
+		lists: [['items', false, 0]]
+	},
+	287: {
+		kind: 'print_chevron_arguments',
+		nonEmpty: [['_item', 'print_chevron_arguments.elements']],
+		nodeOnly: [['_item', 'PrintChevronArguments.items', 'a built Expression', [209]]],
+		folds: [
+			['_item', 'print_chevron_arguments.elements', 218, ['lambda']],
+			['_item', 'print_chevron_arguments.elements', 205, ['list_splat_pattern']]
 		],
 		lists: [['items', false, 0]]
 	},
 	288: {
-		kind: 'print_chevron_arguments',
-		nonEmpty: [['_item', 'print_chevron_arguments.elements']],
-		nodeOnly: [['_item', 'PrintChevronArguments.items', 'a built Expression', [210]]],
-		folds: [
-			['_item', 'print_chevron_arguments.elements', 219, ['lambda']],
-			['_item', 'print_chevron_arguments.elements', 206, ['list_splat_pattern']]
-		],
-		lists: [['items', false, 0]]
-	},
-	289: {
 		kind: 'print_statement_chevron',
 		required: [['_chevron', 'chevron']],
 		single: [
@@ -2584,42 +2566,48 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_chevron', 'PrintStatementChevron.chevron', 'a built Chevron', [145]],
-			['_arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [288]]
+			['_arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [287]]
 		],
 		hoisted: [
-			['chevron', 'PrintStatementChevron.chevron', 'a built Chevron', [145, 210]],
-			['arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [210, 288]]
+			['chevron', 'PrintStatementChevron.chevron', 'a built Chevron', [145, 209]],
+			['arguments', 'PrintStatementChevron.arguments', 'a built PrintChevronArguments', [209, 287]]
 		],
 		config: ['chevron', 'arguments']
 	},
-	290: {
+	289: {
 		kind: 'print_statement_plain',
 		required: [['_arguments', 'arguments']],
 		single: [['_arguments', 'PrintStatementPlain.arguments']],
-		nodeOnly: [['_arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [287]]],
-		hoisted: [['arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [210, 287]]],
+		nodeOnly: [['_arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [286]]],
+		hoisted: [['arguments', 'PrintStatementPlain.arguments', 'a built PrintArguments', [209, 286]]],
 		config: ['arguments']
+	},
+	291: {
+		kind: 'class_pattern_arguments',
+		nonEmpty: [['_item', 'class_pattern_arguments.elements']],
+		nodeOnly: [['_item', 'ClassPatternArguments.items', 'a built CasePattern', [188]]],
+		lists: [['items', false, 0]]
 	},
 	292: {
 		kind: 'comprehension_clauses',
 		nonEmpty: [['_content', 'comprehension_clauses.children']],
-		nodeOnly: [['_content', 'ComprehensionClauses.contents', 'a built ForInClause / IfClause', [249, 250]]],
+		nodeOnly: [['_content', 'ComprehensionClauses.contents', 'a built ForInClause / IfClause', [248, 249]]],
 		lists: [['contents', false, 0]]
 	},
 	298: {
 		kind: 'simple_pattern_negative',
 		required: [['_value', 'value']],
 		single: [['_value', 'SimplePatternNegative.value']],
-		nodeOnly: [['_value', 'SimplePatternNegative.value', 'a built Integer / Float', [260, 261]]],
+		nodeOnly: [['_value', 'SimplePatternNegative.value', 'a built Integer / Float', [259, 260]]],
 		config: ['value']
 	},
 	299: {
 		kind: 'except_clause_exception_list',
 		nonEmpty: [['_value', 'except_clause_exception_list.children']],
-		nodeOnly: [['_value', 'ExceptClauseExceptionList.values', 'a built Expression', [210]]],
+		nodeOnly: [['_value', 'ExceptClauseExceptionList.values', 'a built Expression', [209]]],
 		folds: [
-			['_value', 'except_clause_exception_list.children', 219, ['lambda']],
-			['_value', 'except_clause_exception_list.children', 206, ['list_splat_pattern']]
+			['_value', 'except_clause_exception_list.children', 218, ['lambda']],
+			['_value', 'except_clause_exception_list.children', 205, ['list_splat_pattern']]
 		],
 		lists: [['values', false, 0]]
 	},
@@ -2632,7 +2620,7 @@ export const structure: StructureTable = Object.freeze({
 				'_content',
 				'ExceptClauseException.content',
 				'a built ExceptClauseExceptionAs / ExceptClauseExceptionList',
-				[284, 299]
+				[283, 299]
 			]
 		],
 		config: ['content']
@@ -2656,20 +2644,20 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'AssignmentEq.value']
 		],
 		nodeOnly: [
-			['_name', 'AssignmentEq.name', 'a built Pattern / BareTuplePattern', [201, 223]],
+			['_name', 'AssignmentEq.name', 'a built Pattern / BareTuplePattern', [200, 222]],
 			[
 				'_value',
 				'AssignmentEq.value',
 				'a built Expression / ExpressionList / BareTuplePattern / Yield / Assignment',
-				[186, 210, 221, 223, 225]
+				[186, 209, 220, 222, 224]
 			]
 		],
 		folds: [
-			['_name', 'assignment_eq.name', 206, ['list_splat_pattern']],
-			['_name', 'assignment_eq.name', 223, ['pattern_list']],
-			['_value', 'assignment_eq.value', 219, ['lambda']],
-			['_value', 'assignment_eq.value', 206, ['list_splat_pattern']],
-			['_value', 'assignment_eq.value', 223, ['pattern_list']]
+			['_name', 'assignment_eq.name', 205, ['list_splat_pattern']],
+			['_name', 'assignment_eq.name', 222, ['pattern_list']],
+			['_value', 'assignment_eq.value', 218, ['lambda']],
+			['_value', 'assignment_eq.value', 205, ['list_splat_pattern']],
+			['_value', 'assignment_eq.value', 222, ['pattern_list']]
 		],
 		config: ['name', 'value']
 	},
@@ -2684,13 +2672,13 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'AssignmentType.type']
 		],
 		nodeOnly: [
-			['_name', 'AssignmentType.name', 'a built Pattern / BareTuplePattern', [201, 223]],
-			['_type', 'AssignmentType.type', 'a built Type', [231]]
+			['_name', 'AssignmentType.name', 'a built Pattern / BareTuplePattern', [200, 222]],
+			['_type', 'AssignmentType.type', 'a built Type', [230]]
 		],
-		hoisted: [['type', 'AssignmentType.type', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]],
+		hoisted: [['type', 'AssignmentType.type', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]],
 		folds: [
-			['_name', 'assignment_type.name', 206, ['list_splat_pattern']],
-			['_name', 'assignment_type.name', 223, ['pattern_list']]
+			['_name', 'assignment_type.name', 205, ['list_splat_pattern']],
+			['_name', 'assignment_type.name', 222, ['pattern_list']]
 		],
 		config: ['name', 'type']
 	},
@@ -2707,32 +2695,32 @@ export const structure: StructureTable = Object.freeze({
 			['_value', 'AssignmentTyped.value']
 		],
 		nodeOnly: [
-			['_name', 'AssignmentTyped.name', 'a built Pattern / BareTuplePattern', [201, 223]],
-			['_type', 'AssignmentTyped.type', 'a built Type', [231]],
+			['_name', 'AssignmentTyped.name', 'a built Pattern / BareTuplePattern', [200, 222]],
+			['_type', 'AssignmentTyped.type', 'a built Type', [230]],
 			[
 				'_value',
 				'AssignmentTyped.value',
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
-				[186, 210, 223, 225]
+				[186, 209, 222, 224]
 			]
 		],
-		hoisted: [['type', 'AssignmentTyped.type', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]],
+		hoisted: [['type', 'AssignmentTyped.type', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]],
 		folds: [
-			['_name', 'assignment_typed.name', 206, ['list_splat_pattern']],
-			['_name', 'assignment_typed.name', 223, ['pattern_list']],
-			['_value', 'assignment_typed.value', 219, ['lambda']],
-			['_value', 'assignment_typed.value', 206, ['list_splat_pattern']],
-			['_value', 'assignment_typed.value', 223, ['pattern_list']]
+			['_name', 'assignment_typed.name', 205, ['list_splat_pattern']],
+			['_name', 'assignment_typed.name', 222, ['pattern_list']],
+			['_value', 'assignment_typed.value', 218, ['lambda']],
+			['_value', 'assignment_typed.value', 205, ['list_splat_pattern']],
+			['_value', 'assignment_typed.value', 222, ['pattern_list']]
 		],
 		config: ['name', 'type', 'value']
 	},
 	307: {
 		kind: 'expression_statement_tuple',
 		nonEmpty: [['_elements', 'expression_statement_tuple.elements']],
-		nodeOnly: [['_elements', 'ExpressionStatementTuple.elements', 'a built Expression', [210]]],
+		nodeOnly: [['_elements', 'ExpressionStatementTuple.elements', 'a built Expression', [209]]],
 		folds: [
-			['_elements', 'expression_statement_tuple.elements', 219, ['lambda']],
-			['_elements', 'expression_statement_tuple.elements', 206, ['list_splat_pattern']]
+			['_elements', 'expression_statement_tuple.elements', 218, ['lambda']],
+			['_elements', 'expression_statement_tuple.elements', 205, ['list_splat_pattern']]
 		],
 		lists: [['elements', false, 0]]
 	},
@@ -2746,15 +2734,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'with_clause_paren',
 		required: [['_with_items', 'withItems']],
 		single: [['_with_items', 'WithClauseParen.withItems']],
-		nodeOnly: [['_with_items', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [267]]],
-		hoisted: [['withItems', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [169, 210, 267]]],
+		nodeOnly: [['_with_items', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [266]]],
+		hoisted: [['withItems', 'WithClauseParen.withItems', 'a built WithClauseWithItems', [169, 209, 266]]],
 		config: ['withItems']
 	},
 	310: {
 		kind: 'suite_inline',
 		required: [['_statements', 'statements']],
 		single: [['_statements', 'SuiteInline.statements']],
-		nodeOnly: [['_statements', 'SuiteInline.statements', 'a built SimpleStatementsElements', [265]]],
+		nodeOnly: [['_statements', 'SuiteInline.statements', 'a built SimpleStatementsElements', [264]]],
 		config: ['statements']
 	},
 	311: {
@@ -2779,22 +2767,22 @@ export const structure: StructureTable = Object.freeze({
 		],
 		single: [['_primary_expression', 'ComparisonOperatorComparator.primaryExpression']],
 		nodeOnly: [
-			['_primary_expression', 'ComparisonOperatorComparator.primaryExpression', 'a built PrimaryExpression', [211]]
+			['_primary_expression', 'ComparisonOperatorComparator.primaryExpression', 'a built PrimaryExpression', [210]]
 		],
 		kindIds: [
-			['_operators', 'ComparisonOperatorComparator.operators', [25, 60, 113, 114, 115, 116, 117, 118, 119, 216, 217]]
+			['_operators', 'ComparisonOperatorComparator.operators', [25, 60, 113, 114, 115, 116, 117, 118, 119, 215, 216]]
 		],
-		folds: [['_primary_expression', 'comparison_operator_comparator.primaryExpression', 206, ['list_splat_pattern']]],
+		folds: [['_primary_expression', 'comparison_operator_comparator.primaryExpression', 205, ['list_splat_pattern']]],
 		config: ['operators', 'primaryExpression']
 	},
 	314: {
 		kind: 'yield_from_clause',
 		required: [['_expression', 'expression']],
 		single: [['_expression', 'YieldFromClause.expression']],
-		nodeOnly: [['_expression', 'YieldFromClause.expression', 'a built Expression', [210]]],
+		nodeOnly: [['_expression', 'YieldFromClause.expression', 'a built Expression', [209]]],
 		folds: [
-			['_expression', 'yield_from_clause.expression', 219, ['lambda']],
-			['_expression', 'yield_from_clause.expression', 206, ['list_splat_pattern']]
+			['_expression', 'yield_from_clause.expression', 218, ['lambda']],
+			['_expression', 'yield_from_clause.expression', 205, ['list_splat_pattern']]
 		],
 		config: ['expression']
 	},
@@ -2806,14 +2794,14 @@ export const structure: StructureTable = Object.freeze({
 			['_locals', 'ExecStatementGroup.locals']
 		],
 		nodeOnly: [
-			['_globals', 'ExecStatementGroup.globals', 'a built Expression', [210]],
-			['_locals', 'ExecStatementGroup.locals', 'a built Expression', [210]]
+			['_globals', 'ExecStatementGroup.globals', 'a built Expression', [209]],
+			['_locals', 'ExecStatementGroup.locals', 'a built Expression', [209]]
 		],
 		folds: [
-			['_globals', 'exec_statement_group.globals', 219, ['lambda']],
-			['_globals', 'exec_statement_group.globals', 206, ['list_splat_pattern']],
-			['_locals', 'exec_statement_group.locals', 219, ['lambda']],
-			['_locals', 'exec_statement_group.locals', 206, ['list_splat_pattern']]
+			['_globals', 'exec_statement_group.globals', 218, ['lambda']],
+			['_globals', 'exec_statement_group.globals', 205, ['list_splat_pattern']],
+			['_locals', 'exec_statement_group.locals', 218, ['lambda']],
+			['_locals', 'exec_statement_group.locals', 205, ['list_splat_pattern']]
 		],
 		config: ['globals', 'locals']
 	},
@@ -2826,9 +2814,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'TypeParamTypeVar.name', 'buildIdentifier(\u2026)', [1]],
-			['_bounds', 'TypeParamTypeVar.bounds', 'a built Type', [231]]
+			['_bounds', 'TypeParamTypeVar.bounds', 'a built Type', [230]]
 		],
-		hoisted: [['bounds', 'TypeParamTypeVar.bounds', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]],
+		hoisted: [['bounds', 'TypeParamTypeVar.bounds', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]],
 		config: ['name', 'bounds']
 	},
 	317: {
@@ -2858,16 +2846,16 @@ export const structure: StructureTable = Object.freeze({
 			['_body', 'ConstructorDeclaration.body']
 		],
 		nodeOnly: [
-			['_type_parameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [279]],
+			['_type_parameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [278]],
 			['_parameters', 'ConstructorDeclaration.parameters', 'a built Parameters', [171]],
-			['_return_type', 'ConstructorDeclaration.returnType', 'a built Type', [231]],
+			['_return_type', 'ConstructorDeclaration.returnType', 'a built Type', [230]],
 			['_body', 'ConstructorDeclaration.body', 'a built Suite', [310, 311, 312]]
 		],
 		booleans: [['_async', 'ConstructorDeclaration.async']],
 		hoisted: [
-			['typeParameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [277, 279, 280]],
-			['parameters', 'ConstructorDeclaration.parameters', 'a built Parameters', [171, 198, 200]],
-			['returnType', 'ConstructorDeclaration.returnType', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]
+			['typeParameters', 'ConstructorDeclaration.typeParameters', 'a built TypeParams', [276, 278, 279]],
+			['parameters', 'ConstructorDeclaration.parameters', 'a built Parameters', [171, 197, 199]],
+			['returnType', 'ConstructorDeclaration.returnType', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]
 		],
 		config: ['async', 'typeParameters', 'parameters', 'returnType', 'body']
 	},
@@ -2916,25 +2904,25 @@ export const structure: StructureTable = Object.freeze({
 				'_definition',
 				'DecoratedDefinitionClassDeclaration.definition',
 				'a built ClassDefinition / MethodDeclaration / ConstructorDeclaration',
-				[179, 319, 360]
+				[179, 319, 361]
 			]
 		],
-		hoisted: [['decorators', 'DecoratedDefinitionClassDeclaration.decorators', 'a built Decorator', [184, 210]]],
+		hoisted: [['decorators', 'DecoratedDefinitionClassDeclaration.decorators', 'a built Decorator', [184, 209]]],
 		config: ['decorators', 'definition'],
 		lists: [['decorators', false, 'key']]
 	},
-	358: {
+	359: {
 		kind: 'as_pattern_target',
 		required: [['_content', 'content']],
 		single: [['_content', 'AsPatternTarget.content']],
-		nodeOnly: [['_content', 'AsPatternTarget.content', 'a built Expression', [210]]],
+		nodeOnly: [['_content', 'AsPatternTarget.content', 'a built Expression', [209]]],
 		folds: [
-			['_content', 'as_pattern_target.content', 219, ['lambda']],
-			['_content', 'as_pattern_target.content', 206, ['list_splat_pattern']]
+			['_content', 'as_pattern_target.content', 218, ['lambda']],
+			['_content', 'as_pattern_target.content', 205, ['list_splat_pattern']]
 		],
 		config: ['content']
 	},
-	359: {
+	360: {
 		kind: 'format_expression',
 		required: [['_expression', 'expression']],
 		single: [
@@ -2947,20 +2935,20 @@ export const structure: StructureTable = Object.freeze({
 				'_expression',
 				'FormatExpression.expression',
 				'a built Expression / ExpressionList / BareTuplePattern / Yield',
-				[186, 210, 223, 225]
+				[186, 209, 222, 224]
 			],
 			['_type_conversion', 'FormatExpression.typeConversion', 'buildTypeConversion(\u2026)', [66]],
-			['_format_specifier', 'FormatExpression.formatSpecifier', 'a built FormatSpecifier', [259]]
+			['_format_specifier', 'FormatExpression.formatSpecifier', 'a built FormatSpecifier', [258]]
 		],
 		booleans: [['_debug', 'FormatExpression.debug']],
 		folds: [
-			['_expression', 'format_expression.expression', 219, ['lambda']],
-			['_expression', 'format_expression.expression', 206, ['list_splat_pattern']],
-			['_expression', 'format_expression.expression', 223, ['pattern_list']]
+			['_expression', 'format_expression.expression', 218, ['lambda']],
+			['_expression', 'format_expression.expression', 205, ['list_splat_pattern']],
+			['_expression', 'format_expression.expression', 222, ['pattern_list']]
 		],
 		config: ['expression', 'debug', 'typeConversion', 'formatSpecifier']
 	},
-	360: {
+	361: {
 		kind: 'method_declaration',
 		required: [
 			['_name', 'name'],
@@ -2976,20 +2964,20 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'MethodDeclaration.name', 'buildIdentifier(\u2026)', [1]],
-			['_type_parameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [279]],
+			['_type_parameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [278]],
 			['_parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171]],
-			['_return_type', 'MethodDeclaration.returnType', 'a built Type', [231]],
+			['_return_type', 'MethodDeclaration.returnType', 'a built Type', [230]],
 			['_body', 'MethodDeclaration.body', 'a built Suite', [310, 311, 312]]
 		],
 		booleans: [['_async', 'MethodDeclaration.async']],
 		hoisted: [
-			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [277, 279, 280]],
-			['parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171, 198, 200]],
-			['returnType', 'MethodDeclaration.returnType', 'a built Type', [210, 231, 232, 233, 234, 235, 236]]
+			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParams', [276, 278, 279]],
+			['parameters', 'MethodDeclaration.parameters', 'a built Parameters', [171, 197, 199]],
+			['returnType', 'MethodDeclaration.returnType', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]
 		],
 		config: ['async', 'name', 'typeParameters', 'parameters', 'returnType', 'body']
 	},
-	361: {
+	362: {
 		kind: 'names',
 		nonEmpty: [['_name', 'names.elements']],
 		nodeOnly: [['_name', 'Names.names', 'a built DottedName / AliasedImport', [142, 187]]],
