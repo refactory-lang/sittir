@@ -102,7 +102,7 @@ The model works out every fact computed from DSL-provided metadata and holds it 
 - `deriveSurface` works out, over the whole map, the `ir` surface (arm and form routes, sub-factories, the `ir` plan, flattened variant parents, alias wires), builder paths, exportedness, spliced envelopes and wrapper chains;
 - the same pass computes the record's facts an emitter computes today (the table below).
 
-**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads an option registration is stamped after `registerOptions`, at compile (§9): `configSlots`, and through it `soleSlot`, `innerGaps` and `innerSite`, read `registeredOption`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
+**Hydration.** A node's constructor takes its kind's trees, stamps every fact read from them, and keeps none. The node-model census (`docs/superpowers/notes/2026-12-08-node-model-census.md`, §7) gives each read's fact. A fact that reads other nodes is stamped in one pass after every node exists. A fact that reads an option registration or a delimiter facet is stamped after both, at compile (§9): `configSlots`, and through it `soleSlot`, read `registeredOption`, `delimiterOf` and `delimiterRole`. A pass that reaches another kind's tree reads it from a kind table, never through a node:
 - render rules from the node map's `normalizedRules`;
 - simplified rules from the compilation's `normalized.rules`, which assembly already passes as `simplifiedRules`.
 
@@ -133,8 +133,8 @@ The node's bag and the node map's bag go, and with them `surfaceOf`, `irSurfaceO
 
 Emitters read these facts from the model, and the factory map is built once, by the last pass (census §4, item 4).
 - A slot's `registered` and `optionDefault` are class facts already: `registeredOption` and `optionDefaultArm`, which `registerOptions` stamps at compile (§9).
-- `collectSitePreferences` reads the renderer's rules, so it runs after compile. It stamps a spacing site's resolved default and the compounds' `delimiterFacets`, and the record is written after it.
-- Which emitter modules each computation imports, and whether it reads a stamp `collectSitePreferences` writes, is measured first. A computation that reads such a stamp runs after it, not at the end of compile. A computation that can't move without pulling an emitter in is a stop for review.
+- `collectSitePreferences` reads the renderer's rules, so it runs after compile. It stamps nothing on the model: a list's delimiter and separator arms are registrations (§9), and the delimiter facets are stamped at compile.
+- The emitter functions each computation reaches move with it (census §9b): none is a member of a class, and none pulls in a further emitter value.
 
 **The record.** `node-model.json5` is the serialized node map. One serializer writes the map, each node, each slot and each value: every field, and every getter that takes no argument. It leaves out the ids and cycle guards (§1). It writes a reference to another node as that node's kind name, so the record has no cycle.
 - The ids it leaves out are named in one list beside the serializer. A test fails when a member of a model class is neither written nor in that list.
@@ -249,12 +249,12 @@ The move, sized at 0ee8b04a3:
 
 **Option registration is the model's.**
 - `registerOptions` runs at compile, right after assembly. It reads the grammar's options block, which holds the layer's `preference()` declarations, and matches them against the choice candidates and the delimiter and separator sites.
-- It stamps `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, and `optionDefaultArm` on supertypes.
+- It stamps `registeredOption`, `optionDefaultArm` and `optionDefaultKind` on slots, `optionDefaultArm` on supertypes, and a list's declared arms, `resolvedDelimiterArm` and `resolvedSeparatorArm`. A separator site with no declared arm stamps nothing, so its list's separator is required (`separatorRequired`).
 - An option is registered before spacing sites exist. So a declaration that names both a candidate and a spacing site is refused (`option-declaration-candidate-and-spacing-site`).
 
 **Seam resolution is the renderer's.** `resolveRenderRules`, `stampStaticSpacing` and `collectSitePreferences` run from the emitters, over the node map's render table.
 - The derived facts (`spacing`, `arm`, `edgeLiterals`) and a whitespace arm's `default` and `origin` are fields of the render rules those passes produce.
-- `collectSitePreferences` registers nothing. It stamps a spacing site's resolved default and the compounds' `delimiterFacets` on the model, after compile and before the record is written.
+- `collectSitePreferences` registers and stamps nothing. It resolves every site, the spacing sites included, for the options emitter. `stampDelimiterFacets` runs at compile, after `registerOptions`.
 
 The modules stay in `compiler/model/`, inside the compiler's TS project, so they import no emitter. Not checked: whether any of them reads a rule's bag. The annotations gate (§5) answers that.
 

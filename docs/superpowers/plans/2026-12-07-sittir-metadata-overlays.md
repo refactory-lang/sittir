@@ -28,8 +28,8 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 - Phase 3 is Tasks 9 and 9b: the measurement (done 2026-12-08), then hoisting from structure and cycles, merged as 7ff32e9e8 (2026-12-09).
 - Phase 4 is Tasks 10–11.
 - Phase 5, the bindings compiler, is Task 12: done.
-- Phase 6, render seams and preferences, is Task 13: a sizing.
-- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17.
+- Phase 6, render seams and preferences, is Task 13: a sizing, done 2026-12-10 on a clean annotations check.
+- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17. It was measured at `70489f2d3` (census §9). On design's review (2026-12-10), §4's last pass stays at compile's end, and the two stamps that landed after compile move into compile as Task 14b, before Task 15.
 
 ## Global Constraints
 
@@ -557,7 +557,7 @@ Gates:
 
 Nothing is committed but the result, which is appended to the census note as its §9 and sent to design. Tasks 15–17 are cut from it.
 
-**Status:** measured at `70489f2d3`. Stopped for review on the census note's §9a: `configSlots` reads a stamp written after compile, and the factory map and `defaultDelimiter` read site preferences, against spec §4's last pass.
+**Status:** measured at `70489f2d3`, and reviewed by design on 2026-12-10. Census §9a found `configSlots` reading a stamp written after compile, and the factory map and `defaultDelimiter` reading site preferences, against spec §4's last pass. Both stamps need no renderer, so Task 14b moves them into compile, and Tasks 15–17 are cut from §9 below.
 
 - [x] **Step 1: Imports.** For each computation in spec §4's table, and for each module in `emitters/surface/`, list:
   - its imports from `emitters/` outside `emitters/surface/`, with Infigraph `get_file_deps`;
@@ -571,16 +571,50 @@ Nothing is committed but the result, which is appended to the census note as its
   - a getter that reads an option registration joins the four the census names, and is stamped after `registerOptions`;
   - a getter that reads a stamp `collectSitePreferences` writes is stamped after it.
 
+### Task 14b: One time for the model's stamps
+
+The two stamps that today land after compile move into compile, so every fact the model holds has one answer once `compileGrammar` returns.
+
+**Files:**
+- Modify: `compiler/model/site-preferences.ts`.
+  - `registerOptions` also stamps each resolved list site's arm: a delimiter site's onto the list's `resolvedDelimiterArm`, a separator site's onto `resolvedSeparatorArm`. It reads the same `resolveSitePreferences(config, false)` result it registers from, with undeclared separator sites left out (`isUndeclaredSeparator`), as `collectSitePreferences` does today.
+  - `collectSitePreferences` stamps nothing: it returns the sites. `stampResolvedDefaults` goes.
+- Modify: wherever `registerOptions` is called at compile (`compiler/diagnostics/grammar-diagnostics.ts::collectGrammarDiagnosticsForGrammar`, and the test helper `__tests__/helpers/linked.ts::assembleUnsurfaced`). `stampDelimiterFacets(nodeMap)` runs right after it.
+- Modify the glossary entries: `registerOptions`, `collectSitePreferences`, `stampResolvedDefaults` (delete), `stampDelimiterFacets`, `AssembledList::resolvedDelimiterArm`, `AssembledList::resolvedSeparatorArm`, `separatorRequired` ("stamped once resolution has run" becomes "stamped by `registerOptions`").
+- Test: `compiler/__tests__/compile-stamps.test.ts`.
+
+- [ ] **Step 1: Readers before the new place.** With Infigraph `find_all_references`, list every reader of `configSlots`, `soleSlot`, `delimiterOf`, `delimiterRole`, `delimiterFacets`, `resolvedDelimiterArm` and `resolvedSeparatorArm` that runs between assembly and the new `stampDelimiterFacets` call, `registerOptions` included.
+  Expected: none. A reader there is a stop for review: it reads today's earlier answer.
+- [ ] **Step 2: Write the failing test.** After `compileGrammar` alone (no emit), for python and rust:
+  - python `string_start`'s and rust `raw_string_literal_start`'s `configSlots` names are `['prefix']` (census §9a, item 1);
+  - for every list over the eight grammars, `resolvedDelimiterArm` and `resolvedSeparatorArm` equal what `collectSitePreferences` resolves for the list's sites after the renderer's rules exist.
+- [ ] **Step 3: Run it, and see it fail.**
+  Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/compile-stamps.test.ts`
+  Expected: FAIL. `configSlots` is `[]` for both kinds, and no list holds an arm.
+- [ ] **Step 4: Move the stamps.** As in Files.
+- [ ] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
+- [ ] **Step 6: Regen, compare, validate.** Task 15's commands.
+  Expected: no generated diff and no row moves. Today the surface reads `configSlots`' earlier answer for the two kinds and the emitters the later one (census §9a, item 1), so a diff in python `string_start`'s or rust `raw_string_literal_start`'s surface output is the earlier answer going away: a stop for review, with the diff.
+- [ ] **Step 7: Commit**
+  ```bash
+  git commit -m "refactor(codegen): a list's declared arms and the delimiter facets are stamped at compile"
+  ```
+
 ### Task 15: Hydrate the node
 
 **Files:**
 - Modify: `compiler/model/node-map.ts`.
   - The constructors keep no tree.
-  - `rule`, `simplifiedRule`, `renderRule`, `separatorRule`, `separatorTokenArms`, `annotations`, `ruleMetadata` and `diagnosticRule` go.
-  - Each getter in census §7c becomes a field the constructor stamps. A getter Task 14 found reading other nodes is stamped by a pass in `assemble.ts` after every node exists, beside `stampFixedWordFolds`. A getter that reads an option registration is stamped after `registerOptions`. One that reads a stamp `collectSitePreferences` writes is stamped after that.
+  - `rule`, `simplifiedRule`, `renderRule`, `separatorRule`, `separatorTokenArms`, `annotations` and `diagnosticRule` go. `ruleMetadata` is no longer a member (census §9a, item 4).
+  - Each getter in census §7c becomes a field, stamped where census §9c places it:
+    - `configSlots` and `soleSlot` read other nodes, `registeredOption` and the delimiter facets. They are stamped by a pass after `stampDelimiterFacets`, at compile.
+    - The compound's `parameterless` reads other nodes behind a cycle guard (`#computing`). The pass in `assemble.ts` after every node exists, beside `stampFixedWordFolds`, stamps it, and a node met again while its own value is computing reads as the guard reads today.
+    - `innerGaps` and `innerSite` are methods taking a context (census §9a, item 4). They read their tree from the node map's kind table, as the assembly passes do (census §7c), and stay methods.
+    - `writtenWordOf` and `separatorRequired` are functions. `writtenWordOf` reads its owner's render rule from `nodeMap.normalizedRules`. `separatorRequired` reads `resolvedSeparatorArm`, which Task 14b stamps at compile.
+    - Every other §7c getter reads only its own node, so its constructor stamps it.
 - Modify: `compiler/assemble.ts`, `compiler/model/delimited.ts`, `delimiter-facets.ts`, `full-form.ts` and `site-preferences.ts`, and `compiler/simplify.ts`. Their reads of another kind's tree read `nodeMap.normalizedRules[kind]`, or the `simplifiedRules` table assembly already passes.
 - Modify the emitters (census §7a):
-  - the 10 `separatorRule !== undefined` reads become `separatorCandidateKindNames.length > 0`;
+  - the 10 `separatorRule !== undefined` reads become `separatorCandidateKindNames.length > 0`, which census §9d found equal for every list;
   - `templates.ts`' three `?? node.renderRule` fallbacks go;
   - `emitSymbol`'s helper check reads `ctx.rules[name]`;
   - the 7 per-node reads read the stamped facts. Each new field's name is the name of the getter or function that computes it today (`fieldTaggedLiterals`, `interiorOf`'s tree, and so on). A fact with no name yet is named in Task 14's report, and the name is checked against the glossary before use.
@@ -616,8 +650,11 @@ Nothing is committed but the result, which is appended to the census note as its
 ### Task 16: The model's last pass
 
 **Files:**
-- Move, rename-only, as its own commit: `emitters/surface/{surface,ir-surface,sub-factories,wrapper-chain,spliced-envelopes,trivia}.ts` move to `compiler/model/`, cut as Task 14 found. Move their glossary entries from `docs/glossary/emitters-surface.md` to `docs/glossary/compiler-model.md` with `doc_entry rekey`.
-- Modify: `compiler/compile.ts`. `compileGrammar` calls `deriveSurface` last.
+- Move, rename-only, as its own commit: `emitters/surface/{surface,ir-surface,sub-factories,wrapper-chain,spliced-envelopes,trivia}.ts` move to `compiler/model/`. Move their glossary entries from `docs/glossary/emitters-surface.md` to `docs/glossary/compiler-model.md` with `doc_entry rekey`.
+  - The functions `deriveSurface` and `sub-factories` reach in `emitters/shared` (14) and `emitters/kind-discriminant` (6) move with them (census §9b), in the same commit. Each keeps its name and its module's file name, under `compiler/model/`, and its emitter callers import it from there. Before the move, print the names with the census §9 walk, one line per function, into the commit message.
+  - A reached function that reads an emitter-only type or table is a stop for review.
+- Keep: `emitters/surface/diagnostics.ts` stays with the emitters, beside the render-as-entry check (spec §4).
+- Modify: `compiler/compile.ts`. `compileGrammar` calls `deriveSurface` last. After Task 14b, nothing it reaches reads a stamp written after compile (census §9b's two stamp columns, both now written at compile).
 - Modify: `src/generate.ts` and `__tests__/helpers/emit-ready-model.ts`, which no longer call it.
 - Modify: `compiler/model/node-map.ts`. `AssembledNodeBase` gains `builderPath`, `builderPathAlternates` and `exported`, and loses `metadata`. Each new member is a getter over a write-once private slot, and it throws before `deriveSurface` writes it.
 - Modify: `compiler/types.ts`. `NodeMap` gains `irSurface` and loses `metadata`.
@@ -638,14 +675,22 @@ Nothing is committed but the result, which is appended to the census note as its
 ### Task 17: The record's facts land on the model
 
 **Files:**
-- Modify, for each row of spec §4's table: the computation moves into the model's last pass, or after `collectSitePreferences` where Task 14 found it reads that pass's stamps, and writes its field.
+- Modify, for each row of spec §4's table: the computation moves into the model's last pass, at compile, and writes its field. The emitter functions census §9b counts for the row move with it into `compiler/model/`, keeping their names. A function two rows reach moves with the first row that reaches it, and the later row imports it from there:
+  - `layout`, `spelledTrivia`, `reservedWordsets`: none;
+  - the factory map: `factory-map` 7, `shared` 12, `interior` 36, `render-options-rs` 2;
+  - `bareAccepts`, `textLeavesThrough`: `from` 5, `shared` 17, `kind-discriminant` 2;
+  - `shownAs`: `node-model` 1, and the factory map's `fieldAliasMap`, so it follows the factory map's row;
+  - `interiorPart`: `interior` 15, `shared` 1;
+  - `defaultDelimiter`: `factories` 1;
+  - a slot's `chain`: none;
+  - `seat`, `elementSeats`: `shared` 46, `factories` 37, `interior` 13, `overlays/polymorphs` 5, `kind-discriminant` 3, `refine-emit` 3, `node-model` 1.
 - Modify: the emitters that computed or read the fact. They read the field. `buildNodeModel` reads the fields and still writes today's keys, so `node-model.json5` doesn't change in this task.
 - Modify: `emitters/factory-map.ts`. `buildFactoryMap` runs once, in the last pass, and the factory map is the fields. Its emitter callers read the fields.
 - Test: `compiler/__tests__/record-facts.test.ts`. For each table row, the python model holds the fact on the object spec §4 names.
 
 - [ ] **Step 1: Write the failing test.** Take one assertion per row from python's current `node-model.json5`, for example `module`'s `builderPath`, a list's `defaultDelimiter` and a slot's `chain`.
 - [ ] **Step 2: Run it, and see it fail.**
-- [ ] **Step 3: Move each computation.** Make one commit per table row, each regen-checked.
+- [ ] **Step 3: Move each computation.** Make one commit per table row, each regen-checked. The factory map's row comes before `shownAs`'s.
 - [ ] **Step 4: Run the tests, tsrs and the suite.** Expected: green, and the base's failures only.
 - [ ] **Step 5: Regen, compare, validate.** Expected: no generated diff, `node-model.json5` included.
 - [ ] **Step 6: Commit** (one per row)
