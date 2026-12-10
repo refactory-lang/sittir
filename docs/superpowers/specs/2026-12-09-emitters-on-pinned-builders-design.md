@@ -53,6 +53,7 @@ Smaller string patches of emitted fragments sit beside them, such as `factories.
 - The emitters don't use the portable API (`build.<path>`). They use the grammar builders, as the portable emitter does.
 - No change to what any generated module says, and no new generated module.
 - Files other tools generate aren't codegen's: napi's `native/index.d.ts` and `index.cjs`, and tree-sitter's parser sources.
+- The vocabulary generator (`packages/tools/src/vocabulary`, `sittir tool vocabulary-features`) keeps writing its files as it does today. Its emitters seeded the vocabulary, and the tool now keeps it checked, so it isn't migrated (the user, 2026-12-10, "Leave it out").
 
 ## Anti-goals
 
@@ -86,7 +87,7 @@ Every file codegen or a sittir generator writes as `.ts` or `.rs`:
 | `packages/<grammar>/src/` | every generated module: `types.ts`, `types-internal.ts`, `kinds.ts`, `factories/*`, `wrap.ts`, `utils.ts`, `consts.ts`, `options.ts`, `is.ts`, `ir.ts`, `ir-strict.ts`, `records.ts`, `hash.ts`, `reparse-hosts.ts`, `descriptor.ts`, `index.ts`, `api.ts`, `backend.ts`, `render-engine.ts`, `portable/*` |
 | `packages/<grammar>/` | `tests/nodes.test.ts`, the portable fits test, `vitest.config.ts`, `.sittir/portable.typed.ts` |
 | `rust/crates/sittir-<grammar>/` | `build.rs`, `src/lib.rs`, `src/render/{node,options,hash,mod,kind_ids,field_ids}.rs` |
-| outside codegen's emitters | the vocabulary generator's modules (`packages/tools/src/vocabulary`), the grammar shapes (`grammar-shapes/emit-grammar-shape.ts`), the factory-source emitter's rebuilds (`packages/tools/src/emit/factory-source.ts`) |
+| outside codegen's emitters | the bindings modules (`packages/<grammar>/grammar.bindings.ts`, from `packages/tools/src/inventory`), the grammar shapes (`grammar-shapes/emit-grammar-shape.ts`), the factory-source emitter's rebuilds (`packages/tools/src/emit/factory-source.ts`) |
 
 The plan opens with a census: each of these files, the emitter code that writes it today, and its line count per grammar. Then a census of pinned gaps, taken before any emitter is written:
 - each generated file is rebuilt through the pinned builders from its own parse, as the factory-source emitter's rebuilds do, and rendered;

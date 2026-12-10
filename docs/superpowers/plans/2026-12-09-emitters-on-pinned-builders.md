@@ -13,7 +13,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is held for the user's ruling on the authored files it rewrites. Tasks 2–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. Each PR ticks its task and this line.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Tasks 2–24 open. Executor: sittir-implement, one task per PR unless a task says otherwise. Each PR ticks its task and this line.
 
 ## Global Constraints
 
@@ -176,7 +176,7 @@ Taken at master `70489f2d3`. `<g>` is `packages/<grammar>`, `<crate>` is `rust/c
 |---|---|---|---|
 | `codegen/src/grammar-shapes/grammar-shape.<g>.ts` | `grammar-shapes/emit-grammar-shape.ts` | 8, 55491 | 21 |
 | `codegen/src/grammar-shapes/upstream/**/grammar.d.ts` | the same, `emitUpstreamDeclarationSource` | 8, 32 | none names it; goes to 21 |
-| `types/src/vocabulary/**` and `<g>/tests/vocabulary-restated.test-d.ts` (python, rust, typescript) | `tools/src/vocabulary/index.ts::generate` | 209, 15660 | 22 |
+| `types/src/vocabulary/**` and `<g>/tests/vocabulary-restated.test-d.ts` (python, rust, typescript) | `tools/src/vocabulary/index.ts::generate` | 209, 15660 | none: out (Task 22) |
 | `examples/*.generated.ts` | `tools/src/emit/factory-source.ts` | 6, 1986 | 23 |
 | `tools/tests/emit/__generated__/*.generated.ts` | the same | 12, 1209 | none names it; goes to 23 |
 
@@ -208,7 +208,7 @@ For the rows whose task comes before the task of the module they need, the fact 
 
 **For review.**
 1. `grammar.bindings.ts` is a generated `.ts` file that no task names and that the goal covers. It needs a task, or the goal says it is out. **Ruled** (brainstorm, 2026-12-10): it is in, since the spec's goal covers every generated module and its non-goals leave out only files other tools generate. Task 22b moves it.
-2. 204 of the vocabulary generator's 209 files are hand-written files in which it rewrites heritage clauses in place (`restatedSources`). An emitter that builds the whole module would have to carry the hand-written content in its emit input, which the emit-input rules forbid (no source text of a construct). Task 22 needs a ruling: it builds only the clauses, or these files stay as they are. **With the user.**
+2. 204 of the vocabulary generator's 209 files are hand-written files in which it rewrites heritage clauses in place (`restatedSources`). An emitter that builds the whole module would have to carry the hand-written content in its emit input, which the emit-input rules forbid (no source text of a construct). Task 22 needs a ruling: it builds only the clauses, or these files stay as they are. **Ruled** (the user, 2026-12-10, "Leave it out"): the vocabulary generator stays as it is, all 209 files, outside the migration.
 3. Tasks 6 and 12 both name `ir.ts`, `ir-strict.ts`, `factories/loose.ts` and `factories/strict.ts`. Their one writer is `builderNamespaceFiles`, so the table puts them in 12. **Agreed** (brainstorm, 2026-12-10); Task 6 no longer names them.
 
 ### Task 2: The pin moves to master and holds `@sittir/rust`
@@ -449,15 +449,11 @@ The recipe, for `packages/codegen/src/grammar-shapes/grammar-shape.<g>.ts` (`gra
 
 ### Task 22: The vocabulary generator
 
-The recipe, for the modules `packages/tools/src/vocabulary/index.ts::generate` writes. Module keys: `vocabulary/<file>`.
-
-The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`). The gate is its regenerated files byte-identical.
-
-**Held** for the user's ruling on the authored files the tool rewrites in place (Task 1 notes, For review, item 2).
+**Out** (the user, 2026-12-10, "Leave it out"). The vocabulary generator's emitters seeded the vocabulary; the tool keeps writing and checking its 209 files as it does today (spec, Non-goals).
 
 ### Task 22b: The bindings modules
 
-The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule` (Task 22).
+The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`).
 - tree-sitter's CLI runs the file through `.sittir/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.
 - The gate is `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write` leaving the five files byte-identical, then the recipe's step 8.
 
@@ -470,7 +466,7 @@ The recipe, for `examples/*.generated.ts` (`packages/tools/src/emit/factory-sour
 **Files:**
 - Modify: `packages/codegen/src/run-codegen.ts` (`writeModule`, `writeData`)
 - Modify: `packages/codegen/src/generate.ts` (`Emitted.text` is `EmittedText`)
-- Modify: the tools generators' writes
+- Modify: the tools generators' writes, all but the vocabulary generator's, which stays as it is (Task 22)
 - Delete: the string helpers no caller is left with. Find them with infigraph's `detect_dead_code`.
 - Test: `packages/codegen/src/__tests__/emitted-text.test-d.ts`
 
