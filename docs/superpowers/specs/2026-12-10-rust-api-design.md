@@ -1,6 +1,6 @@
 # A published Rust API for sittir's grammars
 
-**Status:** draft for review, 2026-12-10. Written by sittir-brainstorm. The user's picks the same day:
+**Status:** approved by the user, 2026-12-10 ("Approve"), with the six calls below. Written by sittir-brainstorm. The user's picks the same day:
 - "Rust tool authors": who the API is for;
 - "Trees as data": what serde serializes;
 - "The data is enough": what loading a tree back gives;
