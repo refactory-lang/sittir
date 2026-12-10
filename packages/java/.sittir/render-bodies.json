@@ -1493,12 +1493,6 @@
 			"field": "continue_statement_after"
 		}
 	],
-	"decimal_floating_point_literal": [
-		{
-			"kind": "slot",
-			"name": "content"
-		}
-	],
 	"decimal_floating_point_literal_arm1": [
 		{
 			"kind": "slot",
@@ -2805,12 +2799,6 @@
 		{
 			"kind": "seam",
 			"field": "guard_after"
-		}
-	],
-	"hex_floating_point_literal": [
-		{
-			"kind": "slot",
-			"name": "content"
 		}
 	],
 	"hex_floating_point_literal_arm2": [

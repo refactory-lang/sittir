@@ -11,7 +11,7 @@ interface Probe {
 }
 
 const probe = async (module: string, { at = (path) => path, output = 'src', others = {} }: Probe = {}) => {
-	const dir = mkdtempSync(join(REPO_ROOT, 'packages', '.type-probe-'));
+	const dir = mkdtempSync(join(REPO_ROOT, '.type-probe-'));
 	try {
 		const sittirDir = join(dir, '.sittir');
 		mkdirSync(sittirDir, { recursive: true });

@@ -21,7 +21,7 @@ const objects = {
 	ts: await sharedEngine(() => createEngine(typescript, { nodeStorage: 'object' })),
 	py: await sharedEngine(() => createEngine(python, { nodeStorage: 'object' }))
 };
-const { identifier: buildIdentifier } = await (await rust.load()).tables.default();
+const { identifier: buildIdentifier } = await (await rust.load()).namespaces.default();
 const rustSlots = await loadSlotAccessorOf('rust');
 
 const parsedMatchBlock = (rs: typeof objects.rs) => {

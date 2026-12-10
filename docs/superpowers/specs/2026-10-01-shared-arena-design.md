@@ -42,7 +42,7 @@ export interface NodeStorageOptions {
 
 - `CreateEngineOptions` and `NativeEngineOptions` take `NodeStorageOptions`.
 - `{}` and `{ nodeStorage: 'arena' }` give arena views and record construction; `{ nodeStorage: 'object' }` gives objects for both. A hybrid has no spelling. `createEngine` reads only the keys it knows, so a `nodeConstruction` key passed past the types is ignored like any other unknown key.
-- An engine with record construction loads its records module lazily, as the builder tables load (`hooks.records`), and makes its built arena when that module first loads. No internal switch turns record construction on.
+- An engine with record construction loads its records module lazily (`hooks.records`), as it loads its builder namespace, and makes its built arena when that module first loads. No internal switch turns record construction on.
 - Validation's `--node-storage` flag takes `NodeStorage`'s values; it has no construction flag.
 - The `api` table choice (`default` or `strict`) is orthogonal: both tables build through the engine's construction. Built node types are the same under both storages, so the storage is not a type parameter of `Engine`.
 - `nodeStorage`'s JSDoc: the parsed and built node backend. `'arena'`, the default, reads parsed nodes as record views and builds immutable records in the engine's built arena; `'object'` reads and builds object nodes. Asking `'arena'` of an addon built without the `arena` feature throws.

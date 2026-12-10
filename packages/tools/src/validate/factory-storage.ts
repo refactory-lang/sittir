@@ -59,12 +59,13 @@ import {
 	type ReadNodeLike,
 	loadScopedFactoryMap,
 	loadNativeRender,
+	loadKindNameFromId,
 	loadStorageKindNameFromId,
 	FAILED_RUN,
 	loadDelimiterSpellings,
 	loadFlagTokens
 } from './common.ts';
-import { hostlessReason, loadRenderReparseContext, renderReparse, wrapRendered, type AstTolerance } from './read-render-parse.ts';
+import { hostlessReason, loadRenderReparseContext, renderReparse, reparseHostKind, wrapRendered, type AstTolerance } from './read-render-parse.ts';
 import {
 	emptyBuiltRender,
 	emptyBuiltRenderRun,
@@ -73,6 +74,7 @@ import {
 	type BuiltRenderResult
 } from './built-render.ts';
 import { KindCases, type CasesByKind } from './kind-cases.ts';
+import { leafTextDiff, leafTextsOf } from './leaf-text.ts';
 import { sourceSpans } from '@sittir/common';
 import { measureRoundtrip, type RoundtripProfile } from './roundtrip-profile.ts';
 
@@ -351,15 +353,26 @@ interface FactoryArtifacts {
 	readonly factorySlots: Record<string, Record<string, FactorySlotMeta>>;
 	readonly derivedSlots: Record<string, ReadonlySet<string>>;
 	readonly kindNameFromId: (id: number) => string | undefined;
+	readonly rebuildNameFromId: (id: number) => string | undefined;
+	readonly folds: ReadonlyMap<string, readonly string[]>;
 	readonly readNode: Awaited<ReturnType<typeof readNodeOf>>;
 }
 
 async function loadFactoryModuleForGrammar(grammar: string): Promise<FactoryArtifacts | { readonly importFailure: string }> {
 	try {
 		const factoryModule = await requireGrammarModule(grammar, 'factories/raw.ts');
-		const { factoryShapes, fieldAliasMap, factoryFields, factorySlots, derivedSlots } = await loadNodeModel(grammar);
+		const model = await loadNodeModel(grammar);
+		const { factoryShapes, fieldAliasMap, factoryFields, factorySlots, derivedSlots } = model;
+		const scopedMap = await loadScopedFactoryMap(grammar, factoryModule._factoryMap);
+		const storageNameFromId = await loadStorageKindNameFromId(grammar);
+		const displayNameFromId = await loadKindNameFromId(grammar);
 		return {
-			factoryMap: await loadScopedFactoryMap(grammar, factoryModule._factoryMap),
+			folds: model.folds,
+			rebuildNameFromId: (id: number) => {
+				const display = displayNameFromId(id);
+				return model.folds.has(display) ? display : storageNameFromId(id);
+			},
+			factoryMap: scopedMap,
 			factoryShapes,
 			fieldAliasMap,
 			factoryFields,
@@ -462,7 +475,7 @@ export async function validateFactoryStorage(
 
 	const loaded = await loadFactoryModuleForGrammar(grammar);
 	if ('importFailure' in loaded) return failedRun(grammar, [{ kind: '(factory-module-load)', message: loaded.importFailure }]);
-	const { factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, derivedSlots, kindNameFromId, readNode } = loaded;
+	const { factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, derivedSlots, kindNameFromId, rebuildNameFromId, folds, readNode } = loaded;
 
 	const accessorOf = await loadSlotAccessorOf(grammar);
 	const surface = options.surface === 'ir' ? await loadIrSurface(grammar) : undefined;
@@ -576,13 +589,15 @@ export async function validateFactoryStorage(
 
 				const cstNamedChildKinds = node1 ? namedChildKinds(node1) : [];
 
-				if (factoryMap[kind] === undefined) {
-					skips.push({ entry: entry.name, kind, reason: 'no-factory-data', input: inputSource });
+				const builder = rebuildNameFromId(cand.node.$type) ?? kind;
+				if (factoryMap[builder] === undefined) {
+					if (folds.has(builder)) errors.push({ kind, entry: entry.name, message: `rebuild: ${builder} has no builder`, input: inputSource });
+					else skips.push({ entry: entry.name, kind, reason: 'no-factory-data', input: inputSource });
 					continue;
 				}
 				const factoryData = buildFactoryUntypedNode(
 					referenceData,
-					kind,
+					builder,
 					node1?.type,
 					cstNamedChildKinds[0],
 					cstNamedChildKinds,
@@ -596,7 +611,7 @@ export async function validateFactoryStorage(
 					inputSource,
 					errors,
 					accessorOf,
-					kindNameFromId,
+					rebuildNameFromId,
 					handle
 				);
 				render.cases.add(kind);
@@ -609,13 +624,14 @@ export async function validateFactoryStorage(
 				});
 				const builtChildren: unknown[] = [];
 				const buildInner = (node: Record<string, unknown>): unknown => {
-					const innerKind = typeof node.$type === 'number' ? kindNameFromId(node.$type) : undefined;
+					const innerKind = typeof node.$type === 'number' ? rebuildNameFromId(node.$type) : undefined;
 					if (innerKind === undefined) return null;
+					if (factoryMap[innerKind] === undefined && folds.has(innerKind)) throw new Error(`${innerKind} has no builder`);
 					const child = buildFactoryNodeFromReference(
 						node,
 						innerKind,
 						{ factoryMap, factoryShapes, fieldAliasMap, factoryFields, factorySlots, surface: surfaceOf(innerKind) },
-						{ kindNameFromId, accessorOf, tree: handle }
+						{ kindNameFromId: rebuildNameFromId, accessorOf, tree: handle }
 					);
 					builtChildren.push(child);
 					return child;
@@ -627,7 +643,7 @@ export async function validateFactoryStorage(
 						const root = referenceData as unknown as Record<string, unknown>;
 						return buildFactoryUntypedNode(
 							rebuildChildren(root, buildInner, (read, rebuild) => tableSides(read, accessorOf, rebuild), seatReader(undefined)) as unknown as AnyUntypedNode,
-							kind,
+							builder,
 							node1?.type,
 							cstNamedChildKinds[0],
 							cstNamedChildKinds,
@@ -641,7 +657,7 @@ export async function validateFactoryStorage(
 							inputSource,
 							buildErrors,
 							accessorOf,
-							kindNameFromId,
+							rebuildNameFromId,
 							handle
 						);
 					});
@@ -650,10 +666,15 @@ export async function validateFactoryStorage(
 				}
 				if (builtTree === null) for (const child of builtChildren) disposeBuilt(child);
 				else options.onBuilt?.(builtTree, { kind, entry: entry.name });
-				const hostless = wrapRendered('', kind, node1?.type ?? kind, renderReparseContext) === null;
+				const leafDiff =
+					builtTree === null
+						? (buildErrors[0]?.message ?? 'no node built')
+						: leafTextDiff(leafTextsOf(referenceData, accessorOf, rebuildNameFromId), leafTextsOf(builtTree, accessorOf, rebuildNameFromId));
+				const hostKind = reparseHostKind(kind, node1, renderReparseContext);
+				const hostless = wrapRendered('', hostKind, node1?.type ?? kind, renderReparseContext) === null;
 				if (hostless) {
 					render.cases.remove(kind);
-					render.excluded.push({ entry: entry.name, kind, reason: hostlessReason(kind, node1?.type ?? kind, renderReparseContext), input: inputSource });
+					render.excluded.push({ entry: entry.name, kind, reason: hostlessReason(hostKind, node1?.type ?? kind, renderReparseContext), input: inputSource });
 				} else if (builtTree === null) {
 					render.errors.push(renderFailure(buildErrors[0]?.message ?? 'no node built'));
 				} else if (carriesSource(builtTree, accessorOf)) {
@@ -690,6 +711,11 @@ export async function validateFactoryStorage(
 				}
 
 				disposeBuilt(builtTree);
+				if (leafDiff !== null) {
+					errors.push({ kind, entry: entry.name, message: `rebuild: ${leafDiff}`, input: inputSource });
+					disposeBuilt(factoryData);
+					continue;
+				}
 				if (factoryData === null) continue;
 				const diff = compareNodeStorage(
 					referenceData as unknown as Record<string, unknown>,

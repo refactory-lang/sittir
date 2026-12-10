@@ -2,6 +2,17 @@
 import { ir as b } from '../ir-strict.js';
 import type { BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { PythonMap } from './map.js';
+import type { SupertypeSurface } from '@sittir/types';
+import type { BoundByKindId } from '../types.js';
+import type {
+	CasePatternList,
+	DictionarySplatPattern,
+	Lambda,
+	ListSplatPattern,
+	PatternList,
+	SplatPatternDictionary,
+	SplatPatternList
+} from '../types-internal.js';
 import { decimalSpelling } from '@sittir/common/portable/utils';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -261,7 +272,7 @@ type argument_named$237_value$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['argument.named']['value']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -388,7 +399,7 @@ type argument_named$237_value$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['argument.named']['value']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const argument_named$237_value = (value: argument_named$237_value$Item) => {
 	if (typeof value === 'string') {
@@ -807,7 +818,7 @@ type clause_case_match$161_guard$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['clause.case.match']['guard']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -934,7 +945,7 @@ type clause_case_match$161_guard$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['clause.case.match']['guard']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const clause_case_match$161_guard = (value: clause_case_match$161_guard$Item) => {
 	if (typeof value === 'string') {
@@ -1359,10 +1370,10 @@ type clause_case_match$161_pattern$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['clause.case.match']['pattern']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['clause.case.match']['pattern']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -1371,7 +1382,7 @@ type clause_case_match$161_pattern$Item =
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['clause.case.match']['pattern']['pattern.tuple.bare'];
 const clause_case_match$161_pattern = (value: clause_case_match$161_pattern$Item) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -1755,7 +1766,7 @@ type clause_case_match$161_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['clause.case.match']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -1888,7 +1899,7 @@ type clause_case_match$161_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['clause.case.match']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -2761,7 +2772,7 @@ type clause_comprehension_for$249_iterables$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['clause.comprehension.for']['iterables']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const clause_comprehension_for$249_iterables = (value: clause_comprehension_for$249_iterables$Item) => {
 	if (typeof value === 'string') {
@@ -3075,13 +3086,13 @@ type clause_comprehension_for$249_target$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['clause.comprehension.for']['target']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['clause.comprehension.for']['target']['pattern.tuple.bare'];
 const clause_comprehension_for$249_target = (value: clause_comprehension_for$249_target$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -3249,7 +3260,7 @@ type clause_comprehension_if$250_condition$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['clause.comprehension.if']['condition']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -3376,7 +3387,7 @@ type clause_comprehension_if$250_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['clause.comprehension.if']['condition']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const clause_comprehension_if$250_condition = (value: clause_comprehension_if$250_condition$Item) => {
 	if (typeof value === 'string') {
@@ -3855,7 +3866,7 @@ type declaration_function$170_decorators$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.function']['decorators']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -3982,7 +3993,7 @@ type declaration_function$170_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.function']['decorators']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_function$170_decorators = (value: declaration_function$170_decorators$Item) => {
 	if (typeof value === 'string') {
@@ -4649,10 +4660,10 @@ type declaration_function$170_parameters$item$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.function']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['declaration.function']['parameters']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -4830,7 +4841,7 @@ type declaration_function$170_returnType$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.function']['returnType']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -4959,7 +4970,7 @@ type declaration_function$170_returnType$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.function']['returnType']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -5471,7 +5482,7 @@ type declaration_function$170_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.function']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -5604,7 +5615,7 @@ type declaration_function$170_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.function']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -6420,7 +6431,7 @@ type declaration_member_constructor$317_decorators$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.member.constructor']['decorators']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -6547,7 +6558,7 @@ type declaration_member_constructor$317_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.constructor']['decorators']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_member_constructor$317_decorators = (value: declaration_member_constructor$317_decorators$Item) => {
 	if (typeof value === 'string') {
@@ -6854,10 +6865,10 @@ type declaration_member_constructor$317_parameters$item$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.constructor']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['declaration.member.constructor']['parameters']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -7037,7 +7048,7 @@ type declaration_member_constructor$317_returnType$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.member.constructor']['returnType']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -7166,7 +7177,7 @@ type declaration_member_constructor$317_returnType$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.constructor']['returnType']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -7678,7 +7689,7 @@ type declaration_member_constructor$317_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.member.constructor']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -7811,7 +7822,7 @@ type declaration_member_constructor$317_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.constructor']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -9167,7 +9178,7 @@ type declaration_member_property_getter$359_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.member.property.getter']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -9300,7 +9311,7 @@ type declaration_member_property_getter$359_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.property.getter']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -10048,7 +10059,7 @@ type declaration_member_property_getter$359_type$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.member.property.getter']['type']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -10177,7 +10188,7 @@ type declaration_member_property_getter$359_type$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.property.getter']['type']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -11018,10 +11029,10 @@ type declaration_member_property_setter$359_parameters$item$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.property.setter']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['declaration.member.property.setter']['parameters']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -11204,7 +11215,7 @@ type declaration_member_property_setter$359_returnType$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.member.property.setter']['returnType']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -11333,7 +11344,7 @@ type declaration_member_property_setter$359_returnType$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.property.setter']['returnType']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -11847,7 +11858,7 @@ type declaration_member_property_setter$359_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.member.property.setter']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -11980,7 +11991,7 @@ type declaration_member_property_setter$359_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.member.property.setter']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -12768,7 +12779,7 @@ type declaration_parameter_defaulted$204_default$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.parameter.defaulted']['default']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -12895,7 +12906,7 @@ type declaration_parameter_defaulted$204_default$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.parameter.defaulted']['default']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_parameter_defaulted$204_default = (value: declaration_parameter_defaulted$204_default$Item) => {
 	if (typeof value === 'string') {
@@ -13220,10 +13231,10 @@ type declaration_parameter_typed$230_name$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.parameter.typed']['name']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map'];
+	| PythonMap['narrowings']['declaration.parameter.typed']['name']['pattern.rest.map'];
 const declaration_parameter_typed$230_name = (value: declaration_parameter_typed$230_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -13379,7 +13390,7 @@ type declaration_parameter_typed$230_type$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.parameter.typed']['type']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -13508,7 +13519,7 @@ type declaration_parameter_typed$230_type$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.parameter.typed']['type']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -13957,7 +13968,7 @@ type declaration_parameter_typed_default$205_default$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.parameter.typed_default']['default']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -14084,7 +14095,7 @@ type declaration_parameter_typed_default$205_default$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.parameter.typed_default']['default']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_parameter_typed_default$205_default = (
 	value: declaration_parameter_typed_default$205_default$Item
@@ -14528,7 +14539,7 @@ type declaration_parameter_typed_default$205_type$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.parameter.typed_default']['type']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -14657,7 +14668,7 @@ type declaration_parameter_typed_default$205_type$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.parameter.typed_default']['type']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -15118,7 +15129,7 @@ type declaration_type_class$179_bases$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.type.class']['bases']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -15244,7 +15255,7 @@ type declaration_type_class$179_bases$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.type.class']['bases']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_type_class$179_bases$item = (value: declaration_type_class$179_bases$item$Item) => {
 	if (typeof value === 'string') {
@@ -15674,7 +15685,7 @@ type declaration_type_class$179_decorators$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.type.class']['decorators']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -15801,7 +15812,7 @@ type declaration_type_class$179_decorators$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.type.class']['decorators']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const declaration_type_class$179_decorators = (value: declaration_type_class$179_decorators$Item) => {
 	if (typeof value === 'string') {
@@ -16637,7 +16648,7 @@ type declaration_type_class$179_members$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.type.class']['members']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -16770,7 +16781,7 @@ type declaration_type_class$179_members$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.type.class']['members']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -17615,7 +17626,7 @@ type declaration_type_parameter$314_bounds$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.type_parameter']['bounds']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -17744,7 +17755,7 @@ type declaration_type_parameter$314_bounds$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.type_parameter']['bounds']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -18330,7 +18341,7 @@ type declaration_type_type_alias$178_value$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.type.type_alias']['value']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -18459,7 +18470,7 @@ type declaration_type_type_alias$178_value$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.type.type_alias']['value']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -18793,13 +18804,13 @@ type declaration_variable$303_name$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.variable']['name']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['declaration.variable']['name']['pattern.tuple.bare'];
 const declaration_variable$303_name = (value: declaration_variable$303_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -18976,7 +18987,7 @@ type declaration_variable$303_value$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.variable']['value']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -19109,9 +19120,9 @@ type declaration_variable$303_value$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.variable']['value']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['declaration.variable']['value']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const declaration_variable$303_value = (value: declaration_variable$303_value$Item) => {
 	if (typeof value === 'string') {
@@ -19436,13 +19447,13 @@ type declaration_variable$304_name$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.variable']['name']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['declaration.variable']['name']['pattern.tuple.bare'];
 const declaration_variable$304_name = (value: declaration_variable$304_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -19610,7 +19621,7 @@ type declaration_variable$304_type$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.variable']['type']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -19739,7 +19750,7 @@ type declaration_variable$304_type$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.variable']['type']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -20073,13 +20084,13 @@ type declaration_variable$305_name$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.variable']['name']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['declaration.variable']['name']['pattern.tuple.bare'];
 const declaration_variable$305_name = (value: declaration_variable$305_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -20247,7 +20258,7 @@ type declaration_variable$305_type$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.variable']['type']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -20376,7 +20387,7 @@ type declaration_variable$305_type$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.variable']['type']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -20834,7 +20845,7 @@ type declaration_variable$305_value$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['declaration.variable']['value']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -20967,9 +20978,9 @@ type declaration_variable$305_value$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['declaration.variable']['value']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['declaration.variable']['value']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const declaration_variable$305_value = (value: declaration_variable$305_value$Item) => {
 	if (typeof value === 'string') {
@@ -21405,7 +21416,7 @@ type element_pair$242_key$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['element.pair']['key']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -21532,7 +21543,7 @@ type element_pair$242_key$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['element.pair']['key']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const element_pair$242_key = (value: element_pair$242_key$Item) => {
 	if (typeof value === 'string') {
@@ -21951,7 +21962,7 @@ type element_pair$242_value$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['element.pair']['value']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -22078,7 +22089,7 @@ type element_pair$242_value$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['element.pair']['value']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const element_pair$242_value = (value: element_pair$242_value$Item) => {
 	if (typeof value === 'string') {
@@ -22497,7 +22508,7 @@ type element_spread$173_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['element.spread']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -22624,7 +22635,7 @@ type element_spread$173_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['element.spread']['expression']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const element_spread$173_expression = (value: element_spread$173_expression$Item) => {
 	if (typeof value === 'string') {
@@ -23043,7 +23054,7 @@ type element_spread_map$174_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['element.spread.map']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -23170,7 +23181,7 @@ type element_spread_map$174_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['element.spread.map']['expression']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const element_spread_map$174_expression = (value: element_spread_map$174_expression$Item) => {
 	if (typeof value === 'string') {
@@ -23641,7 +23652,7 @@ type expression_assignment$148_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -23768,7 +23779,7 @@ type expression_assignment$148_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment']['right']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment$148_right = (value: expression_assignment$148_right$Item) => {
 	if (typeof value === 'string') {
@@ -24072,13 +24083,13 @@ type expression_assignment_compound_add$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.add']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.add']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_add$222_left = (value: expression_assignment_compound_add$222_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -24249,7 +24260,7 @@ type expression_assignment_compound_add$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -24382,9 +24393,9 @@ type expression_assignment_compound_add$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_add$222_right = (value: expression_assignment_compound_add$222_right$Item) => {
 	if (typeof value === 'string') {
@@ -24699,13 +24710,13 @@ type expression_assignment_compound_bitwise_and$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_bitwise_and$222_left = (
 	value: expression_assignment_compound_bitwise_and$222_left$Item
 ) => {
@@ -24881,7 +24892,7 @@ type expression_assignment_compound_bitwise_and$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -25014,9 +25025,9 @@ type expression_assignment_compound_bitwise_and$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_bitwise_and$222_right = (
 	value: expression_assignment_compound_bitwise_and$222_right$Item
@@ -25333,13 +25344,13 @@ type expression_assignment_compound_bitwise_or$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_bitwise_or$222_left = (
 	value: expression_assignment_compound_bitwise_or$222_left$Item
 ) => {
@@ -25515,7 +25526,7 @@ type expression_assignment_compound_bitwise_or$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -25648,9 +25659,9 @@ type expression_assignment_compound_bitwise_or$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_bitwise_or$222_right = (
 	value: expression_assignment_compound_bitwise_or$222_right$Item
@@ -25967,13 +25978,13 @@ type expression_assignment_compound_bitwise_xor$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_bitwise_xor$222_left = (
 	value: expression_assignment_compound_bitwise_xor$222_left$Item
 ) => {
@@ -26149,7 +26160,7 @@ type expression_assignment_compound_bitwise_xor$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -26282,9 +26293,9 @@ type expression_assignment_compound_bitwise_xor$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_bitwise_xor$222_right = (
 	value: expression_assignment_compound_bitwise_xor$222_right$Item
@@ -26601,13 +26612,13 @@ type expression_assignment_compound_divide$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.divide']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.divide']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_divide$222_left = (value: expression_assignment_compound_divide$222_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -26778,7 +26789,7 @@ type expression_assignment_compound_divide$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.divide']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -26911,9 +26922,9 @@ type expression_assignment_compound_divide$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.divide']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.divide']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_divide$222_right = (
 	value: expression_assignment_compound_divide$222_right$Item
@@ -27230,13 +27241,13 @@ type expression_assignment_compound_exponent$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.exponent']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.exponent']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_exponent$222_left = (
 	value: expression_assignment_compound_exponent$222_left$Item
 ) => {
@@ -27412,7 +27423,7 @@ type expression_assignment_compound_exponent$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.exponent']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -27545,9 +27556,9 @@ type expression_assignment_compound_exponent$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.exponent']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.exponent']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_exponent$222_right = (
 	value: expression_assignment_compound_exponent$222_right$Item
@@ -27864,13 +27875,13 @@ type expression_assignment_compound_floor_divide$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_floor_divide$222_left = (
 	value: expression_assignment_compound_floor_divide$222_left$Item
 ) => {
@@ -28046,7 +28057,7 @@ type expression_assignment_compound_floor_divide$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -28179,9 +28190,9 @@ type expression_assignment_compound_floor_divide$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_floor_divide$222_right = (
 	value: expression_assignment_compound_floor_divide$222_right$Item
@@ -28498,13 +28509,13 @@ type expression_assignment_compound_matrix_multiply$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_matrix_multiply$222_left = (
 	value: expression_assignment_compound_matrix_multiply$222_left$Item
 ) => {
@@ -28680,7 +28691,7 @@ type expression_assignment_compound_matrix_multiply$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -28813,9 +28824,9 @@ type expression_assignment_compound_matrix_multiply$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_matrix_multiply$222_right = (
 	value: expression_assignment_compound_matrix_multiply$222_right$Item
@@ -29132,13 +29143,13 @@ type expression_assignment_compound_modulo$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.modulo']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.modulo']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_modulo$222_left = (value: expression_assignment_compound_modulo$222_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -29309,7 +29320,7 @@ type expression_assignment_compound_modulo$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.modulo']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -29442,9 +29453,9 @@ type expression_assignment_compound_modulo$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.modulo']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.modulo']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_modulo$222_right = (
 	value: expression_assignment_compound_modulo$222_right$Item
@@ -29761,13 +29772,13 @@ type expression_assignment_compound_multiply$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.multiply']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.multiply']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_multiply$222_left = (
 	value: expression_assignment_compound_multiply$222_left$Item
 ) => {
@@ -29943,7 +29954,7 @@ type expression_assignment_compound_multiply$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.multiply']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -30076,9 +30087,9 @@ type expression_assignment_compound_multiply$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.multiply']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.multiply']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_multiply$222_right = (
 	value: expression_assignment_compound_multiply$222_right$Item
@@ -30395,13 +30406,13 @@ type expression_assignment_compound_shift_left$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_shift_left$222_left = (
 	value: expression_assignment_compound_shift_left$222_left$Item
 ) => {
@@ -30577,7 +30588,7 @@ type expression_assignment_compound_shift_left$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -30710,9 +30721,9 @@ type expression_assignment_compound_shift_left$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_shift_left$222_right = (
 	value: expression_assignment_compound_shift_left$222_right$Item
@@ -31029,13 +31040,13 @@ type expression_assignment_compound_shift_right$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_shift_right$222_left = (
 	value: expression_assignment_compound_shift_right$222_left$Item
 ) => {
@@ -31211,7 +31222,7 @@ type expression_assignment_compound_shift_right$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -31344,9 +31355,9 @@ type expression_assignment_compound_shift_right$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_shift_right$222_right = (
 	value: expression_assignment_compound_shift_right$222_right$Item
@@ -31663,13 +31674,13 @@ type expression_assignment_compound_subtract$222_left$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.subtract']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['expression.assignment.compound.subtract']['left']['pattern.tuple.bare'];
 const expression_assignment_compound_subtract$222_left = (
 	value: expression_assignment_compound_subtract$222_left$Item
 ) => {
@@ -31845,7 +31856,7 @@ type expression_assignment_compound_subtract$222_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.assignment.compound.subtract']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -31978,9 +31989,9 @@ type expression_assignment_compound_subtract$222_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.assignment.compound.subtract']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.assignment.compound.subtract']['right']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_assignment_compound_subtract$222_right = (
 	value: expression_assignment_compound_subtract$222_right$Item
@@ -32485,7 +32496,7 @@ type expression_await$262_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.await']['expression']['pattern.rest'];
 const expression_await$262_expression = (value: expression_await$262_expression$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -32921,7 +32932,7 @@ type expression_binary_arithmetic_add$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.add']['left']['pattern.rest'];
 const expression_binary_arithmetic_add$214_left = (value: expression_binary_arithmetic_add$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -33357,7 +33368,7 @@ type expression_binary_arithmetic_add$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.add']['right']['pattern.rest'];
 const expression_binary_arithmetic_add$214_right = (value: expression_binary_arithmetic_add$214_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -33793,7 +33804,7 @@ type expression_binary_arithmetic_divide$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.divide']['left']['pattern.rest'];
 const expression_binary_arithmetic_divide$214_left = (value: expression_binary_arithmetic_divide$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -34229,7 +34240,7 @@ type expression_binary_arithmetic_divide$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.divide']['right']['pattern.rest'];
 const expression_binary_arithmetic_divide$214_right = (value: expression_binary_arithmetic_divide$214_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -34665,7 +34676,7 @@ type expression_binary_arithmetic_exponent$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.exponent']['left']['pattern.rest'];
 const expression_binary_arithmetic_exponent$214_left = (value: expression_binary_arithmetic_exponent$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -35101,7 +35112,7 @@ type expression_binary_arithmetic_exponent$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.exponent']['right']['pattern.rest'];
 const expression_binary_arithmetic_exponent$214_right = (
 	value: expression_binary_arithmetic_exponent$214_right$Item
 ) => {
@@ -35539,7 +35550,7 @@ type expression_binary_arithmetic_floor_divide$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.floor_divide']['left']['pattern.rest'];
 const expression_binary_arithmetic_floor_divide$214_left = (
 	value: expression_binary_arithmetic_floor_divide$214_left$Item
 ) => {
@@ -35977,7 +35988,7 @@ type expression_binary_arithmetic_floor_divide$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.floor_divide']['right']['pattern.rest'];
 const expression_binary_arithmetic_floor_divide$214_right = (
 	value: expression_binary_arithmetic_floor_divide$214_right$Item
 ) => {
@@ -36415,7 +36426,7 @@ type expression_binary_arithmetic_modulo$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.modulo']['left']['pattern.rest'];
 const expression_binary_arithmetic_modulo$214_left = (value: expression_binary_arithmetic_modulo$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -36851,7 +36862,7 @@ type expression_binary_arithmetic_modulo$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.modulo']['right']['pattern.rest'];
 const expression_binary_arithmetic_modulo$214_right = (value: expression_binary_arithmetic_modulo$214_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -37287,7 +37298,7 @@ type expression_binary_arithmetic_multiply$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.multiply']['left']['pattern.rest'];
 const expression_binary_arithmetic_multiply$214_left = (value: expression_binary_arithmetic_multiply$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -37723,7 +37734,7 @@ type expression_binary_arithmetic_multiply$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.multiply']['right']['pattern.rest'];
 const expression_binary_arithmetic_multiply$214_right = (
 	value: expression_binary_arithmetic_multiply$214_right$Item
 ) => {
@@ -38161,7 +38172,7 @@ type expression_binary_arithmetic_subtract$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.subtract']['left']['pattern.rest'];
 const expression_binary_arithmetic_subtract$214_left = (value: expression_binary_arithmetic_subtract$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -38597,7 +38608,7 @@ type expression_binary_arithmetic_subtract$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.arithmetic.subtract']['right']['pattern.rest'];
 const expression_binary_arithmetic_subtract$214_right = (
 	value: expression_binary_arithmetic_subtract$214_right$Item
 ) => {
@@ -39035,7 +39046,7 @@ type expression_binary_bitwise_and$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.bitwise.and']['left']['pattern.rest'];
 const expression_binary_bitwise_and$214_left = (value: expression_binary_bitwise_and$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -39471,7 +39482,7 @@ type expression_binary_bitwise_and$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.bitwise.and']['right']['pattern.rest'];
 const expression_binary_bitwise_and$214_right = (value: expression_binary_bitwise_and$214_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -39907,7 +39918,7 @@ type expression_binary_bitwise_or$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.bitwise.or']['left']['pattern.rest'];
 const expression_binary_bitwise_or$214_left = (value: expression_binary_bitwise_or$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -40343,7 +40354,7 @@ type expression_binary_bitwise_or$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.bitwise.or']['right']['pattern.rest'];
 const expression_binary_bitwise_or$214_right = (value: expression_binary_bitwise_or$214_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -40779,7 +40790,7 @@ type expression_binary_bitwise_xor$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.bitwise.xor']['left']['pattern.rest'];
 const expression_binary_bitwise_xor$214_left = (value: expression_binary_bitwise_xor$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -41215,7 +41226,7 @@ type expression_binary_bitwise_xor$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.bitwise.xor']['right']['pattern.rest'];
 const expression_binary_bitwise_xor$214_right = (value: expression_binary_bitwise_xor$214_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -41739,7 +41750,7 @@ type expression_binary_comparison_chain$218_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.comparison.chain']['left']['pattern.rest'];
 const expression_binary_comparison_chain$218_left = (value: expression_binary_comparison_chain$218_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -42102,7 +42113,7 @@ type expression_binary_logical_and$213_left$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.binary.logical.and']['left']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -42229,7 +42240,7 @@ type expression_binary_logical_and$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.binary.logical.and']['left']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_binary_logical_and$213_left = (value: expression_binary_logical_and$213_left$Item) => {
 	if (typeof value === 'string') {
@@ -42648,7 +42659,7 @@ type expression_binary_logical_and$213_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.binary.logical.and']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -42775,7 +42786,7 @@ type expression_binary_logical_and$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.binary.logical.and']['right']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_binary_logical_and$213_right = (value: expression_binary_logical_and$213_right$Item) => {
 	if (typeof value === 'string') {
@@ -43194,7 +43205,7 @@ type expression_binary_logical_or$213_left$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.binary.logical.or']['left']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -43321,7 +43332,7 @@ type expression_binary_logical_or$213_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.binary.logical.or']['left']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_binary_logical_or$213_left = (value: expression_binary_logical_or$213_left$Item) => {
 	if (typeof value === 'string') {
@@ -43740,7 +43751,7 @@ type expression_binary_logical_or$213_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.binary.logical.or']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -43867,7 +43878,7 @@ type expression_binary_logical_or$213_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.binary.logical.or']['right']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_binary_logical_or$213_right = (value: expression_binary_logical_or$213_right$Item) => {
 	if (typeof value === 'string') {
@@ -44359,7 +44370,7 @@ type expression_binary_matrix_multiply$214_left$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.matrix_multiply']['left']['pattern.rest'];
 const expression_binary_matrix_multiply$214_left = (value: expression_binary_matrix_multiply$214_left$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -44795,7 +44806,7 @@ type expression_binary_matrix_multiply$214_right$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.matrix_multiply']['right']['pattern.rest'];
 const expression_binary_matrix_multiply$214_right = (value: expression_binary_matrix_multiply$214_right$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -45231,7 +45242,7 @@ type expression_binary_shift_left$214_count$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.shift.left']['count']['pattern.rest'];
 const expression_binary_shift_left$214_count = (value: expression_binary_shift_left$214_count$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -45667,7 +45678,7 @@ type expression_binary_shift_left$214_operand$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.shift.left']['operand']['pattern.rest'];
 const expression_binary_shift_left$214_operand = (value: expression_binary_shift_left$214_operand$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -46103,7 +46114,7 @@ type expression_binary_shift_right$214_count$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.shift.right']['count']['pattern.rest'];
 const expression_binary_shift_right$214_count = (value: expression_binary_shift_right$214_count$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -46539,7 +46550,7 @@ type expression_binary_shift_right$214_operand$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.binary.shift.right']['operand']['pattern.rest'];
 const expression_binary_shift_right$214_operand = (value: expression_binary_shift_right$214_operand$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -46914,7 +46925,7 @@ type expression_call$229_arguments$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.call']['arguments']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -47040,7 +47051,7 @@ type expression_call$229_arguments$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.call']['arguments']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_call$229_arguments = (value: expression_call$229_arguments$Item) => {
 	if (typeof value === 'string') {
@@ -47496,7 +47507,7 @@ type expression_call$229_arguments$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.call']['arguments']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -47622,7 +47633,7 @@ type expression_call$229_arguments$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.call']['arguments']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_call$229_arguments$item = (value: expression_call$229_arguments$item$Item) => {
 	if (typeof value === 'string') {
@@ -48123,7 +48134,7 @@ type expression_call$229_function$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.call']['function']['pattern.rest'];
 const expression_call$229_function = (value: expression_call$229_function$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -48490,7 +48501,7 @@ type expression_collection_list$238_elements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.collection.list']['elements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -48622,7 +48633,7 @@ type expression_collection_list$238_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.collection.list']['elements']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_collection_list$238_elements$item = (value: expression_collection_list$238_elements$item$Item) => {
 	if (typeof value === 'string') {
@@ -49087,7 +49098,7 @@ type expression_collection_set$239_elements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.collection.set']['elements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -49219,7 +49230,7 @@ type expression_collection_set$239_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.collection.set']['elements']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_collection_set$239_elements$item = (value: expression_collection_set$239_elements$item$Item) => {
 	if (typeof value === 'string') {
@@ -49655,7 +49666,7 @@ type expression_collection_tuple$240_elements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.collection.tuple']['elements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -49787,7 +49798,7 @@ type expression_collection_tuple$240_elements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.collection.tuple']['elements']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_collection_tuple$240_elements$item = (value: expression_collection_tuple$240_elements$item$Item) => {
 	if (typeof value === 'string') {
@@ -50217,7 +50228,7 @@ type expression_collection_tuple_bare$186_elements$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.collection.tuple.bare']['elements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -50347,7 +50358,7 @@ type expression_collection_tuple_bare$186_elements$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.collection.tuple.bare']['elements']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_collection_tuple_bare$186_elements = (value: expression_collection_tuple_bare$186_elements$Item) => {
 	if (typeof value === 'string') {
@@ -50769,7 +50780,7 @@ type expression_comprehension_generator$246_body$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.comprehension.generator']['body']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -50896,7 +50907,7 @@ type expression_comprehension_generator$246_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.comprehension.generator']['body']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_comprehension_generator$246_body = (value: expression_comprehension_generator$246_body$Item) => {
 	if (typeof value === 'string') {
@@ -51346,7 +51357,7 @@ type expression_comprehension_list$243_body$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.comprehension.list']['body']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -51473,7 +51484,7 @@ type expression_comprehension_list$243_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.comprehension.list']['body']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_comprehension_list$243_body = (value: expression_comprehension_list$243_body$Item) => {
 	if (typeof value === 'string') {
@@ -51966,7 +51977,7 @@ type expression_comprehension_set$245_body$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.comprehension.set']['body']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -52093,7 +52104,7 @@ type expression_comprehension_set$245_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.comprehension.set']['body']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_comprehension_set$245_body = (value: expression_comprehension_set$245_body$Item) => {
 	if (typeof value === 'string') {
@@ -52541,7 +52552,7 @@ type expression_conditional$251_alternative$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.conditional']['alternative']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -52668,7 +52679,7 @@ type expression_conditional$251_alternative$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.conditional']['alternative']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_conditional$251_alternative = (value: expression_conditional$251_alternative$Item) => {
 	if (typeof value === 'string') {
@@ -53087,7 +53098,7 @@ type expression_conditional$251_condition$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.conditional']['condition']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -53214,7 +53225,7 @@ type expression_conditional$251_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.conditional']['condition']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_conditional$251_condition = (value: expression_conditional$251_condition$Item) => {
 	if (typeof value === 'string') {
@@ -53633,7 +53644,7 @@ type expression_conditional$251_consequence$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.conditional']['consequence']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -53760,7 +53771,7 @@ type expression_conditional$251_consequence$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.conditional']['consequence']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_conditional$251_consequence = (value: expression_conditional$251_consequence$Item) => {
 	if (typeof value === 'string') {
@@ -54182,7 +54193,7 @@ type expression_interpolation$255_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.interpolation']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -54315,9 +54326,9 @@ type expression_interpolation$255_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_interpolation$255_expression = (value: expression_interpolation$255_expression$Item) => {
 	if (typeof value === 'string') {
@@ -54789,7 +54800,7 @@ type expression_interpolation$358_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.interpolation']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -54922,9 +54933,9 @@ type expression_interpolation$358_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
-	| PythonMap['nodes']['pattern.tuple.bare']
+	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.tuple.bare']
 	| Unmapped<'python:as_pattern'>;
 const expression_interpolation$358_expression = (value: expression_interpolation$358_expression$Item) => {
 	if (typeof value === 'string') {
@@ -55411,7 +55422,7 @@ type expression_lambda$219_body$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.lambda']['body']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -55538,7 +55549,7 @@ type expression_lambda$219_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_lambda$219_body = (value: expression_lambda$219_body$Item) => {
 	if (typeof value === 'string') {
@@ -55957,7 +55968,7 @@ type expression_lambda$219_body$kind$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.lambda']['body']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -56084,7 +56095,7 @@ type expression_lambda$219_body$kind$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_lambda$219_body$kind = (value: expression_lambda$219_body$kind$Item): number | undefined => {
 	if (typeof value === 'string') {
@@ -56377,10 +56388,10 @@ type expression_lambda$219_parameters$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -56447,10 +56458,10 @@ type expression_lambda$219_parameters$item$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -56628,7 +56639,7 @@ type expression_lambda$220_body$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.lambda']['body']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -56755,7 +56766,7 @@ type expression_lambda$220_body$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.lambda']['body']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_lambda$220_body = (value: expression_lambda$220_body$Item) => {
 	if (typeof value === 'string') {
@@ -57071,10 +57082,10 @@ type expression_lambda$220_parameters$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -57141,10 +57152,10 @@ type expression_lambda$220_parameters$item$Item =
 	| PythonMap['nodes']['identifier']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -57322,7 +57333,7 @@ type expression_parenthesized$247_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.parenthesized']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -57455,7 +57466,7 @@ type expression_parenthesized$247_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.parenthesized']['expression']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_parenthesized$247_expression = (value: expression_parenthesized$247_expression$Item) => {
 	if (typeof value === 'string') {
@@ -57883,7 +57894,7 @@ type expression_subscript$227_index$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.subscript']['index']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -58013,7 +58024,7 @@ type expression_subscript$227_index$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.subscript']['index']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_subscript$227_index = (value: expression_subscript$227_index$Item) => {
 	if (typeof value === 'string') {
@@ -58513,7 +58524,7 @@ type expression_subscript$227_object$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.subscript']['object']['pattern.rest'];
 const expression_subscript$227_object = (value: expression_subscript$227_object$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -58949,7 +58960,7 @@ type expression_unary_bitwise_not$215_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.unary.bitwise_not']['argument']['pattern.rest'];
 const expression_unary_bitwise_not$215_argument = (value: expression_unary_bitwise_not$215_argument$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -59385,7 +59396,7 @@ type expression_unary_negation$215_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.unary.negation']['argument']['pattern.rest'];
 const expression_unary_negation$215_argument = (value: expression_unary_negation$215_argument$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -59748,7 +59759,7 @@ type expression_unary_not$212_argument$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.unary.not']['argument']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -59875,7 +59886,7 @@ type expression_unary_not$212_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.unary.not']['argument']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_unary_not$212_argument = (value: expression_unary_not$212_argument$Item) => {
 	if (typeof value === 'string') {
@@ -60367,7 +60378,7 @@ type expression_unary_plus$215_argument$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest'];
+	| PythonMap['narrowings']['expression.unary.plus']['argument']['pattern.rest'];
 const expression_unary_plus$215_argument = (value: expression_unary_plus$215_argument$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -60733,7 +60744,7 @@ type expression_yield$225_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['expression.yield']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -60860,7 +60871,7 @@ type expression_yield$225_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['expression.yield']['expression']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const expression_yield$225_expression = (value: expression_yield$225_expression$Item) => {
 	if (typeof value === 'string') {
@@ -61345,7 +61356,7 @@ type file$133_statements$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['file']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -61478,7 +61489,7 @@ type file$133_statements$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['file']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -62247,7 +62258,7 @@ type identifier_qualified$187_qualifier$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['identifier.qualified']['qualifier']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -62376,7 +62387,7 @@ type identifier_qualified$187_qualifier$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['identifier.qualified']['qualifier']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -62833,7 +62844,7 @@ type identifier_qualified$236_qualifier$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['identifier.qualified']['qualifier']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -62962,7 +62973,7 @@ type identifier_qualified$236_qualifier$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['identifier.qualified']['qualifier']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -64231,10 +64242,10 @@ type pattern_as$190_pattern$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.as']['pattern']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.as']['pattern']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -64972,10 +64983,10 @@ type pattern_list$203_elements$item$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.list']['elements']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.list']['elements']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -65295,10 +65306,10 @@ type pattern_list$285_elements$item$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.list']['elements']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.list']['elements']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -65502,10 +65513,10 @@ const pattern_list$285_elements$item = (value: pattern_list$285_elements$item$It
 type pattern_map$192_elements$item$Item =
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.map']['elements']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.map']['elements']['pattern.rest.map']
 	| Unmapped<'python:key_value_pattern'>;
 const pattern_map$192_elements$item = (value: pattern_map$192_elements$item$Item) => {
 	if (typeof value === 'string') {
@@ -65662,10 +65673,10 @@ type pattern_or$191_left$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.or']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.or']['left']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -65973,10 +65984,10 @@ type pattern_or$191_right$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.or']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.or']['right']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -66461,10 +66472,10 @@ type pattern_struct_field$194_pattern$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.struct.field']['pattern']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.struct.field']['pattern']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -66784,10 +66795,10 @@ type pattern_tuple$202_elements$item$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.tuple']['elements']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.tuple']['elements']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -67107,10 +67118,10 @@ type pattern_tuple$284_elements$item$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.tuple']['elements']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.tuple']['elements']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -67456,10 +67467,10 @@ type pattern_tuple_bare$223_elements$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.tuple.bare']['elements']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.tuple.bare']['elements']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -67779,10 +67790,10 @@ type pattern_tuple_bare$281_elements$Item =
 	| PythonMap['nodes']['pattern.or']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['pattern.tuple.bare']['elements']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'rest.map'>
-	| PythonMap['nodes']['pattern.rest.map']
+	| PythonMap['narrowings']['pattern.tuple.bare']['elements']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.struct.field'>
 	| TailInput<PythonMap, 'pattern.struct.field', 'field'>
 	| PythonMap['nodes']['pattern.struct.field']
@@ -68113,7 +68124,7 @@ type statement_assert$146_condition$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.assert']['condition']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -68240,7 +68251,7 @@ type statement_assert$146_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.assert']['condition']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_assert$146_condition = (value: statement_assert$146_condition$Item) => {
 	if (typeof value === 'string') {
@@ -68659,7 +68670,7 @@ type statement_assert$146_message$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.assert']['message']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -68786,7 +68797,7 @@ type statement_assert$146_message$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.assert']['message']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_assert$146_message = (value: statement_assert$146_message$Item) => {
 	if (typeof value === 'string') {
@@ -69208,7 +69219,7 @@ type statement_delete$151_expressions$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.delete']['expressions']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -69335,7 +69346,7 @@ type statement_delete$151_expressions$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.delete']['expressions']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_delete$151_expressions = (value: statement_delete$151_expressions$Item) => {
 	if (typeof value === 'string') {
@@ -69882,7 +69893,7 @@ type statement_exec$177_inClauses$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.exec']['inClauses']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -70009,7 +70020,7 @@ type statement_exec$177_inClauses$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.exec']['inClauses']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_exec$177_inClauses = (value: statement_exec$177_inClauses$Item) => {
 	if (typeof value === 'string') {
@@ -70514,7 +70525,7 @@ type statement_if$156_alternative$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -70647,7 +70658,7 @@ type statement_if$156_alternative$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.if']['alternative']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -71411,7 +71422,7 @@ type statement_if$156_condition$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.if']['condition']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -71538,7 +71549,7 @@ type statement_if$156_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.if']['condition']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_if$156_condition = (value: statement_if$156_condition$Item) => {
 	if (typeof value === 'string') {
@@ -72020,7 +72031,7 @@ type statement_if$156_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.if']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -72153,7 +72164,7 @@ type statement_if$156_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.if']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -72962,7 +72973,7 @@ type statement_if$157_alternative$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.if']['alternative']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -73095,7 +73106,7 @@ type statement_if$157_alternative$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.if']['alternative']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -73859,7 +73870,7 @@ type statement_if$157_condition$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.if']['condition']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -73986,7 +73997,7 @@ type statement_if$157_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.if']['condition']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_if$157_condition = (value: statement_if$157_condition$Item) => {
 	if (typeof value === 'string') {
@@ -74468,7 +74479,7 @@ type statement_if$157_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.if']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -74601,7 +74612,7 @@ type statement_if$157_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.if']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -75468,7 +75479,7 @@ type statement_loop_for_each$162_alternative$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.loop.for_each']['alternative']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -75601,7 +75612,7 @@ type statement_loop_for_each$162_alternative$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.loop.for_each']['alternative']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -76350,7 +76361,7 @@ type statement_loop_for_each$162_iterable$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.loop.for_each']['iterable']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -76477,7 +76488,7 @@ type statement_loop_for_each$162_iterable$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.loop.for_each']['iterable']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_loop_for_each$162_iterable = (value: statement_loop_for_each$162_iterable$Item) => {
 	if (typeof value === 'string') {
@@ -76962,7 +76973,7 @@ type statement_loop_for_each$162_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.loop.for_each']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -77095,7 +77106,7 @@ type statement_loop_for_each$162_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.loop.for_each']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -77726,13 +77737,13 @@ type statement_loop_for_each$162_target$Item =
 	| PythonMap['nodes']['pattern.list']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.loop.for_each']['target']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple']
 	| BuildInput<PythonMap, 'pattern.tuple.bare'>
 	| TailInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-	| PythonMap['nodes']['pattern.tuple.bare'];
+	| PythonMap['narrowings']['statement.loop.for_each']['target']['pattern.tuple.bare'];
 const statement_loop_for_each$162_target = (value: statement_loop_for_each$162_target$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -77963,7 +77974,7 @@ type statement_loop_while$163_alternative$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.loop.while']['alternative']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -78096,7 +78107,7 @@ type statement_loop_while$163_alternative$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.loop.while']['alternative']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -78842,7 +78853,7 @@ type statement_loop_while$163_condition$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.loop.while']['condition']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -78969,7 +78980,7 @@ type statement_loop_while$163_condition$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.loop.while']['condition']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_loop_while$163_condition = (value: statement_loop_while$163_condition$Item) => {
 	if (typeof value === 'string') {
@@ -79451,7 +79462,7 @@ type statement_loop_while$163_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.loop.while']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -79584,7 +79595,7 @@ type statement_loop_while$163_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.loop.while']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -80349,7 +80360,7 @@ type statement_match$159_subject$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.match']['subject']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -80476,7 +80487,7 @@ type statement_match$159_subject$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.match']['subject']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_match$159_subject = (value: statement_match$159_subject$Item) => {
 	if (typeof value === 'string') {
@@ -81001,7 +81012,7 @@ type statement_resource$167_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.resource']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -81134,7 +81145,7 @@ type statement_resource$167_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.resource']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -81883,7 +81894,7 @@ type statement_return$150_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.return']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -82010,7 +82021,7 @@ type statement_return$150_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.return']['expression']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_return$150_expression = (value: statement_return$150_expression$Item) => {
 	if (typeof value === 'string') {
@@ -82432,7 +82443,7 @@ type statement_throw$152_cause$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.throw']['cause']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -82559,7 +82570,7 @@ type statement_throw$152_cause$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.throw']['cause']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_throw$152_cause = (value: statement_throw$152_cause$Item) => {
 	if (typeof value === 'string') {
@@ -82981,7 +82992,7 @@ type statement_throw$152_expression$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.throw']['expression']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -83108,7 +83119,7 @@ type statement_throw$152_expression$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.throw']['expression']['pattern.rest']
 	| Unmapped<'python:as_pattern'>;
 const statement_throw$152_expression = (value: statement_throw$152_expression$Item) => {
 	if (typeof value === 'string') {
@@ -83593,7 +83604,7 @@ type statement_try$164_alternative$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.try']['alternative']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -83726,7 +83737,7 @@ type statement_try$164_alternative$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.try']['alternative']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -84535,7 +84546,7 @@ type statement_try$164_finalizer$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.try']['finalizer']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -84668,7 +84679,7 @@ type statement_try$164_finalizer$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.try']['finalizer']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -85491,7 +85502,7 @@ type statement_try$164_statements$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['statement.try']['statements']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -85624,7 +85635,7 @@ type statement_try$164_statements$item$Item =
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
 	| TailInput<PythonMap, 'pattern.rest', 'rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['statement.try']['statements']['pattern.rest']
 	| BuildInput<PythonMap, 'statement.assert'>
 	| TailInput<PythonMap, 'statement.assert', 'assert'>
 	| PythonMap['nodes']['statement.assert']
@@ -86370,7 +86381,7 @@ type type_constrained$235_baseType$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['type.constrained']['baseType']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -86499,7 +86510,7 @@ type type_constrained$235_baseType$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['type.constrained']['baseType']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -86948,7 +86959,7 @@ type type_constrained$235_constraint$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['type.constrained']['constraint']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -87077,7 +87088,7 @@ type type_constrained$235_constraint$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['type.constrained']['constraint']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -87549,7 +87560,7 @@ type type_generic$233_typeArguments$item$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['type.generic']['typeArguments']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -87678,7 +87689,7 @@ type type_generic$233_typeArguments$item$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['type.generic']['typeArguments']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -88162,7 +88173,7 @@ type type_union$234_left$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['type.union']['left']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -88291,7 +88302,7 @@ type type_union$234_left$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['type.union']['left']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -88740,7 +88751,7 @@ type type_union$234_right$Item =
 	| PythonMap['nodes']['expression.conditional']
 	| BuildInput<PythonMap, 'expression.lambda'>
 	| TailInput<PythonMap, 'expression.lambda', 'lambda'>
-	| PythonMap['nodes']['expression.lambda']
+	| PythonMap['narrowings']['type.union']['right']['expression.lambda']
 	| BuildInput<PythonMap, 'expression.member'>
 	| PythonMap['nodes']['expression.member']
 	| BuildInput<PythonMap, 'expression.parenthesized'>
@@ -88869,7 +88880,7 @@ type type_union$234_right$Item =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode']
 	| BuildInput<PythonMap, 'pattern.rest'>
-	| PythonMap['nodes']['pattern.rest']
+	| PythonMap['narrowings']['type.union']['right']['pattern.rest']
 	| BuildInput<PythonMap, 'type.constrained'>
 	| TailInput<PythonMap, 'type.constrained', 'constrained'>
 	| PythonMap['nodes']['type.constrained']
@@ -90438,12 +90449,12 @@ const expression_interpolation_format$259 = (
 };
 const expression_lambda$219 = (
 	input: PathInput<PythonMap, 'expression.lambda', 'lambda'>
-): ReturnType<typeof b.lambda> => {
+): SupertypeSurface<Lambda, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
 	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
-	return b.lambda({
+	return b.lambdaExpression({
 		parameters: listed(input.parameters)
 			? parameters$first === undefined
 				? undefined
@@ -90461,12 +90472,12 @@ const expression_lambda$219 = (
 };
 const expression_lambda$220 = (
 	input: PathInput<PythonMap, 'expression.lambda', 'lambda'>
-): ReturnType<typeof b.lambdaWithinForInClause> => {
+): ReturnType<typeof b.lambdaExpression> => {
 	const unroutedSlot = unroutedIn(input, ['body', 'parameters']);
 	if (unroutedSlot !== undefined) return unrouted('expression.lambda', unroutedSlot);
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
 	const parameters$rest = (listed(input.parameters) ? input.parameters : []).slice(1);
-	return b.lambdaWithinForInClause({
+	return b.lambdaExpression({
 		parameters: listed(input.parameters)
 			? parameters$first === undefined
 				? undefined
@@ -90945,31 +90956,31 @@ const pattern_or$191 = (input: PathInput<PythonMap, 'pattern.or', 'or'>): Return
 };
 const pattern_rest$206 = (
 	input: PathInput<PythonMap, 'pattern.rest', 'rest'>
-): ReturnType<typeof b.listSplatPattern> => {
+): SupertypeSurface<ListSplatPattern, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.rest', unroutedSlot);
-	return b.listSplatPattern(pattern_rest$206_pattern(input.pattern));
+	return b.restPattern(pattern_rest$206_pattern(input.pattern));
 };
 const pattern_rest$301 = (
 	input: PathInput<PythonMap, 'pattern.rest', 'rest'>
-): ReturnType<typeof b.splatPatternList> => {
+): SupertypeSurface<SplatPatternList, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.rest', unroutedSlot);
-	return b.splatPatternList(pattern_rest$301_pattern(input.pattern));
+	return b.restPattern(pattern_rest$301_pattern(input.pattern));
 };
 const pattern_rest_map$207 = (
 	input: PathInput<PythonMap, 'pattern.rest.map', 'map' | 'rest.map'>
-): ReturnType<typeof b.dictionarySplatPattern> => {
+): SupertypeSurface<DictionarySplatPattern, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.rest.map', unroutedSlot);
-	return b.dictionarySplatPattern(pattern_rest_map$207_pattern(input.pattern));
+	return b.mapRestPattern(pattern_rest_map$207_pattern(input.pattern));
 };
 const pattern_rest_map$302 = (
 	input: PathInput<PythonMap, 'pattern.rest.map', 'map' | 'rest.map'>
-): ReturnType<typeof b.splatPatternDictionary> => {
+): SupertypeSurface<SplatPatternDictionary, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.rest.map', unroutedSlot);
-	return b.splatPatternDictionary(pattern_rest_map$302_pattern(input.pattern));
+	return b.mapRestPattern(pattern_rest_map$302_pattern(input.pattern));
 };
 const pattern_struct_field$194 = (
 	input: PathInput<PythonMap, 'pattern.struct.field', 'field'>
@@ -91018,28 +91029,28 @@ const pattern_tuple$284 = (
 };
 const pattern_tuple_bare$223 = (
 	input: PathInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-): ReturnType<typeof b.patternList> => {
+): SupertypeSurface<PatternList, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.tuple.bare', unroutedSlot);
 	return ((input.$flags ?? []).includes('trailingComma') ? 2 : 0) === 0
-		? b.patternList(
+		? b.bareTuplePattern(
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$223_elements))
 			)
-		: b.patternList(
+		: b.bareTuplePattern(
 				{ delimiter: (input.$flags ?? []).includes('trailingComma') ? 2 : 0 },
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$223_elements))
 			);
 };
 const pattern_tuple_bare$281 = (
 	input: PathInput<PythonMap, 'pattern.tuple.bare', 'bare'>
-): ReturnType<typeof b.casePatternList> => {
+): SupertypeSurface<CasePatternList, BoundByKindId> => {
 	const unroutedSlot = unroutedIn(input, ['elements']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.tuple.bare', unroutedSlot);
 	return ((input.$flags ?? []).includes('trailingComma') ? 2 : 0) === 0
-		? b.casePatternList(
+		? b.bareTuplePattern(
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$281_elements))
 			)
-		: b.casePatternList(
+		: b.bareTuplePattern(
 				{ delimiter: (input.$flags ?? []).includes('trailingComma') ? 2 : 0 },
 				...nonEmpty('pattern.tuple.bare.elements', (input.elements ?? []).map(pattern_tuple_bare$281_elements))
 			);
@@ -91764,7 +91775,9 @@ const expression_interpolation_conversion = (input: PathInput<PythonMap, 'expres
 const expression_interpolation_format = (input: PathInput<PythonMap, 'expression.interpolation.format'>) => {
 	return expression_interpolation_format$259(input);
 };
-const expression_lambda = (input: PathInput<PythonMap, 'expression.lambda'>) => {
+const expression_lambda = (
+	input: PathInput<PythonMap, 'expression.lambda'>
+): SupertypeSurface<Lambda, BoundByKindId> => {
 	return expression_lambda$219(input);
 };
 const expression_parenthesized = (input: PathInput<PythonMap, 'expression.parenthesized'>) => {

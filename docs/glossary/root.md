@@ -757,11 +757,11 @@ Every grammar package under `packages/`, sorted by name, each resolved by `gramm
 
 ### `packages/codegen/src/grammars.ts::allGrammars`
 
-Every grammar on disk. The set a user-supplied grammar name is checked against (CLI `--grammar` choices, `isGrammar`, `assertGrammar`).
+Every grammar on disk. The set a user-supplied grammar name is checked against (CLI `--grammar` choices, `isGrammar`, `assertGrammar`), and the set `regen:all` regenerates: a validator that loads any grammar first checks its generated output against its sources (`assertGeneratedManifestsClean`), so a codegen change stales every grammar, stable or not.
 
 ### `packages/codegen/src/grammars.ts::stableGrammars`
 
-The grammars whose `package.json` sets `"sittir": { "stable": true }` — the default set wherever a command runs "every grammar": `regen:all`, `validate counts`, censuses, benches, baseline ratchets and the per-grammar test sweeps. A newly bootstrapped grammar is generatable and validatable by name but stays out of the default gates until it is marked stable.
+The grammars whose `package.json` sets `"sittir": { "stable": true }` — the default set wherever a command runs "every grammar": `validate counts`, censuses, benches, baseline ratchets and the per-grammar test sweeps. A newly bootstrapped grammar is generatable and validatable by name but stays out of the default gates until it is marked stable.
 
 ### `packages/codegen/src/grammars.ts::isStableGrammar`
 
@@ -929,6 +929,10 @@ cuts them (the expected tree is not kept).
 ### `packages/codegen/src/corpus.ts::corpusDir`
 
 The directory that holds `grammar`'s corpus: its fetched upstream files (`upstreamCorpusDir`) and its sittir-authored entries (`localCorpusPath`), both derived from it. Generation reads no corpus for a grammar without one (`join-seams/index.ts::corpusSourcesOf`).
+
+### `packages/codegen/src/generate.ts::compileForGeneration`
+
+The compile whose result generation emits from: `compileGrammar`, after refusing stale grammar bindings for a package it reads them from (`bindings/module.ts::assertPackageBindingsFresh`). `generate` and `run-codegen.ts`'s gated compile both go through it, since the latter hands its compilation to the former. A caller of `compileGrammar` itself does not get the check, and `generate` trusts a compilation it is handed: freshness is checked where the compilation is made.
 
 ### `packages/codegen/src/generate.ts::generate`
 
@@ -1335,9 +1339,9 @@ The build table's pick diagnostics pass the same gate. `portable-presence-unflag
 The gated compile `generate` runs when the caller passes no compilation:
 the package's own id tables, then `compileGrammar` on that package.
 
-### `packages/codegen/src/generate.ts::GeneratedFiles::tableFiles`
+### `packages/codegen/src/generate.ts::GeneratedFiles::builderNamespaceFiles`
 
-The generated builder table files, by path, for the grammar.
+The generated builder namespace and builder module files, by path, for the grammar.
 
 ### `packages/codegen/src/generate.ts::GeneratedFiles::portableBuild`
 

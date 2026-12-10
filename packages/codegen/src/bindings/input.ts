@@ -55,6 +55,7 @@ export interface NodeModelNode {
 	readonly renamedFrom?: string;
 	readonly slots?: readonly NodeModelSlot[];
 	readonly subtypes?: readonly string[];
+	readonly foldedKinds?: readonly string[];
 	readonly elementKinds?: readonly string[];
 	readonly members?: readonly EnumMember[];
 	readonly text?: string;
@@ -69,6 +70,7 @@ export interface NodeModelNode {
 	readonly trailingDelimiter?: ListDelimiter;
 	readonly singleElementNeedsTrailing?: true;
 	readonly separator?: string;
+	readonly templateLayout?: unknown;
 }
 
 export interface NodeModelAlias {
@@ -187,6 +189,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 	const spells = spelledTokens(grammar.rules ?? {}, new Set(grammar.supertypes ?? []));
 	const reserved = new Set(record.reservedWordsets?.[GLOBAL_WORDSET] ?? []);
 	const out = new Map<string, ModelNode>();
+	const splitFromOf = new Map(nodesOf(record).map((n) => [n.kind, n.splitFrom] as const));
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
 			kind: n.kind,
@@ -212,7 +215,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 				...seatShapesOf(s),
 				...(s.chain === undefined ? {} : { chain: s.chain })
 			})),
-			subtypes: n.subtypes ?? [],
+			subtypes: n.subtypes ?? n.foldedKinds?.filter((kind) => kind !== n.kind && splitFromOf.get(kind) !== n.kind) ?? [],
 			elementKinds: n.modelType === 'list' ? (n.slots ?? []).filter((s) => s.multiple === true).flatMap(slotKindsOf) : [],
 			enumMembers: n.members ?? [],
 			text: n.text ?? null,
@@ -224,6 +227,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			textLeavesThrough: n.textLeavesThrough ?? [],
 			shownAs: n.shownAs ?? [],
 			spells: spells(n.kind),
+			...(n.templateLayout === undefined ? {} : { templateLayout: n.templateLayout }),
 			...(n.spelledFields === undefined ? {} : { spelledFields: n.spelledFields }),
 			...(n.modelType === 'list' && n.trailingDelimiter !== undefined
 				? { list: { trailing: n.trailingDelimiter, ...(n.separator === undefined ? {} : { separator: n.separator }), ...(n.singleElementNeedsTrailing === true ? { singleElementNeedsTrailing: true as const } : {}) } }
@@ -264,7 +268,8 @@ export async function grammarInput(
 	if (!existsSync(scmPath)) return undefined;
 	const model = slotModelOf(record, raw);
 	const effects = raw.bindingEffects ?? [];
-	const aliases = effects.filter((effect) => effect.kind === 'alias');
+	const folds = new Set(effects.flatMap((effect) => (effect.kind === 'merge' ? [effect.name] : [])));
+	const aliases = effects.flatMap((effect) => (effect.kind === 'alias' && !folds.has(effect.to) ? [effect] : []));
 	const nameOf = boundNameOf(renamedFromOf(record), aliases);
 	const known = (vocabulary ?? (await readVocabulary(VOCABULARY_DIR))).composedAs(compositionOf(grammar));
 	const facts = bindFacts(

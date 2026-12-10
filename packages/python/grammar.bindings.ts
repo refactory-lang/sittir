@@ -1,9 +1,9 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { alias, copy, edit, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "b53330ba16c10f8030e42715ba11e0f0a5a46ceff1dad5825d14f927c30d888c";
+export const hash = "d11072400a81505dd06df9b66884ee63f3e4bbe01aaaaf0246d1b317885fb2b9";
 
 export const renames = {
 	module: "file",
@@ -93,59 +93,42 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
-			_expression_within_for_in_clause: { "-1": alias("lambda_expression") },
-			_import_list: { "0/0/0": alias("qualified_identifier"), "1/0/1/0/0": alias("qualified_identifier") },
-			_left_hand_side: { "-1": alias("bare_tuple_pattern") },
-			_right_hand_side: { "-2": alias("bare_tuple_pattern") },
-			_simple_pattern: { "-2": alias("qualified_identifier") },
 			_simple_statements: { "0": field("statements") },
-			_suite: { "-3": alias("block_statement") },
 			_type_param_optional1: { "1": field("bounds") },
-			aliased_import: [{ "2": field("rename") }, { "0/0": alias("qualified_identifier") }],
+			aliased_import: { "2": field("rename") },
 			assignment_eq: { "0": field("name"), "1/1": field("value") },
 			assignment_type: { "0": field("name") },
 			assignment_typed: { "0": field("name"), "1/3": field("value") },
 			attribute: { "2": field("property") },
-			case_clause: { "1/0/1": alias("bare_tuple_pattern") },
 			case_pattern_list: { "0/0": field("elements"), "1/0/0": field("elements"), "2/0": field("elements") },
-			class_definition: [{ "3": field("bases") }, { "body:/(suite_block as suite_block_class_declaration)/(block_statement as block_class_declaration)/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)), "body:/(suite_block as suite_block_class_declaration)/(block_statement as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)) }],
-			class_pattern: [{ "0": field("type") }, { "0/0": alias("qualified_identifier") }],
+			class_definition: [{ "3": field("bases") }, { "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)), "body:/(suite_block as suite_block_class_declaration)/(block as block_class_declaration)/(decorated_definition as decorated_definition_class_declaration)/definition:/(function_definition)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("function_definition"), { "name:": alias("__init__", $.identifier) }), $.constructor_declaration)) }],
+			class_pattern: { "0": field("type") },
 			conditional_expression: { "0": field("consequence") },
 			default_parameter: { "2": field("default") },
-			dictionary_splat_pattern: { "1": field("pattern") },
-			dotted_name: { "0/0/0/0": alias("qualified_identifier") },
-			expression: { "-5": alias("lambda_expression") },
+			dictionary_splat_pattern: [{ "1": field("pattern") }, { ".": merge("map_rest_pattern", ["dictionary_splat_pattern", "splat_pattern_dictionary"]) }],
 			expression_list: { "0": field("elements"), "1/1/0/0/1": field("elements") },
 			expression_statement_tuple: { "0": field("elements"), "1/0/1": field("elements") },
 			for_in_clause: { "2": field("target"), "4": field("iterables") },
 			for_statement: { "2": field("target"), "4": field("iterable") },
-			import_from_statement: { "1/0/1": alias("qualified_identifier") },
 			keyword_pattern: { "2": field("pattern") },
 			list: { "1/0": field("elements") },
 			list_pattern: { "1/0": field("elements") },
-			list_splat_pattern: { "1": field("pattern") },
+			list_splat_pattern: [{ "1": field("pattern") }, { ".": merge("rest_pattern", ["list_splat_pattern", "splat_pattern_list"]) }],
 			match_statement: { "1": field("subject"), "1/0": field("elements"), "1/1/0/1": field("elements") },
 			member_type: { "0": field("qualifier") },
 			named_expression: { "0": field("left"), "2": field("right") },
-			parameter: { "-5": alias("rest_pattern"), "-1": alias("map_rest_pattern") },
 			parenthesized_list_splat: { "1": field("expression") },
-			pattern: { "-3": alias("rest_pattern") },
-			pattern_list: { "0": field("elements"), "1/1/0/0/1": field("elements") },
-			primary_expression: { "-1": alias("rest_pattern") },
+			pattern_list: [{ "0": field("elements"), "1/1/0/0/1": field("elements") }, { ".": merge("bare_tuple_pattern", ["pattern_list", "case_pattern_list"]) }],
 			print_statement_chevron: { "2/0": field("arguments") },
 			print_statement_plain: { "1": field("arguments") },
-			relative_import: { "1/0/0": alias("qualified_identifier") },
 			set: { "1": field("elements") },
-			splat_pattern: { "-2": alias("rest_pattern"), "-1": alias("map_rest_pattern") },
 			splat_pattern_dictionary: { "1": field("pattern") },
 			splat_pattern_list: { "1": field("pattern") },
 			subscript: { "0": field("object"), "2": field("index"), "2/0": field("elements"), "2/1/0/1": field("elements") },
-			suite_block: { "1": alias("block_statement") },
 			try_statement: { "3": field("handlers") },
-			type: { "-1": alias("qualified_identifier") },
 			typed_default_parameter: { "4": field("default") },
-			typed_parameter: { "0/0/1": alias("rest_pattern"), "0/0/2": alias("map_rest_pattern") },
-			with_statement: { "2": field("resources") }
+			with_statement: { "2": field("resources") },
+			lambda_within_for_in_clause: { ".": merge("lambda_expression", ["lambda_within_for_in_clause", "lambda"]) }
 		}
 	})
 );

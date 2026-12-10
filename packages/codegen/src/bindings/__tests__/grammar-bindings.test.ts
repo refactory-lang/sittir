@@ -82,6 +82,7 @@ const node = (kind: string, extra: Partial<ModelNode> = {}): ModelNode => ({
 	textLeavesThrough: [],
 	shownAs: [],
 	spells: [],
+	templateLayout: { SEQ: [] },
 	...extra
 });
 const RELAXING_MODEL: SlotModel = new Map([
@@ -328,12 +329,62 @@ describe('deriveGrammarBindings', () => {
 				['call', named(...call)],
 				['let_item', named(...letItem)]
 			]);
-		const derive = (facts: BindingFacts, routedSlots: ReadonlyMap<string, readonly SlotRoute[]>, model: SlotModel = NO_MODEL) =>
+		const derive = (facts: BindingFacts, routedSlots: ReadonlyMap<string, readonly SlotRoute[]>, model: SlotModel = new Map([['call', node('call')], ['let_item', node('let_item')]])) =>
 			bind({ file: FILE, facts, base, vocabSlots: vocab, routes: { slots: routedSlots, vocabOf: new Map([['call', 'expression.call'], ['let_item', 'expression.call']]) }, model });
 
-		it("aliases both to the path's name when they supply the same slots, as a form restricted to a context does", () => {
-			const { report } = derive(sharing([]), routed(['parameters', 'body'], ['body', 'parameters']));
+		it("merges both under the path's name when they supply the same slots, as a form restricted to a context does", () => {
+			const { bindings, report } = derive(sharing([]), routed(['parameters', 'body'], ['body', 'parameters']));
 			expect(report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+			expect(bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'] }]);
+			expect(bindings.renames).toEqual({});
+			expect([...bindings.patches.values()].flat(2).filter((patch) => 'alias' in patch.edit)).toEqual([]);
+		});
+
+		it('keeps both kinds under their own grammar names, neither renamed nor merged, when their slots differ only in requiredness or arity', () => {
+			const slot = (required: boolean, multiple: boolean): ModelSlot => ({ name: 'x', propertyName: 'x', required, multiple, storage: 'verbatim', kinds: [], terminals: [] });
+			for (const [first, second] of [
+				[slot(false, false), slot(true, false)],
+				[slot(false, true), slot(true, false)]
+			] as const) {
+				const model: SlotModel = new Map([
+					['call', node('call', { slots: [first] })],
+					['let_item', node('let_item', { slots: [second] })]
+				]);
+				const { bindings, report } = derive(sharing([]), routed([], []), model);
+				expect(bindings.merges).toEqual([]);
+				expect(bindings.renames).toEqual({});
+				expect(report.residue).toContainEqual({ cause: 'kinds of one path differ in shape, so each keeps its grammar name', row: 'call → expression.call' });
+			}
+		});
+
+		it('keeps both kinds under their own grammar names when their template layouts differ, and folds them when the layouts differ only in slot names', () => {
+			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
+			const layout = (separator: string, name: string) => ({ SEQ: [{ slot: 'qualifier', multiplicity: 'one' }, { STRING: separator }, { slot: name, multiplicity: 'one' }] });
+			const modelOf = (call: unknown, letItem: unknown): SlotModel =>
+				new Map([
+					['call', node('call', { slots: [slot], templateLayout: call })],
+					['let_item', node('let_item', { slots: [slot], templateLayout: letItem })]
+				]);
+			const apart = derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('.', 'name')));
+			expect(apart.bindings.merges).toEqual([]);
+			expect(apart.report.residue).toContainEqual({ cause: 'kinds of one path differ in shape, so each keeps its grammar name', row: 'call → expression.call' });
+			expect(derive(sharing([]), routed([], []), modelOf(layout('::', 'name'), layout('::', 'path'))).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
+		});
+
+		it('keeps both kinds under their own grammar names when the model holds no template layout for one: no record of it, or a kind that is not a compound', () => {
+			const slot: ModelSlot = { name: 'x', propertyName: 'x', required: true, multiple: false, storage: 'verbatim', kinds: [], terminals: [] };
+			const compound = (kind: string) => node(kind, { slots: [slot], templateLayout: { SEQ: [{ slot: 'x', multiplicity: 'one' }] } });
+			const supertype = (kind: string) => node(kind, { modelType: 'supertype', templateLayout: undefined });
+			for (const model of [
+				new Map([['call', compound('call')]]),
+				new Map([['call', compound('call')], ['let_item', supertype('let_item')]]),
+				new Map([['call', supertype('call')], ['let_item', supertype('let_item')]])
+			]) {
+				const { bindings, report } = derive(sharing([]), routed([], []), model);
+				expect(bindings.merges).toEqual([]);
+				expect(report.residue).toContainEqual({ cause: 'the model holds no template layout for a kind of one path, so each keeps its grammar name', row: 'call → expression.call' });
+			}
+			expect(derive(sharing([]), routed([], []), new Map([['call', compound('call')], ['let_item', compound('let_item')]])).bindings.merges).toEqual([{ name: 'call_expression', kinds: ['call', 'let_item'] }]);
 		});
 
 		it('keeps the further kind apart when it supplies a slot the first does not, captured or not', () => {
@@ -357,7 +408,7 @@ describe('deriveGrammarBindings', () => {
 			expect(report.residue).toContainEqual({ cause: 'kind kept apart by its shape', row: 'let_item → expression.call' });
 			const sameOptions: SlotModel = new Map([
 				['call', node('call', { slots: [option('radix_prefix'), digits] })],
-				['let_item', node('let_item', { slots: [option('radix_prefix')] })]
+				['let_item', node('let_item', { slots: [option('radix_prefix'), digits] })]
 			]);
 			expect(derive(sharing([]), routed([], []), sameOptions).report.aliases).toEqual({ call: 'call_expression', let_item: 'call_expression' });
 		});
@@ -537,7 +588,8 @@ describe('deriveGrammarBindings', () => {
 			claims: [claim('statement.block', 'list_x'), claim('statement.block', 'inline_x'), claim('declaration.method', 'fn_x', { toplevel: false, within: ['list_x', 'trait_x'] })],
 			slots: []
 		};
-		const { bindings, report } = bind({ file: FILE, facts, base: { ...base, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model: NO_MODEL } as never);
+		const model: SlotModel = new Map([['list_x', node('list_x')], ['inline_x', node('inline_x')]]);
+		const { bindings, report } = bind({ file: FILE, facts, base: { ...base, rules }, vocabSlots: VOCABULARY, routes: ROUTES, model } as never);
 		expect(report.aliases).toEqual({ list_x: 'block_statement', inline_x: 'block_statement' });
 		expect(bindings.splits).toEqual([
 			{ owner: 'trait_x', path: [{ field: 'body', kind: 'block_statement', as: 'trait_x_body' }, { field: null, kind: 'fn_x', as: null }], as: 'method_declaration' }
@@ -799,7 +851,7 @@ describe('deriveGrammarBindings', () => {
 
 const EDITS: GrammarBindings['patches'] = new Map([
 	['let_item', [[{ path: '1', edit: { field: 'name' } }]]],
-	['call', [[{ path: '0/0', edit: { alias: 'callee' } }]]]
+	['call', [[{ path: '0/0', edit: { field: 'callee' } }]]]
 ]);
 
 describe('a flag claimed by its token on a field that holds only the token', () => {
@@ -860,11 +912,11 @@ describe('a flag claimed by its token on a field that holds only the token', () 
 
 describe('printBindingsModule', () => {
 	it('prints a layer over grammar.sittir.ts: the hash and the renames as data, then each edit and lead as an entry', () => {
-		const text = printBindingsModule({ patches: EDITS, renames: { let_item: 'variable_declaration' }, leads: LEADS, splits: [] }, 'h');
+		const text = printBindingsModule({ patches: EDITS, renames: { let_item: 'variable_declaration' }, merges: [], leads: LEADS, splits: [] }, 'h');
 		expect(text).toBe(`// Generated from bindings.scm and the vocabulary by \`${REGENERATE_BINDINGS_COMMAND}\`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { alias, enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 export const hash = "h";
 
@@ -878,7 +930,7 @@ export default grammar(
 		generated: true,
 		edits: {
 			let_item: { "1": field("name") },
-			call: { "0/0": alias("callee") },
+			call: { "0/0": field("callee") },
 			parameters_elements: { ".": lead("item", "receiver", match("required_parameter", { "pattern": [match("this")] }, "this_parameter"), match("attributed_parameter", [match("self_parameter")])) }
 		}
 	})
@@ -902,6 +954,14 @@ export default grammar(
 		expect(text).not.toContain('facts');
 	});
 
+	it('prints each merge as an entry at the first kind, importing merge and no alias', () => {
+		const merges = [{ name: 'qualified_identifier', kinds: ['scoped_identifier', 'scoped_type_identifier'] }];
+		const text = printBindingsModule({ patches: new Map([['scoped_identifier', [[{ path: '0', edit: { field: 'qualifier' } }]]]]), renames: {}, merges, leads: [], splits: [] }, 'h');
+		expect(text).toContain("import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
+		expect(text).toContain('scoped_identifier: [{ "0": field("qualifier") }, { ".": merge("qualified_identifier", ["scoped_identifier", "scoped_type_identifier"]) }]');
+		expect(text).not.toContain('alias(');
+	});
+
 	it('prints each split as an alias at its path under its owner, and imports lead and match only beside a lead', () => {
 		const split: Split = {
 			owner: 'trait_item',
@@ -911,7 +971,7 @@ export default grammar(
 			],
 			as: 'method_declaration'
 		};
-		const text = printBindingsModule({ patches: new Map([['let_item', [[{ path: '1', edit: { field: 'name' } }]]]]), renames: {}, leads: [], splits: [split] }, 'h');
+		const text = printBindingsModule({ patches: new Map([['let_item', [[{ path: '1', edit: { field: 'name' } }]]]]), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
 		expect(text).toContain("import { alias, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
 		expect(text).toContain('export const renames = {};');
 		expect(text).toContain('trait_item: { "body:/(declaration_list as trait_body)/(function_item)": alias("method_declaration") }');
@@ -919,7 +979,7 @@ export default grammar(
 
 	it('prints a split at a site that shows a hidden rule as an alias of a copy of the rule', () => {
 		const split: Split = { owner: 'arguments', path: [{ field: null, kind: 'attributed_argument', as: null }], as: 'argument', copies: '_attributed_argument' };
-		const text = printBindingsModule({ patches: new Map(), renames: {}, leads: [], splits: [split] }, 'h');
+		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
 		expect(text).toContain("import { alias, copy, enrich, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
 		expect(text).toContain('arguments: { "(attributed_argument)": ($) => alias(copy("_attributed_argument"), $.argument) }');
 	});
@@ -931,7 +991,7 @@ export default grammar(
 			as: 'constructor_declaration',
 			literal: { field: 'name', leaf: 'prop_id', texts: ['constructor'], absent: [{ field: 'static', through: [] }, { field: 'type_parameters', through: ['_sig'] }], relax: [] }
 		};
-		const text = printBindingsModule({ patches: new Map(), renames: {}, leads: [], splits: [split] }, 'h');
+		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
 		expect(text).toContain("import { alias, copy, edit, enrich, wire } from '../codegen/src/dsl/dsl-authoring.ts';");
 		expect(text).toContain(
 			'member_m: { "(meth_plain)": ($, member) => choice(member, alias(edit(copy("meth_plain"), { "name:": alias("constructor", $.prop_id), "static:": blank(), "(_sig)": edit(copy("_sig"), { "type_parameters:": blank() }) }), $.constructor_declaration)) }'
@@ -948,7 +1008,7 @@ export default grammar(
 			{ owner: 'class_m', path, as: 'constructor_declaration', literal },
 			{ owner: 'class_m', path, as: 'method_declaration' }
 		];
-		const text = printBindingsModule({ patches: new Map(), renames: {}, leads: [], splits }, 'h');
+		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
 		expect(text).toContain(
 			'class_m: { "body:/(block_m as block_class_m)/(meth_plain)": ($, member) => choice(alias(member, $.method_declaration), alias(edit(copy("meth_plain"), { "name:": alias("__init__", $.prop_id) }), $.constructor_declaration)) }'
 		);
@@ -959,7 +1019,7 @@ export default grammar(
 			{ owner: 'outer', path: [{ field: 'body', kind: 'blk', as: 'outer_blk' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' },
 			{ owner: 'outer', path: [{ field: 'body', kind: 'inl', as: 'outer_inl' }, { field: 'stmt', kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' }
 		];
-		const text = printBindingsModule({ patches: new Map(), renames: {}, leads: [], splits }, 'h');
+		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
 		expect(text).toContain('outer: { "body:/(blk as outer_blk)/(stmt as outer_stmt)/(pair)": alias("w"), "body:/(inl as outer_inl)/stmt:/(stmt as outer_stmt)": ($, member) => member }');
 	});
 
@@ -979,7 +1039,7 @@ export default grammar(
 				]
 			}
 		};
-		const text = printBindingsModule({ patches: new Map(), renames: {}, leads: [], splits: [split] }, 'h');
+		const text = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits: [split] }, 'h');
 		expect(text).toContain(
 			'member_m: { "(meth_plain)": ($, member) => choice(member, prec.dynamic(1, alias(edit(copy("meth_plain"), { "name:": alias("constructor", $.prop_id) }), $.constructor_declaration))) }'
 		);
@@ -988,7 +1048,7 @@ export default grammar(
 	});
 
 	it('gives a kind its patch sets first, then one set per lead on it', () => {
-		const text = printBindingsModule({ patches: new Map([['parameters_elements', [[{ path: '0', edit: { field: 'item' } }]]]]), renames: {}, leads: LEADS, splits: [] }, 'h');
+		const text = printBindingsModule({ patches: new Map([['parameters_elements', [[{ path: '0', edit: { field: 'item' } }]]]]), renames: {}, merges: [], leads: LEADS, splits: [] }, 'h');
 		expect(text).toContain('\t\t\tparameters_elements: [{ "0": field("item") }, { ".": lead("item", "receiver", ');
 	});
 });
@@ -996,7 +1056,7 @@ export default grammar(
 describe('loadBindingsHash', () => {
 	it('reads the hash a printed layer exports, without evaluating the layer', async () => {
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
-		writeFileSync(join(pkg, BINDINGS_MODULE), printBindingsModule({ patches: EDITS, renames: {}, leads: LEADS, splits: [] }, 'h'));
+		writeFileSync(join(pkg, BINDINGS_MODULE), printBindingsModule({ patches: EDITS, renames: {}, merges: [], leads: LEADS, splits: [] }, 'h'));
 		expect(await loadBindingsHash(pkg)).toBe('h');
 	});
 
@@ -1009,10 +1069,10 @@ describe('loadBindingsHash', () => {
 });
 
 describe('the printed layer', () => {
-	it('evaluates over the layer beside it, with its field and alias edits applied', async () => {
+	it('evaluates over the layer beside it, with its field edits applied', async () => {
 		const pkg = mkdtempSync(join(dir, 'pkg-'));
 		writeSittirGrammarPackage(pkg, baseModule, 'bindtest');
-		const printed = printBindingsModule({ patches: EDITS, renames: {}, leads: [], splits: [] }, 'h');
+		const printed = printBindingsModule({ patches: EDITS, renames: {}, merges: [], leads: [], splits: [] }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
@@ -1020,7 +1080,7 @@ describe('the printed layer', () => {
 		const raw = await evaluate(layerPath({ dir: pkg }, 'top'), NO_FILE_TYPES);
 		expect(JSON.stringify(raw.rules.let_item)).toContain('"name":"name"');
 		expect(JSON.stringify(raw.rules.let_item)).not.toContain('"name":"left"');
-		expect(JSON.stringify(raw.rules.call)).toContain('"value":"callee"');
+		expect(JSON.stringify(raw.rules.call)).toContain('"name":"callee"');
 	}, 60_000);
 
 	it('splits a literal only at the site its placed claim aliases, not at an alias the grammar already shows by that name', async () => {
@@ -1047,7 +1107,7 @@ describe('the printed layer', () => {
 			{ owner: 'cls', path, as: 'method_declaration' },
 			{ owner: 'cls', path, as: 'constructor_declaration', literal }
 		];
-		const printed = printBindingsModule({ patches: new Map(), renames: {}, leads: [], splits }, 'h');
+		const printed = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')
@@ -1086,7 +1146,7 @@ describe('the printed layer', () => {
 			{ owner: 'outer', path: [{ field: 'body', kind: 'blk', as: 'outer_blk' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' },
 			{ owner: 'outer', path: [{ field: 'body', kind: 'inl', as: 'outer_inl' }, { field: null, kind: 'stmt', as: 'outer_stmt' }, { field: null, kind: 'pair', as: null }], as: 'w' }
 		];
-		const printed = printBindingsModule({ patches: new Map(), renames: {}, leads: [], splits }, 'h');
+		const printed = printBindingsModule({ patches: new Map(), renames: {}, merges: [], leads: [], splits }, 'h');
 		writeFileSync(
 			join(pkg, BINDINGS_MODULE),
 			printed.replace("'../codegen/src/dsl/dsl-authoring.ts'", JSON.stringify(join(__dirname, '../../dsl/dsl-authoring.ts'))).replace(/^\/\/\/ <reference.*\n/m, '')

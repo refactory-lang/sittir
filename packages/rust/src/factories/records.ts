@@ -12,6 +12,8 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import {
@@ -7303,7 +7305,7 @@ export function buildUseList<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -7322,7 +7324,7 @@ export function buildUseList<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -7532,7 +7534,7 @@ export function buildUseWildcard<V extends Admit<T.UseWildcardGroup>>(
 ): ReturnType<typeof _buildUseWildcard>;
 export function buildUseWildcard<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 >(...value: [value?: V] & RefuseUndeclared<V>): ReturnType<typeof _buildUseWildcard>;
 export function buildUseWildcard(...args: unknown[]) {
@@ -9806,12 +9808,12 @@ function withAbstractType(node: object, setter: string, args: readonly unknown[]
 
 export function buildDynamicType<
 	V extends Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 >(value: V & RefuseUndeclared<V>): T.DynamicType.Bound;
 export function buildDynamicType(
 	value: Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 ): T.DynamicType.Bound {
 	const _trait = value;
@@ -9830,7 +9832,7 @@ export function buildDynamicType(
 function buildDynamicType$patch(
 	source: object,
 	value: Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 ): T.DynamicType.Bound {
 	const _trait = value;
@@ -9855,7 +9857,7 @@ function withDynamicType(node: object, setter: string, args: readonly unknown[])
 					value: Admit<
 						| T.HigherRankedTraitBound
 						| T.Identifier
-						| T.ScopedTypeIdentifier
+						| T.QualifiedIdentifier
 						| T.GenericType
 						| T.FunctionType
 						| T.TupleType
@@ -9959,372 +9961,6 @@ function withMacroInvocation(node: object, setter: string, args: readonly unknow
 			);
 	}
 	throw new Error(`macro_invocation has no $with.${setter}`);
-}
-
-export function buildScopedIdentifier<
-	QualifierSlot extends T.ScopedIdentifier.Config['qualifier'],
-	NameSlot extends T.ScopedIdentifier.Config['name']
->(
-	config: RefusingConfig<T.ScopedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.ScopedIdentifier.Bound;
-export function buildScopedIdentifier(config: T.ScopedIdentifier.Config): T.ScopedIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedIdentifier, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedIdentifier['_qualifier']>>(config.qualifier),
-		'ScopedIdentifier.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedIdentifier['_name']>>(config.name),
-		'ScopedIdentifier.name',
-		TSKindId.Identifier,
-		['super']
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'scoped_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ScopedIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ScopedIdentifier as const);
-		storeCell(arena, record, 2, _qualifier);
-		storeCell(arena, record, 3, _name);
-		const node = arena.view(record);
-		return node as unknown as T.ScopedIdentifier.Bound;
-	});
-}
-
-function buildScopedIdentifier$patch(source: object, config: T.ScopedIdentifier.Config): T.ScopedIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedIdentifier, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedIdentifier['_qualifier']>>(config.qualifier),
-		'ScopedIdentifier.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedIdentifier['_name']>>(config.name),
-		'ScopedIdentifier.name',
-		TSKindId.Identifier,
-		['super']
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'scoped_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ScopedIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ScopedIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		const node = arena.view(record);
-		return node as unknown as T.ScopedIdentifier.Bound;
-	});
-}
-function buildScopedIdentifier$set(
-	source: object,
-	...[slot, input]: ['qualifier', Partial<T.ScopedIdentifier.Config>] | ['name', Partial<T.ScopedIdentifier.Config>]
-): T.ScopedIdentifier.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'qualifier':
-			case 'name':
-				return buildScopedIdentifier$patch(source, { ...(inputs.config as T.ScopedIdentifier.Config), ...input });
-		}
-	}
-	switch (slot) {
-		case 'qualifier': {
-			const config = input;
-			const _qualifier = rejectKeywordText(
-				kindIdStorage<NonNullable<T.ScopedIdentifier['_qualifier']>>(config.qualifier),
-				'ScopedIdentifier.qualifier',
-				TSKindId.Identifier,
-				['self', 'super', 'crate']
-			);
-			return setSlot(
-				source,
-				TSKindId.ScopedIdentifier as const,
-				'scoped_identifier',
-				0,
-				'qualifier',
-				_qualifier
-			) as unknown as T.ScopedIdentifier.Bound;
-		}
-		case 'name': {
-			const config = input;
-			const _name = rejectKeywordText(
-				kindIdStorage<NonNullable<T.ScopedIdentifier['_name']>>(config.name),
-				'ScopedIdentifier.name',
-				TSKindId.Identifier,
-				['super']
-			);
-			return setSlot(
-				source,
-				TSKindId.ScopedIdentifier as const,
-				'scoped_identifier',
-				1,
-				'name',
-				_name
-			) as unknown as T.ScopedIdentifier.Bound;
-		}
-	}
-}
-function withScopedIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value?: Admit<NonNullable<T.ScopedIdentifier.Config>['qualifier']>) =>
-				rebuilt(node, handle, () => buildScopedIdentifier$set(node, 'qualifier', { qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.ScopedIdentifier.Config>['name']>) =>
-				rebuilt(node, handle, () => buildScopedIdentifier$set(node, 'name', { name: value }))
-			);
-	}
-	throw new Error(`scoped_identifier has no $with.${setter}`);
-}
-
-export function buildScopedTypeIdentifierInExpressionPosition<
-	QualifierSlot extends T.ScopedTypeIdentifierInExpressionPosition.Config['qualifier'],
-	NameSlot extends T.ScopedTypeIdentifierInExpressionPosition.Config['name']
->(
-	config: RefusingConfig<
-		T.ScopedTypeIdentifierInExpressionPosition.Config,
-		{ qualifier: QualifierSlot; name: NameSlot }
-	>
-): T.ScopedTypeIdentifierInExpressionPosition.Bound;
-export function buildScopedTypeIdentifierInExpressionPosition(
-	config: T.ScopedTypeIdentifierInExpressionPosition.Config
-): T.ScopedTypeIdentifierInExpressionPosition.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedTypeIdentifierInExpressionPosition, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedTypeIdentifierInExpressionPosition['_qualifier']>>(config.qualifier),
-		'ScopedTypeIdentifierInExpressionPosition.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = config.name;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'scoped_type_identifier_in_expression_position', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ScopedTypeIdentifierInExpressionPosition as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ScopedTypeIdentifierInExpressionPosition as const);
-		storeCell(arena, record, 2, _qualifier);
-		storeCell(arena, record, 3, _name);
-		const node = arena.view(record);
-		return node as unknown as T.ScopedTypeIdentifierInExpressionPosition.Bound;
-	});
-}
-
-function buildScopedTypeIdentifierInExpressionPosition$patch(
-	source: object,
-	config: T.ScopedTypeIdentifierInExpressionPosition.Config
-): T.ScopedTypeIdentifierInExpressionPosition.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedTypeIdentifierInExpressionPosition, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedTypeIdentifierInExpressionPosition['_qualifier']>>(config.qualifier),
-		'ScopedTypeIdentifierInExpressionPosition.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = config.name;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'scoped_type_identifier_in_expression_position', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ScopedTypeIdentifierInExpressionPosition as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ScopedTypeIdentifierInExpressionPosition as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		const node = arena.view(record);
-		return node as unknown as T.ScopedTypeIdentifierInExpressionPosition.Bound;
-	});
-}
-function buildScopedTypeIdentifierInExpressionPosition$set(
-	source: object,
-	...[slot, input]:
-		| ['qualifier', Partial<T.ScopedTypeIdentifierInExpressionPosition.Config>]
-		| ['name', Partial<T.ScopedTypeIdentifierInExpressionPosition.Config>]
-): T.ScopedTypeIdentifierInExpressionPosition.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'qualifier':
-			case 'name':
-				return buildScopedTypeIdentifierInExpressionPosition$patch(source, {
-					...(inputs.config as T.ScopedTypeIdentifierInExpressionPosition.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'qualifier': {
-			const config = input;
-			const _qualifier = rejectKeywordText(
-				kindIdStorage<NonNullable<T.ScopedTypeIdentifierInExpressionPosition['_qualifier']>>(config.qualifier),
-				'ScopedTypeIdentifierInExpressionPosition.qualifier',
-				TSKindId.Identifier,
-				['self', 'super', 'crate']
-			);
-			return setSlot(
-				source,
-				TSKindId.ScopedTypeIdentifierInExpressionPosition as const,
-				'scoped_type_identifier_in_expression_position',
-				0,
-				'qualifier',
-				_qualifier
-			) as unknown as T.ScopedTypeIdentifierInExpressionPosition.Bound;
-		}
-		case 'name': {
-			const config = input;
-			const _name = config.name;
-			return setSlot(
-				source,
-				TSKindId.ScopedTypeIdentifierInExpressionPosition as const,
-				'scoped_type_identifier_in_expression_position',
-				1,
-				'name',
-				_name
-			) as unknown as T.ScopedTypeIdentifierInExpressionPosition.Bound;
-		}
-	}
-}
-function withScopedTypeIdentifierInExpressionPosition(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(
-				args,
-				(value?: Admit<NonNullable<T.ScopedTypeIdentifierInExpressionPosition.Config>['qualifier']>) =>
-					rebuilt(node, handle, () =>
-						buildScopedTypeIdentifierInExpressionPosition$set(node, 'qualifier', { qualifier: value })
-					)
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildScopedTypeIdentifierInExpressionPosition$set(node, 'name', { name: value }))
-			);
-	}
-	throw new Error(`scoped_type_identifier_in_expression_position has no $with.${setter}`);
-}
-
-export function buildScopedTypeIdentifier<
-	QualifierSlot extends T.ScopedTypeIdentifier.Config['qualifier'],
-	NameSlot extends T.ScopedTypeIdentifier.Config['name']
->(
-	config: RefusingConfig<T.ScopedTypeIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.ScopedTypeIdentifier.Bound;
-export function buildScopedTypeIdentifier(config: T.ScopedTypeIdentifier.Config): T.ScopedTypeIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedTypeIdentifier, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedTypeIdentifier['_qualifier']>>(config.qualifier),
-		'ScopedTypeIdentifier.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = config.name;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'scoped_type_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ScopedTypeIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.record(TSKindId.ScopedTypeIdentifier as const);
-		storeCell(arena, record, 2, _qualifier);
-		storeCell(arena, record, 3, _name);
-		const node = arena.view(record);
-		return node as unknown as T.ScopedTypeIdentifier.Bound;
-	});
-}
-
-function buildScopedTypeIdentifier$patch(
-	source: object,
-	config: T.ScopedTypeIdentifier.Config
-): T.ScopedTypeIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedTypeIdentifier, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedTypeIdentifier['_qualifier']>>(config.qualifier),
-		'ScopedTypeIdentifier.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = config.name;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'scoped_type_identifier', { qualifier: _qualifier, name: _name });
-	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ScopedTypeIdentifier as const, { _qualifier, _name });
-	return arena.scope(() => {
-		const record = arena.copy(source, TSKindId.ScopedTypeIdentifier as const);
-		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
-		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
-		const node = arena.view(record);
-		return node as unknown as T.ScopedTypeIdentifier.Bound;
-	});
-}
-function buildScopedTypeIdentifier$set(
-	source: object,
-	...[slot, input]:
-		| ['qualifier', Partial<T.ScopedTypeIdentifier.Config>]
-		| ['name', Partial<T.ScopedTypeIdentifier.Config>]
-): T.ScopedTypeIdentifier.Bound {
-	if (!patchesByCopy(source)) {
-		const inputs = builtInputs(source);
-		switch (slot) {
-			case 'qualifier':
-			case 'name':
-				return buildScopedTypeIdentifier$patch(source, {
-					...(inputs.config as T.ScopedTypeIdentifier.Config),
-					...input
-				});
-		}
-	}
-	switch (slot) {
-		case 'qualifier': {
-			const config = input;
-			const _qualifier = rejectKeywordText(
-				kindIdStorage<NonNullable<T.ScopedTypeIdentifier['_qualifier']>>(config.qualifier),
-				'ScopedTypeIdentifier.qualifier',
-				TSKindId.Identifier,
-				['self', 'super', 'crate']
-			);
-			return setSlot(
-				source,
-				TSKindId.ScopedTypeIdentifier as const,
-				'scoped_type_identifier',
-				0,
-				'qualifier',
-				_qualifier
-			) as unknown as T.ScopedTypeIdentifier.Bound;
-		}
-		case 'name': {
-			const config = input;
-			const _name = config.name;
-			return setSlot(
-				source,
-				TSKindId.ScopedTypeIdentifier as const,
-				'scoped_type_identifier',
-				1,
-				'name',
-				_name
-			) as unknown as T.ScopedTypeIdentifier.Bound;
-		}
-	}
-}
-function withScopedTypeIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value?: Admit<NonNullable<T.ScopedTypeIdentifier.Config>['qualifier']>) =>
-				rebuilt(node, handle, () => buildScopedTypeIdentifier$set(node, 'qualifier', { qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildScopedTypeIdentifier$set(node, 'name', { name: value }))
-			);
-	}
-	throw new Error(`scoped_type_identifier has no $with.${setter}`);
 }
 
 export function buildUnaryExpression<ArgumentSlot extends T.UnaryExpression.Config['argument']>(
@@ -16716,7 +16352,7 @@ export function buildUseClauses<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -16732,7 +16368,7 @@ export function buildUseClauses<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -16752,7 +16388,7 @@ export function buildUseClauses(
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -16774,7 +16410,7 @@ export function buildUseClauses(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -16791,7 +16427,7 @@ function _buildUseClauses(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -16825,7 +16461,7 @@ function _buildUseClauses$patch(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -16861,7 +16497,7 @@ function _buildUseClauses$set(
 						| TSKindId.Super
 						| TSKindId.Crate
 						| T.Identifier
-						| T.ScopedIdentifier
+						| T.QualifiedIdentifier
 						| T.UseAsClause
 						| T.UseList
 						| T.ScopedUseList
@@ -16890,7 +16526,7 @@ function _buildUseClauses$set(
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -16943,7 +16579,7 @@ function withUseClauses(node: object, setter: string, args: readonly unknown[]):
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -18339,12 +17975,12 @@ function withStructPatternElements(node: object, setter: string, args: readonly 
 
 export function buildUseWildcardGroup<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 >(...value: [value?: V] & RefuseUndeclared<V>): T.UseWildcardGroup.Bound;
 export function buildUseWildcardGroup(
 	value?: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.UseWildcardGroup.Bound {
 	const _path = rejectKeywordText(
@@ -18368,7 +18004,7 @@ export function buildUseWildcardGroup(
 function buildUseWildcardGroup$patch(
 	source: object,
 	value?: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.UseWildcardGroup.Bound {
 	const _path = rejectKeywordText(
@@ -18397,7 +18033,12 @@ function withUseWildcardGroup(node: object, setter: string, args: readonly unkno
 				(
 					value?: Admit<
 						NonNullable<
-							TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+							| TSKindId.SelfModule
+							| T.Metavariable
+							| TSKindId.Super
+							| TSKindId.Crate
+							| T.Identifier
+							| T.QualifiedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildUseWildcardGroup$patch(node, value))
@@ -20982,11 +20623,11 @@ function withReferenceExpressionBare(node: object, setter: string, args: readonl
 	throw new Error(`reference_expression_bare has no $with.${setter}`);
 }
 
-export function buildImplItemPositiveClause<V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>>(
+export function buildImplItemPositiveClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V>
 ): T.ImplItemPositiveClause.Bound;
 export function buildImplItemPositiveClause(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -21003,7 +20644,7 @@ export function buildImplItemPositiveClause(
 
 function buildImplItemPositiveClause$patch(
 	source: object,
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -21021,18 +20662,18 @@ function withImplItemPositiveClause(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemPositiveClause$patch(node, value))
 			);
 	}
 	throw new Error(`impl_item_positive_clause has no $with.${setter}`);
 }
 
-export function buildImplItemNegativeClause<V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>>(
+export function buildImplItemNegativeClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V>
 ): T.ImplItemNegativeClause.Bound;
 export function buildImplItemNegativeClause(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -21049,7 +20690,7 @@ export function buildImplItemNegativeClause(
 
 function buildImplItemNegativeClause$patch(
 	source: object,
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -21067,7 +20708,7 @@ function withImplItemNegativeClause(node: object, setter: string, args: readonly
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemNegativeClause$patch(node, value))
 			);
 	}
@@ -21682,12 +21323,12 @@ function withImplItemSemi(node: object, setter: string, args: readonly unknown[]
 
 export function buildVisibilityModifierPubScopeInPath<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 >(value: V & RefuseUndeclared<V>): T.VisibilityModifierPubScopeInPath.Bound;
 export function buildVisibilityModifierPubScopeInPath(
 	value: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.VisibilityModifierPubScopeInPath.Bound {
 	const _path = rejectKeywordText(
@@ -21711,7 +21352,7 @@ export function buildVisibilityModifierPubScopeInPath(
 function buildVisibilityModifierPubScopeInPath$patch(
 	source: object,
 	value: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.VisibilityModifierPubScopeInPath.Bound {
 	const _path = rejectKeywordText(
@@ -21740,7 +21381,12 @@ function withVisibilityModifierPubScopeInPath(node: object, setter: string, args
 				(
 					value: Admit<
 						NonNullable<
-							TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+							| TSKindId.SelfModule
+							| T.Metavariable
+							| TSKindId.Super
+							| TSKindId.Crate
+							| T.Identifier
+							| T.QualifiedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildVisibilityModifierPubScopeInPath$patch(node, value))
@@ -25651,7 +25297,7 @@ export function buildRangePatternLowerBounded<
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>
 >(value: V & RefuseUndeclared<V>): T.RangePatternLowerBounded.Bound;
 export function buildRangePatternLowerBounded(
@@ -25662,7 +25308,7 @@ export function buildRangePatternLowerBounded(
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>
 ): T.RangePatternLowerBounded.Bound {
 	const _start = rejectKeywordText(
@@ -25692,7 +25338,7 @@ function buildRangePatternLowerBounded$patch(
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>
 ): T.RangePatternLowerBounded.Bound {
 	const _start = rejectKeywordText(
@@ -25727,7 +25373,7 @@ function withRangePatternLowerBounded(node: object, setter: string, args: readon
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildRangePatternLowerBounded$patch(node, value))
@@ -29120,6 +28766,145 @@ function leafErrorSentinel(
 
 export const buildSelfModule: TSKindId.SelfModule = TSKindId.SelfModule;
 
+export function buildQualifiedIdentifier<
+	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'] = undefined,
+	NameSlot extends T.QualifiedIdentifier.Config['name'] = T.QualifiedIdentifier.Config['name']
+>(
+	config: RefusingConfig<T.QualifiedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.QualifiedIdentifier;
+		readonly qualifier: () => FoldRead<
+			QualifierSlot,
+			{ readonly self: TSKindId.SelfModule; readonly super: TSKindId.Super; readonly crate: TSKindId.Crate },
+			never
+		>;
+		readonly name: () => FoldRead<NameSlot, { readonly super: TSKindId.Super }, never>;
+	},
+	T.BoundByKindId
+>;
+export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
+	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
+	const _qualifier = rejectKeywordText(
+		kindIdStorage<NonNullable<T.QualifiedIdentifier['_qualifier']>>(config.qualifier),
+		'QualifiedIdentifier.qualifier',
+		TSKindId.Identifier,
+		['self', 'super', 'crate']
+	);
+	const _name = rejectKeywordText(
+		kindIdStorage<NonNullable<T.QualifiedIdentifier['_name']>>(config.name),
+		'QualifiedIdentifier.name',
+		TSKindId.Identifier,
+		['super']
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_identifier', { qualifier: _qualifier, name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedIdentifier as const, { _qualifier, _name });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.QualifiedIdentifier as const);
+		storeCell(arena, record, 2, _qualifier);
+		storeCell(arena, record, 3, _name);
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedIdentifier.Bound;
+	});
+}
+
+function buildQualifiedIdentifier$patch(
+	source: object,
+	config: T.QualifiedIdentifier.Config
+): T.QualifiedIdentifier.Bound {
+	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
+	const _qualifier = rejectKeywordText(
+		kindIdStorage<NonNullable<T.QualifiedIdentifier['_qualifier']>>(config.qualifier),
+		'QualifiedIdentifier.qualifier',
+		TSKindId.Identifier,
+		['self', 'super', 'crate']
+	);
+	const _name = rejectKeywordText(
+		kindIdStorage<NonNullable<T.QualifiedIdentifier['_name']>>(config.name),
+		'QualifiedIdentifier.name',
+		TSKindId.Identifier,
+		['super']
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_identifier', { qualifier: _qualifier, name: _name });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.QualifiedIdentifier as const, { _qualifier, _name });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.QualifiedIdentifier as const);
+		patchCell(arena, record, 2, 2, carriedSlot(source, 'qualifier', _qualifier));
+		patchCell(arena, record, 3, 3, carriedSlot(source, 'name', _name));
+		const node = arena.view(record);
+		return node as unknown as T.QualifiedIdentifier.Bound;
+	});
+}
+function buildQualifiedIdentifier$set(
+	source: object,
+	...[slot, input]:
+		| ['qualifier', Partial<T.QualifiedIdentifier.Config>]
+		| ['name', Partial<T.QualifiedIdentifier.Config>]
+): T.QualifiedIdentifier.Bound {
+	if (!patchesByCopy(source)) {
+		const inputs = builtInputs(source);
+		switch (slot) {
+			case 'qualifier':
+			case 'name':
+				return buildQualifiedIdentifier$patch(source, { ...(inputs.config as T.QualifiedIdentifier.Config), ...input });
+		}
+	}
+	switch (slot) {
+		case 'qualifier': {
+			const config = input;
+			const _qualifier = rejectKeywordText(
+				kindIdStorage<NonNullable<T.QualifiedIdentifier['_qualifier']>>(config.qualifier),
+				'QualifiedIdentifier.qualifier',
+				TSKindId.Identifier,
+				['self', 'super', 'crate']
+			);
+			return setSlot(
+				source,
+				TSKindId.QualifiedIdentifier as const,
+				'qualified_identifier',
+				0,
+				'qualifier',
+				_qualifier
+			) as unknown as T.QualifiedIdentifier.Bound;
+		}
+		case 'name': {
+			const config = input;
+			const _name = rejectKeywordText(
+				kindIdStorage<NonNullable<T.QualifiedIdentifier['_name']>>(config.name),
+				'QualifiedIdentifier.name',
+				TSKindId.Identifier,
+				['super']
+			);
+			return setSlot(
+				source,
+				TSKindId.QualifiedIdentifier as const,
+				'qualified_identifier',
+				1,
+				'name',
+				_name
+			) as unknown as T.QualifiedIdentifier.Bound;
+		}
+	}
+}
+function withQualifiedIdentifier(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'qualifier':
+			return applySetter(args, (value?: Admit<NonNullable<T.QualifiedIdentifier.Config>['qualifier']>) =>
+				rebuilt(node, handle, () => buildQualifiedIdentifier$set(node, 'qualifier', { qualifier: value }))
+			);
+		case 'name':
+			return applySetter(args, (value: Admit<NonNullable<T.QualifiedIdentifier.Config>['name']>) =>
+				rebuilt(node, handle, () => buildQualifiedIdentifier$set(node, 'name', { name: value }))
+			);
+	}
+	throw new Error(`qualified_identifier has no $with.${setter}`);
+}
+
 export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
 
 export function buildClosureParameter<V extends Admit<T.Pattern>>(
@@ -30278,9 +30063,6 @@ export type FluentKindMap = {
 	dynamic_type: T.DynamicType.Bound;
 	mutable_specifier: T.MutableSpecifier;
 	macro_invocation: T.MacroInvocation.Bound;
-	scoped_identifier: T.ScopedIdentifier.Bound;
-	scoped_type_identifier_in_expression_position: T.ScopedTypeIdentifierInExpressionPosition.Bound;
-	scoped_type_identifier: T.ScopedTypeIdentifier.Bound;
 	unary_expression: T.UnaryExpression.Bound;
 	try_expression: T.TryExpression.Bound;
 	binary_expression: T.BinaryExpression.Bound;
@@ -30476,6 +30258,7 @@ export type FluentKindMap = {
 	parameters_elements_receiver_group: T.ParametersElementsReceiverGroup.Bound;
 	_error_sentinel: T.ErrorSentinel;
 	self_module: T.SelfModule;
+	qualified_identifier: T.QualifiedIdentifier.Bound;
 	crate_visibility_modifier: T.CrateVisibilityModifier;
 	closure_parameter: T.ClosureParameter.Bound;
 	method_declaration: T.MethodDeclaration.Bound;
@@ -30552,9 +30335,6 @@ export const _factoryMap = {
 	dynamic_type: buildDynamicType,
 	mutable_specifier: buildMutableSpecifier,
 	macro_invocation: buildMacroInvocation,
-	scoped_identifier: buildScopedIdentifier,
-	scoped_type_identifier_in_expression_position: buildScopedTypeIdentifierInExpressionPosition,
-	scoped_type_identifier: buildScopedTypeIdentifier,
 	unary_expression: buildUnaryExpression,
 	try_expression: buildTryExpression,
 	binary_expression: buildBinaryExpression,
@@ -30750,6 +30530,7 @@ export const _factoryMap = {
 	parameters_elements_receiver_group: buildParametersElementsReceiverGroup,
 	_error_sentinel: buildErrorSentinel,
 	self_module: buildSelfModule,
+	qualified_identifier: buildQualifiedIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
 	closure_parameter: buildClosureParameter,
 	method_declaration: buildMethodDeclaration,
@@ -30840,9 +30621,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		254: withAbstractType,
 		255: withDynamicType,
 		258: withMacroInvocation,
-		262: withScopedIdentifier,
-		263: withScopedTypeIdentifierInExpressionPosition,
-		264: withScopedTypeIdentifier,
+		262: withQualifiedIdentifier,
 		266: withUnaryExpression,
 		267: withTryExpression,
 		269: withBinaryExpression,
@@ -31077,8 +30856,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		255: 3,
 		258: 4,
 		262: 4,
-		263: 4,
-		264: 4,
 		266: 4,
 		267: 3,
 		269: 5,
@@ -31313,8 +31090,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		255: 2,
 		258: 2,
 		262: 2,
-		263: 2,
-		264: 2,
 		266: 2,
 		267: 2,
 		269: 2,
@@ -31758,14 +31533,6 @@ export const builtViews: BuiltViews = Object.freeze({
 		262: [
 			[2, 2, 1, 3, 0, '_qualifier'],
 			[3, 3, 1, 3, 0, '_name']
-		],
-		263: [
-			[2, 2, 1, 3, 0, '_qualifier'],
-			[3, 3, 1, 1, 0, '_name']
-		],
-		264: [
-			[2, 2, 1, 3, 0, '_qualifier'],
-			[3, 3, 1, 1, 0, '_name']
 		],
 		266: [
 			[2, 2, 1, 2, 0, '_operator'],

@@ -661,9 +661,14 @@ export function pushAttrsToLeaves(
 	}
 }
 
+export type CycleRole = 'seat' | 'hold' | 'fold';
+
+export const isHeldCycleMember = (role: CycleRole | undefined): boolean => role === 'seat' || role === 'hold';
+
 export interface InlineRefsCtx {
 	readonly rules: Readonly<Record<string, AnyRule>>;
 	readonly inlineKinds?: ReadonlySet<string>;
+	readonly cycleSeats?: ReadonlyMap<string, CycleRole>;
 }
 
 const EMPTY_INLINE_KINDS: ReadonlySet<string> = new Set();
@@ -678,6 +683,7 @@ export function inlineRefs<R extends AnyRule>(
 	const recurse = (r: AnyRule, v: ReadonlySet<string>): AnyRule => inlineRefs(r, ctx, v);
 	switch (rule.type) {
 		case SYMBOL: {
+			if (isHeldCycleMember(ctx.cycleSeats?.get(rule.name))) return rule;
 			if (inlineKinds.has(rule.name) && rule.aliasedTo === undefined) {
 				if (visited.has(rule.name)) return rule;
 				const target = rules[rule.name];
@@ -720,12 +726,15 @@ export function inlineRefs<R extends AnyRule>(
 }
 
 export function resolveGroupOrMultiInlineTarget(ref: { readonly name: string }, ctx: InlineRefsCtx): AnyRule | null {
+	if (isHeldCycleMember(ctx.cycleSeats?.get(ref.name))) return null;
 	const target = ctx.rules[ref.name];
 	if (!target) return null;
-	const targetMultiplicity = (target as { multiplicity?: 'optional' | 'array' | 'nonEmptyArray' }).multiplicity;
-	const isMulti =
-		extractRepeatShape(target) !== null || isRepeatedMultiplicity(targetMultiplicity);
-	return target.annotations?.hoisted === true || isMulti ? target : null;
+	return isGroupBody(target) ? target : null;
+}
+
+export function isGroupBody(target: AnyRule): boolean {
+	const multiplicity = (target as { multiplicity?: 'optional' | 'array' | 'nonEmptyArray' }).multiplicity;
+	return target.type === SEQ || extractRepeatShape(target) !== null || isRepeatedMultiplicity(multiplicity);
 }
 
 function reapplyInlinedLeafAttrs(ref: AnyRule, inlined: AnyRule): AnyRule {

@@ -1,9 +1,9 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { alias, enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
-export const hash = "430e6248cb57a8ccdac78b01c9ccde4783c6eaeaaed62c86b58ea890ebd67aa9";
+export const hash = "3e68c84868d9e5b68d3d20116ad8905399994b8f9a1ca48bcad06ad7260e8cc7";
 
 export const renames = {
 	program: "file",
@@ -66,7 +66,6 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
-			_literal: { "-7": alias("float_number_literal"), "-6": alias("float_number_literal") },
 			_method_header: { "1": field("return_type") },
 			break_statement: { "1/0": field("label") },
 			class_declaration: { "4/0": field("extends"), "5/0": field("implements") },

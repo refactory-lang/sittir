@@ -33,7 +33,7 @@ function fakeLanguage(name: string) {
 	const hooks = {
 		name,
 		renderModuleHash: `hash-${name}`,
-		tables: {
+		namespaces: {
 			default: async () => ({
 				leaf: Object.assign((text: string) => built({ $type: 1, $text: text }), {
 					plain: (text: string) => built({ $type: 1, $text: text })
@@ -192,7 +192,7 @@ describe('rendering through an engine what another engine parsed', () => {
 });
 
 describe('the immutability of an engine', () => {
-	it('refuses assignment to the engine and its build table', async () => {
+	it('refuses assignment to the engine and its builder namespace', async () => {
 		const fake = fakeLanguage('fake');
 		const engine = await engineOf(fake);
 		expect(() => {

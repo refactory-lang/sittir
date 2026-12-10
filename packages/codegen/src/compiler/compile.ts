@@ -1,8 +1,6 @@
 import { evaluatePackage, readsGrammarBindings, type PackageEvaluationOptions } from '../dsl/evaluate-package.ts';
 import { loadPackageIdTables } from './generated-metadata.ts';
-import { assertPackageBindingsFresh } from '../bindings/module.ts';
 import type { GrammarPackage } from '../grammars.ts';
-import { stampCopyFolds } from './model/copy-folds.ts';
 import { stampReservedWordsets } from './model/reserved-wordsets.ts';
 import { hydrateSlotRefs, type AssembledNodeMap } from './assemble.ts';
 import { conflictRecords } from './diagnostics/conflicts.ts';
@@ -45,7 +43,6 @@ export interface CompileGrammarConfig {
 export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compilation> {
 	const grammar = cfg.package.name;
 	const bound = readsGrammarBindings(cfg.package, cfg.evaluation);
-	if (bound) await assertPackageBindingsFresh(cfg.package);
 	const evaluated = await evaluatePackage(cfg.package, cfg.evaluation);
 	const diagnosis = diagnoseGrammar({
 		grammar,
@@ -86,7 +83,6 @@ export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof coll
 		reportedAbsentNames: nodeMap.droppedKinds,
 		grammar
 	});
-	stampCopyFolds(nodeMap);
 	stampReservedWordsets(nodeMap, orderKindEntries([...collectGeneratedKindEntries(linked.generatedIdTables)]));
 }
 

@@ -122,7 +122,7 @@ fn.$trivia.leading('// entry point').$render(); // "// entry point\nfn main() {}
 
 ## Types and engine selection
 
-Use per-kind exported types for language-specific code, or `Engine<LanguageAPI>` and the engine type map for generic utilities. Create an engine with `api: 'strict'` for strict construction; it loads only the strict builder table.
+Use per-kind exported types for language-specific code, or `Engine<LanguageAPI>` and the engine type map for generic utilities. Create an engine with `api: 'strict'` for strict construction; it loads only the strict builder namespace.
 
 ## Portable preview
 

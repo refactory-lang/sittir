@@ -162,7 +162,7 @@ export function rebuildKeywordOpenersRustLoose() {
 			parameters: rs.build.parameters(),
 			body: rs.build.block(),
 		}), rs.build.structItemUnit({
-			visibilityModifier: rs.build.visibilityModifier.pub.scope.inPath(rs.build.scopedIdentifier({
+			visibilityModifier: rs.build.visibilityModifier.pub.scope.inPath(rs.build.qualifiedIdentifier({
 				qualifier: rs.kinds.Crate,
 				name: "x",
 			})),

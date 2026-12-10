@@ -6,7 +6,7 @@ const { spawn, spawnSync } = vi.hoisted(() => ({ spawn: vi.fn(), spawnSync: vi.f
 vi.mock('node:child_process', () => ({ spawn, spawnSync }));
 vi.mock('@sittir/codegen/grammars', () => ({
 	REPO_ROOT: '/repo',
-	stableGrammars: () => ['rust', 'typescript', 'python']
+	allGrammars: () => ['rust', 'typescript', 'python']
 }));
 
 const built = (status: number | null, stdout = '') => ({ status, stdout: Buffer.from(stdout) });

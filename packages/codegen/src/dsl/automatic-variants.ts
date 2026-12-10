@@ -116,7 +116,7 @@ export function isSupertypeOwner(
 	if (supertypeNames.has(owner)) return true;
 	if (!isParserHiddenName(owner) || inlineNames.has(owner)) return false;
 	const rule = rules[owner];
-	return hiddenChoiceClass(rule, (name) => rules[name], isNamedArmChoice(rule)) === 'supertype';
+	return (rule as ArmShape | undefined)?.annotations?.hoisted !== true && hiddenChoiceClass(rule, (name) => rules[name], isNamedArmChoice(rule)) === 'supertype';
 }
 
 function referencingRules(rules: Readonly<Record<string, unknown>>): ReadonlyMap<string, readonly string[]> {

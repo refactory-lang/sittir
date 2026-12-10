@@ -1,0 +1,36 @@
+================================================================================
+floating point literals, each hex one with its binary exponent
+================================================================================
+
+4.23e9;
+4.23e-9;
+4.23e+9;
+40.3e6;
+40.3e-6;
+1.234;
+0.123456;
+.12345;
+1e4;
+0.2e-2;
+0.0e-4;
+.2e-2;
+0x5.4p0;
+0x5.4p-10;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm2))
+  (expression_statement (decimal_floating_point_literal_arm3_arm2))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm1))
+  (expression_statement (decimal_floating_point_literal_arm2))
+  (expression_statement (hex_floating_point_literal_arm2))
+  (expression_statement (hex_floating_point_literal_arm2)))

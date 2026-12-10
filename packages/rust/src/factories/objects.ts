@@ -12,6 +12,8 @@ import type {
 	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
+	SupertypeSurface,
+	FoldRead,
 	WidenSlots
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
@@ -5576,7 +5578,7 @@ export function buildUseList<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -5595,7 +5597,7 @@ export function buildUseList<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -5804,7 +5806,7 @@ export function buildUseWildcard<V extends Admit<T.UseWildcardGroup>>(
 ): ReturnType<typeof _buildUseWildcard>;
 export function buildUseWildcard<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 >(...value: [value?: V] & RefuseUndeclared<V>): ReturnType<typeof _buildUseWildcard>;
 export function buildUseWildcard(...args: unknown[]) {
@@ -7836,12 +7838,12 @@ export function objectAbstractType$with$trait(this: WithMembers, ...args: unknow
 
 export function buildDynamicType<
 	V extends Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 >(value: V & RefuseUndeclared<V>): T.DynamicType.Bound;
 export function buildDynamicType(
 	value: Admit<
-		T.HigherRankedTraitBound | T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionType | T.TupleType
+		T.HigherRankedTraitBound | T.Identifier | T.QualifiedIdentifier | T.GenericType | T.FunctionType | T.TupleType
 	>
 ): T.DynamicType.Bound {
 	const _trait = value;
@@ -7879,7 +7881,7 @@ function buildDynamicType$with(node: Held, setter: string, args: readonly unknow
 					value: Admit<
 						| T.HigherRankedTraitBound
 						| T.Identifier
-						| T.ScopedTypeIdentifier
+						| T.QualifiedIdentifier
 						| T.GenericType
 						| T.FunctionType
 						| T.TupleType
@@ -7965,255 +7967,6 @@ export function objectMacroInvocation$with$function(this: WithMembers, ...args: 
 }
 export function objectMacroInvocation$with$arguments(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'arguments', args);
-}
-
-export function buildScopedIdentifier<
-	QualifierSlot extends T.ScopedIdentifier.Config['qualifier'],
-	NameSlot extends T.ScopedIdentifier.Config['name']
->(
-	config: RefusingConfig<T.ScopedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.ScopedIdentifier.Bound;
-export function buildScopedIdentifier(config: T.ScopedIdentifier.Config): T.ScopedIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedIdentifier, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedIdentifier['_qualifier']>>(config.qualifier),
-		'ScopedIdentifier.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedIdentifier['_name']>>(config.name),
-		'ScopedIdentifier.name',
-		TSKindId.Identifier,
-		['super']
-	);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'scoped_identifier', { qualifier: _qualifier, name: _name });
-	const node = {
-		$type: TSKindId.ScopedIdentifier as const,
-		_qualifier,
-		_name,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		qualifier: objectScopedIdentifier$qualifier,
-		name: objectScopedIdentifier$name,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildScopedIdentifier$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: objectScopedIdentifier$with$qualifier,
-		name: objectScopedIdentifier$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ScopedIdentifier.Bound;
-}
-
-function buildScopedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ScopedIdentifier.Config;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value?: Admit<NonNullable<T.ScopedIdentifier.Config>['qualifier']>) =>
-				rebuilt(node, handle, () => buildScopedIdentifier({ ...config, qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<NonNullable<T.ScopedIdentifier.Config>['name']>) =>
-				rebuilt(node, handle, () => buildScopedIdentifier({ ...config, name: value }))
-			);
-	}
-	throw new Error(`scoped_identifier has no $with.${setter}`);
-}
-export function objectScopedIdentifier$qualifier(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_qualifier');
-}
-export function objectScopedIdentifier$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectScopedIdentifier$with$qualifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'qualifier', args);
-}
-export function objectScopedIdentifier$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-
-export function buildScopedTypeIdentifierInExpressionPosition<
-	QualifierSlot extends T.ScopedTypeIdentifierInExpressionPosition.Config['qualifier'],
-	NameSlot extends T.ScopedTypeIdentifierInExpressionPosition.Config['name']
->(
-	config: RefusingConfig<
-		T.ScopedTypeIdentifierInExpressionPosition.Config,
-		{ qualifier: QualifierSlot; name: NameSlot }
-	>
-): T.ScopedTypeIdentifierInExpressionPosition.Bound;
-export function buildScopedTypeIdentifierInExpressionPosition(
-	config: T.ScopedTypeIdentifierInExpressionPosition.Config
-): T.ScopedTypeIdentifierInExpressionPosition.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedTypeIdentifierInExpressionPosition, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedTypeIdentifierInExpressionPosition['_qualifier']>>(config.qualifier),
-		'ScopedTypeIdentifierInExpressionPosition.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = config.name;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'scoped_type_identifier_in_expression_position', { qualifier: _qualifier, name: _name });
-	const node = {
-		$type: TSKindId.ScopedTypeIdentifierInExpressionPosition as const,
-		_qualifier,
-		_name,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		qualifier: objectScopedTypeIdentifierInExpressionPosition$qualifier,
-		name: objectScopedTypeIdentifierInExpressionPosition$name,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildScopedTypeIdentifierInExpressionPosition$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: objectScopedTypeIdentifierInExpressionPosition$with$qualifier,
-		name: objectScopedTypeIdentifierInExpressionPosition$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ScopedTypeIdentifierInExpressionPosition.Bound;
-}
-
-function buildScopedTypeIdentifierInExpressionPosition$with(
-	node: Held,
-	setter: string,
-	args: readonly unknown[]
-): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ScopedTypeIdentifierInExpressionPosition.Config;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(
-				args,
-				(value?: Admit<NonNullable<T.ScopedTypeIdentifierInExpressionPosition.Config>['qualifier']>) =>
-					rebuilt(node, handle, () => buildScopedTypeIdentifierInExpressionPosition({ ...config, qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildScopedTypeIdentifierInExpressionPosition({ ...config, name: value }))
-			);
-	}
-	throw new Error(`scoped_type_identifier_in_expression_position has no $with.${setter}`);
-}
-export function objectScopedTypeIdentifierInExpressionPosition$qualifier(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_qualifier');
-}
-export function objectScopedTypeIdentifierInExpressionPosition$name(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectScopedTypeIdentifierInExpressionPosition$with$qualifier(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'qualifier', args);
-}
-export function objectScopedTypeIdentifierInExpressionPosition$with$name(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'name', args);
-}
-
-export function buildScopedTypeIdentifier<
-	QualifierSlot extends T.ScopedTypeIdentifier.Config['qualifier'],
-	NameSlot extends T.ScopedTypeIdentifier.Config['name']
->(
-	config: RefusingConfig<T.ScopedTypeIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
-): T.ScopedTypeIdentifier.Bound;
-export function buildScopedTypeIdentifier(config: T.ScopedTypeIdentifier.Config): T.ScopedTypeIdentifier.Bound {
-	currentHandle()?.admit?.(TSKindId.ScopedTypeIdentifier, [config]);
-	const _qualifier = rejectKeywordText(
-		kindIdStorage<NonNullable<T.ScopedTypeIdentifier['_qualifier']>>(config.qualifier),
-		'ScopedTypeIdentifier.qualifier',
-		TSKindId.Identifier,
-		['self', 'super', 'crate']
-	);
-	const _name = config.name;
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'scoped_type_identifier', { qualifier: _qualifier, name: _name });
-	const node = {
-		$type: TSKindId.ScopedTypeIdentifier as const,
-		_qualifier,
-		_name,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		qualifier: objectScopedTypeIdentifier$qualifier,
-		name: objectScopedTypeIdentifier$name,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildScopedTypeIdentifier$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		qualifier: objectScopedTypeIdentifier$with$qualifier,
-		name: objectScopedTypeIdentifier$with$name,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.ScopedTypeIdentifier.Bound;
-}
-
-function buildScopedTypeIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.ScopedTypeIdentifier.Config;
-	switch (setter) {
-		case 'qualifier':
-			return applySetter(args, (value?: Admit<NonNullable<T.ScopedTypeIdentifier.Config>['qualifier']>) =>
-				rebuilt(node, handle, () => buildScopedTypeIdentifier({ ...config, qualifier: value }))
-			);
-		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier>) =>
-				rebuilt(node, handle, () => buildScopedTypeIdentifier({ ...config, name: value }))
-			);
-	}
-	throw new Error(`scoped_type_identifier has no $with.${setter}`);
-}
-export function objectScopedTypeIdentifier$qualifier(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_qualifier');
-}
-export function objectScopedTypeIdentifier$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
-}
-export function objectScopedTypeIdentifier$with$qualifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'qualifier', args);
-}
-export function objectScopedTypeIdentifier$with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
 }
 
 export function buildUnaryExpression<ArgumentSlot extends T.UnaryExpression.Config['argument']>(
@@ -13698,7 +13451,7 @@ export function buildUseClauses<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -13714,7 +13467,7 @@ export function buildUseClauses<
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -13734,7 +13487,7 @@ export function buildUseClauses(
 				| TSKindId.Super
 				| TSKindId.Crate
 				| T.Identifier
-				| T.ScopedIdentifier
+				| T.QualifiedIdentifier
 				| T.UseAsClause
 				| T.UseList
 				| T.ScopedUseList
@@ -13756,7 +13509,7 @@ export function buildUseClauses(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -13773,7 +13526,7 @@ function _buildUseClauses(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -13855,7 +13608,7 @@ function buildUseClauses$with(node: Held, setter: string, args: readonly unknown
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifier
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -13875,7 +13628,7 @@ function buildUseClauses$with(node: Held, setter: string, args: readonly unknown
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 							| T.UseAsClause
 							| T.UseList
 							| T.ScopedUseList
@@ -15180,12 +14933,12 @@ export function objectStructPatternElements$with$delimiter(this: WithMembers, ..
 
 export function buildUseWildcardGroup<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 >(...value: [value?: V] & RefuseUndeclared<V>): T.UseWildcardGroup.Bound;
 export function buildUseWildcardGroup(
 	value?: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.UseWildcardGroup.Bound {
 	const _path = rejectKeywordText(
@@ -15227,7 +14980,12 @@ function buildUseWildcardGroup$with(node: Held, setter: string, args: readonly u
 				(
 					value?: Admit<
 						NonNullable<
-							TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+							| TSKindId.SelfModule
+							| T.Metavariable
+							| TSKindId.Super
+							| TSKindId.Crate
+							| T.Identifier
+							| T.QualifiedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildUseWildcardGroup(value))
@@ -17211,11 +16969,11 @@ export function objectReferenceExpressionBare$with$argument(this: WithMembers, .
 	return callSetter(this, 'argument', args);
 }
 
-export function buildImplItemPositiveClause<V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>>(
+export function buildImplItemPositiveClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V>
 ): T.ImplItemPositiveClause.Bound;
 export function buildImplItemPositiveClause(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -17246,7 +17004,7 @@ function buildImplItemPositiveClause$with(node: Held, setter: string, args: read
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemPositiveClause(value))
 			);
 	}
@@ -17259,11 +17017,11 @@ export function objectImplItemPositiveClause$with$trait(this: WithMembers, ...ar
 	return callSetter(this, 'trait', args);
 }
 
-export function buildImplItemNegativeClause<V extends Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>>(
+export function buildImplItemNegativeClause<V extends Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>>(
 	value: V & RefuseUndeclared<V>
 ): T.ImplItemNegativeClause.Bound;
 export function buildImplItemNegativeClause(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
 	const _trait = value;
 	const handle = currentHandle();
@@ -17294,7 +17052,7 @@ function buildImplItemNegativeClause$with(node: Held, setter: string, args: read
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'trait':
-			return applySetter(args, (value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.QualifiedIdentifier | T.GenericType>) =>
 				rebuilt(node, handle, () => buildImplItemNegativeClause(value))
 			);
 	}
@@ -17713,12 +17471,12 @@ export function objectImplItemSemi$with$whereClause(this: WithMembers, ...args: 
 
 export function buildVisibilityModifierPubScopeInPath<
 	V extends Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 >(value: V & RefuseUndeclared<V>): T.VisibilityModifierPubScopeInPath.Bound;
 export function buildVisibilityModifierPubScopeInPath(
 	value: Admit<
-		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifier
 	>
 ): T.VisibilityModifierPubScopeInPath.Bound {
 	const _path = rejectKeywordText(
@@ -17760,7 +17518,12 @@ function buildVisibilityModifierPubScopeInPath$with(node: Held, setter: string, 
 				(
 					value: Admit<
 						NonNullable<
-							TSKindId.SelfModule | T.Metavariable | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+							| TSKindId.SelfModule
+							| T.Metavariable
+							| TSKindId.Super
+							| TSKindId.Crate
+							| T.Identifier
+							| T.QualifiedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildVisibilityModifierPubScopeInPath(value))
@@ -20922,7 +20685,7 @@ export function buildRangePatternLowerBounded<
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>
 >(value: V & RefuseUndeclared<V>): T.RangePatternLowerBounded.Bound;
 export function buildRangePatternLowerBounded(
@@ -20933,7 +20696,7 @@ export function buildRangePatternLowerBounded(
 		| TSKindId.Super
 		| TSKindId.Crate
 		| T.Identifier
-		| T.ScopedIdentifier
+		| T.QualifiedIdentifier
 	>
 ): T.RangePatternLowerBounded.Bound {
 	const _start = rejectKeywordText(
@@ -20981,7 +20744,7 @@ function buildRangePatternLowerBounded$with(node: Held, setter: string, args: re
 							| TSKindId.Super
 							| TSKindId.Crate
 							| T.Identifier
-							| T.ScopedIdentifier
+							| T.QualifiedIdentifier
 						>
 					>
 				) => rebuilt(node, handle, () => buildRangePatternLowerBounded(value))
@@ -23646,6 +23409,96 @@ export function objectErrorSentinel$view(literal: Held, holder: Held): T.ErrorSe
 
 export const buildSelfModule: TSKindId.SelfModule = TSKindId.SelfModule;
 
+export function buildQualifiedIdentifier<
+	QualifierSlot extends T.QualifiedIdentifier.Config['qualifier'] = undefined,
+	NameSlot extends T.QualifiedIdentifier.Config['name'] = T.QualifiedIdentifier.Config['name']
+>(
+	config: RefusingConfig<T.QualifiedIdentifier.Config, { qualifier: QualifierSlot; name: NameSlot }>
+): SupertypeSurface<
+	{
+		readonly $type: TSKindId.QualifiedIdentifier;
+		readonly qualifier: () => FoldRead<
+			QualifierSlot,
+			{ readonly self: TSKindId.SelfModule; readonly super: TSKindId.Super; readonly crate: TSKindId.Crate },
+			never
+		>;
+		readonly name: () => FoldRead<NameSlot, { readonly super: TSKindId.Super }, never>;
+	},
+	T.BoundByKindId
+>;
+export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): T.QualifiedIdentifier.Bound {
+	currentHandle()?.admit?.(TSKindId.QualifiedIdentifier, [config]);
+	const _qualifier = rejectKeywordText(
+		kindIdStorage<NonNullable<T.QualifiedIdentifier['_qualifier']>>(config.qualifier),
+		'QualifiedIdentifier.qualifier',
+		TSKindId.Identifier,
+		['self', 'super', 'crate']
+	);
+	const _name = rejectKeywordText(
+		kindIdStorage<NonNullable<T.QualifiedIdentifier['_name']>>(config.name),
+		'QualifiedIdentifier.name',
+		TSKindId.Identifier,
+		['super']
+	);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'qualified_identifier', { qualifier: _qualifier, name: _name });
+	const node = {
+		$type: TSKindId.QualifiedIdentifier as const,
+		_qualifier,
+		_name,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		qualifier: objectQualifiedIdentifier$qualifier,
+		name: objectQualifiedIdentifier$name,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildQualifiedIdentifier$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		qualifier: objectQualifiedIdentifier$with$qualifier,
+		name: objectQualifiedIdentifier$with$name,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.QualifiedIdentifier.Bound;
+}
+
+function buildQualifiedIdentifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.QualifiedIdentifier.Config;
+	switch (setter) {
+		case 'qualifier':
+			return applySetter(args, (value?: Admit<NonNullable<T.QualifiedIdentifier.Config>['qualifier']>) =>
+				rebuilt(node, handle, () => buildQualifiedIdentifier({ ...config, qualifier: value }))
+			);
+		case 'name':
+			return applySetter(args, (value: Admit<NonNullable<T.QualifiedIdentifier.Config>['name']>) =>
+				rebuilt(node, handle, () => buildQualifiedIdentifier({ ...config, name: value }))
+			);
+	}
+	throw new Error(`qualified_identifier has no $with.${setter}`);
+}
+export function objectQualifiedIdentifier$qualifier(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_qualifier');
+}
+export function objectQualifiedIdentifier$name(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_name');
+}
+export function objectQualifiedIdentifier$with$qualifier(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'qualifier', args);
+}
+export function objectQualifiedIdentifier$with$name(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'name', args);
+}
+
 export const buildCrateVisibilityModifier: TSKindId.CrateVisibilityModifier = TSKindId.CrateVisibilityModifier;
 
 export function buildClosureParameter<V extends Admit<T.Pattern>>(
@@ -24474,9 +24327,6 @@ export type FluentKindMap = {
 	dynamic_type: T.DynamicType.Bound;
 	mutable_specifier: T.MutableSpecifier;
 	macro_invocation: T.MacroInvocation.Bound;
-	scoped_identifier: T.ScopedIdentifier.Bound;
-	scoped_type_identifier_in_expression_position: T.ScopedTypeIdentifierInExpressionPosition.Bound;
-	scoped_type_identifier: T.ScopedTypeIdentifier.Bound;
 	unary_expression: T.UnaryExpression.Bound;
 	try_expression: T.TryExpression.Bound;
 	binary_expression: T.BinaryExpression.Bound;
@@ -24672,6 +24522,7 @@ export type FluentKindMap = {
 	parameters_elements_receiver_group: T.ParametersElementsReceiverGroup.Bound;
 	_error_sentinel: T.ErrorSentinel;
 	self_module: T.SelfModule;
+	qualified_identifier: T.QualifiedIdentifier.Bound;
 	crate_visibility_modifier: T.CrateVisibilityModifier;
 	closure_parameter: T.ClosureParameter.Bound;
 	method_declaration: T.MethodDeclaration.Bound;
@@ -24748,9 +24599,6 @@ export const _factoryMap = {
 	dynamic_type: buildDynamicType,
 	mutable_specifier: buildMutableSpecifier,
 	macro_invocation: buildMacroInvocation,
-	scoped_identifier: buildScopedIdentifier,
-	scoped_type_identifier_in_expression_position: buildScopedTypeIdentifierInExpressionPosition,
-	scoped_type_identifier: buildScopedTypeIdentifier,
 	unary_expression: buildUnaryExpression,
 	try_expression: buildTryExpression,
 	binary_expression: buildBinaryExpression,
@@ -24946,6 +24794,7 @@ export const _factoryMap = {
 	parameters_elements_receiver_group: buildParametersElementsReceiverGroup,
 	_error_sentinel: buildErrorSentinel,
 	self_module: buildSelfModule,
+	qualified_identifier: buildQualifiedIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
 	closure_parameter: buildClosureParameter,
 	method_declaration: buildMethodDeclaration,

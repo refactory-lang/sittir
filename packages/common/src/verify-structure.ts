@@ -16,7 +16,7 @@ export function verifyStructure(value: unknown, table: StructureTable, membershi
 
 function verifyNode(node: Record<string, unknown>, table: StructureTable, membership: NamedMembership, seen: WeakSet<object>): void {
 	const row = typeof node.$type === 'number' ? table[node.$type] : undefined;
-	if (row !== undefined) checkRow(node, row, membership);
+	if (row !== undefined) checkRow(node, row, membership, table);
 	for (const [key, child] of Object.entries(node)) {
 		if (!key.startsWith('$')) verifyBuilt(child, table, membership, seen);
 	}
@@ -40,22 +40,49 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 	for (const value of values) rejectForeignKind(value, label, expected, kinds, membership);
 }
 
-export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: KindMembership): void {
+export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: NamedMembership): void {
 	const head = args[0];
 	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
 	else if (row.lists !== undefined) checkSpreadKeys(row, args);
 	if (membership !== undefined) {
-		for (const [property] of row.hoisted ?? []) {
-			const arrival = row.lists?.find(([name]) => name === property)?.[2] ?? 'key';
-			const values = arrival === 'key' ? (isConfigInput(head) && property in head ? [head[property]] : []) : listInput(args, property, arrival);
-			checkHoisted(row, property, values, membership);
-		}
+		for (const [property] of row.hoisted ?? []) checkHoisted(row, property, slotInput(row, args, property), membership);
 	}
 	for (const [slot, holes, arrival] of row.lists ?? []) {
 		if (holes) continue;
 		const absent = listInput(args, slot, arrival).findIndex((item) => item === undefined || item === null);
 		if (absent >= 0) throw new Error(`${row.kind}.${slot}: absent item at index ${absent}`);
 	}
+}
+
+function slotInput(row: StructureRow, args: readonly unknown[], property: string): readonly unknown[] {
+	const head = args[0];
+	const arrival = row.lists?.find(([name]) => name === property)?.[2] ?? 'key';
+	return arrival === 'key' ? (isConfigInput(head) && property in head ? [head[property]] : []) : listInput(args, property, arrival);
+}
+
+function checkFoldPlacement(value: unknown, label: string, foldId: number, fold: StructureRow | undefined, held: readonly string[], membership: NamedMembership): void {
+	if (fold === undefined || typeof value !== 'object' || value === null || isCoordinate(value)) return;
+	const type = (value as { $type?: unknown }).$type;
+	if (typeof type !== 'number' || !membership.isMember(foldId, type)) return;
+	const node = value as Readonly<Record<string, unknown>>;
+	let misfit: string | undefined;
+	for (const name of held) {
+		const reads = fold.narrowings?.find(([narrowing]) => narrowing === name)?.[1];
+		misfit = reads === undefined ? undefined : reads.map(([accessor, kinds, required]) => readMisfit(node, accessor, kinds, required, membership)).find((found) => found !== undefined);
+		if (misfit === undefined) return;
+	}
+	throw new Error(`${label}: holds ${held.join(' or ')}, which this ${fold.kind} is not: ${misfit}`);
+}
+
+function readMisfit(node: Readonly<Record<string, unknown>>, accessor: string, kinds: readonly number[], required: boolean, membership: NamedMembership): string | undefined {
+	const read = node[accessor];
+	const value = typeof read === 'function' ? (read as () => unknown).call(node) : read;
+	if (value === undefined || value === null) return required ? `its ${accessor} is absent` : undefined;
+	for (const item of Array.isArray(value) ? value : [value]) {
+		const type = typeof item === 'number' ? item : (item as { $type?: unknown } | null)?.$type;
+		if (typeof type === 'number' && !kinds.some((kind) => membership.isMember(kind, type))) return `its ${accessor} holds ${membership.nameOf?.(type) ?? `kind id ${type}`}`;
+	}
+	return undefined;
 }
 
 function refuseUndeclared(row: StructureRow, input: Record<string, unknown>, admissible: readonly string[], noun: 'config key' | 'option'): void {
@@ -96,7 +123,7 @@ function listInput(args: readonly unknown[], slot: string, arrival: 'key' | numb
 	return isConfigInput(only) && slot in only ? (Array.isArray(only[slot]) ? (only[slot] as readonly unknown[]) : [only[slot]]) : rest;
 }
 
-export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership): void {
+export function checkRow(node: Readonly<Record<string, unknown>>, row: StructureRow, membership: NamedMembership, table: StructureTable): void {
 	for (const [storage, slot] of row.required ?? []) {
 		if (node[storage] === undefined || node[storage] === null) throw new Error(`Missing required slot '${slot}' on ${row.kind}`);
 	}
@@ -111,6 +138,9 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 	for (const [storage, label, expected, kinds] of row.nodeOnly ?? []) {
 		const value = rejectNonNode(rejectBareText(node[storage], label, expected), label, expected);
 		if (kinds !== undefined) rejectForeignKind(value, label, expected, kinds, membership);
+	}
+	for (const [storage, label, fold, held] of row.folds ?? []) {
+		for (const value of [node[storage]].flat()) checkFoldPlacement(value, label, fold, table[fold], held, membership);
 	}
 	for (const [storage, label] of row.booleans ?? []) {
 		requireScalar(rejectBareText(node[storage], label, 'a boolean'), label, 'a boolean', (value) => typeof value === 'boolean');

@@ -353,6 +353,17 @@ export function unwrapPrec(rule: unknown): unknown {
 	return peelPrecs(rule).core;
 }
 
+export function optionalReferenceOf<R extends RuleLike>(rule: R): R | undefined {
+	let node = optionalContentOf(rule);
+	while (node !== undefined) {
+		const core = unwrapPrec(node) as R;
+		if (isSymbolType(core.type)) return core;
+		if (!isFieldType(core.type)) return undefined;
+		node = (core as unknown as { content?: R }).content;
+	}
+	return undefined;
+}
+
 export function unwrapPrecAndOptional(rule: AnyRule): AnyRule {
 	let node = unwrapPrec(rule);
 	for (;;) {
@@ -483,7 +494,7 @@ export function isInlineSafe(seqBody: unknown, symbols: SymbolSource): boolean {
 	return isFieldType(coreType) || isSymbolType(coreType);
 }
 
-type ChoiceShape = { readonly type?: unknown; readonly named?: unknown; readonly value?: unknown; readonly name?: unknown; readonly literal?: unknown; readonly content?: ChoiceShape; readonly members?: readonly ChoiceShape[]; readonly annotations?: { readonly hoisted?: unknown } };
+type ChoiceShape = { readonly type?: unknown; readonly named?: unknown; readonly value?: unknown; readonly name?: unknown; readonly literal?: unknown; readonly content?: ChoiceShape; readonly members?: readonly ChoiceShape[] };
 
 function typeOf(rule: ChoiceShape | undefined): string | undefined {
 	return typeof rule?.type === 'string' ? rule.type : undefined;
@@ -532,7 +543,7 @@ function flattenChoiceMembers(members: readonly ChoiceShape[]): ChoiceShape[] {
 
 export function hiddenChoiceClass(body: unknown, storageBodyOf: (name: string) => unknown, namedArms: boolean): HiddenChoiceClass | undefined {
 	const b = body as ChoiceShape | undefined;
-	if (b?.annotations?.hoisted === true || !isChoiceType(typeOf(b) ?? '') || !Array.isArray(b!.members)) return undefined;
+	if (!isChoiceType(typeOf(b) ?? '') || !Array.isArray(b!.members)) return undefined;
 	if (b!.members.every((m) => isEnumMember(m, storageBodyOf))) return 'enum';
 	if (namedArms) return 'named-arms';
 	return flattenChoiceMembers(b!.members).every(isSupertypeMember) ? 'supertype' : undefined;

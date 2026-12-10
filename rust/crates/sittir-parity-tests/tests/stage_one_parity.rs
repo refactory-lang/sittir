@@ -364,6 +364,7 @@ fn a_named_fixed_token_leaves_query_results() {
                 let (whole, held) = (listed::<G, _>(tree, NodeIndex::ROOT, None), listed::<G, _>(records, NodeIndex::ROOT, None));
                 assert!(read_kids::<G, _>(tree).iter().any(|kid| [kid.grammar, kid.display].iter().any(|&kind| G::kind_name(kind) == pair.token)), "{name} {pair:?}: the source holds the token");
                 assert_eq!(count(&held, pair.token), 0, "{name} {pair:?}: the token leaves the query");
+                assert!(count(&whole, pair.holder) > 0, "{name} {pair:?}: the source holds the holder");
                 assert_eq!(count(&held, pair.holder), count(&whole, pair.holder), "{name} {pair:?}: the holder is found as often");
             });
         }

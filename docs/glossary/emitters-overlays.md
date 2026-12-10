@@ -411,6 +411,22 @@ Per path and slot, each admitted path that has a tail, with its tail. The map wr
 
 The `ScalarInput` a literal arm's value read (`literalValueRead`) takes: `true` or `false` as they are, and the TypeScript type `SCALAR_TYPES` gives an integer or a float.
 
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapFoldNarrowings`
+
+The two questions the portable map asks of fold narrowings (`mapFoldNarrowingsOf`): `typeOf`, the type text of the narrowings one position admits together, and `rawOf`, the narrowings a kind under a fold takes in a slot's set.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapFoldNarrowingsOf`
+
+Answers `MapFoldNarrowings` from the codegen's fold narrowings (`emitters/types.ts::foldNarrowingsOf`). `typeOf` writes one narrowing as its name and several as one object type: the first's `$type` and, for every accessor any of them narrows, a read that `Extract`s each narrowing's read in turn, a narrowing that leaves the accessor alone contributing the fold's own read. `rawOf` gives, for a kind under a fold, the combinations a slot's set admits for that fold (`ExactSet.narrowings`) that include the kind's own narrowing, else that narrowing alone; it is undefined for a kind with no narrowing.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapNarrowings`
+
+The narrowings the portable map holds per path: for each slot whose set admits a child path under narrowings that differ by arm, that child with the combinations every arm admits (`ExactSet.narrowings`, kept only for children the set holds). The map imports every narrowing type these name.
+
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapNarrowingsOf`
+
+Collects `MapNarrowings` from the typed slot sets, leaving out every slot with no narrowed child and every path with no such slot.
+
 ### `packages/codegen/src/emitters/overlays/portable/emit/build.ts::emitPortableBuildInProcess`
 
 Emits a grammar's portable build module in the current process: it loads the pinned build, opens a TypeScript engine on it, writes the module with `emitPortableModule` and renders it. The pinned child calls it for its `portableBuild` mode, through `EMITTER_ENTRY`; the engine is disposed when the call returns.

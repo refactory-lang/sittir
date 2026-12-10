@@ -32,6 +32,8 @@ import { DedupedCollector } from './model/node-map.ts';
 import type { SlotGroupingDiagnostic } from './diagnostics/slot-grouping.ts';
 import { attributeBuilder } from '../dsl/builders.ts';
 import {
+	type CycleRole,
+	isHeldCycleMember,
 	type InlineRefsCtx,
 	resolveGroupOrMultiInlineTarget,
 	combineMultiplicity,
@@ -43,7 +45,7 @@ import { absorbAlignedIds, absorbIds, armsCanFactor, factoredSeqOf, nonPositionF
 import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { DiagnosticSink } from '../types/diagnostics.ts';
 import { collectGeneratedKindEntries } from '../dsl/symbol-table.ts';
-import { aliasEnvelopeStorages, withAliasEnvelopeEntries } from './alias-envelopes.ts';
+import { aliasEnvelopeStorages, copyFoldBodies, foldStorages, withAliasEnvelopeEntries } from './alias-envelopes.ts';
 
 export class NormalizeCtx extends BaseCtx<'link'> {
 	readonly inlineKinds: ReadonlySet<string>;
@@ -250,17 +252,21 @@ export function supertypeKindsOf(grammar: Pick<SimplifiedGrammar, 'rules'>): Rea
 	return new Set(Object.keys(grammar.rules).filter((kind) => grammar.rules[kind]?.type === SUPERTYPE));
 }
 
+function heldCycleMembers(cycleSeats: ReadonlyMap<string, CycleRole>): string[] {
+	return [...cycleSeats].flatMap(([name, role]) => (isHeldCycleMember(role) ? [name] : []));
+}
+
 export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): SimplifiedGrammar {
 	const inlineKinds: ReadonlySet<string> = ctx?.inlineKinds ?? new Set();
 
-	const preserveKinds = deriveComplexAliasTargetHidden(linked.rules);
+	const preserveKinds = new Set([...deriveComplexAliasTargetHidden(linked.rules), ...heldCycleMembers(linked.cycleSeats)]);
 	const rules = applyNormalizationPasses(linked.rules, ctx, preserveKinds.size > 0 ? preserveKinds : undefined);
 	const normalizedRules = flattenRules(rules, linked.wordMatcher);
 	runToFixpoint({
 		name: 'normalize.inlineHiddenSeqRefs',
 		cap: 8,
 		step: () => {
-			const keepRef = computeKeepRef(normalizedRules);
+			const keepRef = new Set([...computeKeepRef(normalizedRules), ...heldCycleMembers(linked.cycleSeats)]);
 			return inlineHiddenSeqRefs(normalizedRules, ctx, keepRef);
 		}
 	});
@@ -282,6 +288,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		nodelessExtrasRun: linked.nodelessExtrasRun,
 		lineEndings: linked.lineEndings,
 		displayUnions: linked.displayUnions,
+		folds: linked.folds,
 		topLevelAliasBodies: linked.topLevelAliasBodies,
 		leafTextPatterns: linked.leafTextPatterns,
 		externalRoles: linked.externalRoles,
@@ -290,7 +297,8 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
 		refineForms: linked.refineForms,
-		refineDefaults: linked.refineDefaults
+		refineDefaults: linked.refineDefaults,
+		cycleSeats: linked.cycleSeats
 	};
 	const simplifiedRules = computeSimplifiedRules(
 		new SimplifyCtx({
@@ -334,7 +342,10 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		}
 	}
 
-	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word);
+	const aliasStorages = aliasEnvelopeStorages(simplifiedRules, collectGeneratedKindEntries(linked.generatedIdTables), linked.word, linked.folds, linked.displayUnions);
+	const folds = foldStorages(simplifiedRules, linked.folds);
+	copyFoldBodies(simplifiedRules, folds);
+	copyFoldBodies(normalizedRules, folds);
 
 	return {
 		name: linked.name,
@@ -355,6 +366,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		nodelessExtrasRun: linked.nodelessExtrasRun,
 		lineEndings: linked.lineEndings,
 		displayUnions: linked.displayUnions,
+		folds: linked.folds,
 		topLevelAliasBodies: linked.topLevelAliasBodies,
 		aliasStorages,
 		leafTextPatterns: withAliasEnvelopeEntries(linked.leafTextPatterns, aliasStorages),
@@ -366,6 +378,7 @@ export function normalizeGrammar(linked: LinkedGrammar, ctx?: NormalizeCtx): Sim
 		visibleAliasTargets: linked.visibleAliasTargets,
 		displayLexemes: linked.displayLexemes,
 		splicedNames: linked.splicedNames,
+		cycleSeats: linked.cycleSeats,
 		generatedIdTables: linked.generatedIdTables
 	};
 }
@@ -504,7 +517,7 @@ function iterateInliningToFixedPoint(
 			let changed = false;
 			for (const [name, rule] of Object.entries(work)) {
 				if (!isHiddenRule(name, work)) continue;
-				if (rule.annotations?.hoisted === true || isStructurallyMeaningfulHiddenRule(rule)) continue;
+				if (isStructurallyMeaningfulHiddenRule(rule)) continue;
 				if (preserveKinds?.has(name)) continue;
 				const uses = refCounts.get(name) ?? 0;
 				if (uses !== 1) continue;

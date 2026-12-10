@@ -24,12 +24,12 @@ Phase 1 put the surface facts in `OpaqueFacts` bags under `emitters/surface/`; P
 **Status:**
 - Drafted 2026-12-07 by sittir-design, and amended the same day for the user's rulings on provenance, bindings, one bag and naming.
 - Phase 1 (Tasks 1–6) is done on its own PR against master, with no dependency on the rule-library branch. Task 4 was rewritten because naming stays on the model; Tasks 1–3, 5 and 6 stood. Phase 2 is built on master now, as Phase 1 was (brainstorm, 2026-12-08: the rule-library branch is days from merging); whichever of the two lands second rebases over the other.
-- Phase 2 is Tasks 7–8, one PR on `feat/metadata-rule-bag`. Task 7 is done. Task 8 is carried whole in this PR, as the user chose on 2026-12-08: 8a (one bag, `annotations`) is done, and 8b's first part (`coOptional` and the render keys become fields) is done, both with byte-identical generated output. 8b is done as well: the rule bag is an opaque brand the rule passes carry unread, and assembly reads it through the arm facts. The generated moves are the `definedBy: "enrich"` labels in `grammar.json` and nine polymorph parents in `node-model.json5`; `parser.c`, factories, types and the crates are byte-identical. Task 8 is ready for review.
-- Phase 3 is Task 9: a measurement whose result goes to the user. Its code tasks are written from that ruling.
+- Phase 2 is Tasks 7–8, one PR on `feat/metadata-rule-bag`. Task 7 is done. Task 8 is carried whole in this PR, as the user chose on 2026-12-08: 8a (one bag, `annotations`) is done, and 8b's first part (`coOptional` and the render keys become fields) is done, both with byte-identical generated output. 8b is done as well: the rule bag is an opaque brand the rule passes carry unread, and assembly reads it through the arm facts. The generated moves are the `definedBy: "enrich"` labels in `grammar.json` and nine polymorph parents in `node-model.json5`; `parser.c`, factories, types and the crates are byte-identical. Phase 2 merged as 1db3245b2.
+- Phase 3 is Tasks 9 and 9b: the measurement (done 2026-12-08), then hoisting from structure and cycles, merged as 7ff32e9e8 (2026-12-09).
 - Phase 4 is Tasks 10–11.
-- Phase 5, the bindings compiler, is Task 12.
-- Phase 6, render seams and preferences, is Task 13: a sizing.
-- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17.
+- Phase 5, the bindings compiler, is Task 12: done.
+- Phase 6, render seams and preferences, is Task 13: a sizing, done 2026-12-10 on a clean annotations check.
+- Phase 7, the node model as the hydrated node, is Tasks 14–19. It was drafted 2026-12-08 from the node-model census, after the user's rulings that day: the bag opens at `AssembledNode`, the node is fully hydrated, and the renderer keeps the node map's table. Task 14 is a measurement that cuts Tasks 15–17. It was measured at `70489f2d3` (census §9). On design's review (2026-12-10), §4's last pass stays at compile's end, and the two stamps that landed after compile move into compile as Task 14b, before Task 15.
 
 ## Global Constraints
 
@@ -403,10 +403,10 @@ The bindings readers of the group-lift helpers (`grammar-bindings.ts`, `input.ts
   - The node's `annotations` getter goes. `emitters/test.ts:152` and `155` and `ir-surface.ts:121` read `tokenForm` through `readAnnotations(node.rule)`.
 - Test: `packages/codegen/src/compiler/__tests__/rule-bag-opacity.test.ts`, with `@ts-expect-error` lines checked by `pnpm --dir packages/codegen exec tsrs --noEmit`.
 
-- [ ] **Step 1: Check the scaffold push.** For typescript, compare `public_field_definition`'s variant children in `.sittir/src/grammar.json` with the model's (`emitReadyModel('typescript')`). Record both lists in this step.
+- [x] **Step 1: Check the scaffold push.** For typescript, compare `public_field_definition`'s variant children in `.sittir/src/grammar.json` with the model's (`emitReadyModel('typescript')`). Record both lists in this step.
   - If they differ, the push moves into wire.
   - If they agree, it is re-derived in link from the minted-kind arms.
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 2: Write the failing test**
 
 ```ts
 declare const rule: Rule<'link'>;
@@ -418,10 +418,10 @@ rule.annotations?.coOptional;
 rule.metadata;
 ```
 
-- [ ] **Step 3: Run `pnpm --dir packages/codegen exec tsrs --noEmit`, and see TS2578 on the three lines** (the keys exist today)
-- [ ] **Step 4: Make `annotations` the one bag, and re-express the compiler readers per spec §3**
-- [ ] **Step 5: Run the test, the gate, the suite and the compiler project; regen and validate.** Expected: Phase 2's gate, in Global Constraints. In each `grammar.json`, `metadata` blocks are gone and their keys appear in `annotations`.
-- [ ] **Step 6: Commit**
+- [x] **Step 3: Run `pnpm --dir packages/codegen exec tsrs --noEmit`, and see TS2578 on the three lines** (the keys exist today)
+- [x] **Step 4: Make `annotations` the one bag, and re-express the compiler readers per spec §3**
+- [x] **Step 5: Run the test, the gate, the suite and the compiler project; regen and validate.** Expected: Phase 2's gate, in Global Constraints. In each `grammar.json`, `metadata` blocks are gone and their keys appear in `annotations`.
+- [x] **Step 6: Commit**
 
 ---
 
@@ -445,40 +445,44 @@ rule.metadata;
 
 **Executor:** sittir-implement, from `master` after Phase 2 merges, as one PR.
 
-**Status:** not started.
+**Status:** done, merged as 7ff32e9e8 (2026-12-09). Steps 1–2: linked rules are byte-identical before and after for all eight grammars, regen changes no generated file and `validate history` rows do not move. Step 2b: cycles that share members are cut together, and an `inline:` entry that reaches itself is refused (spec §6). Step 3: the flag stays written, since its one remaining reader is ruled.
 
-- [ ] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or a cycle (a hidden rule whose reference sits in a cycle keeps a group, whoever made the cycle). The DSL layer's own readers may stay. A rule-pass or model use that is neither is named for a ruling.
-- [ ] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption. Also dump the rules link writes for each grammar before and after, and compare them — Expected: identical. The rules link writes do not change shape (the user, 2026-12-08: "I just hope that doesn't change the way the linked rule is written"). A difference stops the task for review, even where generated files come out the same.
-- [ ] **Step 2b: Cycles.** Find the cycle fact once, where link already finds it for the reference it keeps, and stamp it. Normalize keeps a group whose reference sits in a cycle, and assembly seats it, both from that stamp. Test: enrich, then link, normalize and assemble on a recursive hidden `_chain` with an optional clause referring back to it, so `__chain_optional1` seats as on master; and the same shape written by hand in the grammar, with no enrich, also seats.
-- [ ] **Step 3: The flag itself.** If no reader of `hoisted` is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs.
+- [x] **Step 1: Census of `hoisted`.** List every writer (`group()`, enrich's lifts, link's `applyGroupOverrides`) and every reader, each with what it decides. Classify each against spec §6's two facts: structure (a visible rule or alias in the grammar the parser read) or a cycle (a hidden rule whose reference sits in a cycle keeps a group, whoever made the cycle). The DSL layer's own readers may stay. A rule-pass or model use that is neither is named for a ruling.
+- [x] **Step 2: Remove the structural reads.** Normalize's `inlineSingleUseHidden` exemption and link's reads of `hoisted` go. A group seats when the grammar holds it as a visible rule or a visible alias, and a hidden rule inlines. Run regen, `validate:native` and `validate history --diff` — Expected: no generated file changes, history +0 −0, as the measurement showed for the exemption. Also dump the rules link writes for each grammar before and after, and compare them — Expected: identical. The rules link writes do not change shape (the user, 2026-12-08: "I just hope that doesn't change the way the linked rule is written"). A difference stops the task for review, even where generated files come out the same.
+- [x] **Step 2b: Cycles.** Find the cycle fact once, where link already finds it for the reference it keeps, and stamp it. Normalize keeps a group whose reference sits in a cycle, and assembly seats it, both from that stamp. Test: enrich, then link, normalize and assemble on a recursive hidden `_chain` with an optional clause referring back to it, so `__chain_optional1` seats as on master; and the same shape written by hand in the grammar, with no enrich, also seats.
+- [x] **Step 3: The flag itself.** If no reader of `hoisted` is left, the writers stop writing it. Otherwise the remaining readers are listed in the PR body with the ruling each needs. Left: assembly's `seatedOf`, which reads `group()`'s authored mark for the surface view outside cycles (the user, 2026-12-08: "Assembly reads the authored mark").
 ---
 
 ## Phase 4 — the overlay files
 
 ### Task 10: Emit `factories/overlays/`
 
+**Status:** done 2026-12-09. `Ir` and `buildTable` are in `overlays/ir.ts`, `Routes` and the route functions in `overlays/routes.ts`, and the group namespace types (`Groups`, `Group`) in `overlays/groups.ts`; group values stay spelled in `buildTable`. typescript's `ir.declaration` is a `Routes` entry, not a group (its groups are `expression`, `primaryExpression`, `type`, `primaryType` and `layout`), so Step 2's test asserts `expression`.
+
 **Files:**
 - Modify: `packages/codegen/src/emitters/overlays/build-table.ts` and `polymorphs.ts`, so they emit `factories/overlays/routes.ts` (`Routes`, and the route functions `combinators.ts` holds today), `factories/overlays/groups.ts` (the group namespaces) and `factories/overlays/ir.ts` (`Ir`, `buildTable`). `factories/build-table.ts` and `combinators.ts` are no longer emitted.
 - Modify: the importers of the old paths: the grammar package `ir.ts` and `api.ts` templates, the READMEs and the examples. Not checked: whether the portable builders import `build-table.ts` directly. Step 1 checks.
 - Test: the emitter snapshot tests that name the old files.
 
-- [ ] **Step 1: List every import of `factories/build-table` and `factories/combinators`** across `packages/` and `examples/`.
-- [ ] **Step 2: Write the failing test.** Generate typescript, then check that `factories/overlays/{routes,groups,ir}.ts` exist, that `factories/build-table.ts` doesn't, and that `ir.declaration` has type `Overlay.Group<Table, 'declaration'>`.
-- [ ] **Step 3: Emit the split.** The types are named `Overlay.Routes<Table>` and `Overlay.Group<Table, K>`, and everything stays generic over `Table`.
-- [ ] **Step 4: Run the type tests and the README snippets.** `pnpm run type-check:examples` and `tests/acceptance/readme-snippets.test.ts` pass.
-- [ ] **Step 5: Commit**
+- [x] **Step 1: List every import of `factories/build-table` and `factories/combinators`** across `packages/` and `examples/`.
+- [x] **Step 2: Write the failing test.** Generate typescript, then check that `factories/overlays/{routes,groups,ir}.ts` exist, that `factories/build-table.ts` doesn't, and that `ir.declaration` has type `Overlay.Group<Table, 'declaration'>`.
+- [x] **Step 3: Emit the split.** The types are named `Overlay.Routes<Table>` and `Overlay.Group<Table, K>`, and everything stays generic over `Table`.
+- [x] **Step 4: Run the type tests and the README snippets.** `pnpm run type-check:examples` and `tests/acceptance/readme-snippets.test.ts` pass.
+- [x] **Step 5: Commit**
 
 ### Task 11: The split moved, and changed nothing
+
+**Status:** done 2026-12-09, over all eight grammars. Every exported declaration appears once; `Ir` is identical once each `Overlay.Group` is expanded; `buildTable` differs only in line wrapping; the tables and `ir` modules differ only in their import path. `validate:native` rows and the collected baseline are identical on the base commit and on the head.
 
 **Files:**
 - Create: `packages/tools/src/scripts/declaration-moves.ts`. It takes two trees and lists each exported declaration's (name, normalized text) per file.
 
-- [ ] **Step 1: Run it on the base regen and the head regen.**
+- [x] **Step 1: Run it on the base regen and the head regen.**
   - Expected: every declaration from the old files appears exactly once in the new files.
   - The type-name changes `Routes` → `Overlay.Routes` and the group spellings are the only text changes, and they are listed.
   - No other generated file differs.
-- [ ] **Step 2: Run `validate:native` and `validate history`.** Expected: no row change.
-- [ ] **Step 3: Commit**
+- [x] **Step 2: Run `validate:native` and `validate history`.** Expected: no row change.
+- [x] **Step 3: Commit**
 
 ---
 
@@ -488,6 +492,8 @@ Starts after the rule-library branch has merged. Spec §8 sizes it.
 
 ### Task 12: `bindings/` leaves the compiler's project
 
+**Status:** done. Two things differ from the files below. The assert is in `generate.ts::compileForGeneration`, which `generate` and `run-codegen.ts`'s gated compile both call: `gen` compiles in `run-codegen.ts` and hands that compilation to `generate`, so an assert only beside `generate`'s own compile would never run for it. `src/scripts/verify-manifests-cli.ts` also leaves the compiler's project, since it imports the manifest script.
+
 **Files:**
 - Modify: `packages/codegen/tsconfig.compiler.json`. `exclude` gains `src/bindings` and `src/scripts/generated-manifest.ts`, and loses the per-file `src/bindings/*` entries.
 - Modify: `compiler/compile.ts:45–46`. The `assertPackageBindingsFresh` call and its `bound` guard go.
@@ -495,19 +501,19 @@ Starts after the rule-library branch has merged. Spec §8 sizes it.
 - Modify: the layering gate. `bindings/**` joins the allowed readers, and the `grammar-bindings.ts` and `input.ts` allowlist goes.
 - Test: `packages/codegen/src/__tests__/compiler-project.test.ts`, which gains `expect(project.exclude).toContain('src/bindings')`.
 
-- [ ] **Step 1: Add the assertion, and see it fail**
+- [x] **Step 1: Add the assertion, and see it fail**
 
 Run: `pnpm exec vitest run packages/codegen/src/__tests__/compiler-project.test.ts`
 Expected: FAIL on `src/bindings`.
 
-- [ ] **Step 2: List `compileGrammar`'s callers** (`search` with `regex=true` for `compileGrammar\(`). Each one other than `generate.ts` loses the freshness assert. Name each in the PR, saying whether the generated-output check covers it.
-- [ ] **Step 3: Move the call, and widen the exclude and the gate**
-- [ ] **Step 4: Run the compiler project, the gate and the suite; regen and validate**
+- [x] **Step 2: List `compileGrammar`'s callers** (`search` with `regex=true` for `compileGrammar\(`). Each one other than `generate.ts` loses the freshness assert. Name each in the PR, saying whether the generated-output check covers it.
+- [x] **Step 3: Move the call, and widen the exclude and the gate**
+- [x] **Step 4: Run the compiler project, the gate and the suite; regen and validate**
 
 Run: `pnpm --dir packages/codegen exec tsrs -p tsconfig.compiler.json && pnpm exec vitest run packages/codegen packages/tools && pnpm run regen:all --force && git status --short -- packages/*/src packages/*/.sittir rust/crates && pnpm run validate:native && pnpm run validate:history`
 Expected: tsrs exit 0, and the suite has the base's failures only. The status is empty, and `validate history` shows no row change.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git commit -m "build(codegen): the bindings compiler leaves the compiler's project; generate asserts bindings freshness"
@@ -521,9 +527,10 @@ git commit -m "build(codegen): the bindings compiler leaves the compiler's proje
 
 - [x] **Step 1: List what moves and what stays.** Cover `resolveRenderRules`' seam resolution, `stampStaticSpacing` and `collectSitePreferences`, with every caller and every compiler-side importer of `render-rules.ts` and `site-preferences.ts`. For each export, say which ones read the options block and which compiler passes use them.
 - [x] **Step 2: Place the passes.** This was first proposed as a move to `emitters/surface/`, with the stamps in a map bag. It was placed again on 2026-12-08 under spec §1's amended line and §9: option registration is the model's, at compile; seam resolution is the renderer's; the stamps stay on the model.
-- [ ] **Step 3: Report to brainstorm.** The report is the placement below. Any tasks left in the phase are written from the ruling on it.
+- [x] **Step 3: Report to brainstorm.** The report is the placement below. Any tasks left in the phase are written from the ruling on it.
   - **Ruled (brainstorm, 2026-12-08):** the gate check stays. The annotations gate's import matcher runs over `site-preferences.ts`, `site-addresses.ts` and `render-rules.ts` without its directory exemption, together with a scan for direct `.annotations` reads. The phase closes on a clean report, and a bag read found there is a finding for review, not a pass.
   - **First run (design, 2026-12-08, on the rule-bag branch):** the three modules are clean once Phase 2's render-rule fields land. The one finding is Phase 2's: the arm facts were moved out of the model into a DSL reader that 11 files call. §3 keeps them on the model, so Phase 2 moves them back to stamps before it merges. The check is rerun after that.
+  - **Rerun (implement, 2026-12-10, master `70489f2d3`):** clean. `render-rules.ts`, `site-preferences.ts` and `site-addresses.ts` import nothing from `dsl/annotations.ts` and name neither `annotations` nor `ruleMetadata`. The phase closes with the placement below; no task is added. Only the three modules' own text was checked, not what their imports read.
 
 **Placement** (design, 2026-12-08, against spec §9; read from master `db926947c` and the rule-library branch's `registerOptions`; nothing run).
 
@@ -550,28 +557,72 @@ Gates:
 
 Nothing is committed but the result, which is appended to the census note as its §9 and sent to design. Tasks 15–17 are cut from it.
 
-- [ ] **Step 1: Imports.** For each computation in spec §4's table, and for each module in `emitters/surface/`, list:
+**Status:** measured at `70489f2d3`, and reviewed by design on 2026-12-10. Census §9a found `configSlots` reading a stamp written after compile, and the factory map and `defaultDelimiter` reading site preferences, against spec §4's last pass. Both stamps need no renderer, so Task 14b moves them into compile, and Tasks 15–17 are cut from §9 below.
+
+- [x] **Step 1: Imports.** For each computation in spec §4's table, and for each module in `emitters/surface/`, list:
   - its imports from `emitters/` outside `emitters/surface/`, with Infigraph `get_file_deps`;
   - whether it reads an option registration (`registeredOption`, `optionDefaultArm`, `optionDefaultKind`, which `registerOptions` stamps at compile) or a stamp `collectSitePreferences` writes after compile (a spacing site's default, `delimiterFacets`);
   - whether it reads the renderer's tables (`resolveRenderRules`' output, join stamps).
-- [ ] **Step 2: Construction order.** For each getter in census §7c, say whether it reads another node: a value's node, `storageNodeOf` of another kind, the node map, or a cycle guard (`#computing`). Say also whether it reads an option registration or a stamp `collectSitePreferences` writes.
-- [ ] **Step 3: Separators.** Over the five grammars, check that for every list, `separatorRule !== undefined` equals `separatorCandidateKindNames.length > 0`.
+- [x] **Step 2: Construction order.** For each getter in census §7c, say whether it reads another node: a value's node, `storageNodeOf` of another kind, the node map, or a cycle guard (`#computing`). Say also whether it reads an option registration or a stamp `collectSitePreferences` writes.
+- [x] **Step 3: Separators.** Over the five grammars, check that for every list, `separatorRule !== undefined` equals `separatorCandidateKindNames.length > 0`.
   Expected: equal everywhere. A list where they differ is a stop for review.
-- [ ] **Step 4: Report.** One table per step. Stop rules:
+- [x] **Step 4: Report.** One table per step. Stop rules:
   - a computation that can't leave `emitters/` without pulling an emitter in is a stop for review;
   - a getter that reads an option registration joins the four the census names, and is stamped after `registerOptions`;
   - a getter that reads a stamp `collectSitePreferences` writes is stamped after it.
+
+### Task 14b: One time for the model's stamps
+
+The two stamps that today land after compile move into compile, so every fact the model holds has one answer once `compileGrammar` returns.
+
+**Ruled** (design, 2026-12-10, on implement's report that compile's stamped list arm can differ from emit's): compile resolves the options block without the render rules' spacing sites, so typescript's `item:/separator` and `item:/separator/kind` both reach only the kind site there, and declaration order picks `comma` where emit, seeing every site, gives the preference-address spec's `semi`. Compile is the departure. The fix ranks a single root's pair as that spec's "Resolving: scope by site set" does ("Within a single root the rule degenerates to the longer path winning"), and refuses at emit any pair that only spacing sites rank. Plain depth for every tie is not taken, since the spec defines specificity "on the site set rather than on path length" for two roots. Resolving once at compile against every site would need the joins and `stampStaticSpacing` at compile, against §9's placement, so it isn't queued.
+
+**Files:**
+- Modify: `compiler/model/site-preferences.ts`.
+  - `registerOptions` also stamps each resolved list site's arm: a delimiter site's onto the list's `resolvedDelimiterArm`, a separator site's onto `resolvedSeparatorArm`. It reads the same `resolveSitePreferences(config, false)` result it registers from, with undeclared separator sites left out (`isUndeclaredSeparator`), as `collectSitePreferences` does today.
+  - `collectSitePreferences` stamps nothing: it returns the sites. `stampResolvedDefaults` goes.
+- Modify: `compiler/model/site-addresses.ts::resolveLabels`. Where two declarations reach the identical set of the sites a resolution sees, and one's address has the other's as its prefix (`isPrefixOf`, wildcards included), the longer one ranks after it and wins. The longer address's sites always lie within the shorter's, so compile and emit can't disagree on such a pair. A binding against a declaration keeps the glossary's rule, the declaration winning, and pairs from different roots keep today's order. `registerOptions`, the render-rule pass and `collectSitePreferences` all rank this way.
+- Modify: `site-preferences.ts::collectSitePreferences` refuses with `option-address-invalid`, naming both addresses, any site whose arm differs from the arm compile stamped (a list's delimiter or separator) or registered (a choice site). The message says the pair ranks only through spacing sites, which compile doesn't see, so one address must extend the other.
+- Scope (working standard 7): `registerOptions`' choice-site registrations have had the same two resolutions all along, so they are in the fix and in the test.
+- Modify: wherever `registerOptions` is called at compile (`compiler/diagnostics/grammar-diagnostics.ts::collectGrammarDiagnosticsForGrammar`, and the test helper `__tests__/helpers/linked.ts::assembleUnsurfaced`). `stampDelimiterFacets(nodeMap)` runs right after it.
+- Modify the glossary entries: `registerOptions`, `collectSitePreferences`, `stampResolvedDefaults` (delete), `stampDelimiterFacets`, `AssembledList::resolvedDelimiterArm`, `AssembledList::resolvedSeparatorArm`, `separatorRequired` ("stamped once resolution has run" becomes "stamped by `registerOptions`").
+- Test: `compiler/__tests__/compile-stamps.test.ts`.
+
+- [ ] **Step 1: Readers before the new place.** With Infigraph `find_all_references`, list every reader of `configSlots`, `soleSlot`, `delimiterOf`, `delimiterRole`, `delimiterFacets`, `resolvedDelimiterArm` and `resolvedSeparatorArm` that runs between assembly and the new `stampDelimiterFacets` call, `registerOptions` included.
+  Expected: none. A reader there is a stop for review: it reads today's earlier answer.
+- [ ] **Step 2: Write the failing test.** After `compileGrammar` alone (no emit), for python and rust:
+  - python `string_start`'s and rust `raw_string_literal_start`'s `configSlots` names are `['prefix']` (census §9a, item 1);
+  - for every list over the eight grammars, `resolvedDelimiterArm` and `resolvedSeparatorArm` equal what `collectSitePreferences` resolves for the list's sites after the renderer's rules exist;
+  - implement's repro, as a unit test: typescript `object_type_content` with `'item:/separator': preference('comma')` beside `item:/separator/kind` resolves `semi` from compile alone and from emit. It is red before the ranking change;
+  - a two-root pair that ties at compile and differs only through spacing sites is refused at emit with `option-address-invalid`;
+  - over the eight grammars, every choice site's registered arm equals `collectSitePreferences`' arm.
+- [ ] **Step 3: Run it, and see it fail.**
+  Run: `pnpm exec vitest run packages/codegen/src/compiler/__tests__/compile-stamps.test.ts`
+  Expected: FAIL. `configSlots` is `[]` for both kinds, and no list holds an arm.
+- [ ] **Step 4: Move the stamps.** As in Files.
+- [ ] **Step 5: Run the test, tsrs and the suite.** Task 15's commands. Expected: the test passes, tsrs is clean, the suite has the base's failures only.
+- [ ] **Step 6: Regen, compare, validate.** Task 15's commands.
+  Expected: no generated diff, no row moves and no refusal. A diff from a single-root tie that declaration order decides today, or a refusal in a committed grammar, stops for review. Today the surface reads `configSlots`' earlier answer for the two kinds and the emitters the later one (census §9a, item 1), so a diff in python `string_start`'s or rust `raw_string_literal_start`'s surface output is the earlier answer going away: a stop for review, with the diff.
+- [ ] **Step 7: Commit**
+  ```bash
+  git commit -m "refactor(codegen): a list's declared arms and the delimiter facets are stamped at compile"
+  ```
 
 ### Task 15: Hydrate the node
 
 **Files:**
 - Modify: `compiler/model/node-map.ts`.
   - The constructors keep no tree.
-  - `rule`, `simplifiedRule`, `renderRule`, `separatorRule`, `separatorTokenArms`, `annotations`, `ruleMetadata` and `diagnosticRule` go.
-  - Each getter in census §7c becomes a field the constructor stamps. A getter Task 14 found reading other nodes is stamped by a pass in `assemble.ts` after every node exists, beside `stampFixedWordFolds`. A getter that reads an option registration is stamped after `registerOptions`. One that reads a stamp `collectSitePreferences` writes is stamped after that.
+  - `rule`, `simplifiedRule`, `renderRule`, `separatorRule`, `separatorTokenArms`, `annotations` and `diagnosticRule` go. `ruleMetadata` is no longer a member (census §9a, item 4).
+  - Each getter in census §7c becomes a field, stamped where census §9c places it:
+    - `configSlots` and `soleSlot` read other nodes, `registeredOption` and the delimiter facets. They are stamped by a pass after `stampDelimiterFacets`, at compile.
+    - The compound's `parameterless` reads other nodes behind a cycle guard (`#computing`). The pass in `assemble.ts` after every node exists, beside `stampFixedWordFolds`, stamps it, and a node met again while its own value is computing reads as the guard reads today.
+    - `innerGaps` and `innerSite` are methods taking a context (census §9a, item 4). They read their tree from the node map's kind table, as the assembly passes do (census §7c), and stay methods.
+    - `writtenWordOf` and `separatorRequired` are functions. `writtenWordOf` reads its owner's render rule from `nodeMap.normalizedRules`. `separatorRequired` reads `resolvedSeparatorArm`, which Task 14b stamps at compile.
+    - Every other §7c getter reads only its own node, so its constructor stamps it.
 - Modify: `compiler/assemble.ts`, `compiler/model/delimited.ts`, `delimiter-facets.ts`, `full-form.ts` and `site-preferences.ts`, and `compiler/simplify.ts`. Their reads of another kind's tree read `nodeMap.normalizedRules[kind]`, or the `simplifiedRules` table assembly already passes.
 - Modify the emitters (census §7a):
-  - the 10 `separatorRule !== undefined` reads become `separatorCandidateKindNames.length > 0`;
+  - the 10 `separatorRule !== undefined` reads become `separatorCandidateKindNames.length > 0`, which census §9d found equal for every list;
   - `templates.ts`' three `?? node.renderRule` fallbacks go;
   - `emitSymbol`'s helper check reads `ctx.rules[name]`;
   - the 7 per-node reads read the stamped facts. Each new field's name is the name of the getter or function that computes it today (`fieldTaggedLiterals`, `interiorOf`'s tree, and so on). A fact with no name yet is named in Task 14's report, and the name is checked against the glossary before use.
@@ -607,8 +658,11 @@ Nothing is committed but the result, which is appended to the census note as its
 ### Task 16: The model's last pass
 
 **Files:**
-- Move, rename-only, as its own commit: `emitters/surface/{surface,ir-surface,sub-factories,wrapper-chain,spliced-envelopes,trivia}.ts` move to `compiler/model/`, cut as Task 14 found. Move their glossary entries from `docs/glossary/emitters-surface.md` to `docs/glossary/compiler-model.md` with `doc_entry rekey`.
-- Modify: `compiler/compile.ts`. `compileGrammar` calls `deriveSurface` last.
+- Move, rename-only, as its own commit: `emitters/surface/{surface,ir-surface,sub-factories,wrapper-chain,spliced-envelopes,trivia}.ts` move to `compiler/model/`. Move their glossary entries from `docs/glossary/emitters-surface.md` to `docs/glossary/compiler-model.md` with `doc_entry rekey`.
+  - The functions `deriveSurface` and `sub-factories` reach in `emitters/shared` (14) and `emitters/kind-discriminant` (6) move with them (census §9b), in the same commit. Each keeps its name and its module's file name, under `compiler/model/`, and its emitter callers import it from there. Before the move, print the names with the census §9 walk, one line per function, into the commit message.
+  - A reached function that reads an emitter-only type or table is a stop for review.
+- Keep: `emitters/surface/diagnostics.ts` stays with the emitters, beside the render-as-entry check (spec §4).
+- Modify: `compiler/compile.ts`. `compileGrammar` calls `deriveSurface` last. After Task 14b, nothing it reaches reads a stamp written after compile (census §9b's two stamp columns, both now written at compile).
 - Modify: `src/generate.ts` and `__tests__/helpers/emit-ready-model.ts`, which no longer call it.
 - Modify: `compiler/model/node-map.ts`. `AssembledNodeBase` gains `builderPath`, `builderPathAlternates` and `exported`, and loses `metadata`. Each new member is a getter over a write-once private slot, and it throws before `deriveSurface` writes it.
 - Modify: `compiler/types.ts`. `NodeMap` gains `irSurface` and loses `metadata`.
@@ -629,14 +683,22 @@ Nothing is committed but the result, which is appended to the census note as its
 ### Task 17: The record's facts land on the model
 
 **Files:**
-- Modify, for each row of spec §4's table: the computation moves into the model's last pass, or after `collectSitePreferences` where Task 14 found it reads that pass's stamps, and writes its field.
+- Modify, for each row of spec §4's table: the computation moves into the model's last pass, at compile, and writes its field. The emitter functions census §9b counts for the row move with it into `compiler/model/`, keeping their names. A function two rows reach moves with the first row that reaches it, and the later row imports it from there:
+  - `layout`, `spelledTrivia`, `reservedWordsets`: none;
+  - the factory map: `factory-map` 7, `shared` 12, `interior` 36, `render-options-rs` 2;
+  - `bareAccepts`, `textLeavesThrough`: `from` 5, `shared` 17, `kind-discriminant` 2;
+  - `shownAs`: `node-model` 1, and the factory map's `fieldAliasMap`, so it follows the factory map's row;
+  - `interiorPart`: `interior` 15, `shared` 1;
+  - `defaultDelimiter`: `factories` 1;
+  - a slot's `chain`: none;
+  - `seat`, `elementSeats`: `shared` 46, `factories` 37, `interior` 13, `overlays/polymorphs` 5, `kind-discriminant` 3, `refine-emit` 3, `node-model` 1.
 - Modify: the emitters that computed or read the fact. They read the field. `buildNodeModel` reads the fields and still writes today's keys, so `node-model.json5` doesn't change in this task.
 - Modify: `emitters/factory-map.ts`. `buildFactoryMap` runs once, in the last pass, and the factory map is the fields. Its emitter callers read the fields.
 - Test: `compiler/__tests__/record-facts.test.ts`. For each table row, the python model holds the fact on the object spec §4 names.
 
 - [ ] **Step 1: Write the failing test.** Take one assertion per row from python's current `node-model.json5`, for example `module`'s `builderPath`, a list's `defaultDelimiter` and a slot's `chain`.
 - [ ] **Step 2: Run it, and see it fail.**
-- [ ] **Step 3: Move each computation.** Make one commit per table row, each regen-checked.
+- [ ] **Step 3: Move each computation.** Make one commit per table row, each regen-checked. The factory map's row comes before `shownAs`'s.
 - [ ] **Step 4: Run the tests, tsrs and the suite.** Expected: green, and the base's failures only.
 - [ ] **Step 5: Regen, compare, validate.** Expected: no generated diff, `node-model.json5` included.
 - [ ] **Step 6: Commit** (one per row)

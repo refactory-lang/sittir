@@ -269,7 +269,7 @@ pub const MACRO_INVOCATION: KindId = KindId(258);
 pub const DELIM_TOKEN_TREE: KindId = KindId(259);
 pub const _DELIM_TOKENS: KindId = KindId(260);
 pub const _NON_DELIM_TOKEN: KindId = KindId(261);
-pub const SCOPED_IDENTIFIER: KindId = KindId(262);
+pub const QUALIFIED_IDENTIFIER: KindId = KindId(262);
 pub const SCOPED_TYPE_IDENTIFIER_IN_EXPRESSION_POSITION: KindId = KindId(263);
 pub const SCOPED_TYPE_IDENTIFIER: KindId = KindId(264);
 pub const RANGE_EXPRESSION: KindId = KindId(265);
@@ -513,7 +513,7 @@ pub const ROOT_KINDS: &[KindId] = &[KindId(176)];
 #[must_use]
 pub fn decided_kind(grammar: KindId, display: KindId) -> KindId {
     match (grammar.0, display.0) {
-        (_, 475 | 476 | 478..=480) => display,
+        (_, 262 | 475 | 476 | 478..=480) => display,
         (33 | 51..=53 | 59..=75, 1) => display,
         (123, 30) => display,
         (54, 43) => display,
@@ -788,7 +788,7 @@ pub fn kind_name_from_id(id: KindId) -> &'static str {
         259 => "delim_token_tree", // "delim_token_tree"
         260 => "_delim_tokens", // "_delim_tokens"
         261 => "_non_delim_token", // "_non_delim_token"
-        262 => "qualified_identifier", // "scoped_identifier"
+        262 => "qualified_identifier", // "qualified_identifier"
         263 => "qualified_identifier", // "scoped_type_identifier_in_expression_position"
         264 => "qualified_identifier", // "scoped_type_identifier"
         265 => "range_expression", // "range_expression"

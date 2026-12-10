@@ -4,9 +4,9 @@
 // `ir.<supertype>.*`: grouped namespaces: each member re-keyed by its
 //   supertype-stripped short name (e.g. `ir.expression.binary` === `ir.binaryExpression`).
 //
-// The strict engine's builder table: an entry takes built nodes, never text to coerce.
+// The strict engine's builder namespace: an entry takes built nodes, never text to coerce.
 
-import { buildTable, type Ir } from './factories/build-table.js';
-import * as table from './factories/strict.js';
+import { builderNamespace, type Ir } from './factories/overlays/ir.js';
+import * as builders from './factories/strict.js';
 
-export const ir: Ir<typeof table> = buildTable(table);
+export const ir: Ir<typeof builders> = builderNamespace(builders);

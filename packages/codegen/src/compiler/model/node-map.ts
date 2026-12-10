@@ -1,5 +1,4 @@
 import type { VariantChild } from './variant-children.ts';
-import type { SlotNarrowing } from './copy-folds.ts';
 import type { ExternalRole } from '../../types/ir.ts';
 import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '../../types/rule-types.ts'; // @rule-type-consts
 import type {
@@ -34,11 +33,12 @@ import { isStringType, realizesEmpty, type EmptinessCtx } from '../../types/runt
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { GLOBAL_WORDSET } from './reserved-wordsets.ts';
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
+import type { CycleRole } from '../../dsl/rule-transforms.ts';
 import type { KindProvenance, NodeMap } from '../types.ts';
 import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isAliasedHiddenStorage, parseKindIdOf, seatedOf, surfaceHiddenOf } from '../../dsl/symbol-table.ts';
 import { stampDisplay, type DisplayStamp, type RowlessDisplaySource } from './display-name.ts';
 import { armNameOf, undisplayedKindAddress } from '../../dsl/arm-names.ts';
-import { readBag } from '../../dsl/annotations.ts';
+import { foldOf, readBag } from '../../dsl/annotations.ts';
 import { tokenToName } from '../normalize.ts';
 import { casingWords, irKeyOfTypeName, kindTypeName } from './casing.ts';
 import { collectSlots, drainSynthesizedUnionChoiceIds, setUnionSlotRouting } from '../collect-slots.ts';
@@ -49,6 +49,7 @@ import {
 	type ParseKindCollisionValue
 } from '../../types/parsekind-collisions.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
+import { layoutOf } from '../merge-shape.ts';
 import { copyBaseOf } from '../../dsl/automatic-variants.ts';
 import { wordCharAsciiTable } from '../../util/word-matcher.ts';
 import { guaranteesOne, isRepeatedMultiplicity, isSingle } from '../../types/rule.ts';
@@ -255,7 +256,6 @@ export interface NodeRef<T extends AssembledNode = AssembledNode> extends ArmFac
 	readonly immediate?: boolean;
 	readonly tokenized?: boolean;
 	readonly copyOf?: string;
-	readonly narrowing?: readonly SlotNarrowing[];
 	readonly final?: true;
 	readonly relaxedKeywords?: readonly string[];
 	readonly reservedWordsets?: readonly string[];
@@ -686,6 +686,17 @@ export function storageKindOfRef(node: AssembledNode | UnresolvedRef): string {
 	return isUnresolvedRef(node) ? node.name : node.kind;
 }
 
+export function surfaceNodeOf(node: AssembledNode): AssembledNode;
+export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | undefined;
+export function surfaceNodeOf(node: AssembledNode | undefined): AssembledNode | undefined {
+	return node?.foldedInto ?? node;
+}
+
+export function foldedKindOf(ref: NodeBackedRef, ctx?: NodesCtx): AssembledNode | undefined {
+	const display = isUnresolvedRef(ref.node) ? ctx?.nodes.get(ref.node.name) : ref.node;
+	return display?.foldedKinds?.find((kind) => kind.kindId === ref.storageKindId);
+}
+
 export function sourceKindOfRef(ref: NodeBackedRef): string {
 	return ref.copyOf ?? storageKindOfRef(ref.node);
 }
@@ -699,9 +710,11 @@ export function isSurfaceHiddenIn(kind: string, ctx: NodesCtx): boolean {
 	return node === undefined ? surfaceHiddenOf(undefined, kind) : node.surfaceHidden;
 }
 
-export function storageKindOfValue(value: NodeOrTerminal): string | undefined {
+export function storageKindOfValue(value: NodeBackedRef, ctx?: NodesCtx): string;
+export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined;
+export function storageKindOfValue(value: NodeOrTerminal, ctx?: NodesCtx): string | undefined {
 	if (isNodeRef(value)) {
-		return storageKindOfRef(value.node);
+		return foldedKindOf(value, ctx)?.kind ?? storageKindOfRef(value.node);
 	}
 	return value.resolvedKind ?? value.value;
 }
@@ -885,16 +898,17 @@ function literalIsLexemeOfDisplay(display: string, text: string, ctx: DeriveCtx)
 }
 
 function aliasEnvelopeValueOf(
-	ref: { readonly aliasedTo?: string; readonly aliasedToId?: number },
+	ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number },
 	ctx: DeriveCtx,
 	multiplicity: Multiplicity
 ): NodeOrTerminal | undefined {
 	if (ctx.simplifiedRules === undefined) return undefined;
-	const display = aliasEnvelopeOf(ref, { simplifiedRules: ctx.simplifiedRules, kindEntries: ctx.kindEntries });
+	const compoundCtx = { simplifiedRules: ctx.simplifiedRules, kindEntries: ctx.kindEntries };
+	const display = aliasEnvelopeOf(ref, compoundCtx);
 	if (display === undefined) return undefined;
 	return {
 		node: { kind: 'unresolved-ref', name: display },
-		storageKindId: ref.aliasedToId,
+		storageKindId: aliasEnvelopeStorageIdOf(ref, compoundCtx),
 		parseKind: { kind: 'unresolved-ref', name: display },
 		parseKindId: ref.aliasedToId,
 		multiplicity
@@ -1199,6 +1213,7 @@ export interface KindFacts {
 	readonly kindEntries: readonly GeneratedKindEntry[];
 	readonly supertypeArms?: ReadonlySet<string>;
 	readonly provenance?: KindProvenance;
+	readonly cycleSeats?: ReadonlyMap<string, CycleRole>;
 }
 
 function provenanceOf(
@@ -1237,7 +1252,7 @@ export function kindIdentityOf(kind: string, opts: KindIdentityCtx): KindIdentit
 	const derived = nameNode(kind);
 	const hidden = opts.hidden === true;
 	const kindEntry = findOwnKindEntry(opts.kindEntries, kind);
-	const seated = seatedOf(opts.annotations, kindEntry);
+	const seated = seatedOf(opts.annotations, kindEntry, opts.cycleSeats?.get(kind));
 	const { renamedFrom, splitFrom, variantOf } = provenanceOf(kind, opts);
 	return {
 		kind,
@@ -1321,6 +1336,10 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> {
 	}
 
 	userFacing: boolean = true;
+
+	foldedInto?: AssembledNode;
+
+	foldedKinds?: readonly AssembledNode[];
 
 	factoryInline: boolean = false;
 
@@ -1654,7 +1673,7 @@ export function resolveSlotAliasPairs(
 	const readAsItself = ([parseKind, storage]: readonly [string, string]): boolean => {
 		const display = ctx.nodes.get(parseKind);
 		const stored = ctx.nodes.get(storage);
-		return (display?.modelType === 'supertypeEnvelope' || display?.modelType === 'alias') && stored !== undefined && !isTerminalNode(stored);
+		return (display?.modelType === 'supertypeEnvelope' || display?.modelType === 'alias' || display?.foldedKinds !== undefined) && stored !== undefined && !isTerminalNode(stored);
 	};
 	const storagesByParseName = new Map<string, Set<string>>();
 	for (const [parseKind, storage] of candidates.filter((pair) => !readAsItself(pair))) {
@@ -1848,6 +1867,10 @@ export function isSupertypeCopy(node: AssembledNode | undefined): boolean {
 	return isDeclaredSupertype(node) && node.splitFrom !== undefined;
 }
 
+export function isFoldedCopy(node: AssembledNode | undefined): boolean {
+	return node?.splitFrom !== undefined && node.foldedInto?.kind === node.splitFrom;
+}
+
 export function isNamelessCopy(node: AssembledNode | undefined): boolean {
 	return isSupertypeCopy(node) || (node !== undefined && node.splitFrom !== undefined && kindIdText(node) !== undefined);
 }
@@ -1920,6 +1943,10 @@ export function isFixedTextLeaf(node: StorageNode): node is AssembledKeyword | A
 export function isFixedTextLeaf(node: AssembledNode): node is AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledKeyword | AssembledPunctuation>;
 export function isFixedTextLeaf(node: AssembledNode): boolean {
 	return isKindIdStored(node) && !(storageNodeOf(node) instanceof AssembledEnum);
+}
+
+export function layoutNodeOf(node: AssembledNode): StorageNode {
+	return storageNodeOf(surfaceNodeOf(node));
 }
 
 export function isBuilderTextLeaf(node: StorageNode): node is AssembledKeyword | AssembledPunctuation;
@@ -2122,7 +2149,7 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		opts: CompoundOpts,
 		rule: R = renderRule as R
 	) {
-		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(opts.kindEntries, kind));
+		const seated = seatedOf(renderRule.annotations, findOwnKindEntry(opts.kindEntries, kind), opts.cycleSeats?.get(kind));
 		const factoryName =
 			opts.factoryName ?? (seated && kind.startsWith('_') ? `_${nameNode(kind).factoryName}` : undefined);
 		super(kind, rule, { ...opts, factoryName });
@@ -2196,6 +2223,10 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 
 	override get slots(): readonly AssembledNonterminal[] {
 		return this._slots;
+	}
+
+	get templateLayout(): unknown {
+		return layoutOf(this.renderRule);
 	}
 
 	get configSlots(): readonly AssembledNonterminal[] {
@@ -2455,6 +2486,7 @@ export interface CompoundModelTypeCtx {
 	readonly simplifiedRules: Readonly<Record<string, SimplifiedRule>>;
 	readonly kindEntries: readonly GeneratedKindEntry[];
 	readonly variantParents?: ReadonlySet<string>;
+	readonly folds?: ReadonlyMap<string, readonly string[]>;
 }
 
 export function compoundModelTypeFor(
@@ -2490,6 +2522,7 @@ export function aliasContentRefs(body: SimplifiedRule | undefined): readonly { r
 }
 
 export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx): boolean {
+	if (ctx.folds?.has(display) === true) return false;
 	const refs = aliasContentRefs(ctx.simplifiedRules[display]);
 	if (refs === undefined) return false;
 	if (findEntryForKindName(ctx.kindEntries, display)?.alias !== true) return false;
@@ -2501,7 +2534,10 @@ export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx):
 export function aliasEnvelopeOf(ref: { readonly aliasedTo?: string }, ctx: CompoundModelTypeCtx): string | undefined {
 	const display = ref.aliasedTo;
 	if (display === undefined) return undefined;
-	return isAliasEnvelopeKind(display, ctx) ? display : undefined;
+	return isAliasEnvelopeKind(display, ctx) || foldOf(ctx.simplifiedRules[display]) !== undefined ? display : undefined;
+}
+export function aliasEnvelopeStorageIdOf(ref: { readonly aliasedTo?: string; readonly aliasedToId?: number; readonly kindId?: number }, ctx: CompoundModelTypeCtx): number | undefined {
+	return ref.aliasedTo !== undefined && foldOf(ctx.simplifiedRules[ref.aliasedTo]) !== undefined ? ref.kindId : ref.aliasedToId;
 }
 export function branchClassFor(kind: string, simplifiedRule: SimplifiedRule, ctx: CompoundModelTypeCtx): CompoundClass {
 	return COMPOUND_CLASS_BY_MODEL_TYPE[compoundModelTypeFor(kind, simplifiedRule, ctx)];
@@ -2964,6 +3000,8 @@ export class AssembledAlias<T extends StorageNode = StorageNode> {
 	grammarRoot: boolean = false;
 	externalRole: ExternalRole['role'] | undefined = undefined;
 	readonly variantChildKinds: readonly string[] = [];
+	readonly foldedInto: undefined = undefined;
+	readonly foldedKinds: undefined = undefined;
 	readonly storageTypeId: number;
 	readonly #table: ReadonlyMap<number, AssembledNode>;
 	#storageNode: T | undefined;

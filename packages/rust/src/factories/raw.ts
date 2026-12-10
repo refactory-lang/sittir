@@ -76,11 +76,6 @@ export const buildAbstractType = dispatched(() => backend().buildAbstractType);
 export const buildDynamicType = dispatched(() => backend().buildDynamicType);
 export const buildMutableSpecifier = O.buildMutableSpecifier;
 export const buildMacroInvocation = dispatched(() => backend().buildMacroInvocation);
-export const buildScopedIdentifier = dispatched(() => backend().buildScopedIdentifier);
-export const buildScopedTypeIdentifierInExpressionPosition = dispatched(
-	() => backend().buildScopedTypeIdentifierInExpressionPosition
-);
-export const buildScopedTypeIdentifier = dispatched(() => backend().buildScopedTypeIdentifier);
 export const buildUnaryExpression = dispatched(() => backend().buildUnaryExpression);
 export const buildTryExpression = dispatched(() => backend().buildTryExpression);
 export const buildBinaryExpression = dispatched(() => backend().buildBinaryExpression);
@@ -278,6 +273,7 @@ export const buildParametersElementsReceiver = dispatched(() => backend().buildP
 export const buildParametersElementsReceiverGroup = dispatched(() => backend().buildParametersElementsReceiverGroup);
 export const buildErrorSentinel = dispatched(() => backend().buildErrorSentinel);
 export const buildSelfModule = O.buildSelfModule;
+export const buildQualifiedIdentifier = dispatched(() => backend().buildQualifiedIdentifier);
 export const buildCrateVisibilityModifier = O.buildCrateVisibilityModifier;
 export const buildClosureParameter = dispatched(() => backend().buildClosureParameter);
 export const buildMethodDeclaration = dispatched(() => backend().buildMethodDeclaration);
@@ -353,9 +349,6 @@ export const _factoryMap = {
 	dynamic_type: buildDynamicType,
 	mutable_specifier: buildMutableSpecifier,
 	macro_invocation: buildMacroInvocation,
-	scoped_identifier: buildScopedIdentifier,
-	scoped_type_identifier_in_expression_position: buildScopedTypeIdentifierInExpressionPosition,
-	scoped_type_identifier: buildScopedTypeIdentifier,
 	unary_expression: buildUnaryExpression,
 	try_expression: buildTryExpression,
 	binary_expression: buildBinaryExpression,
@@ -551,6 +544,7 @@ export const _factoryMap = {
 	parameters_elements_receiver_group: buildParametersElementsReceiverGroup,
 	_error_sentinel: buildErrorSentinel,
 	self_module: buildSelfModule,
+	qualified_identifier: buildQualifiedIdentifier,
 	crate_visibility_modifier: buildCrateVisibilityModifier,
 	closure_parameter: buildClosureParameter,
 	method_declaration: buildMethodDeclaration,

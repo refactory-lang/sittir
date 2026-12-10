@@ -24,10 +24,10 @@
 
 ## PRs and status
 
-- **Phase 3** ships as two PRs: Tasks 1 to 4 from `perf/dedup-phase3`, cut from master, and Tasks 5 and 6 from `perf/dedup-phase3-cells`, stacked on it, since Task 5 consumes Tasks 3 and 4's interfaces.
-- **The parity records (Tasks 7 and 10)** ship as their own PR from master, by sittir-implement. They are recorded through the reader APIs, so Phase 3 runs against them.
-- **Phase 4 (Tasks 8 and 9)** and **Phase 5 (Tasks 11 and 12)** ship as one PR each. **Phase 6 (Tasks 13 and 14)** is the report on Phase 5's PR.
-- Every task passes the gate on its own. Each task's Status line names its branch, its head and what is left; the PR that carries the task updates it as it pushes.
+- **Tasks 1 to 4** merged from `perf/dedup-phase3` on 2026-12-08 as cc66efb49, and **the parity records (Tasks 7 and 10)** from master the same day as cdacd30ab, by sittir-implement. The parity records are recorded through the reader APIs, so every later task runs against them.
+- **The rest ships as one PR** from `perf/dedup-phase3-cells`: Tasks 5, 6, 8, 9, 11 and 12, with Phase 6 (Tasks 13 and 14) as its report (the user, 2026-12-09, replacing a PR per phase).
+- **The gates run once, on the PR's final head:** the full suite, validate history, the ARM64 paired runs, the census and Codex's review. Until then each task's commits stay green on the task's targeted tests, CI's cargo tests (navigation parity included) and the commit hooks (the user, 2026-12-09, replacing a gate per task). Each task's Status line names its branch, its head and what is left; the PR updates it as it pushes.
+- **Two renames ride the PR** (the user, 2026-12-09): the handle field `$entry` becomes `$textRef`, and `Arena.placeEntry` becomes `placeTextRef`, since each holds a TextRef now.
 
 ## Review Focus
 
@@ -44,7 +44,7 @@
 
 ### Task 1: The TextRef codec, defined once
 
-**Status:** done on `perf/dedup-phase3`, `c2803dce1`; ships with Phase 3's first PR (Tasks 1 to 4).
+**Status:** done, `c2803dce1`; merged with Tasks 2 to 4 as cc66efb49.
 
 **Files:**
 - Create: `rust/crates/sittir-core/src/arena/text_ref.rs`, `rust/crates/sittir-core/src/arena/text-ref-forms.json`
@@ -66,7 +66,7 @@
 
 ### Task 2: A read's identity leaves its source entry
 
-**Status:** done on `perf/dedup-phase3`, `ac4a83eea`; ships with Phase 3's first PR. The side record of the read's spans and starts is written at the read's end (`ParsedWriter::finish`), not the root's, since Task 3's commit: its spans cover the records `place_extras` writes after the root, and it lists the TextRef chunks the read counts.
+**Status:** done, `ac4a83eea`; merged as cc66efb49. The side record of the read's spans and starts is written at the read's end (`ParsedWriter::finish`), not the root's, since Task 3's commit: its spans cover the records `place_extras` writes after the root, and it lists the TextRef chunks the read counts.
 
 Today a read is found through its source entry. `ParsedWriter::finish` writes the read side record's address into the entry; native release and the readers of a read's replaced ranges, spans and starts follow it; and several readers decide that two records belong to one read by comparing their source entries, by address or by string. Reads of one text will share one entry (Task 5), so each of these moves to the read side record now, while every read still has its own entry. The entry's format and the pool do not change in this task.
 
@@ -86,7 +86,7 @@ Today a read is found through its source entry. `ParsedWriter::finish` writes th
 
 ### Task 3: TextRef chunks and their counts
 
-**Status:** done on `perf/dedup-phase3`, `3c4d290d0`; ships with Phase 3's first PR. Rulings: (a) a read writes through `ParsedWriter::text_ref`, which counts each chunk once, from the read's first TextRef there, and refuses a TextRef when no read is open, so none goes uncounted; `ArenaChunks::write_text_ref` is the writer builders share (Task 5). (b) The chunks a read counts are listed in a `TEXT_REFS` field of the side record of its spans and starts, written at the read's end, so releasing the read drops them; an abandoned read gives them back from the writer. (c) A TextRef chunk keeps one count, as a string chunk does, and frees at zero even while open, as a read's open records chunk does. (d) TypeScript reads no TextRef chunk until Task 4 brings its views. (e) The count tests live in `count.rs`, beside the counts.
+**Status:** done, `3c4d290d0`; merged as cc66efb49. Rulings: (a) a read writes through `ParsedWriter::text_ref`, which counts each chunk once, from the read's first TextRef there, and refuses a TextRef when no read is open, so none goes uncounted; `ArenaChunks::write_text_ref` is the writer builders share (Task 5). (b) The chunks a read counts are listed in a `TEXT_REFS` field of the side record of its spans and starts, written at the read's end, so releasing the read drops them; an abandoned read gives them back from the writer. (c) A TextRef chunk keeps one count, as a string chunk does, and frees at zero even while open, as a read's open records chunk does. (d) TypeScript reads no TextRef chunk until Task 4 brings its views. (e) The count tests live in `count.rs`, beside the counts.
 
 Counts come with the chunks, so no commit after this one leaks a TextRef chunk or frees one early. Ownership is per chunk: a chunk lives while any read side record or built record counts it, and while it lives it holds every string chunk its TextRefs' entries lie in, a released read's source among them. A released read's TextRefs free with their chunk, not one by one. A read's TextRefs are counted per read, by its read side record (a count taken per record cost corpus edits +4% to +22% when it was measured); each record's side record already counts the read side, so a holder a link retains keeps its read's TextRefs alive after the root's release. The integrated measurement (Task 14) settles the granularity.
 
@@ -105,7 +105,7 @@ Counts come with the chunks, so no commit after this one leaks a TextRef chunk o
 
 ### Task 4: One resolver
 
-**Status:** done on `perf/dedup-phase3`, `0fdfd8940` and `5bb08fa27`; ships with Phase 3's first PR. Rulings: (a) an address inside a TextRef is refused only under `read-debug-checks`, by walking the chunk's TextRefs from its first, as `SideFacts::cell_row` walks a run: only the engine's writer hands out a TextRef address, so release pays nothing for the check, with no starts stored, set or tested. (b) No read writes a TextRef before Task 5, so TypeScript's `textOf` is pinned to a shared fixture, `text-resolution.json`, which a Rust test writes through the read's writer and resolves. (c) The 70,000-byte extended slice is tested in Rust alone. (d) `Source::read` checks an entry's UTF-8 whole on every call; Task 5 checks each pool entry once, where it is written, so a resolve checks none.
+**Status:** done, `0fdfd8940` and `5bb08fa27`; merged as cc66efb49. Rulings: (a) an address inside a TextRef is refused only under `read-debug-checks`, by walking the chunk's TextRefs from its first, as `SideFacts::cell_row` walks a run: only the engine's writer hands out a TextRef address, so release pays nothing for the check, with no starts stored, set or tested. (b) No read writes a TextRef before Task 5, so TypeScript's `textOf` is pinned to a shared fixture, `text-resolution.json`, which a Rust test writes through the read's writer and resolves. (c) The 70,000-byte extended slice is tested in Rust alone. (d) `Source::read` checks an entry's UTF-8 whole on every call; Task 5 checks each pool entry once, where it is written, so a resolve checks none.
 
 The resolver lands before any cell names a TextRef, so the cell switch (Task 5) has every interface its readers need.
 
@@ -124,7 +124,7 @@ The resolver lands before any cell names a TextRef, so the cell switch (Task 5) 
 
 ### Task 5: The pool and the cells switch together; every reader follows
 
-**Status:** not started; builds on `perf/dedup-phase3-cells`, stacked on Phase 3's first PR. The user ruled on 2026-12-08 that a kept row's cell position takes the row's `inner` word (below), and that the time cost of finding a row by its position is measured at this task's gate.
+**Status:** done on `perf/dedup-phase3-cells` at `1039d7b16`, not pushed. Its targeted gate moves no row in the five grammars (706 rows), the suite passes (16,567 tests), and CI's cargo tests pass; the local ARM64 run is pending. The user accepted its TextRef words on 2026-12-09, the net to be judged at Task 13's census against master: 3 words a parsed leaf, which is rust +8.5%, typescript +9.9%, python +7.4%, regex +7.3% and scm +10.6% of a read's words on `deep_read_words`, and a fixed +2 words a read, with 2 more on a fresh engine's first read of more than one chunk. The user ruled on 2026-12-08 that a kept row's cell position takes the row's `inner` word (below), and that the time cost of finding a row by its position is measured at this task's gate.
 
 A built leaf's entry holds its kind today (`kind | length` in its head), and the built-cell decoder reads the kind there (`entryAt`). So pool entries lose their kinds in the same task as cells gain TextRefs, and the switch and every consumer's migration are one gated task: no commit carries two entry formats or two cell decoders, or leaves a reader on a decoder that is gone.
 

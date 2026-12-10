@@ -35,13 +35,13 @@ describe('c.is(\'trailingComma\') on a bare tuple in a where condition', () => {
 
 	it('selects natively the pattern lists the read stamps Trailing with two items or more', () => {
 		const source = 'a, b, = c\nd, e = f\ng, = h\n';
-		const lists = () => py.parse(source).$query().$descendants.ofType(py.kinds.PatternList);
+		const lists = () => py.parse(source).$query().$descendants.ofType(py.kinds.BareTuplePattern);
 		selects(source, [...lists()], [...lists().where((c) => c.is('trailingComma'))], [...lists().where((c) => c.is('trailingComma').not())], ['a, b,']);
 	});
 
 	it('selects natively the case pattern lists the read stamps Trailing with two items or more', () => {
 		const source = 'match x:\n    case a, b,:\n        pass\n    case c, d:\n        pass\n    case e,:\n        pass\n';
-		const lists = () => py.parse(source).$query().$descendants.ofType(py.kinds.CasePatternList);
+		const lists = () => py.parse(source).$query().$descendants.ofType(py.kinds.BareTuplePattern);
 		selects(source, [...lists()], [...lists().where((c) => c.is('trailingComma'))], [...lists().where((c) => c.is('trailingComma').not())], ['a, b,']);
 	});
 

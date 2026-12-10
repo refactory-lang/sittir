@@ -1379,14 +1379,15 @@ pub fn hydrate_whole<N: HydrateNode>(cursor: &mut TreeCursor<'_>, ctx: &mut Read
 
 /// The tree `cursor` walks, whose root is an `ERROR`, written into `into`
 /// as the error's record, its run holding every node under it, each record
-/// naming the read's own side record `read`: the record, which no reader
-/// reads.
+/// naming the read's own side record `read` and each node stamped with the
+/// kind `ctx` decides for it, as `hydrate_whole` stamps them: the record,
+/// which no reader reads.
 ///
 /// # Errors
 ///
 /// What the hydration refuses; what it wrote before stays written.
-pub fn hydrate_error(cursor: &mut TreeCursor<'_>, text: &str, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
-    let records = &mut Hydration { read, kinds: Some(kinds), places: true, text, ..Hydration::new(into) };
+pub fn hydrate_error(cursor: &mut TreeCursor<'_>, ctx: &ReadCtx<'_>, read: Option<Address>, kinds: crate::trivia_table::SurfaceKinds, into: &mut dyn HydrateInto) -> Result<Option<Address>, HydrateError> {
+    let records = &mut Hydration { read, kinds: Some(kinds), places: true, stamp: Some(ctx.decided_kind), text: ctx.source, ..Hydration::new(into) };
     crate::read::goto(cursor, NodeIndex::ROOT);
     records.meet_whole(cursor)?;
     let root = records.errors.first().map(|&(draft, ..)| draft.at);

@@ -9,6 +9,7 @@ import { BINDINGS_MODULE, GRAMMAR_ENTRY, layerPath, type GrammarLayer } from '..
 import { NO_FILE_TYPES } from '../../compiler/upstream-file-types.ts';
 
 const DSL = JSON.stringify(resolve(__dirname, '../../dsl/index.ts'));
+const DSL_AUTHORING = JSON.stringify(resolve(__dirname, '../../dsl/dsl-authoring.ts'));
 
 export interface FixtureLayers {
 	readonly bindings?: string;
@@ -28,12 +29,12 @@ export function writeSittirGrammarPackage(
 	writeFileSync(join(dir, '.sittir', 'resolutions.json'), JSON.stringify(resolutions));
 	writeFileSync(
 		join(dir, GRAMMAR_ENTRY),
-		`import base from ${JSON.stringify(baseModule)};\nimport resolutions from './.sittir/resolutions.json' with { type: 'json' };\nimport { enrich, wire, edit, replace, copy, field, alias, variant, arm, refine, preference, reauthored } from ${DSL};\nexport default grammar(enrich(base), wire({ resolutions, ${name === '' ? '' : `name: '${name}', `}${config} }));\n`
+		`import base from ${JSON.stringify(baseModule)};\nimport resolutions from './.sittir/resolutions.json' with { type: 'json' };\nimport { enrich, wire, edit, replace, copy, field, alias, variant, arm, refine, preference, reauthored } from ${DSL};\nimport { merge } from ${DSL_AUTHORING};\nexport default grammar(enrich(base), wire({ resolutions, ${name === '' ? '' : `name: '${name}', `}${config} }));\n`
 	);
 	if (bindings !== undefined)
 		writeFileSync(
 			join(dir, BINDINGS_MODULE),
-			`import sittir from './${GRAMMAR_ENTRY}';\nimport { enrich, wire, edit, replace, copy, field, alias, variant, refine, lead, match, narrow, regex } from ${DSL};\nexport const renames = ${JSON.stringify(renames)};\nexport default grammar(enrich(sittir), wire({ ${bindings} }));\n`
+			`import sittir from './${GRAMMAR_ENTRY}';\nimport { enrich, wire, edit, replace, copy, field, alias, variant, refine, lead, match, narrow, regex } from ${DSL};\nimport { merge } from ${DSL_AUTHORING};\nexport const renames = ${JSON.stringify(renames)};\nexport default grammar(enrich(sittir), wire({ ${bindings} }));\n`
 		);
 }
 

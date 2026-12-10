@@ -13,6 +13,7 @@ describe('the compiler project', () => {
 		const project = readJson('tsconfig.compiler.json');
 		expect(project.compilerOptions.composite).toBe(true);
 		expect(project.exclude).toContain('src/emitters');
+		expect(project.exclude).toContain('src/bindings');
 		expect(readJson('package.json').scripts['type-check']).toContain('tsrs -p tsconfig.compiler.json');
 	});
 });

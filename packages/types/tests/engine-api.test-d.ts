@@ -80,7 +80,7 @@ export const noBuild: never = portable.build;
 
 declare const engine: Engine<API>;
 export const rendered: string = engine.render((b) => b.leaf('a')).toString();
-// @ts-expect-error the default engine builds from the loose table
+// @ts-expect-error the default engine builds from the default builder namespace
 export const looseLeaf: StrictNode = engine.build.leaf('a');
 
 declare const strictEngine: Engine<API, 'strict'>;

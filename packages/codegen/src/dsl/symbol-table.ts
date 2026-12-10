@@ -1,4 +1,5 @@
 import { isWhitespaceBody } from './whitespace.ts';
+import type { CycleRole } from './rule-transforms.ts';
 import {
 	ALIAS,
 	CHOICE,
@@ -510,6 +511,7 @@ export interface GeneratedKindEntry {
 	readonly visibleExternal?: boolean;
 	readonly copy?: boolean;
 	readonly lexicalRank?: number;
+	readonly foldedKinds?: readonly string[];
 }
 
 export function stampVisibleExternals(
@@ -609,6 +611,7 @@ export function generatedFieldIds(
 
 export interface KindEntryLike {
 	readonly kind: string;
+	readonly foldedKinds?: readonly string[];
 	readonly symbolName?: string;
 	readonly literalText?: string;
 	readonly anon?: boolean;
@@ -626,10 +629,10 @@ export interface KindEntryLike {
 export function findEntryForKindName<T extends KindEntryLike>(entries: readonly T[], name: string): T | undefined {
 	return (
 		entries.find((entry) => entry.kind === name && entry.alias !== true) ??
+		entries.find((entry) => entry.foldedKinds?.includes(name) === true) ??
 		entries.find((entry) => entry.kind === `_${name}`) ??
 		entries.find((entry) => entry.anon === true && entry.symbolName === name) ??
-		entries.find((entry) => entry.anon !== true && (entry.symbolName === name || entry.parseName === name)) ??
-		undefined
+		entries.find((entry) => entry.anon !== true && (entry.symbolName === name || entry.parseName === name))
 	);
 }
 
@@ -719,8 +722,8 @@ export function surfaceHiddenOf(entry: KindEntryLike | undefined, kind: string):
 	);
 }
 
-export function seatedOf(annotations: RuleAnnotations | undefined, entry: KindEntryLike | undefined): boolean {
-	return annotations?.hoisted === true && entry?.supertype !== true;
+export function seatedOf(annotations: RuleAnnotations | undefined, entry: KindEntryLike | undefined, cycleRole: CycleRole | undefined): boolean {
+	return (cycleRole === undefined ? annotations?.hoisted === true : cycleRole === 'seat') && entry?.supertype !== true;
 }
 
 export function supertypeArmsOf(supertypes: Iterable<string>, rules: Readonly<Record<string, AnyRule | undefined>>): ReadonlySet<string> {
@@ -1479,7 +1482,6 @@ export function predictSymbolTable(grammar: PredictedGrammar): PredictedSymbolTa
 	return {
 		symbols,
 		names,
-		folds,
 		facts: {
 			aliasedNonTerminals: aliasedNonTerminalCNames,
 			visible,
@@ -1488,6 +1490,7 @@ export function predictSymbolTable(grammar: PredictedGrammar): PredictedSymbolTa
 			tokenCount
 		},
 		undefinedNames: [...undefinedNames],
+		folds,
 		...predictedFields(syntax)
 	};
 }

@@ -328,24 +328,6 @@ export const records = {
 		function: { word: 2, width: 1, forms: 1, built: 2 },
 		arguments: { word: 3, width: 1, forms: 1, built: 3 }
 	},
-	ScopedIdentifierNode: {
-		words: 4,
-		builtWords: 4,
-		qualifier: { word: 2, width: 1, forms: 3, built: 2 },
-		name: { word: 3, width: 1, forms: 3, built: 3 }
-	},
-	ScopedTypeIdentifierInExpressionPositionNode: {
-		words: 4,
-		builtWords: 4,
-		qualifier: { word: 2, width: 1, forms: 3, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 }
-	},
-	ScopedTypeIdentifierNode: {
-		words: 4,
-		builtWords: 4,
-		qualifier: { word: 2, width: 1, forms: 3, built: 2 },
-		name: { word: 3, width: 1, forms: 1, built: 3 }
-	},
 	UnaryExpressionNode: {
 		words: 4,
 		builtWords: 4,
@@ -1044,5 +1026,11 @@ export const records = {
 	},
 	ParametersElementsReceiverGroupNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, forms: 1, built: 2 } },
 	ErrorSentinelNode: { words: 2, builtWords: 2 },
+	QualifiedIdentifierNode: {
+		words: 4,
+		builtWords: 4,
+		qualifier: { word: 2, width: 1, forms: 3, built: 2 },
+		name: { word: 3, width: 1, forms: 3, built: 3 }
+	},
 	ClosureParameterNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } }
 } as const;

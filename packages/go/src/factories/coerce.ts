@@ -14,7 +14,10 @@ import type {
 	NumericInput,
 	PlainBuilders,
 	RefuseUndeclared,
-	RefusingInput
+	RefusingInput,
+	SupertypeSurface,
+	FoldRead,
+	FoldBuilt
 } from '@sittir/types';
 import {
 	coerceKindEnumStorage,
@@ -2049,8 +2052,23 @@ export function resolvePointerType_type(value: T.PointerType.LooseConfig['type']
 }
 
 export function coerceToPointerType<const I extends T.PointerType.Loose>(
-	input: RefusingInput<I, T.PointerType.Loose>
-): ReturnType<typeof F.buildPointerType>;
+	input: I & RefuseUndeclared<I, T.PointerType.Loose>
+): FoldBuilt<
+	I,
+	TSKindId.PointerType,
+	SupertypeSurface<
+		{
+			readonly $type: TSKindId.PointerType;
+			readonly type: () => FoldRead<
+				I extends { readonly $type: unknown } | string ? I : I extends { readonly type: infer X } ? X : I,
+				{},
+				T.Identifier
+			>;
+		},
+		T.BoundByKindId
+	>,
+	ReturnType<typeof F.buildPointerType>
+>;
 export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<typeof F.buildPointerType> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
 		currentHandle()?.admit?.(TSKindId.PointerType, [input], undefined, true);
@@ -5793,7 +5811,12 @@ export function coerceToFieldDeclarationListGroup(
 export function resolveFieldDeclarationArm_type(
 	value: T.FieldDeclarationArm.LooseConfig['type']
 ): Admit<T.FieldDeclarationArm['_type']> {
-	return _resolveOne<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(value, _K9, _K35);
+	return _resolveOne<
+		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+		| T.Identifier
+		| T.QualifiedType
+		| T.GenericType
+	>(value, _K9, _K35);
 }
 
 export function coerceToFieldDeclarationArm<const I extends T.FieldDeclarationArm.Loose>(
@@ -5807,7 +5830,12 @@ export function coerceToFieldDeclarationArm(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.FieldDeclarationArm))
 		currentHandle()?.admit?.(TSKindId.FieldDeclarationArm, [input], undefined, true);
 	return F.buildFieldDeclarationArm(
-		_resolveOne<T.PointerType | T.Identifier | T.QualifiedType | T.GenericType>(
+		_resolveOne<
+			| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
+			| T.Identifier
+			| T.QualifiedType
+			| T.GenericType
+		>(
 			configFieldOr(input, 'type', () => input, TSKindId.FieldDeclarationArm),
 			_K9,
 			_K35
