@@ -93,6 +93,9 @@ The tooling changes these rows need go in one PR from `master`, each red first, 
    - First, a census across every grammar: each kind where the rule fires, and the member it removes. Anything beyond N24 is stop 6, reported with its rows.
    - Red cases: `with` reads as the base path and `assert` as `.legacy`, neither with `operator`; each path builds its own token and round-trips; a kind with two arms left keeps its member.
    - Validation history +0 −0 on every grammar. N24's test stays red on this branch until it lands.
+5. The bindings module prints a kind's relax block before its rename block. A relax patch addresses upstream field paths, while renames address positions, so once N22 declares `pattern.object.assignment{name, default}`, typescript's `object_assignment_pattern` relax (`0/left:`) fails after the rename turns `left` into `name`.
+   - Red case: a kind with a relax site on a field its capture renames generates, and the relaxed word still parses there.
+   - At `master`, where no kind has both on one field yet, every grammar's `.sittir/src/grammar.json` stays byte-identical, and the generated bindings modules change only in block order. Until it lands, this branch's `object_assignment_pattern` interface keeps `left`/`right`, and `bindings-inventory --check` lists it as routed but undeclared.
 
 ## Global Constraints
 
