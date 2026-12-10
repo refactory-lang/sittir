@@ -106,7 +106,7 @@ The inner trivia of a node that realizes empty: `inner()` reads its inner entrie
 
 ### `packages/types/src/engine-api.ts::LanguageAPI`
 
-The type-level shape of one language: its name, builder table, guards, kind ids (`kinds`, and `kindId`, the grammar's kind-id enum, which types its trivia facts' `kindName`), the kind-to-node-type map (`types`, type-only), its root and any-node types, the kind ids that render standalone (`fixedTextKindId`: those whose kind alone determines their text), its render options, `empty` (the grammar's map from each kind that can be empty to its empty form), and `indentChar`, the characters an indent unit may be made of (`never` for a grammar with none). `indentChar` names the grammar's own `IndentChar` alias, because the options type cannot carry it: its `indent` key is typed at a plain `string` unit, which `OnlyOf` passes through unchanged. Every engine type is derived from it.
+The type-level shape of one language: its name, builder namespaces, guards, kind ids (`kinds`, and `kindId`, the grammar's kind-id enum, which types its trivia facts' `kindName`), the kind-to-node-type map (`types`, type-only), its root and any-node types, the kind ids that render standalone (`fixedTextKindId`: those whose kind alone determines their text), its render options, `empty` (the grammar's map from each kind that can be empty to its empty form), and `indentChar`, the characters an indent unit may be made of (`never` for a grammar with none). `indentChar` names the grammar's own `IndentChar` alias, because the options type cannot carry it: its `indent` key is typed at a plain `string` unit, which `OnlyOf` passes through unchanged. Every engine type is derived from it.
 
 ### `packages/types/src/engine-api.ts::Language`
 
@@ -120,7 +120,7 @@ The options a language's native engine is created with: the render options under
 
 ### `packages/types/src/engine-api.ts::LanguageHooks`
 
-What a language's `load()` resolves to: the builder table, guards, kind ids, trivia facts and the render module hash as data, plus `createNative` to create a native engine and `wrap` to turn a read root and its tree into the language's root node. `membership` is the language's one membership test, shared by its `is.*` guards and a query's `ofType`. `queryFlags`, present for a grammar with bindings, is each kind's flag plans (`QueryFlags`) for a `where` recorder's `is`.
+What a language's `load()` resolves to: the builder namespaces, guards, kind ids, trivia facts and the render module hash as data, plus `createNative` to create a native engine and `wrap` to turn a read root and its tree into the language's root node. `membership` is the language's one membership test, shared by its `is.*` guards and a query's `ofType`. `queryFlags`, present for a grammar with bindings, is each kind's flag plans (`QueryFlags`) for a `where` recorder's `is`.
 
 The optional `hydrate` hook reuses the grammar's `hydrateChild` for a shallow child read from its own tree. Generated languages supply it so factories can consume parsed list stubs without duplicating the grammar's depth or envelope normalization.
 
@@ -146,7 +146,7 @@ Which builder surface an engine's `build` exposes: the coercing default, the str
 
 ### `packages/types/src/engine-api.ts::BuildSurface`
 
-The type of an engine's `build` for a surface: the builder table, its strict surface, or `never` for the unimplemented portable surface.
+The type of an engine's `build` for a surface: the builder namespace, its strict surface, or `never` for the unimplemented portable surface.
 
 ### `packages/types/src/engine-api.ts::Engine`
 
@@ -894,9 +894,9 @@ The complex-number pattern kind.
 
 The qualified identifier kind.
 
-### `packages/types/src/engine-api.ts::LanguageHooks::tables`
+### `packages/types/src/engine-api.ts::LanguageHooks::namespaces`
 
-The table loaders, one per builder mode: each loads the table that mode's `api` names.
+The namespace loaders, one per builder mode: each loads the builder namespace that mode's `api` names.
 
 ### `packages/types/src/engine-api.ts::BuilderMode`
 

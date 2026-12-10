@@ -170,7 +170,7 @@ export interface CommonRenderOptions {
 
 export interface LanguageAPI {
 	readonly name: string;
-	/** The language's builder tables, keyed by the engine mode that builds with each (`api`). */
+	/** The language's builder namespaces, keyed by the engine mode that builds with each (`api`). */
 	readonly build: { readonly [M in BuilderMode]: object };
 	readonly is: object;
 	readonly kinds: object;
@@ -214,11 +214,11 @@ export interface Language<API extends LanguageAPI> {
 	 * Creates an engine for this language, the same as `createEngine(language, options)` from
 	 * `@sittir/common`. The implementation loads on the first call; importing the descriptor does not.
 	 *
-	 * @param options - Engine options. `api` picks the builder table the engine builds with, the default engine's
+	 * @param options - Engine options. `api` picks the builder namespace the engine builds with, the default engine's
 	 * loose builders or the strict ones (`'strict'`), and only that table loads. `render` sets the engine's render
 	 * options and is checked against this language's options: an unknown key or a mistyped value is a type error.
-	 * @returns The engine, once the language and its builder table have loaded.
-	 * @throws When the language or its builder table fails to load.
+	 * @returns The engine, once the language and its builder namespace have loaded.
+	 * @throws When the language or its builder namespace fails to load.
 	 */
 	createEngine<const R extends API['options'] = API['options'], const M extends BuilderMode = 'default'>(
 		options?: CreateEngineOptions<API, R, M>
@@ -283,8 +283,8 @@ export type StructureTable = Readonly<Record<number, StructureRow>>;
 export interface LanguageHooks<API extends LanguageAPI> {
 	readonly name: API['name'];
 	readonly renderModuleHash: string;
-	/** Loads each builder table, by the engine mode that builds with it, so an engine loads only its own. */
-	readonly tables: { readonly [M in BuilderMode]: () => Promise<API['build'][M]> };
+	/** Loads each builder namespace, by the engine mode that builds with it, so an engine loads only its own. */
+	readonly namespaces: { readonly [M in BuilderMode]: () => Promise<API['build'][M]> };
 	/** Loads the record builders, which an engine with record construction builds through. */
 	readonly records: () => Promise<object>;
 	readonly trivia: TriviaFacts<API['kindId']>;
@@ -387,7 +387,7 @@ export type ApiSurface = 'default' | 'strict' | 'portable';
 /** The engine modes that build: the default engine's loose builders, and the strict engine's. */
 export type BuilderMode = Exclude<ApiSurface, 'portable'>;
 
-/** The builder table an engine of mode `M` builds with; a portable engine has none. */
+/** The builder namespace an engine of mode `M` builds with; a portable engine has none. */
 export type BuildSurface<API extends LanguageAPI, M extends ApiSurface> = M extends BuilderMode ? API['build'][M] : never;
 
 /** The facet `engine.query` returns: the node's own `$query` result, or a leaf's empty facet. */

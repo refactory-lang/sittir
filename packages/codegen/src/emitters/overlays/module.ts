@@ -3,9 +3,9 @@ import { asciiJson } from '../../util/generated-source.ts';
 export const BUILDER_SURFACES = ['loose', 'strict'] as const;
 export type BuilderSurface = (typeof BUILDER_SURFACES)[number];
 
-export const BUILDER_TABLES = [
-	{ mode: 'default', surface: 'loose', alias: 'looseTable' },
-	{ mode: 'strict', surface: 'strict', alias: 'strictTable' }
+export const BUILDER_MODES = [
+	{ mode: 'default', surface: 'loose', alias: 'looseIr' },
+	{ mode: 'strict', surface: 'strict', alias: 'strictIr' }
 ] as const satisfies readonly { readonly mode: string; readonly surface: BuilderSurface; readonly alias: string }[];
 
 export function irModuleOf(surface: BuilderSurface): string {
@@ -38,7 +38,7 @@ export function usedImports(imports: readonly string[], body: readonly string[])
 export interface Ref {
 	readonly value: string;
 	readonly type: string;
-	readonly usesTable: boolean;
+	readonly usesBuilders: boolean;
 	readonly local?: string;
 	readonly members?: ReadonlyMap<string, Ref>;
 	readonly spreads?: readonly Ref[];
@@ -46,34 +46,34 @@ export interface Ref {
 
 export type Member = { readonly key: string; readonly ref: Ref } | { readonly spread: Ref };
 
-export const TABLE_PARAM = '$table';
-export const TABLE_TYPE = 'Table';
-export const TABLE_ACCESS = '$at';
+export const BUILDERS_PARAM = '$builders';
+export const BUILDERS_TYPE = 'Builders';
+export const BUILDERS_ACCESS = '$at';
 export const OVERLAY_NAMESPACE = 'Overlay';
 export const ROUTES_TYPE = 'Routes';
 export const GROUP_TYPE = 'Group';
 export const GROUPS_TYPE = 'Groups';
 export const IR_TYPE = 'Ir';
-export const ANY_TABLE_TYPE = 'AnyTable';
+export const ANY_BUILDERS_TYPE = 'AnyBuilders';
 
-export function tableRef(key: string): Ref {
-	return { value: `${TABLE_ACCESS}('${key}')`, type: `${TABLE_TYPE}['${key}']`, usesTable: true };
+export function keyedRef(key: string): Ref {
+	return { value: `${BUILDERS_ACCESS}('${key}')`, type: `${BUILDERS_TYPE}['${key}']`, usesBuilders: true };
 }
 
 export function groupTypeOf(key: string): string {
-	return `${OVERLAY_NAMESPACE}.${GROUP_TYPE}<${TABLE_TYPE}, ${asciiJson(key)}>`;
+	return `${OVERLAY_NAMESPACE}.${GROUP_TYPE}<${BUILDERS_TYPE}, ${asciiJson(key)}>`;
 }
 
 export function moduleRef(namespace: string, name: string): Ref {
-	return { value: `${namespace}.${name}`, type: `typeof ${namespace}.${name}`, usesTable: false };
+	return { value: `${namespace}.${name}`, type: `typeof ${namespace}.${name}`, usesBuilders: false };
 }
 
 export function routesType(steps: readonly string[]): string {
-	return `${OVERLAY_NAMESPACE}.${ROUTES_TYPE}<${TABLE_TYPE}>${steps.map((step) => `['${step}']`).join('')}`;
+	return `${OVERLAY_NAMESPACE}.${ROUTES_TYPE}<${BUILDERS_TYPE}>${steps.map((step) => `['${step}']`).join('')}`;
 }
 
 export function localRef(name: string): Ref {
-	return { value: name, type: routesType([name]), usesTable: true, local: name };
+	return { value: name, type: routesType([name]), usesBuilders: true, local: name };
 }
 
 export function memberAt(locals: ReadonlyMap<string, Ref>, ref: Ref, steps: readonly string[]): Ref | undefined {
@@ -95,8 +95,8 @@ export function objectOf(members: readonly Member[]): Ref {
 	const values = members.map((member) => ('spread' in member ? `...${member.spread.value}` : `${propertyKey(member.key)}: ${member.ref.value}`));
 	const props = members.flatMap((member) => ('spread' in member ? [] : [`readonly ${propertyKey(member.key)}: ${member.ref.type}`]));
 	const types = [...(props.length === 0 ? [] : [`{ ${props.join('; ')} }`]), ...members.flatMap((member) => ('spread' in member ? [member.spread.type] : []))];
-	const usesTable = members.some((member) => ('spread' in member ? member.spread : member.ref).usesTable);
-	return { value: `{ ${values.join(', ')} } as const`, type: types.length === 0 ? '{}' : types.join(' & '), usesTable };
+	const usesBuilders = members.some((member) => ('spread' in member ? member.spread : member.ref).usesBuilders);
+	return { value: `{ ${values.join(', ')} } as const`, type: types.length === 0 ? '{}' : types.join(' & '), usesBuilders };
 }
 
 export function withMembers(callable: Ref | undefined, owned: boolean, members: readonly Member[]): Ref {
@@ -106,11 +106,11 @@ export function withMembers(callable: Ref | undefined, owned: boolean, members: 
 		members: new Map(members.flatMap((member): [string, Ref][] => ('spread' in member ? [] : [[member.key, member.ref]]))),
 		spreads: members.flatMap((member) => ('spread' in member ? [member.spread] : []))
 	};
-	if (callable === undefined) return { value: `Object.freeze(${object.value})`, type: object.type, usesTable: object.usesTable, ...tree };
+	if (callable === undefined) return { value: `Object.freeze(${object.value})`, type: object.type, usesBuilders: object.usesBuilders, ...tree };
 	return {
 		value: `Object.freeze(Object.assign(${owned ? callable.value : `delegate(${callable.value})`}, ${object.value}))`,
 		type: `${callable.type} & ${object.type}`,
-		usesTable: callable.usesTable || object.usesTable,
+		usesBuilders: callable.usesBuilders || object.usesBuilders,
 		...tree
 	};
 }

@@ -4,187 +4,187 @@ import * as K from './routes.js';
 import { delegate } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
-import type { AnyTable } from './routes.js';
+import type { AnyBuilders } from './routes.js';
 
-export interface Ir<Table extends AnyTable> {
-	readonly module: Table['buildModule'];
-	readonly simpleStatements: Table['buildSimpleStatements'];
-	readonly importStatement: Table['buildImportStatement'];
-	readonly importPrefix: Table['buildImportPrefix'];
-	readonly relativeImport: Table['buildRelativeImport'];
-	readonly futureImportStatement: Overlay.Routes<Table>['futureImportStatement'];
-	readonly importFromStatement: Overlay.Routes<Table>['importFromStatement'];
-	readonly importList: Table['buildImportList'];
-	readonly aliasedImport: Table['buildAliasedImport'];
-	readonly printStatement: Overlay.Routes<Table>['printStatement'];
-	readonly chevron: Table['buildChevron'];
-	readonly assertStatement: Table['buildAssertStatement'];
-	readonly expressionStatement: Overlay.Routes<Table>['expressionStatement'];
-	readonly namedExpression: Overlay.Routes<Table>['namedExpression'];
-	readonly returnStatement: Overlay.Routes<Table>['returnStatement'];
-	readonly deleteStatement: Overlay.Routes<Table>['deleteStatement'];
-	readonly raiseStatement: Overlay.Routes<Table>['raiseStatement'];
-	readonly ifStatement: Table['buildIfStatement'];
-	readonly elifClause: Table['buildElifClause'];
-	readonly elseClause: Table['buildElseClause'];
-	readonly matchStatement: Overlay.Routes<Table>['matchStatement'];
-	readonly matchBlock: Table['buildMatchBlock'];
-	readonly caseClause: Table['buildCaseClause'];
-	readonly forStatement: Table['buildForStatement'];
-	readonly whileStatement: Table['buildWhileStatement'];
-	readonly tryStatement: Table['buildTryStatement'];
-	readonly exceptClause: Overlay.Routes<Table>['exceptClause'];
-	readonly finallyClause: Table['buildFinallyClause'];
-	readonly withStatement: Table['buildWithStatement'];
-	readonly withItem: Table['buildWithItem'];
-	readonly functionDefinition: Table['buildFunctionDefinition'];
-	readonly parameters: Table['buildParameters'];
-	readonly lambdaParameters: Table['buildLambdaParameters'];
-	readonly listSplat: Table['buildListSplat'];
-	readonly dictionarySplat: Table['buildDictionarySplat'];
-	readonly globalStatement: Table['buildGlobalStatement'];
-	readonly nonlocalStatement: Table['buildNonlocalStatement'];
-	readonly execStatement: Table['buildExecStatement'];
-	readonly typeAliasStatement: Table['buildTypeAliasStatement'];
-	readonly classDefinition: Table['buildClassDefinition'];
-	readonly typeParameter: Table['buildTypeParameter'];
-	readonly parenthesizedListSplat: Table['buildParenthesizedListSplat'];
-	readonly argumentList: Table['buildArgumentList'];
-	readonly decoratedDefinition: Table['buildDecoratedDefinition'];
-	readonly decorator: Table['buildDecorator'];
-	readonly block: Table['buildBlock'];
-	readonly expressionList: Table['buildExpressionList'];
-	readonly dottedName: Table['buildDottedName'];
-	readonly casePattern: Overlay.Routes<Table>['casePattern'];
-	readonly simplePattern: Overlay.Routes<Table>['simplePattern'];
-	readonly caseAsPattern: Table['buildCaseAsPattern'];
-	readonly unionPattern: Table['buildUnionPattern'];
-	readonly dictPattern: Table['buildDictPattern'];
-	readonly keyValuePattern: Overlay.Routes<Table>['keyValuePattern'];
-	readonly keywordPattern: Overlay.Routes<Table>['keywordPattern'];
-	readonly classPattern: Overlay.Routes<Table>['classPattern'];
-	readonly complexPattern: Table['buildComplexPattern'];
-	readonly parametersElements: Table['buildParametersElements'];
-	readonly patterns: Table['buildPatterns'];
-	readonly tuplePattern: Table['buildTuplePattern'];
-	readonly listPattern: Table['buildListPattern'];
-	readonly defaultParameter: Table['buildDefaultParameter'];
-	readonly typedDefaultParameter: Table['buildTypedDefaultParameter'];
-	readonly asPattern: Table['buildAsPattern'];
-	readonly notOperator: Table['buildNotOperator'];
-	readonly booleanOperator: Table['buildBooleanOperator'];
-	readonly binaryOperator: Table['buildBinaryOperator'];
-	readonly unaryOperator: Table['buildUnaryOperator'];
-	readonly comparisonOperator: Overlay.Routes<Table>['comparisonOperator'];
-	readonly augmentedAssignment: Table['buildAugmentedAssignment'];
-	readonly yield: Overlay.Routes<Table>['yield_'];
-	readonly attribute: Table['buildAttribute'];
-	readonly subscript: Overlay.Routes<Table>['subscript'];
-	readonly slice: Overlay.Routes<Table>['slice'];
-	readonly call: Table['buildCall'];
-	readonly typedParameter: Table['buildTypedParameter'];
-	readonly type: Overlay.Routes<Table>['type'];
-	readonly splatType: Table['buildSplatType'];
-	readonly genericType: Table['buildGenericType'];
-	readonly unionType: Table['buildUnionType'];
-	readonly constrainedType: Table['buildConstrainedType'];
-	readonly memberType: Table['buildMemberType'];
-	readonly keywordArgument: Table['buildKeywordArgument'];
-	readonly list: Table['buildList'];
-	readonly set: Table['buildSet'];
-	readonly tuple: Table['buildTuple'];
-	readonly dictionary: Table['buildDictionary'];
-	readonly pair: Table['buildPair'];
-	readonly listComprehension: Table['buildListComprehension'];
-	readonly dictionaryComprehension: Table['buildDictionaryComprehension'];
-	readonly setComprehension: Table['buildSetComprehension'];
-	readonly generatorExpression: Table['buildGeneratorExpression'];
-	readonly parenthesizedExpression: Table['buildParenthesizedExpression'];
-	readonly collectionElements: Table['buildCollectionElements'];
-	readonly forInClause: Table['buildForInClause'];
-	readonly ifClause: Table['buildIfClause'];
-	readonly conditionalExpression: Table['buildConditionalExpression'];
-	readonly concatenatedString: Table['buildConcatenatedString'];
-	readonly string: Overlay.Routes<Table>['string'];
-	readonly stringContent: Table['buildStringContent'];
-	readonly interpolation: Table['buildInterpolation'];
-	readonly formatSpecifier: Table['buildFormatSpecifier'];
-	readonly await: Table['buildAwait'];
-	readonly simpleStatementsElements: Table['buildSimpleStatementsElements'];
-	readonly subjects: Table['buildSubjects'];
-	readonly withClauseWithItems: Table['buildWithClauseWithItems'];
-	readonly types: Table['buildTypes'];
-	readonly argumentListElements: Table['buildArgumentListElements'];
-	readonly listPatternCasePatterns: Table['buildListPatternCasePatterns'];
-	readonly dictPatternElements: Table['buildDictPatternElements'];
-	readonly subscripts: Table['buildSubscripts'];
-	readonly dictionaryElements: Table['buildDictionaryElements'];
-	readonly typeParams: Table['buildTypeParams'];
-	readonly typeParamsItems: Table['buildTypeParamsItems'];
-	readonly tuplePatternElements: Table['buildTuplePatternElements'];
-	readonly tupleElements: Table['buildTupleElements'];
-	readonly exceptClauseExceptionAs: Table['buildExceptClauseExceptionAs'];
-	readonly caseTuplePattern: Table['buildCaseTuplePattern'];
-	readonly caseListPattern: Table['buildCaseListPattern'];
-	readonly printArguments: Table['buildPrintArguments'];
-	readonly printChevronArguments: Table['buildPrintChevronArguments'];
-	readonly printStatementChevron: Table['buildPrintStatementChevron'];
-	readonly printStatementPlain: Table['buildPrintStatementPlain'];
-	readonly comprehensionClauses: Table['buildComprehensionClauses'];
-	readonly integerHexLong: Table['buildIntegerHexLong'];
-	readonly integerHexPlain: Table['buildIntegerHexPlain'];
-	readonly integerOctalLong: Table['buildIntegerOctalLong'];
-	readonly integerOctalPlain: Table['buildIntegerOctalPlain'];
-	readonly integerBinaryLong: Table['buildIntegerBinaryLong'];
-	readonly integerBinaryPlain: Table['buildIntegerBinaryPlain'];
-	readonly integerLegacyOctalLong: Table['buildIntegerLegacyOctalLong'];
-	readonly integerDecimalLong: Table['buildIntegerDecimalLong'];
-	readonly floatPoint: Overlay.Routes<Table>['floatPoint'];
-	readonly floatLeadingPoint: Overlay.Routes<Table>['floatLeadingPoint'];
-	readonly floatScientific: Table['buildFloatScientific'];
-	readonly assignmentEq: Table['buildAssignmentEq'];
-	readonly assignmentType: Table['buildAssignmentType'];
-	readonly assignmentTyped: Table['buildAssignmentTyped'];
-	readonly expressionStatementTuple: Table['buildExpressionStatementTuple'];
-	readonly withClauseBare: Table['buildWithClauseBare'];
-	readonly withClauseParen: Table['buildWithClauseParen'];
-	readonly suiteInline: Table['buildSuiteInline'];
-	readonly suiteBlock: Table['buildSuiteBlock'];
-	readonly suiteEmpty: Table['buildSuiteEmpty'];
-	readonly typeParamTypeVar: Table['buildTypeParamTypeVar'];
-	readonly typeParamTypeVarTuple: Table['buildTypeParamTypeVarTuple'];
-	readonly typeParamParamSpec: Table['buildTypeParamParamSpec'];
-	readonly constructorDeclaration: Table['buildConstructorDeclaration'];
-	readonly blockClassDeclaration: Table['buildBlockClassDeclaration'];
-	readonly suiteBlockClassDeclaration: Table['buildSuiteBlockClassDeclaration'];
-	readonly decoratedDefinitionClassDeclaration: Table['buildDecoratedDefinitionClassDeclaration'];
-	readonly names: Table['buildNames'];
-	readonly bareTuplePattern: Table['buildBareTuplePattern'];
-	readonly restPattern: Table['buildRestPattern'];
-	readonly mapRestPattern: Table['buildMapRestPattern'];
-	readonly lambdaExpression: Table['buildLambdaExpression'];
-	readonly formatExpression: Table['buildFormatExpression'];
-	readonly methodDeclaration: Table['buildMethodDeclaration'];
-	readonly simpleStatement: Overlay.Routes<Table>['simpleStatement'];
-	readonly compoundStatement: Overlay.Routes<Table>['compoundStatement'];
-	readonly withClause: Overlay.Routes<Table>['withClause'];
-	readonly suite: Overlay.Routes<Table>['suite'];
-	readonly splatPattern: Overlay.Routes<Table>['splatPattern'];
-	readonly parameter: Overlay.Routes<Table>['parameter'];
-	readonly pattern: Overlay.Routes<Table>['pattern'];
-	readonly assignment: Overlay.Routes<Table>['assignment'];
-	readonly escapeSequence: Overlay.Routes<Table>['escapeSequence'];
-	readonly float: Overlay.Routes<Table>['float'];
-	readonly lineContinuation: Overlay.Routes<Table>['lineContinuation'];
-	readonly typeParam: Overlay.Routes<Table>['typeParam'];
-	readonly integerHex: Overlay.Routes<Table>['integerHex'];
-	readonly integerOctal: Overlay.Routes<Table>['integerOctal'];
-	readonly integerBinary: Overlay.Routes<Table>['integerBinary'];
-	readonly integerLegacyOctal: Overlay.Routes<Table>['integerLegacyOctal'];
-	readonly integerDecimal: Overlay.Routes<Table>['integerDecimal'];
-	readonly integer: Overlay.Routes<Table>['integer'];
-	readonly primaryExpression: Overlay.Routes<Table>['primaryExpression'];
-	readonly expression: Overlay.Routes<Table>['expression'];
+export interface Ir<Builders extends AnyBuilders> {
+	readonly module: Builders['buildModule'];
+	readonly simpleStatements: Builders['buildSimpleStatements'];
+	readonly importStatement: Builders['buildImportStatement'];
+	readonly importPrefix: Builders['buildImportPrefix'];
+	readonly relativeImport: Builders['buildRelativeImport'];
+	readonly futureImportStatement: Overlay.Routes<Builders>['futureImportStatement'];
+	readonly importFromStatement: Overlay.Routes<Builders>['importFromStatement'];
+	readonly importList: Builders['buildImportList'];
+	readonly aliasedImport: Builders['buildAliasedImport'];
+	readonly printStatement: Overlay.Routes<Builders>['printStatement'];
+	readonly chevron: Builders['buildChevron'];
+	readonly assertStatement: Builders['buildAssertStatement'];
+	readonly expressionStatement: Overlay.Routes<Builders>['expressionStatement'];
+	readonly namedExpression: Overlay.Routes<Builders>['namedExpression'];
+	readonly returnStatement: Overlay.Routes<Builders>['returnStatement'];
+	readonly deleteStatement: Overlay.Routes<Builders>['deleteStatement'];
+	readonly raiseStatement: Overlay.Routes<Builders>['raiseStatement'];
+	readonly ifStatement: Builders['buildIfStatement'];
+	readonly elifClause: Builders['buildElifClause'];
+	readonly elseClause: Builders['buildElseClause'];
+	readonly matchStatement: Overlay.Routes<Builders>['matchStatement'];
+	readonly matchBlock: Builders['buildMatchBlock'];
+	readonly caseClause: Builders['buildCaseClause'];
+	readonly forStatement: Builders['buildForStatement'];
+	readonly whileStatement: Builders['buildWhileStatement'];
+	readonly tryStatement: Builders['buildTryStatement'];
+	readonly exceptClause: Overlay.Routes<Builders>['exceptClause'];
+	readonly finallyClause: Builders['buildFinallyClause'];
+	readonly withStatement: Builders['buildWithStatement'];
+	readonly withItem: Builders['buildWithItem'];
+	readonly functionDefinition: Builders['buildFunctionDefinition'];
+	readonly parameters: Builders['buildParameters'];
+	readonly lambdaParameters: Builders['buildLambdaParameters'];
+	readonly listSplat: Builders['buildListSplat'];
+	readonly dictionarySplat: Builders['buildDictionarySplat'];
+	readonly globalStatement: Builders['buildGlobalStatement'];
+	readonly nonlocalStatement: Builders['buildNonlocalStatement'];
+	readonly execStatement: Builders['buildExecStatement'];
+	readonly typeAliasStatement: Builders['buildTypeAliasStatement'];
+	readonly classDefinition: Builders['buildClassDefinition'];
+	readonly typeParameter: Builders['buildTypeParameter'];
+	readonly parenthesizedListSplat: Builders['buildParenthesizedListSplat'];
+	readonly argumentList: Builders['buildArgumentList'];
+	readonly decoratedDefinition: Builders['buildDecoratedDefinition'];
+	readonly decorator: Builders['buildDecorator'];
+	readonly block: Builders['buildBlock'];
+	readonly expressionList: Builders['buildExpressionList'];
+	readonly dottedName: Builders['buildDottedName'];
+	readonly casePattern: Overlay.Routes<Builders>['casePattern'];
+	readonly simplePattern: Overlay.Routes<Builders>['simplePattern'];
+	readonly caseAsPattern: Builders['buildCaseAsPattern'];
+	readonly unionPattern: Builders['buildUnionPattern'];
+	readonly dictPattern: Builders['buildDictPattern'];
+	readonly keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'];
+	readonly keywordPattern: Overlay.Routes<Builders>['keywordPattern'];
+	readonly classPattern: Overlay.Routes<Builders>['classPattern'];
+	readonly complexPattern: Builders['buildComplexPattern'];
+	readonly parametersElements: Builders['buildParametersElements'];
+	readonly patterns: Builders['buildPatterns'];
+	readonly tuplePattern: Builders['buildTuplePattern'];
+	readonly listPattern: Builders['buildListPattern'];
+	readonly defaultParameter: Builders['buildDefaultParameter'];
+	readonly typedDefaultParameter: Builders['buildTypedDefaultParameter'];
+	readonly asPattern: Builders['buildAsPattern'];
+	readonly notOperator: Builders['buildNotOperator'];
+	readonly booleanOperator: Builders['buildBooleanOperator'];
+	readonly binaryOperator: Builders['buildBinaryOperator'];
+	readonly unaryOperator: Builders['buildUnaryOperator'];
+	readonly comparisonOperator: Overlay.Routes<Builders>['comparisonOperator'];
+	readonly augmentedAssignment: Builders['buildAugmentedAssignment'];
+	readonly yield: Overlay.Routes<Builders>['yield_'];
+	readonly attribute: Builders['buildAttribute'];
+	readonly subscript: Overlay.Routes<Builders>['subscript'];
+	readonly slice: Overlay.Routes<Builders>['slice'];
+	readonly call: Builders['buildCall'];
+	readonly typedParameter: Builders['buildTypedParameter'];
+	readonly type: Overlay.Routes<Builders>['type'];
+	readonly splatType: Builders['buildSplatType'];
+	readonly genericType: Builders['buildGenericType'];
+	readonly unionType: Builders['buildUnionType'];
+	readonly constrainedType: Builders['buildConstrainedType'];
+	readonly memberType: Builders['buildMemberType'];
+	readonly keywordArgument: Builders['buildKeywordArgument'];
+	readonly list: Builders['buildList'];
+	readonly set: Builders['buildSet'];
+	readonly tuple: Builders['buildTuple'];
+	readonly dictionary: Builders['buildDictionary'];
+	readonly pair: Builders['buildPair'];
+	readonly listComprehension: Builders['buildListComprehension'];
+	readonly dictionaryComprehension: Builders['buildDictionaryComprehension'];
+	readonly setComprehension: Builders['buildSetComprehension'];
+	readonly generatorExpression: Builders['buildGeneratorExpression'];
+	readonly parenthesizedExpression: Builders['buildParenthesizedExpression'];
+	readonly collectionElements: Builders['buildCollectionElements'];
+	readonly forInClause: Builders['buildForInClause'];
+	readonly ifClause: Builders['buildIfClause'];
+	readonly conditionalExpression: Builders['buildConditionalExpression'];
+	readonly concatenatedString: Builders['buildConcatenatedString'];
+	readonly string: Overlay.Routes<Builders>['string'];
+	readonly stringContent: Builders['buildStringContent'];
+	readonly interpolation: Builders['buildInterpolation'];
+	readonly formatSpecifier: Builders['buildFormatSpecifier'];
+	readonly await: Builders['buildAwait'];
+	readonly simpleStatementsElements: Builders['buildSimpleStatementsElements'];
+	readonly subjects: Builders['buildSubjects'];
+	readonly withClauseWithItems: Builders['buildWithClauseWithItems'];
+	readonly types: Builders['buildTypes'];
+	readonly argumentListElements: Builders['buildArgumentListElements'];
+	readonly listPatternCasePatterns: Builders['buildListPatternCasePatterns'];
+	readonly dictPatternElements: Builders['buildDictPatternElements'];
+	readonly subscripts: Builders['buildSubscripts'];
+	readonly dictionaryElements: Builders['buildDictionaryElements'];
+	readonly typeParams: Builders['buildTypeParams'];
+	readonly typeParamsItems: Builders['buildTypeParamsItems'];
+	readonly tuplePatternElements: Builders['buildTuplePatternElements'];
+	readonly tupleElements: Builders['buildTupleElements'];
+	readonly exceptClauseExceptionAs: Builders['buildExceptClauseExceptionAs'];
+	readonly caseTuplePattern: Builders['buildCaseTuplePattern'];
+	readonly caseListPattern: Builders['buildCaseListPattern'];
+	readonly printArguments: Builders['buildPrintArguments'];
+	readonly printChevronArguments: Builders['buildPrintChevronArguments'];
+	readonly printStatementChevron: Builders['buildPrintStatementChevron'];
+	readonly printStatementPlain: Builders['buildPrintStatementPlain'];
+	readonly comprehensionClauses: Builders['buildComprehensionClauses'];
+	readonly integerHexLong: Builders['buildIntegerHexLong'];
+	readonly integerHexPlain: Builders['buildIntegerHexPlain'];
+	readonly integerOctalLong: Builders['buildIntegerOctalLong'];
+	readonly integerOctalPlain: Builders['buildIntegerOctalPlain'];
+	readonly integerBinaryLong: Builders['buildIntegerBinaryLong'];
+	readonly integerBinaryPlain: Builders['buildIntegerBinaryPlain'];
+	readonly integerLegacyOctalLong: Builders['buildIntegerLegacyOctalLong'];
+	readonly integerDecimalLong: Builders['buildIntegerDecimalLong'];
+	readonly floatPoint: Overlay.Routes<Builders>['floatPoint'];
+	readonly floatLeadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'];
+	readonly floatScientific: Builders['buildFloatScientific'];
+	readonly assignmentEq: Builders['buildAssignmentEq'];
+	readonly assignmentType: Builders['buildAssignmentType'];
+	readonly assignmentTyped: Builders['buildAssignmentTyped'];
+	readonly expressionStatementTuple: Builders['buildExpressionStatementTuple'];
+	readonly withClauseBare: Builders['buildWithClauseBare'];
+	readonly withClauseParen: Builders['buildWithClauseParen'];
+	readonly suiteInline: Builders['buildSuiteInline'];
+	readonly suiteBlock: Builders['buildSuiteBlock'];
+	readonly suiteEmpty: Builders['buildSuiteEmpty'];
+	readonly typeParamTypeVar: Builders['buildTypeParamTypeVar'];
+	readonly typeParamTypeVarTuple: Builders['buildTypeParamTypeVarTuple'];
+	readonly typeParamParamSpec: Builders['buildTypeParamParamSpec'];
+	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
+	readonly blockClassDeclaration: Builders['buildBlockClassDeclaration'];
+	readonly suiteBlockClassDeclaration: Builders['buildSuiteBlockClassDeclaration'];
+	readonly decoratedDefinitionClassDeclaration: Builders['buildDecoratedDefinitionClassDeclaration'];
+	readonly names: Builders['buildNames'];
+	readonly bareTuplePattern: Builders['buildBareTuplePattern'];
+	readonly restPattern: Builders['buildRestPattern'];
+	readonly mapRestPattern: Builders['buildMapRestPattern'];
+	readonly lambdaExpression: Builders['buildLambdaExpression'];
+	readonly formatExpression: Builders['buildFormatExpression'];
+	readonly methodDeclaration: Builders['buildMethodDeclaration'];
+	readonly simpleStatement: Overlay.Routes<Builders>['simpleStatement'];
+	readonly compoundStatement: Overlay.Routes<Builders>['compoundStatement'];
+	readonly withClause: Overlay.Routes<Builders>['withClause'];
+	readonly suite: Overlay.Routes<Builders>['suite'];
+	readonly splatPattern: Overlay.Routes<Builders>['splatPattern'];
+	readonly parameter: Overlay.Routes<Builders>['parameter'];
+	readonly pattern: Overlay.Routes<Builders>['pattern'];
+	readonly assignment: Overlay.Routes<Builders>['assignment'];
+	readonly escapeSequence: Overlay.Routes<Builders>['escapeSequence'];
+	readonly float: Overlay.Routes<Builders>['float'];
+	readonly lineContinuation: Overlay.Routes<Builders>['lineContinuation'];
+	readonly typeParam: Overlay.Routes<Builders>['typeParam'];
+	readonly integerHex: Overlay.Routes<Builders>['integerHex'];
+	readonly integerOctal: Overlay.Routes<Builders>['integerOctal'];
+	readonly integerBinary: Overlay.Routes<Builders>['integerBinary'];
+	readonly integerLegacyOctal: Overlay.Routes<Builders>['integerLegacyOctal'];
+	readonly integerDecimal: Overlay.Routes<Builders>['integerDecimal'];
+	readonly integer: Overlay.Routes<Builders>['integer'];
+	readonly primaryExpression: Overlay.Routes<Builders>['primaryExpression'];
+	readonly expression: Overlay.Routes<Builders>['expression'];
 	readonly wildcardImport: typeof F.buildWildcardImport;
 	readonly passStatement: typeof F.buildPassStatement;
 	readonly breakStatement: typeof F.buildBreakStatement;
@@ -212,83 +212,79 @@ export interface Ir<Table extends AnyTable> {
 	readonly identifier: typeof F.buildIdentifier;
 	readonly stringFragment: typeof F.buildStringFragment;
 	readonly escapeInterpolation: typeof F.buildEscapeInterpolation;
-	readonly statement: Overlay.Group<Table, 'statement'>;
-	readonly layout: Overlay.Group<Table, 'layout'>;
+	readonly statement: Overlay.Group<Builders, 'statement'>;
+	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
-	const $at = <K extends keyof Table>(key: K): Table[K] => $table[key];
-	const futureImportStatement$importList: Overlay.Routes<Table>['futureImportStatement$importList'] =
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
+	const futureImportStatement$importList: Overlay.Routes<Builders>['futureImportStatement$importList'] =
 		K.futureImportStatement$importList(F.buildFutureImportStatement, $at('buildImportList'));
-	const futureImportStatement$parenthesizedImportList: Overlay.Routes<Table>['futureImportStatement$parenthesizedImportList'] =
+	const futureImportStatement$parenthesizedImportList: Overlay.Routes<Builders>['futureImportStatement$parenthesizedImportList'] =
 		K.futureImportStatement$parenthesizedImportList(F.buildFutureImportStatement, $at('buildParenthesizedImportList'));
-	const futureImportStatement: Overlay.Routes<Table>['futureImportStatement'] = Object.freeze(
+	const futureImportStatement: Overlay.Routes<Builders>['futureImportStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildFutureImportStatement')), {
 			importList: futureImportStatement$importList,
 			parenthesizedImportList: futureImportStatement$parenthesizedImportList
 		} as const)
 	);
-	const importFromStatement$wildcardImport: Overlay.Routes<Table>['importFromStatement$wildcardImport'] =
+	const importFromStatement$wildcardImport: Overlay.Routes<Builders>['importFromStatement$wildcardImport'] =
 		K.importFromStatement$wildcardImport($at('buildImportFromStatement'), TSKindId.WildcardImport);
-	const importFromStatement$importList: Overlay.Routes<Table>['importFromStatement$importList'] =
+	const importFromStatement$importList: Overlay.Routes<Builders>['importFromStatement$importList'] =
 		K.importFromStatement$importList($at('buildImportFromStatement'), $at('buildImportList'));
-	const importFromStatement$parenthesizedImportList: Overlay.Routes<Table>['importFromStatement$parenthesizedImportList'] =
+	const importFromStatement$parenthesizedImportList: Overlay.Routes<Builders>['importFromStatement$parenthesizedImportList'] =
 		K.importFromStatement$parenthesizedImportList($at('buildImportFromStatement'), $at('buildParenthesizedImportList'));
-	const importFromStatement: Overlay.Routes<Table>['importFromStatement'] = Object.freeze(
+	const importFromStatement: Overlay.Routes<Builders>['importFromStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildImportFromStatement')), {
 			wildcardImport: importFromStatement$wildcardImport,
 			importList: importFromStatement$importList,
 			parenthesizedImportList: importFromStatement$parenthesizedImportList
 		} as const)
 	);
-	const printStatement$chevron: Overlay.Routes<Table>['printStatement$chevron'] = K.printStatement$chevron(
+	const printStatement$chevron: Overlay.Routes<Builders>['printStatement$chevron'] = K.printStatement$chevron(
 		F.buildPrintStatement,
 		$at('buildPrintStatementChevron')
 	);
-	const printStatement$plain: Overlay.Routes<Table>['printStatement$plain'] = K.printStatement$plain(
+	const printStatement$plain: Overlay.Routes<Builders>['printStatement$plain'] = K.printStatement$plain(
 		F.buildPrintStatement,
 		$at('buildPrintStatementPlain')
 	);
-	const printStatement: Overlay.Routes<Table>['printStatement'] = Object.freeze(
+	const printStatement: Overlay.Routes<Builders>['printStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildPrintStatement')), {
 			chevron: printStatement$chevron,
 			plain: printStatement$plain
 		} as const)
 	);
-	const string: Overlay.Routes<Table>['string'] = $at('string$seated');
-	const subscript: Overlay.Routes<Table>['subscript'] = $at('subscript$seated');
-	const comparisonOperator: Overlay.Routes<Table>['comparisonOperator'] = $at('comparisonOperator$seated');
-	const namedExpression$identifier: Overlay.Routes<Table>['namedExpression$identifier'] = K.namedExpression$identifier(
-		$at('buildNamedExpression'),
-		$at('buildIdentifier')
-	);
-	const namedExpression: Overlay.Routes<Table>['namedExpression'] = Object.freeze(
+	const string: Overlay.Routes<Builders>['string'] = $at('string$seated');
+	const subscript: Overlay.Routes<Builders>['subscript'] = $at('subscript$seated');
+	const comparisonOperator: Overlay.Routes<Builders>['comparisonOperator'] = $at('comparisonOperator$seated');
+	const namedExpression$identifier: Overlay.Routes<Builders>['namedExpression$identifier'] =
+		K.namedExpression$identifier($at('buildNamedExpression'), $at('buildIdentifier'));
+	const namedExpression: Overlay.Routes<Builders>['namedExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildNamedExpression')), { identifier: namedExpression$identifier } as const)
 	);
-	const matchStatement: Overlay.Routes<Table>['matchStatement'] = $at('matchStatement$seated');
-	const exceptClauseException$as: Overlay.Routes<Table>['exceptClauseException$as'] = K.exceptClauseException$as(
+	const matchStatement: Overlay.Routes<Builders>['matchStatement'] = $at('matchStatement$seated');
+	const exceptClauseException$as: Overlay.Routes<Builders>['exceptClauseException$as'] = K.exceptClauseException$as(
 		F.buildExceptClauseException,
 		$at('buildExceptClauseExceptionAs')
 	);
-	const exceptClauseException$list: Overlay.Routes<Table>['exceptClauseException$list'] = K.exceptClauseException$list(
-		F.buildExceptClauseException,
-		$at('buildExceptClauseExceptionList')
-	);
-	const exceptClauseException: Overlay.Routes<Table>['exceptClauseException'] = Object.freeze({
+	const exceptClauseException$list: Overlay.Routes<Builders>['exceptClauseException$list'] =
+		K.exceptClauseException$list(F.buildExceptClauseException, $at('buildExceptClauseExceptionList'));
+	const exceptClauseException: Overlay.Routes<Builders>['exceptClauseException'] = Object.freeze({
 		as: exceptClauseException$as,
 		list: exceptClauseException$list
 	} as const);
-	const exceptClause$exception: Overlay.Routes<Table>['exceptClause$exception'] = K.exceptClause$exception(
+	const exceptClause$exception: Overlay.Routes<Builders>['exceptClause$exception'] = K.exceptClause$exception(
 		$at('buildExceptClause'),
 		$at('buildExceptClauseException')
 	);
-	const exceptClause$exception$as: Overlay.Routes<Table>['exceptClause$exception$as'] = K.exceptClause$exception$as(
+	const exceptClause$exception$as: Overlay.Routes<Builders>['exceptClause$exception$as'] = K.exceptClause$exception$as(
 		$at('buildExceptClause'),
 		exceptClauseException.as
 	);
-	const exceptClause$exception$list: Overlay.Routes<Table>['exceptClause$exception$list'] =
+	const exceptClause$exception$list: Overlay.Routes<Builders>['exceptClause$exception$list'] =
 		K.exceptClause$exception$list($at('buildExceptClause'), exceptClauseException.list);
-	const exceptClause: Overlay.Routes<Table>['exceptClause'] = Object.freeze(
+	const exceptClause: Overlay.Routes<Builders>['exceptClause'] = Object.freeze(
 		Object.assign(delegate($at('buildExceptClause')), {
 			exception: Object.freeze(
 				Object.assign(exceptClause$exception, {
@@ -298,11 +294,11 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const classPattern: Overlay.Routes<Table>['classPattern'] = $at('classPattern$seated');
-	const floatPoint: Overlay.Routes<Table>['floatPoint'] = $at('floatPoint$seated');
-	const floatLeadingPoint: Overlay.Routes<Table>['floatLeadingPoint'] = $at('floatLeadingPoint$seated');
-	const slice: Overlay.Routes<Table>['slice'] = $at('slice$seated');
-	const compoundStatement: Overlay.Routes<Table>['compoundStatement'] = Object.freeze({
+	const classPattern: Overlay.Routes<Builders>['classPattern'] = $at('classPattern$seated');
+	const floatPoint: Overlay.Routes<Builders>['floatPoint'] = $at('floatPoint$seated');
+	const floatLeadingPoint: Overlay.Routes<Builders>['floatLeadingPoint'] = $at('floatLeadingPoint$seated');
+	const slice: Overlay.Routes<Builders>['slice'] = $at('slice$seated');
+	const compoundStatement: Overlay.Routes<Builders>['compoundStatement'] = Object.freeze({
 		if: $at('buildIfStatement'),
 		for: $at('buildForStatement'),
 		while: $at('buildWhileStatement'),
@@ -313,24 +309,24 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		decorated: $at('buildDecoratedDefinition'),
 		match: matchStatement
 	} as const);
-	const withClause: Overlay.Routes<Table>['withClause'] = Object.freeze(
+	const withClause: Overlay.Routes<Builders>['withClause'] = Object.freeze(
 		Object.assign(delegate($at('buildWithClauseBare')), {
 			bare: $at('buildWithClauseBare'),
 			paren: $at('buildWithClauseParen')
 		} as const)
 	);
-	const suite: Overlay.Routes<Table>['suite'] = Object.freeze(
+	const suite: Overlay.Routes<Builders>['suite'] = Object.freeze(
 		Object.assign(delegate($at('buildSuiteBlock')), {
 			inline: $at('buildSuiteInline'),
 			block: $at('buildSuiteBlock'),
 			empty: $at('buildSuiteEmpty')
 		} as const)
 	);
-	const splatPattern: Overlay.Routes<Table>['splatPattern'] = Object.freeze({
+	const splatPattern: Overlay.Routes<Builders>['splatPattern'] = Object.freeze({
 		list: $at('buildRestPattern'),
 		dictionary: $at('buildMapRestPattern')
 	} as const);
-	const parameter: Overlay.Routes<Table>['parameter'] = Object.freeze({
+	const parameter: Overlay.Routes<Builders>['parameter'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		typed: $at('buildTypedParameter'),
 		default: $at('buildDefaultParameter'),
@@ -341,7 +337,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		positionalSeparator: F.buildPositionalSeparator,
 		dictionarySplat: $at('buildMapRestPattern')
 	} as const);
-	const pattern: Overlay.Routes<Table>['pattern'] = Object.freeze({
+	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze({
 		identifier: F.buildIdentifier,
 		subscript: subscript,
 		attribute: $at('buildAttribute'),
@@ -349,12 +345,12 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		tuple: $at('buildTuplePattern'),
 		list: $at('buildListPattern')
 	} as const);
-	const assignment: Overlay.Routes<Table>['assignment'] = Object.freeze({
+	const assignment: Overlay.Routes<Builders>['assignment'] = Object.freeze({
 		eq: $at('buildAssignmentEq'),
 		type: $at('buildAssignmentType'),
 		typed: $at('buildAssignmentTyped')
 	} as const);
-	const escapeSequence: Overlay.Routes<Table>['escapeSequence'] = Object.freeze(
+	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
 		Object.assign(delegate(F.buildEscapeSequenceSimple), {
 			unicodeFixed: F.buildEscapeSequenceUnicodeFixed,
 			unicodeWide: F.buildEscapeSequenceUnicodeWide,
@@ -365,165 +361,157 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			named: F.buildEscapeSequenceNamed
 		} as const)
 	);
-	const float: Overlay.Routes<Table>['float'] = Object.freeze(
+	const float: Overlay.Routes<Builders>['float'] = Object.freeze(
 		Object.assign(delegate(floatPoint), {
 			point: floatPoint,
 			leadingPoint: floatLeadingPoint,
 			scientific: $at('buildFloatScientific')
 		} as const)
 	);
-	const lineContinuation: Overlay.Routes<Table>['lineContinuation'] = Object.freeze(
+	const lineContinuation: Overlay.Routes<Builders>['lineContinuation'] = Object.freeze(
 		Object.assign(delegate(F.buildLineContinuationNewline), { newline: F.buildLineContinuationNewline } as const)
 	);
-	const typeParam: Overlay.Routes<Table>['typeParam'] = Object.freeze({
+	const typeParam: Overlay.Routes<Builders>['typeParam'] = Object.freeze({
 		typeVar: $at('buildTypeParamTypeVar'),
 		typeVarTuple: $at('buildTypeParamTypeVarTuple'),
 		paramSpec: $at('buildTypeParamParamSpec')
 	} as const);
-	const integerHex: Overlay.Routes<Table>['integerHex'] = Object.freeze(
+	const integerHex: Overlay.Routes<Builders>['integerHex'] = Object.freeze(
 		Object.assign(delegate($at('buildIntegerHexPlain')), {
 			long: $at('buildIntegerHexLong'),
 			plain: $at('buildIntegerHexPlain')
 		} as const)
 	);
-	const integerOctal: Overlay.Routes<Table>['integerOctal'] = Object.freeze(
+	const integerOctal: Overlay.Routes<Builders>['integerOctal'] = Object.freeze(
 		Object.assign(delegate($at('buildIntegerOctalPlain')), {
 			long: $at('buildIntegerOctalLong'),
 			plain: $at('buildIntegerOctalPlain')
 		} as const)
 	);
-	const integerBinary: Overlay.Routes<Table>['integerBinary'] = Object.freeze(
+	const integerBinary: Overlay.Routes<Builders>['integerBinary'] = Object.freeze(
 		Object.assign(delegate($at('buildIntegerBinaryPlain')), {
 			long: $at('buildIntegerBinaryLong'),
 			plain: $at('buildIntegerBinaryPlain')
 		} as const)
 	);
-	const integerLegacyOctal: Overlay.Routes<Table>['integerLegacyOctal'] = Object.freeze(
+	const integerLegacyOctal: Overlay.Routes<Builders>['integerLegacyOctal'] = Object.freeze(
 		Object.assign(delegate(F.buildIntegerLegacyOctalPlain), {
 			long: $at('buildIntegerLegacyOctalLong'),
 			plain: F.buildIntegerLegacyOctalPlain
 		} as const)
 	);
-	const integerDecimal: Overlay.Routes<Table>['integerDecimal'] = Object.freeze(
+	const integerDecimal: Overlay.Routes<Builders>['integerDecimal'] = Object.freeze(
 		Object.assign(delegate(F.buildIntegerDecimalPlain), {
 			long: $at('buildIntegerDecimalLong'),
 			imaginary: F.buildIntegerDecimalImaginary,
 			plain: F.buildIntegerDecimalPlain
 		} as const)
 	);
-	const keywordPattern$classPattern: Overlay.Routes<Table>['keywordPattern$classPattern'] =
+	const keywordPattern$classPattern: Overlay.Routes<Builders>['keywordPattern$classPattern'] =
 		K.keywordPattern$classPattern($at('buildKeywordPattern'), classPattern);
-	const keywordPattern$list: Overlay.Routes<Table>['keywordPattern$list'] = K.keywordPattern$list(
+	const keywordPattern$list: Overlay.Routes<Builders>['keywordPattern$list'] = K.keywordPattern$list(
 		$at('buildKeywordPattern'),
 		$at('buildRestPattern')
 	);
-	const keywordPattern$dictionary: Overlay.Routes<Table>['keywordPattern$dictionary'] = K.keywordPattern$dictionary(
+	const keywordPattern$dictionary: Overlay.Routes<Builders>['keywordPattern$dictionary'] = K.keywordPattern$dictionary(
 		$at('buildKeywordPattern'),
 		$at('buildMapRestPattern')
 	);
-	const keywordPattern$unionPattern: Overlay.Routes<Table>['keywordPattern$unionPattern'] =
+	const keywordPattern$unionPattern: Overlay.Routes<Builders>['keywordPattern$unionPattern'] =
 		K.keywordPattern$unionPattern($at('buildKeywordPattern'), $at('buildUnionPattern'));
-	const keywordPattern$caseListPattern: Overlay.Routes<Table>['keywordPattern$caseListPattern'] =
+	const keywordPattern$caseListPattern: Overlay.Routes<Builders>['keywordPattern$caseListPattern'] =
 		K.keywordPattern$caseListPattern($at('buildKeywordPattern'), $at('buildCaseListPattern'));
-	const keywordPattern$caseTuplePattern: Overlay.Routes<Table>['keywordPattern$caseTuplePattern'] =
+	const keywordPattern$caseTuplePattern: Overlay.Routes<Builders>['keywordPattern$caseTuplePattern'] =
 		K.keywordPattern$caseTuplePattern($at('buildKeywordPattern'), $at('buildCaseTuplePattern'));
-	const keywordPattern$dictPattern: Overlay.Routes<Table>['keywordPattern$dictPattern'] = K.keywordPattern$dictPattern(
-		$at('buildKeywordPattern'),
-		$at('buildDictPattern')
-	);
-	const keywordPattern$string: Overlay.Routes<Table>['keywordPattern$string'] = K.keywordPattern$string(
+	const keywordPattern$dictPattern: Overlay.Routes<Builders>['keywordPattern$dictPattern'] =
+		K.keywordPattern$dictPattern($at('buildKeywordPattern'), $at('buildDictPattern'));
+	const keywordPattern$string: Overlay.Routes<Builders>['keywordPattern$string'] = K.keywordPattern$string(
 		$at('buildKeywordPattern'),
 		string
 	);
-	const keywordPattern$concatenatedString: Overlay.Routes<Table>['keywordPattern$concatenatedString'] =
+	const keywordPattern$concatenatedString: Overlay.Routes<Builders>['keywordPattern$concatenatedString'] =
 		K.keywordPattern$concatenatedString($at('buildKeywordPattern'), $at('buildConcatenatedString'));
-	const keywordPattern$true: Overlay.Routes<Table>['keywordPattern$true'] = K.keywordPattern$true(
+	const keywordPattern$true: Overlay.Routes<Builders>['keywordPattern$true'] = K.keywordPattern$true(
 		$at('buildKeywordPattern'),
 		TSKindId.True
 	);
-	const keywordPattern$false: Overlay.Routes<Table>['keywordPattern$false'] = K.keywordPattern$false(
+	const keywordPattern$false: Overlay.Routes<Builders>['keywordPattern$false'] = K.keywordPattern$false(
 		$at('buildKeywordPattern'),
 		TSKindId.False
 	);
-	const keywordPattern$none: Overlay.Routes<Table>['keywordPattern$none'] = K.keywordPattern$none(
+	const keywordPattern$none: Overlay.Routes<Builders>['keywordPattern$none'] = K.keywordPattern$none(
 		$at('buildKeywordPattern'),
 		TSKindId.None
 	);
-	const keywordPattern$hex: Overlay.Routes<Table>['keywordPattern$hex'] = K.keywordPattern$hex(
+	const keywordPattern$hex: Overlay.Routes<Builders>['keywordPattern$hex'] = K.keywordPattern$hex(
 		$at('buildKeywordPattern'),
 		integerHex
 	);
-	const keywordPattern$octal: Overlay.Routes<Table>['keywordPattern$octal'] = K.keywordPattern$octal(
+	const keywordPattern$octal: Overlay.Routes<Builders>['keywordPattern$octal'] = K.keywordPattern$octal(
 		$at('buildKeywordPattern'),
 		integerOctal
 	);
-	const keywordPattern$binary: Overlay.Routes<Table>['keywordPattern$binary'] = K.keywordPattern$binary(
+	const keywordPattern$binary: Overlay.Routes<Builders>['keywordPattern$binary'] = K.keywordPattern$binary(
 		$at('buildKeywordPattern'),
 		integerBinary
 	);
-	const keywordPattern$legacyOctal: Overlay.Routes<Table>['keywordPattern$legacyOctal'] = K.keywordPattern$legacyOctal(
-		$at('buildKeywordPattern'),
-		integerLegacyOctal
-	);
-	const keywordPattern$decimal: Overlay.Routes<Table>['keywordPattern$decimal'] = K.keywordPattern$decimal(
+	const keywordPattern$legacyOctal: Overlay.Routes<Builders>['keywordPattern$legacyOctal'] =
+		K.keywordPattern$legacyOctal($at('buildKeywordPattern'), integerLegacyOctal);
+	const keywordPattern$decimal: Overlay.Routes<Builders>['keywordPattern$decimal'] = K.keywordPattern$decimal(
 		$at('buildKeywordPattern'),
 		integerDecimal
 	);
-	const keywordPattern$point: Overlay.Routes<Table>['keywordPattern$point'] = K.keywordPattern$point(
+	const keywordPattern$point: Overlay.Routes<Builders>['keywordPattern$point'] = K.keywordPattern$point(
 		$at('buildKeywordPattern'),
 		floatPoint
 	);
-	const keywordPattern$leadingPoint: Overlay.Routes<Table>['keywordPattern$leadingPoint'] =
+	const keywordPattern$leadingPoint: Overlay.Routes<Builders>['keywordPattern$leadingPoint'] =
 		K.keywordPattern$leadingPoint($at('buildKeywordPattern'), floatLeadingPoint);
-	const keywordPattern$scientific: Overlay.Routes<Table>['keywordPattern$scientific'] = K.keywordPattern$scientific(
+	const keywordPattern$scientific: Overlay.Routes<Builders>['keywordPattern$scientific'] = K.keywordPattern$scientific(
 		$at('buildKeywordPattern'),
 		$at('buildFloatScientific')
 	);
-	const keywordPattern$negative: Overlay.Routes<Table>['keywordPattern$negative'] = K.keywordPattern$negative(
+	const keywordPattern$negative: Overlay.Routes<Builders>['keywordPattern$negative'] = K.keywordPattern$negative(
 		$at('buildKeywordPattern'),
 		$at('buildSimplePatternNegative')
 	);
-	const keywordPattern$complexPattern: Overlay.Routes<Table>['keywordPattern$complexPattern'] =
+	const keywordPattern$complexPattern: Overlay.Routes<Builders>['keywordPattern$complexPattern'] =
 		K.keywordPattern$complexPattern($at('buildKeywordPattern'), $at('buildComplexPattern'));
-	const keywordPattern$dottedName: Overlay.Routes<Table>['keywordPattern$dottedName'] = K.keywordPattern$dottedName(
+	const keywordPattern$dottedName: Overlay.Routes<Builders>['keywordPattern$dottedName'] = K.keywordPattern$dottedName(
 		$at('buildKeywordPattern'),
 		$at('buildDottedName')
 	);
-	const keywordPattern$wildcardPattern: Overlay.Routes<Table>['keywordPattern$wildcardPattern'] =
+	const keywordPattern$wildcardPattern: Overlay.Routes<Builders>['keywordPattern$wildcardPattern'] =
 		K.keywordPattern$wildcardPattern($at('buildKeywordPattern'), TSKindId.WildcardPattern);
-	const keywordPattern$hex$long: Overlay.Routes<Table>['keywordPattern$hex$long'] = K.keywordPattern$hex$long(
+	const keywordPattern$hex$long: Overlay.Routes<Builders>['keywordPattern$hex$long'] = K.keywordPattern$hex$long(
 		$at('buildKeywordPattern'),
 		integerHex.long
 	);
-	const keywordPattern$hex$plain: Overlay.Routes<Table>['keywordPattern$hex$plain'] = K.keywordPattern$hex$plain(
+	const keywordPattern$hex$plain: Overlay.Routes<Builders>['keywordPattern$hex$plain'] = K.keywordPattern$hex$plain(
 		$at('buildKeywordPattern'),
 		integerHex.plain
 	);
-	const keywordPattern$octal$long: Overlay.Routes<Table>['keywordPattern$octal$long'] = K.keywordPattern$octal$long(
+	const keywordPattern$octal$long: Overlay.Routes<Builders>['keywordPattern$octal$long'] = K.keywordPattern$octal$long(
 		$at('buildKeywordPattern'),
 		integerOctal.long
 	);
-	const keywordPattern$octal$plain: Overlay.Routes<Table>['keywordPattern$octal$plain'] = K.keywordPattern$octal$plain(
-		$at('buildKeywordPattern'),
-		integerOctal.plain
-	);
-	const keywordPattern$binary$long: Overlay.Routes<Table>['keywordPattern$binary$long'] = K.keywordPattern$binary$long(
-		$at('buildKeywordPattern'),
-		integerBinary.long
-	);
-	const keywordPattern$binary$plain: Overlay.Routes<Table>['keywordPattern$binary$plain'] =
+	const keywordPattern$octal$plain: Overlay.Routes<Builders>['keywordPattern$octal$plain'] =
+		K.keywordPattern$octal$plain($at('buildKeywordPattern'), integerOctal.plain);
+	const keywordPattern$binary$long: Overlay.Routes<Builders>['keywordPattern$binary$long'] =
+		K.keywordPattern$binary$long($at('buildKeywordPattern'), integerBinary.long);
+	const keywordPattern$binary$plain: Overlay.Routes<Builders>['keywordPattern$binary$plain'] =
 		K.keywordPattern$binary$plain($at('buildKeywordPattern'), integerBinary.plain);
-	const keywordPattern$legacyOctal$long: Overlay.Routes<Table>['keywordPattern$legacyOctal$long'] =
+	const keywordPattern$legacyOctal$long: Overlay.Routes<Builders>['keywordPattern$legacyOctal$long'] =
 		K.keywordPattern$legacyOctal$long($at('buildKeywordPattern'), integerLegacyOctal.long);
-	const keywordPattern$legacyOctal$plain: Overlay.Routes<Table>['keywordPattern$legacyOctal$plain'] =
+	const keywordPattern$legacyOctal$plain: Overlay.Routes<Builders>['keywordPattern$legacyOctal$plain'] =
 		K.keywordPattern$legacyOctal$plain($at('buildKeywordPattern'), F.buildIntegerLegacyOctalPlain);
-	const keywordPattern$decimal$long: Overlay.Routes<Table>['keywordPattern$decimal$long'] =
+	const keywordPattern$decimal$long: Overlay.Routes<Builders>['keywordPattern$decimal$long'] =
 		K.keywordPattern$decimal$long($at('buildKeywordPattern'), integerDecimal.long);
-	const keywordPattern$decimal$imaginary: Overlay.Routes<Table>['keywordPattern$decimal$imaginary'] =
+	const keywordPattern$decimal$imaginary: Overlay.Routes<Builders>['keywordPattern$decimal$imaginary'] =
 		K.keywordPattern$decimal$imaginary($at('buildKeywordPattern'), $at('buildIntegerDecimalImaginary'));
-	const keywordPattern$decimal$plain: Overlay.Routes<Table>['keywordPattern$decimal$plain'] =
+	const keywordPattern$decimal$plain: Overlay.Routes<Builders>['keywordPattern$decimal$plain'] =
 		K.keywordPattern$decimal$plain($at('buildKeywordPattern'), $at('buildIntegerDecimalPlain'));
-	const keywordPattern: Overlay.Routes<Table>['keywordPattern'] = Object.freeze(
+	const keywordPattern: Overlay.Routes<Builders>['keywordPattern'] = Object.freeze(
 		Object.assign(delegate($at('buildKeywordPattern')), {
 			classPattern: keywordPattern$classPattern,
 			list: keywordPattern$list,
@@ -574,129 +562,119 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			wildcardPattern: keywordPattern$wildcardPattern
 		} as const)
 	);
-	const simplePattern$classPattern: Overlay.Routes<Table>['simplePattern$classPattern'] = K.simplePattern$classPattern(
-		F.buildSimplePattern,
-		classPattern
-	);
-	const simplePattern$list: Overlay.Routes<Table>['simplePattern$list'] = K.simplePattern$list(
+	const simplePattern$classPattern: Overlay.Routes<Builders>['simplePattern$classPattern'] =
+		K.simplePattern$classPattern(F.buildSimplePattern, classPattern);
+	const simplePattern$list: Overlay.Routes<Builders>['simplePattern$list'] = K.simplePattern$list(
 		F.buildSimplePattern,
 		$at('buildRestPattern')
 	);
-	const simplePattern$dictionary: Overlay.Routes<Table>['simplePattern$dictionary'] = K.simplePattern$dictionary(
+	const simplePattern$dictionary: Overlay.Routes<Builders>['simplePattern$dictionary'] = K.simplePattern$dictionary(
 		F.buildSimplePattern,
 		$at('buildMapRestPattern')
 	);
-	const simplePattern$unionPattern: Overlay.Routes<Table>['simplePattern$unionPattern'] = K.simplePattern$unionPattern(
-		F.buildSimplePattern,
-		$at('buildUnionPattern')
-	);
-	const simplePattern$caseListPattern: Overlay.Routes<Table>['simplePattern$caseListPattern'] =
+	const simplePattern$unionPattern: Overlay.Routes<Builders>['simplePattern$unionPattern'] =
+		K.simplePattern$unionPattern(F.buildSimplePattern, $at('buildUnionPattern'));
+	const simplePattern$caseListPattern: Overlay.Routes<Builders>['simplePattern$caseListPattern'] =
 		K.simplePattern$caseListPattern(F.buildSimplePattern, $at('buildCaseListPattern'));
-	const simplePattern$caseTuplePattern: Overlay.Routes<Table>['simplePattern$caseTuplePattern'] =
+	const simplePattern$caseTuplePattern: Overlay.Routes<Builders>['simplePattern$caseTuplePattern'] =
 		K.simplePattern$caseTuplePattern(F.buildSimplePattern, $at('buildCaseTuplePattern'));
-	const simplePattern$dictPattern: Overlay.Routes<Table>['simplePattern$dictPattern'] = K.simplePattern$dictPattern(
+	const simplePattern$dictPattern: Overlay.Routes<Builders>['simplePattern$dictPattern'] = K.simplePattern$dictPattern(
 		F.buildSimplePattern,
 		$at('buildDictPattern')
 	);
-	const simplePattern$string: Overlay.Routes<Table>['simplePattern$string'] = K.simplePattern$string(
+	const simplePattern$string: Overlay.Routes<Builders>['simplePattern$string'] = K.simplePattern$string(
 		F.buildSimplePattern,
 		string
 	);
-	const simplePattern$concatenatedString: Overlay.Routes<Table>['simplePattern$concatenatedString'] =
+	const simplePattern$concatenatedString: Overlay.Routes<Builders>['simplePattern$concatenatedString'] =
 		K.simplePattern$concatenatedString(F.buildSimplePattern, $at('buildConcatenatedString'));
-	const simplePattern$true: Overlay.Routes<Table>['simplePattern$true'] = K.simplePattern$true(
+	const simplePattern$true: Overlay.Routes<Builders>['simplePattern$true'] = K.simplePattern$true(
 		$at('buildSimplePattern'),
 		TSKindId.True
 	);
-	const simplePattern$false: Overlay.Routes<Table>['simplePattern$false'] = K.simplePattern$false(
+	const simplePattern$false: Overlay.Routes<Builders>['simplePattern$false'] = K.simplePattern$false(
 		$at('buildSimplePattern'),
 		TSKindId.False
 	);
-	const simplePattern$none: Overlay.Routes<Table>['simplePattern$none'] = K.simplePattern$none(
+	const simplePattern$none: Overlay.Routes<Builders>['simplePattern$none'] = K.simplePattern$none(
 		$at('buildSimplePattern'),
 		TSKindId.None
 	);
-	const simplePattern$hex: Overlay.Routes<Table>['simplePattern$hex'] = K.simplePattern$hex(
+	const simplePattern$hex: Overlay.Routes<Builders>['simplePattern$hex'] = K.simplePattern$hex(
 		F.buildSimplePattern,
 		integerHex
 	);
-	const simplePattern$octal: Overlay.Routes<Table>['simplePattern$octal'] = K.simplePattern$octal(
+	const simplePattern$octal: Overlay.Routes<Builders>['simplePattern$octal'] = K.simplePattern$octal(
 		F.buildSimplePattern,
 		integerOctal
 	);
-	const simplePattern$binary: Overlay.Routes<Table>['simplePattern$binary'] = K.simplePattern$binary(
+	const simplePattern$binary: Overlay.Routes<Builders>['simplePattern$binary'] = K.simplePattern$binary(
 		F.buildSimplePattern,
 		integerBinary
 	);
-	const simplePattern$legacyOctal: Overlay.Routes<Table>['simplePattern$legacyOctal'] = K.simplePattern$legacyOctal(
+	const simplePattern$legacyOctal: Overlay.Routes<Builders>['simplePattern$legacyOctal'] = K.simplePattern$legacyOctal(
 		F.buildSimplePattern,
 		integerLegacyOctal
 	);
-	const simplePattern$decimal: Overlay.Routes<Table>['simplePattern$decimal'] = K.simplePattern$decimal(
+	const simplePattern$decimal: Overlay.Routes<Builders>['simplePattern$decimal'] = K.simplePattern$decimal(
 		F.buildSimplePattern,
 		integerDecimal
 	);
-	const simplePattern$point: Overlay.Routes<Table>['simplePattern$point'] = K.simplePattern$point(
+	const simplePattern$point: Overlay.Routes<Builders>['simplePattern$point'] = K.simplePattern$point(
 		F.buildSimplePattern,
 		floatPoint
 	);
-	const simplePattern$leadingPoint: Overlay.Routes<Table>['simplePattern$leadingPoint'] = K.simplePattern$leadingPoint(
-		F.buildSimplePattern,
-		floatLeadingPoint
-	);
-	const simplePattern$scientific: Overlay.Routes<Table>['simplePattern$scientific'] = K.simplePattern$scientific(
+	const simplePattern$leadingPoint: Overlay.Routes<Builders>['simplePattern$leadingPoint'] =
+		K.simplePattern$leadingPoint(F.buildSimplePattern, floatLeadingPoint);
+	const simplePattern$scientific: Overlay.Routes<Builders>['simplePattern$scientific'] = K.simplePattern$scientific(
 		F.buildSimplePattern,
 		$at('buildFloatScientific')
 	);
-	const simplePattern$negative: Overlay.Routes<Table>['simplePattern$negative'] = K.simplePattern$negative(
+	const simplePattern$negative: Overlay.Routes<Builders>['simplePattern$negative'] = K.simplePattern$negative(
 		F.buildSimplePattern,
 		$at('buildSimplePatternNegative')
 	);
-	const simplePattern$complexPattern: Overlay.Routes<Table>['simplePattern$complexPattern'] =
+	const simplePattern$complexPattern: Overlay.Routes<Builders>['simplePattern$complexPattern'] =
 		K.simplePattern$complexPattern(F.buildSimplePattern, $at('buildComplexPattern'));
-	const simplePattern$dottedName: Overlay.Routes<Table>['simplePattern$dottedName'] = K.simplePattern$dottedName(
+	const simplePattern$dottedName: Overlay.Routes<Builders>['simplePattern$dottedName'] = K.simplePattern$dottedName(
 		F.buildSimplePattern,
 		$at('buildDottedName')
 	);
-	const simplePattern$wildcardPattern: Overlay.Routes<Table>['simplePattern$wildcardPattern'] =
+	const simplePattern$wildcardPattern: Overlay.Routes<Builders>['simplePattern$wildcardPattern'] =
 		K.simplePattern$wildcardPattern($at('buildSimplePattern'), TSKindId.WildcardPattern);
-	const simplePattern$hex$long: Overlay.Routes<Table>['simplePattern$hex$long'] = K.simplePattern$hex$long(
+	const simplePattern$hex$long: Overlay.Routes<Builders>['simplePattern$hex$long'] = K.simplePattern$hex$long(
 		F.buildSimplePattern,
 		integerHex.long
 	);
-	const simplePattern$hex$plain: Overlay.Routes<Table>['simplePattern$hex$plain'] = K.simplePattern$hex$plain(
+	const simplePattern$hex$plain: Overlay.Routes<Builders>['simplePattern$hex$plain'] = K.simplePattern$hex$plain(
 		F.buildSimplePattern,
 		integerHex.plain
 	);
-	const simplePattern$octal$long: Overlay.Routes<Table>['simplePattern$octal$long'] = K.simplePattern$octal$long(
+	const simplePattern$octal$long: Overlay.Routes<Builders>['simplePattern$octal$long'] = K.simplePattern$octal$long(
 		F.buildSimplePattern,
 		integerOctal.long
 	);
-	const simplePattern$octal$plain: Overlay.Routes<Table>['simplePattern$octal$plain'] = K.simplePattern$octal$plain(
+	const simplePattern$octal$plain: Overlay.Routes<Builders>['simplePattern$octal$plain'] = K.simplePattern$octal$plain(
 		F.buildSimplePattern,
 		integerOctal.plain
 	);
-	const simplePattern$binary$long: Overlay.Routes<Table>['simplePattern$binary$long'] = K.simplePattern$binary$long(
+	const simplePattern$binary$long: Overlay.Routes<Builders>['simplePattern$binary$long'] = K.simplePattern$binary$long(
 		F.buildSimplePattern,
 		integerBinary.long
 	);
-	const simplePattern$binary$plain: Overlay.Routes<Table>['simplePattern$binary$plain'] = K.simplePattern$binary$plain(
-		F.buildSimplePattern,
-		integerBinary.plain
-	);
-	const simplePattern$legacyOctal$long: Overlay.Routes<Table>['simplePattern$legacyOctal$long'] =
+	const simplePattern$binary$plain: Overlay.Routes<Builders>['simplePattern$binary$plain'] =
+		K.simplePattern$binary$plain(F.buildSimplePattern, integerBinary.plain);
+	const simplePattern$legacyOctal$long: Overlay.Routes<Builders>['simplePattern$legacyOctal$long'] =
 		K.simplePattern$legacyOctal$long(F.buildSimplePattern, integerLegacyOctal.long);
-	const simplePattern$legacyOctal$plain: Overlay.Routes<Table>['simplePattern$legacyOctal$plain'] =
+	const simplePattern$legacyOctal$plain: Overlay.Routes<Builders>['simplePattern$legacyOctal$plain'] =
 		K.simplePattern$legacyOctal$plain(F.buildSimplePattern, F.buildIntegerLegacyOctalPlain);
-	const simplePattern$decimal$long: Overlay.Routes<Table>['simplePattern$decimal$long'] = K.simplePattern$decimal$long(
-		F.buildSimplePattern,
-		integerDecimal.long
-	);
-	const simplePattern$decimal$imaginary: Overlay.Routes<Table>['simplePattern$decimal$imaginary'] =
+	const simplePattern$decimal$long: Overlay.Routes<Builders>['simplePattern$decimal$long'] =
+		K.simplePattern$decimal$long(F.buildSimplePattern, integerDecimal.long);
+	const simplePattern$decimal$imaginary: Overlay.Routes<Builders>['simplePattern$decimal$imaginary'] =
 		K.simplePattern$decimal$imaginary(F.buildSimplePattern, $at('buildIntegerDecimalImaginary'));
-	const simplePattern$decimal$plain: Overlay.Routes<Table>['simplePattern$decimal$plain'] =
+	const simplePattern$decimal$plain: Overlay.Routes<Builders>['simplePattern$decimal$plain'] =
 		K.simplePattern$decimal$plain(F.buildSimplePattern, $at('buildIntegerDecimalPlain'));
-	const simplePattern: Overlay.Routes<Table>['simplePattern'] = Object.freeze(
+	const simplePattern: Overlay.Routes<Builders>['simplePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildSimplePattern')), {
 			classPattern: simplePattern$classPattern,
 			list: simplePattern$list,
@@ -747,159 +725,157 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			wildcardPattern: simplePattern$wildcardPattern
 		} as const)
 	);
-	const casePattern$caseAsPattern: Overlay.Routes<Table>['casePattern$caseAsPattern'] = K.casePattern$caseAsPattern(
+	const casePattern$caseAsPattern: Overlay.Routes<Builders>['casePattern$caseAsPattern'] = K.casePattern$caseAsPattern(
 		F.buildCasePattern,
 		$at('buildCaseAsPattern')
 	);
-	const casePattern$keywordPattern: Overlay.Routes<Table>['casePattern$keywordPattern'] = K.casePattern$keywordPattern(
-		F.buildCasePattern,
-		$at('buildKeywordPattern')
-	);
-	const casePattern$simplePattern: Overlay.Routes<Table>['casePattern$simplePattern'] = K.casePattern$simplePattern(
+	const casePattern$keywordPattern: Overlay.Routes<Builders>['casePattern$keywordPattern'] =
+		K.casePattern$keywordPattern(F.buildCasePattern, $at('buildKeywordPattern'));
+	const casePattern$simplePattern: Overlay.Routes<Builders>['casePattern$simplePattern'] = K.casePattern$simplePattern(
 		F.buildCasePattern,
 		$at('buildSimplePattern')
 	);
-	const casePattern$keywordPattern$classPattern: Overlay.Routes<Table>['casePattern$keywordPattern$classPattern'] =
+	const casePattern$keywordPattern$classPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$classPattern'] =
 		K.casePattern$keywordPattern$classPattern(F.buildCasePattern, keywordPattern.classPattern);
-	const casePattern$keywordPattern$list: Overlay.Routes<Table>['casePattern$keywordPattern$list'] =
+	const casePattern$keywordPattern$list: Overlay.Routes<Builders>['casePattern$keywordPattern$list'] =
 		K.casePattern$keywordPattern$list(F.buildCasePattern, keywordPattern.list);
-	const casePattern$keywordPattern$dictionary: Overlay.Routes<Table>['casePattern$keywordPattern$dictionary'] =
+	const casePattern$keywordPattern$dictionary: Overlay.Routes<Builders>['casePattern$keywordPattern$dictionary'] =
 		K.casePattern$keywordPattern$dictionary(F.buildCasePattern, keywordPattern.dictionary);
-	const casePattern$keywordPattern$unionPattern: Overlay.Routes<Table>['casePattern$keywordPattern$unionPattern'] =
+	const casePattern$keywordPattern$unionPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$unionPattern'] =
 		K.casePattern$keywordPattern$unionPattern(F.buildCasePattern, keywordPattern.unionPattern);
-	const casePattern$keywordPattern$caseListPattern: Overlay.Routes<Table>['casePattern$keywordPattern$caseListPattern'] =
+	const casePattern$keywordPattern$caseListPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseListPattern'] =
 		K.casePattern$keywordPattern$caseListPattern(F.buildCasePattern, keywordPattern.caseListPattern);
-	const casePattern$keywordPattern$caseTuplePattern: Overlay.Routes<Table>['casePattern$keywordPattern$caseTuplePattern'] =
+	const casePattern$keywordPattern$caseTuplePattern: Overlay.Routes<Builders>['casePattern$keywordPattern$caseTuplePattern'] =
 		K.casePattern$keywordPattern$caseTuplePattern(F.buildCasePattern, keywordPattern.caseTuplePattern);
-	const casePattern$keywordPattern$dictPattern: Overlay.Routes<Table>['casePattern$keywordPattern$dictPattern'] =
+	const casePattern$keywordPattern$dictPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$dictPattern'] =
 		K.casePattern$keywordPattern$dictPattern(F.buildCasePattern, keywordPattern.dictPattern);
-	const casePattern$keywordPattern$string: Overlay.Routes<Table>['casePattern$keywordPattern$string'] =
+	const casePattern$keywordPattern$string: Overlay.Routes<Builders>['casePattern$keywordPattern$string'] =
 		K.casePattern$keywordPattern$string(F.buildCasePattern, keywordPattern.string);
-	const casePattern$keywordPattern$concatenatedString: Overlay.Routes<Table>['casePattern$keywordPattern$concatenatedString'] =
+	const casePattern$keywordPattern$concatenatedString: Overlay.Routes<Builders>['casePattern$keywordPattern$concatenatedString'] =
 		K.casePattern$keywordPattern$concatenatedString(F.buildCasePattern, keywordPattern.concatenatedString);
-	const casePattern$keywordPattern$true: Overlay.Routes<Table>['casePattern$keywordPattern$true'] =
+	const casePattern$keywordPattern$true: Overlay.Routes<Builders>['casePattern$keywordPattern$true'] =
 		K.casePattern$keywordPattern$true(F.buildCasePattern, keywordPattern.true);
-	const casePattern$keywordPattern$false: Overlay.Routes<Table>['casePattern$keywordPattern$false'] =
+	const casePattern$keywordPattern$false: Overlay.Routes<Builders>['casePattern$keywordPattern$false'] =
 		K.casePattern$keywordPattern$false(F.buildCasePattern, keywordPattern.false);
-	const casePattern$keywordPattern$none: Overlay.Routes<Table>['casePattern$keywordPattern$none'] =
+	const casePattern$keywordPattern$none: Overlay.Routes<Builders>['casePattern$keywordPattern$none'] =
 		K.casePattern$keywordPattern$none(F.buildCasePattern, keywordPattern.none);
-	const casePattern$keywordPattern$hex: Overlay.Routes<Table>['casePattern$keywordPattern$hex'] =
+	const casePattern$keywordPattern$hex: Overlay.Routes<Builders>['casePattern$keywordPattern$hex'] =
 		K.casePattern$keywordPattern$hex(F.buildCasePattern, keywordPattern.hex);
-	const casePattern$keywordPattern$octal: Overlay.Routes<Table>['casePattern$keywordPattern$octal'] =
+	const casePattern$keywordPattern$octal: Overlay.Routes<Builders>['casePattern$keywordPattern$octal'] =
 		K.casePattern$keywordPattern$octal(F.buildCasePattern, keywordPattern.octal);
-	const casePattern$keywordPattern$binary: Overlay.Routes<Table>['casePattern$keywordPattern$binary'] =
+	const casePattern$keywordPattern$binary: Overlay.Routes<Builders>['casePattern$keywordPattern$binary'] =
 		K.casePattern$keywordPattern$binary(F.buildCasePattern, keywordPattern.binary);
-	const casePattern$keywordPattern$legacyOctal: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal'] =
+	const casePattern$keywordPattern$legacyOctal: Overlay.Routes<Builders>['casePattern$keywordPattern$legacyOctal'] =
 		K.casePattern$keywordPattern$legacyOctal(F.buildCasePattern, keywordPattern.legacyOctal);
-	const casePattern$keywordPattern$decimal: Overlay.Routes<Table>['casePattern$keywordPattern$decimal'] =
+	const casePattern$keywordPattern$decimal: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal'] =
 		K.casePattern$keywordPattern$decimal(F.buildCasePattern, keywordPattern.decimal);
-	const casePattern$keywordPattern$point: Overlay.Routes<Table>['casePattern$keywordPattern$point'] =
+	const casePattern$keywordPattern$point: Overlay.Routes<Builders>['casePattern$keywordPattern$point'] =
 		K.casePattern$keywordPattern$point(F.buildCasePattern, keywordPattern.point);
-	const casePattern$keywordPattern$leadingPoint: Overlay.Routes<Table>['casePattern$keywordPattern$leadingPoint'] =
+	const casePattern$keywordPattern$leadingPoint: Overlay.Routes<Builders>['casePattern$keywordPattern$leadingPoint'] =
 		K.casePattern$keywordPattern$leadingPoint(F.buildCasePattern, keywordPattern.leadingPoint);
-	const casePattern$keywordPattern$scientific: Overlay.Routes<Table>['casePattern$keywordPattern$scientific'] =
+	const casePattern$keywordPattern$scientific: Overlay.Routes<Builders>['casePattern$keywordPattern$scientific'] =
 		K.casePattern$keywordPattern$scientific(F.buildCasePattern, keywordPattern.scientific);
-	const casePattern$keywordPattern$negative: Overlay.Routes<Table>['casePattern$keywordPattern$negative'] =
+	const casePattern$keywordPattern$negative: Overlay.Routes<Builders>['casePattern$keywordPattern$negative'] =
 		K.casePattern$keywordPattern$negative(F.buildCasePattern, keywordPattern.negative);
-	const casePattern$keywordPattern$complexPattern: Overlay.Routes<Table>['casePattern$keywordPattern$complexPattern'] =
+	const casePattern$keywordPattern$complexPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$complexPattern'] =
 		K.casePattern$keywordPattern$complexPattern(F.buildCasePattern, keywordPattern.complexPattern);
-	const casePattern$keywordPattern$dottedName: Overlay.Routes<Table>['casePattern$keywordPattern$dottedName'] =
+	const casePattern$keywordPattern$dottedName: Overlay.Routes<Builders>['casePattern$keywordPattern$dottedName'] =
 		K.casePattern$keywordPattern$dottedName(F.buildCasePattern, keywordPattern.dottedName);
-	const casePattern$keywordPattern$wildcardPattern: Overlay.Routes<Table>['casePattern$keywordPattern$wildcardPattern'] =
+	const casePattern$keywordPattern$wildcardPattern: Overlay.Routes<Builders>['casePattern$keywordPattern$wildcardPattern'] =
 		K.casePattern$keywordPattern$wildcardPattern(F.buildCasePattern, keywordPattern.wildcardPattern);
-	const casePattern$keywordPattern$hex$long: Overlay.Routes<Table>['casePattern$keywordPattern$hex$long'] =
+	const casePattern$keywordPattern$hex$long: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$long'] =
 		K.casePattern$keywordPattern$hex$long(F.buildCasePattern, keywordPattern.hex.long);
-	const casePattern$keywordPattern$hex$plain: Overlay.Routes<Table>['casePattern$keywordPattern$hex$plain'] =
+	const casePattern$keywordPattern$hex$plain: Overlay.Routes<Builders>['casePattern$keywordPattern$hex$plain'] =
 		K.casePattern$keywordPattern$hex$plain(F.buildCasePattern, keywordPattern.hex.plain);
-	const casePattern$keywordPattern$octal$long: Overlay.Routes<Table>['casePattern$keywordPattern$octal$long'] =
+	const casePattern$keywordPattern$octal$long: Overlay.Routes<Builders>['casePattern$keywordPattern$octal$long'] =
 		K.casePattern$keywordPattern$octal$long(F.buildCasePattern, keywordPattern.octal.long);
-	const casePattern$keywordPattern$octal$plain: Overlay.Routes<Table>['casePattern$keywordPattern$octal$plain'] =
+	const casePattern$keywordPattern$octal$plain: Overlay.Routes<Builders>['casePattern$keywordPattern$octal$plain'] =
 		K.casePattern$keywordPattern$octal$plain(F.buildCasePattern, keywordPattern.octal.plain);
-	const casePattern$keywordPattern$binary$long: Overlay.Routes<Table>['casePattern$keywordPattern$binary$long'] =
+	const casePattern$keywordPattern$binary$long: Overlay.Routes<Builders>['casePattern$keywordPattern$binary$long'] =
 		K.casePattern$keywordPattern$binary$long(F.buildCasePattern, keywordPattern.binary.long);
-	const casePattern$keywordPattern$binary$plain: Overlay.Routes<Table>['casePattern$keywordPattern$binary$plain'] =
+	const casePattern$keywordPattern$binary$plain: Overlay.Routes<Builders>['casePattern$keywordPattern$binary$plain'] =
 		K.casePattern$keywordPattern$binary$plain(F.buildCasePattern, keywordPattern.binary.plain);
-	const casePattern$keywordPattern$legacyOctal$long: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal$long'] =
+	const casePattern$keywordPattern$legacyOctal$long: Overlay.Routes<Builders>['casePattern$keywordPattern$legacyOctal$long'] =
 		K.casePattern$keywordPattern$legacyOctal$long(F.buildCasePattern, keywordPattern.legacyOctal.long);
-	const casePattern$keywordPattern$legacyOctal$plain: Overlay.Routes<Table>['casePattern$keywordPattern$legacyOctal$plain'] =
+	const casePattern$keywordPattern$legacyOctal$plain: Overlay.Routes<Builders>['casePattern$keywordPattern$legacyOctal$plain'] =
 		K.casePattern$keywordPattern$legacyOctal$plain(F.buildCasePattern, keywordPattern.legacyOctal.plain);
-	const casePattern$keywordPattern$decimal$long: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$long'] =
+	const casePattern$keywordPattern$decimal$long: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal$long'] =
 		K.casePattern$keywordPattern$decimal$long(F.buildCasePattern, keywordPattern.decimal.long);
-	const casePattern$keywordPattern$decimal$imaginary: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$imaginary'] =
+	const casePattern$keywordPattern$decimal$imaginary: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal$imaginary'] =
 		K.casePattern$keywordPattern$decimal$imaginary(F.buildCasePattern, keywordPattern.decimal.imaginary);
-	const casePattern$keywordPattern$decimal$plain: Overlay.Routes<Table>['casePattern$keywordPattern$decimal$plain'] =
+	const casePattern$keywordPattern$decimal$plain: Overlay.Routes<Builders>['casePattern$keywordPattern$decimal$plain'] =
 		K.casePattern$keywordPattern$decimal$plain(F.buildCasePattern, keywordPattern.decimal.plain);
-	const casePattern$simplePattern$classPattern: Overlay.Routes<Table>['casePattern$simplePattern$classPattern'] =
+	const casePattern$simplePattern$classPattern: Overlay.Routes<Builders>['casePattern$simplePattern$classPattern'] =
 		K.casePattern$simplePattern$classPattern(F.buildCasePattern, simplePattern.classPattern);
-	const casePattern$simplePattern$list: Overlay.Routes<Table>['casePattern$simplePattern$list'] =
+	const casePattern$simplePattern$list: Overlay.Routes<Builders>['casePattern$simplePattern$list'] =
 		K.casePattern$simplePattern$list(F.buildCasePattern, simplePattern.list);
-	const casePattern$simplePattern$dictionary: Overlay.Routes<Table>['casePattern$simplePattern$dictionary'] =
+	const casePattern$simplePattern$dictionary: Overlay.Routes<Builders>['casePattern$simplePattern$dictionary'] =
 		K.casePattern$simplePattern$dictionary(F.buildCasePattern, simplePattern.dictionary);
-	const casePattern$simplePattern$unionPattern: Overlay.Routes<Table>['casePattern$simplePattern$unionPattern'] =
+	const casePattern$simplePattern$unionPattern: Overlay.Routes<Builders>['casePattern$simplePattern$unionPattern'] =
 		K.casePattern$simplePattern$unionPattern(F.buildCasePattern, simplePattern.unionPattern);
-	const casePattern$simplePattern$caseListPattern: Overlay.Routes<Table>['casePattern$simplePattern$caseListPattern'] =
+	const casePattern$simplePattern$caseListPattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseListPattern'] =
 		K.casePattern$simplePattern$caseListPattern(F.buildCasePattern, simplePattern.caseListPattern);
-	const casePattern$simplePattern$caseTuplePattern: Overlay.Routes<Table>['casePattern$simplePattern$caseTuplePattern'] =
+	const casePattern$simplePattern$caseTuplePattern: Overlay.Routes<Builders>['casePattern$simplePattern$caseTuplePattern'] =
 		K.casePattern$simplePattern$caseTuplePattern(F.buildCasePattern, simplePattern.caseTuplePattern);
-	const casePattern$simplePattern$dictPattern: Overlay.Routes<Table>['casePattern$simplePattern$dictPattern'] =
+	const casePattern$simplePattern$dictPattern: Overlay.Routes<Builders>['casePattern$simplePattern$dictPattern'] =
 		K.casePattern$simplePattern$dictPattern(F.buildCasePattern, simplePattern.dictPattern);
-	const casePattern$simplePattern$string: Overlay.Routes<Table>['casePattern$simplePattern$string'] =
+	const casePattern$simplePattern$string: Overlay.Routes<Builders>['casePattern$simplePattern$string'] =
 		K.casePattern$simplePattern$string(F.buildCasePattern, simplePattern.string);
-	const casePattern$simplePattern$concatenatedString: Overlay.Routes<Table>['casePattern$simplePattern$concatenatedString'] =
+	const casePattern$simplePattern$concatenatedString: Overlay.Routes<Builders>['casePattern$simplePattern$concatenatedString'] =
 		K.casePattern$simplePattern$concatenatedString(F.buildCasePattern, simplePattern.concatenatedString);
-	const casePattern$simplePattern$true: Overlay.Routes<Table>['casePattern$simplePattern$true'] =
+	const casePattern$simplePattern$true: Overlay.Routes<Builders>['casePattern$simplePattern$true'] =
 		K.casePattern$simplePattern$true(F.buildCasePattern, simplePattern.true);
-	const casePattern$simplePattern$false: Overlay.Routes<Table>['casePattern$simplePattern$false'] =
+	const casePattern$simplePattern$false: Overlay.Routes<Builders>['casePattern$simplePattern$false'] =
 		K.casePattern$simplePattern$false(F.buildCasePattern, simplePattern.false);
-	const casePattern$simplePattern$none: Overlay.Routes<Table>['casePattern$simplePattern$none'] =
+	const casePattern$simplePattern$none: Overlay.Routes<Builders>['casePattern$simplePattern$none'] =
 		K.casePattern$simplePattern$none(F.buildCasePattern, simplePattern.none);
-	const casePattern$simplePattern$hex: Overlay.Routes<Table>['casePattern$simplePattern$hex'] =
+	const casePattern$simplePattern$hex: Overlay.Routes<Builders>['casePattern$simplePattern$hex'] =
 		K.casePattern$simplePattern$hex(F.buildCasePattern, simplePattern.hex);
-	const casePattern$simplePattern$octal: Overlay.Routes<Table>['casePattern$simplePattern$octal'] =
+	const casePattern$simplePattern$octal: Overlay.Routes<Builders>['casePattern$simplePattern$octal'] =
 		K.casePattern$simplePattern$octal(F.buildCasePattern, simplePattern.octal);
-	const casePattern$simplePattern$binary: Overlay.Routes<Table>['casePattern$simplePattern$binary'] =
+	const casePattern$simplePattern$binary: Overlay.Routes<Builders>['casePattern$simplePattern$binary'] =
 		K.casePattern$simplePattern$binary(F.buildCasePattern, simplePattern.binary);
-	const casePattern$simplePattern$legacyOctal: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal'] =
+	const casePattern$simplePattern$legacyOctal: Overlay.Routes<Builders>['casePattern$simplePattern$legacyOctal'] =
 		K.casePattern$simplePattern$legacyOctal(F.buildCasePattern, simplePattern.legacyOctal);
-	const casePattern$simplePattern$decimal: Overlay.Routes<Table>['casePattern$simplePattern$decimal'] =
+	const casePattern$simplePattern$decimal: Overlay.Routes<Builders>['casePattern$simplePattern$decimal'] =
 		K.casePattern$simplePattern$decimal(F.buildCasePattern, simplePattern.decimal);
-	const casePattern$simplePattern$point: Overlay.Routes<Table>['casePattern$simplePattern$point'] =
+	const casePattern$simplePattern$point: Overlay.Routes<Builders>['casePattern$simplePattern$point'] =
 		K.casePattern$simplePattern$point(F.buildCasePattern, simplePattern.point);
-	const casePattern$simplePattern$leadingPoint: Overlay.Routes<Table>['casePattern$simplePattern$leadingPoint'] =
+	const casePattern$simplePattern$leadingPoint: Overlay.Routes<Builders>['casePattern$simplePattern$leadingPoint'] =
 		K.casePattern$simplePattern$leadingPoint(F.buildCasePattern, simplePattern.leadingPoint);
-	const casePattern$simplePattern$scientific: Overlay.Routes<Table>['casePattern$simplePattern$scientific'] =
+	const casePattern$simplePattern$scientific: Overlay.Routes<Builders>['casePattern$simplePattern$scientific'] =
 		K.casePattern$simplePattern$scientific(F.buildCasePattern, simplePattern.scientific);
-	const casePattern$simplePattern$negative: Overlay.Routes<Table>['casePattern$simplePattern$negative'] =
+	const casePattern$simplePattern$negative: Overlay.Routes<Builders>['casePattern$simplePattern$negative'] =
 		K.casePattern$simplePattern$negative(F.buildCasePattern, simplePattern.negative);
-	const casePattern$simplePattern$complexPattern: Overlay.Routes<Table>['casePattern$simplePattern$complexPattern'] =
+	const casePattern$simplePattern$complexPattern: Overlay.Routes<Builders>['casePattern$simplePattern$complexPattern'] =
 		K.casePattern$simplePattern$complexPattern(F.buildCasePattern, simplePattern.complexPattern);
-	const casePattern$simplePattern$dottedName: Overlay.Routes<Table>['casePattern$simplePattern$dottedName'] =
+	const casePattern$simplePattern$dottedName: Overlay.Routes<Builders>['casePattern$simplePattern$dottedName'] =
 		K.casePattern$simplePattern$dottedName(F.buildCasePattern, simplePattern.dottedName);
-	const casePattern$simplePattern$wildcardPattern: Overlay.Routes<Table>['casePattern$simplePattern$wildcardPattern'] =
+	const casePattern$simplePattern$wildcardPattern: Overlay.Routes<Builders>['casePattern$simplePattern$wildcardPattern'] =
 		K.casePattern$simplePattern$wildcardPattern(F.buildCasePattern, simplePattern.wildcardPattern);
-	const casePattern$simplePattern$hex$long: Overlay.Routes<Table>['casePattern$simplePattern$hex$long'] =
+	const casePattern$simplePattern$hex$long: Overlay.Routes<Builders>['casePattern$simplePattern$hex$long'] =
 		K.casePattern$simplePattern$hex$long(F.buildCasePattern, simplePattern.hex.long);
-	const casePattern$simplePattern$hex$plain: Overlay.Routes<Table>['casePattern$simplePattern$hex$plain'] =
+	const casePattern$simplePattern$hex$plain: Overlay.Routes<Builders>['casePattern$simplePattern$hex$plain'] =
 		K.casePattern$simplePattern$hex$plain(F.buildCasePattern, simplePattern.hex.plain);
-	const casePattern$simplePattern$octal$long: Overlay.Routes<Table>['casePattern$simplePattern$octal$long'] =
+	const casePattern$simplePattern$octal$long: Overlay.Routes<Builders>['casePattern$simplePattern$octal$long'] =
 		K.casePattern$simplePattern$octal$long(F.buildCasePattern, simplePattern.octal.long);
-	const casePattern$simplePattern$octal$plain: Overlay.Routes<Table>['casePattern$simplePattern$octal$plain'] =
+	const casePattern$simplePattern$octal$plain: Overlay.Routes<Builders>['casePattern$simplePattern$octal$plain'] =
 		K.casePattern$simplePattern$octal$plain(F.buildCasePattern, simplePattern.octal.plain);
-	const casePattern$simplePattern$binary$long: Overlay.Routes<Table>['casePattern$simplePattern$binary$long'] =
+	const casePattern$simplePattern$binary$long: Overlay.Routes<Builders>['casePattern$simplePattern$binary$long'] =
 		K.casePattern$simplePattern$binary$long(F.buildCasePattern, simplePattern.binary.long);
-	const casePattern$simplePattern$binary$plain: Overlay.Routes<Table>['casePattern$simplePattern$binary$plain'] =
+	const casePattern$simplePattern$binary$plain: Overlay.Routes<Builders>['casePattern$simplePattern$binary$plain'] =
 		K.casePattern$simplePattern$binary$plain(F.buildCasePattern, simplePattern.binary.plain);
-	const casePattern$simplePattern$legacyOctal$long: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal$long'] =
+	const casePattern$simplePattern$legacyOctal$long: Overlay.Routes<Builders>['casePattern$simplePattern$legacyOctal$long'] =
 		K.casePattern$simplePattern$legacyOctal$long(F.buildCasePattern, simplePattern.legacyOctal.long);
-	const casePattern$simplePattern$legacyOctal$plain: Overlay.Routes<Table>['casePattern$simplePattern$legacyOctal$plain'] =
+	const casePattern$simplePattern$legacyOctal$plain: Overlay.Routes<Builders>['casePattern$simplePattern$legacyOctal$plain'] =
 		K.casePattern$simplePattern$legacyOctal$plain(F.buildCasePattern, simplePattern.legacyOctal.plain);
-	const casePattern$simplePattern$decimal$long: Overlay.Routes<Table>['casePattern$simplePattern$decimal$long'] =
+	const casePattern$simplePattern$decimal$long: Overlay.Routes<Builders>['casePattern$simplePattern$decimal$long'] =
 		K.casePattern$simplePattern$decimal$long(F.buildCasePattern, simplePattern.decimal.long);
-	const casePattern$simplePattern$decimal$imaginary: Overlay.Routes<Table>['casePattern$simplePattern$decimal$imaginary'] =
+	const casePattern$simplePattern$decimal$imaginary: Overlay.Routes<Builders>['casePattern$simplePattern$decimal$imaginary'] =
 		K.casePattern$simplePattern$decimal$imaginary(F.buildCasePattern, simplePattern.decimal.imaginary);
-	const casePattern$simplePattern$decimal$plain: Overlay.Routes<Table>['casePattern$simplePattern$decimal$plain'] =
+	const casePattern$simplePattern$decimal$plain: Overlay.Routes<Builders>['casePattern$simplePattern$decimal$plain'] =
 		K.casePattern$simplePattern$decimal$plain(F.buildCasePattern, simplePattern.decimal.plain);
-	const casePattern: Overlay.Routes<Table>['casePattern'] = Object.freeze(
+	const casePattern: Overlay.Routes<Builders>['casePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildCasePattern')), {
 			caseAsPattern: casePattern$caseAsPattern,
 			keywordPattern: Object.freeze(
@@ -1012,111 +988,103 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const keyValuePattern$classPattern: Overlay.Routes<Table>['keyValuePattern$classPattern'] =
+	const keyValuePattern$classPattern: Overlay.Routes<Builders>['keyValuePattern$classPattern'] =
 		K.keyValuePattern$classPattern($at('buildKeyValuePattern'), classPattern);
-	const keyValuePattern$list: Overlay.Routes<Table>['keyValuePattern$list'] = K.keyValuePattern$list(
+	const keyValuePattern$list: Overlay.Routes<Builders>['keyValuePattern$list'] = K.keyValuePattern$list(
 		$at('buildKeyValuePattern'),
 		$at('buildRestPattern')
 	);
-	const keyValuePattern$dictionary: Overlay.Routes<Table>['keyValuePattern$dictionary'] = K.keyValuePattern$dictionary(
-		$at('buildKeyValuePattern'),
-		$at('buildMapRestPattern')
-	);
-	const keyValuePattern$unionPattern: Overlay.Routes<Table>['keyValuePattern$unionPattern'] =
+	const keyValuePattern$dictionary: Overlay.Routes<Builders>['keyValuePattern$dictionary'] =
+		K.keyValuePattern$dictionary($at('buildKeyValuePattern'), $at('buildMapRestPattern'));
+	const keyValuePattern$unionPattern: Overlay.Routes<Builders>['keyValuePattern$unionPattern'] =
 		K.keyValuePattern$unionPattern($at('buildKeyValuePattern'), $at('buildUnionPattern'));
-	const keyValuePattern$caseListPattern: Overlay.Routes<Table>['keyValuePattern$caseListPattern'] =
+	const keyValuePattern$caseListPattern: Overlay.Routes<Builders>['keyValuePattern$caseListPattern'] =
 		K.keyValuePattern$caseListPattern($at('buildKeyValuePattern'), $at('buildCaseListPattern'));
-	const keyValuePattern$caseTuplePattern: Overlay.Routes<Table>['keyValuePattern$caseTuplePattern'] =
+	const keyValuePattern$caseTuplePattern: Overlay.Routes<Builders>['keyValuePattern$caseTuplePattern'] =
 		K.keyValuePattern$caseTuplePattern($at('buildKeyValuePattern'), $at('buildCaseTuplePattern'));
-	const keyValuePattern$dictPattern: Overlay.Routes<Table>['keyValuePattern$dictPattern'] =
+	const keyValuePattern$dictPattern: Overlay.Routes<Builders>['keyValuePattern$dictPattern'] =
 		K.keyValuePattern$dictPattern($at('buildKeyValuePattern'), $at('buildDictPattern'));
-	const keyValuePattern$string: Overlay.Routes<Table>['keyValuePattern$string'] = K.keyValuePattern$string(
+	const keyValuePattern$string: Overlay.Routes<Builders>['keyValuePattern$string'] = K.keyValuePattern$string(
 		$at('buildKeyValuePattern'),
 		string
 	);
-	const keyValuePattern$concatenatedString: Overlay.Routes<Table>['keyValuePattern$concatenatedString'] =
+	const keyValuePattern$concatenatedString: Overlay.Routes<Builders>['keyValuePattern$concatenatedString'] =
 		K.keyValuePattern$concatenatedString($at('buildKeyValuePattern'), $at('buildConcatenatedString'));
-	const keyValuePattern$true: Overlay.Routes<Table>['keyValuePattern$true'] = K.keyValuePattern$true(
+	const keyValuePattern$true: Overlay.Routes<Builders>['keyValuePattern$true'] = K.keyValuePattern$true(
 		$at('buildKeyValuePattern'),
 		TSKindId.True
 	);
-	const keyValuePattern$false: Overlay.Routes<Table>['keyValuePattern$false'] = K.keyValuePattern$false(
+	const keyValuePattern$false: Overlay.Routes<Builders>['keyValuePattern$false'] = K.keyValuePattern$false(
 		$at('buildKeyValuePattern'),
 		TSKindId.False
 	);
-	const keyValuePattern$none: Overlay.Routes<Table>['keyValuePattern$none'] = K.keyValuePattern$none(
+	const keyValuePattern$none: Overlay.Routes<Builders>['keyValuePattern$none'] = K.keyValuePattern$none(
 		$at('buildKeyValuePattern'),
 		TSKindId.None
 	);
-	const keyValuePattern$hex: Overlay.Routes<Table>['keyValuePattern$hex'] = K.keyValuePattern$hex(
+	const keyValuePattern$hex: Overlay.Routes<Builders>['keyValuePattern$hex'] = K.keyValuePattern$hex(
 		$at('buildKeyValuePattern'),
 		integerHex
 	);
-	const keyValuePattern$octal: Overlay.Routes<Table>['keyValuePattern$octal'] = K.keyValuePattern$octal(
+	const keyValuePattern$octal: Overlay.Routes<Builders>['keyValuePattern$octal'] = K.keyValuePattern$octal(
 		$at('buildKeyValuePattern'),
 		integerOctal
 	);
-	const keyValuePattern$binary: Overlay.Routes<Table>['keyValuePattern$binary'] = K.keyValuePattern$binary(
+	const keyValuePattern$binary: Overlay.Routes<Builders>['keyValuePattern$binary'] = K.keyValuePattern$binary(
 		$at('buildKeyValuePattern'),
 		integerBinary
 	);
-	const keyValuePattern$legacyOctal: Overlay.Routes<Table>['keyValuePattern$legacyOctal'] =
+	const keyValuePattern$legacyOctal: Overlay.Routes<Builders>['keyValuePattern$legacyOctal'] =
 		K.keyValuePattern$legacyOctal($at('buildKeyValuePattern'), integerLegacyOctal);
-	const keyValuePattern$decimal: Overlay.Routes<Table>['keyValuePattern$decimal'] = K.keyValuePattern$decimal(
+	const keyValuePattern$decimal: Overlay.Routes<Builders>['keyValuePattern$decimal'] = K.keyValuePattern$decimal(
 		$at('buildKeyValuePattern'),
 		integerDecimal
 	);
-	const keyValuePattern$point: Overlay.Routes<Table>['keyValuePattern$point'] = K.keyValuePattern$point(
+	const keyValuePattern$point: Overlay.Routes<Builders>['keyValuePattern$point'] = K.keyValuePattern$point(
 		$at('buildKeyValuePattern'),
 		floatPoint
 	);
-	const keyValuePattern$leadingPoint: Overlay.Routes<Table>['keyValuePattern$leadingPoint'] =
+	const keyValuePattern$leadingPoint: Overlay.Routes<Builders>['keyValuePattern$leadingPoint'] =
 		K.keyValuePattern$leadingPoint($at('buildKeyValuePattern'), floatLeadingPoint);
-	const keyValuePattern$scientific: Overlay.Routes<Table>['keyValuePattern$scientific'] = K.keyValuePattern$scientific(
-		$at('buildKeyValuePattern'),
-		$at('buildFloatScientific')
-	);
-	const keyValuePattern$negative: Overlay.Routes<Table>['keyValuePattern$negative'] = K.keyValuePattern$negative(
+	const keyValuePattern$scientific: Overlay.Routes<Builders>['keyValuePattern$scientific'] =
+		K.keyValuePattern$scientific($at('buildKeyValuePattern'), $at('buildFloatScientific'));
+	const keyValuePattern$negative: Overlay.Routes<Builders>['keyValuePattern$negative'] = K.keyValuePattern$negative(
 		$at('buildKeyValuePattern'),
 		$at('buildSimplePatternNegative')
 	);
-	const keyValuePattern$complexPattern: Overlay.Routes<Table>['keyValuePattern$complexPattern'] =
+	const keyValuePattern$complexPattern: Overlay.Routes<Builders>['keyValuePattern$complexPattern'] =
 		K.keyValuePattern$complexPattern($at('buildKeyValuePattern'), $at('buildComplexPattern'));
-	const keyValuePattern$dottedName: Overlay.Routes<Table>['keyValuePattern$dottedName'] = K.keyValuePattern$dottedName(
-		$at('buildKeyValuePattern'),
-		$at('buildDottedName')
-	);
-	const keyValuePattern$wildcardPattern: Overlay.Routes<Table>['keyValuePattern$wildcardPattern'] =
+	const keyValuePattern$dottedName: Overlay.Routes<Builders>['keyValuePattern$dottedName'] =
+		K.keyValuePattern$dottedName($at('buildKeyValuePattern'), $at('buildDottedName'));
+	const keyValuePattern$wildcardPattern: Overlay.Routes<Builders>['keyValuePattern$wildcardPattern'] =
 		K.keyValuePattern$wildcardPattern($at('buildKeyValuePattern'), TSKindId.WildcardPattern);
-	const keyValuePattern$hex$long: Overlay.Routes<Table>['keyValuePattern$hex$long'] = K.keyValuePattern$hex$long(
+	const keyValuePattern$hex$long: Overlay.Routes<Builders>['keyValuePattern$hex$long'] = K.keyValuePattern$hex$long(
 		$at('buildKeyValuePattern'),
 		integerHex.long
 	);
-	const keyValuePattern$hex$plain: Overlay.Routes<Table>['keyValuePattern$hex$plain'] = K.keyValuePattern$hex$plain(
+	const keyValuePattern$hex$plain: Overlay.Routes<Builders>['keyValuePattern$hex$plain'] = K.keyValuePattern$hex$plain(
 		$at('buildKeyValuePattern'),
 		integerHex.plain
 	);
-	const keyValuePattern$octal$long: Overlay.Routes<Table>['keyValuePattern$octal$long'] = K.keyValuePattern$octal$long(
-		$at('buildKeyValuePattern'),
-		integerOctal.long
-	);
-	const keyValuePattern$octal$plain: Overlay.Routes<Table>['keyValuePattern$octal$plain'] =
+	const keyValuePattern$octal$long: Overlay.Routes<Builders>['keyValuePattern$octal$long'] =
+		K.keyValuePattern$octal$long($at('buildKeyValuePattern'), integerOctal.long);
+	const keyValuePattern$octal$plain: Overlay.Routes<Builders>['keyValuePattern$octal$plain'] =
 		K.keyValuePattern$octal$plain($at('buildKeyValuePattern'), integerOctal.plain);
-	const keyValuePattern$binary$long: Overlay.Routes<Table>['keyValuePattern$binary$long'] =
+	const keyValuePattern$binary$long: Overlay.Routes<Builders>['keyValuePattern$binary$long'] =
 		K.keyValuePattern$binary$long($at('buildKeyValuePattern'), integerBinary.long);
-	const keyValuePattern$binary$plain: Overlay.Routes<Table>['keyValuePattern$binary$plain'] =
+	const keyValuePattern$binary$plain: Overlay.Routes<Builders>['keyValuePattern$binary$plain'] =
 		K.keyValuePattern$binary$plain($at('buildKeyValuePattern'), integerBinary.plain);
-	const keyValuePattern$legacyOctal$long: Overlay.Routes<Table>['keyValuePattern$legacyOctal$long'] =
+	const keyValuePattern$legacyOctal$long: Overlay.Routes<Builders>['keyValuePattern$legacyOctal$long'] =
 		K.keyValuePattern$legacyOctal$long($at('buildKeyValuePattern'), integerLegacyOctal.long);
-	const keyValuePattern$legacyOctal$plain: Overlay.Routes<Table>['keyValuePattern$legacyOctal$plain'] =
+	const keyValuePattern$legacyOctal$plain: Overlay.Routes<Builders>['keyValuePattern$legacyOctal$plain'] =
 		K.keyValuePattern$legacyOctal$plain($at('buildKeyValuePattern'), F.buildIntegerLegacyOctalPlain);
-	const keyValuePattern$decimal$long: Overlay.Routes<Table>['keyValuePattern$decimal$long'] =
+	const keyValuePattern$decimal$long: Overlay.Routes<Builders>['keyValuePattern$decimal$long'] =
 		K.keyValuePattern$decimal$long($at('buildKeyValuePattern'), integerDecimal.long);
-	const keyValuePattern$decimal$imaginary: Overlay.Routes<Table>['keyValuePattern$decimal$imaginary'] =
+	const keyValuePattern$decimal$imaginary: Overlay.Routes<Builders>['keyValuePattern$decimal$imaginary'] =
 		K.keyValuePattern$decimal$imaginary($at('buildKeyValuePattern'), $at('buildIntegerDecimalImaginary'));
-	const keyValuePattern$decimal$plain: Overlay.Routes<Table>['keyValuePattern$decimal$plain'] =
+	const keyValuePattern$decimal$plain: Overlay.Routes<Builders>['keyValuePattern$decimal$plain'] =
 		K.keyValuePattern$decimal$plain($at('buildKeyValuePattern'), $at('buildIntegerDecimalPlain'));
-	const keyValuePattern: Overlay.Routes<Table>['keyValuePattern'] = Object.freeze(
+	const keyValuePattern: Overlay.Routes<Builders>['keyValuePattern'] = Object.freeze(
 		Object.assign(delegate($at('buildKeyValuePattern')), {
 			classPattern: keyValuePattern$classPattern,
 			list: keyValuePattern$list,
@@ -1170,7 +1138,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			wildcardPattern: keyValuePattern$wildcardPattern
 		} as const)
 	);
-	const integer: Overlay.Routes<Table>['integer'] = Object.freeze(
+	const integer: Overlay.Routes<Builders>['integer'] = Object.freeze(
 		Object.assign(delegate(F.buildIntegerDecimalPlain), {
 			hex: integerHex,
 			octal: integerOctal,
@@ -1179,7 +1147,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			decimal: integerDecimal
 		} as const)
 	);
-	const primaryExpression: Overlay.Routes<Table>['primaryExpression'] = Object.freeze({
+	const primaryExpression: Overlay.Routes<Builders>['primaryExpression'] = Object.freeze({
 		await: $at('buildAwait'),
 		binary: $at('buildBinaryOperator'),
 		identifier: F.buildIdentifier,
@@ -1206,80 +1174,78 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		ellipsis: F.buildEllipsis,
 		listSplat: $at('buildRestPattern')
 	} as const);
-	const yieldFromClause$comparison: Overlay.Routes<Table>['yieldFromClause$comparison'] = K.yieldFromClause$comparison(
-		F.buildYieldFromClause,
-		comparisonOperator
-	);
-	const yieldFromClause$not: Overlay.Routes<Table>['yieldFromClause$not'] = K.yieldFromClause$not(
+	const yieldFromClause$comparison: Overlay.Routes<Builders>['yieldFromClause$comparison'] =
+		K.yieldFromClause$comparison(F.buildYieldFromClause, comparisonOperator);
+	const yieldFromClause$not: Overlay.Routes<Builders>['yieldFromClause$not'] = K.yieldFromClause$not(
 		F.buildYieldFromClause,
 		$at('buildNotOperator')
 	);
-	const yieldFromClause$boolean: Overlay.Routes<Table>['yieldFromClause$boolean'] = K.yieldFromClause$boolean(
+	const yieldFromClause$boolean: Overlay.Routes<Builders>['yieldFromClause$boolean'] = K.yieldFromClause$boolean(
 		F.buildYieldFromClause,
 		$at('buildBooleanOperator')
 	);
-	const yieldFromClause$lambda: Overlay.Routes<Table>['yieldFromClause$lambda'] = K.yieldFromClause$lambda(
+	const yieldFromClause$lambda: Overlay.Routes<Builders>['yieldFromClause$lambda'] = K.yieldFromClause$lambda(
 		F.buildYieldFromClause,
 		$at('buildLambdaExpression')
 	);
-	const yieldFromClause$conditional: Overlay.Routes<Table>['yieldFromClause$conditional'] =
+	const yieldFromClause$conditional: Overlay.Routes<Builders>['yieldFromClause$conditional'] =
 		K.yieldFromClause$conditional(F.buildYieldFromClause, $at('buildConditionalExpression'));
-	const yieldFromClause$named: Overlay.Routes<Table>['yieldFromClause$named'] = K.yieldFromClause$named(
+	const yieldFromClause$named: Overlay.Routes<Builders>['yieldFromClause$named'] = K.yieldFromClause$named(
 		F.buildYieldFromClause,
 		$at('buildNamedExpression')
 	);
-	const yieldFromClause$as: Overlay.Routes<Table>['yieldFromClause$as'] = K.yieldFromClause$as(
+	const yieldFromClause$as: Overlay.Routes<Builders>['yieldFromClause$as'] = K.yieldFromClause$as(
 		F.buildYieldFromClause,
 		$at('buildAsPattern')
 	);
-	const yieldFromClause$primary$await: Overlay.Routes<Table>['yieldFromClause$primary$await'] =
+	const yieldFromClause$primary$await: Overlay.Routes<Builders>['yieldFromClause$primary$await'] =
 		K.yieldFromClause$primary$await(F.buildYieldFromClause, primaryExpression.await);
-	const yieldFromClause$primary$binary: Overlay.Routes<Table>['yieldFromClause$primary$binary'] =
+	const yieldFromClause$primary$binary: Overlay.Routes<Builders>['yieldFromClause$primary$binary'] =
 		K.yieldFromClause$primary$binary(F.buildYieldFromClause, primaryExpression.binary);
-	const yieldFromClause$primary$identifier: Overlay.Routes<Table>['yieldFromClause$primary$identifier'] =
+	const yieldFromClause$primary$identifier: Overlay.Routes<Builders>['yieldFromClause$primary$identifier'] =
 		K.yieldFromClause$primary$identifier(F.buildYieldFromClause, $at('buildIdentifier'));
-	const yieldFromClause$primary$string: Overlay.Routes<Table>['yieldFromClause$primary$string'] =
+	const yieldFromClause$primary$string: Overlay.Routes<Builders>['yieldFromClause$primary$string'] =
 		K.yieldFromClause$primary$string(F.buildYieldFromClause, primaryExpression.string);
-	const yieldFromClause$primary$concatenatedString: Overlay.Routes<Table>['yieldFromClause$primary$concatenatedString'] =
+	const yieldFromClause$primary$concatenatedString: Overlay.Routes<Builders>['yieldFromClause$primary$concatenatedString'] =
 		K.yieldFromClause$primary$concatenatedString(F.buildYieldFromClause, primaryExpression.concatenatedString);
-	const yieldFromClause$primary$integer: Overlay.Routes<Table>['yieldFromClause$primary$integer'] =
+	const yieldFromClause$primary$integer: Overlay.Routes<Builders>['yieldFromClause$primary$integer'] =
 		K.yieldFromClause$primary$integer(F.buildYieldFromClause, primaryExpression.integer);
-	const yieldFromClause$primary$float: Overlay.Routes<Table>['yieldFromClause$primary$float'] =
+	const yieldFromClause$primary$float: Overlay.Routes<Builders>['yieldFromClause$primary$float'] =
 		K.yieldFromClause$primary$float(F.buildYieldFromClause, primaryExpression.float);
-	const yieldFromClause$primary$unary: Overlay.Routes<Table>['yieldFromClause$primary$unary'] =
+	const yieldFromClause$primary$unary: Overlay.Routes<Builders>['yieldFromClause$primary$unary'] =
 		K.yieldFromClause$primary$unary(F.buildYieldFromClause, primaryExpression.unary);
-	const yieldFromClause$primary$attribute: Overlay.Routes<Table>['yieldFromClause$primary$attribute'] =
+	const yieldFromClause$primary$attribute: Overlay.Routes<Builders>['yieldFromClause$primary$attribute'] =
 		K.yieldFromClause$primary$attribute(F.buildYieldFromClause, primaryExpression.attribute);
-	const yieldFromClause$primary$subscript: Overlay.Routes<Table>['yieldFromClause$primary$subscript'] =
+	const yieldFromClause$primary$subscript: Overlay.Routes<Builders>['yieldFromClause$primary$subscript'] =
 		K.yieldFromClause$primary$subscript(F.buildYieldFromClause, primaryExpression.subscript);
-	const yieldFromClause$primary$call: Overlay.Routes<Table>['yieldFromClause$primary$call'] =
+	const yieldFromClause$primary$call: Overlay.Routes<Builders>['yieldFromClause$primary$call'] =
 		K.yieldFromClause$primary$call(F.buildYieldFromClause, primaryExpression.call);
-	const yieldFromClause$primary$list: Overlay.Routes<Table>['yieldFromClause$primary$list'] =
+	const yieldFromClause$primary$list: Overlay.Routes<Builders>['yieldFromClause$primary$list'] =
 		K.yieldFromClause$primary$list(F.buildYieldFromClause, primaryExpression.list);
-	const yieldFromClause$primary$listComprehension: Overlay.Routes<Table>['yieldFromClause$primary$listComprehension'] =
+	const yieldFromClause$primary$listComprehension: Overlay.Routes<Builders>['yieldFromClause$primary$listComprehension'] =
 		K.yieldFromClause$primary$listComprehension(F.buildYieldFromClause, primaryExpression.listComprehension);
-	const yieldFromClause$primary$dictionary: Overlay.Routes<Table>['yieldFromClause$primary$dictionary'] =
+	const yieldFromClause$primary$dictionary: Overlay.Routes<Builders>['yieldFromClause$primary$dictionary'] =
 		K.yieldFromClause$primary$dictionary(F.buildYieldFromClause, primaryExpression.dictionary);
-	const yieldFromClause$primary$dictionaryComprehension: Overlay.Routes<Table>['yieldFromClause$primary$dictionaryComprehension'] =
+	const yieldFromClause$primary$dictionaryComprehension: Overlay.Routes<Builders>['yieldFromClause$primary$dictionaryComprehension'] =
 		K.yieldFromClause$primary$dictionaryComprehension(
 			F.buildYieldFromClause,
 			primaryExpression.dictionaryComprehension
 		);
-	const yieldFromClause$primary$set: Overlay.Routes<Table>['yieldFromClause$primary$set'] =
+	const yieldFromClause$primary$set: Overlay.Routes<Builders>['yieldFromClause$primary$set'] =
 		K.yieldFromClause$primary$set(F.buildYieldFromClause, primaryExpression.set);
-	const yieldFromClause$primary$setComprehension: Overlay.Routes<Table>['yieldFromClause$primary$setComprehension'] =
+	const yieldFromClause$primary$setComprehension: Overlay.Routes<Builders>['yieldFromClause$primary$setComprehension'] =
 		K.yieldFromClause$primary$setComprehension(F.buildYieldFromClause, primaryExpression.setComprehension);
-	const yieldFromClause$primary$tuple: Overlay.Routes<Table>['yieldFromClause$primary$tuple'] =
+	const yieldFromClause$primary$tuple: Overlay.Routes<Builders>['yieldFromClause$primary$tuple'] =
 		K.yieldFromClause$primary$tuple(F.buildYieldFromClause, primaryExpression.tuple);
-	const yieldFromClause$primary$parenthesized: Overlay.Routes<Table>['yieldFromClause$primary$parenthesized'] =
+	const yieldFromClause$primary$parenthesized: Overlay.Routes<Builders>['yieldFromClause$primary$parenthesized'] =
 		K.yieldFromClause$primary$parenthesized(F.buildYieldFromClause, primaryExpression.parenthesized);
-	const yieldFromClause$primary$generator: Overlay.Routes<Table>['yieldFromClause$primary$generator'] =
+	const yieldFromClause$primary$generator: Overlay.Routes<Builders>['yieldFromClause$primary$generator'] =
 		K.yieldFromClause$primary$generator(F.buildYieldFromClause, primaryExpression.generator);
-	const yieldFromClause$primary$listSplat: Overlay.Routes<Table>['yieldFromClause$primary$listSplat'] =
+	const yieldFromClause$primary$listSplat: Overlay.Routes<Builders>['yieldFromClause$primary$listSplat'] =
 		K.yieldFromClause$primary$listSplat(F.buildYieldFromClause, primaryExpression.listSplat);
-	const yieldFromClause$named$identifier: Overlay.Routes<Table>['yieldFromClause$named$identifier'] =
+	const yieldFromClause$named$identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'] =
 		K.yieldFromClause$named$identifier(F.buildYieldFromClause, namedExpression.identifier);
-	const yieldFromClause: Overlay.Routes<Table>['yieldFromClause'] = Object.freeze({
+	const yieldFromClause: Overlay.Routes<Builders>['yieldFromClause'] = Object.freeze({
 		comparison: yieldFromClause$comparison,
 		not: yieldFromClause$not,
 		boolean: yieldFromClause$boolean,
@@ -1313,180 +1279,183 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		),
 		as: yieldFromClause$as
 	} as const);
-	const yield_$fromClause: Overlay.Routes<Table>['yield_$fromClause'] = K.yield_$fromClause(
+	const yield_$fromClause: Overlay.Routes<Builders>['yield_$fromClause'] = K.yield_$fromClause(
 		F.buildYield,
 		$at('buildYieldFromClause')
 	);
-	const yield_$comparison: Overlay.Routes<Table>['yield_$comparison'] = K.yield_$comparison(
+	const yield_$comparison: Overlay.Routes<Builders>['yield_$comparison'] = K.yield_$comparison(
 		F.buildYield,
 		comparisonOperator
 	);
-	const yield_$not: Overlay.Routes<Table>['yield_$not'] = K.yield_$not(F.buildYield, $at('buildNotOperator'));
-	const yield_$boolean: Overlay.Routes<Table>['yield_$boolean'] = K.yield_$boolean(
+	const yield_$not: Overlay.Routes<Builders>['yield_$not'] = K.yield_$not(F.buildYield, $at('buildNotOperator'));
+	const yield_$boolean: Overlay.Routes<Builders>['yield_$boolean'] = K.yield_$boolean(
 		F.buildYield,
 		$at('buildBooleanOperator')
 	);
-	const yield_$lambda: Overlay.Routes<Table>['yield_$lambda'] = K.yield_$lambda(
+	const yield_$lambda: Overlay.Routes<Builders>['yield_$lambda'] = K.yield_$lambda(
 		F.buildYield,
 		$at('buildLambdaExpression')
 	);
-	const yield_$conditional: Overlay.Routes<Table>['yield_$conditional'] = K.yield_$conditional(
+	const yield_$conditional: Overlay.Routes<Builders>['yield_$conditional'] = K.yield_$conditional(
 		F.buildYield,
 		$at('buildConditionalExpression')
 	);
-	const yield_$named: Overlay.Routes<Table>['yield_$named'] = K.yield_$named(F.buildYield, $at('buildNamedExpression'));
-	const yield_$as: Overlay.Routes<Table>['yield_$as'] = K.yield_$as(F.buildYield, $at('buildAsPattern'));
-	const yield_$expressionList: Overlay.Routes<Table>['yield_$expressionList'] = K.yield_$expressionList(
+	const yield_$named: Overlay.Routes<Builders>['yield_$named'] = K.yield_$named(
+		F.buildYield,
+		$at('buildNamedExpression')
+	);
+	const yield_$as: Overlay.Routes<Builders>['yield_$as'] = K.yield_$as(F.buildYield, $at('buildAsPattern'));
+	const yield_$expressionList: Overlay.Routes<Builders>['yield_$expressionList'] = K.yield_$expressionList(
 		F.buildYield,
 		$at('buildExpressionList')
 	);
-	const yield_$fromClause$comparison: Overlay.Routes<Table>['yield_$fromClause$comparison'] =
+	const yield_$fromClause$comparison: Overlay.Routes<Builders>['yield_$fromClause$comparison'] =
 		K.yield_$fromClause$comparison(F.buildYield, yieldFromClause.comparison);
-	const yield_$fromClause$not: Overlay.Routes<Table>['yield_$fromClause$not'] = K.yield_$fromClause$not(
+	const yield_$fromClause$not: Overlay.Routes<Builders>['yield_$fromClause$not'] = K.yield_$fromClause$not(
 		F.buildYield,
 		yieldFromClause.not
 	);
-	const yield_$fromClause$boolean: Overlay.Routes<Table>['yield_$fromClause$boolean'] = K.yield_$fromClause$boolean(
+	const yield_$fromClause$boolean: Overlay.Routes<Builders>['yield_$fromClause$boolean'] = K.yield_$fromClause$boolean(
 		F.buildYield,
 		yieldFromClause.boolean
 	);
-	const yield_$fromClause$lambda: Overlay.Routes<Table>['yield_$fromClause$lambda'] = K.yield_$fromClause$lambda(
+	const yield_$fromClause$lambda: Overlay.Routes<Builders>['yield_$fromClause$lambda'] = K.yield_$fromClause$lambda(
 		F.buildYield,
 		yieldFromClause.lambda
 	);
-	const yield_$fromClause$conditional: Overlay.Routes<Table>['yield_$fromClause$conditional'] =
+	const yield_$fromClause$conditional: Overlay.Routes<Builders>['yield_$fromClause$conditional'] =
 		K.yield_$fromClause$conditional(F.buildYield, yieldFromClause.conditional);
-	const yield_$fromClause$named: Overlay.Routes<Table>['yield_$fromClause$named'] = K.yield_$fromClause$named(
+	const yield_$fromClause$named: Overlay.Routes<Builders>['yield_$fromClause$named'] = K.yield_$fromClause$named(
 		F.buildYield,
 		yieldFromClause.named
 	);
-	const yield_$fromClause$as: Overlay.Routes<Table>['yield_$fromClause$as'] = K.yield_$fromClause$as(
+	const yield_$fromClause$as: Overlay.Routes<Builders>['yield_$fromClause$as'] = K.yield_$fromClause$as(
 		F.buildYield,
 		yieldFromClause.as
 	);
-	const yield_$fromClause$primary$await: Overlay.Routes<Table>['yield_$fromClause$primary$await'] =
+	const yield_$fromClause$primary$await: Overlay.Routes<Builders>['yield_$fromClause$primary$await'] =
 		K.yield_$fromClause$primary$await(F.buildYield, yieldFromClause.primary.await);
-	const yield_$fromClause$primary$binary: Overlay.Routes<Table>['yield_$fromClause$primary$binary'] =
+	const yield_$fromClause$primary$binary: Overlay.Routes<Builders>['yield_$fromClause$primary$binary'] =
 		K.yield_$fromClause$primary$binary(F.buildYield, yieldFromClause.primary.binary);
-	const yield_$fromClause$primary$identifier: Overlay.Routes<Table>['yield_$fromClause$primary$identifier'] =
+	const yield_$fromClause$primary$identifier: Overlay.Routes<Builders>['yield_$fromClause$primary$identifier'] =
 		K.yield_$fromClause$primary$identifier(F.buildYield, yieldFromClause.primary.identifier);
-	const yield_$fromClause$primary$string: Overlay.Routes<Table>['yield_$fromClause$primary$string'] =
+	const yield_$fromClause$primary$string: Overlay.Routes<Builders>['yield_$fromClause$primary$string'] =
 		K.yield_$fromClause$primary$string(F.buildYield, yieldFromClause.primary.string);
-	const yield_$fromClause$primary$concatenatedString: Overlay.Routes<Table>['yield_$fromClause$primary$concatenatedString'] =
+	const yield_$fromClause$primary$concatenatedString: Overlay.Routes<Builders>['yield_$fromClause$primary$concatenatedString'] =
 		K.yield_$fromClause$primary$concatenatedString(F.buildYield, yieldFromClause.primary.concatenatedString);
-	const yield_$fromClause$primary$integer: Overlay.Routes<Table>['yield_$fromClause$primary$integer'] =
+	const yield_$fromClause$primary$integer: Overlay.Routes<Builders>['yield_$fromClause$primary$integer'] =
 		K.yield_$fromClause$primary$integer(F.buildYield, yieldFromClause.primary.integer);
-	const yield_$fromClause$primary$float: Overlay.Routes<Table>['yield_$fromClause$primary$float'] =
+	const yield_$fromClause$primary$float: Overlay.Routes<Builders>['yield_$fromClause$primary$float'] =
 		K.yield_$fromClause$primary$float(F.buildYield, yieldFromClause.primary.float);
-	const yield_$fromClause$primary$unary: Overlay.Routes<Table>['yield_$fromClause$primary$unary'] =
+	const yield_$fromClause$primary$unary: Overlay.Routes<Builders>['yield_$fromClause$primary$unary'] =
 		K.yield_$fromClause$primary$unary(F.buildYield, yieldFromClause.primary.unary);
-	const yield_$fromClause$primary$attribute: Overlay.Routes<Table>['yield_$fromClause$primary$attribute'] =
+	const yield_$fromClause$primary$attribute: Overlay.Routes<Builders>['yield_$fromClause$primary$attribute'] =
 		K.yield_$fromClause$primary$attribute(F.buildYield, yieldFromClause.primary.attribute);
-	const yield_$fromClause$primary$subscript: Overlay.Routes<Table>['yield_$fromClause$primary$subscript'] =
+	const yield_$fromClause$primary$subscript: Overlay.Routes<Builders>['yield_$fromClause$primary$subscript'] =
 		K.yield_$fromClause$primary$subscript(F.buildYield, yieldFromClause.primary.subscript);
-	const yield_$fromClause$primary$call: Overlay.Routes<Table>['yield_$fromClause$primary$call'] =
+	const yield_$fromClause$primary$call: Overlay.Routes<Builders>['yield_$fromClause$primary$call'] =
 		K.yield_$fromClause$primary$call(F.buildYield, yieldFromClause.primary.call);
-	const yield_$fromClause$primary$list: Overlay.Routes<Table>['yield_$fromClause$primary$list'] =
+	const yield_$fromClause$primary$list: Overlay.Routes<Builders>['yield_$fromClause$primary$list'] =
 		K.yield_$fromClause$primary$list(F.buildYield, yieldFromClause.primary.list);
-	const yield_$fromClause$primary$listComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$listComprehension'] =
+	const yield_$fromClause$primary$listComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$listComprehension'] =
 		K.yield_$fromClause$primary$listComprehension(F.buildYield, yieldFromClause.primary.listComprehension);
-	const yield_$fromClause$primary$dictionary: Overlay.Routes<Table>['yield_$fromClause$primary$dictionary'] =
+	const yield_$fromClause$primary$dictionary: Overlay.Routes<Builders>['yield_$fromClause$primary$dictionary'] =
 		K.yield_$fromClause$primary$dictionary(F.buildYield, yieldFromClause.primary.dictionary);
-	const yield_$fromClause$primary$dictionaryComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$dictionaryComprehension'] =
+	const yield_$fromClause$primary$dictionaryComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$dictionaryComprehension'] =
 		K.yield_$fromClause$primary$dictionaryComprehension(F.buildYield, yieldFromClause.primary.dictionaryComprehension);
-	const yield_$fromClause$primary$set: Overlay.Routes<Table>['yield_$fromClause$primary$set'] =
+	const yield_$fromClause$primary$set: Overlay.Routes<Builders>['yield_$fromClause$primary$set'] =
 		K.yield_$fromClause$primary$set(F.buildYield, yieldFromClause.primary.set);
-	const yield_$fromClause$primary$setComprehension: Overlay.Routes<Table>['yield_$fromClause$primary$setComprehension'] =
+	const yield_$fromClause$primary$setComprehension: Overlay.Routes<Builders>['yield_$fromClause$primary$setComprehension'] =
 		K.yield_$fromClause$primary$setComprehension(F.buildYield, yieldFromClause.primary.setComprehension);
-	const yield_$fromClause$primary$tuple: Overlay.Routes<Table>['yield_$fromClause$primary$tuple'] =
+	const yield_$fromClause$primary$tuple: Overlay.Routes<Builders>['yield_$fromClause$primary$tuple'] =
 		K.yield_$fromClause$primary$tuple(F.buildYield, yieldFromClause.primary.tuple);
-	const yield_$fromClause$primary$parenthesized: Overlay.Routes<Table>['yield_$fromClause$primary$parenthesized'] =
+	const yield_$fromClause$primary$parenthesized: Overlay.Routes<Builders>['yield_$fromClause$primary$parenthesized'] =
 		K.yield_$fromClause$primary$parenthesized(F.buildYield, yieldFromClause.primary.parenthesized);
-	const yield_$fromClause$primary$generator: Overlay.Routes<Table>['yield_$fromClause$primary$generator'] =
+	const yield_$fromClause$primary$generator: Overlay.Routes<Builders>['yield_$fromClause$primary$generator'] =
 		K.yield_$fromClause$primary$generator(F.buildYield, yieldFromClause.primary.generator);
-	const yield_$fromClause$primary$listSplat: Overlay.Routes<Table>['yield_$fromClause$primary$listSplat'] =
+	const yield_$fromClause$primary$listSplat: Overlay.Routes<Builders>['yield_$fromClause$primary$listSplat'] =
 		K.yield_$fromClause$primary$listSplat(F.buildYield, yieldFromClause.primary.listSplat);
-	const yield_$fromClause$named$identifier: Overlay.Routes<Table>['yield_$fromClause$named$identifier'] =
+	const yield_$fromClause$named$identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'] =
 		K.yield_$fromClause$named$identifier(F.buildYield, yieldFromClause.named.identifier);
-	const yield_$primary$await: Overlay.Routes<Table>['yield_$primary$await'] = K.yield_$primary$await(
+	const yield_$primary$await: Overlay.Routes<Builders>['yield_$primary$await'] = K.yield_$primary$await(
 		F.buildYield,
 		primaryExpression.await
 	);
-	const yield_$primary$binary: Overlay.Routes<Table>['yield_$primary$binary'] = K.yield_$primary$binary(
+	const yield_$primary$binary: Overlay.Routes<Builders>['yield_$primary$binary'] = K.yield_$primary$binary(
 		F.buildYield,
 		primaryExpression.binary
 	);
-	const yield_$primary$identifier: Overlay.Routes<Table>['yield_$primary$identifier'] = K.yield_$primary$identifier(
+	const yield_$primary$identifier: Overlay.Routes<Builders>['yield_$primary$identifier'] = K.yield_$primary$identifier(
 		F.buildYield,
 		$at('buildIdentifier')
 	);
-	const yield_$primary$string: Overlay.Routes<Table>['yield_$primary$string'] = K.yield_$primary$string(
+	const yield_$primary$string: Overlay.Routes<Builders>['yield_$primary$string'] = K.yield_$primary$string(
 		F.buildYield,
 		primaryExpression.string
 	);
-	const yield_$primary$concatenatedString: Overlay.Routes<Table>['yield_$primary$concatenatedString'] =
+	const yield_$primary$concatenatedString: Overlay.Routes<Builders>['yield_$primary$concatenatedString'] =
 		K.yield_$primary$concatenatedString(F.buildYield, primaryExpression.concatenatedString);
-	const yield_$primary$integer: Overlay.Routes<Table>['yield_$primary$integer'] = K.yield_$primary$integer(
+	const yield_$primary$integer: Overlay.Routes<Builders>['yield_$primary$integer'] = K.yield_$primary$integer(
 		F.buildYield,
 		primaryExpression.integer
 	);
-	const yield_$primary$float: Overlay.Routes<Table>['yield_$primary$float'] = K.yield_$primary$float(
+	const yield_$primary$float: Overlay.Routes<Builders>['yield_$primary$float'] = K.yield_$primary$float(
 		F.buildYield,
 		primaryExpression.float
 	);
-	const yield_$primary$unary: Overlay.Routes<Table>['yield_$primary$unary'] = K.yield_$primary$unary(
+	const yield_$primary$unary: Overlay.Routes<Builders>['yield_$primary$unary'] = K.yield_$primary$unary(
 		F.buildYield,
 		primaryExpression.unary
 	);
-	const yield_$primary$attribute: Overlay.Routes<Table>['yield_$primary$attribute'] = K.yield_$primary$attribute(
+	const yield_$primary$attribute: Overlay.Routes<Builders>['yield_$primary$attribute'] = K.yield_$primary$attribute(
 		F.buildYield,
 		primaryExpression.attribute
 	);
-	const yield_$primary$subscript: Overlay.Routes<Table>['yield_$primary$subscript'] = K.yield_$primary$subscript(
+	const yield_$primary$subscript: Overlay.Routes<Builders>['yield_$primary$subscript'] = K.yield_$primary$subscript(
 		F.buildYield,
 		primaryExpression.subscript
 	);
-	const yield_$primary$call: Overlay.Routes<Table>['yield_$primary$call'] = K.yield_$primary$call(
+	const yield_$primary$call: Overlay.Routes<Builders>['yield_$primary$call'] = K.yield_$primary$call(
 		F.buildYield,
 		primaryExpression.call
 	);
-	const yield_$primary$list: Overlay.Routes<Table>['yield_$primary$list'] = K.yield_$primary$list(
+	const yield_$primary$list: Overlay.Routes<Builders>['yield_$primary$list'] = K.yield_$primary$list(
 		F.buildYield,
 		primaryExpression.list
 	);
-	const yield_$primary$listComprehension: Overlay.Routes<Table>['yield_$primary$listComprehension'] =
+	const yield_$primary$listComprehension: Overlay.Routes<Builders>['yield_$primary$listComprehension'] =
 		K.yield_$primary$listComprehension(F.buildYield, primaryExpression.listComprehension);
-	const yield_$primary$dictionary: Overlay.Routes<Table>['yield_$primary$dictionary'] = K.yield_$primary$dictionary(
+	const yield_$primary$dictionary: Overlay.Routes<Builders>['yield_$primary$dictionary'] = K.yield_$primary$dictionary(
 		F.buildYield,
 		primaryExpression.dictionary
 	);
-	const yield_$primary$dictionaryComprehension: Overlay.Routes<Table>['yield_$primary$dictionaryComprehension'] =
+	const yield_$primary$dictionaryComprehension: Overlay.Routes<Builders>['yield_$primary$dictionaryComprehension'] =
 		K.yield_$primary$dictionaryComprehension(F.buildYield, primaryExpression.dictionaryComprehension);
-	const yield_$primary$set: Overlay.Routes<Table>['yield_$primary$set'] = K.yield_$primary$set(
+	const yield_$primary$set: Overlay.Routes<Builders>['yield_$primary$set'] = K.yield_$primary$set(
 		F.buildYield,
 		primaryExpression.set
 	);
-	const yield_$primary$setComprehension: Overlay.Routes<Table>['yield_$primary$setComprehension'] =
+	const yield_$primary$setComprehension: Overlay.Routes<Builders>['yield_$primary$setComprehension'] =
 		K.yield_$primary$setComprehension(F.buildYield, primaryExpression.setComprehension);
-	const yield_$primary$tuple: Overlay.Routes<Table>['yield_$primary$tuple'] = K.yield_$primary$tuple(
+	const yield_$primary$tuple: Overlay.Routes<Builders>['yield_$primary$tuple'] = K.yield_$primary$tuple(
 		F.buildYield,
 		primaryExpression.tuple
 	);
-	const yield_$primary$parenthesized: Overlay.Routes<Table>['yield_$primary$parenthesized'] =
+	const yield_$primary$parenthesized: Overlay.Routes<Builders>['yield_$primary$parenthesized'] =
 		K.yield_$primary$parenthesized(F.buildYield, primaryExpression.parenthesized);
-	const yield_$primary$generator: Overlay.Routes<Table>['yield_$primary$generator'] = K.yield_$primary$generator(
+	const yield_$primary$generator: Overlay.Routes<Builders>['yield_$primary$generator'] = K.yield_$primary$generator(
 		F.buildYield,
 		primaryExpression.generator
 	);
-	const yield_$primary$listSplat: Overlay.Routes<Table>['yield_$primary$listSplat'] = K.yield_$primary$listSplat(
+	const yield_$primary$listSplat: Overlay.Routes<Builders>['yield_$primary$listSplat'] = K.yield_$primary$listSplat(
 		F.buildYield,
 		primaryExpression.listSplat
 	);
-	const yield_$named$identifier: Overlay.Routes<Table>['yield_$named$identifier'] = K.yield_$named$identifier(
+	const yield_$named$identifier: Overlay.Routes<Builders>['yield_$named$identifier'] = K.yield_$named$identifier(
 		F.buildYield,
 		namedExpression.identifier
 	);
-	const yield_: Overlay.Routes<Table>['yield_'] = Object.freeze(
+	const yield_: Overlay.Routes<Builders>['yield_'] = Object.freeze(
 		Object.assign(delegate($at('buildYield')), {
 			fromClause: Object.freeze(
 				Object.assign(yield_$fromClause, {
@@ -1557,263 +1526,261 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			expressionList: yield_$expressionList
 		} as const)
 	);
-	const expressionStatement$comparison: Overlay.Routes<Table>['expressionStatement$comparison'] =
+	const expressionStatement$comparison: Overlay.Routes<Builders>['expressionStatement$comparison'] =
 		K.expressionStatement$comparison(F.buildExpressionStatement, comparisonOperator);
-	const expressionStatement$not: Overlay.Routes<Table>['expressionStatement$not'] = K.expressionStatement$not(
+	const expressionStatement$not: Overlay.Routes<Builders>['expressionStatement$not'] = K.expressionStatement$not(
 		F.buildExpressionStatement,
 		$at('buildNotOperator')
 	);
-	const expressionStatement$boolean: Overlay.Routes<Table>['expressionStatement$boolean'] =
+	const expressionStatement$boolean: Overlay.Routes<Builders>['expressionStatement$boolean'] =
 		K.expressionStatement$boolean(F.buildExpressionStatement, $at('buildBooleanOperator'));
-	const expressionStatement$lambda: Overlay.Routes<Table>['expressionStatement$lambda'] = K.expressionStatement$lambda(
-		F.buildExpressionStatement,
-		$at('buildLambdaExpression')
-	);
-	const expressionStatement$conditional: Overlay.Routes<Table>['expressionStatement$conditional'] =
+	const expressionStatement$lambda: Overlay.Routes<Builders>['expressionStatement$lambda'] =
+		K.expressionStatement$lambda(F.buildExpressionStatement, $at('buildLambdaExpression'));
+	const expressionStatement$conditional: Overlay.Routes<Builders>['expressionStatement$conditional'] =
 		K.expressionStatement$conditional(F.buildExpressionStatement, $at('buildConditionalExpression'));
-	const expressionStatement$named: Overlay.Routes<Table>['expressionStatement$named'] = K.expressionStatement$named(
+	const expressionStatement$named: Overlay.Routes<Builders>['expressionStatement$named'] = K.expressionStatement$named(
 		F.buildExpressionStatement,
 		$at('buildNamedExpression')
 	);
-	const expressionStatement$as: Overlay.Routes<Table>['expressionStatement$as'] = K.expressionStatement$as(
+	const expressionStatement$as: Overlay.Routes<Builders>['expressionStatement$as'] = K.expressionStatement$as(
 		F.buildExpressionStatement,
 		$at('buildAsPattern')
 	);
-	const expressionStatement$tuple: Overlay.Routes<Table>['expressionStatement$tuple'] = K.expressionStatement$tuple(
+	const expressionStatement$tuple: Overlay.Routes<Builders>['expressionStatement$tuple'] = K.expressionStatement$tuple(
 		F.buildExpressionStatement,
 		$at('buildExpressionStatementTuple')
 	);
-	const expressionStatement$eq: Overlay.Routes<Table>['expressionStatement$eq'] = K.expressionStatement$eq(
+	const expressionStatement$eq: Overlay.Routes<Builders>['expressionStatement$eq'] = K.expressionStatement$eq(
 		F.buildExpressionStatement,
 		$at('buildAssignmentEq')
 	);
-	const expressionStatement$type: Overlay.Routes<Table>['expressionStatement$type'] = K.expressionStatement$type(
+	const expressionStatement$type: Overlay.Routes<Builders>['expressionStatement$type'] = K.expressionStatement$type(
 		F.buildExpressionStatement,
 		$at('buildAssignmentType')
 	);
-	const expressionStatement$typed: Overlay.Routes<Table>['expressionStatement$typed'] = K.expressionStatement$typed(
+	const expressionStatement$typed: Overlay.Routes<Builders>['expressionStatement$typed'] = K.expressionStatement$typed(
 		F.buildExpressionStatement,
 		$at('buildAssignmentTyped')
 	);
-	const expressionStatement$augmentedAssignment: Overlay.Routes<Table>['expressionStatement$augmentedAssignment'] =
+	const expressionStatement$augmentedAssignment: Overlay.Routes<Builders>['expressionStatement$augmentedAssignment'] =
 		K.expressionStatement$augmentedAssignment(F.buildExpressionStatement, $at('buildAugmentedAssignment'));
-	const expressionStatement$yield: Overlay.Routes<Table>['expressionStatement$yield'] = K.expressionStatement$yield(
+	const expressionStatement$yield: Overlay.Routes<Builders>['expressionStatement$yield'] = K.expressionStatement$yield(
 		F.buildExpressionStatement,
 		$at('buildYield')
 	);
-	const expressionStatement$primary$await: Overlay.Routes<Table>['expressionStatement$primary$await'] =
+	const expressionStatement$primary$await: Overlay.Routes<Builders>['expressionStatement$primary$await'] =
 		K.expressionStatement$primary$await(F.buildExpressionStatement, primaryExpression.await);
-	const expressionStatement$primary$binary: Overlay.Routes<Table>['expressionStatement$primary$binary'] =
+	const expressionStatement$primary$binary: Overlay.Routes<Builders>['expressionStatement$primary$binary'] =
 		K.expressionStatement$primary$binary(F.buildExpressionStatement, primaryExpression.binary);
-	const expressionStatement$primary$identifier: Overlay.Routes<Table>['expressionStatement$primary$identifier'] =
+	const expressionStatement$primary$identifier: Overlay.Routes<Builders>['expressionStatement$primary$identifier'] =
 		K.expressionStatement$primary$identifier(F.buildExpressionStatement, $at('buildIdentifier'));
-	const expressionStatement$primary$string: Overlay.Routes<Table>['expressionStatement$primary$string'] =
+	const expressionStatement$primary$string: Overlay.Routes<Builders>['expressionStatement$primary$string'] =
 		K.expressionStatement$primary$string(F.buildExpressionStatement, primaryExpression.string);
-	const expressionStatement$primary$concatenatedString: Overlay.Routes<Table>['expressionStatement$primary$concatenatedString'] =
+	const expressionStatement$primary$concatenatedString: Overlay.Routes<Builders>['expressionStatement$primary$concatenatedString'] =
 		K.expressionStatement$primary$concatenatedString(F.buildExpressionStatement, primaryExpression.concatenatedString);
-	const expressionStatement$primary$integer: Overlay.Routes<Table>['expressionStatement$primary$integer'] =
+	const expressionStatement$primary$integer: Overlay.Routes<Builders>['expressionStatement$primary$integer'] =
 		K.expressionStatement$primary$integer(F.buildExpressionStatement, primaryExpression.integer);
-	const expressionStatement$primary$float: Overlay.Routes<Table>['expressionStatement$primary$float'] =
+	const expressionStatement$primary$float: Overlay.Routes<Builders>['expressionStatement$primary$float'] =
 		K.expressionStatement$primary$float(F.buildExpressionStatement, primaryExpression.float);
-	const expressionStatement$primary$unary: Overlay.Routes<Table>['expressionStatement$primary$unary'] =
+	const expressionStatement$primary$unary: Overlay.Routes<Builders>['expressionStatement$primary$unary'] =
 		K.expressionStatement$primary$unary(F.buildExpressionStatement, primaryExpression.unary);
-	const expressionStatement$primary$attribute: Overlay.Routes<Table>['expressionStatement$primary$attribute'] =
+	const expressionStatement$primary$attribute: Overlay.Routes<Builders>['expressionStatement$primary$attribute'] =
 		K.expressionStatement$primary$attribute(F.buildExpressionStatement, primaryExpression.attribute);
-	const expressionStatement$primary$subscript: Overlay.Routes<Table>['expressionStatement$primary$subscript'] =
+	const expressionStatement$primary$subscript: Overlay.Routes<Builders>['expressionStatement$primary$subscript'] =
 		K.expressionStatement$primary$subscript(F.buildExpressionStatement, primaryExpression.subscript);
-	const expressionStatement$primary$call: Overlay.Routes<Table>['expressionStatement$primary$call'] =
+	const expressionStatement$primary$call: Overlay.Routes<Builders>['expressionStatement$primary$call'] =
 		K.expressionStatement$primary$call(F.buildExpressionStatement, primaryExpression.call);
-	const expressionStatement$primary$list: Overlay.Routes<Table>['expressionStatement$primary$list'] =
+	const expressionStatement$primary$list: Overlay.Routes<Builders>['expressionStatement$primary$list'] =
 		K.expressionStatement$primary$list(F.buildExpressionStatement, primaryExpression.list);
-	const expressionStatement$primary$listComprehension: Overlay.Routes<Table>['expressionStatement$primary$listComprehension'] =
+	const expressionStatement$primary$listComprehension: Overlay.Routes<Builders>['expressionStatement$primary$listComprehension'] =
 		K.expressionStatement$primary$listComprehension(F.buildExpressionStatement, primaryExpression.listComprehension);
-	const expressionStatement$primary$dictionary: Overlay.Routes<Table>['expressionStatement$primary$dictionary'] =
+	const expressionStatement$primary$dictionary: Overlay.Routes<Builders>['expressionStatement$primary$dictionary'] =
 		K.expressionStatement$primary$dictionary(F.buildExpressionStatement, primaryExpression.dictionary);
-	const expressionStatement$primary$dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$primary$dictionaryComprehension'] =
+	const expressionStatement$primary$dictionaryComprehension: Overlay.Routes<Builders>['expressionStatement$primary$dictionaryComprehension'] =
 		K.expressionStatement$primary$dictionaryComprehension(
 			F.buildExpressionStatement,
 			primaryExpression.dictionaryComprehension
 		);
-	const expressionStatement$primary$set: Overlay.Routes<Table>['expressionStatement$primary$set'] =
+	const expressionStatement$primary$set: Overlay.Routes<Builders>['expressionStatement$primary$set'] =
 		K.expressionStatement$primary$set(F.buildExpressionStatement, primaryExpression.set);
-	const expressionStatement$primary$setComprehension: Overlay.Routes<Table>['expressionStatement$primary$setComprehension'] =
+	const expressionStatement$primary$setComprehension: Overlay.Routes<Builders>['expressionStatement$primary$setComprehension'] =
 		K.expressionStatement$primary$setComprehension(F.buildExpressionStatement, primaryExpression.setComprehension);
-	const expressionStatement$primary$tuple: Overlay.Routes<Table>['expressionStatement$primary$tuple'] =
+	const expressionStatement$primary$tuple: Overlay.Routes<Builders>['expressionStatement$primary$tuple'] =
 		K.expressionStatement$primary$tuple(F.buildExpressionStatement, primaryExpression.tuple);
-	const expressionStatement$primary$parenthesized: Overlay.Routes<Table>['expressionStatement$primary$parenthesized'] =
+	const expressionStatement$primary$parenthesized: Overlay.Routes<Builders>['expressionStatement$primary$parenthesized'] =
 		K.expressionStatement$primary$parenthesized(F.buildExpressionStatement, primaryExpression.parenthesized);
-	const expressionStatement$primary$generator: Overlay.Routes<Table>['expressionStatement$primary$generator'] =
+	const expressionStatement$primary$generator: Overlay.Routes<Builders>['expressionStatement$primary$generator'] =
 		K.expressionStatement$primary$generator(F.buildExpressionStatement, primaryExpression.generator);
-	const expressionStatement$primary$listSplat: Overlay.Routes<Table>['expressionStatement$primary$listSplat'] =
+	const expressionStatement$primary$listSplat: Overlay.Routes<Builders>['expressionStatement$primary$listSplat'] =
 		K.expressionStatement$primary$listSplat(F.buildExpressionStatement, primaryExpression.listSplat);
-	const expressionStatement$named$identifier: Overlay.Routes<Table>['expressionStatement$named$identifier'] =
+	const expressionStatement$named$identifier: Overlay.Routes<Builders>['expressionStatement$named$identifier'] =
 		K.expressionStatement$named$identifier(F.buildExpressionStatement, namedExpression.identifier);
-	const expressionStatement$yield$fromClause: Overlay.Routes<Table>['expressionStatement$yield$fromClause'] =
+	const expressionStatement$yield$fromClause: Overlay.Routes<Builders>['expressionStatement$yield$fromClause'] =
 		K.expressionStatement$yield$fromClause(F.buildExpressionStatement, yield_.fromClause);
-	const expressionStatement$yield$comparison: Overlay.Routes<Table>['expressionStatement$yield$comparison'] =
+	const expressionStatement$yield$comparison: Overlay.Routes<Builders>['expressionStatement$yield$comparison'] =
 		K.expressionStatement$yield$comparison(F.buildExpressionStatement, yield_.comparison);
-	const expressionStatement$yield$not: Overlay.Routes<Table>['expressionStatement$yield$not'] =
+	const expressionStatement$yield$not: Overlay.Routes<Builders>['expressionStatement$yield$not'] =
 		K.expressionStatement$yield$not(F.buildExpressionStatement, yield_.not);
-	const expressionStatement$yield$boolean: Overlay.Routes<Table>['expressionStatement$yield$boolean'] =
+	const expressionStatement$yield$boolean: Overlay.Routes<Builders>['expressionStatement$yield$boolean'] =
 		K.expressionStatement$yield$boolean(F.buildExpressionStatement, yield_.boolean);
-	const expressionStatement$yield$lambda: Overlay.Routes<Table>['expressionStatement$yield$lambda'] =
+	const expressionStatement$yield$lambda: Overlay.Routes<Builders>['expressionStatement$yield$lambda'] =
 		K.expressionStatement$yield$lambda(F.buildExpressionStatement, yield_.lambda);
-	const expressionStatement$yield$conditional: Overlay.Routes<Table>['expressionStatement$yield$conditional'] =
+	const expressionStatement$yield$conditional: Overlay.Routes<Builders>['expressionStatement$yield$conditional'] =
 		K.expressionStatement$yield$conditional(F.buildExpressionStatement, yield_.conditional);
-	const expressionStatement$yield$named: Overlay.Routes<Table>['expressionStatement$yield$named'] =
+	const expressionStatement$yield$named: Overlay.Routes<Builders>['expressionStatement$yield$named'] =
 		K.expressionStatement$yield$named(F.buildExpressionStatement, yield_.named);
-	const expressionStatement$yield$as: Overlay.Routes<Table>['expressionStatement$yield$as'] =
+	const expressionStatement$yield$as: Overlay.Routes<Builders>['expressionStatement$yield$as'] =
 		K.expressionStatement$yield$as(F.buildExpressionStatement, yield_.as);
-	const expressionStatement$yield$expressionList: Overlay.Routes<Table>['expressionStatement$yield$expressionList'] =
+	const expressionStatement$yield$expressionList: Overlay.Routes<Builders>['expressionStatement$yield$expressionList'] =
 		K.expressionStatement$yield$expressionList(F.buildExpressionStatement, yield_.expressionList);
-	const expressionStatement$yield$fromClause$comparison: Overlay.Routes<Table>['expressionStatement$yield$fromClause$comparison'] =
+	const expressionStatement$yield$fromClause$comparison: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$comparison'] =
 		K.expressionStatement$yield$fromClause$comparison(F.buildExpressionStatement, yield_.fromClause.comparison);
-	const expressionStatement$yield$fromClause$not: Overlay.Routes<Table>['expressionStatement$yield$fromClause$not'] =
+	const expressionStatement$yield$fromClause$not: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$not'] =
 		K.expressionStatement$yield$fromClause$not(F.buildExpressionStatement, yield_.fromClause.not);
-	const expressionStatement$yield$fromClause$boolean: Overlay.Routes<Table>['expressionStatement$yield$fromClause$boolean'] =
+	const expressionStatement$yield$fromClause$boolean: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$boolean'] =
 		K.expressionStatement$yield$fromClause$boolean(F.buildExpressionStatement, yield_.fromClause.boolean);
-	const expressionStatement$yield$fromClause$lambda: Overlay.Routes<Table>['expressionStatement$yield$fromClause$lambda'] =
+	const expressionStatement$yield$fromClause$lambda: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$lambda'] =
 		K.expressionStatement$yield$fromClause$lambda(F.buildExpressionStatement, yield_.fromClause.lambda);
-	const expressionStatement$yield$fromClause$conditional: Overlay.Routes<Table>['expressionStatement$yield$fromClause$conditional'] =
+	const expressionStatement$yield$fromClause$conditional: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$conditional'] =
 		K.expressionStatement$yield$fromClause$conditional(F.buildExpressionStatement, yield_.fromClause.conditional);
-	const expressionStatement$yield$fromClause$named: Overlay.Routes<Table>['expressionStatement$yield$fromClause$named'] =
+	const expressionStatement$yield$fromClause$named: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named'] =
 		K.expressionStatement$yield$fromClause$named(F.buildExpressionStatement, yield_.fromClause.named);
-	const expressionStatement$yield$fromClause$as: Overlay.Routes<Table>['expressionStatement$yield$fromClause$as'] =
+	const expressionStatement$yield$fromClause$as: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$as'] =
 		K.expressionStatement$yield$fromClause$as(F.buildExpressionStatement, yield_.fromClause.as);
-	const expressionStatement$yield$fromClause$primary$await: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$await'] =
+	const expressionStatement$yield$fromClause$primary$await: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$await'] =
 		K.expressionStatement$yield$fromClause$primary$await(F.buildExpressionStatement, yield_.fromClause.primary.await);
-	const expressionStatement$yield$fromClause$primary$binary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$binary'] =
+	const expressionStatement$yield$fromClause$primary$binary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$binary'] =
 		K.expressionStatement$yield$fromClause$primary$binary(F.buildExpressionStatement, yield_.fromClause.primary.binary);
-	const expressionStatement$yield$fromClause$primary$identifier: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$identifier'] =
+	const expressionStatement$yield$fromClause$primary$identifier: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$identifier'] =
 		K.expressionStatement$yield$fromClause$primary$identifier(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.identifier
 		);
-	const expressionStatement$yield$fromClause$primary$string: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$string'] =
+	const expressionStatement$yield$fromClause$primary$string: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$string'] =
 		K.expressionStatement$yield$fromClause$primary$string(F.buildExpressionStatement, yield_.fromClause.primary.string);
-	const expressionStatement$yield$fromClause$primary$concatenatedString: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$concatenatedString'] =
+	const expressionStatement$yield$fromClause$primary$concatenatedString: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$concatenatedString'] =
 		K.expressionStatement$yield$fromClause$primary$concatenatedString(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.concatenatedString
 		);
-	const expressionStatement$yield$fromClause$primary$integer: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$integer'] =
+	const expressionStatement$yield$fromClause$primary$integer: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$integer'] =
 		K.expressionStatement$yield$fromClause$primary$integer(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.integer
 		);
-	const expressionStatement$yield$fromClause$primary$float: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$float'] =
+	const expressionStatement$yield$fromClause$primary$float: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$float'] =
 		K.expressionStatement$yield$fromClause$primary$float(F.buildExpressionStatement, yield_.fromClause.primary.float);
-	const expressionStatement$yield$fromClause$primary$unary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$unary'] =
+	const expressionStatement$yield$fromClause$primary$unary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$unary'] =
 		K.expressionStatement$yield$fromClause$primary$unary(F.buildExpressionStatement, yield_.fromClause.primary.unary);
-	const expressionStatement$yield$fromClause$primary$attribute: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$attribute'] =
+	const expressionStatement$yield$fromClause$primary$attribute: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$attribute'] =
 		K.expressionStatement$yield$fromClause$primary$attribute(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.attribute
 		);
-	const expressionStatement$yield$fromClause$primary$subscript: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$subscript'] =
+	const expressionStatement$yield$fromClause$primary$subscript: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$subscript'] =
 		K.expressionStatement$yield$fromClause$primary$subscript(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.subscript
 		);
-	const expressionStatement$yield$fromClause$primary$call: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$call'] =
+	const expressionStatement$yield$fromClause$primary$call: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$call'] =
 		K.expressionStatement$yield$fromClause$primary$call(F.buildExpressionStatement, yield_.fromClause.primary.call);
-	const expressionStatement$yield$fromClause$primary$list: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$list'] =
+	const expressionStatement$yield$fromClause$primary$list: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$list'] =
 		K.expressionStatement$yield$fromClause$primary$list(F.buildExpressionStatement, yield_.fromClause.primary.list);
-	const expressionStatement$yield$fromClause$primary$listComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$listComprehension'] =
+	const expressionStatement$yield$fromClause$primary$listComprehension: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$listComprehension'] =
 		K.expressionStatement$yield$fromClause$primary$listComprehension(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.listComprehension
 		);
-	const expressionStatement$yield$fromClause$primary$dictionary: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$dictionary'] =
+	const expressionStatement$yield$fromClause$primary$dictionary: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$dictionary'] =
 		K.expressionStatement$yield$fromClause$primary$dictionary(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.dictionary
 		);
-	const expressionStatement$yield$fromClause$primary$dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$dictionaryComprehension'] =
+	const expressionStatement$yield$fromClause$primary$dictionaryComprehension: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$dictionaryComprehension'] =
 		K.expressionStatement$yield$fromClause$primary$dictionaryComprehension(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.dictionaryComprehension
 		);
-	const expressionStatement$yield$fromClause$primary$set: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$set'] =
+	const expressionStatement$yield$fromClause$primary$set: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$set'] =
 		K.expressionStatement$yield$fromClause$primary$set(F.buildExpressionStatement, yield_.fromClause.primary.set);
-	const expressionStatement$yield$fromClause$primary$setComprehension: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$setComprehension'] =
+	const expressionStatement$yield$fromClause$primary$setComprehension: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$setComprehension'] =
 		K.expressionStatement$yield$fromClause$primary$setComprehension(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.setComprehension
 		);
-	const expressionStatement$yield$fromClause$primary$tuple: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$tuple'] =
+	const expressionStatement$yield$fromClause$primary$tuple: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$tuple'] =
 		K.expressionStatement$yield$fromClause$primary$tuple(F.buildExpressionStatement, yield_.fromClause.primary.tuple);
-	const expressionStatement$yield$fromClause$primary$parenthesized: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$parenthesized'] =
+	const expressionStatement$yield$fromClause$primary$parenthesized: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$parenthesized'] =
 		K.expressionStatement$yield$fromClause$primary$parenthesized(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.parenthesized
 		);
-	const expressionStatement$yield$fromClause$primary$generator: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$generator'] =
+	const expressionStatement$yield$fromClause$primary$generator: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$generator'] =
 		K.expressionStatement$yield$fromClause$primary$generator(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.generator
 		);
-	const expressionStatement$yield$fromClause$primary$listSplat: Overlay.Routes<Table>['expressionStatement$yield$fromClause$primary$listSplat'] =
+	const expressionStatement$yield$fromClause$primary$listSplat: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$primary$listSplat'] =
 		K.expressionStatement$yield$fromClause$primary$listSplat(
 			F.buildExpressionStatement,
 			yield_.fromClause.primary.listSplat
 		);
-	const expressionStatement$yield$fromClause$named$identifier: Overlay.Routes<Table>['expressionStatement$yield$fromClause$named$identifier'] =
+	const expressionStatement$yield$fromClause$named$identifier: Overlay.Routes<Builders>['expressionStatement$yield$fromClause$named$identifier'] =
 		K.expressionStatement$yield$fromClause$named$identifier(
 			F.buildExpressionStatement,
 			yield_.fromClause.named.identifier
 		);
-	const expressionStatement$yield$primary$await: Overlay.Routes<Table>['expressionStatement$yield$primary$await'] =
+	const expressionStatement$yield$primary$await: Overlay.Routes<Builders>['expressionStatement$yield$primary$await'] =
 		K.expressionStatement$yield$primary$await(F.buildExpressionStatement, yield_.primary.await);
-	const expressionStatement$yield$primary$binary: Overlay.Routes<Table>['expressionStatement$yield$primary$binary'] =
+	const expressionStatement$yield$primary$binary: Overlay.Routes<Builders>['expressionStatement$yield$primary$binary'] =
 		K.expressionStatement$yield$primary$binary(F.buildExpressionStatement, yield_.primary.binary);
-	const expressionStatement$yield$primary$identifier: Overlay.Routes<Table>['expressionStatement$yield$primary$identifier'] =
+	const expressionStatement$yield$primary$identifier: Overlay.Routes<Builders>['expressionStatement$yield$primary$identifier'] =
 		K.expressionStatement$yield$primary$identifier(F.buildExpressionStatement, yield_.primary.identifier);
-	const expressionStatement$yield$primary$string: Overlay.Routes<Table>['expressionStatement$yield$primary$string'] =
+	const expressionStatement$yield$primary$string: Overlay.Routes<Builders>['expressionStatement$yield$primary$string'] =
 		K.expressionStatement$yield$primary$string(F.buildExpressionStatement, yield_.primary.string);
-	const expressionStatement$yield$primary$concatenatedString: Overlay.Routes<Table>['expressionStatement$yield$primary$concatenatedString'] =
+	const expressionStatement$yield$primary$concatenatedString: Overlay.Routes<Builders>['expressionStatement$yield$primary$concatenatedString'] =
 		K.expressionStatement$yield$primary$concatenatedString(
 			F.buildExpressionStatement,
 			yield_.primary.concatenatedString
 		);
-	const expressionStatement$yield$primary$integer: Overlay.Routes<Table>['expressionStatement$yield$primary$integer'] =
+	const expressionStatement$yield$primary$integer: Overlay.Routes<Builders>['expressionStatement$yield$primary$integer'] =
 		K.expressionStatement$yield$primary$integer(F.buildExpressionStatement, yield_.primary.integer);
-	const expressionStatement$yield$primary$float: Overlay.Routes<Table>['expressionStatement$yield$primary$float'] =
+	const expressionStatement$yield$primary$float: Overlay.Routes<Builders>['expressionStatement$yield$primary$float'] =
 		K.expressionStatement$yield$primary$float(F.buildExpressionStatement, yield_.primary.float);
-	const expressionStatement$yield$primary$unary: Overlay.Routes<Table>['expressionStatement$yield$primary$unary'] =
+	const expressionStatement$yield$primary$unary: Overlay.Routes<Builders>['expressionStatement$yield$primary$unary'] =
 		K.expressionStatement$yield$primary$unary(F.buildExpressionStatement, yield_.primary.unary);
-	const expressionStatement$yield$primary$attribute: Overlay.Routes<Table>['expressionStatement$yield$primary$attribute'] =
+	const expressionStatement$yield$primary$attribute: Overlay.Routes<Builders>['expressionStatement$yield$primary$attribute'] =
 		K.expressionStatement$yield$primary$attribute(F.buildExpressionStatement, yield_.primary.attribute);
-	const expressionStatement$yield$primary$subscript: Overlay.Routes<Table>['expressionStatement$yield$primary$subscript'] =
+	const expressionStatement$yield$primary$subscript: Overlay.Routes<Builders>['expressionStatement$yield$primary$subscript'] =
 		K.expressionStatement$yield$primary$subscript(F.buildExpressionStatement, yield_.primary.subscript);
-	const expressionStatement$yield$primary$call: Overlay.Routes<Table>['expressionStatement$yield$primary$call'] =
+	const expressionStatement$yield$primary$call: Overlay.Routes<Builders>['expressionStatement$yield$primary$call'] =
 		K.expressionStatement$yield$primary$call(F.buildExpressionStatement, yield_.primary.call);
-	const expressionStatement$yield$primary$list: Overlay.Routes<Table>['expressionStatement$yield$primary$list'] =
+	const expressionStatement$yield$primary$list: Overlay.Routes<Builders>['expressionStatement$yield$primary$list'] =
 		K.expressionStatement$yield$primary$list(F.buildExpressionStatement, yield_.primary.list);
-	const expressionStatement$yield$primary$listComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$listComprehension'] =
+	const expressionStatement$yield$primary$listComprehension: Overlay.Routes<Builders>['expressionStatement$yield$primary$listComprehension'] =
 		K.expressionStatement$yield$primary$listComprehension(F.buildExpressionStatement, yield_.primary.listComprehension);
-	const expressionStatement$yield$primary$dictionary: Overlay.Routes<Table>['expressionStatement$yield$primary$dictionary'] =
+	const expressionStatement$yield$primary$dictionary: Overlay.Routes<Builders>['expressionStatement$yield$primary$dictionary'] =
 		K.expressionStatement$yield$primary$dictionary(F.buildExpressionStatement, yield_.primary.dictionary);
-	const expressionStatement$yield$primary$dictionaryComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$dictionaryComprehension'] =
+	const expressionStatement$yield$primary$dictionaryComprehension: Overlay.Routes<Builders>['expressionStatement$yield$primary$dictionaryComprehension'] =
 		K.expressionStatement$yield$primary$dictionaryComprehension(
 			F.buildExpressionStatement,
 			yield_.primary.dictionaryComprehension
 		);
-	const expressionStatement$yield$primary$set: Overlay.Routes<Table>['expressionStatement$yield$primary$set'] =
+	const expressionStatement$yield$primary$set: Overlay.Routes<Builders>['expressionStatement$yield$primary$set'] =
 		K.expressionStatement$yield$primary$set(F.buildExpressionStatement, yield_.primary.set);
-	const expressionStatement$yield$primary$setComprehension: Overlay.Routes<Table>['expressionStatement$yield$primary$setComprehension'] =
+	const expressionStatement$yield$primary$setComprehension: Overlay.Routes<Builders>['expressionStatement$yield$primary$setComprehension'] =
 		K.expressionStatement$yield$primary$setComprehension(F.buildExpressionStatement, yield_.primary.setComprehension);
-	const expressionStatement$yield$primary$tuple: Overlay.Routes<Table>['expressionStatement$yield$primary$tuple'] =
+	const expressionStatement$yield$primary$tuple: Overlay.Routes<Builders>['expressionStatement$yield$primary$tuple'] =
 		K.expressionStatement$yield$primary$tuple(F.buildExpressionStatement, yield_.primary.tuple);
-	const expressionStatement$yield$primary$parenthesized: Overlay.Routes<Table>['expressionStatement$yield$primary$parenthesized'] =
+	const expressionStatement$yield$primary$parenthesized: Overlay.Routes<Builders>['expressionStatement$yield$primary$parenthesized'] =
 		K.expressionStatement$yield$primary$parenthesized(F.buildExpressionStatement, yield_.primary.parenthesized);
-	const expressionStatement$yield$primary$generator: Overlay.Routes<Table>['expressionStatement$yield$primary$generator'] =
+	const expressionStatement$yield$primary$generator: Overlay.Routes<Builders>['expressionStatement$yield$primary$generator'] =
 		K.expressionStatement$yield$primary$generator(F.buildExpressionStatement, yield_.primary.generator);
-	const expressionStatement$yield$primary$listSplat: Overlay.Routes<Table>['expressionStatement$yield$primary$listSplat'] =
+	const expressionStatement$yield$primary$listSplat: Overlay.Routes<Builders>['expressionStatement$yield$primary$listSplat'] =
 		K.expressionStatement$yield$primary$listSplat(F.buildExpressionStatement, yield_.primary.listSplat);
-	const expressionStatement$yield$named$identifier: Overlay.Routes<Table>['expressionStatement$yield$named$identifier'] =
+	const expressionStatement$yield$named$identifier: Overlay.Routes<Builders>['expressionStatement$yield$named$identifier'] =
 		K.expressionStatement$yield$named$identifier(F.buildExpressionStatement, yield_.named.identifier);
-	const expressionStatement: Overlay.Routes<Table>['expressionStatement'] = Object.freeze(
+	const expressionStatement: Overlay.Routes<Builders>['expressionStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildExpressionStatement')), {
 			comparison: expressionStatement$comparison,
 			not: expressionStatement$not,
@@ -1931,82 +1898,80 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const returnStatement$comparison: Overlay.Routes<Table>['returnStatement$comparison'] = K.returnStatement$comparison(
-		F.buildReturnStatement,
-		comparisonOperator
-	);
-	const returnStatement$not: Overlay.Routes<Table>['returnStatement$not'] = K.returnStatement$not(
+	const returnStatement$comparison: Overlay.Routes<Builders>['returnStatement$comparison'] =
+		K.returnStatement$comparison(F.buildReturnStatement, comparisonOperator);
+	const returnStatement$not: Overlay.Routes<Builders>['returnStatement$not'] = K.returnStatement$not(
 		F.buildReturnStatement,
 		$at('buildNotOperator')
 	);
-	const returnStatement$boolean: Overlay.Routes<Table>['returnStatement$boolean'] = K.returnStatement$boolean(
+	const returnStatement$boolean: Overlay.Routes<Builders>['returnStatement$boolean'] = K.returnStatement$boolean(
 		F.buildReturnStatement,
 		$at('buildBooleanOperator')
 	);
-	const returnStatement$lambda: Overlay.Routes<Table>['returnStatement$lambda'] = K.returnStatement$lambda(
+	const returnStatement$lambda: Overlay.Routes<Builders>['returnStatement$lambda'] = K.returnStatement$lambda(
 		F.buildReturnStatement,
 		$at('buildLambdaExpression')
 	);
-	const returnStatement$conditional: Overlay.Routes<Table>['returnStatement$conditional'] =
+	const returnStatement$conditional: Overlay.Routes<Builders>['returnStatement$conditional'] =
 		K.returnStatement$conditional(F.buildReturnStatement, $at('buildConditionalExpression'));
-	const returnStatement$named: Overlay.Routes<Table>['returnStatement$named'] = K.returnStatement$named(
+	const returnStatement$named: Overlay.Routes<Builders>['returnStatement$named'] = K.returnStatement$named(
 		F.buildReturnStatement,
 		$at('buildNamedExpression')
 	);
-	const returnStatement$as: Overlay.Routes<Table>['returnStatement$as'] = K.returnStatement$as(
+	const returnStatement$as: Overlay.Routes<Builders>['returnStatement$as'] = K.returnStatement$as(
 		F.buildReturnStatement,
 		$at('buildAsPattern')
 	);
-	const returnStatement$expressionList: Overlay.Routes<Table>['returnStatement$expressionList'] =
+	const returnStatement$expressionList: Overlay.Routes<Builders>['returnStatement$expressionList'] =
 		K.returnStatement$expressionList(F.buildReturnStatement, $at('buildExpressionList'));
-	const returnStatement$primary$await: Overlay.Routes<Table>['returnStatement$primary$await'] =
+	const returnStatement$primary$await: Overlay.Routes<Builders>['returnStatement$primary$await'] =
 		K.returnStatement$primary$await(F.buildReturnStatement, primaryExpression.await);
-	const returnStatement$primary$binary: Overlay.Routes<Table>['returnStatement$primary$binary'] =
+	const returnStatement$primary$binary: Overlay.Routes<Builders>['returnStatement$primary$binary'] =
 		K.returnStatement$primary$binary(F.buildReturnStatement, primaryExpression.binary);
-	const returnStatement$primary$identifier: Overlay.Routes<Table>['returnStatement$primary$identifier'] =
+	const returnStatement$primary$identifier: Overlay.Routes<Builders>['returnStatement$primary$identifier'] =
 		K.returnStatement$primary$identifier(F.buildReturnStatement, $at('buildIdentifier'));
-	const returnStatement$primary$string: Overlay.Routes<Table>['returnStatement$primary$string'] =
+	const returnStatement$primary$string: Overlay.Routes<Builders>['returnStatement$primary$string'] =
 		K.returnStatement$primary$string(F.buildReturnStatement, primaryExpression.string);
-	const returnStatement$primary$concatenatedString: Overlay.Routes<Table>['returnStatement$primary$concatenatedString'] =
+	const returnStatement$primary$concatenatedString: Overlay.Routes<Builders>['returnStatement$primary$concatenatedString'] =
 		K.returnStatement$primary$concatenatedString(F.buildReturnStatement, primaryExpression.concatenatedString);
-	const returnStatement$primary$integer: Overlay.Routes<Table>['returnStatement$primary$integer'] =
+	const returnStatement$primary$integer: Overlay.Routes<Builders>['returnStatement$primary$integer'] =
 		K.returnStatement$primary$integer(F.buildReturnStatement, primaryExpression.integer);
-	const returnStatement$primary$float: Overlay.Routes<Table>['returnStatement$primary$float'] =
+	const returnStatement$primary$float: Overlay.Routes<Builders>['returnStatement$primary$float'] =
 		K.returnStatement$primary$float(F.buildReturnStatement, primaryExpression.float);
-	const returnStatement$primary$unary: Overlay.Routes<Table>['returnStatement$primary$unary'] =
+	const returnStatement$primary$unary: Overlay.Routes<Builders>['returnStatement$primary$unary'] =
 		K.returnStatement$primary$unary(F.buildReturnStatement, primaryExpression.unary);
-	const returnStatement$primary$attribute: Overlay.Routes<Table>['returnStatement$primary$attribute'] =
+	const returnStatement$primary$attribute: Overlay.Routes<Builders>['returnStatement$primary$attribute'] =
 		K.returnStatement$primary$attribute(F.buildReturnStatement, primaryExpression.attribute);
-	const returnStatement$primary$subscript: Overlay.Routes<Table>['returnStatement$primary$subscript'] =
+	const returnStatement$primary$subscript: Overlay.Routes<Builders>['returnStatement$primary$subscript'] =
 		K.returnStatement$primary$subscript(F.buildReturnStatement, primaryExpression.subscript);
-	const returnStatement$primary$call: Overlay.Routes<Table>['returnStatement$primary$call'] =
+	const returnStatement$primary$call: Overlay.Routes<Builders>['returnStatement$primary$call'] =
 		K.returnStatement$primary$call(F.buildReturnStatement, primaryExpression.call);
-	const returnStatement$primary$list: Overlay.Routes<Table>['returnStatement$primary$list'] =
+	const returnStatement$primary$list: Overlay.Routes<Builders>['returnStatement$primary$list'] =
 		K.returnStatement$primary$list(F.buildReturnStatement, primaryExpression.list);
-	const returnStatement$primary$listComprehension: Overlay.Routes<Table>['returnStatement$primary$listComprehension'] =
+	const returnStatement$primary$listComprehension: Overlay.Routes<Builders>['returnStatement$primary$listComprehension'] =
 		K.returnStatement$primary$listComprehension(F.buildReturnStatement, primaryExpression.listComprehension);
-	const returnStatement$primary$dictionary: Overlay.Routes<Table>['returnStatement$primary$dictionary'] =
+	const returnStatement$primary$dictionary: Overlay.Routes<Builders>['returnStatement$primary$dictionary'] =
 		K.returnStatement$primary$dictionary(F.buildReturnStatement, primaryExpression.dictionary);
-	const returnStatement$primary$dictionaryComprehension: Overlay.Routes<Table>['returnStatement$primary$dictionaryComprehension'] =
+	const returnStatement$primary$dictionaryComprehension: Overlay.Routes<Builders>['returnStatement$primary$dictionaryComprehension'] =
 		K.returnStatement$primary$dictionaryComprehension(
 			F.buildReturnStatement,
 			primaryExpression.dictionaryComprehension
 		);
-	const returnStatement$primary$set: Overlay.Routes<Table>['returnStatement$primary$set'] =
+	const returnStatement$primary$set: Overlay.Routes<Builders>['returnStatement$primary$set'] =
 		K.returnStatement$primary$set(F.buildReturnStatement, primaryExpression.set);
-	const returnStatement$primary$setComprehension: Overlay.Routes<Table>['returnStatement$primary$setComprehension'] =
+	const returnStatement$primary$setComprehension: Overlay.Routes<Builders>['returnStatement$primary$setComprehension'] =
 		K.returnStatement$primary$setComprehension(F.buildReturnStatement, primaryExpression.setComprehension);
-	const returnStatement$primary$tuple: Overlay.Routes<Table>['returnStatement$primary$tuple'] =
+	const returnStatement$primary$tuple: Overlay.Routes<Builders>['returnStatement$primary$tuple'] =
 		K.returnStatement$primary$tuple(F.buildReturnStatement, primaryExpression.tuple);
-	const returnStatement$primary$parenthesized: Overlay.Routes<Table>['returnStatement$primary$parenthesized'] =
+	const returnStatement$primary$parenthesized: Overlay.Routes<Builders>['returnStatement$primary$parenthesized'] =
 		K.returnStatement$primary$parenthesized(F.buildReturnStatement, primaryExpression.parenthesized);
-	const returnStatement$primary$generator: Overlay.Routes<Table>['returnStatement$primary$generator'] =
+	const returnStatement$primary$generator: Overlay.Routes<Builders>['returnStatement$primary$generator'] =
 		K.returnStatement$primary$generator(F.buildReturnStatement, primaryExpression.generator);
-	const returnStatement$primary$listSplat: Overlay.Routes<Table>['returnStatement$primary$listSplat'] =
+	const returnStatement$primary$listSplat: Overlay.Routes<Builders>['returnStatement$primary$listSplat'] =
 		K.returnStatement$primary$listSplat(F.buildReturnStatement, primaryExpression.listSplat);
-	const returnStatement$named$identifier: Overlay.Routes<Table>['returnStatement$named$identifier'] =
+	const returnStatement$named$identifier: Overlay.Routes<Builders>['returnStatement$named$identifier'] =
 		K.returnStatement$named$identifier(F.buildReturnStatement, namedExpression.identifier);
-	const returnStatement: Overlay.Routes<Table>['returnStatement'] = Object.freeze(
+	const returnStatement: Overlay.Routes<Builders>['returnStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildReturnStatement')), {
 			comparison: returnStatement$comparison,
 			not: returnStatement$not,
@@ -2043,82 +2008,80 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			expressionList: returnStatement$expressionList
 		} as const)
 	);
-	const deleteStatement$comparison: Overlay.Routes<Table>['deleteStatement$comparison'] = K.deleteStatement$comparison(
-		F.buildDeleteStatement,
-		comparisonOperator
-	);
-	const deleteStatement$not: Overlay.Routes<Table>['deleteStatement$not'] = K.deleteStatement$not(
+	const deleteStatement$comparison: Overlay.Routes<Builders>['deleteStatement$comparison'] =
+		K.deleteStatement$comparison(F.buildDeleteStatement, comparisonOperator);
+	const deleteStatement$not: Overlay.Routes<Builders>['deleteStatement$not'] = K.deleteStatement$not(
 		F.buildDeleteStatement,
 		$at('buildNotOperator')
 	);
-	const deleteStatement$boolean: Overlay.Routes<Table>['deleteStatement$boolean'] = K.deleteStatement$boolean(
+	const deleteStatement$boolean: Overlay.Routes<Builders>['deleteStatement$boolean'] = K.deleteStatement$boolean(
 		F.buildDeleteStatement,
 		$at('buildBooleanOperator')
 	);
-	const deleteStatement$lambda: Overlay.Routes<Table>['deleteStatement$lambda'] = K.deleteStatement$lambda(
+	const deleteStatement$lambda: Overlay.Routes<Builders>['deleteStatement$lambda'] = K.deleteStatement$lambda(
 		F.buildDeleteStatement,
 		$at('buildLambdaExpression')
 	);
-	const deleteStatement$conditional: Overlay.Routes<Table>['deleteStatement$conditional'] =
+	const deleteStatement$conditional: Overlay.Routes<Builders>['deleteStatement$conditional'] =
 		K.deleteStatement$conditional(F.buildDeleteStatement, $at('buildConditionalExpression'));
-	const deleteStatement$named: Overlay.Routes<Table>['deleteStatement$named'] = K.deleteStatement$named(
+	const deleteStatement$named: Overlay.Routes<Builders>['deleteStatement$named'] = K.deleteStatement$named(
 		F.buildDeleteStatement,
 		$at('buildNamedExpression')
 	);
-	const deleteStatement$as: Overlay.Routes<Table>['deleteStatement$as'] = K.deleteStatement$as(
+	const deleteStatement$as: Overlay.Routes<Builders>['deleteStatement$as'] = K.deleteStatement$as(
 		F.buildDeleteStatement,
 		$at('buildAsPattern')
 	);
-	const deleteStatement$expressionList: Overlay.Routes<Table>['deleteStatement$expressionList'] =
+	const deleteStatement$expressionList: Overlay.Routes<Builders>['deleteStatement$expressionList'] =
 		K.deleteStatement$expressionList(F.buildDeleteStatement, $at('buildExpressionList'));
-	const deleteStatement$primary$await: Overlay.Routes<Table>['deleteStatement$primary$await'] =
+	const deleteStatement$primary$await: Overlay.Routes<Builders>['deleteStatement$primary$await'] =
 		K.deleteStatement$primary$await(F.buildDeleteStatement, primaryExpression.await);
-	const deleteStatement$primary$binary: Overlay.Routes<Table>['deleteStatement$primary$binary'] =
+	const deleteStatement$primary$binary: Overlay.Routes<Builders>['deleteStatement$primary$binary'] =
 		K.deleteStatement$primary$binary(F.buildDeleteStatement, primaryExpression.binary);
-	const deleteStatement$primary$identifier: Overlay.Routes<Table>['deleteStatement$primary$identifier'] =
+	const deleteStatement$primary$identifier: Overlay.Routes<Builders>['deleteStatement$primary$identifier'] =
 		K.deleteStatement$primary$identifier(F.buildDeleteStatement, $at('buildIdentifier'));
-	const deleteStatement$primary$string: Overlay.Routes<Table>['deleteStatement$primary$string'] =
+	const deleteStatement$primary$string: Overlay.Routes<Builders>['deleteStatement$primary$string'] =
 		K.deleteStatement$primary$string(F.buildDeleteStatement, primaryExpression.string);
-	const deleteStatement$primary$concatenatedString: Overlay.Routes<Table>['deleteStatement$primary$concatenatedString'] =
+	const deleteStatement$primary$concatenatedString: Overlay.Routes<Builders>['deleteStatement$primary$concatenatedString'] =
 		K.deleteStatement$primary$concatenatedString(F.buildDeleteStatement, primaryExpression.concatenatedString);
-	const deleteStatement$primary$integer: Overlay.Routes<Table>['deleteStatement$primary$integer'] =
+	const deleteStatement$primary$integer: Overlay.Routes<Builders>['deleteStatement$primary$integer'] =
 		K.deleteStatement$primary$integer(F.buildDeleteStatement, primaryExpression.integer);
-	const deleteStatement$primary$float: Overlay.Routes<Table>['deleteStatement$primary$float'] =
+	const deleteStatement$primary$float: Overlay.Routes<Builders>['deleteStatement$primary$float'] =
 		K.deleteStatement$primary$float(F.buildDeleteStatement, primaryExpression.float);
-	const deleteStatement$primary$unary: Overlay.Routes<Table>['deleteStatement$primary$unary'] =
+	const deleteStatement$primary$unary: Overlay.Routes<Builders>['deleteStatement$primary$unary'] =
 		K.deleteStatement$primary$unary(F.buildDeleteStatement, primaryExpression.unary);
-	const deleteStatement$primary$attribute: Overlay.Routes<Table>['deleteStatement$primary$attribute'] =
+	const deleteStatement$primary$attribute: Overlay.Routes<Builders>['deleteStatement$primary$attribute'] =
 		K.deleteStatement$primary$attribute(F.buildDeleteStatement, primaryExpression.attribute);
-	const deleteStatement$primary$subscript: Overlay.Routes<Table>['deleteStatement$primary$subscript'] =
+	const deleteStatement$primary$subscript: Overlay.Routes<Builders>['deleteStatement$primary$subscript'] =
 		K.deleteStatement$primary$subscript(F.buildDeleteStatement, primaryExpression.subscript);
-	const deleteStatement$primary$call: Overlay.Routes<Table>['deleteStatement$primary$call'] =
+	const deleteStatement$primary$call: Overlay.Routes<Builders>['deleteStatement$primary$call'] =
 		K.deleteStatement$primary$call(F.buildDeleteStatement, primaryExpression.call);
-	const deleteStatement$primary$list: Overlay.Routes<Table>['deleteStatement$primary$list'] =
+	const deleteStatement$primary$list: Overlay.Routes<Builders>['deleteStatement$primary$list'] =
 		K.deleteStatement$primary$list(F.buildDeleteStatement, primaryExpression.list);
-	const deleteStatement$primary$listComprehension: Overlay.Routes<Table>['deleteStatement$primary$listComprehension'] =
+	const deleteStatement$primary$listComprehension: Overlay.Routes<Builders>['deleteStatement$primary$listComprehension'] =
 		K.deleteStatement$primary$listComprehension(F.buildDeleteStatement, primaryExpression.listComprehension);
-	const deleteStatement$primary$dictionary: Overlay.Routes<Table>['deleteStatement$primary$dictionary'] =
+	const deleteStatement$primary$dictionary: Overlay.Routes<Builders>['deleteStatement$primary$dictionary'] =
 		K.deleteStatement$primary$dictionary(F.buildDeleteStatement, primaryExpression.dictionary);
-	const deleteStatement$primary$dictionaryComprehension: Overlay.Routes<Table>['deleteStatement$primary$dictionaryComprehension'] =
+	const deleteStatement$primary$dictionaryComprehension: Overlay.Routes<Builders>['deleteStatement$primary$dictionaryComprehension'] =
 		K.deleteStatement$primary$dictionaryComprehension(
 			F.buildDeleteStatement,
 			primaryExpression.dictionaryComprehension
 		);
-	const deleteStatement$primary$set: Overlay.Routes<Table>['deleteStatement$primary$set'] =
+	const deleteStatement$primary$set: Overlay.Routes<Builders>['deleteStatement$primary$set'] =
 		K.deleteStatement$primary$set(F.buildDeleteStatement, primaryExpression.set);
-	const deleteStatement$primary$setComprehension: Overlay.Routes<Table>['deleteStatement$primary$setComprehension'] =
+	const deleteStatement$primary$setComprehension: Overlay.Routes<Builders>['deleteStatement$primary$setComprehension'] =
 		K.deleteStatement$primary$setComprehension(F.buildDeleteStatement, primaryExpression.setComprehension);
-	const deleteStatement$primary$tuple: Overlay.Routes<Table>['deleteStatement$primary$tuple'] =
+	const deleteStatement$primary$tuple: Overlay.Routes<Builders>['deleteStatement$primary$tuple'] =
 		K.deleteStatement$primary$tuple(F.buildDeleteStatement, primaryExpression.tuple);
-	const deleteStatement$primary$parenthesized: Overlay.Routes<Table>['deleteStatement$primary$parenthesized'] =
+	const deleteStatement$primary$parenthesized: Overlay.Routes<Builders>['deleteStatement$primary$parenthesized'] =
 		K.deleteStatement$primary$parenthesized(F.buildDeleteStatement, primaryExpression.parenthesized);
-	const deleteStatement$primary$generator: Overlay.Routes<Table>['deleteStatement$primary$generator'] =
+	const deleteStatement$primary$generator: Overlay.Routes<Builders>['deleteStatement$primary$generator'] =
 		K.deleteStatement$primary$generator(F.buildDeleteStatement, primaryExpression.generator);
-	const deleteStatement$primary$listSplat: Overlay.Routes<Table>['deleteStatement$primary$listSplat'] =
+	const deleteStatement$primary$listSplat: Overlay.Routes<Builders>['deleteStatement$primary$listSplat'] =
 		K.deleteStatement$primary$listSplat(F.buildDeleteStatement, primaryExpression.listSplat);
-	const deleteStatement$named$identifier: Overlay.Routes<Table>['deleteStatement$named$identifier'] =
+	const deleteStatement$named$identifier: Overlay.Routes<Builders>['deleteStatement$named$identifier'] =
 		K.deleteStatement$named$identifier(F.buildDeleteStatement, namedExpression.identifier);
-	const deleteStatement: Overlay.Routes<Table>['deleteStatement'] = Object.freeze(
+	const deleteStatement: Overlay.Routes<Builders>['deleteStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildDeleteStatement')), {
 			comparison: deleteStatement$comparison,
 			not: deleteStatement$not,
@@ -2155,86 +2118,82 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			expressionList: deleteStatement$expressionList
 		} as const)
 	);
-	const raiseStatement$comparison: Overlay.Routes<Table>['raiseStatement$comparison'] = K.raiseStatement$comparison(
+	const raiseStatement$comparison: Overlay.Routes<Builders>['raiseStatement$comparison'] = K.raiseStatement$comparison(
 		$at('buildRaiseStatement'),
 		comparisonOperator
 	);
-	const raiseStatement$not: Overlay.Routes<Table>['raiseStatement$not'] = K.raiseStatement$not(
+	const raiseStatement$not: Overlay.Routes<Builders>['raiseStatement$not'] = K.raiseStatement$not(
 		$at('buildRaiseStatement'),
 		$at('buildNotOperator')
 	);
-	const raiseStatement$boolean: Overlay.Routes<Table>['raiseStatement$boolean'] = K.raiseStatement$boolean(
+	const raiseStatement$boolean: Overlay.Routes<Builders>['raiseStatement$boolean'] = K.raiseStatement$boolean(
 		$at('buildRaiseStatement'),
 		$at('buildBooleanOperator')
 	);
-	const raiseStatement$lambda: Overlay.Routes<Table>['raiseStatement$lambda'] = K.raiseStatement$lambda(
+	const raiseStatement$lambda: Overlay.Routes<Builders>['raiseStatement$lambda'] = K.raiseStatement$lambda(
 		$at('buildRaiseStatement'),
 		$at('buildLambdaExpression')
 	);
-	const raiseStatement$conditional: Overlay.Routes<Table>['raiseStatement$conditional'] = K.raiseStatement$conditional(
-		$at('buildRaiseStatement'),
-		$at('buildConditionalExpression')
-	);
-	const raiseStatement$named: Overlay.Routes<Table>['raiseStatement$named'] = K.raiseStatement$named(
+	const raiseStatement$conditional: Overlay.Routes<Builders>['raiseStatement$conditional'] =
+		K.raiseStatement$conditional($at('buildRaiseStatement'), $at('buildConditionalExpression'));
+	const raiseStatement$named: Overlay.Routes<Builders>['raiseStatement$named'] = K.raiseStatement$named(
 		$at('buildRaiseStatement'),
 		$at('buildNamedExpression')
 	);
-	const raiseStatement$as: Overlay.Routes<Table>['raiseStatement$as'] = K.raiseStatement$as(
+	const raiseStatement$as: Overlay.Routes<Builders>['raiseStatement$as'] = K.raiseStatement$as(
 		$at('buildRaiseStatement'),
 		$at('buildAsPattern')
 	);
-	const raiseStatement$expressionList: Overlay.Routes<Table>['raiseStatement$expressionList'] =
+	const raiseStatement$expressionList: Overlay.Routes<Builders>['raiseStatement$expressionList'] =
 		K.raiseStatement$expressionList($at('buildRaiseStatement'), $at('buildExpressionList'));
-	const raiseStatement$primary$await: Overlay.Routes<Table>['raiseStatement$primary$await'] =
+	const raiseStatement$primary$await: Overlay.Routes<Builders>['raiseStatement$primary$await'] =
 		K.raiseStatement$primary$await($at('buildRaiseStatement'), primaryExpression.await);
-	const raiseStatement$primary$binary: Overlay.Routes<Table>['raiseStatement$primary$binary'] =
+	const raiseStatement$primary$binary: Overlay.Routes<Builders>['raiseStatement$primary$binary'] =
 		K.raiseStatement$primary$binary($at('buildRaiseStatement'), primaryExpression.binary);
-	const raiseStatement$primary$identifier: Overlay.Routes<Table>['raiseStatement$primary$identifier'] =
+	const raiseStatement$primary$identifier: Overlay.Routes<Builders>['raiseStatement$primary$identifier'] =
 		K.raiseStatement$primary$identifier($at('buildRaiseStatement'), $at('buildIdentifier'));
-	const raiseStatement$primary$string: Overlay.Routes<Table>['raiseStatement$primary$string'] =
+	const raiseStatement$primary$string: Overlay.Routes<Builders>['raiseStatement$primary$string'] =
 		K.raiseStatement$primary$string($at('buildRaiseStatement'), primaryExpression.string);
-	const raiseStatement$primary$concatenatedString: Overlay.Routes<Table>['raiseStatement$primary$concatenatedString'] =
+	const raiseStatement$primary$concatenatedString: Overlay.Routes<Builders>['raiseStatement$primary$concatenatedString'] =
 		K.raiseStatement$primary$concatenatedString($at('buildRaiseStatement'), primaryExpression.concatenatedString);
-	const raiseStatement$primary$integer: Overlay.Routes<Table>['raiseStatement$primary$integer'] =
+	const raiseStatement$primary$integer: Overlay.Routes<Builders>['raiseStatement$primary$integer'] =
 		K.raiseStatement$primary$integer($at('buildRaiseStatement'), primaryExpression.integer);
-	const raiseStatement$primary$float: Overlay.Routes<Table>['raiseStatement$primary$float'] =
+	const raiseStatement$primary$float: Overlay.Routes<Builders>['raiseStatement$primary$float'] =
 		K.raiseStatement$primary$float($at('buildRaiseStatement'), primaryExpression.float);
-	const raiseStatement$primary$unary: Overlay.Routes<Table>['raiseStatement$primary$unary'] =
+	const raiseStatement$primary$unary: Overlay.Routes<Builders>['raiseStatement$primary$unary'] =
 		K.raiseStatement$primary$unary($at('buildRaiseStatement'), primaryExpression.unary);
-	const raiseStatement$primary$attribute: Overlay.Routes<Table>['raiseStatement$primary$attribute'] =
+	const raiseStatement$primary$attribute: Overlay.Routes<Builders>['raiseStatement$primary$attribute'] =
 		K.raiseStatement$primary$attribute($at('buildRaiseStatement'), primaryExpression.attribute);
-	const raiseStatement$primary$subscript: Overlay.Routes<Table>['raiseStatement$primary$subscript'] =
+	const raiseStatement$primary$subscript: Overlay.Routes<Builders>['raiseStatement$primary$subscript'] =
 		K.raiseStatement$primary$subscript($at('buildRaiseStatement'), primaryExpression.subscript);
-	const raiseStatement$primary$call: Overlay.Routes<Table>['raiseStatement$primary$call'] =
+	const raiseStatement$primary$call: Overlay.Routes<Builders>['raiseStatement$primary$call'] =
 		K.raiseStatement$primary$call($at('buildRaiseStatement'), primaryExpression.call);
-	const raiseStatement$primary$list: Overlay.Routes<Table>['raiseStatement$primary$list'] =
+	const raiseStatement$primary$list: Overlay.Routes<Builders>['raiseStatement$primary$list'] =
 		K.raiseStatement$primary$list($at('buildRaiseStatement'), primaryExpression.list);
-	const raiseStatement$primary$listComprehension: Overlay.Routes<Table>['raiseStatement$primary$listComprehension'] =
+	const raiseStatement$primary$listComprehension: Overlay.Routes<Builders>['raiseStatement$primary$listComprehension'] =
 		K.raiseStatement$primary$listComprehension($at('buildRaiseStatement'), primaryExpression.listComprehension);
-	const raiseStatement$primary$dictionary: Overlay.Routes<Table>['raiseStatement$primary$dictionary'] =
+	const raiseStatement$primary$dictionary: Overlay.Routes<Builders>['raiseStatement$primary$dictionary'] =
 		K.raiseStatement$primary$dictionary($at('buildRaiseStatement'), primaryExpression.dictionary);
-	const raiseStatement$primary$dictionaryComprehension: Overlay.Routes<Table>['raiseStatement$primary$dictionaryComprehension'] =
+	const raiseStatement$primary$dictionaryComprehension: Overlay.Routes<Builders>['raiseStatement$primary$dictionaryComprehension'] =
 		K.raiseStatement$primary$dictionaryComprehension(
 			$at('buildRaiseStatement'),
 			primaryExpression.dictionaryComprehension
 		);
-	const raiseStatement$primary$set: Overlay.Routes<Table>['raiseStatement$primary$set'] = K.raiseStatement$primary$set(
-		$at('buildRaiseStatement'),
-		primaryExpression.set
-	);
-	const raiseStatement$primary$setComprehension: Overlay.Routes<Table>['raiseStatement$primary$setComprehension'] =
+	const raiseStatement$primary$set: Overlay.Routes<Builders>['raiseStatement$primary$set'] =
+		K.raiseStatement$primary$set($at('buildRaiseStatement'), primaryExpression.set);
+	const raiseStatement$primary$setComprehension: Overlay.Routes<Builders>['raiseStatement$primary$setComprehension'] =
 		K.raiseStatement$primary$setComprehension($at('buildRaiseStatement'), primaryExpression.setComprehension);
-	const raiseStatement$primary$tuple: Overlay.Routes<Table>['raiseStatement$primary$tuple'] =
+	const raiseStatement$primary$tuple: Overlay.Routes<Builders>['raiseStatement$primary$tuple'] =
 		K.raiseStatement$primary$tuple($at('buildRaiseStatement'), primaryExpression.tuple);
-	const raiseStatement$primary$parenthesized: Overlay.Routes<Table>['raiseStatement$primary$parenthesized'] =
+	const raiseStatement$primary$parenthesized: Overlay.Routes<Builders>['raiseStatement$primary$parenthesized'] =
 		K.raiseStatement$primary$parenthesized($at('buildRaiseStatement'), primaryExpression.parenthesized);
-	const raiseStatement$primary$generator: Overlay.Routes<Table>['raiseStatement$primary$generator'] =
+	const raiseStatement$primary$generator: Overlay.Routes<Builders>['raiseStatement$primary$generator'] =
 		K.raiseStatement$primary$generator($at('buildRaiseStatement'), primaryExpression.generator);
-	const raiseStatement$primary$listSplat: Overlay.Routes<Table>['raiseStatement$primary$listSplat'] =
+	const raiseStatement$primary$listSplat: Overlay.Routes<Builders>['raiseStatement$primary$listSplat'] =
 		K.raiseStatement$primary$listSplat($at('buildRaiseStatement'), primaryExpression.listSplat);
-	const raiseStatement$named$identifier: Overlay.Routes<Table>['raiseStatement$named$identifier'] =
+	const raiseStatement$named$identifier: Overlay.Routes<Builders>['raiseStatement$named$identifier'] =
 		K.raiseStatement$named$identifier($at('buildRaiseStatement'), namedExpression.identifier);
-	const raiseStatement: Overlay.Routes<Table>['raiseStatement'] = Object.freeze(
+	const raiseStatement: Overlay.Routes<Builders>['raiseStatement'] = Object.freeze(
 		Object.assign(delegate($at('buildRaiseStatement')), {
 			comparison: raiseStatement$comparison,
 			not: raiseStatement$not,
@@ -2271,111 +2230,121 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			expressionList: raiseStatement$expressionList
 		} as const)
 	);
-	const type$comparison: Overlay.Routes<Table>['type$comparison'] = K.type$comparison(F.buildType, comparisonOperator);
-	const type$not: Overlay.Routes<Table>['type$not'] = K.type$not(F.buildType, $at('buildNotOperator'));
-	const type$boolean: Overlay.Routes<Table>['type$boolean'] = K.type$boolean(F.buildType, $at('buildBooleanOperator'));
-	const type$lambda: Overlay.Routes<Table>['type$lambda'] = K.type$lambda(F.buildType, $at('buildLambdaExpression'));
-	const type$conditional: Overlay.Routes<Table>['type$conditional'] = K.type$conditional(
+	const type$comparison: Overlay.Routes<Builders>['type$comparison'] = K.type$comparison(
+		F.buildType,
+		comparisonOperator
+	);
+	const type$not: Overlay.Routes<Builders>['type$not'] = K.type$not(F.buildType, $at('buildNotOperator'));
+	const type$boolean: Overlay.Routes<Builders>['type$boolean'] = K.type$boolean(
+		F.buildType,
+		$at('buildBooleanOperator')
+	);
+	const type$lambda: Overlay.Routes<Builders>['type$lambda'] = K.type$lambda(F.buildType, $at('buildLambdaExpression'));
+	const type$conditional: Overlay.Routes<Builders>['type$conditional'] = K.type$conditional(
 		F.buildType,
 		$at('buildConditionalExpression')
 	);
-	const type$named: Overlay.Routes<Table>['type$named'] = K.type$named(F.buildType, $at('buildNamedExpression'));
-	const type$as: Overlay.Routes<Table>['type$as'] = K.type$as(F.buildType, $at('buildAsPattern'));
-	const type$splatType: Overlay.Routes<Table>['type$splatType'] = K.type$splatType(F.buildType, $at('buildSplatType'));
-	const type$genericType: Overlay.Routes<Table>['type$genericType'] = K.type$genericType(
+	const type$named: Overlay.Routes<Builders>['type$named'] = K.type$named(F.buildType, $at('buildNamedExpression'));
+	const type$as: Overlay.Routes<Builders>['type$as'] = K.type$as(F.buildType, $at('buildAsPattern'));
+	const type$splatType: Overlay.Routes<Builders>['type$splatType'] = K.type$splatType(
+		F.buildType,
+		$at('buildSplatType')
+	);
+	const type$genericType: Overlay.Routes<Builders>['type$genericType'] = K.type$genericType(
 		F.buildType,
 		$at('buildGenericType')
 	);
-	const type$unionType: Overlay.Routes<Table>['type$unionType'] = K.type$unionType(F.buildType, $at('buildUnionType'));
-	const type$constrainedType: Overlay.Routes<Table>['type$constrainedType'] = K.type$constrainedType(
+	const type$unionType: Overlay.Routes<Builders>['type$unionType'] = K.type$unionType(
+		F.buildType,
+		$at('buildUnionType')
+	);
+	const type$constrainedType: Overlay.Routes<Builders>['type$constrainedType'] = K.type$constrainedType(
 		F.buildType,
 		$at('buildConstrainedType')
 	);
-	const type$memberType: Overlay.Routes<Table>['type$memberType'] = K.type$memberType(
+	const type$memberType: Overlay.Routes<Builders>['type$memberType'] = K.type$memberType(
 		F.buildType,
 		$at('buildMemberType')
 	);
-	const type$primary$await: Overlay.Routes<Table>['type$primary$await'] = K.type$primary$await(
+	const type$primary$await: Overlay.Routes<Builders>['type$primary$await'] = K.type$primary$await(
 		F.buildType,
 		primaryExpression.await
 	);
-	const type$primary$binary: Overlay.Routes<Table>['type$primary$binary'] = K.type$primary$binary(
+	const type$primary$binary: Overlay.Routes<Builders>['type$primary$binary'] = K.type$primary$binary(
 		F.buildType,
 		primaryExpression.binary
 	);
-	const type$primary$identifier: Overlay.Routes<Table>['type$primary$identifier'] = K.type$primary$identifier(
+	const type$primary$identifier: Overlay.Routes<Builders>['type$primary$identifier'] = K.type$primary$identifier(
 		F.buildType,
 		$at('buildIdentifier')
 	);
-	const type$primary$string: Overlay.Routes<Table>['type$primary$string'] = K.type$primary$string(
+	const type$primary$string: Overlay.Routes<Builders>['type$primary$string'] = K.type$primary$string(
 		F.buildType,
 		primaryExpression.string
 	);
-	const type$primary$concatenatedString: Overlay.Routes<Table>['type$primary$concatenatedString'] =
+	const type$primary$concatenatedString: Overlay.Routes<Builders>['type$primary$concatenatedString'] =
 		K.type$primary$concatenatedString(F.buildType, primaryExpression.concatenatedString);
-	const type$primary$integer: Overlay.Routes<Table>['type$primary$integer'] = K.type$primary$integer(
+	const type$primary$integer: Overlay.Routes<Builders>['type$primary$integer'] = K.type$primary$integer(
 		F.buildType,
 		primaryExpression.integer
 	);
-	const type$primary$float: Overlay.Routes<Table>['type$primary$float'] = K.type$primary$float(
+	const type$primary$float: Overlay.Routes<Builders>['type$primary$float'] = K.type$primary$float(
 		F.buildType,
 		primaryExpression.float
 	);
-	const type$primary$unary: Overlay.Routes<Table>['type$primary$unary'] = K.type$primary$unary(
+	const type$primary$unary: Overlay.Routes<Builders>['type$primary$unary'] = K.type$primary$unary(
 		F.buildType,
 		primaryExpression.unary
 	);
-	const type$primary$attribute: Overlay.Routes<Table>['type$primary$attribute'] = K.type$primary$attribute(
+	const type$primary$attribute: Overlay.Routes<Builders>['type$primary$attribute'] = K.type$primary$attribute(
 		F.buildType,
 		primaryExpression.attribute
 	);
-	const type$primary$subscript: Overlay.Routes<Table>['type$primary$subscript'] = K.type$primary$subscript(
+	const type$primary$subscript: Overlay.Routes<Builders>['type$primary$subscript'] = K.type$primary$subscript(
 		F.buildType,
 		primaryExpression.subscript
 	);
-	const type$primary$call: Overlay.Routes<Table>['type$primary$call'] = K.type$primary$call(
+	const type$primary$call: Overlay.Routes<Builders>['type$primary$call'] = K.type$primary$call(
 		F.buildType,
 		primaryExpression.call
 	);
-	const type$primary$list: Overlay.Routes<Table>['type$primary$list'] = K.type$primary$list(
+	const type$primary$list: Overlay.Routes<Builders>['type$primary$list'] = K.type$primary$list(
 		F.buildType,
 		primaryExpression.list
 	);
-	const type$primary$listComprehension: Overlay.Routes<Table>['type$primary$listComprehension'] =
+	const type$primary$listComprehension: Overlay.Routes<Builders>['type$primary$listComprehension'] =
 		K.type$primary$listComprehension(F.buildType, primaryExpression.listComprehension);
-	const type$primary$dictionary: Overlay.Routes<Table>['type$primary$dictionary'] = K.type$primary$dictionary(
+	const type$primary$dictionary: Overlay.Routes<Builders>['type$primary$dictionary'] = K.type$primary$dictionary(
 		F.buildType,
 		primaryExpression.dictionary
 	);
-	const type$primary$dictionaryComprehension: Overlay.Routes<Table>['type$primary$dictionaryComprehension'] =
+	const type$primary$dictionaryComprehension: Overlay.Routes<Builders>['type$primary$dictionaryComprehension'] =
 		K.type$primary$dictionaryComprehension(F.buildType, primaryExpression.dictionaryComprehension);
-	const type$primary$set: Overlay.Routes<Table>['type$primary$set'] = K.type$primary$set(
+	const type$primary$set: Overlay.Routes<Builders>['type$primary$set'] = K.type$primary$set(
 		F.buildType,
 		primaryExpression.set
 	);
-	const type$primary$setComprehension: Overlay.Routes<Table>['type$primary$setComprehension'] =
+	const type$primary$setComprehension: Overlay.Routes<Builders>['type$primary$setComprehension'] =
 		K.type$primary$setComprehension(F.buildType, primaryExpression.setComprehension);
-	const type$primary$tuple: Overlay.Routes<Table>['type$primary$tuple'] = K.type$primary$tuple(
+	const type$primary$tuple: Overlay.Routes<Builders>['type$primary$tuple'] = K.type$primary$tuple(
 		F.buildType,
 		primaryExpression.tuple
 	);
-	const type$primary$parenthesized: Overlay.Routes<Table>['type$primary$parenthesized'] = K.type$primary$parenthesized(
-		F.buildType,
-		primaryExpression.parenthesized
-	);
-	const type$primary$generator: Overlay.Routes<Table>['type$primary$generator'] = K.type$primary$generator(
+	const type$primary$parenthesized: Overlay.Routes<Builders>['type$primary$parenthesized'] =
+		K.type$primary$parenthesized(F.buildType, primaryExpression.parenthesized);
+	const type$primary$generator: Overlay.Routes<Builders>['type$primary$generator'] = K.type$primary$generator(
 		F.buildType,
 		primaryExpression.generator
 	);
-	const type$primary$listSplat: Overlay.Routes<Table>['type$primary$listSplat'] = K.type$primary$listSplat(
+	const type$primary$listSplat: Overlay.Routes<Builders>['type$primary$listSplat'] = K.type$primary$listSplat(
 		F.buildType,
 		primaryExpression.listSplat
 	);
-	const type$named$identifier: Overlay.Routes<Table>['type$named$identifier'] = K.type$named$identifier(
+	const type$named$identifier: Overlay.Routes<Builders>['type$named$identifier'] = K.type$named$identifier(
 		F.buildType,
 		namedExpression.identifier
 	);
-	const type: Overlay.Routes<Table>['type'] = Object.freeze(
+	const type: Overlay.Routes<Builders>['type'] = Object.freeze(
 		Object.assign(delegate($at('buildType')), {
 			comparison: type$comparison,
 			not: type$not,
@@ -2414,7 +2383,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			memberType: type$memberType
 		} as const)
 	);
-	const simpleStatement: Overlay.Routes<Table>['simpleStatement'] = Object.freeze({
+	const simpleStatement: Overlay.Routes<Builders>['simpleStatement'] = Object.freeze({
 		futureImport: futureImportStatement,
 		import: $at('buildImportStatement'),
 		importFrom: importFromStatement,
@@ -2432,7 +2401,7 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		exec: $at('buildExecStatement'),
 		typeAlias: $at('buildTypeAliasStatement')
 	} as const);
-	const expression: Overlay.Routes<Table>['expression'] = Object.freeze({
+	const expression: Overlay.Routes<Builders>['expression'] = Object.freeze({
 		comparison: comparisonOperator,
 		not: $at('buildNotOperator'),
 		boolean: $at('buildBooleanOperator'),

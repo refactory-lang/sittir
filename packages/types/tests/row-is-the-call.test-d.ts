@@ -44,27 +44,27 @@ export type ARestIsNotUnfolded = Expect<Same<SameArguments<string[], [x?: string
 type StrictRows = { readonly [Id in keyof Rows]: { readonly LooseArgs: Rows[Id]['BuildArgs'] } };
 export type AWrongRowDiffers = Expect<Same<RowDiffersFromCall<Entries, KeyOf, StrictRows>, 'leaf'>>;
 
-interface TableKeyOf {
+interface BuilderKeyOf {
 	1: 'plain';
 	2: 'overloaded';
 }
-interface TableRows {
+interface BuilderRows {
 	1: { readonly LooseArgs: [input: string | number]; readonly BuildArgs: [value: number] };
 	2: { readonly LooseArgs: [input: string | number]; readonly BuildArgs: [value: number] };
 }
-interface LooseTable {
+interface LooseBuilders {
 	readonly plain: (input: string | number) => unknown;
 	readonly overloaded: (input: string | number) => unknown;
 }
-interface StrictTable {
+interface StrictBuilders {
 	readonly plain: (value: number) => unknown;
 	readonly overloaded: { (value: number): unknown; (text: string): unknown };
 }
 
-export type TheStrictTableIsComparedWithTheBuildRow = Expect<
-	Same<RowDiffersFromCall<StrictTable, TableKeyOf, TableRows, 'BuildArgs'>, 'overloaded'>
+export type TheStrictBuildersAreComparedWithTheBuildRow = Expect<
+	Same<RowDiffersFromCall<StrictBuilders, BuilderKeyOf, BuilderRows, 'BuildArgs'>, 'overloaded'>
 >;
-export type TheLooseTableIsComparedWithTheLooseRow = Expect<IsNever<RowDiffersFromCall<LooseTable, TableKeyOf, TableRows>>>;
-export type ATableComparedWithTheOtherRowDiffers = Expect<
-	Same<RowDiffersFromCall<LooseTable, TableKeyOf, TableRows, 'BuildArgs'>, 'plain' | 'overloaded'>
+export type TheLooseBuildersAreComparedWithTheLooseRow = Expect<IsNever<RowDiffersFromCall<LooseBuilders, BuilderKeyOf, BuilderRows>>>;
+export type BuildersComparedWithTheOtherRowDiffer = Expect<
+	Same<RowDiffersFromCall<LooseBuilders, BuilderKeyOf, BuilderRows, 'BuildArgs'>, 'plain' | 'overloaded'>
 >;

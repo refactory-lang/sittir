@@ -132,7 +132,7 @@ The name of a grammar's type map, `<Prefix>TypeMap` (`RustTypeMap`), from the sa
 
 ### `packages/codegen/src/emitters/engine.ts::emitApi`
 
-The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder table, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (`portable.ts`'s `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over `portable.ts`'s `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
+The grammar's `api.ts`: the implementation a language descriptor loads. It declares the grammar's `LanguageAPI` (the builder namespaces, the guards' and kind ids' types, `kindId`, the grammar's `TSKindId`, the kind-to-node-type map keyed by each kind's ir key, the parsed root, the node union, the render options, and `indentChar`, which names the grammar's `IndentChar` alias from `options.ts`, and `empty`, the grammar's type-map member naming each kind's empty form) and exports `hooks`, which wire the package's render module hash, the builder table and trivia facts (joined by the grammar's comment coercer, `commentCoercer`, when it has a default trivia form, so a loose trivia string builds a comment), a native engine per engine through the shared `nativeLanguageEngine` adapter over `createRenderEngine`, and `wrapNode` for a parsed root and its tree, and `membership` (`isMember`, `membersOf`), the guards' member sets, from which a query's `ofType` takes the kinds it selects. The `hydrate` hook points to the existing `hydrateChild`, so factories resolve bound list stubs through the grammar's single child-hydration implementation. A grammar with bindings (`portable`) also declares the types of its `portable` surface (`portable.ts`'s `PortableKinds` and `PortableIs`; the declaration is type-only), adds them as `portable` to its `kinds` and `is` types, and hands over `portable.ts`'s `rows`, as the `portable` hook, and `queryFlags`; the others carry neither.
 
 
 ```text
@@ -14540,23 +14540,23 @@ The slot a stored accessor reads.
 
 The kind id of the delimiter site, when it has one.
 
-### `packages/codegen/src/emitters/emit.ts::EmitAllResult::tableFiles`
+### `packages/codegen/src/emitters/emit.ts::EmitAllResult::builderNamespaceFiles`
 
-The builder table files the emit run wrote, by path.
+The builder namespace and builder module files the emit run wrote, by path.
 
-### `packages/codegen/src/emitters/ir.ts::irNamespaceOf`
+### `packages/codegen/src/emitters/ir.ts::builderNamespaceOf`
 
-The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `buildTable`.
+The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `builderNamespace`.
 
-### `packages/codegen/src/emitters/ir.ts::IrNamespace`
+### `packages/codegen/src/emitters/ir.ts::BuilderNamespace`
 
-The result of `irNamespaceOf`.
+The result of `builderNamespaceOf`.
 
-### `packages/codegen/src/emitters/ir.ts::IrNamespace::ref`
+### `packages/codegen/src/emitters/ir.ts::BuilderNamespace::ref`
 
 The reference to the whole namespace.
 
-### `packages/codegen/src/emitters/ir.ts::IrNamespace::groups`
+### `packages/codegen/src/emitters/ir.ts::BuilderNamespace::groups`
 
 The members reference of each group namespace, by group key; the `Groups` interface is emitted from their types.
 
@@ -14568,21 +14568,21 @@ Emits the IR module source for one builder surface.
 
 The path of the IR module for a builder surface.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::BuilderTables`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles`
 
-The two generated builder tables of one grammar: the files they produce and the row each entry takes.
+The generated builder namespace and builder modules of one grammar: the files they produce and the row each entry takes.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::BuilderTables::files`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::files`
 
 The generated files, by path.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::BuilderTables::entryRows`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::BuilderNamespaceFiles::entryRows`
 
-The table row each entry is emitted as, by entry name.
+The row each entry is emitted as, by entry name.
 
-### `packages/codegen/src/emitters/overlays/build-table.ts::builderTables`
+### `packages/codegen/src/emitters/overlays/builder-namespace.ts::builderNamespaceFiles`
 
-Builds both builder tables for a node map and its tight join seams (`InnerSideCtx`, which the seated parents' empty forms read), given the polymorph wires.
+Builds the builder namespace and both builder modules for a node map and its tight join seams (`InnerSideCtx`, which the seated parents' empty forms read), given the polymorph wires.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::BUILDER_SURFACES`
 
@@ -14592,25 +14592,25 @@ The builder surfaces an engine can load: `loose` and `strict`.
 
 One of the builder surfaces, `loose` or `strict`.
 
-### `packages/codegen/src/emitters/overlays/module.ts::BUILDER_TABLES`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDER_MODES`
 
-The generated table modules, one per builder surface, in emit order.
+The builder modules, one per builder surface, in emit order.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::OVERLAY_NAMESPACE`
 
-The name `factories/overlays/ir.ts` imports the group module under; the types it spells are written `Overlay.Routes<Table>` and `Overlay.Group<Table, K>`.
+The name `factories/overlays/ir.ts` imports the group module under; the types it spells are written `Overlay.Routes<Builders>` and `Overlay.Group<Builders, K>`.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::GROUP_TYPE`
 
-The name of the emitted type that picks one group namespace by key, `Group<Table, K>`.
+The name of the emitted type that picks one group namespace by key, `Group<Builders, K>`.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::GROUPS_TYPE`
 
-The name of the emitted interface that holds every group namespace, `Groups<Table>`.
+The name of the emitted interface that holds every group namespace, `Groups<Builders>`.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::groupTypeOf`
 
-The type expression of a group namespace entry, `Overlay.Group<Table, key>`.
+The type expression of a group namespace entry, `Overlay.Group<Builders, key>`.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::propertyKey`
 
@@ -14636,9 +14636,9 @@ The value expression of the reference.
 
 The type expression of the reference.
 
-### `packages/codegen/src/emitters/overlays/module.ts::Ref::usesTable`
+### `packages/codegen/src/emitters/overlays/module.ts::Ref::usesBuilders`
 
-Whether the type expression names the `Table` parameter. Set where the reference is made and carried up through members and spreads, so an emitted interface can tell whether its own parameter is used without reading the type back. A path reference, resolved only after every chunk is declared, is marked as naming it: it spells a `Routes<Table>` lookup unless a member answers it, and it reaches no group namespace.
+Whether the type expression names the `Builders` parameter. Set where the reference is made and carried up through members and spreads, so an emitted interface can tell whether its own parameter is used without reading the type back. A path reference, resolved only after every chunk is declared, is marked as naming it: it spells a `Routes<Table>` lookup unless a member answers it, and it reaches no group namespace.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::Ref::local`
 
@@ -14668,17 +14668,17 @@ The reference a keyed member holds.
 
 The reference a spread member spreads.
 
-### `packages/codegen/src/emitters/overlays/module.ts::TABLE_PARAM`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_PARAM`
 
-The name of the table parameter in generated builder code (`$table`).
+The name of the builder module parameter in generated code (`$builders`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::TABLE_TYPE`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_TYPE`
 
-The name of the table type in generated code (`Table`).
+The name of the builder module type parameter in generated code (`Builders`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::TABLE_ACCESS`
+### `packages/codegen/src/emitters/overlays/module.ts::BUILDERS_ACCESS`
 
-The name of the table access helper in generated code (`$at`).
+The name of the helper that reads one builder off the module in generated code (`$at`).
 
 ### `packages/codegen/src/emitters/overlays/module.ts::ROUTES_TYPE`
 
@@ -14688,13 +14688,13 @@ The name of the routes type in generated code (`Routes`).
 
 The name of the IR type in generated code (`Ir`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::ANY_TABLE_TYPE`
+### `packages/codegen/src/emitters/overlays/module.ts::ANY_BUILDERS_TYPE`
 
-The name of the any-table type in generated code (`AnyTable`).
+The name of the type that is any builder module (`AnyBuilders`).
 
-### `packages/codegen/src/emitters/overlays/module.ts::tableRef`
+### `packages/codegen/src/emitters/overlays/module.ts::keyedRef`
 
-A reference to the table entry for a key.
+A reference to the builder module entry for a key.
 
 ### `packages/codegen/src/emitters/overlays/module.ts::moduleRef`
 
@@ -14720,13 +14720,13 @@ An object literal reference with the given members.
 
 A callable reference with the given members attached; `owned` says whether it owns them.
 
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::tableKeyOf`
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::builderKeyOf`
 
-The table key a node's builder is stored under.
+The builder module key a node's builder is stored under.
 
-### `packages/codegen/src/emitters/overlays/polymorphs.ts::tableRefOf`
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::keyedRefOf`
 
-A reference to a node's builder in the table.
+A reference to a node's builder in the builder module.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::Decl`
 

@@ -4,33 +4,33 @@ import * as K from './routes.js';
 import { delegate } from '@sittir/common/utils';
 import { TSKindId } from '../../types.js';
 import type * as Overlay from './groups.js';
-import type { AnyTable } from './routes.js';
+import type { AnyBuilders } from './routes.js';
 
-export interface Ir<Table extends AnyTable> {
-	readonly pattern: Overlay.Routes<Table>['pattern'];
-	readonly alternation: Table['buildAlternation'];
-	readonly term: Overlay.Routes<Table>['term'];
-	readonly lookaroundAssertion: Overlay.Routes<Table>['lookaroundAssertion'];
-	readonly lookaheadAssertion: Overlay.Routes<Table>['lookaheadAssertion'];
-	readonly lookbehindAssertion: Overlay.Routes<Table>['lookbehindAssertion'];
-	readonly characterClass: Table['buildCharacterClass'];
-	readonly posixCharacterClass: Table['buildPosixCharacterClass'];
-	readonly classRange: Table['buildClassRange'];
-	readonly anonymousCapturingGroup: Table['buildAnonymousCapturingGroup'];
-	readonly namedCapturingGroup: Overlay.Routes<Table>['namedCapturingGroup'];
-	readonly nonCapturingGroup: Table['buildNonCapturingGroup'];
-	readonly zeroOrMore: Table['buildZeroOrMore'];
-	readonly oneOrMore: Table['buildOneOrMore'];
-	readonly optional: Table['buildOptional'];
-	readonly countQuantifier: Overlay.Routes<Table>['countQuantifier'];
-	readonly backreferenceEscape: Table['buildBackreferenceEscape'];
-	readonly namedGroupBackreference: Table['buildNamedGroupBackreference'];
-	readonly characterClassEscape: Overlay.Routes<Table>['characterClassEscape'];
-	readonly unicodePropertyValueExpression: Overlay.Routes<Table>['unicodePropertyValueExpression'];
-	readonly inlineFlagsGroupEnable: Table['buildInlineFlagsGroupEnable'];
-	readonly inlineFlagsGroupToggle: Table['buildInlineFlagsGroupToggle'];
-	readonly inlineFlagsGroupDisable: Table['buildInlineFlagsGroupDisable'];
-	readonly inlineFlagsGroup: Overlay.Routes<Table>['inlineFlagsGroup'];
+export interface Ir<Builders extends AnyBuilders> {
+	readonly pattern: Overlay.Routes<Builders>['pattern'];
+	readonly alternation: Builders['buildAlternation'];
+	readonly term: Overlay.Routes<Builders>['term'];
+	readonly lookaroundAssertion: Overlay.Routes<Builders>['lookaroundAssertion'];
+	readonly lookaheadAssertion: Overlay.Routes<Builders>['lookaheadAssertion'];
+	readonly lookbehindAssertion: Overlay.Routes<Builders>['lookbehindAssertion'];
+	readonly characterClass: Builders['buildCharacterClass'];
+	readonly posixCharacterClass: Builders['buildPosixCharacterClass'];
+	readonly classRange: Builders['buildClassRange'];
+	readonly anonymousCapturingGroup: Builders['buildAnonymousCapturingGroup'];
+	readonly namedCapturingGroup: Overlay.Routes<Builders>['namedCapturingGroup'];
+	readonly nonCapturingGroup: Builders['buildNonCapturingGroup'];
+	readonly zeroOrMore: Builders['buildZeroOrMore'];
+	readonly oneOrMore: Builders['buildOneOrMore'];
+	readonly optional: Builders['buildOptional'];
+	readonly countQuantifier: Overlay.Routes<Builders>['countQuantifier'];
+	readonly backreferenceEscape: Builders['buildBackreferenceEscape'];
+	readonly namedGroupBackreference: Builders['buildNamedGroupBackreference'];
+	readonly characterClassEscape: Overlay.Routes<Builders>['characterClassEscape'];
+	readonly unicodePropertyValueExpression: Overlay.Routes<Builders>['unicodePropertyValueExpression'];
+	readonly inlineFlagsGroupEnable: Builders['buildInlineFlagsGroupEnable'];
+	readonly inlineFlagsGroupToggle: Builders['buildInlineFlagsGroupToggle'];
+	readonly inlineFlagsGroupDisable: Builders['buildInlineFlagsGroupDisable'];
+	readonly inlineFlagsGroup: Overlay.Routes<Builders>['inlineFlagsGroup'];
 	readonly anyCharacter: typeof F.buildAnyCharacter;
 	readonly startAssertion: typeof F.buildStartAssertion;
 	readonly endAssertion: typeof F.buildEndAssertion;
@@ -53,52 +53,52 @@ export interface Ir<Table extends AnyTable> {
 	readonly groupName: typeof F.buildGroupName;
 	readonly decimalDigits: typeof F.buildDecimalDigits;
 	readonly unicodePropertyName: typeof F.buildUnicodePropertyName;
-	readonly layout: Overlay.Group<Table, 'layout'>;
+	readonly layout: Overlay.Group<Builders, 'layout'>;
 }
 
-export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
-	const $at = <K extends keyof Table>(key: K): Table[K] => $table[key];
-	const lookaheadAssertion$eq: Overlay.Routes<Table>['lookaheadAssertion$eq'] = K.lookaheadAssertion$eq(
+export function builderNamespace<Builders extends AnyBuilders>($builders: Builders): Ir<Builders> {
+	const $at = <K extends keyof Builders>(key: K): Builders[K] => $builders[key];
+	const lookaheadAssertion$eq: Overlay.Routes<Builders>['lookaheadAssertion$eq'] = K.lookaheadAssertion$eq(
 		$at('buildLookaheadAssertion'),
 		TSKindId.Eq
 	);
-	const lookaheadAssertion$bang: Overlay.Routes<Table>['lookaheadAssertion$bang'] = K.lookaheadAssertion$bang(
+	const lookaheadAssertion$bang: Overlay.Routes<Builders>['lookaheadAssertion$bang'] = K.lookaheadAssertion$bang(
 		$at('buildLookaheadAssertion'),
 		TSKindId.Bang
 	);
-	const lookaheadAssertion: Overlay.Routes<Table>['lookaheadAssertion'] = Object.freeze(
+	const lookaheadAssertion: Overlay.Routes<Builders>['lookaheadAssertion'] = Object.freeze(
 		Object.assign(delegate($at('buildLookaheadAssertion')), {
 			eq: lookaheadAssertion$eq,
 			bang: lookaheadAssertion$bang
 		} as const)
 	);
-	const lookbehindAssertion$eq: Overlay.Routes<Table>['lookbehindAssertion$eq'] = K.lookbehindAssertion$eq(
+	const lookbehindAssertion$eq: Overlay.Routes<Builders>['lookbehindAssertion$eq'] = K.lookbehindAssertion$eq(
 		$at('buildLookbehindAssertion'),
 		TSKindId.Eq
 	);
-	const lookbehindAssertion$bang: Overlay.Routes<Table>['lookbehindAssertion$bang'] = K.lookbehindAssertion$bang(
+	const lookbehindAssertion$bang: Overlay.Routes<Builders>['lookbehindAssertion$bang'] = K.lookbehindAssertion$bang(
 		$at('buildLookbehindAssertion'),
 		TSKindId.Bang
 	);
-	const lookbehindAssertion: Overlay.Routes<Table>['lookbehindAssertion'] = Object.freeze(
+	const lookbehindAssertion: Overlay.Routes<Builders>['lookbehindAssertion'] = Object.freeze(
 		Object.assign(delegate($at('buildLookbehindAssertion')), {
 			eq: lookbehindAssertion$eq,
 			bang: lookbehindAssertion$bang
 		} as const)
 	);
-	const lookaroundAssertion$lookaheadAssertion: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion'] =
+	const lookaroundAssertion$lookaheadAssertion: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion'] =
 		K.lookaroundAssertion$lookaheadAssertion(F.buildLookaroundAssertion, $at('buildLookaheadAssertion'));
-	const lookaroundAssertion$lookbehindAssertion: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion'] =
+	const lookaroundAssertion$lookbehindAssertion: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion'] =
 		K.lookaroundAssertion$lookbehindAssertion(F.buildLookaroundAssertion, $at('buildLookbehindAssertion'));
-	const lookaroundAssertion$lookaheadAssertion$eq: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$eq'] =
+	const lookaroundAssertion$lookaheadAssertion$eq: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$eq'] =
 		K.lookaroundAssertion$lookaheadAssertion$eq(F.buildLookaroundAssertion, lookaheadAssertion.eq);
-	const lookaroundAssertion$lookaheadAssertion$bang: Overlay.Routes<Table>['lookaroundAssertion$lookaheadAssertion$bang'] =
+	const lookaroundAssertion$lookaheadAssertion$bang: Overlay.Routes<Builders>['lookaroundAssertion$lookaheadAssertion$bang'] =
 		K.lookaroundAssertion$lookaheadAssertion$bang(F.buildLookaroundAssertion, lookaheadAssertion.bang);
-	const lookaroundAssertion$lookbehindAssertion$eq: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$eq'] =
+	const lookaroundAssertion$lookbehindAssertion$eq: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$eq'] =
 		K.lookaroundAssertion$lookbehindAssertion$eq(F.buildLookaroundAssertion, lookbehindAssertion.eq);
-	const lookaroundAssertion$lookbehindAssertion$bang: Overlay.Routes<Table>['lookaroundAssertion$lookbehindAssertion$bang'] =
+	const lookaroundAssertion$lookbehindAssertion$bang: Overlay.Routes<Builders>['lookaroundAssertion$lookbehindAssertion$bang'] =
 		K.lookaroundAssertion$lookbehindAssertion$bang(F.buildLookaroundAssertion, lookbehindAssertion.bang);
-	const lookaroundAssertion: Overlay.Routes<Table>['lookaroundAssertion'] = Object.freeze(
+	const lookaroundAssertion: Overlay.Routes<Builders>['lookaroundAssertion'] = Object.freeze(
 		Object.assign(delegate($at('buildLookaroundAssertion')), {
 			lookaheadAssertion: Object.freeze(
 				Object.assign(lookaroundAssertion$lookaheadAssertion, {
@@ -114,130 +114,128 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 			)
 		} as const)
 	);
-	const characterClassEscape$arm: Overlay.Routes<Table>['characterClassEscape$arm'] = K.characterClassEscape$arm(
+	const characterClassEscape$arm: Overlay.Routes<Builders>['characterClassEscape$arm'] = K.characterClassEscape$arm(
 		F.buildCharacterClassEscape,
 		$at('buildCharacterClassEscapeArm')
 	);
-	const characterClassEscape$unicodeCharacterEscape: Overlay.Routes<Table>['characterClassEscape$unicodeCharacterEscape'] =
+	const characterClassEscape$unicodeCharacterEscape: Overlay.Routes<Builders>['characterClassEscape$unicodeCharacterEscape'] =
 		K.characterClassEscape$unicodeCharacterEscape(F.buildCharacterClassEscape, $at('buildUnicodeCharacterEscape'));
-	const characterClassEscape: Overlay.Routes<Table>['characterClassEscape'] = Object.freeze(
+	const characterClassEscape: Overlay.Routes<Builders>['characterClassEscape'] = Object.freeze(
 		Object.assign(delegate($at('buildCharacterClassEscape')), {
 			arm: characterClassEscape$arm,
 			unicodeCharacterEscape: characterClassEscape$unicodeCharacterEscape
 		} as const)
 	);
-	const namedCapturingGroup$lparenQmarkLt: Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkLt'] =
+	const namedCapturingGroup$lparenQmarkLt: Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkLt'] =
 		K.namedCapturingGroup$lparenQmarkLt($at('buildNamedCapturingGroup'), TSKindId.LparenQmarkLt);
-	const namedCapturingGroup$lparenQmarkPLt: Overlay.Routes<Table>['namedCapturingGroup$lparenQmarkPLt'] =
+	const namedCapturingGroup$lparenQmarkPLt: Overlay.Routes<Builders>['namedCapturingGroup$lparenQmarkPLt'] =
 		K.namedCapturingGroup$lparenQmarkPLt($at('buildNamedCapturingGroup'), TSKindId.LparenQmarkPLt);
-	const namedCapturingGroup: Overlay.Routes<Table>['namedCapturingGroup'] = Object.freeze(
+	const namedCapturingGroup: Overlay.Routes<Builders>['namedCapturingGroup'] = Object.freeze(
 		Object.assign(delegate($at('buildNamedCapturingGroup')), {
 			lparenQmarkLt: namedCapturingGroup$lparenQmarkLt,
 			lparenQmarkPLt: namedCapturingGroup$lparenQmarkPLt
 		} as const)
 	);
-	const termGroup$startAssertion: Overlay.Routes<Table>['termGroup$startAssertion'] = K.termGroup$startAssertion(
+	const termGroup$startAssertion: Overlay.Routes<Builders>['termGroup$startAssertion'] = K.termGroup$startAssertion(
 		$at('buildTermGroup'),
 		TSKindId.StartAssertion
 	);
-	const termGroup$endAssertion: Overlay.Routes<Table>['termGroup$endAssertion'] = K.termGroup$endAssertion(
+	const termGroup$endAssertion: Overlay.Routes<Builders>['termGroup$endAssertion'] = K.termGroup$endAssertion(
 		$at('buildTermGroup'),
 		TSKindId.EndAssertion
 	);
-	const termGroup$boundaryAssertion: Overlay.Routes<Table>['termGroup$boundaryAssertion'] =
+	const termGroup$boundaryAssertion: Overlay.Routes<Builders>['termGroup$boundaryAssertion'] =
 		K.termGroup$boundaryAssertion($at('buildTermGroup'), TSKindId.BoundaryAssertion);
-	const termGroup$nonBoundaryAssertion: Overlay.Routes<Table>['termGroup$nonBoundaryAssertion'] =
+	const termGroup$nonBoundaryAssertion: Overlay.Routes<Builders>['termGroup$nonBoundaryAssertion'] =
 		K.termGroup$nonBoundaryAssertion($at('buildTermGroup'), TSKindId.NonBoundaryAssertion);
-	const termGroup$lookaroundAssertion: Overlay.Routes<Table>['termGroup$lookaroundAssertion'] =
+	const termGroup$lookaroundAssertion: Overlay.Routes<Builders>['termGroup$lookaroundAssertion'] =
 		K.termGroup$lookaroundAssertion($at('buildTermGroup'), $at('buildLookaroundAssertion'));
-	const termGroup$patternCharacter: Overlay.Routes<Table>['termGroup$patternCharacter'] = K.termGroup$patternCharacter(
-		$at('buildTermGroup'),
-		$at('buildPatternCharacter')
-	);
-	const termGroup$characterClass: Overlay.Routes<Table>['termGroup$characterClass'] = K.termGroup$characterClass(
+	const termGroup$patternCharacter: Overlay.Routes<Builders>['termGroup$patternCharacter'] =
+		K.termGroup$patternCharacter($at('buildTermGroup'), $at('buildPatternCharacter'));
+	const termGroup$characterClass: Overlay.Routes<Builders>['termGroup$characterClass'] = K.termGroup$characterClass(
 		$at('buildTermGroup'),
 		$at('buildCharacterClass')
 	);
-	const termGroup$posixCharacterClass: Overlay.Routes<Table>['termGroup$posixCharacterClass'] =
+	const termGroup$posixCharacterClass: Overlay.Routes<Builders>['termGroup$posixCharacterClass'] =
 		K.termGroup$posixCharacterClass($at('buildTermGroup'), $at('buildPosixCharacterClass'));
-	const termGroup$anyCharacter: Overlay.Routes<Table>['termGroup$anyCharacter'] = K.termGroup$anyCharacter(
+	const termGroup$anyCharacter: Overlay.Routes<Builders>['termGroup$anyCharacter'] = K.termGroup$anyCharacter(
 		$at('buildTermGroup'),
 		TSKindId.AnyCharacter
 	);
-	const termGroup$decimalEscape: Overlay.Routes<Table>['termGroup$decimalEscape'] = K.termGroup$decimalEscape(
+	const termGroup$decimalEscape: Overlay.Routes<Builders>['termGroup$decimalEscape'] = K.termGroup$decimalEscape(
 		$at('buildTermGroup'),
 		$at('buildDecimalEscape')
 	);
-	const termGroup$characterClassEscape: Overlay.Routes<Table>['termGroup$characterClassEscape'] =
+	const termGroup$characterClassEscape: Overlay.Routes<Builders>['termGroup$characterClassEscape'] =
 		K.termGroup$characterClassEscape($at('buildTermGroup'), $at('buildCharacterClassEscape'));
-	const termGroup$controlEscape: Overlay.Routes<Table>['termGroup$controlEscape'] = K.termGroup$controlEscape(
+	const termGroup$controlEscape: Overlay.Routes<Builders>['termGroup$controlEscape'] = K.termGroup$controlEscape(
 		$at('buildTermGroup'),
 		$at('buildControlEscape')
 	);
-	const termGroup$controlLetterEscape: Overlay.Routes<Table>['termGroup$controlLetterEscape'] =
+	const termGroup$controlLetterEscape: Overlay.Routes<Builders>['termGroup$controlLetterEscape'] =
 		K.termGroup$controlLetterEscape($at('buildTermGroup'), $at('buildControlLetterEscape'));
-	const termGroup$identityEscape: Overlay.Routes<Table>['termGroup$identityEscape'] = K.termGroup$identityEscape(
+	const termGroup$identityEscape: Overlay.Routes<Builders>['termGroup$identityEscape'] = K.termGroup$identityEscape(
 		$at('buildTermGroup'),
 		F.buildIdentityEscape
 	);
-	const termGroup$backreferenceEscape: Overlay.Routes<Table>['termGroup$backreferenceEscape'] =
+	const termGroup$backreferenceEscape: Overlay.Routes<Builders>['termGroup$backreferenceEscape'] =
 		K.termGroup$backreferenceEscape($at('buildTermGroup'), $at('buildBackreferenceEscape'));
-	const termGroup$namedGroupBackreference: Overlay.Routes<Table>['termGroup$namedGroupBackreference'] =
+	const termGroup$namedGroupBackreference: Overlay.Routes<Builders>['termGroup$namedGroupBackreference'] =
 		K.termGroup$namedGroupBackreference($at('buildTermGroup'), $at('buildNamedGroupBackreference'));
-	const termGroup$anonymousCapturingGroup: Overlay.Routes<Table>['termGroup$anonymousCapturingGroup'] =
+	const termGroup$anonymousCapturingGroup: Overlay.Routes<Builders>['termGroup$anonymousCapturingGroup'] =
 		K.termGroup$anonymousCapturingGroup($at('buildTermGroup'), $at('buildAnonymousCapturingGroup'));
-	const termGroup$namedCapturingGroup: Overlay.Routes<Table>['termGroup$namedCapturingGroup'] =
+	const termGroup$namedCapturingGroup: Overlay.Routes<Builders>['termGroup$namedCapturingGroup'] =
 		K.termGroup$namedCapturingGroup($at('buildTermGroup'), $at('buildNamedCapturingGroup'));
-	const termGroup$nonCapturingGroup: Overlay.Routes<Table>['termGroup$nonCapturingGroup'] =
+	const termGroup$nonCapturingGroup: Overlay.Routes<Builders>['termGroup$nonCapturingGroup'] =
 		K.termGroup$nonCapturingGroup($at('buildTermGroup'), $at('buildNonCapturingGroup'));
-	const termGroup$enable: Overlay.Routes<Table>['termGroup$enable'] = K.termGroup$enable(
+	const termGroup$enable: Overlay.Routes<Builders>['termGroup$enable'] = K.termGroup$enable(
 		$at('buildTermGroup'),
 		$at('buildInlineFlagsGroupEnable')
 	);
-	const termGroup$toggle: Overlay.Routes<Table>['termGroup$toggle'] = K.termGroup$toggle(
+	const termGroup$toggle: Overlay.Routes<Builders>['termGroup$toggle'] = K.termGroup$toggle(
 		$at('buildTermGroup'),
 		$at('buildInlineFlagsGroupToggle')
 	);
-	const termGroup$disable: Overlay.Routes<Table>['termGroup$disable'] = K.termGroup$disable(
+	const termGroup$disable: Overlay.Routes<Builders>['termGroup$disable'] = K.termGroup$disable(
 		$at('buildTermGroup'),
 		$at('buildInlineFlagsGroupDisable')
 	);
-	const termGroup$lookaroundAssertion$lookaheadAssertion: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookaheadAssertion'] =
+	const termGroup$lookaroundAssertion$lookaheadAssertion: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookaheadAssertion'] =
 		K.termGroup$lookaroundAssertion$lookaheadAssertion($at('buildTermGroup'), lookaroundAssertion.lookaheadAssertion);
-	const termGroup$lookaroundAssertion$lookbehindAssertion: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookbehindAssertion'] =
+	const termGroup$lookaroundAssertion$lookbehindAssertion: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookbehindAssertion'] =
 		K.termGroup$lookaroundAssertion$lookbehindAssertion($at('buildTermGroup'), lookaroundAssertion.lookbehindAssertion);
-	const termGroup$lookaroundAssertion$lookaheadAssertion$eq: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookaheadAssertion$eq'] =
+	const termGroup$lookaroundAssertion$lookaheadAssertion$eq: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookaheadAssertion$eq'] =
 		K.termGroup$lookaroundAssertion$lookaheadAssertion$eq(
 			$at('buildTermGroup'),
 			lookaroundAssertion.lookaheadAssertion.eq
 		);
-	const termGroup$lookaroundAssertion$lookaheadAssertion$bang: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookaheadAssertion$bang'] =
+	const termGroup$lookaroundAssertion$lookaheadAssertion$bang: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookaheadAssertion$bang'] =
 		K.termGroup$lookaroundAssertion$lookaheadAssertion$bang(
 			$at('buildTermGroup'),
 			lookaroundAssertion.lookaheadAssertion.bang
 		);
-	const termGroup$lookaroundAssertion$lookbehindAssertion$eq: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookbehindAssertion$eq'] =
+	const termGroup$lookaroundAssertion$lookbehindAssertion$eq: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookbehindAssertion$eq'] =
 		K.termGroup$lookaroundAssertion$lookbehindAssertion$eq(
 			$at('buildTermGroup'),
 			lookaroundAssertion.lookbehindAssertion.eq
 		);
-	const termGroup$lookaroundAssertion$lookbehindAssertion$bang: Overlay.Routes<Table>['termGroup$lookaroundAssertion$lookbehindAssertion$bang'] =
+	const termGroup$lookaroundAssertion$lookbehindAssertion$bang: Overlay.Routes<Builders>['termGroup$lookaroundAssertion$lookbehindAssertion$bang'] =
 		K.termGroup$lookaroundAssertion$lookbehindAssertion$bang(
 			$at('buildTermGroup'),
 			lookaroundAssertion.lookbehindAssertion.bang
 		);
-	const termGroup$characterClassEscape$arm: Overlay.Routes<Table>['termGroup$characterClassEscape$arm'] =
+	const termGroup$characterClassEscape$arm: Overlay.Routes<Builders>['termGroup$characterClassEscape$arm'] =
 		K.termGroup$characterClassEscape$arm($at('buildTermGroup'), characterClassEscape.arm);
-	const termGroup$characterClassEscape$unicodeCharacterEscape: Overlay.Routes<Table>['termGroup$characterClassEscape$unicodeCharacterEscape'] =
+	const termGroup$characterClassEscape$unicodeCharacterEscape: Overlay.Routes<Builders>['termGroup$characterClassEscape$unicodeCharacterEscape'] =
 		K.termGroup$characterClassEscape$unicodeCharacterEscape(
 			$at('buildTermGroup'),
 			characterClassEscape.unicodeCharacterEscape
 		);
-	const termGroup$namedCapturingGroup$lparenQmarkLt: Overlay.Routes<Table>['termGroup$namedCapturingGroup$lparenQmarkLt'] =
+	const termGroup$namedCapturingGroup$lparenQmarkLt: Overlay.Routes<Builders>['termGroup$namedCapturingGroup$lparenQmarkLt'] =
 		K.termGroup$namedCapturingGroup$lparenQmarkLt($at('buildTermGroup'), namedCapturingGroup.lparenQmarkLt);
-	const termGroup$namedCapturingGroup$lparenQmarkPLt: Overlay.Routes<Table>['termGroup$namedCapturingGroup$lparenQmarkPLt'] =
+	const termGroup$namedCapturingGroup$lparenQmarkPLt: Overlay.Routes<Builders>['termGroup$namedCapturingGroup$lparenQmarkPLt'] =
 		K.termGroup$namedCapturingGroup$lparenQmarkPLt($at('buildTermGroup'), namedCapturingGroup.lparenQmarkPLt);
-	const termGroup: Overlay.Routes<Table>['termGroup'] = Object.freeze({
+	const termGroup: Overlay.Routes<Builders>['termGroup'] = Object.freeze({
 		startAssertion: termGroup$startAssertion,
 		endAssertion: termGroup$endAssertion,
 		boundaryAssertion: termGroup$boundaryAssertion,
@@ -286,48 +284,48 @@ export function buildTable<Table extends AnyTable>($table: Table): Ir<Table> {
 		toggle: termGroup$toggle,
 		disable: termGroup$disable
 	} as const);
-	const term: Overlay.Routes<Table>['term'] = Object.freeze(
+	const term: Overlay.Routes<Builders>['term'] = Object.freeze(
 		Object.assign(delegate($at('term$seated')), {
 			group: Object.freeze(Object.assign(delegate($at('buildTermGroup')), { ...termGroup } as const))
 		} as const)
 	);
-	const pattern$alternation: Overlay.Routes<Table>['pattern$alternation'] = K.pattern$alternation(
+	const pattern$alternation: Overlay.Routes<Builders>['pattern$alternation'] = K.pattern$alternation(
 		F.buildPattern,
 		$at('buildAlternation')
 	);
-	const pattern$term: Overlay.Routes<Table>['pattern$term'] = K.pattern$term(F.buildPattern, term);
-	const pattern: Overlay.Routes<Table>['pattern'] = Object.freeze(
+	const pattern$term: Overlay.Routes<Builders>['pattern$term'] = K.pattern$term(F.buildPattern, term);
+	const pattern: Overlay.Routes<Builders>['pattern'] = Object.freeze(
 		Object.assign(delegate($at('buildPattern')), { alternation: pattern$alternation, term: pattern$term } as const)
 	);
-	const countQuantifierArm$countQuantifierGroup: Overlay.Routes<Table>['countQuantifierArm$countQuantifierGroup'] =
+	const countQuantifierArm$countQuantifierGroup: Overlay.Routes<Builders>['countQuantifierArm$countQuantifierGroup'] =
 		K.countQuantifierArm$countQuantifierGroup($at('buildCountQuantifierArm'), $at('buildCountQuantifierGroup'));
-	const countQuantifierArm: Overlay.Routes<Table>['countQuantifierArm'] = Object.freeze({
+	const countQuantifierArm: Overlay.Routes<Builders>['countQuantifierArm'] = Object.freeze({
 		countQuantifierGroup: countQuantifierArm$countQuantifierGroup
 	} as const);
-	const countQuantifier$arm: Overlay.Routes<Table>['countQuantifier$arm'] = K.countQuantifier$arm(
+	const countQuantifier$arm: Overlay.Routes<Builders>['countQuantifier$arm'] = K.countQuantifier$arm(
 		$at('buildCountQuantifier'),
 		$at('buildCountQuantifierArm')
 	);
-	const countQuantifier$arm$countQuantifierGroup: Overlay.Routes<Table>['countQuantifier$arm$countQuantifierGroup'] =
+	const countQuantifier$arm$countQuantifierGroup: Overlay.Routes<Builders>['countQuantifier$arm$countQuantifierGroup'] =
 		K.countQuantifier$arm$countQuantifierGroup($at('buildCountQuantifier'), countQuantifierArm.countQuantifierGroup);
-	const countQuantifier: Overlay.Routes<Table>['countQuantifier'] = Object.freeze(
+	const countQuantifier: Overlay.Routes<Builders>['countQuantifier'] = Object.freeze(
 		Object.assign(delegate($at('buildCountQuantifier')), {
 			arm: Object.freeze(
 				Object.assign(countQuantifier$arm, { countQuantifierGroup: countQuantifier$arm$countQuantifierGroup } as const)
 			)
 		} as const)
 	);
-	const unicodePropertyValueExpression$unicodePropertyValueExpressionGroup: Overlay.Routes<Table>['unicodePropertyValueExpression$unicodePropertyValueExpressionGroup'] =
+	const unicodePropertyValueExpression$unicodePropertyValueExpressionGroup: Overlay.Routes<Builders>['unicodePropertyValueExpression$unicodePropertyValueExpressionGroup'] =
 		K.unicodePropertyValueExpression$unicodePropertyValueExpressionGroup(
 			$at('buildUnicodePropertyValueExpression'),
 			$at('buildUnicodePropertyValueExpressionGroup')
 		);
-	const unicodePropertyValueExpression: Overlay.Routes<Table>['unicodePropertyValueExpression'] = Object.freeze(
+	const unicodePropertyValueExpression: Overlay.Routes<Builders>['unicodePropertyValueExpression'] = Object.freeze(
 		Object.assign(delegate($at('buildUnicodePropertyValueExpression')), {
 			unicodePropertyValueExpressionGroup: unicodePropertyValueExpression$unicodePropertyValueExpressionGroup
 		} as const)
 	);
-	const inlineFlagsGroup: Overlay.Routes<Table>['inlineFlagsGroup'] = Object.freeze({
+	const inlineFlagsGroup: Overlay.Routes<Builders>['inlineFlagsGroup'] = Object.freeze({
 		enable: $at('buildInlineFlagsGroupEnable'),
 		toggle: $at('buildInlineFlagsGroupToggle'),
 		disable: $at('buildInlineFlagsGroupDisable')

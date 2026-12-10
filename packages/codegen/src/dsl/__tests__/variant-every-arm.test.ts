@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
 import { buildRuleCatalog } from '../../compiler/rule-catalog.ts';
-import { emitTables } from '../../__tests__/helpers/emit-tables.ts';
+import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
 import { isBlankVariantName } from '../primitives/variant.ts';
 import { subFactoriesOf } from '../../emitters/surface/sub-factories.ts';
 import { flattenedVariantParents } from '../../emitters/surface/ir-surface.ts';
@@ -100,7 +100,7 @@ describe("variant key '*' beside selector keys and direct arms", () => {
 			const { rules: catalogRules, ruleCatalog } = buildRuleCatalog(raw.rules as never);
 			const nodeMap = assemblePredicted({ name: 'synth', fileTypes: [], rules: catalogRules, ruleCatalog, evaluateSynthesized: new Set<string>(), extras: [], externals: [], supertypes: [], factoryInline: [], inline: [], conflicts: [], precedences: [], word: null, references: [] } as never).nodeMap;
 			expect(subFactoriesOf(nodeMap.nodes.get('holder')!, nodeMap).entries.map((entry) => entry.name)).not.toContain('');
-			expect(emitTables(nodeMap).wiring).not.toMatch(/readonly "":|\{ ?"": |\$\$|\.\s*[,;)]/);
+			expect(emitBuilderNamespace(nodeMap).wiring).not.toMatch(/readonly "":|\{ ?"": |\$\$|\.\s*[,;)]/);
 			for (const parent of flattenedVariantParents(nodeMap)) expect(parent.variants.filter((route) => isBlankVariantName(route.name)).length).toBeLessThanOrEqual(1);
 		}
 	}, 60_000);
@@ -113,7 +113,7 @@ describe("variant key '*' beside selector keys and direct arms", () => {
 		});
 		const { rules: catalogRules, ruleCatalog } = buildRuleCatalog(raw.rules as never);
 		const nodeMap = assemblePredicted({ name: 'synth', fileTypes: [], rules: catalogRules, ruleCatalog, evaluateSynthesized: new Set<string>(), extras: [], externals: [], supertypes: [], factoryInline: [], inline: [], conflicts: [], precedences: [], word: null, references: [] } as never).nodeMap;
-		expect(emitTables(nodeMap).wiring).not.toMatch(/readonly "":|\{ ?"": |\$\$|\.\s*[,;)]/);
+		expect(emitBuilderNamespace(nodeMap).wiring).not.toMatch(/readonly "":|\{ ?"": |\$\$|\.\s*[,;)]/);
 	}, 60_000);
 
 	it('keeps the arm two keys of one path name, whatever else the rule holds', async () => {

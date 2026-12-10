@@ -4,16 +4,16 @@ import { GENERATED_HEADER } from '../util/generated-source.ts';
 import { groupTypeOf, IR_TYPE, irModuleOf, withMembers, type BuilderSurface, type Member, type Ref } from './overlays/module.ts';
 
 const SURFACE_NOTE: Readonly<Record<BuilderSurface, string>> = {
-	loose: "// The default engine's builder table: an entry takes loose input and coerces it.",
-	strict: "// The strict engine's builder table: an entry takes built nodes, never text to coerce."
+	loose: "// The default engine's builder namespace: an entry takes loose input and coerces it.",
+	strict: "// The strict engine's builder namespace: an entry takes built nodes, never text to coerce."
 };
 
-export interface IrNamespace {
+export interface BuilderNamespace {
 	readonly ref: Ref;
 	readonly groups: ReadonlyMap<string, Ref>;
 }
 
-export function irNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) => Ref): IrNamespace {
+export function builderNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) => Ref): BuilderNamespace {
 	const plan = irPlanOf(nodeMap);
 	const entry = (member: IrMember): Member => ({ key: member.key, ref: refOf(member) });
 	const groups = new Map<string, Ref>();
@@ -42,10 +42,10 @@ export function emitIrModule(surface: BuilderSurface): string {
 		'//',
 		SURFACE_NOTE[surface],
 		'',
-		`import { buildTable, type ${IR_TYPE} } from './factories/overlays/ir.js';`,
-		`import * as table from './factories/${surface}.js';`,
+		`import { builderNamespace, type ${IR_TYPE} } from './factories/overlays/ir.js';`,
+		`import * as builders from './factories/${surface}.js';`,
 		'',
-		`export const ir: ${IR_TYPE}<typeof table> = buildTable(table);`,
+		`export const ir: ${IR_TYPE}<typeof builders> = builderNamespace(builders);`,
 		''
 	].join('\n');
 }

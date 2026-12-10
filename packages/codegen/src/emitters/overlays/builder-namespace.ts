@@ -2,9 +2,9 @@ import { GENERATED_HEADER } from '../../util/generated-source.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { flattenedVariantParents, type IrMember } from '../surface/ir-surface.ts';
-import { irModulePath, emitIrModule, irNamespaceOf } from '../ir.ts';
+import { irModulePath, emitIrModule, builderNamespaceOf } from '../ir.ts';
 import {
-	ANY_TABLE_TYPE,
+	ANY_BUILDERS_TYPE,
 	BUILDER_SURFACES,
 	GROUP_TYPE,
 	GROUPS_TYPE,
@@ -13,9 +13,9 @@ import {
 	moduleRef,
 	OVERLAY_NAMESPACE,
 	ROUTES_TYPE,
-	TABLE_ACCESS,
-	TABLE_PARAM,
-	TABLE_TYPE,
+	BUILDERS_ACCESS,
+	BUILDERS_PARAM,
+	BUILDERS_TYPE,
 	usedImports,
 	propertyKey,
 	withMembers,
@@ -23,25 +23,25 @@ import {
 	type Ref
 } from './module.ts';
 import { refinedEntries, type RefinedEntry } from './refines.ts';
-import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, REFERENCE, sittirTypesImport, tableKeyOf, tableRefOf, type Decl, type PolymorphWires, type WiringChunk } from './polymorphs.ts';
+import { declOf, emitPolymorphsOverlay, ERASED_HELPERS, REFERENCE, sittirTypesImport, builderKeyOf, keyedRefOf, type Decl, type PolymorphWires, type WiringChunk } from './polymorphs.ts';
 
-interface BuilderTablesConfig {
+interface BuilderNamespaceConfig {
 	readonly nodeMap: NodeMap;
 	readonly wires: PolymorphWires;
 	readonly chunks: readonly WiringChunk[];
 	readonly refined: ReadonlyMap<string, RefinedEntry>;
 }
 
-export interface BuilderTables {
+export interface BuilderNamespaceFiles {
 	readonly files: Readonly<Record<string, string>>;
 	readonly entryRows: ReadonlyMap<string, string>;
 }
 
-export function builderTables(config: InnerSideCtx & { readonly wires: PolymorphWires }): BuilderTables {
+export function builderNamespaceFiles(config: InnerSideCtx & { readonly wires: PolymorphWires }): BuilderNamespaceFiles {
 	const { nodeMap, wires } = config;
 	const refined = refinedEntries(nodeMap);
 	const { chunks, entryRows } = emitPolymorphsOverlay({ ...config, refined });
-	return { files: emitBuilderTables({ nodeMap, wires, chunks, refined }), entryRows };
+	return { files: writeBuilderNamespaceFiles({ nodeMap, wires, chunks, refined }), entryRows };
 }
 
 function tokens(lines: readonly string[]): Set<string> {
@@ -65,14 +65,14 @@ function reached(
 	return kept;
 }
 
-function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> {
+function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Record<string, string> {
 	const { nodeMap, wires, refined } = config;
 	const emitted = new Set(config.chunks.map((chunk) => chunk.name));
 	const refinedOnly: WiringChunk[] = [...refined]
 		.filter(([key]) => !emitted.has(key))
 		.map(([key, { node, members }]) => ({
 			name: key,
-			decls: [declOf(key, withMembers(tableRefOf(node), false, members))],
+			decls: [declOf(key, withMembers(keyedRefOf(node), false, members))],
 			combinators: [],
 			seated: { loose: [], strict: [] }
 		}));
@@ -82,20 +82,20 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 	const refOf = (member: IrMember): Ref => {
 		if (flattenedKinds.has(member.node.kind)) return localRef(member.factory);
 		if (member.factory === member.node.rawFactoryName) return moduleRef('F', member.factory);
-		return locals.has(member.factory) ? localRef(member.factory) : tableRefOf(member.node);
+		return locals.has(member.factory) ? localRef(member.factory) : keyedRefOf(member.node);
 	};
-	const { ref: namespace, groups } = irNamespaceOf(nodeMap, refOf);
+	const { ref: namespace, groups } = builderNamespaceOf(nodeMap, refOf);
 	const wired = reached(new Map(chunks.map((chunk) => [chunk.name, chunk])), [namespace.value], (chunk) => chunk.decls.map((decl) => decl.value));
 	const seatedRoots = [...wired].flatMap((chunk) => BUILDER_SURFACES.flatMap((surface) => chunk.seated[surface]));
 	const seats = reached(new Map(chunks.map((chunk) => [`${chunk.name}$seated`, chunk])), seatedRoots, (chunk) => chunk.seated.strict);
-	const tabled = chunks.filter((chunk) => wired.has(chunk) || seats.has(chunk));
+	const inModules = chunks.filter((chunk) => wired.has(chunk) || seats.has(chunk));
 	const decls: Decl[] = chunks.filter((chunk) => wired.has(chunk)).flatMap((chunk) => chunk.decls);
-	const generic = `<${TABLE_TYPE} extends ${ANY_TABLE_TYPE}>`;
-	const combinatorLines = tabled.flatMap((chunk) => (chunk.combinators.length === 0 ? [] : [...chunk.combinators, '']));
+	const generic = `<${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}>`;
+	const combinatorLines = inModules.flatMap((chunk) => (chunk.combinators.length === 0 ? [] : [...chunk.combinators, '']));
 	const combinatorBody = combinatorLines.length === 0 ? [] : [...ERASED_HELPERS, ...combinatorLines];
 
 	const routesBody = [
-		`export type ${ANY_TABLE_TYPE} = ${BUILDER_SURFACES.map((surface) => `typeof ${tableTypeOf(surface)}`).join(' | ')};`,
+		`export type ${ANY_BUILDERS_TYPE} = ${BUILDER_SURFACES.map((surface) => `typeof ${buildersTypeOf(surface)}`).join(' | ')};`,
 		'',
 		`export interface ${ROUTES_TYPE}${generic} {`,
 		...decls.map((decl) => `\treadonly ${decl.name}: ${decl.type};`),
@@ -113,25 +113,25 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 			`import type * as ${OVERLAY_NAMESPACE} from './groups.js';`
 		],
 		routesBody,
-		BUILDER_SURFACES.map((surface) => `import type * as ${tableTypeOf(surface)} from '../${surface}.js';`)
+		BUILDER_SURFACES.map((surface) => `import type * as ${buildersTypeOf(surface)} from '../${surface}.js';`)
 	);
 
-	const groupsUseTable = [...groups.values()].some((members) => members.usesTable);
+	const groupsUseBuilders = [...groups.values()].some((members) => members.usesBuilders);
 	const groupsBody = [
 		`export type { ${ROUTES_TYPE} };`,
 		'',
-		`export interface ${GROUPS_TYPE}<${groupsUseTable ? '' : '_'}${TABLE_TYPE} extends ${ANY_TABLE_TYPE}> {`,
+		`export interface ${GROUPS_TYPE}<${groupsUseBuilders ? '' : '_'}${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}> {`,
 		...[...groups].map(([key, members]) => `\treadonly ${propertyKey(key)}: ${members.type};`),
 		'}',
 		'',
-		`export type ${GROUP_TYPE}<${TABLE_TYPE} extends ${ANY_TABLE_TYPE}, K extends keyof ${GROUPS_TYPE}<${TABLE_TYPE}>> = ${GROUPS_TYPE}<${TABLE_TYPE}>[K];`
+		`export type ${GROUP_TYPE}<${BUILDERS_TYPE} extends ${ANY_BUILDERS_TYPE}, K extends keyof ${GROUPS_TYPE}<${BUILDERS_TYPE}>> = ${GROUPS_TYPE}<${BUILDERS_TYPE}>[K];`
 	];
 	const groupsFile = overlayFile(
 		[
 			"import type * as F from '../raw.js';",
 			...sittirTypesImport(groupsBody),
 			"import type * as T from '../../types.js';",
-			`import type { ${ANY_TABLE_TYPE}, ${ROUTES_TYPE} } from './routes.js';`,
+			`import type { ${ANY_BUILDERS_TYPE}, ${ROUTES_TYPE} } from './routes.js';`,
 			`import type * as ${OVERLAY_NAMESPACE} from './routes.js';`
 		],
 		groupsBody
@@ -140,8 +140,8 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 	const irBody = [
 		`export interface ${IR_TYPE}${generic} ${namespace.type}`,
 		'',
-		`export function buildTable${generic}(${TABLE_PARAM}: ${TABLE_TYPE}): ${IR_TYPE}<${TABLE_TYPE}> {`,
-		`\tconst ${TABLE_ACCESS} = <K extends keyof ${TABLE_TYPE}>(key: K): ${TABLE_TYPE}[K] => ${TABLE_PARAM}[key];`,
+		`export function builderNamespace${generic}(${BUILDERS_PARAM}: ${BUILDERS_TYPE}): ${IR_TYPE}<${BUILDERS_TYPE}> {`,
+		`\tconst ${BUILDERS_ACCESS} = <K extends keyof ${BUILDERS_TYPE}>(key: K): ${BUILDERS_TYPE}[K] => ${BUILDERS_PARAM}[key];`,
 		...decls.map((decl) => `\tconst ${decl.name}: ${localRef(decl.name).type} = ${decl.value};`),
 		`\treturn ${namespace.value};`,
 		'}'
@@ -155,18 +155,18 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 			"import { TSKindId } from '../../types.js';",
 			"import type * as T from '../../types.js';",
 			`import type * as ${OVERLAY_NAMESPACE} from './groups.js';`,
-			`import type { ${ANY_TABLE_TYPE} } from './routes.js';`
+			`import type { ${ANY_BUILDERS_TYPE} } from './routes.js';`
 		],
 		irBody
 	);
 
 	const keyed = [...nodeMap.nodes.values()].filter((node) => node.rawFactoryName !== undefined && wires.coerceEmitted(node));
-	const tableOf = (surface: BuilderSurface): string => {
-		const seated = tabled.flatMap((chunk) => (chunk.seated[surface].length === 0 ? [] : [...chunk.seated[surface], '']));
+	const builderModuleSource = (surface: BuilderSurface): string => {
+		const seated = inModules.flatMap((chunk) => (chunk.seated[surface].length === 0 ? [] : [...chunk.seated[surface], '']));
 		const builders =
 			surface === 'loose'
-				? `export { ${keyed.map((node) => `${node.fromFunctionName} as ${tableKeyOf(node)}`).join(', ')} } from './coerce.js';`
-				: `export { ${keyed.map((node) => tableKeyOf(node)).join(', ')} } from './raw.js';`;
+				? `export { ${keyed.map((node) => `${node.fromFunctionName} as ${builderKeyOf(node)}`).join(', ')} } from './coerce.js';`
+				: `export { ${keyed.map((node) => builderKeyOf(node)).join(', ')} } from './raw.js';`;
 		return [
 			GENERATED_HEADER,
 			...usedImports(
@@ -192,7 +192,7 @@ function emitBuilderTables(config: BuilderTablesConfig): Record<string, string> 
 		'factories/overlays/groups.ts': groupsFile,
 		'factories/overlays/ir.ts': irFile,
 		...Object.fromEntries(BUILDER_SURFACES.flatMap((surface) => [
-			[`factories/${surface}.ts`, tableOf(surface)],
+			[`factories/${surface}.ts`, builderModuleSource(surface)],
 			[irModulePath(surface), emitIrModule(surface)]
 		]))
 	};
@@ -202,6 +202,6 @@ function overlayFile(imports: readonly string[], body: readonly string[], kept: 
 	return [GENERATED_HEADER, ...usedImports(imports, body), ...kept, '', ...body, ''].join('\n');
 }
 
-function tableTypeOf(surface: BuilderSurface): string {
-	return surface === 'loose' ? 'LooseTable' : 'StrictTable';
+function buildersTypeOf(surface: BuilderSurface): string {
+	return surface === 'loose' ? 'LooseBuilders' : 'StrictBuilders';
 }

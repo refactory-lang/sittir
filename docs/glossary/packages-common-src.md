@@ -24,7 +24,7 @@ The engine object and its `EngineIdentity` are frozen, so no member can be reass
 
 ### `packages/common/src/create-engine.ts::scopeBuilders`
 
-A builder table run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder tables `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make.
+A builder namespace run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder namespaces `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make.
 
 ### `packages/common/src/create-engine.ts::settlerOf`
 
@@ -36,11 +36,11 @@ The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the 
 
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
-The builder table with every call, including its build middleware, run inside the engine's handle. Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
+The builder namespace with every call, including its build middleware, run inside the engine's handle. Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
 When build middleware is active, the wrapper caches by object and access path, so aliases of one callable report the path actually used. Repeated accesses through the same path retain their identity; with no build hooks, aliases keep their original shared wrapper identity. The hook receives the path and arguments and can observe, replace the result or throw. Raw generated builders invoked internally remain under the scope without generating duplicate public-call events.
 
-The builders are read-only: the tables they wrap are frozen where they are built, and a write, definition or deletion through the scoped table throws `the build table of an engine is read-only`. The wrapper's target is an empty stand-in that forwards every trap to the real table, because a proxy may not return a different value for a non-writable, non-configurable property of its own target, and the scoped value is different from the frozen one.
+The builders are read-only: the namespaces they wrap are frozen where they are built, and a write, definition or deletion through the scoped namespace throws `the build table of an engine is read-only`. The wrapper's target is an empty stand-in that forwards every trap to the real table, because a proxy may not return a different value for a non-writable, non-configurable property of its own target, and the scoped value is different from the frozen one.
 
 ### `packages/common/src/create-engine.ts::interceptorChain`
 
@@ -1597,7 +1597,7 @@ The language's name.
 
 ### `packages/common/src/portable/language-guard.ts::PortableLanguage::load`
 
-Loads the language's builder tables.
+Loads the language's builder namespaces.
 
 ### `packages/common/src/portable/runtime.ts::portableRuntimeTree`
 

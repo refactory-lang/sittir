@@ -3,562 +3,580 @@ import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import { isGroupConfig } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
-import type * as LooseTable from '../loose.js';
-import type * as StrictTable from '../strict.js';
+import type * as LooseBuilders from '../loose.js';
+import type * as StrictBuilders from '../strict.js';
 
-export type AnyTable = typeof LooseTable | typeof StrictTable;
+export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
-export interface Routes<Table extends AnyTable> {
+export interface Routes<Builders extends AnyBuilders> {
 	readonly expressionStatement$withSemi: Seat<
-		ArgsOf<Table['buildExpressionStatementWithSemi']>,
+		ArgsOf<Builders['buildExpressionStatementWithSemi']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$unsafeBlock: Seat<
-		ArgsOf<Table['buildUnsafeBlock']>,
+		ArgsOf<Builders['buildUnsafeBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$asyncBlock: Seat<
-		ArgsOf<Table['buildAsyncBlock']>,
+		ArgsOf<Builders['buildAsyncBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$genBlock: Seat<
-		ArgsOf<Table['buildGenBlock']>,
+		ArgsOf<Builders['buildGenBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$tryBlock: Seat<
-		ArgsOf<Table['buildTryBlock']>,
+		ArgsOf<Builders['buildTryBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement$block: Seat<ArgsOf<Table['buildBlock']>, ReturnType<typeof F.buildExpressionStatement>>;
+	readonly expressionStatement$block: Seat<
+		ArgsOf<Builders['buildBlock']>,
+		ReturnType<typeof F.buildExpressionStatement>
+	>;
 	readonly expressionStatement$ifExpression: Seat<
-		ArgsOf<Table['buildIfExpression']>,
+		ArgsOf<Builders['buildIfExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$matchExpression: Seat<
-		ArgsOf<Table['buildMatchExpression']>,
+		ArgsOf<Builders['buildMatchExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$whileExpression: Seat<
-		ArgsOf<Table['buildWhileExpression']>,
+		ArgsOf<Builders['buildWhileExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$loopExpression: Seat<
-		ArgsOf<Table['buildLoopExpression']>,
+		ArgsOf<Builders['buildLoopExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$forExpression: Seat<
-		ArgsOf<Table['buildForExpression']>,
+		ArgsOf<Builders['buildForExpression']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
 	readonly expressionStatement$constBlock: Seat<
-		ArgsOf<Table['buildConstBlock']>,
+		ArgsOf<Builders['buildConstBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
-	readonly expressionStatement: Table['buildExpressionStatement'] & {
-		readonly withSemi: Overlay.Routes<Table>['expressionStatement$withSemi'];
-		readonly unsafeBlock: Overlay.Routes<Table>['expressionStatement$unsafeBlock'];
-		readonly asyncBlock: Overlay.Routes<Table>['expressionStatement$asyncBlock'];
-		readonly genBlock: Overlay.Routes<Table>['expressionStatement$genBlock'];
-		readonly tryBlock: Overlay.Routes<Table>['expressionStatement$tryBlock'];
-		readonly block: Overlay.Routes<Table>['expressionStatement$block'];
-		readonly ifExpression: Overlay.Routes<Table>['expressionStatement$ifExpression'];
-		readonly matchExpression: Overlay.Routes<Table>['expressionStatement$matchExpression'];
-		readonly whileExpression: Overlay.Routes<Table>['expressionStatement$whileExpression'];
-		readonly loopExpression: Overlay.Routes<Table>['expressionStatement$loopExpression'];
-		readonly forExpression: Overlay.Routes<Table>['expressionStatement$forExpression'];
-		readonly constBlock: Overlay.Routes<Table>['expressionStatement$constBlock'];
+	readonly expressionStatement: Builders['buildExpressionStatement'] & {
+		readonly withSemi: Overlay.Routes<Builders>['expressionStatement$withSemi'];
+		readonly unsafeBlock: Overlay.Routes<Builders>['expressionStatement$unsafeBlock'];
+		readonly asyncBlock: Overlay.Routes<Builders>['expressionStatement$asyncBlock'];
+		readonly genBlock: Overlay.Routes<Builders>['expressionStatement$genBlock'];
+		readonly tryBlock: Overlay.Routes<Builders>['expressionStatement$tryBlock'];
+		readonly block: Overlay.Routes<Builders>['expressionStatement$block'];
+		readonly ifExpression: Overlay.Routes<Builders>['expressionStatement$ifExpression'];
+		readonly matchExpression: Overlay.Routes<Builders>['expressionStatement$matchExpression'];
+		readonly whileExpression: Overlay.Routes<Builders>['expressionStatement$whileExpression'];
+		readonly loopExpression: Overlay.Routes<Builders>['expressionStatement$loopExpression'];
+		readonly forExpression: Overlay.Routes<Builders>['expressionStatement$forExpression'];
+		readonly constBlock: Overlay.Routes<Builders>['expressionStatement$constBlock'];
 	};
-	readonly rawStringLiteral: Table['rawStringLiteral$seated'];
-	readonly attributeInput: Table['attributeInput$seated'];
+	readonly rawStringLiteral: Builders['rawStringLiteral$seated'];
+	readonly attributeInput: Builders['attributeInput$seated'];
 	readonly attribute$input: <
-		const V extends OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> &
-			ConfigObject<ArgsOf<Overlay.Routes<Table>['attributeInput']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildAttribute']>[0], 'input'> &
+			ConfigObject<ArgsOf<Overlay.Routes<Builders>['attributeInput']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildAttribute']>[0], 'input'> &
-					ConfigObject<ArgsOf<Overlay.Routes<Table>['attributeInput']>[0]>
+				OmitEach<ArgsOf<Builders['buildAttribute']>[0], 'input'> &
+					ConfigObject<ArgsOf<Overlay.Routes<Builders>['attributeInput']>[0]>
 			>,
-		options?: OptionsArg<Table['buildAttribute']>
-	) => ReturnType<Table['buildAttribute']>;
-	readonly attribute: Table['buildAttribute'] & { readonly input: Overlay.Routes<Table>['attribute$input'] };
-	readonly enumVariantListElements: Table['enumVariantListElements$seated'];
-	readonly enumVariantList: Table['enumVariantList$seated'];
-	readonly fieldDeclarationListElements: Table['fieldDeclarationListElements$seated'];
-	readonly fieldDeclarationList: Table['fieldDeclarationList$seated'];
-	readonly orderedFieldDeclarationListElements: Table['orderedFieldDeclarationListElements$seated'];
-	readonly orderedFieldDeclarationList: Table['orderedFieldDeclarationList$seated'];
-	readonly typeParametersElements: Table['typeParametersElements$seated'];
-	readonly typeParameters: Table['typeParameters$seated'];
-	readonly useWildcard: Table['useWildcard$seated'];
+		options?: OptionsArg<Builders['buildAttribute']>
+	) => ReturnType<Builders['buildAttribute']>;
+	readonly attribute: Builders['buildAttribute'] & { readonly input: Overlay.Routes<Builders>['attribute$input'] };
+	readonly enumVariantListElements: Builders['enumVariantListElements$seated'];
+	readonly enumVariantList: Builders['enumVariantList$seated'];
+	readonly fieldDeclarationListElements: Builders['fieldDeclarationListElements$seated'];
+	readonly fieldDeclarationList: Builders['fieldDeclarationList$seated'];
+	readonly orderedFieldDeclarationListElements: Builders['orderedFieldDeclarationListElements$seated'];
+	readonly orderedFieldDeclarationList: Builders['orderedFieldDeclarationList$seated'];
+	readonly typeParametersElements: Builders['typeParametersElements$seated'];
+	readonly typeParameters: Builders['typeParameters$seated'];
+	readonly useWildcard: Builders['useWildcard$seated'];
 	readonly visibilityModifierPubScopeInPath$self: (
-		options?: OptionsArg<Table['buildVisibilityModifierPubScopeInPath']>
-	) => ReturnType<Table['buildVisibilityModifierPubScopeInPath']>;
+		options?: OptionsArg<Builders['buildVisibilityModifierPubScopeInPath']>
+	) => ReturnType<Builders['buildVisibilityModifierPubScopeInPath']>;
 	readonly visibilityModifierPubScopeInPath$metavariable: Seat<
 		ArgsOf<typeof F.buildMetavariable>,
 		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
 	>;
 	readonly visibilityModifierPubScopeInPath$super: (
-		options?: OptionsArg<Table['buildVisibilityModifierPubScopeInPath']>
-	) => ReturnType<Table['buildVisibilityModifierPubScopeInPath']>;
+		options?: OptionsArg<Builders['buildVisibilityModifierPubScopeInPath']>
+	) => ReturnType<Builders['buildVisibilityModifierPubScopeInPath']>;
 	readonly visibilityModifierPubScopeInPath$crate: (
-		options?: OptionsArg<Table['buildVisibilityModifierPubScopeInPath']>
-	) => ReturnType<Table['buildVisibilityModifierPubScopeInPath']>;
+		options?: OptionsArg<Builders['buildVisibilityModifierPubScopeInPath']>
+	) => ReturnType<Builders['buildVisibilityModifierPubScopeInPath']>;
 	readonly visibilityModifierPubScopeInPath$identifier: Seat<
-		ArgsOf<Table['buildIdentifier']>,
+		ArgsOf<Builders['buildIdentifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
 	>;
 	readonly visibilityModifierPubScopeInPath$scopedIdentifier: Seat<
-		ArgsOf<Table['buildQualifiedIdentifier']>,
+		ArgsOf<Builders['buildQualifiedIdentifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScopeInPath>
 	>;
 	readonly visibilityModifierPubScopeInPath: {
-		readonly self: Overlay.Routes<Table>['visibilityModifierPubScopeInPath$self'];
-		readonly metavariable: Overlay.Routes<Table>['visibilityModifierPubScopeInPath$metavariable'];
-		readonly super: Overlay.Routes<Table>['visibilityModifierPubScopeInPath$super'];
-		readonly crate: Overlay.Routes<Table>['visibilityModifierPubScopeInPath$crate'];
-		readonly identifier: Overlay.Routes<Table>['visibilityModifierPubScopeInPath$identifier'];
-		readonly scopedIdentifier: Overlay.Routes<Table>['visibilityModifierPubScopeInPath$scopedIdentifier'];
+		readonly self: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self'];
+		readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable'];
+		readonly super: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$super'];
+		readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$crate'];
+		readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$identifier'];
+		readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$scopedIdentifier'];
 	};
 	readonly visibilityModifierPubScope$self: (
-		options?: OptionsArg<Table['buildVisibilityModifierPubScope']>
-	) => ReturnType<Table['buildVisibilityModifierPubScope']>;
+		options?: OptionsArg<Builders['buildVisibilityModifierPubScope']>
+	) => ReturnType<Builders['buildVisibilityModifierPubScope']>;
 	readonly visibilityModifierPubScope$super: (
-		options?: OptionsArg<Table['buildVisibilityModifierPubScope']>
-	) => ReturnType<Table['buildVisibilityModifierPubScope']>;
+		options?: OptionsArg<Builders['buildVisibilityModifierPubScope']>
+	) => ReturnType<Builders['buildVisibilityModifierPubScope']>;
 	readonly visibilityModifierPubScope$crate: (
-		options?: OptionsArg<Table['buildVisibilityModifierPubScope']>
-	) => ReturnType<Table['buildVisibilityModifierPubScope']>;
+		options?: OptionsArg<Builders['buildVisibilityModifierPubScope']>
+	) => ReturnType<Builders['buildVisibilityModifierPubScope']>;
 	readonly visibilityModifierPubScope$inPath: Seat<
-		ArgsOf<Table['buildVisibilityModifierPubScopeInPath']>,
+		ArgsOf<Builders['buildVisibilityModifierPubScopeInPath']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$self: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScopeInPath$self']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$self']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScopeInPath$metavariable']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$super: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScopeInPath$super']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$super']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$crate: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScopeInPath$crate']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$crate']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScopeInPath$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$identifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope$inPath$scopedIdentifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScopeInPath$scopedIdentifier']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScopeInPath$scopedIdentifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPubScope>
 	>;
 	readonly visibilityModifierPubScope: {
-		readonly self: Overlay.Routes<Table>['visibilityModifierPubScope$self'];
-		readonly super: Overlay.Routes<Table>['visibilityModifierPubScope$super'];
-		readonly crate: Overlay.Routes<Table>['visibilityModifierPubScope$crate'];
-		readonly inPath: Overlay.Routes<Table>['visibilityModifierPubScope$inPath'] & {
-			readonly self: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$self'];
-			readonly metavariable: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$metavariable'];
-			readonly super: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$super'];
-			readonly crate: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$crate'];
-			readonly identifier: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$identifier'];
-			readonly scopedIdentifier: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$scopedIdentifier'];
+		readonly self: Overlay.Routes<Builders>['visibilityModifierPubScope$self'];
+		readonly super: Overlay.Routes<Builders>['visibilityModifierPubScope$super'];
+		readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$crate'];
+		readonly inPath: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath'] & {
+			readonly self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'];
+			readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'];
+			readonly super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'];
+			readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate'];
+			readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier'];
+			readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$scopedIdentifier'];
 		};
 	};
 	readonly visibilityModifierPub$scope: Seat<
-		ArgsOf<Table['buildVisibilityModifierPubScope']>,
+		ArgsOf<Builders['buildVisibilityModifierPubScope']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$self: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$self']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$self']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$super: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$super']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$super']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$crate: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$crate']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$crate']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['visibilityModifierPubScope$inPath'] & {
-				readonly self: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$metavariable'];
-				readonly super: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$super'];
-				readonly crate: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$crate'];
-				readonly identifier: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$identifier'];
-				readonly scopedIdentifier: Overlay.Routes<Table>['visibilityModifierPubScope$inPath$scopedIdentifier'];
+			Overlay.Routes<Builders>['visibilityModifierPubScope$inPath'] & {
+				readonly self: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self'];
+				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable'];
+				readonly super: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super'];
+				readonly crate: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate'];
+				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier'];
+				readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$scopedIdentifier'];
 			}
 		>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$self: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$inPath$self']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$self']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$inPath$metavariable']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$super: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$inPath$super']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$super']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$crate: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$inPath$crate']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$crate']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$inPath$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$identifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub$scope$inPath$scopedIdentifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPubScope$inPath$scopedIdentifier']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPubScope$inPath$scopedIdentifier']>,
 		ReturnType<typeof F.buildVisibilityModifierPub>
 	>;
 	readonly visibilityModifierPub: {
-		readonly scope: Overlay.Routes<Table>['visibilityModifierPub$scope'] & {
-			readonly self: Overlay.Routes<Table>['visibilityModifierPub$scope$self'];
-			readonly super: Overlay.Routes<Table>['visibilityModifierPub$scope$super'];
-			readonly crate: Overlay.Routes<Table>['visibilityModifierPub$scope$crate'];
-			readonly inPath: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath'] & {
-				readonly self: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$metavariable'];
-				readonly super: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$super'];
-				readonly crate: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$crate'];
-				readonly identifier: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$identifier'];
-				readonly scopedIdentifier: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$scopedIdentifier'];
+		readonly scope: Overlay.Routes<Builders>['visibilityModifierPub$scope'] & {
+			readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$self'];
+			readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$super'];
+			readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$crate'];
+			readonly inPath: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
+				readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
+				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
+				readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
+				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
+				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
+				readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$scopedIdentifier'];
 			};
 		};
 	};
 	readonly visibilityModifier$crate: (
-		options?: OptionsArg<Table['buildVisibilityModifier']>
-	) => ReturnType<Table['buildVisibilityModifier']>;
+		options?: OptionsArg<Builders['buildVisibilityModifier']>
+	) => ReturnType<Builders['buildVisibilityModifier']>;
 	readonly visibilityModifier$pub: Seat<
-		ArgsOf<Table['buildVisibilityModifierPub']>,
+		ArgsOf<Builders['buildVisibilityModifierPub']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['visibilityModifierPub$scope'] & {
-				readonly self: Overlay.Routes<Table>['visibilityModifierPub$scope$self'];
-				readonly super: Overlay.Routes<Table>['visibilityModifierPub$scope$super'];
-				readonly crate: Overlay.Routes<Table>['visibilityModifierPub$scope$crate'];
-				readonly inPath: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath'] & {
-					readonly self: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$self'];
-					readonly metavariable: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$metavariable'];
-					readonly super: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$super'];
-					readonly crate: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$crate'];
-					readonly identifier: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$identifier'];
-					readonly scopedIdentifier: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$scopedIdentifier'];
+			Overlay.Routes<Builders>['visibilityModifierPub$scope'] & {
+				readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$self'];
+				readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$super'];
+				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$crate'];
+				readonly inPath: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
+					readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
+					readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
+					readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
+					readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
+					readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
+					readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$scopedIdentifier'];
 				};
 			}
 		>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$self: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$self']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$self']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$super: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$super']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$super']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$crate: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$crate']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$crate']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['visibilityModifierPub$scope$inPath'] & {
-				readonly self: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$self'];
-				readonly metavariable: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$metavariable'];
-				readonly super: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$super'];
-				readonly crate: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$crate'];
-				readonly identifier: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$identifier'];
-				readonly scopedIdentifier: Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$scopedIdentifier'];
+			Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath'] & {
+				readonly self: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self'];
+				readonly metavariable: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable'];
+				readonly super: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super'];
+				readonly crate: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate'];
+				readonly identifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier'];
+				readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$scopedIdentifier'];
 			}
 		>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$self: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$self']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$self']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$metavariable: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$metavariable']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$metavariable']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$super: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$super']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$super']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$crate: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$crate']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$crate']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$identifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$identifier']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$identifier']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
 	readonly visibilityModifier$pub$scope$inPath$scopedIdentifier: Seat<
-		ArgsOf<Overlay.Routes<Table>['visibilityModifierPub$scope$inPath$scopedIdentifier']>,
+		ArgsOf<Overlay.Routes<Builders>['visibilityModifierPub$scope$inPath$scopedIdentifier']>,
 		ReturnType<typeof F.buildVisibilityModifier>
 	>;
-	readonly visibilityModifier: Table['buildVisibilityModifier'] & {
-		readonly crate: Overlay.Routes<Table>['visibilityModifier$crate'];
-		readonly pub: Overlay.Routes<Table>['visibilityModifier$pub'] & {
-			readonly scope: Overlay.Routes<Table>['visibilityModifier$pub$scope'] & {
-				readonly self: Overlay.Routes<Table>['visibilityModifier$pub$scope$self'];
-				readonly super: Overlay.Routes<Table>['visibilityModifier$pub$scope$super'];
-				readonly crate: Overlay.Routes<Table>['visibilityModifier$pub$scope$crate'];
-				readonly inPath: Overlay.Routes<Table>['visibilityModifier$pub$scope$inPath'] & {
-					readonly self: Overlay.Routes<Table>['visibilityModifier$pub$scope$inPath$self'];
-					readonly metavariable: Overlay.Routes<Table>['visibilityModifier$pub$scope$inPath$metavariable'];
-					readonly super: Overlay.Routes<Table>['visibilityModifier$pub$scope$inPath$super'];
-					readonly crate: Overlay.Routes<Table>['visibilityModifier$pub$scope$inPath$crate'];
-					readonly identifier: Overlay.Routes<Table>['visibilityModifier$pub$scope$inPath$identifier'];
-					readonly scopedIdentifier: Overlay.Routes<Table>['visibilityModifier$pub$scope$inPath$scopedIdentifier'];
+	readonly visibilityModifier: Builders['buildVisibilityModifier'] & {
+		readonly crate: Overlay.Routes<Builders>['visibilityModifier$crate'];
+		readonly pub: Overlay.Routes<Builders>['visibilityModifier$pub'] & {
+			readonly scope: Overlay.Routes<Builders>['visibilityModifier$pub$scope'] & {
+				readonly self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$self'];
+				readonly super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$super'];
+				readonly crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$crate'];
+				readonly inPath: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath'] & {
+					readonly self: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$self'];
+					readonly metavariable: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$metavariable'];
+					readonly super: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$super'];
+					readonly crate: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$crate'];
+					readonly identifier: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$identifier'];
+					readonly scopedIdentifier: Overlay.Routes<Builders>['visibilityModifier$pub$scope$inPath$scopedIdentifier'];
 				};
 			};
 		};
 	};
-	readonly typeArgumentsElements: Table['typeArgumentsElements$seated'];
-	readonly typeArguments: Table['typeArguments$seated'];
-	readonly argumentsElements: Table['argumentsElements$seated'];
-	readonly arguments_: Table['arguments_$seated'];
-	readonly lastMatchArm: Table['lastMatchArm$seated'];
-	readonly tupleStructPattern: Table['tupleStructPattern$seated'];
-	readonly structPattern: Table['structPattern$seated'];
+	readonly typeArgumentsElements: Builders['typeArgumentsElements$seated'];
+	readonly typeArguments: Builders['typeArguments$seated'];
+	readonly argumentsElements: Builders['argumentsElements$seated'];
+	readonly arguments_: Builders['arguments_$seated'];
+	readonly lastMatchArm: Builders['lastMatchArm$seated'];
+	readonly tupleStructPattern: Builders['tupleStructPattern$seated'];
+	readonly structPattern: Builders['structPattern$seated'];
 	readonly lineComment$extraSlashes: Seat<
-		ArgsOf<Table['buildLineCommentExtraSlashes']>,
+		ArgsOf<Builders['buildLineCommentExtraSlashes']>,
 		ReturnType<typeof F.buildLineComment>
 	>;
-	readonly lineComment$docOuter: Seat<ArgsOf<Table['buildLineCommentDocOuter']>, ReturnType<typeof F.buildLineComment>>;
-	readonly lineComment$docInner: Seat<ArgsOf<Table['buildLineCommentDocInner']>, ReturnType<typeof F.buildLineComment>>;
-	readonly lineComment$regular: Seat<ArgsOf<Table['buildLineCommentRegular']>, ReturnType<typeof F.buildLineComment>>;
-	readonly lineComment: Table['buildLineComment'] & {
-		readonly extraSlashes: Overlay.Routes<Table>['lineComment$extraSlashes'];
-		readonly docOuter: Overlay.Routes<Table>['lineComment$docOuter'];
-		readonly docInner: Overlay.Routes<Table>['lineComment$docInner'];
-		readonly regular: Overlay.Routes<Table>['lineComment$regular'];
+	readonly lineComment$docOuter: Seat<
+		ArgsOf<Builders['buildLineCommentDocOuter']>,
+		ReturnType<typeof F.buildLineComment>
+	>;
+	readonly lineComment$docInner: Seat<
+		ArgsOf<Builders['buildLineCommentDocInner']>,
+		ReturnType<typeof F.buildLineComment>
+	>;
+	readonly lineComment$regular: Seat<
+		ArgsOf<Builders['buildLineCommentRegular']>,
+		ReturnType<typeof F.buildLineComment>
+	>;
+	readonly lineComment: Builders['buildLineComment'] & {
+		readonly extraSlashes: Overlay.Routes<Builders>['lineComment$extraSlashes'];
+		readonly docOuter: Overlay.Routes<Builders>['lineComment$docOuter'];
+		readonly docInner: Overlay.Routes<Builders>['lineComment$docInner'];
+		readonly regular: Overlay.Routes<Builders>['lineComment$regular'];
 	};
 	readonly blockComment$docOuter: Seat<
-		ArgsOf<Table['buildBlockCommentDocOuter']>,
+		ArgsOf<Builders['buildBlockCommentDocOuter']>,
 		ReturnType<typeof F.buildBlockComment>
 	>;
 	readonly blockComment$docInner: Seat<
-		ArgsOf<Table['buildBlockCommentDocInner']>,
+		ArgsOf<Builders['buildBlockCommentDocInner']>,
 		ReturnType<typeof F.buildBlockComment>
 	>;
 	readonly blockComment$regular: Seat<
-		ArgsOf<Table['buildBlockCommentRegular']>,
+		ArgsOf<Builders['buildBlockCommentRegular']>,
 		ReturnType<typeof F.buildBlockComment>
 	>;
-	readonly blockComment: Table['buildBlockComment'] & {
-		readonly docOuter: Overlay.Routes<Table>['blockComment$docOuter'];
-		readonly docInner: Overlay.Routes<Table>['blockComment$docInner'];
-		readonly regular: Overlay.Routes<Table>['blockComment$regular'];
+	readonly blockComment: Builders['buildBlockComment'] & {
+		readonly docOuter: Overlay.Routes<Builders>['blockComment$docOuter'];
+		readonly docInner: Overlay.Routes<Builders>['blockComment$docInner'];
+		readonly regular: Overlay.Routes<Builders>['blockComment$regular'];
 	};
-	readonly parametersElements: Table['parametersElements$seated'];
+	readonly parametersElements: Builders['parametersElements$seated'];
 	readonly implItemBody$positiveClause: <
-		const V extends OmitEach<ArgsOf<Table['buildImplItemBody']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Table['buildImplItemPositiveClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
+			traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImplItemBody']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Table['buildImplItemPositiveClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
+					traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildImplItemBody']>
-	) => ReturnType<Table['buildImplItemBody']>;
+		options?: OptionsArg<Builders['buildImplItemBody']>
+	) => ReturnType<Builders['buildImplItemBody']>;
 	readonly implItemBody$negativeClause: <
-		const V extends OmitEach<ArgsOf<Table['buildImplItemBody']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Table['buildImplItemNegativeClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
+			traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImplItemBody']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Table['buildImplItemNegativeClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemBody']>[0], 'traitClause'> & {
+					traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildImplItemBody']>
-	) => ReturnType<Table['buildImplItemBody']>;
-	readonly implItemBody: Table['buildImplItemBody'] & {
-		readonly positiveClause: Overlay.Routes<Table>['implItemBody$positiveClause'];
-		readonly negativeClause: Overlay.Routes<Table>['implItemBody$negativeClause'];
+		options?: OptionsArg<Builders['buildImplItemBody']>
+	) => ReturnType<Builders['buildImplItemBody']>;
+	readonly implItemBody: Builders['buildImplItemBody'] & {
+		readonly positiveClause: Overlay.Routes<Builders>['implItemBody$positiveClause'];
+		readonly negativeClause: Overlay.Routes<Builders>['implItemBody$negativeClause'];
 	};
 	readonly implItemSemi$positiveClause: <
-		const V extends OmitEach<ArgsOf<Table['buildImplItemSemi']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Table['buildImplItemPositiveClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
+			traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImplItemSemi']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Table['buildImplItemPositiveClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
+					traitClause: ArgsOf<Builders['buildImplItemPositiveClause']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildImplItemSemi']>
-	) => ReturnType<Table['buildImplItemSemi']>;
+		options?: OptionsArg<Builders['buildImplItemSemi']>
+	) => ReturnType<Builders['buildImplItemSemi']>;
 	readonly implItemSemi$negativeClause: <
-		const V extends OmitEach<ArgsOf<Table['buildImplItemSemi']>[0], 'traitClause'> & {
-			traitClause: ArgsOf<Table['buildImplItemNegativeClause']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
+			traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImplItemSemi']>[0], 'traitClause'> & {
-					traitClause: ArgsOf<Table['buildImplItemNegativeClause']>[0];
+				OmitEach<ArgsOf<Builders['buildImplItemSemi']>[0], 'traitClause'> & {
+					traitClause: ArgsOf<Builders['buildImplItemNegativeClause']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildImplItemSemi']>
-	) => ReturnType<Table['buildImplItemSemi']>;
-	readonly implItemSemi: Table['buildImplItemSemi'] & {
-		readonly positiveClause: Overlay.Routes<Table>['implItemSemi$positiveClause'];
-		readonly negativeClause: Overlay.Routes<Table>['implItemSemi$negativeClause'];
+		options?: OptionsArg<Builders['buildImplItemSemi']>
+	) => ReturnType<Builders['buildImplItemSemi']>;
+	readonly implItemSemi: Builders['buildImplItemSemi'] & {
+		readonly positiveClause: Overlay.Routes<Builders>['implItemSemi$positiveClause'];
+		readonly negativeClause: Overlay.Routes<Builders>['implItemSemi$negativeClause'];
 	};
-	readonly matchArmWithComma: Table['matchArmWithComma$seated'];
-	readonly matchArmBlockEnding: Table['matchArmBlockEnding$seated'];
-	readonly macroDefinitionParen: Table['macroDefinitionParen$seated'];
-	readonly macroDefinitionBracket: Table['macroDefinitionBracket$seated'];
-	readonly macroDefinitionBrace: Table['macroDefinitionBrace$seated'];
+	readonly matchArmWithComma: Builders['matchArmWithComma$seated'];
+	readonly matchArmBlockEnding: Builders['matchArmBlockEnding$seated'];
+	readonly macroDefinitionParen: Builders['macroDefinitionParen$seated'];
+	readonly macroDefinitionBracket: Builders['macroDefinitionBracket$seated'];
+	readonly macroDefinitionBrace: Builders['macroDefinitionBrace$seated'];
 	readonly rangePatternUpperBounded$dotDotEq: <
-		const V extends OmitEach<ArgsOf<Table['buildRangePatternUpperBounded']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildRangePatternUpperBounded']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildRangePatternUpperBounded']>
-	) => ReturnType<Table['buildRangePatternUpperBounded']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangePatternUpperBounded']>
+	) => ReturnType<Builders['buildRangePatternUpperBounded']>;
 	readonly rangePatternUpperBounded$dotDot: <
-		const V extends OmitEach<ArgsOf<Table['buildRangePatternUpperBounded']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildRangePatternUpperBounded']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildRangePatternUpperBounded']>
-	) => ReturnType<Table['buildRangePatternUpperBounded']>;
-	readonly rangePatternUpperBounded: Table['buildRangePatternUpperBounded'] & {
-		readonly dotDotEq: Overlay.Routes<Table>['rangePatternUpperBounded$dotDotEq'];
-		readonly dotDot: Overlay.Routes<Table>['rangePatternUpperBounded$dotDot'];
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternUpperBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangePatternUpperBounded']>
+	) => ReturnType<Builders['buildRangePatternUpperBounded']>;
+	readonly rangePatternUpperBounded: Builders['buildRangePatternUpperBounded'] & {
+		readonly dotDotEq: Overlay.Routes<Builders>['rangePatternUpperBounded$dotDotEq'];
+		readonly dotDot: Overlay.Routes<Builders>['rangePatternUpperBounded$dotDot'];
 	};
 	readonly rangePatternBounded$dotDotDot: <
-		const V extends OmitEach<ArgsOf<Table['buildRangePatternBounded']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildRangePatternBounded']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildRangePatternBounded']>
-	) => ReturnType<Table['buildRangePatternBounded']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangePatternBounded']>
+	) => ReturnType<Builders['buildRangePatternBounded']>;
 	readonly rangePatternBounded$dotDotEq: <
-		const V extends OmitEach<ArgsOf<Table['buildRangePatternBounded']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildRangePatternBounded']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildRangePatternBounded']>
-	) => ReturnType<Table['buildRangePatternBounded']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangePatternBounded']>
+	) => ReturnType<Builders['buildRangePatternBounded']>;
 	readonly rangePatternBounded$dotDot: <
-		const V extends OmitEach<ArgsOf<Table['buildRangePatternBounded']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildRangePatternBounded']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildRangePatternBounded']>
-	) => ReturnType<Table['buildRangePatternBounded']>;
-	readonly rangePatternBounded: Table['buildRangePatternBounded'] & {
-		readonly dotDotDot: Overlay.Routes<Table>['rangePatternBounded$dotDotDot'];
-		readonly dotDotEq: Overlay.Routes<Table>['rangePatternBounded$dotDotEq'];
-		readonly dotDot: Overlay.Routes<Table>['rangePatternBounded$dotDot'];
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildRangePatternBounded']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildRangePatternBounded']>
+	) => ReturnType<Builders['buildRangePatternBounded']>;
+	readonly rangePatternBounded: Builders['buildRangePatternBounded'] & {
+		readonly dotDotDot: Overlay.Routes<Builders>['rangePatternBounded$dotDotDot'];
+		readonly dotDotEq: Overlay.Routes<Builders>['rangePatternBounded$dotDotEq'];
+		readonly dotDot: Overlay.Routes<Builders>['rangePatternBounded$dotDot'];
 	};
-	readonly parametersElementsReceiver: Table['parametersElementsReceiver$seated'];
-	readonly macroDefinition: Overlay.Routes<Table>['macroDefinitionParen'] & {
-		readonly paren: Overlay.Routes<Table>['macroDefinitionParen'];
-		readonly bracket: Overlay.Routes<Table>['macroDefinitionBracket'];
-		readonly brace: Overlay.Routes<Table>['macroDefinitionBrace'];
+	readonly parametersElementsReceiver: Builders['parametersElementsReceiver$seated'];
+	readonly macroDefinition: Overlay.Routes<Builders>['macroDefinitionParen'] & {
+		readonly paren: Overlay.Routes<Builders>['macroDefinitionParen'];
+		readonly bracket: Overlay.Routes<Builders>['macroDefinitionBracket'];
+		readonly brace: Overlay.Routes<Builders>['macroDefinitionBrace'];
 	};
-	readonly tokenTreePattern: Table['buildTokenTreePatternParen'] & {
-		readonly paren: Table['buildTokenTreePatternParen'];
-		readonly bracket: Table['buildTokenTreePatternBracket'];
-		readonly brace: Table['buildTokenTreePatternBrace'];
+	readonly tokenTreePattern: Builders['buildTokenTreePatternParen'] & {
+		readonly paren: Builders['buildTokenTreePatternParen'];
+		readonly bracket: Builders['buildTokenTreePatternBracket'];
+		readonly brace: Builders['buildTokenTreePatternBrace'];
 	};
-	readonly tokenTree: Table['buildTokenTreeParen'] & {
-		readonly paren: Table['buildTokenTreeParen'];
-		readonly bracket: Table['buildTokenTreeBracket'];
-		readonly brace: Table['buildTokenTreeBrace'];
+	readonly tokenTree: Builders['buildTokenTreeParen'] & {
+		readonly paren: Builders['buildTokenTreeParen'];
+		readonly bracket: Builders['buildTokenTreeBracket'];
+		readonly brace: Builders['buildTokenTreeBrace'];
 	};
-	readonly modItem: { readonly external: Table['buildModItemExternal']; readonly inline: Table['buildModItemInline'] };
+	readonly modItem: {
+		readonly external: Builders['buildModItemExternal'];
+		readonly inline: Builders['buildModItemInline'];
+	};
 	readonly foreignModItem: {
-		readonly semi: Table['buildForeignModItemSemi'];
-		readonly body: Table['buildForeignModItemBody'];
+		readonly semi: Builders['buildForeignModItemSemi'];
+		readonly body: Builders['buildForeignModItemBody'];
 	};
 	readonly structItem: {
-		readonly brace: Table['buildStructItemBrace'];
-		readonly tuple: Table['buildStructItemTuple'];
-		readonly unit: Table['buildStructItemUnit'];
+		readonly brace: Builders['buildStructItemBrace'];
+		readonly tuple: Builders['buildStructItemTuple'];
+		readonly unit: Builders['buildStructItemUnit'];
 	};
 	readonly implItem: {
-		readonly body: Overlay.Routes<Table>['implItemBody'];
-		readonly semi: Overlay.Routes<Table>['implItemSemi'];
+		readonly body: Overlay.Routes<Builders>['implItemBody'];
+		readonly semi: Overlay.Routes<Builders>['implItemSemi'];
 	};
 	readonly functionType: {
-		readonly traitForm: Table['buildFunctionTypeTraitForm'];
-		readonly fnForm: Table['buildFunctionTypeFnForm'];
+		readonly traitForm: Builders['buildFunctionTypeTraitForm'];
+		readonly fnForm: Builders['buildFunctionTypeFnForm'];
 	};
-	readonly pointerType: { readonly const: Table['buildPointerTypeConst']; readonly mut: Table['buildPointerTypeMut'] };
-	readonly delimTokenTree: Table['buildDelimTokenTreeParen'] & {
-		readonly paren: Table['buildDelimTokenTreeParen'];
-		readonly bracket: Table['buildDelimTokenTreeBracket'];
-		readonly brace: Table['buildDelimTokenTreeBrace'];
+	readonly pointerType: {
+		readonly const: Builders['buildPointerTypeConst'];
+		readonly mut: Builders['buildPointerTypeMut'];
+	};
+	readonly delimTokenTree: Builders['buildDelimTokenTreeParen'] & {
+		readonly paren: Builders['buildDelimTokenTreeParen'];
+		readonly bracket: Builders['buildDelimTokenTreeBracket'];
+		readonly brace: Builders['buildDelimTokenTreeBrace'];
 	};
 	readonly rangeExpression: {
-		readonly bounded: Table['buildRangeExpressionBounded'];
-		readonly lowerBounded: Table['buildRangeExpressionLowerBounded'];
-		readonly upperBounded: Table['buildRangeExpressionUpperBounded'];
-		readonly unbounded: Table['buildRangeExpressionUnbounded'];
+		readonly bounded: Builders['buildRangeExpressionBounded'];
+		readonly lowerBounded: Builders['buildRangeExpressionLowerBounded'];
+		readonly upperBounded: Builders['buildRangeExpressionUpperBounded'];
+		readonly unbounded: Builders['buildRangeExpressionUnbounded'];
 	};
 	readonly referenceExpression: {
-		readonly rawConst: Table['buildReferenceExpressionRawConst'];
-		readonly rawMut: Table['buildReferenceExpressionRawMut'];
-		readonly mut: Table['buildReferenceExpressionMut'];
-		readonly bare: Table['buildReferenceExpressionBare'];
+		readonly rawConst: Builders['buildReferenceExpressionRawConst'];
+		readonly rawMut: Builders['buildReferenceExpressionRawMut'];
+		readonly mut: Builders['buildReferenceExpressionMut'];
+		readonly bare: Builders['buildReferenceExpressionBare'];
 	};
-	readonly arrayExpression: Table['buildArrayExpressionList'] & {
-		readonly semi: Table['buildArrayExpressionSemi'];
-		readonly list: Table['buildArrayExpressionList'];
+	readonly arrayExpression: Builders['buildArrayExpressionList'] & {
+		readonly semi: Builders['buildArrayExpressionSemi'];
+		readonly list: Builders['buildArrayExpressionList'];
 	};
 	readonly matchArm: {
-		readonly withComma: Overlay.Routes<Table>['matchArmWithComma'];
-		readonly blockEnding: Overlay.Routes<Table>['matchArmBlockEnding'];
+		readonly withComma: Overlay.Routes<Builders>['matchArmWithComma'];
+		readonly blockEnding: Overlay.Routes<Builders>['matchArmBlockEnding'];
 	};
-	readonly closureExpression: Table['buildClosureExpressionExpr'] & {
-		readonly block: Table['buildClosureExpressionBlock'];
-		readonly expr: Table['buildClosureExpressionExpr'];
+	readonly closureExpression: Builders['buildClosureExpressionExpr'] & {
+		readonly block: Builders['buildClosureExpressionBlock'];
+		readonly expr: Builders['buildClosureExpressionExpr'];
 	};
 	readonly fieldPattern: {
-		readonly shorthand: Table['buildFieldPatternShorthand'];
-		readonly named: Table['buildFieldPatternNamed'];
+		readonly shorthand: Builders['buildFieldPatternShorthand'];
+		readonly named: Builders['buildFieldPatternNamed'];
 	};
 	readonly rangePattern: {
-		readonly bounded: Overlay.Routes<Table>['rangePatternBounded'];
-		readonly lowerBounded: Table['buildRangePatternLowerBounded'];
-		readonly upperBounded: Overlay.Routes<Table>['rangePatternUpperBounded'];
+		readonly bounded: Overlay.Routes<Builders>['rangePatternBounded'];
+		readonly lowerBounded: Builders['buildRangePatternLowerBounded'];
+		readonly upperBounded: Overlay.Routes<Builders>['rangePatternUpperBounded'];
 	};
 	readonly orPattern: {
-		readonly binary: Table['buildOrPatternBinary'];
-		readonly prefix: Table['buildOrPatternPrefix'];
+		readonly binary: Builders['buildOrPatternBinary'];
+		readonly prefix: Builders['buildOrPatternPrefix'];
 	};
-	readonly integerLiteral: Table['buildIntegerLiteralDecimal'] & {
-		readonly decimal: Table['buildIntegerLiteralDecimal'];
-		readonly hex: Table['buildIntegerLiteralHex'];
-		readonly binary: Table['buildIntegerLiteralBinary'];
-		readonly octal: Table['buildIntegerLiteralOctal'];
+	readonly integerLiteral: Builders['buildIntegerLiteralDecimal'] & {
+		readonly decimal: Builders['buildIntegerLiteralDecimal'];
+		readonly hex: Builders['buildIntegerLiteralHex'];
+		readonly binary: Builders['buildIntegerLiteralBinary'];
+		readonly octal: Builders['buildIntegerLiteralOctal'];
 	};
 	readonly escapeSequence: typeof F.buildEscapeSequenceSimple & {
 		readonly simple: typeof F.buildEscapeSequenceSimple;
@@ -566,122 +584,128 @@ export interface Routes<Table extends AnyTable> {
 		readonly unicodeBraced: typeof F.buildEscapeSequenceUnicodeBraced;
 		readonly hex: typeof F.buildEscapeSequenceHex;
 	};
-	readonly comment: Overlay.Routes<Table>['lineComment'] & {
-		readonly lineComment: Overlay.Routes<Table>['lineComment'];
-		readonly blockComment: Overlay.Routes<Table>['blockComment'];
+	readonly comment: Overlay.Routes<Builders>['lineComment'] & {
+		readonly lineComment: Overlay.Routes<Builders>['lineComment'];
+		readonly blockComment: Overlay.Routes<Builders>['blockComment'];
 	};
-	readonly charLiteralEscaped: Table['buildCharLiteralEscapedSimple'] & {
-		readonly simple: Table['buildCharLiteralEscapedSimple'];
-		readonly unicodeFixed: Table['buildCharLiteralEscapedUnicodeFixed'];
-		readonly unicodeBraced: Table['buildCharLiteralEscapedUnicodeBraced'];
-		readonly hex: Table['buildCharLiteralEscapedHex'];
+	readonly charLiteralEscaped: Builders['buildCharLiteralEscapedSimple'] & {
+		readonly simple: Builders['buildCharLiteralEscapedSimple'];
+		readonly unicodeFixed: Builders['buildCharLiteralEscapedUnicodeFixed'];
+		readonly unicodeBraced: Builders['buildCharLiteralEscapedUnicodeBraced'];
+		readonly hex: Builders['buildCharLiteralEscapedHex'];
 	};
 	readonly declarationStatement: {
-		readonly const: Table['buildConstItem'];
-		readonly macroInvocation: Table['buildMacroInvocation'];
-		readonly macro: Overlay.Routes<Table>['macroDefinition'];
+		readonly const: Builders['buildConstItem'];
+		readonly macroInvocation: Builders['buildMacroInvocation'];
+		readonly macro: Overlay.Routes<Builders>['macroDefinition'];
 		readonly empty: typeof F.buildEmptyStatement;
-		readonly attribute: Table['buildAttributeItem'];
-		readonly innerAttribute: Table['buildInnerAttributeItem'];
-		readonly mod: Overlay.Routes<Table>['modItem'];
-		readonly foreignMod: Overlay.Routes<Table>['foreignModItem'];
-		readonly struct: Overlay.Routes<Table>['structItem'];
-		readonly union: Table['buildUnionItem'];
-		readonly enum: Table['buildEnumItem'];
-		readonly type: Table['buildTypeItem'];
-		readonly function: Table['buildFunctionItem'];
-		readonly functionSignature: Table['buildFunctionSignatureItem'];
-		readonly impl: Overlay.Routes<Table>['implItem'];
-		readonly trait: Table['buildTraitItem'];
-		readonly associated: Table['buildAssociatedType'];
-		readonly let: Table['buildLetDeclaration'];
-		readonly use: Table['buildUseDeclaration'];
-		readonly externCrate: Table['buildExternCrateDeclaration'];
-		readonly static: Table['buildStaticItem'];
+		readonly attribute: Builders['buildAttributeItem'];
+		readonly innerAttribute: Builders['buildInnerAttributeItem'];
+		readonly mod: Overlay.Routes<Builders>['modItem'];
+		readonly foreignMod: Overlay.Routes<Builders>['foreignModItem'];
+		readonly struct: Overlay.Routes<Builders>['structItem'];
+		readonly union: Builders['buildUnionItem'];
+		readonly enum: Builders['buildEnumItem'];
+		readonly type: Builders['buildTypeItem'];
+		readonly function: Builders['buildFunctionItem'];
+		readonly functionSignature: Builders['buildFunctionSignatureItem'];
+		readonly impl: Overlay.Routes<Builders>['implItem'];
+		readonly trait: Builders['buildTraitItem'];
+		readonly associated: Builders['buildAssociatedType'];
+		readonly let: Builders['buildLetDeclaration'];
+		readonly use: Builders['buildUseDeclaration'];
+		readonly externCrate: Builders['buildExternCrateDeclaration'];
+		readonly static: Builders['buildStaticItem'];
 	};
-	readonly charLiteral: Table['buildCharLiteralPlain'] & {
-		readonly escaped: Overlay.Routes<Table>['charLiteralEscaped'];
-		readonly plain: Table['buildCharLiteralPlain'];
+	readonly charLiteral: Builders['buildCharLiteralPlain'] & {
+		readonly escaped: Overlay.Routes<Builders>['charLiteralEscaped'];
+		readonly plain: Builders['buildCharLiteralPlain'];
 		readonly empty: typeof F.buildCharLiteralEmpty;
 	};
-	readonly nonSpecialToken$string: Seat<ArgsOf<Table['buildStringLiteral']>, ReturnType<typeof F.buildNonSpecialToken>>;
+	readonly nonSpecialToken$string: Seat<
+		ArgsOf<Builders['buildStringLiteral']>,
+		ReturnType<typeof F.buildNonSpecialToken>
+	>;
 	readonly nonSpecialToken$rawString: Seat<
-		ArgsOf<Overlay.Routes<Table>['rawStringLiteral']>,
+		ArgsOf<Overlay.Routes<Builders>['rawStringLiteral']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$char: Seat<
-		ArgsOf<Overlay.Routes<Table>['charLiteral']>,
+		ArgsOf<Overlay.Routes<Builders>['charLiteral']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$integer: Seat<
-		ArgsOf<Overlay.Routes<Table>['integerLiteral']>,
+		ArgsOf<Overlay.Routes<Builders>['integerLiteral']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
-	readonly nonSpecialToken$float: Seat<ArgsOf<Table['buildFloatLiteral']>, ReturnType<typeof F.buildNonSpecialToken>>;
+	readonly nonSpecialToken$float: Seat<
+		ArgsOf<Builders['buildFloatLiteral']>,
+		ReturnType<typeof F.buildNonSpecialToken>
+	>;
 	readonly nonSpecialToken$identifier: Seat<
-		ArgsOf<Table['buildIdentifier']>,
+		ArgsOf<Builders['buildIdentifier']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$mutableSpecifier: (
-		options?: OptionsArg<Table['buildNonSpecialToken']>
-	) => ReturnType<Table['buildNonSpecialToken']>;
+		options?: OptionsArg<Builders['buildNonSpecialToken']>
+	) => ReturnType<Builders['buildNonSpecialToken']>;
 	readonly nonSpecialToken$self: (
-		options?: OptionsArg<Table['buildNonSpecialToken']>
-	) => ReturnType<Table['buildNonSpecialToken']>;
+		options?: OptionsArg<Builders['buildNonSpecialToken']>
+	) => ReturnType<Builders['buildNonSpecialToken']>;
 	readonly nonSpecialToken$super: (
-		options?: OptionsArg<Table['buildNonSpecialToken']>
-	) => ReturnType<Table['buildNonSpecialToken']>;
+		options?: OptionsArg<Builders['buildNonSpecialToken']>
+	) => ReturnType<Builders['buildNonSpecialToken']>;
 	readonly nonSpecialToken$crate: (
-		options?: OptionsArg<Table['buildNonSpecialToken']>
-	) => ReturnType<Table['buildNonSpecialToken']>;
+		options?: OptionsArg<Builders['buildNonSpecialToken']>
+	) => ReturnType<Builders['buildNonSpecialToken']>;
 	readonly nonSpecialToken$char$escaped: Seat<
-		ArgsOf<Overlay.Routes<Table>['charLiteralEscaped']>,
+		ArgsOf<Overlay.Routes<Builders>['charLiteralEscaped']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$char$plain: Seat<
-		ArgsOf<Table['buildCharLiteralPlain']>,
+		ArgsOf<Builders['buildCharLiteralPlain']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$char$empty: Seat<
-		ArgsOf<Table['buildCharLiteralEmpty']>,
+		ArgsOf<Builders['buildCharLiteralEmpty']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$integer$decimal: Seat<
-		ArgsOf<Table['buildIntegerLiteralDecimal']>,
+		ArgsOf<Builders['buildIntegerLiteralDecimal']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$integer$hex: Seat<
-		ArgsOf<Table['buildIntegerLiteralHex']>,
+		ArgsOf<Builders['buildIntegerLiteralHex']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$integer$binary: Seat<
-		ArgsOf<Table['buildIntegerLiteralBinary']>,
+		ArgsOf<Builders['buildIntegerLiteralBinary']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
 	readonly nonSpecialToken$integer$octal: Seat<
-		ArgsOf<Table['buildIntegerLiteralOctal']>,
+		ArgsOf<Builders['buildIntegerLiteralOctal']>,
 		ReturnType<typeof F.buildNonSpecialToken>
 	>;
-	readonly nonSpecialToken: Table['buildNonSpecialToken'] & {
-		readonly string: Overlay.Routes<Table>['nonSpecialToken$string'];
-		readonly rawString: Overlay.Routes<Table>['nonSpecialToken$rawString'];
-		readonly char: Overlay.Routes<Table>['nonSpecialToken$char'] & {
-			readonly escaped: Overlay.Routes<Table>['nonSpecialToken$char$escaped'];
-			readonly plain: Overlay.Routes<Table>['nonSpecialToken$char$plain'];
-			readonly empty: Overlay.Routes<Table>['nonSpecialToken$char$empty'];
+	readonly nonSpecialToken: Builders['buildNonSpecialToken'] & {
+		readonly string: Overlay.Routes<Builders>['nonSpecialToken$string'];
+		readonly rawString: Overlay.Routes<Builders>['nonSpecialToken$rawString'];
+		readonly char: Overlay.Routes<Builders>['nonSpecialToken$char'] & {
+			readonly escaped: Overlay.Routes<Builders>['nonSpecialToken$char$escaped'];
+			readonly plain: Overlay.Routes<Builders>['nonSpecialToken$char$plain'];
+			readonly empty: Overlay.Routes<Builders>['nonSpecialToken$char$empty'];
 		};
-		readonly integer: Overlay.Routes<Table>['nonSpecialToken$integer'] & {
-			readonly decimal: Overlay.Routes<Table>['nonSpecialToken$integer$decimal'];
-			readonly hex: Overlay.Routes<Table>['nonSpecialToken$integer$hex'];
-			readonly binary: Overlay.Routes<Table>['nonSpecialToken$integer$binary'];
-			readonly octal: Overlay.Routes<Table>['nonSpecialToken$integer$octal'];
+		readonly integer: Overlay.Routes<Builders>['nonSpecialToken$integer'] & {
+			readonly decimal: Overlay.Routes<Builders>['nonSpecialToken$integer$decimal'];
+			readonly hex: Overlay.Routes<Builders>['nonSpecialToken$integer$hex'];
+			readonly binary: Overlay.Routes<Builders>['nonSpecialToken$integer$binary'];
+			readonly octal: Overlay.Routes<Builders>['nonSpecialToken$integer$octal'];
 		};
-		readonly float: Overlay.Routes<Table>['nonSpecialToken$float'];
-		readonly identifier: Overlay.Routes<Table>['nonSpecialToken$identifier'];
-		readonly mutableSpecifier: Overlay.Routes<Table>['nonSpecialToken$mutableSpecifier'];
-		readonly self: Overlay.Routes<Table>['nonSpecialToken$self'];
-		readonly super: Overlay.Routes<Table>['nonSpecialToken$super'];
-		readonly crate: Overlay.Routes<Table>['nonSpecialToken$crate'];
+		readonly float: Overlay.Routes<Builders>['nonSpecialToken$float'];
+		readonly identifier: Overlay.Routes<Builders>['nonSpecialToken$identifier'];
+		readonly mutableSpecifier: Overlay.Routes<Builders>['nonSpecialToken$mutableSpecifier'];
+		readonly self: Overlay.Routes<Builders>['nonSpecialToken$self'];
+		readonly super: Overlay.Routes<Builders>['nonSpecialToken$super'];
+		readonly crate: Overlay.Routes<Builders>['nonSpecialToken$crate'];
 	};
 }
 

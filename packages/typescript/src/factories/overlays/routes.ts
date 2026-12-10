@@ -2,1234 +2,1237 @@
 import type * as F from '../raw.js';
 import type { ArgsOf, ConfigObject, OmitEach, OptionsArg, RefuseUndeclared, Seat } from '@sittir/types';
 import type * as Overlay from './groups.js';
-import type * as LooseTable from '../loose.js';
-import type * as StrictTable from '../strict.js';
+import type * as LooseBuilders from '../loose.js';
+import type * as StrictBuilders from '../strict.js';
 
-export type AnyTable = typeof LooseTable | typeof StrictTable;
+export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 
-export interface Routes<Table extends AnyTable> {
-	readonly memberExpression: Table['buildMemberExpression'] & {
+export interface Routes<Builders extends AnyBuilders> {
+	readonly memberExpression: Builders['buildMemberExpression'] & {
 		readonly dot: typeof F.buildMemberExpressionDot;
 		readonly optional: typeof F.buildMemberExpressionOptional;
 	};
-	readonly objectType: Table['buildObjectType'] & {
+	readonly objectType: Builders['buildObjectType'] & {
 		readonly curly: typeof F.buildObjectTypeCurly;
 		readonly flow: typeof F.buildObjectTypeFlow;
 	};
-	readonly interfaceBody: Table['buildInterfaceBody'] & {
+	readonly interfaceBody: Builders['buildInterfaceBody'] & {
 		readonly curly: typeof F.buildInterfaceBodyCurly;
 		readonly flow: typeof F.buildInterfaceBodyFlow;
 	};
 	readonly namespaceExport$default: (
-		options?: OptionsArg<Table['buildNamespaceExport']>
-	) => ReturnType<Table['buildNamespaceExport']>;
-	readonly namespaceExport: Table['buildNamespaceExport'] & {
-		readonly default: Overlay.Routes<Table>['namespaceExport$default'];
+		options?: OptionsArg<Builders['buildNamespaceExport']>
+	) => ReturnType<Builders['buildNamespaceExport']>;
+	readonly namespaceExport: Builders['buildNamespaceExport'] & {
+		readonly default: Overlay.Routes<Builders>['namespaceExport$default'];
 	};
 	readonly importStatement$clauseFrom: <
-		const V extends OmitEach<ArgsOf<Table['buildImportStatement']>[0], 'fromClause'> &
-			ConfigObject<ArgsOf<Table['buildImportStatementClauseFrom']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'fromClause'> &
+			ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImportStatement']>[0], 'fromClause'> &
-					ConfigObject<ArgsOf<Table['buildImportStatementClauseFrom']>[0]>
+				OmitEach<ArgsOf<Builders['buildImportStatement']>[0], 'fromClause'> &
+					ConfigObject<ArgsOf<Builders['buildImportStatementClauseFrom']>[0]>
 			>,
-		options?: OptionsArg<Table['buildImportStatement']>
-	) => ReturnType<Table['buildImportStatement']>;
-	readonly importStatement: Table['buildImportStatement'] & {
-		readonly clauseFrom: Overlay.Routes<Table>['importStatement$clauseFrom'];
+		options?: OptionsArg<Builders['buildImportStatement']>
+	) => ReturnType<Builders['buildImportStatement']>;
+	readonly importStatement: Builders['buildImportStatement'] & {
+		readonly clauseFrom: Overlay.Routes<Builders>['importStatement$clauseFrom'];
 	};
 	readonly importClauseGroup$namespaceImport: Seat<
-		ArgsOf<Table['buildNamespaceImport']>,
+		ArgsOf<Builders['buildNamespaceImport']>,
 		ReturnType<typeof F.buildImportClauseGroup>
 	>;
 	readonly importClauseGroup$namedImports: Seat<
-		ArgsOf<Table['buildNamedImports']>,
+		ArgsOf<Builders['buildNamedImports']>,
 		ReturnType<typeof F.buildImportClauseGroup>
 	>;
 	readonly importClauseGroup: {
-		readonly namespaceImport: Overlay.Routes<Table>['importClauseGroup$namespaceImport'];
-		readonly namedImports: Overlay.Routes<Table>['importClauseGroup$namedImports'];
+		readonly namespaceImport: Overlay.Routes<Builders>['importClauseGroup$namespaceImport'];
+		readonly namedImports: Overlay.Routes<Builders>['importClauseGroup$namedImports'];
 	};
 	readonly importClauseDefaultImport$importClauseGroup: <
-		const V extends OmitEach<ArgsOf<Table['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
-			importClauseGroup: ArgsOf<Table['buildImportClauseGroup']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
+			importClauseGroup: ArgsOf<Builders['buildImportClauseGroup']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
-					importClauseGroup: ArgsOf<Table['buildImportClauseGroup']>[0];
+				OmitEach<ArgsOf<Builders['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
+					importClauseGroup: ArgsOf<Builders['buildImportClauseGroup']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildImportClauseDefaultImport']>
-	) => ReturnType<Table['buildImportClauseDefaultImport']>;
+		options?: OptionsArg<Builders['buildImportClauseDefaultImport']>
+	) => ReturnType<Builders['buildImportClauseDefaultImport']>;
 	readonly importClauseDefaultImport$importClauseGroup$namespaceImport: <
-		const V extends OmitEach<ArgsOf<Table['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
-			importClauseGroup: ArgsOf<Overlay.Routes<Table>['importClauseGroup$namespaceImport']>;
+		const V extends OmitEach<ArgsOf<Builders['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
+			importClauseGroup: ArgsOf<Overlay.Routes<Builders>['importClauseGroup$namespaceImport']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
-					importClauseGroup: ArgsOf<Overlay.Routes<Table>['importClauseGroup$namespaceImport']>;
+				OmitEach<ArgsOf<Builders['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
+					importClauseGroup: ArgsOf<Overlay.Routes<Builders>['importClauseGroup$namespaceImport']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildImportClauseDefaultImport']>
-	) => ReturnType<Table['buildImportClauseDefaultImport']>;
+		options?: OptionsArg<Builders['buildImportClauseDefaultImport']>
+	) => ReturnType<Builders['buildImportClauseDefaultImport']>;
 	readonly importClauseDefaultImport$importClauseGroup$namedImports: <
-		const V extends OmitEach<ArgsOf<Table['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
-			importClauseGroup: ArgsOf<Overlay.Routes<Table>['importClauseGroup$namedImports']>;
+		const V extends OmitEach<ArgsOf<Builders['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
+			importClauseGroup: ArgsOf<Overlay.Routes<Builders>['importClauseGroup$namedImports']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
-					importClauseGroup: ArgsOf<Overlay.Routes<Table>['importClauseGroup$namedImports']>;
+				OmitEach<ArgsOf<Builders['buildImportClauseDefaultImport']>[0], 'importClauseGroup'> & {
+					importClauseGroup: ArgsOf<Overlay.Routes<Builders>['importClauseGroup$namedImports']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildImportClauseDefaultImport']>
-	) => ReturnType<Table['buildImportClauseDefaultImport']>;
+		options?: OptionsArg<Builders['buildImportClauseDefaultImport']>
+	) => ReturnType<Builders['buildImportClauseDefaultImport']>;
 	readonly importClauseDefaultImport: {
-		readonly importClauseGroup: Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup'] & {
-			readonly namespaceImport: Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup$namespaceImport'];
-			readonly namedImports: Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup$namedImports'];
+		readonly importClauseGroup: Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup'] & {
+			readonly namespaceImport: Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup$namespaceImport'];
+			readonly namedImports: Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup$namedImports'];
 		};
 	};
 	readonly importClause$namespaceImport: Seat<
-		ArgsOf<Table['buildNamespaceImport']>,
+		ArgsOf<Builders['buildNamespaceImport']>,
 		ReturnType<typeof F.buildImportClause>
 	>;
-	readonly importClause$namedImports: Seat<ArgsOf<Table['buildNamedImports']>, ReturnType<typeof F.buildImportClause>>;
+	readonly importClause$namedImports: Seat<
+		ArgsOf<Builders['buildNamedImports']>,
+		ReturnType<typeof F.buildImportClause>
+	>;
 	readonly importClause$defaultImport: Seat<
-		ArgsOf<Table['buildImportClauseDefaultImport']>,
+		ArgsOf<Builders['buildImportClauseDefaultImport']>,
 		ReturnType<typeof F.buildImportClause>
 	>;
 	readonly importClause$defaultImport$importClauseGroup: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup'] & {
-				readonly namespaceImport: Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup$namespaceImport'];
-				readonly namedImports: Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup$namedImports'];
+			Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup'] & {
+				readonly namespaceImport: Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup$namespaceImport'];
+				readonly namedImports: Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup$namedImports'];
 			}
 		>,
 		ReturnType<typeof F.buildImportClause>
 	>;
 	readonly importClause$defaultImport$importClauseGroup$namespaceImport: Seat<
-		ArgsOf<Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup$namespaceImport']>,
+		ArgsOf<Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup$namespaceImport']>,
 		ReturnType<typeof F.buildImportClause>
 	>;
 	readonly importClause$defaultImport$importClauseGroup$namedImports: Seat<
-		ArgsOf<Overlay.Routes<Table>['importClauseDefaultImport$importClauseGroup$namedImports']>,
+		ArgsOf<Overlay.Routes<Builders>['importClauseDefaultImport$importClauseGroup$namedImports']>,
 		ReturnType<typeof F.buildImportClause>
 	>;
-	readonly importClause: Table['buildImportClause'] & {
-		readonly namespaceImport: Overlay.Routes<Table>['importClause$namespaceImport'];
-		readonly namedImports: Overlay.Routes<Table>['importClause$namedImports'];
-		readonly defaultImport: Overlay.Routes<Table>['importClause$defaultImport'] & {
-			readonly importClauseGroup: Overlay.Routes<Table>['importClause$defaultImport$importClauseGroup'] & {
-				readonly namespaceImport: Overlay.Routes<Table>['importClause$defaultImport$importClauseGroup$namespaceImport'];
-				readonly namedImports: Overlay.Routes<Table>['importClause$defaultImport$importClauseGroup$namedImports'];
+	readonly importClause: Builders['buildImportClause'] & {
+		readonly namespaceImport: Overlay.Routes<Builders>['importClause$namespaceImport'];
+		readonly namedImports: Overlay.Routes<Builders>['importClause$namedImports'];
+		readonly defaultImport: Overlay.Routes<Builders>['importClause$defaultImport'] & {
+			readonly importClauseGroup: Overlay.Routes<Builders>['importClause$defaultImport$importClauseGroup'] & {
+				readonly namespaceImport: Overlay.Routes<Builders>['importClause$defaultImport$importClauseGroup$namespaceImport'];
+				readonly namedImports: Overlay.Routes<Builders>['importClause$defaultImport$importClauseGroup$namedImports'];
 			};
 		};
 	};
-	readonly catchClause: Table['catchClause$seated'];
+	readonly catchClause: Builders['catchClause$seated'];
 	readonly classHeritage$extendsClause: Seat<
-		ArgsOf<Table['buildClassHeritageExtendsClause']>,
+		ArgsOf<Builders['buildClassHeritageExtendsClause']>,
 		ReturnType<typeof F.buildClassHeritage>
 	>;
 	readonly classHeritage$implementsClause: Seat<
-		ArgsOf<Table['buildImplementsClause']>,
+		ArgsOf<Builders['buildImplementsClause']>,
 		ReturnType<typeof F.buildClassHeritage>
 	>;
-	readonly classHeritage: Table['buildClassHeritage'] & {
-		readonly extendsClause: Overlay.Routes<Table>['classHeritage$extendsClause'];
-		readonly implementsClause: Overlay.Routes<Table>['classHeritage$implementsClause'];
+	readonly classHeritage: Builders['buildClassHeritage'] & {
+		readonly extendsClause: Overlay.Routes<Builders>['classHeritage$extendsClause'];
+		readonly implementsClause: Overlay.Routes<Builders>['classHeritage$implementsClause'];
 	};
 	readonly arrowFunction$parameter: <
-		const V extends OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> & {
-			content: ArgsOf<Table['buildArrowFunctionParameter']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildArrowFunction']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildArrowFunctionParameter']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> & {
-					content: ArgsOf<Table['buildArrowFunctionParameter']>[0];
+				OmitEach<ArgsOf<Builders['buildArrowFunction']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildArrowFunctionParameter']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildArrowFunction']>
-	) => ReturnType<Table['buildArrowFunction']>;
+		options?: OptionsArg<Builders['buildArrowFunction']>
+	) => ReturnType<Builders['buildArrowFunction']>;
 	readonly arrowFunction$callSignature: <
-		const V extends OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildCallSignature']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildArrowFunction']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildCallSignature']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildArrowFunction']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildCallSignature']>[0]>
+				OmitEach<ArgsOf<Builders['buildArrowFunction']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildCallSignature']>[0]>
 			>,
-		options?: OptionsArg<Table['buildArrowFunction']>
-	) => ReturnType<Table['buildArrowFunction']>;
-	readonly arrowFunction: Table['buildArrowFunction'] & {
-		readonly parameter: Overlay.Routes<Table>['arrowFunction$parameter'];
-		readonly callSignature: Overlay.Routes<Table>['arrowFunction$callSignature'];
+		options?: OptionsArg<Builders['buildArrowFunction']>
+	) => ReturnType<Builders['buildArrowFunction']>;
+	readonly arrowFunction: Builders['buildArrowFunction'] & {
+		readonly parameter: Overlay.Routes<Builders>['arrowFunction$parameter'];
+		readonly callSignature: Overlay.Routes<Builders>['arrowFunction$callSignature'];
 	};
 	readonly lhsExpression$memberExpression: Seat<
-		ArgsOf<Table['buildMemberExpression']>,
+		ArgsOf<Builders['buildMemberExpression']>,
 		ReturnType<typeof F.buildLhsExpression>
 	>;
 	readonly lhsExpression$subscriptExpression: Seat<
-		ArgsOf<Table['buildSubscriptExpression']>,
+		ArgsOf<Builders['buildSubscriptExpression']>,
 		ReturnType<typeof F.buildLhsExpression>
 	>;
 	readonly lhsExpression$undefined: (
-		options?: OptionsArg<Table['buildLhsExpression']>
-	) => ReturnType<Table['buildLhsExpression']>;
-	readonly lhsExpression$identifier: Seat<ArgsOf<Table['buildIdentifier']>, ReturnType<typeof F.buildLhsExpression>>;
+		options?: OptionsArg<Builders['buildLhsExpression']>
+	) => ReturnType<Builders['buildLhsExpression']>;
+	readonly lhsExpression$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildLhsExpression>>;
 	readonly lhsExpression$nonNullExpression: Seat<
-		ArgsOf<Table['buildNonNullExpression']>,
+		ArgsOf<Builders['buildNonNullExpression']>,
 		ReturnType<typeof F.buildLhsExpression>
 	>;
-	readonly lhsExpression: Table['buildLhsExpression'] & {
-		readonly memberExpression: Overlay.Routes<Table>['lhsExpression$memberExpression'];
-		readonly subscriptExpression: Overlay.Routes<Table>['lhsExpression$subscriptExpression'];
-		readonly undefined: Overlay.Routes<Table>['lhsExpression$undefined'];
-		readonly identifier: Overlay.Routes<Table>['lhsExpression$identifier'];
-		readonly nonNullExpression: Overlay.Routes<Table>['lhsExpression$nonNullExpression'];
+	readonly lhsExpression: Builders['buildLhsExpression'] & {
+		readonly memberExpression: Overlay.Routes<Builders>['lhsExpression$memberExpression'];
+		readonly subscriptExpression: Overlay.Routes<Builders>['lhsExpression$subscriptExpression'];
+		readonly undefined: Overlay.Routes<Builders>['lhsExpression$undefined'];
+		readonly identifier: Overlay.Routes<Builders>['lhsExpression$identifier'];
+		readonly nonNullExpression: Overlay.Routes<Builders>['lhsExpression$nonNullExpression'];
 	};
 	readonly restPattern$memberExpression: Seat<
-		ArgsOf<Table['buildMemberExpression']>,
+		ArgsOf<Builders['buildMemberExpression']>,
 		ReturnType<typeof F.buildRestPattern>
 	>;
 	readonly restPattern$subscriptExpression: Seat<
-		ArgsOf<Table['buildSubscriptExpression']>,
+		ArgsOf<Builders['buildSubscriptExpression']>,
 		ReturnType<typeof F.buildRestPattern>
 	>;
 	readonly restPattern$undefined: (
-		options?: OptionsArg<Table['buildRestPattern']>
-	) => ReturnType<Table['buildRestPattern']>;
-	readonly restPattern$identifier: Seat<ArgsOf<Table['buildIdentifier']>, ReturnType<typeof F.buildRestPattern>>;
+		options?: OptionsArg<Builders['buildRestPattern']>
+	) => ReturnType<Builders['buildRestPattern']>;
+	readonly restPattern$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildRestPattern>>;
 	readonly restPattern$nonNullExpression: Seat<
-		ArgsOf<Table['buildNonNullExpression']>,
+		ArgsOf<Builders['buildNonNullExpression']>,
 		ReturnType<typeof F.buildRestPattern>
 	>;
-	readonly restPattern: Table['buildRestPattern'] & {
-		readonly memberExpression: Overlay.Routes<Table>['restPattern$memberExpression'];
-		readonly subscriptExpression: Overlay.Routes<Table>['restPattern$subscriptExpression'];
-		readonly undefined: Overlay.Routes<Table>['restPattern$undefined'];
-		readonly identifier: Overlay.Routes<Table>['restPattern$identifier'];
-		readonly nonNullExpression: Overlay.Routes<Table>['restPattern$nonNullExpression'];
+	readonly restPattern: Builders['buildRestPattern'] & {
+		readonly memberExpression: Overlay.Routes<Builders>['restPattern$memberExpression'];
+		readonly subscriptExpression: Overlay.Routes<Builders>['restPattern$subscriptExpression'];
+		readonly undefined: Overlay.Routes<Builders>['restPattern$undefined'];
+		readonly identifier: Overlay.Routes<Builders>['restPattern$identifier'];
+		readonly nonNullExpression: Overlay.Routes<Builders>['restPattern$nonNullExpression'];
 	};
 	readonly ambientDeclaration$function: Seat<
-		ArgsOf<Table['buildFunctionDeclaration']>,
+		ArgsOf<Builders['buildFunctionDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$generatorFunction: Seat<
-		ArgsOf<Table['buildGeneratorFunctionDeclaration']>,
+		ArgsOf<Builders['buildGeneratorFunctionDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$class: Seat<
-		ArgsOf<Table['buildClassDeclaration']>,
+		ArgsOf<Builders['buildClassDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$lexical: Seat<
-		ArgsOf<Table['buildLexicalDeclaration']>,
+		ArgsOf<Builders['buildLexicalDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$variable: Seat<
-		ArgsOf<Table['buildVariableDeclaration']>,
+		ArgsOf<Builders['buildVariableDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$using: Seat<
-		ArgsOf<Table['buildUsingDeclaration']>,
+		ArgsOf<Builders['buildUsingDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$functionSignature: Seat<
-		ArgsOf<Table['buildFunctionSignature']>,
+		ArgsOf<Builders['buildFunctionSignature']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$abstractClass: Seat<
-		ArgsOf<Table['buildAbstractClassDeclaration']>,
+		ArgsOf<Builders['buildAbstractClassDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$internalModule: Seat<
-		ArgsOf<Table['buildInternalModule']>,
+		ArgsOf<Builders['buildInternalModule']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$typeAlias: Seat<
-		ArgsOf<Table['buildTypeAliasDeclaration']>,
+		ArgsOf<Builders['buildTypeAliasDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$enum: Seat<
-		ArgsOf<Table['buildEnumDeclaration']>,
+		ArgsOf<Builders['buildEnumDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$interface: Seat<
-		ArgsOf<Table['buildInterfaceDeclaration']>,
+		ArgsOf<Builders['buildInterfaceDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$importAlias: Seat<
-		ArgsOf<Table['buildImportAlias']>,
+		ArgsOf<Builders['buildImportAlias']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$ambient: Seat<
-		ArgsOf<Table['buildAmbientDeclaration']>,
+		ArgsOf<Builders['buildAmbientDeclaration']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
 	readonly ambientDeclaration$global: Seat<
-		ArgsOf<Table['buildAmbientDeclarationGlobal']>,
+		ArgsOf<Builders['buildAmbientDeclarationGlobal']>,
 		ReturnType<typeof F.buildAmbientDeclaration>
 	>;
-	readonly ambientDeclaration: Table['buildAmbientDeclaration'] & {
-		readonly function: Overlay.Routes<Table>['ambientDeclaration$function'];
-		readonly generatorFunction: Overlay.Routes<Table>['ambientDeclaration$generatorFunction'];
-		readonly class: Overlay.Routes<Table>['ambientDeclaration$class'];
-		readonly lexical: Overlay.Routes<Table>['ambientDeclaration$lexical'];
-		readonly variable: Overlay.Routes<Table>['ambientDeclaration$variable'];
-		readonly using: Overlay.Routes<Table>['ambientDeclaration$using'];
-		readonly functionSignature: Overlay.Routes<Table>['ambientDeclaration$functionSignature'];
-		readonly abstractClass: Overlay.Routes<Table>['ambientDeclaration$abstractClass'];
-		readonly internalModule: Overlay.Routes<Table>['ambientDeclaration$internalModule'];
-		readonly typeAlias: Overlay.Routes<Table>['ambientDeclaration$typeAlias'];
-		readonly enum: Overlay.Routes<Table>['ambientDeclaration$enum'];
-		readonly interface: Overlay.Routes<Table>['ambientDeclaration$interface'];
-		readonly importAlias: Overlay.Routes<Table>['ambientDeclaration$importAlias'];
-		readonly ambient: Overlay.Routes<Table>['ambientDeclaration$ambient'];
-		readonly global: Overlay.Routes<Table>['ambientDeclaration$global'];
-		readonly module: Table['buildAmbientDeclarationModule'];
+	readonly ambientDeclaration: Builders['buildAmbientDeclaration'] & {
+		readonly function: Overlay.Routes<Builders>['ambientDeclaration$function'];
+		readonly generatorFunction: Overlay.Routes<Builders>['ambientDeclaration$generatorFunction'];
+		readonly class: Overlay.Routes<Builders>['ambientDeclaration$class'];
+		readonly lexical: Overlay.Routes<Builders>['ambientDeclaration$lexical'];
+		readonly variable: Overlay.Routes<Builders>['ambientDeclaration$variable'];
+		readonly using: Overlay.Routes<Builders>['ambientDeclaration$using'];
+		readonly functionSignature: Overlay.Routes<Builders>['ambientDeclaration$functionSignature'];
+		readonly abstractClass: Overlay.Routes<Builders>['ambientDeclaration$abstractClass'];
+		readonly internalModule: Overlay.Routes<Builders>['ambientDeclaration$internalModule'];
+		readonly typeAlias: Overlay.Routes<Builders>['ambientDeclaration$typeAlias'];
+		readonly enum: Overlay.Routes<Builders>['ambientDeclaration$enum'];
+		readonly interface: Overlay.Routes<Builders>['ambientDeclaration$interface'];
+		readonly importAlias: Overlay.Routes<Builders>['ambientDeclaration$importAlias'];
+		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration$ambient'];
+		readonly global: Overlay.Routes<Builders>['ambientDeclaration$global'];
+		readonly module: Builders['buildAmbientDeclarationModule'];
 	};
 	readonly typeQueryMemberExpression$dot: <
-		const V extends OmitEach<ArgsOf<Table['buildTypeQueryMemberExpression']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTypeQueryMemberExpression']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildTypeQueryMemberExpression']>
-	) => ReturnType<Table['buildTypeQueryMemberExpression']>;
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildTypeQueryMemberExpression']>
+	) => ReturnType<Builders['buildTypeQueryMemberExpression']>;
 	readonly typeQueryMemberExpression$qmarkDot: <
-		const V extends OmitEach<ArgsOf<Table['buildTypeQueryMemberExpression']>[0], 'operator'>
+		const V extends OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>
 	>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildTypeQueryMemberExpression']>[0], 'operator'>>,
-		options?: OptionsArg<Table['buildTypeQueryMemberExpression']>
-	) => ReturnType<Table['buildTypeQueryMemberExpression']>;
-	readonly typeQueryMemberExpression: Table['buildTypeQueryMemberExpression'] & {
-		readonly dot: Overlay.Routes<Table>['typeQueryMemberExpression$dot'];
-		readonly qmarkDot: Overlay.Routes<Table>['typeQueryMemberExpression$qmarkDot'];
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildTypeQueryMemberExpression']>[0], 'operator'>>,
+		options?: OptionsArg<Builders['buildTypeQueryMemberExpression']>
+	) => ReturnType<Builders['buildTypeQueryMemberExpression']>;
+	readonly typeQueryMemberExpression: Builders['buildTypeQueryMemberExpression'] & {
+		readonly dot: Overlay.Routes<Builders>['typeQueryMemberExpression$dot'];
+		readonly qmarkDot: Overlay.Routes<Builders>['typeQueryMemberExpression$qmarkDot'];
 	};
-	readonly numberFloatPoint: Table['numberFloatPoint$seated'];
-	readonly numberFloatLeadingPoint: Table['numberFloatLeadingPoint$seated'];
-	readonly constraint$extends: <const V extends ArgsOf<Table['buildConstraint']>[0]>(
-		arg: V & RefuseUndeclared<V, ArgsOf<Table['buildConstraint']>[0]>,
-		options?: OptionsArg<Table['buildConstraint']>
-	) => ReturnType<Table['buildConstraint']>;
-	readonly constraint$colon: <const V extends ArgsOf<Table['buildConstraint']>[0]>(
-		arg: V & RefuseUndeclared<V, ArgsOf<Table['buildConstraint']>[0]>,
-		options?: OptionsArg<Table['buildConstraint']>
-	) => ReturnType<Table['buildConstraint']>;
-	readonly constraint: Table['buildConstraint'] & {
-		readonly extends: Overlay.Routes<Table>['constraint$extends'];
-		readonly colon: Overlay.Routes<Table>['constraint$colon'];
+	readonly numberFloatPoint: Builders['numberFloatPoint$seated'];
+	readonly numberFloatLeadingPoint: Builders['numberFloatLeadingPoint$seated'];
+	readonly constraint$extends: <const V extends ArgsOf<Builders['buildConstraint']>[0]>(
+		arg: V & RefuseUndeclared<V, ArgsOf<Builders['buildConstraint']>[0]>,
+		options?: OptionsArg<Builders['buildConstraint']>
+	) => ReturnType<Builders['buildConstraint']>;
+	readonly constraint$colon: <const V extends ArgsOf<Builders['buildConstraint']>[0]>(
+		arg: V & RefuseUndeclared<V, ArgsOf<Builders['buildConstraint']>[0]>,
+		options?: OptionsArg<Builders['buildConstraint']>
+	) => ReturnType<Builders['buildConstraint']>;
+	readonly constraint: Builders['buildConstraint'] & {
+		readonly extends: Overlay.Routes<Builders>['constraint$extends'];
+		readonly colon: Overlay.Routes<Builders>['constraint$colon'];
 	};
 	readonly classBodyMemberMethod$plain: <
-		const V extends OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-			ConfigObject<ArgsOf<Table['buildMethodDefinitionPlain']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
+			ConfigObject<ArgsOf<Builders['buildMethodDefinitionPlain']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-					ConfigObject<ArgsOf<Table['buildMethodDefinitionPlain']>[0]>
+				OmitEach<ArgsOf<Builders['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
+					ConfigObject<ArgsOf<Builders['buildMethodDefinitionPlain']>[0]>
 			>,
-		options?: OptionsArg<Table['buildClassBodyMemberMethod']>
-	) => ReturnType<Table['buildClassBodyMemberMethod']>;
+		options?: OptionsArg<Builders['buildClassBodyMemberMethod']>
+	) => ReturnType<Builders['buildClassBodyMemberMethod']>;
 	readonly classBodyMemberMethod$getter: <
-		const V extends OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-			ConfigObject<ArgsOf<Table['buildMethodDefinitionGetter']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
+			ConfigObject<ArgsOf<Builders['buildMethodDefinitionGetter']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-					ConfigObject<ArgsOf<Table['buildMethodDefinitionGetter']>[0]>
+				OmitEach<ArgsOf<Builders['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
+					ConfigObject<ArgsOf<Builders['buildMethodDefinitionGetter']>[0]>
 			>,
-		options?: OptionsArg<Table['buildClassBodyMemberMethod']>
-	) => ReturnType<Table['buildClassBodyMemberMethod']>;
+		options?: OptionsArg<Builders['buildClassBodyMemberMethod']>
+	) => ReturnType<Builders['buildClassBodyMemberMethod']>;
 	readonly classBodyMemberMethod$setter: <
-		const V extends OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-			ConfigObject<ArgsOf<Table['buildMethodDefinitionSetter']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
+			ConfigObject<ArgsOf<Builders['buildMethodDefinitionSetter']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
-					ConfigObject<ArgsOf<Table['buildMethodDefinitionSetter']>[0]>
+				OmitEach<ArgsOf<Builders['buildClassBodyMemberMethod']>[0], 'methodDefinition'> &
+					ConfigObject<ArgsOf<Builders['buildMethodDefinitionSetter']>[0]>
 			>,
-		options?: OptionsArg<Table['buildClassBodyMemberMethod']>
-	) => ReturnType<Table['buildClassBodyMemberMethod']>;
-	readonly classBodyMemberMethod: Table['buildClassBodyMemberMethod'] & {
-		readonly plain: Overlay.Routes<Table>['classBodyMemberMethod$plain'];
-		readonly getter: Overlay.Routes<Table>['classBodyMemberMethod$getter'];
-		readonly setter: Overlay.Routes<Table>['classBodyMemberMethod$setter'];
+		options?: OptionsArg<Builders['buildClassBodyMemberMethod']>
+	) => ReturnType<Builders['buildClassBodyMemberMethod']>;
+	readonly classBodyMemberMethod: Builders['buildClassBodyMemberMethod'] & {
+		readonly plain: Overlay.Routes<Builders>['classBodyMemberMethod$plain'];
+		readonly getter: Overlay.Routes<Builders>['classBodyMemberMethod$getter'];
+		readonly setter: Overlay.Routes<Builders>['classBodyMemberMethod$setter'];
 	};
 	readonly classBodyMemberMethodSig$plain: Seat<
-		ArgsOf<Table['buildMethodSignaturePlain']>,
+		ArgsOf<Builders['buildMethodSignaturePlain']>,
 		ReturnType<typeof F.buildClassBodyMemberMethodSig>
 	>;
 	readonly classBodyMemberMethodSig$getter: Seat<
-		ArgsOf<Table['buildMethodSignatureGetter']>,
+		ArgsOf<Builders['buildMethodSignatureGetter']>,
 		ReturnType<typeof F.buildClassBodyMemberMethodSig>
 	>;
 	readonly classBodyMemberMethodSig$setter: Seat<
-		ArgsOf<Table['buildMethodSignatureSetter']>,
+		ArgsOf<Builders['buildMethodSignatureSetter']>,
 		ReturnType<typeof F.buildClassBodyMemberMethodSig>
 	>;
-	readonly classBodyMemberMethodSig: Table['buildClassBodyMemberMethodSig'] & {
-		readonly plain: Overlay.Routes<Table>['classBodyMemberMethodSig$plain'];
-		readonly getter: Overlay.Routes<Table>['classBodyMemberMethodSig$getter'];
-		readonly setter: Overlay.Routes<Table>['classBodyMemberMethodSig$setter'];
+	readonly classBodyMemberMethodSig: Builders['buildClassBodyMemberMethodSig'] & {
+		readonly plain: Overlay.Routes<Builders>['classBodyMemberMethodSig$plain'];
+		readonly getter: Overlay.Routes<Builders>['classBodyMemberMethodSig$getter'];
+		readonly setter: Overlay.Routes<Builders>['classBodyMemberMethodSig$setter'];
 	};
-	readonly importSpecifierAs$default: <const V extends OmitEach<ArgsOf<Table['buildImportSpecifierAs']>[0], 'name'>>(
-		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Table['buildImportSpecifierAs']>[0], 'name'>>,
-		options?: OptionsArg<Table['buildImportSpecifierAs']>
-	) => ReturnType<Table['buildImportSpecifierAs']>;
-	readonly importSpecifierAs: Table['buildImportSpecifierAs'] & {
-		readonly default: Overlay.Routes<Table>['importSpecifierAs$default'];
+	readonly importSpecifierAs$default: <const V extends OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'name'>>(
+		config: V & RefuseUndeclared<V, OmitEach<ArgsOf<Builders['buildImportSpecifierAs']>[0], 'name'>>,
+		options?: OptionsArg<Builders['buildImportSpecifierAs']>
+	) => ReturnType<Builders['buildImportSpecifierAs']>;
+	readonly importSpecifierAs: Builders['buildImportSpecifierAs'] & {
+		readonly default: Overlay.Routes<Builders>['importSpecifierAs$default'];
 	};
 	readonly parenthesizedExpressionSequence$sequenceExpression: Seat<
-		ArgsOf<Table['buildSequenceExpression']>,
+		ArgsOf<Builders['buildSequenceExpression']>,
 		ReturnType<typeof F.buildParenthesizedExpressionSequence>
 	>;
-	readonly parenthesizedExpressionSequence: Table['buildParenthesizedExpressionSequence'] & {
-		readonly sequenceExpression: Overlay.Routes<Table>['parenthesizedExpressionSequence$sequenceExpression'];
+	readonly parenthesizedExpressionSequence: Builders['buildParenthesizedExpressionSequence'] & {
+		readonly sequenceExpression: Overlay.Routes<Builders>['parenthesizedExpressionSequence$sequenceExpression'];
 	};
 	readonly exportStatementDefaultFrom$starFrom: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> & {
-			content: ArgsOf<Table['buildExportStatementDefaultFromStarFrom']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultFrom']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildExportStatementDefaultFromStarFrom']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> & {
-					content: ArgsOf<Table['buildExportStatementDefaultFromStarFrom']>[0];
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultFrom']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildExportStatementDefaultFromStarFrom']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultFrom']>
-	) => ReturnType<Table['buildExportStatementDefaultFrom']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultFrom']>
+	) => ReturnType<Builders['buildExportStatementDefaultFrom']>;
 	readonly exportStatementDefaultFrom$nsFrom: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromNsFrom']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultFrom']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildExportStatementDefaultFromNsFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromNsFrom']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultFrom']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildExportStatementDefaultFromNsFrom']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultFrom']>
-	) => ReturnType<Table['buildExportStatementDefaultFrom']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultFrom']>
+	) => ReturnType<Builders['buildExportStatementDefaultFrom']>;
 	readonly exportStatementDefaultFrom$clauseFrom: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromClauseFrom']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultFrom']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildExportStatementDefaultFromClauseFrom']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultFrom']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildExportStatementDefaultFromClauseFrom']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultFrom']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildExportStatementDefaultFromClauseFrom']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultFrom']>
-	) => ReturnType<Table['buildExportStatementDefaultFrom']>;
-	readonly exportStatementDefaultFrom: Table['buildExportStatementDefaultFrom'] & {
-		readonly starFrom: Overlay.Routes<Table>['exportStatementDefaultFrom$starFrom'];
-		readonly nsFrom: Overlay.Routes<Table>['exportStatementDefaultFrom$nsFrom'];
-		readonly clauseFrom: Overlay.Routes<Table>['exportStatementDefaultFrom$clauseFrom'];
+		options?: OptionsArg<Builders['buildExportStatementDefaultFrom']>
+	) => ReturnType<Builders['buildExportStatementDefaultFrom']>;
+	readonly exportStatementDefaultFrom: Builders['buildExportStatementDefaultFrom'] & {
+		readonly starFrom: Overlay.Routes<Builders>['exportStatementDefaultFrom$starFrom'];
+		readonly nsFrom: Overlay.Routes<Builders>['exportStatementDefaultFrom$nsFrom'];
+		readonly clauseFrom: Overlay.Routes<Builders>['exportStatementDefaultFrom$clauseFrom'];
 	};
 	readonly exportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon: <
-		const V extends ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]
+		const V extends ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]
 	>(
-		arg: V & RefuseUndeclared<V, ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>;
+		arg: V & RefuseUndeclared<V, ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>;
 	readonly exportStatementDefaultDeclarationDefaultKwValue$semi: <
-		const V extends ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]
+		const V extends ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]
 	>(
-		arg: V & RefuseUndeclared<V, ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>;
+		arg: V & RefuseUndeclared<V, ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>[0]>,
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>;
 	readonly exportStatementDefaultDeclarationDefaultKwValue: {
-		readonly automaticSemicolon: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon'];
-		readonly semi: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKwValue$semi'];
+		readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon'];
+		readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKwValue$semi'];
 	};
 	readonly exportStatementDefaultDeclarationDefaultKw$function: Seat<
-		ArgsOf<Table['buildFunctionDeclaration']>,
+		ArgsOf<Builders['buildFunctionDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$generatorFunction: Seat<
-		ArgsOf<Table['buildGeneratorFunctionDeclaration']>,
+		ArgsOf<Builders['buildGeneratorFunctionDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$class: Seat<
-		ArgsOf<Table['buildClassDeclaration']>,
+		ArgsOf<Builders['buildClassDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$lexical: Seat<
-		ArgsOf<Table['buildLexicalDeclaration']>,
+		ArgsOf<Builders['buildLexicalDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$variable: Seat<
-		ArgsOf<Table['buildVariableDeclaration']>,
+		ArgsOf<Builders['buildVariableDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$functionSignature: Seat<
-		ArgsOf<Table['buildFunctionSignature']>,
+		ArgsOf<Builders['buildFunctionSignature']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$abstractClass: Seat<
-		ArgsOf<Table['buildAbstractClassDeclaration']>,
+		ArgsOf<Builders['buildAbstractClassDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$module: Seat<
-		ArgsOf<Table['buildModule']>,
+		ArgsOf<Builders['buildModule']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$internalModule: Seat<
-		ArgsOf<Table['buildInternalModule']>,
+		ArgsOf<Builders['buildInternalModule']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$typeAlias: Seat<
-		ArgsOf<Table['buildTypeAliasDeclaration']>,
+		ArgsOf<Builders['buildTypeAliasDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$enum: Seat<
-		ArgsOf<Table['buildEnumDeclaration']>,
+		ArgsOf<Builders['buildEnumDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$interface: Seat<
-		ArgsOf<Table['buildInterfaceDeclaration']>,
+		ArgsOf<Builders['buildInterfaceDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$importAlias: Seat<
-		ArgsOf<Table['buildImportAlias']>,
+		ArgsOf<Builders['buildImportAlias']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient: Seat<
-		ArgsOf<Table['buildAmbientDeclaration']>,
+		ArgsOf<Builders['buildAmbientDeclaration']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$value: Seat<
-		ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKwValue']>,
+		ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKwValue']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$function: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$function']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$generatorFunction']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$class: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$class']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$lexical: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$lexical']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$variable: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$variable']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$using: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$using']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$using']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$functionSignature']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$abstractClass']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$internalModule: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$internalModule']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$typeAlias']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$enum: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$enum']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$interface: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$interface']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$importAlias: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$importAlias']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$ambient: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$ambient']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$ambient']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$ambient$global: Seat<
-		ArgsOf<Overlay.Routes<Table>['ambientDeclaration$global']>,
+		ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon: Seat<
-		ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon']>,
+		ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKwValue$automaticSemicolon']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw$value$semi: Seat<
-		ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKwValue$semi']>,
+		ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKwValue$semi']>,
 		ReturnType<typeof F.buildExportStatementDefaultDeclarationDefaultKw>
 	>;
 	readonly exportStatementDefaultDeclarationDefaultKw: {
-		readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$function'];
-		readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$generatorFunction'];
-		readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$class'];
-		readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$lexical'];
-		readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$variable'];
-		readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$functionSignature'];
-		readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$abstractClass'];
-		readonly module: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$module'];
-		readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$internalModule'];
-		readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$typeAlias'];
-		readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$enum'];
-		readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$interface'];
-		readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$importAlias'];
-		readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
-			readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
-			readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
-			readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
-			readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
-			readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-			readonly using: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
-			readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
-			readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
-			readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
-			readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
-			readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
-			readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
-			readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
-			readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
-			readonly global: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
+		readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function'];
+		readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction'];
+		readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class'];
+		readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$lexical'];
+		readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$variable'];
+		readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature'];
+		readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass'];
+		readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$module'];
+		readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$internalModule'];
+		readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$typeAlias'];
+		readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$enum'];
+		readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface'];
+		readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$importAlias'];
+		readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
+			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
+			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
+			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
+			readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
+			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
+			readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
+			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
+			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
+			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
+			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
+			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
+			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
+			readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
+			readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
+			readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
 		};
-		readonly value: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value'] & {
-			readonly automaticSemicolon: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
-			readonly semi: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
+		readonly value: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
+			readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
+			readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
 		};
 	};
 	readonly exportStatementDefaultDeclaration$function: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildFunctionDeclaration']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildFunctionDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildFunctionDeclaration']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildFunctionDeclaration']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildGeneratorFunctionDeclaration']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildGeneratorFunctionDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildGeneratorFunctionDeclaration']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildGeneratorFunctionDeclaration']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$class: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Table['buildClassDeclaration']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildClassDeclaration']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Table['buildClassDeclaration']>[0];
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildClassDeclaration']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$lexical: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildLexicalDeclaration']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildLexicalDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildLexicalDeclaration']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildLexicalDeclaration']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$variable: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Table['buildVariableDeclaration']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildVariableDeclaration']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Table['buildVariableDeclaration']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildVariableDeclaration']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$functionSignature: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildFunctionSignature']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildFunctionSignature']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildFunctionSignature']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildFunctionSignature']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$abstractClass: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Table['buildAbstractClassDeclaration']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildAbstractClassDeclaration']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Table['buildAbstractClassDeclaration']>[0];
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildAbstractClassDeclaration']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$module: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildModule']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildModule']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildModule']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildModule']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$internalModule: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildInternalModule']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildInternalModule']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildInternalModule']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildInternalModule']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$typeAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildTypeAliasDeclaration']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildTypeAliasDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildTypeAliasDeclaration']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildTypeAliasDeclaration']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$enum: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildEnumDeclaration']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildEnumDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildEnumDeclaration']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildEnumDeclaration']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$interface: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildInterfaceDeclaration']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildInterfaceDeclaration']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildInterfaceDeclaration']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildInterfaceDeclaration']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$importAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-			ConfigObject<ArgsOf<Table['buildImportAlias']>[0]>
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+			ConfigObject<ArgsOf<Builders['buildImportAlias']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> &
-					ConfigObject<ArgsOf<Table['buildImportAlias']>[0]>
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> &
+					ConfigObject<ArgsOf<Builders['buildImportAlias']>[0]>
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Table['buildAmbientDeclaration']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildAmbientDeclaration']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Table['buildAmbientDeclaration']>[0];
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildAmbientDeclaration']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKw']>[0];
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKw']>[0];
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Table['buildExportStatementDefaultDeclarationDefaultKw']>[0];
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Builders['buildExportStatementDefaultDeclarationDefaultKw']>[0];
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$function: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$function']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$function']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$function']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$generatorFunction']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$generatorFunction']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$generatorFunction']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$class: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$class']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$class']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$class']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$lexical: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$lexical']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$lexical']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$lexical']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$variable: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$variable']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$variable']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$variable']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$using: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$using']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$using']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$using']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$using']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$functionSignature: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$functionSignature']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$functionSignature']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$functionSignature']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$abstractClass: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$abstractClass']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$abstractClass']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$abstractClass']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$internalModule: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$internalModule']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$internalModule']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$internalModule']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$typeAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$typeAlias']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$typeAlias']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$typeAlias']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$enum: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$enum']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$enum']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$enum']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$interface: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$interface']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$interface']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$interface']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$importAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$importAlias']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$importAlias']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$importAlias']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$ambient: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$ambient']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$ambient']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$ambient']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$ambient']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$ambient$global: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$global']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['ambientDeclaration$global']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['ambientDeclaration$global']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$function: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$function']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$function']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$function']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$generatorFunction']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$class: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$class']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$class']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$class']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$lexical: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$lexical']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$lexical']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$lexical']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$lexical']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$variable: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$variable']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$variable']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$variable']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$variable']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$functionSignature: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$functionSignature']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$abstractClass: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$abstractClass']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$module: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$module']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$module']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$module']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$module']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$internalModule: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$internalModule']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$internalModule']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$internalModule']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$internalModule']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$typeAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$typeAlias']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$typeAlias']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$typeAlias']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$typeAlias']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$enum: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$enum']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$enum']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$enum']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$enum']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$interface: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$interface']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$interface']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$interface']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$importAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$importAlias']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$importAlias']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$importAlias']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$importAlias']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 			content: ArgsOf<
-				Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
-					readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
-					readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
-					readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
-					readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
-					readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-					readonly using: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
-					readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
-					readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
-					readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
-					readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
-					readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
-					readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
-					readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
-					readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
-					readonly global: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
+				Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
+					readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
+					readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
+					readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
+					readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
+					readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
+					readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
+					readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
+					readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
+					readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
+					readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
+					readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
+					readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
+					readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
+					readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
+					readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
 				}
 			>;
 		}
@@ -1237,36 +1240,36 @@ export interface Routes<Table extends AnyTable> {
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 					content: ArgsOf<
-						Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
-							readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
-							readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
-							readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
-							readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
-							readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
-							readonly using: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
-							readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
-							readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
-							readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
-							readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
-							readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
-							readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
-							readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
-							readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
-							readonly global: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient'] & {
+							readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function'];
+							readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction'];
+							readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class'];
+							readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical'];
+							readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable'];
+							readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using'];
+							readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature'];
+							readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass'];
+							readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule'];
+							readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias'];
+							readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum'];
+							readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface'];
+							readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias'];
+							readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient'];
+							readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global'];
 						}
 					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$value: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 			content: ArgsOf<
-				Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value'] & {
-					readonly automaticSemicolon: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
-					readonly semi: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
+				Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
+					readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
+					readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
 				}
 			>;
 		}
@@ -1274,551 +1277,557 @@ export interface Routes<Table extends AnyTable> {
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 					content: ArgsOf<
-						Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value'] & {
-							readonly automaticSemicolon: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
-							readonly semi: Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value'] & {
+							readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon'];
+							readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi'];
 						}
 					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$function: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$function']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$function']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$function']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$generatorFunction: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 					content: ArgsOf<
-						Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction']
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$generatorFunction']
 					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$class: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$class']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$class']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$lexical: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$lexical']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$variable: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$variable']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$variable']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$using: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$using']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
 					content: ArgsOf<
-						Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature']
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$functionSignature']
 					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$abstractClass']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$internalModule: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$internalModule']
+					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$typeAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$typeAlias']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$enum: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$enum']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$enum']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$enum']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$interface: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$interface']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$interface']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$interface']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$importAlias: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$importAlias']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$ambient: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$ambient']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$ambient$global: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$global']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$ambient$global']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$ambient$global']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<
+						Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$automaticSemicolon']
+					>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
 	readonly exportStatementDefaultDeclaration$defaultKw$value$semi: <
-		const V extends OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
+		const V extends OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+			content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Table['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Table>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
+				OmitEach<ArgsOf<Builders['buildExportStatementDefaultDeclaration']>[0], 'content'> & {
+					content: ArgsOf<Overlay.Routes<Builders>['exportStatementDefaultDeclarationDefaultKw$value$semi']>;
 				}
 			>,
-		options?: OptionsArg<Table['buildExportStatementDefaultDeclaration']>
-	) => ReturnType<Table['buildExportStatementDefaultDeclaration']>;
-	readonly exportStatementDefaultDeclaration: Table['buildExportStatementDefaultDeclaration'] & {
-		readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclaration$function'];
-		readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclaration$generatorFunction'];
-		readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclaration$class'];
-		readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclaration$lexical'];
-		readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclaration$variable'];
-		readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclaration$functionSignature'];
-		readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclaration$abstractClass'];
-		readonly module: Overlay.Routes<Table>['exportStatementDefaultDeclaration$module'];
-		readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclaration$internalModule'];
-		readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$typeAlias'];
-		readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclaration$enum'];
-		readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclaration$interface'];
-		readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$importAlias'];
-		readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient'] & {
-			readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$function'];
-			readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$generatorFunction'];
-			readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$class'];
-			readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$lexical'];
-			readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$variable'];
-			readonly using: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$using'];
-			readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$functionSignature'];
-			readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$abstractClass'];
-			readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$internalModule'];
-			readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$typeAlias'];
-			readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$enum'];
-			readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$interface'];
-			readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$importAlias'];
-			readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$ambient'];
-			readonly global: Overlay.Routes<Table>['exportStatementDefaultDeclaration$ambient$global'];
+		options?: OptionsArg<Builders['buildExportStatementDefaultDeclaration']>
+	) => ReturnType<Builders['buildExportStatementDefaultDeclaration']>;
+	readonly exportStatementDefaultDeclaration: Builders['buildExportStatementDefaultDeclaration'] & {
+		readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$function'];
+		readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$generatorFunction'];
+		readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$class'];
+		readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$lexical'];
+		readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$variable'];
+		readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$functionSignature'];
+		readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$abstractClass'];
+		readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$module'];
+		readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$internalModule'];
+		readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$typeAlias'];
+		readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$enum'];
+		readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$interface'];
+		readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$importAlias'];
+		readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient'] & {
+			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$function'];
+			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$generatorFunction'];
+			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$class'];
+			readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$lexical'];
+			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$variable'];
+			readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$using'];
+			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$functionSignature'];
+			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$abstractClass'];
+			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$internalModule'];
+			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$typeAlias'];
+			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$enum'];
+			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$interface'];
+			readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$importAlias'];
+			readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$ambient'];
+			readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$ambient$global'];
 		};
-		readonly defaultKw: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw'] & {
-			readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$function'];
-			readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$generatorFunction'];
-			readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$class'];
-			readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$lexical'];
-			readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$variable'];
-			readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$functionSignature'];
-			readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$abstractClass'];
-			readonly module: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$module'];
-			readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$internalModule'];
-			readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$typeAlias'];
-			readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$enum'];
-			readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$interface'];
-			readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$importAlias'];
-			readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient'] & {
-				readonly function: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$function'];
-				readonly generatorFunction: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$generatorFunction'];
-				readonly class: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$class'];
-				readonly lexical: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$lexical'];
-				readonly variable: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$variable'];
-				readonly using: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$using'];
-				readonly functionSignature: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature'];
-				readonly abstractClass: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass'];
-				readonly internalModule: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$internalModule'];
-				readonly typeAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$typeAlias'];
-				readonly enum: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$enum'];
-				readonly interface: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$interface'];
-				readonly importAlias: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$importAlias'];
-				readonly ambient: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$ambient'];
-				readonly global: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$ambient$global'];
+		readonly defaultKw: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw'] & {
+			readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$function'];
+			readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$generatorFunction'];
+			readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$class'];
+			readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$lexical'];
+			readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$variable'];
+			readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$functionSignature'];
+			readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$abstractClass'];
+			readonly module: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$module'];
+			readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$internalModule'];
+			readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$typeAlias'];
+			readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$enum'];
+			readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$interface'];
+			readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$importAlias'];
+			readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient'] & {
+				readonly function: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$function'];
+				readonly generatorFunction: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$generatorFunction'];
+				readonly class: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$class'];
+				readonly lexical: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$lexical'];
+				readonly variable: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$variable'];
+				readonly using: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$using'];
+				readonly functionSignature: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$functionSignature'];
+				readonly abstractClass: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$abstractClass'];
+				readonly internalModule: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$internalModule'];
+				readonly typeAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$typeAlias'];
+				readonly enum: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$enum'];
+				readonly interface: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$interface'];
+				readonly importAlias: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$importAlias'];
+				readonly ambient: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$ambient'];
+				readonly global: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$ambient$global'];
 			};
-			readonly value: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$value'] & {
-				readonly automaticSemicolon: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon'];
-				readonly semi: Overlay.Routes<Table>['exportStatementDefaultDeclaration$defaultKw$value$semi'];
+			readonly value: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value'] & {
+				readonly automaticSemicolon: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value$automaticSemicolon'];
+				readonly semi: Overlay.Routes<Builders>['exportStatementDefaultDeclaration$defaultKw$value$semi'];
 			};
 		};
 	};
-	readonly formalParametersElementsReceiver: Table['formalParametersElementsReceiver$seated'];
+	readonly formalParametersElementsReceiver: Builders['formalParametersElementsReceiver$seated'];
 	readonly declaration: {
-		readonly function: Table['buildFunctionDeclaration'];
-		readonly generatorFunction: Table['buildGeneratorFunctionDeclaration'];
-		readonly class: Table['buildClassDeclaration'];
-		readonly lexical: Table['buildLexicalDeclaration'];
-		readonly variable: Table['buildVariableDeclaration'];
-		readonly using: Table['buildUsingDeclaration'];
-		readonly functionSignature: Table['buildFunctionSignature'];
-		readonly abstractClass: Table['buildAbstractClassDeclaration'];
-		readonly module: Table['buildModule'];
-		readonly internalModule: Table['buildInternalModule'];
-		readonly typeAlias: Table['buildTypeAliasDeclaration'];
-		readonly enum: Table['buildEnumDeclaration'];
-		readonly interface: Table['buildInterfaceDeclaration'];
-		readonly importAlias: Table['buildImportAlias'];
-		readonly ambient: Overlay.Routes<Table>['ambientDeclaration'];
+		readonly function: Builders['buildFunctionDeclaration'];
+		readonly generatorFunction: Builders['buildGeneratorFunctionDeclaration'];
+		readonly class: Builders['buildClassDeclaration'];
+		readonly lexical: Builders['buildLexicalDeclaration'];
+		readonly variable: Builders['buildVariableDeclaration'];
+		readonly using: Builders['buildUsingDeclaration'];
+		readonly functionSignature: Builders['buildFunctionSignature'];
+		readonly abstractClass: Builders['buildAbstractClassDeclaration'];
+		readonly module: Builders['buildModule'];
+		readonly internalModule: Builders['buildInternalModule'];
+		readonly typeAlias: Builders['buildTypeAliasDeclaration'];
+		readonly enum: Builders['buildEnumDeclaration'];
+		readonly interface: Builders['buildInterfaceDeclaration'];
+		readonly importAlias: Builders['buildImportAlias'];
+		readonly ambient: Overlay.Routes<Builders>['ambientDeclaration'];
 	};
 	readonly importSpecifier: {
-		readonly name: Table['buildImportSpecifierName'];
-		readonly as: Overlay.Routes<Table>['importSpecifierAs'];
+		readonly name: Builders['buildImportSpecifierName'];
+		readonly as: Overlay.Routes<Builders>['importSpecifierAs'];
 	};
 	readonly variableDeclarator: {
-		readonly plain: Table['buildVariableDeclaratorPlain'];
-		readonly definite: Table['buildVariableDeclaratorDefinite'];
+		readonly plain: Builders['buildVariableDeclaratorPlain'];
+		readonly definite: Builders['buildVariableDeclaratorDefinite'];
 	};
 	readonly parenthesizedExpression: {
-		readonly typed: Table['buildParenthesizedExpressionTyped'];
-		readonly sequence: Overlay.Routes<Table>['parenthesizedExpressionSequence'];
+		readonly typed: Builders['buildParenthesizedExpressionTyped'];
+		readonly sequence: Overlay.Routes<Builders>['parenthesizedExpressionSequence'];
 	};
 	readonly callExpression: {
-		readonly call: Table['buildCallExpressionCall'];
-		readonly templateCall: Table['buildCallExpressionTemplateCall'];
-		readonly member: Table['buildCallExpressionMember'];
+		readonly call: Builders['buildCallExpressionCall'];
+		readonly templateCall: Builders['buildCallExpressionTemplateCall'];
+		readonly member: Builders['buildCallExpressionMember'];
 	};
-	readonly binaryExpression: Table['buildBinaryExpressionDefault'] & { readonly in: Table['buildBinaryExpressionIn'] };
-	readonly updateExpression: Table['buildUpdateExpressionPostfix'] & {
-		readonly postfix: Table['buildUpdateExpressionPostfix'];
-		readonly prefix: Table['buildUpdateExpressionPrefix'];
+	readonly binaryExpression: Builders['buildBinaryExpressionDefault'] & {
+		readonly in: Builders['buildBinaryExpressionIn'];
+	};
+	readonly updateExpression: Builders['buildUpdateExpressionPostfix'] & {
+		readonly postfix: Builders['buildUpdateExpressionPostfix'];
+		readonly prefix: Builders['buildUpdateExpressionPrefix'];
 	};
 	readonly yieldExpressionDelegate$as: Seat<
-		ArgsOf<Table['buildAsExpression']>,
+		ArgsOf<Builders['buildAsExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$satisfies: Seat<
-		ArgsOf<Table['buildSatisfiesExpression']>,
+		ArgsOf<Builders['buildSatisfiesExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$instantiation: Seat<
-		ArgsOf<Table['buildInstantiationExpression']>,
+		ArgsOf<Builders['buildInstantiationExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$typeAssertion: Seat<
-		ArgsOf<Table['buildTypeAssertion']>,
+		ArgsOf<Builders['buildTypeAssertion']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$assignment: Seat<
-		ArgsOf<Table['buildAssignmentExpression']>,
+		ArgsOf<Builders['buildAssignmentExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$augmentedAssignment: Seat<
-		ArgsOf<Table['buildAugmentedAssignmentExpression']>,
+		ArgsOf<Builders['buildAugmentedAssignmentExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$await: Seat<
-		ArgsOf<Table['buildAwaitExpression']>,
+		ArgsOf<Builders['buildAwaitExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$unary: Seat<
-		ArgsOf<Table['buildUnaryExpression']>,
+		ArgsOf<Builders['buildUnaryExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$binary: Seat<
-		ArgsOf<Overlay.Routes<Table>['binaryExpression']>,
+		ArgsOf<Overlay.Routes<Builders>['binaryExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$ternary: Seat<
-		ArgsOf<Table['buildTernaryExpression']>,
+		ArgsOf<Builders['buildTernaryExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$update: Seat<
-		ArgsOf<Overlay.Routes<Table>['updateExpression']>,
+		ArgsOf<Overlay.Routes<Builders>['updateExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$new: Seat<
-		ArgsOf<Table['buildNewExpression']>,
+		ArgsOf<Builders['buildNewExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$yield: Seat<
-		ArgsOf<Table['buildYieldExpression']>,
+		ArgsOf<Builders['buildYieldExpression']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$binary$in: Seat<
-		ArgsOf<Table['buildBinaryExpressionIn']>,
+		ArgsOf<Builders['buildBinaryExpressionIn']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$update$postfix: Seat<
-		ArgsOf<Table['buildUpdateExpressionPostfix']>,
+		ArgsOf<Builders['buildUpdateExpressionPostfix']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate$update$prefix: Seat<
-		ArgsOf<Table['buildUpdateExpressionPrefix']>,
+		ArgsOf<Builders['buildUpdateExpressionPrefix']>,
 		ReturnType<typeof F.buildYieldExpressionDelegate>
 	>;
 	readonly yieldExpressionDelegate: {
-		readonly as: Overlay.Routes<Table>['yieldExpressionDelegate$as'];
-		readonly satisfies: Overlay.Routes<Table>['yieldExpressionDelegate$satisfies'];
-		readonly instantiation: Overlay.Routes<Table>['yieldExpressionDelegate$instantiation'];
-		readonly typeAssertion: Overlay.Routes<Table>['yieldExpressionDelegate$typeAssertion'];
-		readonly assignment: Overlay.Routes<Table>['yieldExpressionDelegate$assignment'];
-		readonly augmentedAssignment: Overlay.Routes<Table>['yieldExpressionDelegate$augmentedAssignment'];
-		readonly await: Overlay.Routes<Table>['yieldExpressionDelegate$await'];
-		readonly unary: Overlay.Routes<Table>['yieldExpressionDelegate$unary'];
-		readonly binary: Overlay.Routes<Table>['yieldExpressionDelegate$binary'] & {
-			readonly in: Overlay.Routes<Table>['yieldExpressionDelegate$binary$in'];
+		readonly as: Overlay.Routes<Builders>['yieldExpressionDelegate$as'];
+		readonly satisfies: Overlay.Routes<Builders>['yieldExpressionDelegate$satisfies'];
+		readonly instantiation: Overlay.Routes<Builders>['yieldExpressionDelegate$instantiation'];
+		readonly typeAssertion: Overlay.Routes<Builders>['yieldExpressionDelegate$typeAssertion'];
+		readonly assignment: Overlay.Routes<Builders>['yieldExpressionDelegate$assignment'];
+		readonly augmentedAssignment: Overlay.Routes<Builders>['yieldExpressionDelegate$augmentedAssignment'];
+		readonly await: Overlay.Routes<Builders>['yieldExpressionDelegate$await'];
+		readonly unary: Overlay.Routes<Builders>['yieldExpressionDelegate$unary'];
+		readonly binary: Overlay.Routes<Builders>['yieldExpressionDelegate$binary'] & {
+			readonly in: Overlay.Routes<Builders>['yieldExpressionDelegate$binary$in'];
 		};
-		readonly ternary: Overlay.Routes<Table>['yieldExpressionDelegate$ternary'];
-		readonly update: Overlay.Routes<Table>['yieldExpressionDelegate$update'] & {
-			readonly postfix: Overlay.Routes<Table>['yieldExpressionDelegate$update$postfix'];
-			readonly prefix: Overlay.Routes<Table>['yieldExpressionDelegate$update$prefix'];
+		readonly ternary: Overlay.Routes<Builders>['yieldExpressionDelegate$ternary'];
+		readonly update: Overlay.Routes<Builders>['yieldExpressionDelegate$update'] & {
+			readonly postfix: Overlay.Routes<Builders>['yieldExpressionDelegate$update$postfix'];
+			readonly prefix: Overlay.Routes<Builders>['yieldExpressionDelegate$update$prefix'];
 		};
-		readonly new: Overlay.Routes<Table>['yieldExpressionDelegate$new'];
-		readonly yield: Overlay.Routes<Table>['yieldExpressionDelegate$yield'];
+		readonly new: Overlay.Routes<Builders>['yieldExpressionDelegate$new'];
+		readonly yield: Overlay.Routes<Builders>['yieldExpressionDelegate$yield'];
 	};
 	readonly yieldExpression$delegate: Seat<
-		ArgsOf<Table['buildYieldExpressionDelegate']>,
+		ArgsOf<Builders['buildYieldExpressionDelegate']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$as: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$as']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$as']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$satisfies: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$satisfies']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$satisfies']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$instantiation: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$instantiation']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$instantiation']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$typeAssertion: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$typeAssertion']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$typeAssertion']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$assignment: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$assignment']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$assignment']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$augmentedAssignment: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$augmentedAssignment']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$augmentedAssignment']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$await: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$await']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$await']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$unary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$unary']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$unary']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$binary: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['yieldExpressionDelegate$binary'] & {
-				readonly in: Overlay.Routes<Table>['yieldExpressionDelegate$binary$in'];
+			Overlay.Routes<Builders>['yieldExpressionDelegate$binary'] & {
+				readonly in: Overlay.Routes<Builders>['yieldExpressionDelegate$binary$in'];
 			}
 		>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$ternary: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$ternary']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$ternary']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$update: Seat<
 		ArgsOf<
-			Overlay.Routes<Table>['yieldExpressionDelegate$update'] & {
-				readonly postfix: Overlay.Routes<Table>['yieldExpressionDelegate$update$postfix'];
-				readonly prefix: Overlay.Routes<Table>['yieldExpressionDelegate$update$prefix'];
+			Overlay.Routes<Builders>['yieldExpressionDelegate$update'] & {
+				readonly postfix: Overlay.Routes<Builders>['yieldExpressionDelegate$update$postfix'];
+				readonly prefix: Overlay.Routes<Builders>['yieldExpressionDelegate$update$prefix'];
 			}
 		>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$new: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$new']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$new']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$yield: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$yield']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$yield']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$binary$in: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$binary$in']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$binary$in']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$update$postfix: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$update$postfix']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$update$postfix']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
 	readonly yieldExpression$delegate$update$prefix: Seat<
-		ArgsOf<Overlay.Routes<Table>['yieldExpressionDelegate$update$prefix']>,
+		ArgsOf<Overlay.Routes<Builders>['yieldExpressionDelegate$update$prefix']>,
 		ReturnType<typeof F.buildYieldExpression>
 	>;
-	readonly yieldExpression: Table['buildYieldExpression'] & {
-		readonly delegate: Overlay.Routes<Table>['yieldExpression$delegate'] & {
-			readonly as: Overlay.Routes<Table>['yieldExpression$delegate$as'];
-			readonly satisfies: Overlay.Routes<Table>['yieldExpression$delegate$satisfies'];
-			readonly instantiation: Overlay.Routes<Table>['yieldExpression$delegate$instantiation'];
-			readonly typeAssertion: Overlay.Routes<Table>['yieldExpression$delegate$typeAssertion'];
-			readonly assignment: Overlay.Routes<Table>['yieldExpression$delegate$assignment'];
-			readonly augmentedAssignment: Overlay.Routes<Table>['yieldExpression$delegate$augmentedAssignment'];
-			readonly await: Overlay.Routes<Table>['yieldExpression$delegate$await'];
-			readonly unary: Overlay.Routes<Table>['yieldExpression$delegate$unary'];
-			readonly binary: Overlay.Routes<Table>['yieldExpression$delegate$binary'] & {
-				readonly in: Overlay.Routes<Table>['yieldExpression$delegate$binary$in'];
+	readonly yieldExpression: Builders['buildYieldExpression'] & {
+		readonly delegate: Overlay.Routes<Builders>['yieldExpression$delegate'] & {
+			readonly as: Overlay.Routes<Builders>['yieldExpression$delegate$as'];
+			readonly satisfies: Overlay.Routes<Builders>['yieldExpression$delegate$satisfies'];
+			readonly instantiation: Overlay.Routes<Builders>['yieldExpression$delegate$instantiation'];
+			readonly typeAssertion: Overlay.Routes<Builders>['yieldExpression$delegate$typeAssertion'];
+			readonly assignment: Overlay.Routes<Builders>['yieldExpression$delegate$assignment'];
+			readonly augmentedAssignment: Overlay.Routes<Builders>['yieldExpression$delegate$augmentedAssignment'];
+			readonly await: Overlay.Routes<Builders>['yieldExpression$delegate$await'];
+			readonly unary: Overlay.Routes<Builders>['yieldExpression$delegate$unary'];
+			readonly binary: Overlay.Routes<Builders>['yieldExpression$delegate$binary'] & {
+				readonly in: Overlay.Routes<Builders>['yieldExpression$delegate$binary$in'];
 			};
-			readonly ternary: Overlay.Routes<Table>['yieldExpression$delegate$ternary'];
-			readonly update: Overlay.Routes<Table>['yieldExpression$delegate$update'] & {
-				readonly postfix: Overlay.Routes<Table>['yieldExpression$delegate$update$postfix'];
-				readonly prefix: Overlay.Routes<Table>['yieldExpression$delegate$update$prefix'];
+			readonly ternary: Overlay.Routes<Builders>['yieldExpression$delegate$ternary'];
+			readonly update: Overlay.Routes<Builders>['yieldExpression$delegate$update'] & {
+				readonly postfix: Overlay.Routes<Builders>['yieldExpression$delegate$update$postfix'];
+				readonly prefix: Overlay.Routes<Builders>['yieldExpression$delegate$update$prefix'];
 			};
-			readonly new: Overlay.Routes<Table>['yieldExpression$delegate$new'];
-			readonly yield: Overlay.Routes<Table>['yieldExpression$delegate$yield'];
+			readonly new: Overlay.Routes<Builders>['yieldExpression$delegate$new'];
+			readonly yield: Overlay.Routes<Builders>['yieldExpression$delegate$yield'];
 		};
 	};
-	readonly string: { readonly double: Table['buildStringDouble']; readonly single: Table['buildStringSingle'] };
+	readonly string: { readonly double: Builders['buildStringDouble']; readonly single: Builders['buildStringSingle'] };
 	readonly comment: typeof F.buildCommentLine & {
 		readonly line: typeof F.buildCommentLine;
 		readonly block: typeof F.buildCommentBlock;
@@ -1828,52 +1837,52 @@ export interface Routes<Table extends AnyTable> {
 		readonly importMeta: typeof F.buildMetaPropertyImportMeta;
 	};
 	readonly pattern: {
-		readonly lhs: Overlay.Routes<Table>['lhsExpression'];
-		readonly rest: Overlay.Routes<Table>['restPattern'];
+		readonly lhs: Overlay.Routes<Builders>['lhsExpression'];
+		readonly rest: Overlay.Routes<Builders>['restPattern'];
 	};
 	readonly methodDefinition: {
-		readonly plain: Table['buildMethodDefinitionPlain'];
-		readonly getter: Table['buildMethodDefinitionGetter'];
-		readonly setter: Table['buildMethodDefinitionSetter'];
+		readonly plain: Builders['buildMethodDefinitionPlain'];
+		readonly getter: Builders['buildMethodDefinitionGetter'];
+		readonly setter: Builders['buildMethodDefinitionSetter'];
 	};
 	readonly publicFieldDefinition: {
-		readonly plain: Table['buildPublicFieldDefinitionPlain'];
-		readonly accessor: Table['buildPublicFieldDefinitionAccessor'];
+		readonly plain: Builders['buildPublicFieldDefinitionPlain'];
+		readonly accessor: Builders['buildPublicFieldDefinitionAccessor'];
 	};
 	readonly methodSignature: {
-		readonly plain: Table['buildMethodSignaturePlain'];
-		readonly getter: Table['buildMethodSignatureGetter'];
-		readonly setter: Table['buildMethodSignatureSetter'];
+		readonly plain: Builders['buildMethodSignaturePlain'];
+		readonly getter: Builders['buildMethodSignatureGetter'];
+		readonly setter: Builders['buildMethodSignatureSetter'];
 	};
 	readonly abstractMethodSignature: {
-		readonly plain: Table['buildAbstractMethodSignaturePlain'];
-		readonly getter: Table['buildAbstractMethodSignatureGetter'];
-		readonly setter: Table['buildAbstractMethodSignatureSetter'];
+		readonly plain: Builders['buildAbstractMethodSignaturePlain'];
+		readonly getter: Builders['buildAbstractMethodSignatureGetter'];
+		readonly setter: Builders['buildAbstractMethodSignatureSetter'];
 	};
 	readonly indexSignature: {
-		readonly colon: Table['buildIndexSignatureColon'];
-		readonly mappedTypeClause: Table['buildIndexSignatureMappedTypeClause'];
+		readonly colon: Builders['buildIndexSignatureColon'];
+		readonly mappedTypeClause: Builders['buildIndexSignatureMappedTypeClause'];
 	};
 	readonly classBodyMember: {
-		readonly method: Overlay.Routes<Table>['classBodyMemberMethod'];
-		readonly methodSig: Overlay.Routes<Table>['classBodyMemberMethodSig'];
-		readonly staticBlock: Table['buildClassStaticBlock'];
-		readonly declaration: Table['buildClassBodyMemberDeclaration'];
+		readonly method: Overlay.Routes<Builders>['classBodyMemberMethod'];
+		readonly methodSig: Overlay.Routes<Builders>['classBodyMemberMethodSig'];
+		readonly staticBlock: Builders['buildClassStaticBlock'];
+		readonly declaration: Builders['buildClassBodyMemberDeclaration'];
 		readonly empty: typeof F.buildEmptyMember;
 	};
 	readonly enumBodyElement: {
-		readonly name: Table['buildEnumBodyElementName'];
-		readonly assignment: Table['buildEnumAssignment'];
+		readonly name: Builders['buildEnumBodyElementName'];
+		readonly assignment: Builders['buildEnumAssignment'];
 	};
 	readonly forInitializer: {
-		readonly letConstKind: Table['buildForInitializerLetConstKind'];
-		readonly varKind: Table['buildForInitializerVarKind'];
-		readonly usingKind: Table['buildForInitializerUsingKind'];
+		readonly letConstKind: Builders['buildForInitializerLetConstKind'];
+		readonly varKind: Builders['buildForInitializerVarKind'];
+		readonly usingKind: Builders['buildForInitializerUsingKind'];
 	};
 	readonly forDeclaration: {
-		readonly varKind: Table['buildForDeclarationVarKind'];
-		readonly letConstKind: Table['buildForDeclarationLetConstKind'];
-		readonly usingKind: Table['buildForDeclarationUsingKind'];
+		readonly varKind: Builders['buildForDeclarationVarKind'];
+		readonly letConstKind: Builders['buildForDeclarationLetConstKind'];
+		readonly usingKind: Builders['buildForDeclarationUsingKind'];
 	};
 	readonly numberBigint: typeof F.buildNumberBigintDecimal & {
 		readonly hex: typeof F.buildNumberBigintHex;
@@ -1882,43 +1891,47 @@ export interface Routes<Table extends AnyTable> {
 		readonly decimal: typeof F.buildNumberBigintDecimal;
 	};
 	readonly literalType$negativeNumber: Seat<
-		ArgsOf<Table['buildLiteralTypeNegativeNumber']>,
+		ArgsOf<Builders['buildLiteralTypeNegativeNumber']>,
 		ReturnType<typeof F.buildLiteralType>
 	>;
-	readonly literalType$hex: Seat<ArgsOf<Table['buildNumberHex']>, ReturnType<typeof F.buildLiteralType>>;
+	readonly literalType$hex: Seat<ArgsOf<Builders['buildNumberHex']>, ReturnType<typeof F.buildLiteralType>>;
 	readonly literalType$floatPoint: Seat<
-		ArgsOf<Overlay.Routes<Table>['numberFloatPoint']>,
+		ArgsOf<Overlay.Routes<Builders>['numberFloatPoint']>,
 		ReturnType<typeof F.buildLiteralType>
 	>;
 	readonly literalType$floatLeadingPoint: Seat<
-		ArgsOf<Overlay.Routes<Table>['numberFloatLeadingPoint']>,
+		ArgsOf<Overlay.Routes<Builders>['numberFloatLeadingPoint']>,
 		ReturnType<typeof F.buildLiteralType>
 	>;
 	readonly literalType$floatScientific: Seat<
-		ArgsOf<Table['buildNumberFloatScientific']>,
+		ArgsOf<Builders['buildNumberFloatScientific']>,
 		ReturnType<typeof F.buildLiteralType>
 	>;
 	readonly literalType$legacyOctal: Seat<
 		ArgsOf<typeof F.buildNumberLegacyOctal>,
 		ReturnType<typeof F.buildLiteralType>
 	>;
-	readonly literalType$decimal: Seat<ArgsOf<Table['buildNumberDecimal']>, ReturnType<typeof F.buildLiteralType>>;
-	readonly literalType$binary: Seat<ArgsOf<Table['buildNumberBinary']>, ReturnType<typeof F.buildLiteralType>>;
-	readonly literalType$octal: Seat<ArgsOf<Table['buildNumberOctal']>, ReturnType<typeof F.buildLiteralType>>;
+	readonly literalType$decimal: Seat<ArgsOf<Builders['buildNumberDecimal']>, ReturnType<typeof F.buildLiteralType>>;
+	readonly literalType$binary: Seat<ArgsOf<Builders['buildNumberBinary']>, ReturnType<typeof F.buildLiteralType>>;
+	readonly literalType$octal: Seat<ArgsOf<Builders['buildNumberOctal']>, ReturnType<typeof F.buildLiteralType>>;
 	readonly literalType$bigint: Seat<
-		ArgsOf<Overlay.Routes<Table>['numberBigint']>,
+		ArgsOf<Overlay.Routes<Builders>['numberBigint']>,
 		ReturnType<typeof F.buildLiteralType>
 	>;
-	readonly literalType$double: Seat<ArgsOf<Table['buildStringDouble']>, ReturnType<typeof F.buildLiteralType>>;
-	readonly literalType$single: Seat<ArgsOf<Table['buildStringSingle']>, ReturnType<typeof F.buildLiteralType>>;
-	readonly literalType$true: (options?: OptionsArg<Table['buildLiteralType']>) => ReturnType<Table['buildLiteralType']>;
+	readonly literalType$double: Seat<ArgsOf<Builders['buildStringDouble']>, ReturnType<typeof F.buildLiteralType>>;
+	readonly literalType$single: Seat<ArgsOf<Builders['buildStringSingle']>, ReturnType<typeof F.buildLiteralType>>;
+	readonly literalType$true: (
+		options?: OptionsArg<Builders['buildLiteralType']>
+	) => ReturnType<Builders['buildLiteralType']>;
 	readonly literalType$false: (
-		options?: OptionsArg<Table['buildLiteralType']>
-	) => ReturnType<Table['buildLiteralType']>;
-	readonly literalType$null: (options?: OptionsArg<Table['buildLiteralType']>) => ReturnType<Table['buildLiteralType']>;
+		options?: OptionsArg<Builders['buildLiteralType']>
+	) => ReturnType<Builders['buildLiteralType']>;
+	readonly literalType$null: (
+		options?: OptionsArg<Builders['buildLiteralType']>
+	) => ReturnType<Builders['buildLiteralType']>;
 	readonly literalType$undefined: (
-		options?: OptionsArg<Table['buildLiteralType']>
-	) => ReturnType<Table['buildLiteralType']>;
+		options?: OptionsArg<Builders['buildLiteralType']>
+	) => ReturnType<Builders['buildLiteralType']>;
 	readonly literalType$bigint$hex: Seat<ArgsOf<typeof F.buildNumberBigintHex>, ReturnType<typeof F.buildLiteralType>>;
 	readonly literalType$bigint$binary: Seat<
 		ArgsOf<typeof F.buildNumberBigintBinary>,
@@ -1932,70 +1945,70 @@ export interface Routes<Table extends AnyTable> {
 		ArgsOf<typeof F.buildNumberBigintDecimal>,
 		ReturnType<typeof F.buildLiteralType>
 	>;
-	readonly literalType: Table['buildLiteralType'] & {
-		readonly negativeNumber: Overlay.Routes<Table>['literalType$negativeNumber'];
-		readonly hex: Overlay.Routes<Table>['literalType$hex'];
-		readonly floatPoint: Overlay.Routes<Table>['literalType$floatPoint'];
-		readonly floatLeadingPoint: Overlay.Routes<Table>['literalType$floatLeadingPoint'];
-		readonly floatScientific: Overlay.Routes<Table>['literalType$floatScientific'];
-		readonly legacyOctal: Overlay.Routes<Table>['literalType$legacyOctal'];
-		readonly decimal: Overlay.Routes<Table>['literalType$decimal'];
-		readonly binary: Overlay.Routes<Table>['literalType$binary'];
-		readonly octal: Overlay.Routes<Table>['literalType$octal'];
-		readonly bigint: Overlay.Routes<Table>['literalType$bigint'] & {
-			readonly hex: Overlay.Routes<Table>['literalType$bigint$hex'];
-			readonly binary: Overlay.Routes<Table>['literalType$bigint$binary'];
-			readonly octal: Overlay.Routes<Table>['literalType$bigint$octal'];
-			readonly decimal: Overlay.Routes<Table>['literalType$bigint$decimal'];
+	readonly literalType: Builders['buildLiteralType'] & {
+		readonly negativeNumber: Overlay.Routes<Builders>['literalType$negativeNumber'];
+		readonly hex: Overlay.Routes<Builders>['literalType$hex'];
+		readonly floatPoint: Overlay.Routes<Builders>['literalType$floatPoint'];
+		readonly floatLeadingPoint: Overlay.Routes<Builders>['literalType$floatLeadingPoint'];
+		readonly floatScientific: Overlay.Routes<Builders>['literalType$floatScientific'];
+		readonly legacyOctal: Overlay.Routes<Builders>['literalType$legacyOctal'];
+		readonly decimal: Overlay.Routes<Builders>['literalType$decimal'];
+		readonly binary: Overlay.Routes<Builders>['literalType$binary'];
+		readonly octal: Overlay.Routes<Builders>['literalType$octal'];
+		readonly bigint: Overlay.Routes<Builders>['literalType$bigint'] & {
+			readonly hex: Overlay.Routes<Builders>['literalType$bigint$hex'];
+			readonly binary: Overlay.Routes<Builders>['literalType$bigint$binary'];
+			readonly octal: Overlay.Routes<Builders>['literalType$bigint$octal'];
+			readonly decimal: Overlay.Routes<Builders>['literalType$bigint$decimal'];
 		};
-		readonly double: Overlay.Routes<Table>['literalType$double'];
-		readonly single: Overlay.Routes<Table>['literalType$single'];
-		readonly true: Overlay.Routes<Table>['literalType$true'];
-		readonly false: Overlay.Routes<Table>['literalType$false'];
-		readonly null: Overlay.Routes<Table>['literalType$null'];
-		readonly undefined: Overlay.Routes<Table>['literalType$undefined'];
+		readonly double: Overlay.Routes<Builders>['literalType$double'];
+		readonly single: Overlay.Routes<Builders>['literalType$single'];
+		readonly true: Overlay.Routes<Builders>['literalType$true'];
+		readonly false: Overlay.Routes<Builders>['literalType$false'];
+		readonly null: Overlay.Routes<Builders>['literalType$null'];
+		readonly undefined: Overlay.Routes<Builders>['literalType$undefined'];
 	};
 	readonly exportStatementDefault: {
-		readonly from: Overlay.Routes<Table>['exportStatementDefaultFrom'];
-		readonly declaration: Overlay.Routes<Table>['exportStatementDefaultDeclaration'];
+		readonly from: Overlay.Routes<Builders>['exportStatementDefaultFrom'];
+		readonly declaration: Overlay.Routes<Builders>['exportStatementDefaultDeclaration'];
 	};
 	readonly exportStatement: {
-		readonly default: Overlay.Routes<Table>['exportStatementDefault'];
-		readonly equalsExport: Table['buildExportStatementEqualsExport'];
-		readonly namespaceExport: Table['buildExportStatementNamespaceExport'];
+		readonly default: Overlay.Routes<Builders>['exportStatementDefault'];
+		readonly equalsExport: Builders['buildExportStatementEqualsExport'];
+		readonly namespaceExport: Builders['buildExportStatementNamespaceExport'];
 	};
 	readonly statement: {
-		readonly export: Overlay.Routes<Table>['exportStatement'];
-		readonly import: Overlay.Routes<Table>['importStatement'];
-		readonly debugger: Table['buildDebuggerStatement'];
-		readonly expression: Table['buildExpressionStatement'];
-		readonly declaration: Overlay.Routes<Table>['declaration'];
-		readonly block: Table['buildStatementBlock'];
-		readonly if: Table['buildIfStatement'];
-		readonly switch: Table['buildSwitchStatement'];
-		readonly for: Table['buildForStatement'];
-		readonly forIn: Table['buildForInStatement'];
-		readonly while: Table['buildWhileStatement'];
-		readonly do: Table['buildDoStatement'];
-		readonly try: Table['buildTryStatement'];
-		readonly with: Table['buildWithStatement'];
-		readonly break: Table['buildBreakStatement'];
-		readonly continue: Table['buildContinueStatement'];
-		readonly return: Table['buildReturnStatement'];
-		readonly throw: Table['buildThrowStatement'];
+		readonly export: Overlay.Routes<Builders>['exportStatement'];
+		readonly import: Overlay.Routes<Builders>['importStatement'];
+		readonly debugger: Builders['buildDebuggerStatement'];
+		readonly expression: Builders['buildExpressionStatement'];
+		readonly declaration: Overlay.Routes<Builders>['declaration'];
+		readonly block: Builders['buildStatementBlock'];
+		readonly if: Builders['buildIfStatement'];
+		readonly switch: Builders['buildSwitchStatement'];
+		readonly for: Builders['buildForStatement'];
+		readonly forIn: Builders['buildForInStatement'];
+		readonly while: Builders['buildWhileStatement'];
+		readonly do: Builders['buildDoStatement'];
+		readonly try: Builders['buildTryStatement'];
+		readonly with: Builders['buildWithStatement'];
+		readonly break: Builders['buildBreakStatement'];
+		readonly continue: Builders['buildContinueStatement'];
+		readonly return: Builders['buildReturnStatement'];
+		readonly throw: Builders['buildThrowStatement'];
 		readonly empty: typeof F.buildEmptyStatement;
-		readonly labeled: Table['buildLabeledStatement'];
+		readonly labeled: Builders['buildLabeledStatement'];
 	};
 	readonly number: typeof F.buildNumberDecimal & {
-		readonly hex: Table['buildNumberHex'];
-		readonly floatPoint: Overlay.Routes<Table>['numberFloatPoint'];
-		readonly floatLeadingPoint: Overlay.Routes<Table>['numberFloatLeadingPoint'];
-		readonly floatScientific: Table['buildNumberFloatScientific'];
+		readonly hex: Builders['buildNumberHex'];
+		readonly floatPoint: Overlay.Routes<Builders>['numberFloatPoint'];
+		readonly floatLeadingPoint: Overlay.Routes<Builders>['numberFloatLeadingPoint'];
+		readonly floatScientific: Builders['buildNumberFloatScientific'];
 		readonly legacyOctal: typeof F.buildNumberLegacyOctal;
 		readonly decimal: typeof F.buildNumberDecimal;
-		readonly binary: Table['buildNumberBinary'];
-		readonly octal: Table['buildNumberOctal'];
-		readonly bigint: Overlay.Routes<Table>['numberBigint'];
+		readonly binary: Builders['buildNumberBinary'];
+		readonly octal: Builders['buildNumberOctal'];
+		readonly bigint: Overlay.Routes<Builders>['numberBigint'];
 	};
 }
 
