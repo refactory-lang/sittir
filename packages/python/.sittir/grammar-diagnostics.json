@@ -1021,5 +1021,13 @@
     "severity": "warning",
     "canProceed": true,
     "message": "type.nullable: a preset at typeParameter.types.items that is not one keyword or text"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "python",
+    "code": "portable-emit-type",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "portable/build.ts:91171: TS4023 Exported variable 'pattern_rest_map' has or is using name 'NarrowingMember' from external module \"/Users/pmouli/GitHub.nosync/refactory-lang/sittir/scratchpad/wt-portable/packages/types/src/node-surface\" but cannot be named."
   }
 ]

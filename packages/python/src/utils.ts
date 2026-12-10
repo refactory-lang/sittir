@@ -1599,10 +1599,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'parameters_elements',
 		nonEmpty: [['_item', 'parameters_elements.elements']],
 		nodeOnly: [['_item', 'ParametersElements.items', 'a built Parameter', [199]]],
-		folds: [
-			['_item', 'parameters_elements.elements', 205, ['list_splat_pattern']],
-			['_item', 'parameters_elements.elements', 206, ['dictionary_splat_pattern']]
-		],
+		folds: [['_item', 'parameters_elements.elements', 205, ['list_splat_pattern']]],
 		lists: [['items', false, 0]]
 	},
 	198: {
@@ -1686,10 +1683,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_pattern', 'pattern']],
 		single: [['_pattern', 'MapRestPattern.pattern']],
 		nodeOnly: [['_pattern', 'MapRestPattern.pattern', 'buildIdentifier(\u2026)', [1, 225, 226]]],
-		narrowings: [
-			['dictionary_splat_pattern', [['pattern', [1, 225, 226], true]]],
-			['splat_pattern_dictionary', [['pattern', [1, 89], true]]]
-		],
+		narrowings: [['splat_pattern_dictionary', [['pattern', [1], true]]]],
 		config: ['pattern']
 	},
 	207: {
@@ -1949,10 +1943,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'TypedParameter.type', 'a built Type', [230]]
 		],
 		hoisted: [['type', 'TypedParameter.type', 'a built Type', [209, 230, 231, 232, 233, 234, 235]]],
-		folds: [
-			['_name', 'typed_parameter.name', 205, ['list_splat_pattern']],
-			['_name', 'typed_parameter.name', 206, ['dictionary_splat_pattern']]
-		],
+		folds: [['_name', 'typed_parameter.name', 205, ['list_splat_pattern']]],
 		config: ['name', 'type']
 	},
 	230: {

@@ -82,6 +82,7 @@ import {
 	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
 	_reservedWords_buildIdentifier,
+	_reservedWordset_pattern_capture_target,
 	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
@@ -7867,7 +7868,7 @@ function withTypedParameter(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ListSplatPattern | T.MapRestPattern>) =>
 				rebuilt(node, handle, () => buildTypedParameter$set(node, 'name', { name: value }))
 			);
 		case 'type':
@@ -19039,24 +19040,14 @@ function withRestPattern(node: object, setter: string, args: readonly unknown[])
 	throw new Error(`rest_pattern has no $with.${setter}`);
 }
 
-export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
+export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute>>(
 	value: V & RefuseUndeclared<V>
 ): SupertypeSurface<
-	{
-		readonly $type: TSKindId.MapRestPattern;
-		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
-	},
+	{ readonly $type: TSKindId.MapRestPattern; readonly pattern: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
-export function buildMapRestPattern(
-	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
-): T.MapRestPattern.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value),
-		'MapRestPattern.pattern',
-		TSKindId.Identifier,
-		['_']
-	);
+export function buildMapRestPattern(value: Admit<T.Identifier | T.Subscript | T.Attribute>): T.MapRestPattern.Bound {
+	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -19071,14 +19062,9 @@ export function buildMapRestPattern(
 
 function buildMapRestPattern$patch(
 	source: object,
-	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
+	value: Admit<T.Identifier | T.Subscript | T.Attribute>
 ): T.MapRestPattern.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value),
-		'MapRestPattern.pattern',
-		TSKindId.Identifier,
-		['_']
-	);
+	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
 	const arena = engineArenaOf(handle);
@@ -19094,10 +19080,8 @@ function withMapRestPattern(node: object, setter: string, args: readonly unknown
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'pattern':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>) =>
-					rebuilt(node, handle, () => buildMapRestPattern$patch(node, value))
+			return applySetter(args, (value: Admit<T.Identifier | T.Subscript | T.Attribute>) =>
+				rebuilt(node, handle, () => buildMapRestPattern$patch(node, value))
 			);
 	}
 	throw new Error(`map_rest_pattern has no $with.${setter}`);
@@ -21043,7 +21027,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[4, 4, 1, 3, 0, '_default']
 		],
 		205: [[2, 2, 1, 3, 0, '_pattern']],
-		206: [[2, 2, 1, 3, 0, '_pattern']],
+		206: [[2, 2, 1, 1, 0, '_pattern']],
 		207: [
 			[2, 2, 1, 3, 0, '_expression'],
 			[3, 3, 1, 1, 0, '_alias']

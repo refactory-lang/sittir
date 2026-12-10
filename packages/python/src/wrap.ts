@@ -16940,7 +16940,7 @@ function viewCall(data: RecordPosition, tree: TreeHandle): T.Call.Parsed {
 }
 
 function viewTypedParameter$name(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>(this, 2, 1, 1, 2);
+	return viewSlot<T.Identifier | T.ListSplatPattern | T.MapRestPattern>(this, 2, 1, 1, 2);
 }
 function viewTypedParameter$type(this: RecordHandle) {
 	return hoistRead(
@@ -21766,7 +21766,7 @@ function viewRestPattern(data: RecordPosition, tree: TreeHandle): T.RestPattern.
 }
 
 function viewMapRestPattern$pattern(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(this, 2, 1, 3, 2);
+	return viewSlot<T.Identifier | T.Subscript | T.Attribute>(this, 2, 1, 1, 2);
 }
 function viewMapRestPattern(data: RecordPosition, tree: TreeHandle): T.MapRestPattern.Parsed {
 	const node = {

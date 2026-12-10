@@ -6,7 +6,6 @@ import type { SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	CasePatternList,
-	DictionarySplatPattern,
 	Lambda,
 	ListSplatPattern,
 	PatternList,
@@ -4653,7 +4652,7 @@ type declaration_function$170_parameters$item$Item =
 	| PythonMap['narrowings']['declaration.function']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['declaration.function']['parameters']['pattern.rest.map']
+	| PythonMap['nodes']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -6858,7 +6857,7 @@ type declaration_member_constructor$319_parameters$item$Item =
 	| PythonMap['narrowings']['declaration.member.constructor']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['declaration.member.constructor']['parameters']['pattern.rest.map']
+	| PythonMap['nodes']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -11022,7 +11021,7 @@ type declaration_member_property_setter$361_parameters$item$Item =
 	| PythonMap['narrowings']['declaration.member.property.setter']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['declaration.member.property.setter']['parameters']['pattern.rest.map']
+	| PythonMap['nodes']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -13224,7 +13223,7 @@ type declaration_parameter_typed$229_name$Item =
 	| PythonMap['narrowings']['declaration.parameter.typed']['name']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['declaration.parameter.typed']['name']['pattern.rest.map'];
+	| PythonMap['nodes']['pattern.rest.map'];
 const declaration_parameter_typed$229_name = (value: declaration_parameter_typed$229_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
@@ -56381,7 +56380,7 @@ type expression_lambda$218_parameters$Item =
 	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
+	| PythonMap['nodes']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -56451,7 +56450,7 @@ type expression_lambda$218_parameters$item$Item =
 	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
+	| PythonMap['nodes']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -57075,7 +57074,7 @@ type expression_lambda$219_parameters$Item =
 	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
+	| PythonMap['nodes']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -57145,7 +57144,7 @@ type expression_lambda$219_parameters$item$Item =
 	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest']
 	| BuildInput<PythonMap, 'pattern.rest.map'>
 	| TailInput<PythonMap, 'pattern.rest.map', 'map'>
-	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.rest.map']
+	| PythonMap['nodes']['pattern.rest.map']
 	| BuildInput<PythonMap, 'pattern.tuple'>
 	| TailInput<PythonMap, 'pattern.tuple', 'tuple'>
 	| PythonMap['nodes']['pattern.tuple'];
@@ -66180,7 +66179,6 @@ const pattern_rest$302_pattern = (value: pattern_rest$302_pattern$Item) => {
 	}
 };
 type pattern_rest_map$206_pattern$Item =
-	| '_'
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'expression.member'>
 	| TailInput<PythonMap, 'expression.member', 'member'>
@@ -66216,7 +66214,6 @@ const pattern_rest_map$206_pattern = (value: pattern_rest_map$206_pattern$Item) 
 	}
 };
 type pattern_rest_map$303_pattern$Item =
-	| '_'
 	| Text<PythonMap, 'identifier'>
 	| BuildInput<PythonMap, 'expression.member'>
 	| TailInput<PythonMap, 'expression.member', 'member'>
@@ -66228,19 +66225,14 @@ type pattern_rest_map$303_pattern$Item =
 	| PythonMap['nodes']['identifier'];
 const pattern_rest_map$303_pattern = (value: pattern_rest_map$303_pattern$Item) => {
 	if (typeof value === 'string') {
-		switch (value) {
-			case '_':
-				return 89;
-			default:
-				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
-				return b.identifier(value);
-		}
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value);
+		return b.identifier(value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered('pattern.rest.map.pattern', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [1, 89])) return value;
+		if (seated(value, [1])) return value;
 		return unseated('pattern.rest.map.pattern', value);
 	}
 	switch (value.$path) {
@@ -90215,7 +90207,7 @@ const pattern_rest$302 = (
 };
 const pattern_rest_map$206 = (
 	input: PathInput<PythonMap, 'pattern.rest.map', 'map'>
-): SupertypeSurface<DictionarySplatPattern, BoundByKindId> => {
+): ReturnType<typeof b.mapRestPattern> => {
 	const unroutedSlot = unroutedIn(input, ['pattern']);
 	if (unroutedSlot !== undefined) return unrouted('pattern.rest.map', unroutedSlot);
 	return b.mapRestPattern(pattern_rest_map$206_pattern(input.pattern));
@@ -91176,9 +91168,7 @@ const pattern_map = (input: PathInput<PythonMap, 'pattern.map'>) => {
 const pattern_or = (input: PathInput<PythonMap, 'pattern.or'>) => {
 	return pattern_or$191(input);
 };
-const pattern_rest_map = (
-	input: PathInput<PythonMap, 'pattern.rest.map'>
-): SupertypeSurface<DictionarySplatPattern, BoundByKindId> => {
+const pattern_rest_map = (input: PathInput<PythonMap, 'pattern.rest.map'>) => {
 	return pattern_rest_map$206(input);
 };
 const pattern_struct_field = (input: PathInput<PythonMap, 'pattern.struct.field'>) => {

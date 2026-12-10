@@ -38,11 +38,6 @@ export type ListSplatPattern = {
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
-export type DictionarySplatPattern = {
-	readonly $type: TSKindId.MapRestPattern;
-	readonly pattern: () => Identifier | Subscript | Attribute;
-};
-
 export type Lambda = { readonly $type: TSKindId.LambdaExpression; readonly body: () => Expression };
 
 export type PatternList = {
@@ -60,10 +55,7 @@ export type SplatPatternList = {
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
 
-export type SplatPatternDictionary = {
-	readonly $type: TSKindId.MapRestPattern;
-	readonly pattern: () => Identifier | TSKindId.Underscore;
-};
+export type SplatPatternDictionary = { readonly $type: TSKindId.MapRestPattern; readonly pattern: () => Identifier };
 
 export interface SubBuilderRowKind {
 	'assignment.eq': TSKindId.AssignmentEq;

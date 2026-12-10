@@ -16419,12 +16419,9 @@ export const build: PortableBuildTable = {
 							seats: [
 								{
 									at: [303, 'pattern'],
-									kinds: [1, 89],
+									kinds: [1],
 									leaf: 'identifier',
 									texts: [1],
-									tokens: {
-										_: 89
-									},
 									pattern: {
 										source: '^(?:(?:[_\\p{XID_Start}][_\\p{XID_Continue}]*))$',
 										flags: 'u'

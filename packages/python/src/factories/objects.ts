@@ -82,6 +82,7 @@ import {
 	orDefault,
 	preferredFacet,
 	rejectKeywordText,
+	rejectReservedText,
 	strictBooleanStorage,
 	unaffixed
 } from '@sittir/common/utils';
@@ -125,6 +126,44 @@ export const _reservedWordList_buildIdentifier = [
 ] as const;
 export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
 export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export const _reservedWordset_pattern_capture_target: ReadonlySet<string> = new Set<string>([
+	'False',
+	'await',
+	'else',
+	'import',
+	'pass',
+	'None',
+	'break',
+	'except',
+	'in',
+	'raise',
+	'True',
+	'class',
+	'finally',
+	'is',
+	'return',
+	'and',
+	'continue',
+	'for',
+	'lambda',
+	'try',
+	'as',
+	'def',
+	'from',
+	'nonlocal',
+	'while',
+	'assert',
+	'del',
+	'global',
+	'not',
+	'with',
+	'async',
+	'elif',
+	'if',
+	'or',
+	'yield',
+	'_'
+]);
 export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}\n]+))$/u;
 export const _leafRe_buildTypeConversion = /^(?:(?:![a-z]))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
@@ -6786,7 +6825,7 @@ function buildTypedParameter$with(node: Held, setter: string, args: readonly unk
 	const config = node[INPUT] as T.TypedParameter.Config;
 	switch (setter) {
 		case 'name':
-			return applySetter(args, (value: Admit<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>) =>
+			return applySetter(args, (value: Admit<T.Identifier | T.ListSplatPattern | T.MapRestPattern>) =>
 				rebuilt(node, handle, () => buildTypedParameter({ ...config, name: value }))
 			);
 		case 'type':
@@ -16592,24 +16631,14 @@ export function objectRestPattern$with$pattern(this: WithMembers, ...args: unkno
 	return callSetter(this, 'pattern', args);
 }
 
-export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>(
+export function buildMapRestPattern<V extends Admit<T.Identifier | T.Subscript | T.Attribute>>(
 	value: V & RefuseUndeclared<V>
 ): SupertypeSurface<
-	{
-		readonly $type: TSKindId.MapRestPattern;
-		readonly pattern: () => FoldRead<V, { readonly _: TSKindId.Underscore }, never>;
-	},
+	{ readonly $type: TSKindId.MapRestPattern; readonly pattern: () => FoldRead<V, {}, never> },
 	T.BoundByKindId
 >;
-export function buildMapRestPattern(
-	value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>
-): T.MapRestPattern.Bound {
-	const _pattern = rejectKeywordText(
-		kindIdStorage<NonNullable<T.MapRestPattern['_pattern']>>(value),
-		'MapRestPattern.pattern',
-		TSKindId.Identifier,
-		['_']
-	);
+export function buildMapRestPattern(value: Admit<T.Identifier | T.Subscript | T.Attribute>): T.MapRestPattern.Bound {
+	const _pattern = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'map_rest_pattern', { pattern: _pattern });
 	const node = {
@@ -16638,10 +16667,8 @@ function buildMapRestPattern$with(node: Held, setter: string, args: readonly unk
 	const handle = node[HANDLE];
 	switch (setter) {
 		case 'pattern':
-			return applySetter(
-				args,
-				(value: Admit<NonNullable<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>) =>
-					rebuilt(node, handle, () => buildMapRestPattern(value))
+			return applySetter(args, (value: Admit<T.Identifier | T.Subscript | T.Attribute>) =>
+				rebuilt(node, handle, () => buildMapRestPattern(value))
 			);
 	}
 	throw new Error(`map_rest_pattern has no $with.${setter}`);

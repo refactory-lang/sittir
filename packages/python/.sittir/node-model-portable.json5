@@ -7298,7 +7298,15 @@
             }
           ]
         }
-      ]
+      ],
+      "container": {
+        "slot": "pattern",
+        "kinds": [
+          "identifier"
+        ],
+        "terminals": [],
+        "list": false
+      }
     },
     "splat_pattern_list": {
       "vocab": "pattern.rest",

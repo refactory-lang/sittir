@@ -10,6 +10,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
+import upstreamGrammar from 'tree-sitter-python/src/grammar.json' with { type: 'json' };
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/grammar-json.ts';
 import {
 	role,
@@ -28,7 +29,8 @@ import {
 	wire,
 	edit,
 	narrow,
-	match
+	match,
+	reserved
 } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const ANY_CASE_EITHER_ORDER = { case: true, order: true } as const;
@@ -81,6 +83,9 @@ const SPLAT_OUTSIDE_SEQUENCE_WITNESSES = [
 	{ text: 'match x:\n    case *a:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
 	{ text: 'match x:\n    case {"k": *a}:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION },
 	{ text: 'match x:\n    case *a | b:\n        pass\n', form: [{ symbol: 'splat_pattern' }], kind: 'case_pattern', production: SPLAT_PRODUCTION }
+] as const;
+const DOUBLE_STAR_WILDCARD_WITNESSES = [
+	{ text: 'match x:\n    case {**_}: pass\n', form: ['**', '_'], kind: 'splat_pattern', production: 'Python match statement (PEP 634): a double-star pattern takes a capture target, a name and never the wildcard `_` (CPython: invalid syntax)' }
 ] as const;
 const SPLAT_IN_MAPPING_WITNESSES = [
 	{ text: 'match x:\n    case {*a}: pass\n', form: ['{', { symbol: 'splat_pattern' }, '}'], kind: 'dict_pattern', production: SPLAT_PRODUCTION }
@@ -171,6 +176,10 @@ const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'python',
+	reserved: {
+		global: ($, previous) => previous,
+		pattern_capture_target: () => [...upstreamGrammar.reserved.global.map(({ value }) => value), '_']
+	},
 	supertypes: ($, previous) => [...(previous ?? []), $._statement!],
 	externals: ($, prev) => {
 		role($._indent, 'indent');
@@ -498,11 +507,7 @@ export default grammar(enrich(base), wire({
 			3: field('step')
 		},
 
-		splat_pattern: {
-			'0/0': variant('list'),
-			'0/1': variant('dictionary'),
-			1: field('name')
-		},
+		splat_pattern: { 0: variant('list'), 1: variant('dictionary') },
 
 		string: {
 			1: field('content')
@@ -717,6 +722,9 @@ export default grammar(enrich(base), wire({
 		_wildcard_pattern: vocabulary(($) => '_'),
 
 		class_pattern_arguments: vocabulary(($) => seq(field('item', $.case_pattern), repeat(seq(',', field('item', $.case_pattern))), optional(','))),
-		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => original)
+		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => original),
+		splat_pattern: reauthored('accepts-invalid-syntax', DOUBLE_STAR_WILDCARD_WITNESSES, ($) =>
+			choice(seq('*', field('name', choice($.identifier, '_'))), seq('**', field('name', reserved('pattern_capture_target', $.identifier))))
+		)
 	}
 }));

@@ -688,7 +688,7 @@ export const records = {
 	},
 	BareTuplePatternNode: { words: 3, builtWords: 3, elements: { word: 2, width: 1, run: 1, forms: 1, built: 2 } },
 	RestPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
-	MapRestPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 3, built: 2 } },
+	MapRestPatternNode: { words: 3, builtWords: 3, pattern: { word: 2, width: 1, forms: 1, built: 2 } },
 	AsPatternTargetNode: { words: 3, builtWords: 3, content: { word: 2, width: 1, forms: 3, built: 2 } },
 	LambdaExpressionNode: {
 		words: 4,

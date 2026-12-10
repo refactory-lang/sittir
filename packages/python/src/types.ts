@@ -54,7 +54,6 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type {
 	ListSplatPattern,
-	DictionarySplatPattern,
 	Lambda,
 	PatternList,
 	CasePatternList,
@@ -4111,7 +4110,7 @@ export interface Call {
 
 export interface TypedParameter {
 	readonly $type: TSKindId.TypedParameter;
-	readonly _name: Identifier | ListSplatPattern | DictionarySplatPattern;
+	readonly _name: Identifier | ListSplatPattern | MapRestPattern;
 	readonly _type: Type;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
@@ -4127,10 +4126,10 @@ export interface TypedParameter {
 		readonly type: readonly (Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType)[];
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>;
+		readonly name: SlotHint<T.Identifier | T.ListSplatPattern | T.MapRestPattern>;
 		readonly type: SlotHint<NonNullable<T.TypedParameter.Config>['type']>;
 	};
-	readonly name: () => Identifier | ListSplatPattern | DictionarySplatPattern;
+	readonly name: () => Identifier | ListSplatPattern | MapRestPattern;
 	readonly type: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
 }
 
@@ -6316,17 +6315,14 @@ export interface RestPattern {
 
 export interface MapRestPattern {
 	readonly $type: TSKindId.MapRestPattern;
-	readonly _pattern: Identifier | Subscript | Attribute | TSKindId.Underscore;
+	readonly _pattern: Identifier | Subscript | Attribute;
 	readonly __slotNames__?: {
 		readonly _pattern: 'pattern';
 	};
-	readonly __inputHints__?: {
-		readonly pattern: KindEnum<'_', TSKindId.Underscore> | Identifier | Subscript | Attribute;
-	};
 	readonly __slotHints__?: {
-		readonly pattern: SlotHint<NonNullable<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>>;
+		readonly pattern: SlotHint<T.Identifier | T.Subscript | T.Attribute>;
 	};
-	readonly pattern: () => Identifier | Subscript | Attribute | TSKindId.Underscore;
+	readonly pattern: () => Identifier | Subscript | Attribute;
 }
 
 export interface AsPatternTarget {
@@ -6562,7 +6558,7 @@ export type Parameter =
 	| TuplePattern
 	| KeywordSeparator
 	| PositionalSeparator
-	| DictionarySplatPattern;
+	| MapRestPattern;
 
 export type Pattern = Identifier | Subscript | Attribute | ListSplatPattern | TuplePattern | ListPattern;
 
@@ -18060,7 +18056,7 @@ export namespace MapRestPattern {
 	}
 	export type Loose = LooseFor<TSKindId.MapRestPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.MapRestPattern>;
-	export type BuildArgs = [value: Admit<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>];
+	export type BuildArgs = [value: Admit<T.Identifier | T.Subscript | T.Attribute>];
 	export type LooseArgs = [value: T.MapRestPattern.Loose];
 	export type Kind = TSKindId.MapRestPattern;
 }

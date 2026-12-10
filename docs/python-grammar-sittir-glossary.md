@@ -247,21 +247,35 @@ fields the `async` position as `field('async', SYMBOL(_kw_async))`,
 as it does for `for_statement`, `function_definition`, and `with_statement`;
 the one authored entry fields the trailing comma at `5/0`.
 
-### `splat_pattern` (`packages/python/grammar.sittir.ts:343`)
+### `splat_pattern` (`packages/python/grammar.sittir.ts`, `edits` and `rules`)
 
-```text
-				// splat_pattern: base is `seq(choice('*', '**'), choice($.identifier, '_'))`.
-				// Position 1 is one semantic slot — "what's being splatted" —
-				// that can be a real identifier OR the `_` discard marker; the
-				// prior override only field-named the `_` arm (`'1/1'`), leaving
-				// the `$.identifier` arm unnamed. Both then derived the SAME
-				// kind-derived storageName ('identifier'), a storagename-
-				// collision whose last-write-wins merge silently dropped the
-				// `_` value. Field-naming the WHOLE choice (not one arm) makes
-				// this the same-name-both-positions "genuinely one combined
-				// slot" case: one named `identifier` slot unioning both values,
-				// same convention as `argument_list`'s naked-choice `1: field(...)` above.
-```
+Upstream's `splat_pattern` is `seq(choice('*', '**'), choice($.identifier, '_'))`:
+one rule for the sequence rest `*name` and the mapping rest `**name`. The layer
+reauthors it as two forms, `seq('*', field('name', choice($.identifier, '_')))`
+and `seq('**', field('name', reserved('pattern_capture_target', $.identifier)))`,
+and the `edits:` entry makes each form a variant (`list`, `dictionary`), so each
+is its own kind with its own name slot.
+
+The cause is `accepts-invalid-syntax`. CPython's `double_star_pattern` is
+`'**' pattern_capture_target`, a name that is never `_`; `star_pattern` takes a
+capture target or the wildcard. Upstream parses `case {**_}:`, and
+`DOUBLE_STAR_WILDCARD_WITNESSES` pins both that it does and that this layer
+refuses it.
+
+The refusal is tree-sitter's reserved-word mechanism. `_` matches the `word`
+rule (`identifier`), so a bare `$.identifier` after `**` lexes `_` as a name.
+The `reserved:` config declares `pattern_capture_target`: upstream's `global`
+keywords, read from upstream's `src/grammar.json`, plus `_`. Inside
+`reserved('pattern_capture_target', …)` the lexer takes `_` as the keyword
+token, which has no action there, so the parse errors. A reserved context
+replaces the `global` set rather than adding to it, so the set carries the
+keywords too; without them `case {**if}:` would parse. Declaring any set in
+`reserved:` drops every set it does not declare, so `global` is declared as
+`($, previous) => previous`.
+
+Removing the reauthor re-admits `{**_}`; removing the keywords from
+`pattern_capture_target` admits `{**if}`; removing the `global` line drops
+every keyword reservation outside the context.
 
 ### `type_alias_statement` (`packages/python/grammar.sittir.ts:369`)
 

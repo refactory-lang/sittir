@@ -2,7 +2,6 @@
 import type { SupertypeSurface } from '@sittir/types';
 import type {
 	CasePatternList,
-	DictionarySplatPattern,
 	Lambda,
 	ListSplatPattern,
 	PatternList,
@@ -18052,7 +18051,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'expression.member'>
 				| V.Read<PythonMap, 'expression.subscript'>
 				| V.Read<PythonMap, 'identifier'>
-				| '_'
 				| T.Attribute.Parsed
 				| T.Subscript.Parsed;
 			readonly $forms: V.Form<'pattern'>;
@@ -22874,10 +22872,6 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: DictionarySplatPattern['$type'] }>
-					| SupertypeSurface<DictionarySplatPattern, T.BoundByKindId>
-					| SupertypeSurface<DictionarySplatPattern, T.ParsedByKindId>;
 			};
 			readonly returnType: {
 				readonly 'expression.lambda':
@@ -22916,10 +22910,6 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: DictionarySplatPattern['$type'] }>
-					| SupertypeSurface<DictionarySplatPattern, T.BoundByKindId>
-					| SupertypeSurface<DictionarySplatPattern, T.ParsedByKindId>;
 			};
 			readonly returnType: {
 				readonly 'expression.lambda':
@@ -22958,10 +22948,6 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: DictionarySplatPattern['$type'] }>
-					| SupertypeSurface<DictionarySplatPattern, T.BoundByKindId>
-					| SupertypeSurface<DictionarySplatPattern, T.ParsedByKindId>;
 			};
 			readonly returnType: {
 				readonly 'expression.lambda':
@@ -23000,10 +22986,6 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: DictionarySplatPattern['$type'] }>
-					| SupertypeSurface<DictionarySplatPattern, T.BoundByKindId>
-					| SupertypeSurface<DictionarySplatPattern, T.ParsedByKindId>;
 			};
 			readonly returnType: {
 				readonly 'expression.lambda':
@@ -23054,10 +23036,6 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: DictionarySplatPattern['$type'] }>
-					| SupertypeSurface<DictionarySplatPattern, T.BoundByKindId>
-					| SupertypeSurface<DictionarySplatPattern, T.ParsedByKindId>;
 			};
 			readonly returnType: {
 				readonly 'expression.lambda':
@@ -23098,10 +23076,6 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: DictionarySplatPattern['$type'] }>
-					| SupertypeSurface<DictionarySplatPattern, T.BoundByKindId>
-					| SupertypeSurface<DictionarySplatPattern, T.ParsedByKindId>;
 			};
 			readonly type: {
 				readonly 'expression.lambda':
@@ -24378,10 +24352,6 @@ export interface PythonMap extends V.GrammarMap {
 					| Exclude<PythonMap['nodes']['pattern.rest'], { readonly $type: ListSplatPattern['$type'] }>
 					| SupertypeSurface<ListSplatPattern, T.BoundByKindId>
 					| SupertypeSurface<ListSplatPattern, T.ParsedByKindId>;
-				readonly 'pattern.rest.map':
-					| Exclude<PythonMap['nodes']['pattern.rest.map'], { readonly $type: DictionarySplatPattern['$type'] }>
-					| SupertypeSurface<DictionarySplatPattern, T.BoundByKindId>
-					| SupertypeSurface<DictionarySplatPattern, T.ParsedByKindId>;
 			};
 		};
 		readonly 'expression.member': {

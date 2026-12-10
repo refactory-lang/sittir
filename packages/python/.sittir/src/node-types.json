@@ -3291,10 +3291,6 @@
         "required": true,
         "types": [
           {
-            "type": "_",
-            "named": false
-          },
-          {
             "type": "attribute",
             "named": true
           },

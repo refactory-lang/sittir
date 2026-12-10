@@ -4712,7 +4712,7 @@ export function coerceToCall(input: T.Call.Loose): ReturnType<typeof F.buildCall
 export function resolveTypedParameter_name(
 	value: T.TypedParameter.LooseConfig['name']
 ): Admit<T.TypedParameter['_name']> {
-	return _resolveOne<T.Identifier | T.ListSplatPattern | T.DictionarySplatPattern>(value, _K13, _super_splat_pattern);
+	return _resolveOne<T.Identifier | T.ListSplatPattern | T.MapRestPattern>(value, _K13, _super_splat_pattern);
 }
 
 export function resolveTypedParameter_type(
@@ -8994,14 +8994,7 @@ export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<type
 export function resolveMapRestPattern_pattern(
 	value: T.MapRestPattern.LooseConfig['pattern']
 ): Admit<T.MapRestPattern['_pattern']> {
-	return _keywordOr(value, [['_', TSKindId.Underscore] as const], () =>
-		coerceMixedEnumStorage(
-			_resolveKindEnum(value, [TSKindId.Underscore], () =>
-				_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(value, _K13, _K57)
-			),
-			[['_', TSKindId.Underscore] as const]
-		)
-	);
+	return _resolveOne<T.Identifier | T.Subscript | T.Attribute>(value, _K13, _K57);
 }
 
 export function coerceToMapRestPattern<const I extends T.MapRestPattern.Loose>(
@@ -9014,7 +9007,7 @@ export function coerceToMapRestPattern<const I extends T.MapRestPattern.Loose>(
 			readonly $type: TSKindId.MapRestPattern;
 			readonly pattern: () => FoldRead<
 				I extends { readonly $type: unknown } | string ? I : I extends { readonly pattern: infer X } ? X : I,
-				{ readonly _: TSKindId.Underscore },
+				{},
 				T.Identifier
 			>;
 		},
@@ -9027,23 +9020,10 @@ export function coerceToMapRestPattern(input: T.MapRestPattern.Loose): ReturnTyp
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapRestPattern))
 		currentHandle()?.admit?.(TSKindId.MapRestPattern, [input], undefined, true);
 	return F.buildMapRestPattern(
-		_keywordOr(
+		_resolveOne<T.Identifier | T.Subscript | T.Attribute>(
 			configFieldOr(input, 'pattern', () => input, TSKindId.MapRestPattern),
-			[['_', TSKindId.Underscore] as const],
-			() =>
-				coerceMixedEnumStorage(
-					_resolveKindEnum(
-						configFieldOr(input, 'pattern', () => input, TSKindId.MapRestPattern),
-						[TSKindId.Underscore],
-						() =>
-							_resolveOne<T.Identifier | T.Subscript | T.Attribute | TSKindId.Underscore>(
-								configFieldOr(input, 'pattern', () => input, TSKindId.MapRestPattern),
-								_K13,
-								_K57
-							)
-					),
-					[['_', TSKindId.Underscore] as const]
-				)
+			_K13,
+			_K57
 		)
 	);
 }
