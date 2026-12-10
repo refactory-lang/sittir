@@ -64,7 +64,7 @@ it. A choice there would split each form of the literal in two, so the literal
 keeps its two forms: `hex_floating_point_literal_arm1`, digits with an optional
 point after them, and `hex_floating_point_literal_arm2`, digits after a point.
 
-Upstream's corpus entry "floating point literals" holds `0x5.4;`, so the
-validators leave it out as a parse error. The local entry "floating point
-literals, each hex one with its binary exponent" is that entry with `0x5.4p0;`
-in its place.
+Upstream's corpus entry "floating point literals" holds `0x5.4;`, which parses
+with an error, so the validators leave the entry out. The local entry "floating
+point literals, each hex one with its binary exponent" is that entry with
+`0x5.4p0;` in its place.
