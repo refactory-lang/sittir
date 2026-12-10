@@ -1,13 +1,16 @@
 # sittir's native runtime on ast-grep's Rust port of tree-sitter: design
 
-**Status:** draft, 2026-12-10, not approved. A fork of sittir-brainstorm wrote it at the user's request. Brainstorm checked its claims about the port's activity, its open crash reports and the engine's export list against the repos. Nothing in it was built or measured. Every number about the port is its author's, on ast-grep's workload.
+**Status:** draft, 2026-12-10, not approved. A fork of sittir-brainstorm wrote it at the user's request. Brainstorm checked its claims about the port's activity, its open crash reports and the engine's export list against the repos. Nothing in it was built or measured. The user gave the why on 2026-12-10 (call 1) and held the spikes. Asked which fork (call 2), the user chose "Wait": no fork now, revisited if upstream tree-sitter or ast-grep adopts the Rust core. Calls 3–7 wait with it. Every number about the port is its author's, on ast-grep's workload.
 **Scope:** the tree-sitter runtime that sittir's native crates link (`sittir-engine`, and through it `sittir-core` and the grammar crates), the walk probe that measures that runtime, and the gates that prove a swap. The tree-sitter CLI and web-tree-sitter at codegen stay as they are (§ What stays).
 
 ## The request
 
 The user, 2026-12-10: "spec 6 (fork this too - with max effort) swap out tree-sitter for the ast-grep's rust port https://github.com/HerringtonDarkholme/tree-sitter - https://ast-grep.github.io/blog/tree-sitter-rust-rewrite".
 
-The user hasn't said what the swap should buy. The answer decides the gate a swap must pass, so it is call 1.
+**Why** (the user, 2026-12-10, call 1): "A runtime sittir can change", with the question "Is the api/can the api be easier to hook into than rust bindings for the c library?"
+- **As shipped, no; it's a little less.** The user asked twice, the second time as "is the api any more expressive/hookable then rust bindings over the c api?". The port's public Rust API is upstream 0.27.1's less three functions: 137 against 140, nothing added, with `Query::deep_clone`, `Language::is_parseable` and `Parser::set_logger_unchecked` gone. Its only callbacks are upstream's parse-progress and query-progress callbacks. The port keeps upstream's API on purpose. Its binding mounts the Rust core as a private module (`mod core_impl` in `lib/binding_rust/lib.rs`), and every public call, `TreeCursor::goto_first_child` and the rest, still goes through the `ffi::ts_*` C-ABI functions, which the core now defines in Rust.
+- **It can be.** The core's own modules (`subtree`, `tree`, `tree_cursor`, `parser`) are already `pub` inside that private module. A sittir fork that exposes them can read the accepted parse in Rust, with no C ABI between, which is approach C.
+- **The cost** is a fork sittir maintains, rebased on upstream, with the core's private layouts moving under sittir (calls 2 and 3).
 
 ## What the port offers
 
@@ -281,6 +284,9 @@ flowchart LR
 7. **Abort policy.** Accept that a parse can abort the process, add a guard sittir owns (an input-size limit, say), or fix the port so the parse returns `None`.
 
 ## Proposed spikes
+
+Not yet (the user, 2026-12-10).
+
 
 - **S1, the walk probe A/B.**
   - Build the walk probe twice against all eight grammars' `parser.c` and `scanner.c`: `=0.27.1`, and `tree-sitter-sg =0.27.0`.
