@@ -334,14 +334,14 @@ Task 1c keeps the rules.
     - where `$with`, `$set` and the portable round trip carry a unit's sides, and object storage's unit sides.
   - **Red first, in both storages.** Each case renders as its source, both from its structure (a snapshot) and after a `$with` that keeps the flag:
     - rust: `const /* c */ fn f() {}`, `unsafe /* c */ fn f() {}`, `impl S { default /* c */ fn f() {} }`, `static /*d*/ mut X: i32 = 1;`, `let mut /*c*/ x = 1;`;
-    - typescript: `async /* c */ function f() {}`, `abstract /* c */ class C {}`, `class C { static /* c */ async m() {} }`;
+    - typescript: `async /* c */ function f() {}`, `class C { static /* c */ async m() {} }`;
     - python: `async \` then a newline and `def f(): pass`.
-    A `$with` that turns the flag off drops the comment. `& @ mut x`, `let @ mut x = 1;` and `static @ mut X: i32 = 1;` build back exactly in a portable round trip, so their rows in `read-keeps-error.test.ts` move to the exact table and the arena plan's Task 6f Step 4 loses its flag half.
+    A `$with` that turns the flag off drops the comment. `let @ mut x = 1;` and `static @ mut X: i32 = 1;` build back exactly in a portable round trip, so their rows in `read-keeps-error.test.ts` move to the exact table and the arena plan's Task 6f Step 4 loses its flag half. Typescript's `abstract /* c */ class C {}` and rust's `& @ mut x` are fixed-token cases, not flag cases (`abstract` and `reference_expression_mut`'s `mut` are fixed text of their kinds), so they stay as they are.
   - **Replaced test:** `owner_passes_an_entry_forward_over_a_flag_and_never_gives_a_flag_a_side` becomes a test that `owner` gives the entry to the flag: trailing on the flag's row, leading before it.
   - **The parity test's expected placements:** list every placement that moves from a slot onto a flag, per case: node, side, kind and span, before and after.
   - **The census:** the upstream "Impls with default functions" row should go back to `whitespace` once the `ERROR` at `default` trails `const`. Not checked.
   - **Cost, stated in the scope and confirmed at the final gate:**
-    - A flag with no sides adds nothing measurable. A node with no unit sides pays at most one check before any flag's side lookup, not a search per flag, in the render and in arena preparation alike.
+    - A flag with no sides adds nothing measurable. A present flag on a node with no unit sides costs one constant-time check (a find over an empty slice), with no search and no allocation, in the render and in arena preparation alike; an absent flag costs nothing.
     - No node holds an entry for a flag with no sides: the typed read pushes a flag's unit-side entry only when an extra sits beside it.
     - No flag path reaches the unit-span reparse (`Engine::unit_span` through `readUnitSpan`, which `Arena.#siteSpan` calls for a unit's cell). A flag's sides are found by its site, never by its keyword's span. A path that needs the keyword's span is a stop, reported before it is built.
     - The paired build, edit and render rows move by no more than the A/A floor, in both storages.
