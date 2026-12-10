@@ -60,6 +60,9 @@ The maintainer's rulings this spec carries, quoted. A proposal starts from them 
     - The claim tests the name: an instance method's first parameter is an untyped `self`, and a `@classmethod`'s an untyped `cls` (a `@staticmethod` takes none). A def in a class body that fails the test (84 methods: 75 instance methods and 9 classmethods), or that has no positional parameter (10), reads as `declaration.function` and keeps its parameters and decorators.
     - `__new__`, `__init_subclass__` and `__class_getitem__` keep `cls` first in `parameters`, as written (65 methods).
     - A def under a compound statement in a class body stays a function (81 methods).
+- **"Eligibility, then the AST"** (2026-12-10, settling whether a getter and a setter are kinds, after "getterness/setterness can't be composed" and "not composable with other modifiers, i.e. readonly set doesn't mean anything.... need a principled approach here i like kinds..."). Where a fact changes no slot's admission, the compiler AST decides: a fact every compiler AST makes a node of its own is a kind, and one the AST keeps as a token, flag or field is a modifier. A getter and a setter stay kinds. See §3.3.
+- **The import and export standard** (2026-12-10: "maybe we need to come of with a cohesive standard for imports and exports"; then "Move under declaration.import (Recommended)", "Reshape to tsc (Recommended)" and "Approve as drafted (Recommended)"; on what an import loads, "module with package or other as an alias....", then "Yes, synonyms reach slots"; on exports, "inline export declarations should be raiseable to pub(crate)/internal scope"). See §3.6 and §4.2.
+- **Exports on the visibility scale, and modifiers by owner** (2026-12-10: "public, as rust's pub (Recommended)", "Namespaced by owner (Recommended)" and "No, the claim suffices (Recommended)"). Typescript's inline `export` is the level `public`, as rust's `pub` is, and a transform raises it with `$as` to `public.internal`. A modifier's name means one fact within its owner, the feature that declares it. `export` is no synonym of `public`: typescript's claim maps it. See §3.6, §4.2 and §4.3.
 - **A node is its kind and its modifiers** (2026-12-09: "Modifier, not flag", "Kind = eligibility", "Exclusive values in $path" and "Modifiers may narrow", adopting design's answers to the user's questions: "I feel like flag is a storage form not a semantic one? The semantic concept may be a path transformer/modifier? I.e. can be applied on multiple paths, in any order…", "Do we need a separate concept of flag? Path + modifiers tells you everything you need to know…. Flag or not (I.e. Boolean storage is a low-level api concern) - thoughts?", "And mutual exclusivity, right ? The operator case ... but that is just another way of saying ordered.....", and "Should we permit flags to narrow types? Then we don’t have to really discriminate between paths and flags, right? It’s a language specific fact as to whether a flag restricts other slots…..").
   - A fact that changes which slots admit the node is part of its kind, as `signature` does: an interface body admits it and an object literal does not. Every other fact is a modifier, applied to many kinds in any order. "Flag" is left to the low level's boolean storage.
   - Values that exclude each other in every language are kept in the ordered `$path`, and a yes/no modifier in the unordered `$modifiers`, which replaces `$flags` ("(a) storage stays"). A yes/no modifier that carries data is kept in the path, since only a path's interface types the data ("Keep them in the path"). A guard and a builder take modifiers in any order, and the vocabulary's order binds only the stored path.
@@ -171,7 +174,7 @@ The path relation is unchanged: what lies beneath a prefix as a kind is still st
 A fact the vocabulary states about a node is a slot, part of its kind, or a modifier. Which one is the vocabulary's declaration: its authors decide it, informed by the grammars, and declare it on the fact (§3.4). The bindings name a fact the same way whichever it is (§2.1). The generator maps each claim onto the fact the vocabulary declares, and never infers which it is from a grammar's shape: a choice, a keyword or a slot's arity decides nothing (§5.2).
 
 - **Slots carry data:** a name, parameters, a body, the module `pub(in path)` names. A fact with no data is the kind's or a modifier, never a slot, and no slot restates one: nothing holds an operator, an access level or a getter's `get` beside the path that says it. A choice of values is data: a float exponent's `sign`, `+` or `-`. A token that is only present or absent is a modifier, even where it changes the value: a python complex pattern's leading minus (`sign`) and a rust receiver's `&` (`reference`).
-  - **A statement's data is its own, whatever clause the grammar wraps it in.** An import's and an export's `source` are the statement's, lifted out of the from-clause that holds them. A re-export's clause is its `exportClause`, a `clause.export` (`{ a }`) or a `clause.export.namespace` (`* as ns`). What an export exports is its `declaration` (`export function f() {}`, `export default class C {}`) or its `value` (`export default x;`, and typescript's `export = x;`): one name for the value a module exports, whichever keyword exports it.
+  - **A statement's data is its own, whatever clause the grammar wraps it in.** An import's and a re-export's `module` are the statement's, lifted out of the from-clause that holds them, and a statement's bindings are its `names` (§3.6).
 - **A fact that changes which slots admit the node is part of its kind** (the user, 2026-12-09: "Kind = eligibility"). A kind has a fixed place in the path, and a node has one deepest kind. A path beneath another narrows, never widens: it may add slots and narrow a slot's kind-set; it never makes a required slot optional, and it never admits a kind the path above it does not.
   - `signature`, a declaration with no implementation, which an interface body admits and an object literal does not: `declaration.member.method.signature`.
   - A rust block's `try`, `async`, `gen`, `const` and `unsafe`, `statement.block.try` and the rest: each wraps a body block, fifteen slots admit only a plain block, and a const block is a pattern as well. `move` is a modifier of the async and gen blocks, so `async move { }` is `statement.block.async` with `move`.
@@ -179,7 +182,10 @@ A fact the vocabulary states about a node is a slot, part of its kind, or a modi
   - Typescript's class `static` block, `declaration.member.static_block`, which only a class body admits.
   - Typescript's abstract method signature, `declaration.member.method.signature.abstract`: only a class body admits it, and it admits no `async`, `readonly` or `static`.
 
-  A getter and a setter are kinds of their own as well, beneath the `declaration.member.accessor` namespace (2026-12-08: "let it be a kind under an accessor subnamespace").
+- **Where a fact changes no slot's admission, the compiler AST decides** (the user, 2026-12-10: "Eligibility, then the AST"). A fact that every compiler AST modelling it makes a node kind of its own is a kind. A fact the AST keeps as a token, flag or field of one node is a modifier.
+  - A getter and a setter are kinds of their own, beneath the `declaration.member.accessor` namespace (2026-12-08: "let it be a kind under an accessor subnamespace"). No slot admits one and not the other, but tsc and Roslyn each give them a node, and tsc's `AccessorDeclaration` is a union, not a node, so `accessor` stays a namespace.
+  - Operators, receivers, declaration keywords, access levels (the private name included), a field's `?` and `!`, a parameter's `?` and `asserts` are values: a token, flag or field in at least one compiler's AST. So is rust's const generic parameter, a node in syn but a field in rustc_ast.
+  - One named exception: python's `from __future__ import x` keeps its own path, `statement.import.future`, though python's `ast` reads it as an `ImportFrom` (the user, 2026-12-10: "Keep its own path").
 - **Every other fact is a modifier, given in any order** (the user, 2026-12-09: "Modifier, not flag"). A modifier applies to many kinds: `static`, `async` and the access levels each modify methods, fields and more. It is declared on the kind that has it and holds for every kind beneath, and it has one owner, as a slot does (§4.1). It is no slot: on the surface it is an is-guard and a builder step (below), and its guard passes alongside every path beneath its kind, so `is.declaration.member.method.async(x)` holds for an async static method. A node stands wherever its kind does, whatever its modifiers. A modifier may still narrow its own node's slots, as a field's `!` refuses an initializer (below), or carry data, as `public.restricted` holds `scope`.
 - **A modifier is kept in the path or in `$modifiers`** (the user, 2026-12-09: "(a) storage stays"). A node holds its path, `$path`, and its other modifiers, `$modifiers`:
   - **Modifiers that exclude each other are kept in the path.** The values of one fact exclude each other: the operator, the receiver, the declaration keyword, the access level, an export's form, a typescript field's `?` and `!`. A node has one of them, in one place in its ordered path, so its type keeps them apart and a slot's kind-set can name one (the user, 2026-12-09: "Exclusive values in $path"). A method's access level is `declaration.member.method.public`, `.public.internal`, `.public.restricted`, `.protected` or `.private`; a rust receiver is `declaration.parameter.receiver.owned` (`self`, `mut self`), `.reference` (`&self`) or `.reference.exclusive` (`&mut self`); a binary's operator is `expression.binary.arithmetic.add` and its siblings. No slot holds a value kept in the path, so the portable surface has no enumeration type. A node whose source states no value has its path without one: a method that spells no level is `declaration.member.method` (§4.3), and a typed receiver (`self: Box<Self>`) is `declaration.parameter.receiver` with its `type`.
@@ -199,7 +205,7 @@ A fact the vocabulary states about a node is a slot, part of its kind, or a modi
   - **Equality is strict.** `expression.binary.comparison.equal` and `.not_equal` compare without coercion in every language: python's and rust's `==` and `!=`, typescript's `===` and `!==`. Typescript's coercing `==` and `!=` are `.loose_equal` and `.loose_not_equal`, siblings owned by `coercive-equality` (§4.3), so a guard for `equal` never holds for a coercing comparison.
   - **A comparison chain is a form of its own.** Python's `a < b <= c` is one node holding its first operand and a list of comparators, each an operator and the operand after it, so no one operator says what the node compares. A comparison with one comparator reads as `expression.binary.comparison.<op>` with `left` and `right`, as rust's and typescript's do. One with two or more is `expression.binary.comparison.chain`, which holds its comparators as links: each link is an `element.comparator.<operator>`, its path naming its operator as `expression.binary`'s does (`element.comparator.comparison.less`, `.membership.not_in`, `.identity.is_not`), so the chain's operators are in its links' paths and still no slot holds one.
 - **A method's receiver is a value kept in the path.** A method that takes an instance is `declaration.member.method`, with no receiver in its path. One that takes its class is `declaration.member.method.class`, python's `@classmethod`, whose `cls` is implicit as `self` is. One that takes neither is `declaration.member.method.static`: python's `@staticmethod` and rust's associated function with no receiver, neither `self` nor a typed `self: Box<Self>`. Typescript's `static` method is `.static` too (the user, 2026-12-09: "`.static`", chosen over `.class`). JavaScript binds no receiver to a static method: its `this` is whatever the call supplies, the constructor it was called on or `undefined` once the method is detached, and an instance does not reach it. Python binds `cls` when the method is looked up, through the class or an instance, and it stays bound. So a JavaScript static has no receiver of its own, as python's `@staticmethod` and rust's associated function have none (the user accepted that reason the same day: "That's fine"). The receiver is written after `signature` and before the access level: `declaration.member.method.signature.static`, `declaration.member.method.static.private`. A field's `static` is kept in `$modifiers` (the user, 2026-12-09, of static and class methods as paths on methods: "And this is the portable api"). Each language's spelling is claimed in its own `bindings.scm`, python's decorators and its implicit `self` and `cls` as its getter's `@property` and lone `self` are, and no general mechanism reads them (the user: "language-specific convention-based lowering so it is part of the bindings.scm vs. future universal lowering work").
-- **An import's or an export's form is a value kept in the path, and type-only is a modifier in `$modifiers`.** Flow's `import typeof` is `statement.import.typeof`, `export default …` is `statement.export.default`, and `export * from …` is `statement.export.all`. Each value is pinned by the keyword or the `*` that spells it, and an export that spells none is `statement.export`. A type-only import or export has `typeOnly` whatever its form, since the form and the `type` keyword combine: `export type * from …` is `statement.export.all` with `typeOnly`.
+- **An import's or an export's form is a kind, and type-only is a modifier in `$modifiers`** (§3.6). A form changes which slots admit a binding (python's `import` admits only the namespace form), and tsc gives each form a node. An exported declaration has the visibility level `public`, and a default export also the modifier `default` (§3.6). A type-only import or export has `typeOnly` whatever its form: `export type * from …` is a `statement.export` with `typeOnly`.
 - **What `$modifiers` holds.** It includes `static`, `async`, `abstract`, `readonly`, `declare`, `override`, `const`, `unsafe`, `default`, `move`, `optional`, `generator`, `imaginary`, `privateName` and `computed`, and a binding's modifiers (below).
   - `static` on fields, properties and accessors. A method's is one of its receivers (above).
   - `async` names every async form: a function, a closure, typescript's `for await` and `await using`, and python's `async for` and `async with`.
@@ -259,7 +265,7 @@ A fact the vocabulary states about a node is a slot, part of its kind, or a modi
   On a node `$path` is type-only: a portable node's type carries it to select the node's interface, and no value exists at run time. The runtime tag is `$type`, and `is` decides a node's kind from `$type`, the node's own predicates and its modifiers (§9). Low-level configs name their kind the same way with `$type`, through a generic `build` keyed by it; a portable structure uses `$path` because `$type` is per grammar.
 - **A path beneath another extends it with `$path` narrowed to its own:** `extends SubKindOf<Parent<G>>`, where `SubKindOf` (in `utils.ts`) maps the parent's slots over unchanged except `$path`, which becomes the template `` `${parent}.${string}` ``, and the path declares its literal. The checker then reports a path that widens a shared slot as an incorrect `extends`. Because every slot is typed through the map (`Slot`), that check reaches every slot: a path's fill must fit within its parent's. `SubKindOf` is applied to interfaces only, never to a union.
 - **Each fact is declared where it is kept.** A kind, and a modifier kept in the path, is declared as a path. A fact whose values exclude each other has no declaration of its own: its values are the paths of the kind that has them, in the vocabulary's order, and a value many kinds share is stated once beneath a namespace of its own, each kind's path for it being `RefinedBy` the kind and the value (§3.3). Every other value kept in the path extends `ModifierOf<'<fact>'>`, naming its fact, so a reader tells it from a kind (the user, 2026-12-09: "Marker naming the fact"): the receiver's `static` is `interface Static<…> extends SubKindOf<Method<…>>, ModifierOf<'receiver'> {}`. A modifier kept in `$modifiers` is declared on the kind that has it, and holds for every kind beneath. Each has one owner, the base or a feature, as a slot does (§4.1). It is declared with the marker type `Flag`, never `boolean`: `readonly static?: Flag`. A `boolean` slot is data, as a boolean literal's `$value` is (§3.3).
-- **A modifier in `$modifiers` is its name.** Modifiers are not numbered: a node's `$modifiers` read as the names that hold on it (`$modifiers: ['async', 'override']`), a build takes the names it sets, and `is.<path>.<modifier>` tests one. The vocabulary path list in `@sittir/common`'s `portable/vocabulary-paths.ts` lists the modifiers each path keeps in `$modifiers` (`vocabularyFlags`: the path, the segment and the modifier), written from the vocabulary's `Flag` declarations, so a name is the same modifier wherever it is declared and the vocabulary may declare any number of them. Each bound grammar's portable module tests a modifier on a node with one plan per kind and modifier (`queryFlags`). A kind's `$modifiers` names are the ones it declares with `Flag`, each gated by its owner as a slot is (§4.4), and the kind's guards and steps are typed by those names.
+- **A modifier in `$modifiers` is its name.** Modifiers are not numbered: a node's `$modifiers` read as the names that hold on it (`$modifiers: ['async', 'override']`), a build takes the names it sets, and `is.<path>.<modifier>` tests one. The vocabulary path list in `@sittir/common`'s `portable/vocabulary-paths.ts` lists the modifiers each path keeps in `$modifiers` (`vocabularyFlags`: the path, the segment and the modifier), written from the vocabulary's `Flag` declarations, so a name is one modifier within its owner, the feature that declares it (§4.2), and the vocabulary may declare any number of them. Each bound grammar's portable module tests a modifier on a node with one plan per kind and modifier (`queryFlags`). A kind's `$modifiers` names are the ones it declares with `Flag`, each gated by its owner as a slot is (§4.4), and the kind's guards and steps are typed by those names.
 
 ### 3.5 Sub-grammars
 
@@ -321,6 +327,117 @@ The matcher's and the transcriber's token trees are one kind each, since rustc's
 
 **The check.** `tool vocabulary-features --check` reports an alias whose target lies across a sub-grammar boundary (rule 2). It also reports a slot whose type spells kinds of two levels, one of them a sub-grammar, outside an `AnyWith…` type (rule 3), beside item 20's checks (§10).
 
+### 3.6 Imports and exports
+
+An import declares names in its file. An export declares names among its module's exports. Each name either one declares comes from one binding, and the bindings are declarations (the user, 2026-12-10: "Move under declaration.import"). Every slot is named for its role (§3.3), and what is a kind follows §3.3: eligibility first, then the compiler AST. The user asked for this standard on 2026-12-10 ("a cohesive standard for imports and exports") and approved it the same day.
+
+**The rules.**
+1. **What an import loads is `module`:** the unit a module adapter turns into files. That covers typescript's module specifier, python's module, go's import path, rust's crate and java's `requires` module (the user: "module for both", then "module with package or other as an alias"). A re-export's source is `module` too. `package` and the other languages' words are the slot's synonyms (§4.2; the user, 2026-12-10: "Yes, synonyms reach slots").
+2. **What a binding declares is `name`,** its identity in the scope it declares into: the file's scope for an import, and the module's exports for an export. Where the source writes no rename, `name` holds the name as written and the other side is absent, as tsc's specifiers hold it.
+3. **The other side is named for what it references:**
+   - `export`: a module's export, in an import specifier or a re-export specifier;
+   - `local`: the file's own declaration, in an export specifier;
+   - `module`: a whole module, in a namespace binding;
+   - `path`: an item a qualified path reaches, where the item's kind varies. That covers rust's `use`, java's `import`, typescript's `import x = A.B` and C#'s `using`.
+4. **A binding's form is its kind; a rename is no form.**
+   - The forms are kinds by eligibility: python's `import` admits only the namespace form, and its `from` the named and wildcard forms. tsc gives `ImportSpecifier` and `NamespaceImport` nodes of their own.
+   - A rename is a field in tsc, python's `ast`, rustc_ast, go/ast and Roslyn, so a renamed binding is its form with `name` set.
+   - An import that declares nothing has no form of its own. Typescript's `import 'm'` holds no binding, and go's `import _ "m"` binds the blank identifier, which declares nothing.
+5. **An export mirrors the import it satisfies:**
+   - a re-export specifier is `{export, name}`, as an import specifier is;
+   - `export * as ns from 'm'` is `declaration.export.namespace{name}`, as `import * as ns` is `declaration.import.namespace{name}`.
+6. **A statement holds its bindings in `names`,** python's `ast` word, on both sides: python's list, go's specs, rust's use tree, java's one path, typescript's import clause and its export clause. A clause node stays where tsc nests it.
+7. **Exports take tsc's shape** (the user, 2026-12-10: "Reshape to tsc"):
+   - An exported declaration has the visibility level `public`, as rust's `pub` item has (the user, 2026-12-10: "public, as rust's pub"): `export function f() {}` reads `declaration.function.public`, as `pub fn f() {}` does, and a declaration that isn't exported has no level (§4.3). Typescript's bindings claim `export` as `public`, as rust's claim `pub`, and `export` is no synonym of `public` ("No, the claim suffices"). Not checked: how a claim reads the level from `export_statement`, the parent that spells it.
+   - A default export also has the modifier `default`, owned by `javascript-modules`, the feature that declares exports ("Namespaced by owner", §4.2). tsc's `ModifierFlags` hold both. Rust's specialization `default` leaves `declaration.function` by a variance patch to rust's grammar, since rustc admits it only on impl items (not checked), so `default` on `declaration.function.public` is the export's alone.
+   - `export default x` and `export = x` are one kind, `statement.export.assignment` (tsc's `ExportAssignment`), and `export =` is its modifier `equals` (tsc's `isExportEquals`; the user, 2026-12-10: "statement.export.assignment", "equals").
+   - `statement.export` is tsc's `ExportDeclaration`: re-exports and export lists, with `names` and `module`. `export * from 'm'` is a `statement.export` with a `module` and no `names`, as tsc's has no clause.
+
+   **An inline export can be raised** (the user, 2026-12-10: "inline export declarations should be raiseable to pub(crate)/internal scope (though we do need to come up a concept for that)"). The scale is visibility, `modifier.visibility` (§4.3), and the level is `public.internal`, "its compilation unit": a transform or a translation raises `declaration.function.public` with `$as` to `declaration.function.public.internal`, which rust renders `pub(crate) fn f() {}` and C# `internal`. Typescript composes only module-visibility's `public` paths, the one module level it spells.
+
+A binding with no node of its own is held bare in its holder's slot, and its form is its holder's:
+- python's `import a.b` holds `a.b` in `names`, a namespace binding that declares `a`;
+- rust's `use a::b` holds `a::b`, a named binding that declares `b`;
+- java's `import a.b.C` holds `a.b.C`, which declares `C`.
+
+The segment a bare binding declares is a fact of its holder's path, which the resolver reads.
+
+**The forms.**
+
+| form | path | slots | declares | references |
+|---|---|---|---|---|
+| named | `declaration.import.specifier` | `name`, then `export` or `path` | `name`, else the last segment of `path` | one export, or one item by path |
+| namespace | `declaration.import.namespace` | `name?`, `module?` | `name`, else the module's own name | the module |
+| default | `declaration.import.clause` (typescript) | `name?`, `specifiers?` | `name` (tsc's `ImportClause.name`) | the export named `default` |
+| wildcard | `clause.import.wildcard` | `module?` or `path?` | nothing | every export of the module, or every member the path reaches |
+| export specifier | `declaration.export.specifier` | `name`, then `local` or `export` | `name`, among the module's exports | a local declaration, or the source module's export |
+| export namespace | `declaration.export.namespace` | `name` | `name`, among the module's exports | the source module |
+
+A statement that is itself one binding is a declaration by the same rule:
+- `declaration.import.package` is rust's `extern crate` (an item in rustc; `crate` is rust's synonym of `package`), with `{module, name?}`;
+- `declaration.import.alias` is typescript's `import x = …` (tsc's `ImportEqualsDeclaration`). It holds `{name, module}` for `require('m')` and `{name, path}` for `A.B`.
+
+`statement.import` and `statement.import.from` stay statements, as tsc's `ImportDeclaration` and python's `Import` and `ImportFrom` are. These hold no binding of their own and stay clauses:
+- `clause.import.wildcard`;
+- `clause.import.list` and `.list.scoped`;
+- `.relative`;
+- `.attribute`;
+- `clause.export`.
+
+Two more points:
+- Typescript's `import('m')` stays a call, as tsc's `ImportCall` is, and its type form mirrors it, `type.expression.call.import`, with the specifier in its `arguments`.
+- `typeOnly` is a modifier on every form, as tsc's `isTypeOnly` is a flag.
+
+**Imports, by language.**
+
+| language | source | reading |
+|---|---|---|
+| typescript | `import { a } from 'm'` | `statement.import{module: 'm', names: clause{specifiers: [specifier{name: a}]}}` |
+| typescript | `import { a as b } from 'm'` | `specifier{export: a, name: b}` |
+| typescript | `import * as ns from 'm'` | `namespace{name: ns}` |
+| typescript | `import x from 'm'` | `clause{name: x}` |
+| typescript | `import 'm'` | `statement.import{module: 'm'}`, with no binding |
+| typescript | `import x = require('m')` | `declaration.import.alias{name: x, module: 'm'}` |
+| typescript | `import x = A.B` | `declaration.import.alias{name: x, path: A.B}` |
+| python | `import a.b` | `statement.import{names: [a.b]}`, which declares `a` |
+| python | `import a.b as c` | `namespace{module: a.b, name: c}` |
+| python | `from m import x` | `statement.import.from{module: m, names: [x]}` |
+| python | `from m import x as y` | `specifier{export: x, name: y}` |
+| python | `from . import x` | `relative{level: 1}` |
+| python | `from m import *` | `wildcard` |
+| rust | `use a::b;` | `statement.use{names: a::b}`, which declares `b` |
+| rust | `use a::b as c;` | `specifier{path: a::b, name: c}` |
+| rust | `use a::{b, c};` | `names: list.scoped{path: a, list: {items}}` |
+| rust | `use a::*;` | `wildcard{path: a}` |
+| rust | `extern crate serde as s;` | `declaration.import.package{module: serde, name: s}` |
+| go | `import "fmt"` | `namespace{module: "fmt"}`, which declares the package's own name |
+| go | `import f "fmt"` | `namespace{module: "fmt", name: f}` |
+| go | `import . "fmt"` | `wildcard{module: "fmt"}` |
+| go | `import _ "fmt"` | `namespace{module: "fmt", name: _}`, which declares nothing |
+| java | `import a.b.C;` | `statement.import{names: a.b.C}`, which declares `C` |
+| java | `import a.b.*;` | `statement.import{names: wildcard{path: a.b}}` |
+| java | `import static a.B.m;` | `names: a.B.m`, with `static` |
+| C# | `using System.Text;` | `wildcard{path: System.Text}`, every type of the namespace (not checked) |
+| C# | `using A = X.Y;` | `specifier{path: X.Y, name: A}` (not checked) |
+| C# | `using static System.Math;` | `wildcard{path}`, with `static`, as java's (not checked) |
+
+**Exports, by language.**
+
+| language | source | reading |
+|---|---|---|
+| typescript | `export { a, b as c };` | `statement.export{names: clause{specifiers: [specifier{name: a}, specifier{local: b, name: c}]}}` |
+| typescript | `export { a as b } from 'm';` | `statement.export{module: 'm', names: clause{specifiers: [specifier{export: a, name: b}]}}` |
+| typescript | `export * from 'm';` | `statement.export{module: 'm'}` |
+| typescript | `export * as ns from 'm';` | `statement.export{module: 'm', names: namespace{name: ns}}` |
+| typescript | `export function f() {}` | `declaration.function.public` |
+| typescript | `export default function f() {}` | `declaration.function.public`, with `default` |
+| typescript | `export default x;`, `export = x;` | `statement.export.assignment{value: x}`; the second with `equals` |
+| typescript | `export import x = A.B;` | `declaration.import.alias.public{name: x, path: A.B}` |
+| typescript | `export type { T };` | `statement.export`, with `typeOnly` |
+| rust | `pub use a::b as c;` | `statement.use.public`, whose bindings are import forms, as rustc holds a re-export |
+| java | `requires m;`, `exports a.b to m;`, `opens a.b;` | `{module}`; `{package, modules}` |
+| python, go, C# | none | python's `__all__` is an assignment; go's capital letter and C#'s `public` are visibility |
+
 ## 4. Features and synonyms
 
 Nothing in the vocabulary is language-specific; it is feature-specific. A language that is not object-oriented has no classes, and that is a fact about a feature it does not compose, not a fact about the language. The portable API aligns the mechanics; features and synonyms align the terminology: **features** decide which kinds, slots and modifiers a language has, and **synonyms** let any language's word for one of them be written.
@@ -347,20 +464,22 @@ Nothing in the vocabulary is language-specific; it is feature-specific. A langua
 ### 4.2 Synonyms
 
 - **A name is the neutral term where one exists.** A path's segment, and a modifier, takes the term no language owns when there is one, and the term the languages share otherwise. A language's own word for it is a synonym: a method's receiver is `declaration.parameter.receiver`, with the synonyms `self` and `this`. A segment that is one language's word for a fact no other language has keeps it (`comprehension`, `turbofish`).
-- **A synonym spells one segment or one modifier.** It stands for the canonical name at the position it names, so a path written with synonyms has the canonical path's segments in the canonical order: `declaration.parameter.this` is `declaration.parameter.receiver`. A synonym never drops, adds or reorders a segment, which keeps it apart from a short alias: the portable surface has none, and every path is named in full.
+- **A synonym spells one segment, one modifier or one slot** (slots: the user, 2026-12-10, "Yes, synonyms reach slots"). It stands for the canonical name at the position it names, so a path written with synonyms has the canonical path's segments in the canonical order: `declaration.parameter.this` is `declaration.parameter.receiver`. A synonym never drops, adds or reorders a segment, which keeps it apart from a short alias: the portable surface has none, and every path is named in full.
 - **One table per level, shared by every language.** Each top-level namespace's file declares its level's table, from a canonical segment to its synonyms: `declaration.ts` maps `receiver` to `self` and `this`.
   - A segment keeps one meaning within its level, so its synonyms hold at every position it has beneath the level. A segment two levels share takes its synonyms in each level's table.
   - A feature's segment is in its level's table as a base segment is. A synonym is not gated: it holds only where its canonical segment does, so a map without the feature has neither.
-  - A modifier's name means one thing everywhere (§3.4), so the modifiers' synonyms are one table, beside the `Flag` marker.
+  - A modifier's name means one fact within its owner, the feature that declares it (§3.4; the user, 2026-12-10: "Namespaced by owner"), so each owner's modifiers have their own synonym table, beside the `Flag` marker. `static` stays declared by five features and `const` by three. `sittir tool vocabulary-features --check` refuses a kind, with the kinds beneath it, that holds two owners' modifiers of one name, so a guard and a builder step keep the bare name: `build.declaration.function.public.default(…)`.
+  - A slot's name says its role wherever it is declared (§3.3), so the slots' synonyms are one table too: `module` takes `package` (§3.6).
   - A level's own name takes no synonym, since a single-segment capture names it (§2.1).
   - The census behind the tables, which grammar says which word, is the synonyms probe (`docs/superpowers/probes/2026-10-12-vocabulary-synonyms/`).
 - **A word two languages use for two facts is a synonym of neither.** Rust's `mut` marks a binding's mutability, `mutable`, and a reference's exclusivity, `exclusive`, so it is a synonym of neither modifier. The collision rule (below) cannot see such a word, since it is a fact about meaning, so the table's author keeps it out.
 - **A word for one position of a segment is a synonym of none.** A synonym holds at every position its segment has in the level, so a word that names only one of them would name the others too. Python's TypeVarTuple names the variadic type parameter, not the varargs parameter, so `variadic` takes no synonym from it; python's ParamSpec is `param_spec`, a synonym of `parameters`, the segment's one position in the declaration level.
-- **Accepted wherever a path or a modifier is written.** In `bindings.scm`, a claim's path and its modifier captures (§2.1); on the portable surface, every `is`, `kinds` and `build` path, kind builders and modifier steps included (§3.3).
-- **Canonicalized where it is read, canonical wherever it is kept.** The bindings reader resolves each segment against the vocabulary as it reads, the canonical names at that position first and then the level's synonyms of the segments the position has, and hands on canonical paths and modifiers only (§5.3). The inventory, the map and everything generated never see a synonym. `$path`, `$type` and `$modifiers`, a language's context and portable interfaces, and every name stored or generated are canonical: a structure's `$path` is the canonical path (§8), and a synonym reaches a build through its builder's path.
+- **Accepted wherever a path, a modifier or a slot is written.** In `bindings.scm`, a claim's path and its slot and modifier captures (§2.1). On the portable surface, every `is`, `kinds` and `build` path, kind builders and modifier steps included (§3.3), and a structure's slot keys (§8).
+- **Canonicalized where it is read, canonical wherever it is kept.** The bindings reader resolves each segment against the vocabulary as it reads, the canonical names at that position first and then the level's synonyms of the segments the position has, and hands on canonical paths, modifiers and slots only (§5.3). The inventory, the map and everything generated never see a synonym. `$path`, `$type` and `$modifiers`, a language's context and portable interfaces, and every name stored or generated are canonical: a structure's `$path` is the canonical path (§8), and a synonym reaches a build through its builder's path.
 - **The collision rule.** `sittir tool vocabulary-features --check` rejects a synonym equal to:
   - at any position its canonical segment has: a sibling segment or a sibling's synonym, or a modifier that the parent kind or a kind above it declares, or that modifier's synonym. A path never takes the name of such a modifier (§3.3), and neither does a synonym;
-  - for a modifier's synonym: another modifier or another modifier's synonym, and at each kind that has the modifier, a slot of the kind, since a single-segment capture names a slot or a modifier (§2.1), or a segment or synonym beneath the kind.
+  - for a modifier's synonym: another modifier of its owner or that modifier's synonym, and at each kind that has the modifier, another owner's modifier the kind holds or that modifier's synonym, a slot of the kind, since a single-segment capture names a slot or a modifier (§2.1), or a segment or synonym beneath the kind;
+  - for a slot's synonym: at each kind that has the slot, a sibling slot or its synonym, or a modifier the kind or a kind above it declares, or that modifier's synonym.
 
   A synonym is spelled as a segment is: lower case, its words joined by `_`.
 - **The types carry each synonym.** The portable namespaces gain a key per synonym, typed as the canonical key is, so an editor offers `is.declaration.parameter.this`. A mapped type in the vocabulary adds the keys from each level's table, and the generator emits each runtime key as the canonical key's own entry, so nothing canonicalizes at run time. A synonym has no interface and no `$path` of its own.
@@ -470,7 +589,7 @@ What stays in the base: operators and keyword leaves, since a language never cla
 | value | visible to | py | ts | rs | C# | Go | C++ | Swift |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `open` | everything, and subclassed or overridden outside its module | | | | | | | `open` |
-| `public` | everything | † `name` | `public` | `pub` | `public` | † `Name` | `public` | `public` |
+| `public` | everything | † `name` | `public`, `export` | `pub` | `public` | † `Name` | `public` | `public` |
 | `package` | the modules of its package | | | | | | | `package` |
 | `public.internal` | its compilation unit: crate, assembly, package or module | | | `pub(crate)`, `crate` | `internal` | † `name` | | `internal` |
 | `public.restricted` | the ancestor module its `scope` names | | | `pub(super)`, `pub(in path)` | | | | |
@@ -480,7 +599,7 @@ What stays in the base: operators and keyword leaves, since a language never cla
 | `file` | its file | | | | `file` | | † unnamed namespace | `fileprivate` |
 | `private` | its declaring scope: its type, or its module in rust | † `__name` | `private` | `pub(self)` | `private` | | `private` | `private` |
 
-- **The level is the source's.** A node has a level where its source spells one, in a keyword or, at a †, in its name, and it reads as its kind's path for that level. A level the language assumes when nothing is spelled (rust's private, Swift's `internal`, typescript's `public`) is a fact about the language, not about the node, which reads with no level in its path.
+- **The level is the source's.** A node has a level where its source spells one, in a keyword or, at a †, in its name, and it reads as its kind's path for that level. A level the language assumes when nothing is spelled (rust's private, Swift's `internal`, typescript's `public` on a class member and, on a module-level declaration, visibility within its module) is a fact about the language, not about the node, which reads with no level in its path.
 - **A level spelled by its name is read from the name.** A build of a level's path whose name says another level is refused, rather than renaming the declaration.
 - **Rust's paths reduce to the levels they mean.** `pub(crate)`, `pub(in crate)` and `crate` are `public.internal`; `pub(self)` and `pub(in self)` are `private`; `pub(super)` is `public.restricted`, with `super` as its `scope`. Only `public.restricted` carries a scope the level lacks, so only its paths have `scope` (§3.3).
 - **A level is not a seal.** Swift orders `open` above `public` because it lets other modules subclass; elsewhere that permission is the absence of a seal (C#'s `sealed`), which is not an access level.
@@ -688,7 +807,7 @@ A `#match?` predicate whose regex is anchored at both ends and made of literal r
 
 ## 8. The structure API
 
-A **structure** is a plain object satisfying a vocabulary interface, its kind named by `$path` where its slot does not decide it (§3.4). A language types it by its build input for the path, `BuildInput<G, P>` (`input.ts`): the vocabulary interface at the path with the map's forms applied and its modifiers named, where each slot takes a structure, a node the grammar reads at that path (`nodes`) or the path's text input (`inputs`), and a slot whose kind the map decides (`decided`) takes a structure without `$path`. Structures are serializable and carry no language. A structure is only build input: a read returns a portable node (§9), never a structure.
+A **structure** is a plain object satisfying a vocabulary interface, its kind named by `$path` where its slot does not decide it (§3.4). A language types it by its build input for the path, `BuildInput<G, P>` (`input.ts`): the vocabulary interface at the path with the map's forms applied and its modifiers named, where each slot takes a structure, a node the grammar reads at that path (`nodes`) or the path's text input (`inputs`), and a slot whose kind the map decides (`decided`) takes a structure without `$path`. Structures are serializable and carry no language. A build takes a structure, and a read returns one: a portable `parse(source)` returns the source's projection, and `project(node)` gives one node's (the generated builders spec, approved 2026-11-14).
 
 - **The portable engine's `build` builds structures,** typed per kind by the language's portable interfaces (§1): a structure's kind, named or decided by its slot, selects its interface and its build entry, each slot is routed to its grammar slot, and the low-level loose builder coerces the value as its slot's contract says. It accepts the loose form: the canonical shape with each slot widened to what its grammar slot's loose coercion accepts, derived by one mapped utility, never authored. A node already on another engine comes over through `attach` (§9), not through `build`.
 - **What the portable layer adds to coercion** is only what the low-level contract cannot know:
@@ -703,7 +822,7 @@ A **structure** is a plain object satisfying a vocabulary interface, its kind na
 
 ## 9. Reading
 
-A portable engine's `parse` reads **portable nodes**: each node is read as its vocabulary kind through the map. Nothing reads a node out as a plain structure; a structure is only build input (§8).
+A portable engine's `parse` returns the source's **projection**: each node is read as its vocabulary kind through the map, and the read is a structure (§8; the generated builders spec, approved 2026-11-14). The rules below for claims, guards, `$value` leaves and error carries describe the read the projection performs. Not checked: whether `attach` survives, since a node moves to the portable surface through `project(node)`.
 
 - **A portable node is an object literal,** made the way the low-level builders make nodes. Its runtime tag is `$type`, the bound engine's grammar kind id, as on every node. Its `$path` is type-only: the node's type carries it, and no value exists at run time. Where `$type` alone does not decide the vocabulary kind (a path beneath its kind, or one grammar kind read as several kinds, such as python's `method_declaration` as `declaration.member.method` or, named by a dunder, `declaration.member.method.special`), the node's own literals and text decide it. Its `$modifiers` are a set of names: its read sets them along their routes, the envelope that unwraps it sets those it decides (below), and a build sets them by its steps. The set is client-side only, never crosses to native, and is read only by `is`. A role is tested at run time with `is` (below), which decides from `$type`, the node's own predicates and its modifiers. Every slot of its kind's interface that its language has (§4.4), inherited slots included, is a closure that is always present, so a slot is a call (`fn.name()`), as a low-level reader is. Optionality is the slot's return type (`body(): … | undefined`), and a slot the grammar gives no route returns `undefined`, as a low-level reader does for an absent slot. A slot held as data would be evaluated when the node is made, so everything that reads the tree is a closure.
 - **The interfaces stay property-shaped;** they are what `build` takes (§8). A kind's portable node type is derived from its interface the way a grammar kind's `X.Parsed` is derived from its data interface: one mapped type turns each slot into a closure and resolves slot types through a flat per-grammar table keyed by `$path`.

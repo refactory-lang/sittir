@@ -22,7 +22,7 @@ sittir works on syntax today, so each of these would work by spelling, and shado
 - **The vocabulary already states some scoping as paths.**
   - `declaration.variable.reassignable.function_scoped` is JavaScript's `var`. The `javascript-bindings` feature adds it beside `let` (`declaration.variable.reassignable`) and `const` (`declaration.variable.constant`).
   - The `scope-declarations` feature holds Python's `statement.global` and `statement.nonlocal`. `dynamic-scope` holds JavaScript's `with` (`statement.scope`).
-  - The `modules` feature and its sub-features hold imports (`statement.import`, with `names` and `source`), aliases, wildcards and exports. `package-clauses` holds Go's and Java's package clause, and `visibility` holds access levels.
+  - The `modules` feature and its sub-features hold imports (`statement.import`, with `names` and `module`), the bindings they declare (under `declaration.import` and `declaration.export`), wildcards and exports (the bindings spec §3.6). `package-clauses` holds Go's and Java's package clause, and `visibility` holds access levels.
   - A name is an `identifier` (`$value`), or an `identifier.qualified` (`name`, `qualifier`).
 - **Not every difference is a path yet.** Python's `x = 1` declares `x` in its function, while Rust's and TypeScript's assignments declare nothing. All three are `expression.assignment`.
 - **Tree-sitter's scope queries don't fit.** Of the upstream grammars installed, only javascript's and typescript's ship `locals.scm`. go's, python's and rust's ship none (their name queries are `tags.scm`), and java's and csharp's are not checked. Such queries are written per grammar, for highlighting, not for exact answers.
@@ -76,7 +76,7 @@ For each path, the vocabulary states:
 - **Redirects**: `statement.global` binds its names in the file's scope, and `statement.nonlocal` in the nearest enclosing function's.
 - **Hidden from nested functions**: a Python class body, whose names its methods don't see.
 - **Opaque**: `statement.scope` (`with`). A name in its body is unresolved, with the reason "dynamic".
-- **Imports and exports**, in the project tier: the names an import binds, its source, and whether it is a wildcard; the names a file exports, from the `modules` and `visibility` features.
+- **Imports and exports**, in the project tier: the names an import declares, its module, and whether it is a wildcard (the bindings spec §3.6); the names a file exports, from the `modules` and `visibility` features.
 
 Where two languages give one path different rules, the vocabulary splits the path, a feature carries the difference, or a language's bindings alias its kind to the path whose rule it follows, as `javascript-bindings` carries `function_scoped`.
 - **Python's locals** belong to their function: an assignment that binds, a loop variable, `with … as`, `except … as` and a `case` capture. Python's bindings alias them to `declaration.variable.reassignable.function_scoped` (the user, 2026-12-10, "The function_scoped path"; of `x = 1`, "really should be aliased to declaration.variable…. In Python"). Python's lambdas and comprehensions are still scopes.

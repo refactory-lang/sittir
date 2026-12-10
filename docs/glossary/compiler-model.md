@@ -2766,7 +2766,7 @@ flank, so each one is a blocking `field-optional-delimiter` record.
 ### `packages/codegen/src/compiler/model/node-map.ts::separatorRequired`
 
 Whether a list's separator must be passed at construction: it has a
-separator site (`separatorRule`) and site preferences stamped no default arm
+separator site (`separatorRule`) and `registerOptions` stamped no default arm
 (`resolvedSeparatorArm`), which is the case for an undeclared separator
 floored as `separator-default-undeclared`. The factory's options type, its
 runtime throw, the loose coercer's rest parameter and the polymorph seat
@@ -3168,10 +3168,14 @@ separator as a required input. The grammar reports it as a blocking
 the same resolution. A declared arm no site admits is a build error
 (`withDeclaredArms`).
 
-It registers no option. A choice slot was registered at compile time
-(`registerOptions`); the choice site returned for it carries the arm the
-emitter's resolution gives, which equals the registration's because a
-declaration naming both a candidate and a spacing site is refused.
+It registers no option and stamps nothing: it returns the sites. The model
+must already be registered (`registerOptions`). Compile resolves the block
+without the render rules' spacing sites, so a pair of addresses that only
+those sites rank can give a list delimiter, a separator or a choice site a
+different arm here. Such a site is refused with `option-address-invalid`,
+naming both addresses: one address must extend the other, which ranks the
+same in both. A model that was never registered is refused the same way
+wherever the block gives a site an arm, and at every delimiter site.
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::resolveSitePreferences`
 
@@ -4157,6 +4161,12 @@ addresses whose sets overlap without one containing the other are a conflict,
 reported before anything is written, so an ambiguous pair fails rather than
 resolving by declaration order.
 
+Two declarations can reach the identical set of the sites one resolution sees
+while one address extends the other. The longer one wins: its sites lie within
+the shorter's in every resolution, so a resolution that sees fewer sites ranks
+the pair as one that sees all of them does. The shorter one can then win no site,
+so it is applied before every other entry and no other pair changes order.
+
 A site one address only reaches through the cascade of a token face is not part of that overlap when the other address names it directly: the direct row refines the cascaded one, so a kind row may span its members (a kind and the variants nested under it) even though the grammar-wide face cascades onto the kind's own edge. The cascade never overwrites a site a direct row reaches, whichever order the entries are resolved in.
 
 Declarations and bindings are resolved together, because both are an address
@@ -4199,7 +4209,8 @@ address text, at the one place a site's winning declaration is chosen.
 Every other reader of a resolved arm (`declaredOptionArms`,
 `DefaultResolver`, the seam census) consumes this stamp; none re-parses
 an address to guess it. `withDeclaredArms` (`site-preferences.ts`), the
-other caller, only needs the arm and drops `origin`.
+other caller, reads `address`, the winning entry's address, for the refusal
+that names it.
 
 ### `packages/codegen/src/compiler/model/render-rules.ts::declaredOptionArms`
 
@@ -4296,18 +4307,6 @@ arm's stamped `variant` name, falling back to its resolved `kind`.
 The arms of a choice site with the kind each resolves to, shared by slot choices and supertype variant choices.
 ```
 
-### `packages/codegen/src/compiler/model/site-preferences.ts::stampResolvedDefaults`
-
-Writes each resolved list site's arm back onto the model: a list's
-`resolvedDelimiterArm` and `resolvedSeparatorArm`. A choice slot's
-`optionDefaultArm` is the compile-time registration's (`registerOptions`)
-and is not written here.
-
-The factory reads the stamp rather than the options block, so the arm it
-bakes in and the arm the renderer resolves have one source. Resolution runs
-before the emitters walk the model, and a slot with no stamp is one no option
-addressed.
-
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::registeredOption`
 
 Whether an `options:` declaration registered this slot as a spelling site: a slot whose values are literal text with no kind ids, such as `0x` and `0X`. A registered slot is no longer part of the configuration a caller supplies; its value is an option that defaults to `optionDefaultArm`.
@@ -4332,14 +4331,14 @@ arm. The factory map resolves it to the default's kind id with the same
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::resolvedDelimiterArm`
 
-The delimiter member an option declared for this list, stamped once
-resolution has run. Absent when nothing addressed it, which the factory reads
+The delimiter member an option declared for this list, stamped by
+`registerOptions`. Absent when nothing addressed it, which the factory reads
 as `Delimiter.None`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledList::resolvedSeparatorArm`
 
-The separator token an option declared for this list, stamped once resolution
-has run. A list that chooses its separator per instance and has no stamp is a
+The separator token an option declared for this list, stamped by
+`registerOptions`. A list that chooses its separator per instance and has no stamp is a
 build error naming the arms it admits.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::innerSite`
@@ -5153,9 +5152,9 @@ The arms of a list's separator site: for each separator token arm, its catalog k
 
 ### `packages/codegen/src/compiler/model/site-preferences.ts::registerOptions`
 
-Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
+Stamps the options a grammar declares onto its model, once per compile, right after assemble. Each choice candidate an `options:` declaration or label resolves to, with an arm its arms admit, becomes a registered option: the slot gets `registeredOption` (`'choice'` when its arms are kinds, `'spelling'` when they are only texts), `optionDefaultArm` and `optionDefaultKind`, and a supertype's variant choice gets its `optionDefaultArm`. It also stamps each list delimiter and separator site's resolved arm onto the list (`resolvedDelimiterArm`, `resolvedSeparatorArm`); an undeclared separator gets none. `stampDelimiterFacets` runs right after it, so a compiled model answers `configSlots` one way. A registered choice drops the slot's cached storage class (`storageInfo`): a registered choice is stored as a kind id, never as a presence flag (`keywordPresenceKind`), and the class may have been computed before registration.
 
-It resolves over the sites that exist before render rules: the choice candidates, the list delimiter sites and the separator sites. Spacing sites need the render rules, which the emitter builds from the join seams and the whitespace texts, so an address naming only spacing sites is skipped here (`requireHit` false). The emitter's own resolution sees every site and registers nothing; a declaration that names both a candidate and a spacing site is refused there (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`), which is the one case where the two resolutions could rank declarations differently.
+It resolves over the sites that exist before render rules: the choice candidates, the list delimiter sites and the separator sites. Spacing sites need the render rules, which the emitter builds from the join seams and the whitespace texts, so an address naming only spacing sites is skipped here (`requireHit` false). The emitter's own resolution sees every site and registers nothing; a declaration that names both a candidate and a spacing site is refused there (`OPTION_DECLARATION_CANDIDATE_AND_SPACING_SITE`). Two addresses that rank differently once the spacing sites are seen are refused there too (`collectSitePreferences`).
 
 Everything after assemble reads this stamp: the grammar diagnostics, the render rules' literal-slot seams (`render-rules.ts::literalSlotOf`), the surface and every emitter.
 
@@ -5693,7 +5692,7 @@ The kinds that own a delimiter: the set of node kinds a delimiter token is attac
 
 ### `packages/codegen/src/compiler/model/delimiter-facets.ts::stampDelimiterFacets`
 
-Stamps each compound of the node map with its delimiter facets, free-text facet and preference.
+Stamps each compound of the node map with its delimiter facets, free-text facet and preference, and each delimiter token's slots with their `delimiterRole`. It runs at compile, right after `registerOptions`; `configSlots` of a delimiter token reads the roles.
 
 ### `packages/codegen/src/compiler/model/delimiter-facets.ts::stampDelimiterTokens`
 
