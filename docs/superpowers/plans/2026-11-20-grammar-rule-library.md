@@ -340,6 +340,11 @@ Task 1c keeps the rules.
   - **Replaced test:** `owner_passes_an_entry_forward_over_a_flag_and_never_gives_a_flag_a_side` becomes a test that `owner` gives the entry to the flag: trailing on the flag's row, leading before it.
   - **The parity test's expected placements:** list every placement that moves from a slot onto a flag, per case: node, side, kind and span, before and after.
   - **The census:** the upstream "Impls with default functions" row should go back to `whitespace` once the `ERROR` at `default` trails `const`. Not checked.
+  - **Cost, stated in the scope and confirmed at the final gate:**
+    - A flag with no sides adds nothing measurable. A node with no unit sides pays at most one check before any flag's side lookup, not a search per flag, in the render and in arena preparation alike.
+    - No node holds an entry for a flag with no sides: the typed read pushes a flag's unit-side entry only when an extra sits beside it.
+    - No flag path reaches the unit-span reparse (`Engine::unit_span` through `readUnitSpan`, which `Arena.#siteSpan` calls for a unit's cell). A flag's sides are found by its site, never by its keyword's span. A path that needs the keyword's span is a stop, reported before it is built.
+    - The paired build, edit and render rows move by no more than the A/A floor, in both storages.
   - **Not in this step:** writing a flag's side through the API, and a fixed token's sides, which stay as they are.
 
 ### Task 1d: What the word displays carried, after the merge with alias identity
