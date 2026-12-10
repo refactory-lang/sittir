@@ -373,8 +373,8 @@ export declare const HELD_TEXT: number
 export declare function isEmpty(treeId: TreeId, index: NodeIndex): boolean
 
 /**
- * r" The bits a record header's kind field takes in the built arena
- * r" (`EngineGrammar::KIND_BITS`).
+ * r" The bits a kind takes in a record header and a `TextRef` head,
+ * r" the same in every grammar (`KindId::BITS`).
  */
 export declare const KIND_BITS: number
 

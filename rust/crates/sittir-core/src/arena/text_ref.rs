@@ -9,6 +9,8 @@ use crate::types::KindId;
 /// The bits of a head's length field, below its kind.
 pub const LENGTH_BITS: u32 = 16;
 
+const _: () = assert!(KindId::BITS + LENGTH_BITS == u32::BITS, "a head is its kind above its length field");
+
 /// The length field of a whole string: its length is its pool entry's.
 pub const WHOLE: u16 = 0xFFFF;
 

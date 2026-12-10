@@ -211,16 +211,16 @@ pub fn edge_and_malformed_sources(name: &str) -> Vec<String> {
 
 /// The children the cells of the parsed record at `at` name, in its
 /// cells' order, list items in turn: `shape` lays out a record of each
-/// kind, its kind `bits` wide. None for a record of a kind with no shape.
+/// kind. None for a record of a kind with no shape.
 ///
 /// # Panics
 ///
 /// On a record or cell the arena refuses.
 #[cfg(feature = "arena")]
 #[must_use]
-pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>, bits: u32) -> Vec<sittir_core::arena::Address> {
+pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> Vec<sittir_core::arena::Address> {
     use sittir_core::arena::{header_of, Cell, CellWord, ListCell};
-    let Some(shape) = shape(header_of(arena.words(at, 1).expect("a header")[0], bits).0) else { return Vec::new() };
+    let Some(shape) = shape(header_of(arena.words(at, 1).expect("a header")[0]).0) else { return Vec::new() };
     let words = arena.words(at, shape.words).expect("a record");
     let mut children = Vec::new();
     for cell in shape.cells {
@@ -231,7 +231,7 @@ pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core:
             Some(width) => ListCell::of_word(CellWord(held), arena).expect("a list").items(arena, width).expect("its items").map(|item| item[0]).collect(),
         };
         for value in values {
-            if let Cell::Child { at: child, .. } = Cell::decode(CellWord(value), arena, bits).expect("a cell") {
+            if let Cell::Child { at: child, .. } = Cell::decode(CellWord(value), arena).expect("a cell") {
                 children.push(child);
             }
         }
@@ -248,7 +248,7 @@ pub fn cell_children(arena: &dyn sittir_core::arena::ArenaRead, at: sittir_core:
 /// On a record, cell or run the arena refuses.
 #[cfg(feature = "arena")]
 #[must_use]
-pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>, bits: u32) -> Vec<sittir_core::arena::Address> {
+pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_core::arena::Address, shape: fn(sittir_core::types::KindId) -> Option<sittir_core::arena::RecordShape>) -> Vec<sittir_core::arena::Address> {
     use sittir_core::arena::side::{RunEntry, SideRecord};
     use sittir_core::arena::Address;
     let mut records = Vec::new();
@@ -259,7 +259,7 @@ pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_cor
             continue;
         }
         records.push(at);
-        pending.extend(cell_children(arena, at, shape, bits));
+        pending.extend(cell_children(arena, at, shape));
         let side = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record");
         pending.extend(side.run.iter().filter_map(|entry| if let RunEntry::Record { at } = *entry { Some(at) } else { None }));
     }
@@ -874,7 +874,7 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
             let store = self.engine.written().clone();
             let mut built = self.engine.written().built_mut();
             let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
-            match Cell::decode(word, &*built, G::KIND_BITS) {
+            match Cell::decode(word, &*built) {
                 Ok(Cell::Child { at, .. }) => at,
                 other => panic!("a built root: {other:?}"),
             }

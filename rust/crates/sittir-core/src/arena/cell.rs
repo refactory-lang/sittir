@@ -47,15 +47,21 @@ pub const LEADING_CODES: usize = 3;
 /// `HeaderLayout::trailing`.
 pub const TRAILING_CODES: usize = 1;
 
+/// Where a record header's layout codes start: above its kind field and its
+/// flags.
+const LAYOUT_SHIFT: u32 = KindId::BITS + flag::BITS;
+
+#[allow(clippy::cast_possible_truncation, reason = "four codes")]
+const _: () = assert!(LAYOUT_SHIFT + LayoutKinds::CODE_BITS * (LEADING_CODES + TRAILING_CODES) as u32 <= RELEASED.trailing_zeros(), "a header's layout codes lie below its released bit");
+
 impl HeaderLayout {
-    /// The layout `word`, a header whose kind field takes `bits` bits,
-    /// holds.
+    /// The layout a record header `word` holds.
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` for a code past the widest layout kind.
-    pub fn of(word: u32, bits: u32) -> Result<Self, ArenaError> {
-        let codes = word >> (bits + flag::BITS);
+    pub fn of(word: u32) -> Result<Self, ArenaError> {
+        let codes = word >> LAYOUT_SHIFT;
         let at = |n: u32| {
             let code = (codes >> (n * LayoutKinds::CODE_BITS)) & ((1 << LayoutKinds::CODE_BITS) - 1);
             LayoutKinds::of_code(code).ok_or(malformed("header layout code", code))
@@ -63,25 +69,18 @@ impl HeaderLayout {
         Ok(Self { leading: [at(0)?, at(1)?, at(2)?], trailing: at(3)? })
     }
 
-    /// `word`, a header whose kind field takes `bits` bits, holding this
-    /// layout in place of its own.
+    /// `word`, a record header, holding this layout in place of its own.
     ///
     /// # Errors
     ///
-    /// `ArenaError::Unwritable` for a value that is not one layout kind, or
-    /// codes that would reach the header's released bit (`RELEASED`).
-    pub fn onto(self, word: u32, bits: u32) -> Result<u32, ArenaError> {
-        let shift = bits + flag::BITS;
+    /// `ArenaError::Unwritable` for a value that is not one layout kind.
+    pub fn onto(self, word: u32) -> Result<u32, ArenaError> {
         let values = [self.leading[0], self.leading[1], self.leading[2], self.trailing];
-        let width = LayoutKinds::CODE_BITS * u32::try_from(values.len()).unwrap_or(u32::MAX);
-        if shift + width > RELEASED.trailing_zeros() {
-            return Err(ArenaError::Unwritable("a header whose kind field leaves no room for its layout codes below its released bit"));
-        }
         let codes = values.iter().enumerate().try_fold(0u32, |codes, (n, value)| {
             let code = value.code().ok_or(ArenaError::Unwritable("a header layout value of more than one kind"))?;
             Ok::<_, ArenaError>(codes | code << (u32::try_from(n).unwrap_or(u32::MAX) * LayoutKinds::CODE_BITS))
         })?;
-        Ok((word & (((1 << shift) - 1) | RELEASED)) | codes << shift)
+        Ok((word & (((1 << LAYOUT_SHIFT) - 1) | RELEASED)) | codes << LAYOUT_SHIFT)
     }
 
     /// Whether this layout keeps no value on any side.
@@ -121,37 +120,26 @@ pub const LINK_WORDS: u32 = 5;
 /// from word 0, an unset slot, and from every unit's kind.
 pub const BLANK_UNIT: u32 = super::CHUNK_WORDS - 1;
 
-/// The kind a packed kind field of `bits` bits in `word` holds: all-ones is
-/// `ERROR`.
+/// The kind a record header `word` holds in its kind field, its low
+/// `KindId::BITS` bits.
 #[must_use]
-pub fn kind_field(word: u32, bits: u32) -> KindId {
-    let mask = (1u32 << bits) - 1;
-    match word & mask {
-        k if k == mask => KindId::ERROR,
-        #[allow(clippy::cast_possible_truncation, reason = "a kind field is at most 16 bits")]
-        k => KindId(k as u16),
-    }
+pub fn kind_field(word: u32) -> KindId {
+    let [low, high, ..] = word.to_le_bytes();
+    KindId(u16::from_le_bytes([low, high]))
 }
 
-/// `kind` as a kind field of `bits` bits.
-///
-/// # Errors
-///
-/// `ArenaError::Malformed` for a kind the field cannot hold below all-ones.
-pub fn with_kind(kind: KindId, bits: u32) -> Result<u32, ArenaError> {
-    let mask = (1u32 << bits) - 1;
-    match kind {
-        KindId::ERROR => Ok(mask),
-        kind if u32::from(kind.0) < mask => Ok(u32::from(kind.0)),
-        kind => Err(malformed("kind field", u32::from(kind.0))),
-    }
+/// The header word of a record of `kind` whose flags are `flags`, with no
+/// layout codes: what `header_of` reads back.
+#[must_use]
+pub fn header(kind: KindId, flags: u32) -> u32 {
+    u32::from(kind.0) | flags << KindId::BITS
 }
 
-/// The kind and the flags of a record header word whose kind field takes
-/// `bits` bits; its layout codes above them are `HeaderLayout`'s.
+/// The kind and the flags of a record header `word`; its layout codes above
+/// them are `HeaderLayout`'s.
 #[must_use]
-pub fn header_of(word: u32, bits: u32) -> (KindId, u32) {
-    (kind_field(word, bits), (word >> bits) & ((1 << flag::BITS) - 1))
+pub fn header_of(word: u32) -> (KindId, u32) {
+    (kind_field(word), (word >> KindId::BITS) & ((1 << flag::BITS) - 1))
 }
 
 /// What one cell holds.
@@ -296,7 +284,7 @@ impl Cell {
     /// `ArenaError::OutOfBounds` for an address in no chunk or past what the
     /// arena wrote; `ArenaError::Malformed` for any word no writer writes,
     /// a cell naming a pool entry among them.
-    pub fn decode(cell: CellWord, arena: &dyn ArenaRead, bits: u32) -> Result<Cell, ArenaError> {
+    pub fn decode(cell: CellWord, arena: &dyn ArenaRead) -> Result<Cell, ArenaError> {
         let CellWord(word) = cell;
         if word == 0 {
             return Ok(Cell::Absent);
@@ -315,7 +303,7 @@ impl Cell {
             },
             Some(ChunkKind::Words) => {
                 let header = arena.words(at, HEADER_WORDS)?;
-                match header_of(header[0], bits) {
+                match header_of(header[0]) {
                     (KindId::BLANK, _) => Err(malformed("cell kind", header[0])),
                     (kind, 0) => Ok(Cell::Child { kind, at, changed }),
                     (kind, flag::LINK) => linked(arena, at, kind, changed),
@@ -346,9 +334,9 @@ fn linked(arena: &dyn ArenaRead, at: Address, kind: KindId, changed: ChangedEdge
 ///
 /// `ArenaError::Malformed` for a site naming no leaf and no kept row, and
 /// what reading the holder's cell or rows refuses.
-pub(super) fn held_node(arena: &dyn ArenaRead, name: crate::types::NodeId, bits: u32) -> Result<(KindId, Span), ArenaError> {
+pub(super) fn held_node(arena: &dyn ArenaRead, name: crate::types::NodeId) -> Result<(KindId, Span), ArenaError> {
     let holder = record(name.address())?;
-    let mut rows = HolderRows::new(arena, holder, bits);
+    let mut rows = HolderRows::new(arena, holder);
     let Some([word, item]) = name.site() else { return rows.row(crate::types::NodeIndex(1)) };
     let cell = site_cell(arena, holder, word, item)?;
     if cell.address().chunk() != 0 && arena.chunk_kind(cell.address().chunk()) == Some(ChunkKind::TextRefs) {
@@ -515,19 +503,19 @@ pub(super) enum ParsedCell {
 /// What reading the record or a run or decoding a cell refuses, and
 /// `ArenaError::Malformed` for a cell word past the record; and what
 /// `visit` refuses.
-pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, bits: u32, mut visit: impl FnMut(ParsedCell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
+pub(super) fn parsed_cell_walk(arena: &dyn ArenaRead, at: Address, record: RecordShape, mut visit: impl FnMut(ParsedCell) -> Result<(), ArenaError>) -> Result<(), ArenaError> {
     let words = arena.words(at, record.words.max(HEADER_WORDS))?;
     for &shape in record.cells {
         let word = CellWord(*words.get(shape.word as usize).ok_or(malformed("cell word", shape.word))?);
         let Some(width) = shape.run else {
-            visit(ParsedCell::Cell(shape, 0, Cell::decode(word, arena, bits)?))?;
+            visit(ParsedCell::Cell(shape, 0, Cell::decode(word, arena)?))?;
             continue;
         };
         if let Some(run) = run_of(word)? {
             visit(ParsedCell::Run(run))?;
         }
         for (item, n) in ListCell::of_word(word, arena)?.items(arena, width)?.zip(0..) {
-            visit(ParsedCell::Cell(shape, n, Cell::decode(CellWord(item[0]), arena, bits)?))?;
+            visit(ParsedCell::Cell(shape, n, Cell::decode(CellWord(item[0]), arena)?))?;
         }
     }
     Ok(())
@@ -548,17 +536,12 @@ mod tests {
     use crate::arena::{Arena, TextRef};
     use crate::record::form;
 
-    const BITS: u32 = 9;
-
     #[test]
-    fn a_layout_written_onto_a_released_header_keeps_the_released_bit_below_which_its_codes_stop() {
+    fn a_layout_written_onto_a_released_header_keeps_its_kind_and_released_bit() {
         let layout = HeaderLayout { leading: [LayoutKinds::NEWLINE; LEADING_CODES], trailing: LayoutKinds::NEWLINE };
-        let header = with_kind(KindId(7), BITS).expect("a kind") | RELEASED;
-        let written = layout.onto(header, BITS).expect("a layout");
-        assert_eq!((written & RELEASED, kind_field(written, BITS), HeaderLayout::of(written, BITS).expect("a layout")), (RELEASED, KindId(7), layout));
-        let widest = u32::BITS - 1 - flag::BITS - LayoutKinds::CODE_BITS * u32::try_from(LEADING_CODES + TRAILING_CODES).expect("a count");
-        assert!(layout.onto(0, widest).is_ok(), "codes reaching just below the released bit");
-        assert!(layout.onto(0, widest + 1).is_err(), "codes that would reach the released bit");
+        let header = header(KindId(7), 0) | RELEASED;
+        let written = layout.onto(header).expect("a layout");
+        assert_eq!((written & RELEASED, kind_field(written), HeaderLayout::of(written).expect("a layout")), (RELEASED, KindId(7), layout));
     }
 
     #[test]
@@ -581,7 +564,7 @@ mod tests {
             CellShape { word: 6, width: 3, run: None, forms: form::NODE, built: 4, key: "_unset", ..CellShape::BARE },
         ];
         let record = RecordShape { words: 9, built_words: 5, cells: CELLS, ..RecordShape::BARE };
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let leaf = image.record(KindId(6), HEADER_WORDS, &[]);
         let child = built_cell(leaf, ChangedEdges { leading: true, trailing: false });
         let items = [built_cell(leaf, ChangedEdges::default()), built_cell(leaf, ChangedEdges { leading: false, trailing: true })];
@@ -605,7 +588,7 @@ mod tests {
 
     #[test]
     fn a_run_is_read_from_its_address_as_from_the_list_cell_naming_it() {
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let leaf = image.record(KindId(6), HEADER_WORDS, &[]);
         let run = image.run(&[built_cell(leaf, ChangedEdges::default())]);
         assert_eq!(ListCell::of_run(CellWord(run).address(), &image), ListCell::of_word(CellWord(run), &image));
@@ -675,7 +658,7 @@ mod tests {
     /// fixture's.
     fn fixture_arena() -> (serde_json::Value, BuiltImage) {
         let fixture = fixture();
-        let mut image = BuiltImage::new(fixture_number(&fixture, "kindBits"));
+        let mut image = BuiltImage::new();
         let entries: Vec<Address> = fixture_entries(&fixture, "entries")
             .iter()
             .map(|entry| {
@@ -716,10 +699,10 @@ mod tests {
         let (fixture, image) = fixture_arena();
         assert_eq!(fixture["linkFlag"].as_u64(), Some(u64::from(flag::LINK)));
         assert_eq!(fixture["linkWords"].as_u64(), Some(u64::from(LINK_WORDS)));
-        let bits = fixture_number(&fixture, "kindBits");
+        assert_eq!(fixture["kindBits"].as_u64(), Some(u64::from(KindId::BITS)));
         let cells = fixture_entries(&fixture, "cells");
         for entry in cells.iter().chain(fixture_entries(&fixture, "links")) {
-            assert_eq!(Cell::decode(CellWord(fixture_number(entry, "word")), &image, bits), Ok(fixture_cell(entry)), "{entry}");
+            assert_eq!(Cell::decode(CellWord(fixture_number(entry, "word")), &image), Ok(fixture_cell(entry)), "{entry}");
         }
         for entry in cells.iter().filter(|entry| entry.get("textRef").is_some()) {
             let at = Address(fixture_number(entry, "text"));
@@ -732,7 +715,7 @@ mod tests {
         let forms: std::collections::BTreeSet<&str> = cells.iter().map(|entry| entry["form"].as_str().expect("a form")).collect();
         assert_eq!(forms, ["absent", "child", "leaf", "text", "unit"].into(), "the fixture holds every form");
         for entry in fixture_entries(&fixture, "refused") {
-            let decoded = Cell::decode(CellWord(fixture_number(entry, "word")), &image, bits);
+            let decoded = Cell::decode(CellWord(fixture_number(entry, "word")), &image);
             assert!(decoded.is_err(), "{entry}: {decoded:?}");
         }
         for entry in fixture_entries(&fixture, "lists") {
@@ -747,19 +730,18 @@ mod tests {
         let (fixture, image) = fixture_arena();
         let whole = fixture_entries(&fixture, "cells").iter().find(|entry| entry["name"] == "a whole leaf").expect("a whole leaf");
         let inside = Address(fixture_number(whole, "text") + 1);
-        let decoded = Cell::decode(CellWord::of(inside, ChangedEdges::default()).expect("a cell"), &image, fixture_number(&fixture, "kindBits"));
+        let decoded = Cell::decode(CellWord::of(inside, ChangedEdges::default()).expect("a cell"), &image);
         assert!(matches!(decoded, Err(ArenaError::Malformed { .. })), "{decoded:?}");
     }
 
     #[test]
     fn a_cell_no_writer_writes_is_refused() {
-        let (fixture, mut image) = fixture_arena();
-        let bits = fixture_number(&fixture, "kindBits");
+        let (_, mut image) = fixture_arena();
         let blank = image.record(KindId::BLANK, HEADER_WORDS, &[]);
         let past = Address(blank.0 + HEADER_WORDS);
         let blank_unit_edges = CellWord::unit(KindId::BLANK).expect("a blank arm").0 | 2;
         for word in [cell_of(blank), cell_of(past), blank_unit_edges] {
-            let decoded = Cell::decode(CellWord(word), &image, bits);
+            let decoded = Cell::decode(CellWord(word), &image);
             assert!(decoded.is_err(), "{word}: {decoded:?}");
         }
     }
@@ -786,11 +768,10 @@ mod tests {
 
     #[test]
     fn a_link_at_the_limits_of_a_node_s_id_is_read() {
-        let (fixture, mut image) = fixture_arena();
-        let bits = fixture_number(&fixture, "kindBits");
+        let (_, mut image) = fixture_arena();
         for entry in link_limits("read") {
             let at = BuiltImage::words(&mut image, &fixture_numbers(&entry, "words"));
-            let decoded = Cell::decode(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image, bits);
+            let decoded = Cell::decode(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image);
             let Ok(Cell::ReadLeaf { name, span, .. }) = decoded else { panic!("{entry}: {decoded:?}") };
             let site = entry["site"].as_array().map(|_| {
                 let site = fixture_numbers(&entry, "site");
@@ -803,11 +784,10 @@ mod tests {
 
     #[test]
     fn a_malformed_link_is_refused() {
-        let (fixture, mut image) = fixture_arena();
-        let bits = fixture_number(&fixture, "kindBits");
+        let (_, mut image) = fixture_arena();
         for entry in link_limits("refused") {
             let at = BuiltImage::words(&mut image, &fixture_numbers(&entry, "words"));
-            let decoded = Cell::decode(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image, bits);
+            let decoded = Cell::decode(CellWord::of(at, ChangedEdges::default()).expect("a cell"), &image);
             assert!(matches!(decoded, Err(ArenaError::Malformed { .. })), "{entry}: {decoded:?}");
         }
     }
@@ -815,12 +795,11 @@ mod tests {
     #[test]
     fn a_list_reads_its_run_of_item_cells_back() {
         let (fixture, image) = fixture_arena();
-        let bits = fixture_number(&fixture, "kindBits");
         let cells = fixture_entries(&fixture, "cells");
         let named = |name: &str| fixture_cell(cells.iter().find(|entry| entry["name"] == name).unwrap_or_else(|| panic!("{name} in the fixture")));
         let entry = &fixture_entries(&fixture, "lists")[1];
         let list = ListCell::of_word(CellWord(fixture_number(entry, "word")), &image).expect("a list");
-        let read: Vec<Cell> = list.items(&image, 1).expect("its run").map(|item| Cell::decode(CellWord(item[0]), &image, bits).expect("an item")).collect();
+        let read: Vec<Cell> = list.items(&image, 1).expect("its run").map(|item| Cell::decode(CellWord(item[0]), &image).expect("an item")).collect();
         assert_eq!(read, [named("a slice leaf in a list"), named("a missing leaf: a zero-length slice at its position")]);
     }
 

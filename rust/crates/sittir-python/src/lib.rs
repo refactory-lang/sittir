@@ -40,8 +40,6 @@ const NATIVE_RENDER_NODE_ABI: u32 = 27;
 pub struct PythonGrammar;
 
 impl EngineGrammar for PythonGrammar {
-    const KIND_BITS: u32 = render::KIND_BITS;
-
     fn configure_parser(self, parser: &mut tree_sitter::Parser) -> std::result::Result<(), String> {
         let language = crate::language();
         parser

@@ -30,9 +30,6 @@ use std::sync::Arc;
 
 /// Grammar-specific hooks used by the shared native engine.
 pub trait EngineGrammar: Copy {
-    /// The bits a packed kind field takes: the least that holds every kind
-    /// id of the grammar below all-ones, which is `ERROR`.
-    const KIND_BITS: u32;
     fn configure_parser(self, parser: &mut tree_sitter::Parser) -> Result<(), String>;
     fn render_module_hash(self) -> &'static str;
     /// The name of a kind of this grammar, for messages that name one.
@@ -78,7 +75,7 @@ pub trait EngineGrammar: Copy {
     #[cfg(feature = "arena")]
     #[must_use]
     fn read_shape() -> crate::arena::ReadShape {
-        (Self::shape, Self::KIND_BITS, Self::named_kind)
+        (Self::shape, Self::named_kind)
     }
     /// The children of the node `at`, found through `nodes`, as its read
     /// routes them (`ReadNode::routes`); none for a node read without
@@ -1257,9 +1254,9 @@ impl<'a, G: EngineGrammar> Records<'a, G> {
     /// Where each side a write gave a node of the source is kept: its read's
     /// list of replaced ranges (`TriviaStore::written`).
     fn written_sites(&self) -> Option<Vec<(crate::arena::NodeSite, TriviaSide)>> {
-        let (shape, bits, _) = self.shape;
+        let (shape, _) = self.shape;
         let written = crate::trivia_store::TriviaStore::<G::Trivia>::written(self.replaced_list(), self.built).ok()?;
-        Some(self.sites.with(|sites| written.into_iter().filter_map(|(name, side)| Some((crate::arena::site::node_site(self.built, shape, bits, name, sites).ok()?, side))).collect()))
+        Some(self.sites.with(|sites| written.into_iter().filter_map(|(name, side)| Some((crate::arena::site::node_site(self.built, shape, name, sites).ok()?, side))).collect()))
     }
 }
 
@@ -1323,8 +1320,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
             return Some(Vec::new());
         }
         let crate::arena::NodeSite::Record(at) = self.table.site(index)? else { return None };
-        let (shape, bits, _) = self.shape;
-        let record = shape(crate::arena::ArenaRead::header_kind(self.built, at, bits).ok()?)?;
+        let (shape, _) = self.shape;
+        let record = shape(crate::arena::ArenaRead::header_kind(self.built, at).ok()?)?;
         let side = crate::arena::SideRecord::read_slots(self.built, crate::arena::side_of(self.built, at).ok()?).ok()?;
         Some(side.slots.iter().filter(|slot| slot.separator.is_some()).filter_map(|slot| Some(crate::layout::SlotLayout { slot: record.cells.iter().find(|cell| cell.word == slot.word)?.key.to_string(), separator: slot.separator, ..crate::layout::SlotLayout::default() })).collect())
     }
@@ -1333,8 +1330,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     /// around a list's holes where no separator is left to count them.
     fn unit_sides(&self, index: NodeIndex) -> Vec<crate::layout::UnitSides<G::Trivia>> {
         let Some(crate::arena::NodeSite::Record(at)) = self.table.site(index) else { return Vec::new() };
-        let (shape, bits, _) = self.shape;
-        let Some(record) = crate::arena::ArenaRead::header_kind(self.built, at, bits).ok().and_then(shape) else { return Vec::new() };
+        let (shape, _) = self.shape;
+        let Some(record) = crate::arena::ArenaRead::header_kind(self.built, at).ok().and_then(shape) else { return Vec::new() };
         let units = self.store.units_with(at, self.replaced_list(), self.built).unwrap_or_default();
         units.into_iter().filter_map(|(word, item, trivia)| Some(crate::layout::UnitSides { slot: record.cells.iter().find(|cell| cell.word == word)?.key.to_owned(), item, trivia })).collect()
     }
@@ -1457,8 +1454,8 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn named(&self, name: crate::types::NodeId) -> Option<crate::arena::NodeSite> {
-        let (shape, bits, _) = self.shape;
-        self.sites.with(|sites| crate::arena::site::node_site(self.built, shape, bits, name, sites)).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_)))
+        let (shape, _) = self.shape;
+        self.sites.with(|sites| crate::arena::site::node_site(self.built, shape, name, sites)).ok().filter(|site| !matches!(site, crate::arena::NodeSite::Unit(_)))
     }
 
     fn cover_side<'t>(&'t self, _: &mut Navigation<'t>, _: NodeIndex, _: TriviaSide) -> Option<&'t crate::trivia_table::Table> {
@@ -2994,9 +2991,9 @@ pub struct Engine<G: EngineGrammar> {
 impl<G: EngineGrammar> Engine<G> {
     pub fn new(grammar: G, options: ResolvedOptions) -> Result<Self, String> {
         #[cfg(feature = "arena")]
-        let written = TriviaStore::for_records(G::KIND_BITS, G::shape).with_whitespace(grammar.whitespace().0);
+        let written = TriviaStore::for_records(G::shape).with_whitespace(grammar.whitespace().0);
         #[cfg(not(feature = "arena"))]
-        let written = TriviaStore::with_kind_bits(G::KIND_BITS);
+        let written = TriviaStore::default();
         Self::with_store(grammar, options, written)
     }
 
@@ -3116,7 +3113,7 @@ impl<G: EngineGrammar> Engine<G> {
             let ((site, side), _) = run[0];
             let mut kept = Vec::with_capacity(2 * run.len());
             let header_apart = match (site, side) {
-                (crate::arena::NodeSite::Record(at), TriviaSide::Trailing) => Some(crate::arena::cell::HeaderLayout::of(crate::arena::ArenaRead::word(&*writer, at)?, G::KIND_BITS)?.trailing).filter(|kind| [LayoutKinds::BLANKLINE, LayoutKinds::DOUBLE_BLANKLINE].contains(kind)),
+                (crate::arena::NodeSite::Record(at), TriviaSide::Trailing) => Some(crate::arena::cell::HeaderLayout::of(crate::arena::ArenaRead::word(&*writer, at)?)?.trailing).filter(|kind| [LayoutKinds::BLANKLINE, LayoutKinds::DOUBLE_BLANKLINE].contains(kind)),
                 _ => None,
             };
             let extras = run.iter().filter_map(|&(_, met)| met.ok()).map(|extra| (CompactEntry::Record { kind: extra.kind, at: extra.extra }, (extra.before, crate::trivia_table::beyond_own_break(extra.after, self.options.ends_line(extra.kind)))));
@@ -3443,12 +3440,12 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
         if id.site().is_some() || self.built.read_record(record) {
             return None;
         }
-        self.built.header_kind(record, G::KIND_BITS).ok()
+        self.built.header_kind(record).ok()
     }
 
     fn record_root(&self, id: crate::types::NodeId) -> Option<crate::arena::RecordRoot<'_>> {
         let root = crate::arena::named_root::<G>(self.built, id).ok()?;
-        Some(crate::arena::RecordRoot { root, arena: self.built, store: self.engine.written(), bits: G::KIND_BITS })
+        Some(crate::arena::RecordRoot { root, arena: self.built, store: self.engine.written() })
     }
 
     fn tree(&self, _: TreeId) -> Option<&Records<'a, G>> {
@@ -3729,8 +3726,6 @@ mod tests {
     struct TestGrammar;
 
     impl EngineGrammar for TestGrammar {
-        const KIND_BITS: u32 = 9;
-
         fn configure_parser(
             self,
             parser: &mut tree_sitter::Parser,

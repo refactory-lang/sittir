@@ -60,7 +60,7 @@ pub fn runs_agree<G: RecordGrammar, N: RecordCells>(parsed: &Records<'_, G>, roo
             && runs.edge(run, crate::options::Side::Before).map(|kid| kid.index) == placed.first().copied()
             && runs.edge(run, crate::options::Side::After).map(|kid| kid.index) == placed.last().copied()
             && match runs.site(run) {
-                Some(super::NodeSite::Record(at)) => cells_name_rows::<N>(&mut runs, built, at, G::KIND_BITS).map_err(|refusal| refusal.to_string())?,
+                Some(super::NodeSite::Record(at)) => cells_name_rows::<N>(&mut runs, built, at).map_err(|refusal| refusal.to_string())?,
                 _ => true,
             };
         agree[row.0 as usize] = same;
@@ -138,10 +138,10 @@ pub fn aligned_kids<G: crate::engine::EngineGrammar>(grammar: G, records: &mut d
 /// (`RunNodes::row_index`), or a leaf no row describes by its site
 /// (`NodeSite::Leaf`); a leaf one of its `TextRef`'s kind and span, a unit
 /// one only where a row records its site.
-fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address, bits: u32) -> Result<bool, super::ArenaError> {
-    let cells = super::view::parsed_cells(arena, at, N::shape, bits)?;
+fn cells_name_rows<N: RecordCells>(runs: &mut super::RunNodes<'_>, arena: &dyn ArenaRead, at: Address) -> Result<bool, super::ArenaError> {
+    let cells = super::view::parsed_cells(arena, at, N::shape)?;
     let own = runs.index_of(at)?;
-    let mut rows = super::side::HolderRows::new(arena, at, bits);
+    let mut rows = super::side::HolderRows::new(arena, at);
     for (shape, item, cell) in cells {
         let site = super::site::CellSite { word: shape.word, item };
         let named = match cell {

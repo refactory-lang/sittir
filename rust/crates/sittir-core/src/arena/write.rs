@@ -96,7 +96,7 @@ impl<'a, T: Clone + HeapBytes> RecordSink<'a, T> {
         };
         let write = self.trivia;
         let cell = write(value, self)?;
-        CompactEntry::of_cell(cell, &self.writer, self.writer.kind_bits())
+        CompactEntry::of_cell(cell, &self.writer)
     }
 
     /// The record a read left of the node `coordinate` names by its own
@@ -294,7 +294,7 @@ pub fn write_record<T: Clone + HeapBytes>(
         .map(|unit| slot_word(&unit.slot).map(|word| (word, unit)).ok_or_else(|| ArenaError::UnknownSlot(unit.slot.as_str().into())))
         .collect::<Result<Vec<_>, _>>()?;
     let mut record = vec![0; words as usize];
-    record[0] = sink.writer.header(kind, 0)?;
+    record[0] = super::header(kind, 0);
     let nested = std::mem::replace(&mut sink.nested, true);
     let outer_leaves = std::mem::take(&mut sink.leaves);
     let written = cells(sink, &mut record, &mut side);
@@ -341,9 +341,8 @@ pub fn write_list<'i, T: Clone + HeapBytes, C: WriteCell<T> + 'i>(sink: &mut Rec
             Ok(cell.0)
         })
         .collect::<Result<Vec<_>, ArenaError>>()?;
-    let bits = sink.writer.kind_bits();
     for (item, &cell) in (crate::types::NodeId::SITE_ITEMS..).zip(cells.get(crate::types::NodeId::SITE_ITEMS as usize..).unwrap_or_default()) {
-        if matches!(Cell::decode(CellWord(cell), &sink.writer, bits)?, Cell::Leaf { .. }) {
+        if matches!(Cell::decode(CellWord(cell), &sink.writer)?, Cell::Leaf { .. }) {
             return Err(ArenaError::LeafItemPastNames { item });
         }
     }
@@ -466,16 +465,15 @@ mod tests {
     const TREE: TreeId = TreeId(3);
     const NAME: KindId = KindId(5);
     const PAIR: KindId = KindId(6);
-    const BITS: u32 = 9;
 
     type Layout = Option<Box<NodeLayout<TriviaText>>>;
 
     fn chunks() -> ArenaChunks {
-        ArenaChunks::new(BITS, |_| None)
+        ArenaChunks::new(|_| None)
     }
 
     fn decode(chunks: &ArenaChunks, cell: CellWord) -> Cell {
-        Cell::decode(cell, chunks, BITS).expect("a cell the writer writes")
+        Cell::decode(cell, chunks).expect("a cell the writer writes")
     }
 
     /// A leaf, written as the derive writes a text node's cell.
@@ -549,7 +547,7 @@ mod tests {
         let words = chunks.words(at, 5).expect("its words").to_vec();
         let side = if words[1] == 0 { SideRecord::default() } else { SideRecord::read(chunks, Address(words[1])).expect("its side record") };
         let items = ListCell::of_word(CellWord(words[4]), chunks).expect("a list").items(chunks, 1).expect("its run").map(|item| decode(chunks, CellWord(item[0]))).collect();
-        (chunks.header_kind(at, BITS).expect("a kind"), side, words[2], decode(chunks, CellWord(words[3])), items)
+        (chunks.header_kind(at).expect("a kind"), side, words[2], decode(chunks, CellWord(words[3])), items)
     }
 
     /// A read's record of `PAIR` whose cell at word 3 names a leaf of `NAME`
@@ -567,7 +565,7 @@ mod tests {
             .write(&mut |words| read.push(words))
             .expect("a side record");
         let cell = CellWord::of(text, ChangedEdges::default()).expect("a cell").0;
-        let holder = read.push(&[crate::arena::with_kind(PAIR, BITS).expect("a kind"), side.0, 0, cell]).expect("a read's record");
+        let holder = read.push(&[crate::arena::header(PAIR, 0), side.0, 0, cell]).expect("a read's record");
         crate::types::NodeId::leaf(holder.0, 3, 0)
     }
 
@@ -579,7 +577,7 @@ mod tests {
     fn a_built_sink_writes_a_child_as_a_child_cell_with_its_sides() {
         let trivia = Some(NodeTrivia { leading: Some(vec![entry("// child")]), trailing: None, inner: None });
         let child = pair(Some(Box::new(NodeLayout { trivia, ..NodeLayout::default() })), name("a", None), Vec::new());
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let cell = write_record(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), KindId(7), 3, None, |_| Some(2), |sink, words, _| {
             words[2] = write_slot(sink, &child, "_child")?.0;
             Ok(())
@@ -609,7 +607,7 @@ mod tests {
 
     #[test]
     fn a_built_write_moves_its_trivia_and_units_into_the_store() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let trivia = Some(NodeTrivia { leading: Some(vec![entry("// a")]), trailing: None, inner: None });
         let unit = UnitSides { slot: "_items".to_owned(), item: ItemIndex(1), trivia: NodeTrivia { leading: None, trailing: Some(Vec::new()), inner: None } };
         let layout = Some(Box::new(NodeLayout { trivia, units: vec![unit], ..NodeLayout::default() }));
@@ -631,14 +629,14 @@ mod tests {
 
     #[test]
     fn a_kept_side_takes_the_room_of_its_entries() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let kept = RecordSink::built(&mut chunks, &store, &mut unlinked).kept(&[entry("// a")]).expect("kept");
         assert_eq!(kept.capacity(), 1);
     }
 
     #[test]
     fn a_built_unit_of_an_unstamped_slot_is_refused_before_any_side_is_kept() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let trivia = Some(NodeTrivia { leading: Some(vec![entry("// a")]), trailing: None, inner: None });
         let unit = UnitSides { slot: "_gone".to_owned(), item: ItemIndex(0), trivia: NodeTrivia::default() };
         let node = pair(Some(Box::new(NodeLayout { trivia, units: vec![unit], ..NodeLayout::default() })), name("x", None), Vec::new());
@@ -648,7 +646,7 @@ mod tests {
 
     #[test]
     fn a_built_record_links_a_node_named_by_its_site_and_refuses_a_node_of_a_tree() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let of_tree = Address::new(0, 1).expect("an address");
         let mut link = |coord: &NodeCoordinate| Ok(if coord.index == NodeIndex(5) { Linked::Record(of_tree) } else { Linked::Leaf("y".to_owned()) });
         let changed = ChangedEdges { leading: true, trailing: false };
@@ -665,7 +663,7 @@ mod tests {
 
     #[test]
     fn a_link_to_a_node_no_read_left_is_refused_and_takes_no_count() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let built = pair(None, name("x", None), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).expect("a built record");
         let Cell::Child { at: holder, .. } = decode(&chunks, built) else { panic!("a record") };
         let before = chunks.count_of(holder).expect("a count");
@@ -677,7 +675,7 @@ mod tests {
     #[test]
     #[cfg(feature = "read-debug-checks")]
     fn a_link_whose_span_is_not_its_holder_s_is_refused_under_read_debug_checks() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let name = read_pair(&mut chunks);
         let held = pair(None, SlotValue::Coord(at(7, 8).named(Some(name))), Vec::new());
         assert!(held.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).is_ok());
@@ -687,7 +685,7 @@ mod tests {
 
     #[test]
     fn a_child_s_changed_edges_are_its_holder_s_cell_s_and_a_root_keeps_its_own() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let changed = |leading, trailing| ChangedEdges { leading, trailing };
         let moved = |edges| Some(Box::new(NodeLayout { changed: edges, ..NodeLayout::default() }));
         let content = pair(moved(changed(true, false)), name("x", moved(changed(false, true))), Vec::new());
@@ -709,7 +707,7 @@ mod tests {
     #[test]
     fn a_built_leaf_keeps_no_snapshot_span_and_refuses_its_edges() {
         let span = crate::points::PointSpan { start: crate::points::Point::ZERO, end: crate::points::Point { row: 0, column: 1 } };
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let snapshot = Some(Box::new(NodeLayout { span: Some(span), ..NodeLayout::default() }));
         let cell = pair(None, name("x", snapshot), Vec::new()).write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).expect("written");
         let (_, _, _, left, _) = pair_record(&chunks, cell);
@@ -721,7 +719,7 @@ mod tests {
 
     #[test]
     fn a_built_write_refuses_a_node_read_from_a_tree() {
-        let (mut chunks, store) = (chunks(), TriviaStore::with_kind_bits(BITS));
+        let (mut chunks, store) = (chunks(), TriviaStore::default());
         let node = pair(Some(read_at(1, 2)), name("x", None), Vec::new());
         assert_eq!(node.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)), Err(ArenaError::Unwritable("a node read from a tree in a built record")));
     }

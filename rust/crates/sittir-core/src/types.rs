@@ -163,6 +163,11 @@ id_newtype! {
 }
 
 impl KindId {
+    /// The bits a kind takes wherever a word packs one: a record header's
+    /// kind field, a `TextRef` head's and a node's facts word. A whole
+    /// `KindId`, in every grammar.
+    pub const BITS: u32 = u16::BITS;
+
     /// tree-sitter's builtin ERROR symbol (`ts_builtin_sym_error`): the kind
     /// of the node error recovery wraps unparsable source in. It is issued by
     /// tree-sitter itself, not by any grammar, so every grammar shares it.

@@ -214,7 +214,6 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
 /// reader answers for that child: a record's, found by its address, and a
 /// leaf's or unit's, found from its cell's site (`site::node_site`).
 fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, language: &Language, arena: &dyn ArenaRead, root: Address, records: &Records<'_, G>) -> (Vec<String>, usize) {
-    let bits = G::KIND_BITS;
     let named = G::named_kind;
     let mut runs = match records.nodes() {
         sittir_core::nodes::Navigation::Runs(runs) => runs,
@@ -223,8 +222,8 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
     let mut sites = SiteRows::default();
     let mut found = Vec::new();
     let mut visited = 0;
-    for holder in sittir_parity_tests::records_under(arena, root, N::shape, bits) {
-        let kind = header_of(arena.words(holder, 1).expect("a header")[0], bits).0;
+    for holder in sittir_parity_tests::records_under(arena, root, N::shape) {
+        let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
         let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {kind:?}, a kind with no record shape"));
         visited += 1;
         let words = arena.words(holder, shape.words).expect("a record");
@@ -237,10 +236,10 @@ fn field_and_named_exceptions<G: RecordGrammar + Copy, N: HydrateNode + RecordCe
                 Some(width) => ListCell::of_word(CellWord(held[0]), arena).expect("a list").items(arena, width).expect("its items").collect(),
             };
             for (item, value) in (0..).zip(values) {
-                let index = match Cell::decode(CellWord(value[0]), arena, bits).expect("a cell") {
+                let index = match Cell::decode(CellWord(value[0]), arena).expect("a cell") {
                     Cell::Child { at, .. } => runs.index_of(at).ok(),
                     held @ (Cell::Leaf { .. } | Cell::Unit { .. }) if own != Some(CellSite { word: cell.word, item }) => {
-                        let index = match node_site(arena, N::shape, bits, NodeId::leaf(holder.0, cell.word, item), &mut sites) {
+                        let index = match node_site(arena, N::shape, NodeId::leaf(holder.0, cell.word, item), &mut sites) {
                             Ok(NodeSite::Unit(_)) | Err(_) => None,
                             Ok(kept) => runs.index_at(kept),
                         };

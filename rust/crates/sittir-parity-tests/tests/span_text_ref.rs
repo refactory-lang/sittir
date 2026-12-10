@@ -5,7 +5,7 @@
 
 use sittir_core::arena::side::field;
 use sittir_core::arena::{Address, ArenaRead, RecordCells, RowFields};
-use sittir_core::engine::{Engine, EngineGrammar};
+use sittir_core::engine::Engine;
 
 /// The words of the span the side record of the record at `at` holds after
 /// its mask, under the side record of its rows when it has one: its head,
@@ -29,7 +29,7 @@ fn a_record_s_span_is_a_blank_slice_of_its_read_s_source_entry() {
     let built = engine.written().built();
     let len = u32::try_from(source.len()).expect("a length");
     assert_eq!(span_words(&*built, root), vec![0xFFFE, parsed.source.0, 0, len], "the root spans its whole source, past the longest slice");
-    let spans: Vec<Vec<u32>> = sittir_parity_tests::records_under(&*built, root, sittir_rust::render::AnyNode::shape, sittir_rust::RustGrammar::KIND_BITS)[1..].iter().map(|&at| span_words(&*built, at)).collect();
+    let spans: Vec<Vec<u32>> = sittir_parity_tests::records_under(&*built, root, sittir_rust::render::AnyNode::shape)[1..].iter().map(|&at| span_words(&*built, at)).collect();
     for words in &spans {
         assert_eq!((words[0] >> 16, words[1]), (0, parsed.source.0), "{words:?}: a slice of the blank kind naming the read's source entry");
         let (offset, length) = if words.len() == 4 { (words[2], words[3]) } else { (words[2], words[0] & 0xFFFF) };

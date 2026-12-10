@@ -462,13 +462,14 @@ impl RowFields {
 /// The bits of a node's packed facts that hold its field id.
 pub const FIELD_BITS: u32 = 9;
 
-/// What a node's packed word holds: its grammar kind in its low 16 bits,
+/// What a node's packed word holds: its grammar kind in its low
+/// `KindId::BITS` bits,
 /// its field id above it, then its flags; the kind it is shown as follows
 /// in a word of its own when it is an alias. A run entry with `RECORD` set
 /// names a child's record, and holds nothing else.
 mod packed {
-    pub const KIND_MASK: u32 = 0xffff;
-    pub const FIELD_SHIFT: u32 = 16;
+    pub const KIND_MASK: u32 = (1 << crate::types::KindId::BITS) - 1;
+    pub const FIELD_SHIFT: u32 = crate::types::KindId::BITS;
     pub const FIELD_MASK: u32 = (1 << super::FIELD_BITS) - 1;
     pub const ABUTS_NEXT: u32 = 1 << 25;
     pub const NAMED: u32 = 1 << 26;
@@ -1492,20 +1493,18 @@ impl SideFacts {
 /// its byte span.
 pub(super) type SiteRow = (NodeIndex, KindId, Span);
 
-/// The rows of the parsed record at `holder`, whose header gives its kind
-/// `bits` bits, by their number (`SideFacts::cell_row`) or by the site of
+/// The rows of the parsed record at `holder`, by their number (`SideFacts::cell_row`) or by the site of
 /// the cell each describes (`SideFacts::site_row`), its side record's facts
 /// read on the first.
 pub(super) struct HolderRows<'a> {
     arena: &'a dyn ArenaRead,
     holder: Address,
-    bits: u32,
     facts: Option<SideFacts>,
 }
 
 impl<'a> HolderRows<'a> {
-    pub(super) fn new(arena: &'a dyn ArenaRead, holder: Address, bits: u32) -> Self {
-        Self { arena, holder, bits, facts: None }
+    pub(super) fn new(arena: &'a dyn ArenaRead, holder: Address) -> Self {
+        Self { arena, holder, facts: None }
     }
 
     fn facts(&mut self) -> Result<SideFacts, ArenaError> {
@@ -1522,8 +1521,8 @@ impl<'a> HolderRows<'a> {
     /// What reading the holder's side record and `SideFacts::cell_row`
     /// refuse.
     pub(super) fn row(&mut self, row: NodeIndex) -> Result<(KindId, Span), ArenaError> {
-        let (arena, holder, bits) = (self.arena, self.holder, self.bits);
-        self.facts()?.cell_row(arena, row, || arena.header_kind(holder, bits))
+        let (arena, holder) = (self.arena, self.holder);
+        self.facts()?.cell_row(arena, row, || arena.header_kind(holder))
     }
 
     /// The row describing the cell at `site`, with its kind and byte span
@@ -1545,8 +1544,8 @@ impl<'a> HolderRows<'a> {
     ///
     /// What `site` refuses.
     pub(super) fn site_from(&mut self, site: CellSite, from: u32) -> Result<(Option<SiteRow>, u32), ArenaError> {
-        let (arena, holder, bits) = (self.arena, self.holder, self.bits);
-        self.facts()?.site_row(arena, site, from, || arena.header_kind(holder, bits))
+        let (arena, holder) = (self.arena, self.holder);
+        self.facts()?.site_row(arena, site, from, || arena.header_kind(holder))
     }
 }
 

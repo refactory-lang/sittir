@@ -130,7 +130,7 @@ mod tests {
     use super::*;
 
     fn chunks() -> ArenaChunks {
-        ArenaChunks::new(crate::record::PARSED_KIND_BITS, |_| None)
+        ArenaChunks::new(|_| None)
     }
 
     #[test]

@@ -444,11 +444,11 @@ impl<'a> Walk<'a> {
         if let Some(&index) = self.table.ids.get(&NodeSite::Leaf(site)) {
             return Ok(index);
         }
-        let (shape_of, bits, named) = self.shape;
+        let (shape_of, named) = self.shape;
         let holder = site.holder;
-        let shape = shape_of(self.arena.header_kind(holder, bits)?).ok_or(malformed("a leaf's holder shape", holder))?;
+        let shape = shape_of(self.arena.header_kind(holder)?).ok_or(malformed("a leaf's holder shape", holder))?;
         let cell = *shape.cells.iter().find(|cell| cell.word == site.word).ok_or(malformed("a leaf's cell word", holder))?;
-        let Some(Cell::Leaf { kind, text, .. }) = super::site::parsed_cell(self.arena, holder, shape_of, bits, CellSite { word: site.word, item: site.item.0 })? else {
+        let Some(Cell::Leaf { kind, text, .. }) = super::site::parsed_cell(self.arena, holder, shape_of, CellSite { word: site.word, item: site.item.0 })? else {
             return Err(malformed("a leaf's site", holder));
         };
         let span = Self::leaf_span(self.arena, text)?;
@@ -520,9 +520,9 @@ impl<'a> Walk<'a> {
     /// a child, since with no run no unit or leaf keeps a row, and the run
     /// holds no entry of a record a cell names.
     fn names_child(&self, at: Address, own: Option<CellSite>) -> Result<bool, ArenaError> {
-        let (shape_of, bits, _) = self.shape;
+        let (shape_of, _) = self.shape;
         let arena = self.arena;
-        let Some(shape) = shape_of(arena.header_kind(at, bits)?) else { return Ok(false) };
+        let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(false) };
         let words = arena.words(at, shape.words)?;
         let names_child = |held: Cell, site: CellSite| match held {
             Cell::Unit { kind } => kind != KindId::BLANK,
@@ -538,12 +538,12 @@ impl<'a> Walk<'a> {
                     let cell = *shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?;
                     let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
                     match cell.run {
-                        None => names_child(Cell::decode(CellWord(held), arena, bits)?, CellSite { word: cell.word, item: 0 }),
+                        None => names_child(Cell::decode(CellWord(held), arena)?, CellSite { word: cell.word, item: 0 }),
                         Some(_) if held == 0 => false,
                         Some(width) => {
                             let mut found = false;
                             for (value, item) in ListCell::of_word(CellWord(held), arena)?.items(arena, width)?.zip(0..) {
-                                if names_child(Cell::decode(CellWord(value[0]), arena, bits)?, CellSite { word: cell.word, item }) {
+                                if names_child(Cell::decode(CellWord(value[0]), arena)?, CellSite { word: cell.word, item }) {
                                     found = true;
                                     break;
                                 }
@@ -588,8 +588,8 @@ impl<'a> Walk<'a> {
         let (facts, listed) = if let Some(facts) = stored {
             (facts, false)
         } else {
-            let (_, bits, named) = self.shape;
-            let kind = self.arena.header_kind(at, bits)?;
+            let (_, named) = self.shape;
+            let kind = self.arena.header_kind(at)?;
             let (field, listed) = match (cell, parent) {
                 (Some(cell), _) => (cell.field, true),
                 (None, Parent::Node(holder)) => (self.naming_cell(holder, at)?.and_then(|cell| cell.field), true),
@@ -611,10 +611,10 @@ impl<'a> Walk<'a> {
     fn naming_cell(&self, holder: NodeIndex, at: Address) -> Result<Option<CellShape>, ArenaError> {
         let Some(site) = self.site(holder) else { return Ok(None) };
         let record = holder_of(site);
-        let (shape_of, bits, _) = self.shape;
-        let Some(shape) = shape_of(self.arena.header_kind(record, bits)?) else { return Ok(None) };
+        let (shape_of, _) = self.shape;
+        let Some(shape) = shape_of(self.arena.header_kind(record)?) else { return Ok(None) };
         let mut found = None;
-        super::cell::parsed_cell_walk(self.arena, record, shape, bits, |walked| {
+        super::cell::parsed_cell_walk(self.arena, record, shape, |walked| {
             if let super::cell::ParsedCell::Cell(cell, _, Cell::Child { at: child, .. }) = walked {
                 if child == at {
                     found = Some(cell);
@@ -645,11 +645,11 @@ impl<'a> Walk<'a> {
     /// place, a leaf, unit or set flag with no row comes from its cell, and
     /// the rest of the run follows. False when `visit` ended it.
     fn listed_into(&mut self, at: Address, visit: &mut dyn FnMut(Listed) -> Result<bool, ArenaError>) -> Result<bool, ArenaError> {
-        let (shape_of, bits, _) = self.shape;
+        let (shape_of, _) = self.shape;
         let arena = self.arena;
         let mut rest = self.run_of(at)?;
         let mut seen = Seen::default();
-        if let Some(shape) = shape_of(arena.header_kind(at, bits)?) {
+        if let Some(shape) = shape_of(arena.header_kind(at)?) {
             let words = arena.words(at, shape.words)?;
             for part in shape.order {
                 match *part {
@@ -676,14 +676,14 @@ impl<'a> Walk<'a> {
                         let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
                         match cell.run {
                             None => {
-                                if !self.list_cell(at, cell, 0, Cell::decode(CellWord(held), arena, bits)?, &mut rest, &mut seen, visit)? {
+                                if !self.list_cell(at, cell, 0, Cell::decode(CellWord(held), arena)?, &mut rest, &mut seen, visit)? {
                                     return Ok(false);
                                 }
                             }
                             Some(_) if held == 0 => {}
                             Some(width) => {
                                 for (item, value) in ListCell::of_word(CellWord(held), arena)?.items(arena, width)?.enumerate() {
-                                    if !self.list_cell(at, cell, item, Cell::decode(CellWord(value[0]), arena, bits)?, &mut rest, &mut seen, visit)? {
+                                    if !self.list_cell(at, cell, item, Cell::decode(CellWord(value[0]), arena)?, &mut rest, &mut seen, visit)? {
                                         return Ok(false);
                                     }
                                 }
@@ -713,7 +713,7 @@ impl<'a> Walk<'a> {
                     Self::list_through(at, word, rest, seen, visit)
                 } else {
                     let site = crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) };
-                    visit(Listed::Unit { site: NodeSite::Unit(site), kind, alias: None, field: cell.field, listed: (cell.listed)(kind, self.shape.2) })
+                    visit(Listed::Unit { site: NodeSite::Unit(site), kind, alias: None, field: cell.field, listed: (cell.listed)(kind, self.shape.1) })
                 }
             }
             Cell::Leaf { kind, text, .. } => {
@@ -728,7 +728,7 @@ impl<'a> Walk<'a> {
                 if !Self::list_ending_by(self.arena, at, span.start, rest, seen, visit)? {
                     return Ok(false);
                 }
-                visit(Listed::Leaf { site: crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }, kind, span, field: cell.field, named: cell.shows_named(kind, self.shape.2) })
+                visit(Listed::Leaf { site: crate::trivia_store::Site { holder: at, word: cell.word, item: crate::types::ItemIndex(item) }, kind, span, field: cell.field, named: cell.shows_named(kind, self.shape.1) })
             }
             Cell::Child { at: child, .. } => {
                 let arena = self.arena;
@@ -861,7 +861,7 @@ impl<'a> Walk<'a> {
     /// The child `one` of the node at `parent`, a unit placed at `at`, the
     /// end of the child before it.
     fn listed_kid(&mut self, parent: NodeIndex, one: Listed, at: u32) -> Result<Kid, ArenaError> {
-        let named = self.shape.2;
+        let named = self.shape.1;
         let kid = match one {
             Listed::Record { at, cell } => self.record(at, Parent::Node(parent), cell)?,
             Listed::Row { holder, word, facts, span, inner } => self.meet(NodeSite::Row { holder, word }, facts, span, inner == 0, Parent::Node(parent)),
@@ -961,24 +961,24 @@ impl<'a> Walk<'a> {
     /// extra or `ERROR` at that edge (the parser leaves one at no other
     /// node's edge), and where that part is a child of its run.
     fn edge_token(&mut self, holder: &Kid, side: Side, arm: &dyn Fn(KindId) -> Option<KindId>) -> Result<Option<KindId>, ArenaError> {
-        let (shape_of, bits, _) = self.shape;
+        let (shape_of, _) = self.shape;
         let index = holder.index;
         let Some(NodeSite::Record(at)) = self.site(index) else { return Ok(None) };
         if self.side(at)?.parent.is_none() && self.edge(index, side).is_some_and(|kid| kid.entry() && if side == Side::Before { kid.start == holder.start } else { kid.end == holder.end }) {
             return Ok(None);
         }
         let flank = if side == Side::Before { crate::types::Delimiter::LEADING } else { crate::types::Delimiter::TRAILING };
-        let kind = self.arena.header_kind(at, bits)?;
+        let kind = self.arena.header_kind(at)?;
         let Some(shape) = shape_of(kind) else { return Ok(None) };
         for part in shape.edges[side as usize] {
             let (edge, guarded) = match *part {
                 EdgePart::Token(token) => return Ok(Some(token)),
-                EdgePart::Slot(slot) => (self.slot_edge(at, shape, slot, None, side, bits)?, None),
-                EdgePart::Guarded { slot, token } => (self.slot_edge(at, shape, slot, None, side, bits)?, Some(token)),
-                EdgePart::SlotOfKind { slot, kinds } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, None),
-                EdgePart::GuardedByKind { slot, kinds, token } => (self.slot_edge(at, shape, slot, Some(kinds), side, bits)?, Some(token)),
+                EdgePart::Slot(slot) => (self.slot_edge(at, shape, slot, None, side)?, None),
+                EdgePart::Guarded { slot, token } => (self.slot_edge(at, shape, slot, None, side)?, Some(token)),
+                EdgePart::SlotOfKind { slot, kinds } => (self.slot_edge(at, shape, slot, Some(kinds), side)?, None),
+                EdgePart::GuardedByKind { slot, kinds, token } => (self.slot_edge(at, shape, slot, Some(kinds), side)?, Some(token)),
                 EdgePart::List { cell, separator } => {
-                    let edge = self.slot_edge(at, shape, BodySlot::Cell(cell), None, side, bits)?;
+                    let edge = self.slot_edge(at, shape, BodySlot::Cell(cell), None, side)?;
                     if !matches!(edge, SlotEdge::Absent) && self.side(at)?.delimiter.is_some_and(|set| set.has(flank)) {
                         let word = shape.cells.get(usize::from(cell)).ok_or(malformed("body slot cell", at))?.word;
                         let held = SideRecord::read_slots(self.arena, super::side_of(self.arena, at)?)?;
@@ -1002,7 +1002,7 @@ impl<'a> Walk<'a> {
     /// list slot's item there. With `kinds`, a slot whose kind is none of
     /// them is absent, so the walk goes on to the part of the arm its kind
     /// picks.
-    fn slot_edge(&mut self, at: Address, shape: RecordShape, slot: BodySlot, kinds: Option<&[KindId]>, side: Side, bits: u32) -> Result<SlotEdge, ArenaError> {
+    fn slot_edge(&mut self, at: Address, shape: RecordShape, slot: BodySlot, kinds: Option<&[KindId]>, side: Side) -> Result<SlotEdge, ArenaError> {
         let picked = |kind: KindId| kinds.is_none_or(|kinds| kinds.contains(&kind));
         let arena = self.arena;
         let words = arena.words(at, shape.words)?;
@@ -1019,11 +1019,11 @@ impl<'a> Walk<'a> {
         };
         let held = *words.get(cell.word as usize).ok_or(malformed("cell word", at))?;
         let decoded = match cell.run {
-            None => Cell::decode(CellWord(held), arena, bits)?,
+            None => Cell::decode(CellWord(held), arena)?,
             Some(width) => {
                 let mut items = ListCell::of_word(CellWord(held), arena)?.items(arena, width)?;
                 match if side == Side::Before { items.next() } else { items.next_back() } {
-                    Some(item) => Cell::decode(CellWord(item[0]), arena, bits)?,
+                    Some(item) => Cell::decode(CellWord(item[0]), arena)?,
                     None => Cell::Absent,
                 }
             }
@@ -1059,12 +1059,12 @@ impl<'a> Walk<'a> {
     }
 
     fn line_starts(&mut self, index: NodeIndex, source: &str) -> Result<Vec<u32>, ArenaError> {
-        let (shape_of, bits, _) = self.shape;
+        let (shape_of, _) = self.shape;
         let arena = self.arena;
         let met = &self.table.met[index.0 as usize];
         let (site, root) = (met.site, met.kid);
         let end = root.end;
-        let own_text = |at: Address| -> Result<bool, ArenaError> { Ok(shape_of(arena.header_kind(at, bits)?).is_some_and(|shape| shape.own_text)) };
+        let own_text = |at: Address| -> Result<bool, ArenaError> { Ok(shape_of(arena.header_kind(at)?).is_some_and(|shape| shape.own_text)) };
         let mut starts = Vec::new();
         let lines = |span: Span, starts: &mut Vec<u32>| {
             let mut from = span.start;
@@ -1080,7 +1080,7 @@ impl<'a> Walk<'a> {
         let mut frames: Vec<(RunEntries<'a>, u32)> = Vec::new();
         let mut records: Vec<Address> = Vec::new();
         let cell_children = |at: Address, run: &RunEntries<'a>, own: Option<CellSite>, records: &mut Vec<Address>, starts: &mut Vec<u32>| -> Result<(), ArenaError> {
-            let Some(shape) = shape_of(arena.header_kind(at, bits)?) else { return Ok(()) };
+            let Some(shape) = shape_of(arena.header_kind(at)?) else { return Ok(()) };
             let mut described = Vec::new();
             for entry in run.clone() {
                 if let RunEntry::Row { site: Some(site), .. } = entry? {
@@ -1088,7 +1088,7 @@ impl<'a> Walk<'a> {
                 }
             }
             described.sort_unstable();
-            super::cell::parsed_cell_walk(arena, at, shape, bits, |walked| {
+            super::cell::parsed_cell_walk(arena, at, shape, |walked| {
                 match walked {
                     super::cell::ParsedCell::Cell(_, _, Cell::Child { at: child, .. }) => records.push(child),
                     super::cell::ParsedCell::Cell(cell, item, Cell::Leaf { text, .. }) => {

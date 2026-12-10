@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use super::cell::{flag, with_kind, CellWord, ListCell, LINK_WORDS};
+use super::cell::{flag, header, CellWord, ListCell, LINK_WORDS};
 use super::count::OWNED;
 use super::memory::{ChunkMem, ChunkUnit};
 use super::{Address, ArenaError, ArenaChunks, CHUNK_WORDS};
@@ -265,9 +265,6 @@ impl super::ArenaRead for ParsedWriter<'_> {
 }
 
 impl super::RecordSpace for ParsedWriter<'_> {
-    fn kind_bits(&self) -> u32 {
-        self.chunks.kind_bits
-    }
 
     fn alloc(&mut self, words: u32) -> Result<Address, ArenaError> {
         let (at, taken) = match self.chunks.reads {
@@ -348,22 +345,6 @@ impl<'a> BuiltWriter<'a> {
         Self { chunks, words: None }
     }
 
-    /// The bits the arena's kind fields take.
-    #[must_use]
-    pub fn kind_bits(&self) -> u32 {
-        self.chunks.kind_bits
-    }
-
-    /// The header word of a record of `kind`, its flags `flags`.
-    ///
-    /// # Errors
-    ///
-    /// `ArenaError::Malformed` for a kind the arena's kind field does not hold.
-    pub fn header(&self, kind: KindId, flags: u32) -> Result<u32, ArenaError> {
-        let bits = self.chunks.kind_bits;
-        Ok(with_kind(kind, bits)? | flags << bits)
-    }
-
     /// `words` placed at a fresh address holding `count`.
     ///
     /// # Errors
@@ -439,15 +420,15 @@ impl<'a> BuiltWriter<'a> {
     /// `ArenaError::Unwritable` for a holder no read left, whose count a
     /// link's release would drop without the link having taken it, and,
     /// under `read-debug-checks`, for a kind or span the holder's cell at
-    /// the site does not give; else as `header` and `place`.
+    /// the site does not give; else as `place`.
     pub fn link(&mut self, kind: KindId, name: crate::types::NodeId, span: Span) -> Result<Address, ArenaError> {
-        let words = [self.header(kind, flag::LINK)?, name.address(), name.packed_site(), span.start, span.end];
+        let words = [header(kind, flag::LINK), name.address(), name.packed_site(), span.start, span.end];
         debug_assert_eq!(words.len(), LINK_WORDS as usize);
         let holder = Address(name.address());
         if !super::ArenaRead::read_entry(&*self.chunks, holder) {
             return Err(ArenaError::Unwritable("a link to a node no read left"));
         }
-        if crate::read::DEBUG_READ_CHECKS && name.site().is_some() && super::cell::held_node(&*self.chunks, name, self.chunks.kind_bits)? != (kind, span) {
+        if crate::read::DEBUG_READ_CHECKS && name.site().is_some() && super::cell::held_node(&*self.chunks, name)? != (kind, span) {
             return Err(ArenaError::Unwritable("a link whose kind or span is not its holder's cell's"));
         }
         self.chunks.hold(holder)?;
@@ -474,11 +455,10 @@ mod tests {
     use crate::arena::{ArenaRead, FIRST_STRING_BYTES, STRING_CHUNK_BYTES};
     use crate::slot::ChangedEdges;
 
-    const BITS: u32 = 9;
     const NAME: KindId = KindId(16);
 
     fn store() -> ArenaChunks {
-        ArenaChunks::new(BITS, |_| None)
+        ArenaChunks::new(|_| None)
     }
 
     fn written(chunks: &ArenaChunks, chunk: u32) -> u32 {
@@ -505,7 +485,7 @@ mod tests {
 
     fn text_at(chunks: &ArenaChunks, at: Address) -> (KindId, String) {
         let cell = CellWord::of(at, ChangedEdges::default()).expect("a cell word");
-        match Cell::decode(cell, chunks, BITS).expect("a leaf's TextRef") {
+        match Cell::decode(cell, chunks).expect("a leaf's TextRef") {
             Cell::Leaf { kind, text, .. } => (kind, chunks.resolve_text(text).expect("its text").to_owned()),
             other => panic!("not a leaf: {other:?}"),
         }

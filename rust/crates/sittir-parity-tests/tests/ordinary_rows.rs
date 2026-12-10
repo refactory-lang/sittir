@@ -35,15 +35,15 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(nam
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
         let at = |text: &str| format!("in {:?}", text.chars().take(60).collect::<String>());
-        for holder in records_under(arena, root, N::shape, G::KIND_BITS) {
-            let kind = header_of(arena.words(holder, 1).expect("a header")[0], G::KIND_BITS).0;
+        for holder in records_under(arena, root, N::shape) {
+            let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
             let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {kind:?}, a kind with no record shape"));
             let side = side_of(arena, holder);
             let mut keeps_every_row = kind == KindId::ERROR || side.held_by_error || side.node.is_some_and(|facts| facts.extra || facts.holds_error);
             let mut above = side.parent;
             while let Some(parent) = above.filter(|_| !keeps_every_row) {
                 let up = side_of(arena, parent);
-                keeps_every_row = header_of(arena.words(parent, 1).expect("a header")[0], G::KIND_BITS).0 == KindId::ERROR || up.node.is_some_and(|facts| facts.extra);
+                keeps_every_row = header_of(arena.words(parent, 1).expect("a header")[0]).0 == KindId::ERROR || up.node.is_some_and(|facts| facts.extra);
                 above = up.parent;
             }
             let (mut word, mut inside, mut rows) = (0, Vec::new(), Vec::new());
@@ -66,7 +66,7 @@ fn rows_against_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(nam
                     };
                     for (item, value) in (0..).zip(items) {
                         let site = CellSite { word: cell.word, item };
-                        let leaf = matches!(Cell::decode(CellWord(value), arena, G::KIND_BITS).expect("a cell"), Cell::Leaf { .. });
+                        let leaf = matches!(Cell::decode(CellWord(value), arena).expect("a cell"), Cell::Leaf { .. });
                         if leaf && side.at_site != Some(site) && !rows.iter().any(|&(_, _, described)| described == Some(site)) {
                             found.push(format!("{name}: a record of {} that keeps its rows names a leaf in its {} at item {item} that no row describes, {}", G::kind_name(kind), cell.key, at(&source)));
                         }
@@ -102,8 +102,8 @@ fn a_well_formed_read_whose_leaves_are_none_aliased_keeps_no_run() {
     let root = engine.parse_records::<sittir_rust::render::AnyNode>("fn f(a: u8) -> u8 { a + 1 }\n").expect("a parse").root.expect("a root");
     let built = engine.written().built();
     let arena: &dyn ArenaRead = &*built;
-    let records = records_under(arena, root, sittir_rust::render::AnyNode::shape, sittir_rust::RustGrammar::KIND_BITS);
-    let kept: Vec<(KindId, usize)> = records.iter().map(|&at| (header_of(arena.words(at, 1).expect("a header")[0], sittir_rust::RustGrammar::KIND_BITS).0, side_of(arena, at).run.len())).filter(|&(_, run)| run > 0).collect();
+    let records = records_under(arena, root, sittir_rust::render::AnyNode::shape);
+    let kept: Vec<(KindId, usize)> = records.iter().map(|&at| (header_of(arena.words(at, 1).expect("a header")[0]).0, side_of(arena, at).run.len())).filter(|&(_, run)| run > 0).collect();
     assert!(records.len() > 4, "the read's records: {records:?}");
     assert!(kept.is_empty(), "records keeping a run: {:?}", kept.iter().map(|&(kind, run)| format!("{} with {run} entries", sittir_rust::RustGrammar::kind_name(kind))).collect::<Vec<_>>());
 }

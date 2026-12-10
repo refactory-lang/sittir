@@ -780,10 +780,10 @@ macro_rules! napi_engine {
             /// (`arena::text_ref::EXTENDED`).
             #[::napi_derive::napi]
             pub const TEXT_REF_EXTENDED: u32 = $crate::arena::text_ref::EXTENDED as u32;
-            /// The bits a record header's kind field takes in the built arena
-            /// (`EngineGrammar::KIND_BITS`).
+            /// The bits a kind takes in a record header and a `TextRef` head,
+            /// the same in every grammar (`KindId::BITS`).
             #[::napi_derive::napi]
-            pub const KIND_BITS: u32 = <$grammar as $crate::engine::EngineGrammar>::KIND_BITS;
+            pub const KIND_BITS: u32 = $crate::types::KindId::BITS;
             /// The flag above a link record's kind field (`arena::cell::flag`).
             #[::napi_derive::napi]
             pub const RECORD_FLAG_LINK: u32 = $crate::arena::cell::flag::LINK;
@@ -1200,7 +1200,7 @@ macro_rules! napi_engine {
                     Some(at) => {
                         let owner = engine_of(engine)?;
                         let built = owner.written().built();
-                        $crate::arena::ArenaRead::header_kind(&*built, at, <$grammar as $crate::engine::EngineGrammar>::KIND_BITS).map_err(|e| ::napi::Error::from_reason(e.to_string()))?
+                        $crate::arena::ArenaRead::header_kind(&*built, at).map_err(|e| ::napi::Error::from_reason(e.to_string()))?
                     }
                     None => $crate::types::KindId::ERROR,
                 };

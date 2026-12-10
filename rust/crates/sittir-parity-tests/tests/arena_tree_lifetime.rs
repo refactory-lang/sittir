@@ -508,12 +508,12 @@ fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: Hydrate
         for holder in records {
             let sites = row_sites(arena, holder).unwrap_or_else(|refusal| panic!("{name} {source:?}: the sites of the record at {}: {refusal}", holder.0));
             for &(row, site) in &sites {
-                assert_eq!(site_row(arena, holder, site, G::KIND_BITS), Ok(row), "{name} {source:?}: {site:?} of the record at {}", holder.0);
+                assert_eq!(site_row(arena, holder, site), Ok(row), "{name} {source:?}: {site:?} of the record at {}", holder.0);
                 let named = if row == 1 { NodeSite::Record(holder) } else { NodeSite::Row { holder, word: row - 2 } };
                 assert!(tree.index_at(named).is_some(), "{name} {source:?}: row {row} of the record at {} is a node of its run", holder.0);
                 kept += 1;
             }
-            let shape = G::shape(arena.header_kind(holder, G::KIND_BITS).expect("a header")).expect("a record shape");
+            let shape = G::shape(arena.header_kind(holder).expect("a header")).expect("a record shape");
             let words = arena.words(holder, shape.words).expect("a record");
             for cell in shape.cells {
                 let held = words[cell.word as usize];
@@ -524,11 +524,11 @@ fn sites_and_nodes_agree<G: sittir_core::arena::RecordGrammar + Copy, N: Hydrate
                 };
                 for (item, value) in (0..).zip(items) {
                     let site = CellSite { word: cell.word, item };
-                    if sites.iter().any(|&(_, described)| described == site) || !matches!(Cell::decode(CellWord(value), arena, G::KIND_BITS), Ok(Cell::Leaf { .. })) {
+                    if sites.iter().any(|&(_, described)| described == site) || !matches!(Cell::decode(CellWord(value), arena), Ok(Cell::Leaf { .. })) {
                         continue;
                     }
                     let id = sittir_core::types::NodeId::leaf(holder.0, cell.word, item);
-                    let at = node_site(arena, G::shape, G::KIND_BITS, id, &mut asked).unwrap_or_else(|refusal| panic!("{name} {source:?}: {site:?} of the record at {}: {refusal}", holder.0));
+                    let at = node_site(arena, G::shape, id, &mut asked).unwrap_or_else(|refusal| panic!("{name} {source:?}: {site:?} of the record at {}: {refusal}", holder.0));
                     assert_eq!(at, NodeSite::Leaf(sittir_core::trivia_store::Site { holder, word: cell.word, item: sittir_core::types::ItemIndex(item) }), "{name} {source:?}: {site:?} of the record at {}", holder.0);
                     assert!(tree.index_at(at).is_some(), "{name} {source:?}: the leaf at {site:?} of the record at {} is a node of its record", holder.0);
                     assert_eq!(site_name(arena, at, &mut known), Ok(Some(id)), "{name} {source:?}: the leaf at {site:?} of the record at {} is named by its site", holder.0);

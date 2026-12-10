@@ -21,13 +21,13 @@ fn runs_naming_cell_children<G: RecordGrammar + Copy, N: HydrateNode + RecordCel
         let Some(root) = parsed.root else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
-        for holder in records_under(arena, root, N::shape, G::KIND_BITS) {
-            let named = cell_children(arena, holder, N::shape, G::KIND_BITS);
+        for holder in records_under(arena, root, N::shape) {
+            let named = cell_children(arena, holder, N::shape);
             let side = SideRecord::read(arena, Address(arena.words(holder, 2).expect("a header")[1])).expect("a side record");
             for entry in &side.run {
                 if let RunEntry::Record { at } = *entry {
                     if named.contains(&at) {
-                        let kind = header_of(arena.words(holder, 1).expect("a header")[0], G::KIND_BITS).0;
+                        let kind = header_of(arena.words(holder, 1).expect("a header")[0]).0;
                         found.push(format!("{name}: a record of {kind:?} names the child at {at:?} in its run and a cell, in {:?}", source.chars().take(60).collect::<String>()));
                     }
                 }

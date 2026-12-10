@@ -167,7 +167,7 @@ fn a_read_s_records_render_untouched_and_rebuilt() {
 /// An engine whose store knows the grammar's record shapes, as the addon's
 /// does: what releasing a read's records reads.
 fn shaped_engine<G: RecordGrammar>(grammar: G, options: ResolvedOptions) -> sittir_core::engine::Engine<G> {
-    sittir_core::engine::Engine::with_store(grammar, options, sittir_core::trivia_store::TriviaStore::for_records(G::KIND_BITS, G::shape)).expect("an engine")
+    sittir_core::engine::Engine::with_store(grammar, options, sittir_core::trivia_store::TriviaStore::for_records(G::shape)).expect("an engine")
 }
 
 /// Every node the records a read of `source` leaves answer, compared with
@@ -442,7 +442,7 @@ fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
         let store = over.engine.written().clone();
         let mut built = over.engine.written().built_mut();
         let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
-        match Cell::decode(word, &*built, sittir_rust::RustGrammar::KIND_BITS) {
+        match Cell::decode(word, &*built) {
             Ok(Cell::Child { at, .. }) => at,
             other => panic!("a built root: {other:?}"),
         }
@@ -470,7 +470,7 @@ fn a_row_named_on_its_own_is_refused_its_parent_by_name() {
     // The parameter `bool`, a keyword read as an identifier, is an aliased
     // leaf, whose row its record keeps.
     let mut found = None;
-    for at in sittir_parity_tests::records_under(&*built, root, <sittir_rust::render::AnyNode as sittir_core::arena::RecordCells>::shape, sittir_rust::RustGrammar::KIND_BITS) {
+    for at in sittir_parity_tests::records_under(&*built, root, <sittir_rust::render::AnyNode as sittir_core::arena::RecordCells>::shape) {
         let side = SideRecord::read(&*built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
         let mut word = 0;
         for entry in side.run {

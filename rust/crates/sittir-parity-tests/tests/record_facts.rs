@@ -19,16 +19,16 @@ fn side_of(arena: &dyn ArenaRead, at: Address) -> SideRecord {
     SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record")
 }
 
-fn kind_of<G: RecordGrammar>(arena: &dyn ArenaRead, at: Address) -> KindId {
-    header_of(arena.words(at, 1).expect("a header")[0], G::KIND_BITS).0
+fn kind_of(arena: &dyn ArenaRead, at: Address) -> KindId {
+    header_of(arena.words(at, 1).expect("a header")[0]).0
 }
 
 /// Whether the record at `at` lies under an extra or an `ERROR`, or is one.
-fn within<G: RecordGrammar>(arena: &dyn ArenaRead, at: Address) -> bool {
+fn within(arena: &dyn ArenaRead, at: Address) -> bool {
     let mut above = Some(at);
     while let Some(record) = above {
         let side = side_of(arena, record);
-        if kind_of::<G>(arena, record) == KindId::ERROR || side.held_by_error || side.node.is_some_and(|facts| facts.extra) {
+        if kind_of(arena, record) == KindId::ERROR || side.held_by_error || side.node.is_some_and(|facts| facts.extra) {
             return true;
         }
         above = side.parent;
@@ -46,8 +46,8 @@ fn facts_against_slots<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(na
         let Some(root) = parsed.root else { continue };
         let built = engine.written().built();
         let arena: &dyn ArenaRead = &*built;
-        for holder in records_under(arena, root, N::shape, G::KIND_BITS) {
-            let holder_kind = kind_of::<G>(arena, holder);
+        for holder in records_under(arena, root, N::shape) {
+            let holder_kind = kind_of(arena, holder);
             let shape = N::shape(holder_kind).unwrap_or_else(|| panic!("{name}: the record at {holder:?} names {holder_kind:?}, a kind with no record shape"));
             for cell in shape.cells {
                 let held = arena.words(holder, shape.words).expect("a record")[cell.word as usize];
@@ -57,12 +57,12 @@ fn facts_against_slots<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(na
                     Some(width) => ListCell::of_word(CellWord(held), arena).expect("a list").items(arena, width).expect("its items").map(|item| item[0]).collect(),
                 };
                 for value in items {
-                    let Ok(Cell::Child { at, .. }) = Cell::decode(CellWord(value), arena, G::KIND_BITS) else { continue };
+                    let Ok(Cell::Child { at, .. }) = Cell::decode(CellWord(value), arena) else { continue };
                     let side = side_of(arena, at);
                     let Some(facts) = side.node else { continue };
-                    let kind = kind_of::<G>(arena, at);
+                    let kind = kind_of(arena, at);
                     let stated = facts.alias.is_none() && !(facts.extra || facts.missing || facts.holds_error || facts.abuts_next) && facts.kind == kind && facts.field == cell.field && facts.named == G::named_kind(kind);
-                    if stated && !within::<G>(arena, at) {
+                    if stated && !within(arena, at) {
                         found.push(format!("{name}: a record of {} in the {} of a {} keeps node facts its slot and its kind state, in {:?}", G::kind_name(kind), cell.key, G::kind_name(holder_kind), source.chars().take(60).collect::<String>()));
                     }
                 }
@@ -88,8 +88,8 @@ fn a_well_formed_read_keeps_node_facts_for_its_root_alone() {
     let root = engine.parse_records::<sittir_rust::render::AnyNode>("fn f(a: u8) -> u8 { a + 1 }\n").expect("a parse").root.expect("a root");
     let built = engine.written().built();
     let arena: &dyn ArenaRead = &*built;
-    let records = records_under(arena, root, sittir_rust::render::AnyNode::shape, sittir_rust::RustGrammar::KIND_BITS);
-    let kept: Vec<&str> = records.iter().filter(|&&at| side_of(arena, at).node.is_some()).map(|&at| sittir_rust::RustGrammar::kind_name(kind_of::<sittir_rust::RustGrammar>(arena, at))).collect();
+    let records = records_under(arena, root, sittir_rust::render::AnyNode::shape);
+    let kept: Vec<&str> = records.iter().filter(|&&at| side_of(arena, at).node.is_some()).map(|&at| sittir_rust::RustGrammar::kind_name(kind_of(arena, at))).collect();
     assert!(records.len() > 4, "the read's records: {records:?}");
     assert_eq!(kept, ["source_file"], "the records keeping node facts");
 }

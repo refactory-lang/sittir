@@ -42,24 +42,23 @@ fn malformed(what: &'static str, word: u32) -> ArenaError {
 /// # Errors
 ///
 /// What the root's prepare refuses.
-pub fn prepare_root<T, N: PrepareRecord<T> + super::RecordCells>(reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<T>, root: CellAt, ctx: &RenderContext<'_>, bits: u32) -> Result<Prepared<T>, RenderError> {
+pub fn prepare_root<T, N: PrepareRecord<T> + super::RecordCells>(reads: Option<&dyn ArenaRead>, built: &dyn ArenaRead, store: &TriviaStore<T>, root: CellAt, ctx: &RenderContext<'_>) -> Result<Prepared<T>, RenderError> {
     let mut prepared = Prepared::new();
     prepared.set_root_facet(ctx.root_facet);
-    N::prepare_record(&mut RecordPrep::new(&mut prepared, reads, built, ctx.sources, store, bits), root, ctx)?;
+    N::prepare_record(&mut RecordPrep::new(&mut prepared, reads, built, ctx.sources, store), root, ctx)?;
     Ok(prepared)
 }
 
 /// What a record's prepare reads and writes besides the record: the overlay
 /// it fills, beside the built arena that holds the records reads left, the
 /// built arena, the render's trees and the store of written sides, which
-/// it only reads, and the bits the grammar's kind fields take.
+/// it only reads.
 pub struct RecordPrep<'r, T> {
     prepared: &'r mut Prepared<T>,
     reads: Option<&'r dyn ArenaRead>,
     built: &'r dyn ArenaRead,
     sources: &'r dyn SourceTable,
     store: &'r TriviaStore<T>,
-    bits: u32,
     /// The list of replaced ranges of the read last asked about, by its
     /// own side record (`RecordPrep::replaced`).
     replaced: std::cell::Cell<Option<(Address, super::CellWord)>>,
@@ -67,8 +66,8 @@ pub struct RecordPrep<'r, T> {
 
 impl<'r, T> RecordPrep<'r, T> {
     #[must_use]
-    pub fn new(prepared: &'r mut Prepared<T>, reads: Option<&'r dyn ArenaRead>, built: &'r dyn ArenaRead, sources: &'r dyn SourceTable, store: &'r TriviaStore<T>, bits: u32) -> Self {
-        Self { prepared, reads, built, sources, store, bits, replaced: std::cell::Cell::new(None) }
+    pub fn new(prepared: &'r mut Prepared<T>, reads: Option<&'r dyn ArenaRead>, built: &'r dyn ArenaRead, sources: &'r dyn SourceTable, store: &'r TriviaStore<T>) -> Self {
+        Self { prepared, reads, built, sources, store, replaced: std::cell::Cell::new(None) }
     }
 
     /// The list of replaced ranges of the read whose own side record is at
@@ -90,7 +89,7 @@ impl<'r, T> RecordPrep<'r, T> {
     /// The view context of the source `node` lies in, the built arena for
     /// none, over the overlay as prepare has filled it so far.
     fn view(&self, node: Option<NodeId>) -> Result<RecordCtx<'_, T>, ArenaError> {
-        RecordCtx::of(node, self.built, self.reads, self.sources, self.store, self.prepared, self.bits)
+        RecordCtx::of(node, self.built, self.reads, self.sources, self.store, self.prepared)
     }
 }
 
@@ -921,7 +920,7 @@ mod tests {
         let arena = CountedArena { arena, reads: Counter::new(0) };
         let mut prepared = Prepared::<()>::new();
         let store = TriviaStore::new();
-        let prep = RecordPrep::new(&mut prepared, None, &arena, &NoSources, &store, crate::record::PARSED_KIND_BITS);
+        let prep = RecordPrep::new(&mut prepared, None, &arena, &NoSources, &store);
         let key = RecordKey::of(&prep, CellAt {
             cell: Cell::Child { kind, at, changed: crate::slot::ChangedEdges::default() },
             node: None,

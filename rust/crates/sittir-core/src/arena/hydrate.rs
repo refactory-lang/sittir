@@ -917,9 +917,8 @@ impl<'a> Hydration<'a> {
         if words < HEADER_WORDS || kind == KindId::BLANK {
             return Err(ArenaError::Malformed { what: "record header", word: u32::from(kind.0) }.into());
         }
-        let header = super::with_kind(kind, self.tree.kind_bits())?;
         let at = self.tree.alloc(words)?;
-        self.tree.words_mut(at, 1)?[0] = header;
+        self.tree.words_mut(at, 1)?[0] = super::header(kind, 0);
         let entering = self.entering.take().or_else(|| self.met_at.zip(self.met));
         let own = entering.map_or(0, |(_, facts)| self.depth_of(facts.kind));
         let within = self.open.last().is_some_and(|open| open.within) || entering.is_some_and(|(_, facts)| facts.extra || facts.kind == KindId::ERROR);
@@ -1109,7 +1108,6 @@ impl<'a> Hydration<'a> {
     ///
     /// What reading or writing an item record's header refuses.
     fn end_apart(&mut self, run: &mut OpenRun) -> Result<(), ArenaError> {
-        let bits = self.tree.kind_bits();
         let apart = std::mem::take(&mut run.apart);
         for &(site, kind, start) in &apart {
             let Some(site) = run.written_site(site) else { continue };
@@ -1120,7 +1118,7 @@ impl<'a> Hydration<'a> {
                 self.apart.push((site, kind));
                 continue;
             };
-            super::rewrite_layout(self.tree.words_mut(at, 1)?, bits, |layout| layout.trailing = kind)?;
+            super::rewrite_layout(self.tree.words_mut(at, 1)?, |layout| layout.trailing = kind)?;
         }
         run.apart = apart;
         run.apart.clear();

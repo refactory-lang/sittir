@@ -2323,6 +2323,8 @@ The kind a node with `grammar` and `display` ids stamps.
 
 Also emits `RELAXED_KEYWORDS`, the token ids of the keywords the grammar relaxes into its word rule (`relaxedKeywordIds`, from the node map's `relaxedLiterals`), and `relaxes(grammar, display)`, true for a node displayed as the word rule whose grammar id is one of them. The generated engine grammar returns it from `EngineGrammar::relaxes`, and `ReadCtx::stamped_kind` stamps such a node as the word rule.
 
+It refuses a grammar whose largest kind id, `ERROR` aside, needs more bits than the 14 a unit cell holds its kind in (`UNIT_KIND_BITS`). A record header and a `TextRef` head hold a whole `KindId`, so no per-grammar kind width is emitted.
+
 ### `packages/codegen/src/emitters/kind-id-rust.ts::KindConstant`
 
 One `kind_ids.rs` constant: its name and the kind id it holds.

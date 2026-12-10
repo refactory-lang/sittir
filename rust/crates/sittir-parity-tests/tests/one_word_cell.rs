@@ -17,9 +17,9 @@ fn wider_cells<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some(root) = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}")).root else { continue };
         let built = engine.written().built();
-        for at in sittir_parity_tests::records_under(&*built, root, N::shape, G::KIND_BITS) {
+        for at in sittir_parity_tests::records_under(&*built, root, N::shape) {
             read += 1;
-            let kind = header_of(built.words(at, 1).expect("a header")[0], G::KIND_BITS).0;
+            let kind = header_of(built.words(at, 1).expect("a header")[0]).0;
             let shape = N::shape(kind).unwrap_or_else(|| panic!("{name}: the record at {at:?} names {kind:?}, a kind with no record shape"));
             for cell in shape.cells {
                 let expected = match cell.run {

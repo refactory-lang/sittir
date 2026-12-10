@@ -3,7 +3,7 @@
 //! link records in word chunks, `TextRef`s in `TextRef` chunks, pool
 //! entries in string chunks.
 
-use super::cell::{flag, with_kind, CellWord, ListCell, LINK_WORDS};
+use super::cell::{flag, header, CellWord, ListCell, LINK_WORDS};
 use super::{Address, ArenaRead, ChunkKind, TextRef, CHUNK_WORDS};
 use crate::slot::ChangedEdges;
 use crate::types::{KindId, Span};
@@ -17,16 +17,11 @@ enum ImageChunk {
 /// A built arena whose chunks a test appends to.
 pub(crate) struct BuiltImage {
     chunks: Vec<Option<ImageChunk>>,
-    kind_bits: u32,
 }
 
 impl BuiltImage {
-    pub(crate) fn new(kind_bits: u32) -> Self {
-        Self { chunks: vec![None], kind_bits }
-    }
-
-    fn header(&self, kind: KindId, high: u32) -> u32 {
-        with_kind(kind, self.kind_bits).expect("a kind the width holds") | high << self.kind_bits
+    pub(crate) fn new() -> Self {
+        Self { chunks: vec![None] }
     }
 
     pub(crate) fn address(chunk: usize, offset: usize) -> Address {
@@ -89,19 +84,19 @@ impl BuiltImage {
 
     /// A record of `kind` `words` long, its cells at their built words.
     pub(crate) fn record(&mut self, kind: KindId, words: u32, cells: &[(u32, u32)]) -> Address {
-        let image = self.record_words(kind, words, cells);
+        let image = Self::record_words(kind, words, cells);
         self.words(&image)
     }
 
     /// A record as `record` writes it, at the end of word chunk `chunk`.
     pub(crate) fn record_in(&mut self, chunk: usize, kind: KindId, words: u32, cells: &[(u32, u32)]) -> Address {
-        let image = self.record_words(kind, words, cells);
+        let image = Self::record_words(kind, words, cells);
         self.words_in(chunk, &image)
     }
 
-    fn record_words(&self, kind: KindId, words: u32, cells: &[(u32, u32)]) -> Vec<u32> {
+    fn record_words(kind: KindId, words: u32, cells: &[(u32, u32)]) -> Vec<u32> {
         let mut image = vec![0; words as usize];
-        image[0] = self.header(kind, 0);
+        image[0] = header(kind, 0);
         for &(word, cell) in cells {
             image[word as usize] = cell;
         }
@@ -112,7 +107,7 @@ impl BuiltImage {
     /// no record of its own: its holder, then its packed site there, 0 for
     /// its holder's own node, and its byte span.
     pub(crate) fn link(&mut self, kind: KindId, name: crate::types::NodeId, span: Span) -> Address {
-        let words: [u32; LINK_WORDS as usize] = [self.header(kind, flag::LINK), name.address(), name.packed_site(), span.start, span.end];
+        let words: [u32; LINK_WORDS as usize] = [header(kind, flag::LINK), name.address(), name.packed_site(), span.start, span.end];
         self.words(&words)
     }
 

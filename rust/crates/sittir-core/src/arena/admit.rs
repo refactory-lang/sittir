@@ -167,12 +167,12 @@ enum Step {
 ///
 /// The first word that breaks one of these: `ArenaError::OutOfBounds` for
 /// words the arena never wrote, `ArenaError::Malformed` for any other.
-pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<RecordShape>, bits: u32) -> Result<Vec<NodeId>, ArenaError> {
+pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<RecordShape>) -> Result<Vec<NodeId>, ArenaError> {
     let mut walked = SmallMap::<Address, Walked>::new();
     let mut pending = SmallStack::new();
     let mut linked = Vec::new();
     let mut side = SideRecord::default();
-    pending.push(Step::Enter(root, arena.header_kind(root, bits)?));
+    pending.push(Step::Enter(root, arena.header_kind(root)?));
     while let Some(step) = pending.pop() {
         let (at, named) = match step {
             Step::Enter(at, named) => (at, named),
@@ -189,7 +189,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
             Walked::Left(_) => continue,
             Walked::Met => {}
         }
-        let kind = arena.header_kind(at, bits)?;
+        let kind = arena.header_kind(at)?;
         if kind != named {
             return Err(malformed("record kind", u32::from(kind.0)));
         }
@@ -198,7 +198,7 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
         arena.words(at, record.built_words.max(HEADER_WORDS))?;
         side.read_over(arena, super::borrowed::side_of(arena, at)?)?;
         super::cell::built_cells(arena, at, record, super::cell::Lists::Items, |_, _, word| {
-            match Cell::decode(word, arena, bits)? {
+            match Cell::decode(word, arena)? {
                 Cell::Child { at: child, .. } if arena.read_record(child) => linked.push(NodeId::record(child.0)),
                 Cell::Child { kind, at: child, .. } => pending.push(Step::Enter(child, kind)),
                 Cell::ReadLeaf { name, .. } => linked.push(name),
@@ -223,11 +223,10 @@ pub fn admit(arena: &dyn ArenaRead, root: Address, shape: fn(KindId) -> Option<R
 mod tests {
     use super::*;
     use crate::arena::built_image::{built_cell, BuiltImage};
-    use crate::arena::{ArenaChunks, BuiltWriter, TextRef, CHUNK_WORDS, MAX_BUILT_CHUNKS};
+    use crate::arena::{header, ArenaChunks, BuiltWriter, TextRef, CHUNK_WORDS, MAX_BUILT_CHUNKS};
     use crate::record::form;
     use crate::slot::ChangedEdges;
 
-    const BITS: u32 = 9;
     const PAIR: KindId = KindId(7);
     const LEAF: KindId = KindId(8);
     const FORK: KindId = KindId(9);
@@ -262,66 +261,66 @@ mod tests {
 
     #[test]
     fn a_chain_of_records_its_cells_name_is_admitted() {
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let leaf = image.record(LEAF, HEADER_WORDS, &[]);
         let inner = pair(&mut image, leaf);
         let outer = pair(&mut image, inner);
-        assert_eq!(admit(&image, outer, shape, BITS), Ok(Vec::new()));
+        assert_eq!(admit(&image, outer, shape), Ok(Vec::new()));
     }
 
     #[test]
     fn a_built_leaf_cell_is_admitted_by_its_kind_and_its_text() {
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let entry = image.entry("x");
         let texts = [TextRef::Whole { kind: LEAF, entry }, TextRef::Whole { kind: KindId(40), entry }, TextRef::Slice { kind: LEAF, entry, offset: 0, len: 64 }];
         let [admitted, unknown, past] = texts.map(|text| {
             let leaf = image.text_ref(&text);
             pair(&mut image, leaf)
         });
-        assert_eq!(admit(&image, admitted, shape, BITS), Ok(Vec::new()));
-        assert_eq!(admit(&image, unknown, shape, BITS), Err(ArenaError::Malformed { what: "built leaf kind", word: 40 }));
-        assert!(matches!(admit(&image, past, shape, BITS), Err(ArenaError::Malformed { what: "TextRef slice", .. })));
+        assert_eq!(admit(&image, admitted, shape), Ok(Vec::new()));
+        assert_eq!(admit(&image, unknown, shape), Err(ArenaError::Malformed { what: "built leaf kind", word: 40 }));
+        assert!(matches!(admit(&image, past, shape), Err(ArenaError::Malformed { what: "TextRef slice", .. })));
     }
 
     #[test]
     fn a_record_whose_side_record_holds_a_malformed_run_is_refused() {
         const RUN: u32 = crate::arena::side::mask::RUN;
         const RECORD_ENTRY: u32 = 1 << 31;
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let whole = BuiltImage::words(&mut image, &[RUN, 2, RECORD_ENTRY, 0]);
         let cut = BuiltImage::words(&mut image, &[RUN, 1, RECORD_ENTRY]);
         for (side, refusal) in [(whole, RECORD_ENTRY), (cut, RECORD_ENTRY)] {
             let record = image.record(LEAF, HEADER_WORDS, &[(1, side.0)]);
-            assert_eq!(admit(&image, record, shape, BITS), Err(ArenaError::Malformed { what: "run record entry", word: refusal }));
+            assert_eq!(admit(&image, record, shape), Err(ArenaError::Malformed { what: "run record entry", word: refusal }));
         }
     }
 
     #[test]
     fn each_record_s_side_record_is_read_alone_whatever_the_record_before_it_held() {
         use crate::arena::side::mask;
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let under = BuiltImage::words(&mut image, &[mask::SEPARATOR_KIND, 7]);
         let rows = BuiltImage::words(&mut image, &[mask::NEXT | mask::LEADING, under.0, 0]);
         let alone = BuiltImage::words(&mut image, &[mask::TRAILING, 0]);
         let over_rows = BuiltImage::words(&mut image, &[mask::NEXT, rows.0]);
         let [first, second, refused] = [rows, alone, over_rows].map(|side| image.record(LEAF, HEADER_WORDS, &[(1, side.0)]));
         let admitted = image.record(FORK, 4, &[(2, cell(first)), (3, cell(second))]);
-        assert_eq!(admit(&image, admitted, shape, BITS), Ok(Vec::new()));
+        assert_eq!(admit(&image, admitted, shape), Ok(Vec::new()));
         let after = image.record(FORK, 4, &[(2, cell(first)), (3, cell(refused))]);
-        assert_eq!(admit(&image, after, shape, BITS), Err(ArenaError::Malformed { what: "side record of rows over another", word: mask::NEXT }));
+        assert_eq!(admit(&image, after, shape), Err(ArenaError::Malformed { what: "side record of rows over another", word: mask::NEXT }));
     }
 
     #[test]
     fn a_record_two_cells_name_is_admitted_once() {
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let leaf = image.record(LEAF, HEADER_WORDS, &[]);
         let shared = image.record(FORK, 4, &[(2, cell(leaf)), (3, cell(leaf))]);
-        assert_eq!(admit(&image, shared, shape, BITS), Ok(Vec::new()));
+        assert_eq!(admit(&image, shared, shape), Ok(Vec::new()));
     }
 
     #[test]
     fn a_record_is_admitted_whatever_chunks_the_records_and_runs_its_cells_name_lie_in() {
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let holders = image.open_chunk();
         image.open_chunk();
         let leaf = image.record(LEAF, HEADER_WORDS, &[]);
@@ -335,50 +334,50 @@ mod tests {
         assert!(Address(long >> 2).chunk() > leaf.chunk() && Address(short >> 2).chunk() > leaf.chunk());
         for holder in held {
             assert!(holder.chunk() < leaf.chunk());
-            assert_eq!(admit(&image, holder, shape, BITS), Ok(Vec::new()));
+            assert_eq!(admit(&image, holder, shape), Ok(Vec::new()));
         }
     }
 
     #[test]
     fn a_holder_in_a_chunk_whose_number_came_back_is_admitted_over_a_child_in_a_later_numbered_chunk() {
-        let mut chunks = ArenaChunks::new(BITS, shape);
+        let mut chunks = ArenaChunks::new(shape);
         for _ in 1..MAX_BUILT_CHUNKS - 1 {
             chunks.alloc_words(1).expect("a fresh number");
         }
         let mut writer = BuiltWriter::new(&mut chunks);
-        let leaf = writer.record(&[writer.header(LEAF, 0).expect("a kind"), 0], false).expect("placed");
+        let leaf = writer.record(&[header(LEAF, 0), 0], false).expect("placed");
         let mut writer = BuiltWriter::new(&mut chunks);
-        let holder = writer.record(&[writer.header(PAIR, 0).expect("a kind"), 0, cell(leaf)], true).expect("placed");
+        let holder = writer.record(&[header(PAIR, 0), 0, cell(leaf)], true).expect("placed");
         assert!(holder.chunk() < leaf.chunk(), "the holder's chunk took a number freed before the child's chunk opened");
-        assert_eq!(admit(&chunks, holder, shape, BITS), Ok(Vec::new()));
+        assert_eq!(admit(&chunks, holder, shape), Ok(Vec::new()));
     }
 
     #[test]
     fn a_chain_of_cells_returning_to_a_record_on_it_is_refused() {
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let first = image.record(LEAF, HEADER_WORDS, &[]);
         let inner = Address(first.0 + HEADER_WORDS);
         let outer = Address(inner.0 + 3);
         assert_eq!(pair(&mut image, outer), inner);
         assert_eq!(pair(&mut image, inner), outer);
-        assert_eq!(admit(&image, outer, shape, BITS), Err(ArenaError::Malformed { what: "child record address", word: outer.0 }), "the inner record names the outer one: a cycle");
+        assert_eq!(admit(&image, outer, shape), Err(ArenaError::Malformed { what: "child record address", word: outer.0 }), "the inner record names the outer one: a cycle");
         let own = Address(outer.0 + 3);
         assert_eq!(pair(&mut image, own), own);
-        assert_eq!(admit(&image, own, shape, BITS), Err(ArenaError::Malformed { what: "child record address", word: own.0 }), "a record that names itself");
+        assert_eq!(admit(&image, own, shape), Err(ArenaError::Malformed { what: "child record address", word: own.0 }), "a record that names itself");
         let holders = image.open_chunk();
         image.open_chunk();
         let list = BuiltImage::address(holders, 0);
         let run = image.run(&[cell(first), cell(list)]);
         assert_eq!(image.record_in(holders, LIST, 3, &[(2, run)]), list);
-        assert_eq!(admit(&image, list, shape, BITS), Err(ArenaError::Malformed { what: "child record address", word: list.0 }), "a list whose item names its holder");
+        assert_eq!(admit(&image, list, shape), Err(ArenaError::Malformed { what: "child record address", word: list.0 }), "a list whose item names its holder");
     }
 
     #[test]
     fn a_record_of_a_kind_with_no_shape_is_refused() {
-        let mut image = BuiltImage::new(BITS);
+        let mut image = BuiltImage::new();
         let unknown = image.record(KindId(99), HEADER_WORDS, &[]);
-        assert_eq!(admit(&image, unknown, shape, BITS), Err(ArenaError::Malformed { what: "record kind", word: 99 }));
+        assert_eq!(admit(&image, unknown, shape), Err(ArenaError::Malformed { what: "record kind", word: 99 }));
         let holder = pair(&mut image, unknown);
-        assert_eq!(admit(&image, holder, shape, BITS), Err(ArenaError::Malformed { what: "record kind", word: 99 }));
+        assert_eq!(admit(&image, holder, shape), Err(ArenaError::Malformed { what: "record kind", word: 99 }));
     }
 }

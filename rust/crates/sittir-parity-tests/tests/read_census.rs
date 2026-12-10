@@ -355,7 +355,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
     SHAPES.with(|shapes| *shapes.borrow_mut() = Some(N::shape));
     let model = ListModel::of(name);
     let mut tally = Tally { grammar: name.to_string(), corpus: corpus.to_string(), ..Tally::default() };
-    for kind in (1..1u32 << G::KIND_BITS).filter_map(|kind| u16::try_from(kind).ok()).map(KindId) {
+    for kind in (1..KindId::ERROR.0).map(KindId) {
         if let Some(shape) = N::shape(kind) {
             *tally.textref.kind_layouts.entry(layout_agreement(shape)).or_default() += 1;
         }
@@ -403,7 +403,7 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
             tally.textref.named_reads.clear();
             while let Some(at) = pending.pop() {
                 if seen.insert(at) {
-                    walk_record(arena, at, G::KIND_BITS, &grammar, &mut tally, &mut pending, (label, text));
+                    walk_record(arena, at, &grammar, &mut tally, &mut pending, (label, text));
                 }
             }
             if tally.textref.named_reads.len() > 1 {
@@ -435,9 +435,9 @@ fn kind_id<G: EngineGrammar>(grammar: &G, kind: KindId) -> String {
     format!("{}#{}", kind_name(grammar, kind), kind.0)
 }
 
-fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, (label, text): (&str, &str)) {
+fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, (label, text): (&str, &str)) {
     let header = arena.words(at, 2).expect("a header");
-    let (kind, flags) = header_of(header[0], bits);
+    let (kind, flags) = header_of(header[0]);
     if flags != 0 {
         tally.link_records.add(u64::from(sittir_core::arena::LINK_WORDS));
         return;
@@ -497,7 +497,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
             let words = &record[cell.word as usize..(cell.word + cell.width) as usize];
             match cell.run {
                 None => {
-                    count_cell(words, cell, CellSite { word: cell.word, item: 0 }, (at, holder_start), arena, bits, grammar, tally, pending, "", &mut named, &mut own);
+                    count_cell(words, cell, CellSite { word: cell.word, item: 0 }, (at, holder_start), arena, grammar, tally, pending, "", &mut named, &mut own);
                 }
                 Some(item_width) => {
                     tally.list_cells.add(1);
@@ -508,7 +508,7 @@ fn walk_record<G: EngineGrammar>(arena: &dyn ArenaRead, at: Address, bits: u32, 
                     }
                     let mut items = Vec::new();
                     for (n, item) in (0..).zip(list.items(arena, item_width).expect("list items")) {
-                        match count_cell(item, cell, CellSite { word: cell.word, item: n }, (at, holder_start), arena, bits, grammar, tally, pending, "item ", &mut named, &mut own) {
+                        match count_cell(item, cell, CellSite { word: cell.word, item: n }, (at, holder_start), arena, grammar, tally, pending, "item ", &mut named, &mut own) {
                             Some(Item::Row(word)) => items.extend(entry_at_word.get(&word).copied()),
                             Some(Item::Record(child)) => items.extend(record_entry.get(&child).copied()),
                             None => {}
@@ -685,11 +685,11 @@ enum Item {
 }
 
 #[allow(clippy::too_many_arguments, reason = "a cell fills the tally, the pending records and the named rows of its record")]
-fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, site: CellSite, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, bits: u32, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
+fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellShape, site: CellSite, (holder, holder_start): (Address, u32), arena: &dyn ArenaRead, grammar: &G, tally: &mut Tally, pending: &mut Vec<Address>, place: &str, named: &mut HashMap<usize, (KindId, Naming, &'static str)>, own: &mut Vec<(KindId, Naming)>) -> Option<Item> {
     let width = words.len() as u64;
-    let cell = Cell::decode(CellWord(words[0]), arena, bits).expect("a parsed cell");
+    let cell = Cell::decode(CellWord(words[0]), arena).expect("a parsed cell");
     let row = match cell {
-        Cell::Leaf { .. } | Cell::Unit { .. } => site_row(arena, holder, site, bits).ok(),
+        Cell::Leaf { .. } | Cell::Unit { .. } => site_row(arena, holder, site).ok(),
         _ => None,
     };
     let item = match cell {
@@ -706,7 +706,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             *tally.textref.leaf_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             count_span_bits(tally, "leaf", (span.start, span.end), holder_start);
-            let holder_kind = header_of(arena.word(holder).expect("a header"), bits).0;
+            let holder_kind = header_of(arena.word(holder).expect("a header")).0;
             dump_cell(tally, "leaf", (holder, holder_kind, holder_start), shape.key, kind, (span.start, span.end));
             *tally.textref.slot_leaf_kinds.entry(format!("{}\t{}", holder_kind.0, shape.key)).or_default().entry(kind.0.to_string()).or_default() += 1;
             match row {
@@ -728,7 +728,7 @@ fn count_cell<G: EngineGrammar>(words: &[u32], shape: sittir_core::arena::CellSh
             *tally.textref.text_lengths.entry(length_bucket(span.end - span.start)).or_default() += 1;
             tally.textref.largest_end = tally.textref.largest_end.max(span.end);
             count_span_bits(tally, "text", (span.start, span.end), holder_start);
-            let holder_kind = header_of(arena.word(holder).expect("a header"), bits).0;
+            let holder_kind = header_of(arena.word(holder).expect("a header")).0;
             dump_cell(tally, "text", (holder, holder_kind, holder_start), shape.key, KindId(0), (span.start, span.end));
             "text"
         }

@@ -244,7 +244,7 @@ where
         let found = ctx.sources.record_root(coord.name()?)?;
         let store = found.store.downcast_ref::<crate::trivia_store::TriviaStore<<T as crate::trivia::HasTrivia>::Trivia>>()?;
         let prepared = crate::arena::Prepared::new();
-        let view = crate::arena::RecordCtx::of(found.root.node, found.arena, Some(found.arena), ctx.sources, store, &prepared, found.bits).ok()?;
+        let view = crate::arena::RecordCtx::of(found.root.node, found.arena, Some(found.arena), ctx.sources, store, &prepared).ok()?;
         let token = T::Record::from_cell(view, found.root.cell, None).ok()?;
         Some(TokenFacts::of(&token))
     }

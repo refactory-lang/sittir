@@ -26,9 +26,9 @@ use crate::view::{KindOf, KindTest, Slot};
 ///
 /// `ArenaError::Malformed` for a root naming no arena of the render, or a
 /// parsed record whose source the render does not hold.
-pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<&dyn ArenaRead>, store: &TriviaStore<T>, sources: &dyn SourceTable, bits: u32) -> Result<Option<NodeIdOrCoordinate<'static>>, ArenaError> {
+pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<&dyn ArenaRead>, store: &TriviaStore<T>, sources: &dyn SourceTable) -> Result<Option<NodeIdOrCoordinate<'static>>, ArenaError> {
     let prepared = Prepared::new();
-    let ctx = RecordCtx::of(root.node, built, reads, sources, store, &prepared, bits)?;
+    let ctx = RecordCtx::of(root.node, built, reads, sources, store, &prepared)?;
     let Some(row) = ctx.cell_row(root.cell)? else { return Ok(None) };
     let at = row.at(None);
     sources.source_of(at).ok_or(malformed("record source", row.id.address()))?;
@@ -57,7 +57,6 @@ pub struct RecordCtx<'a, T> {
     sources: &'a dyn SourceTable,
     store: &'a TriviaStore<T>,
     prepared: &'a Prepared<T>,
-    bits: u32,
 }
 
 impl<T> Clone for RecordCtx<'_, T> {
@@ -73,11 +72,10 @@ fn malformed(what: &'static str, word: u32) -> ArenaError {
 }
 
 impl<'a, T> RecordCtx<'a, T> {
-    /// The context of the built arena, its kind fields `bits` bits: the
-    /// grammar's.
+    /// The context of the built arena.
     #[must_use]
-    pub fn built(arena: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>, bits: u32) -> Self {
-        Self { arena, node: None, reads, sources, store, prepared, bits }
+    pub fn built(arena: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Self {
+        Self { arena, node: None, reads, sources, store, prepared }
     }
 
     /// The context of the records a read left of the source `node` lies in,
@@ -86,9 +84,9 @@ impl<'a, T> RecordCtx<'a, T> {
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no such arena.
-    pub fn parsed(node: NodeId, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>, bits: u32) -> Result<Self, ArenaError> {
+    pub fn parsed(node: NodeId, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Result<Self, ArenaError> {
         let arena = reads.ok_or(malformed("record source", node.address()))?;
-        Ok(Self { arena, node: Some(node), reads, sources, store, prepared, bits })
+        Ok(Self { arena, node: Some(node), reads, sources, store, prepared })
     }
 
     /// The side record at `at`, the default for address 0.
@@ -105,7 +103,7 @@ impl<'a, T> RecordCtx<'a, T> {
 
     /// The cell the word `word` holds.
     fn cell(self, word: u32) -> Result<Cell, ArenaError> {
-        Cell::decode(CellWord(word), self.arena, self.bits)
+        Cell::decode(CellWord(word), self.arena)
     }
 
     /// `cell`, which the read's record at `holder` holds at `word` and
@@ -123,7 +121,7 @@ impl<'a, T> RecordCtx<'a, T> {
                 let own = super::side::SideFacts::at_site_at(self.arena, super::side_of(self.arena, holder)?)? == Some(site);
                 Cell::NamedLeaf { kind, text, id: id(own) }
             }
-            Cell::Unit { kind } if kind != KindId::BLANK => match super::side::HolderRows::new(self.arena, holder, self.bits).site(site)? {
+            Cell::Unit { kind } if kind != KindId::BLANK => match super::side::HolderRows::new(self.arena, holder).site(site)? {
                 Some((row, ..)) => Cell::NamedUnit { kind, id: id(row.0 == 1) },
                 None => cell,
             },
@@ -137,10 +135,10 @@ impl<'a, T> RecordCtx<'a, T> {
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of `node`.
-    pub fn of(node: Option<NodeId>, built: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>, bits: u32) -> Result<Self, ArenaError> {
+    pub fn of(node: Option<NodeId>, built: &'a dyn ArenaRead, reads: Option<&'a dyn ArenaRead>, sources: &'a dyn SourceTable, store: &'a TriviaStore<T>, prepared: &'a Prepared<T>) -> Result<Self, ArenaError> {
         match node {
-            None => Ok(Self::built(built, reads, sources, store, prepared, bits)),
-            Some(node) => Self::parsed(node, reads, sources, store, prepared, bits),
+            None => Ok(Self::built(built, reads, sources, store, prepared)),
+            Some(node) => Self::parsed(node, reads, sources, store, prepared),
         }
     }
 
@@ -151,7 +149,7 @@ impl<'a, T> RecordCtx<'a, T> {
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of `node`.
     pub fn linked(self, node: NodeId) -> Result<Self, ArenaError> {
-        Self::parsed(node, self.reads, self.sources, self.store, self.prepared, self.bits)
+        Self::parsed(node, self.reads, self.sources, self.store, self.prepared)
     }
 
     /// The context the record a child cell names at `at` is read in: the
@@ -496,7 +494,7 @@ pub fn record_of<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: KindId) 
 ///
 /// As `record_of`, but for what reading the side record refuses.
 pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: KindId) -> Result<(&[u32], Address), ArenaError> {
-    let (found, side, words) = super::record_words(ctx.arena, at, len, ctx.bits)?;
+    let (found, side, words) = super::record_words(ctx.arena, at, len)?;
     if found != kind {
         return Err(malformed("record kind", u32::from(found.0)));
     }
@@ -519,11 +517,11 @@ pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: Kin
 ///
 /// What reading the record or decoding a cell refuses, and
 /// `ArenaError::Malformed` for a kind `shape` writes no record of.
-pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId) -> Option<super::RecordShape>, bits: u32) -> Result<Vec<(CellShape, u32, Cell)>, ArenaError> {
-    let kind = arena.header_kind(at, bits)?;
+pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId) -> Option<super::RecordShape>) -> Result<Vec<(CellShape, u32, Cell)>, ArenaError> {
+    let kind = arena.header_kind(at)?;
     let record = shape(kind).ok_or(malformed("record shape", u32::from(kind.0)))?;
     let mut cells = Vec::new();
-    super::cell::parsed_cell_walk(arena, at, record, bits, |walked| {
+    super::cell::parsed_cell_walk(arena, at, record, |walked| {
         if let super::cell::ParsedCell::Cell(shape, n, cell) = walked {
             cells.push((shape, n, cell));
         }
@@ -912,11 +910,11 @@ mod tests {
 
     impl Fixture {
         fn new() -> Self {
-            Self { arena: BuiltImage::new(9), sources: Sources(HashMap::new()), store: TriviaStore::new(), prepared: Prepared::new() }
+            Self { arena: BuiltImage::new(), sources: Sources(HashMap::new()), store: TriviaStore::new(), prepared: Prepared::new() }
         }
 
         fn ctx(&self) -> RecordCtx<'_, TriviaText> {
-            RecordCtx::built(&self.arena, None, &self.sources, &self.store, &self.prepared, 9)
+            RecordCtx::built(&self.arena, None, &self.sources, &self.store, &self.prepared)
         }
 
         /// The cell of captured text `text`: a whole `TextRef` of the blank

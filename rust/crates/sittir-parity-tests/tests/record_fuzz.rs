@@ -79,7 +79,6 @@ impl ArenaRead for Image {
 /// A source's tree, read whole as plain data and written as built records.
 struct Built<T> {
     image: Image,
-    bits: u32,
     store: TriviaStore<T>,
     root: CellAt,
 }
@@ -87,12 +86,12 @@ struct Built<T> {
 impl<T: Clone + sittir_core::heap::HeapBytes> Built<T> {
     fn of<G: RecordGrammar<Trivia = T>, N: ReadNode + WriteCell<T>>(tree: &ParsedTree<G>) -> Option<Self> {
         let node: N = sittir_parity_tests::plain_read(tree).ok()?;
-        let mut arena = ArenaChunks::new(G::KIND_BITS, G::shape);
+        let mut arena = ArenaChunks::new(G::shape);
         let store = TriviaStore::new();
         let mut link = |_: &sittir_core::slot::NodeCoordinate| -> Result<Linked, sittir_core::arena::ArenaError> { Err(sittir_core::arena::ArenaError::Unwritable("a coordinate in a snapshot")) };
         let word = node.write_cell(&mut RecordSink::built(&mut arena, &store, &mut link)).ok()?;
-        let cell = Cell::decode(word, &arena, G::KIND_BITS).ok()?;
-        matches!(cell, Cell::Child { .. }).then(|| Self { image: Image::of(&arena), bits: G::KIND_BITS, store, root: CellAt { cell, node: None, site: None } })
+        let cell = Cell::decode(word, &arena).ok()?;
+        matches!(cell, Cell::Child { .. }).then(|| Self { image: Image::of(&arena), store, root: CellAt { cell, node: None, site: None } })
     }
 
     /// The address of every word of each words chunk up to the word after
@@ -115,7 +114,7 @@ impl<T: Clone + sittir_core::heap::HeapBytes> Built<T> {
     /// writer (`arena::admit`).
     fn admit<N: RecordCells>(&self) -> Result<(), ArenaError> {
         let Cell::Child { at, .. } = self.root.cell else { unreachable!("a built root is a child cell") };
-        sittir_core::arena::admit(&self.image, at, N::shape, self.bits).map(drop)
+        sittir_core::arena::admit(&self.image, at, N::shape).map(drop)
     }
 
     /// `G`'s render of the root, its panic caught.
@@ -220,7 +219,7 @@ fn a_child_cell_naming_a_record_that_holds_it_is_refused() {
     let calls: Vec<(Address, Address)> = built
         .addresses()
         .into_iter()
-        .filter_map(|cell| match built.image.word(cell).ok().map(|word| Cell::decode(CellWord(word), &built.image, built.bits)) {
+        .filter_map(|cell| match built.image.word(cell).ok().map(|word| Cell::decode(CellWord(word), &built.image)) {
             Some(Ok(Cell::Child { kind: CALL_EXPRESSION, at, .. })) => Some((cell, at)),
             _ => None,
         })

@@ -49,7 +49,7 @@ pub(crate) use borrowed::{header_side_mask, header_word, record_words, rewrite_l
 pub use built::{render_entry_at, render_record_entry, RecordRoot};
 pub(crate) use built::{named_root, render_named_at};
 pub use built_write::{BuiltWriter, ParsedWriter};
-pub use cell::{flag, header_of, kind_field, text_span, with_kind, Cell, CellWord, ListCell, LINK_WORDS};
+pub use cell::{flag, header, header_of, kind_field, text_span, Cell, CellWord, ListCell, LINK_WORDS};
 pub use hydrate::{hydrate_error, hydrate_whole, hydrate_wrapped, parsed_side, span_of as hydrated_span, Draft, HydrateError, HydrateInto, HydrateNode, HydrateSlot, Hydrated, Hydration, Placed};
 pub use memory::{ChunkMem, ChunkUnit};
 pub use parsed::{aligned_kids, runs_agree, AlignedKids, BackerParity, RecordGrammar};
@@ -95,7 +95,6 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;
-pub use crate::record::PARSED_KIND_BITS;
 /// The words a shared chunk holds at most, and the bound on a word's index
 /// within a packed address.
 pub const CHUNK_WORDS: u32 = 1 << CHUNK_SHIFT;
@@ -325,12 +324,11 @@ pub struct Arena {
     /// The shared chunk records are appended to; an oversize run's chunk is
     /// never it.
     open: u32,
-    kind_bits: u32,
 }
 
 impl HeapBytes for Arena {
     fn heap_bytes(&self) -> usize {
-        let Self { chunks, open: _, kind_bits: _ } = self;
+        let Self { chunks, open: _ } = self;
         chunks.heap_bytes()
     }
 }
@@ -345,22 +343,9 @@ impl Arena {
     /// An arena whose first word is reserved, so no record is at `Address::NONE`.
     #[must_use]
     pub fn new() -> Self {
-        Self::with_kind_bits(PARSED_KIND_BITS)
-    }
-
-    /// An arena whose kind fields take `kind_bits` bits, its first word
-    /// reserved as `new`'s is.
-    #[must_use]
-    pub fn with_kind_bits(kind_bits: u32) -> Self {
         let mut first = Chunk::with_limit(FIRST_CHUNK_WORDS);
         first.extend(1);
-        Self { chunks: vec![first], open: 0, kind_bits }
-    }
-
-    /// The bits the kind fields this arena writes take.
-    #[must_use]
-    pub fn kind_bits(&self) -> u32 {
-        self.kind_bits
+        Self { chunks: vec![first], open: 0 }
     }
 
     /// `words` zeroed words, contiguous in one chunk, and their address.
@@ -437,9 +422,6 @@ impl Arena {
 /// Where a parsed tree's records are written: an arena that reserves the
 /// words of one entry and lends them to be written in place.
 pub trait RecordSpace: ArenaRead {
-    /// The bits a record's header keeps its kind in.
-    fn kind_bits(&self) -> u32;
-
     /// `words` words of one entry, zeroed, at a fresh address.
     ///
     /// # Errors
@@ -468,10 +450,6 @@ pub trait RecordSpace: ArenaRead {
 }
 
 impl RecordSpace for Arena {
-    fn kind_bits(&self) -> u32 {
-        Arena::kind_bits(self)
-    }
-
     fn alloc(&mut self, words: u32) -> Result<Address, ArenaError> {
         Arena::alloc(self, words)
     }
@@ -555,9 +533,9 @@ pub struct NewChunk<T: ChunkUnit> {
 /// The record shape of a kind, the grammar's (`EngineGrammar::shape`).
 pub type ShapeOf = fn(KindId) -> Option<RecordShape>;
 
-/// What navigation reads of a grammar: each record's shape, its kind bits,
-/// and whether a kind is named.
-pub type ReadShape = (ShapeOf, u32, fn(KindId) -> bool);
+/// What navigation reads of a grammar: each record's shape and whether a
+/// kind is named.
+pub type ReadShape = (ShapeOf, fn(KindId) -> bool);
 
 /// The chunks of an engine's built arena: native memory JavaScript's
 /// builders ask for one chunk at a time and write records and leaf entries
@@ -572,7 +550,6 @@ pub type ReadShape = (ShapeOf, u32, fn(KindId) -> bool);
 #[derive(Debug)]
 pub struct ArenaChunks {
     chunks: Vec<Option<ArenaChunk>>,
-    kind_bits: u32,
     shape: ShapeOf,
     released: bool,
     open: [Option<u32>; 3],
@@ -600,11 +577,10 @@ pub struct ArenaChunks {
 }
 
 impl ArenaChunks {
-    /// An arena whose kind fields take `kind_bits` bits and whose records'
-    /// shapes are `shape`'s: the grammar's stamps.
+    /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
-    pub fn new(kind_bits: u32, shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], kind_bits, shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: HashMap::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false }
+    pub fn new(shape: ShapeOf) -> Self {
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: HashMap::new(), built_text_refs: HashMap::new(), bytes: 0, javascript_opens_builder_chunks: false }
     }
 
     /// A new words chunk of `len` words, zeroed: its number, its memory and
@@ -1148,7 +1124,7 @@ mod tests {
     }
 
     fn pool() -> ArenaChunks {
-        ArenaChunks::new(PARSED_KIND_BITS, |_| None)
+        ArenaChunks::new(|_| None)
     }
 
     #[test]
@@ -1216,7 +1192,7 @@ mod tests {
         /// slice of that source and `(source, u32::MAX, _)` the whole of it:
         /// the arena, and the address of each `TextRef`.
         fn read(sources: &[&str], refs: &[(usize, u32, u32)]) -> (ArenaChunks, Vec<Address>) {
-            let mut arena = ArenaChunks::new(9, |_| None);
+            let mut arena = ArenaChunks::new(|_| None);
             let entries: Vec<Address> = sources.iter().map(|text| arena.intern(text).expect("a source")).collect();
             let mut written = Vec::new();
             for (n, &entry) in entries.iter().enumerate() {

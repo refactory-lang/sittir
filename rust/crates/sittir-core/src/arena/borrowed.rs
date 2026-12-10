@@ -173,8 +173,8 @@ pub trait ArenaRead {
     /// `bits` bits: the grammar's. Refuses address 0, which names no record,
     /// a header past the written words, and a header with flags, a link
     /// record's, which names a node of another tree.
-    fn header_kind(&self, at: Address, bits: u32) -> Result<KindId, ArenaError> {
-        kind_in(self.words(at.record()?, HEADER_WORDS)?, bits)
+    fn header_kind(&self, at: Address) -> Result<KindId, ArenaError> {
+        kind_in(self.words(at.record()?, HEADER_WORDS)?)
     }
 }
 
@@ -224,16 +224,16 @@ pub(crate) fn set_side_of(space: &mut dyn super::RecordSpace, at: Address, side:
 ///
 /// What `header_kind` refuses, and what reading `len` words past the
 /// written words refuses.
-pub(crate) fn record_words(arena: &dyn ArenaRead, at: Address, len: u32, bits: u32) -> Result<(KindId, Address, &[u32]), ArenaError> {
+pub(crate) fn record_words(arena: &dyn ArenaRead, at: Address, len: u32) -> Result<(KindId, Address, &[u32]), ArenaError> {
     let words = arena.words(at.record()?, len.max(HEADER_WORDS))?;
-    Ok((kind_in(words, bits)?, side_in(words), words))
+    Ok((kind_in(words)?, side_in(words), words))
 }
 
 /// The kind the record header `header` names, its kind field `bits` bits;
 /// refuses a header with flags.
-fn kind_in(header: &[u32], bits: u32) -> Result<KindId, ArenaError> {
+fn kind_in(header: &[u32]) -> Result<KindId, ArenaError> {
     let word = header_word(header);
-    match super::cell::header_of(word, bits) {
+    match super::cell::header_of(word) {
         (kind, 0) => Ok(kind),
         _ => Err(ArenaError::Malformed { what: "record kind", word }),
     }
@@ -258,11 +258,11 @@ fn side_in(header: &[u32]) -> Address {
 ///
 /// `ArenaError::Malformed` for no header word, and what reading or writing
 /// its layout refuses.
-pub(crate) fn rewrite_layout<R>(header: &mut [u32], bits: u32, change: impl FnOnce(&mut super::cell::HeaderLayout) -> R) -> Result<R, ArenaError> {
+pub(crate) fn rewrite_layout<R>(header: &mut [u32], change: impl FnOnce(&mut super::cell::HeaderLayout) -> R) -> Result<R, ArenaError> {
     let word = header.first_mut().ok_or(ArenaError::Malformed { what: "record header", word: 0 })?;
-    let mut layout = super::cell::HeaderLayout::of(*word, bits)?;
+    let mut layout = super::cell::HeaderLayout::of(*word)?;
     let changed = change(&mut layout);
-    *word = layout.onto(*word, bits)?;
+    *word = layout.onto(*word)?;
     Ok(changed)
 }
 
